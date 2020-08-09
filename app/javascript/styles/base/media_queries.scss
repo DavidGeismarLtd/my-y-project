@@ -1,0 +1,114 @@
+$phone_threshold: 767px;
+$tablet_threshold: 1024px;
+$screen_threshold: 1440px;
+
+// @mixin for-large-screens {
+//   @media (min-width: $screen_threshold) {
+//     @content;
+//   }
+// }
+// $tips_sticky_block_threshold: 1250px;
+
+// @mixin for-tablet-landscape {
+//   @media (max-width: 1130px) {
+//     @content;
+//   }
+// }
+// @mixin for-tablet {
+//   @media (max-width: $tablet_threshold) {
+//     @content;
+//   }
+// }
+// @mixin for-small-tablet {
+//   @media (max-width: 991px) {
+//     @content;
+//   }
+// }
+@mixin for-phone {
+  @media (max-width: $phone_threshold) {
+    @content;
+  }
+}
+// @mixin not-for-phone {
+//   @media (min-width: $phone_threshold + 1px) {
+//     @content;
+//   }
+// }
+// @mixin not-for-phone {
+//   @media (min-width: 768px) {
+//     @content;
+//   }
+// }
+// @mixin for-medium-phone {
+//   @media (max-width: 576px) {
+//     @content;
+//   }
+// }
+// @mixin for-small-phone {
+//   @media (max-width: 374px) {
+//     @content;
+//   }
+// }
+// // Deprecated media query classes
+// .except-phone {
+//   @include for-phone {
+//     display: none !important;
+//   }
+// }
+// .only-phone {
+//   display: none !important;
+//   @include for-phone {
+//     display: block !important;
+//   }
+// }
+// .only-phone-inline {
+//   display: none !important;
+//   @include for-phone {
+//     display: inline !important;
+//   }
+// }
+// // Update media query classes + mixin :
+// // xl -> large screen
+// // lg -> normal
+// // md -> tablet
+// // sm -> phone
+// @mixin sm { // SM only
+//   @media (max-width: $phone_threshold) {
+//     @content;
+//   }
+// }
+// @mixin md { // MD only
+//   @media (max-width: $tablet_threshold) and (min-width: $phone_threshold + 1px) {
+//     @content;
+//   }
+// }
+// @mixin md-sup { // MD + LG + XL
+//   @media (min-width: $phone_threshold + 1px) {
+//     @content;
+//   }
+// }
+// @mixin md-inf { // SM + MD
+//   @media (max-width: $tablet_threshold) {
+//     @content;
+//   }
+// }
+// @mixin lg { // LG only
+//   @media (max-width: $screen_threshold) and (min-width: $tablet_threshold + 1px) {
+//     @content;
+//   }
+// }
+// @mixin lg-sup { // LG + XL
+//   @media (min-width: $tablet_threshold + 1px) {
+//     @content;
+//   }
+// }
+// @mixin lg-inf { // SM + MD + LG
+//   @media (max-width: $screen_threshold) {
+//     @content;
+//   }
+// }
+// @mixin xl { // only XL
+//   @media (min-width: $screen_threshold + 1px) {
+//     @content;
+//   }
+// }

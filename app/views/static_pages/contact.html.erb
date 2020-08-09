@@ -1,42 +1,45 @@
-
-<h1>Contactez-nous</h1>
-<h2>Une équipe à votre écoute</h2>
-<p>
-  Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-  Cras ex felis, sollicitudin hendrerit elit a, scelerisque fringilla odio.
-  Nunc dapibus viverra libero, efficitur malesuada felis gravida et. Nunc ut metus nec leo venenatis fringilla.
-</p>
-<h2>Suivez-nous sur les réseaux sociaux</h2>
-<div class="socials">
-  <div class="social">
-    <div class="icon"></div>
-    <h3 class="subtitle">Sur Facebook, trouvez ceci.</h3>
-    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-    <a href="">Accéder à la page</a>
+<div class="flex flex-wrap">
+  <div class="w-full md:w-1/2">
+    <h1>Contactez-nous</h1>
+    <h2 class='mt-12'>Une équipe à votre écoute</h2>
+    <p>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+      Cras ex felis, sollicitudin hendrerit elit a, scelerisque fringilla odio.
+      Nunc dapibus viverra libero, efficitur malesuada felis gravida et. Nunc ut metus nec leo venenatis fringilla.
+    </p>
+    <h2>Suivez-nous sur les réseaux sociaux</h2>
+    <div class="socials">
+      <div class="social">
+        <div class="icon"></div>
+        <h3 class="subtitle">Sur Facebook, trouvez ceci.</h3>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        <a href="">Accéder à la page</a>
+      </div>
+      <div class="social">
+        <div class="icon"></div>
+        <h3 class="subtitle">Sur Youtube, trouvez ceci.</h3>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        <a href="">Accéder à la page</a>
+      </div>
+      <div class="social">
+        <div class="icon"></div>
+        <h3 class="subtitle">Sur Twitter, trouvez ceci.</h3>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+        <a href="">Accéder à la page</a>
+      </div>
+    </div>
   </div>
-  <div class="social">
-    <div class="icon"></div>
-    <h3 class="subtitle">Sur Youtube, trouvez ceci.</h3>
-    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-    <a href="">Accéder à la page</a>
-  </div>
-  <div class="social">
-    <div class="icon"></div>
-    <h3 class="subtitle">Sur Twitter, trouvez ceci.</h3>
-    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-    <a href="">Accéder à la page</a>
+  <div class="w-full md:w-1/2">
+    <div class="contact-form">
+      <h2>Formulaire de contact</h2>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. </p>
+      <%= form_with model: @lead, url: contact_path do |f| %>
+        <%= f.text_field :last_name, placeholder: "Nom de famille" %>
+        <%= f.text_field :first_name, placeholder: "Prénom"%>
+        <%= f.text_field :email, placeholder: "Email", required: true %>
+        <%= f.text_area :message, placeholder: "Message", required: true %>
+        <%= f.submit "Envoyer le message", class: 'bg-indigo text-white px-4 py-2 rounded' %>
+      <% end %>
+    </div>
   </div>
 </div>
-<div class="contact-form">
-  <h2>Formulaire de contact</h2>
-  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. </p>
-  <%= form_with model: @lead, url: contact_path do |f| %>
-    <%= f.text_field :last_name, placeholder: "Nom de famille" %>
-    <%= f.text_field :first_name, placeholder: "Prénom"%>
-    <%= f.text_field :email, placeholder: "Email", required: true %>
-    <%= f.text_area :message, placeholder: "Message", required: true %>
-    <%= f.submit "Envoyer le message" %>
-  <% end %>
-</div>
-
-
