@@ -2,4 +2,7 @@
 
 @import "tailwindcss/components";
 
+@import "./typo.css";
+
 @import "tailwindcss/utilities";
+

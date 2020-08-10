@@ -5,7 +5,7 @@
       <div class="hidden lg:flex justify-around">
         <div id="header-navigation" class="flex justify-around">
           <a class="uppercase mr-4 hover:underline cursor-pointer" href="">FORMATIONS</a>
-           <a class="uppercase mr-4 hover:underline cursor-pointer" href="">QUI SOMMES-NOUS ?</a>
+           <%= link_to "qui sommes nous ?", about_path,  class: "uppercase mr-4 hover:underline" %>
            <a class="uppercase mr-4 hover:underline cursor-pointer" href=""> MON ESPACE</a>
            <%= link_to "contact", contact_path,  class: "uppercase mr-4 hover:underline" %>
         </div>

@@ -17,7 +17,7 @@
     <% if flash[:success] %>
       <div id="flash" class="bg-green-500 text-white p-8 w-full"><%= flash[:success] %></div>
     <% end %>
-    <div id="page-container" class="px-8 pt-12 lg:px-48">
+    <div id="page-container" class="px-8 py-12 lg:px-48">
       <%= yield %>
     </div>
     <%= render 'shared/footer' %>

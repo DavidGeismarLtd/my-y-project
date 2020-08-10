@@ -1,0 +1,83 @@
+.heading1 {
+  @apply text-2xl font-bold font-sans mb-5 text-gray-700;
+}
+
+.heading2 {
+  @apply text-xl font-bold font-sans mb-6 leading-7 text-gray-700;
+}
+
+.heading3 {
+  @apply text-lg font-bold font-sans mb-6 leading-7 text-gray-700;
+}
+
+.subtitle-body-large {
+
+}
+
+.body {
+
+}
+
+.small {
+
+}
+
+.small-bold {
+
+}
+
+.pre-title {
+
+}
+
+.button-text {
+
+}
+
+.link {
+  @apply underline text-base font-sans font-bold;
+}
+
+
+
+@media screen and (min-width: 1024px) {
+  .heading1 {
+    @apply text-4xl;
+  }
+
+  .heading2 {
+    @apply text-2xl font-bold font-sans mb-6 leading-7 text-gray-700;
+  }
+
+  .heading3 {
+    @apply text-lg font-bold font-sans mb-6 leading-7 text-gray-700;
+  }
+
+  .subtitle-body-large {
+
+  }
+
+  .body {
+
+  }
+
+  .small {
+
+  }
+
+  .small-bold {
+
+  }
+
+  .pre-title {
+
+  }
+
+  .button-text {
+
+  }
+
+  .link {
+    @apply underline text-base font-sans font-bold;
+  }
+}
