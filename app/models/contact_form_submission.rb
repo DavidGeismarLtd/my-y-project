@@ -1,0 +1,3 @@
+class ContactFormSubmission < ApplicationRecord
+  
+end

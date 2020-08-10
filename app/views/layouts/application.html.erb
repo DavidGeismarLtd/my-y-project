@@ -2,6 +2,7 @@
 <html>
   <head>
     <title>Zedental</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
@@ -12,10 +13,24 @@
   </head>
 
   <body>
-    <div class="container m-auto">
-      <%= render 'shared/header' %>
+    <%= render 'shared/header' %>
+    <% if flash[:success] %>
+      <div id="flash" class="bg-green-500 text-white p-8 w-full"><%= flash[:success] %></div>
+    <% end %>
+    <div id="page-container" class="px-8 pt-12 lg:px-48">
       <%= yield %>
-      <%= render 'shared/footer' %>
     </div>
+    <%= render 'shared/footer' %>
+    <script>
+      document.addEventListener("turbolinks:load", (event) => {
+         let flash = document.getElementById("flash")
+         let removeFlash = () => {
+           flash.classList.add('hidden');
+         }
+         if (flash) {
+           setTimeout(removeFlash, 3000);
+         }
+      })
+    </script>
   </body>
 </html>
