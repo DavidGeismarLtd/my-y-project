@@ -26,6 +26,6 @@ class ContactFormSubmissionsController < ApplicationController
   end
 
   def set_contact_form_submission
-    @lead = ContactFormSubmission.new()
+    @contact_form_submission = ContactFormSubmission.new
   end
 end
