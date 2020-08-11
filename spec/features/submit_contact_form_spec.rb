@@ -1,0 +1,18 @@
+require 'rails_helper'
+
+RSpec.describe 'Submit contact form', type: :feature do
+  context 'when I submit the contact form' do
+    it 'displays a success flash message' do
+      visit '/contact'
+      within('#desktop-contact-form') do
+        fill_in 'Nom de famille*', with: 'Musk'
+        fill_in 'Prénom*', with: 'Elon'
+        fill_in 'Email*', with: 'elon@musk.com'
+        fill_in 'Message*', with: 'Développer un partenariat avec Zedental sur mars'
+
+        click_on 'Envoyer le message'
+      end
+      expect(page).to have_content('Votre message a bien été envoyé à notre équipe, nous reviendrons vers vous rapidement')
+    end
+  end
+end
