@@ -2,16 +2,35 @@
 <html>
   <head>
     <title>Zedental</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
-    <%= stylesheet_link_tag 'application', media: 'all', 'data-turbolinks-track': 'reload' %>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <%# stylesheet_link_tag 'application', media: 'all', 'data-turbolinks-track': 'reload' %>
+    <%= stylesheet_pack_tag 'application' %>
     <%= javascript_pack_tag 'application', 'data-turbolinks-track': 'reload' %>
   </head>
 
   <body>
     <%= render 'shared/header' %>
-    <%= yield %>
+    <% if flash[:success] %>
+      <div id="flash" class="bg-green-500 text-white p-8 w-full"><%= flash[:success] %></div>
+    <% end %>
+    <div id="page-container" class="px-8 py-12 lg:px-48">
+      <%= yield %>
+    </div>
     <%= render 'shared/footer' %>
+    <script>
+      document.addEventListener("turbolinks:load", (event) => {
+         let flash = document.getElementById("flash")
+         let removeFlash = () => {
+           flash.classList.add('hidden');
+         }
+         if (flash) {
+           setTimeout(removeFlash, 3000);
+         }
+      })
+    </script>
   </body>
 </html>
