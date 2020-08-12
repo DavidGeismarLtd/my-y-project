@@ -1,0 +1,9 @@
+.small-card {
+  @apply mb-8 mx-4 bg-white z-10 rounded-lg overflow-hidden shadow;
+  width: calc(33% - 2rem);
+  min-width: 24rem;
+}
+
+@media only screen and  (min-width: 1024px) {
+  
+}

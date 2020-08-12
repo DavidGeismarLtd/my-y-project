@@ -11,7 +11,7 @@
 }
 
 .subtitle-body-large {
-
+  @apply font-light text-lg;
 }
 
 .body {
@@ -19,7 +19,7 @@
 }
 
 .small {
-
+  @apply font-medium text-sm
 }
 
 .small-bold {
@@ -54,7 +54,6 @@
   }
 
   .subtitle-body-large {
-
   }
 
   .body {
