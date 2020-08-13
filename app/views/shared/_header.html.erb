@@ -4,12 +4,12 @@
       <a href="/" id="logo" class="font-bold">ZEDENTAL</a>
       <div class="hidden lg:flex justify-around">
         <div id="header-navigation" class="flex justify-around">
-          <a class="uppercase mr-4 hover:underline cursor-pointer" href="">FORMATIONS</a>
+           <%= link_to "formations", trainings_path(cat: 'all'), class: "uppercase mr-4 hover:underline" %>
            <%= link_to "qui sommes nous ?", about_path,  class: "uppercase mr-4 hover:underline" %>
            <a class="uppercase mr-4 hover:underline cursor-pointer" href=""> MON ESPACE</a>
            <%= link_to "contact", contact_path,  class: "uppercase mr-4 hover:underline" %>
         </div>
-        <div id="header-socials" class="flex justify-around">
+        <div id="header-socials" class="flex justify-around items-center">
           <a class="ml-4" href="https://fr-fr.facebook.com/zedental/">
             <svg width="26" height="26" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M25 13.073C25 6.403 19.629 1 13 1S1 6.404 1 13.073C1 19.099 5.388 24.093 11.125 25v-8.437H8.077v-3.49h3.048v-2.66c0-3.025 1.79-4.697 4.532-4.697 1.314 0 2.687.236 2.687.236v2.97H16.83c-1.49 0-1.955.93-1.955 1.885v2.266h3.328l-.532 3.49h-2.796V25C20.612 24.093 25 19.099 25 13.073z" stroke="#454545" stroke-linejoin="round"/></svg>
           </a>

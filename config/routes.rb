@@ -1,6 +1,7 @@
 Rails.application.routes.draw do
   get '/contact', to: 'contact_form_submissions#new', as: :contact
   resources :contact_form_submissions, only: [:create]
+  resources :trainings, only: [:index], path: 'formations'
   get 'about', to: 'static_pages#about'
   # For details on the DSL available within this file, see https://guides.rubyonrails.org/routing.html
 end

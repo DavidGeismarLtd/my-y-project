@@ -1,0 +1,9 @@
+.boxed {
+  @apply mx-8 my-12;
+}
+
+@media screen and (min-width: 1024px) {
+  .boxed {
+    @apply mx-48;
+  }
+}
