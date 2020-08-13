@@ -14,10 +14,11 @@ module.exports = {
     colors: {
       transparent: 'transparent',
       current: 'currentColor',
-
       black: '#000',
       white: '#fff',
-
+      bluegray: {
+        800: '#2D3748',
+      },
       gray: {
         100: '#EFEFEF',
         200: '#E2E2E2',

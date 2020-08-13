@@ -11,5 +11,6 @@
 @import "./components/btn.css";
 @import "./components/tag.css";
 
-@import "tailwindcss/utilities";
+@import "./home.css";
 
+@import "tailwindcss/utilities";
