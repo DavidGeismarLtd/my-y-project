@@ -1,25 +1,27 @@
-<section class="bg-gray-600 pb-64" style="margin-bottom: -12rem">
+<section class="bg-gray-600 pb-48 pt-8" style="margin-bottom: -6rem">
   <div class="boxed">
-    <h1 class="heading1 text-white">Nos formations</h1>
-    <% if @category.nil? %>
-      <h2 class="subtitle-body-large text-gray-300">Les meilleures, toutes catégories confondues.</h2>
-      <% Category.pluck(:name).each do |category| %>
-        <% link_to trainings_path do %>
-          <span>
-            <%= category %>
-          </span>
+    <div class="w-1/2">
+      <h1 class="heading1 text-white"><%= @category.name.capitalize %></h1>
+      <h2 class="subtitle-body-large text-gray-300 mb-6"><%= @category.subtitle %></h2>
+      <div class="mb-6">
+        <% categories = Category.pluck(:name) %>
+        <% if @category.is_a?(NullCategory) %>
+           <% categories.each do |category| %>
+            <%= link_to trainings_path(cat: category) do %>
+              <div class="tag"><%= category %></div>
+            <% end %>
+          <% end %>
+        <% else %>
+          <div class="tag"><%= @category.name %></div>
         <% end %>
-      <% end %>
-      <p class="text-white w-1/2">Que ce soit sous la forme d’un DPC, d’une attestation universitaire ou bien encore d’une masterclass, trouvez ici la formation qui fera de vous un.e meilleur.e professionnel.le.</p>
-    <% else %>
-      <h2 class="subtitle-body-large text-gray-300"><%= @category.description %></h2>
-      <%= render partial: 'components/tag', locals: { tag: @category.name} %>
-    <% end %>
+      </div>
+      <p class="text-white"><%= @category.description %></p>
+    </div>
   </div>
 </section>
 
 <div class="boxed flex flex-wrap">
-  <% @trainings.each do |training| %>
+  <% @category.trainings.each do |training| %>
    <%= render partial: 'components/small_card', locals: { training: training } %>
   <% end %>
 </div>

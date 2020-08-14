@@ -1,5 +1,5 @@
 .boxed {
-  @apply mx-8 my-12;
+  @apply mx-8;
 }
 
 @media screen and (min-width: 1024px) {
