@@ -1,11 +1,13 @@
 <div class="boxed">
   <h1 class="heading1 mb-5">Qui sommes-nous ?</h1>
   <section class='introduce'>
-    <h2 class="heading3">Nous sommes</h2>
+    <img src="https://picsum.photos/310/310" alt="">
+    <h2 class="heading3 mt-6">Nous sommes</h2>
     <p class="mb-12">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras ex felis, sollicitudin hendrerit elit a, scelerisque fringilla odio. Nunc dapibus viverra libero, efficitur malesuada felis gravida et. Nunc ut metus nec leo venenatis fringilla.</p>
     <img src="" alt="">
   </section>
   <section class='values'>
+    <h2 class="heading3 mt-6">Nos valeurs</h2>
     <div class='value'>
       <h2 class="heading3">Value 1</h2>
       <p class="mb-12">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Volutpat nec et ut aliquam. Accumsan duis integer sociis proin turpis velit. Quam commodo, purus consectetur non lorem tincidunt. Aliquam lectus ut amet vulputate consequat feugiat auctor.Aliquam lectus ut amet vulputate consequat feugiat auctor.</p>
@@ -26,13 +28,29 @@
   <section class='story'>
     <div class="chapter">
       <h2 class="heading3">Chapter 1</h2>
+      <img src="https://picsum.photos/310/310" alt="" class='mb-4'>
       <p class="mb-12">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras ex felis, sollicitudin hendrerit elit a, scelerisque fringilla odio. Nunc dapibus viverra libero, efficitur malesuada felis gravida et. Nunc ut metus nec leo venenatis fringilla.</p>
       <img src="" alt="">
     </div>
     <div class="chapter">
-      <img src="" alt="">
       <h2 class="heading3">Chapter 2</h2>
+      <img src="https://picsum.photos/310/310" alt="" class='mb-4'>
       <p class="mb-12">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras ex felis, sollicitudin hendrerit elit a, scelerisque fringilla odio. Nunc dapibus viverra libero, efficitur malesuada felis gravida et. Nunc ut metus nec leo venenatis fringilla.</p>
     </div>
+  </section>
+  <section>
+    <h1 class="heading1 mb-5">Les différentes catégories de formation</h1>
+    <% @categories.each do |category| %>
+      <div class='flex flex-col'>
+        <h3 class='heading3 text-gray-700'>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class='mr-3 inline'>
+            <path d="M1.3335 1.33332V7.99998H2.1095M2.1095 7.99998C2.99463 5.81082 4.58107 3.9772 6.6202 2.78647C8.65933 1.59574 11.0359 1.1152 13.3775 1.42017C15.719 1.72514 17.8932 2.79838 19.5593 4.47169C21.2254 6.145 22.2893 8.3238 22.5842 10.6667M2.1095 7.99998H8.00016M22.6668 22.6667V16H21.8922M21.8922 16C21.0058 18.1879 19.4189 20.02 17.3799 21.2097C15.341 22.3994 12.9651 22.8793 10.6243 22.5745C8.28344 22.2696 6.10976 21.1971 4.44354 19.525C2.77732 17.8528 1.71264 15.6752 1.41616 13.3333M21.8922 16H16.0002" stroke="#4F4F4F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <%= category.name.capitalize %>
+        </h3>
+        <p><%= category.description %></p>
+        <%= link_to 'Découvir', trainings_path(cat: category.name), class: 'uppercase rounded border-solid border-2 border-bluegray-800 p-3 my-10 self-start' %>
+      </div>
+    <% end %>
   </section>
 </div>

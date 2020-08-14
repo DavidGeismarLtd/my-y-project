@@ -38,6 +38,7 @@ Category.create([
     price_in_cents: (2000..5000).to_a.sample * 100,
     duration_in_hours: (5..50).to_a.sample,
     trainer_id: Trainer.ids.sample,
-    category_id: Category.ids.sample
+    category_id: Category.ids.sample,
+    featured: [true, false].sample
   )
 end

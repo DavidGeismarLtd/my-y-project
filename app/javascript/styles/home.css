@@ -1,0 +1,33 @@
+.home-hero {
+  position: relative;
+}
+.home-hero::before {
+  content: "";
+  background-image: url('/assets/home-hero.jpg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  opacity: 0.5;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  position: absolute;
+  z-index: -1;
+}
+
+.card {
+  width: 311px;
+}
+.carousel-card {
+  height: 29rem;
+}
+
+.card-image {
+  height: 311px;
+}
+
+.scientific-comity-img {
+  width: 330px;
+  height: 270px;
+}
