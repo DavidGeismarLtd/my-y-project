@@ -2,37 +2,19 @@
   <h1 class='heading1 text-black max-w-5xl m-auto'>Un catalogue incisif de formations décisives pour votre carrière.</h1>
   <p class='text-black text-lg font-light m-auto max-w-md mt-8'>Masterclass, DPC, attestations universitaires, le meilleur pour votre parcours professionnel.</p>
 </section>
-<section>
-  <h3 class='heading3 text-black'>Formations à la une</h3>
-  <div class="card rounded">
-    <div class="card-image">
-      <%= image_tag 'card-image.jpg', height: 165, class: 'rounded'%>
-    </div>
-    <div class="card-content p-8">
-      <span class="uppercase bg-gray-400 text-white rounded px-2 py-1 tracking-wide font-medium text-sm">
-        Masterclass
-      </span>
-      <h3 class='heading3 text-black mt-2'>Plans de traitement moins invasifs</h3>
-      <div class="card-instructor flex text-sm">
-        <%= image_tag 'card-image.jpg', height: 40, width: 40, class: 'rounded-full mr-4'%>
-        <div class="flex flex-col">
-          <p class='font-bold text-gray-600'>Devon Lane</p>
-          <p>Titre et/ou fonction</p>
-        </div>
+<section class='px-8 lg:hidden'>
+  <h3 class='heading3 text-black mt-12'>Formations à la une</h3>
+  <div class="swiper-container">
+      <div class="swiper-wrapper">
+        <% Training.featured.each do |featured_training| %>
+          <div class="swiper-slide">
+            <%= render partial: 'components/small_card', locals: { training: featured_training} %>
+          </div>
+        <% end %>
       </div>
-      <div class="card-extra">
-        <div class="course-duration">
-          16
-          <span>heures</span>
-        </div>
-        <div class="cta">
-          Découvrir
-        </div>
-      </div>
-    </div>
   </div>
 </section>
-<section class='px-8'>
+<section class='px-8 lg:py-24 lg:px-48'>
   <h3 class='heading3 text-black my-2'>Nos offres  de formation</h3>
   <div class="lg:flex lg:flex-row mt-8">
     <div class="bg-gray-100 p-8 flex flex-col mb-6 lg:mr-4">
@@ -59,60 +41,74 @@
     </div>
   </div>
 </section>
-<div class="lg:flex lg:flex-row">
-  <section class='mt-6 py-8 px-10 lg:w-1/2'>
-    <h3 class='heading3 text-black'>Zedental, c’est…</h3>
-    <div class="lg:flex lg:flex-row lg:flex-wrap">
-      <div class="flex mb-16 lg:w-1/2">
-        <div class="px-8">
-          <div class="flex lg:flex-col">
-            <svg viewBox="0 0 26 27" fill="none" xmlns="http://www.w3.org/2000/svg" class='mr-3 lg:mb-6 lg:h-20 h-6 lg:self-start'>
-              <path d="M9.00001 14L11.6667 16.6666L17 11.3333M24.4907 5.97863C20.2748 6.20251 16.1423 4.74478 13 1.92529C9.85769 4.74478 5.7252 6.20251 1.50934 5.97863C1.17005 7.29211 0.998903 8.64336 1.00001 9.99996C1.00001 17.4546 6.09867 23.72 13 25.496C19.9013 23.72 25 17.456 25 9.99996C25 8.61063 24.8227 7.26396 24.4907 5.97863Z" stroke="#4A5568" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <h3 class='heading3 text-black'>Valeur 1</h3>
+<section class='hidden lg:block'>
+  <h3 class='px-8 heading3 text-black mt-12 ml-48'>Formations à la une</h3>
+  <div class="swiper-container">
+      <div class="swiper-wrapper">
+        <% Training.featured.each do |featured_training| %>
+          <div class="swiper-slide">
+            <%= render partial: 'components/carousel_card', locals: { training: featured_training} %>
           </div>
-          <p class='text-gray-700'>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam non dictum dui. Vivamus dictum purus in mollis pretium. </p>
-        </div>
+        <% end %>
       </div>
-      <div class="flex mb-16 lg:w-1/2">
-        <div class="px-8">
-          <div class="flex lg:flex-col">
-            <svg viewBox="0 0 26 27" fill="none" xmlns="http://www.w3.org/2000/svg" class='mr-3 lg:mb-6 lg:h-20 h-6 lg:self-start'>
-              <path d="M9.00001 14L11.6667 16.6666L17 11.3333M24.4907 5.97863C20.2748 6.20251 16.1423 4.74478 13 1.92529C9.85769 4.74478 5.7252 6.20251 1.50934 5.97863C1.17005 7.29211 0.998903 8.64336 1.00001 9.99996C1.00001 17.4546 6.09867 23.72 13 25.496C19.9013 23.72 25 17.456 25 9.99996C25 8.61063 24.8227 7.26396 24.4907 5.97863Z" stroke="#4A5568" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <h3 class='heading3 text-black'>Valeur 1</h3>
+  </div>
+</section>
+<section class='px-8 lg:px-48 py-24'>
+  <h3 class='heading3 text-black'>Zedental, c’est…</h3>
+  <div class="lg:flex lg:flex-row">
+    <div class='mt-6 py-8 px-10 lg:w-1/2'>
+      <div class="lg:flex lg:flex-row lg:flex-wrap">
+        <div class="flex mb-16 lg:w-1/2">
+          <div class="px-8">
+            <div class="flex lg:flex-col">
+              <svg viewBox="0 0 26 27" fill="none" xmlns="http://www.w3.org/2000/svg" class='mr-3 lg:mb-6 lg:h-20 h-6 lg:self-start'>
+                <path d="M9.00001 14L11.6667 16.6666L17 11.3333M24.4907 5.97863C20.2748 6.20251 16.1423 4.74478 13 1.92529C9.85769 4.74478 5.7252 6.20251 1.50934 5.97863C1.17005 7.29211 0.998903 8.64336 1.00001 9.99996C1.00001 17.4546 6.09867 23.72 13 25.496C19.9013 23.72 25 17.456 25 9.99996C25 8.61063 24.8227 7.26396 24.4907 5.97863Z" stroke="#4A5568" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <h3 class='heading3 text-black'>Valeur 1</h3>
+            </div>
+            <p class='text-gray-700'>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam non dictum dui. Vivamus dictum purus in mollis pretium. </p>
           </div>
-          <p class='text-gray-700'>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam non dictum dui. Vivamus dictum purus in mollis pretium. </p>
         </div>
-      </div>
-      <div class="flex mb-16 lg:w-1/2">
-        <div class="px-8">
-          <div class="flex lg:flex-col">
-            <svg viewBox="0 0 26 27" fill="none" xmlns="http://www.w3.org/2000/svg" class='mr-3 lg:mb-6 lg:h-20 h-6 lg:self-start'>
-              <path d="M9.00001 14L11.6667 16.6666L17 11.3333M24.4907 5.97863C20.2748 6.20251 16.1423 4.74478 13 1.92529C9.85769 4.74478 5.7252 6.20251 1.50934 5.97863C1.17005 7.29211 0.998903 8.64336 1.00001 9.99996C1.00001 17.4546 6.09867 23.72 13 25.496C19.9013 23.72 25 17.456 25 9.99996C25 8.61063 24.8227 7.26396 24.4907 5.97863Z" stroke="#4A5568" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <h3 class='heading3 text-black'>Valeur 1</h3>
+        <div class="flex mb-16 lg:w-1/2">
+          <div class="px-8">
+            <div class="flex lg:flex-col">
+              <svg viewBox="0 0 26 27" fill="none" xmlns="http://www.w3.org/2000/svg" class='mr-3 lg:mb-6 lg:h-20 h-6 lg:self-start'>
+                <path d="M9.00001 14L11.6667 16.6666L17 11.3333M24.4907 5.97863C20.2748 6.20251 16.1423 4.74478 13 1.92529C9.85769 4.74478 5.7252 6.20251 1.50934 5.97863C1.17005 7.29211 0.998903 8.64336 1.00001 9.99996C1.00001 17.4546 6.09867 23.72 13 25.496C19.9013 23.72 25 17.456 25 9.99996C25 8.61063 24.8227 7.26396 24.4907 5.97863Z" stroke="#4A5568" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <h3 class='heading3 text-black'>Valeur 1</h3>
+            </div>
+            <p class='text-gray-700'>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam non dictum dui. Vivamus dictum purus in mollis pretium. </p>
           </div>
-          <p class='text-gray-700'>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam non dictum dui. Vivamus dictum purus in mollis pretium. </p>
         </div>
-      </div>
-      <div class="flex mb-16 lg:w-1/2">
-        <div class="px-8">
-          <div class="flex lg:flex-col">
-            <svg viewBox="0 0 26 27" fill="none" xmlns="http://www.w3.org/2000/svg" class='mr-3 lg:mb-6 lg:h-20 h-6 lg:self-start'>
-              <path d="M9.00001 14L11.6667 16.6666L17 11.3333M24.4907 5.97863C20.2748 6.20251 16.1423 4.74478 13 1.92529C9.85769 4.74478 5.7252 6.20251 1.50934 5.97863C1.17005 7.29211 0.998903 8.64336 1.00001 9.99996C1.00001 17.4546 6.09867 23.72 13 25.496C19.9013 23.72 25 17.456 25 9.99996C25 8.61063 24.8227 7.26396 24.4907 5.97863Z" stroke="#4A5568" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <h3 class='heading3 text-black'>Valeur 1</h3>
+        <div class="flex mb-16 lg:w-1/2">
+          <div class="px-8">
+            <div class="flex lg:flex-col">
+              <svg viewBox="0 0 26 27" fill="none" xmlns="http://www.w3.org/2000/svg" class='mr-3 lg:mb-6 lg:h-20 h-6 lg:self-start'>
+                <path d="M9.00001 14L11.6667 16.6666L17 11.3333M24.4907 5.97863C20.2748 6.20251 16.1423 4.74478 13 1.92529C9.85769 4.74478 5.7252 6.20251 1.50934 5.97863C1.17005 7.29211 0.998903 8.64336 1.00001 9.99996C1.00001 17.4546 6.09867 23.72 13 25.496C19.9013 23.72 25 17.456 25 9.99996C25 8.61063 24.8227 7.26396 24.4907 5.97863Z" stroke="#4A5568" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <h3 class='heading3 text-black'>Valeur 1</h3>
+            </div>
+            <p class='text-gray-700'>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam non dictum dui. Vivamus dictum purus in mollis pretium. </p>
           </div>
-          <p class='text-gray-700'>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam non dictum dui. Vivamus dictum purus in mollis pretium. </p>
+        </div>
+        <div class="flex mb-16 lg:w-1/2">
+          <div class="px-8">
+            <div class="flex lg:flex-col">
+              <svg viewBox="0 0 26 27" fill="none" xmlns="http://www.w3.org/2000/svg" class='mr-3 lg:mb-6 lg:h-20 h-6 lg:self-start'>
+                <path d="M9.00001 14L11.6667 16.6666L17 11.3333M24.4907 5.97863C20.2748 6.20251 16.1423 4.74478 13 1.92529C9.85769 4.74478 5.7252 6.20251 1.50934 5.97863C1.17005 7.29211 0.998903 8.64336 1.00001 9.99996C1.00001 17.4546 6.09867 23.72 13 25.496C19.9013 23.72 25 17.456 25 9.99996C25 8.61063 24.8227 7.26396 24.4907 5.97863Z" stroke="#4A5568" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <h3 class='heading3 text-black'>Valeur 1</h3>
+            </div>
+            <p class='text-gray-700'>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam non dictum dui. Vivamus dictum purus in mollis pretium. </p>
+          </div>
         </div>
       </div>
     </div>
-  </section>
-  <section class='px-8 lg:w-1/2'>
-      <img src="https://i.pinimg.com/236x/d5/1f/9c/d51f9c13c87f0de52c6cec818da13561.jpg" class='w-full' alt="">
+    <div class='px-8 mt-6 py-8 lg:w-1/2 flex flex-col items-start justify-around'>
+      <img src="https://picsum.photos/600/400" alt="" class='scientific-comity-img'>
       <h3 class='heading3 mt-6 text-black'>Notre comité scientifique</h3>
-      <p class='text-gray-700'>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras ex felis, sollicitudin hendrerit elit a, scelerisque fringilla odio. Nunc dapibus viverra libero, efficitur malesuada felis gravida et. Nunc ut metus nec leo venenatis fringilla.</p>
+      <p class='text-gray-700 max-w-sm'>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras ex felis, sollicitudin hendrerit elit a, scelerisque fringilla odio. Nunc dapibus viverra libero, efficitur malesuada felis gravida et. Nunc ut metus nec leo venenatis fringilla.</p>
       <button type="button" name="button" class='uppercase rounded border-solid border-2 border-bluegray-800 p-3 my-10'>découvrir zedental</button>
-  </section>
-</div>
+    </div>
+  </div>
+</section>

@@ -1,9 +1,16 @@
 .small-card {
   @apply mb-8 mx-4 bg-white z-10 rounded-lg overflow-hidden shadow;
   width: calc(33% - 2rem);
-  min-width: 24rem;
+  min-width: 20rem;
+  /* @screen md {
+    @apply mb-8 mx-4;
+  } */
 }
 
-@media only screen and  (min-width: 1024px) {
-  
+
+.big-card {
+  @apply w-full
+  /* @apply mb-8 mx-4 bg-white z-10 rounded-lg overflow-hidden shadow; */
+  /* width: calc(33% - 2rem); */
+  /* min-width: 20rem; */
 }

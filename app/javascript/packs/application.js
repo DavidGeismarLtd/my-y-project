@@ -16,3 +16,12 @@ require("channels")
 // const images = require.context('../images', true)
 // const imagePath = (name) => images(name, true)
 import css from '../styles/zedental.css';
+
+// import Swiper JS
+import Swiper from 'swiper';
+// import Swiper styles
+import 'swiper/swiper-bundle.css';
+document.addEventListener("DOMContentLoaded", function(event) {
+  var swiper = new Swiper('.swiper-container');
+  console.log(swiper);
+});
