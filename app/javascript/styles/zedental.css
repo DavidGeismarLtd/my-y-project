@@ -13,4 +13,6 @@
 
 @import "./home.css";
 
+@import "./about.css";
+
 @import "tailwindcss/utilities";
