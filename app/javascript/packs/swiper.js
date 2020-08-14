@@ -2,6 +2,6 @@
 import 'swiper/swiper-bundle.css';
 // import Swiper JS
 import Swiper from 'swiper';
-document.addEventListener("DOMContentLoaded", function(event) {
+document.addEventListener("turbolinks:load", function(event) {
   var swiper = new Swiper('.swiper-container');
 });
