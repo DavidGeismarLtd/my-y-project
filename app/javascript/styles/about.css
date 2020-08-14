@@ -1,0 +1,5 @@
+@media screen and (min-width: 1024px) {
+  .value {
+      width: calc(50% - 1.5rem);
+  }
+}
