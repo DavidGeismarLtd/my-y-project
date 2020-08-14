@@ -4,11 +4,11 @@
   <%# CATEGORY %>
 
   <div class="p-8">
-    <%#= render partial: 'components/tag', locals: { tag: training.category.name } %>
-    
-    <div class="tag">
-      <%= training.category.name %>
-    </div>
+    <%= link_to trainings_path(cat: training.category.name) do %>
+      <div class="tag">
+        <%= training.category.name %>
+      </div>
+    <% end %>
     <%# TITLE %>
     <div class="h-16 mb-4">
       <h3 class="heading3">
