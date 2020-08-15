@@ -7,13 +7,13 @@
     <%= csp_meta_tag %>
 
     <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <%# stylesheet_link_tag 'application', media: 'all', 'data-turbolinks-track': 'reload' %>
     <%= stylesheet_pack_tag 'application' %>
     <%= javascript_pack_tag 'application', 'data-turbolinks-track': 'reload' %>
   </head>
 
   <body>
     <%= render 'shared/header' %>
+    <%= render partial: 'components/mobile_menu' %>
     <% if flash[:success] %>
       <div id="flash" class="bg-green-500 text-white p-8 w-full"><%= flash[:success] %></div>
     <% end %>
@@ -30,5 +30,7 @@
          }
       })
     </script>
+
+    <%= yield(:javascripts) %>
   </body>
 </html>
