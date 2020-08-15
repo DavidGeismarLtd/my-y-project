@@ -15,19 +15,3 @@
   position: absolute;
   z-index: -1;
 }
-
-.card {
-  width: 311px;
-}
-.carousel-card {
-  height: 29rem;
-}
-
-.card-image {
-  height: 311px;
-}
-
-.scientific-comity-img {
-  width: 330px;
-  height: 270px;
-}
