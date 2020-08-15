@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_08_13_154655) do
+ActiveRecord::Schema.define(version: 2020_08_15_082713) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -28,6 +28,24 @@ ActiveRecord::Schema.define(version: 2020_08_13_154655) do
     t.string "last_name"
     t.string "email"
     t.string "message"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+  end
+
+  create_table "editable_fields", force: :cascade do |t|
+    t.string "label"
+    t.string "kind"
+    t.text "value"
+    t.bigint "page_id"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["page_id"], name: "index_editable_fields_on_page_id"
+  end
+
+  create_table "pages", force: :cascade do |t|
+    t.string "name"
+    t.text "description"
+    t.string "kind"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
   end
@@ -56,6 +74,7 @@ ActiveRecord::Schema.define(version: 2020_08_13_154655) do
     t.index ["trainer_id"], name: "index_trainings_on_trainer_id"
   end
 
+  add_foreign_key "editable_fields", "pages"
   add_foreign_key "trainings", "categories"
   add_foreign_key "trainings", "trainers"
 end

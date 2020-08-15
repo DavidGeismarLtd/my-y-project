@@ -16,3 +16,31 @@ require("channels")
 // const images = require.context('../images', true)
 // const imagePath = (name) => images(name, true)
 import css from '../styles/zedental.css';
+import defaultTheme from 'medium-editor/dist/css/themes/default.min.css';
+import 'medium-editor/dist/css/medium-editor.min.css';
+import MediumEditor from 'medium-editor';
+document.addEventListener("turbolinks:load", function(event) {
+  var elements = document.querySelectorAll('.editable');
+  // get all elements that are editable if we have an admin cookie
+  // add at the top right side a save button
+  var editor = new MediumEditor('.editable', {
+      toolbar: {
+          /* These are the default options for the toolbar,
+             if nothing is passed this is what is used */
+          allowMultiParagraphSelection: true,
+          buttons: ['bold', 'italic', 'underline', 'anchor', 'h2', 'h3', 'quote'],
+          diffLeft: 0,
+          diffTop: -10,
+          firstButtonClass: 'medium-editor-button-first',
+          lastButtonClass: 'medium-editor-button-last',
+          relativeContainer: null,
+          standardizeSelectionStart: false,
+          static: false,
+          /* options which only apply when static is true */
+          align: 'center',
+          sticky: false,
+          updateOnEmptySelection: false
+      }
+  });
+  console.log(editor)
+});

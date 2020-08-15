@@ -1,6 +1,8 @@
 Training.delete_all
 Trainer.delete_all
 Category.delete_all
+EditableField.delete_all
+Page.delete_all
 
 3.times do
   Trainer.create(
@@ -42,3 +44,28 @@ Category.create([
     featured: [true, false].sample
   )
 end
+
+
+page = Page.create(
+  name: 'home',
+  description: 'the root page of zedental',
+  kind: 'static'
+)
+
+page.editable_fields = EditableField.create([
+  {
+    label: :hero_title,
+    kind: :text,
+    value: 'Un catalogue incisif de formations décisives pour votre carrière.'
+  },
+  {
+    label: :hero_subtitle,
+    kind: :text,
+    value: 'Masterclass, DPC, attestations universitaires, le meilleur pour votre parcours professionnel.'
+  },
+  {
+    label: :hero_background_image,
+    kind: :image,
+    value: '/assets/home-hero.jpg'
+  }
+])
