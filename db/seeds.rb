@@ -67,5 +67,9 @@ page.editable_fields = EditableField.create([
     label: :hero_background_image,
     kind: :image,
     value: '/assets/home-hero.jpg'
+  },
+  {
+    label: :scientific_comity_image,
+    kind: :image
   }
 ])

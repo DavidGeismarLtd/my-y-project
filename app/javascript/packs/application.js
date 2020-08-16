@@ -23,12 +23,13 @@ import MediumEditor from 'medium-editor';
 import { saveField, getAssociatedSaveButton } from './saveField';
 
 document.addEventListener("turbolinks:load", function(event) {
+
   var saveButtons = document.querySelectorAll('.save-buttons');
   for (const button of saveButtons) {
     button.addEventListener('click', (event) => {
       saveField(event.target)
     })
-  }
+  };
   var elements = document.querySelectorAll('.editable');
   for (const element of elements) {
 	  element.addEventListener('focusin', (event) => {
@@ -36,12 +37,10 @@ document.addEventListener("turbolinks:load", function(event) {
       const dataId = element.dataset.editableid
       console.log(dataId);
       var saveButton = document.getElementById(`save-field-${dataId}`)
-      const bottom = window.scrollY + element.getBoundingClientRect().bottom
-      const left = window.scrollX + element.getBoundingClientRect().left
-      console.log(bottom)
-      console.log(left)
-      saveButton.style.bottom = `${bottom}px`;
-      saveButton.style.left = `${left}px`;
+      const bottom = window.scrollY + element.getBoundingClientRect().bottom;
+      const right = window.scrollX + element.getBoundingClientRect().right;
+      saveButton.style.top = `${bottom}px`;
+      saveButton.style.left = `${right}px`;
       saveButton.classList.remove('hidden')
     })
     // element.addEventListener('focusout', (event) => {
