@@ -19,8 +19,38 @@ import css from '../styles/zedental.css';
 import defaultTheme from 'medium-editor/dist/css/themes/default.min.css';
 import 'medium-editor/dist/css/medium-editor.min.css';
 import MediumEditor from 'medium-editor';
+
+import { saveField, getAssociatedSaveButton } from './saveField';
+
 document.addEventListener("turbolinks:load", function(event) {
+  var saveButtons = document.querySelectorAll('.save-buttons');
+  for (const button of saveButtons) {
+    button.addEventListener('click', (event) => {
+      saveField(event.target)
+    })
+  }
   var elements = document.querySelectorAll('.editable');
+  for (const element of elements) {
+	  element.addEventListener('focusin', (event) => {
+      const element = event.target
+      const dataId = element.dataset.editableid
+      console.log(dataId);
+      var saveButton = document.getElementById(`save-field-${dataId}`)
+      const bottom = window.scrollY + element.getBoundingClientRect().bottom
+      const left = window.scrollX + element.getBoundingClientRect().left
+      console.log(bottom)
+      console.log(left)
+      saveButton.style.bottom = `${bottom}px`;
+      saveButton.style.left = `${left}px`;
+      saveButton.classList.remove('hidden')
+    })
+    // element.addEventListener('focusout', (event) => {
+    //   const element = event.target
+    //   const dataId = element.dataset.editableid
+    //   var saveButton = document.getElementById(`save-field-${dataId}`)
+    //   saveButton.classList.add('hidden')
+    // })
+	}
   // get all elements that are editable if we have an admin cookie
   // add at the top right side a save button
   var editor = new MediumEditor('.editable', {
@@ -41,6 +71,12 @@ document.addEventListener("turbolinks:load", function(event) {
           sticky: false,
           updateOnEmptySelection: false
       }
+  });
+
+  editor.subscribe('editableInput', function (event, editable) {
+    var element = event.target;
+    var saveButton = getAssociatedSaveButton(element);
+    saveButton.style.backgroundColor = 'orange';
   });
   console.log(editor)
 });

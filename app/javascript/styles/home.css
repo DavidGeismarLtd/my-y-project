@@ -31,3 +31,8 @@
   width: 330px;
   height: 270px;
 }
+
+#editable-fields-save {
+  position: absolute;
+  z-index: 10;
+}

@@ -1,6 +1,6 @@
 <section class='text-center py-12 px-8 bg-cover bg-center bg-nor-repeat' style="background-image: linear-gradient(90deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0.5) 100%), url(<%=  @editable_fields.value('hero_backgroun_image') %>);">
-  <h1 class='heading1 text-black max-w-5xl m-auto editable' data-editable-id="<%= @editable_fields.id('hero_title') %>"><%= @editable_fields.value('hero_title') %></h1>
-  <p class='text-black text-lg font-light m-auto max-w-md mt-8' contenteditable="true"><%= @editable_fields.value('hero_subtitle') %></p>
+  <h1 class='heading1 text-black max-w-5xl m-auto editable' data-editableid="<%= @editable_fields.id('hero_title') %>"><%= @editable_fields.value('hero_title') %></h1>
+  <p class='text-black text-lg font-light m-auto max-w-md mt-8 editable' data-editableid="<%= @editable_fields.id('hero_subtitle') %>"><%= @editable_fields.value('hero_subtitle') %></p>
 </section>
 <section class='px-8 lg:hidden'>
   <h3 class='heading3 text-black mt-12'>Formations à la une</h3>
@@ -104,4 +104,7 @@
     </div>
   </div>
 </section>
+<% @editable_fields.collection.each do |editable_field| %>
+  <button type="button" name="button" id="save-field-<%= editable_field.id %>" data-associatedid="<%= editable_field.id %>"  class='hidden btn bg-green-500 absolute save-buttons'>Save</button>
+<% end %>
 <%= javascript_pack_tag 'swiper' %>
