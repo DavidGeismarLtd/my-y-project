@@ -11,4 +11,12 @@ class EditableFieldsCollection
   def id(label)
     collection.find { |field| field.label == label }.id
   end
+
+  def texts
+    collection.select { |field| field.kind == 'text' }
+  end
+
+  def images
+    collection.select { |field| field.kind == 'image' }
+  end
 end

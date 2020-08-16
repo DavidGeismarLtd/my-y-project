@@ -19,11 +19,34 @@ import css from '../styles/zedental.css';
 import defaultTheme from 'medium-editor/dist/css/themes/default.min.css';
 import 'medium-editor/dist/css/medium-editor.min.css';
 import MediumEditor from 'medium-editor';
-
+import axios from 'axios'
 import { saveField, getAssociatedSaveButton } from './saveField';
 
 document.addEventListener("turbolinks:load", function(event) {
-
+  var CLOUDINARY_URL = 'https://api.cloudinary.com/v1_1/dockcyr0z/auto/upload'
+  var CLOUDINARY_UPLOAD_PRESET = 'fw5hnxu7'
+  var fileUploads = document.querySelectorAll('.cloudinary-fileupload')
+  for (const fileUpload of fileUploads) {
+    fileUpload.addEventListener('change', (event) => {
+    var file = event.target.files[0]
+    var formData = new FormData();
+    formData.append('file', file);
+    formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+    axios({
+      url: CLOUDINARY_URL,
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded'
+      },
+      data: formData
+    }).then((res) =>{
+      // update url server side
+      // on success update image client side
+    }).catch((err) => {
+      console.log(err)
+    })
+  })
+  }
   var saveButtons = document.querySelectorAll('.save-buttons');
   for (const button of saveButtons) {
     button.addEventListener('click', (event) => {
