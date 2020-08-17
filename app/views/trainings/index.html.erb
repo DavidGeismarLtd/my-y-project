@@ -21,7 +21,8 @@
 </section>
 
 <div class="boxed flex flex-wrap">
+  <% card_count = @category.trainings.count  %>
   <% @category.trainings.each do |training| %>
-   <%= render partial: 'components/small_card', locals: { training: training } %>
+   <%= render partial: card_partial(card_count), locals: { training: training } %>
   <% end %>
 </div>
