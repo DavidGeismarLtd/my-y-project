@@ -42,7 +42,7 @@
 
 @media screen and (min-width: 1024px) {
   .heading1 {
-    @apply text-4xl;
+    @apply text-4xl leading-tight;
   }
 
   .heading2 {
