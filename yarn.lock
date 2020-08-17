@@ -1125,6 +1125,13 @@ acorn@^7.0.0:
   resolved "https://registry.yarnpkg.com/acorn/-/acorn-7.3.1.tgz#85010754db53c3fbaf3b9ea3e083aa5c5d147ffd"
   integrity sha512-tLc0wSnatxAQHVHUapaHdz72pi9KUyHjq5KyHjGg9Y8Ifdc79pTh2XvI6I1/chZbnM7QtNKzh66ooDogPZSleA==
 
+activestorage@^5.2.4-3:
+  version "5.2.4-3"
+  resolved "https://registry.yarnpkg.com/activestorage/-/activestorage-5.2.4-3.tgz#268794da9e3e35f971eda5a7f86b7e9a1fe3f33c"
+  integrity sha512-31pyivxy6YhDLbvtc+2fUSyiEfdy36ribaMp8JO8duDYQqLXnjScu/VmiCJjF0XjBDY0A7jauHqKdzxW2O5E7g==
+  dependencies:
+    spark-md5 "^3.0.0"
+
 aggregate-error@^3.0.0:
   version "3.0.1"
   resolved "https://registry.yarnpkg.com/aggregate-error/-/aggregate-error-3.0.1.tgz#db2fe7246e536f40d9b5442a39e117d7dd6a24e0"

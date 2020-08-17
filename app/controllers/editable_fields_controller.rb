@@ -9,6 +9,6 @@ class EditableFieldsController < ApplicationController
   private
 
   def editable_fields_params
-    params.require(:editable_field).permit(:value)
+    params.require(:editable_field).permit(:value, :image)
   end
 end
