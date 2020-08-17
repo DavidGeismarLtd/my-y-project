@@ -109,10 +109,10 @@
 <% end %>
 <% @editable_fields.images.each do |editable_field| %>
   <div id="save-field-<%= editable_field.id %>"  data-associatedid="<%= editable_field.id %>" class='hidden absolute'>
-    <%= form_with(model: editable_field, local: true) do |form| %>
+    <%= form_with(model: editable_field) do |form| %>
       <label for="file"><%= editable_field.label %></label>
       <%=  form.file_field(:image, direct_upload: true) %>
-      <%= form.submit class: 'btn btn-black' %>
+      <%= form.submit class: 'btn btn-black', data: { "disable-with": "Loading..." } %>
     <% end %>
     <!-- <button id="upload_widget" class="cloudinary-button">Upload files</button> -->
   </div>
