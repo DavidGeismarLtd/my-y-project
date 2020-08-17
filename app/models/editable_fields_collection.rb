@@ -13,10 +13,10 @@ class EditableFieldsCollection
   end
 
   def texts
-    collection.select { |field| field.kind == 'text' }
+    collection.select { |field| field.is_text? }
   end
 
   def images
-    collection.select { |field| field.kind == 'image' }
+    collection.select { |field| field.image? }
   end
 end
