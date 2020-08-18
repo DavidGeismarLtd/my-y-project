@@ -15,7 +15,7 @@
   </div>
 </section>
 <section class='px-8 lg:py-24 lg:px-48'>
-  <h3 class='heading3 text-black my-2'>Nos offres  de formation</h3>
+  <h3 class='heading3 text-black my-2'>Nos offres de formation</h3>
   <div class="lg:flex lg:flex-row mt-8">
     <% @categories.each do |category| %>
       <%= render partial: 'categories/category', locals: { category: category} %>
