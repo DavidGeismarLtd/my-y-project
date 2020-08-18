@@ -154,4 +154,4 @@
 </div>
 
 
-<%= render 'components/callback_popin' %>
+<%= render partial: 'components/callback_popin', locals: { callback_form_submission: @callback_form_submission, training_id: @training.id  } %>
