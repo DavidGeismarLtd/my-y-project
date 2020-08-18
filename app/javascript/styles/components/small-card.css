@@ -1,20 +1,30 @@
 .small-card {
-  @apply mx-0 mb-8 bg-white z-10 rounded-lg overflow-hidden shadow;
-  min-width: 16rem;
-  max-width: 24rem;
+  @apply w-full mx-0 mb-8 bg-white z-10 rounded-lg overflow-hidden shadow;
 }
 
 
-@media only screen and  (min-width: 768px) {
+@media only screen and  (min-width: 375px) {
   .small-card{
-    @apply mx-4;
-    /* min-width: calc(33% - 2rem); */
+    @apply mx-4 w-full max-w-sm;
+  }
+}
+
+@media only screen and  (min-width: 700px) {
+  .small-card{
+    @apply mx-4 w-5/12;
   }
 }
 
 @media only screen and  (min-width: 1024px) {
   .small-card{
     @apply mx-4;
-    /* min-width: calc(33% - 2rem); */
+    width: calc(50% - 2rem);
+  }
+}
+
+@media only screen and  (min-width: 1280px) {
+  .small-card{
+    @apply mx-4;
+    width: calc(33% - 2rem);
   }
 }
