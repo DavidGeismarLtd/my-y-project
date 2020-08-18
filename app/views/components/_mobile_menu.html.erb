@@ -3,37 +3,23 @@
     <svg width="26" height="27" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M18.657 7.843L7.343 19.157m0-11.314l11.314 11.314L7.343 7.843z" stroke="#F7FAFC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </div class="text-center">
     <div class="flex flex-col text-white items-center justify-between h-full text-lg">
-      <%= link_to root_path do %>
-        <div class="cursor-pointer text-center font-bold">Accueil</div>
-      <% end %>
+      <%= link_to "Accueil", root_path, class: "cursor-pointer text-center font-bold"%>
 
       <div class="text-center font-bold">Formations</div>
 
-      <%= link_to trainings_path(cat: "dpc") do %>
-        <div class="cursor-pointer text-center ">DPC</div>
-      <% end %>
+      <%= link_to "DPC", trainings_path(cat: "dpc"), class: "cursor-pointer text-center" %>
 
-      <%= link_to trainings_path(cat: "attestation universitaire") do %>
-        <div class="cursor-pointer text-center ">Attestations universitaires</div>
-      <% end %>
+      <%= link_to "Attestations universitaires", trainings_path(cat: "attestation universitaire"), class: "cursor-pointer text-center" %>
 
-      <%= link_to trainings_path(cat: "masterclass") do %>
-        <div class="cursor-pointer text-center ">Masterclass</div>
-      <% end %>
+      <%= link_to "Masterclass", trainings_path(cat: "masterclass"), class: "cursor-pointer text-center"%>
 
-      <%= link_to trainings_path do %>
-        <div class="cursor-pointer text-center ">Toutes nos formations</div>
-      <% end %>
+      <%= link_to "Toutes nos formations", trainings_path,  class: "cursor-pointer text-center" %>
 
-      <div class="cursor-pointer text-center font-bold">Mon espace</div>
+      <%= link_to "Mon espace", "#", class: "cursor-pointer text-center font-bold" %>
 
-      <%= link_to about_path do %>
-        <div class="cursor-pointer text-center font-bold">Qui sommes-nous ?</div>
-      <% end %>
+      <%= link_to "Qui sommes-nous ?", about_path, class: "cursor-pointer text-center font-bold" %>
 
-      <%= link_to contact_path do %>
-        <div class="cursor-pointer text-center font-bold">Contact</div>
-      <% end %>
+      <%= link_to "Contact", contact_path, class: "cursor-pointer text-center font-bold" %>
     </div>
 </div>
 

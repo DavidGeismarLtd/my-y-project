@@ -13,12 +13,13 @@
 
   <body>
     <%= render 'shared/header' %>
-    <%= render partial: 'components/mobile_menu' %>
+    <%= render 'components/mobile_menu' %>
     <% if flash[:success] %>
       <div id="flash" class="bg-green-500 text-white p-8 w-full"><%= flash[:success] %></div>
     <% end %>
     <%= yield %>
     <%= render 'shared/footer' %>
     <%= javascript_pack_tag("flash") %>
+    <%= yield(:javascripts) %>
   </body>
 </html>
