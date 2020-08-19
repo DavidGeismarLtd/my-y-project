@@ -2,7 +2,7 @@
   <div class="flex lg:flex-row flex-wrap">
       <!-- En tête ---->
     <div class="w-full lg:w-2/3 pr-4 order-1">
-      <div class="tag"><%= @training.category.name %></div>
+      <%= link_to @training.category.name, trainings_path(cat: @training.category.name ), class: "tag" %>
       <h1 class="heading1 leading-tight"><%= @training.title %></h1>
       <h1 class="subtitle-body-large mb-8"><%= @training.headline.capitalize %></h1>
       <div class="h-48 lg:h-64 rounded-lg overflow-hidden mb-8">
