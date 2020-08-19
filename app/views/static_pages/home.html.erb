@@ -1,4 +1,4 @@
-<section data-editableid="<%= @editable_fields.id('hero_background_image') %>" class='text-center py-12 px-8 bg-cover bg-center bg-nor-repeat editable' style="background-image: linear-gradient(90deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0.5) 100%), url(<%=  @editable_fields.value('hero_background_image') %>);">
+<section id="test" data-editableid="<%= @editable_fields.id('hero_background_image') %>" class='text-center py-12 px-8 bg-cover bg-center bg-nor-repeat editable editable-image' style="background-image: linear-gradient(90deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0.5) 100%), url(<%=  @editable_fields.image_url('hero_background_image') %>);">
   <h1 class='heading1 text-black max-w-5xl m-auto editable' data-editableid="<%= @editable_fields.id('hero_title') %>"><%= @editable_fields.value('hero_title') %></h1>
   <p class='text-black text-lg font-light m-auto max-w-md mt-8 editable' data-editableid="<%= @editable_fields.id('hero_subtitle') %>"><%= @editable_fields.value('hero_subtitle') %></p>
 </section>
@@ -97,7 +97,7 @@
       </div>
     </div>
     <div class='px-8 mt-6 py-8 lg:w-1/2 flex flex-col items-start justify-around'>
-      <img src="https://picsum.photos/600/400" alt="" class='scientific-comity-img editable' data-editableid="<%= @editable_fields.id('scientific_comity_image') %>">
+      <img src="<%= @editable_fields.image_url('scientific_comity_image') %>" class='scientific-comity-img editable' data-editableid="<%= @editable_fields.id('scientific_comity_image') %>">
       <h3 class='heading3 mt-6 text-black'>Notre comité scientifique</h3>
       <p class='text-gray-700 max-w-sm'>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras ex felis, sollicitudin hendrerit elit a, scelerisque fringilla odio. Nunc dapibus viverra libero, efficitur malesuada felis gravida et. Nunc ut metus nec leo venenatis fringilla.</p>
       <button type="button" name="button" class='uppercase rounded border-solid border-2 border-bluegray-800 p-3 my-10'>découvrir zedental</button>
@@ -108,7 +108,7 @@
   <button type="button" name="button" id="save-field-<%= editable_field.id %>" data-associatedid="<%= editable_field.id %>"  class='hidden btn bg-green-500 absolute save-buttons'>Save</button>
 <% end %>
 <% @editable_fields.images.each do |editable_field| %>
-  <div id="save-field-<%= editable_field.id %>"  data-associatedid="<%= editable_field.id %>" class='hidden absolute'>
+  <div id="save-field-<%= editable_field.id %>"  data-associatedid="<%= editable_field.id %>" class='hidden absolute image-editor'>
     <%= form_with(model: editable_field) do |form| %>
       <label for="file"><%= editable_field.label %></label>
       <%=  form.file_field(:image, direct_upload: true) %>

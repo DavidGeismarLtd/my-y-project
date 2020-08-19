@@ -36,3 +36,23 @@
   position: absolute;
   z-index: 10;
 }
+
+.editor-icon {
+  position: absolute;
+  top: 0px;
+  right: 5px;
+  font-size: 35px;
+  color: green;
+}
+
+.upload-img-icon {
+  position: absolute;
+  top: 0px;
+  right: 5px;
+  font-size: 35px;
+  color: green;
+}
+
+.editable {
+  position: relative;
+}

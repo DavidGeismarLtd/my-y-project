@@ -12,6 +12,10 @@ class EditableFieldsCollection
     collection.find { |field| field.label == label }.id
   end
 
+  def image_url(label)
+    collection.find { |field| field.label == label }.image.service_url
+  end
+
   def texts
     collection.select { |field| field.is_text? }
   end
