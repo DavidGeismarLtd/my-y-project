@@ -13,7 +13,7 @@ class EditableFieldsCollection
   end
 
   def image_url(label)
-    collection.find { |field| field.label == label }.image.service_url
+    collection.find { |field| field.label == label }.image.attachment&.service_url
   end
 
   def texts

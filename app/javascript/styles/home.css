@@ -43,6 +43,7 @@
   right: 5px;
   font-size: 35px;
   color: green;
+  cursor: pointer;
 }
 
 .upload-img-icon {
@@ -51,8 +52,33 @@
   right: 5px;
   font-size: 35px;
   color: green;
+  cursor: pointer;
 }
 
 .editable {
   position: relative;
+  &:hover {
+    border: 1px solid black;
+    /* cursor: pointer; */
+  }
+  &:focus {
+    outline: none !important;
+  }
+}
+
+.editable-image {
+  position: relative;
+  &:hover {
+    border: 1px solid black;
+    /* cursor: pointer; */
+  }
+  &:focus {
+    outline: none !important;
+  }
+}
+
+
+.cloudinary-fileupload {
+  position: absolute;
+  opacity: 0;
 }

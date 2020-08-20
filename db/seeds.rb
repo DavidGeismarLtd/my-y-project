@@ -69,7 +69,72 @@ page.editable_fields = EditableField.create([
     value: '/assets/home-hero.jpg'
   },
   {
+    label: :training_category_section_title,
+    kind: :text,
+    value: 'Nos offres  de formation'
+  },
+  {
+    label: :featured_trainings_section_title,
+    kind: :text,
+    value: 'Formations à la une'
+  },
+  {
     label: :scientific_comity_image,
     kind: :image
+  },
+  {
+    label: :scientific_comity_title,
+    kind: :text,
+    value: 'Scientific comity title'
+  },
+  {
+    label: :scientific_comity_description,
+    kind: :text,
+    value: 'Scientific comity descripion'
+  },
+  {
+    label: :value_section_title,
+    kind: :text,
+    value: 'Zedental, c’est…'
+  },
+  {
+    label: :value_1_title,
+    kind: :text,
+    value: 'Value 1'
+  },
+  {
+    label: :value_1_description,
+    kind: :text,
+    value: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam non dictum dui. Vivamus dictum purus in mollis pretium. '
+  },
+  {
+    label: :value_2_title,
+    kind: :text,
+    value: 'value_2'
+  },
+  {
+    label: :value_2_description,
+    kind: :text,
+    value: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam non dictum dui. Vivamus dictum purus in mollis pretium.'
+  },
+  {
+    label: :value_3_title,
+    kind: :text,
+    value: 'value_2'
+  },
+  {
+    label: :value_3_description,
+    kind: :text,
+    value: 'Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.'
+  },
+  {
+    label: :value_4_title,
+    kind: :text,
+    value: 'value_4'
+  },
+  {
+    label: :value_4_description,
+    kind: :text,
+    value: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam non dictum dui. Vivamus dictum purus in mollis pretium.'
   }
 ])

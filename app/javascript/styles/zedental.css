@@ -56,8 +56,3 @@
 input[type=file][data-direct-upload-url][disabled] {
   display: none;
 }
-
-.editable:hover {
-  border: 1px solid black;
-  cursor: pointer;
-}

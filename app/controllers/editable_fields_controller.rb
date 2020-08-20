@@ -1,14 +1,14 @@
 class EditableFieldsController < ApplicationController
   skip_before_action :verify_authenticity_token, only: [:update]
   def update
-    @field = EditableField.find(params[:id])
-    if @field.update(editable_fields_params)
-      if @field.image?
-        respond_to do |format|
-          format.js
+    respond_to do |format|
+      @field = EditableField.find(params[:id])
+      if @field.update(editable_fields_params)
+        if @field.image?
+            format.js
+        else
+          render json: {}, status: 200
         end
-      else
-        render json: {}, status: 200
       end
     end
   end

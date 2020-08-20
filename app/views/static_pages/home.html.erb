@@ -1,9 +1,9 @@
-<section id="test" data-editableid="<%= @editable_fields.id('hero_background_image') %>" class='text-center py-12 px-8 bg-cover bg-center bg-nor-repeat editable editable-image' style="background-image: linear-gradient(90deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0.5) 100%), url(<%=  @editable_fields.image_url('hero_background_image') %>);">
+<section id="test" data-editableid="<%= @editable_fields.id('hero_background_image') %>" class='text-center py-12 px-8 bg-cover bg-center bg-nor-repeat editable-image' style="background-image: linear-gradient(90deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0.5) 100%), url(<%=  @editable_fields.image_url('hero_background_image') %>);">
   <h1 class='heading1 text-black max-w-5xl m-auto editable' data-editableid="<%= @editable_fields.id('hero_title') %>"><%= @editable_fields.value('hero_title') %></h1>
   <p class='text-black text-lg font-light m-auto max-w-md mt-8 editable' data-editableid="<%= @editable_fields.id('hero_subtitle') %>"><%= @editable_fields.value('hero_subtitle') %></p>
 </section>
 <section class='px-8 lg:hidden'>
-  <h3 class='heading3 text-black mt-12'>Formations à la une</h3>
+  <h3 class='heading3 text-black mt-12 editable'>Formations à la une</h3>
   <div class="swiper-container">
       <div class="swiper-wrapper">
         <% Training.featured.each do |featured_training| %>
@@ -15,7 +15,7 @@
   </div>
 </section>
 <section class='px-8 lg:py-24 lg:px-48'>
-  <h3 class='heading3 text-black my-2'>Nos offres  de formation</h3>
+  <h3 class='heading3 text-black my-2 editable' data-editableid="<%= @editable_fields.id('training_category_section_title') %>"><%= @editable_fields.value('training_category_section_title') %></h3>
   <div class="lg:flex lg:flex-row mt-8">
     <% @categories.each do |category| %>
       <div class="bg-gray-100 p-8 flex flex-col mb-6 lg:mr-4 lg:w-1/3 justify-between">
@@ -34,7 +34,7 @@
   </div>
 </section>
 <section class='hidden lg:block'>
-  <h3 class='px-8 heading3 text-black mt-12 ml-48'>Formations à la une</h3>
+  <h3 class='px-8 heading3 text-black mt-12 ml-48 editable' data-editableid="<%= @editable_fields.id('featured_trainings_section_title') %>"><%= @editable_fields.value('featured_trainings_section_title') %></h3>
   <div class="swiper-container">
       <div class="swiper-wrapper">
         <% @featured_trainings.each do |featured_training| %>
@@ -46,7 +46,7 @@
   </div>
 </section>
 <section class='px-8 lg:px-48 py-24'>
-  <h3 class='heading3 text-black'>Zedental, c’est…</h3>
+  <h3 class='heading3 text-black editable' data-editableid="<%= @editable_fields.id('value_section_title') %>"><%= @editable_fields.value('value_section_title') %></h3>
   <div class="lg:flex lg:flex-row">
     <div class='mt-6 py-8 px-10 lg:w-1/2'>
       <div class="lg:flex lg:flex-row lg:flex-wrap">
@@ -56,9 +56,9 @@
               <svg viewBox="0 0 26 27" fill="none" xmlns="http://www.w3.org/2000/svg" class='mr-3 lg:mb-6 lg:h-20 h-6 lg:self-start'>
                 <path d="M9.00001 14L11.6667 16.6666L17 11.3333M24.4907 5.97863C20.2748 6.20251 16.1423 4.74478 13 1.92529C9.85769 4.74478 5.7252 6.20251 1.50934 5.97863C1.17005 7.29211 0.998903 8.64336 1.00001 9.99996C1.00001 17.4546 6.09867 23.72 13 25.496C19.9013 23.72 25 17.456 25 9.99996C25 8.61063 24.8227 7.26396 24.4907 5.97863Z" stroke="#4A5568" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-              <h3 class='heading3 text-black'>Valeur 1</h3>
+              <h3 class='heading3 text-black editable' data-editableid="<%= @editable_fields.id('value_1_title') %>"><%= @editable_fields.value('value_1_title') %></h3>
             </div>
-            <p class='text-gray-700'>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam non dictum dui. Vivamus dictum purus in mollis pretium. </p>
+            <p class='text-gray-700 editable' data-editableid="<%= @editable_fields.id('value_1_description') %>"><%= @editable_fields.value('value_1_description') %> </p>
           </div>
         </div>
         <div class="flex mb-16 lg:w-1/2">
@@ -67,9 +67,9 @@
               <svg viewBox="0 0 26 27" fill="none" xmlns="http://www.w3.org/2000/svg" class='mr-3 lg:mb-6 lg:h-20 h-6 lg:self-start'>
                 <path d="M9.00001 14L11.6667 16.6666L17 11.3333M24.4907 5.97863C20.2748 6.20251 16.1423 4.74478 13 1.92529C9.85769 4.74478 5.7252 6.20251 1.50934 5.97863C1.17005 7.29211 0.998903 8.64336 1.00001 9.99996C1.00001 17.4546 6.09867 23.72 13 25.496C19.9013 23.72 25 17.456 25 9.99996C25 8.61063 24.8227 7.26396 24.4907 5.97863Z" stroke="#4A5568" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-              <h3 class='heading3 text-black'>Valeur 1</h3>
+              <h3 class='heading3 text-black editable' data-editableid="<%= @editable_fields.id('value_2_title') %>"><%= @editable_fields.value('value_2_title') %></h3>
             </div>
-            <p class='text-gray-700'>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam non dictum dui. Vivamus dictum purus in mollis pretium. </p>
+            <p class='text-gray-700 editable' data-editableid="<%= @editable_fields.id('value_2_description') %>"><%= @editable_fields.value('value_2_description') %></p>
           </div>
         </div>
         <div class="flex mb-16 lg:w-1/2">
@@ -78,9 +78,9 @@
               <svg viewBox="0 0 26 27" fill="none" xmlns="http://www.w3.org/2000/svg" class='mr-3 lg:mb-6 lg:h-20 h-6 lg:self-start'>
                 <path d="M9.00001 14L11.6667 16.6666L17 11.3333M24.4907 5.97863C20.2748 6.20251 16.1423 4.74478 13 1.92529C9.85769 4.74478 5.7252 6.20251 1.50934 5.97863C1.17005 7.29211 0.998903 8.64336 1.00001 9.99996C1.00001 17.4546 6.09867 23.72 13 25.496C19.9013 23.72 25 17.456 25 9.99996C25 8.61063 24.8227 7.26396 24.4907 5.97863Z" stroke="#4A5568" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-              <h3 class='heading3 text-black'>Valeur 1</h3>
+              <h3 class='heading3 text-black editable' data-editableid="<%= @editable_fields.id('value_3_title') %>"><%= @editable_fields.value('value_3_title') %></h3>
             </div>
-            <p class='text-gray-700'>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam non dictum dui. Vivamus dictum purus in mollis pretium. </p>
+            <p class='text-gray-700 editable' data-editableid="<%= @editable_fields.id('value_3_description') %>"><%= @editable_fields.value('value_3_description') %></p>
           </div>
         </div>
         <div class="flex mb-16 lg:w-1/2">
@@ -89,32 +89,21 @@
               <svg viewBox="0 0 26 27" fill="none" xmlns="http://www.w3.org/2000/svg" class='mr-3 lg:mb-6 lg:h-20 h-6 lg:self-start'>
                 <path d="M9.00001 14L11.6667 16.6666L17 11.3333M24.4907 5.97863C20.2748 6.20251 16.1423 4.74478 13 1.92529C9.85769 4.74478 5.7252 6.20251 1.50934 5.97863C1.17005 7.29211 0.998903 8.64336 1.00001 9.99996C1.00001 17.4546 6.09867 23.72 13 25.496C19.9013 23.72 25 17.456 25 9.99996C25 8.61063 24.8227 7.26396 24.4907 5.97863Z" stroke="#4A5568" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-              <h3 class='heading3 text-black'>Valeur 1</h3>
+              <h3 class='heading3 text-black editable' data-editableid="<%= @editable_fields.id('value_4_title') %>"><%= @editable_fields.value('value_4_title') %></h3>
             </div>
-            <p class='text-gray-700'>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam non dictum dui. Vivamus dictum purus in mollis pretium. </p>
+            <p class='text-gray-700 editable' data-editableid="<%= @editable_fields.id('value_4_description') %>"><%= @editable_fields.value('value_4_description') %></p>
           </div>
         </div>
       </div>
     </div>
     <div class='px-8 mt-6 py-8 lg:w-1/2 flex flex-col items-start justify-around'>
-      <img src="<%= @editable_fields.image_url('scientific_comity_image') %>" class='scientific-comity-img editable' data-editableid="<%= @editable_fields.id('scientific_comity_image') %>">
-      <h3 class='heading3 mt-6 text-black'>Notre comité scientifique</h3>
-      <p class='text-gray-700 max-w-sm'>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras ex felis, sollicitudin hendrerit elit a, scelerisque fringilla odio. Nunc dapibus viverra libero, efficitur malesuada felis gravida et. Nunc ut metus nec leo venenatis fringilla.</p>
+      <div class="scientific-comity-img editable-image overlay-hidden" data-editableid="<%= @editable_fields.id('scientific_comity_image') %>">
+        <img src="<%= @editable_fields.image_url('scientific_comity_image') %>" class='h-full'>
+      </div>
+      <h3 class='heading3 mt-6 text-black editable' data-editableid="<%= @editable_fields.id('scientific_comity_title') %>"><%= @editable_fields.value('scientific_comity_title') %></h3>
+      <p class='text-gray-700 max-w-sm editable' data-editableid="<%= @editable_fields.id('scientific_comity_description') %>"><%= @editable_fields.value('scientific_comity_description') %></p>
       <button type="button" name="button" class='uppercase rounded border-solid border-2 border-bluegray-800 p-3 my-10'>découvrir zedental</button>
     </div>
   </div>
 </section>
-<% @editable_fields.texts.each do |editable_field| %>
-  <button type="button" name="button" id="save-field-<%= editable_field.id %>" data-associatedid="<%= editable_field.id %>"  class='hidden btn bg-green-500 absolute save-buttons'>Save</button>
-<% end %>
-<% @editable_fields.images.each do |editable_field| %>
-  <div id="save-field-<%= editable_field.id %>"  data-associatedid="<%= editable_field.id %>" class='hidden absolute image-editor'>
-    <%= form_with(model: editable_field) do |form| %>
-      <label for="file"><%= editable_field.label %></label>
-      <%=  form.file_field(:image, direct_upload: true) %>
-      <%= form.submit class: 'btn btn-black', data: { "disable-with": "Loading..." } %>
-    <% end %>
-    <!-- <button id="upload_widget" class="cloudinary-button">Upload files</button> -->
-  </div>
-<% end %>
 <%= javascript_pack_tag 'swiper' %>

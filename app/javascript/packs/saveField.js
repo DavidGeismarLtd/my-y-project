@@ -17,8 +17,8 @@ export const saveField = (button) => {
   // get html value of element with data-attribute
 }
 
-export const getAssociatedSaveButton = (element) => {
-   const dataId = element.dataset.editableid
+export const getAssociatedEditIconButton = (element) => {
+    const icon = element.firstElementChild
     return document.getElementById(`save-field-${dataId}`)
 }
 
