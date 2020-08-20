@@ -27,8 +27,12 @@ document.addEventListener("turbolinks:load", function(event) {
 
   var uploadImage = (event) => {
     console.log('fileupload');
+    const targetElement = event.target.parentElement.parentElement
+    targetElement.firstElementChild.classList.add('invisible')
+    const loader = '<i class="fas fa-circle-notch fa-spin"></i>'
+    targetElement.insertAdjacentHTML('afterbegin', loader)
     var file = event.target.files[0]
-    var dataId = event.target.parentElement.parentElement.dataset.editableid
+    var dataId = targetElement.dataset.editableid
     const upload = new DirectUpload(file, "/custom_direct_uploads");
 
     upload.create((error, blob) => {
@@ -41,6 +45,7 @@ document.addEventListener("turbolinks:load", function(event) {
           },
         }).then((res) => {
           console.log(res)
+          targetElement.querySelector('.fa-circle-notch').remove()
           eval(res.data);
         }).catch((err) => {
           console.log(err);
