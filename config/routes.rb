@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  devise_for :admins, skip: [:registrations]
   get '/contact', to: 'contact_form_submissions#new', as: :contact
   resources :contact_form_submissions, only: [:create]
   resources :editable_fields, only: [:update]

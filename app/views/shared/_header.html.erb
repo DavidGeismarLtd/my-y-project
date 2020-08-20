@@ -8,6 +8,9 @@
            <%= link_to "qui sommes nous ?", about_path,  class: "uppercase mr-4 hover:underline" %>
            <a class="uppercase mr-4 hover:underline cursor-pointer" href=""> MON ESPACE</a>
            <%= link_to "contact", contact_path,  class: "uppercase mr-4 hover:underline" %>
+           <% if current_admin %>
+              <%= link_to "Log out", destroy_admin_session_path, method: :delete, class: "uppercase mr-4 hover:underline" %>
+           <% end %>
         </div>
         <div id="header-socials" class="flex justify-around items-center">
           <a class="ml-4" href="https://fr-fr.facebook.com/zedental/">
@@ -24,5 +27,3 @@
     </div>
   </div>
 </div>
-
-
