@@ -7,7 +7,7 @@ class EditableFieldsController < ApplicationController
         if @field.image?
             format.js
         else
-          render json: {}, status: 200
+          format.json { render json: {}, status: 200 }
         end
       end
     end

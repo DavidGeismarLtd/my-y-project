@@ -54,6 +54,26 @@ document.addEventListener("turbolinks:load", function(event) {
     })
   }
 
+  var editableModels = document.querySelectorAll('.editable-model');
+  for (const element of editableModels) {
+    element.addEventListener('blur', () => {
+      const route = `${element.dataset.editableroute}.json`;
+      const param = element.dataset.editableparam;
+      const model = element.dataset.editablemodel
+      const content = element.innerHTML;
+      axios.patch(route, {
+        [model]: {
+          [param]: content,
+        }
+      })
+      .then(function (response) {
+        console.log(response);
+      })
+      .catch(function (error) {
+        console.log(error);
+      });
+    })
+  }
   // editable image
   var editableImages = document.querySelectorAll('.editable-image');
   for (const element of editableImages) {
@@ -77,23 +97,21 @@ document.addEventListener("turbolinks:load", function(event) {
     })
   }
   // editable content
-  var editableContents = document.querySelectorAll('.editable');
-  for (const element of editableContents) {
-    const uploaderTemplate = `<div class='upload-img-icon'><input type="file" name="editable_field[image]" class="cloudinary-fileupload"><i class="fas fa-cloud-upload-alt"></i></div>`
-    element.addEventListener('mouseover', () => {
-      const iconEdit = element.querySelector('.editor-icon')
-      if (iconEdit) {
-        iconEdit.classList.remove('invisible')
-      } else {
-        element.insertAdjacentHTML('afterbegin', '<i class="far fa-edit editor-icon"></i>')
-      }
-    })
-    element.addEventListener('mouseout', () => {
-      console.log('mouseout')
-      const firstChild = element.firstElementChild
-      if (firstChild.classList.contains('editor-icon')) {
-        firstChild.classList.add('invisible')
-      }
+  var editableTexts = document.querySelectorAll('.editable-text');
+  for (const element of editableTexts) {
+    element.addEventListener('blur', () => {
+      console.log('saving');
+      const editableId = element.dataset.editableid
+      const content = element.innerHTML;
+      axios.patch(`/editable_fields/${editableId}.json`, {
+        value: content,
+      })
+      .then(function (response) {
+        console.log(response);
+      })
+      .catch(function (error) {
+        console.log(error);
+      });
     })
 	}
   // get all elements that are editable if we have an admin cookie
@@ -120,9 +138,6 @@ document.addEventListener("turbolinks:load", function(event) {
 
   editor.subscribe('editableInput', (event) => {
     var element = event.target;
-    element.style.borderColor = 'orange';
-    var icon = element.firstElementChild
-    icon.style.color = 'orange';
   });
   console.log(editor)
 });

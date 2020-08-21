@@ -5,15 +5,17 @@ class EditableFieldsCollection
   end
 
   def value(label)
-    collection.find { |field| field.label == label }.value
+    value = collection.find { |field| field.label == label }&.value
+    return label if value.blank?
+    value
   end
 
   def id(label)
-    collection.find { |field| field.label == label }.id
+    collection.find { |field| field.label == label }&.id
   end
 
   def image_url(label)
-    collection.find { |field| field.label == label }.image.attachment&.service_url
+    collection.find { |field| field.label == label }&.image&.attachment&.service_url
   end
 
   def texts

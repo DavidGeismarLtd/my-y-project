@@ -57,24 +57,26 @@
 
 .editable {
   position: relative;
-  &:hover {
-    border: 1px solid black;
-    /* cursor: pointer; */
-  }
-  &:focus {
-    outline: none !important;
-  }
+}
+
+.editable:focus {
+  outline: none ;
+}
+
+.editable:hover {
+  border: 1px solid black ;
 }
 
 .editable-image {
   position: relative;
-  &:hover {
-    border: 1px solid black;
-    /* cursor: pointer; */
-  }
-  &:focus {
-    outline: none !important;
-  }
+}
+
+.editable-image:focus {
+  outline: none ;
+}
+
+.editable-image:hover {
+  border: 1px solid black ;
 }
 
 
