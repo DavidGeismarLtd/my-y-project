@@ -4,6 +4,19 @@ Category.delete_all
 EditableField.delete_all
 Page.delete_all
 
+
+Admin.create([
+  {
+    email: 'david@zedental.com',
+    password: 'password',
+    password_confirmation: 'password',
+  },
+  {
+    email: 'manu@zedental.com',
+    password: 'password',
+    password_confirmation: 'password',
+  }
+])
 3.times do
   Trainer.create(
     first_name: Faker::Name.first_name,
@@ -12,7 +25,6 @@ Page.delete_all
     bio: Faker::Hipster.paragraph(sentence_count: 2, supplemental: true, random_sentences_to_add: 4)
   )
 end
-
 
 Category.create([
   {
@@ -64,90 +76,3 @@ editables["pages"].each do |page_name, page_config|
     })
   end
 end
-
-# page.editable_fields = EditableField.create([
-#   {
-#     label: :hero_title,
-#     kind: :text,
-#     value: 'Un catalogue incisif de formations décisives pour votre carrière.'
-#   },
-#   {
-#     label: :hero_subtitle,
-#     kind: :text,
-#     value: 'Masterclass, DPC, attestations universitaires, le meilleur pour votre parcours professionnel.'
-#   },
-#   {
-#     label: :hero_background_image,
-#     kind: :background_image,
-#     value: '/assets/home-hero.jpg'
-#   },
-#   {
-#     label: :training_category_section_title,
-#     kind: :text,
-#     value: 'Nos offres  de formation'
-#   },
-#   {
-#     label: :featured_trainings_section_title,
-#     kind: :text,
-#     value: 'Formations à la une'
-#   },
-#   {
-#     label: :scientific_comity_image,
-#     kind: :image
-#   },
-#   {
-#     label: :scientific_comity_title,
-#     kind: :text,
-#     value: 'Scientific comity title'
-#   },
-#   {
-#     label: :scientific_comity_description,
-#     kind: :text,
-#     value: 'Scientific comity descripion'
-#   },
-#   {
-#     label: :value_section_title,
-#     kind: :text,
-#     value: 'Zedental, c’est…'
-#   },
-#   {
-#     label: :value_1_title,
-#     kind: :text,
-#     value: 'Value 1'
-#   },
-#   {
-#     label: :value_1_description,
-#     kind: :text,
-#     value: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam non dictum dui. Vivamus dictum purus in mollis pretium. '
-#   },
-#   {
-#     label: :value_2_title,
-#     kind: :text,
-#     value: 'value_2'
-#   },
-#   {
-#     label: :value_2_description,
-#     kind: :text,
-#     value: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam non dictum dui. Vivamus dictum purus in mollis pretium.'
-#   },
-#   {
-#     label: :value_3_title,
-#     kind: :text,
-#     value: 'value_2'
-#   },
-#   {
-#     label: :value_3_description,
-#     kind: :text,
-#     value: 'Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.'
-#   },
-#   {
-#     label: :value_4_title,
-#     kind: :text,
-#     value: 'value_4'
-#   },
-#   {
-#     label: :value_4_description,
-#     kind: :text,
-#     value: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam non dictum dui. Vivamus dictum purus in mollis pretium.'
-#   }
-# ])
