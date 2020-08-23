@@ -33,7 +33,6 @@ document.addEventListener("turbolinks:load", function(event) {
   }
 
   var uploadImage = (event) => {
-    console.log('fileupload');
     const targetElement = event.target.parentElement.parentElement
     targetElement.firstElementChild.classList.add('invisible')
     insertLoader(targetElement)
@@ -45,28 +44,38 @@ document.addEventListener("turbolinks:load", function(event) {
     new FileUpload(file, targetElement.dataset.editableroute, callback).create()
   }
 
-  new ContentEditable('.editable-text', 'blur').init()
+  const insertUploadImgField = (element) => {
+    const uploaderTemplate = `<div class='upload-img-icon'>
+                                <input type="file" name="editable_field[image]" class="cloudinary-fileupload">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                              </div>`
+    element.insertAdjacentHTML('afterbegin', uploaderTemplate)
+    var uploader = element.querySelector('.cloudinary-fileupload')
+    uploader.addEventListener('change', (event) => uploadImage(event))
+  }
+
+  const hideOrInsertImgUploader = (element) => {
+    const icon = element.querySelector('.upload-img-icon')
+    if (icon) {
+      icon.classList.remove('invisible')
+    } else {
+      insertUploadImgField(element)
+    }
+  }
+
+  const hideElementUploader = (element) => {
+    const firstChild = element.firstElementChild
+    if (firstChild.classList.contains('upload-img-icon')) {
+      firstChild.classList.add('invisible')
+    }
+  }
+
   // editable image
   var editableImages = document.querySelectorAll('.editable-image');
   for (const element of editableImages) {
-    const uploaderTemplate = `<div class='upload-img-icon'><input type="file" name="editable_field[image]" class="cloudinary-fileupload"><i class="fas fa-cloud-upload-alt"></i></div>`
-    element.addEventListener('mouseover', () => {
-      const iconEdit = element.querySelector('.upload-img-icon')
-      if (iconEdit) {
-        iconEdit.classList.remove('invisible')
-      } else {
-        element.insertAdjacentHTML('afterbegin', uploaderTemplate)
-        var uploader = element.querySelector('.cloudinary-fileupload')
-        uploader.addEventListener('change', (event) => uploadImage(event))
-      }
-    })
-    element.addEventListener('mouseout', () => {
-      console.log('mouseout')
-      const firstChild = element.firstElementChild
-      if (firstChild.classList.contains('upload-img-icon')) {
-        firstChild.classList.add('invisible')
-      }
-    })
+    element.addEventListener('mouseover', () => hideOrInsertImgUploader(element))
+    element.addEventListener('mouseout', () => hideElementUploader(element))
   }
-
+  // editable content
+  new ContentEditable('.editable-text', 'blur').init()
 });
