@@ -18,62 +18,34 @@ require("channels")
 import css from '../styles/zedental.css';
 import defaultTheme from 'medium-editor/dist/css/themes/default.min.css';
 import 'medium-editor/dist/css/medium-editor.min.css';
-import MediumEditor from 'medium-editor';
-import axios from 'axios'
-import { saveField, getAssociatedSaveButton } from './saveField';
-import { DirectUpload } from "@rails/activestorage";
+import * as editor from './mediumEditor';
+import FileUpload from './fileUpload';
+import ContentEditable from './contentEditable';
 
 document.addEventListener("turbolinks:load", function(event) {
+  var removeLoader = (element) => {
+    element.querySelector('.fa-circle-notch').remove()
+  }
+
+  var insertLoader = (element) => {
+    const loader = '<i class="fas fa-circle-notch fa-spin"></i>'
+    element.insertAdjacentHTML('afterbegin', loader)
+  }
 
   var uploadImage = (event) => {
     console.log('fileupload');
     const targetElement = event.target.parentElement.parentElement
     targetElement.firstElementChild.classList.add('invisible')
-    const loader = '<i class="fas fa-circle-notch fa-spin"></i>'
-    targetElement.insertAdjacentHTML('afterbegin', loader)
+    insertLoader(targetElement)
     var file = event.target.files[0]
-    var dataId = targetElement.dataset.editableid
-    const upload = new DirectUpload(file, "/custom_direct_uploads");
-
-    upload.create((error, blob) => {
-      if(error){
-        console.log(error)
-      } else {
-        axios.patch(`/editable_fields/${dataId}.js`, {
-          editable_field: {
-            image: blob.signed_id
-          },
-        }).then((res) => {
-          console.log(res)
-          targetElement.querySelector('.fa-circle-notch').remove()
-          eval(res.data);
-        }).catch((err) => {
-          console.log(err);
-        })
-      }
-    })
+    var callback = (res) => {
+      removeLoader(targetElement);
+      eval(res.data);
+    }
+    new FileUpload(file, targetElement.dataset.editableroute, callback).create()
   }
 
-  var editableModels = document.querySelectorAll('.editable-model');
-  for (const element of editableModels) {
-    element.addEventListener('blur', () => {
-      const route = `${element.dataset.editableroute}.json`;
-      const param = element.dataset.editableparam;
-      const model = element.dataset.editablemodel
-      const content = element.innerHTML;
-      axios.patch(route, {
-        [model]: {
-          [param]: content,
-        }
-      })
-      .then(function (response) {
-        console.log(response);
-      })
-      .catch(function (error) {
-        console.log(error);
-      });
-    })
-  }
+  new ContentEditable('.editable-text', 'blur').init()
   // editable image
   var editableImages = document.querySelectorAll('.editable-image');
   for (const element of editableImages) {
@@ -96,48 +68,5 @@ document.addEventListener("turbolinks:load", function(event) {
       }
     })
   }
-  // editable content
-  var editableTexts = document.querySelectorAll('.editable-text');
-  for (const element of editableTexts) {
-    element.addEventListener('blur', () => {
-      console.log('saving');
-      const editableId = element.dataset.editableid
-      const content = element.innerHTML;
-      axios.patch(`/editable_fields/${editableId}.json`, {
-        value: content,
-      })
-      .then(function (response) {
-        console.log(response);
-      })
-      .catch(function (error) {
-        console.log(error);
-      });
-    })
-	}
-  // get all elements that are editable if we have an admin cookie
-  // add at the top right side a save button
-  var editor = new MediumEditor('.editable', {
-      toolbar: {
-          /* These are the default options for the toolbar,
-             if nothing is passed this is what is used */
-          allowMultiParagraphSelection: true,
-          buttons: ['bold', 'italic', 'underline', 'anchor', 'h2', 'h3', 'quote'],
-          diffLeft: 0,
-          diffTop: -10,
-          firstButtonClass: 'medium-editor-button-first',
-          lastButtonClass: 'medium-editor-button-last',
-          relativeContainer: null,
-          standardizeSelectionStart: false,
-          static: false,
-          /* options which only apply when static is true */
-          align: 'center',
-          sticky: false,
-          updateOnEmptySelection: false
-      }
-  });
 
-  editor.subscribe('editableInput', (event) => {
-    var element = event.target;
-  });
-  console.log(editor)
 });

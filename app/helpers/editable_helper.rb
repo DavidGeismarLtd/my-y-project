@@ -16,7 +16,6 @@ module EditableHelper
     'editable editable-model' if current_admin
   end
 
-
   def data_editable_model(model)
     "data-editablemodel= #{model}" if current_admin
   end
@@ -27,5 +26,10 @@ module EditableHelper
 
   def data_editable_param(param)
     "data-editableparam= #{param}" if current_admin
+  end
+
+
+  def data_editables(options: )
+    options.collect{ |key, value| "data-editable#{key}=#{value}" }.join(" ")
   end
 end

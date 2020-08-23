@@ -6,6 +6,6 @@ class StaticPagesController < ApplicationController
   def home
     @categories = Category.all
     @featured_trainings = Training.featured
-    @editable_fields = EditableFieldsCollection.new(Page.find_by_name('home').editable_fields)
+    @editable_fields = EditableFieldsCollection.new(Page.find_by_name('home').editable_fields).collection
   end
 end
