@@ -7,10 +7,4 @@ class DataEditable
     @param = param
     @value = field.send(param)
   end
-
-
-  # to do move to helper access to current_admin
-  def data_editables
-    "data-editablemodel=#{model} data-editableroute=#{route} data-editableparam=#{param}"
-  end
 end

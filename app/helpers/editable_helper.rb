@@ -29,7 +29,7 @@ module EditableHelper
   end
 
 
-  def data_editables(options: )
-    options.collect{ |key, value| "data-editable#{key}=#{value}" }.join(" ")
+  def data_editables(data_editable)
+    "data-editablemodel=#{data_editable.model} data-editableroute=#{data_editable.route} data-editableparam=#{data_editable.param}" if current_admin
   end
 end
