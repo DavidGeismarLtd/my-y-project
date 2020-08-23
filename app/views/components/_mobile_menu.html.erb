@@ -1,26 +1,26 @@
-<div id="mobile-menu" class="hidden top-0 left-0 bottom-0 right-0 z-20 absolute bg-gray-800 p-4">
+<div id="mobile-menu" class="hidden top-0 left-0 bottom-0 right-0 z-20 fixed bg-gray-800 p-4">
   <div style="right: 1rem;" id="close-mobile-menu" class= "absolute">
     <svg width="26" height="27" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M18.657 7.843L7.343 19.157m0-11.314l11.314 11.314L7.343 7.843z" stroke="#F7FAFC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  </div class="text-center">
-    <div class="flex flex-col text-white items-center justify-between h-full text-lg">
-      <%= link_to "Accueil", root_path, class: "cursor-pointer text-center font-bold"%>
+  </div>
+  <div class="flex flex-col text-white items-center justify-between h-full text-lg py-6">
+    <%= link_to "Accueil", root_path, class: "cursor-pointer text-center font-bold block"%>
 
-      <div class="text-center font-bold">Formations</div>
+    <div class="text-center font-bold">Formations</div>
 
-      <%= link_to "DPC", trainings_path(cat: "dpc"), class: "cursor-pointer text-center" %>
+    <%= link_to "DPC", trainings_path(cat: "dpc"), class: "cursor-pointer text-center" %>
 
-      <%= link_to "Attestations universitaires", trainings_path(cat: "attestation universitaire"), class: "cursor-pointer text-center" %>
+    <%= link_to "Attestations universitaires", trainings_path(cat: "attestation universitaire"), class: "cursor-pointer text-center" %>
 
-      <%= link_to "Masterclass", trainings_path(cat: "masterclass"), class: "cursor-pointer text-center"%>
+    <%= link_to "Masterclass", trainings_path(cat: "masterclass"), class: "cursor-pointer text-center"%>
 
-      <%= link_to "Toutes nos formations", trainings_path,  class: "cursor-pointer text-center" %>
+    <%= link_to "Toutes nos formations", trainings_path,  class: "cursor-pointer text-center" %>
 
-      <%= link_to "Mon espace", "#", class: "cursor-pointer text-center font-bold" %>
+    <%= link_to "Mon espace", "#", class: "cursor-pointer text-center font-bold" %>
 
-      <%= link_to "Qui sommes-nous ?", about_path, class: "cursor-pointer text-center font-bold" %>
+    <%= link_to "Qui sommes-nous ?", about_path, class: "cursor-pointer text-center font-bold" %>
 
-      <%= link_to "Contact", contact_path, class: "cursor-pointer text-center font-bold" %>
-    </div>
+    <%= link_to "Contact", contact_path, class: "cursor-pointer text-center font-bold" %>
+  </div>
 </div>
 
 <% content_for :javascripts do %>

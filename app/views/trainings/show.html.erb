@@ -2,8 +2,8 @@
   <div class="flex lg:flex-row flex-wrap">
       <!-- En tête ---->
     <div class="w-full lg:w-2/3 pr-4 order-1">
-      <div class="tag"><%= @training.category.name %></div>
-      <h1 class="heading1"><%= @training.title %></h1>
+      <%= link_to @training.category.name, trainings_path(cat: @training.category.name ), class: "tag" %>
+      <h1 class="heading1 leading-tight"><%= @training.title %></h1>
       <h1 class="subtitle-body-large mb-8"><%= @training.headline.capitalize %></h1>
       <div class="h-48 lg:h-64 rounded-lg overflow-hidden mb-8">
         <img class="w-full" src="https://images.medicaldaily.com/sites/medicaldaily.com/files/2014/04/13/smile.jpg" alt="">
@@ -50,7 +50,7 @@
           </div>
         </div>
         <div class="hidden lg:block btn bg-white text-black inline-block mb-8">acheter</div>
-        <div class="btn bg-gray-800 text-white inline-block">être rappelé par un expert formateur</div>
+        <div id="training-callback-open" class="btn bg-gray-800 text-white inline-block cursor-pointer">être rappelé par un expert formateur</div>
       </div>
     </div>
 
@@ -151,5 +151,7 @@
       </div>
     </div>
   </div>
-
 </div>
+
+
+<%= render partial: 'components/callback_modal', locals: { callback_form_submission: @callback_form_submission, training_id: @training.id  } %>

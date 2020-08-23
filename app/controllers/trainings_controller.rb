@@ -1,4 +1,7 @@
 class TrainingsController < ApplicationController
+  before_action :set_callback_form_submission, only: [:show]
+
+
   def index
     @category = Category.find_by(name: trainings_params[:cat])
     @category ||= NullCategory.new
@@ -16,5 +19,9 @@ class TrainingsController < ApplicationController
 
   def training_params
     params.permit(:id)
+  end
+
+  def set_callback_form_submission
+    @callback_form_submission = CallbackFormSubmission.new
   end
 end
