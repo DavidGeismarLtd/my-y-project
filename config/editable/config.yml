@@ -66,9 +66,9 @@ pages:
       about_description:
         kind: text
         value: Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-        about_image:
-          kind: image
-          value: /assets/home-hero.jpg
+      about_image:
+        kind: image
+        value: /assets/home-hero.jpg
       values_title:
         kind: text
         value: Nos valeurs
@@ -102,15 +102,24 @@ pages:
       chapter_1_title:
         kind: text
         value: chapter 1
+      chapter_1_image:
+        kind: image
+        value: /assets/home-hero.jpg
       chapter_1_description:
         kind: text
         value: Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
       chapter_2_title:
         kind: text
         value: Chapter 2
+      chapter_2_image:
+        kind: image
+        value: /assets/home-hero.jpg
       chapter_2_description:
         kind: text
         value: Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+      training_categories_title:
+        kind: text
+        value: Les différentes catégories de formation
     contact:
       page_title:
         kind: text
