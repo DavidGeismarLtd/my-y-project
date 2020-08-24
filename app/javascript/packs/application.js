@@ -20,6 +20,7 @@ import defaultTheme from 'medium-editor/dist/css/themes/default.min.css';
 import 'medium-editor/dist/css/medium-editor.min.css';
 import * as editor from './mediumEditor';
 import FileUpload from './fileUpload';
+import UpdateQuery from './updateQuery';
 import ContentEditable from './contentEditable';
 
 document.addEventListener("turbolinks:load", function(event) {
@@ -77,5 +78,6 @@ document.addEventListener("turbolinks:load", function(event) {
     element.addEventListener('mouseout', () => hideElementUploader(element))
   }
   // editable content
-  new ContentEditable('.editable-text', 'blur').init()
+  const callback = (element) => new UpdateQuery(element).init()
+  new ContentEditable('.editable-text', 'blur', callback).init()
 });

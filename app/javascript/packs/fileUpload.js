@@ -13,7 +13,7 @@ class FileUpload {
       if(error){
         console.log(error)
       } else {
-        axios.patch(this.route, {
+        axios.patch(`${this.route}.js`, {
           editable_field: {
             image: blob.signed_id
           },

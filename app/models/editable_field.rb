@@ -13,6 +13,10 @@ class EditableField < ApplicationRecord
     kind == 'image'
   end
 
+  def image_url
+    image&.attachment&.service_url
+  end
+  
   def is_background_image?
     kind == 'background_image'
   end

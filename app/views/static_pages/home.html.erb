@@ -1,4 +1,4 @@
-<section <%= data_editables @editable_fields['hero_background_image'] %> class='text-center py-12 px-8 bg-cover bg-center bg-nor-repeat <%= editable_image_class %>' style="background-image: linear-gradient(90deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0.5) 100%), url(<%=  @editable_fields['hero_background_image'].value %>);">
+<section <%= data_editables @editable_fields['hero_background_image'] %> class='text-center py-12 px-8 bg-cover bg-center bg-nor-repeat <%= editable_image_class %>' style="background-image: linear-gradient(90deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0.5) 100%), url(<%=  @editable_fields['hero_background_image'].instance.image_url %>);">
   <h1 class="heading1 text-black max-w-5xl m-auto <%= editable_text_class %>" <%= data_editables @editable_fields['hero_title']  %>><%= raw @editable_fields['hero_title'].value %></h1>
   <div class='text-black text-lg font-light m-auto max-w-md mt-8 <%= editable_text_class %>' <%= data_editables @editable_fields['hero_subtitle']  %>><p><%= raw  @editable_fields['hero_subtitle'].value %></p></div>
 </section>
@@ -98,7 +98,7 @@
     </div>
     <div class='px-8 mt-6 py-8 lg:w-1/2 flex flex-col items-start justify-around'>
       <div class="scientific-comity-img <%= editable_image_class %> overlay-hidden" <%= data_editables @editable_fields['scientific_comity_image']  %>>
-        <img src="<%= @editable_fields['scientific_comity_image'].value %>" class='h-full'>
+        <img src="<%= @editable_fields['scientific_comity_image'].instance.image_url %>" class='h-full'>
       </div>
       <h3 class='heading3 mt-6 text-black <%= editable_text_class %>' <%= data_editables @editable_fields['scientific_comity_title']  %>><%= raw @editable_fields['scientific_comity_title'].value %></h3>
       <div class='text-gray-700 max-w-sm <%= editable_text_class %>' <%= data_editables @editable_fields['scientific_comity_description'] %>><p><%= raw @editable_fields['scientific_comity_description'].value %></p></div>
