@@ -771,6 +771,9 @@ module.exports = {
   },
   corePlugins: {},
   plugins: [],
+  purge:    {
+    content: ['./app/views/**/*.html.erb'],
+  },
   experimental: {
     applyComplexClasses: true,
   },
