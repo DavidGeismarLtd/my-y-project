@@ -7,4 +7,6 @@ class StaticPagesController < ApplicationController
     @categories = Category.all
     @featured_trainings = Training.featured
   end
+
+  def thank_you;  end
 end
