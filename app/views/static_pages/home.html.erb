@@ -98,7 +98,7 @@
       </div>
     </div>
     <div class='px-8 mt-6 py-8 lg:w-1/2 flex flex-col items-start justify-around'>
-      <div class="h-full scientific-comity-img <%= editable_image_class %> overlay-hidden" <%= data_editables @editable_fields['scientific_comity_image']  %>>
+      <div class="scientific-comity-img <%= editable_image_class %> overlay-hidden" <%= data_editables @editable_fields['scientific_comity_image']  %>>
         <img src="<%= @editable_fields['scientific_comity_image'].instance.image_url %>" class='h-full'>
       </div>
       <h3 class='heading3 mt-6 text-black <%= editable_text_class %>' <%= data_editables @editable_fields['scientific_comity_title']  %>><%= raw @editable_fields['scientific_comity_title'].value %></h3>
