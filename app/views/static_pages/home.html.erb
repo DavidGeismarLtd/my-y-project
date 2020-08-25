@@ -27,7 +27,7 @@
             </svg>
             <%= category.name.capitalize %>
           </h3>
-          <div class='<%= editable_text_class %>' <%= data_editable_model 'category' %> <%= data_editable_route(category_path(category)) %> <%= data_editable_param('description') %>>  <p><%= raw category.description %></p></div>
+          <div class='<%= editable_text_class %>' <%= data_editables @editable_fields['category'][category.label] %>  <p><%= raw category.description %></p></div>
         </div>
         <%= link_to 'Découvrir', trainings_path(cat: category.name), class: 'p-4 bg-gray-700 text-white uppercase rounded text-center mt-8 self-center' %>
       </div>

@@ -2,7 +2,9 @@ class ContactFormSubmissionsController < ApplicationController
   before_action :set_contact_form_submission, only: [:new]
 
   def new
-    @editable_fields = EditableFieldsCollection.new(Page.find_by_name('contact').editable_fields).collection
+    @editable_fields = EditableFieldsCollection.new({
+      value: Page.find_by_name('contact').editable_fields
+    })
   end
 
   def create
