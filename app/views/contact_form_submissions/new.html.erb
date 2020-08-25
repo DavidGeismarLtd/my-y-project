@@ -1,20 +1,18 @@
 <% title 'Contact' %>
 <div class="boxed">
-  <h1 class="heading1 mb-5">Contactez-nous</h1>
+  <h1 class="heading1 mb-5 <%= editable_text_class %>" <%= data_editables @editable_fields['page_title']  %>><%= raw @editable_fields['page_title'].value %></h1>
   <div class="flex">
     <div class="w-full flex flex-col">
       <div class="w-full">
-        <h2 class="heading3">Une équipe à votre écoute</h2>
-        <p class='mb-10'>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-          Cras ex felis, sollicitudin hendrerit elit a, scelerisque fringilla odio.
-          Nunc dapibus viverra libero, efficitur malesuada felis gravida et. Nunc ut metus nec leo venenatis fringilla.
-        </p>
+        <h2 class="heading3 <%= editable_text_class %>" <%= data_editables @editable_fields['page_subtitle_1'] %>><%= raw @editable_fields['page_subtitle_1'].value %></h2>
+        <div class='mb-10 <%= editable_text_class %>' <%= data_editables @editable_fields['page_description_1'] %>>
+          <p><%= raw @editable_fields['page_description_1'].value %></p>
+        </div>
       </div>
 
       <div id="mobile-contact-form" class="w-full lg:hidden">
-        <h2 class="heading3">Formulaire de contact</h2>
-        <p class='mb-12'>Lorem ipsum dolor sit amet, consectetur adipiscing elit. </p>
+        <h2 class="heading3 <%= editable_text_class %>" <%= data_editables @editable_fields['contact_subtitle'] %>><%= raw @editable_fields['contact_subtitle'].value %></h2>
+        <div class='mb-12 <%= editable_text_class %>' <%= data_editables @editable_fields['contact_description'] %>><p><%= raw @editable_fields['contact_description'].value %></p></div>
         <%= form_with scope: :contact_form_submission, model: @contact_form_submission, url: contact_form_submissions_path, class: "mb-12 text-center" do |f| %>
           <%= f.text_field :last_name, placeholder: "Nom de famille*", class: "w-full rounded-lg p-2 mb-6 border border-solid border-grey-600 focus:border-2 focus:border-black" %>
           <%= f.text_field :first_name, placeholder: "Prénom*", class: "w-full rounded-lg p-2 mb-6 border border-solid border-grey-600 focus:border-2 focus:border-black" %>
@@ -24,36 +22,36 @@
         <% end %>
       </div>
       <div id="social-blocks">
-        <h2 class="heading3">Suivez-nous sur les réseaux sociaux</h2>
+        <h2 class="heading3 <%= editable_text_class %>" <%= data_editables @editable_fields['socials_subtitle'] %>><%= raw @editable_fields['socials_subtitle'].value %></h2>
         <div id="facebook-block" class="flex pb-12">
           <div id=facebook-icon class="pr-8 pt-2">
             <svg width="45" height="44" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M43.5 22.128C43.5 10.456 34.1 1 22.5 1s-21 9.456-21 21.128C1.5 32.673 9.18 41.414 19.219 43V28.235h-5.335v-6.107h5.335v-4.655c0-5.295 3.133-8.22 7.931-8.22 2.299 0 4.702.413 4.702.413v5.197h-2.649c-2.608 0-3.422 1.628-3.422 3.3v3.965h5.824l-.931 6.107H25.78V43C35.821 41.414 43.5 32.673 43.5 22.128z" stroke="#454545" stroke-width="2" stroke-linejoin="round"/></svg>
           </div>
           <div id="facebook-text">
-            <p class="font-bold pb-4">Sur Facebook, trouvez ceci.</>
-            <p class="pb-4">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+            <div class="font-bold pb-4 <%= editable_text_class %>" <%= data_editables @editable_fields['facebook_subtitle'] %>><p><%= raw @editable_fields['facebook_subtitle'].value %></p></div>
+            <div class="pb-4 <%= editable_text_class %>" <%= data_editables @editable_fields['facebook_description'] %>><p><%= raw @editable_fields['facebook_description'].value %></p></div>
             <a class="link" href="">Accéder à la page</a>
           </div>
         </div>
-  
+
         <div id="youtube-block" class="flex pb-12">
           <div id=youtube-icon class="pr-8 pt-2">
             <svg width="39" height="31" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M36.748 5.58c-.414-1.753-1.634-3.134-3.183-3.603-2.807-.852-14.065-.852-14.065-.852s-11.257 0-14.065.852c-1.549.469-2.769 1.85-3.183 3.604C1.5 8.76 1.5 15.392 1.5 15.392s0 6.633.752 9.811c.414 1.754 1.634 3.078 3.183 3.547 2.808.852 14.065.852 14.065.852s11.257 0 14.065-.852c1.549-.469 2.769-1.793 3.183-3.547.752-3.178.752-9.811.752-9.811s0-6.632-.752-9.811zm-20.93 15.834V9.37l9.41 6.022-9.41 6.022z" stroke="#454545" stroke-width="2" stroke-linejoin="round"/></svg>
           </div>
           <div id="youtube-text">
-            <p class="font-bold pb-4">Sur youtube, trouvez ceci.</>
-            <p class="pb-4">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+            <div class="font-bold pb-4 <%= editable_text_class %>" <%= data_editables @editable_fields['youtube_subtitle'] %>><p><%= raw @editable_fields['youtube_subtitle'].value %></p></div>
+            <div class="pb-4 <%= editable_text_class %>" <%= data_editables @editable_fields['youtube_description'] %>><p><%= raw @editable_fields['youtube_description'].value %></p></div>
             <a class="link" href="">Accéder à la page</a>
           </div>
         </div>
-  
+
         <div id="twitter-block" class="flex pb-12">
           <div id=twitter-icon class="pr-8 pt-2">
             <svg width="35" height="29" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M32.104 3.975l-.01.004c.21-.385.385-.792.52-1.217a1 1 0 00-1.464-1.164 11.11 11.11 0 01-3.074 1.252A7.134 7.134 0 0023.268 1a7.146 7.146 0 00-7.142 7.453A16.468 16.468 0 015.37 2.493a1 1 0 00-1.64.126 7.102 7.102 0 00-.974 3.607c0 1.209.3 2.349.831 3.349a1 1 0 00-.869.991v.076c0 2.168.958 4.104 2.473 5.414a.997.997 0 00-.274 1.04 7.151 7.151 0 004.094 4.423 11.34 11.34 0 01-5.026 1.163c-.489 0-.924-.019-1.37-.07a1 1 0 00-.656 1.834 18.375 18.375 0 009.983 2.92c11.974 0 18.493-9.936 18.493-18.494v-.015-.303a14.247 14.247 0 002.89-3.094 1 1 0 00-1.22-1.485z" stroke="#454545" stroke-width="2" stroke-linejoin="round"/></svg>
           </div>
           <div id="twitter-text">
-            <p class="font-bold pb-4">Sur twitter, trouvez ceci.</>
-            <p class="pb-4">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+            <div class="font-bold pb-4 <%= editable_text_class %>" <%= data_editables @editable_fields['twitter_subtitle'] %>><p><%= @editable_fields['twitter_subtitle'].value %></p></div>
+            <div class="pb-4 <%= editable_text_class %>" <%= data_editables @editable_fields['twitter_description'] %>><p><%= raw @editable_fields['twitter_description'].value %></p></div>
             <a class="link" href="">Accéder à la page</a>
           </div>
         </div>
@@ -61,8 +59,8 @@
     </div>
     <div class="hidden lg:block pl-12">
       <div id="desktop-contact-form" class="hidden lg:block">
-        <h2 class="heading3">Formulaire de contact</h2>
-        <p class='mb-12'>Lorem ipsum dolor sit amet, consectetur adipiscing elit. </p>
+        <h2 class="heading3 <%= editable_text_class %>" <%= data_editables @editable_fields['contact_subtitle'] %>><%= raw @editable_fields['contact_subtitle'].value %></h2>
+        <div class='mb-12 <%= editable_text_class %>' <%= data_editables @editable_fields['contact_description'] %>><p><%= raw @editable_fields['contact_description'].value %></p></div>
         <%= form_with scope: :contact_form_submission, model: @contact_form_submission, url: contact_form_submissions_path, class: "mb-12 text-center" do |f| %>
           <%= f.text_field :last_name, placeholder: "Nom de famille*", class: "w-full rounded-lg p-2 mb-6 border border-solid border-grey-600 focus:border-2 focus:border-black" %>
           <%= f.text_field :first_name, placeholder: "Prénom*", class: "w-full rounded-lg p-2 mb-6 border border-solid border-grey-600 focus:border-2 focus:border-black" %>

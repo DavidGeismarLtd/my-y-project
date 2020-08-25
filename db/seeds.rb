@@ -1,7 +1,22 @@
 Training.delete_all
 Trainer.delete_all
 Category.delete_all
+EditableField.delete_all
+Page.delete_all
 
+
+Admin.create([
+  {
+    email: 'david@zedental.com',
+    password: 'password',
+    password_confirmation: 'password',
+  },
+  {
+    email: 'manu@zedental.com',
+    password: 'password',
+    password_confirmation: 'password',
+  }
+])
 3.times do
   Trainer.create(
     first_name: Faker::Name.first_name,
@@ -10,7 +25,6 @@ Category.delete_all
     bio: Faker::Hipster.paragraph(sentence_count: 2, supplemental: true, random_sentences_to_add: 4)
   )
 end
-
 
 Category.create([
   {
@@ -41,4 +55,24 @@ Category.create([
     category_id: Category.ids.sample,
     featured: [true, false].sample
   )
+end
+
+
+editable_config_path = Rails.root.join('config', 'editable', 'config.yml')
+editables = YAML::load(File.open(editable_config_path.to_s))
+
+editables["pages"].each do |page_name, page_config|
+  page = Page.create(
+    name: page_name,
+    description: page_config["description"],
+    kind: page_config["kind"]
+  )
+  page_config["fields"].each do |field_name, field_config|
+    EditableField.create({
+      label: field_name,
+      kind: field_config['kind'],
+      value: field_config['value'],
+      page_id: page.id,
+    })
+  end
 end

@@ -14,7 +14,6 @@ ActiveRecord::Schema.define(version: 2020_08_25_104153) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
-
   create_table "callback_form_submissions", force: :cascade do |t|
     t.string "first_name"
     t.string "last_name"
@@ -22,6 +21,38 @@ ActiveRecord::Schema.define(version: 2020_08_25_104153) do
     t.string "message"
     t.string "phone_number"
     t.bigint "training_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["training_id"], name: "index_callback_form_submissions_on_training_id"
+  end
+  
+  create_table "active_storage_attachments", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "record_type", null: false
+    t.bigint "record_id", null: false
+    t.bigint "blob_id", null: false
+    t.datetime "created_at", null: false
+    t.index ["blob_id"], name: "index_active_storage_attachments_on_blob_id"
+    t.index ["record_type", "record_id", "name", "blob_id"], name: "index_active_storage_attachments_uniqueness", unique: true
+  end
+
+  create_table "active_storage_blobs", force: :cascade do |t|
+    t.string "key", null: false
+    t.string "filename", null: false
+    t.string "content_type"
+    t.text "metadata"
+    t.bigint "byte_size", null: false
+    t.string "checksum", null: false
+    t.datetime "created_at", null: false
+    t.index ["key"], name: "index_active_storage_blobs_on_key", unique: true
+  end
+
+  create_table "admins", force: :cascade do |t|
+    t.string "email", default: "", null: false
+    t.string "encrypted_password", default: "", null: false
+    t.string "reset_password_token"
+    t.datetime "reset_password_sent_at"
+    t.datetime "remember_created_at"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.index ["training_id"], name: "index_callback_form_submissions_on_training_id"
@@ -86,6 +117,7 @@ ActiveRecord::Schema.define(version: 2020_08_25_104153) do
     t.index ["trainer_id"], name: "index_trainings_on_trainer_id"
   end
 
+  add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "callback_form_submissions", "trainings"
   add_foreign_key "editable_fields", "pages"
   add_foreign_key "trainings", "categories"

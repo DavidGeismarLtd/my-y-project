@@ -15,3 +15,72 @@
   position: absolute;
   z-index: -1;
 }
+
+.card {
+  width: 311px;
+}
+.carousel-card {
+  height: 29rem;
+}
+
+.card-image {
+  height: 311px;
+}
+
+.scientific-comity-img {
+  width: 330px;
+  height: 270px;
+}
+
+#editable-fields-save {
+  position: absolute;
+  z-index: 10;
+}
+
+.editor-icon {
+  position: absolute;
+  top: 0px;
+  right: 5px;
+  font-size: 35px;
+  color: green;
+  cursor: pointer;
+}
+
+.upload-img-icon {
+  position: absolute;
+  top: 0px;
+  right: 5px;
+  font-size: 35px;
+  color: green;
+  cursor: pointer;
+}
+
+.editable {
+  position: relative;
+}
+
+.editable:focus {
+  outline: none ;
+}
+
+.editable:hover {
+  border: 1px solid black ;
+}
+
+.editable-image {
+  position: relative;
+}
+
+.editable-image:focus {
+  outline: none ;
+}
+
+.editable-image:hover {
+  border: 1px solid black ;
+}
+
+
+.cloudinary-fileupload {
+  position: absolute;
+  opacity: 0;
+}
