@@ -72,7 +72,7 @@ document.addEventListener("turbolinks:load", function(event) {
   }
 
   // editable image
-  var editableImages = document.querySelectorAll('.editable-image');
+  const editableImages = document.querySelectorAll('.editable-image');
   for (const element of editableImages) {
     element.addEventListener('mouseover', () => hideOrInsertImgUploader(element))
     element.addEventListener('mouseout', () => hideElementUploader(element))
