@@ -25,7 +25,7 @@ import ContentEditable from './contentEditable';
 
 document.addEventListener("turbolinks:load", function(event) {
   var removeLoader = (element) => {
-    element.querySelector('.fa-circle-notch').remove()
+    element.querySelector('#loader').remove()
   }
 
   const insertLoader = (element) => {
