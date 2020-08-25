@@ -1,4 +1,9 @@
+
 <% title "Formation #{@training.title}" %>
+                     
+<% content_for(:head) do %>
+  <script src="https://js.stripe.com/v3/"></script>
+<% end %>
 
 <div class="boxed mt-12 lg-mt-">
   <div class="flex lg:flex-row flex-wrap">
@@ -51,8 +56,14 @@
             Argument 4 expliqué
           </div>
         </div>
-        <div class="hidden lg:block btn bg-white text-black inline-block mb-8">acheter</div>
-        <div id="training-callback-open" class="btn bg-gray-800 text-white inline-block cursor-pointer">être rappelé par un expert formateur</div>
+        <button
+          id="checkout-button"
+          data-training-id="<%= @training.id %>"
+          class="hidden lg:block btn bg-white text-black inline-block mb-8"
+        >
+          acheter
+        </button>
+        <button id="training-callback-open" class="btn bg-gray-800 text-white inline-block">être rappelé par un expert formateur</button>
       </div>
     </div>
 
@@ -61,15 +72,15 @@
     <div class="w-full lg:w-2/3 pr-4 order-3">
       <h2 class="heading2 mb-8">Description de la formation</h2>
       <div class="mb-8"><%= @training.description %></div>
-      <div class="flex mb-8">
-        <div>
+      <div class="flex flex-wrap mb-8">
+        <div class="w-full lg:w-1/2 pb-8 lg:pb-0">
           <h3 class="heading3">Objectifs</h3>
           <ul class="list-disc  ml-4">
             <li>In eget blandit ante, eu consectetur risus. Nulla laoreet lorem massa, id interdum</li>
             <li>In eget blandit anteet mauris ac tristique.</li>
           </ul>
         </div>
-        <div class="lg:ml-2">
+        <div class="w-full lg:w-1/2 lg:pl-2">
           <h3 class="heading3">Pré-requis</h3>
           <ul class="list-disc ml-4">
             <li>In eget blandit ante, eu consectetur risus. Nulla </li>
@@ -143,13 +154,14 @@
       Acheter cette formation
     </div>
 
-
-
     <!-- Recommandation ---->
     <div class="w-full lg:w-1/3 order-6">
       <div class="lg:ml-4">
-        <h3 class="heading3">Un DPC qui pourrait aussi vous intéresser</h3>
-        <%= render partial: 'components/small_card', locals: { training: Training.where.not(id: @training.id).last } %>
+        <% recomendation = Training.where.not(id: @training.id).last %>
+        <% if recomendation %>
+          <h3 class="heading3">Un DPC qui pourrait aussi vous intéresser</h3>
+          <%= render partial: 'components/small_card', locals: { training: recomendation } %>
+        <% end %>
       </div>
     </div>
   </div>
@@ -157,3 +169,6 @@
 
 
 <%= render partial: 'components/callback_modal', locals: { callback_form_submission: @callback_form_submission, training_id: @training.id  } %>
+<% content_for :javascripts do %>
+  <%= javascript_pack_tag('stripe') %>
+<% end %>
