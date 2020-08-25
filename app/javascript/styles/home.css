@@ -82,5 +82,7 @@
 
 .cloudinary-fileupload {
   position: absolute;
+  right: 0px;
   opacity: 0;
+  pointer: cursor;
 }
