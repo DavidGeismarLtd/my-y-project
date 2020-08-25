@@ -10,7 +10,6 @@ class UpdateQuery {
   }
 
   init(){
-
     axios.patch(`${this.route}.${this.format}`, {
       [this.model]: {
         [this.param]: this.content,
