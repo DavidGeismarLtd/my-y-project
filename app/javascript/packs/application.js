@@ -37,7 +37,7 @@ document.addEventListener("turbolinks:load", function(event) {
     const targetElement = event.target.parentElement.parentElement
     targetElement.firstElementChild.classList.add('invisible')
     insertLoader(targetElement)
-    var file = event.target.files[0]
+    const file = event.target.files[0]
     var callback = (res) => {
       removeLoader(targetElement);
       eval(res.data);
