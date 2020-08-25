@@ -1,0 +1,3 @@
+.big-card {
+  @apply w-full p-8 shadow-lg rounded-lg bg-white;
+}

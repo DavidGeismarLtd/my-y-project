@@ -1,14 +1,11 @@
 .btn {
-  @apply text-white uppercase rounded-lg px-8 py-4 shadow-lg tracking-wide;
+  @apply text-white uppercase rounded-lg px-6 py-2 shadow-lg tracking-wide sm:px-8 sm:py-4;
 }
 
 .btn-black {
   @apply bg-black;
 }
 
-
-@media only screen and  (min-width: 1024px) {
-  .btn{
-
-  }
+.btn-gray {
+  @apply bg-gray-700
 }

@@ -1,3 +1,4 @@
+<% title 'About' %>
 <div class="boxed">
   <h1 class="heading1 mb-5 <%= editable_text_class %>" <%= data_editables @editable_fields['about_title'] %>><%= raw @editable_fields['about_title'].value %></h1>
   <section class='flex lg:flex-row flex-col'>
@@ -11,7 +12,7 @@
   </section>
   <section class='values'>
     <h2 class="heading2 mt-6 lg:mt-12 <%= editable_text_class %>" <%= data_editables @editable_fields['values_title'] %>><%= raw @editable_fields['values_title'].value %></h2>
-    <div class="flex flex-wrap lg:mt-20">
+    <div class="grid grid-cols-1 lg:grid-cols-2 lg:mt-20">
       <div class='value lg:mr-12'>
         <h3 class="heading3 <%= editable_text_class %>" <%= data_editables @editable_fields['value_1_title'] %>>
           <svg viewBox="0 0 26 27" fill="none" xmlns="http://www.w3.org/2000/svg" class='mr-3 h-8 lg:h-20 inline'>

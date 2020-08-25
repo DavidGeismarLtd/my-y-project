@@ -4,6 +4,30 @@
 
 @media screen and (min-width: 1024px) {
   .boxed {
+    @apply mx-32;
+  }
+}
+
+@media screen and (min-width: 1280px) {
+  .boxed {
     @apply mx-48;
   }
 }
+
+.boxed-cards {
+  @apply px-8;
+  margin: 0 -1rem;
+}
+
+@media screen and (min-width: 1024px) {
+  .boxed-cards {
+    @apply px-32;
+  }
+}
+
+@media screen and (min-width: 1280px) {
+  .boxed-cards {
+    @apply px-48;
+  }
+}
+

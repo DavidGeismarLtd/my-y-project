@@ -6,7 +6,8 @@ module.exports = {
   separator: ':',
   theme: {
     screens: {
-      sm: '640px',
+      xs: '320px',
+      sm: '375px',
       md: '768px',
       lg: '1024px',
       xl: '1280px',
@@ -150,6 +151,10 @@ module.exports = {
       '48': '12rem',
       '56': '14rem',
       '64': '16rem',
+      '80': '20rem',
+      '88': '22rem',
+      '100': '25rem',
+      '120': '30rem',
     },
     backgroundColor: theme => theme('colors'),
     backgroundOpacity: theme => theme('opacity'),
@@ -766,4 +771,10 @@ module.exports = {
   },
   corePlugins: {},
   plugins: [],
+  purge:    {
+    content: ['./app/views/**/*.html.erb'],
+  },
+  experimental: {
+    applyComplexClasses: true,
+  },
 }

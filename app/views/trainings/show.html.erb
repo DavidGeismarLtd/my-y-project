@@ -1,23 +1,86 @@
-<div class="boxed">
-  <div class="flex">
-    <div class="w-2/3 pr-4">
-      <div class="tag"><%= @training.category.name %></div>
-      <h1 class="heading1"><%= @training.title %></h1>
+
+<% title "Formation #{@training.title}" %>
+                     
+<% content_for(:head) do %>
+  <script src="https://js.stripe.com/v3/"></script>
+<% end %>
+
+<div class="boxed mt-12 lg-mt-">
+  <div class="flex lg:flex-row flex-wrap">
+      <!-- En tête ---->
+    <div class="w-full lg:w-2/3 pr-4 order-1">
+      <%= link_to @training.category.name, trainings_path(cat: @training.category.name ), class: "tag" %>
+      <h1 class="heading1 leading-tight"><%= @training.title %></h1>
       <h1 class="subtitle-body-large mb-8"><%= @training.headline.capitalize %></h1>
-      <div class="h-48 rounded-lg overflow-hidden mb-8">
+      <div class="h-48 lg:h-64 rounded-lg overflow-hidden mb-8">
         <img class="w-full" src="https://images.medicaldaily.com/sites/medicaldaily.com/files/2014/04/13/smile.jpg" alt="">
       </div>
+    </div>
+
+
+    <!-- Arguments et prix de la formation ---->
+    <div class="w-full lg:w-1/3 order-2">
+      <div class="bg-black rounded-lg p-8 mb-8 lg:ml-4">
+        <div class="hidden lg:block text-white subtitle-body-large text-4xl font-light mb-8">
+          <%= @training.price_in_cents / 100  %> €
+        </div>
+        <div class="flex mb-4">
+          <div class="mr-4">
+            <svg width="26" height="26" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13 7.667V13l4 4m8-4A12 12 0 11.998 13 12 12 0 0125 13z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="text-white">
+            Argument 1 expliqué
+          </div>
+        </div>
+        <div class="flex mb-4">
+          <div class="mr-4">
+            <svg width="26" height="24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.333 6.667h13.334H6.333zm0 5.333h5.334-5.334zM13 22.667l-5.333-5.334h-4A2.667 2.667 0 011 14.667V4a2.667 2.667 0 012.667-2.667h18.666A2.667 2.667 0 0125 4v10.667a2.667 2.667 0 01-2.667 2.666h-4L13 22.667z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="text-white">
+            Argument 2 expliqué
+          </div>
+        </div>
+        <div class="flex mb-4">
+          <div class="mr-4">
+            <svg width="26" height="24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.757 3.424a6 6 0 000 8.485L13 22.152l10.243-10.243a6 6 0 10-8.486-8.485L13 5.181l-1.757-1.757a6 6 0 00-8.486 0v0z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="text-white">
+            Argument 3 expliqué
+          </div>
+        </div>
+        <div class="flex mb-8">
+          <div class="mr-4">
+            <svg width="26" height="26" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 13l2.666 2.667L17 10.333m-9.554-7.07a4.56 4.56 0 002.595-1.075 4.56 4.56 0 015.918 0 4.56 4.56 0 002.594 1.075 4.56 4.56 0 014.184 4.184 4.56 4.56 0 001.075 2.594 4.56 4.56 0 010 5.918 4.56 4.56 0 00-1.075 2.594 4.56 4.56 0 01-4.184 4.184 4.56 4.56 0 00-2.595 1.075 4.56 4.56 0 01-5.917 0 4.56 4.56 0 00-2.595-1.075 4.56 4.56 0 01-4.184-4.184 4.56 4.56 0 00-1.074-2.594 4.56 4.56 0 010-5.918 4.56 4.56 0 001.074-2.594 4.56 4.56 0 014.184-4.184z" stroke="#F7FAFC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="text-white">
+            Argument 4 expliqué
+          </div>
+        </div>
+        <button
+          id="checkout-button"
+          data-training-id="<%= @training.id %>"
+          class="hidden lg:block btn bg-white text-black inline-block mb-8"
+        >
+          acheter
+        </button>
+        <button id="training-callback-open" class="btn bg-gray-800 text-white inline-block">être rappelé par un expert formateur</button>
+      </div>
+    </div>
+
+
+    <!-- Description de la formation ---->
+    <div class="w-full lg:w-2/3 pr-4 order-3">
       <h2 class="heading2 mb-8">Description de la formation</h2>
       <div class="mb-8"><%= @training.description %></div>
-      <div class="flex mb-8">
-        <div>
+      <div class="flex flex-wrap mb-8">
+        <div class="w-full lg:w-1/2 pb-8 lg:pb-0">
           <h3 class="heading3">Objectifs</h3>
           <ul class="list-disc  ml-4">
             <li>In eget blandit ante, eu consectetur risus. Nulla laoreet lorem massa, id interdum</li>
             <li>In eget blandit anteet mauris ac tristique.</li>
           </ul>
         </div>
-        <div>
+        <div class="w-full lg:w-1/2 lg:pl-2">
           <h3 class="heading3">Pré-requis</h3>
           <ul class="list-disc ml-4">
             <li>In eget blandit ante, eu consectetur risus. Nulla </li>
@@ -26,7 +89,29 @@
           </ul>
         </div>
       </div>
+    </div>
 
+    <!-- Le formateur ---->
+    <div class="w-full lg:w-1/3 order-4">
+      <div class="lg:ml-4">
+        <h2 class="heading2">Le formateur</h2>
+        <div class="flex mb-8">
+          <div class="overflow-hidden rounded-full h-12 w-12">
+            <img src="https://i.pinimg.com/236x/d5/1f/9c/d51f9c13c87f0de52c6cec818da13561.jpg" alt="">
+          </div>
+          <div class="pl-4">
+            <div class="font-bold"><%= @training.trainer.full_name %></div>
+            <div><%= @training.trainer.headline %></div>
+          </div>
+        </div>
+        <div class="mb-8">
+          <%= @training.trainer.bio %>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contenu de la formation ---->
+    <div class="w-full lg:w-2/3 pr-4 order-4">
       <h2 class="heading2">Contenu de la formation</h2>
       <div class="mb-8">
         <div class="uppercase tracking-wide text-gray-700 font-bold text-sm">partie 1</div>
@@ -64,64 +149,26 @@
         <div class="bg-gray-200 h-8 my-2 small p-2">Leçon #1 : le nom de la leçon</div>
       </div>
     </div>
-    <div class="w-1/3">
-      <div class="bg-black rounded-lg p-8 mb-8">
-        <div class="text-white subtitle-body-large text-4xl font-light mb-8">
-          <%= @training.price_in_cents / 100  %> €
-        </div>
-        <div class="flex mb-4">
-          <div class="mr-4">
-            <svg width="26" height="26" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13 7.667V13l4 4m8-4A12 12 0 11.998 13 12 12 0 0125 13z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <div class="text-white">
-            Argument 1 expliqué
-          </div>
-        </div>
-        <div class="flex mb-4">
-          <div class="mr-4">
-            <svg width="26" height="24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.333 6.667h13.334H6.333zm0 5.333h5.334-5.334zM13 22.667l-5.333-5.334h-4A2.667 2.667 0 011 14.667V4a2.667 2.667 0 012.667-2.667h18.666A2.667 2.667 0 0125 4v10.667a2.667 2.667 0 01-2.667 2.666h-4L13 22.667z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <div class="text-white">
-            Argument 2 expliqué
-          </div>
-        </div>
-        <div class="flex mb-4">
-          <div class="mr-4">
-            <svg width="26" height="24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.757 3.424a6 6 0 000 8.485L13 22.152l10.243-10.243a6 6 0 10-8.486-8.485L13 5.181l-1.757-1.757a6 6 0 00-8.486 0v0z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <div class="text-white">
-            Argument 3 expliqué
-          </div>
-        </div>
-        <div class="flex mb-8">
-          <div class="mr-4">
-            <svg width="26" height="26" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 13l2.666 2.667L17 10.333m-9.554-7.07a4.56 4.56 0 002.595-1.075 4.56 4.56 0 015.918 0 4.56 4.56 0 002.594 1.075 4.56 4.56 0 014.184 4.184 4.56 4.56 0 001.075 2.594 4.56 4.56 0 010 5.918 4.56 4.56 0 00-1.075 2.594 4.56 4.56 0 01-4.184 4.184 4.56 4.56 0 00-2.595 1.075 4.56 4.56 0 01-5.917 0 4.56 4.56 0 00-2.595-1.075 4.56 4.56 0 01-4.184-4.184 4.56 4.56 0 00-1.074-2.594 4.56 4.56 0 010-5.918 4.56 4.56 0 001.074-2.594 4.56 4.56 0 014.184-4.184z" stroke="#F7FAFC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <div class="text-white">
-            Argument 4 expliqué
-          </div>
-        </div>
 
-        <div class="btn bg-white text-black inline-block mb-8">acheter</div>
-        <div class="btn bg-gray-800 text-white inline-block">être rappelé par un expert formateur</div>
-      </div>
-      <h2 class="heading2">Le formateur</h2>
-      <div class="flex mb-8">
-        <div class="overflow-hidden rounded-full h-12 w-12">
-          <img src="https://i.pinimg.com/236x/d5/1f/9c/d51f9c13c87f0de52c6cec818da13561.jpg" alt="">
-        </div>
-        <div class="pl-4">
-          <div class="font-bold"><%= @training.trainer.full_name %></div>
-          <div><%= @training.trainer.headline %></div>
-        </div>
-      </div>
-      <div class="mb-8">
-        <%= @training.trainer.bio %>
-      </div>
-
-      <h3 class="heading3">Un DPC qui pourrait aussi vous intéresser</h3>
-      <%= render partial: 'components/small_card', locals: { training: Training.where.not(id: @training.id).last } %>
+    <div class="mx-auto my-12 btn btn-black lg:hidden order-5">
+      Acheter cette formation
     </div>
 
+    <!-- Recommandation ---->
+    <div class="w-full lg:w-1/3 order-6">
+      <div class="lg:ml-4">
+        <% recomendation = Training.where.not(id: @training.id).last %>
+        <% if recomendation %>
+          <h3 class="heading3">Un DPC qui pourrait aussi vous intéresser</h3>
+          <%= render partial: 'components/small_card', locals: { training: recomendation } %>
+        <% end %>
+      </div>
+    </div>
   </div>
 </div>
+
+
+<%= render partial: 'components/callback_modal', locals: { callback_form_submission: @callback_form_submission, training_id: @training.id  } %>
+<% content_for :javascripts do %>
+  <%= javascript_pack_tag('stripe') %>
+<% end %>

@@ -10,11 +10,22 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_08_20_124940) do
+ActiveRecord::Schema.define(version: 2020_08_25_104153) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
-
+  create_table "callback_form_submissions", force: :cascade do |t|
+    t.string "first_name"
+    t.string "last_name"
+    t.string "email"
+    t.string "message"
+    t.string "phone_number"
+    t.bigint "training_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["training_id"], name: "index_callback_form_submissions_on_training_id"
+  end
+  
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -44,8 +55,7 @@ ActiveRecord::Schema.define(version: 2020_08_20_124940) do
     t.datetime "remember_created_at"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.index ["email"], name: "index_admins_on_email", unique: true
-    t.index ["reset_password_token"], name: "index_admins_on_reset_password_token", unique: true
+    t.index ["training_id"], name: "index_callback_form_submissions_on_training_id"
   end
 
   create_table "categories", force: :cascade do |t|
@@ -108,6 +118,7 @@ ActiveRecord::Schema.define(version: 2020_08_20_124940) do
   end
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "callback_form_submissions", "trainings"
   add_foreign_key "editable_fields", "pages"
   add_foreign_key "trainings", "categories"
   add_foreign_key "trainings", "trainers"
