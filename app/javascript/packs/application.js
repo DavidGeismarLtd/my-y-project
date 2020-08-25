@@ -28,7 +28,7 @@ document.addEventListener("turbolinks:load", function(event) {
     element.querySelector('.fa-circle-notch').remove()
   }
 
-  var insertLoader = (element) => {
+  const insertLoader = (element) => {
     const loader = '<i class="fas fa-circle-notch fa-spin"></i>'
     element.insertAdjacentHTML('afterbegin', loader)
   }
