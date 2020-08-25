@@ -45,7 +45,7 @@ Category.create([
 ])
 
 5.times do
-  Training.create(
+  training = Training.create(
     title: Faker::Book.title,
     headline: Faker::Marketing.buzzwords,
     description: Faker::Lorem.paragraph(sentence_count: 2, supplemental: false, random_sentences_to_add: 4),
@@ -55,6 +55,8 @@ Category.create([
     category_id: Category.ids.sample,
     featured: [true, false].sample
   )
+  img_path =  Rails.root.join("app", "assets", "images", "card-image.jpg").to_s
+  training.image_cover.attach(io: File.open(img_path), filename: 'default.jpg', content_type: 'image/jpg')
 end
 
 
