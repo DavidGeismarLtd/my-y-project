@@ -1,8 +1,8 @@
-Training.delete_all
-Trainer.delete_all
-Category.delete_all
-EditableField.delete_all
-Page.delete_all
+Training.destroy_all
+Trainer.destroy_all
+Category.destroy_all
+EditableField.destroy_all
+Page.destroy_all
 
 
 Admin.create([
