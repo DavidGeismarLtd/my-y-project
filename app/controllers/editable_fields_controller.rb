@@ -1,5 +1,5 @@
 class EditableFieldsController < ApplicationController
-  skip_before_action :verify_authenticity_token, only: [:update]
+   protect_from_forgery unless: -> { request.format.json? }, only: [:update]
   def update
     respond_to do |format|
       @field = EditableField.find(params[:id])
