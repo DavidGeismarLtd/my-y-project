@@ -29,7 +29,7 @@ document.addEventListener("turbolinks:load", function(event) {
   }
 
   const insertLoader = (element) => {
-    const loader = '<i class="fas fa-circle-notch fa-spin"></i>'
+    const loader = '<i id="loader" class="fas fa-circle-notch fa-spin"></i>'
     element.insertAdjacentHTML('afterbegin', loader)
   }
 
