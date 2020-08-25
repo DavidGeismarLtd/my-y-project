@@ -1,7 +1,7 @@
 class StripeSessionsCreator
 
   def initialize(product_name, amount, quantity, host)
-    Stripe.api_key = ENV['STRIPE_SECRET_KEY']
+    Stripe.api_key = ENV.fetch('STRIPE_SECRET_KEY')
     @session = Stripe::Checkout::Session.create(
       payment_method_types: ['card'],
       line_items: [{
