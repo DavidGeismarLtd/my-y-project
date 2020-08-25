@@ -55,8 +55,8 @@ Category.create([
     category_id: Category.ids.sample,
     featured: [true, false].sample
   )
-  img_path =  Rails.root.join("app", "assets", "images", "card-image.jpg").to_s
-  training.image_cover.attach(io: File.open(img_path), filename: 'default.jpg', content_type: 'image/jpg')
+  file = URI.open("https://res.cloudinary.com/dockcyr0z/image/upload/v1598369435/vb13pcfoit64mylb2zzob0pzbt1n.jpg")
+  training.image_cover.attach(io: file, filename: 'default.jpg', content_type: 'image/jpg')
 end
 
 
