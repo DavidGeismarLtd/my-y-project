@@ -39,6 +39,7 @@ group :development, :test do
   gem 'capybara'
   gem 'selenium-webdriver'
   gem 'factory_bot'
+  gem 'dotenv-rails'
 end
 
 group :development do
