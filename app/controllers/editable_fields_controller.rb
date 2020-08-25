@@ -3,7 +3,6 @@ class EditableFieldsController < ApplicationController
   def update
     respond_to do |format|
       @field = EditableField.find(params[:id])
-      binding.pry
       if @field.update(editable_fields_params)
         if @field.image?
             format.js
