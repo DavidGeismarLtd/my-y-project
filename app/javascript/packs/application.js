@@ -51,7 +51,7 @@ document.addEventListener("turbolinks:load", function(event) {
                                 <i class="fas fa-cloud-upload-alt"></i>
                               </div>`
     element.insertAdjacentHTML('afterbegin', uploaderTemplate)
-    var uploader = element.querySelector('.cloudinary-fileupload')
+    const uploader = element.querySelector('.cloudinary-fileupload')
     uploader.addEventListener('change', (event) => uploadImage(event))
   }
 
