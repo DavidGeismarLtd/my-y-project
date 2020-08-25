@@ -1,9 +1,9 @@
 <div class="flex" >
-  <div class="w-full carousel-card z-10 bg-cover bg-center bg-nor-repeat" style="background-image: linear-gradient(90deg, rgba(255,255,255,1) 0%, rgba(255,255,255,0.6) 100%, rgba(0,212,255,1) 100%), url('<%= url_for(training.image_cover) %>'); filter: blur(3px); "></div>
+  <div class="w-full carousel-card z-10 bg-cover bg-center bg-nor-repeat" style="background-image: linear-gradient(90deg, rgba(255,255,255,1) 0%, rgba(255,255,255,0.6) 100%, rgba(0,212,255,1) 100%), url('<%= url_for_image(training, :image_cover) %>'); filter: blur(3px); "></div>
   <div class="absolute z-20 w-10/12 py-24 px-48">
     <div class="flex">
       <div class="mr-12 w-1/4">
-        <div class="bg-cover bg-center rounded" style="padding-top:100%; background-image: url(<%= image_path(url_for(training.image_cover))%>);" alt=""></div>
+        <div class="bg-cover bg-center rounded" style="padding-top:100%; background-image: url(<%= image_path(url_for_image(training, :image_cover))%>);" alt=""></div>
       </div>
       <div class="flex flex-col">
         <div class="tag self-start mb-4">
