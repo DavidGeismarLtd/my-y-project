@@ -57,9 +57,8 @@
           </div>
         </div>
         <button
-          id="checkout-button"
           data-training-id="<%= @training.id %>"
-          class="hidden lg:block btn bg-white text-black inline-block mb-8"
+          class="checkout-button hidden lg:block btn bg-white text-black inline-block mb-8"
         >
           acheter
         </button>
@@ -150,7 +149,10 @@
       </div>
     </div>
 
-    <div class="mx-auto my-12 btn btn-black lg:hidden order-5">
+    <div
+      data-training-id="<%= @training.id %>"
+      class="cursor-pointer checkout-button mx-auto my-12 btn btn-black lg:hidden order-5"
+    >
       Acheter cette formation
     </div>
 
