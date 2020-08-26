@@ -33,6 +33,11 @@ module EditableHelper
     "https://res.cloudinary.com/dockcyr0z/image/upload/v1598369435/vb13pcfoit64mylb2zzob0pzbt1n.jpg"
   end
 
+  def cloudinary_path(field, image_method = :image)
+    return cl_image_path(field.send(image_method).key) if field.send(image_method).attached?
+    "https://res.cloudinary.com/dockcyr0z/image/upload/v1598369435/vb13pcfoit64mylb2zzob0pzbt1n.jpg"
+  end
+
   def data_editables(data_editable)
     "data-editablemodel=#{data_editable.model} data-editableroute=#{data_editable.route} data-editableparam=#{data_editable.param}" if current_admin
   end
