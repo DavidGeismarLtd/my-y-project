@@ -1,10 +1,10 @@
 <% title 'Home' %>
-<section <%= data_editables @editable_fields['hero_background_image'] %> class='text-center py-12 px-8 bg-cover bg-center bg-nor-repeat <%= editable_image_class %>' style="background-image: linear-gradient(90deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0.5) 100%), url(<%=  cloudinary_path @editable_fields['hero_background_image'].instance %>);">
-  <h1 class="heading1 text-black max-w-5xl m-auto <%= editable_text_class %>" <%= data_editables @editable_fields['hero_title']  %>><%= raw @editable_fields['hero_title'].value %></h1>
-  <div class='text-black subtitle-body-large m-auto max-w-md mt-8 <%= editable_text_class %>' <%= data_editables @editable_fields['hero_subtitle']  %>><p><%= raw  @editable_fields['hero_subtitle'].value %></p></div>
+<section <%= data_editables @editables['hero_background_image'] %> class='text-center py-12 px-8 bg-cover bg-center bg-nor-repeat <%= editable_image_class %>' style="background-image: linear-gradient(90deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0.5) 100%), url(<%=  cloudinary_path @editables['hero_background_image'].instance %>);">
+  <h1 class="heading1 text-black max-w-5xl m-auto <%= editable_text_class %>" <%= data_editables @editables['hero_title']  %>><%= raw @editables['hero_title'].value %></h1>
+  <div class='text-black subtitle-body-large m-auto max-w-md mt-8 <%= editable_text_class %>' <%= data_editables @editables['hero_subtitle']  %>><p><%= raw  @editables['hero_subtitle'].value %></p></div>
 </section>
 <section class='px-8 lg:hidden'>
-  <h3 class='heading3 text-black mt-12 <%= editable_text_class %>' <%= data_editables @editable_fields['training_category_section_title']  %>><%= raw @editable_fields['featured_trainings_section_title'].value %></h3>
+  <h3 class='heading3 text-black mt-12 <%= editable_text_class %>' <%= data_editables @editables['training_category_section_title']  %>><%= raw @editables['featured_trainings_section_title'].value %></h3>
   <div class="swiper-container-mobile">
       <div class="swiper-wrapper">
         <% Training.featured.each do |featured_training| %>
@@ -35,7 +35,7 @@
   </div>
 </section>
 <section class='hidden lg:block'>
-  <h3 class='px-8 heading3 text-black mt-12 ml-48 <%= editable_text_class %>' <%= data_editables @editable_fields['featured_trainings_section_title']  %>><%= raw @editable_fields['featured_trainings_section_title'].value %></h3>
+  <h3 class='px-8 heading3 text-black mt-12 ml-48 <%= editable_text_class %>' <%= data_editables @editables['featured_trainings_section_title']  %>><%= raw @editables['featured_trainings_section_title'].value %></h3>
   <div class="swiper-container-desktop">
       <div class="swiper-wrapper">
         <% @featured_trainings.each do |featured_training| %>
@@ -98,8 +98,8 @@
       </div>
     </div>
     <div class='px-8 mt-6 py-8 lg:w-1/2 flex flex-col items-start justify-around'>
-      <div class="scientific-comity-img <%= editable_image_class %> overlay-hidden" <%= data_editables @editable_fields['scientific_comity_image']  %>>
-        <img src="<%= cloudinary_path @editable_fields['scientific_comity_image'].instance %>" class='h-full'>
+      <div class="scientific-comity-img <%= editable_image_class %> overlay-hidden" <%= data_editables @editables['scientific_comity_image']  %>>
+        <img src="<%= cloudinary_path @editables['scientific_comity_image'].instance %>" class='h-full'>
       </div>
       <h3 class='heading3 mt-6 text-black <%= editable_text_class %>' <%= data_editables @editables['scientific_comity_title']  %>><%= raw @editables['scientific_comity_title'].value %></h3>
       <div class='text-gray-700 max-w-sm <%= editable_text_class %>' <%= data_editables @editables['scientific_comity_description'] %>><p><%= raw @editables['scientific_comity_description'].value %></p></div>
