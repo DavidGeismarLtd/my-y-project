@@ -15,10 +15,22 @@ class UploadField {
     this.setup();
   }
 
-  ref(){
-    this.parent.querySelector('.upload-img-icon')
+  isPresent() {
+    this.ref() ? true : false
   }
-  
+
+  show(){
+    this.ref().classList.remove('invisible')
+  }
+
+  hide(){
+    this.ref() ? this.ref().classList.add('invisible') : null
+  }
+
+  ref(){
+    return this.parent.querySelector('.upload-img-icon')
+  }
+
   insert(){
     this.parent.insertAdjacentHTML('afterbegin', this.template)
   }
@@ -31,7 +43,7 @@ class UploadField {
   remove(){
     this.parent.querySelector('#loader').remove()
   }
-
+  // TODO extract this into its own class too
   uploadImage(event){
     const targetElement = event.target.parentElement.parentElement
     targetElement.firstElementChild.classList.add('invisible')
