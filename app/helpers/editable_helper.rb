@@ -4,14 +4,6 @@ module EditableHelper
     "data-editableid= #{@editable_fields.id(label)}" if current_admin
   end
 
-  def editable_text_class
-    'editable editable-text' if current_admin
-  end
-
-  def editable_image_class
-    'editable-image' if current_admin
-  end
-
   def editable_model_class
     'editable editable-model' if current_admin
   end
