@@ -15,6 +15,16 @@ Admin.create([
     email: 'manu@zedental.com',
     password: 'password',
     password_confirmation: 'password',
+  },
+  {
+    email: 'daviddjian@zedental.com',
+    password: 'password',
+    password_confirmation: 'password',
+  },
+  {
+    email: 'axelassouline@zedental.com',
+    password: 'password',
+    password_confirmation: 'password',
   }
 ])
 3.times do
