@@ -80,5 +80,5 @@ document.addEventListener("turbolinks:load", function(event) {
   }
   // editable content
   const callback = (element) => new UpdateQuery(element).init()
-  new ContentEditable('.editable-text', 'blur', callback).init()
+  new ContentEditable('[data-editablekind="text"]', 'blur', callback).init()
 });

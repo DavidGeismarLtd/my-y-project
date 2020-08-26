@@ -55,15 +55,15 @@
   cursor: pointer;
 }
 
-.editable {
+*[data-editablekind] {
   position: relative;
 }
 
-.editable:focus {
+*[data-editablekind]:focus {
   outline: none ;
 }
 
-.editable:hover {
+*[data-editablekind]:hover {
   border: 1px solid black ;
 }
 
