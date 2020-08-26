@@ -22,6 +22,7 @@ import * as editor from './mediumEditor';
 import FileUpload from './fileUpload';
 import UpdateQuery from './updateQuery';
 import ContentEditable from './contentEditable';
+import * as swiper from './swiper';
 
 document.addEventListener("turbolinks:load", function(event) {
   var removeLoader = (element) => {
