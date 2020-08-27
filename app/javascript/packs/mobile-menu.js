@@ -1,8 +1,14 @@
-document.addEventListener("turbolinks:load", (event) => {
-  document.getElementById("close-mobile-menu").addEventListener("click", (event) => {
-    document.getElementById("mobile-menu").classList.add('hidden');
+document.addEventListener("turbolinks:load", function() {
+
+  const mobileMenu = document.getElementById("mobile-menu");
+  const closeMobileMenu = document.getElementById("close-mobile-menu");
+  const openMobileMenu = document.getElementById("open-mobile-menu");
+  console.log(openMobileMenu);
+
+  closeMobileMenu.addEventListener("click", () => {
+    mobileMenu.classList.add('hidden');
   })
-  document.getElementById("open-mobile-menu").addEventListener("click", (event) => {
-    document.getElementById("mobile-menu").classList.remove('hidden');
+  openMobileMenu.addEventListener("click", () => {
+    mobileMenu.classList.remove('hidden');
   })
 });
