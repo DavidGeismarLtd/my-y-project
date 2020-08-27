@@ -3,7 +3,6 @@ document.addEventListener("turbolinks:load", function() {
   const mobileMenu = document.getElementById("mobile-menu");
   const closeMobileMenu = document.getElementById("close-mobile-menu");
   const openMobileMenu = document.getElementById("open-mobile-menu");
-  console.log(openMobileMenu);
 
   closeMobileMenu.addEventListener("click", () => {
     mobileMenu.classList.add('hidden');
