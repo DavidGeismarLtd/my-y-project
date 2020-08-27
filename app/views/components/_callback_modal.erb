@@ -4,7 +4,7 @@
     <svg class="text-gray-700 stroke-current" width="26" height="27" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M18.657 7.843L7.343 19.157m0-11.314l11.314 11.314L7.343 7.843z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </div>
 
-  <div class="h-full w-full lg:w-1/4 mx-auto flex flex-col justify-around">
+  <div class="h-full mx-auto flex flex-col justify-around max-w-md">
     <div>
       <h2 class="heading3">Formulaire de contact</h2>
       <p class='mb-12'>Remplissez ce formulaire pour être rappelé par un formateur</p>
@@ -21,6 +21,6 @@
   </div>
 </div>
 
-<% content_for :javascripts do %>
-  <%= javascript_pack_tag('training-callback') %>
+<% content_for :head do %>
+  <% javascript_pack_tag('training-callback', 'data-turbolinks-track': 'reload') %>
 <% end %>

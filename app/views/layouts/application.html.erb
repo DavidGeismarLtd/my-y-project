@@ -8,9 +8,13 @@
     <%= csp_meta_tag %>
 
     <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <%= yield(:head) %>
     <%= stylesheet_pack_tag 'application' %>
+
     <%= javascript_pack_tag 'application', 'data-turbolinks-track': 'reload' %>
+    <%= javascript_pack_tag 'flash', 'data-turbolinks-track': 'reload' %>
+    <%= javascript_pack_tag 'mobile-menu', 'data-turbolinks-track': 'reload' %>
+
+    <%= yield :head %>
     <script src="https://kit.fontawesome.com/d42c90e7ee.js" crossorigin="anonymous"></script>
   </head>
 
@@ -22,7 +26,5 @@
     <% end %>
     <%= yield %>
     <%= render 'shared/footer' %>
-    <%= javascript_pack_tag("flash") %>
-    <%= yield(:javascripts) %>
   </body>
 </html>
