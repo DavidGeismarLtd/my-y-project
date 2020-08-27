@@ -16,7 +16,6 @@
 
 .boxed-cards {
   @apply px-8;
-  margin: 0 -1rem;
 }
 
 @media screen and (min-width: 1024px) {
