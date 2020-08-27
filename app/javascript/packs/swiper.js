@@ -13,5 +13,18 @@ document.addEventListener("turbolinks:load", function(event) {
       },
     },
   });
-  const swiperMobile = new Swiper('.swiper-container-mobile');
+
+  const swiperMobile = new Swiper('.swiper-container-mobile', {
+    slidesPerView: 1,
+    spaceBetween: 20,
+    pagination: {
+      el: '.swiper-pagination',
+      clickable: true,
+    },
+    breakpoints: {
+      640: {
+        slidesPerView: 2,
+      },
+    }
+  });
 });
