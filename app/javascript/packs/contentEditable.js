@@ -13,15 +13,11 @@ class ContentEditable {
   }
 
   getStrategy(editableKind){
-    switch(editableKind) {
-      case 'text':
-        return TextEditableStrategy
-        break;
-      case 'image':
-        return ImageEditableStrategy
-        break
-      default:
-        return TextEditableStrategy
+    const strategiesMap = {
+      'text': TextEditableStrategy,
+      'image': ImageEditableStrategy,
+    }
+        return strategiesMap[editableKind] || TextEditableStrategy
     }
   }
 }
