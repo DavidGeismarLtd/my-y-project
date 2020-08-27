@@ -775,9 +775,12 @@ module.exports = {
   },
   corePlugins: {},
   plugins: [],
-  purge:    {
-    content: ['./app/views/**/*.html.erb'],
-  },
+  // purge:    {
+  //   content: ['./app/views/**/*.html.erb'],
+  //   options: {
+  //     whitelist: ['stroke-current', 'px-4'],
+  //   }
+  // },
   experimental: {
     applyComplexClasses: true,
   },
