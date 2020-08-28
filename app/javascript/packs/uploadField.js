@@ -1,6 +1,7 @@
 import Loader from './loader.js';
 import FileUpload from './fileUpload';
 class UploadField {
+  // could refacto with different uploadStrategy in the future
   constructor(element){
     this.parent = element;
     this.loader = new Loader(element);
@@ -43,17 +44,17 @@ class UploadField {
   remove(){
     this.parent.querySelector('#loader').remove()
   }
+
   // TODO extract this into its own class too
   uploadImage(event){
-    const targetElement = event.target.parentElement.parentElement
-    targetElement.firstElementChild.classList.add('invisible')
+    this.hide()
     this.loader.insert()
     const file = event.target.files[0]
-    var callback = (res) => {
+    var successCallback = (res) => {
       this.loader.remove()
       eval(res.data);
     }
-    new FileUpload(file, targetElement.dataset.editableroute, callback).create()
+    new FileUpload(file, this.parent.dataset.editableroute, successCallback).create()
   }
 }
 
