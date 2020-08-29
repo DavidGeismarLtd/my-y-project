@@ -1,5 +1,5 @@
 <% title 'Home' %>
-<section <%= data_editables @editables['hero_background_image'], :image %> class='text-center py-12 px-8 bg-cover bg-center bg-nor-repeat' style="background-image: linear-gradient(90deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0.5) 100%), url(<%=  cloudinary_path @editables['hero_background_image'].instance %>);">
+<section <%= data_editables @editables['hero_background_image'], :image %> class='text-center py-12 px-8 bg-cover bg-center bg-nor-repeat lg:px-48' style="background-image: linear-gradient(90deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0.5) 100%), url(<%=  cloudinary_path @editables['hero_background_image'].instance %>);">
   <h1 class="heading1 text-black max-w-5xl m-auto" <%= data_editables @editables['hero_title']  %>><%= raw @editables['hero_title'].value %></h1>
   <div class='text-black subtitle-body-large m-auto max-w-md mt-8' <%= data_editables @editables['hero_subtitle']  %>><p><%= raw  @editables['hero_subtitle'].value %></p></div>
 </section>
@@ -27,7 +27,7 @@
             </svg>
             <%= category.name.capitalize %>
           </h3>
-          <div <%= data_editables @editables['category'][category.label] %>  <p><%= raw category.description %></p></div>
+          <div <%= data_editables @editables['category'][category.label] %>  <p class="trunc trunc-10"><%= raw category.description %></p></div>
         </div>
         <%= link_to 'Découvrir', trainings_path(cat: category.name), class: 'p-4 bg-gray-700 text-white uppercase rounded text-center mt-8 self-center' %>
       </div>
