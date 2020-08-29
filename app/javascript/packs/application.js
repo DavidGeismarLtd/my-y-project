@@ -19,65 +19,11 @@ import css from '../styles/zedental.css';
 import defaultTheme from 'medium-editor/dist/css/themes/default.min.css';
 import 'medium-editor/dist/css/medium-editor.min.css';
 import * as editor from './mediumEditor';
-import FileUpload from './fileUpload';
-import UpdateQuery from './updateQuery';
 import ContentEditable from './contentEditable';
 
 document.addEventListener("turbolinks:load", function(event) {
-  var removeLoader = (element) => {
-    element.querySelector('#loader').remove()
-  }
-
-  const insertLoader = (element) => {
-    const loader = '<i id="loader" class="fas fa-circle-notch fa-spin"></i>'
-    element.insertAdjacentHTML('afterbegin', loader)
-  }
-
-  var uploadImage = (event) => {
-    const targetElement = event.target.parentElement.parentElement
-    targetElement.firstElementChild.classList.add('invisible')
-    insertLoader(targetElement)
-    const file = event.target.files[0]
-    var callback = (res) => {
-      removeLoader(targetElement);
-      eval(res.data);
-    }
-    new FileUpload(file, targetElement.dataset.editableroute, callback).create()
-  }
-
-  const insertUploadImgField = (element) => {
-    const uploaderTemplate = `<div class='upload-img-icon'>
-                                <input type="file" name="editable_field[image]" class="cloudinary-fileupload">
-                                <i class="fas fa-cloud-upload-alt"></i>
-                              </div>`
-    element.insertAdjacentHTML('afterbegin', uploaderTemplate)
-    const uploader = element.querySelector('.cloudinary-fileupload')
-    uploader.addEventListener('change', (event) => uploadImage(event))
-  }
-
-  const hideOrInsertImgUploader = (element) => {
-    const icon = element.querySelector('.upload-img-icon')
-    if (icon) {
-      icon.classList.remove('invisible')
-    } else {
-      insertUploadImgField(element)
-    }
-  }
-
-  const hideElementUploader = (element) => {
-    const firstChild = element.firstElementChild
-    if (firstChild.classList.contains('upload-img-icon')) {
-      firstChild.classList.add('invisible')
-    }
-  }
-
-  // editable image
-  const editableImages = document.querySelectorAll('.editable-image');
-  for (const element of editableImages) {
-    element.addEventListener('mouseover', () => hideOrInsertImgUploader(element))
-    element.addEventListener('mouseout', () => hideElementUploader(element))
-  }
+  // editable images
+  new ContentEditable('image').init();
   // editable content
-  const callback = (element) => new UpdateQuery(element).init()
-  new ContentEditable('.editable-text', 'blur', callback).init()
+  new ContentEditable('text').init();
 });

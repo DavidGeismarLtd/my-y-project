@@ -3,7 +3,7 @@ import MediumEditor from 'medium-editor';
 // add at the top right side a save button
 // debugger
 document.addEventListener("turbolinks:load", function(event) {
-  new MediumEditor('.editable', {
+  new MediumEditor('*[data-editablekind="text"]', {
       toolbar: {
           /* These are the default options for the toolbar,
              if nothing is passed this is what is used */
