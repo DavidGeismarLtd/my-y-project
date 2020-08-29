@@ -17,8 +17,7 @@ class ContentEditable {
       'text': TextEditableStrategy,
       'image': ImageEditableStrategy,
     }
-        return strategiesMap[editableKind] || TextEditableStrategy
-    }
+    return strategiesMap[editableKind] || TextEditableStrategy
   }
 }
 
