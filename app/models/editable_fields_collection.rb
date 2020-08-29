@@ -16,7 +16,7 @@ class EditableFieldsCollection
   def to_hash(editables_config)
     hash = {}
     editables_config.each do |param, editables|
-      hash[editables.first.class.to_s.underscore] ||= {}
+      hash[editables&.first&.class&.to_s&.underscore] ||= {}
       editables.each do |editable|
         hash[editable.class.to_s.underscore][editable.label] = ::DataEditable.new(editable, param)
       end
