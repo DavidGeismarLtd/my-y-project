@@ -1,21 +1,23 @@
 <div class="small-card">
-  <%# IMAGE %>
-  <div class="bg-cover bg-center h-48" style="background-image: url('https://picsum.photos/640/360')"></div>
-  <%# CATEGORY %>
+  <!--IMAGE-->
+  <div class="bg-cover bg-center h-48" style="background-image: url(<%= cl_image_path training.image_cover.key %> )"></div>
 
+  <!--CATEGORY-->
   <div class="p-6 sm:p-8">
     <%= link_to trainings_path(cat: training.category.name) do %>
       <div class="tag">
         <%= training.category.name %>
       </div>
     <% end %>
-    <%# TITLE %>
+
+    <!--TITLE-->
     <div class="h-16 mb-4">
       <h3 class="heading3 trunc trunc-2">
         <%= link_to training.title, training_path(training) %>
       </h3>
     </div>
-    <%# TRAINER %>
+
+    <!-- TRAINER -->
     <div class="flex mb-8">
       <div class="overflow-hidden rounded-full h-12 w-12">
         <img src="https://i.pinimg.com/236x/d5/1f/9c/d51f9c13c87f0de52c6cec818da13561.jpg" alt="">
