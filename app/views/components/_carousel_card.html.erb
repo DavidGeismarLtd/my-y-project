@@ -6,9 +6,7 @@
         <div class="bg-cover bg-center rounded" style="padding-top:100%; background-image: url(<%= cl_image_path training.image_cover.key %>);" alt=""></div>
       </div>
       <div class="flex flex-col min-w-9/20">
-        <div class="tag self-start mb-4">
-          <%= training.category.name %>
-        </div>
+        <%= link_to training.category.name, trainings_path(cat: training.category.name), class: "tag self-start mb-4" %>
         <div class="h-16 mb-4">
           <h3 class="heading2">
             <%= training.title %>
