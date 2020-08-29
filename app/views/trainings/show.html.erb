@@ -159,10 +159,9 @@
     <!-- Recommandation ---->
     <div class="w-full lg:w-1/3 order-6">
       <div class="lg:ml-4">
-        <% recomendation = Training.where.not(id: @training.id).last %>
-        <% if recomendation %>
+        <% if @recommendation %>
           <h3 class="heading3">Un DPC qui pourrait aussi vous intéresser</h3>
-          <%= render partial: 'components/small_card', locals: { training: recomendation } %>
+          <%= render partial: 'components/small_card', locals: { training: @recommendation } %>
         <% end %>
       </div>
     </div>

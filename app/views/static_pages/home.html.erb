@@ -7,7 +7,7 @@
   <h3 class='heading3 text-black mt-12' <%= data_editables @editables['training_category_section_title']  %>><%= raw @editables['featured_trainings_section_title'].value %></h3>
   <div class="swiper-container-mobile overflow-x-hidden">
       <div class="swiper-wrapper">
-        <% Training.featured.each do |featured_training| %>
+        <% @featured_trainings.each do |featured_training| %>
           <div class="swiper-slide">
             <%= render partial: 'components/small_card', locals: { training: featured_training} %>
           </div>
