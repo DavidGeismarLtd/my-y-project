@@ -1,5 +1,4 @@
 module.exports = {
-  purge: [],
   target: 'relaxed',
   prefix: '',
   important: false,
@@ -337,6 +336,10 @@ module.exports = {
     },
     minWidth: {
       '0': '0',
+      '1/4': '25%',
+      '9/20': '45%',
+      '1/2': '50%',
+      '3/4': '75%',
       full: '100%',
     },
     objectPosition: {

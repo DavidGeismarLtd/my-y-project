@@ -5,7 +5,7 @@
 </section>
 <section class='px-8 lg:hidden'>
   <h3 class='heading3 text-black mt-12' <%= data_editables @editable_fields['training_category_section_title']  %>><%= raw @editable_fields['featured_trainings_section_title'].value %></h3>
-  <div class="swiper-container-mobile">
+  <div class="swiper-container-mobile overflow-x-hidden">
       <div class="swiper-wrapper">
         <% Training.featured.each do |featured_training| %>
           <div class="swiper-slide">
@@ -36,7 +36,7 @@
 </section>
 <section class='hidden lg:block'>
   <h3 class='px-8 heading3 text-black mt-12 ml-48' <%= data_editables @editable_fields['featured_trainings_section_title']  %>><%= raw @editable_fields['featured_trainings_section_title'].value %></h3>
-  <div class="swiper-container-desktop">
+  <div class="swiper-container-desktop relative overflow-x-hidden">
       <div class="swiper-wrapper">
         <% @featured_trainings.each do |featured_training| %>
           <div class="swiper-slide">
@@ -44,6 +44,7 @@
           </div>
         <% end %>
       </div>
+      <div class="swiper-pagination flex justify-center"></div>
   </div>
 </section>
 <section class='px-8 lg:px-48 py-24'>
@@ -107,4 +108,7 @@
     </div>
   </div>
 </section>
-<%# javascript_pack_tag 'swiper' %>
+
+<% content_for :head do %>
+  <%= javascript_pack_tag('swiper', 'data-turbolinks-track': 'reload' ) %>
+<% end %>

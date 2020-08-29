@@ -171,6 +171,6 @@
 
 
 <%= render partial: 'components/callback_modal', locals: { callback_form_submission: @callback_form_submission, training_id: @training.id  } %>
-<% content_for :javascripts do %>
-  <%= javascript_pack_tag('stripe') %>
+<% content_for :head do %>
+  <%= javascript_pack_tag('stripe', 'data-turbolinks-track': 'reload' ) %>
 <% end %>

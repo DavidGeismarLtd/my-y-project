@@ -20,7 +20,6 @@ import defaultTheme from 'medium-editor/dist/css/themes/default.min.css';
 import 'medium-editor/dist/css/medium-editor.min.css';
 import * as editor from './mediumEditor';
 import ContentEditable from './contentEditable';
-import * as swiper from './swiper';
 
 document.addEventListener("turbolinks:load", function(event) {
   // editable images
