@@ -9,6 +9,7 @@ class TrainingsController < ApplicationController
 
   def show
     @training = Training.find(training_params[:id])
+    @recommendation = Training.where.not(id: @training.id).last
   end
 
   private
