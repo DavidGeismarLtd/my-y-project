@@ -12,38 +12,57 @@ RSpec.describe EditableFieldsCollection do
     create :editable_field, :with_text
     create :editable_field, :with_image
   end
+  before(:all) do
+    create_categories
+    create_editable_fields
+  end
+
+  let(:fields) {
+    EditableFieldsCollection.new({
+      description: Category.all,
+      value: EditableField.all
+    })
+  }
 
   describe ".new" do
     describe 'takes a config of editables and builds a constant time accessible data structure from it' do
-      before(:all) do
-        create_categories
-        create_editable_fields
-      end
-
-      let(:collection) {
-        EditableFieldsCollection.new({
-          description: Category.all,
-          value: EditableField.all
-        }).collection
-      }
       it 'creates top level keys with the name of the classes of the object given underscored' do
-        expect(collection.keys).to match_array %w( editable_field category)
+        expect(fields.collection.keys).to match_array %w( editable_field category)
       end
 
       it 'creates second level keys based on the label of the objects given' do
-        expect(collection["editable_field"].keys).to match_array EditableField.all.pluck(:label)
-        expect(collection["category"].keys).to match_array Category.all.map(&:label)
+        expect(fields.collection["editable_field"].keys).to match_array EditableField.all.pluck(:label)
+        expect(fields.collection["category"].keys).to match_array Category.all.map(&:label)
       end
 
       it 'creates a DataEditable entry for each instance given' do
         Category.all.each do |category|
-          expect(collection["category"][category.label]).to be_kind_of DataEditable
+          expect(fields.collection["category"][category.label]).to be_kind_of DataEditable
         end
         EditableField.all.each do |editable|
-          expect(collection["editable_field"][editable.label]).to be_kind_of DataEditable
+          expect(fields.collection["editable_field"][editable.label]).to be_kind_of DataEditable
         end
       end
     end
   end
 
+  describe '[]' do
+    it 'it finds a specific dataEditable in the collection' do
+      category = Category.first
+      target = fields["category"][category.label]
+      expect(target.instance.attributes).to eq category.attributes
+    end
+
+    it 'it fallsback to editable_field default first level key if it doesnt find the key' do
+      field = EditableField.first
+      target = fields[field.label]
+      expect(target.instance.attributes).to eq field.attributes
+    end
+
+    it 'raises a missing key error if it doesnt find the key' do
+      missing_key = 'missing key'
+      expect{ fields[missing_key] }.to raise_error(KeyError)
+    end
+
+  end
 end
