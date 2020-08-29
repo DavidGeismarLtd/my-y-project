@@ -7,7 +7,7 @@ RSpec.describe 'Buy a Training', type: :feature do
 
     it 'opens the stripe checkout' do
       visit training_path(id: training.id)
-      find('#checkout-button').click
+      find('.checkout-button').click
     end
   end
 end

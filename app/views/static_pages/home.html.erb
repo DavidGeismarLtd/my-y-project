@@ -1,11 +1,11 @@
 <% title 'Home' %>
-<section <%= data_editables @editables['hero_background_image'] %> class='text-center py-12 px-8 bg-cover bg-center bg-nor-repeat <%= editable_image_class %>' style="background-image: linear-gradient(90deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0.5) 100%), url(<%=  cloudinary_path @editables['hero_background_image'].instance %>);">
-  <h1 class="heading1 text-black max-w-5xl m-auto <%= editable_text_class %>" <%= data_editables @editables['hero_title']  %>><%= raw @editables['hero_title'].value %></h1>
-  <div class='text-black subtitle-body-large m-auto max-w-md mt-8 <%= editable_text_class %>' <%= data_editables @editables['hero_subtitle']  %>><p><%= raw  @editables['hero_subtitle'].value %></p></div>
+<section <%= data_editables @editables['hero_background_image'], :image %> class='text-center py-12 px-8 bg-cover bg-center bg-nor-repeat' style="background-image: linear-gradient(90deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0.5) 100%), url(<%=  cloudinary_path @editables['hero_background_image'].instance %>);">
+  <h1 class="heading1 text-black max-w-5xl m-auto" <%= data_editables @editables['hero_title']  %>><%= raw @editables['hero_title'].value %></h1>
+  <div class='text-black subtitle-body-large m-auto max-w-md mt-8' <%= data_editables @editables['hero_subtitle']  %>><p><%= raw  @editables['hero_subtitle'].value %></p></div>
 </section>
 <section class='px-8 lg:hidden'>
-  <h3 class='heading3 text-black mt-12 <%= editable_text_class %>' <%= data_editables @editables['training_category_section_title']  %>><%= raw @editables['featured_trainings_section_title'].value %></h3>
-  <div class="swiper-container-mobile">
+  <h3 class='heading3 text-black mt-12' <%= data_editables @editables['training_category_section_title']  %>><%= raw @editables['featured_trainings_section_title'].value %></h3>
+  <div class="swiper-container-mobile overflow-x-hidden">
       <div class="swiper-wrapper">
         <% Training.featured.each do |featured_training| %>
           <div class="swiper-slide">
@@ -16,7 +16,7 @@
   </div>
 </section>
 <section class='px-8 lg:py-24 lg:px-48'>
-  <h3 class='heading3 text-black my-2 <%= editable_text_class %>' <%= data_editables @editables['training_category_section_title']  %>><%= raw @editables['training_category_section_title'].value %></h3>
+  <h3 class='heading3 text-black my-2' <%= data_editables @editables['training_category_section_title']  %>><%= raw @editables['training_category_section_title'].value %></h3>
   <div class="lg:flex lg:flex-row mt-8">
     <% @categories.each do |category| %>
       <div class="bg-gray-100 p-8 flex flex-col mb-6 lg:mr-4 lg:w-1/3 justify-between">
@@ -27,7 +27,7 @@
             </svg>
             <%= category.name.capitalize %>
           </h3>
-          <div class='<%= editable_text_class %>' <%= data_editables @editables['category'][category.label] %>  <p><%= raw category.description %></p></div>
+          <div <%= data_editables @editables['category'][category.label] %>  <p><%= raw category.description %></p></div>
         </div>
         <%= link_to 'Découvrir', trainings_path(cat: category.name), class: 'p-4 bg-gray-700 text-white uppercase rounded text-center mt-8 self-center' %>
       </div>
@@ -35,8 +35,8 @@
   </div>
 </section>
 <section class='hidden lg:block'>
-  <h3 class='px-8 heading3 text-black mt-12 ml-48 <%= editable_text_class %>' <%= data_editables @editables['featured_trainings_section_title']  %>><%= raw @editables['featured_trainings_section_title'].value %></h3>
-  <div class="swiper-container-desktop">
+  <h3 class='px-8 heading3 text-black mt-12 ml-48' <%= data_editables @editables['featured_trainings_section_title']  %>><%= raw @editables['featured_trainings_section_title'].value %></h3>
+  <div class="swiper-container-desktop relative overflow-x-hidden">
       <div class="swiper-wrapper">
         <% @featured_trainings.each do |featured_training| %>
           <div class="swiper-slide">
@@ -44,10 +44,11 @@
           </div>
         <% end %>
       </div>
+      <div class="swiper-pagination flex justify-center"></div>
   </div>
 </section>
 <section class='px-8 lg:px-48 py-24'>
-  <h3 class="heading3 text-black <%= editable_text_class %>" <%= data_editables @editables['value_section_title']  %>><%= raw @editables['value_section_title'].value %></h3>
+  <h3 class="heading3 text-black" <%= data_editables @editables['value_section_title']  %>><%= raw @editables['value_section_title'].value %></h3>
   <div class="lg:flex lg:flex-row">
     <div class='mt-6 py-8 px-10 lg:w-1/2'>
       <div class="lg:flex lg:flex-row lg:flex-wrap">
@@ -57,9 +58,9 @@
               <svg viewBox="0 0 26 27" fill="none" xmlns="http://www.w3.org/2000/svg" class='mr-3 lg:mb-6 lg:h-20 h-6 lg:self-start'>
                 <path d="M9.00001 14L11.6667 16.6666L17 11.3333M24.4907 5.97863C20.2748 6.20251 16.1423 4.74478 13 1.92529C9.85769 4.74478 5.7252 6.20251 1.50934 5.97863C1.17005 7.29211 0.998903 8.64336 1.00001 9.99996C1.00001 17.4546 6.09867 23.72 13 25.496C19.9013 23.72 25 17.456 25 9.99996C25 8.61063 24.8227 7.26396 24.4907 5.97863Z" stroke="#4A5568" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-              <h3 class='heading3 text-black <%= editable_text_class %>' <%= data_editables @editables['value_1_title']  %>><%= raw @editables['value_1_title'].value %></h3>
+              <h3 class='heading3 text-black' <%= data_editables @editables['value_1_title']  %>><%= raw @editables['value_1_title'].value %></h3>
             </div>
-            <div class='text-gray-700 <%= editable_text_class %>' <%= data_editables @editables['value_1_description']  %>><p><%= raw @editables['value_1_description'].value %></p></div>
+            <div class='text-gray-700' <%= data_editables @editables['value_1_description']  %>><p><%= raw @editables['value_1_description'].value %></p></div>
           </div>
         </div>
         <div class="flex mb-16 lg:w-1/2">
@@ -68,9 +69,9 @@
               <svg viewBox="0 0 26 27" fill="none" xmlns="http://www.w3.org/2000/svg" class='mr-3 lg:mb-6 lg:h-20 h-6 lg:self-start'>
                 <path d="M9.00001 14L11.6667 16.6666L17 11.3333M24.4907 5.97863C20.2748 6.20251 16.1423 4.74478 13 1.92529C9.85769 4.74478 5.7252 6.20251 1.50934 5.97863C1.17005 7.29211 0.998903 8.64336 1.00001 9.99996C1.00001 17.4546 6.09867 23.72 13 25.496C19.9013 23.72 25 17.456 25 9.99996C25 8.61063 24.8227 7.26396 24.4907 5.97863Z" stroke="#4A5568" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-              <h3 class='heading3 text-black <%= editable_text_class %>' <%= data_editables @editables['value_2_title']  %>><%= raw @editables['value_2_title'].value %></h3>
+              <h3 class='heading3 text-black' <%= data_editables @editables['value_2_title']  %>><%= raw @editables['value_2_title'].value %></h3>
             </div>
-            <div class='text-gray-700 <%= editable_text_class %>' <%= data_editables @editables['value_2_description']  %>><p><%= raw @editables['value_2_description'].value %></p></div>
+            <div class='text-gray-700' <%= data_editables @editables['value_2_description']  %>><p><%= raw @editables['value_2_description'].value %></p></div>
           </div>
         </div>
         <div class="flex mb-16 lg:w-1/2">
@@ -79,9 +80,9 @@
               <svg viewBox="0 0 26 27" fill="none" xmlns="http://www.w3.org/2000/svg" class='mr-3 lg:mb-6 lg:h-20 h-6 lg:self-start'>
                 <path d="M9.00001 14L11.6667 16.6666L17 11.3333M24.4907 5.97863C20.2748 6.20251 16.1423 4.74478 13 1.92529C9.85769 4.74478 5.7252 6.20251 1.50934 5.97863C1.17005 7.29211 0.998903 8.64336 1.00001 9.99996C1.00001 17.4546 6.09867 23.72 13 25.496C19.9013 23.72 25 17.456 25 9.99996C25 8.61063 24.8227 7.26396 24.4907 5.97863Z" stroke="#4A5568" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-              <h3 class='heading3 text-black <%= editable_text_class %>' <%= data_editables @editables['value_3_title']  %>><%= raw @editables['value_3_title'].value %></h3>
+              <h3 class='heading3 text-black' <%= data_editables @editables['value_3_title']  %>><%= raw @editables['value_3_title'].value %></h3>
             </div>
-            <div class='text-gray-700 <%= editable_text_class %>' <%= data_editables @editables['value_3_description']  %>><p><%= raw @editables['value_3_description'].value %></p></div>
+            <div class='text-gray-700' <%= data_editables @editables['value_3_description']  %>><p><%= raw @editables['value_3_description'].value %></p></div>
           </div>
         </div>
         <div class="flex mb-16 lg:w-1/2">
@@ -92,19 +93,22 @@
               </svg>
               <h3 class='heading3 text-black editable' <%= data_editables @editables['value_4_title']  %>><%= raw @editables['value_4_title'].value %></h3>
             </div>
-            <div class='text-gray-700 <%= editable_text_class %>' <%= data_editables @editables['value_4_description']  %>><p><%= raw @editables['value_4_description'].value %></p></div>
+            <div class='text-gray-700' <%= data_editables @editables['value_4_description']  %>><p><%= raw @editables['value_4_description'].value %></p></div>
           </div>
         </div>
       </div>
     </div>
     <div class='px-8 mt-6 py-8 lg:w-1/2 flex flex-col items-start justify-around'>
-      <div class="scientific-comity-img <%= editable_image_class %> overlay-hidden" <%= data_editables @editables['scientific_comity_image']  %>>
+      <div class="scientific-comity-img overlay-hidden" <%= data_editables @editables['scientific_comity_image'], :image  %>>
         <img src="<%= cloudinary_path @editables['scientific_comity_image'].instance %>" class='h-full'>
       </div>
-      <h3 class='heading3 mt-6 text-black <%= editable_text_class %>' <%= data_editables @editables['scientific_comity_title']  %>><%= raw @editables['scientific_comity_title'].value %></h3>
-      <div class='text-gray-700 max-w-sm <%= editable_text_class %>' <%= data_editables @editables['scientific_comity_description'] %>><p><%= raw @editables['scientific_comity_description'].value %></p></div>
+      <h3 class='heading3 mt-6 text-black' <%= data_editables @editables['scientific_comity_title']  %>><%= raw @editables['scientific_comity_title'].value %></h3>
+      <div class='text-gray-700 max-w-sm' <%= data_editables @editables['scientific_comity_description'] %>><p><%= raw @editables['scientific_comity_description'].value %></p></div>
       <button type="button" name="button" class='uppercase rounded border-solid border-2 border-bluegray-800 p-3 my-10'>découvrir zedental</button>
     </div>
   </div>
 </section>
-<%# javascript_pack_tag 'swiper' %>
+
+<% content_for :head do %>
+  <%= javascript_pack_tag('swiper', 'data-turbolinks-track': 'reload' ) %>
+<% end %>
