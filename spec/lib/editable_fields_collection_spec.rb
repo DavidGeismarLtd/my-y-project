@@ -8,7 +8,6 @@ RSpec.describe EditableFieldsCollection do
   end
 
   def create_editable_fields
-
     create :editable_field, :with_text
     create :editable_field, :with_image
   end
