@@ -43,6 +43,7 @@ group :development, :test do
   gem 'selenium-webdriver'
   gem 'factory_bot'
   gem 'dotenv-rails'
+  gem 'database_cleaner-active_record'
 end
 
 group :development do

@@ -11,6 +11,7 @@ class EditableFieldsCollection
       collection.fetch("editable_field").fetch(key)
     end
   end
+  
   private
 
   def to_hash(editables_config)
