@@ -8,8 +8,9 @@ RSpec.describe EditableFieldsCollection do
   end
 
   def create_editable_fields
-    create :editable_field, :with_text
-    create :editable_field, :with_image
+
+    create :editable_field, :with_text, label: 'field_with_text'
+    create :editable_field, :with_image, label: 'field_with_image'
   end
   before(:all) do
     create_categories
@@ -30,8 +31,8 @@ RSpec.describe EditableFieldsCollection do
       end
 
       it 'creates second level keys based on the label of the objects given' do
-        expect(fields.collection["editable_field"].keys).to match_array EditableField.all.pluck(:label)
-        expect(fields.collection["category"].keys).to match_array Category.all.map(&:label)
+        expect(fields.collection["editable_field"].keys).to match_array %w(field_with_text field_with_image)
+        expect(fields.collection["category"].keys).to match_array ['dpc', 'masterclass', 'attestation universitaire']
       end
 
       it 'creates a DataEditable entry for each instance given' do
@@ -46,16 +47,16 @@ RSpec.describe EditableFieldsCollection do
   end
 
   describe '[]' do
-    it 'it finds a specific dataEditable in the collection' do
-      category = Category.first
-      target = fields["category"][category.label]
-      expect(target.instance.attributes).to eq category.attributes
+    it 'it finds the corresponding dataEditable in the collection' do
+      category_id = Category.find_by_name('dpc').id
+      target = fields["category"]['dpc']
+      expect(target.instance.id).to eq category_id
     end
 
     it 'it fallsback to editable_field default first level key if it doesnt find the key' do
-      field = EditableField.first
-      target = fields[field.label]
-      expect(target.instance.attributes).to eq field.attributes
+      field_id = EditableField.find_by_label('field_with_text').id
+      target = fields['field_with_text']
+      expect(target.instance.id).to eq field_id
     end
 
     it 'raises a missing key error if it doesnt find the key' do
