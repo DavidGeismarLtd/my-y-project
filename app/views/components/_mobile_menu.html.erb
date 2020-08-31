@@ -20,5 +20,9 @@
     <%= link_to "Qui sommes-nous ?", about_path, class: "cursor-pointer text-center font-bold" %>
 
     <%= link_to "Contact", contact_path, class: "cursor-pointer text-center font-bold" %>
+    
+    <% if current_admin %>
+       <%= link_to "Log out", destroy_admin_session_path, method: :delete, class: "whitespace-no-wrap uppercase mr-4 hover:underline" %>
+    <% end %>
   </div>
 </div>
