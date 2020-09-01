@@ -155,7 +155,10 @@ module.exports = {
       '100': '25rem',
       '120': '30rem',
     },
-    backgroundColor: theme => theme('colors'),
+    backgroundColor: theme => {
+      theme('colors')['transparent'] = 'transparent';
+      return theme('colors');
+    },
     backgroundOpacity: theme => theme('opacity'),
     backgroundPosition: {
       bottom: 'bottom',

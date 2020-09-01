@@ -99,12 +99,12 @@
       </div>
     </div>
     <div class='px-8 mt-6 py-8 lg:w-1/2 flex flex-col items-start justify-around'>
-      <div class="scientific-comity-img overlay-hidden" <%= data_editables @editables['scientific_comity_image'], :image  %>>
-        <img src="<%= cloudinary_path @editables['scientific_comity_image'].instance %>" class='h-full'>
+      <div <%= data_editables @editables['scientific_comity_image'], :image  %>>
+        <img src="<%= cloudinary_path @editables['scientific_comity_image'].instance %>" class='w-full rounded-lg'>
       </div>
       <h3 class='heading3 mt-6 text-black' <%= data_editables @editables['scientific_comity_title']  %>><%= raw @editables['scientific_comity_title'].value %></h3>
       <div class='text-gray-700 max-w-sm' <%= data_editables @editables['scientific_comity_description'] %>><p><%= raw @editables['scientific_comity_description'].value %></p></div>
-      <button type="button" name="button" class='uppercase rounded border-solid border-2 border-bluegray-800 p-3 my-10'>découvrir zedental</button>
+      <button type="button" name="button" class='btn btn-border text-black'>découvrir zedental</button>
     </div>
   </div>
 </section>

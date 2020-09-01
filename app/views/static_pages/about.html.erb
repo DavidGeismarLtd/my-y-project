@@ -83,7 +83,7 @@
           <%= category.name.capitalize %>
         </h3>
         <p><%= category.description %></p>
-        <%= link_to 'Découvir', trainings_path(cat: category.name), class: 'uppercase rounded border-solid border-2 border-bluegray-800 p-3 my-10 self-start' %>
+        <%= link_to 'Découvrir', trainings_path(cat: category.name), class: 'btn btn-border text-black self-start' %>
       </div>
     <% end %>
   </section>
