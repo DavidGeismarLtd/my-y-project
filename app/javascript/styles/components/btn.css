@@ -1,11 +1,19 @@
 .btn {
-  @apply text-white uppercase rounded-lg px-6 py-2 shadow-lg tracking-wide sm:px-8 sm:py-4;
+  @apply block text-white uppercase rounded-lg px-6 py-2 shadow-lg tracking-wide sm:px-8 sm:py-4;
 }
 
 .btn-black {
   @apply bg-black;
 }
 
+.btn-white {
+  @apply bg-white;
+}
+
 .btn-gray {
   @apply bg-gray-700
+}
+
+.btn-border {
+  @apply border-2 border-black shadow-none;
 }
