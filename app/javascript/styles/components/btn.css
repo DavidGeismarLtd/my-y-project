@@ -6,11 +6,14 @@
   @apply bg-black;
 }
 
+.btn-white {
+  @apply bg-white;
+}
+
 .btn-gray {
   @apply bg-gray-700
 }
 
 .btn-border {
   @apply border-2 border-black shadow-none;
-  background-color: transparent;
 }
