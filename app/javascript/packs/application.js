@@ -20,10 +20,12 @@ import defaultTheme from 'medium-editor/dist/css/themes/default.min.css';
 import 'medium-editor/dist/css/medium-editor.min.css';
 import * as editor from './mediumEditor';
 import ContentEditable from './contentEditable';
+import { initDropdown } from './dropdown'
 
 document.addEventListener("turbolinks:load", function(event) {
   // editable images
   new ContentEditable('image').init();
   // editable content
   new ContentEditable('text').init();
+  initDropdown();
 });
