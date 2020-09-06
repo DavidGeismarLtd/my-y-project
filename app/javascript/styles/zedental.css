@@ -15,7 +15,7 @@
 @import "./utils/trunc.css";
 
 @import "./home.css";
-
+@import "./components/dropdown.css";
 @import "tailwindcss/utilities";
 
 /* direct_uploads.css */

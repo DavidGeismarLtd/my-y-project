@@ -1,0 +1,5 @@
+<div id="dropdown" class="p-4 bg-white z-20 absolute rounded-lg shadow-xl hidden">
+  <% categories.each do |cat| %>
+    <%= link_to cat.name, trainings_path(cat: cat.name), class: "block uppercase tracking-wide p-6" %>
+  <% end %>
+</div>

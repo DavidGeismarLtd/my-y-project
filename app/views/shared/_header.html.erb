@@ -7,7 +7,10 @@
       </div>
       <div class="hidden lg:flex justify-around">
         <div id="header-navigation" class="flex justify-around">
-           <%= link_to "formations", trainings_path, class: "whitespace-no-wrap uppercase mr-4 hover:underline" %>
+          <div id="trainings" class="relative whitespace-no-wrap uppercase mr-4 hover:underline">
+            formations
+            <%= render partial: 'shared/dropdown', locals: { categories: Category.all } %>
+          </div>
            <%= link_to "qui sommes nous ?", about_path,  class: "whitespace-no-wrap uppercase mr-4 hover:underline" %>
            <a class="whitespace-no-wrap uppercase mr-4 hover:underline cursor-pointer" href=""> MON ESPACE</a>
            <%= link_to "contact", contact_path,  class: "whitespace-no-wrap uppercase mr-4 hover:underline" %>
