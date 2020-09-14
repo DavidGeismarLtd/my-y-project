@@ -23,6 +23,10 @@ class StripeWebhooks::EventsController < ApplicationController
     when 'payment_intent.succeeded'
       payment_intent = event.data.object # contains a Stripe::PaymentIntent
       puts 'PaymentIntent was successful!'
+    when 'checkout.session.completed'
+      checkout_session = event.data.object
+      OrderFulfillment.perform(checkout_session)
+      puts 'Checkout Session was completed!'
     else
       raise UnexpectedEventTypeError
     end
