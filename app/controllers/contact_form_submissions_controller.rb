@@ -8,10 +8,10 @@ class ContactFormSubmissionsController < ApplicationController
   end
 
   def create
-    if ContactFormSubmission.create!(contact_form_submission_params)
+    @contact_form_submission = ContactFormSubmission.new(contact_form_submission_params)
+    if @contact_form_submission.valid?
       # TODO, send lead data to CRM
-      # TODO, send a email to Zedental
-      # TODO, send a email to the user
+      ContactFormSubmitor.perform(@contact_form_submission)
       flash[:success] = 'Votre message a bien été envoyé à notre équipe, nous reviendrons vers vous rapidement'
       redirect_to '/contact' and return
     else
