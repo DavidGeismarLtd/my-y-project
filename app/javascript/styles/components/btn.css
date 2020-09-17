@@ -1,9 +1,17 @@
 .btn {
-  @apply block text-white uppercase rounded-lg px-6 py-2 shadow-lg tracking-wide sm:px-8 sm:py-4;
+  @apply block text-white uppercase rounded-lg px-6 py-2 shadow-lg tracking-wide sm:px-8 sm:py-4 font-bold;
 }
 
 .btn-black {
   @apply bg-black;
+}
+
+.btn-brand-400 {
+  @apply bg-brand-400;
+}
+
+.btn-brand-500 {
+  @apply bg-brand-500;
 }
 
 .btn-white {

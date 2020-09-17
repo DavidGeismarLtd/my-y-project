@@ -1,3 +1,3 @@
 .tag {
-  @apply text-sm inline-block rounded bg-gray-400 text-white uppercase px-2 my-1 whitespace-no-wrap;
+  @apply text-sm font-bold inline-block rounded bg-accent text-black uppercase px-2 my-1 whitespace-no-wrap;
 }

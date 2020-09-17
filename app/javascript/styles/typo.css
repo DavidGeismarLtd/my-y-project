@@ -3,11 +3,11 @@
 }
 
 .heading2 {
-  @apply text-xl font-bold font-sans mb-6 leading-7 text-gray-700;
+  @apply text-3xl font-bold font-sans mb-6 leading-7 text-gray-700;
 }
 
 .heading3 {
-  @apply text-lg font-bold font-sans mb-6 leading-7 text-gray-700;
+  @apply text-xl font-bold font-sans mb-6 leading-10 text-gray-700;
 }
 
 .subtitle-body-large {

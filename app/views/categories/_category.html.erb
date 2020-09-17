@@ -4,7 +4,7 @@
       <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg" class="mr-3 inline"><path d="M1.333 1.333V8h.777m0 0a10.668 10.668 0 0120.474 2.667M2.11 8H8m14.667 14.667V16h-.775m0 0a10.67 10.67 0 01-20.476-2.667M21.892 16H16" stroke="#4F4F4F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <%= format_category_name(category.name) %>
     </h3>
-    <p class="trunc trunc-10"><%= category.description %></p>
+    <p class="trunc trunc-10 text-white"><%= category.description %></p>
   </div>
   <%= link_to 'Découvrir', trainings_path(cat: category.name), class: 'btn btn-gray mt-8 self-center' %>
 </div>
