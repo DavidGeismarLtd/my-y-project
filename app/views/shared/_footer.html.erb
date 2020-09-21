@@ -1,6 +1,8 @@
 <div id="footer" class="mt-12 text-white flex flex-col items-center p-12 text-center bg-gradient-to-b from-gradient-start to-gradient-end">
   <div id="footer-navigation" class="flex flex-col items-center w-1/2">
-    <%= link_to 'ZEDENTAL', root_path, class: "uppercase text-lg font-bold mb-8"  %></a>
+    <%= link_to root_path, class:'mb-12' do %>
+      <%= image_tag('svg/logo-white.svg') %>
+    <% end %>
     <%= link_to 'Nos catégories de formation', trainings_path, class: "link mb-8"  %></a>
     <%= link_to 'Qui sommes-nous ?', about_path, class: "link mb-8"  %></a>
     <%= link_to 'Support', '#', class: "link mb-8"  %></a>
