@@ -1,9 +1,7 @@
 <div id="training-callback-modal" class="hidden top-0 left-0 bottom-0 right-0 z-20 fixed bg-gray-100 p-4">
-
   <div style="right: 1rem;" id="training-callback-close" class= "absolute">
     <svg class="text-gray-700 stroke-current" width="26" height="27" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M18.657 7.843L7.343 19.157m0-11.314l11.314 11.314L7.343 7.843z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </div>
-
   <div class="h-full mx-auto flex flex-col justify-around max-w-md">
     <div>
       <h2 class="heading3">Formulaire de contact</h2>
@@ -15,7 +13,7 @@
         <%= f.text_field :email, placeholder: "Email*", required: true, class: "w-full rounded-lg p-2 mb-6 border border-solid border-grey-600 focus:border-2 focus:border-black" %>
         <%= f.text_area :message, placeholder: "Message*", required: true, class: "w-full rounded-lg p-2 mb-6 border border-solid border-grey-600 focus:border-2 focus:border-black mb-8" %>
         <%= f.hidden_field :training_id, value: training_id ,class: "w-full rounded-lg p-2 mb-6 border border-solid border-grey-600 focus:border-2 focus:border-black mb-8" %>
-        <%= f.submit "Envoyer le message", class: 'bg-black text-white px-8 py-4 rounded-lg uppercase cursor-pointer' %>
+        <%= f.submit "Envoyer le message", class: 'btn btn-brand-500' %>
       <% end %>
     </div>
   </div>

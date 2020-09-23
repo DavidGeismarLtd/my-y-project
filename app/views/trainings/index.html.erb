@@ -1,9 +1,11 @@
 <% title 'Formations' %>
-<section class="bg-gray-600 pb-48 pt-8" style="margin-bottom: -6rem">
-  <div class="boxed">
+<section
+  class="-mb-24 pb-32 pt-16 overflow-hidden relative"
+ >
+  <div class="boxed z-30 relative">
     <div class="w-full lg:w-1/2">
-      <h1 class="heading1 text-white"><%= format_category_name(@category.name) %></h1>
-      <h2 class="subtitle-body-large text-gray-300 mb-6"><%= @category.subtitle %></h2>
+      <h1 class="heading1 text-white mt-0 mb-4"><%= format_category_name(@category.name) %></h1>
+      <h2 class="subtitle-body-large text-white mb-6"><%= @category.subtitle %></h2>
       <div class="mb-6">
         <% categories = Category.pluck(:name) %>
         <% if @category.is_a?(NullCategory) %>
@@ -13,31 +15,37 @@
             <% end %>
           <% end %>
         <% else %>
-          <div class="tag"><%= @category.name %></div>
+          <span class="text-white font-thin">
+            Découvrez aussi les <%= link_to other_categories(@category.name)[0], trainings_path(cat: other_categories(@category.name)[0]), class: 'tag mx-1' %>
+            et les <%= link_to other_categories(@category.name)[1], trainings_path(cat: other_categories(@category.name)[0]), class: 'tag mx-1' %>
+          </span>
         <% end %>
       </div>
       <p class="text-white"><%= raw @category.description %></p>
+
     </div>
   </div>
+  <div class="absolute top-0 left-0 right-0 bottom-0 bg-cover bg-center bg-nor-repeat z-20 bg-fabric"></div>
+  <div class="absolute top-0 left-0 right-0 bottom-0 bg-gradient-to-b from-gradient-start to-gradient-end z-0"></div>
 </section>
 
 <% card_count = @category.trainings.count  %>
 
 <% if card_count >= 5 %>
-  <div class="boxed-cards grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+  <div class="min-h-24 boxed-cards grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
     <% @category.trainings.each do |training| %>
-      <div>
+      <div class="z-20">
         <%= render partial: 'components/small_card', locals: { training: training } %>
       </div>
     <% end %>
   </div>
 <% else %>
-  <div class="boxed-cards grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-4">
+  <div class="min-h-24 boxed-cards grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-4 min">
     <% @category.trainings.each do |training| %>
-      <div class="block md:hidden">
+      <div class="block md:hidden z-20">
         <%= render partial: 'components/small_card', locals: { training: training } %>
       </div>
-      <div class="hidden md:block">
+      <div class="hidden md:block z-20">
         <%= render partial: 'components/big_card', locals: { training: training } %>
       </div>
     <% end %>

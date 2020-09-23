@@ -267,14 +267,17 @@ module.exports = {
       full: '100%',
       screen: '100vh',
     },
-    minWidth: {
+    minWidth:(theme, {
+      spacing
+    }) => ({
+      ...spacing,
       '0': '0',
       '1/4': '25%',
       '9/20': '45%',
       '1/2': '50%',
       '3/4': '75%',
       full: '100%',
-    },
+    }),
     objectPosition: {
       bottom: 'bottom',
       center: 'center',
@@ -288,6 +291,7 @@ module.exports = {
     },
     opacity: {
       '0': '0',
+      '15': '0.15',
       '25': '0.25',
       '50': '0.5',
       '75': '0.75',

@@ -1,6 +1,6 @@
 <% title 'Contact' %>
 <div class="boxed">
-  <h1 class="heading1 mb-5" <%= data_editables @editables['page_title']  %>><%= raw @editables['page_title'].value %></h1>
+  <h1 class="heading1" <%= data_editables @editables['page_title']  %>><%= raw @editables['page_title'].value %></h1>
   <div class="flex">
     <div class="w-full flex flex-col">
       <div class="w-full">
@@ -18,7 +18,7 @@
           <%= f.text_field :first_name, placeholder: "Prénom*", class: "w-full rounded-lg p-2 mb-6 border border-solid border-grey-600 focus:border-2 focus:border-black" %>
           <%= f.text_field :email, placeholder: "Email*", required: true, class: "w-full rounded-lg p-2 mb-6 border border-solid border-grey-600 focus:border-2 focus:border-black" %>
           <%= f.text_area :message, placeholder: "Message*", required: true, class: "w-full rounded-lg p-2 mb-6 border border-solid border-grey-600 focus:border-2 focus:border-black mb-8" %>
-          <%= f.submit "Envoyer le message", class: 'bg-black text-white px-8 py-4 rounded-lg uppercase cursor-pointer' %>
+          <%= f.submit "Envoyer le message", class: 'btn btn-brand-500' %>
         <% end %>
       </div>
       <div id="social-blocks">
@@ -66,7 +66,7 @@
           <%= f.text_field :first_name, placeholder: "Prénom*", class: "w-full rounded-lg p-2 mb-6 border border-solid border-grey-600 focus:border-2 focus:border-black" %>
           <%= f.text_field :email, placeholder: "Email*", required: true, class: "w-full rounded-lg p-2 mb-6 border border-solid border-grey-600 focus:border-2 focus:border-black" %>
           <%= f.text_area :message, placeholder: "Message*", required: true, class: "w-full rounded-lg p-2 mb-6 border border-solid border-grey-600 focus:border-2 focus:border-black mb-8" %>
-          <%= f.submit "Envoyer le message", class: 'bg-black text-white px-8 py-4 rounded-lg uppercase cursor-pointer' %>
+          <%= f.submit "Envoyer le message", class: 'btn btn-brand-500' %>
         <% end %>
       </div>
     </div>

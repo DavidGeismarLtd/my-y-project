@@ -5,6 +5,7 @@
 /* CUSTOM STYLES */
 
 @import "./typo.css";
+@import "./section.css";
 @import "./layout.css";
 
 @import "./components/small-card.css";
@@ -19,6 +20,10 @@
 @import "tailwindcss/utilities";
 
 /* direct_uploads.css */
+
+*{
+  --swiper-theme-color: #ce0166;
+}
 
 .direct-upload {
   display: inline-block;
@@ -57,3 +62,4 @@
 input[type=file][data-direct-upload-url][disabled] {
   display: none;
 }
+

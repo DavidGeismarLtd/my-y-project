@@ -4,6 +4,10 @@
   -webkit-box-orient: vertical;
 }
 
+.trunc-1{
+  -webkit-line-clamp: 1;
+}
+
 .trunc-2{
   -webkit-line-clamp: 2;
 }

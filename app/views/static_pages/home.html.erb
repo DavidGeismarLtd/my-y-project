@@ -1,10 +1,12 @@
 <% title 'Accueil' %>
-<section <%= data_editables @editables['hero_background_image'], :image %> class='text-center py-12 px-8 bg-cover bg-center bg-nor-repeat lg:px-48 bg-gradient-to-b from-gradient-start to-gradient-end'>);">
-  <h1 class="heading1 text-white max-w-2xl m-auto" <%= data_editables @editables['hero_title']  %>><%= raw @editables['hero_title'].value %></h1>
-  <div class='text-white subtitle-body-large m-auto max-w-md mt-8' <%= data_editables @editables['hero_subtitle']  %>><p><%= raw  @editables['hero_subtitle'].value %></p></div>
+<section class='relative overflow-hidden text-center py-24 px-8  lg:px-48'>
+  <h1 class="z-30 relative heading1 text-white max-w-2xl m-auto" <%= data_editables @editables['hero_title']  %>><%= raw @editables['hero_title'].value %></h1>
+  <div class='z-30 relative text-white subtitle-body-large m-auto max-w-md mt-8' <%= data_editables @editables['hero_subtitle']  %>><p><%= raw  @editables['hero_subtitle'].value %></p></div>
+  <div <%= data_editables @editables['hero_background_image'], :image %> class="absolute top-0 left-0 right-0 bottom-0 bg-cover bg-center bg-nor-repeat z-20 bg-fabric"></div>
+  <div class="absolute top-0 left-0 right-0 bottom-0 bg-gradient-to-b from-gradient-start to-gradient-end z-0"></div>
 </section>
 <section class='px-8 lg:hidden'>
-  <h2 class='heading2 text-black mt-12' <%= data_editables @editables['training_category_section_title']  %>><%= raw @editables['featured_trainings_section_title'].value %></h2>
+  <h2 class='heading2 text-black my-12' <%= data_editables @editables['training_category_section_title']  %>><%= raw @editables['featured_trainings_section_title'].value %></h2>
   <div class="swiper-container-mobile overflow-x-hidden">
       <div class="swiper-wrapper">
         <% @featured_trainings.each do |featured_training| %>
@@ -39,7 +41,7 @@
   </div>
 </section>
 <section class='hidden lg:block'>
-  <h3 class='heading3 text-black mt-12 ml-48' <%= data_editables @editables['featured_trainings_section_title']  %>><%= raw @editables['featured_trainings_section_title'].value %></h3>
+  <h2 class='heading2 text-black mt-12 ml-48' <%= data_editables @editables['featured_trainings_section_title']  %>><%= raw @editables['featured_trainings_section_title'].value %></h2>
   <div class="swiper-container-desktop relative overflow-x-hidden">
       <div class="swiper-wrapper">
         <% @featured_trainings.each do |featured_training| %>
