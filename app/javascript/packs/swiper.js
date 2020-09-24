@@ -12,6 +12,11 @@ document.addEventListener("turbolinks:load", function(event) {
         return `<div class="${className} bg-gray-400 text-white p-2 rounded-full w-8 h-8 m-4"></div>`;
       },
     },
+    effect: "cube",
+    speed: 600,
+    fadeEffect: {
+      crossFade: true
+    },
   });
 
   const swiperMobile = new Swiper('.swiper-container-mobile', {
