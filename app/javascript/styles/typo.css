@@ -1,17 +1,17 @@
 .heading1 {
-  @apply text-2xl font-bold font-sans text-black lg:text-4xl lg:leading-tight my-12;
+  @apply text-2xl font-bold font-sans text-gray-900 lg:text-4xl lg:leading-tight my-12;
 }
 
 .heading2 {
-  @apply text-3xl font-bold font-sans mb-6 leading-10 text-black;
+  @apply text-3xl font-bold font-sans mb-6 leading-10 text-gray-900;
 }
 
 .heading3 {
-  @apply text-xl font-bold font-sans mb-6 leading-10 text-black;
+  @apply text-xl font-bold font-sans mb-6 leading-10 text-gray-900;
 }
 
 .subtitle-body-large {
-  @apply font-light text-lg text-black;
+  @apply font-light text-lg text-gray-900;
 }
 
 .body {

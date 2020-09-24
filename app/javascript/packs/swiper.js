@@ -9,7 +9,7 @@ document.addEventListener("turbolinks:load", function(event) {
       el: '.swiper-pagination',
       clickable: true,
       renderBullet: function (index, className) {
-        return `<div class="${className} bg-gray-400 text-white p-2 rounded-full w-8 h-8 m-4"></div>`;
+        return `<div class="${className} bg-gray-400 text-gray-200 p-2 rounded-full w-8 h-8 m-4"></div>`;
       },
     },
     effect: "cube",

@@ -14,21 +14,16 @@ module.exports = {
     colors: {
       transparent: 'transparent',
       current: 'currentColor',
-      black: '#140027',
-      white: '#fff',
+      black: '#E2E2E2',
+      white: '#FFFFFF',
       bluegray: {
         800: '#2D3748',
       },
       gray: {
-        100: '#EFEFEF',
+        100: '#FFFFFF',
         200: '#E2E2E2',
-        300: '#D3D3D3',
-        400: '#9F9F9F',
-        500: '#707070',
-        600: '#4F4F4F',
-        700: '#454545',
         800: '#3C3C3C',
-        900: '#1B1B1B',
+        900: '#140027',
       },
       green: {
         100: '#f0fff4',
@@ -53,14 +48,16 @@ module.exports = {
         900: '#2a4365',
       },
       brand: {
-        400: '#e50071',
-        500: "#ce0166",
-        700: '#9a4584',
+        300: '#EDBBD4',
+        400: '#E50072',
+        500: "#CE0067",
+        600: '#8E0449',
+        700: '#6C0337',
       },
-      accent: '#ffd53e',
+      accent: '#FFD029',
       gradient: {
-        end: '#474487',
-        start: '#9a4584',
+        end: '#282679',
+        start: '#A0216F',
       }
     },
     spacing: {

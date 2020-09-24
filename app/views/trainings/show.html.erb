@@ -21,14 +21,14 @@
     <!-- Arguments et prix de la formation ---->
     <div class="w-full lg:w-1/3 order-2">
       <div class="bg-black rounded-lg p-8 mb-8 lg:ml-4">
-        <div class="hidden lg:block text-white subtitle-body-large text-4xl font-light mb-8">
+        <div class="hidden lg:block text-gray-200 subtitle-body-large text-4xl font-light mb-8">
           <%= @training.price_in_cents / 100  %> €
         </div>
         <div class="flex mb-4">
           <div class="mr-4">
             <svg width="26" height="26" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13 7.667V13l4 4m8-4A12 12 0 11.998 13 12 12 0 0125 13z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
-          <div class="text-white">
+          <div class="text-gray-200">
             Argument 1 expliqué
           </div>
         </div>
@@ -36,7 +36,7 @@
           <div class="mr-4">
             <svg width="26" height="24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.333 6.667h13.334H6.333zm0 5.333h5.334-5.334zM13 22.667l-5.333-5.334h-4A2.667 2.667 0 011 14.667V4a2.667 2.667 0 012.667-2.667h18.666A2.667 2.667 0 0125 4v10.667a2.667 2.667 0 01-2.667 2.666h-4L13 22.667z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
-          <div class="text-white">
+          <div class="text-gray-200">
             Argument 2 expliqué
           </div>
         </div>
@@ -44,7 +44,7 @@
           <div class="mr-4">
             <svg width="26" height="24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.757 3.424a6 6 0 000 8.485L13 22.152l10.243-10.243a6 6 0 10-8.486-8.485L13 5.181l-1.757-1.757a6 6 0 00-8.486 0v0z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
-          <div class="text-white">
+          <div class="text-gray-200">
             Argument 3 expliqué
           </div>
         </div>
@@ -52,17 +52,17 @@
           <div class="mr-4">
             <svg width="26" height="26" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 13l2.666 2.667L17 10.333m-9.554-7.07a4.56 4.56 0 002.595-1.075 4.56 4.56 0 015.918 0 4.56 4.56 0 002.594 1.075 4.56 4.56 0 014.184 4.184 4.56 4.56 0 001.075 2.594 4.56 4.56 0 010 5.918 4.56 4.56 0 00-1.075 2.594 4.56 4.56 0 01-4.184 4.184 4.56 4.56 0 00-2.595 1.075 4.56 4.56 0 01-5.917 0 4.56 4.56 0 00-2.595-1.075 4.56 4.56 0 01-4.184-4.184 4.56 4.56 0 00-1.074-2.594 4.56 4.56 0 010-5.918 4.56 4.56 0 001.074-2.594 4.56 4.56 0 014.184-4.184z" stroke="#F7FAFC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
-          <div class="text-white">
+          <div class="text-gray-200">
             Argument 4 expliqué
           </div>
         </div>
         <button
           data-training-id="<%= @training.id %>"
-          class="checkout-button hidden lg:block btn bg-white text-black inline-block mb-8"
+          class="checkout-button hidden lg:block btn bg-white text-gray-900 inline-block mb-8"
         >
           acheter
         </button>
-        <button id="training-callback-open" class="btn bg-gray-800 text-white inline-block">être rappelé par un expert formateur</button>
+        <button id="training-callback-open" class="btn bg-gray-800 text-gray-200 inline-block">être rappelé par un expert formateur</button>
       </div>
     </div>
 

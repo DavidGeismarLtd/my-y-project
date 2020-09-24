@@ -1,5 +1,5 @@
 .btn {
-  @apply block text-white uppercase rounded-lg px-6 py-2 shadow-lg tracking-wide sm:px-8 sm:py-4 font-bold cursor-pointer;
+  @apply block text-gray-200 uppercase rounded-lg px-6 py-2 shadow-lg tracking-wide sm:px-8 sm:py-4 font-bold cursor-pointer;
 }
 
 .btn-black {
@@ -13,10 +13,6 @@
 
 .btn-white {
   @apply bg-white;
-}
-
-.btn-gray {
-  @apply bg-gray-700
 }
 
 .btn-border {

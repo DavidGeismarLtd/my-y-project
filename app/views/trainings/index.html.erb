@@ -4,8 +4,8 @@
  >
   <div class="boxed z-30 relative">
     <div class="w-full lg:w-1/2">
-      <h1 class="heading1 text-white mt-0 mb-4"><%= format_category_name(@category.name) %></h1>
-      <h2 class="subtitle-body-large text-white mb-6"><%= @category.subtitle %></h2>
+      <h1 class="heading1 text-gray-200 mt-0 mb-4"><%= format_category_name(@category.name) %></h1>
+      <h2 class="subtitle-body-large text-gray-200 mb-6"><%= @category.subtitle %></h2>
       <div class="mb-6">
         <% categories = Category.pluck(:name) %>
         <% if @category.is_a?(NullCategory) %>
@@ -15,13 +15,13 @@
             <% end %>
           <% end %>
         <% else %>
-          <span class="text-white font-thin">
+          <span class="text-gray-200 font-thin">
             Découvrez aussi les <%= link_to other_categories(@category.name)[0], trainings_path(cat: other_categories(@category.name)[0]), class: 'tag mx-1' %>
             et les <%= link_to other_categories(@category.name)[1], trainings_path(cat: other_categories(@category.name)[0]), class: 'tag mx-1' %>
           </span>
         <% end %>
       </div>
-      <p class="text-white"><%= raw @category.description %></p>
+      <p class="text-gray-200"><%= raw @category.description %></p>
 
     </div>
   </div>

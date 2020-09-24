@@ -1,0 +1,53 @@
+module SvgIconHelper
+  def svg_icon(name,  classes = "", width = nil, height = nil, fill = "none", stroke = "")
+    svg_str = File.read(
+      File.join(
+        Rails.root,
+        "app",
+        "assets",
+        "images",
+        "svg",
+        "#{name}.svg"
+       )
+    )
+
+    parsed_html = Nokogiri::HTML.parse(svg_str)
+    svg_node = parsed_html.css('svg').first
+    # binding.pry
+    set_attributes(
+      svg_node,
+      {
+        'width' => width,
+        'height' => height,
+        'fill' => fill,
+        'stroke' => stroke
+      }
+    )
+    add_classes(svg_node, classes) unless classes.empty?
+    raw svg_node.to_html
+  end
+
+  private
+
+  def set_attributes(node, attributes)
+    attributes.each do |k, v|
+      if node.has_attribute?(k) && v.nil?
+        node.remove_attribute(k)
+      else
+        node.set_attribute(k, v)
+      end
+
+      path = node.css('path').first
+
+      if path.has_attribute?(k) && v.nil?
+        path.remove_attribute(k)
+      else
+        path.set_attribute(k, v)
+      end
+    end
+  end
+
+  def add_classes node, classes
+    node['class'] = [node['class'], classes].compact.join(' ')
+  end
+end

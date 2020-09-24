@@ -14,29 +14,29 @@
     <h2 class="heading2 mt-6 lg:mt-12" <%= data_editables @editables['values_title'] %>><%= raw @editables['values_title'].value %></h2>
     <div class="grid grid-cols-1 lg:grid-cols-2 lg:mt-20">
       <div class='value lg:mr-12'>
-        <h3 class="heading3" <%= data_editables @editables['value_1_title'] %>>
-          <svg class="text-brand-500 stroke-current mr-3 h-8 lg:h-20 inline" viewBox="0 0 26 27" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 14l2.667 2.667L17 11.333m7.49-5.354A15.94 15.94 0 0113 1.925 15.94 15.94 0 011.51 5.98 16.026 16.026 0 001 10c0 7.455 5.099 13.72 12 15.496C19.901 23.72 25 17.456 25 10c0-1.39-.177-2.736-.51-4.021z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3 class="heading3 flex items-center" <%= data_editables @editables['value_1_title'] %>>
+          <%= svg_icon('shield_check', 'text-brand-500 stroke-current w-24 h-24') %>
           <%= raw @editables['value_1_title'].value %>
         </h3>
         <p class="mb-12" <%= data_editables @editables['value_1_description'] %>><%= raw @editables['value_1_description'].value %></p>
       </div>
       <div class='value'>
-        <h3 class="heading3" <%= data_editables @editables['value_2_title'] %>>
-          <svg class="text-brand-500 stroke-current mr-3 h-8 lg:h-20 inline" viewBox="0 0 26 27" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 14l2.667 2.667L17 11.333m7.49-5.354A15.94 15.94 0 0113 1.925 15.94 15.94 0 011.51 5.98 16.026 16.026 0 001 10c0 7.455 5.099 13.72 12 15.496C19.901 23.72 25 17.456 25 10c0-1.39-.177-2.736-.51-4.021z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3 class="heading3 flex items-center" <%= data_editables @editables['value_2_title'] %>>
+          <%= svg_icon('bell', 'text-brand-500 stroke-current w-24 h-24') %>
           <%= raw @editables['value_2_title'].value %>
         </h3>
         <div class="mb-12" <%= data_editables @editables['value_2_description'] %>><p><%= raw @editables['value_2_description'].value %></p></div>
       </div>
       <div class='value lg:mr-12'>
-        <h3 class="heading3" <%= data_editables @editables['value_3_title'] %>>
-          <svg class="text-brand-500 stroke-current mr-3 h-8 lg:h-20 inline" viewBox="0 0 26 27" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 14l2.667 2.667L17 11.333m7.49-5.354A15.94 15.94 0 0113 1.925 15.94 15.94 0 011.51 5.98 16.026 16.026 0 001 10c0 7.455 5.099 13.72 12 15.496C19.901 23.72 25 17.456 25 10c0-1.39-.177-2.736-.51-4.021z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3 class="heading3 flex items-center" <%= data_editables @editables['value_3_title'] %>>
+          <%= svg_icon('bookmark_alt', 'text-brand-500 stroke-current w-24 h-24') %>
           <%= raw @editables['value_3_title'].value %>
         </h3>
         <div class="mb-12" <%= data_editables @editables['value_3_description'] %>><p><%= raw @editables['value_3_description'].value %></p></div>
       </div>
       <div class='value'>
-        <h3 class="heading3" <%= data_editables @editables['value_4_title'] %>>
-          <svg class="text-brand-500 stroke-current mr-3 h-8 lg:h-20 inline" viewBox="0 0 26 27" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 14l2.667 2.667L17 11.333m7.49-5.354A15.94 15.94 0 0113 1.925 15.94 15.94 0 011.51 5.98 16.026 16.026 0 001 10c0 7.455 5.099 13.72 12 15.496C19.901 23.72 25 17.456 25 10c0-1.39-.177-2.736-.51-4.021z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3 class="heading3 flex items-center" <%= data_editables @editables['value_4_title'] %>>
+          <%= svg_icon('chat_alt_2', 'text-brand-500 stroke-current w-24 h-24') %>
           <%= raw @editables['value_4_title'].value %>
         </h3>
         <div class="mb-12" <%= data_editables @editables['value_4_description'] %>><p><%= raw @editables['value_4_description'].value %></p></div>
@@ -75,7 +75,7 @@
           <%= category.name.capitalize %>
         </h3>
         <p><%= category.description %></p>
-        <%= link_to 'Découvrir', trainings_path(cat: category.name), class: 'btn btn-border btn-white text-black self-start' %>
+        <%= link_to 'Découvrir', trainings_path(cat: category.name), class: 'btn btn-border btn-white text-gray-900 self-start' %>
       </div>
     <% end %>
   </section>
