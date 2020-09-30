@@ -1,6 +1,6 @@
 <% title 'Connexion' %>
 <div class="mx-auto w-full lg:w-1/3 p-8">
-  <h2 class="heading1">Connexion</h2>
+  <h1 class="heading1">Connexion</h1>
 
   <div class="pb-8">
     <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
@@ -14,7 +14,7 @@
         </div>
       <% end %>
 
-      <%= f.submit "Se connecter", class: "actions bg-black text-gray-200 px-8 py-4 rounded-lg uppercase cursor-pointer" %>
+      <%= f.submit "Se connecter", class: "actions btn btn-brand-500 inline-block mt-8" %>
     <% end %>
   </div>
   <%= render "devise/shared/links" %>
