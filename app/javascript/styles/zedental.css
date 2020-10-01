@@ -25,6 +25,23 @@
   --swiper-theme-color: #ce0166;
 }
 
+ul, ol {
+  @apply ml-8;
+}
+
+ul > li {
+  list-style-type: disc;
+}
+
+ol > li {
+  list-style-type: decimal;
+}
+
+li {
+ @apply py-2;
+}
+
+
 .direct-upload {
   display: inline-block;
   position: relative;

@@ -21,8 +21,64 @@
           </span>
         <% end %>
       </div>
-      <p class="text-gray-200"><%= raw @category.description %></p>
+      <div>
+        <p class="text-gray-200">
+          <%= raw @category.description %>
+        </p>
 
+        <% if @category.name == 'dpc' %>
+          <p id="displayMoreTrigger" class="link text-gray-200 mt-4">
+            En savoir plus
+            <%= svg_icon('plus', 'inline stroke-current text-gray-200 w-4 h-4') %>
+          </p>
+
+          <p id="displayLessTrigger" class="link text-gray-200 mt-4 hidden">
+            Afficher moins
+            <%= svg_icon('cross', 'inline stroke-current text-gray-200 w-4 h-4') %>
+          </p>
+
+          <div id="displayMoreTarget" class="hidden">
+            <p class="text-gray-200 mt-4">
+              Le DPC est une obligation individuelle et triennale pour les chirurgiens dentistes libéraux et salariés. Chaque praticien bénéficie d’un forfait de prise en charge de l’Agence nationale du DPC et d’une indemnisation pour sa participation à des actions de formations.
+              L’ANDPC prend en charge les frais de participation aux actions de DPC des chirurgiens dentistes exerçant à plus de 50 % en libéral ou en tant que salarié d’un centre de santé conventionné, dans la limite du forfait annuel : le forfait 2020 est de 14 heures.
+              Ces praticiens reçoivent une indemnisation lors de leur participation à nos actions de formations, dans la limite de leur forfait annuel, directement réglée par l’ANDPC à l’issue de chaque formation.
+              Les formations DPC : 100 % prises en charge
+              Comment ça marche ?
+            </p>
+            <ol class="text-gray-200">
+              <li>
+                Choisissez votre formation sur zedental.com
+              </li>
+              <li>
+                Notez sa référence DPC.
+              </li>
+              <li>
+                Connectez-vous sur mondpc.fr :
+                <ul>
+                  <li>
+                    sur votre espace personnel
+                  </li>
+                  <li>
+                    si vous n’avez pas encore de compte, cliquez sur « créer mon compte personnel » muni de votre RIB et votre numéro RPPS.
+                  </li>
+                </ul>
+              </li>
+              <li>
+                Cliquez sur « recherche d’actions ».
+              </li>
+              <li>
+                Renseignez la référence DPC de la formation choisie et cliquez sur « Recherchez » : le détail de la formation choisie s’affiche.
+              </li>
+              <li>
+                Choisissez la date de votre session (???) : la formation vous sera accessible 1 mois.
+              </li>
+              <li>
+                L’agence du DPC vous adresse directement un récapitulatif des prévisions de prise en charge pour votre inscription à cette formation : ce sont les montants engagés par l’Agence du DPC sous réserve de votre participation à l’intégralité de la formation : assurez-vous que la somme prise en charge par l’Agence + votre indemnisation couvrent la totalité de la formation : ainsi vous n’aurez rien à régler !
+              </li>
+            </ol>
+          </div>
+        <% end %>
+      </div>
     </div>
   </div>
   <div class="absolute top-0 left-0 right-0 bottom-0 bg-cover bg-center bg-nor-repeat z-20 bg-fabric"></div>
@@ -50,4 +106,8 @@
       </div>
     <% end %>
   </div>
+<% end %>
+
+<% content_for :head do %>
+  <%= javascript_pack_tag('displayMore', 'data-turbolinks-track': 'reload' ) %>
 <% end %>
