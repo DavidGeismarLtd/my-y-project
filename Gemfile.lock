@@ -1,6 +1,6 @@
 GIT
   remote: git://github.com/DavidGeismarLtd/learning_360.git
-  revision: e7e20bd9e03ee0b8435d0304872d7cef9bdd3fcd
+  revision: 035d9476e0e84c4d4192854eae2b9d3047c90e81
   branch: master
   specs:
     learning_360 (0.1.0)
@@ -139,8 +139,6 @@ GEM
     execjs (2.7.0)
     factory_bot (6.1.0)
       activesupport (>= 5.0.0)
-    faraday (1.0.1)
-      multipart-post (>= 1.2, < 3)
     ffi (1.13.1)
     globalid (0.4.2)
       activesupport (>= 4.2.0)
@@ -196,7 +194,6 @@ GEM
       railties (>= 3.1)
     msgpack (1.3.3)
     multi_xml (0.6.0)
-    multipart-post (2.1.1)
     netrc (0.11.0)
     nio4r (2.5.2)
     nokogiri (1.10.10)
@@ -344,7 +341,6 @@ DEPENDENCIES
   dotenv-rails
   factory_bot
   faker!
-  faraday
   httparty
   jbuilder (~> 2.7)
   learning_360!
