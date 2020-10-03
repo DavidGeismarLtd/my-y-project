@@ -29,6 +29,8 @@ gem 'faraday'
 
 gem 'httparty'
 
+gem "learning_360", git: "git://github.com/DavidGeismarLtd/learning_360.git", branch: "master"
+
 # Use Active Storage variant
 # gem 'image_processing', '~> 1.2'
 

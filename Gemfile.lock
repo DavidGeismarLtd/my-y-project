@@ -1,4 +1,12 @@
 GIT
+  remote: git://github.com/DavidGeismarLtd/learning_360.git
+  revision: e7e20bd9e03ee0b8435d0304872d7cef9bdd3fcd
+  branch: master
+  specs:
+    learning_360 (0.1.0)
+      httparty
+
+GIT
   remote: https://github.com/faker-ruby/faker.git
   revision: aaed3cdd353956deb6f4051b27e7bb4601890d4e
   branch: master
@@ -339,6 +347,7 @@ DEPENDENCIES
   faraday
   httparty
   jbuilder (~> 2.7)
+  learning_360!
   letter_opener
   listen (~> 3.2)
   pg (>= 0.18, < 2.0)
