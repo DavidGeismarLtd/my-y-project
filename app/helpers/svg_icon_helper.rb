@@ -13,7 +13,7 @@ module SvgIconHelper
 
     parsed_html = Nokogiri::HTML.parse(svg_str)
     svg_node = parsed_html.css('svg').first
-    # binding.pry
+
     set_attributes(
       svg_node,
       {
@@ -31,10 +31,9 @@ module SvgIconHelper
 
   def set_attributes(node, attributes)
     attributes.each do |k, v|
+      node.set_attribute(k, v)
       if node.has_attribute?(k) && v.nil?
         node.remove_attribute(k)
-      else
-        node.set_attribute(k, v)
       end
 
       path = node.css('path').first

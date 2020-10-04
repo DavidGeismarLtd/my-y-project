@@ -1,6 +1,6 @@
 
 <% title "Formation #{@training.title}" %>
-                     
+
 <% content_for(:head) do %>
   <script src="https://js.stripe.com/v3/"></script>
 <% end %>
@@ -151,7 +151,7 @@
 
     <div
       data-training-id="<%= @training.id %>"
-      class="cursor-pointer checkout-button mx-auto my-12 btn lg:hidden order-5"
+      class="cursor-pointer checkout-button mx-auto my-12 btn btn-brand-500 lg:hidden order-5"
     >
       Acheter cette formation
     </div>
