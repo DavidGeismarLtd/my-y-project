@@ -63,11 +63,15 @@ Category.create([
     duration_in_hours: (5..50).to_a.sample,
     trainer_id: Trainer.ids.sample,
     category_id: Category.ids.sample,
-    featured: [true, false].sample
+    featured: [true, false].sample,
   )
   file = URI.open("https://res.cloudinary.com/dockcyr0z/image/upload/v1598369435/vb13pcfoit64mylb2zzob0pzbt1n.jpg")
   training.image_cover.attach(io: file, filename: 'default.jpg', content_type: 'image/jpg')
 end
+
+training_sync_360 = training.first
+training.first.template_id_360 = "5f58f89755fcd368997fbcf9"
+training.save
 
 
 editable_config_path = Rails.root.join('config', 'editable', 'config.yml')
