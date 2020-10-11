@@ -33,6 +33,7 @@ gem 'bootsnap', '>= 1.4.2', require: false
 
 gem 'faker', :git => 'https://github.com/faker-ruby/faker.git', :branch => 'master'
 gem 'stripe'
+gem 'administrate'
 
 
 group :development, :test do
