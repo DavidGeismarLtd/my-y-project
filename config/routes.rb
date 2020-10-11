@@ -1,5 +1,5 @@
 Rails.application.routes.draw do
-  devise_for :admins, skip: [:registrations]
+  devise_for :users, skip: [:registrations]
   resources :stripe_sessions, only: [:create]
   get '/contact', to: 'contact_form_submissions#new', as: :contact
   resources :contact_form_submissions, only: [:create]
