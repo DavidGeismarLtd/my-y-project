@@ -1,27 +1,18 @@
-#
-# class LearningService
-#   include HTTParty
-#   base_uri 'app.360learning.com/api/v1'
-#   attr_accessor :user_data
-#
-#   def initialize(user_data=nil)
-#     self.user_data = {
-#       mail: 'davidgeismar@hotmail.fr',
-#       firstName: 'david',
-#       lastName: 'geismar',
-#     }
-#   end
-#
-#   def create_account
-#     response = self.class.post('/users', {
-#       body: URI.encode_www_form(user_data),
-#       query: {'apiKey' => ENV['360_LEARNING_API_KEY'], 'company' => ENV['360_LEARNING_COMPANY_ID']},
-#       headers: {
-#         "Content-Type" => "application/x-www-form-urlencoded"
-#       },
-#     })
-#   end
-# end
+
+class LearningService
+  # sign_up_strategy depends on weather we talking dpc or other
+
+  def client
+    @client ||= Learning360::Client.new ENV["LEARNING_API_KEY"], ENV["LEARNING_COMPANY_ID"]
+  end
+
+  # def self.sync_zedental_360(data = {})
+  #   # add_user_to_session(session_id, user_id)
+  #   # @client.create_or_invite_user(data)
+  #   # @client.get_groups
+  #   # @client.add_user_to_group(data[:group_id], data[:email])
+  # end
+end
 #
 # # class LearningService
 # #   BASE = 'https://app.360learning.com/api/v1'
