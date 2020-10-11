@@ -10,7 +10,7 @@
       <!-- En tête ---->
     <div class="w-full lg:w-2/3 pr-4 order-1">
       <%= link_to @training.category.name, trainings_path(cat: @training.category.name ), class: "tag" %>
-      <h1 class="heading1 leading-tight"><%= @training.title %></h1>
+      <h1 class="heading1 leading-tight"><%= @template_360.name %></h1>
       <h1 class="subtitle-body-large mb-8"><%= @training.headline.capitalize %></h1>
       <div class="h-48 lg:h-64 rounded-lg overflow-hidden mb-8">
         <img class="w-full" src="https://images.medicaldaily.com/sites/medicaldaily.com/files/2014/04/13/smile.jpg" alt="">
@@ -112,41 +112,14 @@
     <!-- Contenu de la formation ---->
     <div class="w-full lg:w-2/3 pr-4 order-4">
       <h2 class="heading2">Contenu de la formation</h2>
-      <div class="mb-8">
-        <div class="uppercase tracking-wide text-gray-700 font-bold text-sm">partie 1</div>
-        <div class="bg-gray-200 h-8 my-2 small p-2">Leçon #1 : le nom de la leçon</div>
-        <div class="bg-gray-200 h-8 my-2 small p-2">Leçon #1 : le nom de la leçon</div>
-        <div class="bg-gray-200 h-8 my-2 small p-2">Leçon #1 : le nom de la leçon</div>
-        <div class="bg-gray-200 h-8 my-2 small p-2">Leçon #1 : le nom de la leçon</div>
-        <div class="bg-gray-200 h-8 my-2 small p-2">Leçon #1 : le nom de la leçon</div>
-      </div>
-
-      <div class="mb-8">
-        <div class="uppercase tracking-wide text-gray-700 font-bold text-sm">partie 2</div>
-        <div class="bg-gray-200 h-8 my-2 small p-2">Leçon #1 : le nom de la leçon</div>
-        <div class="bg-gray-200 h-8 my-2 small p-2">Leçon #1 : le nom de la leçon</div>
-        <div class="bg-gray-200 h-8 my-2 small p-2">Leçon #1 : le nom de la leçon</div>
-        <div class="bg-gray-200 h-8 my-2 small p-2">Leçon #1 : le nom de la leçon</div>
-        <div class="bg-gray-200 h-8 my-2 small p-2">Leçon #1 : le nom de la leçon</div>
-      </div>
-
-      <div class="mb-8">
-        <div class="uppercase tracking-wide text-gray-700 font-bold text-sm">partie 3</div>
-        <div class="bg-gray-200 h-8 my-2 small p-2">Leçon #1 : le nom de la leçon</div>
-        <div class="bg-gray-200 h-8 my-2 small p-2">Leçon #1 : le nom de la leçon</div>
-        <div class="bg-gray-200 h-8 my-2 small p-2">Leçon #1 : le nom de la leçon</div>
-        <div class="bg-gray-200 h-8 my-2 small p-2">Leçon #1 : le nom de la leçon</div>
-        <div class="bg-gray-200 h-8 my-2 small p-2">Leçon #1 : le nom de la leçon</div>
-      </div>
-
-      <div class="mb-8">
-        <div class="uppercase tracking-wide text-gray-700 font-bold text-sm">partie 4</div>
-        <div class="bg-gray-200 h-8 my-2 small p-2">Leçon #1 : le nom de la leçon</div>
-        <div class="bg-gray-200 h-8 my-2 small p-2">Leçon #1 : le nom de la leçon</div>
-        <div class="bg-gray-200 h-8 my-2 small p-2">Leçon #1 : le nom de la leçon</div>
-        <div class="bg-gray-200 h-8 my-2 small p-2">Leçon #1 : le nom de la leçon</div>
-        <div class="bg-gray-200 h-8 my-2 small p-2">Leçon #1 : le nom de la leçon</div>
-      </div>
+      <% @course_structure.structure.each do |mod, courses| %>
+        <div class="mb-8">
+          <div class="uppercase tracking-wide text-gray-700 font-bold text-sm"><%= mod %></div>
+          <% courses.each do |course| %>
+            <div class="bg-gray-200 h-8 my-2 small p-2"><%= course %></div>
+          <% end %>
+        </div>
+      <% end %>
     </div>
 
     <div
