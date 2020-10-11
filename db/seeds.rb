@@ -65,13 +65,13 @@ Category.create([
     category_id: Category.ids.sample,
     featured: [true, false].sample,
   )
-  file = URI.open("https://res.cloudinary.com/dockcyr0z/image/upload/v1598369435/vb13pcfoit64mylb2zzob0pzbt1n.jpg")
-  training.image_cover.attach(io: file, filename: 'default.jpg', content_type: 'image/jpg')
+  # file = URI.open("https://res.cloudinary.com/dockcyr0z/image/upload/v1598369435/vb13pcfoit64mylb2zzob0pzbt1n.jpg")
+  # training.image_cover.attach(io: file, filename: 'default.jpg', content_type: 'image/jpg')
 end
 
-training_sync_360 = training.first
-training.first.template_id_360 = "5f58f89755fcd368997fbcf9"
-training.save
+training_sync_360 = Training.first
+training_sync_360.template_id_360 = "5f58f89755fcd368997fbcf9"
+training_sync_360.save
 
 
 editable_config_path = Rails.root.join('config', 'editable', 'config.yml')
