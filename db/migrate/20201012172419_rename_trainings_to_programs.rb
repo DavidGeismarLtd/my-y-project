@@ -1,6 +1,6 @@
 class RenameTrainingsToPrograms < ActiveRecord::Migration[6.0]
   def change
-    rename_table :programs, :programs
-    rename_table :authors, :authors
+    rename_table :trainings, :programs
+    rename_table :trainers, :authors
   end
 end
