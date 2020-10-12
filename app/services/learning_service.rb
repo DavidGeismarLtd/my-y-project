@@ -15,7 +15,6 @@ class LearningService
 
   def sync_360_zedental
     lms_programs = client.get_templates
-    binding.pry
     lms_programs.each do |lms_program|
       create_or_update_zedental_program(lms_program)
     end
@@ -28,21 +27,28 @@ class LearningService
     if existing_program
       existing_program.update(lms_data: lms_program)
     else
-      Program.create(
-        lms_data: lms_data,
-        category_id: get_category(lms_data.name)
+      program = Program.new(
+        lms_data: lms_program,
+        category_id: get_category(lms_program['name'])&.id,
+        author_id: get_or_create_author(lms_program['author']).id
       )
+      program.save(validate: false)
     end
   end
 
+  def get_or_create_author(lms_program_author)
+    author = Author.find_by_email(lms_program_author)
+    return author if author
+    author = Author.new(email: lms_program_author)
+    author if author.save(validate: false)
+  end
+
   def get_category(lms_program_name)
-    category_name = lms_program_name.split('-')
-    binding.pry
-    Category.find_by_name(category_name).id
+    category_name = lms_program_name.split('-').first
+    Category.find_by_name(category_name)
   end
 
   def zedental_program(lms_program)
-    binding.pry
     Program.where('lms_data @> ?', {_id: lms_program['_id'] }.to_json).first
   end
 end
