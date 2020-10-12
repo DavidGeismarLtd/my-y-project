@@ -6,12 +6,41 @@ class LearningService
     @client ||= Learning360::Client.new ENV["LEARNING_API_KEY"], ENV["LEARNING_COMPANY_ID"]
   end
 
-  # def self.sync_zedental_360(data = {})
-  #   # add_user_to_session(session_id, user_id)
-  #   # @client.create_or_invite_user(data)
-  #   # @client.get_groups
-  #   # @client.add_user_to_group(data[:group_id], data[:email])
-  # end
+  def sync_zedental_360(data = {})
+    # add_user_to_session(session_id, user_id)
+    # @client.create_or_invite_user(data)
+    # @client.get_groups
+    # @client.add_user_to_group(data[:group_id], data[:email])
+  end
+
+  def sync_360_zedental
+    lms_programs = client.get_templates
+    lms_programs.each do |lms_program|
+      create_or_update_zedental_program(lms_program)
+    end
+  end
+
+  private
+
+  def create_or_update_zedental_program(lms_program)
+    if zedental_program
+      zedental_program.update(lms_data: lms_program.to_json)
+    else
+      Program.create(
+        lms_data: lms_data,
+        category_id: get_category(lms_data.name)
+      )
+    end
+  end
+
+  def get_category(lms_program_name)
+    category_name = lms_program_name.split('-')
+    Category.find_by_name(category_name).id
+  end
+
+  def zedental_program
+    Program.where('lms_data @> ?', {_uid: lms_program._uid }.to_json).first
+  end
 end
 #
 # # class LearningService
