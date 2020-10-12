@@ -1,4 +1,14 @@
 Rails.application.routes.draw do
+  namespace :admin do
+      resources :users
+      resources :trainings
+      resources :categories
+      resources :trainers
+      resources :callback_form_submissions
+      resources :contact_form_submissions
+
+      root to: "users#index"
+    end
   devise_for :users, skip: [:registrations]
   resources :stripe_sessions, only: [:create]
   get '/contact', to: 'contact_form_submissions#new', as: :contact
