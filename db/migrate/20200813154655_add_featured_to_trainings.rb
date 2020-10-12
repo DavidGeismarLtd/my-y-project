@@ -1,5 +1,5 @@
-class AddFeaturedToPrograms < ActiveRecord::Migration[6.0]
+class AddFeaturedToTrainings < ActiveRecord::Migration[6.0]
   def change
-    add_column :programs, :featured, :boolean
+    add_column :trainings, :featured, :boolean
   end
 end

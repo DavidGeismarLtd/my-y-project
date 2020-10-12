@@ -15,6 +15,7 @@ class LearningService
 
   def sync_360_zedental
     lms_programs = client.get_templates
+    binding.pry
     lms_programs.each do |lms_program|
       create_or_update_zedental_program(lms_program)
     end
@@ -23,8 +24,9 @@ class LearningService
   private
 
   def create_or_update_zedental_program(lms_program)
-    if zedental_program
-      zedental_program.update(lms_data: lms_program.to_json)
+    existing_program = zedental_program(lms_program)
+    if existing_program
+      existing_program.update(lms_data: lms_program)
     else
       Program.create(
         lms_data: lms_data,
@@ -35,11 +37,13 @@ class LearningService
 
   def get_category(lms_program_name)
     category_name = lms_program_name.split('-')
+    binding.pry
     Category.find_by_name(category_name).id
   end
 
-  def zedental_program
-    Program.where('lms_data @> ?', {_uid: lms_program._uid }.to_json).first
+  def zedental_program(lms_program)
+    binding.pry
+    Program.where('lms_data @> ?', {_id: lms_program['_id'] }.to_json).first
   end
 end
 #
