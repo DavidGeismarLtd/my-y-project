@@ -1,6 +1,6 @@
-class CreateTrainers < ActiveRecord::Migration[6.0]
+class CreateAuthors < ActiveRecord::Migration[6.0]
   def change
-    create_table :trainers do |t|
+    create_table :authors do |t|
       t.string :first_name
       t.string :last_name
       t.string :headline

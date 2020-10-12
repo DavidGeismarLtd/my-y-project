@@ -1,5 +1,5 @@
 Program.destroy_all
-Trainer.destroy_all
+Author.destroy_all
 Category.destroy_all
 EditableField.destroy_all
 Page.destroy_all
@@ -28,7 +28,7 @@ Admin.create([
   }
 ])
 3.times do
-  Trainer.create(
+  Author.create(
     first_name: Faker::Name.first_name,
     last_name: Faker::Name.last_name,
     headline: Faker::Educator.degree,
@@ -61,7 +61,7 @@ Category.create([
     description: Faker::Lorem.paragraph(sentence_count: 2, supplemental: false, random_sentences_to_add: 4),
     price_in_cents: (2000..5000).to_a.sample * 100,
     duration_in_hours: (5..50).to_a.sample,
-    trainer_id: Trainer.ids.sample,
+    author_id: Author.ids.sample,
     category_id: Category.ids.sample,
     featured: [true, false].sample,
   )

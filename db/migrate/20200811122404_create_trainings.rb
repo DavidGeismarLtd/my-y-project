@@ -6,7 +6,7 @@ class CreatePrograms < ActiveRecord::Migration[6.0]
       t.text :description
       t.integer :price_in_cents
       t.integer :duration_in_hours
-      t.references :trainer, null: false, foreign_key: true
+      t.references :author, null: false, foreign_key: true
       t.references :category, null: false, foreign_key: true
 
       t.timestamps

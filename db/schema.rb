@@ -83,7 +83,7 @@ ActiveRecord::Schema.define(version: 2020_10_11_170559) do
     t.datetime "updated_at", precision: 6, null: false
   end
 
-  create_table "trainers", force: :cascade do |t|
+  create_table "authors", force: :cascade do |t|
     t.string "first_name"
     t.string "last_name"
     t.string "headline"
@@ -98,7 +98,7 @@ ActiveRecord::Schema.define(version: 2020_10_11_170559) do
     t.text "description"
     t.integer "price_in_cents"
     t.integer "duration_in_hours"
-    t.bigint "trainer_id", null: false
+    t.bigint "author_id", null: false
     t.bigint "category_id", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
@@ -107,7 +107,7 @@ ActiveRecord::Schema.define(version: 2020_10_11_170559) do
     t.jsonb "lms_data", default: "{}", null: false
     t.index ["category_id"], name: "index_programs_on_category_id"
     t.index ["lms_data"], name: "index_programs_on_lms_data", using: :gin
-    t.index ["trainer_id"], name: "index_programs_on_trainer_id"
+    t.index ["author_id"], name: "index_programs_on_author_id"
   end
 
   create_table "users", force: :cascade do |t|
@@ -127,5 +127,5 @@ ActiveRecord::Schema.define(version: 2020_10_11_170559) do
   add_foreign_key "callback_form_submissions", "programs"
   add_foreign_key "editable_fields", "pages"
   add_foreign_key "programs", "categories"
-  add_foreign_key "programs", "trainers"
+  add_foreign_key "programs", "authors"
 end
