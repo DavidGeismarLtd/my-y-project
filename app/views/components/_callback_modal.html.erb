@@ -1,5 +1,5 @@
 <div id="training-callback-modal" class="hidden top-0 left-0 bottom-0 right-0 z-40 fixed bg-gray-100 p-8 pt-40">
-  <div style="right: 2rem;" id="training-callback-close" class= "absolute cursor-pointer">
+  <div style="right: 2rem;" id="program-callback-close" class= "absolute cursor-pointer">
     <%= svg_icon('cross', 'h-6 w-8 lg:h-12 lg:w-12 text-gray-700 stroke-current') %>
   </div>  
   <div class="h-full mx-auto flex flex-col justify-around max-w-md">
@@ -12,7 +12,7 @@
         <%= f.text_field :phone_number, placeholder: "Numéro de téléphone*", class: "w-full rounded-lg p-2 mb-6 border border-solid border-grey-600 focus:border-2 focus:border-black" %>
         <%= f.text_field :email, placeholder: "Email*", required: true, class: "w-full rounded-lg p-2 mb-6 border border-solid border-grey-600 focus:border-2 focus:border-black" %>
         <%= f.text_area :message, placeholder: "Message*", required: true, class: "w-full rounded-lg p-2 mb-6 border border-solid border-grey-600 focus:border-2 focus:border-black mb-8" %>
-        <%= f.hidden_field :training_id, value: training_id ,class: "w-full rounded-lg p-2 mb-6 border border-solid border-grey-600 focus:border-2 focus:border-black mb-8" %>
+        <%= f.hidden_field :program_id, value: program_id ,class: "w-full rounded-lg p-2 mb-6 border border-solid border-grey-600 focus:border-2 focus:border-black mb-8" %>
         <%= f.submit "Envoyer le message", class: 'btn btn-brand-500' %>
       <% end %>
     </div>
@@ -20,5 +20,5 @@
 </div>
 
 <% content_for :head do %>
-  <%= javascript_pack_tag('training-callback', 'data-turbolinks-track': 'reload') %>
+  <%= javascript_pack_tag('program-callback', 'data-turbolinks-track': 'reload') %>
 <% end %>

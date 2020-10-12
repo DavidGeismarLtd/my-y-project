@@ -1,5 +1,5 @@
-class Add360TemplateIdToTrainings < ActiveRecord::Migration[6.0]
+class Add360TemplateIdToPrograms < ActiveRecord::Migration[6.0]
   def change
-    add_column :trainings, :template_id_360, :string
+    add_column :programs, :template_id_360, :string
   end
 end

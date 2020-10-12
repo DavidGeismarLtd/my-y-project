@@ -1,6 +1,6 @@
 const initDropdown = () => {
   const dropdown = document.getElementById('dropdown');
-  const dropdown_trigger = document.getElementById('trainings');
+  const dropdown_trigger = document.getElementById('programs');
   dropdown_trigger.addEventListener('mouseenter', () => { 
     dropdown.classList.remove('hidden')
   });

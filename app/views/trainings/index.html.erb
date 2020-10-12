@@ -10,14 +10,14 @@
         <% categories = Category.pluck(:name) %>
         <% if @category.is_a?(NullCategory) %>
            <% categories.each do |category| %>
-            <%= link_to trainings_path(cat: category) do %>
+            <%= link_to programs_path(cat: category) do %>
               <div class="tag"><%= category %></div>
             <% end %>
           <% end %>
         <% else %>
           <span class="text-gray-200 font-thin">
-            Découvrez aussi les <%= link_to other_categories(@category.name)[0], trainings_path(cat: other_categories(@category.name)[0]), class: 'tag mx-1' %>
-            et les <%= link_to other_categories(@category.name)[1], trainings_path(cat: other_categories(@category.name)[0]), class: 'tag mx-1' %>
+            Découvrez aussi les <%= link_to other_categories(@category.name)[0], programs_path(cat: other_categories(@category.name)[0]), class: 'tag mx-1' %>
+            et les <%= link_to other_categories(@category.name)[1], programs_path(cat: other_categories(@category.name)[0]), class: 'tag mx-1' %>
           </span>
         <% end %>
       </div>
@@ -85,24 +85,24 @@
   <div class="absolute top-0 left-0 right-0 bottom-0 bg-gradient-to-b from-gradient-start to-gradient-end z-0"></div>
 </section>
 
-<% card_count = @category.trainings.count  %>
+<% card_count = @category.programs.count  %>
 
 <% if card_count >= 5 %>
   <div class="min-h-24 boxed-cards grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-    <% @category.trainings.each do |training| %>
+    <% @category.programs.each do |program| %>
       <div class="z-20">
-        <%= render partial: 'components/small_card', locals: { training: training } %>
+        <%= render partial: 'components/small_card', locals: { program: program } %>
       </div>
     <% end %>
   </div>
 <% else %>
   <div class="min-h-24 boxed-cards grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-4 min">
-    <% @category.trainings.each do |training| %>
+    <% @category.programs.each do |program| %>
       <div class="block md:hidden z-20">
-        <%= render partial: 'components/small_card', locals: { training: training } %>
+        <%= render partial: 'components/small_card', locals: { program: program } %>
       </div>
       <div class="hidden md:block z-20">
-        <%= render partial: 'components/big_card', locals: { training: training } %>
+        <%= render partial: 'components/big_card', locals: { program: program } %>
       </div>
     <% end %>
   </div>

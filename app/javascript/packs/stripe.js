@@ -14,7 +14,7 @@ document.addEventListener("turbolinks:load", () => {
     axios.post(
       '/stripe_sessions',
       {
-        trainingId: event.currentTarget.dataset.trainingId
+        programId: event.currentTarget.dataset.programId
       },
       {
         headers: {

@@ -6,7 +6,7 @@ class CreateCallbackFormSubmissions < ActiveRecord::Migration[6.0]
       t.string :email
       t.string :message
       t.string :phone_number
-      t.references :training, null: false, foreign_key: true
+      t.references :program, null: false, foreign_key: true
       
       t.timestamps
     end

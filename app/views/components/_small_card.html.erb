@@ -1,19 +1,19 @@
 <div class="small-card">
   <!--IMAGE-->
-  <div class="bg-cover bg-center h-48" style="background-image: url(<%= cloudinary_path training, :image_cover %> )"></div>
+  <div class="bg-cover bg-center h-48" style="background-image: url(<%= cloudinary_path program, :image_cover %> )"></div>
 
   <!--CATEGORY-->
   <div class="p-6 sm:p-8">
-    <%= link_to trainings_path(cat: training.category.name) do %>
+    <%= link_to programs_path(cat: program.category.name) do %>
       <div class="tag">
-        <%= training.category.name %>
+        <%= program.category.name %>
       </div>
     <% end %>
 
     <!--TITLE-->
     <div class="h-16 mb-4">
       <h3 class="heading3 trunc trunc-2">
-        <%= link_to training.title, training_path(training) %>
+        <%= link_to program.title, program_path(program) %>
       </h3>
     </div>
 
@@ -23,8 +23,8 @@
         <img src="https://i.pinimg.com/236x/d5/1f/9c/d51f9c13c87f0de52c6cec818da13561.jpg" alt="">
       </div>
       <div class="pl-4">
-        <div class="font-bold"><%= training.trainer.full_name %></div>
-        <div class="h-12 trunc trunc-2 "><%= training.trainer.headline %></div>
+        <div class="font-bold"><%= program.trainer.full_name %></div>
+        <div class="h-12 trunc trunc-2 "><%= program.trainer.headline %></div>
       </div>
     </div>
     <div class="flex justify-between">
@@ -33,7 +33,7 @@
         <div class="small text-gray-900">heures de formation</div>
       </div>
       <div>
-        <%= link_to "Découvrir", training_path(training), class: "btn btn-brand-500" %>
+        <%= link_to "Découvrir", program_path(program), class: "btn btn-brand-500" %>
       </div>
     </div>
   </div>

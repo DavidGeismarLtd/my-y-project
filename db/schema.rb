@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_10_10_155433) do
+ActiveRecord::Schema.define(version: 2020_10_11_170559) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -42,10 +42,10 @@ ActiveRecord::Schema.define(version: 2020_10_10_155433) do
     t.string "email"
     t.string "message"
     t.string "phone_number"
-    t.bigint "training_id", null: false
+    t.bigint "program_id", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.index ["training_id"], name: "index_callback_form_submissions_on_training_id"
+    t.index ["program_id"], name: "index_callback_form_submissions_on_program_id"
   end
 
   create_table "categories", force: :cascade do |t|
@@ -92,7 +92,7 @@ ActiveRecord::Schema.define(version: 2020_10_10_155433) do
     t.datetime "updated_at", precision: 6, null: false
   end
 
-  create_table "trainings", force: :cascade do |t|
+  create_table "programs", force: :cascade do |t|
     t.string "title"
     t.string "headline"
     t.text "description"
@@ -104,8 +104,10 @@ ActiveRecord::Schema.define(version: 2020_10_10_155433) do
     t.datetime "updated_at", precision: 6, null: false
     t.boolean "featured"
     t.string "template_id_360"
-    t.index ["category_id"], name: "index_trainings_on_category_id"
-    t.index ["trainer_id"], name: "index_trainings_on_trainer_id"
+    t.jsonb "lms_data", default: "{}", null: false
+    t.index ["category_id"], name: "index_programs_on_category_id"
+    t.index ["lms_data"], name: "index_programs_on_lms_data", using: :gin
+    t.index ["trainer_id"], name: "index_programs_on_trainer_id"
   end
 
   create_table "users", force: :cascade do |t|
@@ -122,8 +124,8 @@ ActiveRecord::Schema.define(version: 2020_10_10_155433) do
   end
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
-  add_foreign_key "callback_form_submissions", "trainings"
+  add_foreign_key "callback_form_submissions", "programs"
   add_foreign_key "editable_fields", "pages"
-  add_foreign_key "trainings", "categories"
-  add_foreign_key "trainings", "trainers"
+  add_foreign_key "programs", "categories"
+  add_foreign_key "programs", "trainers"
 end

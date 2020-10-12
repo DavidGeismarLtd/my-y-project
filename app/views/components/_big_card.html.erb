@@ -1,25 +1,25 @@
 <div class="big-card mb-8 hidden lg:flex">
   <div class="w-1/3">
-    <div class="bg-cover overflow-hidden rounded-lg mb-8" style="padding-top: 100%; background-image: url(<%= cloudinary_path training, :image_cover %>);"></div>
+    <div class="bg-cover overflow-hidden rounded-lg mb-8" style="padding-top: 100%; background-image: url(<%= cloudinary_path program, :image_cover %>);"></div>
     <div class="flex justify-between px-4">
       <div class="flex items-center">
         <div class="subtitle-body-large font-medium mr-4">21</div>
         <div class="small font-thin">heures <br> de formation</div>
       </div>
       <div>
-        <%= link_to "Découvrir", training_path(training), class: "btn btn-brand-500" %>
+        <%= link_to "Découvrir", program_path(program), class: "btn btn-brand-500" %>
       </div>
     </div>
   </div>
 
   <div class="w-2/3 ml-4">
     <!-- Category -->
-    <%= link_to training.category.name, trainings_path(cat: training.category.name), class: "tag" %>
+    <%= link_to program.category.name, programs_path(cat: program.category.name), class: "tag" %>
 
     <!-- Title -->
     <div class="h-16 mb-4">
       <h3 class="heading3 trunc trunc-2">
-        <%= link_to training.title, training_path(training) %>
+        <%= link_to program.title, program_path(program) %>
       </h3>
     </div>
 
@@ -29,18 +29,18 @@
         <img src="https://i.pinimg.com/236x/d5/1f/9c/d51f9c13c87f0de52c6cec818da13561.jpg" alt="">
       </div>
       <div class="pl-4">
-        <div class="font-bold"><%= training.trainer.full_name %></div>
-        <div><%= training.trainer.headline %></div>
+        <div class="font-bold"><%= program.trainer.full_name %></div>
+        <div><%= program.trainer.headline %></div>
       </div>
     </div>
 
 
     <p>
-      <%= training.description %>
+      <%= program.description %>
     </p>
 
   </div>
 </div>
 <div class="lg:hidden">
-  <%= render partial: 'components/small_card', locals: { training: training } %>
+  <%= render partial: 'components/small_card', locals: { program: program } %>
 </div>

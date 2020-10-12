@@ -7,7 +7,7 @@ class NullCategory
     @description = "Que ce soit sous la forme d’un DPC, d’une attestation universitaire ou bien encore d’une masterclass, trouvez ici la formation qui fera de vous un.e meilleur.e professionnel.le."
   end
 
-  def trainings
-    Training.all
+  def programs
+    Program.all
   end
 end

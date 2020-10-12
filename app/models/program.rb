@@ -1,4 +1,4 @@
-class Training < ApplicationRecord
+class Program < ApplicationRecord
   has_many :callback_form_submissions, dependent: :destroy
   has_one_attached :image_cover
   belongs_to :trainer

@@ -1,4 +1,4 @@
-Training.destroy_all
+Program.destroy_all
 Trainer.destroy_all
 Category.destroy_all
 EditableField.destroy_all
@@ -55,7 +55,7 @@ Category.create([
 ])
 
 5.times do
-  training = Training.create(
+  program = Program.create(
     title: Faker::Book.title,
     headline: Faker::Marketing.buzzwords,
     description: Faker::Lorem.paragraph(sentence_count: 2, supplemental: false, random_sentences_to_add: 4),
@@ -66,12 +66,12 @@ Category.create([
     featured: [true, false].sample,
   )
   # file = URI.open("https://res.cloudinary.com/dockcyr0z/image/upload/v1598369435/vb13pcfoit64mylb2zzob0pzbt1n.jpg")
-  # training.image_cover.attach(io: file, filename: 'default.jpg', content_type: 'image/jpg')
+  # program.image_cover.attach(io: file, filename: 'default.jpg', content_type: 'image/jpg')
 end
 
-training_sync_360 = Training.first
-training_sync_360.template_id_360 = "5f58f89755fcd368997fbcf9"
-training_sync_360.save
+program_sync_360 = Program.first
+program_sync_360.template_id_360 = "5f58f89755fcd368997fbcf9"
+program_sync_360.save
 
 
 editable_config_path = Rails.root.join('config', 'editable', 'config.yml')

@@ -1,5 +1,5 @@
 
-<% title "Formation #{@training.title}" %>
+<% title "Formation #{@program.title}" %>
 
 <% content_for(:head) do %>
   <script src="https://js.stripe.com/v3/"></script>
@@ -9,9 +9,9 @@
   <div class="flex lg:flex-row flex-wrap">
       <!-- En tête ---->
     <div class="w-full lg:w-2/3 pr-4 order-1">
-      <%= link_to @training.category.name, trainings_path(cat: @training.category.name ), class: "tag" %>
+      <%= link_to @program.category.name, programs_path(cat: @program.category.name ), class: "tag" %>
       <h1 class="heading1 leading-tight"><%= @template_360.name %></h1>
-      <h1 class="subtitle-body-large mb-8"><%= @training.headline.capitalize %></h1>
+      <h1 class="subtitle-body-large mb-8"><%= @program.headline.capitalize %></h1>
       <div class="h-48 lg:h-64 rounded-lg overflow-hidden mb-8">
         <img class="w-full" src="https://images.medicaldaily.com/sites/medicaldaily.com/files/2014/04/13/smile.jpg" alt="">
       </div>
@@ -22,7 +22,7 @@
     <div class="w-full lg:w-1/3 order-2">
       <div class="bg-gradient-to-b from-gradient-start to-gradient-end rounded-lg p-8 mb-8 lg:ml-4">
         <div class="hidden lg:block text-gray-200 subtitle-body-large text-4xl font-light mb-8">
-          <%= @training.price_in_cents / 100  %> €
+          <%= @program.price_in_cents / 100  %> €
         </div>
         <div class="flex mb-4">
           <div class="mr-4">
@@ -57,12 +57,12 @@
           </div>
         </div>
         <button
-          data-training-id="<%= @training.id %>"
-          class="checkout-button hidden lg:block btn  bg-brand-500 text-gray-200 inline-block mb-8"
+          data-program-id="<%= @program.id %>"
+          class="checkout-button bg-brand-500 hidden lg:block btn bg-white text-gray-900 inline-block mb-8"
         >
           acheter
         </button>
-        <button id="training-callback-open" class="btn bg-gray-900 text-gray-200 inline-block">être rappelé par un expert formateur</button>
+        <button id="program-callback-open" class="btn bg-gray-900 text-gray-200 inline-block">être rappelé par un expert formateur</button>
       </div>
     </div>
 
@@ -70,7 +70,7 @@
     <!-- Description de la formation ---->
     <div class="w-full lg:w-2/3 pr-4 order-3">
       <h2 class="heading2 mb-8">Description de la formation</h2>
-      <div class="mb-8"><%= @training.description %></div>
+      <div class="mb-8"><%= @program.description %></div>
       <div class="flex flex-wrap mb-8">
         <div class="w-full lg:w-1/2 pb-8 lg:pb-0">
           <h3 class="heading3">Objectifs</h3>
@@ -99,12 +99,12 @@
             <img src="https://i.pinimg.com/236x/d5/1f/9c/d51f9c13c87f0de52c6cec818da13561.jpg" alt="">
           </div>
           <div class="pl-4">
-            <div class="font-bold"><%= @training.trainer.full_name %></div>
-            <div><%= @training.trainer.headline %></div>
+            <div class="font-bold"><%= @program.trainer.full_name %></div>
+            <div><%= @program.trainer.headline %></div>
           </div>
         </div>
         <div class="mb-8">
-          <%= @training.trainer.bio %>
+          <%= @program.trainer.bio %>
         </div>
       </div>
     </div>
@@ -123,7 +123,7 @@
     </div>
 
     <div
-      data-training-id="<%= @training.id %>"
+      data-program-id="<%= @program.id %>"
       class="cursor-pointer checkout-button mx-auto my-12 btn btn-brand-500 lg:hidden order-5"
     >
       Acheter cette formation
@@ -134,7 +134,7 @@
       <div class="lg:ml-4">
         <% if @recommendation %>
           <h3 class="heading3">Un DPC qui pourrait aussi vous intéresser</h3>
-          <%= render partial: 'components/small_card', locals: { training: @recommendation } %>
+          <%= render partial: 'components/small_card', locals: { program: @recommendation } %>
         <% end %>
       </div>
     </div>
@@ -142,7 +142,7 @@
 </div>
 
 
-<%= render partial: 'components/callback_modal', locals: { callback_form_submission: @callback_form_submission, training_id: @training.id  } %>
+<%= render partial: 'components/callback_modal', locals: { callback_form_submission: @callback_form_submission, program_id: @program.id  } %>
 <% content_for :head do %>
   <%= javascript_pack_tag('stripe', 'data-turbolinks-track': 'reload' ) %>
 <% end %>
