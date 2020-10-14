@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_10_12_181407) do
+ActiveRecord::Schema.define(version: 2020_10_14_065842) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -67,7 +67,9 @@ ActiveRecord::Schema.define(version: 2020_10_12_181407) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.bigint "author_id"
+    t.bigint "program_id"
     t.index ["author_id"], name: "index_callback_form_submissions_on_author_id"
+    t.index ["program_id"], name: "index_callback_form_submissions_on_program_id"
   end
 
   create_table "categories", force: :cascade do |t|
@@ -118,6 +120,7 @@ ActiveRecord::Schema.define(version: 2020_10_12_181407) do
     t.string "template_id_360"
     t.jsonb "lms_data", default: "{}", null: false
     t.bigint "author_id"
+    t.boolean "live_on_zedental", default: false
     t.index ["author_id"], name: "index_programs_on_author_id"
     t.index ["category_id"], name: "index_programs_on_category_id"
     t.index ["lms_data"], name: "index_programs_on_lms_data", using: :gin
