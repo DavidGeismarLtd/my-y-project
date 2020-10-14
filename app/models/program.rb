@@ -4,6 +4,7 @@ class Program < ApplicationRecord
   belongs_to :author
   belongs_to :category
   validates :title, :headline, :description, :price_in_cents, :author, :category, :duration_in_hours, presence: true
+  store_accessor :lms_data, :name, :elements, :description
   scope :featured, -> { where(featured: true) }
   scope :not_published, -> { where(published: false)}
   scope :published, -> { where(published: true)}
