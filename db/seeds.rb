@@ -1,6 +1,6 @@
 Program.destroy_all
-Author.destroy_all
 Category.destroy_all
+Author.destroy_all
 EditableField.destroy_all
 Page.destroy_all
 
@@ -56,7 +56,7 @@ Category.create([
 
 5.times do
   program = Program.create(
-    live_on_zedental: true,
+    published: true,
     title: Faker::Book.title,
     headline: Faker::Marketing.buzzwords,
     description: Faker::Lorem.paragraph(sentence_count: 2, supplemental: false, random_sentences_to_add: 4),

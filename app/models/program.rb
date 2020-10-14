@@ -5,6 +5,10 @@ class Program < ApplicationRecord
   belongs_to :category
   validates :title, :headline, :description, :price_in_cents, :author, :category, :duration_in_hours, presence: true
   scope :featured, -> { where(featured: true) }
+  scope :not_published, -> { where(published: false)}
+  scope :published, -> { where(published: true)}
+  # default_scope { where(live_on_zedental: true) }
+
 
 
   def get_360_template
