@@ -8,6 +8,6 @@ class NullCategory
   end
 
   def programs
-    Program.all
+    Program.published
   end
 end
