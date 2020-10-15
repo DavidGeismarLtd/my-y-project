@@ -19,6 +19,7 @@ class LearningService
       existing_program.update(lms_data: lms_program)
     else
       program = Program.new(
+        title: lms_program['name'],
         lms_data: lms_program,
         author_id: get_or_create_author(lms_program['author']).id
       )
