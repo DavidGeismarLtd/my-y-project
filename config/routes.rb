@@ -1,20 +1,23 @@
 Rails.application.routes.draw do
   namespace :admin do
-      resources :users
-      resources :programs do
-        delete :image_cover, on: :member, action: :destroy_image_cover
-      end
-      resources :categories
-      resources :authors
-      resources :callback_form_submissions
-      resources :contact_form_submissions
-
-      root to: "users#index"
+    resources :users
+    resources :programs do
+      delete :image_cover, on: :member, action: :destroy_image_cover
     end
+    resources :categories
+    resources :authors
+    resources :callback_form_submissions
+    resources :contact_form_submissions
+
+    root to: "users#index"
+  end
+
   devise_for :users do
     get '/login'    => 'devise/sessions#new', as: :login
     get '/signup'   => 'devise/registrations#new', as: :signup
   end
+
+  get '/profile', to: 'users#show'
   resources :stripe_sessions, only: [:create]
   get '/contact', to: 'contact_form_submissions#new', as: :contact
   resources :contact_form_submissions, only: [:create]

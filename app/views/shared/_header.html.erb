@@ -16,7 +16,7 @@
             <%= render partial: 'shared/dropdown', locals: { categories: Category.all } %>
           </div>
            <%= link_to "qui sommes nous ?", about_path,  class: "whitespace-no-wrap uppercase mr-4 hover:underline" %>
-           <a class="whitespace-no-wrap uppercase mr-4 hover:underline cursor-pointer" href=""> MON ESPACE</a>
+           <%= link_to "mon espace", profile_path,  class: "whitespace-no-wrap uppercase mr-4 hover:underline" %>
            <%= link_to "contact", contact_path,  class: "whitespace-no-wrap uppercase mr-4 hover:underline" %>
         </div>
         <div id="header-socials" class="flex justify-around items-center w-32">
