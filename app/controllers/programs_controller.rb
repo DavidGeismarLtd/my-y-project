@@ -8,8 +8,6 @@ class ProgramsController < ApplicationController
 
   def show
     @program = Program.find(program_params[:id])
-    @template_360 = @program.get_360_template
-    @course_structure = CourseStructure.new(@template_360.elements)
     @recommendation = Program.where.not(id: @program.id).last
   end
 
