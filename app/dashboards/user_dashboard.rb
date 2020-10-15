@@ -10,6 +10,8 @@ class UserDashboard < Administrate::BaseDashboard
   ATTRIBUTE_TYPES = {
     id: Field::Number,
     email: Field::String,
+    first_name: Field::String,
+    last_name: Field::String,
     encrypted_password: Field::String,
     reset_password_token: Field::String,
     reset_password_sent_at: Field::DateTime,
@@ -28,6 +30,8 @@ class UserDashboard < Administrate::BaseDashboard
   id
   email
   admin
+  first_name
+  last_name
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
@@ -35,6 +39,8 @@ class UserDashboard < Administrate::BaseDashboard
   SHOW_PAGE_ATTRIBUTES = %i[
   id
   email
+  first_name
+  last_name
   reset_password_sent_at
   remember_created_at
   created_at
