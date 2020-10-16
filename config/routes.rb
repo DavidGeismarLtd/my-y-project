@@ -1,9 +1,9 @@
 Rails.application.routes.draw do
   namespace :admin do
       resources :users
-      resources :trainings
+      resources :programs
       resources :categories
-      resources :trainers
+      resources :authors
       resources :callback_form_submissions
       resources :contact_form_submissions
 

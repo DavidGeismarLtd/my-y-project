@@ -1,6 +1,6 @@
 require "administrate/base_dashboard"
 
-class TrainingDashboard < Administrate::BaseDashboard
+class ProgramDashboard < Administrate::BaseDashboard
   # ATTRIBUTE_TYPES
   # a hash that describes the type of each of the model's fields.
   #
@@ -11,7 +11,7 @@ class TrainingDashboard < Administrate::BaseDashboard
     callback_form_submissions: Field::HasMany,
     image_cover_attachment: Field::HasOne,
     image_cover_blob: Field::HasOne,
-    trainer: Field::BelongsTo,
+    author: Field::BelongsTo,
     category: Field::BelongsTo,
     id: Field::Number,
     title: Field::String,
@@ -31,7 +31,7 @@ class TrainingDashboard < Administrate::BaseDashboard
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
   title
-  trainer
+  author
   category
   price_in_cents
   ].freeze
@@ -42,7 +42,7 @@ class TrainingDashboard < Administrate::BaseDashboard
   callback_form_submissions
   image_cover_attachment
   image_cover_blob
-  trainer
+  author
   category
   id
   title
@@ -62,7 +62,7 @@ class TrainingDashboard < Administrate::BaseDashboard
   callback_form_submissions
   image_cover_attachment
   image_cover_blob
-  trainer
+  author
   category
   title
   headline
@@ -84,10 +84,10 @@ class TrainingDashboard < Administrate::BaseDashboard
   #   }.freeze
   COLLECTION_FILTERS = {}.freeze
 
-  # Overwrite this method to customize how trainings are displayed
+  # Overwrite this method to customize how programs are displayed
   # across all pages of the admin dashboard.
   #
-  # def display_resource(training)
-  #   "Training ##{training.id}"
+  # def display_resource(program)
+  #   "Program ##{program.id}"
   # end
 end

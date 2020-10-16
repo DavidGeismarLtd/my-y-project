@@ -60,7 +60,6 @@ Category.create([
 
 5.times do
   program = Program.create(
-    published: true,
     title: Faker::Book.title,
     headline: Faker::Marketing.buzzwords,
     description: Faker::Lorem.paragraph(sentence_count: 2, supplemental: false, random_sentences_to_add: 4),
