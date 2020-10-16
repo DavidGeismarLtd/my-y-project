@@ -13,6 +13,7 @@ class LearningService
 
   private
 
+  # POSSIBILITY TO GET SKILLS FOR PROGRAM BUT DONT SEE THE UTILITY FOR NOW
   def create_or_update_zedental_program(lms_program)
     existing_program = zedental_program(lms_program)
     if existing_program
