@@ -5,26 +5,30 @@ EditableField.destroy_all
 Page.destroy_all
 
 
-Admin.create([
+User.create([
   {
     email: 'david@zedental.com',
     password: 'password',
     password_confirmation: 'password',
+    admin: true,
   },
   {
     email: 'manu@zedental.com',
     password: 'password',
     password_confirmation: 'password',
+    admin: true,
   },
   {
     email: 'daviddjian@zedental.com',
     password: 'password',
     password_confirmation: 'password',
+    admin: true,
   },
   {
     email: 'axelassouline@zedental.com',
     password: 'password',
     password_confirmation: 'password',
+    admin: true,
   }
 ])
 3.times do

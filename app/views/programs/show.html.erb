@@ -108,13 +108,13 @@
         </div>
       </div>
     </div>
-    
+
     <!-- Contenu de la formation ---->
     <div class="w-full lg:w-2/3 pr-4 order-4">
       <h2 class="heading2">Contenu de la formation</h2>
       <div class="mb-8">
         <div class="uppercase tracking-wide text-gray-700 font-bold text-sm"><%= @program.title %></div>
-        <% @program.elements.each do |element| %>
+        <% @program.elements&.each do |element| %>
           <div class="bg-gray-200 h-8 my-2 small p-2"><%= element["title"] %></div>
         <% end %>
       </div>
