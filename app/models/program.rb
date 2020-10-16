@@ -8,6 +8,4 @@ class Program < ApplicationRecord
   scope :featured, -> { where(featured: true) }
   scope :not_published, -> { where(published: false)}
   scope :published, -> { where(published: true)}
-  # default_scope { where(live_on_zedental: true) }
-
 end

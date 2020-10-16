@@ -89,7 +89,7 @@
 
 <% if card_count >= 5 %>
   <div class="min-h-24 boxed-cards grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-    <% @category.programs.each do |program| %>
+    <% @category.programs.published.each do |program| %>
       <div class="z-20">
         <%= render partial: 'components/small_card', locals: { program: program } %>
       </div>
@@ -97,7 +97,7 @@
   </div>
 <% else %>
   <div class="min-h-24 boxed-cards grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-4 min">
-    <% @category.programs.each do |program| %>
+    <% @category.programs.published.each do |program| %>
       <div class="block md:hidden z-20">
         <%= render partial: 'components/small_card', locals: { program: program } %>
       </div>
