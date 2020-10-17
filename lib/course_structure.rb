@@ -1,3 +1,6 @@
+# frozen_string_literal: true
+
+# optional class to compute course structure from flat lms api responses
 class CourseStructure
   attr_reader :structure
   def initialize(elements = [])
@@ -5,13 +8,11 @@ class CourseStructure
   end
 
   def format(elements)
-    titles = elements.map{ |el| el["title"]}
-    structure = {}
-    titles.each do |title|
+    elements.reduce({}) do |structure, element|
+      title = element['title']
       mod, course = title.split('-')
       structure[mod] ||= []
       structure[mod].push course
     end
-    structure
   end
 end
