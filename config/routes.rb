@@ -1,9 +1,9 @@
 Rails.application.routes.draw do
   namespace :admin do
       resources :users
-      resources :trainings
+      resources :programs
       resources :categories
-      resources :trainers
+      resources :authors
       resources :callback_form_submissions
       resources :contact_form_submissions
 
@@ -17,7 +17,7 @@ Rails.application.routes.draw do
   resources :categories, only: [:update]
   resources :custom_direct_uploads, only: [:create]
   resources :callback_form_submissions, only: [:create]
-  resources :trainings, only: [:index, :show], path: 'formations'
+  resources :programs, only: [:index, :show], path: 'formations'
   get '/qui-sommes-nous', to: 'static_pages#about', as: 'about'
   root to: 'static_pages#home'
   get '/merci', to: 'static_pages#thank_you', as: 'thank_you'

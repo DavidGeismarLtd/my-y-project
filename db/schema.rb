@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_10_10_144004) do
+ActiveRecord::Schema.define(version: 2020_10_14_065842) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -36,16 +36,28 @@ ActiveRecord::Schema.define(version: 2020_10_10_144004) do
     t.index ["key"], name: "index_active_storage_blobs_on_key", unique: true
   end
 
+  create_table "authors", force: :cascade do |t|
+    t.string "first_name"
+    t.string "last_name"
+    t.string "headline"
+    t.text "bio"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.string "email"
+  end
+
   create_table "callback_form_submissions", force: :cascade do |t|
     t.string "first_name"
     t.string "last_name"
     t.string "email"
     t.string "message"
     t.string "phone_number"
-    t.bigint "training_id", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.index ["training_id"], name: "index_callback_form_submissions_on_training_id"
+    t.bigint "author_id"
+    t.bigint "program_id"
+    t.index ["author_id"], name: "index_callback_form_submissions_on_author_id"
+    t.index ["program_id"], name: "index_callback_form_submissions_on_program_id"
   end
 
   create_table "categories", force: :cascade do |t|
@@ -83,28 +95,23 @@ ActiveRecord::Schema.define(version: 2020_10_10_144004) do
     t.datetime "updated_at", precision: 6, null: false
   end
 
-  create_table "trainers", force: :cascade do |t|
-    t.string "first_name"
-    t.string "last_name"
-    t.string "headline"
-    t.text "bio"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-  end
-
-  create_table "trainings", force: :cascade do |t|
+  create_table "programs", force: :cascade do |t|
     t.string "title"
     t.string "headline"
     t.text "description"
     t.integer "price_in_cents"
     t.integer "duration_in_hours"
-    t.bigint "trainer_id", null: false
-    t.bigint "category_id", null: false
+    t.bigint "category_id"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.boolean "featured"
-    t.index ["category_id"], name: "index_trainings_on_category_id"
-    t.index ["trainer_id"], name: "index_trainings_on_trainer_id"
+    t.string "template_id_360"
+    t.jsonb "lms_data", default: "{}", null: false
+    t.bigint "author_id"
+    t.boolean "published", default: false
+    t.index ["author_id"], name: "index_programs_on_author_id"
+    t.index ["category_id"], name: "index_programs_on_category_id"
+    t.index ["lms_data"], name: "index_programs_on_lms_data", using: :gin
   end
 
   create_table "users", force: :cascade do |t|
@@ -121,8 +128,6 @@ ActiveRecord::Schema.define(version: 2020_10_10_144004) do
   end
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
-  add_foreign_key "callback_form_submissions", "trainings"
   add_foreign_key "editable_fields", "pages"
-  add_foreign_key "trainings", "categories"
-  add_foreign_key "trainings", "trainers"
+  add_foreign_key "programs", "categories"
 end

@@ -24,7 +24,7 @@ class CallbackFormSubmissionsController < ApplicationController
             :email,
             :message,
             :phone_number,
-            :training_id
+            :program_id
           )
   end
 end

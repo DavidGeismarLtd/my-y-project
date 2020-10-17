@@ -1,34 +1,38 @@
-Training.destroy_all
-Trainer.destroy_all
+Program.destroy_all
 Category.destroy_all
+Author.destroy_all
 EditableField.destroy_all
 Page.destroy_all
 
 
-Admin.create([
+User.create([
   {
     email: 'david@zedental.com',
     password: 'password',
     password_confirmation: 'password',
+    admin: true,
   },
   {
     email: 'manu@zedental.com',
     password: 'password',
     password_confirmation: 'password',
+    admin: true,
   },
   {
     email: 'daviddjian@zedental.com',
     password: 'password',
     password_confirmation: 'password',
+    admin: true,
   },
   {
     email: 'axelassouline@zedental.com',
     password: 'password',
     password_confirmation: 'password',
+    admin: true,
   }
 ])
 3.times do
-  Trainer.create(
+  Author.create(
     first_name: Faker::Name.first_name,
     last_name: Faker::Name.last_name,
     headline: Faker::Educator.degree,
@@ -55,19 +59,23 @@ Category.create([
 ])
 
 5.times do
-  training = Training.create(
+  program = Program.create(
     title: Faker::Book.title,
     headline: Faker::Marketing.buzzwords,
     description: Faker::Lorem.paragraph(sentence_count: 2, supplemental: false, random_sentences_to_add: 4),
     price_in_cents: (2000..5000).to_a.sample * 100,
     duration_in_hours: (5..50).to_a.sample,
-    trainer_id: Trainer.ids.sample,
+    author_id: Author.ids.sample,
     category_id: Category.ids.sample,
-    featured: [true, false].sample
+    featured: [true, false].sample,
   )
-  file = URI.open("https://res.cloudinary.com/dockcyr0z/image/upload/v1598369435/vb13pcfoit64mylb2zzob0pzbt1n.jpg")
-  training.image_cover.attach(io: file, filename: 'default.jpg', content_type: 'image/jpg')
+  # file = URI.open("https://res.cloudinary.com/dockcyr0z/image/upload/v1598369435/vb13pcfoit64mylb2zzob0pzbt1n.jpg")
+  # program.image_cover.attach(io: file, filename: 'default.jpg', content_type: 'image/jpg')
 end
+
+program_sync_360 = Program.first
+program_sync_360.template_id_360 = "5f58f89755fcd368997fbcf9"
+program_sync_360.save
 
 
 editable_config_path = Rails.root.join('config', 'editable', 'config.yml')

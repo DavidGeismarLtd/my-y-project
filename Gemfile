@@ -25,6 +25,10 @@ gem 'cloudinary', '~> 1.12.0'
 # gem 'bcrypt', '~> 3.1.7'
 gem 'devise'
 
+gem 'httparty'
+
+gem "learning_360", git: "git://github.com/DavidGeismarLtd/learning_360.git", branch: "master"
+
 # Use Active Storage variant
 # gem 'image_processing', '~> 1.2'
 

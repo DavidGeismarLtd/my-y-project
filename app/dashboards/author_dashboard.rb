@@ -1,6 +1,6 @@
 require "administrate/base_dashboard"
 
-class TrainerDashboard < Administrate::BaseDashboard
+class AuthorDashboard < Administrate::BaseDashboard
   # ATTRIBUTE_TYPES
   # a hash that describes the type of each of the model's fields.
   #
@@ -63,10 +63,10 @@ class TrainerDashboard < Administrate::BaseDashboard
   #   }.freeze
   COLLECTION_FILTERS = {}.freeze
 
-  # Overwrite this method to customize how trainers are displayed
+  # Overwrite this method to customize how authors are displayed
   # across all pages of the admin dashboard.
   #
-  # def display_resource(trainer)
-  #   "Trainer ##{trainer.id}"
+  # def display_resource(author)
+  #   "Author ##{author.id}"
   # end
 end

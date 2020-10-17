@@ -4,10 +4,10 @@ RSpec.describe 'Visit catalog', type: :feature do
   context 'when I visit the catalog page' do
     before  do
       category = create(:category)
-      create_list(:training, 5, category: category)
+      create_list(:program, 5, category: category)
     end
 
-    it 'displays 5 trainings' do
+    it 'displays 5 programs' do
       visit '/formations'
       expect(page).to have_content('Formation 1')
       expect(page).to have_content('Formation 2')

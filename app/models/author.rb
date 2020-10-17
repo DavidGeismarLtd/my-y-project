@@ -1,4 +1,4 @@
-class Trainer < ApplicationRecord
+class Author < ApplicationRecord
   validates :first_name, :last_name, :bio, presence: true
 
   def full_name

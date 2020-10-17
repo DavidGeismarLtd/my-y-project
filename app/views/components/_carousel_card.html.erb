@@ -1,22 +1,22 @@
 <div class="flex">
   <div
     class="w-full carousel-card z-10 bg-cover bg-center bg-no-repeat"
-    style="background-image: linear-gradient(to bottom, rgba(221, 174, 208, 0.8), rgba(174, 172, 226, 0.8)), url('<%= cl_image_path training.image_cover.key %>'); filter: blur(3px);"
+    style="background-image: linear-gradient(to bottom, rgba(221, 174, 208, 0.8), rgba(174, 172, 226, 0.8)), url('<%= cloudinary_path program, :image_cover %>'); filter: blur(3px);"
   >
-  
+
   </div>
   <div class="bg-gray-400 w-full h-full absolute"></div>
   <div class="absolute z-20 w-10/12 py-24 pl-48">
     <div class="flex">
       <div class="w-1/4 mr-12">
         <div class="bg-cover bg-center rounded"
-          style="padding-top:100%; background-image: url(<%= cl_image_path training.image_cover.key %>);" alt=""></div>
+          style="padding-top:100%; background-image: url(<%= cloudinary_path program, :image_cover %>);" alt=""></div>
       </div>
       <div class="w-3/4 flex flex-col min-w-9/20">
-        <%= link_to training.category.name, trainings_path(cat: training.category.name), class: "tag self-start" %>
+        <%= link_to program.category.name, programs_path(cat: program.category.name), class: "tag self-start" %>
         <div class="h-16 mb-4">
           <h3 class="heading1 m-0 trunc trunc-1">
-            <%= training.title %>
+            <%= program.title %>
           </h3>
         </div>
         <div class="flex mb-8 items-center">
@@ -24,8 +24,8 @@
             <img src="https://i.pinimg.com/236x/d5/1f/9c/d51f9c13c87f0de52c6cec818da13561.jpg" alt="">
           </div>
           <div class="pl-4">
-            <div class="font-bold"><%= training.trainer.full_name %></div>
-            <div><%= training.trainer.headline %></div>
+            <div class="font-bold"><%= program.author.full_name %></div>
+            <div><%= program.author.headline %></div>
           </div>
         </div>
         <div class="flex justify-between items-center">
@@ -34,7 +34,7 @@
             <div class="small text-gray-900">heures <br> de formation</div>
           </div>
           <div>
-            <%= link_to 'Découvrir', training_path(training), class: "btn btn-brand-500" %>
+            <%= link_to 'Découvrir', program_path(program), class: "btn btn-brand-500" %>
           </div>
         </div>
       </div>

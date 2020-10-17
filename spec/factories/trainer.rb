@@ -1,5 +1,5 @@
 FactoryBot.define do
-  factory :trainer do
+  factory :author do
     first_name { 'Paul' }
     last_name { 'Matout' }
     headline { 'Super dentiste' }

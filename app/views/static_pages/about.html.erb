@@ -65,7 +65,7 @@
     </div>
   </section>
   <section class='lg:hidden'>
-    <h1 class="heading1" <%= data_editables @editables['training_categories_title'] %>><%= raw @editables['training_categories_title'].value %></h1>
+    <h1 class="heading1" <%= data_editables @editables['program_categories_title'] %>><%= raw @editables['program_categories_title'].value %></h1>
     <% @categories.each do |category| %>
       <div class='flex flex-col'>
         <h3 class='heading3 text-gray-700'>
@@ -75,7 +75,7 @@
           <%= category.name.capitalize %>
         </h3>
         <p><%= category.description %></p>
-        <%= link_to 'Découvrir', trainings_path(cat: category.name), class: 'btn btn-border btn-white text-gray-900 self-start' %>
+        <%= link_to 'Découvrir', programs_path(cat: category.name), class: 'btn btn-border btn-white text-gray-900 self-start' %>
       </div>
     <% end %>
   </section>

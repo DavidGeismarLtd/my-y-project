@@ -1,7 +1,7 @@
 FactoryBot.define do
-  factory :training do
+  factory :program do
     sequence(:title) { |n| "Formation #{n}" }
-    association :trainer
+    association :author
     association :category
     headline { Faker::Company.bs }
     description { Faker::Company.bs }

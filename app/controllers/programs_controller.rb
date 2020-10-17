@@ -1,24 +1,23 @@
-class TrainingsController < ApplicationController
+class ProgramsController < ApplicationController
   before_action :set_callback_form_submission, only: [:show]
 
-
   def index
-    @category = Category.find_by(name: trainings_params[:cat])
+    @category = Category.find_by(name: programs_params[:cat])
     @category ||= NullCategory.new
   end
 
   def show
-    @training = Training.find(training_params[:id])
-    @recommendation = Training.where.not(id: @training.id).last
+    @program = Program.find(program_params[:id])
+    @recommendation = Program.where.not(id: @program.id).last
   end
 
   private
 
-  def trainings_params
+  def programs_params
     params.permit(:cat)
   end
 
-  def training_params
+  def program_params
     params.permit(:id)
   end
 

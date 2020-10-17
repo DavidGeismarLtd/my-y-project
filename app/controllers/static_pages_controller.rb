@@ -10,7 +10,7 @@ class StaticPagesController < ApplicationController
 
   def home
     @categories = Category.all
-    @featured_trainings = Training.featured
+    @featured_programs = Program.featured
     editables_config = {
       description: @categories,
       value: @editable_fields
