@@ -27,7 +27,7 @@ class LearningService
   end
 
   def update_existing_program(existing_program, lms_program)
-    if existing_program.update(lms_data: lms_program)
+    if existing_program.update_attribute('lms_data', lms_program)
       Rails.logger.info "Update program #{lms_program['name']}"
     else
       Rails.logger.info "An error occured while trying to update program #{lms_program['name']}"
