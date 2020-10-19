@@ -73,11 +73,6 @@ Category.create([
   # program.image_cover.attach(io: file, filename: 'default.jpg', content_type: 'image/jpg')
 end
 
-program_sync_360 = Program.first
-program_sync_360.template_id_360 = "5f58f89755fcd368997fbcf9"
-program_sync_360.save
-
-
 editable_config_path = Rails.root.join('config', 'editable', 'config.yml')
 editables = YAML::load(File.open(editable_config_path.to_s))
 
