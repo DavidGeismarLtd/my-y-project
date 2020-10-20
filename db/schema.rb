@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_10_15_092313) do
+ActiveRecord::Schema.define(version: 2020_10_16_145617) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -86,6 +86,15 @@ ActiveRecord::Schema.define(version: 2020_10_15_092313) do
     t.index ["page_id"], name: "index_editable_fields_on_page_id"
   end
 
+  create_table "invoices", force: :cascade do |t|
+    t.string "sellsy_id"
+    t.string "sellsy_pdf_link"
+    t.bigint "user_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["user_id"], name: "index_invoices_on_user_id"
+  end
+
   create_table "pages", force: :cascade do |t|
     t.string "name"
     t.text "description"
@@ -130,5 +139,6 @@ ActiveRecord::Schema.define(version: 2020_10_15_092313) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "editable_fields", "pages"
+  add_foreign_key "invoices", "users"
   add_foreign_key "programs", "categories"
 end
