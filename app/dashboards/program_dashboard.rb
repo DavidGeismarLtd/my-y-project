@@ -9,8 +9,8 @@ class ProgramDashboard < Administrate::BaseDashboard
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
     callback_form_submissions: Field::HasMany,
-    image_cover_attachment: Field::HasOne,
-    image_cover_blob: Field::HasOne,
+    # image_cover_attachment: Field::HasOne,
+    # image_cover_blob: Field::HasOne,
     author: Field::BelongsTo,
     category: Field::BelongsTo,
     id: Field::Number,
@@ -40,8 +40,6 @@ class ProgramDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
   callback_form_submissions
-  image_cover_attachment
-  image_cover_blob
   author
   category
   id
@@ -60,8 +58,6 @@ class ProgramDashboard < Administrate::BaseDashboard
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
   callback_form_submissions
-  image_cover_attachment
-  image_cover_blob
   author
   category
   title
