@@ -42,5 +42,11 @@ module Admin
 
     # See https://administrate-prototype.herokuapp.com/customizing_controller_actions
     # for more information
+
+    def destroy_image_cover
+      image_cover = requested_resource.image_cover
+      image_cover.purge
+      redirect_back(fallback_location: requested_resource)
+    end
   end
 end

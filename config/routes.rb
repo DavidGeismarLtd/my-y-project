@@ -1,7 +1,9 @@
 Rails.application.routes.draw do
   namespace :admin do
       resources :users
-      resources :programs
+      resources :programs do
+        delete :image_cover, on: :member, action: :destroy_image_cover
+      end
       resources :categories
       resources :authors
       resources :callback_form_submissions
