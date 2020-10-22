@@ -21,6 +21,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     created_at: Field::DateTime,
     updated_at: Field::DateTime,
     featured: Field::Boolean,
+    published: Field::Boolean
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -29,10 +30,11 @@ class ProgramDashboard < Administrate::BaseDashboard
   # By default, it's limited to four items to reduce clutter on index pages.
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
-  title
-  author
-  category
-  price_in_cents
+    title
+    author
+    category
+    price_in_cents
+    published
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
@@ -52,7 +54,6 @@ class ProgramDashboard < Administrate::BaseDashboard
   duration_in_hours
   created_at
   updated_at
-  featured
   ].freeze
 
   # FORM_ATTRIBUTES
@@ -70,7 +71,6 @@ class ProgramDashboard < Administrate::BaseDashboard
   description
   price_in_cents
   duration_in_hours
-  featured
   ].freeze
 
   # COLLECTION_FILTERS
