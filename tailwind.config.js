@@ -36,6 +36,9 @@ module.exports = {
         800: '#276749',
         900: '#22543d',
       },
+      red: {
+        500: '#db0744',
+      },
       blue: {
         100: '#ebf8ff',
         200: '#bee3f8',
@@ -710,6 +713,9 @@ module.exports = {
   plugins: [],
   purge:    {
     content: ['./app/views/**/*.html.erb'],
+    opitons: {
+      whitelist: ['bg-red-500']
+    }
   },
   experimental: {
     applyComplexClasses: true,

@@ -11,7 +11,10 @@ Rails.application.routes.draw do
 
       root to: "users#index"
     end
-  devise_for :users, skip: [:registrations]
+  devise_for :users do
+    get '/login'    => 'devise/sessions#new', as: :login
+    get '/signup'   => 'devise/registrations#new', as: :signup
+  end
   resources :stripe_sessions, only: [:create]
   get '/contact', to: 'contact_form_submissions#new', as: :contact
   resources :contact_form_submissions, only: [:create]

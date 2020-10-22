@@ -6,10 +6,17 @@
 # you're free to overwrite the RESTful controller actions.
 module Admin
   class ApplicationController < Administrate::ApplicationController
-    before_action :authenticate_admin
+    include Pundit
+    before_action :authenticate_user!
+    before_action :can_administrate?
 
-    def authenticate_admin
-      current_user&.admin?
+    private
+
+    def can_administrate?
+      unless ApplicationPolicy.new(current_user, nil).administrate?
+        flash[:error] = 'Vous n\'êtes pas administrateur'
+        redirect_to root_path
+      end
     end
 
     # Override this value to specify the number of elements to display at a time

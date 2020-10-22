@@ -18,9 +18,6 @@
            <%= link_to "qui sommes nous ?", about_path,  class: "whitespace-no-wrap uppercase mr-4 hover:underline" %>
            <a class="whitespace-no-wrap uppercase mr-4 hover:underline cursor-pointer" href=""> MON ESPACE</a>
            <%= link_to "contact", contact_path,  class: "whitespace-no-wrap uppercase mr-4 hover:underline" %>
-           <% if current_user %>
-              <%= link_to "Log out", destroy_user_session_path, method: :delete, class: "whitespace-no-wrap uppercase mr-4 hover:underline" %>
-           <% end %>
         </div>
         <div id="header-socials" class="flex justify-around items-center w-32">
           <a href="https://fr-fr.facebook.com/zedental/">

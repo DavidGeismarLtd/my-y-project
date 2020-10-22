@@ -29,6 +29,8 @@
     <%= render 'components/mobile_menu' %>
     <% if flash[:success] %>
       <div id="flash" class="bg-green-500 text-gray-200 p-8 w-full"><%= flash[:success] %></div>
+    <% elsif flash[:error] %>
+      <div id="flash" class="bg-red-500 text-gray-200 p-8 w-full"><%= flash[:error] %></div>
     <% end %>
     <%= yield %>
     <%= render 'shared/footer' %>
