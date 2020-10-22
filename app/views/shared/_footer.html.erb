@@ -1,13 +1,16 @@
 <div id="footer" class="relative mt-12 text-gray-200 flex flex-col items-center p-12 text-center bg-gradient-to-b from-gradient-start to-gradient-end">
-  <div id="footer-navigation" class="flex flex-col items-center w-1/2">
+  <div id="footer-navigation" class="flex flex-col items-center w-1/2 z-30">
     <%= link_to root_path, class:'mb-12' do %>
       <%= svg_logo('logo-white') %>
     <% end %>
     <%= link_to 'Nos catégories de formation', programs_path, class: "link mb-8"  %></a>
     <%= link_to 'Qui sommes-nous ?', about_path, class: "link mb-8"  %></a>
     <%= link_to 'Support', '#', class: "link mb-8"  %></a>
+    <% if current_user %>
+      <%= link_to 'Se déconnecter', destroy_user_session_path, method: :delete, class: "link mb-8" %>
+    <% end %>
   </div>
-  <div id="footer-socials" class="flex justify-between w-40 items-center">
+  <div id="footer-socials" class="flex justify-between w-40 items-center z-30">
     <a href="https://fr-fr.facebook.com/zedental/">
       <%= svg_icon('facebook', 'stroke-current text-gray-200 w-12 h-12') %>
     </a>
