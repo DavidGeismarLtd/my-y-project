@@ -1,12 +1,62 @@
-<% title 'Profile' %>
+<% title 'Profil' %>
 <div class="boxed">
-  <h1 class="heading1">Profil de <%= current_user.first_name %> <%= current_user.last_name %></h1>
-  <% if current_user.invoices.any? %>
+  <h1 class="heading1">Profil de <%= @user.first_name %> <%= @user.last_name %></h1>
+
+  <% if @user.address.present? %>
+    <div class="mb-6">
+      <h2 class="heading3">Mon adresse de facturation</h2>
+      <div class="ml-8">
+        <% if @address.first_name.present? && @address.last_name.present? %>
+          <p class="font-bold mb-0">
+            <%= @address.first_name %>
+            <%= @address.last_name %>
+          </p>
+        <% end %>
+
+        <% if @address.company_name.present? %>
+          <p>
+            <%= @address.company_name %>
+          </p>
+        <% end %>
+
+        <p>
+          <%= @address.line_1 %>
+        </p>
+
+        <% if @address.line_2.present? %>
+          <p>
+            <%= @address.line_2 %>
+          </p>
+        <% end %>
+        <p>
+          <%= @address.zipcode %>
+          <%= @address.city %>
+        </p>
+      </div>
+    </div>
+  <% else %>
+    <div class="mb-6 max-w-xl">
+      <h2 class="heading3">Ajouter mon adresse de facturation</h2>
+      <%= form_for @address do |f| %>
+        <%= f.hidden_field :user_id, value: @user.id %>
+        <%= f.text_field :company_name, class: 'field font-black w-full rounded-lg p-2 mb-6 border border-solid border-grey-600 focus:border-2 focus:border-black', placeholder: "Nom de l'entreprise (optionnel)" %>
+        <%= f.text_field :first_name, class: 'field font-black w-full rounded-lg p-2 mb-6 border border-solid border-grey-600 focus:border-2 focus:border-black', placeholder: "Prénom *", value: @user.first_name %>
+        <%= f.text_field :last_name, class: 'field font-black w-full rounded-lg p-2 mb-6 border border-solid border-grey-600 focus:border-2 focus:border-black', placeholder: "Nom *", value: @user.last_name %>
+        <%= f.text_field :line_1, class: 'field font-black w-full rounded-lg p-2 mb-6 border border-solid border-grey-600 focus:border-2 focus:border-black', placeholder: "Adresse *", required: true %>
+        <%= f.text_field :line_2, class: 'field font-black w-full rounded-lg p-2 mb-6 border border-solid border-grey-600 focus:border-2 focus:border-black', placeholder: "Complément d'adresse" %>
+        <%= f.text_field :zipcode, class: 'field font-black w-full rounded-lg p-2 mb-6 border border-solid border-grey-600 focus:border-2 focus:border-black', placeholder: "Code Postal *", required: true %>
+        <%= f.text_field :city, class: 'field font-black w-full rounded-lg p-2 mb-6 border border-solid border-grey-600 focus:border-2 focus:border-black', placeholder: "Ville *", required: true %>
+        <%= f.submit 'Enregistrer mon adresse de facturation', class: 'btn bg-brand-500 text-gray-200' %>
+      <% end %>
+    </div>
+  <% end %>
+
+  <% if @user.invoices.any? %>
     <h2 class="heading3">Mes factures</h2>
     <ul>
-      <% current_user.invoices.each do |invoice| %>
+      <% @user.invoices.each do |invoice| %>
         <%= link_to invoice.sellsy_pdf_link, target: '_blank', class: "hover:underliner hover:cursor-pointer" do %>
-          <li class="flex items-center">
+          <li class="flex items-center list-inside">
             <div class="mr-3">
               <%= invoice.sellsy_id %>
             </div>

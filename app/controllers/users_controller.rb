@@ -9,5 +9,7 @@ private
 
   def set_user
     @user = current_user
+    @address = @user.address
+    @address ||= Address.new
   end
 end
