@@ -5,4 +5,5 @@ class User < ApplicationRecord
          :recoverable, :rememberable, :validatable
   validates :first_name, :last_name, :password, :password_confirmation, presence: true
   has_many :invoices
+  has_one :address
 end
