@@ -11,6 +11,7 @@ document.addEventListener("turbolinks:load", () => {
   }
 
   const createStripeSession = (event) => {
+    event.preventDefault()
     axios.post(
       '/stripe_sessions',
       {
