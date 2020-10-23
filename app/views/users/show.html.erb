@@ -1,0 +1,23 @@
+<% title 'Profile' %>
+<div class="boxed">
+  <h1 class="heading1">Profil de <%= current_user.first_name %> <%= current_user.last_name %></h1>
+  <% if current_user.invoices.any? %>
+    <h2 class="heading3">Mes factures</h2>
+    <ul>
+      <% current_user.invoices.each do |invoice| %>
+        <%= link_to invoice.sellsy_pdf_link, target: '_blank', class: "hover:underliner hover:cursor-pointer" do %>
+          <li class="flex items-center">
+            <div class="mr-3">
+              <%= invoice.sellsy_id %>
+            </div>
+            <div class="h-4 w-4">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
+                </svg>
+            </div>
+          </li>
+        <% end %>
+      <% end %>
+    </ul>
+  <% end %>
+</div>
