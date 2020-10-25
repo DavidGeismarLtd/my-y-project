@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_10_24_215946) do
+ActiveRecord::Schema.define(version: 2020_10_25_082950) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -100,6 +100,12 @@ ActiveRecord::Schema.define(version: 2020_10_24_215946) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.index ["page_id"], name: "index_editable_fields_on_page_id"
+  end
+
+  create_table "faq_items", force: :cascade do |t|
+    t.string "question"
+    t.text "answer"
+    t.integer "position"
   end
 
   create_table "invoices", force: :cascade do |t|

@@ -29,8 +29,10 @@ Rails.application.routes.draw do
   resources :callback_form_submissions, only: [:create]
   resources :programs, only: [:index, :show], path: 'formations'
   resources :addresses, only: [:create]
+  resources :faq_items, only: [:index], path: 'faq'
   get '/qui-sommes-nous', to: 'static_pages#about', as: 'about'
   root to: 'static_pages#home'
   get '/merci', to: 'static_pages#thank_you', as: 'thank_you'
+
   # For details on the DSL available within this file, see https://guides.rubyonrails.org/routing.html
 end
