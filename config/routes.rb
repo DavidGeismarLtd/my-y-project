@@ -19,6 +19,7 @@ Rails.application.routes.draw do
   end
 
   get '/profile', to: 'users#show'
+  match '/checkout', to: 'funnels#checkout', via: [:get, :post]
   resources :stripe_sessions, only: [:create]
   get '/contact', to: 'contact_form_submissions#new', as: :contact
   resources :contact_form_submissions, only: [:create]

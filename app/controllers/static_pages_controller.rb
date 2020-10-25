@@ -1,5 +1,6 @@
 class StaticPagesController < ApplicationController
   before_action :get_editable_fields, only: [:home, :about]
+  include Basket
 
   def about
     @categories = Category.all
@@ -18,7 +19,9 @@ class StaticPagesController < ApplicationController
     @editables = EditableFieldsCollection.new(editables_config)
   end
 
-  def thank_you;  end
+  def thank_you
+    empty_basket
+  end
 
   private
 

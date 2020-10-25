@@ -4,13 +4,13 @@ class StripeSessionsController < ApiController
     # TODO, replace redirect domain with the production one
     @program = Program.find(create_params[:program_id])
     session = StripeSessionsCreator.new(
+      
       product_name: @program.title,
       product_image_url: 'https://picsum.photos/640/360',
       amount: @program.price_in_cents,
       quantity: 1,
       host: Rails.env.production? ? 'zedental.herokuapp.com' : 'localhost:3000'
     ).perform
-
     render json: { id: session.id }.to_json
   end
 

@@ -46,6 +46,7 @@
         <%= f.text_field :line_2, class: 'field font-black w-full rounded-lg p-2 mb-6 border border-solid border-grey-600 focus:border-2 focus:border-black', placeholder: "Complément d'adresse" %>
         <%= f.text_field :zipcode, class: 'field font-black w-full rounded-lg p-2 mb-6 border border-solid border-grey-600 focus:border-2 focus:border-black', placeholder: "Code Postal *", required: true %>
         <%= f.text_field :city, class: 'field font-black w-full rounded-lg p-2 mb-6 border border-solid border-grey-600 focus:border-2 focus:border-black', placeholder: "Ville *", required: true %>
+        <%= f.text_field :country, class: 'field font-black w-full rounded-lg p-2 mb-6 border border-solid border-grey-600 focus:border-2 focus:border-black', placeholder: "Pays *", required: true, value: 'FRANCE' %>
         <%= f.submit 'Enregistrer mon adresse de facturation', class: 'btn bg-brand-500 text-gray-200' %>
       <% end %>
     </div>

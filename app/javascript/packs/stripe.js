@@ -1,13 +1,12 @@
 import axios from 'axios';
 
 document.addEventListener("turbolinks:load", () => {
-  const stripe = Stripe('pk_test_51HHTOeLOOcXKYfRYr0wDJI2NbGvCPsOyDIV1FJ3Ah4DkM1yAKS3Cd9VDTdfd5UaTkBSifD9aRlxuL84DYDSYh8QU00pPa3uNPU');
+  const stripe = Stripe('pk_test_51HMWn2DBfJBeJQkDhJzEQGegAtd1M7X3RrAsyvuRrZqG5zYVn7U4OcUJuai9OOXqa2nlLSp9jqTCWw13L6ZlSPEX00nAUTnXfH');
 
-  const checkoutButtons = document.getElementsByClassName('checkout-button');
+  const checkoutButton = document.getElementById('checkout-button');
 
-  const redirectToCheckout = (response) => {
-    const session = response.data
-    return stripe.redirectToCheckout({ sessionId: session.id });
+  const redirectToCheckout = () => {
+    return stripe.redirectToCheckout({ sessionId: checkoutButton.dataset.stripeSessionId });
   }
 
   const createStripeSession = (event) => {
@@ -24,10 +23,10 @@ document.addEventListener("turbolinks:load", () => {
       }
     )
     .then(redirectToCheckout)
-    .catch( error =>  console.log(error));
+    .catch( (error) =>  {
+      console.log(error)
+    });
   }
 
-  [...checkoutButtons].forEach((button) => {
-    button.addEventListener('click', createStripeSession);
-  })
+  checkoutButton.addEventListener('click', redirectToCheckout);
 });
