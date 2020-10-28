@@ -1,7 +1,7 @@
 class StripeFindOrCreateCustomer
 
   #ISO 3166-1 alpha-2 https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2
-  COUNTRIES_CODES = {
+  COUNTRY_CODES = {
     'france' => 'FR'
   }
 
@@ -43,6 +43,6 @@ class StripeFindOrCreateCustomer
   private
 
   def country_to_code(country)
-    COUNTRIES_CODES[country.downcase]
+    COUNTRY_CODES[country.downcase]
   end
 end
