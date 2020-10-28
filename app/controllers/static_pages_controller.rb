@@ -1,6 +1,6 @@
 class StaticPagesController < ApplicationController
   before_action :get_editable_fields, only: [:home, :about]
-  include Basket
+  include Cart
 
   def about
     @categories = Category.all
@@ -20,7 +20,7 @@ class StaticPagesController < ApplicationController
   end
 
   def thank_you
-    empty_basket
+    empty_cart
   end
 
   private

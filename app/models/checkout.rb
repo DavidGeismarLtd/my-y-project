@@ -3,7 +3,7 @@ class Checkout
   # It declaratively orchestrate the checkout step by step
   # It ensures conditions are fulfilled at each step
   attr_reader :current_step, :steps
-  attr_accessor :customer, :billing_address, :basket
+  attr_accessor :customer, :billing_address, :cart
 
   STEPS = %i(
     sign_up
@@ -19,10 +19,10 @@ class Checkout
     }
   end
 
-  def initialize customer:, billing_address:, basket:
+  def initialize customer:, billing_address:, cart:
     @customer = customer
     @billing_address = billing_address
-    @basket = basket
+    @cart = cart
   end
 
   def current_step
