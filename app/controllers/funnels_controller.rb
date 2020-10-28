@@ -3,7 +3,6 @@ class FunnelsController < ApplicationController
   include Basket
 
   def checkout
-    puts @checkout.current_step.to_s.upcase
     case @checkout.current_step
     when :sign_up
     when :billing_address
