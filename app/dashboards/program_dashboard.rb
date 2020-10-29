@@ -86,7 +86,7 @@ class ProgramDashboard < Administrate::BaseDashboard
   # Overwrite this method to customize how programs are displayed
   # across all pages of the admin dashboard.
   #
-  # def display_resource(program)
-  #   "Program ##{program.id}"
-  # end
+  def display_resource(program)
+    program.title
+  end
 end
