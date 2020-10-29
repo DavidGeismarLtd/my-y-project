@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_10_25_082950) do
+ActiveRecord::Schema.define(version: 2020_10_29_213242) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -125,6 +125,14 @@ ActiveRecord::Schema.define(version: 2020_10_25_082950) do
     t.datetime "updated_at", precision: 6, null: false
   end
 
+  create_table "products", force: :cascade do |t|
+    t.string "item_type"
+    t.integer "item_id"
+    t.integer "price_in_cents"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+  end
+
   create_table "programs", force: :cascade do |t|
     t.string "title"
     t.string "headline"
@@ -141,6 +149,13 @@ ActiveRecord::Schema.define(version: 2020_10_25_082950) do
     t.index ["author_id"], name: "index_programs_on_author_id"
     t.index ["category_id"], name: "index_programs_on_category_id"
     t.index ["lms_data"], name: "index_programs_on_lms_data", using: :gin
+  end
+
+  create_table "registrations", force: :cascade do |t|
+    t.bigint "program_id", null: false
+    t.bigint "user_id", null: false
+    t.index ["program_id"], name: "index_registrations_on_program_id"
+    t.index ["user_id"], name: "index_registrations_on_user_id"
   end
 
   create_table "users", force: :cascade do |t|
@@ -164,4 +179,6 @@ ActiveRecord::Schema.define(version: 2020_10_25_082950) do
   add_foreign_key "editable_fields", "pages"
   add_foreign_key "invoices", "users"
   add_foreign_key "programs", "categories"
+  add_foreign_key "registrations", "programs"
+  add_foreign_key "registrations", "users"
 end

@@ -63,12 +63,12 @@ Category.create([
     title: Faker::Book.title,
     headline: Faker::Marketing.buzzwords,
     description: Faker::Lorem.paragraph(sentence_count: 2, supplemental: false, random_sentences_to_add: 4),
-    price_in_cents: (2000..5000).to_a.sample * 100,
     duration_in_hours: (5..50).to_a.sample,
     author_id: Author.ids.sample,
     category_id: Category.ids.sample,
     featured: [true, false].sample,
   )
+  program.products.create(price_in_cents: (2000..5000).to_a.sample * 100)
   # file = URI.open("https://res.cloudinary.com/dockcyr0z/image/upload/v1598369435/vb13pcfoit64mylb2zzob0pzbt1n.jpg")
   # program.image_cover.attach(io: file, filename: 'default.jpg', content_type: 'image/jpg')
 end
