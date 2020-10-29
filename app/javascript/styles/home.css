@@ -52,6 +52,8 @@
 
 *[data-editablekind] {
   position: relative;
+  box-sizing: border-box;
+  border: 1px solid transparent ;
 }
 
 *[data-editablekind]:focus {
@@ -65,7 +67,7 @@
 
 .cloudinary-fileupload {
   position: absolute;
-  right: 0px;
+  right: 0;
   opacity: 0;
   cursor: pointer;
 }
