@@ -52,7 +52,7 @@
             Argument 4 expliqué
           </div>
         </div>
-        <%= link_to 'acheter', checkout_path(add_to_cart: { product_type: @program.class, product_id: @program.id }), class: 'hidden lg:inline-block btn bg-brand-500 text-gray-200 inline-block mb-8', data: { 'program-id': @program.id }, method: :post %>
+        <%= link_to 'acheter', checkout_path(add_to_cart: { product_id: @program.id }), class: 'hidden lg:inline-block btn bg-brand-500 text-gray-200 inline-block mb-8', data: { 'program-id': @program.id }, method: :post %>
         <button id="program-callback-open" class="btn bg-gray-900 text-gray-200 inline-block">être rappelé par un expert formateur</button>
       </div>
     </div>
@@ -111,7 +111,7 @@
       </div>
     </div>
 
-    <%= link_to 'Acheter cette formation', checkout_path(add_to_cart: { product_type: @program.class, product_id: @program.id }), class: 'cursor-pointer mx-auto my-12 btn btn-brand-500 lg:hidden order-5', data: { 'program-id': @program.id }, method: :post %>
+    <%= link_to 'Acheter cette formation', checkout_path(add_to_cart: { product_id: @program.id }), class: 'cursor-pointer mx-auto my-12 btn btn-brand-500 lg:hidden order-5', data: { 'program-id': @program.id }, method: :post %>
     <!-- Recommandation ---->
     <div class="w-full lg:w-1/3 order-6">
       <div class="lg:ml-4">

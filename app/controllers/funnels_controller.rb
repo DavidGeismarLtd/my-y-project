@@ -18,8 +18,13 @@ class FunnelsController < ApplicationController
   def set_checkout
     set_cart(params_add_to_cart) unless params_add_to_cart.empty?
     if current_user.nil? && new_user_params.present?
-      User.create!(new_user_params)
-      sign_in User.find_by(email: new_user_params[:email])
+      user = User.new(new_user_params)
+      if user.save
+        sign_in User.find_by(email: new_user_params[:email])
+      else
+        # TODO, put a logger here
+        flash[:error] = 'Votre compte n\'a pas pu être créé'
+      end
     elsif current_user&.address.nil? && new_address_params.present?
       Address.create!(new_address_params)
       current_user.reload
@@ -34,15 +39,15 @@ class FunnelsController < ApplicationController
 
   def params_add_to_cart
     return [] unless params[:add_to_cart].present?
-    [params[:add_to_cart].permit([:product_id, :product_type]).to_h.symbolize_keys]
+    [params[:add_to_cart].permit([:product_id]).to_h.symbolize_keys]
   end
 
   def cart_items
     # TODO we should have a product model associated to the Program model
     # A polymorphic association would be awesome enabling us to sell anything
     # This would then be easier to separate ecommerce and educationnal concerns
-    @cart_items ||= get_cart.map do |item|
-      item[:product_type].constantize.find(item[:product_id])
+    @cart_items = get_cart.map do |item|
+      Program.find(item[:product_id])
     end
   end
 
