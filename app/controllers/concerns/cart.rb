@@ -3,7 +3,7 @@ module Cart
 
   included do
     def get_cart
-      @cart = session[:cart].map(&:symbolize_keys)
+      session[:cart].map(&:symbolize_keys)
     end
 
     def set_cart(items)
