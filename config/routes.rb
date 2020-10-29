@@ -9,6 +9,7 @@ Rails.application.routes.draw do
     resources :authors
     resources :callback_form_submissions
     resources :contact_form_submissions
+    resources :registrations
 
     root to: "users#index"
   end
