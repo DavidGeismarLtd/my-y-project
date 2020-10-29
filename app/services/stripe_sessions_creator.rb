@@ -1,34 +1,42 @@
 class StripeSessionsCreator
+  CURRENCY = 'eur'
+  LOCALE = 'fr'
 
-  def initialize(product_name:, product_image_url:, amount:, quantity:, host:)
+  def initialize(customer:, line_items:, host:)
     Stripe.api_key = ENV.fetch('STRIPE_SECRET_KEY')
-    @product_name = product_name
-    @product_image_url = product_image_url
-    @amount = amount
-    @quantity = quantity
+    @customer = customer
+    @line_items = format_for_stripe(line_items)
     @host = host
   end
 
   def perform
     Stripe::Checkout::Session.create(
+      customer: @customer,
       payment_method_types: ['card'],
-      billing_address_collection: 'required',
-      line_items: [{
-        price_data: {
-          currency: 'eur',
-          product_data: {
-            name: @product_name,
-            images: [@product_image_url]
-          },
-          unit_amount: @amount,
-        },
-        quantity: @quantity,
-      }],
+      line_items: @line_items,
       mode: 'payment',
       success_url: Rails.application.routes.url_helpers.thank_you_url(host: @host),
-      cancel_url: Rails.application.routes.url_helpers.root_url(host: @host),
-      locale: 'fr',
+      cancel_url: Rails.application.routes.url_helpers.faq_items_url(host: @host),
+      locale: LOCALE,
       submit_type: 'pay'
     )
+  end
+
+  private
+
+  def format_for_stripe(line_items)
+    line_items.map do |line_item|
+      {
+        price_data: {
+          currency: CURRENCY,
+          product_data: {
+            name: line_item[:product_name],
+            images: line_item[:product_image_url].present? ? [line_item[:product_image_url]] : []
+          },
+          unit_amount: line_item[:amount],
+        },
+        quantity: line_item[:quantity],
+      }
+    end
   end
 end

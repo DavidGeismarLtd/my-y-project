@@ -1,7 +1,6 @@
 import MediumEditor from 'medium-editor';
 // get all elements that are editable if we have an admin cookie
 // add at the top right side a save button
-// debugger
 document.addEventListener("turbolinks:load", function(event) {
   new MediumEditor('*[data-editablekind="text"]', {
       toolbar: {

@@ -10,7 +10,6 @@ class StripeSessionsController < ApiController
       quantity: 1,
       host: Rails.env.production? ? 'zedental.herokuapp.com' : 'localhost:3000'
     ).perform
-
     render json: { id: session.id }.to_json
   end
 

@@ -1,0 +1,31 @@
+<div class="boxed p-12">
+  <h2 class="heading2">Foire Aux Questions</h2>
+  <div class="mx-auto mt-8">
+    <% @faq_items.each do |item| %>
+      <div x-data="{ open: false }" class="p-4">
+        <div @click="open = !open">
+          <h2 class="heading3 flex items-center">
+            <div x-show="!open"><%= svg_icon('plus', 'inline stroke-current text-gray-400 w-8 h-8 mr-4') %></div>
+            <div x-show="open"><%= svg_icon('plus', 'inline stroke-current text-gray-400 w-8 h-8 mr-4 transform rotate-45') %></div>
+            <%= item.question %>
+          </h2>
+        </div>
+        <div
+          x-show="open"
+          x-transition:enter="transition ease-out duration-500"
+          x-transition:enter-start="opacity-0 transform scale-90"
+          x-transition:enter-end="opacity-100 transform scale-100"
+          x-transition:leave="transition ease-in duration-500"
+          x-transition:leave-start="opacity-100 transform scale-100"
+          x-transition:leave-end="opacity-0 transform scale-90"
+        >
+          <p class="ml-12 text-lg"><%= item.answer %></p>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<%= content_for :head do %>
+  <%= javascript_pack_tag('alpine', 'data-turbolinks-track': 'reload' ) %>
+<% end %>

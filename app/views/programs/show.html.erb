@@ -1,10 +1,6 @@
 
 <% title "Formation #{@program.title}" %>
 
-<% content_for(:head) do %>
-  <script src="https://js.stripe.com/v3/"></script>
-<% end %>
-
 <div class="boxed mt-12 lg-mt-">
   <div class="flex lg:flex-row flex-wrap">
       <!-- En tête ---->
@@ -56,7 +52,7 @@
             Argument 4 expliqué
           </div>
         </div>
-        <%= link_to 'acheter', checkout_button_path, class: "#{checkout_button_class} hidden lg:inline-block btn bg-brand-500 text-gray-200 inline-block mb-8", data: { 'program-id': @program.id } %>
+        <%= link_to 'acheter', checkout_path(add_to_cart: { product_id: @program.id }), class: 'hidden lg:inline-block btn bg-brand-500 text-gray-200 inline-block mb-8', data: { 'program-id': @program.id }, method: :post %>
         <button id="program-callback-open" class="btn bg-gray-900 text-gray-200 inline-block">être rappelé par un expert formateur</button>
       </div>
     </div>
@@ -115,7 +111,7 @@
       </div>
     </div>
 
-    <%= link_to 'Acheter cette formation', checkout_button_path, class: "#{checkout_button_class} cursor-pointer mx-auto my-12 btn btn-brand-500 lg:hidden order-5" %>
+    <%= link_to 'Acheter cette formation', checkout_path(add_to_cart: { product_id: @program.id }), class: 'cursor-pointer mx-auto my-12 btn btn-brand-500 lg:hidden order-5', data: { 'program-id': @program.id }, method: :post %>
     <!-- Recommandation ---->
     <div class="w-full lg:w-1/3 order-6">
       <div class="lg:ml-4">
@@ -130,6 +126,4 @@
 
 
 <%= render partial: 'components/callback_modal', locals: { callback_form_submission: @callback_form_submission, program_id: @program.id  } %>
-<% content_for :head do %>
-  <%= javascript_pack_tag('stripe', 'data-turbolinks-track': 'reload' ) %>
-<% end %>
+
