@@ -1,6 +1,6 @@
 class MovePrices < ActiveRecord::Migration[6.0]
   def up
-    Program.all.each{ |p| p.products.create(price_in_cents: p.price_in_cents) }
+    Program.all.each{ |p| p.products.create(price_in_cents: p.attributes['price_in_cents']) }
   end
 
   def down
