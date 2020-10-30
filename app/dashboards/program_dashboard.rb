@@ -16,7 +16,6 @@ class ProgramDashboard < Administrate::BaseDashboard
     title: Field::String,
     headline: Field::String,
     description: Field::Text,
-    price_in_cents: Field::Number,
     duration_in_hours: Field::Number,
     created_at: Field::DateTime,
     updated_at: Field::DateTime,
@@ -69,7 +68,6 @@ class ProgramDashboard < Administrate::BaseDashboard
   title
   headline
   description
-  price_in_cents
   duration_in_hours
   ].freeze
 
