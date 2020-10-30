@@ -16,7 +16,7 @@ class FunnelsController < ApplicationController
   private
 
   def set_checkout
-    set_cart(params_add_to_cart) unless params_add_to_cart.empty?
+    set_cart(add_to_cart_params) unless add_to_cart_params.empty?
     if current_user.nil? && new_user_params.present?
       user = User.new(new_user_params)
       if user.save
@@ -37,7 +37,7 @@ class FunnelsController < ApplicationController
     )
   end
 
-  def params_add_to_cart
+  def add_to_cart_params
     return [] unless params[:add_to_cart].present?
     [params[:add_to_cart].permit([:product_id]).to_h.symbolize_keys]
   end
