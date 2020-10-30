@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_10_30_142824) do
+ActiveRecord::Schema.define(version: 2020_10_30_161414) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -137,7 +137,6 @@ ActiveRecord::Schema.define(version: 2020_10_30_142824) do
     t.string "title"
     t.string "headline"
     t.text "description"
-    t.integer "price_in_cents"
     t.integer "duration_in_hours"
     t.bigint "category_id"
     t.datetime "created_at", precision: 6, null: false
