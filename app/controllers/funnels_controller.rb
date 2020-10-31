@@ -1,4 +1,5 @@
 class FunnelsController < ApplicationController
+  before_action :set_cart, only: [:checkout]
   before_action :set_checkout, only: [:checkout]
   include Cart
 
@@ -15,26 +16,46 @@ class FunnelsController < ApplicationController
 
   private
 
-  def set_checkout
-    set_cart(add_to_cart_params) unless add_to_cart_params.empty?
-    if current_user.nil? && new_user_params.present?
-      user = User.new(new_user_params)
-      if user.save
-        sign_in User.find_by(email: new_user_params[:email])
-      else
-        # TODO, put a logger here
-        flash[:error] = 'Votre compte n\'a pas pu être créé'
-      end
-    elsif current_user&.address.nil? && new_address_params.present?
-      Address.create!(new_address_params)
-      current_user.reload
-    end
+  def set_cart
+    self.cart = add_to_cart_params unless add_to_cart_params.empty?
+  end
 
+  def set_checkout
     @checkout = Checkout.new(
-      customer: current_user,
-      billing_address: current_user&.address,
-      cart: get_cart
+      customer: current_user || new_user,
+      billing_address: current_user&.address || new_address,
+      cart: cart
     )
+  end
+
+  def new_user
+    if new_user_params.present?
+      user = User.create(new_user_params)
+      if user.valid?
+        Rails.logger.info "New user valid #{new_user_params[:email]}"
+        sign_in user
+        user
+      else
+        Rails.logger.info "Account could not be created for user #{new_user_params[:email]}"
+        flash[:error] = 'Votre compte n\'a pas pu être créé'
+        nil
+      end
+    end
+  end
+
+  def new_address
+    if new_address_params.present?
+      address = Address.create(new_address_params)
+      if address.valid?
+        Rails.logger.info "New Address is valid"
+        current_user.reload
+        current_user.address
+      else
+        Rails.logger.info "Address could not be created"
+        flash[:error] = 'Votre compte n\'a pas pu être créé'
+        nil
+      end
+    end
   end
 
   def add_to_cart_params
@@ -46,7 +67,7 @@ class FunnelsController < ApplicationController
     # TODO we should have a product model associated to the Program model
     # A polymorphic association would be awesome enabling us to sell anything
     # This would then be easier to separate ecommerce and educationnal concerns
-    @cart_items = get_cart.map do |item|
+    @cart_items = cart.map do |item|
       Program.find(item[:product_id])
     end
   end
