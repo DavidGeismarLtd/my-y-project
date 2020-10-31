@@ -32,7 +32,6 @@ class ProgramDashboard < Administrate::BaseDashboard
     title
     author
     category
-    price_in_cents
     published
   ].freeze
 
@@ -49,7 +48,6 @@ class ProgramDashboard < Administrate::BaseDashboard
   title
   headline
   description
-  price_in_cents
   duration_in_hours
   created_at
   updated_at
