@@ -26,14 +26,17 @@ class Checkout
   end
 
   def current_step
-    passing_steps = steps_conditions.select do |k, v|
-      v == :initial_step || v == true
-    end.keys
     STEPS[( first_failing_step_index || 0) - 1].to_sym
   end
 
   def failing_step?(step)
     !passing_steps.include?(step)
+  end
+
+  def passing_steps
+    steps_conditions.select do |k, v|
+      v == :initial_step || v == true
+    end.keys
   end
 
   def first_failing_step_index
