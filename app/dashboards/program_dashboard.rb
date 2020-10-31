@@ -12,6 +12,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     image_cover: Field::ActiveStorage,
     author: Field::BelongsTo,
     category: Field::BelongsTo,
+    products: Field::HasMany,
     id: Field::Number,
     title: Field::String,
     headline: Field::String,
@@ -30,6 +31,7 @@ class ProgramDashboard < Administrate::BaseDashboard
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
     title
+    products
     author
     category
     published
@@ -38,35 +40,37 @@ class ProgramDashboard < Administrate::BaseDashboard
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
-  callback_form_submissions
-  image_cover
-  featured
-  published
-  author
-  category
-  id
-  title
-  headline
-  description
-  duration_in_hours
-  created_at
-  updated_at
+    callback_form_submissions
+    image_cover
+    featured
+    published
+    author
+    category
+    id
+    title
+    headline
+    products
+    description
+    duration_in_hours
+    created_at
+    updated_at
   ].freeze
 
   # FORM_ATTRIBUTES
   # an array of attributes that will be displayed
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
-  callback_form_submissions
-  image_cover
-  featured
-  published
-  author
-  category
-  title
-  headline
-  description
-  duration_in_hours
+    callback_form_submissions
+    image_cover
+    featured
+    products
+    published
+    author
+    category
+    title
+    headline
+    description
+    duration_in_hours
   ].freeze
 
   # COLLECTION_FILTERS
