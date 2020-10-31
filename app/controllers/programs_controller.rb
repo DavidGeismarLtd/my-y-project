@@ -8,7 +8,7 @@ class ProgramsController < ApplicationController
 
   def show
     @program = Program.find(program_params[:id])
-    @recommendation = Program.where.not(id: @program.id).last
+    @recommendation = Program.published.where.not(id: @program.id).last
   end
 
   private
