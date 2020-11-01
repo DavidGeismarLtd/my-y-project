@@ -29,6 +29,12 @@ User.create([
     password: 'password',
     password_confirmation: 'password',
     admin: true,
+  },
+  {
+    email: 'random@gmail.com',
+    password: 'password',
+    password_confirmation: 'password',
+    admin: false,
   }
 ])
 3.times do
