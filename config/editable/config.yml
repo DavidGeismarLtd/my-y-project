@@ -5,7 +5,7 @@ pages:
     fields:
       hero_title:
         kind: text
-        value: Un catalogue incisif de formations décisives pour votre carrière.
+        value: Solutions e-learning pour accompagner votre développement professionnel. Attestations universitaires, DPC, Masterclass …
       hero_subtitle:
         kind: text
         value: Masterclass, DPC, attestations universitaires, le meilleur pour votre parcours professionnel.
@@ -20,7 +20,7 @@ pages:
         value: Nos formations à la une
       value_section_title:
         kind: text
-        value: Nos valeurs
+        value: ZEDENTAL c’est
       scientific_comity_image:
         kind: image
         value: /assets/card-image.jpg
@@ -32,28 +32,28 @@ pages:
         value: Description du comité scientifique
       value_1_description:
         kind: text
-        value: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam non dictum dui. Vivamus dictum purus in mollis pretium.
+        value: Combinant les dernières innovations en matière de e-learning et les dernières technologies accessibles pour une expérience fluide, agréable, et qualifiante.
       value_1_title:
         kind: text
-        value: value 1
+        value: Une plateforme technologique innovante
       value_2_title:
         kind: text
-        value: value 2
+        value: La reconnaissance de ses pairs
       value_2_description:
         kind: text
-        value: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam non dictum dui. Vivamus dictum purus in mollis pretium.
+        value: La publication digitale des formations des meilleurs enseignants et experts, les partenariats remarqués avec des Universités et nombre de Sociétés Scientifiques confortent les choix exigeants de Zedental.
       value_3_title:
         kind: text
-        value: value 3
+        value: La solidité fondée sur 20 ans d’expérience
       value_3_description:
         kind: text
-        value: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam non dictum dui. Vivamus dictum purus in mollis pretium.
+        value: Innover, créer, concevoir, organiser … attestations Universitaires, masterclass, DPC, webinar en direct… et toujours l’ambition de mettre à la disposition des praticiens les meilleures formations
       value_4_title:
         kind: text
-        value: value 4
+        value: La volonté de faire progresser votre carrière
       value_4_description:
         kind: text
-        value: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam non dictum dui. Vivamus dictum purus in mollis pretium
+        value: Les meilleurs experts scientifiques c’est l’ADN de Zedental, sa marque de fabrique ! Avec une ingénierie pédagogique / transmettre connaissance / le geste / compétence / savoir faire 
   about:
     description: page describing who we are
     fields:
