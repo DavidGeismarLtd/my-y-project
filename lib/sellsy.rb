@@ -1,4 +1,4 @@
-class Sellsy
+module Sellsy
   def send_request(method, params)
     uri = URI('https://apifeed.sellsy.com/0/')
 
