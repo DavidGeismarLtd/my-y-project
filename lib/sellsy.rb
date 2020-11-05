@@ -23,9 +23,11 @@ module Sellsy
 
     # Fetch Request
     res = http.request(req)
-    puts "Response HTTP Status Code: #{res.code}"
-    puts "Response HTTP Response Body: #{res.body}"
+    Rails.logger.info "Response HTTP Status Code: #{res.code}"
+    Rails.logger.info "Response HTTP Response Body: #{res.body}"
+    JSON.parse(res.body)
   rescue StandardError => e
-    puts "HTTP Request failed (#{e.message})"
+    Rails.logger.error "HTTP Request failed (#{e.message})"
+    nil
   end
 end
