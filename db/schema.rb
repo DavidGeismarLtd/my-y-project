@@ -159,7 +159,6 @@ ActiveRecord::Schema.define(version: 2020_11_05_164146) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.boolean "featured"
-    t.string "template_id_360"
     t.jsonb "lms_data", default: "{}", null: false
     t.bigint "author_id"
     t.boolean "published", default: false
