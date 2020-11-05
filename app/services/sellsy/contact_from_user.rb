@@ -1,5 +1,5 @@
 # Finds or create a Sellsy Contact given a ZeDental user
-class SellsyContactFromUser
+class Sellsy::ContactFromUser
   include Sellsy
 
   def initialize(user)
