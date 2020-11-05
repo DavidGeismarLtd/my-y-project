@@ -7,17 +7,18 @@ module Sellsy
     http.use_ssl = true
     http.verify_mode = OpenSSL::SSL::VERIFY_PEER
     data = {
-      "request" => "1",
-      "io_mode" => "json",
-      "do_in" => "{\"method\":\"#{method}\",\"params\": #{params.to_json}}",
+      'request' => '1',
+      'io_mode' => 'json',
+      'do_in' => "{\"method\":\"#{method}\",\"params\": #{params.to_json}}",
     }
     body = URI.encode_www_form(data)
 
     # Create Request
     req =  Net::HTTP::Post.new(uri)
+
     # Add headers
-    req.add_field "Authorization", "OAuth oauth_callback=\"zedendal.com%2Fauth\", oauth_consumer_key=\"#{ENV.fetch('SELLSY_CONSUMER_KEY')}\", oauth_nonce=\"yrxyaty3gp6ufv8isotoartmfcjx7vfx\", oauth_signature=\"b3bf59381738ace6bb5ca63e236d66c96cd15325%26bc9209240d593c492b074d0203b928f0c2a86ea8\", oauth_signature_method=\"PLAINTEXT\", oauth_timestamp=\"#{Time.zone.now.to_i}\", oauth_token=\"#{ENV.fetch('SELLSY_USER_KEY')}\", oauth_version=\"1.0\""
-    req.add_field "Content-Type", "application/x-www-form-urlencoded; charset=utf-8"
+    req.add_field 'Authorization', auth_headers
+    req.add_field 'Content-Type', 'application/x-www-form-urlencoded; charset=utf-8'
     # Set body
     req.body = body
 
@@ -29,5 +30,17 @@ module Sellsy
   rescue StandardError => e
     Rails.logger.error "HTTP Request failed (#{e.message})"
     nil
+  end
+
+  def auth_headers
+    <<-AUTH_HEADERS.squish
+      OAuth oauth_callback=\"zedendal.com%2Fauth\",
+      oauth_consumer_key=\"#{ENV.fetch('SELLSY_CONSUMER_KEY')}\",
+      oauth_nonce=\"#{Digest::MD5.hexdigest((Time.now.to_i + (0..1000).to_a.sample).to_s)}\",
+      oauth_signature=\"#{ENV.fetch('SELLSY_OAUTH_SIGNATURE')}\",
+      oauth_signature_method=\"PLAINTEXT\", oauth_timestamp=\"#{Time.zone.now.to_i}\",
+      oauth_token=\"#{ENV.fetch('SELLSY_USER_KEY')}\",
+      oauth_version=\"1.0\"
+    AUTH_HEADERS
   end
 end

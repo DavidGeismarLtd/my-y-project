@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_10_31_215226) do
+ActiveRecord::Schema.define(version: 2020_11_04_112959) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -170,6 +170,8 @@ ActiveRecord::Schema.define(version: 2020_10_31_215226) do
     t.string "first_name", default: "John"
     t.string "last_name", default: "Doe"
     t.string "stripe_id"
+    t.string "sellsy_contact_id"
+    t.string "sellsy_client_id"
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
