@@ -1,5 +1,4 @@
 Rails.application.routes.draw do
-  get 'addresses/create'
   namespace :admin do
     resources :users
     resources :programs do
@@ -14,12 +13,14 @@ Rails.application.routes.draw do
     resources :registrations
     root to: "users#index"
   end
-
   devise_for :users do
     get '/login'    => 'devise/sessions#new', as: :login
     get '/signup'   => 'devise/registrations#new', as: :signup
   end
-
+  Zedental::Application.routes.draw do
+    mount Flipper::UI.app(Flipper) => '/flipper'
+  end
+  get 'addresses/create'
   get '/profile', to: 'users#show'
   match '/checkout', to: 'funnels#checkout', via: [:get, :post]
   resources :stripe_sessions, only: [:create]
@@ -35,6 +36,5 @@ Rails.application.routes.draw do
   get '/qui-sommes-nous', to: 'static_pages#about', as: 'about'
   root to: 'static_pages#home'
   get '/merci', to: 'static_pages#thank_you', as: 'thank_you'
-
   # For details on the DSL available within this file, see https://guides.rubyonrails.org/routing.html
 end
