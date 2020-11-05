@@ -145,6 +145,15 @@ GEM
     factory_bot (6.1.0)
       activesupport (>= 5.0.0)
     ffi (1.13.1)
+    flipper (0.19.0)
+    flipper-active_record (0.19.0)
+      activerecord (>= 5.0, < 7)
+      flipper (~> 0.19.0)
+    flipper-ui (0.19.0)
+      erubi (>= 1.0.0, < 2.0.0)
+      flipper (~> 0.19.0)
+      rack (>= 1.4, < 3)
+      rack-protection (>= 1.5.3, < 2.1.0)
     globalid (0.4.2)
       activesupport (>= 4.2.0)
     http-accept (1.7.0)
@@ -221,6 +230,8 @@ GEM
     pundit (2.1.0)
       activesupport (>= 3.0.0)
     rack (2.2.3)
+    rack-protection (2.0.8.1)
+      rack
     rack-proxy (0.6.5)
       rack
     rack-test (1.1.0)
@@ -356,6 +367,8 @@ DEPENDENCIES
   dotenv-rails
   factory_bot
   faker!
+  flipper-active_record
+  flipper-ui
   httparty
   image_processing
   jbuilder (~> 2.7)
