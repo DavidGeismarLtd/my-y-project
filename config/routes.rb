@@ -19,8 +19,7 @@ Rails.application.routes.draw do
   end
 
   mount Flipper::UI.app(Flipper) => '/flipper'
-  
-  get 'addresses/create'
+
   get '/profile', to: 'users#show'
   match '/checkout', to: 'funnels#checkout', via: [:get, :post]
   resources :stripe_sessions, only: [:create]
