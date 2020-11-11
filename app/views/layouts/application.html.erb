@@ -21,8 +21,10 @@
 
     <!-- Google Analytics -->
     <%= render 'shared/google_analytics' %>
-    <%= render 'shared/intercom' %>
     <%= javascript_pack_tag 'google_analytics', 'data-turbolinks-track': 'reload' %>
+    <% if Flipper.enabled?(:intercom) %>
+      <%= javascript_pack_tag 'intercom', 'data-turbolinks-track': 'reload' %>
+    <% end %>
   </head>
 
   <body>
