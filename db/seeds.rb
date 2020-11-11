@@ -1,78 +1,87 @@
+# frozen_string_literal: true
+
 Program.destroy_all
 Category.destroy_all
 Author.destroy_all
 EditableField.destroy_all
 Page.destroy_all
 
-
 User.create([
-  {
-    email: 'david@zedental.com',
-    password: 'password',
-    password_confirmation: 'password',
-    admin: true,
-  },
-  {
-    email: 'manu@zedental.com',
-    password: 'password',
-    password_confirmation: 'password',
-    admin: true,
-  },
-  {
-    email: 'daviddjian@zedental.com',
-    password: 'password',
-    password_confirmation: 'password',
-    admin: true,
-  },
-  {
-    email: 'axelassouline@zedental.com',
-    password: 'password',
-    password_confirmation: 'password',
-    admin: true,
-  },
-  {
-    email: 'random@gmail.com',
-    password: 'password',
-    password_confirmation: 'password',
-    admin: false,
-  }
-])
+              {
+                email: 'david@zedental.com',
+                password: 'password',
+                password_confirmation: 'password',
+                admin: true
+              },
+              {
+                email: 'manu@zedental.com',
+                password: 'password',
+                password_confirmation: 'password',
+                admin: true
+              },
+              {
+                email: 'daviddjian@zedental.com',
+                password: 'password',
+                password_confirmation: 'password',
+                admin: true
+              },
+              {
+                email: 'axelassouline@zedental.com',
+                password: 'password',
+                password_confirmation: 'password',
+                admin: true
+              },
+              {
+                email: 'random@gmail.com',
+                password: 'password',
+                password_confirmation: 'password',
+                admin: false
+              }
+            ])
 3.times do
   Author.create(
     first_name: Faker::Name.first_name,
     last_name: Faker::Name.last_name,
     headline: Faker::Educator.degree,
-    bio: Faker::Hipster.paragraph(sentence_count: 2, supplemental: true, random_sentences_to_add: 4)
+    bio: Faker::Hipster.paragraph(
+      sentence_count: 2,
+      supplemental: true,
+      random_sentences_to_add: 4
+    )
   )
 end
 
 Category.create([
-  {
-    name: "dpc",
-    subtitle: Faker::Company.bs,
-    description: "Le développement professionnel continu (DPC) a pour objectif le maintien et l’actualisation des connaissances et des compétences ainsi que l’amélioration des pratiques. Zedental est un organisme de formation agréé par l’Agence Nationale du DPC pour concevoir des formations à l’attention des Chirurgiens dentistes, salariés et libéraux de France. Notre numéro d’agrément est le 9976 : nos formations suivent les orientations nationales définies par le Ministère de la Santé."
-  },
-  {
-    name: "attestation universitaire",
-    subtitle: Faker::Company.bs,
-    description: "Ces programmes innovants délivrent un Certificat de Compétence Clinique ou une Attestation Universitaire de Formation."
-  },
-  {
-    name: "masterclass",
-    subtitle: Faker::Company.bs,
-    description: "Une classe de maître, ou cours de maître, est un cours de perfectionnement et de partage d'expérience donné par l'expert d'une discipline"
-  },
-])
+                  {
+                    name: 'dpc',
+                    subtitle: Faker::Company.bs,
+                    description: 'Le développement professionnel continu (DPC) a pour objectif le maintien et l’actualisation des connaissances et des compétences ainsi que l’amélioration des pratiques. Zedental est un organisme de formation agréé par l’Agence Nationale du DPC pour concevoir des formations à l’attention des Chirurgiens dentistes, salariés et libéraux de France. Notre numéro d’agrément est le 9976 : nos formations suivent les orientations nationales définies par le Ministère de la Santé.'
+                  },
+                  {
+                    name: 'attestation universitaire',
+                    subtitle: Faker::Company.bs,
+                    description: 'Ces programmes innovants délivrent un Certificat de Compétence Clinique ou une Attestation Universitaire de Formation.'
+                  },
+                  {
+                    name: 'masterclass',
+                    subtitle: Faker::Company.bs,
+                    description: "Une classe de maître, ou cours de maître, est un cours de perfectionnement et de partage d'expérience donné par l'expert d'une discipline"
+                  }
+                ])
 
 5.times do
   program = Program.create(
     title: Faker::Book.title,
     headline: Faker::Marketing.buzzwords,
-    description: Faker::Lorem.paragraph(sentence_count: 2, supplemental: false, random_sentences_to_add: 4),
+    description: Faker::Lorem.paragraph(
+      sentence_count: 2,
+      supplemental: false,
+      random_sentences_to_add: 4
+    ),
     duration_in_hours: (5..50).to_a.sample,
     author_id: Author.ids.sample,
     category_id: Category.ids.sample,
-    featured: [true, false].sample,
+    featured: [true, false].sample
   )
   program.products.create(price_in_cents: (2000..5000).to_a.sample * 100)
   # file = URI.open("https://res.cloudinary.com/dockcyr0z/image/upload/v1598369435/vb13pcfoit64mylb2zzob0pzbt1n.jpg")
@@ -80,20 +89,20 @@ Category.create([
 end
 
 editable_config_path = Rails.root.join('config', 'editable', 'config.yml')
-editables = YAML::load(File.open(editable_config_path.to_s))
+editables = YAML.safe_load(File.open(editable_config_path.to_s))
 
-editables["pages"].each do |page_name, page_config|
+editables['pages'].each do |page_name, page_config|
   page = Page.create(
     name: page_name,
-    description: page_config["description"],
-    kind: page_config["kind"]
+    description: page_config['description'],
+    kind: page_config['kind']
   )
-  page_config["fields"].each do |field_name, field_config|
+  page_config['fields'].each do |field_name, field_config|
     EditableField.create({
-      label: field_name,
-      kind: field_config['kind'],
-      value: field_config['value'],
-      page_id: page.id,
-    })
+                           label: field_name,
+                           kind: field_config['kind'],
+                           value: field_config['value'],
+                           page_id: page.id
+                         })
   end
 end
