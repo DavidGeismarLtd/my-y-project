@@ -17,9 +17,9 @@ Rails.application.routes.draw do
     get '/login'    => 'devise/sessions#new', as: :login
     get '/signup'   => 'devise/registrations#new', as: :signup
   end
-  Zedental::Application.routes.draw do
-    mount Flipper::UI.app(Flipper) => '/flipper'
-  end
+
+  mount Flipper::UI.app(Flipper) => '/flipper'
+  
   get 'addresses/create'
   get '/profile', to: 'users#show'
   match '/checkout', to: 'funnels#checkout', via: [:get, :post]
