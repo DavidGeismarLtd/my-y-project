@@ -18,7 +18,9 @@ Rails.application.routes.draw do
     get '/signup'   => 'devise/registrations#new', as: :signup
   end
 
-  mount Flipper::UI.app(Flipper) => '/flipper'
+  constraints CanAccessFlipperUI do
+    mount Flipper::UI.app(Flipper) => '/flipper'
+  end
 
   get '/profile', to: 'users#show'
   match '/checkout', to: 'funnels#checkout', via: [:get, :post]
