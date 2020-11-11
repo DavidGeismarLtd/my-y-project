@@ -12,7 +12,7 @@ require 'capybara/rails'
 
 # Add additional requires below this line. Rails is not loaded until this point!
 
-Capybara.default_driver = :selenium
+Capybara.default_driver = :selenium_chrome_headless
 
 # Requires supporting ruby files with custom matchers and macros, etc, in
 # spec/support/ and its subdirectories. Files matching `spec/**/*_spec.rb` are
@@ -28,7 +28,6 @@ Capybara.default_driver = :selenium
 # require only the support files necessary.
 #
 # Dir[Rails.root.join('spec', 'support', '**', '*.rb')].sort.each { |f| require f }
-
 # Checks for pending migrations and applies them before tests are run.
 # If you are not using ActiveRecord, you can remove these lines.
 begin
