@@ -13,7 +13,8 @@ Rails.application.routes.draw do
     resources :registrations
     root to: "users#index"
   end
-  devise_for :users do
+
+  devise_for :users, controllers: {sessions: "sessions"} do
     get '/login'    => 'devise/sessions#new', as: :login
     get '/signup'   => 'devise/registrations#new', as: :signup
   end
