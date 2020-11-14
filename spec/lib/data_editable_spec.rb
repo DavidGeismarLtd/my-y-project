@@ -1,7 +1,7 @@
 require 'rails_helper'
 RSpec.describe EditableFieldsCollection do
 
-  before(:all) do
+  before(:each) do
     create(:category, :dpc)
   end
   let(:field) { Category.first }
@@ -12,7 +12,7 @@ RSpec.describe EditableFieldsCollection do
       expect(data_editable.route).to eq "/categories/#{field.id}"
     end
   end
-  
+
   describe 'value' do
     it 'should return the correct value based on the field and param provided' do
       expect(data_editable.value).to eq field.send(param)

@@ -12,7 +12,7 @@ RSpec.describe EditableFieldsCollection do
     create :editable_field, :with_text, label: 'field_with_text'
     create :editable_field, :with_image, label: 'field_with_image'
   end
-  before(:all) do
+  before(:each) do
     create_categories
     create_editable_fields
   end
