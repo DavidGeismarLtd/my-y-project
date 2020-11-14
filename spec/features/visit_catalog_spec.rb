@@ -1,10 +1,12 @@
+# frozen_string_literal: true
+
 require 'rails_helper'
 
 RSpec.describe 'Visit catalog', type: :feature do
   context 'when I visit the catalog page' do
-    before  do
+    before do
       category = create(:category)
-      create_list(:program, 5, category: category)
+      create_list(:program, 5, :published, category: category)
     end
 
     it 'displays 5 programs' do

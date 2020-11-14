@@ -6,5 +6,9 @@ FactoryBot.define do
     headline { Faker::Company.bs }
     description { Faker::Company.bs }
     duration_in_hours { (5..50).to_a.sample }
+
+    trait :published do
+      published { true }
+    end
   end
 end
