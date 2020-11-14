@@ -73,6 +73,7 @@ Category.create([
     author_id: Author.ids.sample,
     category_id: Category.ids.sample,
     featured: [true, false].sample,
+    published: [true, false].sample
   )
   program.products.create(price_in_cents: (2000..5000).to_a.sample * 100)
   # file = URI.open("https://res.cloudinary.com/dockcyr0z/image/upload/v1598369435/vb13pcfoit64mylb2zzob0pzbt1n.jpg")
