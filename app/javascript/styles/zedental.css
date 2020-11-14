@@ -12,6 +12,7 @@
 @import "./components/big-card.css";
 @import "./components/btn.css";
 @import "./components/tag.css";
+@import "./components/form-field.css";
 
 @import "./utils/trunc.css";
 
@@ -79,8 +80,4 @@ li {
 
 input[type=file][data-direct-upload-url][disabled] {
   display: none;
-}
-
-input.field::placeholder {
-  @apply font-normal
 }

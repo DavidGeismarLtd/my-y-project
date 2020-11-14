@@ -14,10 +14,10 @@
         <h2 class="heading3" <%= data_editables @editables['contact_subtitle'] %>><%= raw @editables['contact_subtitle'].value %></h2>
         <div class='mb-12' <%= data_editables @editables['contact_description'] %>><p><%= raw @editables['contact_description'].value %></p></div>
         <%= form_with scope: :contact_form_submission, model: @contact_form_submission, url: contact_form_submissions_path, class: "mb-12 text-center" do |f| %>
-          <%= f.text_field :last_name, placeholder: "Nom de famille*", class: "w-full rounded-lg p-2 mb-6 border border-solid border-grey-600 focus:border-2 focus:border-black" %>
-          <%= f.text_field :first_name, placeholder: "Prénom*", class: "w-full rounded-lg p-2 mb-6 border border-solid border-grey-600 focus:border-2 focus:border-black" %>
-          <%= f.text_field :email, placeholder: "Email*", required: true, class: "w-full rounded-lg p-2 mb-6 border border-solid border-grey-600 focus:border-2 focus:border-black" %>
-          <%= f.text_area :message, placeholder: "Message*", required: true, class: "w-full rounded-lg p-2 mb-6 border border-solid border-grey-600 focus:border-2 focus:border-black mb-8" %>
+          <%= f.text_field :last_name, placeholder: "Nom de famille*", class: "form-field" %>
+          <%= f.text_field :first_name, placeholder: "Prénom*", class: "form-field" %>
+          <%= f.text_field :email, placeholder: "Email*", required: true, class: "form-field" %>
+          <%= f.text_area :message, placeholder: "Message*", required: true, class: "form-field mb-8" %>
           <%= f.submit "Envoyer le message", class: 'btn btn-brand-500' %>
         <% end %>
       </div>
@@ -62,10 +62,10 @@
         <h2 class="heading3" <%= data_editables @editables['contact_subtitle'] %>><%= raw @editables['contact_subtitle'].value %></h2>
         <div class='mb-12' <%= data_editables @editables['contact_description'] %>><p><%= raw @editables['contact_description'].value %></p></div>
         <%= form_with scope: :contact_form_submission, model: @contact_form_submission, url: contact_form_submissions_path, class: "mb-12 text-center" do |f| %>
-          <%= f.text_field :last_name, placeholder: "Nom de famille*", class: "w-full rounded-lg p-2 mb-6 border border-solid border-grey-600 focus:border-2 focus:border-black" %>
-          <%= f.text_field :first_name, placeholder: "Prénom*", class: "w-full rounded-lg p-2 mb-6 border border-solid border-grey-600 focus:border-2 focus:border-black" %>
-          <%= f.text_field :email, placeholder: "Email*", required: true, class: "w-full rounded-lg p-2 mb-6 border border-solid border-grey-600 focus:border-2 focus:border-black" %>
-          <%= f.text_area :message, placeholder: "Message*", required: true, class: "w-full rounded-lg p-2 mb-6 border border-solid border-grey-600 focus:border-2 focus:border-black mb-8" %>
+          <%= f.text_field :last_name, placeholder: "Nom de famille*", class: "form-field" %>
+          <%= f.text_field :first_name, placeholder: "Prénom*", class: "form-field" %>
+          <%= f.text_field :email, placeholder: "Email*", required: true, class: "form-field" %>
+          <%= f.text_area :message, placeholder: "Message*", required: true, class: "form-field mb-8" %>
           <%= f.submit "Envoyer le message", class: 'btn btn-brand-500' %>
         <% end %>
       </div>
