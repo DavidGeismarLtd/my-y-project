@@ -62,6 +62,10 @@ Rails.application.configure do
   config.action_mailer.delivery_method = :letter_opener
   config.action_mailer.perform_deliveries = true
 
-  Rails.logger = Logger.new(STDOUT)
-  Rails.logger.level = Logger::DEBUG
+
+  logger = ActiveSupport::Logger.new(STDOUT)
+  logger.formatter = config.log_formatter
+  logger.level = Logger::DEBUG
+  config.logger = ActiveSupport::TaggedLogging.new(logger)
+  
 end
