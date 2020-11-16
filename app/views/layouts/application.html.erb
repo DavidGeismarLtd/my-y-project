@@ -37,7 +37,7 @@
   </head>
 
   <body>
-    <%= if Rails.env.production? %>
+    <% if Rails.env.production? %>
       <%= render 'shared/google_tag_manager_noscript' %>
     <% end %>
 
