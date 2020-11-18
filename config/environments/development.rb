@@ -9,6 +9,9 @@ Rails.application.configure do
   # Do not eager load code on boot.
   config.eager_load = false
 
+  # ngrok http -region eu -hostname=zedental.eu.ngrok.io 3000
+  config.hosts << "zedental.eu.ngrok.io"
+
   # Show full error reports.
   config.consider_all_requests_local = true
 
@@ -67,5 +70,5 @@ Rails.application.configure do
   logger.formatter = config.log_formatter
   logger.level = Logger::DEBUG
   config.logger = ActiveSupport::TaggedLogging.new(logger)
-  
+
 end
