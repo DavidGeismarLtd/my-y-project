@@ -36,6 +36,12 @@ User.create([
                 password: 'password',
                 password_confirmation: 'password',
                 admin: false
+              },
+              {
+                email: 'jp.djian@zedental.com',
+                password: 'password',
+                password_confirmation: 'password',
+                admin: true
               }
             ])
 3.times do
