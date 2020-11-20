@@ -1,18 +1,17 @@
 # frozen_string_literal: true
 
 module SingleSignOn
-  class UnprocessableRessource < RuntimeError; end
+  class UnauthorizedRessource < RuntimeError; end
   # generates the sso redirect url
 
   class RedirectService
-    LMS_BASE_URL = 'https://zedental.360learning.com/'
     def self.redirect_url(resource, origin)
       new(resource, origin).url
     end
 
     def url
       ssoable?
-      "#{LMS_BASE_URL}?company=#{ENV['LEARNING_COMPANY_ID']}&jwt=#{token}"
+      "#{ENV['LMS_BASE_URL']}?company=#{ENV['LEARNING_COMPANY_ID']}&jwt=#{token}"
     end
 
     private
@@ -25,17 +24,18 @@ module SingleSignOn
     end
 
     def ssoable?
-      ssoable_user? && from_ssoable_origin?
+      ssoable_user?
+      from_ssoable_origin?
     end
 
     def ssoable_user?
       unless resource.registrations.present? || resource.admin
-        raise UnprocessableRessource, 'bad user'
+        raise UnauthorizedRessource, 'bad user'
       end
     end
 
     def from_ssoable_origin?
-      raise UnprocessableRessource, 'bad origin' if origin != LMS_BASE_URL
+      raise UnauthorizedRessource, 'bad origin' if origin != ENV['LMS_BASE_URL']
     end
 
     def token

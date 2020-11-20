@@ -8,7 +8,7 @@ class SessionsController < Devise::SessionsController
     yield resource if block_given?
     begin
       redirect_to(sso_redirection_url(resource)) && return if authentified
-    rescue SingleSignOn::UnprocessableRessource => e
+    rescue SingleSignOn::UnauthorizedRessource => e
       puts e
     end
     respond_with resource, location: after_sign_in_path_for(resource)
