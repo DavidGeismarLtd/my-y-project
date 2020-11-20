@@ -7,6 +7,7 @@
       <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "field form-field", placeholder: "Email" %>
       <%= f.password_field :password, autocomplete: "current-password", class: "field form-field", placeholder: "Mot de passe" %>
 
+      <%= f.hidden_field :origin, value: request.referer %>
       <% if devise_mapping.rememberable? %>
         <div class="field py-4">
           <%= f.check_box :remember_me %>
@@ -19,4 +20,3 @@
   </div>
   <%= render "devise/shared/links" %>
 </div>
-
