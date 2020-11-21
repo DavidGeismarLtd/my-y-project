@@ -23,9 +23,11 @@ import ContentEditable from './contentEditable';
 import { initDropdown } from './dropdown'
 
 document.addEventListener("turbolinks:load", function(event) {
+  history.scrollRestoration = 'manual'
   // editable images
   new ContentEditable('image').init();
   // editable content
   new ContentEditable('text').init();
   initDropdown();
 });
+
