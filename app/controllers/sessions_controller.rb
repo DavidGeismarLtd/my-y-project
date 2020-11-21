@@ -1,13 +1,22 @@
 # frozen_string_literal: true
 
 class SessionsController < Devise::SessionsController
+  def new
+    session[:sso] = request.referer == ENV['LMS_BASE_URL']
+    super
+  end
+
   def create
     self.resource = warden.authenticate!(auth_options)
     set_flash_message!(:notice, :signed_in)
     authentified = sign_in(resource_name, resource)
     yield resource if block_given?
     begin
-      redirect_to(sso_redirection_url(resource)) && return if authentified
+      if authentified && session[:sso]
+        redirect_url = sso_redirection_url(resource)
+        session[:sso] = false
+        redirect_to(redirect_url) && return
+      end
     rescue SingleSignOn::UnauthorizedRessource => e
       puts e
     end
@@ -15,6 +24,6 @@ class SessionsController < Devise::SessionsController
   end
 
   def sso_redirection_url(resource)
-    SingleSignOn::RedirectService.redirect_url(resource, params[:user][:origin])
+    SingleSignOn::RedirectService.redirect_url(resource)
   end
 end

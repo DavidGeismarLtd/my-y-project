@@ -5,8 +5,8 @@ module SingleSignOn
   # generates the sso redirect url
 
   class RedirectService
-    def self.redirect_url(resource, origin)
-      new(resource, origin).url
+    def self.redirect_url(resource)
+      new(resource).url
     end
 
     def url
@@ -16,26 +16,20 @@ module SingleSignOn
 
     private
 
-    attr_accessor :resource, :origin
+    attr_accessor :resource
 
-    def initialize(resource, origin)
+    def initialize(resource)
       self.resource = resource
-      self.origin = origin
     end
 
     def ssoable?
       ssoable_user?
-      from_ssoable_origin?
     end
 
     def ssoable_user?
       unless resource.registrations.present? || resource.admin
         raise UnauthorizedRessource, 'bad user'
       end
-    end
-
-    def from_ssoable_origin?
-      raise UnauthorizedRessource, 'bad origin' if origin != ENV['LMS_BASE_URL']
     end
 
     def token
