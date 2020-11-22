@@ -9,7 +9,7 @@ module Sellsy
     data = {
       'request' => '1',
       'io_mode' => 'json',
-      'do_in' => "{\"method\":\"#{method}\",\"params\": #{params.to_json}}",
+      'do_in' => "{\"method\":\"#{method}\",\"params\": #{params.to_json}}"
     }
     body = URI.encode_www_form(data)
 

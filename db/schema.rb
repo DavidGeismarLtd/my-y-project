@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_11_05_164146) do
+ActiveRecord::Schema.define(version: 2020_11_15_184823) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -61,20 +61,6 @@ ActiveRecord::Schema.define(version: 2020_11_05_164146) do
     t.string "email"
   end
 
-  create_table "callback_form_submissions", force: :cascade do |t|
-    t.string "first_name"
-    t.string "last_name"
-    t.string "email"
-    t.string "message"
-    t.string "phone_number"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-    t.bigint "author_id"
-    t.bigint "program_id"
-    t.index ["author_id"], name: "index_callback_form_submissions_on_author_id"
-    t.index ["program_id"], name: "index_callback_form_submissions_on_program_id"
-  end
-
   create_table "categories", force: :cascade do |t|
     t.string "name"
     t.string "description"
@@ -83,11 +69,9 @@ ActiveRecord::Schema.define(version: 2020_11_05_164146) do
     t.string "subtitle"
   end
 
-  create_table "contact_form_submissions", force: :cascade do |t|
-    t.string "first_name"
-    t.string "last_name"
+  create_table "contacts", force: :cascade do |t|
+    t.string "sellsy_contact_id"
     t.string "email"
-    t.string "message"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
   end
@@ -133,6 +117,28 @@ ActiveRecord::Schema.define(version: 2020_11_05_164146) do
     t.index ["user_id"], name: "index_invoices_on_user_id"
   end
 
+  create_table "opportunities", force: :cascade do |t|
+    t.string "sellsy_opportunity_id"
+    t.string "linkedtype"
+    t.string "linkedid"
+    t.string "ident"
+    t.string "sourceid"
+    t.string "due_date"
+    t.string "name"
+    t.string "potential"
+    t.string "funnelid"
+    t.string "stepid"
+    t.string "proba"
+    t.string "brief"
+    t.string "sticky_notestaffs"
+    t.string "contacts"
+    t.string "prospectable_type"
+    t.integer "prospectable_id"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.string "staffs"
+  end
+
   create_table "pages", force: :cascade do |t|
     t.string "name"
     t.text "description"
@@ -165,6 +171,19 @@ ActiveRecord::Schema.define(version: 2020_11_05_164146) do
     t.index ["author_id"], name: "index_programs_on_author_id"
     t.index ["category_id"], name: "index_programs_on_category_id"
     t.index ["lms_data"], name: "index_programs_on_lms_data", using: :gin
+  end
+
+  create_table "prospects", force: :cascade do |t|
+    t.string "sellsy_prospect_id"
+    t.string "third_name"
+    t.string "third_type"
+    t.string "contact_name"
+    t.string "contact_forename"
+    t.string "contact_email"
+    t.string "contact_mobile"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.string "third_email"
   end
 
   create_table "registrations", force: :cascade do |t|

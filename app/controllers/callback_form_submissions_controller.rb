@@ -1,17 +1,18 @@
 class CallbackFormSubmissionsController < ApplicationController
-
   def create
-    if CallbackFormSubmission.create!(callback_form_submission_params)
-      # TODO, send lead data to CRM
-      # TODO, send a email to Zedental
-      # TODO, send a email to the user
+    cbfs = CallbackFormSubmission.new(callback_form_submission_params)
+    if cbfs.valid?
+      CallbackFormSubmissionService.perform(cbfs)
       flash[:success] = 'Votre message a bien été envoyé à notre équipe, nous reviendrons vers vous rapidement'
       redirect_back fallback_location: root_path and return
     else
-      flash[:error] = 'Votre message n\'a pas pu être envoyé'
-
-      redirect_back fallback_location: root_path
+      @program = Program.find(callback_form_submission_params[:program_id])
+      render 'programs/show'
     end
+  rescue StandardError => e
+    flash[:error] = "Votre message n'a pas pu être envoyé. Erreur: #{e.message}"
+
+    redirect_back fallback_location: program_path(callback_form_submission_params[:program_id])
   end
 
   private
@@ -24,7 +25,8 @@ class CallbackFormSubmissionsController < ApplicationController
             :email,
             :message,
             :phone_number,
-            :program_id
+            :program_id,
+            :company_name
           )
   end
 end

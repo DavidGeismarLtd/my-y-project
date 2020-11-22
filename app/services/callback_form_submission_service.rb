@@ -1,0 +1,80 @@
+class CallbackFormSubmissionService
+  def initialize(submission)
+    self.submission = submission
+  end
+
+  def perform
+    ActiveRecord::Base.transaction do
+      self.prospect = find_or_create_prospect
+      create_opportunity
+    end
+  end
+
+  class << self
+    def perform(*args)
+      new(*args).perform
+    end
+  end
+
+  private
+
+  attr_accessor :submission, :prospect
+
+  def find_or_create_prospect
+    Prospect.create_with(
+      prospect_params
+    ).find_or_create_by(third_email: submission.email)
+  end
+
+  def create_opportunity
+    Opportunity.create!(
+      opportunity_params
+    )
+  end
+
+  def opportunity_name
+    <<-NAME.squish
+      Demande de rappel: #{submission.company_name.upcase} #{submission.first_name} #{submission.last_name}
+      pour la formation #{Program.find(submission.program_id).title}
+    NAME
+  end
+
+  def opportunity_brief
+    <<-BRIEF
+      DEMANDE DE RAPPEL
+      Pour le prospect #{submission.first_name} #{submission.last_name} #{submission.company_name}
+      Pour en savoir plus sur la formation: #{Program.find(submission.program_id).title}
+      Message: #{submission.message}
+    BRIEF
+  end
+
+  def prospect_params
+    {
+      third_name: submission.company_name,
+      third_type: submission.company_name.present? ? 'company' : 'person',
+      third_email: submission.email,
+      contact_name: submission.last_name,
+      contact_forename: submission.first_name,
+      contact_email: submission.email,
+      contact_mobile: submission.phone_number
+    }
+  end
+
+  def opportunity_params
+    {
+      linkedtype: 'prospect', # TODO, replace condition
+      linkedid: prospect.sellsy_prospect_id,
+      sourceid: ENV.fetch('WEBSITE_SOURCE_ID'),
+      name: opportunity_name,
+      potential: Program.find(submission.program_id).price_in_cents / 100,
+      due_date: 48.hours.from_now.to_i,
+      funnelid: ENV.fetch('CALLBACK_FUNNEL_ID'),
+      stepid: ENV.fetch('CALLBACK_FUNNEL_INITIAL_STEP_ID'),
+      proba: ENV.fetch('DEFAULT_PROBABILITY'),
+      brief: opportunity_brief,
+      staffs: ENV.fetch('DAVID_DJIAN_SELLSY_STAFF_ID'),
+      contacts: prospect.sellsy_prospect_id.to_s,
+      prospectable: prospect
+    }
+  end
+end

@@ -11,12 +11,16 @@ class ContactFormSubmissionsController < ApplicationController
     @contact_form_submission = ContactFormSubmission.new(contact_form_submission_params)
     if @contact_form_submission.valid?
       # TODO, send lead data to CRM
-      ContactFormSubmitor.perform(@contact_form_submission)
+      ContactFormSubmissionService.perform(@contact_form_submission)
       flash[:success] = 'Votre message a bien été envoyé à notre équipe, nous reviendrons vers vous rapidement'
       redirect_to '/contact' and return
     else
       render :new
     end
+  rescue StandardError => e
+    flash[:error] = "Votre message n'a pas pu être envoyé. Erreur: #{e.message}"
+
+    redirect_back fallback_location: contact_path
   end
 
   private
@@ -24,6 +28,7 @@ class ContactFormSubmissionsController < ApplicationController
   def contact_form_submission_params
     params.require(:contact_form_submission)
           .permit(
+            :company_name,
             :first_name,
             :last_name,
             :email,

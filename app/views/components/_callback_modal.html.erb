@@ -6,7 +6,8 @@
     <div>
       <h2 class="heading3">Formulaire de contact</h2>
       <p class='mb-12'>Remplissez ce formulaire pour être rappelé par un formateur</p>
-      <%= form_with scope: :callback_form_submission, model: callback_form_submission, url: callback_form_submissions_path, class: "mb-12 text-center" do |f| %>
+      <%= form_with scope: :callback_form_submission, model: submission, url: callback_form_submissions_path, class: "mb-12 text-center" do |f| %>
+        <%= f.text_field :company_name, placeholder: "Nom de la société*", class: "form-field" %>
         <%= f.text_field :last_name, placeholder: "Nom de famille*", class: "form-field" %>
         <%= f.text_field :first_name, placeholder: "Prénom*", class: "form-field" %>
         <%= f.text_field :phone_number, placeholder: "Numéro de téléphone*", class: "form-field" %>
