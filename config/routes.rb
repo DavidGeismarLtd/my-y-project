@@ -14,7 +14,7 @@ Rails.application.routes.draw do
     root to: "users#index"
   end
 
-  devise_for :users, controllers: {sessions: "sessions"} do
+  devise_for :users do
     get '/login'    => 'devise/sessions#new', as: :login
     get '/signup'   => 'devise/registrations#new', as: :signup
   end
@@ -22,6 +22,8 @@ Rails.application.routes.draw do
   constraints CanAccessFlipperUI do
     mount Flipper::UI.app(Flipper) => '/flipper'
   end
+
+  get '/sso', to: 'single_sign_on#create'
 
   get '/profile', to: 'users#show'
   match '/checkout', to: 'funnels#checkout', via: [:get, :post]
