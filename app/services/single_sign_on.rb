@@ -1,16 +1,13 @@
 # frozen_string_literal: true
 
 module SingleSignOn
-  class UnauthorizedRessource < RuntimeError; end
   # generates the sso redirect url
-
   class RedirectService
     def self.redirect_url(resource)
       new(resource).url
     end
 
     def url
-      ssoable?
       "#{ENV['LMS_BASE_URL']}?company=#{ENV['LEARNING_COMPANY_ID']}&jwt=#{token}"
     end
 
@@ -20,16 +17,6 @@ module SingleSignOn
 
     def initialize(resource)
       self.resource = resource
-    end
-
-    def ssoable?
-      ssoable_user?
-    end
-
-    def ssoable_user?
-      unless resource.registrations.present? || resource.admin
-        raise UnauthorizedRessource, 'bad user'
-      end
     end
 
     def token
