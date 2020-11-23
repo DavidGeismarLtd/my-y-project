@@ -8,8 +8,6 @@ Rails.application.routes.draw do
     resources :categories
     resources :authors
     resources :faq_items
-    resources :callback_form_submissions
-    resources :contact_form_submissions
     resources :registrations
     root to: "users#index"
   end

@@ -8,7 +8,6 @@ class ProgramDashboard < Administrate::BaseDashboard
   # which determines how the attribute is displayed
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
-    callback_form_submissions: Field::HasMany,
     image_cover: Field::ActiveStorage,
     author: Field::BelongsTo,
     category: Field::BelongsTo,
@@ -40,7 +39,6 @@ class ProgramDashboard < Administrate::BaseDashboard
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
-    callback_form_submissions
     image_cover
     featured
     published

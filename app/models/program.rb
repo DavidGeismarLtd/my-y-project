@@ -1,5 +1,4 @@
 class Program < ApplicationRecord
-  has_many :callback_form_submissions, dependent: :destroy
   has_many :products, dependent: :nullify, as: :item
   has_one_attached :image_cover
   belongs_to :author
