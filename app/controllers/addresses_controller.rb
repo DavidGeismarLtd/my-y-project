@@ -1,11 +1,7 @@
 class AddressesController < ApplicationController
   def create
-    if Address.create(address_params)
-      redirect_back fallback_location: profile_path
-    else
-      flash[:error] = "Votre adresse n'a pas pu être sauvegardée"
-      redirect_back fallback_location: profile_path
-    end
+    flash[:error] = "Votre adresse n'a pas pu être sauvegardée" unless Address.create(address_params)
+    redirect_back fallback_location: profile_path
   end
 
   private

@@ -1,15 +1,16 @@
 class UsersController < ApplicationController
-  before_action :authenticate_user!, only: [:show]
   before_action :set_user, only: [:show]
 
-  def show
-  end
+  def show; end
 
 private
 
   def set_user
     @user = current_user
-    @address = @user.address
-    @address ||= Address.new
+    address
+  end
+
+  def address
+    @address = @user.address || Address.new
   end
 end
