@@ -1,5 +1,5 @@
 class StaticPagesController < ApplicationController
-  skip_before_action :authenticate_user!, %i[home about]
+  skip_before_action :authenticate_user!, only: %i[home about]
   before_action :get_editable_fields, only: %i[home about]
   include Cart
 
