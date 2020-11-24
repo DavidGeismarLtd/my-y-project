@@ -39,6 +39,7 @@ class StripeFindOrCreateCustomer
   private
 
   def country_to_code(country)
-    COUNTRY_CODES[country.downcase]
+    return COUNTRY_CODES[country.downcase] if country.present?
+    'FR'
   end
 end

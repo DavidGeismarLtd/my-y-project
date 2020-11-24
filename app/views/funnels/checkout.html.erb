@@ -75,7 +75,7 @@
         </p>
       </div>
     </div>
-    <%= link_to 'acheter', '#', id: 'checkout-button', class: 'inline-block btn bg-brand-500 text-gray-200 inline-block mb-8', data: { 'stripe-session-id': session[:stripe_session_id] } %>
+    <%= link_to 'acheter', '#', id: 'checkout-button', class: 'inline-block btn bg-brand-500 text-gray-200 inline-block mb-8', data: { 'stripe-session-id': session[:stripe_session_id], 'stripe-pk': ENV.fetch('STRIPE_PUBLISHABLE_KEY') } %>
     <% content_for :head do %>
       <script src="https://js.stripe.com/v3/"></script>
       <%= javascript_pack_tag('stripe', 'data-turbolinks-track': 'reload' ) %>

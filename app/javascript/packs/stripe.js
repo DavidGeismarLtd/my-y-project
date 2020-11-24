@@ -1,9 +1,9 @@
 import axios from 'axios';
 
 document.addEventListener("turbolinks:load", () => {
-  const stripe = Stripe('pk_test_51HMWn2DBfJBeJQkDhJzEQGegAtd1M7X3RrAsyvuRrZqG5zYVn7U4OcUJuai9OOXqa2nlLSp9jqTCWw13L6ZlSPEX00nAUTnXfH');
-
   const checkoutButton = document.getElementById('checkout-button');
+  const stripe = Stripe(checkoutButton.dataset.stripePk);
+
 
   const redirectToCheckout = () => {
     return stripe.redirectToCheckout({ sessionId: checkoutButton.dataset.stripeSessionId });
