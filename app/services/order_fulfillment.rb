@@ -34,6 +34,4 @@ class OrderFulfillment
     # TODO, Subscribe account to training
   end
 end
-
-
 # details = Stripe::PaymentIntent.retrieve(@checkout_session.payment_intent).charges.data[0].billing_details
