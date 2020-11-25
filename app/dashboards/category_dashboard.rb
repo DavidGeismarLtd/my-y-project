@@ -13,7 +13,8 @@ class CategoryDashboard < Administrate::BaseDashboard
     programs: Field::HasMany,
     id: Field::Number,
     name: Field::String,
-    description: Field::String,
+    description: Field::Trix,
+    long_description: Field::Trix,
     created_at: Field::DateTime,
     updated_at: Field::DateTime,
     subtitle: Field::String
@@ -29,6 +30,7 @@ class CategoryDashboard < Administrate::BaseDashboard
     id
     name
     description
+    long_description
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
@@ -38,6 +40,7 @@ class CategoryDashboard < Administrate::BaseDashboard
     id
     name
     description
+    long_description
     created_at
     updated_at
     subtitle
@@ -50,6 +53,7 @@ class CategoryDashboard < Administrate::BaseDashboard
     programs
     name
     description
+    long_description
     subtitle
   ].freeze
 
