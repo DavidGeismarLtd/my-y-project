@@ -5,6 +5,11 @@ class ProgramsController < ApplicationController
   def index
     @category = Category.find_by(name: programs_params[:cat])
     @category ||= NullCategory.new
+    editables_config = {
+      description: [@category],
+      long_description: [@category]
+    }
+    @editables = EditableFieldsCollection.new(editables_config)
   end
 
   def show
