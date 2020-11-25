@@ -20,7 +20,7 @@
     <!-- Author -->
     <div class="flex mb-8">
       <div class="overflow-hidden rounded-full h-12 w-12">
-        <img src="https://i.pinimg.com/236x/d5/1f/9c/d51f9c13c87f0de52c6cec818da13561.jpg" alt="">
+        <%= image_tag(avatar_url(program.author)) %>
       </div>
       <div class="pl-4">
         <div class="font-bold"><%= program.author.full_name %></div>
