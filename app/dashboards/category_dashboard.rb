@@ -51,7 +51,6 @@ class CategoryDashboard < Administrate::BaseDashboard
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
     programs
-    name
     description
     long_description
     subtitle
