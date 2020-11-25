@@ -30,7 +30,6 @@ class ProgramDashboard < Administrate::BaseDashboard
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
     title
-    products
     author
     category
     published
@@ -47,7 +46,6 @@ class ProgramDashboard < Administrate::BaseDashboard
     id
     title
     headline
-    products
     description
     duration_in_hours
     created_at
@@ -60,7 +58,6 @@ class ProgramDashboard < Administrate::BaseDashboard
   FORM_ATTRIBUTES = %i[
     image_cover
     featured
-    products
     published
     author
     category

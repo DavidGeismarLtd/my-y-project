@@ -66,7 +66,7 @@ class CallbackFormSubmissionService
       linkedid: prospect.sellsy_prospect_id,
       sourceid: ENV.fetch('WEBSITE_SOURCE_ID'),
       name: opportunity_name,
-      potential: Program.find(submission.program_id).price_in_cents / 100,
+      potential: Program.find(submission.program_id).price_in_euros,
       due_date: 48.hours.from_now.to_i,
       funnelid: ENV.fetch('CALLBACK_FUNNEL_ID'),
       stepid: ENV.fetch('CALLBACK_FUNNEL_INITIAL_STEP_ID'),

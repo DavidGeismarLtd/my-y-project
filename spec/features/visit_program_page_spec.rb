@@ -11,7 +11,7 @@ RSpec.describe 'Visit program page', type: :feature do
     end
 
     it 'displays the program price' do
-      expect(page).to have_content @program.price_in_cents / 100
+      expect(page).to have_content @program.price_in_euros
     end
 
     it 'displays the program description' do

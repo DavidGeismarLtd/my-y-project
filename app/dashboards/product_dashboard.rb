@@ -67,7 +67,8 @@ class ProductDashboard < Administrate::BaseDashboard
   # across all pages of the admin dashboard.
   #
   def display_resource(product)
-    display = "Product ##{product.id} - #{product.price_in_cents * 100} €"
+    display = "Product ##{product.id} - #{product.price_in_euros} €"
     display += " for #{product.item.title}" if product.item.present?
+    display
   end
 end
