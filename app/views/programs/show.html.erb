@@ -90,8 +90,8 @@
             <%= image_tag(avatar_url(@program.author)) %>
           </div>
           <div class="pl-4">
-            <div class="font-bold"><%= @program.author.full_name %></div>
-            <div><%= @program.author.headline %></div>
+            <div class="font-bold"><%= @program.author&.full_name %></div>
+            <div><%= @program.author&.headline %></div>
           </div>
         </div>
         <div class="mb-8">
@@ -126,4 +126,3 @@
 
 
 <%= render partial: 'components/callback_modal', locals: { submission: @callback_form_submission, program_id: @program.id  } %>
-
