@@ -13,4 +13,8 @@ class Program < ApplicationRecord
     # TODO, refacto this to a more robust query
     products&.last&.price_in_cents || 0
   end
+
+  def price_in_euros
+    price_in_cents / 100
+  end
 end
