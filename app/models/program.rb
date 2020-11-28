@@ -1,5 +1,6 @@
 class Program < ApplicationRecord
   has_many :products, dependent: :nullify, as: :item
+  has_many :arguments
   has_one_attached :image_cover
   belongs_to :author
   belongs_to :category
