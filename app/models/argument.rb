@@ -2,7 +2,12 @@
 
 class Argument < ApplicationRecord
   extend Enumerize
-  ICONS = %i[clock chat check bookmark].freeze
+  ICONS = {
+    clock: 'clock',
+    chat: 'chat',
+    check: 'check',
+    bookmark: 'bookmark',
+  }.freeze
   belongs_to :program
 
   validates :description, presence: true
