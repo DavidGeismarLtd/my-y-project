@@ -22,7 +22,7 @@
         <% end %>
       </div>
       <div>
-        <div class="text-gray-200">
+        <div class="text-gray-200" <%= data_editables @editables[:category][:description][@category.label] %>>
           <%= raw @category.description %>
         </div>
 
@@ -37,7 +37,7 @@
             <%= svg_icon('cross', 'inline stroke-current text-gray-200 w-4 h-4') %>
           </p>
 
-          <div id="displayMoreTarget" class="hidden text-gray-200">
+          <div id="displayMoreTarget" class="hidden text-gray-200" <%= data_editables @editables[:category][:long_description][@category.label] %>>
             <%= sanitize @category.long_description %>
           </div>
         <% end %>
