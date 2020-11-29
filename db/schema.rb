@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_11_25_134754) do
+ActiveRecord::Schema.define(version: 2020_11_29_105855) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -51,6 +51,15 @@ ActiveRecord::Schema.define(version: 2020_11_25_134754) do
     t.index ["user_id"], name: "index_addresses_on_user_id"
   end
 
+  create_table "arguments", force: :cascade do |t|
+    t.string "description"
+    t.string "icon"
+    t.bigint "program_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["program_id"], name: "index_arguments_on_program_id"
+  end
+
   create_table "authors", force: :cascade do |t|
     t.string "first_name"
     t.string "last_name"
@@ -68,13 +77,6 @@ ActiveRecord::Schema.define(version: 2020_11_25_134754) do
     t.datetime "updated_at", precision: 6, null: false
     t.string "subtitle"
     t.text "long_description"
-  end
-
-  create_table "contacts", force: :cascade do |t|
-    t.string "sellsy_contact_id"
-    t.string "email"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
   end
 
   create_table "editable_fields", force: :cascade do |t|
@@ -157,6 +159,12 @@ ActiveRecord::Schema.define(version: 2020_11_25_134754) do
     t.boolean "deprecated", default: false
   end
 
+  create_table "program_goals", force: :cascade do |t|
+    t.string "description"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+  end
+
   create_table "programs", force: :cascade do |t|
     t.string "title"
     t.string "headline"
@@ -214,6 +222,7 @@ ActiveRecord::Schema.define(version: 2020_11_25_134754) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "addresses", "users"
+  add_foreign_key "arguments", "programs"
   add_foreign_key "editable_fields", "pages"
   add_foreign_key "invoices", "users"
   add_foreign_key "programs", "categories"
