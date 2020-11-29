@@ -1,7 +1,7 @@
 require "rails_helper"
 
 RSpec.describe ContactFormSubmissionMailer, type: :mailer do
-  let(:submission) { create(:contact_form_submission)  }
+  let(:submission) { build(:contact_form_submission)  }
   describe "confirm" do
     let(:mail) { ContactFormSubmissionMailer.confirm(submission) }
 
