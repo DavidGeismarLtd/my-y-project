@@ -14,5 +14,5 @@ class Argument < ApplicationRecord
   validates :icon, presence: true
   validates :icon, inclusion: { in: ICONS.stringify_keys.keys }
 
-  enumerize :icon, in: ICONS
+  enum icon: ICONS
 end
