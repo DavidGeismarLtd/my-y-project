@@ -39,6 +39,11 @@ module Admin
     #     permit(dashboard.permitted_attributes).
     #     transform_values { |value| value == "" ? nil : value }
     # end
+    def import_360
+      LearningService.new.sync_360_zedental
+      flash[:success] = 'Import effectué avec succès'
+      redirect_to admin_programs_path
+    end
 
     # See https://administrate-prototype.herokuapp.com/customizing_controller_actions
     # for more information
