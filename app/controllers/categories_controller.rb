@@ -9,6 +9,6 @@ class CategoriesController < ApplicationController
   private
 
   def category_params
-    params.require(:category).permit(:description)
+    params.require(:category).permit(:description, :long_description)
   end
 end

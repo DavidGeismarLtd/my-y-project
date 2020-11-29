@@ -156,6 +156,14 @@ ActiveRecord::Schema.define(version: 2020_11_29_105855) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.index ["program_id"], name: "index_program_goals_on_program_id"
+
+  create_table "program_arguments", force: :cascade do |t|
+    t.string "description"
+    t.string "icon"
+    t.bigint "program_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["program_id"], name: "index_program_arguments_on_program_id"
   end
 
   create_table "programs", force: :cascade do |t|
@@ -218,6 +226,7 @@ ActiveRecord::Schema.define(version: 2020_11_29_105855) do
   add_foreign_key "editable_fields", "pages"
   add_foreign_key "invoices", "users"
   add_foreign_key "program_goals", "programs"
+  add_foreign_key "program_arguments", "programs"
   add_foreign_key "programs", "categories"
   add_foreign_key "registrations", "programs"
   add_foreign_key "registrations", "users"

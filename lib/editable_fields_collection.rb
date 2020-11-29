@@ -5,23 +5,20 @@ class EditableFieldsCollection
   end
 
   def [](key)
-    begin
-      collection.fetch(key)
-    rescue
-      collection.fetch("editable_field").fetch(key)
-    end
+    collection.fetch(key)
+  rescue KeyError
+    collection.fetch(:editable_field).fetch(:value).fetch(key)
   end
-  
+
   private
 
   def to_hash(editables_config)
-    hash = {}
-    editables_config.each do |param, editables|
-      hash[editables&.first&.class&.to_s&.underscore] ||= {}
+    editables_config.each_with_object({}) do |(param, editables), config|
+      config[editables&.first&.class&.to_s&.underscore&.to_sym] ||= {}
       editables.each do |editable|
-        hash[editable.class.to_s.underscore][editable.label] = ::DataEditable.new(editable, param)
+        config[editable.class.to_s.underscore.to_sym][param] ||= {}
+        config[editable.class.to_s.underscore.to_sym][param][editable.label] = ::DataEditable.new(editable, param)
       end
     end
-    return hash
   end
 end

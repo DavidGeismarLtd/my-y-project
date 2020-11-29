@@ -2,9 +2,11 @@ Rails.application.routes.draw do
   namespace :admin do
     resources :users
     resources :programs do
+      post '/import_360', on: :collection, action: :import_360
       delete :image_cover, on: :member, action: :destroy_image_cover
     end
     resources :program_goals
+    resources :program_arguments
     resources :products
     resources :categories
     resources :authors
@@ -23,7 +25,6 @@ Rails.application.routes.draw do
   end
 
   get '/sso', to: 'single_sign_on#create'
-
   get '/profile', to: 'users#show'
   match '/checkout', to: 'funnels#checkout', via: [:get, :post]
   resources :stripe_sessions, only: [:create]
