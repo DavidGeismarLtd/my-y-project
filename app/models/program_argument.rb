@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-class Argument < ApplicationRecord
+class ProgramArgument < ApplicationRecord
   ICONS = {
     clock: 'clock',
     chat: 'chat',

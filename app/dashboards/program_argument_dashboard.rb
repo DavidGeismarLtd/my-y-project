@@ -2,7 +2,7 @@
 
 require 'administrate/base_dashboard'
 
-class ArgumentDashboard < Administrate::BaseDashboard
+class ProgramArgumentDashboard < Administrate::BaseDashboard
   # ATTRIBUTE_TYPES
   # a hash that describes the type of each of the model's fields.
   #
@@ -12,7 +12,7 @@ class ArgumentDashboard < Administrate::BaseDashboard
   ATTRIBUTE_TYPES = {
     id: Field::Number,
     description: Field::String,
-    icon: Field::Select.with_options(collection: Argument::ICONS),
+    icon: Field::Select.with_options(collection: ProgramArgument::ICONS),
     program: Field::BelongsTo,
   }.freeze
 
