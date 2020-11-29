@@ -144,8 +144,6 @@ GEM
     dotenv-rails (2.7.6)
       dotenv (= 2.7.6)
       railties (>= 3.2)
-    enumerize (2.3.1)
-      activesupport (>= 3.2)
     erubi (1.9.0)
     execjs (2.7.0)
     factory_bot (6.1.0)
@@ -375,7 +373,6 @@ DEPENDENCIES
   database_cleaner-active_record
   devise
   dotenv-rails
-  enumerize
   factory_bot
   faker!
   flipper-active_record

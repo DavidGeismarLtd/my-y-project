@@ -1,12 +1,11 @@
 # frozen_string_literal: true
 
 class Argument < ApplicationRecord
-  extend Enumerize
   ICONS = {
     clock: 'clock',
     chat: 'chat',
     check: 'check',
-    bookmark: 'bookmark',
+    bookmark: 'bookmark'
   }.freeze
   belongs_to :program
 
