@@ -27,20 +27,20 @@ RSpec.describe EditableFieldsCollection do
   describe '.new' do
     describe 'takes a config of editables and builds a constant time accessible data structure from it' do
       it 'creates top level keys with the name of the classes of the object given underscored' do
-        expect(fields.collection.keys).to match_array %w[editable_field category]
+        expect(fields.collection.keys).to match_array %i[editable_field category]
       end
 
       it 'creates second level keys based on the label of the objects given' do
-        expect(fields.collection['editable_field'].keys).to match_array %w[field_with_text field_with_image]
-        expect(fields.collection['category'].keys).to match_array ['dpc', 'masterclass', 'attestation universitaire']
+        expect(fields.collection[:editable_field][:value].keys).to match_array %w[field_with_text field_with_image]
+        expect(fields.collection[:category][:description].keys).to match_array ['dpc', 'masterclass', 'attestation universitaire']
       end
 
       it 'creates a DataEditable entry for each instance given' do
         Category.all.each do |category|
-          expect(fields.collection['category'][category.label]).to be_kind_of DataEditable
+          expect(fields.collection[:category][:description][category.label]).to be_kind_of DataEditable
         end
         EditableField.all.each do |editable|
-          expect(fields.collection['editable_field'][editable.label]).to be_kind_of DataEditable
+          expect(fields.collection[:editable_field][:value][editable.label]).to be_kind_of DataEditable
         end
       end
     end
@@ -49,7 +49,7 @@ RSpec.describe EditableFieldsCollection do
   describe '[]' do
     it 'it finds the corresponding dataEditable in the collection' do
       category_id = Category.find_by_name('dpc').id
-      target = fields['category']['dpc']
+      target = fields[:category][:description]['dpc']
       expect(target.instance.id).to eq category_id
     end
 
