@@ -12,7 +12,7 @@ class ArgumentDashboard < Administrate::BaseDashboard
   ATTRIBUTE_TYPES = {
     id: Field::Number,
     description: Field::String,
-    icon: Field::String,
+    icon: Field::Select.with_options(collection: Argument::ICONS),
     program: Field::BelongsTo,
   }.freeze
 
