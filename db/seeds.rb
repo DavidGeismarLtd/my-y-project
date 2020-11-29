@@ -91,6 +91,7 @@ Category.create([
     published: [true, false].sample
   )
   program.products.create(price_in_cents: (2000..5000).to_a.sample * 100)
+  program.program_goals.create(description: Faker::Company.bs)
   program.program_arguments.create(
     description: Faker::Company.bs,
     icon: ProgramArgument::ICONS.keys.sample

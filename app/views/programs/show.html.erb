@@ -45,8 +45,9 @@
         <div class="w-full lg:w-1/2 pb-8 lg:pb-0">
           <h3 class="heading3">Objectifs</h3>
           <ul class="list-disc  ml-4">
-            <li>In eget blandit ante, eu consectetur risus. Nulla laoreet lorem massa, id interdum</li>
-            <li>In eget blandit anteet mauris ac tristique.</li>
+            <% @program.program_goals.each do |program_goal| %>
+              <li><%= program_goal.description %></li>
+            <% end %>
           </ul>
         </div>
         <div class="w-full lg:w-1/2 lg:pl-2">
