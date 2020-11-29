@@ -8,6 +8,7 @@ class StaticPagesController < ApplicationController
     @editables = EditableFieldsCollection.new({
                                                 value: @editable_fields
                                               })
+
   end
 
   def home
