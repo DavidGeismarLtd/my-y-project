@@ -13,7 +13,7 @@ class ProgramsController < ApplicationController
   end
 
   def show
-    @program = Program.find(program_params[:id])
+    @program = authorize Program.find(program_params[:id])
     @recommendation = Program.published.where.not(id: @program.id).last
   end
 
