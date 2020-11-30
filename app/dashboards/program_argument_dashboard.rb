@@ -13,7 +13,7 @@ class ProgramArgumentDashboard < Administrate::BaseDashboard
     id: Field::Number,
     description: Field::String,
     icon: Field::Select.with_options(collection: ProgramArgument::ICONS),
-    program: Field::BelongsTo,
+    program: Field::BelongsTo
   }.freeze
 
   # COLLECTION_ATTRIBUTES
