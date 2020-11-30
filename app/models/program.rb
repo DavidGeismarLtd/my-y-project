@@ -2,6 +2,7 @@ class Program < ApplicationRecord
   has_many :products, dependent: :nullify, as: :item
   has_many :program_goals, dependent: :destroy
   has_many :program_arguments, dependent: :destroy
+  has_many :program_pre_requisites, dependent: :destroy
   has_one_attached :image_cover
   belongs_to :author
   belongs_to :category

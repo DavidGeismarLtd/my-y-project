@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_11_29_105855) do
+ActiveRecord::Schema.define(version: 2020_11_30_190224) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -167,6 +167,14 @@ ActiveRecord::Schema.define(version: 2020_11_29_105855) do
     t.index ["program_id"], name: "index_program_goals_on_program_id"
   end
 
+  create_table "program_pre_requisites", force: :cascade do |t|
+    t.string "description"
+    t.bigint "program_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["program_id"], name: "index_program_pre_requisites_on_program_id"
+  end
+
   create_table "programs", force: :cascade do |t|
     t.string "title"
     t.string "headline"
@@ -228,6 +236,7 @@ ActiveRecord::Schema.define(version: 2020_11_29_105855) do
   add_foreign_key "invoices", "users"
   add_foreign_key "program_arguments", "programs"
   add_foreign_key "program_goals", "programs"
+  add_foreign_key "program_pre_requisites", "programs"
   add_foreign_key "programs", "categories"
   add_foreign_key "registrations", "programs"
   add_foreign_key "registrations", "users"

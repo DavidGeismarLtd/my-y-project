@@ -7,6 +7,7 @@ Rails.application.routes.draw do
     end
     resources :program_goals
     resources :program_arguments
+    resources :program_pre_requisites
     resources :products
     resources :categories
     resources :authors
