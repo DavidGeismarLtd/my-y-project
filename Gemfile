@@ -25,6 +25,8 @@ gem 'cloudinary', '~> 1.12.0'
 # gem 'bcrypt', '~> 3.1.7'
 gem 'devise'
 
+gem 'enumerize'
+
 gem 'httparty'
 
 gem 'flipper-active_record'

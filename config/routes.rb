@@ -24,7 +24,8 @@ Rails.application.routes.draw do
     mount Flipper::UI.app(Flipper) => '/flipper'
   end
 
-  get '/sso', to: 'single_sign_on#create'
+  get '/sso', to: 'single_sign_on#create', as: :sso
+
   get '/profile', to: 'users#show'
   match '/checkout', to: 'funnels#checkout', via: [:get, :post]
   resources :stripe_sessions, only: [:create]

@@ -11,12 +11,12 @@ class Program < ApplicationRecord
   scope :not_published, -> { where(published: false)}
   scope :published, -> { where(published: true)}
 
-  def price_in_cents
-    # TODO, refacto this to a more robust query
-    products&.last&.price_in_cents || 0
-  end
+  delegate :price_in_euros, to: :active_product
+  delegate :price_in_cents, to: :active_product
 
-  def price_in_euros
-    price_in_cents / 100
+  private
+
+  def active_product
+    products&.last || NullProduct.new
   end
 end

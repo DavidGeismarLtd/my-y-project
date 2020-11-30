@@ -12,14 +12,16 @@
 
     <!--TITLE-->
     <div class="h-16 mb-4">
-      <h3 class="heading3 trunc trunc-2">
-        <%= link_to program.title, program_path(program) %>
-      </h3>
+      <%= link_to program_path(program) do %>
+        <h3 class="text-md font-bold trunc trunc-2">
+          <%= program.title %>
+        </h3>
+      <% end %>
     </div>
 
     <!-- Author -->
     <div class="flex mb-8">
-      <div class="overflow-hidden rounded-full h-12 w-12">
+      <div class="overflow-hidden rounded-full h-12 w-12 flex-shrink-0">
         <%= image_tag(avatar_url(program.author)) %>
       </div>
       <div class="pl-4">

@@ -1,6 +1,5 @@
-<div id="dropdown" class="p-4 bg-white z-20 absolute rounded-lg shadow-xl hidden">
-  <% categories.each do |cat| %>
-    <%= link_to cat.name, programs_path(cat: cat.name), class: "block uppercase tracking-wide p-6" %>
+<div id="<%= partial_id %>" class="p-4 bg-white z-20 absolute rounded-lg shadow-xl hidden">
+  <% items.each do |item| %>
+    <%= link_to item[:name], item[:path], class: "block uppercase tracking-wide p-6", method: item[:method].present? ? item[:method] : :get %>
   <% end %>
-  <%= link_to 'toutes nos formations', programs_path , class:"block uppercase tracking-wide p-6" %>
 </div>

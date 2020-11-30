@@ -6,7 +6,7 @@
       <!-- En tête ---->
     <div class="w-full lg:w-2/3 pr-4 order-1">
       <%= link_to @program.category.name, programs_path(cat: @program.category.name ), class: "tag" %>
-      <h1 class="heading1 leading-tight mt-1"><%= @program.title %></h1>
+      <h1 class="heading1 leading-tight mt-1"><%= @program.title.capitalize %></h1>
       <h2 class="subtitle-body-large mb-8"><%= @program.headline.capitalize %></h2>
       <div class="h-48 lg:h-64 rounded-lg overflow-hidden mb-8">
         <img class="w-full" src="https://images.medicaldaily.com/sites/medicaldaily.com/files/2014/04/13/smile.jpg" alt="">

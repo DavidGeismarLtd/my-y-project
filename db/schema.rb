@@ -51,6 +51,15 @@ ActiveRecord::Schema.define(version: 2020_11_29_105855) do
     t.index ["user_id"], name: "index_addresses_on_user_id"
   end
 
+  create_table "arguments", force: :cascade do |t|
+    t.string "description"
+    t.string "icon"
+    t.bigint "program_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["program_id"], name: "index_arguments_on_program_id"
+  end
+
   create_table "authors", force: :cascade do |t|
     t.string "first_name"
     t.string "last_name"
@@ -156,14 +165,6 @@ ActiveRecord::Schema.define(version: 2020_11_29_105855) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.index ["program_id"], name: "index_program_goals_on_program_id"
-
-  create_table "program_arguments", force: :cascade do |t|
-    t.string "description"
-    t.string "icon"
-    t.bigint "program_id", null: false
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-    t.index ["program_id"], name: "index_program_arguments_on_program_id"
   end
 
   create_table "programs", force: :cascade do |t|
@@ -223,10 +224,10 @@ ActiveRecord::Schema.define(version: 2020_11_29_105855) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "addresses", "users"
+  add_foreign_key "arguments", "programs"
   add_foreign_key "editable_fields", "pages"
   add_foreign_key "invoices", "users"
   add_foreign_key "program_goals", "programs"
-  add_foreign_key "program_arguments", "programs"
   add_foreign_key "programs", "categories"
   add_foreign_key "registrations", "programs"
   add_foreign_key "registrations", "users"

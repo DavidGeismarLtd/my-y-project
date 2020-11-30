@@ -178,6 +178,7 @@ module.exports = {
       xs: '0.625rem',
       sm: '0.875rem',
       base: '1rem',
+      md: '1.3rem',
       lg: '1.5rem',
       xl: '2rem',
       '2xl': '2.5rem',

@@ -21,6 +21,8 @@
 @import "./components/dropdown.css";
 @import "tailwindcss/utilities";
 
+@import './header';
+
 /* direct_uploads.css */
 
 *{
