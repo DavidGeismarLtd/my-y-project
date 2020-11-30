@@ -38,3 +38,8 @@
 .link {
   @apply underline text-base font-sans font-bold;
 }
+
+
+.max-w-prose {
+  max-width: 65ch;
+}

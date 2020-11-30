@@ -15,7 +15,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     id: Field::Number,
     title: Field::String,
     headline: Field::String,
-    description: Field::Text,
+    description: Field::Trix,
     duration_in_hours: Field::Number,
     created_at: Field::DateTime,
     updated_at: Field::DateTime,

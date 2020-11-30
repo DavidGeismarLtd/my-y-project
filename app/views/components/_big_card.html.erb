@@ -1,4 +1,4 @@
-<div class="big-card mb-8 hidden lg:flex">
+<div class="big-card mb-8 hidden lg:flex mx-auto">
   <div class="w-1/3">
     <div class="bg-cover overflow-hidden rounded-lg mb-8" style="padding-top: 100%; background-image: url(<%= url_for_image program, :image_cover %>);"></div>
     <div class="flex justify-between px-4">
@@ -12,13 +12,13 @@
     </div>
   </div>
 
-  <div class="w-2/3 ml-4">
+  <div class="w-2/3 ml-4 h-full">
     <!-- Category -->
     <%= link_to program.category.name, programs_path(cat: program.category.name), class: "tag" %>
 
     <!-- Title -->
     <div class="h-16 mb-4">
-      <h3 class="heading3 trunc trunc-2">
+      <h3 class="font-extrabold text-md trunc trunc-2">
         <%= link_to program.title, program_path(program) %>
       </h3>
     </div>
@@ -35,8 +35,8 @@
     </div>
 
 
-    <p>
-      <%= program.description %>
+    <p class="prose h-full max-w-prose trunc trunc-10">
+      <%= sanitize program.description %>
     </p>
 
   </div>
