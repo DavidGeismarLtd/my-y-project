@@ -1,6 +1,8 @@
 <div class="small-card">
   <!--IMAGE-->
-  <div class="bg-cover bg-center h-48" style="background-image: url(<%= url_for_image program, :image_cover %> )"></div>
+  <%= link_to program_path(program) do %>
+    <div class="bg-cover bg-center h-48" style="background-image: url(<%= url_for_image program, :image_cover %> )"></div>
+  <% end %>
 
   <!--CATEGORY-->
   <div class="p-6 sm:p-8">
@@ -11,9 +13,9 @@
     <% end %>
 
     <!--TITLE-->
-    <div class="h-16 mb-4">
+    <div class="h-20 mb-4 flex items-center">
       <%= link_to program_path(program) do %>
-        <h3 class="text-md font-bold trunc trunc-2">
+        <h3 class="text-md font-bold trunc trunc-3">
           <%= program.title %>
         </h3>
       <% end %>
@@ -25,14 +27,17 @@
         <%= image_tag(avatar_url(program.author)) %>
       </div>
       <div class="pl-4">
-        <div class="font-bold"><%= program.author&.full_name %></div>
-        <div class="h-12 trunc trunc-2 "><%= program.author&.headline %></div>
+        <div class="whitespace-no-wrap font-bold"><%= program.author&.full_name %></div>
+        <div class="h-18 trunc trunc-3"><%= program.author&.headline %></div>
       </div>
     </div>
-    <div class="flex justify-between">
+    <div class="flex justify-between items-end">
       <div>
-        <div class="subtitle-body-large">21</div>
-        <div class="small text-gray-900">heures de formation</div>
+        <div class="subtitle-body-large font-bold"> <%= program.duration_in_hours %> </div>
+        <div class="small text-gray-900">
+          <span>heures de </span><br />
+          <span>formation</span>
+        </div>
       </div>
       <div>
         <%= link_to "Découvrir", program_path(program), class: "btn btn-brand-500" %>
