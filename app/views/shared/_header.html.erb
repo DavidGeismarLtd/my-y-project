@@ -13,7 +13,7 @@
         <div id="header-navigation" class="flex justify-around items-center">
           <div id="programs-dropdown" class="relative header-link">
             formations
-            <%= render partial: 'shared/dropdown', locals: { partial_id: "programs-items", items: Category.all.map { |cat| { name: cat.name, path: programs_path(cat: cat.name) } }.push({ name: 'tous nos formations', path: programs_path }) } %>
+            <%= render partial: 'shared/dropdown', locals: { partial_id: "programs-items", items: Category.all.map { |cat| { name: cat.name, path: programs_path(cat: cat.name) } }.push({ name: 'toutes nos formations', path: programs_path }) } %>
           </div>
            <%= link_to "qui sommes nous ?", about_path,  class: "header-link" %>
            <%= link_to "contact", contact_path,  class: "header-link" %>
