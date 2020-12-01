@@ -25,11 +25,13 @@
            </div>
         </div>
         <div>
+          <% if current_user.present? && current_user.registrations.any? %>
             <%= link_to sso_path, class: "" do %>
               <div class="btn btn-brand-500 btn-sm">
                 espace <br />pédagogique
               </div>
             <% end %>
+          <% end %>
         </div>
       </div>
     </div>
