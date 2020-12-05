@@ -21,7 +21,11 @@ module CategoryHelper
     end
   end
 
-  def link_to_tag(name, mode = 'plural', klass = nil)
-    link_to t("categories.name.#{mode}.#{name}"), programs_path(cat: name), class: "tag mx-1 #{klass}"
+  def link_to_category_tag(name, mode = 'plural', klass = nil)
+    link_to(
+      t("categories.name.#{mode}.#{name}"),
+      programs_path(cat: name),
+      class: "tag mx-1 #{klass}"
+    )
   end
 end

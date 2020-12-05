@@ -5,7 +5,7 @@
   <div class="flex lg:flex-row flex-wrap">
       <!-- En tête ---->
     <div class="w-full lg:w-2/3 pr-4 order-1">
-      <%= link_to_tag  @program.category.name, "singular" %>
+      <%= link_to_category_tag  @program.category.name, "singular" %>
       <h1 class="heading1 leading-tight mt-1"><%= @program.title.capitalize %></h1>
       <h2 class="subtitle-body-large mb-8"><%= @program.headline.capitalize %></h2>
       <div class="h-48 lg:h-64 rounded-lg overflow-hidden mb-8">
