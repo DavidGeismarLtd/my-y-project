@@ -32,6 +32,7 @@ module Zedental
 
     # Don't generate system test files.
     config.generators.system_tests = nil
+    config.i18n.default_locale = :fr
 
     config.generators do |g|
       g.helper     false
