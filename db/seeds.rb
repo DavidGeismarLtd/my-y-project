@@ -59,23 +59,23 @@ end
 
 Category.create([
                   {
-                    name: 'dpc',
+                    name: :dpc,
                     subtitle: Faker::Company.bs,
                     description: 'Le développement professionnel continu (DPC) a pour objectif le maintien et l’actualisation des connaissances et des compétences ainsi que l’amélioration des pratiques. Zedental est un organisme de formation agréé par l’Agence Nationale du DPC pour concevoir des formations à l’attention des Chirurgiens dentistes, salariés et libéraux de France. Notre numéro d’agrément est le 9976 : nos formations suivent les orientations nationales définies par le Ministère de la Santé.'
                   },
                   {
-                    name: 'attestation universitaire',
+                    name: :university_certification,
                     subtitle: Faker::Company.bs,
                     description: 'Ces programmes innovants délivrent un Certificat de Compétence Clinique ou une Attestation Universitaire de Formation.'
                   },
                   {
-                    name: 'masterclass',
+                    name: :masterclass,
                     subtitle: Faker::Company.bs,
                     description: "Une classe de maître, ou cours de maître, est un cours de perfectionnement et de partage d'expérience donné par l'expert d'une discipline"
                   }
                 ])
 
-5.times do
+20.times do
   program = Program.create(
     title: Faker::Book.title,
     headline: Faker::Marketing.buzzwords,

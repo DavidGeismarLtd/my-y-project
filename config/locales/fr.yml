@@ -1,0 +1,13 @@
+fr:
+  categories:
+    name:
+      singular:
+        dpc: DPC
+        university_certification: Attestation universitaire
+        masterclass: masterclass
+        all_programs: toutes nos formations
+      plural:
+        dpc: DPC
+        university_certification: Attestations universitaires
+        masterclass: Masterclass
+        all_programs: toutes nos formations

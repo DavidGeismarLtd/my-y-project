@@ -1,5 +1,5 @@
 <div id="<%= partial_id %>" class="p-4 bg-white z-20 absolute rounded-lg shadow-xl hidden">
   <% items.each do |item| %>
-    <%= link_to item[:name], item[:path], class: "block uppercase tracking-wide p-6", method: item[:method].present? ? item[:method] : :get %>
+    <%= link_to t("categories.name.plural.#{item[:name]}"), item[:path], class: "block uppercase tracking-wide p-6", method: item[:method].present? ? item[:method] : :get %>
   <% end %>
 </div>

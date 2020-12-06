@@ -14,8 +14,7 @@
 
   <div class="w-2/3 ml-4 h-full">
     <!-- Category -->
-    <%= link_to program.category.name, programs_path(cat: program.category.name), class: "tag" %>
-
+    <%= link_to_category_tag program.category.name, "singular" %>
     <!-- Title -->
     <div class="h-16 mb-4">
       <h3 class="font-extrabold text-md trunc trunc-2">

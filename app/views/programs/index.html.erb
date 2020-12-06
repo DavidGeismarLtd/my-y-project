@@ -4,20 +4,21 @@
  >
   <div class="boxed z-30 relative">
     <div class="w-full lg:w-1/2">
-      <h1 class="heading1 text-gray-200 mt-0 mb-4"><%= format_category_name(@category.name) %></h1>
+      <h1 class="heading1 text-gray-200 mt-0 mb-4"><%= t("categories.name.plural.#{@category.name}") %></h1>
       <h2 class="subtitle-body-large text-gray-200 mb-6"><%= @category.subtitle %></h2>
       <div class="mb-6">
         <% categories = Category.pluck(:name) %>
         <% if @category.is_a?(NullCategory) %>
            <% categories.each do |category| %>
             <%= link_to programs_path(cat: category) do %>
-              <div class="tag"><%= category %></div>
+              <div class="tag"><%= t("categories.name.singular.#{category}") %></div>
             <% end %>
           <% end %>
         <% else %>
           <span class="text-gray-200 font-thin">
-            Découvrez aussi les <%= link_to other_categories(@category.name)[0], programs_path(cat: other_categories(@category.name)[0]), class: 'tag mx-1' %>
-            et les <%= link_to other_categories(@category.name)[1], programs_path(cat: other_categories(@category.name)[0]), class: 'tag mx-1' %>
+            <% extra_categories = other_categories(@category.name) %>
+            Découvrez aussi les <%= link_to_category_tag(extra_categories[0]) %>
+            et les <%= link_to_category_tag(extra_categories[1]) %>
           </span>
         <% end %>
       </div>
