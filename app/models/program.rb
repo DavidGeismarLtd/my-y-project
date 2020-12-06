@@ -7,6 +7,8 @@ class Program < ApplicationRecord
   belongs_to :author
   belongs_to :category
   validates :title, :headline, :description, :author, :category, :duration_in_hours, presence: true
+  validates_length_of :title, maximum: 100
+  validates_length_of :headline, maximum: 255
   store_accessor :lms_data, :name, :elements
   scope :featured, -> { where(featured: true) }
   scope :not_published, -> { where(published: false)}
