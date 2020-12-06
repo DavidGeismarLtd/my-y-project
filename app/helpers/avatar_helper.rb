@@ -1,6 +1,15 @@
 module AvatarHelper
   def avatar_url(author)
-    return cl_image_path(author&.avatar.key,  gravity: 'face:auto') if author&.avatar&.attached?
+    if author&.avatar&.attached?
+      return cl_image_path(
+        author&.avatar&.key,
+        transformation: [
+          { gravity: 'face:auto'},
+          { width: 200, height: 200, crop: 'fill' }
+        ]
+      )
+    end
+
     'https://i.pinimg.com/236x/d5/1f/9c/d51f9c13c87f0de52c6cec818da13561.jpg'
   end
 end
