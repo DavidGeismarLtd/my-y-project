@@ -262,6 +262,7 @@ module.exports = {
       '5xl': '64rem',
       '6xl': '72rem',
       full: '100%',
+      prose: '65ch',
       ...breakpoints(theme('screens')),
     }),
     minHeight: {
@@ -279,6 +280,7 @@ module.exports = {
       '1/2': '50%',
       '3/4': '75%',
       full: '100%',
+      'min': 'min-content',
     }),
     objectPosition: {
       bottom: 'bottom',
