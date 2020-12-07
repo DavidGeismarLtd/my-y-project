@@ -15,7 +15,10 @@ class Program < ApplicationRecord
 
   delegate :price_in_euros, to: :active_product
   delegate :price_in_cents, to: :active_product
-
+  delegate :dpc?, to: :category
+  delegate :masterclass?, to: :category
+  delegate :university_certification, to: :category
+  
   private
 
   def active_product

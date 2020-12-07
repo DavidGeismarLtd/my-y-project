@@ -13,6 +13,10 @@ class ProgramsController < ApplicationController
   end
 
   def show
+    editables_config = {
+      value: Page.find_by_name("program").editable_fields
+    }
+    @editables = EditableFieldsCollection.new(editables_config)
     @program = Program.published.find(program_params[:id])
     @recommendation = Program.published.where.not(id: @program.id).last
   end

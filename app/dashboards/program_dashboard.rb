@@ -21,7 +21,8 @@ class ProgramDashboard < Administrate::BaseDashboard
     created_at: Field::DateTime,
     updated_at: Field::DateTime,
     featured: Field::Boolean,
-    published: Field::Boolean
+    published: Field::Boolean,
+    dpc_number: Field::String
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -51,6 +52,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     headline
     description
     duration_in_hours
+    dpc_number
     created_at
     updated_at
   ].freeze
@@ -69,6 +71,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     headline
     description
     duration_in_hours
+    dpc_number
   ].freeze
 
   # COLLECTION_FILTERS
