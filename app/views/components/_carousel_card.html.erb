@@ -15,23 +15,30 @@
       <div class="w-3/4 flex flex-col min-w-9/20">
         <%= link_to_category_tag(program.category.name, "singular", "self-start") %>
         <div class="h-16 mb-4">
-          <h3 class="heading1 m-0 trunc trunc-1">
+          <h3 class="font-bold leading-10 text-xl m-0 trunc trunc-2">
             <%= program.title %>
           </h3>
         </div>
         <div class="flex mb-8 items-center">
-          <div class="overflow-hidden rounded-full h-20 w-20 flex-shrink-0">
+          <div class="overflow-hidden rounded-full h-18 w-18 flex-shrink-0">
             <%= image_tag(avatar_url(program.author)) %>
           </div>
           <div class="pl-4">
             <div class="font-bold"><%= program&.author&.full_name %></div>
-            <div><%= program&.author&.headline %></div>
+            <div class="w-3/4"><%= program&.author&.headline %></div>
           </div>
         </div>
         <div class="flex justify-between items-center">
           <div class="flex text-gray-600">
-            <div class="subtitle-body-large mr-4 font-bold">21</div>
-            <div class="small text-gray-900">heures <br> de formation</div>
+            <div class="subtitle-body-large mr-4 font-bold text-2xl"><%= program.duration_in_hours %></div>
+            <div class="flex flex-col justify-center small text-gray-900">
+              <div>
+                heures
+              </div>
+              <div>
+                de formation
+              </div>
+            </div>
           </div>
           <div>
             <%= link_to 'Découvrir', program_path(program), class: "btn btn-brand-500" %>
