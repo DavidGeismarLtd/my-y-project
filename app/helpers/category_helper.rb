@@ -4,16 +4,6 @@ module CategoryHelper
     name.capitalize
   end
 
-  def category_name_to_icon(name)
-    mapping = {
-      'dpc' => 'recycle',
-      'attestation universitaire' => 'bookmark',
-      'masterclass' => 'star'
-    }
-    icon_name = mapping[name] || 'recycle'
-    icon_name
-  end
-
   def categories_with_path
     acc = [{ name: 'all_programs', path: programs_path }]
     Category.all.reduce(acc) do |all_categories, category|

@@ -11,3 +11,7 @@ fr:
         university_certification: Attestations universitaires
         masterclass: Masterclass
         all_programs: toutes nos formations
+      icons:
+        dpc: recycle
+        university_certification: bookmark
+        masterclass: star
