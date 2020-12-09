@@ -24,7 +24,7 @@
       </div>
       <div>
         <div class="text-gray-200" <%= data_editables @editables[:category][:description][@category.label] %>>
-          <%= raw @category.description %>
+          <%= sanitize @category.description %>
         </div>
 
         <% if @category.long_description.present?  %>
