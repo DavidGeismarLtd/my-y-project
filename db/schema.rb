@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_12_08_215411) do
+ActiveRecord::Schema.define(version: 2020_12_09_114217) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -188,7 +188,6 @@ ActiveRecord::Schema.define(version: 2020_12_08_215411) do
     t.jsonb "lms_data", default: "{}", null: false
     t.bigint "author_id"
     t.boolean "published", default: false
-    t.integer "position", default: 0, null: false
     t.index ["author_id"], name: "index_programs_on_author_id"
     t.index ["category_id"], name: "index_programs_on_category_id"
     t.index ["lms_data"], name: "index_programs_on_lms_data", using: :gin

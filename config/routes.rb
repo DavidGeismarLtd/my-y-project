@@ -39,7 +39,9 @@ Rails.application.routes.draw do
   resources :programs, only: [:index, :show], path: 'formations'
   resources :addresses, only: [:create]
   resources :faq_items, only: [:index], path: 'faq'
-  get '/qui-sommes-nous', to: 'static_pages#about', as: 'about'
+  get '/notre-mission', to: 'static_pages#our_mission', as: 'mission'
+  get '/expertise-scientifique', to: 'static_pages#scientific_expertise', as: 'expertise'
+  get '/methode-pedagogique', to: 'static_pages#pedagogical_method', as: 'pedagogical'
   root to: 'static_pages#home'
   get '/merci', to: 'static_pages#thank_you', as: 'thank_you'
   # For details on the DSL available within this file, see https://guides.rubyonrails.org/routing.html

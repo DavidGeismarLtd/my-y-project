@@ -1,13 +1,13 @@
 <% title 'Qui sommes nous' %>
 <div class="boxed">
-  <h1 class="heading1" <%= data_editables @editables['about_title'] %>><%= sanitize @editables['about_title'].value %></h1>
+  <h1 class="heading1" <%= data_editables @editables['mission_title'] %>><%= sanitize @editables['mission_title'].value %></h1>
   <section class='flex lg:flex-row flex-col'>
-    <div class="lg:order-2 lg:w-2/3 h-64 overflow-hidden" <%= data_editables @editables['about_image'], :image  %>>
-      <img src="<%= url_for_image @editables['about_image'].instance %>" class='w-full'>
+    <div class="lg:order-2 lg:w-2/3 h-64 overflow-hidden" <%= data_editables @editables['mission_image'], :image  %>>
+      <img src="<%= url_for_image @editables['mission_image'].instance %>" class='w-full'>
     </div>
     <div class="lg:w-1/3 lg:mr-8">
-      <h2 class="heading3" <%= data_editables @editables['about_subtitle'] %>><%= sanitize @editables['about_subtitle'].value %></h2>
-      <div class="mb-12" <%= data_editables @editables['about_description'] %>><p><%= sanitize @editables['about_description'].value %></p></div>
+      <h2 class="heading3" <%= data_editables @editables['mission_subtitle'] %>><%= sanitize @editables['mission_subtitle'].value %></h2>
+      <div class="mb-12" <%= data_editables @editables['mission_description'] %>><p><%= sanitize @editables['mission_description'].value %></p></div>
     </div>
   </section>
   <section class='values'>

@@ -1,22 +1,19 @@
 const initDropdown = () => {
-  
-  const programDropdown = document.getElementById('programs-items');
-  const programDropdownTrigger = document.getElementById('programs-dropdown');
-  programDropdownTrigger.addEventListener('mouseenter', () => {
-    programDropdown.classList.remove('hidden')
-  });
-  programDropdownTrigger.addEventListener('mouseleave', () => {
-    programDropdown.classList.add('hidden')
-  });
+  const dropdownTriggers = document.getElementsByClassName('dropdown')
+  const watchDropdown = (trigger) => {
+    const target = document.getElementById(trigger.dataset.targetId)
+    trigger.addEventListener('mouseenter', () => {
+      target.classList.remove('hidden')
+    });
+    trigger.addEventListener('mouseleave', () => {
 
-  const accountDropdown = document.getElementById('account-items');
-  const accountDropdownTrigger = document.getElementById('account-dropdown');
-  accountDropdownTrigger.addEventListener('mouseenter', () => {
-    accountDropdown.classList.remove('hidden')
-  });
-  accountDropdownTrigger.addEventListener('mouseleave', () => {
-    accountDropdown.classList.add('hidden')
-  });
+      target.classList.add('hidden')
+    });
+  }
+  Array.from(dropdownTriggers).forEach((trigger) => {
+    console.log(trigger)
+    watchDropdown(trigger)
+  })
 }
 
 export { initDropdown };

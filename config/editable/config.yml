@@ -54,19 +54,19 @@ pages:
       value_4_description:
         kind: text
         value: Les meilleurs experts scientifiques c’est l’ADN de Zedental, sa marque de fabrique ! Avec une ingénierie pédagogique / transmettre connaissance / le geste / compétence / savoir faire 
-  about:
+  our_mission:
     description: page describing who we are
     fields:
-      about_title:
+      mission_title:
         kind: text
-        value: Qui sommes-nous ?
-      about_subtitle:
+        value: Notre mission
+      mission_subtitle:
         kind: text
         value: Nous sommes
-      about_description:
+      mission_description:
         kind: text
         value: Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-      about_image:
+      mission_image:
         kind: image
         value: /assets/home-hero.jpg
       values_title:

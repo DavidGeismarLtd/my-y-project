@@ -4,7 +4,7 @@ fr:
       singular:
         dpc: DPC
         university_certification: Attestation universitaire
-        masterclass: masterclass
+        masterclass: Masterclass
         all_programs: toutes nos formations
       plural:
         dpc: DPC
@@ -15,3 +15,13 @@ fr:
         dpc: recycle
         university_certification: bookmark
         masterclass: star
+  about_pages:
+    - our_mission:
+      name: notre mission
+      path: notre-mission
+    - scientific_expertise:
+      name: expertise scientifique
+      path: expertise-scientifique
+    - pedagogical_method:
+      name: méthode pédagogique
+      path: methode-pedagogique
