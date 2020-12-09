@@ -14,6 +14,7 @@ class CategoryDashboard < Administrate::BaseDashboard
     id: Field::Number,
     name: Field::String,
     description: Field::Trix,
+    home_description: Field::Trix,
     long_description: Field::Trix,
     created_at: Field::DateTime,
     updated_at: Field::DateTime,
@@ -30,6 +31,7 @@ class CategoryDashboard < Administrate::BaseDashboard
     id
     name
     description
+    home_description
     long_description
   ].freeze
 
@@ -40,6 +42,7 @@ class CategoryDashboard < Administrate::BaseDashboard
     id
     name
     description
+    home_description
     long_description
     created_at
     updated_at
@@ -52,6 +55,7 @@ class CategoryDashboard < Administrate::BaseDashboard
   FORM_ATTRIBUTES = %i[
     programs
     description
+    home_description
     long_description
     subtitle
   ].freeze

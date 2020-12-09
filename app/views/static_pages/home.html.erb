@@ -29,7 +29,7 @@
               <%=  t("categories.name.singular.#{category.name}") %>
             </h3>
           </div>
-          <div <%= data_editables @editables[:category][:description][category.label] %> class="trunc trunc-10 text-gray-200"><%= raw category.description %></div>
+          <div <%= data_editables @editables[:category][:description][category.label] %> class="trunc trunc-10 text-gray-200"><%= raw category.home_description %></div>
         </div>
         <div>
           <%= link_to 'Découvrir', programs_path(cat: category.name), class: 'btn btn-brand-500 inline-block mt-8' %>
