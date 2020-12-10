@@ -30,7 +30,15 @@
                 <%= argument.description %>
               </div>
             </div>
-          <% end %>
+        <% end %>
+        <% if @program.dpc?%>
+          <div class="text-gray-200">
+            Numéro DPC <%= @program.dpc_number %>
+          </div>
+          <div class="text-gray-200"  <%= data_editables @editables['dpc_program_info']  %>>
+            <%= sanitize @editables['dpc_program_info'].value %>
+          </div>
+        <% end %>
         </div>
         <%= link_to 'acheter', checkout_path(add_to_cart: { product_id: @program.id }), class: 'hidden lg:inline-block btn bg-brand-500 text-gray-200 inline-block mb-8', data: { 'program-id': @program.id }, method: :post %>
         <button id="program-callback-open" class="btn bg-gray-900 text-gray-200 inline-block">se faire rappeler</button>

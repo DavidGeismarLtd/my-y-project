@@ -159,3 +159,9 @@ pages:
       contact_description:
         kind: text
         value: Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+  program:
+    description: program#show page
+    fields:
+      dpc_program_info:
+        kind: text
+        value: Pris en charge 100%
