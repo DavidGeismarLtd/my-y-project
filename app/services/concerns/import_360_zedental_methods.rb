@@ -1,21 +1,4 @@
-# frozen_string_literal: true
-
-class LearningService
-  def client
-    @client ||= Learning360::Client.new ENV['LEARNING_API_KEY'], ENV['LEARNING_COMPANY_ID']
-  end
-
-  def sync_360_zedental
-    Rails.logger.info 'Starting sync 360 --> Zedental'
-    lms_programs = client.get_templates
-    lms_programs.each do |lms_program|
-      create_or_update_zedental_program(lms_program)
-    end
-    Rails.logger.info 'Finished sync 360 --> Zedental'
-  end
-
-  private
-
+module Import360ZedentalMethods
   # POSSIBILITY TO GET SKILLS FOR PROGRAM BUT DONT SEE THE UTILITY FOR NOW
   def create_or_update_zedental_program(lms_program)
     existing_program = zedental_program(lms_program)
