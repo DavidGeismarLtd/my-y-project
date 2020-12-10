@@ -40,7 +40,7 @@ module Admin
     #     transform_values { |value| value == "" ? nil : value }
     # end
     def import_360
-      LearningService.new.sync_360_zedental
+      Sync360ZedentalService.call
       flash[:success] = 'Import effectué avec succès'
       redirect_to admin_programs_path
     end
