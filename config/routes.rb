@@ -5,7 +5,6 @@ Rails.application.routes.draw do
       post '/import_360', on: :collection, action: :import_360
       delete :image_cover, on: :member, action: :destroy_image_cover
     end
-    resources :program_goals
     resources :program_arguments
     resources :program_pre_requisites
     resources :products

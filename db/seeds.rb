@@ -85,13 +85,13 @@ Category.create([
       random_sentences_to_add: 4
     ),
     duration_in_hours: (5..50).to_a.sample,
+    goals: "<ul><li>#{Faker::Company.bs}</li><li>#{Faker::Company.bs}</li><li>#{Faker::Company.bs}</li></ul>",
     author_id: Author.ids.sample,
     category_id: Category.ids.sample,
     featured: [true, false].sample,
     published: [true, false].sample
   )
   program.products.create(price_in_cents: (2000..5000).to_a.sample * 100)
-  program.program_goals.create(description: Faker::Company.bs)
   program.program_pre_requisites.create(description: Faker::Company.bs)
   program.program_arguments.create(
     description: Faker::Company.bs,

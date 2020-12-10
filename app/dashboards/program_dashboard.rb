@@ -16,6 +16,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     title: Field::String,
     headline: Field::String,
     description: Field::Trix,
+    goals: Field::Trix,
     duration_in_hours: Field::Number,
     created_at: Field::DateTime,
     updated_at: Field::DateTime,
@@ -32,6 +33,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     title
     author
     category
+    goals
     published
   ].freeze
 
@@ -43,6 +45,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     published
     author
     category
+    goals
     id
     title
     headline
@@ -61,6 +64,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     published
     author
     category
+    goals
     title
     headline
     description
