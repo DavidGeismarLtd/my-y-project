@@ -1,2 +1,2 @@
 web: bundle exec puma -C config/puma.rb
-release: ./release-tasks.sh
+release: sh ./release_tasks.sh
