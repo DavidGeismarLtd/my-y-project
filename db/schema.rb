@@ -182,6 +182,7 @@ ActiveRecord::Schema.define(version: 2020_12_10_085220) do
     t.boolean "published", default: false
     t.string "dpc_number"
     t.text "goals"
+    t.integer "position"
     t.index ["author_id"], name: "index_programs_on_author_id"
     t.index ["category_id"], name: "index_programs_on_category_id"
     t.index ["lms_data"], name: "index_programs_on_lms_data", using: :gin

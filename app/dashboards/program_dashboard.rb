@@ -18,6 +18,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     description: Field::Trix,
     goals: Field::Trix,
     duration_in_hours: Field::Number,
+    position: Field::Number,
     created_at: Field::DateTime,
     updated_at: Field::DateTime,
     featured: Field::Boolean,
@@ -36,6 +37,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     category
     goals
     published
+    position
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
@@ -72,6 +74,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     description
     duration_in_hours
     dpc_number
+    position
   ].freeze
 
   # COLLECTION_FILTERS
