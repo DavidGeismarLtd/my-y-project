@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_12_10_085220) do
+ActiveRecord::Schema.define(version: 2020_12_11_100217) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -160,14 +160,6 @@ ActiveRecord::Schema.define(version: 2020_12_10_085220) do
     t.index ["program_id"], name: "index_program_arguments_on_program_id"
   end
 
-  create_table "program_pre_requisites", force: :cascade do |t|
-    t.string "description"
-    t.bigint "program_id", null: false
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-    t.index ["program_id"], name: "index_program_pre_requisites_on_program_id"
-  end
-
   create_table "programs", force: :cascade do |t|
     t.string "title"
     t.string "headline"
@@ -180,9 +172,9 @@ ActiveRecord::Schema.define(version: 2020_12_10_085220) do
     t.jsonb "lms_data", default: "{}", null: false
     t.bigint "author_id"
     t.boolean "published", default: false
-    t.string "dpc_number"
     t.text "goals"
     t.integer "position"
+    t.string "dpc_number"
     t.index ["author_id"], name: "index_programs_on_author_id"
     t.index ["category_id"], name: "index_programs_on_category_id"
     t.index ["lms_data"], name: "index_programs_on_lms_data", using: :gin
@@ -231,7 +223,6 @@ ActiveRecord::Schema.define(version: 2020_12_10_085220) do
   add_foreign_key "editable_fields", "pages"
   add_foreign_key "invoices", "users"
   add_foreign_key "program_arguments", "programs"
-  add_foreign_key "program_pre_requisites", "programs"
   add_foreign_key "programs", "categories"
   add_foreign_key "registrations", "programs"
   add_foreign_key "registrations", "users"
