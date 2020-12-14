@@ -25,5 +25,17 @@ namespace :editables do
         end
       end
     end
+
+    task rename_and_update_value_fields: :environment do
+      our_mission_id = Page.find_by_name('our_mission').id
+      (1..4).each do |num|
+        value_title = EditableField.where(label: "value_#{num}_title", page_id: our_mission_id).first
+        value_title.label = "value_#{num - 1}_title"
+        value_title.save(validate: false)
+        value_description = EditableField.where(label: "value_#{num}_description", page_id: our_mission_id).first
+        value_description.label = "value_#{num - 1}_description"
+        value_description.save(validate: false)
+      end
+    end
   end
 end
