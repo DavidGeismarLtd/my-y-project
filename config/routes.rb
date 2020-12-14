@@ -6,7 +6,6 @@ Rails.application.routes.draw do
       delete :image_cover, on: :member, action: :destroy_image_cover
     end
     resources :program_arguments
-    resources :program_pre_requisites
     resources :products
     resources :categories
     resources :authors

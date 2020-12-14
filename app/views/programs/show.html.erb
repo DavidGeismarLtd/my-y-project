@@ -55,14 +55,6 @@
           <h3 class="heading3">Objectifs</h3>
           <%= sanitize @program.goals %>
         </div>
-        <div class="w-full lg:w-1/2 lg:pl-2">
-          <h3 class="heading3">Pré-requis</h3>
-          <ul class="list-disc ml-4">
-            <% @program.program_pre_requisites.each do |pre_requisite| %>
-              <li><%= pre_requisite.description %></li>
-            <% end %>
-          </ul>
-        </div>
       </div>
     </div>
 
