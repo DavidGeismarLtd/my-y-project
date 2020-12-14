@@ -1,0 +1,10 @@
+<% svgs = %w[shield_check bell bookmark_alt chat_alt_2] %>
+<div class='value <% index.even? ? 'lg:mr-12' : nil %>'>
+  <div class="flex">
+    <%= svg_icon(svgs[index], 'text-brand-500 stroke-current w-18 h-18 flex-shrink-0') %>
+    <h3 class="heading3 flex items-center" <%= data_editables @editables["value_#{index}_title"] %>>
+      <%= sanitize @editables["value_#{index}_title"].value %>
+    </h3>
+  </div>
+  <p class="mb-12" <%= data_editables @editables["value_#{index}_description"] %>><%= sanitize @editables["value_#{index}_description"].value %></p>
+</div>
