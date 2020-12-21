@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_12_11_100217) do
+ActiveRecord::Schema.define(version: 2020_12_14_232508) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -49,6 +49,19 @@ ActiveRecord::Schema.define(version: 2020_12_11_100217) do
     t.datetime "updated_at", precision: 6, null: false
     t.string "country"
     t.index ["user_id"], name: "index_addresses_on_user_id"
+  end
+
+  create_table "arguments", force: :cascade do |t|
+    t.string "description"
+    t.string "icon"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+  end
+
+  create_table "arguments_programs", id: false, force: :cascade do |t|
+    t.bigint "argument_id", null: false
+    t.bigint "program_id", null: false
+    t.index ["argument_id", "program_id"], name: "index_arguments_programs_on_argument_id_and_program_id"
   end
 
   create_table "authors", force: :cascade do |t|
@@ -151,15 +164,6 @@ ActiveRecord::Schema.define(version: 2020_12_11_100217) do
     t.boolean "deprecated", default: false
   end
 
-  create_table "program_arguments", force: :cascade do |t|
-    t.string "description"
-    t.string "icon"
-    t.bigint "program_id", null: false
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-    t.index ["program_id"], name: "index_program_arguments_on_program_id"
-  end
-
   create_table "programs", force: :cascade do |t|
     t.string "title"
     t.string "headline"
@@ -172,9 +176,9 @@ ActiveRecord::Schema.define(version: 2020_12_11_100217) do
     t.jsonb "lms_data", default: "{}", null: false
     t.bigint "author_id"
     t.boolean "published", default: false
-    t.text "goals"
-    t.integer "position"
     t.string "dpc_number"
+    t.integer "position"
+    t.text "goals"
     t.index ["author_id"], name: "index_programs_on_author_id"
     t.index ["category_id"], name: "index_programs_on_category_id"
     t.index ["lms_data"], name: "index_programs_on_lms_data", using: :gin
@@ -222,7 +226,6 @@ ActiveRecord::Schema.define(version: 2020_12_11_100217) do
   add_foreign_key "addresses", "users"
   add_foreign_key "editable_fields", "pages"
   add_foreign_key "invoices", "users"
-  add_foreign_key "program_arguments", "programs"
   add_foreign_key "programs", "categories"
   add_foreign_key "registrations", "programs"
   add_foreign_key "registrations", "users"

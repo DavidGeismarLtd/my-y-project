@@ -1,4 +1,25 @@
 fr:
+  common: &commons
+    program:
+      argument_ids: Arguments
+      featured: À l'affiche
+      published: Publié
+      author: Auteur Principal
+      category: Catégorie
+      goals: Objectifs
+      title: Titre
+      headline: Accroche
+      description: Description
+      duration_in_hours: Durée (en H)
+      dpc_number: Numéro DPC
+      created_at: Date de création
+      updated_at: Date d'édition
+  helpers:
+    label:
+       <<: *commons
+  activerecord:
+    attributes:
+       <<: *commons
   categories:
     name:
       singular:

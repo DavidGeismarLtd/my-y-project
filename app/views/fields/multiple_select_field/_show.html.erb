@@ -1,0 +1,5 @@
+<ul>
+  <% field.resource.find(field.data).each do |association| %>
+    <li><%= association.send(field.options[:display]) %></li>
+  <% end %>
+</ul>
