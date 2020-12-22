@@ -92,7 +92,7 @@ Category.create([
     published: [true, false].sample
   )
   program.products.create(price_in_cents: (2000..5000).to_a.sample * 100)
-  program.arguments << Argument.create(
+  program.arguments.create(
     description: Faker::Company.bs,
     icon: Argument::ICONS.keys.sample
   )
