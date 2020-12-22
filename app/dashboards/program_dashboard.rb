@@ -23,7 +23,10 @@ class ProgramDashboard < Administrate::BaseDashboard
     updated_at: Field::DateTime,
     featured: Field::Boolean,
     published: Field::Boolean,
-    dpc_number: Field::String
+    dpc_number: Field::String,
+    argument_ids: MultipleSelectField.with_options(
+      display: :description
+    )
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -38,6 +41,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     goals
     published
     position
+    argument_ids
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
@@ -57,6 +61,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     dpc_number
     created_at
     updated_at
+    argument_ids
   ].freeze
 
   # FORM_ATTRIBUTES
@@ -75,6 +80,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     duration_in_hours
     dpc_number
     position
+    argument_ids
   ].freeze
 
   # COLLECTION_FILTERS
