@@ -15,8 +15,8 @@ Rails.application.routes.draw do
   end
 
   devise_for :users do
-    get '/login'    => 'devise/sessions#new', as: :login
-    get '/signup'   => 'devise/registrations#new', as: :signup
+    get '/login',    to: 'devise/sessions#new', as: :login
+    get '/signup',   to: 'devise/registrations#new', as: :signup
   end
 
   constraints CanAccessFlipperUI do
