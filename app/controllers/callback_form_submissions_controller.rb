@@ -28,7 +28,8 @@ class CallbackFormSubmissionsController < ApplicationController
             :message,
             :phone_number,
             :program_id,
-            :company_name
+            :company_name,
+            :required_expertise
           )
   end
 end

@@ -12,6 +12,13 @@
         <%= f.text_field :first_name, placeholder: "Prénom*", class: "form-field" %>
         <%= f.text_field :phone_number, placeholder: "Numéro de téléphone*", class: "form-field" %>
         <%= f.text_field :email, placeholder: "Email*", required: true, class: "form-field" %>
+        <div class="text-left pb-6">
+          <span>Votre de demande est d'ordre:</span><br/>
+          <%= f.radio_button :required_expertise, "teaching", id: "required_expertise-teaching", required: true, class: "mr-2" %>
+          <%= f.label :required_expertise, "Pédagogique", for: "required_expertise-teaching" %>
+          <%= f.radio_button :required_expertise, "administrative", id: "required_expertise-administrative", required: true, class: "ml-6 mr-2" %>
+          <%= f.label :required_expertise, "Administrative", for: "required_expertise-administrative" %>
+        </div>
         <%= f.text_area :message, placeholder: "Message*", required: true, class: "form-field mb-8" %>
         <%= f.hidden_field :program_id, value: program_id ,class: "form-field mb-8" %>
         <%= f.submit "Envoyer le message", class: 'btn btn-brand-500' %>

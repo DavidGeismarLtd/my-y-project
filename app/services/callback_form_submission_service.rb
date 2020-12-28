@@ -1,4 +1,15 @@
 class CallbackFormSubmissionService
+  CALLBACK_FUNNELS_IDS = {
+    'teaching' => ENV.fetch('TEACHING_CALLBACK_FUNNEL_ID'),
+    'administrative' => ENV.fetch('ADMINISTRATIVE_CALLBACK_FUNNEL_ID')
+  }.freeze
+
+  CALLBACK_FUNNELS_INITIAL_STEPS_IDS = {
+    'teaching' => ENV.fetch('TEACHING_CALLBACK_FUNNEL_INITIAL_STEP_ID'),
+    'administrative' => ENV.fetch('ADMINISTRATIVE_CALLBACK_FUNNEL_INITIAL_STEP_ID')
+}.freeze
+
+
   def initialize(submission)
     self.submission = submission
   end
@@ -62,14 +73,14 @@ class CallbackFormSubmissionService
 
   def opportunity_params
     {
-      linkedtype: 'prospect', # TODO, replace condition
+      linkedtype: 'prospect',
       linkedid: prospect.sellsy_prospect_id,
       sourceid: ENV.fetch('WEBSITE_SOURCE_ID'),
       name: opportunity_name,
       potential: Program.find(submission.program_id).price_in_euros,
       due_date: 48.hours.from_now.to_i,
-      funnelid: ENV.fetch('CALLBACK_FUNNEL_ID'),
-      stepid: ENV.fetch('CALLBACK_FUNNEL_INITIAL_STEP_ID'),
+      funnelid: CALLBACK_FUNNELS_IDS[submission.required_expertise] || ENV.fetch('CALLBACK_FUNNEL_ID'),
+      stepid: CALLBACK_FUNNELS_INITIAL_STEPS_IDS[submission.required_expertise] || ENV.fetch('CALLBACK_FUNNEL_INITIAL_STEP_ID'),
       proba: ENV.fetch('DEFAULT_PROBABILITY'),
       brief: opportunity_brief,
       staffs: ENV.fetch('DAVID_DJIAN_SELLSY_STAFF_ID'),
