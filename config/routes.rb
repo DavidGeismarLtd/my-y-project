@@ -42,6 +42,11 @@ Rails.application.routes.draw do
   get '/notre-mission', to: 'static_pages#our_mission', as: 'mission'
   get '/expertise-scientifique', to: 'static_pages#scientific_expertise', as: 'expertise'
   get '/methode-pedagogique', to: 'static_pages#pedagogical_method', as: 'pedagogical'
+
+  namespace :stripe_webhooks do
+    resources :events, only: [:create]
+  end
+
   root to: 'static_pages#home'
   get '/merci', to: 'static_pages#thank_you', as: 'thank_you'
   # For details on the DSL available within this file, see https://guides.rubyonrails.org/routing.html
