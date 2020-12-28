@@ -14,7 +14,7 @@ Rails.application.routes.draw do
     root to: "users#index"
   end
 
-  devise_for :users do
+  devise_for :users, controllers: { registrations: 'devise_users/registrations' } do
     get '/login',    to: 'devise/sessions#new', as: :login
     get '/signup',   to: 'devise/registrations#new', as: :signup
   end
@@ -37,6 +37,8 @@ Rails.application.routes.draw do
   resources :programs, only: [:index, :show], path: 'formations'
   resources :addresses, only: [:create]
   resources :faq_items, only: [:index], path: 'faq'
+
+  get '/mentions-legales', to: 'static_pages#legal_notice', as: 'legal_notice'
   get '/notre-mission', to: 'static_pages#our_mission', as: 'mission'
   get '/expertise-scientifique', to: 'static_pages#scientific_expertise', as: 'expertise'
   get '/methode-pedagogique', to: 'static_pages#pedagogical_method', as: 'pedagogical'

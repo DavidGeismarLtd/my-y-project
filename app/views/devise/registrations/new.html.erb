@@ -25,6 +25,19 @@
       <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "field form-field", placeholder: "Confirmation du mot de passe" %>
     </div>
 
+    <div class="field flex items-center">
+      <%= f.check_box :accepted_newsletter_at, class: "field mr-2", placeholder: "Confirmation du mot de passe" %>
+      <%= f.label :accepted_newsletter_at, "Recevoir la newsletter" %>
+    </div>
+
+    <div class="field flex items-center">
+      <%= f.check_box :accepted_legal_notice_at, class: "field mr-2", placeholder: "Confirmation du mot de passe" %>
+      <%= f.label :accepted_legal_notice_at do %>
+        Accepter les
+        <%= link_to  "mentions légales", legal_notice_path, class: "underline" %>
+      <% end %>
+    </div>
+
     <div class="actions">
       <%= f.submit "Créer mon compte", class: "actions btn btn-brand-500 inline-block mt-4" %>
     </div>

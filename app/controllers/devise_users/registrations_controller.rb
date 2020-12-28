@@ -1,19 +1,19 @@
 # frozen_string_literal: true
 
-class Devise::RegistrationsController < Devise::RegistrationsController
-  # before_action :configure_sign_up_params, only: [:create]
+class DeviseUsers::RegistrationsController < Devise::RegistrationsController
+  before_action :configure_sign_up_params, only: [:create]
   # before_action :configure_account_update_params, only: [:update]
-  before_filter :configure_permitted_parameters, only: [:create]
+
 
   # GET /resource/sign_up
   # def new
   #   super
   # end
 
-  # POST /resource
-  # def create
-  #   super
-  # end
+  #POST /resource
+  def create
+    super
+  end
 
   # GET /resource/edit
   # def edit
@@ -42,9 +42,17 @@ class Devise::RegistrationsController < Devise::RegistrationsController
   # protected
 
   # If you have extra params to permit, append them to the sanitizer.
-  # def configure_sign_up_params
-  #   devise_parameter_sanitizer.permit(:sign_up, keys: [:attribute])
-  # end
+  def configure_sign_up_params
+    now = Time.current
+    if params[:user][:accepted_newsletter_at] == '1'
+      params[:user][:accepted_newsletter_at] = now
+    end
+
+    if params[:user][:accepted_legal_notice_at] == '1'
+      params[:user][:accepted_legal_notice_at] = now
+    end
+    devise_parameter_sanitizer.permit(:sign_up, keys: %i[password email password_confirmation accepted_newsletter_at accepted_legal_notice_at])
+  end
 
   # If you have extra params to permit, append them to the sanitizer.
   # def configure_account_update_params
@@ -60,7 +68,4 @@ class Devise::RegistrationsController < Devise::RegistrationsController
   # def after_inactive_sign_up_path_for(resource)
   #   super(resource)
   # end
-  def configure_permitted_parameters
-    devise_parameter_sanitizer.for(:sign_in) { |u| u.permit(:password, :email) }
-  end
 end

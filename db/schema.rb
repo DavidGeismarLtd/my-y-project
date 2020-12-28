@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_12_14_232508) do
+ActiveRecord::Schema.define(version: 2020_12_28_001617) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -176,9 +176,9 @@ ActiveRecord::Schema.define(version: 2020_12_14_232508) do
     t.jsonb "lms_data", default: "{}", null: false
     t.bigint "author_id"
     t.boolean "published", default: false
+    t.text "goals"
     t.string "dpc_number"
     t.integer "position"
-    t.text "goals"
     t.index ["author_id"], name: "index_programs_on_author_id"
     t.index ["category_id"], name: "index_programs_on_category_id"
     t.index ["lms_data"], name: "index_programs_on_lms_data", using: :gin
@@ -218,6 +218,8 @@ ActiveRecord::Schema.define(version: 2020_12_14_232508) do
     t.string "stripe_id"
     t.string "sellsy_contact_id"
     t.string "sellsy_client_id"
+    t.datetime "accepted_newsletter_at"
+    t.datetime "accepted_legal_notice_at"
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end

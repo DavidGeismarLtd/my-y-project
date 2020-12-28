@@ -4,6 +4,7 @@ class User < ApplicationRecord
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable
   validates :first_name, :last_name, presence: true
+  validates :accepted_legal_notice_at, presence: { message: "Vous devez accepter les mentions légales pour pourvoir créer un compte" }
   validates :password, :password_confirmation, presence: true, on: :create
   has_many :invoices, dependent: :nullify
   has_one :address, dependent: :destroy
