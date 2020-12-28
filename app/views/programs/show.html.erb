@@ -31,12 +31,14 @@
               </div>
             </div>
         <% end %>
-        <% if @program.dpc?%>
-          <div class="text-gray-200">
-            Numéro DPC <%= @program.dpc_number %>
-          </div>
-          <div class="text-gray-200"  <%= data_editables @editables['dpc_program_info']  %>>
-            <%= sanitize @editables['dpc_program_info'].value %>
+        <% if @program.dpc? && @program.dpc_number.present? %>
+          <div class="py-4">
+            <div class="text-gray-200">
+              Numéro DPC <%= @program.dpc_number %>
+            </div>
+            <div class="text-gray-200" <%= data_editables @editables['dpc_program_info']  %>>
+              <%= sanitize @editables['dpc_program_info'].value %>
+            </div>
           </div>
         <% end %>
         </div>
