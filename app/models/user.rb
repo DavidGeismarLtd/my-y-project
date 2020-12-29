@@ -8,7 +8,6 @@ class User < ApplicationRecord
   validates :password, :password_confirmation, presence: true, on: :create
   has_many :invoices, dependent: :nullify
   has_one :address, dependent: :destroy
-  has_many :registrations, dependent: :destroy
 
   def full_name
     "#{first_name} #{last_name}"
