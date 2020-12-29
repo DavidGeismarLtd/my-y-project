@@ -8,8 +8,8 @@
       <%= link_to_category_tag  @program.category.name, "singular" %>
       <h1 class="heading1 leading-tight mt-1"><%= @program.title.capitalize %></h1>
       <h2 class="subtitle-body-large mb-8"><%= @program.headline.capitalize %></h2>
-      <div class="h-48 lg:h-64 rounded-lg overflow-hidden mb-8">
-        <img class="w-full" src="https://images.medicaldaily.com/sites/medicaldaily.com/files/2014/04/13/smile.jpg" alt="">
+      <div class="w-full max-w-6xl rounded-lg overflow-hidden mb-8">
+        <%= image_tag(url_for_image(@program, :image_cover), class: "object-cover") %>
       </div>
     </div>
 
@@ -42,7 +42,7 @@
           </div>
         <% end %>
         </div>
-        <%= link_to 'acheter', checkout_path(add_to_cart: { product_id: @program.id }), class: 'hidden lg:inline-block btn bg-brand-500 text-gray-200 inline-block mb-8', data: { 'program-id': @program.id }, method: :post %>
+        <%= link_to 'acheter', checkout_path(add_to_cart: { product_id: @program.id }), class: 'inline-block btn bg-brand-500 text-gray-200 inline-block mb-8', data: { 'program-id': @program.id }, method: :post %>
         <button id="program-callback-open" class="btn bg-gray-900 text-gray-200 inline-block">se faire rappeler</button>
       </div>
     </div>
