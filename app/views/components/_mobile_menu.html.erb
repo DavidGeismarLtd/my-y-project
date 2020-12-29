@@ -18,10 +18,13 @@
       <%= link_to "Mon espace pédagogique", sso_path, class: "cursor-pointer text-center font-bold" %>
     <% end %>
 
-    <%= link_to "Mon espace", profile_path, class: "cursor-pointer text-center font-bold" %>
+    <%= link_to "Mon profil", profile_path, class: "cursor-pointer text-center font-bold" %>
 
     <%= link_to "Notre mission", mission_path, class: "cursor-pointer text-center font-bold" %>
 
     <%= link_to "Contact", contact_path, class: "cursor-pointer text-center font-bold" %>
+    <% about_pages_with_path.each do |about_page| %>
+      <%= link_to about_page[:name].capitalize, about_page[:path], class: "cursor-pointer text-center font-bold" %>
+    <% end %>
   </div>
 </div>
