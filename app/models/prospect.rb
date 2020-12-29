@@ -15,10 +15,6 @@ class Prospect < ApplicationRecord
 
   private
 
-  def sellsy_id_update?
-    changed.include?('sellsy_prospect_id')
-  end
-
   def create_sellsy_prospect
     self.sellsy_prospect_id = send_request(
       'Prospects.create',
