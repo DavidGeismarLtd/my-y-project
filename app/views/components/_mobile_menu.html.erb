@@ -3,28 +3,24 @@
     <svg width="26" height="27" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M18.657 7.843L7.343 19.157m0-11.314l11.314 11.314L7.343 7.843z" stroke="#F7FAFC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </div>
   <div class="flex flex-col text-gray-200 items-center justify-between h-full text-lg py-6">
-    <%= link_to "Accueil", root_path, class: "cursor-pointer text-center font-bold block"%>
+    <%= link_to I18n.t('menu.home'), root_path, class: "cursor-pointer text-center font-bold capitalize"%>
+    <% about_pages_with_path.each do |about_page| %>
+      <%= link_to about_page[:name], about_page[:path], class: "cursor-pointer text-center font-bold capitalize" %>
+    <% end %>
+    <div class="text-center font-bold"><%= I18n.t('menu.trainings').capitalize %></div>
 
-    <div class="text-center font-bold">Formations</div>
-
-    <%= link_to "DPC", programs_path(cat: "dpc"), class: "cursor-pointer text-center" %>
-
-    <%= link_to "Attestations universitaires", programs_path(cat: "attestation universitaire"), class: "cursor-pointer text-center" %>
-
-    <%= link_to "Masterclass", programs_path(cat: "masterclass"), class: "cursor-pointer text-center"%>
-
-    <%= link_to "Toutes nos formations", programs_path,  class: "cursor-pointer text-center" %>
-    <% if current_user.present? && current_user.registrations.any? %>
-      <%= link_to "Mon espace pédagogique", sso_path, class: "cursor-pointer text-center font-bold" %>
+    <% categories_with_path.each do |category| %>
+      <%= link_to category[:name], category[:path], class: "cursor-pointer text-center capitalize" %>
     <% end %>
 
-    <%= link_to "Mon profil", profile_path, class: "cursor-pointer text-center font-bold" %>
+    <%= link_to I18n.t('menu.contact'), contact_path, class: "cursor-pointer text-center font-bold capitalize" %>
 
-    <%= link_to "Notre mission", mission_path, class: "cursor-pointer text-center font-bold" %>
+    <% if current_user.present? && current_user.registrations.any? %>
+      <%= link_to I18n.t('menu.pedagogical_space'), sso_path, class: "cursor-pointer text-center font-bold capitalize" %>
+    <% end %>
 
-    <%= link_to "Contact", contact_path, class: "cursor-pointer text-center font-bold" %>
-    <% about_pages_with_path.each do |about_page| %>
-      <%= link_to about_page[:name].capitalize, about_page[:path], class: "cursor-pointer text-center font-bold" %>
+    <% account_items.each do |item| %>
+      <%= link_to item[:name], item[:path], class: "cursor-pointer text-center font-bold capitalize" %>
     <% end %>
   </div>
 </div>
