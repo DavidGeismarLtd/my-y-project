@@ -28,12 +28,12 @@
         </div>
 
         <% if @category.long_description.present?  %>
-          <p id="displayMoreTrigger" class="link text-gray-200 mt-4">
+          <p id="displayMoreTrigger" class="link text-gray-200 mt-4 cursor-pointer">
             En savoir plus
             <%= svg_icon('plus', 'inline stroke-current text-gray-200 w-4 h-4') %>
           </p>
 
-          <p id="displayLessTrigger" class="link text-gray-200 mt-4 hidden">
+          <p id="displayLessTrigger" class="link text-gray-200 mt-4 hidden cursor-pointer">
             Afficher moins
             <%= svg_icon('cross', 'inline stroke-current text-gray-200 w-4 h-4') %>
           </p>
