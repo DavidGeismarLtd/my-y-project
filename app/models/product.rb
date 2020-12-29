@@ -1,4 +1,7 @@
 class Product < ApplicationRecord
+  include Sellsy
+  before_create :create_sellsy_catalog_item
+
   belongs_to :item, polymorphic: true
   validates :price_in_cents, presence: true
 
@@ -6,5 +9,29 @@ class Product < ApplicationRecord
 
   def price_in_euros
     price_in_cents / 100
+  end
+
+  private
+
+  def create_sellsy_catalog_item
+    self.sellsy_catalog_item_id = send_request(
+      'Catalogue.create',
+      sellsy_catalog_item_params
+    )['response']['service_id']
+  end
+
+  def sellsy_catalog_item_params
+    {
+      type: 'service',
+      service: {
+        name: item.title,
+        tradename: item.title,
+        unitAmount: price_in_euros,
+        unitAmountIsTaxesFree: 'Y',
+        actif: 'Y',
+        unit: 'forfaitaire',
+        taxrate: '0,00'
+      }
+    }
   end
 end

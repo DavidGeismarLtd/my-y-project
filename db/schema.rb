@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_12_29_005100) do
+ActiveRecord::Schema.define(version: 2020_12_29_070953) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -162,6 +162,7 @@ ActiveRecord::Schema.define(version: 2020_12_29_005100) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.boolean "deprecated", default: false
+    t.string "sellsy_catalog_item_id"
   end
 
   create_table "programs", force: :cascade do |t|
