@@ -10,7 +10,6 @@ module CategoryHelper
       { name: I18n.t("categories.name.plural.#{cat.name}"), path: programs_path(cat: cat.name) }
     end
     dropdown_items = dropdown_items.sort_by { |item| item[:name] }
-    dropdown_items << { name: I18n.t('categories.name.plural.all_programs'), path: programs_path }
   end
 
   def link_to_category_tag(name, mode = 'plural', klass = nil)

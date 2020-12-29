@@ -12,7 +12,7 @@
       <div class="hidden lg:flex justify-around items-center">
         <div id="header-navigation" class="flex justify-around items-center">
           <div class="dropdown relative header-link" data-target-id="programs-items">
-            <%= I18n.t('menu.trainings') %>
+            <%= link_to I18n.t('menu.trainings'), programs_path %>
             <%= render partial: 'shared/dropdown', locals: { partial_id: "programs-items", items: categories_with_path } %>
           </div>
           <div class="dropdown relatice header-link" data-target-id="about-items">
