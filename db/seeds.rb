@@ -61,12 +61,14 @@ Category.create([
                   {
                     name: :dpc,
                     subtitle: Faker::Company.bs,
-                    description: 'Le développement professionnel continu (DPC) a pour objectif le maintien et l’actualisation des connaissances et des compétences ainsi que l’amélioration des pratiques. Zedental est un organisme de formation agréé par l’Agence Nationale du DPC pour concevoir des formations à l’attention des Chirurgiens dentistes, salariés et libéraux de France. Notre numéro d’agrément est le 9976 : nos formations suivent les orientations nationales définies par le Ministère de la Santé.'
+                    description: 'Le développement professionnel continu (DPC) a pour objectif le maintien et l’actualisation des connaissances et des compétences ainsi que l’amélioration des pratiques. Zedental est un organisme de formation agréé par l’Agence Nationale du DPC pour concevoir des formations à l’attention des Chirurgiens dentistes, salariés et libéraux de France. Notre numéro d’agrément est le 9976 : nos formations suivent les orientations nationales définies par le Ministère de la Santé.',
+                    long_description: 'Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.'
                   },
                   {
                     name: :university_certification,
                     subtitle: Faker::Company.bs,
-                    description: 'Ces programmes innovants délivrent un Certificat de Compétence Clinique ou une Attestation Universitaire de Formation.'
+                    description: 'Ces programmes innovants délivrent un Certificat de Compétence Clinique ou une Attestation Universitaire de Formation.',
+                    long_description: 'Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.'
                   },
                   {
                     name: :masterclass,
