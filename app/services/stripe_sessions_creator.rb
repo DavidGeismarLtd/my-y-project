@@ -2,11 +2,12 @@ class StripeSessionsCreator
   CURRENCY = 'eur'
   LOCALE = 'fr'
 
-  def initialize(customer:, line_items:, host:)
+  def initialize(customer:, line_items:, host:, metadata:)
     Stripe.api_key = ENV.fetch('STRIPE_SECRET_KEY')
     @customer = customer
     @line_items = format_for_stripe(line_items)
     @host = host
+    @metadata = metadata
   end
 
   def perform
@@ -18,7 +19,8 @@ class StripeSessionsCreator
       success_url: Rails.application.routes.url_helpers.thank_you_url(host: @host),
       cancel_url: Rails.application.routes.url_helpers.faq_items_url(host: @host),
       locale: LOCALE,
-      submit_type: 'pay'
+      submit_type: 'pay',
+      metadata: @metadata
     )
   end
 

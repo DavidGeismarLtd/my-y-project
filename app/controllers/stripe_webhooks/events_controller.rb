@@ -1,19 +1,19 @@
 class StripeWebhooks::EventsController < ApplicationController
   class UnexpectedEventTypeError < StandardError; end
   skip_before_action :verify_authenticity_token
+  skip_before_action :authenticate_user!
 
   def create
     verify_signature(request) # Ensures that this is the Stripe Webhook that emited this event
     handle_event(event(payload, sig_header)) #
 
     render status: 200, json: {}
-
-  rescue JSON::ParserError => e
+  rescue JSON::ParserError
     render status: 400, json: { error: 'Invalid payload' } and return
-  rescue Stripe::SignatureVerificationError => e
-    render status: 400, json: { error: 'Invalid signature' }  and return
-  rescue UnexpectedEventTypeError => e
-    render status: 200, json: {}  and return
+  rescue Stripe::SignatureVerificationError
+    render status: 400, json: { error: 'Invalid signature' } and return
+  rescue UnexpectedEventTypeError
+    render status: 200, json: {} and return
   end
 
   private
@@ -22,11 +22,11 @@ class StripeWebhooks::EventsController < ApplicationController
     case event.type
     when 'payment_intent.succeeded'
       payment_intent = event.data.object # contains a Stripe::PaymentIntent
-      puts 'PaymentIntent was successful!'
+      Rails.logger.info 'PaymentIntent was successful!'
     when 'checkout.session.completed'
       checkout_session = event.data.object
       OrderFulfillment.perform(checkout_session)
-      puts 'Checkout Session was completed!'
+      Rails.logger.info 'Checkout Session was completed!'
     else
       raise UnexpectedEventTypeError
     end

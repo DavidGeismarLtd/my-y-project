@@ -42,7 +42,11 @@
           </div>
         <% end %>
         </div>
+<<<<<<< HEAD
         <%= link_to 'acheter', checkout_path(add_to_cart: { product_id: @program.id }), class: 'inline-block btn bg-brand-500 text-gray-200 inline-block mb-8', data: { 'program-id': @program.id }, method: :post %>
+=======
+        <%= link_to 'acheter', checkout_path(add_to_cart: { product_id: @program.active_product.id }), class: 'hidden lg:inline-block btn bg-brand-500 text-gray-200 inline-block mb-8', data: { 'program-id': @program.id }, method: :post %>
+>>>>>>> 1576523... WIP
         <button id="program-callback-open" class="btn bg-gray-900 text-gray-200 inline-block">se faire rappeler</button>
       </div>
     </div>

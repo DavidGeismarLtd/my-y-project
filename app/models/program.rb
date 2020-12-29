@@ -19,8 +19,6 @@ class Program < ApplicationRecord
   delegate :masterclass?, to: :category
   delegate :university_certification?, to: :category
 
-  private
-
   def active_product
     products&.last || NullProduct.new
   end

@@ -64,11 +64,8 @@ class FunnelsController < ApplicationController
   end
 
   def cart_items
-    # TODO we should have a product model associated to the Program model
-    # A polymorphic association would be awesome enabling us to sell anything
-    # This would then be easier to separate ecommerce and educationnal concerns
     @cart_items = cart.map do |item|
-      Program.find(item[:product_id])
+      Product.find(item[:product_id])
     end
   end
 
@@ -76,16 +73,20 @@ class FunnelsController < ApplicationController
     @stripe_session = StripeSessionsCreator.new(
       customer: find_or_create_stripe_customer,
       line_items:
-        cart_items.map do |item|
-          image_cover_url = item.image_cover.attached? ? url_for(item.image_cover) : nil
+        cart_items.map do |cart_item|
+          image_cover_url = cart_item.item.image_cover.attached? ? url_for(cart_item.item.image_cover) : nil
           {
-            product_name: item.title,
+            product_name: cart_item.item.title,
             product_image_url: image_cover_url,
-            amount: item.price_in_cents,
+            amount: cart_item.price_in_cents,
             quantity: 1
           }
         end,
-      host: Rails.env.production? ? 'zedental.herokuapp.com' : 'localhost:3000'
+      host: ENV.fetch('STRIPE_DOMAIN'),
+      metadata: {
+        user_id: current_user.id,
+        product_ids: cart_items.pluck(:id).join(", ")
+      }
     ).perform
 
     session[:stripe_session_id] = @stripe_session.id
