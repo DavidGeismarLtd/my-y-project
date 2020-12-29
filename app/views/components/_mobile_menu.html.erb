@@ -14,8 +14,9 @@
     <%= link_to "Masterclass", programs_path(cat: "masterclass"), class: "cursor-pointer text-center"%>
 
     <%= link_to "Toutes nos formations", programs_path,  class: "cursor-pointer text-center" %>
-
-    <%= link_to "Mon espace pédagogique", sso_path, class: "cursor-pointer text-center font-bold" %>
+    <% if current_user.present? && current_user.registrations.any? %>
+      <%= link_to "Mon espace pédagogique", sso_path, class: "cursor-pointer text-center font-bold" %>
+    <% end %>
 
     <%= link_to "Mon espace", profile_path, class: "cursor-pointer text-center font-bold" %>
 
