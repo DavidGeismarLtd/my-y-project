@@ -20,17 +20,25 @@ fr:
   activerecord:
     attributes:
        <<: *commons
+  menu:
+    trainings: formations
+    profile: mon profil
+    mission: notre mission
+    contact: contact
+    home: accueil
+    pedagogical_space: mon espace pédagogique
+    about: à propos
   categories:
     name:
       singular:
         dpc: DPC
-        university_certification: Attestation universitaire
-        masterclass: Masterclass
+        university_certification: attestation universitaire
+        masterclass: masterclass
         all_programs: toutes nos formations
       plural:
         dpc: DPC
-        university_certification: Attestations universitaires
-        masterclass: Masterclass
+        university_certification: attestations universitaires
+        masterclass: masterclass
         all_programs: toutes nos formations
       icons:
         dpc: recycle

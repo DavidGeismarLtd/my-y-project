@@ -22,6 +22,7 @@
 @import "tailwindcss/utilities";
 
 @import './header';
+@import './mobile-menu';
 
 /* direct_uploads.css */
 
