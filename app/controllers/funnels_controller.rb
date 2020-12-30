@@ -85,7 +85,7 @@ class FunnelsController < ApplicationController
             quantity: 1
           }
         end,
-      host: !Rails.env.production? ? 'zedental.herokuapp.com' : 'localhost:3000'
+      host: Rails.env.production? ? 'zedental.herokuapp.com' : 'localhost:3000'
     ).perform
 
     session[:stripe_session_id] = @stripe_session.id
