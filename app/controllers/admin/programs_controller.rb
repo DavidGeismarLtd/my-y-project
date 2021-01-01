@@ -1,12 +1,18 @@
 module Admin
+  # admin program controller
   class ProgramsController < Admin::ApplicationController
-    # Overwrite any of the RESTful controller actions to implement custom behavior
-    # For example, you may want to send an email after a foo is updated.
-    #
-    # def update
-    #   super
-    #   send_foo_updated_email(requested_resource)
-    # end
+    def update
+      super if publish_program_sanity_check
+      flash[:error] = I18n.t('common.program.errors.publish.active_product')
+      render :edit, locals: {
+        page: Administrate::Page::Form.new(dashboard, requested_resource)
+      }
+    end
+
+    def publish_program_sanity_check
+      return true if resource_params['published'] != '1'
+      return false if requested_resource.active_product.is_a? NullProduct
+    end
 
     # Override this method to specify custom lookup behavior.
     # This will be used to set the resource for the `show`, `edit`, and `update`

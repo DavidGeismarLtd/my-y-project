@@ -14,6 +14,9 @@ fr:
       dpc_number: Numéro DPC
       created_at: Date de création
       updated_at: Date d'édition
+      errors:
+        publish:
+          active_product: Veuillez associer à ce programme un produit avant de le publier
   helpers:
     label:
        <<: *commons
