@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 module Admin
+  # Admin controller for user
   class UsersController < Admin::ApplicationController
     # Overwrite any of the RESTful controller actions to implement custom behavior
     # For example, you may want to send an email after a foo is updated.
@@ -8,7 +9,7 @@ module Admin
     def create
       resource = resource_class.new(resource_params)
       authorize_resource(resource)
-      if valid_email(resource_params['email'])
+      if valid_email(resource.email)
         User.invite!(resource_params)
         redirect_to(
           [namespace, resource],
