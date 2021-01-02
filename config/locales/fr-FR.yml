@@ -1,4 +1,3 @@
----
 fr:
   activerecord:
     errors:
@@ -19,7 +18,7 @@ fr:
     - ven
     - sam
     abbr_month_names:
-    - 
+    -
     - jan.
     - fév.
     - mar.
@@ -45,7 +44,7 @@ fr:
       long: "%e %B %Y"
       short: "%e %b"
     month_names:
-    - 
+    -
     - janvier
     - février
     - mars
@@ -113,6 +112,7 @@ fr:
   errors:
     format: "%{attribute} %{message}"
     messages:
+      not_saved: N'a pas pu être sauvegardé
       accepted: doit être accepté(e)
       blank: doit être rempli(e)
       confirmation: ne concorde pas avec %{attribute}
