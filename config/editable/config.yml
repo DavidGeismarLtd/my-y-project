@@ -30,30 +30,30 @@ pages:
       scientific_comity_description:
         kind: text
         value: Description du comité scientifique
-      value_1_description:
+      value_0_description:
         kind: text
         value: Combinant les dernières innovations en matière de e-learning et les dernières technologies accessibles pour une expérience fluide, agréable, et qualifiante.
-      value_1_title:
+      value_0_title:
         kind: text
         value: Une plateforme technologique innovante
-      value_2_title:
+      value_1_title:
         kind: text
         value: La reconnaissance de ses pairs
-      value_2_description:
+      value_1_description:
         kind: text
         value: La publication digitale des formations des meilleurs enseignants et experts, les partenariats remarqués avec des Universités et nombre de Sociétés Scientifiques confortent les choix exigeants de Zedental.
-      value_3_title:
+      value_2_title:
         kind: text
         value: La solidité fondée sur 20 ans d’expérience
-      value_3_description:
+      value_2_description:
         kind: text
         value: Innover, créer, concevoir, organiser … attestations Universitaires, masterclass, DPC, webinar en direct… et toujours l’ambition de mettre à la disposition des praticiens les meilleures formations
-      value_4_title:
+      value_3_title:
         kind: text
         value: La volonté de faire progresser votre carrière
-      value_4_description:
+      value_3_description:
         kind: text
-        value: Les meilleurs experts scientifiques c’est l’ADN de Zedental, sa marque de fabrique ! Avec une ingénierie pédagogique / transmettre connaissance / le geste / compétence / savoir faire 
+        value: Les meilleurs experts scientifiques c’est l’ADN de Zedental, sa marque de fabrique ! Avec une ingénierie pédagogique / transmettre connaissance / le geste / compétence / savoir faire
   our_mission:
     description: page describing who we are
     fields:
@@ -72,28 +72,28 @@ pages:
       values_title:
         kind: text
         value: Nos valeurs
-      value_1_title:
+      value_0_title:
         kind: text
         value: Value 1
+      value_0_description:
+        kind: text
+        value: Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+      value_1_title:
+        kind: text
+        value: Value 2
       value_1_description:
         kind: text
         value: Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
       value_2_title:
         kind: text
-        value: Value 2
+        value: Value 3
       value_2_description:
         kind: text
         value: Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
       value_3_title:
         kind: text
-        value: Value 3
-      value_3_description:
-        kind: text
-        value: Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-      value_4_title:
-        kind: text
         value: Value 4
-      value_4_description:
+      value_3_description:
         kind: text
         value: Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
       story_section_title:
