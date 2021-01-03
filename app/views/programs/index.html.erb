@@ -4,11 +4,11 @@
  >
   <div class="boxed z-30 relative">
     <div class="w-full lg:w-1/2">
-      <h1 class="heading1 text-gray-200 mt-0 mb-4"><%= t("categories.name.plural.#{@category.name}") %></h1>
-      <h2 class="subtitle-body-large text-gray-200 mb-6"><%= @category.subtitle %></h2>
+      <h1 class="heading1 text-gray-200 mt-0 mb-4"><%= t("categories.name.plural.#{category.name}") %></h1>
+      <h2 class="subtitle-body-large text-gray-200 mb-6"><%= category.subtitle %></h2>
       <div class="mb-6">
         <% categories = Category.pluck(:name) %>
-        <% if @category.is_a?(NullCategory) %>
+        <% if category.is_a?(NullCategory) %>
            <% categories.each do |category| %>
             <%= link_to programs_path(cat: category) do %>
               <div class="tag"><%= t("categories.name.singular.#{category}") %></div>
@@ -16,18 +16,18 @@
           <% end %>
         <% else %>
           <span class="text-gray-200 font-thin">
-            <% extra_categories = other_categories(@category.name) %>
+            <% extra_categories = other_categories(category.name) %>
             Découvrez aussi les <%= link_to_category_tag(extra_categories[0]) %>
             et les <%= link_to_category_tag(extra_categories[1]) %>
           </span>
         <% end %>
       </div>
       <div>
-        <div class="text-gray-200" <%= data_editables @editables[:category][:description][@category.label] %>>
-          <%= sanitize @category.description %>
+        <div class="text-gray-200" <%= data_editables @editables[:category][:description][category.label] %>>
+          <%= sanitize category.description %>
         </div>
 
-        <% if @category.long_description.present?  %>
+        <% if category.long_description.present?  %>
           <p id="displayMoreTrigger" class="link text-gray-200 mt-4">
             En savoir plus
             <%= svg_icon('plus', 'inline stroke-current text-gray-200 w-4 h-4') %>
@@ -38,8 +38,8 @@
             <%= svg_icon('cross', 'inline stroke-current text-gray-200 w-4 h-4') %>
           </p>
 
-          <div id="displayMoreTarget" class="hidden text-gray-200" <%= data_editables @editables[:category][:long_description][@category.label] %>>
-            <%= sanitize @category.long_description %>
+          <div id="displayMoreTarget" class="hidden text-gray-200" <%= data_editables @editables[:category][:long_description][category.label] %>>
+            <%= sanitize category.long_description %>
           </div>
         <% end %>
       </div>
@@ -49,11 +49,9 @@
   <div class="absolute top-0 left-0 right-0 bottom-0 bg-gradient-to-b from-gradient-start to-gradient-end z-0"></div>
 </section>
 
-<% card_count = @category.programs.count  %>
-
-<% if card_count >= 5 %>
+<% if programs.count >= 5 %>
   <div class="min-h-24 boxed-cards grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-    <% @category.programs.published.each do |program| %>
+    <% programs.each do |program| %>
       <div class="z-20">
         <%= render partial: 'components/small_card', locals: { program: program } %>
       </div>
@@ -61,7 +59,7 @@
   </div>
 <% else %>
   <div class="min-h-24 boxed-cards grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-4 min">
-    <% @category.programs.published.each do |program| %>
+    <% programs.each do |program| %>
       <div class="block md:hidden z-20">
         <%= render partial: 'components/small_card', locals: { program: program } %>
       </div>
