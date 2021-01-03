@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2020_12_29_070953) do
+ActiveRecord::Schema.define(version: 2021_01_02_165700) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -125,6 +125,13 @@ ActiveRecord::Schema.define(version: 2020_12_29_070953) do
     t.index ["user_id"], name: "index_invoices_on_user_id"
   end
 
+  create_table "legal_notice_acceptances", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["user_id"], name: "index_legal_notice_acceptances_on_user_id"
+  end
+
   create_table "opportunities", force: :cascade do |t|
     t.string "sellsy_opportunity_id"
     t.string "linkedtype"
@@ -220,9 +227,19 @@ ActiveRecord::Schema.define(version: 2020_12_29_070953) do
     t.string "sellsy_contact_id"
     t.string "sellsy_client_id"
     t.datetime "accepted_newsletter_at"
-    t.datetime "accepted_legal_notice_at"
     t.string "learning_360_id"
+    t.string "invitation_token"
+    t.datetime "invitation_created_at"
+    t.datetime "invitation_sent_at"
+    t.datetime "invitation_accepted_at"
+    t.integer "invitation_limit"
+    t.string "invited_by_type"
+    t.bigint "invited_by_id"
+    t.integer "invitations_count", default: 0
     t.index ["email"], name: "index_users_on_email", unique: true
+    t.index ["invitation_token"], name: "index_users_on_invitation_token", unique: true
+    t.index ["invited_by_id"], name: "index_users_on_invited_by_id"
+    t.index ["invited_by_type", "invited_by_id"], name: "index_users_on_invited_by_type_and_invited_by_id"
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
@@ -230,6 +247,7 @@ ActiveRecord::Schema.define(version: 2020_12_29_070953) do
   add_foreign_key "addresses", "users"
   add_foreign_key "editable_fields", "pages"
   add_foreign_key "invoices", "users"
+  add_foreign_key "legal_notice_acceptances", "users"
   add_foreign_key "programs", "categories"
   add_foreign_key "registrations", "programs"
   add_foreign_key "registrations", "users"

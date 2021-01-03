@@ -4,15 +4,21 @@ class DeviseUsers::RegistrationsController < Devise::RegistrationsController
   before_action :configure_sign_up_params, only: [:create]
   # before_action :configure_account_update_params, only: [:update]
 
-
   # GET /resource/sign_up
-  # def new
-  #   super
-  # end
+  def new
+    super
+  end
 
   #POST /resource
   def create
-    super
+    if params[:accepted_legal_notice_at] == '1'
+      super
+      resource.legal_notice_acceptances.create!
+    else
+      build_resource(sign_up_params)
+      flash[:error] = 'Vous devez accepter les mentions légales pour créer un compte'
+      respond_with resource, location: new_user_registration_path
+    end
   end
 
   # GET /resource/edit
@@ -44,13 +50,7 @@ class DeviseUsers::RegistrationsController < Devise::RegistrationsController
   # If you have extra params to permit, append them to the sanitizer.
   def configure_sign_up_params
     now = Time.current
-    if params[:user][:accepted_newsletter_at] == '1'
-      params[:user][:accepted_newsletter_at] = now
-    end
-
-    if params[:user][:accepted_legal_notice_at] == '1'
-      params[:user][:accepted_legal_notice_at] = now
-    end
+    params[:user][:accepted_newsletter_at] = now if params[:user][:accepted_newsletter_at] == '1'
     devise_parameter_sanitizer.permit(:sign_up, keys: %i[password email password_confirmation accepted_newsletter_at accepted_legal_notice_at])
   end
 
