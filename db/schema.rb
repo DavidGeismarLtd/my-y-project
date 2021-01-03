@@ -125,6 +125,13 @@ ActiveRecord::Schema.define(version: 2021_01_02_165700) do
     t.index ["user_id"], name: "index_invoices_on_user_id"
   end
 
+  create_table "legal_notice_acceptances", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["user_id"], name: "index_legal_notice_acceptances_on_user_id"
+  end
+
   create_table "opportunities", force: :cascade do |t|
     t.string "sellsy_opportunity_id"
     t.string "linkedtype"
@@ -177,9 +184,9 @@ ActiveRecord::Schema.define(version: 2021_01_02_165700) do
     t.jsonb "lms_data", default: "{}", null: false
     t.bigint "author_id"
     t.boolean "published", default: false
+    t.text "goals"
     t.string "dpc_number"
     t.integer "position"
-    t.text "goals"
     t.index ["author_id"], name: "index_programs_on_author_id"
     t.index ["category_id"], name: "index_programs_on_category_id"
     t.index ["lms_data"], name: "index_programs_on_lms_data", using: :gin
@@ -220,7 +227,6 @@ ActiveRecord::Schema.define(version: 2021_01_02_165700) do
     t.string "sellsy_contact_id"
     t.string "sellsy_client_id"
     t.datetime "accepted_newsletter_at"
-    t.datetime "accepted_legal_notice_at"
     t.string "learning_360_id"
     t.string "invitation_token"
     t.datetime "invitation_created_at"
@@ -241,6 +247,7 @@ ActiveRecord::Schema.define(version: 2021_01_02_165700) do
   add_foreign_key "addresses", "users"
   add_foreign_key "editable_fields", "pages"
   add_foreign_key "invoices", "users"
+  add_foreign_key "legal_notice_acceptances", "users"
   add_foreign_key "programs", "categories"
   add_foreign_key "registrations", "programs"
   add_foreign_key "registrations", "users"
