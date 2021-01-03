@@ -1,9 +1,9 @@
 <div class="flex min-w-full mb-10 md:w-1/2 md:max-w-prose md:min-w-min">
   <div class="px-4">
-    <div class="flex flex-col md:flex-row md:items-star h-48 md:h-32">
+    <div class="flex flex-col md:flex-row md:items-star h-48 md:h-32 md:items-center">
       <%= svg_icon(icon, 'flex-shrink-0 text-brand-500 stroke-current w-16 h-16') %>
       <h3 class='font-bold text-lg text-gray-900 trunc trunc-3 editable' <%= data_editables @editables["value_#{index}_title"]  %>><%= sanitize @editables["value_#{index}_title"].value %></h3>
     </div>
-    <div class='text-gray-700 mt-4' <%= data_editables @editables["value_#{index}_description"]  %>><%= sanitize @editables["value_#{index}_description"].value %></div>
+    <div class='text-gray-700' <%= data_editables @editables["value_#{index}_description"]  %>><%= sanitize @editables["value_#{index}_description"].value %></div>
   </div>
 </div>
