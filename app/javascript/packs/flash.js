@@ -4,6 +4,6 @@ document.addEventListener("turbolinks:load", (event) => {
     flash.classList.add('hidden');
   }
   if (flash) {
-    setTimeout(removeFlash, 3000);
+    setTimeout(removeFlash, 5000);
   }
 })

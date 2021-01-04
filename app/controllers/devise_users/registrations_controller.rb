@@ -13,7 +13,7 @@ class DeviseUsers::RegistrationsController < Devise::RegistrationsController
   def create
     if params[:accepted_legal_notice_at] == '1'
       super
-      resource.legal_notice_acceptances.create!
+      resource.legal_notice_acceptances.create unless resource.errors.any?
     else
       build_resource(sign_up_params)
       flash[:error] = 'Vous devez accepter les mentions légales pour créer un compte'

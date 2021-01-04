@@ -4,8 +4,8 @@
 
   <div class="pb-8">
     <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
-      <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "field form-field", placeholder: "Email" %>
-      <%= f.password_field :password, autocomplete: "current-password", class: "field form-field", placeholder: "Mot de passe" %>
+      <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "field form-field", placeholder: "Email", required: true %>
+      <%= f.password_field :password, autocomplete: "current-password", class: "field form-field", placeholder: "Mot de passe", required: true %>
 
       <% if devise_mapping.rememberable? %>
         <div class="field py-4">
