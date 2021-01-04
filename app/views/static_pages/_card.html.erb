@@ -1,0 +1,15 @@
+<div class="rounded-lg bg-gradient-to-b from-gradient-start to-gradient-end p-12 flex flex-col mb-6 lg:mr-4 lg:w-1/3 justify-between shadow-lg">
+  <div>
+    <div class="flex flex-row text-gray-200 font-bold">
+      <%= svg_icon(t("categories.name.icons.#{category.name}") , 'flex-shrink-0 w-12 h-12 text-gray-200 stroke-current mr-3') %>
+      <h3 class='heading3 text-current'>
+        <%=  t("categories.name.singular.#{category.name}") %>
+      </h3>
+    </div>
+
+    <div <%= data_editables @editables[:category][:home_description][category.label] %> class="trunc trunc-10 text-gray-200"><%= sanitize category.home_description %></div>
+  </div>
+  <div>
+    <%= link_to 'Découvrir', programs_path(cat: category.name), class: 'btn btn-brand-500 inline-block mt-8' %>
+  </div>
+</div>

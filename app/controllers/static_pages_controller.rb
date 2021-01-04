@@ -17,7 +17,7 @@ class StaticPagesController < ApplicationController
     @categories = Category.all
     @featured_programs = Program.featured
     editables_config = {
-      description: @categories,
+      home_description: @categories,
       value: @editable_fields
     }
     @editables = EditableFieldsCollection.new(editables_config)
