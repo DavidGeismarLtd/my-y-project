@@ -1,6 +1,7 @@
 class StaticPagesController < ApplicationController
   skip_before_action :authenticate_user!, except: %i[thank_you]
-  before_action :get_editable_fields, only: %i[home our_mission]
+  before_action :get_editable_fields, only: %i[our_mission]
+  helper_method :categories, :featured_programs, :home_editables
   include Cart
 
   def our_mission
@@ -14,22 +15,30 @@ class StaticPagesController < ApplicationController
   end
 
   def home
-    @categories = Category.all
-    @featured_programs = Program.featured
-    editables_config = {
-      home_description: @categories,
-      value: @editable_fields
-    }
-    @editables = EditableFieldsCollection.new(editables_config)
   end
 
   def thank_you
     empty_cart
   end
 
+  def categories
+    @categories ||= Category.all
+  end
+
+  def featured_programs
+    @featured_programs ||= Program.featured
+  end
+
+  def home_editables
+    @home_editables ||= EditableFieldsCollection.new(
+      home_description: categories,
+      value: editable_fields
+    )
+  end
+
   private
 
-  def get_editable_fields
-    @editable_fields = Page.find_by(name: params[:action]).editable_fields
+  def editable_fields
+    @editable_fields ||= Page.find_by(name: params[:action]).editable_fields
   end
 end

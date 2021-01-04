@@ -7,7 +7,7 @@
       </h3>
     </div>
 
-    <div <%= data_editables @editables[:category][:home_description][category.label] %> class="trunc trunc-10 text-gray-200"><%= sanitize category.home_description %></div>
+    <div <%= data_editables home_editables[:category][:home_description][category.label] %> class="trunc trunc-10 text-gray-200"><%= sanitize category.home_description %></div>
   </div>
   <div>
     <%= link_to 'Découvrir', programs_path(cat: category.name), class: 'btn btn-brand-500 inline-block mt-8' %>
