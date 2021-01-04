@@ -1,4 +1,8 @@
 fr:
+  devise:
+    failure:
+      user:
+        not_found_in_database: Ce compte n'existe pas
   common: &commons
     program:
       argument_ids: Arguments
