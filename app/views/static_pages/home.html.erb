@@ -48,7 +48,14 @@
   <h3 class="heading3 text-gray-900" <%= data_editables home_editables['value_section_title']  %>><%= sanitize home_editables['value_section_title'].value %></h3>
   <div class="relative flex flex-wrap w-full">
     <% StaticPages::Values::ICONS.each_with_index do |icon, index| %>
-       <%= render 'value_home', index: index, icon: icon %>
+       <%= render 'title_and_description',
+            index: index,
+            icon: icon,
+            editable_title_config: home_editables["value_#{index}_title"],
+            editable_title:  home_editables["value_#{index}_title"].value,
+            editable_description_config: home_editables["value_#{index}_description"],
+            editable_description: home_editables["value_#{index}_description"].value
+        %>
     <% end %>
   </div>
 </section>
