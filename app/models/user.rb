@@ -3,7 +3,7 @@
 class User < ApplicationRecord
   devise :invitable, :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable
-  validates :first_name, :last_name, :accepted_legal_notice_at, presence: true
+  validates :first_name, :last_name, presence: true
   validates :password, :password_confirmation, presence: true, on: :create
   has_many :invoices, dependent: :nullify
   has_one :address, dependent: :destroy
