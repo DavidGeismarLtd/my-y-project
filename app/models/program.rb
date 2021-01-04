@@ -9,7 +9,7 @@ class Program < ApplicationRecord
   validates_length_of :title, maximum: 100
   validates_length_of :headline, maximum: 255
   store_accessor :lms_data, :name, :elements
-  scope :featured, -> { where(featured: true) }
+  scope :featured, -> { published.with_product.where(featured: true) }
   scope :not_published, -> { where(published: false) }
   scope :published, -> { where(published: true) }
   scope :with_product, -> { joins(:products) }
