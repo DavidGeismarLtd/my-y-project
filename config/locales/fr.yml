@@ -3,6 +3,7 @@ fr:
     failure:
       user:
         not_found_in_database: Ce compte n'existe pas
+        unauthenticated: Vous devez vous authentifier pour poursuivre
     registrations:
       user:
         signed_up: Votre compte a bien été créer
