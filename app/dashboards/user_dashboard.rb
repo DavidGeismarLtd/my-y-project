@@ -20,7 +20,8 @@ class UserDashboard < Administrate::BaseDashboard
     remember_created_at: Field::DateTime,
     created_at: Field::DateTime,
     updated_at: Field::DateTime,
-    admin: Field::Boolean
+    admin: Field::Boolean,
+    invitation_sent_at: Field::DateTime
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -48,6 +49,7 @@ class UserDashboard < Administrate::BaseDashboard
     created_at
     updated_at
     admin
+    invitation_sent_at
   ].freeze
 
   # FORM_ATTRIBUTES

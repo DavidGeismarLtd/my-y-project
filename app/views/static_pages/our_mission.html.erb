@@ -13,42 +13,9 @@
   <section class='values'>
     <h2 class="heading2 mt-6 lg:mt-12" <%= data_editables @editables['values_title'] %>><%= sanitize @editables['values_title'].value %></h2>
     <div class="grid grid-cols-1 lg:grid-cols-2 lg:mt-20">
-      <div class='value lg:mr-12'>
-        <div class="flex">
-          <%= svg_icon('shield_check', 'text-brand-500 stroke-current w-18 h-18 flex-shrink-0') %>
-          <h3 class="heading3 flex items-center" <%= data_editables @editables['value_1_title'] %>>
-            <%= sanitize @editables['value_1_title'].value %>
-          </h3>
-        </div>
-        <p class="mb-12" <%= data_editables @editables['value_1_description'] %>><%= sanitize @editables['value_1_description'].value %></p>
-      </div>
-      <div class='value'>
-        <div class="flex">
-          <%= svg_icon('bell', 'text-brand-500 stroke-current w-18 h-18 flex-shrink-0') %>
-          <h3 class="heading3 flex items-center" <%= data_editables @editables['value_2_title'] %>>
-            <%= sanitize @editables['value_2_title'].value %>
-          </h3>
-        </div>
-        <div class="mb-12" <%= data_editables @editables['value_2_description'] %>><p><%= sanitize @editables['value_2_description'].value %></p></div>
-      </div>
-      <div class='value lg:mr-12'>
-        <div class="flex">
-          <%= svg_icon('bookmark_alt', 'text-brand-500 stroke-current w-18 h-18 flex-shrink-0') %>
-          <h3 class="heading3 flex items-center" <%= data_editables @editables['value_3_title'] %>>
-            <%= sanitize @editables['value_3_title'].value %>
-          </h3>
-        </div>
-        <div class="mb-12" <%= data_editables @editables['value_3_description'] %>><p><%= sanitize @editables['value_3_description'].value %></p></div>
-      </div>
-      <div class='value'>
-        <div class="flex">
-          <%= svg_icon('chat_alt_2', 'text-brand-500 stroke-current w-18 h-18 flex-shrink-0') %>
-          <h3 class="heading3 flex items-center" <%= data_editables @editables['value_4_title'] %>>
-            <%= sanitize @editables['value_4_title'].value %>
-          </h3>
-        </div>
-        <div class="mb-12" <%= data_editables @editables['value_4_description'] %>><p><%= sanitize @editables['value_4_description'].value %></p></div>
-      </div>
+      <% StaticPages::Values::ICONS.each_with_index do |icon, index| %>
+        <%= render 'value', index: index, icon: icon %>
+      <% end %>
     </div>
   </section>
   <section class='story'>

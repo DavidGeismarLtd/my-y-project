@@ -50,6 +50,7 @@ gem 'image_processing'
 gem 'acts_as_list', '~> 1.0'
 gem 'trix-rails', require: 'trix'
 gem 'administrate-field-trix'
+gem 'devise_invitable', '~> 2.0.0'
 
 group :development, :test do
   # Call 'byebug' anywhere in the code to stop execution and get a debugger console
@@ -72,6 +73,10 @@ group :development do
   gem "better_errors", "~> 2.7"
   gem "binding_of_caller"
   gem "letter_opener"
+end
+
+group :test do
+  gem 'shoulda-matchers', '~> 4.0'
 end
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
