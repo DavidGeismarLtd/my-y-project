@@ -21,7 +21,13 @@
   <h2 class='heading2 text-gray-900 my-2' <%= data_editables home_editables['program_category_section_title']  %>><%= sanitize home_editables['program_category_section_title'].value %></h2>
   <div class="lg:flex lg:flex-row mt-8">
     <% categories.each do |category| %>
-      <%= render 'card', category: category %>
+      <%= render 'card',
+          icon: t("categories.name.icons.#{category.name}"),
+          title: t("categories.name.singular.#{category.name}"),
+          editable_description_config: home_editables[:category][:home_description][category.label],
+          description: category.home_description,
+          path: programs_path(cat: category.name)
+       %>
     <% end %>
   </div>
 </section>
