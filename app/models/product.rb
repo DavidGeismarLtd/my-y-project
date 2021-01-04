@@ -8,7 +8,8 @@ class Product < ApplicationRecord
   scope :for_sale, -> { where(deprecated: false) }
 
   def price_in_euros
-    price_in_cents / 100
+    return price_in_cents / 100 if price_in_cents
+    0
   end
 
   private
