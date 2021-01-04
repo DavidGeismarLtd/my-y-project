@@ -1,9 +1,9 @@
 <div class='value <%= 'lg:mr-12' if index.even? %>'>
   <div class="flex">
     <%= svg_icon(icon, 'text-brand-500 stroke-current w-18 h-18 flex-shrink-0') %>
-    <h3 class="heading3 flex items-center" <%= data_editables our_mission_editables["value_#{index}_title"] %>>
-      <%= sanitize our_mission_editables["value_#{index}_title"].value %>
+    <h3 class="heading3 flex items-center" <%= data_editables editable_title_config %>>
+      <%= sanitize editable_title %>
     </h3>
   </div>
-  <div class="mb-12" <%= data_editables our_mission_editables["value_#{index}_description"] %>><%= sanitize our_mission_editables["value_#{index}_description"].value %></div>
+  <div class="mb-12" <%= data_editables editable_description_config %>><%= sanitize editable_description %></div>
 </div>
