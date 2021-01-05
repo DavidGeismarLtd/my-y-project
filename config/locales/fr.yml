@@ -6,7 +6,7 @@ fr:
         unauthenticated: Vous devez vous authentifier pour poursuivre
     registrations:
       user:
-        signed_up: Votre compte a bien été créer
+        signed_up: Votre compte a bien été créé
     sessions:
       user:
         signed_out: Vous êtes bien déconnecté

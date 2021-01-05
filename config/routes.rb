@@ -14,10 +14,19 @@ Rails.application.routes.draw do
     root to: "users#index"
   end
 
-  devise_for :users, controllers: { registrations: 'devise_users/registrations' } do
-    get '/login',    to: 'devise_users/sessions#new', as: :login
-    get '/signup',   to: 'devise_users/registrations#new', as: :signup
-  end
+  devise_for(
+    :users,
+    controllers: {
+      registrations: 'devise_users/registrations'
+    },
+    path: '',
+    path_names: {
+      sign_in: 'login',
+      sign_out: 'logout',
+      sign_up: 'signup'
+    }
+  )
+
 
   constraints CanAccessFlipperUI do
     mount Flipper::UI.app(Flipper) => '/flipper'
