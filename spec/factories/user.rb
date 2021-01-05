@@ -4,6 +4,8 @@ FactoryBot.define do
     admin { Faker::Boolean.boolean }
     first_name { Faker::Name.first_name }
     last_name { Faker::Name.last_name }
+    password { '123456' }
+    password_confirmation { '123456' }
     trait :admin do
       admin { true }
     end

@@ -27,14 +27,19 @@ class OrderFulfillment
       product_id: product_id
     }
     OrderFulfillmentMailer.confirm(order).deliver_now
-    client = Sellsy::ClientFromUser.perform(user)
+    Sellsy::ClientFromUser.perform(user)
     # TODO, create a Sellsy invoice
 
     # Create 360Learning account based on email
     user_360 = Create360LearningUserService.call(user)
     user.update(learning_360_id: user_360._id) if user_360.present?
-    Registration.create_with_360(user: user, program: Product.find(product_id).item )
-    # TODO, Subscribe user to program
+    now = Time.current
+    Registration.create_with_360(
+      user: user,
+      program: Product.find(product_id).item,
+      start_date: now,
+      end_date: now + Registration::DEFAULT_DURATION
+    )
   end
 end
 # details = Stripe::PaymentIntent.retrieve(@checkout_session.payment_intent).charges.data[0].billing_details

@@ -12,7 +12,9 @@ class RegistrationDashboard < Administrate::BaseDashboard
   ATTRIBUTE_TYPES = {
     user: Field::BelongsTo,
     program: Field::BelongsTo,
-    id: Field::Number
+    id: Field::Number,
+    start_date: Field::Date,
+    end_date: Field::DateTime
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -23,6 +25,8 @@ class RegistrationDashboard < Administrate::BaseDashboard
   COLLECTION_ATTRIBUTES = %i[
     user
     program
+    start_date
+    end_date
     id
   ].freeze
 
@@ -31,6 +35,8 @@ class RegistrationDashboard < Administrate::BaseDashboard
   SHOW_PAGE_ATTRIBUTES = %i[
     user
     program
+    start_date
+    end_date
     id
   ].freeze
 
@@ -40,6 +46,8 @@ class RegistrationDashboard < Administrate::BaseDashboard
   FORM_ATTRIBUTES = %i[
     user
     program
+    start_date
+    end_date
   ].freeze
 
   # COLLECTION_FILTERS
