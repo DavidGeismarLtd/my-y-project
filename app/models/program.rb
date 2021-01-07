@@ -1,6 +1,7 @@
 class Program < ApplicationRecord
   default_scope { order(position: :asc, updated_at: :desc) }
   has_many :products, dependent: :nullify, as: :item
+  has_one :group
   has_and_belongs_to_many :arguments
   has_one_attached :image_cover
   belongs_to :author
