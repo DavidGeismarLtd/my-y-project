@@ -14,7 +14,7 @@
     <h2 class="heading2 mt-6 lg:mt-12" <%= data_editables @editables['values_title'] %>><%= sanitize @editables['values_title'].value %></h2>
     <div class="grid grid-cols-1 lg:grid-cols-2 lg:mt-20">
       <% StaticPages::Values::ICONS.each_with_index do |icon, index| %>
-        <%= render 'value',
+        <%= render 'title_and_description',
             index: index,
             icon: icon,
             editable_title_config: @editables["value_#{index}_title"],
