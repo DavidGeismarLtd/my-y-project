@@ -1,54 +1,54 @@
 <% title 'Qui sommes nous' %>
 <div class="boxed">
-  <h1 class="heading1" <%= data_editables our_mission_editables['mission_title'] %>><%= sanitize our_mission_editables['mission_title'].value %></h1>
+  <h1 class="heading1" <%= data_editables @editables['mission_title'] %>><%= sanitize @editables['mission_title'].value %></h1>
   <section class='flex lg:flex-row flex-col'>
-    <div class="lg:order-2 lg:w-2/3 h-64 overflow-hidden" <%= data_editables our_mission_editables['mission_image'], :image  %>>
-      <img src="<%= url_for_image our_mission_editables['mission_image'].instance %>" class='w-full'>
+    <div class="lg:order-2 lg:w-2/3 h-64 overflow-hidden" <%= data_editables @editables['mission_image'], :image  %>>
+      <img src="<%= url_for_image @editables['mission_image'].instance %>" class='w-full'>
     </div>
     <div class="lg:w-1/3 lg:mr-8">
-      <h2 class="heading3" <%= data_editables our_mission_editables['mission_subtitle'] %>><%= sanitize our_mission_editables['mission_subtitle'].value %></h2>
-      <div class="mb-12" <%= data_editables our_mission_editables['mission_description'] %>><p><%= sanitize our_mission_editables['mission_description'].value %></p></div>
+      <h2 class="heading3" <%= data_editables @editables['mission_subtitle'] %>><%= sanitize @editables['mission_subtitle'].value %></h2>
+      <div class="mb-12" <%= data_editables @editables['mission_description'] %>><p><%= sanitize @editables['mission_description'].value %></p></div>
     </div>
   </section>
   <section class='values'>
-    <h2 class="heading2 mt-6 lg:mt-12" <%= data_editables our_mission_editables['values_title'] %>><%= sanitize our_mission_editables['values_title'].value %></h2>
+    <h2 class="heading2 mt-6 lg:mt-12" <%= data_editables @editables['values_title'] %>><%= sanitize @editables['values_title'].value %></h2>
     <div class="grid grid-cols-1 lg:grid-cols-2 lg:mt-20">
       <% StaticPages::Values::ICONS.each_with_index do |icon, index| %>
         <%= render 'value',
             index: index,
             icon: icon,
-            editable_title_config: our_mission_editables["value_#{index}_title"],
-            editable_title: our_mission_editables["value_#{index}_title"].value,
-            editable_description_config: our_mission_editables["value_#{index}_description"],
-            editable_description: our_mission_editables["value_#{index}_description"].value
+            editable_title_config: @editables["value_#{index}_title"],
+            editable_title: @editables["value_#{index}_title"].value,
+            editable_description_config: @editables["value_#{index}_description"],
+            editable_description: @editables["value_#{index}_description"].value
         %>
       <% end %>
     </div>
   </section>
   <section class='story'>
-    <h2 class="heading2 mt-6" <%= data_editables our_mission_editables['story_section_title'] %>><%= sanitize our_mission_editables['story_section_title'].value %></h2>
+    <h2 class="heading2 mt-6" <%= data_editables @editables['story_section_title'] %>><%= sanitize @editables['story_section_title'].value %></h2>
     <div class="chapter flex flex-col lg:flex-row">
-      <div class="mb-4 lg:w-1/2 lg:mr-8 h-64 overflow-hidden" <%= data_editables our_mission_editables['chapter_1_image'], :image %>>
-        <img src="<%= url_for_image our_mission_editables['chapter_1_image'].instance %>" alt="" class='w-full'>
+      <div class="mb-4 lg:w-1/2 lg:mr-8 h-64 overflow-hidden" <%= data_editables @editables['chapter_1_image'], :image %>>
+        <img src="<%= url_for_image @editables['chapter_1_image'].instance %>" alt="" class='w-full'>
       </div>
       <div class="lg:w-1/2">
-        <h2 class="heading3 hidden lg:block" <%= data_editables our_mission_editables['chapter_1_title'] %>><%= sanitize our_mission_editables['chapter_1_title'].value %></h2>
-        <div class="mb-12" <%= data_editables our_mission_editables['chapter_1_description'] %>><p><%= sanitize our_mission_editables['chapter_1_description'].value %></p></div>
+        <h2 class="heading3 hidden lg:block" <%= data_editables @editables['chapter_1_title'] %>><%= sanitize @editables['chapter_1_title'].value %></h2>
+        <div class="mb-12" <%= data_editables @editables['chapter_1_description'] %>><p><%= sanitize @editables['chapter_1_description'].value %></p></div>
       </div>
     </div>
     <div class="chapter flex flex-col lg:flex-row lg:mt-16">
-      <div class="lg:w-1/2 h-64 mb-4 lg:order-2 overflow-hidden" <%= data_editables our_mission_editables['chapter_2_image'], :image  %>>
-        <img src="<%= url_for_image our_mission_editables['chapter_2_image'].instance %>" alt="" class='w-full'>
+      <div class="lg:w-1/2 h-64 mb-4 lg:order-2 overflow-hidden" <%= data_editables @editables['chapter_2_image'], :image  %>>
+        <img src="<%= url_for_image @editables['chapter_2_image'].instance %>" alt="" class='w-full'>
       </div>
       <div class="lg:w-1/2 lg:mr-8">
-        <h2 class="heading3 hidden lg:block" <%= data_editables our_mission_editables['chapter_2_title'] %>><%= sanitize our_mission_editables['chapter_2_title'].value %></h2>
-        <div class="mb-12" <%= data_editables our_mission_editables['chapter_2_description'] %>><p><%= sanitize our_mission_editables['chapter_2_description'].value %></p></div>
+        <h2 class="heading3 hidden lg:block" <%= data_editables @editables['chapter_2_title'] %>><%= sanitize @editables['chapter_2_title'].value %></h2>
+        <div class="mb-12" <%= data_editables @editables['chapter_2_description'] %>><p><%= sanitize @editables['chapter_2_description'].value %></p></div>
       </div>
     </div>
   </section>
   <section class='lg:hidden'>
-    <h1 class="heading1" <%= data_editables our_mission_editables['program_categories_title'] %>><%= sanitize our_mission_editables['program_categories_title'].value %></h1>
-    <% categories.each do |category| %>
+    <h1 class="heading1" <%= data_editables @editables['program_categories_title'] %>><%= sanitize @editables['program_categories_title'].value %></h1>
+    <% @categories.each do |category| %>
       <div class='flex flex-col'>
         <h3 class='heading3 text-gray-700'>
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class='mr-3 inline'>
