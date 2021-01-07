@@ -8,7 +8,7 @@
 }
 
 .heading3 {
-  @apply text-xl font-bold font-sans mb-6 leading-10 text-gray-900;
+  @apply text-xl font-bold font-sans leading-10 text-gray-900;
 }
 
 .subtitle-body-large {
