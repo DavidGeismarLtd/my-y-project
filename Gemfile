@@ -59,7 +59,6 @@ group :development, :test do
   # Call 'byebug' anywhere in the code to stop execution and get a debugger console
   gem 'pry-byebug'
   gem 'rspec-rails', '~> 4.0.1'
-  gem 'capybara'
   gem 'selenium-webdriver'
   gem 'factory_bot'
   gem 'dotenv-rails'
@@ -81,6 +80,7 @@ end
 group :test do
   gem 'shoulda-matchers', '~> 4.0'
   gem 'webmock'
+  gem 'capybara'
   gem 'vcr'
 end
 
