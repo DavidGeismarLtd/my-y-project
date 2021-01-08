@@ -18,7 +18,7 @@ class Sync360ZedentalService
     Rails.logger.info 'Finished sync 360 --> Zedental'
 
   rescue StandardError => e
-
+    Sentry.capture_exception(e)
   end
 
   def self.sync_programs
