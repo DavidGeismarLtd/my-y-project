@@ -16,6 +16,9 @@ class Sync360ZedentalService
     sync_programs
     sync_groups
     Rails.logger.info 'Finished sync 360 --> Zedental'
+
+  rescue StandardError => e
+
   end
 
   def self.sync_programs
