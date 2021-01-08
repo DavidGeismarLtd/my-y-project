@@ -10,7 +10,7 @@ class Program < ApplicationRecord
   with_options(on: :published) do |published|
     published.validates :headline, :description, :category, :group, :duration_in_hours, presence: true
   end
-  with_options(on: %i[draft published]) do |draft|
+  with_options(on: %i[published draft]) do |draft|
     draft.validates_length_of :title, maximum: 100
     draft.validates_length_of :headline, maximum: 255
   end
