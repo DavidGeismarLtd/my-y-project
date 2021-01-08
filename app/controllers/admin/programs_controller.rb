@@ -1,18 +1,26 @@
+# frozen_string_literal: true
+
 module Admin
   # admin program controller
   class ProgramsController < Admin::ApplicationController
-    # def update
-    #   super if publish_program_sanity_check
-    #   flash[:error] = I18n.t('common.program.errors.publish.active_product')
-    #   render :edit, locals: {
-    #     page: Administrate::Page::Form.new(dashboard, requested_resource)
-    #   }
-    # end
-    #
-    # def publish_program_sanity_check
-    #   return true if resource_params['published'] != '1'
-    #   return false if requested_resource.active_product.is_a? NullProduct
-    # end
+    def update
+      return handle_update(context: :published) if resource_params['published'] == '1'
+      handle_update(context: :draft)
+    end
+
+    def handle_update(context:)
+      requested_resource.assign_attributes(resource_params)
+      if requested_resource.save(context: context)
+        redirect_to(
+          [namespace, requested_resource],
+          notice: translate_with_resource('update.success')
+        )
+      else
+        render :edit, locals: {
+          page: Administrate::Page::Form.new(dashboard, requested_resource)
+        }
+      end
+    end
 
     # Override this method to specify custom lookup behavior.
     # This will be used to set the resource for the `show`, `edit`, and `update`
