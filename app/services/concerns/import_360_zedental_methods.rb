@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 # utilities methods for sync service
+
 module Import360ZedentalMethods
   def create_or_update_zedental_program(lms_program)
     exiting_zed_program = existing_program(lms_program['_id'])
@@ -17,16 +18,21 @@ module Import360ZedentalMethods
 
   def create_or_update_zedental_group(lms_group)
     existing_zed_group = existing_group(lms_group['_id'])
+    program = get_group_program(lms_group['_id'])
     if existing_zed_group
       existing_zed_group.update!(
         lms_data: lms_group,
-        program_id: get_group_program(lms_group['_id'])
+        program_id: program&.id
       )
     else
-      Group.create!(
+      group = Group.create!(
         lms_data: lms_group,
-        program_id: get_group_program(lms_group['_id'])
+        program_id: program&.id
       )
+      if program
+        program.group = group
+        program.save!(context: :import)
+      end
     end
   end
 
@@ -34,7 +40,7 @@ module Import360ZedentalMethods
     lms_program_session = @client.get_group_programs(lms_group_id).first
     return unless lms_program_session
 
-    existing_program(lms_program_session['programTemplate']).id
+    existing_program(lms_program_session['programTemplate'])
   end
 
   def get_or_create_author(lms_program_author)
