@@ -1,4 +1,4 @@
 <div class='<%= 'lg:mr-12' if index.even? %>'>
-  <%= render 'title_and_icon', icon: icon, editable_title_config: editable_title_config, editable_title: editable_title %>
+  <%= render 'components/title_and_icon', icon: icon, editable_title_config: editable_title_config, editable_title: editable_title %>
   <div class="mb-12" <%= data_editables editable_description_config %>><%= sanitize editable_description %></div>
 </div>
