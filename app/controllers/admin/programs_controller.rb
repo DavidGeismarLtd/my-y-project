@@ -54,8 +54,9 @@ module Admin
     #     transform_values { |value| value == "" ? nil : value }
     # end
     def import_360
-      Sync360ZedentalService.call
-      flash[:success] = 'Import effectué avec succès'
+      service = Sync360ZedentalService.call
+      flash[:success] = 'Import effectué avec succès' if service[:success]
+      flash[:error] = "Une erreur est survenue, veuillez contacter l'équipe technique : #{service[:error]}" if service[:error]
       redirect_to admin_programs_path
     end
 

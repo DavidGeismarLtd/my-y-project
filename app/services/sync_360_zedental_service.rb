@@ -18,9 +18,10 @@ class Sync360ZedentalService
       sync_groups
     end
     Rails.logger.info 'Finished sync 360 --> Zedental'
-
+    { success: 'Import Successfull'}
   rescue StandardError => e
     Sentry.capture_exception(e)
+    { error: e.message }
   end
 
   def self.sync_programs
