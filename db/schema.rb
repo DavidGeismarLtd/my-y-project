@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_01_06_180516) do
+ActiveRecord::Schema.define(version: 2021_01_08_161433) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -196,8 +196,10 @@ ActiveRecord::Schema.define(version: 2021_01_06_180516) do
     t.string "dpc_number"
     t.integer "position"
     t.text "goals"
+    t.bigint "group_id"
     t.index ["author_id"], name: "index_programs_on_author_id"
     t.index ["category_id"], name: "index_programs_on_category_id"
+    t.index ["group_id"], name: "index_programs_on_group_id"
     t.index ["lms_data"], name: "index_programs_on_lms_data", using: :gin
   end
 
