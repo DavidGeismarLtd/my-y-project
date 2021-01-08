@@ -1,15 +1,15 @@
 # frozen_string_literal: true
 
 require 'rails_helper'
-RSpec.describe 'Submit contact form', type: :feature do
+RSpec.describe 'Submit contact form', type: :feature, vcr: { cassette_name: 'submit_contact_form', record: :new_episodes } do
   context 'when I submit the contact form' do
     before do
       create_page('contact')
     end
     it 'displays a success flash message' do
-      pending("needs to be pdated becase of sellsy")
       visit '/contact'
       within('#desktop-contact-form') do
+        fill_in 'Nom de la société*', with: 'SpaceX'
         fill_in 'Nom de famille*', with: 'Musk'
         fill_in 'Prénom*', with: 'Elon'
         fill_in 'Email*', with: 'elon@musk.com'

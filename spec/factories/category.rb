@@ -9,7 +9,7 @@ FactoryBot.define do
     end
 
     trait :university do
-      name { 'attestation universitaire' }
+      name { 'university_certification' }
     end
 
     trait :masterclass do

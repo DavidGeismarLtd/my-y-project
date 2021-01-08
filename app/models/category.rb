@@ -3,13 +3,10 @@ class Category < ApplicationRecord
   validates :name, :description, presence: true
   validates :name, uniqueness: true
 
-  pluck(:name).each do |kind|
-    define_method("#{kind}?") do
-      name == kind
-    end
-  end
-  
-  def label
-    name
+  alias_attribute :label, :name
+
+  def method_missing(method_name)
+    return true if "#{name}?" == method_name.to_s
+    false if method_name.to_s[-1] == '?'
   end
 end

@@ -5,8 +5,12 @@ require 'rails_helper'
 RSpec.describe 'Visit program page', type: :feature do
   context 'when I visit the program page' do
     before(:each) do
-      @program = create(:program)
-      create(:product, item: @program)
+      create(:page, name: 'program')
+      category = create(:category, :dpc)
+      @program = create(:program, :published, category: category)
+      product = build(:product, item: @program)
+      allow(product).to receive(:create_sellsy_catalog_item) { '124356' }
+      product.save!
       visit "/formations/#{@program.id}"
     end
 
@@ -18,17 +22,17 @@ RSpec.describe 'Visit program page', type: :feature do
       expect(page).to have_content @program.description
     end
 
-    it 'displays the trainer of the program' do
+    it 'displays the author of the program' do
       expect(page).to have_content @program.author.full_name
       expect(page).to have_content @program.author.bio
     end
 
     it 'has a buy CTA' do
-      expect(page).to have_css('.btn', text: 'acheter')
+      expect(page).to have_css('a.btn', text: 'ACHETER')
     end
 
     it 'has a callback by expert CTA' do
-      expect(page).to have_button('être rappelé par un expert formateur')
+      expect(page).to have_button('se faire rappeler')
     end
   end
 end

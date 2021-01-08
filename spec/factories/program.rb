@@ -10,5 +10,11 @@ FactoryBot.define do
     trait :published do
       published { true }
     end
+
+    trait :with_product do
+      after(:create) do |program|
+        create(:product, item: program)
+      end
+    end
   end
 end

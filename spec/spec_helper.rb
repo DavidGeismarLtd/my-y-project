@@ -13,6 +13,14 @@
 # it.
 $LOAD_PATH << '../lib'
 require 'support/database_cleaner'
+require 'webmock/rspec'
+require 'vcr'
+
+VCR.configure do |c|
+  c.cassette_library_dir = 'vcr_cassettes'
+  c.hook_into :webmock
+  c.configure_rspec_metadata!
+end
 #
 # See http://rubydoc.info/gems/rspec-core/RSpec/Core/Configuration
 RSpec.configure do |config|
