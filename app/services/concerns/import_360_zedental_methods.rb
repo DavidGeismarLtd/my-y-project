@@ -2,21 +2,23 @@
 # utilities methods for sync service
 module Import360ZedentalMethods
   def create_or_update_zedental_program(lms_program)
-    if existing_program(lms_program['_id'])
-      existing_program(lms_program['_id']).update_attribute('lms_data', lms_program)
+    exiting_zed_program = existing_program(lms_program['_id'])
+    if exiting_zed_program
+      exiting_zed_program.update_attribute('lms_data', lms_program)
     else
       program = Program.new(
         title: lms_program['name'],
         lms_data: lms_program,
         author_id: get_or_create_author(lms_program['author']).id
       )
-      program.save(validate: false)
+      program.save!(context: :import)
     end
   end
 
   def create_or_update_zedental_group(lms_group)
-    if existing_group(lms_group['_id'])
-      existing_group(lms_group['_id']).update!(
+    existing_zed_group = existing_group(lms_group['_id'])
+    if existing_zed_group
+      existing_zed_group.update!(
         lms_data: lms_group,
         program_id: get_group_program(lms_group['_id'])
       )
