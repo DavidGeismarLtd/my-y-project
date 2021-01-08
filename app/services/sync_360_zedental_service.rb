@@ -13,8 +13,10 @@ class Sync360ZedentalService
   def self.call
     Rails.logger.info 'Starting sync 360 --> Zedental'
     Rails.logger.info 'Starting syncing 360 --> Zedental'
-    sync_programs
-    sync_groups
+    ActiveRecord::Base.transaction do
+      sync_programs
+      sync_groups
+    end
     Rails.logger.info 'Finished sync 360 --> Zedental'
 
   rescue StandardError => e
