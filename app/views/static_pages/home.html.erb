@@ -57,12 +57,10 @@
   <div class="grid grid-cols-1 lg:grid-cols-2 mt-20">
     <% StaticPages::Values::ICONS.each_with_index do |icon, index| %>
        <%= render 'components/title_and_description',
-            index: index,
-            icon: icon,
-            editable_title_config: @editables["value_#{index}_title"],
-            editable_title:  @editables["value_#{index}_title"].value,
-            editable_description_config: @editables["value_#{index}_description"],
-            editable_description: @editables["value_#{index}_description"].value
+           index: index,
+           icon: icon,
+           editable_title: @editables["value_#{index}_title"],
+           editable_description: @editables["value_#{index}_description"]
         %>
     <% end %>
   </div>

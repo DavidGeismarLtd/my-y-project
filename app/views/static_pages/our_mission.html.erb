@@ -17,11 +17,9 @@
         <%= render 'components/title_and_description',
             index: index,
             icon: icon,
-            editable_title_config: @editables["value_#{index}_title"],
-            editable_title: @editables["value_#{index}_title"].value,
-            editable_description_config: @editables["value_#{index}_description"],
-            editable_description: @editables["value_#{index}_description"].value
-        %>
+            editable_title: @editables["value_#{index}_title"],
+            editable_description: @editables["value_#{index}_description"]
+         %>
       <% end %>
     </div>
   </section>
