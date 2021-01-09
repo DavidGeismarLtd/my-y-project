@@ -4,7 +4,10 @@ module Admin
   # admin program controller
   class ProgramsController < Admin::ApplicationController
     def update
-      return handle_update(context: :published) if resource_params['published'] == '1'
+      if resource_params['published'] == '1'
+        return handle_update(context: :published)
+      end
+
       handle_update(context: :draft)
     end
 
@@ -53,10 +56,16 @@ module Admin
     #     permit(dashboard.permitted_attributes).
     #     transform_values { |value| value == "" ? nil : value }
     # end
+    def valid_action?(name, resource = resource_class)
+      %w[new].exclude?(name.to_s) && super
+    end
+
     def import_360
       service = Sync360ZedentalService.call
       flash[:success] = 'Import effectué avec succès' if service[:success]
-      flash[:error] = "Une erreur est survenue, veuillez contacter l'équipe technique : #{service[:error]}" if service[:error]
+      if service[:error]
+        flash[:error] = "Une erreur est survenue, veuillez contacter l'équipe technique : #{service[:error]}"
+      end
       redirect_to admin_programs_path
     end
 
