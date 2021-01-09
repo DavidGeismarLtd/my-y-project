@@ -1,7 +1,6 @@
 class Program < ApplicationRecord
   default_scope { order(position: :asc, updated_at: :desc) }
   has_many :products, dependent: :nullify, as: :item
-  has_one :group
   belongs_to :group, optional: true
   has_and_belongs_to_many :arguments
   has_one_attached :image_cover
@@ -27,6 +26,45 @@ class Program < ApplicationRecord
   delegate :dpc?, to: :category
   delegate :masterclass?, to: :category
   delegate :university_certification?, to: :category
+
+  def self.import_from_360(client)
+    client.get_templates
+  end
+
+  def self.create_or_update_from_360(lms_program)
+    existing_zed_program = find_by_lms_id(lms_program['_id'])
+    if existing_zed_program
+      existing_zed_program.update_attribute('lms_data', lms_program)
+    else
+      new(
+        title: lms_program['name'],
+        lms_data: lms_program,
+        author_id: Author.get_or_create(lms_program['author']).id
+      ).save!(context: :import)
+    end
+  end
+
+  def self.find_by_lms_group_id(lms_group_id, lms_client)
+    lms_program_session = lms_client.get_group_programs(lms_group_id).first
+    return unless lms_program_session
+
+    find_by_lms_id(lms_program_session['programTemplate'])
+  end
+
+  def self.find_by_lms_id(lms_program_id)
+    where(
+      'lms_data @> ?',
+      { _id: lms_program_id }.to_json
+    ).first
+  end
+
+
+  def get_group_program(lms_group_id)
+    lms_program_session = @client.get_group_programs(lms_group_id).first
+    return unless lms_program_session
+
+    existing_program(lms_program_session['programTemplate'])
+  end
 
   def active_product
     products&.last

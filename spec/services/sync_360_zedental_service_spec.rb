@@ -1,14 +1,16 @@
 # frozen_string_literal: true
+
 require 'rails_helper'
 describe Sync360ZedentalService do
-  before do
+  def setup_lms_calls_mocks
     allow_any_instance_of(Learning360::Client).to receive(:get_templates)
       .and_return(
         [
           {
             '_id' => '5f58f89755fcd368997fbcf9',
-            'name' => " Parodontologie\n",
-            'description' => 'Un cours de parodonto'
+            'name' => "Parodontologie\n",
+            'description' => 'Un cours de parodonto',
+            'author' => 'test_author@gmail.com'
           }
         ]
       )
@@ -45,26 +47,60 @@ describe Sync360ZedentalService do
           }
         ]
       )
-    described_class.call
   end
   context 'resources dont exist' do
+    before do
+      setup_lms_calls_mocks
+      described_class.call
+    end
     it 'creates the programs' do
       expect(Program.first.lms_data['_id']).to eq '5f58f89755fcd368997fbcf9'
+    end
+
+    it 'creates an author' do
+      expect(Author.first.email).to eq 'test_author@gmail.com'
     end
 
     it 'creates the groups' do
       expect(Group.first.lms_data['_id']).to eq '5f760c123b0aa8974e155335'
     end
 
-    it 'associates the group ot the right Program' do
+    it 'associates the group with the right Program' do
       group_program = Group.first.program
       expect(group_program.lms_data['_id']).to eq '5f58f89755fcd368997fbcf9'
     end
   end
 
   context 'resources exist already' do
-    it 'updates the program'
+    before do
+      create(
+        :group,
+        lms_data: {
+          '_id' => '5f760c123b0aa8974e155335',
+          'name' => 'Les auteurs zedental avant update'
+        }
+      )
+      create(
+        :program,
+        :with_group,
+        lms_data: {
+          '_id' => '5f58f89755fcd368997fbcf9',
+          'name' => 'La Parodontologie avant update'
+        }
+      )
+      setup_lms_calls_mocks
+      described_class.call
+    end
+    it 'updates the program lms_data' do
+      expect(Program.first.lms_data['name']).to eq "Parodontologie\n"
+    end
 
-    it 'updates the group'
+    it 'updates the program group association' do
+      expect(Program.first.group.lms_data['_id']).to eq '5f760c123b0aa8974e155335'
+    end
+
+    it 'updates the group' do
+      expect(Group.first.lms_data['name']).to eq 'Les auteurs  de Zedental'
+    end
   end
 end

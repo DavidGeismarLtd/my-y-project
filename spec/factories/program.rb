@@ -11,6 +11,10 @@ FactoryBot.define do
       published { true }
     end
 
+    trait :with_group do
+      group { create(:group, lms_data: {}) }
+    end
+
     trait :with_product do
       after(:create) do |program|
         create(:product, item: program)

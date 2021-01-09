@@ -2,7 +2,6 @@
 # class responsible for syncing zedental programs with 360
 
 class Sync360ZedentalService
-  extend Import360ZedentalMethods
   def self.client
     @client ||= Learning360::Client.new do |learning_client|
       learning_client.api_key = ENV['LEARNING_API_KEY']
@@ -25,16 +24,14 @@ class Sync360ZedentalService
   end
 
   def self.sync_programs
-    lms_programs = client.get_templates
-    lms_programs.each do |lms_program|
-      create_or_update_zedental_program(lms_program)
+    Program.import_from_360(client).each do |lms_program|
+      Program.create_or_update_from_360(lms_program)
     end
   end
 
   def self.sync_groups
-    groups = client.get_groups
-    groups.each do |group|
-      create_or_update_zedental_group(group)
+    Group.import_from_360(client).each do |lms_group|
+      Group.create_or_update_from_360(lms_group, client)
     end
   end
 end
