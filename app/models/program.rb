@@ -31,7 +31,7 @@ class Program < ApplicationRecord
     client.get_templates
   end
 
-  def self.create_or_update_from_360(lms_program)
+  def self.create_or_update_from_360(lms_program, lms_client = nil)
     existing_zed_program = find_by_lms_id(lms_program['_id'])
     if existing_zed_program
       existing_zed_program.update_attribute('lms_data', lms_program)
