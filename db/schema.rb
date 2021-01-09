@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_01_08_161433) do
+ActiveRecord::Schema.define(version: 2021_01_09_205906) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -120,9 +120,7 @@ ActiveRecord::Schema.define(version: 2021_01_08_161433) do
     t.jsonb "lms_data", default: "{}", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.bigint "program_id"
     t.index ["lms_data"], name: "index_groups_on_lms_data", using: :gin
-    t.index ["program_id"], name: "index_groups_on_program_id"
   end
 
   create_table "invoices", force: :cascade do |t|
