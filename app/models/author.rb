@@ -9,11 +9,9 @@ class Author < ApplicationRecord
     "#{first_name} #{last_name}"
   end
 
-  def self.get_or_create(lms_program_author)
-    author = Author.find_by_email(lms_program_author)
-    return author if author
+  def self.find_by_email_or_create_no_validate(lms_program_author)
+    author = find_or_initialize_by(email: lms_program_author)
 
-    author = Author.new(email: lms_program_author)
-    author if author.save(validate: false)
+    author.tap { author.save(validate: false) } if author.new_record?
   end
 end

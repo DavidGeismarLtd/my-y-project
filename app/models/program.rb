@@ -39,7 +39,7 @@ class Program < ApplicationRecord
       new(
         title: lms_program['name'],
         lms_data: lms_program,
-        author_id: Author.get_or_create(lms_program['author']).id
+        author_id: Author.find_by_email_or_create_no_validate(lms_program['author']).id
       ).save!(context: :import)
     end
   end
