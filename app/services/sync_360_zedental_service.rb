@@ -7,20 +7,13 @@ class Sync360ZedentalService
     Group
   ]
 
-  def self.client
-    @client ||= Learning360::Client.new do |learning_client|
-      learning_client.api_key = ENV['LEARNING_API_KEY']
-      learning_client.company_id = ENV['LEARNING_COMPANY_ID']
-    end.init!
-  end
-
   def self.call
     Rails.logger.info 'Starting sync 360 --> Zedental'
     Rails.logger.info 'Starting syncing 360 --> Zedental'
     ActiveRecord::Base.transaction do
       LMS_RESOURCE_TYPES.each do |klass|
-        klass.import_from_360(client).each do |lms_resource|
-          klass.create_or_update_from_360(lms_resource, client)
+        klass.import_from_360.each do |lms_resource|
+          klass.create_or_update_from_360(lms_resource)
         end
       end
     end

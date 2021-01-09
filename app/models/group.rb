@@ -3,12 +3,12 @@
 class Group < ApplicationRecord
   has_one :program
 
-  def self.import_from_360(client)
-    client.get_groups
+  def self.import_from_360
+    LMS_CLIENT.get_groups
   end
 
-  def self.create_or_update_from_360(lms_group, lms_client)
-    program = Program.find_by_lms_group_id(lms_group['_id'], lms_client)
+  def self.create_or_update_from_360(lms_group)
+    program = Program.find_by_lms_group_id(lms_group['_id'])
     return unless program
 
     program.group = find_by_lms_id_and_upsert(

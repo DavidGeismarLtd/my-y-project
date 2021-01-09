@@ -29,11 +29,11 @@ class Program < ApplicationRecord
   delegate :masterclass?, to: :category
   delegate :university_certification?, to: :category
 
-  def self.import_from_360(client)
-    client.get_templates
+  def self.import_from_360
+    LMS_CLIENT.get_templates
   end
 
-  def self.create_or_update_from_360(lms_program, _lms_client = nil)
+  def self.create_or_update_from_360(lms_program)
     existing_zed_program = find_by_lms_id(lms_program['_id'])
     if existing_zed_program
       existing_zed_program.update_attribute('lms_data', lms_program)
@@ -50,8 +50,8 @@ class Program < ApplicationRecord
     end
   end
 
-  def self.find_by_lms_group_id(lms_group_id, lms_client)
-    lms_program_session = lms_client.get_group_programs(lms_group_id).first
+  def self.find_by_lms_group_id(lms_group_id)
+    lms_program_session = LMS_CLIENT.get_group_programs(lms_group_id).first
     return unless lms_program_session
 
     find_by_lms_id(lms_program_session['programTemplate'])
@@ -62,13 +62,6 @@ class Program < ApplicationRecord
       'lms_data @> ?',
       { _id: lms_program_id }.to_json
     ).first
-  end
-
-  def get_group_program(lms_group_id)
-    lms_program_session = @client.get_group_programs(lms_group_id).first
-    return unless lms_program_session
-
-    existing_program(lms_program_session['programTemplate'])
   end
 
   def active_product
