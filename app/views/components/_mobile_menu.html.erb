@@ -20,7 +20,7 @@
     <% end %>
 
     <% account_items.each do |item| %>
-      <%= link_to item[:name], item[:path], class: "mobile-menu-link font-bold" %>
+      <%= link_to item[:name], item[:path], method: item[:method] || :get, class: "mobile-menu-link font-bold" %>
     <% end %>
   </div>
 </div>
