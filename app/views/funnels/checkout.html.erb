@@ -28,7 +28,7 @@
 
   <% elsif @checkout.current_step == :billing_address %>
     <div class="mb-6 max-w-xl">
-      <h2 class="heading3">Ajouter mon adresse de facturation</h2>
+      <h2 class="heading3 mb-6">Ajouter mon adresse de facturation</h2>
       <%= form_for @address, url: checkout_path do |f| %>
         <%= f.hidden_field :user_id, value: @user.id %>
         <%= f.text_field :company_name, class: 'field font-black form-field', placeholder: "Nom de l'entreprise (optionnel)" %>
@@ -45,7 +45,7 @@
   <% elsif @checkout.current_step == :checkout_summary %>
     <h1 class="heading2">Récapitulatif de commande</h1>
     <div class="mb-6">
-      <h2 class="heading3">Mon adresse de facturation</h2>
+      <h2 class="heading3 mb-6">Mon adresse de facturation</h2>
       <div class="ml-8">
         <% if @checkout.billing_address.first_name.present? && @checkout.billing_address.last_name.present? %>
           <p class="font-bold mb-0">

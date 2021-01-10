@@ -54,7 +54,7 @@
       <div class="mb-8 leading-8 max-w-prose prose"><%= sanitize @program.description %></div>
       <div class="flex flex-wrap mb-8">
         <div class="w-full pb-8 lg:pb-0">
-          <h3 class="heading3">Objectifs</h3>
+          <h3 class="heading3 mb-6">Objectifs</h3>
           <%= sanitize @program.goals %>
         </div>
       </div>
@@ -95,7 +95,7 @@
     <div class="w-full lg:w-1/3 order-6">
       <div class="lg:ml-4">
         <% if @recommendation %>
-          <h3 class="heading3">Un DPC qui pourrait aussi vous intéresser</h3>
+          <h3 class="heading3 mb-6">Un DPC qui pourrait aussi vous intéresser</h3>
           <%= render partial: 'components/small_card', locals: { program: @recommendation } %>
         <% end %>
       </div>

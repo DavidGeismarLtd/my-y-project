@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class StaticPagesController < ApplicationController
   skip_before_action :authenticate_user!, except: %i[thank_you]
   before_action :get_editable_fields, only: %i[home our_mission]
@@ -17,7 +19,7 @@ class StaticPagesController < ApplicationController
     @categories = Category.all
     @featured_programs = Program.featured
     editables_config = {
-      description: @categories,
+      home_description: @categories,
       value: @editable_fields
     }
     @editables = EditableFieldsCollection.new(editables_config)
