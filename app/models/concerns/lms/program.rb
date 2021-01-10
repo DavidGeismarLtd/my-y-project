@@ -14,15 +14,24 @@ module Lms
         if existing_zed_program
           existing_zed_program.update_attribute('lms_data', lms_program)
         else
-          new(
-            title: lms_program['name'],
-            lms_data: lms_program,
-            author_id: Author.find_by_email(
-              lms_program['author']
-            )&.id || Author.new(
-              email: lms_program['author']
-            ).save(validate: false)
-          ).save!(context: :import)
+          create_from_360(lms_program)
+        end
+      end
+
+      def create_from_360(lms_program)
+        new(
+          title: lms_program['name'],
+          lms_data: lms_program,
+          author_id: find_or_create_author(lms_program)&.id
+        ).save!(context: :import)
+      end
+
+      def find_or_create_author(lms_program)
+        author = Author.find_by_email(lms_program['author'])
+        return author if author
+
+        Author.new(email: lms_program['author']).tap do |a|
+          a.save(validate: false)
         end
       end
 
