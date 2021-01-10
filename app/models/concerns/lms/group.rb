@@ -24,9 +24,8 @@ module Lms
         group = find_by_lms_id(lms_id)
         return create!(attributes) unless group
 
-        group.tap do |g|
-          g.update!(attributes)
-        end
+        group.update!(attributes)
+        group
       end
 
       def find_by_lms_id(lms_group_id)
