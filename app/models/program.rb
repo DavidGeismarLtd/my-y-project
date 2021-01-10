@@ -1,13 +1,24 @@
+# frozen_string_literal: true
+
 class Program < ApplicationRecord
+  include Lms::Program
   default_scope { order(position: :asc, updated_at: :desc) }
   has_many :products, dependent: :nullify, as: :item
+  belongs_to :group, optional: true
   has_and_belongs_to_many :arguments
   has_one_attached :image_cover
   belongs_to :author
-  belongs_to :category
-  validates :title, :headline, :description, :author, :category, :duration_in_hours, presence: true
-  validates_length_of :title, maximum: 100
-  validates_length_of :headline, maximum: 255
+  belongs_to :category, optional: true
+  with_options(on: :published) do |published|
+    published.validates :headline, :description, :category, :group, :duration_in_hours, presence: true
+  end
+  with_options(on: %i[published draft]) do |draft|
+    draft.validates_length_of :title, maximum: 100
+    draft.validates_length_of :headline, maximum: 255
+  end
+  with_options(on: %i[import draft published]) do |at_import|
+    at_import.validates :title, :author, presence: true
+  end
   store_accessor :lms_data, :name, :elements
   scope :featured, -> { published.with_product.where(featured: true) }
   scope :not_published, -> { where(published: false) }
@@ -18,6 +29,8 @@ class Program < ApplicationRecord
   delegate :dpc?, to: :category
   delegate :masterclass?, to: :category
   delegate :university_certification?, to: :category
+
+
 
   def active_product
     products&.last

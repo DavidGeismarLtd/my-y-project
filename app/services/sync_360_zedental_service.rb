@@ -1,20 +1,27 @@
 # frozen_string_literal: true
+
 # class responsible for syncing zedental programs with 360
 class Sync360ZedentalService
-  extend Import360ZedentalMethods
-  def self.client
-    @client ||= Learning360::Client.new do |learning_client|
-      learning_client.api_key = ENV['LEARNING_API_KEY']
-      learning_client.company_id = ENV['LEARNING_COMPANY_ID']
-    end.init!
-  end
+  LMS_RESOURCE_TYPES = [
+    Program,
+    Group
+  ].freeze
 
   def self.call
     Rails.logger.info 'Starting sync 360 --> Zedental'
-    lms_programs = client.get_templates
-    lms_programs.each do |lms_program|
-      create_or_update_zedental_program(lms_program)
-    end
+    ActiveRecord::Base.transaction { sync_resources }
     Rails.logger.info 'Finished sync 360 --> Zedental'
+    { success: 'Import Successfull' }
+  rescue StandardError => e
+    Sentry.capture_exception(e)
+    { error: e.message }
+  end
+
+  def self.sync_resources
+    LMS_RESOURCE_TYPES.each do |klass|
+      klass.import_from_360.each do |lms_resource|
+        klass.create_or_update_from_360(lms_resource)
+      end
+    end
   end
 end

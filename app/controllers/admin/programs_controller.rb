@@ -1,18 +1,29 @@
+# frozen_string_literal: true
+
 module Admin
   # admin program controller
   class ProgramsController < Admin::ApplicationController
-    # def update
-    #   super if publish_program_sanity_check
-    #   flash[:error] = I18n.t('common.program.errors.publish.active_product')
-    #   render :edit, locals: {
-    #     page: Administrate::Page::Form.new(dashboard, requested_resource)
-    #   }
-    # end
-    #
-    # def publish_program_sanity_check
-    #   return true if resource_params['published'] != '1'
-    #   return false if requested_resource.active_product.is_a? NullProduct
-    # end
+    def update
+      if resource_params['published'] == '1'
+        return handle_update(context: :published)
+      end
+
+      handle_update(context: :draft)
+    end
+
+    def handle_update(context:)
+      requested_resource.assign_attributes(resource_params)
+      if requested_resource.save(context: context)
+        redirect_to(
+          [namespace, requested_resource],
+          notice: translate_with_resource('update.success')
+        )
+      else
+        render :edit, locals: {
+          page: Administrate::Page::Form.new(dashboard, requested_resource)
+        }
+      end
+    end
 
     # Override this method to specify custom lookup behavior.
     # This will be used to set the resource for the `show`, `edit`, and `update`
@@ -45,9 +56,16 @@ module Admin
     #     permit(dashboard.permitted_attributes).
     #     transform_values { |value| value == "" ? nil : value }
     # end
+    def valid_action?(name, resource = resource_class)
+      %w[new].exclude?(name.to_s) && super
+    end
+
     def import_360
-      Sync360ZedentalService.call
-      flash[:success] = 'Import effectué avec succès'
+      service = Sync360ZedentalService.call
+      flash[:success] = 'Import effectué avec succès' if service[:success]
+      if service[:error]
+        flash[:error] = "Une erreur est survenue, veuillez contacter l'équipe technique : #{service[:error]}"
+      end
       redirect_to admin_programs_path
     end
 
