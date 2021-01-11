@@ -11,7 +11,6 @@ const initDropdown = () => {
     });
   }
   Array.from(dropdownTriggers).forEach((trigger) => {
-    console.log(trigger)
     watchDropdown(trigger)
   })
 }

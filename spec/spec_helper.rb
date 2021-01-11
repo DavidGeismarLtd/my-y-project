@@ -18,7 +18,9 @@ require 'vcr'
 
 VCR.configure do |c|
   c.ignore_hosts '127.0.0.1', 'localhost'
+  c.filter_sensitive_data("<STRIPE_SECRET_KEY>") { ENV["STRIPE_SECRET_KEY"] }
   c.cassette_library_dir = 'vcr_cassettes'
+  c.allow_http_connections_when_no_cassette = false
   c.hook_into :webmock
   c.configure_rspec_metadata!
 end

@@ -8,14 +8,14 @@ class Checkout
   STEPS = %i(
     sign_up
     billing_address
-    checkout_summary
+    ready_to_checkout
   )
 
   def steps_conditions
     {
       sign_up: :initial_step,
       billing_address: customer.present?,
-      checkout_summary: billing_address.present?
+      ready_to_checkout: billing_address.present?
     }
   end
 
