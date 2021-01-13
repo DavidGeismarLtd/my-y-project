@@ -5,12 +5,12 @@
   <div class="flex lg:flex-row flex-wrap">
       <!-- En tête ---->
     <div class="w-full lg:w-2/3 pr-4 order-1">
+      <div class="rounded-lg overflow-hidden mb-8 pb-red-500 pb-48 relative">
+        <%= image_tag(url_for_image(@program, :image_cover), class: "object-cover w-full h-full absolute top-0") %>
+      </div>
       <%= link_to_category_tag  @program.category.name, "singular" %>
       <h1 class="heading1 leading-tight mt-1"><%= @program.title.capitalize %></h1>
       <h2 class="subtitle-body-large mb-8"><%= @program.headline.capitalize %></h2>
-      <div class="w-full max-w-6xl rounded-lg overflow-hidden mb-8">
-        <%= image_tag(url_for_image(@program, :image_cover), class: "object-cover") %>
-      </div>
     </div>
 
 

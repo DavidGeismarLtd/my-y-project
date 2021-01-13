@@ -191,9 +191,9 @@ ActiveRecord::Schema.define(version: 2021_01_09_205906) do
     t.jsonb "lms_data", default: "{}", null: false
     t.bigint "author_id"
     t.boolean "published", default: false
-    t.text "goals"
     t.string "dpc_number"
     t.integer "position"
+    t.text "goals"
     t.bigint "group_id"
     t.index ["author_id"], name: "index_programs_on_author_id"
     t.index ["category_id"], name: "index_programs_on_category_id"
