@@ -1,0 +1,11 @@
+<div class="flex md:flex-col mb-8 justify-center md:w-48 md:ml-16 sm:items-center">
+  <%= render 'components/avatar',
+      border_klasses: border_avatar_klasses,
+      image_url: avatar_image_url,
+      size: 32
+    %>
+  <div class='text-center md:w-full sm:w-1/2 sm:ml-6 md:ml-0'>
+    <div class="font-bold"><%= title %></div>
+    <div><%= subtitle %></div>
+  </div>
+</div>

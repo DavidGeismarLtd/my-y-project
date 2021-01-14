@@ -21,7 +21,7 @@
 <section
   class="pb-32 pt-16"
 >
-  <div class="boxed w-full lg:w-1/2">
+  <div class="boxed lg:w-1/2">
     <h3 class="heading3 mb-6" <%= data_editables @editables['scientific_expertise_committee_title']  %>><%= sanitize @editables['scientific_expertise_committee_title'].value  %></h3>
     <div <%= data_editables @editables['scientific_expertise_committee_description']  %>><%= sanitize @editables['scientific_expertise_committee_description'].value  %> </div>
   </div>
@@ -30,21 +30,17 @@
   <div class="flex sm:flex-col sm:items-center md:flex-row md:justify-around md:flex-wrap boxed md:justify-center md:items-baseline">
     <% Author.scientific_committee.each do |author| %>
       <% if author.full_name && author.headline %>
-        <div class="flex md:flex-col mb-8 justify-center md:w-48 md:ml-16 sm:items-center">
-          <div class="overflow-hidden rounded-full h-32 w-32 mb-6 border-solid border-4 border-brand-500">
-            <%= image_tag("https://i.pinimg.com/236x/d5/1f/9c/d51f9c13c87f0de52c6cec818da13561.jpg") %>
-          </div>
-          <div class='text-center md:w-full sm:w-1/2 sm:ml-6 md:ml-0'>
-            <div class="font-bold"><%= author&.full_name %></div>
-            <div><%= author&.headline %></div>
-          </div>
-        </div>
+        <%= render 'components/presentation_widget',
+            title: author.full_name,
+            subtitle: author.headline,
+            avatar_image_url: avatar_url(author),
+            border_avatar_klasses: 'border-4 border-brand-500' %>
       <% end %>
     <% end %>
   </div>
 </section>
 <section>
-  <div class="boxed w-full lg:w-1/2">
+  <div class="boxed lg:w-1/2">
     <h3 class="heading3 mb-6" <%= data_editables @editables['scientific_expertise_contributors_title']  %>><%= sanitize @editables['scientific_expertise_contributors_title'].value  %></h3>
     <div <%= data_editables @editables['scientific_expertise_contributors_description']  %>>
       <%= sanitize @editables['scientific_expertise_contributors_description'].value  %>
@@ -54,28 +50,16 @@
 <section class= "boxed mt-16">
   <% ActsAsTaggableOn::Tag.most_used(10).each do |tag| %>
     <h3 class='subtitle-body-large mb-8'><%= tag.name.capitalize %></h3>
-    <div class='flex md:items-baseline sm:flex-col'>
+    <div class='flex md:items-baseline sm:flex-col md:flex-row'>
       <% Author.tagged_with(tag).each do |author| %>
         <% if author.full_name && author.headline %>
-          <div class="flex md:flex-col mb-8 justify-center md:w-48 md:ml-16 sm:items-center">
-            <div class="overflow-hidden rounded-full h-32 w-32 mb-6">
-              <%= image_tag("https://i.pinimg.com/236x/d5/1f/9c/d51f9c13c87f0de52c6cec818da13561.jpg") %>
-            </div>
-            <div class='text-center md:w-full sm:w-1/2 sm:ml-6 md:ml-0'>
-              <div class="font-bold"><%= author&.full_name %></div>
-              <div><%= author&.headline %></div>
-            </div>
-          </div>
+          <%= render 'components/presentation_widget',
+              title: author.full_name,
+              subtitle: author.headline,
+              avatar_image_url: avatar_url(author),
+              border_avatar_klasses: nil %>
         <% end %>
       <% end %>
     </div>
   <% end %>
 </section>
-<!-- <section>
-  <div class="flex flex-row items-center mb-6">
-    <%# svg_icon(icon, 'text-brand-500 stroke-current w-18 h-18 flex-shrink-0') %>
-    <h3 class="heading3 flex items-center" <%# data_editables editable %>>
-      <%# sanitize editable.value %>
-    </h3>
-  </div>
-</section> -->
