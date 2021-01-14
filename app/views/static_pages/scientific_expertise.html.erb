@@ -6,11 +6,11 @@
     <div class="w-full">
       <h1 class="heading1 text-gray-200 mt-0 mb-4 p-4" <%= data_editables @editables['scientifc_expertise_title_hero']  %>><%= sanitize @editables['scientifc_expertise_title_hero'].value %></h1>
       <div class="w-full md:flex">
-        <div class="text-gray-200 p-4">
-          Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+        <div class="text-gray-200 p-4" <%= data_editables @editables['scientifc_expertise_para_1_hero']  %>>
+          <%= sanitize @editables['scientifc_expertise_para_1_hero'].value  %>
         </div>
-        <div class="text-gray-200 p-4">
-          Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+        <div class="text-gray-200 p-4" <%= data_editables @editables['scientific_expertise_para_2_hero']  %>>
+          <%= sanitize @editables['scientific_expertise_para_2_hero'].value  %>
         </div>
       </div>
     </div>
@@ -22,8 +22,8 @@
   class="pb-32 pt-16"
 >
   <div class="boxed w-full lg:w-1/2">
-    <h3 class="heading3 mb-6">Le comité scientifique</h3>
-    <p>Notre Comité scientifique est composé de praticiens renommés, chacun expert d’une spécialité de la dentisterie. Son rôle est d’identifier les auteurs les plus à même de concevoir les formations, de vérifier leurs approches pédagogiques et scientifiques et enfin de valider les formations avant que celles-ci ne soient publiées. </p>
+    <h3 class="heading3 mb-6" <%= data_editables @editables['scientific_expertise_committee_title']  %>><%= sanitize @editables['scientific_expertise_committee_title'].value  %></h3>
+    <div <%= data_editables @editables['scientific_expertise_committee_description']  %>><%= sanitize @editables['scientific_expertise_committee_description'].value  %> </div>
   </div>
 </section>
 <section>
@@ -45,12 +45,10 @@
 </section>
 <section>
   <div class="boxed w-full lg:w-1/2">
-    <h3 class="heading3 mb-6">Les contributeurs scientifiques</h3>
-    <p>
-      L’ADN de Zedental est sa capacité à mobiliser les ressources scientifiques les plus expertes pour délivrer des formations à haute valeur scientifique, dans les standards d’e-learning intégrant les outils d’ingénierie pédagogique les plus modernes facilitant l’acquisition des connaissances.
-
-Les auteurs et contributeurs scientifiques sont des Chirurgiens dentistes spécialistes, ou de spécialités médicales connexes, Chirurgien maxillo-facial et plastique, Dermatologiste, ORL, Conférenciers internationaux, Praticiens hospitaliers et universitaires, cliniciens hautement qualifiés et de classe mondiale, ayant publiés individuellement ou en équipe de très nombreux articles dans des revues ou des ouvrages prestigieux.
-    </p>
+    <h3 class="heading3 mb-6" <%= data_editables @editables['scientific_expertise_contributors_title']  %>><%= sanitize @editables['scientific_expertise_contributors_title'].value  %></h3>
+    <div <%= data_editables @editables['scientific_expertise_contributors_description']  %>>
+      <%= sanitize @editables['scientific_expertise_contributors_description'].value  %>
+    </div>
   </div>
 </section>
 <section class= "boxed mt-16">
