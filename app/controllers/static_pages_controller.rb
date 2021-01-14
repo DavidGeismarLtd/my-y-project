@@ -2,7 +2,7 @@
 
 class StaticPagesController < ApplicationController
   skip_before_action :authenticate_user!, except: %i[thank_you]
-  before_action :get_editable_fields, only: %i[home our_mission]
+  before_action :get_editable_fields, only: %i[home our_mission scientific_expertise]
   include Cart
 
   def our_mission
@@ -23,6 +23,15 @@ class StaticPagesController < ApplicationController
       value: @editable_fields
     }
     @editables = EditableFieldsCollection.new(editables_config)
+  end
+
+  def scientific_expertise
+    @editables =
+      EditableFieldsCollection.new(
+        {
+          value: @editable_fields
+        }
+      )
   end
 
   def thank_you

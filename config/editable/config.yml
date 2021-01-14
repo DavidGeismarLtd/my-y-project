@@ -120,6 +120,30 @@ pages:
       program_categories_title:
         kind: text
         value: Les différentes catégories de formation
+  scientific_expertise:
+    description: page showing off scientific committee and authors
+    fields:
+      scientifc_expertise_title_hero:
+        kind: text
+        value: Expertise scientifique
+      scientifc_expertise_para_1_hero:
+        kind: text
+        value: ZEDENTAL.com, créé en 2001, est une société scientifique dédiée aux professionnels de santé dentaire. Les formations délivrées en plusieurs formats, DPC, Attestations Universitaires, Master Class, sont réalisées en mode e-learning, et pour certaines en mode mixte associant le mode présentiel pour les TP et TD.
+      scientific_expertise_para_2_hero:
+        kind: text
+        value: Le comité scientifique veille à la qualité scientifique des publications. Les partenariats universitaires confortent la légitimité et la rigueur scientifique de la plateforme de formation. À ce jour plus de 100 auteurs dont un grand nombre d’Universitaires PU PH ont contribué au contenu scientifique pluridisciplinaire de Zedental.com.
+      scientific_expertise_committee_title:
+        kind: text
+        value: Le comité scientifique
+      scientific_expertise_committee_description:
+        kind: text
+        value: Notre Comité scientifique est composé de praticiens renommés, chacun expert d’une spécialité de la dentisterie. Son rôle est d’identifier les auteurs les plus à même de concevoir les formations, de vérifier leurs approches pédagogiques et scientifiques et enfin de valider les formations avant que celles-ci ne soient publiées.
+      scientific_expertise_contributors_title:
+        kind: text
+        value: Les contributeurs scientifiques
+      scientific_expertise_contributors_description:
+        kind: text
+        value: L’ADN de Zedental est sa capacité à mobiliser les ressources scientifiques les plus expertes pour délivrer des formations à haute valeur scientifique, dans les standards d’e-learning intégrant les outils d’ingénierie pédagogique les plus modernes facilitant l’acquisition des connaissances.Les auteurs et contributeurs scientifiques sont des Chirurgiens dentistes spécialistes, ou de spécialités médicales connexes, Chirurgien maxillo-facial et plastique, Dermatologiste, ORL, 
   contact:
     description: Contact pages
     fields:
