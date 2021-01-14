@@ -54,6 +54,8 @@ gem 'acts_as_list', '~> 1.0'
 gem 'trix-rails', require: 'trix'
 gem 'administrate-field-trix'
 gem 'devise_invitable', '~> 2.0.0'
+gem 'acts-as-taggable-on', '~> 6.0'
+gem 'administrate-field-acts_as_taggable'
 
 group :development, :test do
   # Call 'byebug' anywhere in the code to stop execution and get a debugger console

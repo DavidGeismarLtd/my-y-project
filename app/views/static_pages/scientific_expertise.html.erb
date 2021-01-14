@@ -5,7 +5,7 @@
   <div class="boxed z-30 relative">
     <div class="w-full">
       <h1 class="heading1 text-gray-200 mt-0 mb-4 p-4">Expertise scientifique</h1>
-      <div class="w-full flex">
+      <div class="w-full md:flex">
         <div class="text-gray-200 p-4">
           Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
         </div>
@@ -21,26 +21,57 @@
 <section
   class="pb-32 pt-16"
 >
-<div class="boxed w-full lg:w-1/2">
-  <h3 class="heading3 mb-6">Le comité scientifique</h3>
-  <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
-</div>
-
+  <div class="boxed w-full lg:w-1/2">
+    <h3 class="heading3 mb-6">Le comité scientifique</h3>
+    <p>Notre Comité scientifique est composé de praticiens renommés, chacun expert d’une spécialité de la dentisterie. Son rôle est d’identifier les auteurs les plus à même de concevoir les formations, de vérifier leurs approches pédagogiques et scientifiques et enfin de valider les formations avant que celles-ci ne soient publiées. </p>
+  </div>
 </section>
 <section>
-  <div class="flex flex-row justify-around ">
-    <% Author.all.each do |author| %>
-      <div class="flex flex-col mb-8 justify-center">
-        <div class="overflow-hidden rounded-full h-32 w-32">
-          <%= image_tag(avatar_url(author)) %>
+  <div class="flex sm:flex-col sm:items-center md:flex-row md:justify-around md:flex-wrap boxed md:justify-center md:items-baseline">
+    <% Author.scientific_committee.each do |author| %>
+      <% if author.full_name && author.headline %>
+        <div class="flex md:flex-col mb-8 justify-center md:w-48 md:ml-16 sm:items-center">
+          <div class="overflow-hidden rounded-full h-32 w-32 mb-6 border-solid border-4 border-brand-500">
+            <%= image_tag("https://i.pinimg.com/236x/d5/1f/9c/d51f9c13c87f0de52c6cec818da13561.jpg") %>
+          </div>
+          <div class='text-center md:w-full sm:w-1/2 sm:ml-6 md:ml-0'>
+            <div class="font-bold"><%= author&.full_name %></div>
+            <div><%= author&.headline %></div>
+          </div>
         </div>
-        <div>
-          <div class="font-bold"><%= author&.full_name %></div>
-          <div><%= author&.headline %></div>
-        </div>
-      </div>
+      <% end %>
     <% end %>
   </div>
+</section>
+<section>
+  <div class="boxed w-full lg:w-1/2">
+    <h3 class="heading3 mb-6">Les contributeurs scientifiques</h3>
+    <p>
+      L’ADN de Zedental est sa capacité à mobiliser les ressources scientifiques les plus expertes pour délivrer des formations à haute valeur scientifique, dans les standards d’e-learning intégrant les outils d’ingénierie pédagogique les plus modernes facilitant l’acquisition des connaissances.
+
+Les auteurs et contributeurs scientifiques sont des Chirurgiens dentistes spécialistes, ou de spécialités médicales connexes, Chirurgien maxillo-facial et plastique, Dermatologiste, ORL, Conférenciers internationaux, Praticiens hospitaliers et universitaires, cliniciens hautement qualifiés et de classe mondiale, ayant publiés individuellement ou en équipe de très nombreux articles dans des revues ou des ouvrages prestigieux.
+    </p>
+  </div>
+</section>
+<section class= "boxed mt-16">
+  <% ActsAsTaggableOn::Tag.most_used(10).each do |tag| %>
+    <h3 class='subtitle-body-large mb-8'><%= tag.name.capitalize %></h3>
+    <div class='flex md:items-baseline sm:flex-col'>
+      <% Author.tagged_with(tag).each do |author| %>
+        <% if author.full_name && author.headline %>
+          <div class="flex md:flex-col mb-8 justify-center md:w-48 md:ml-16 sm:items-center">
+            <div class="overflow-hidden rounded-full h-32 w-32 mb-6">
+              <%= image_tag("https://i.pinimg.com/236x/d5/1f/9c/d51f9c13c87f0de52c6cec818da13561.jpg") %>
+            </div>
+            <div class='text-center md:w-full sm:w-1/2 sm:ml-6 md:ml-0'>
+              <div class="font-bold"><%= author&.full_name %></div>
+              <div><%= author&.headline %></div>
+            </div>
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+  <% end %>
 </section>
 <!-- <section>
   <div class="flex flex-row items-center mb-6">

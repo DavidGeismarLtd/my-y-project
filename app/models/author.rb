@@ -2,8 +2,10 @@
 
 # Author class
 class Author < ApplicationRecord
+  acts_as_taggable_on :skills
   has_one_attached :avatar
   validates :first_name, :last_name, :bio, presence: true
+  scope :scientific_committee, -> { where(scientific_committee: true) }
 
   def full_name
     "#{first_name} #{last_name}"
