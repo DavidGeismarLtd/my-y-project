@@ -6,15 +6,15 @@ module Lms
     extend ActiveSupport::Concern
     class_methods do
       def import_from_360
-        LMS_CLIENT.get_groups
+        LMS_CLIENT.groups
       end
 
       def create_or_update_from_360(lms_group)
-        program = ::Program.find_by_lms_group_id(lms_group['_id'])
+        program = ::Program.find_by_lms_group_id(lms_group._id)
         return unless program
 
         program.group = find_by_lms_id_and_upsert(
-          lms_group['_id'],
+          lms_group._id,
           lms_data: lms_group
         )
         program.save!(context: :import)

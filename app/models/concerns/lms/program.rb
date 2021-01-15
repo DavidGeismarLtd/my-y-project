@@ -6,11 +6,11 @@ module Lms
     extend ActiveSupport::Concern
     class_methods do
       def import_from_360
-        LMS_CLIENT.get_templates
+        LMS_CLIENT.program_templates
       end
 
       def create_or_update_from_360(lms_program)
-        existing_zed_program = find_by_lms_id(lms_program['_id'])
+        existing_zed_program = find_by_lms_id(lms_program._id)
         if existing_zed_program
           existing_zed_program.update_attribute('lms_data', lms_program)
         else
@@ -20,17 +20,17 @@ module Lms
 
       def create_from_360(lms_program)
         new(
-          title: lms_program['name'],
+          title: lms_program.name,
           lms_data: lms_program,
           author_id: find_or_create_author(lms_program)&.id
         ).save!(context: :import)
       end
 
       def find_or_create_author(lms_program)
-        author = Author.find_by_email(lms_program['author'])
+        author = Author.find_by_email(lms_program.author)
         return author if author
 
-        Author.new(email: lms_program['author']).tap do |a|
+        Author.new(email: lms_program.author).tap do |a|
           a.save(validate: false)
         end
       end
@@ -39,7 +39,7 @@ module Lms
         lms_program_session = LMS_CLIENT.get_group_programs(lms_group_id).first
         return unless lms_program_session
 
-        find_by_lms_id(lms_program_session['programTemplate'])
+        find_by_lms_id(lms_program_session.programTemplate)
       end
 
       def find_by_lms_id(lms_program_id)

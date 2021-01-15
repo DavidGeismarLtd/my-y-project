@@ -31,6 +31,7 @@ RSpec.configure do |config|
   # assertion/expectation library such as wrong or the stdlib/minitest
   # assertions if you prefer.
   # config.use_transactional_fixtures = false
+  config.example_status_persistence_file_path = "failures.txt"
 
   config.expect_with :rspec do |expectations|
     # This option will default to `true` in RSpec 4. It makes the `description`

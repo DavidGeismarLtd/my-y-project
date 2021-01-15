@@ -3,48 +3,48 @@
 require 'rails_helper'
 describe Sync360ZedentalService do
   def setup_lms_calls_mocks
-    allow_any_instance_of(Learning360::Client).to receive(:get_templates)
+    allow_any_instance_of(Learning360::Client).to receive(:program_templates)
       .and_return(
         [
-          {
-            '_id' => '5f58f89755fcd368997fbcf9',
-            'name' => "Parodontologie\n",
-            'description' => 'Un cours de parodonto',
-            'author' => 'test_author@gmail.com'
-          }
+          Learning360::ProgramTemplate.new(
+            _id: '5f58f89755fcd368997fbcf9',
+            name: "Parodontologie\n",
+            description: 'Un cours de parodonto',
+            author: 'test_author@gmail.com'
+          )
         ]
       )
-    allow_any_instance_of(Learning360::Client).to receive(:get_groups)
+    allow_any_instance_of(Learning360::Client).to receive(:groups)
       .and_return(
         [
-          {
-            '_id' => '5f760c123b0aa8974e155335',
-            'name' => 'Les auteurs  de Zedental',
-            'public' => false,
-            'parent' => '5e3fcc75ed7c2c8812bfaf97'
-          }
+          Learning360::Group.new(
+            _id: '5f760c123b0aa8974e155335',
+            name: 'Les auteurs  de Zedental',
+            public: false,
+            parent: '5e3fcc75ed7c2c8812bfaf97'
+          )
         ]
       )
 
     allow_any_instance_of(Learning360::Client).to receive(:get_group_programs)
       .and_return(
         [
-          {
-            '_id' => '5ff5787ad215535086122c48',
-            'author' => 'cath.djian1@gmail.com',
-            'endDate' => '2021-01-31T08:44:00.000Z',
-            'hasUserLimit' => false,
-            'name' => 'parcours test',
-            'programTemplate' => '5f58f89755fcd368997fbcf9',
-            'skills' => [],
-            'startDate' => '2021-01-06T08:44:00.000Z',
-            'tutors' => ['cath.djian1@gmail.com'],
-            'description' => '',
-            'programDuration' => nil,
-            'sessionCustom' => '',
-            'templateCustom' => '',
-            'validateRegistrations' => false
-          }
+          Learning360::ProgramSession.new(
+            _id: '5ff5787ad215535086122c48',
+            author: 'cath.djian1@gmail.com',
+            endDate: '2021-01-31T08:44:00.000Z',
+            hasUserLimit: false,
+            name: 'parcours test',
+            programTemplate: '5f58f89755fcd368997fbcf9',
+            skills: [],
+            startDate: '2021-01-06T08:44:00.000Z',
+            tutors: ['cath.djian1@gmail.com'],
+            description: '',
+            programDuration: nil,
+            sessionCustom: '',
+            templateCustom: '',
+            validateRegistrations: false
+          )
         ]
       )
   end
@@ -76,16 +76,16 @@ describe Sync360ZedentalService do
       create(
         :group,
         lms_data: {
-          '_id' => '5f760c123b0aa8974e155335',
-          'name' => 'Les auteurs zedental avant update'
+          _id: '5f760c123b0aa8974e155335',
+          name: 'Les auteurs zedental avant update'
         }
       )
       create(
         :program,
         :with_group,
         lms_data: {
-          '_id' => '5f58f89755fcd368997fbcf9',
-          'name' => 'La Parodontologie avant update'
+          _id: '5f58f89755fcd368997fbcf9',
+          name: 'La Parodontologie avant update'
         }
       )
       setup_lms_calls_mocks
