@@ -1,10 +1,10 @@
 .heading1 {
-  @apply text-2xl font-bold font-sans text-gray-900 lg:text-4xl lg:leading-tight my-12;
+  @apply text-2xl font-bold font-sans text-gray-900 lg:text-4xl my-12;
+  line-height: 3.5rem;
 }
 
 .heading2 {
   @apply text-3xl font-bold font-sans mb-6 leading-tight text-gray-900;
-
 }
 
 .heading3 {

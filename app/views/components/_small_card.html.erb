@@ -6,12 +6,12 @@
 
   <!--CATEGORY-->
   <div class="p-6 sm:p-8">
-    <%= link_to_category_tag program.category.name, "singular" %>
+    <%= link_to_category_tag program.category.name, "singular", 'ml-0 mb-2' %>
 
     <!--TITLE-->
-    <div class="h-20 mb-4 flex items-center">
+    <div class="h-20 mb-4 flex">
       <%= link_to program_path(program) do %>
-        <h3 class="text-md font-bold trunc trunc-3">
+        <h3 class="text-md leading-5 font-bold trunc trunc-3">
           <%= program.title %>
         </h3>
       <% end %>
