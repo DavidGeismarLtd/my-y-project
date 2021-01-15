@@ -22,7 +22,7 @@ module.exports = {
       gray: {
         100: '#FFFFFF',
         200: '#FFFAFC',
-        800: '#3C3C3C',
+        800: '#14233A',
         900: '#140027',
       },
       green: {

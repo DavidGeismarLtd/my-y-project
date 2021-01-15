@@ -1,5 +1,5 @@
 .boxed {
-  @apply container sm:mx-4 md:mx-auto ;
+  @apply container sm:px-4 md:mx-auto ;
 }
 
 .boxed-cards {
