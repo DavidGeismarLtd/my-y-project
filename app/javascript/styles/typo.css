@@ -1,44 +1,26 @@
 .heading1 {
-  @apply text-2xl font-bold font-sans text-gray-900 lg:text-4xl my-12;
-  line-height: 3.5rem;
+  @apply text-2xl font-bold font-sans text-gray-900 lg:text-4xl my-12 leading-none;
 }
 
 .heading2 {
-  @apply text-3xl font-bold font-sans mb-6 leading-tight text-gray-900;
+  @apply text-3xl font-bold font-sans mb-6 leading-tight text-gray-900 leading-none;
 }
 
 .heading3 {
-  @apply text-xl font-bold font-sans leading-10 text-gray-900;
+  @apply text-xl font-bold font-sans leading-8 text-gray-900 leading-none;
 }
 
 .subtitle-body-large {
   @apply font-light text-lg text-gray-900;
 }
 
-.body {
-
-}
-
 .small {
   @apply font-medium text-sm
-}
-
-.small-bold {
-
-}
-
-.pre-title {
-
-}
-
-.button-text {
-
 }
 
 .link {
   @apply underline text-base font-sans font-bold;
 }
-
 
 .max-w-prose {
   max-width: 65ch;

@@ -9,7 +9,7 @@
         <%= image_tag(url_for_image(@program, :image_cover), class: "object-cover w-full h-full absolute top-0") %>
       </div>
       <%= link_to_category_tag  @program.category.name, "singular" %>
-      <h1 class="heading1 leading-tight mt-1"><%= @program.title.capitalize %></h1>
+      <h1 class="heading1 mt-1"><%= @program.title.capitalize %></h1>
       <h2 class="subtitle-body-large mb-8"><%= @program.headline.capitalize %></h2>
     </div>
 
@@ -82,7 +82,7 @@
             <div><%= @program.author&.headline %></div>
           </div>
         </div>
-        <div class="mb-8 small">
+        <div class="mb-8">
           <%= sanitize @program.author.bio %>
         </div>
       </div>
