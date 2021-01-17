@@ -37,7 +37,7 @@ gem 'learning_360', git: "git://github.com/DavidGeismarLtd/learning_360.git", br
 
 gem 'jwt'
 
-gem "sentry-ruby"
+gem 'sentry-ruby'
 
 # Use Active Storage variant
 # gem 'image_processing', '~> 1.2'

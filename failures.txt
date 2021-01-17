@@ -1,5 +1,8 @@
 example_id                                               | status | run_time        |
 -------------------------------------------------------- | ------ | --------------- |
+./spec/features/buy_a_program_spec.rb[1:1:1:1]           | passed | 12.34 seconds   |
+./spec/features/buy_a_program_spec.rb[1:2:1:1]           | passed | 11.07 seconds   |
+./spec/features/buy_a_program_spec.rb[1:3:1:1]           | passed | 16.21 seconds   |
 ./spec/services/sync_360_zedental_service_spec.rb[1:1:1] | passed | 0.13745 seconds |
 ./spec/services/sync_360_zedental_service_spec.rb[1:1:2] | passed | 0.06757 seconds |
 ./spec/services/sync_360_zedental_service_spec.rb[1:1:3] | passed | 0.07889 seconds |

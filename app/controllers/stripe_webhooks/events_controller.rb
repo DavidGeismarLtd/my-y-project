@@ -32,11 +32,11 @@ class StripeWebhooks::EventsController < ApplicationController
     end
   end
 
-  def verify_signature request
+  def verify_signature(_request)
     event(payload, sig_header)
   end
 
-  def event payload, sig_header
+  def event(payload, sig_header)
     @event ||= Stripe::Webhook.construct_event(
       payload, sig_header, ENV.fetch('STRIPE_WEBHOOK_SECRET')
     )

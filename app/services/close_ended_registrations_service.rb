@@ -10,12 +10,7 @@ class CloseEndedRegistrationsService
     private
 
     def close(registration)
-      registration.mark_as_closed! if remove_user_from_session(registration)
-    end
-
-    def remove_user_from_session(_registration)
-      # TODO, call 360 API to remove user from group
-      true
+      registration.mark_as_closed! if registration.remove_user_from_session
     end
   end
 end

@@ -1,6 +1,4 @@
 class Registration < ApplicationRecord
-  DEFAULT_DURATION = 1.month.freeze
-
   belongs_to :user
   belongs_to :program
 
@@ -10,20 +8,36 @@ class Registration < ApplicationRecord
   scope :closed, -> { where.not(closed_at: nil) }
   scope :ended, -> { where('end_date < ?', Time.current) }
 
-  def create_with_360(*args)
-    create(args)
-    add_user_to_group
+  def self.create_with_360(args)
+    create(args).tap(&:add_user_to_group)
+  end
+
+  def self.default_duration(program)
+    program.category.name == 'dpc' ? 1.month : 1.year
   end
 
   def mark_as_closed!
     update(closed_at: Time.current)
   end
 
-  private
-
   def add_user_to_group
-    # TODO, get group id
-    # TODO, Add user to group
-    # AddUserTo360LearningGroupService.call(group_id, user.email)
+    AddUserTo360LearningGroupService.call(
+      program: program,
+      user: user
+    )
+  end
+
+  def remove_user_from_group
+    RemoveUserFrom360LearningGroupService.call(
+      program: program,
+      user: user
+    )
+  end
+
+  def remove_user_from_session
+    RemoveUserFrom360LearningSessionService.call(
+      program: program,
+      user: user
+    )
   end
 end

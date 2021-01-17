@@ -1,0 +1,46 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://apifeed.sellsy.com/0/
+    body:
+      encoding: US-ASCII
+      string: request=1&io_mode=json&do_in=%7B%22method%22%3A%22Catalogue.create%22%2C%22params%22%3A+%7B%22type%22%3A%22service%22%2C%22service%22%3A%7B%22name%22%3A%22Formation+1%22%2C%22tradename%22%3A%22Formation+1%22%2C%22unitAmount%22%3A2000%2C%22unitAmountIsTaxesFree%22%3A%22Y%22%2C%22actif%22%3A%22Y%22%2C%22unit%22%3A%22forfaitaire%22%2C%22taxrate%22%3A%220%2C00%22%7D%7D%7D
+    headers:
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+      User-Agent:
+      - Ruby
+      Host:
+      - apifeed.sellsy.com
+      Authorization:
+      - OAuth oauth_callback="zedendal.com%2Fauth", oauth_consumer_key="6bf385502cc85bd6ffbb32a3f78cca780c026141",
+        oauth_nonce="93117cf20c853cf3b3ef550cb1464fd6", oauth_signature="b3bf59381738ace6bb5ca63e236d66c96cd15325%26bc9209240d593c492b074d0203b928f0c2a86ea8",
+        oauth_signature_method="PLAINTEXT", oauth_timestamp="1610912480", oauth_token="86a6eedb6f9105eecc2b63b8e3c35834e7e1dc48",
+        oauth_version="1.0"
+      Content-Type:
+      - application/x-www-form-urlencoded; charset=utf-8
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Server:
+      - nginx
+      Date:
+      - Sun, 17 Jan 2021 19:41:21 GMT
+      Content-Type:
+      - application/json; encoding=utf-8
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Keep-Alive:
+      - timeout=10
+    body:
+      encoding: UTF-8
+      string: '{"response":{"service_id":9009334},"error":"","status":"success"}'
+  recorded_at: Sun, 17 Jan 2021 19:41:21 GMT
+recorded_with: VCR 6.0.0

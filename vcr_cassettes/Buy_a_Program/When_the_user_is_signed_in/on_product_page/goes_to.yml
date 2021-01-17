@@ -1,0 +1,244 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://apifeed.sellsy.com/0/
+    body:
+      encoding: US-ASCII
+      string: request=1&io_mode=json&do_in=%7B%22method%22%3A%22Catalogue.create%22%2C%22params%22%3A+%7B%22type%22%3A%22service%22%2C%22service%22%3A%7B%22name%22%3A%22Formation+1%22%2C%22tradename%22%3A%22Formation+1%22%2C%22unitAmount%22%3A2322%2C%22unitAmountIsTaxesFree%22%3A%22Y%22%2C%22actif%22%3A%22Y%22%2C%22unit%22%3A%22forfaitaire%22%2C%22taxrate%22%3A%220%2C00%22%7D%7D%7D
+    headers:
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+      User-Agent:
+      - Ruby
+      Host:
+      - apifeed.sellsy.com
+      Authorization:
+      - OAuth oauth_callback="zedendal.com%2Fauth", oauth_consumer_key="6bf385502cc85bd6ffbb32a3f78cca780c026141",
+        oauth_nonce="c5fef54fa49dcbecd0ca8bfcad3a62e5", oauth_signature="b3bf59381738ace6bb5ca63e236d66c96cd15325%26bc9209240d593c492b074d0203b928f0c2a86ea8",
+        oauth_signature_method="PLAINTEXT", oauth_timestamp="1610912528", oauth_token="86a6eedb6f9105eecc2b63b8e3c35834e7e1dc48",
+        oauth_version="1.0"
+      Content-Type:
+      - application/x-www-form-urlencoded; charset=utf-8
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Server:
+      - nginx
+      Date:
+      - Sun, 17 Jan 2021 19:42:08 GMT
+      Content-Type:
+      - application/json; encoding=utf-8
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Keep-Alive:
+      - timeout=10
+    body:
+      encoding: UTF-8
+      string: '{"response":{"service_id":9009335},"error":"","status":"success"}'
+  recorded_at: Sun, 17 Jan 2021 19:42:08 GMT
+- request:
+    method: post
+    uri: https://api.stripe.com/v1/customers
+    body:
+      encoding: UTF-8
+      string: email=valencia_willms%40crooks.org&name=Tesla+Maxence+Carpentier&address[line1]=1+xxx+street&address[line2]=&address[city]=SF&address[country]=FR&address[postal_code]=123456
+    headers:
+      User-Agent:
+      - Stripe/v1 RubyBindings/5.23.1
+      Authorization:
+      - Bearer <STRIPE_SECRET_KEY>
+      Content-Type:
+      - application/x-www-form-urlencoded
+      Stripe-Version:
+      - '2020-08-27'
+      X-Stripe-Client-User-Agent:
+      - '{"bindings_version":"5.23.1","lang":"ruby","lang_version":"2.6.6 p146 (2020-03-31)","platform":"x86_64-darwin17","engine":"ruby","publisher":"stripe","uname":"Darwin
+        MacBook-Pro-de-manu.local 20.1.0 Darwin Kernel Version 20.1.0: Sat Oct 31
+        00:07:11 PDT 2020; root:xnu-7195.50.7~2/RELEASE_X86_64 x86_64","hostname":"MacBook-Pro-de-manu.local"}'
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Server:
+      - nginx
+      Date:
+      - Sun, 17 Jan 2021 19:43:47 GMT
+      Content-Type:
+      - application/json
+      Content-Length:
+      - '718'
+      Connection:
+      - keep-alive
+      Access-Control-Allow-Credentials:
+      - 'true'
+      Access-Control-Allow-Methods:
+      - GET, POST, HEAD, OPTIONS, DELETE
+      Access-Control-Allow-Origin:
+      - "*"
+      Access-Control-Expose-Headers:
+      - Request-Id, Stripe-Manage-Version, X-Stripe-External-Auth-Required, X-Stripe-Privileged-Session-Required
+      Access-Control-Max-Age:
+      - '300'
+      Cache-Control:
+      - no-cache, no-store
+      Request-Id:
+      - req_KvCVhbjRYbNKk6
+      Stripe-Version:
+      - '2020-08-27'
+      X-Stripe-C-Cost:
+      - '0'
+      Strict-Transport-Security:
+      - max-age=31556926; includeSubDomains; preload
+    body:
+      encoding: UTF-8
+      string: |
+        {
+          "id": "cus_ImFfEFnip7KhMu",
+          "object": "customer",
+          "address": {
+            "city": "SF",
+            "country": "FR",
+            "line1": "1 xxx street",
+            "line2": "",
+            "postal_code": "123456",
+            "state": null
+          },
+          "balance": 0,
+          "created": 1610912627,
+          "currency": null,
+          "default_source": null,
+          "delinquent": false,
+          "description": null,
+          "discount": null,
+          "email": "valencia_willms@crooks.org",
+          "invoice_prefix": "F49D330A",
+          "invoice_settings": {
+            "custom_fields": null,
+            "default_payment_method": null,
+            "footer": null
+          },
+          "livemode": false,
+          "metadata": {
+          },
+          "name": "Tesla Maxence Carpentier",
+          "phone": null,
+          "preferred_locales": [
+
+          ],
+          "shipping": null,
+          "tax_exempt": "none"
+        }
+  recorded_at: Sun, 17 Jan 2021 19:43:47 GMT
+- request:
+    method: post
+    uri: https://api.stripe.com/v1/checkout/sessions
+    body:
+      encoding: UTF-8
+      string: customer=cus_ImFfEFnip7KhMu&payment_method_types[0]=card&line_items[0][price_data][currency]=eur&line_items[0][price_data][product_data][name]=Formation+1&line_items[0][price_data][unit_amount]=303700&line_items[0][quantity]=1&mode=payment&success_url=http%3A%2F%2F127.0.0.1%3A60014%2Fmerci&cancel_url=http%3A%2F%2F127.0.0.1%3A60014%2Ffaq&locale=fr&submit_type=pay&metadata[user_id]=1&metadata[product_ids]=1
+    headers:
+      User-Agent:
+      - Stripe/v1 RubyBindings/5.23.1
+      Authorization:
+      - Bearer <STRIPE_SECRET_KEY>
+      Content-Type:
+      - application/x-www-form-urlencoded
+      X-Stripe-Client-Telemetry:
+      - '{"last_request_metrics":{"request_id":"req_KvCVhbjRYbNKk6","request_duration_ms":441}}'
+      Stripe-Version:
+      - '2020-08-27'
+      X-Stripe-Client-User-Agent:
+      - '{"bindings_version":"5.23.1","lang":"ruby","lang_version":"2.6.6 p146 (2020-03-31)","platform":"x86_64-darwin17","engine":"ruby","publisher":"stripe","uname":"Darwin
+        MacBook-Pro-de-manu.local 20.1.0 Darwin Kernel Version 20.1.0: Sat Oct 31
+        00:07:11 PDT 2020; root:xnu-7195.50.7~2/RELEASE_X86_64 x86_64","hostname":"MacBook-Pro-de-manu.local"}'
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Server:
+      - nginx
+      Date:
+      - Sun, 17 Jan 2021 19:43:48 GMT
+      Content-Type:
+      - application/json
+      Content-Length:
+      - '928'
+      Connection:
+      - keep-alive
+      Access-Control-Allow-Credentials:
+      - 'true'
+      Access-Control-Allow-Methods:
+      - GET, POST, HEAD, OPTIONS, DELETE
+      Access-Control-Allow-Origin:
+      - "*"
+      Access-Control-Expose-Headers:
+      - Request-Id, Stripe-Manage-Version, X-Stripe-External-Auth-Required, X-Stripe-Privileged-Session-Required
+      Access-Control-Max-Age:
+      - '300'
+      Cache-Control:
+      - no-cache, no-store
+      Request-Id:
+      - req_HsZYbFvopLvkEN
+      Stripe-Version:
+      - '2020-08-27'
+      X-Stripe-C-Cost:
+      - '1'
+      Strict-Transport-Security:
+      - max-age=31556926; includeSubDomains; preload
+    body:
+      encoding: UTF-8
+      string: |
+        {
+          "id": "cs_test_a11yZNPokxzXx7B9hOu7keZ3fek6mRUkFXehvOLbLLLp1lBJdiGMJzwj6B",
+          "object": "checkout.session",
+          "allow_promotion_codes": null,
+          "amount_subtotal": 303700,
+          "amount_total": 303700,
+          "billing_address_collection": null,
+          "cancel_url": "http://127.0.0.1:60014/faq",
+          "client_reference_id": null,
+          "currency": "eur",
+          "customer": "cus_ImFfEFnip7KhMu",
+          "customer_details": null,
+          "customer_email": null,
+          "livemode": false,
+          "locale": "fr",
+          "metadata": {
+            "user_id": "1",
+            "product_ids": "1"
+          },
+          "mode": "payment",
+          "payment_intent": "pi_1IAhA7DBfJBeJQkDFBgFrfa0",
+          "payment_method_types": [
+            "card"
+          ],
+          "payment_status": "unpaid",
+          "setup_intent": null,
+          "shipping": null,
+          "shipping_address_collection": null,
+          "submit_type": "pay",
+          "subscription": null,
+          "success_url": "http://127.0.0.1:60014/merci",
+          "total_details": {
+            "amount_discount": 0,
+            "amount_tax": 0
+          }
+        }
+  recorded_at: Sun, 17 Jan 2021 19:43:48 GMT
+recorded_with: VCR 6.0.0

@@ -4,7 +4,7 @@ class OrderFulfillment
   end
 
   class << self
-    def perform *args
+    def perform(*args)
       new(*args).perform
     end
   end
@@ -28,18 +28,26 @@ class OrderFulfillment
     }
     OrderFulfillmentMailer.confirm(order).deliver_now
     Sellsy::ClientFromUser.perform(user)
+    
     # TODO, create a Sellsy invoice
+    Invoice.create
 
-    # Create 360Learning account based on email
-    user_360 = Create360LearningUserService.call(user)
+    user_360 = find_or_create_360_user(user)
     user.update(learning_360_id: user_360._id) if user_360.present?
     now = Time.current
+    program = Product.find(product_id).item
     Registration.create_with_360(
       user: user,
-      program: Product.find(product_id).item,
+      program: program,
       start_date: now,
-      end_date: now + Registration::DEFAULT_DURATION
+      end_date: now + Registration.default_duration(program)
     )
+  end
+
+  private
+
+  def find_or_create_360_user(user)
+    FindOrCreate360LearningUserService.call(user)
   end
 end
 # details = Stripe::PaymentIntent.retrieve(@checkout_session.payment_intent).charges.data[0].billing_details
