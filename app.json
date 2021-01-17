@@ -1,10 +1,10 @@
 {
-  "buildpacks": [
-    { "url": "heroku/ruby" },
-    { "url": "heroku/google-chrome" }
-  ],
   "environments": {
     "test": {
+      "buildpacks": [
+        { "url": "heroku/ruby" },
+        { "url": "heroku/google-chrome" }
+      ],
       "addons": ["heroku-postgresql:in-dyno"]
     }
   }
