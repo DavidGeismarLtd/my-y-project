@@ -3,6 +3,7 @@
     "test": {
       "buildpacks": [
         { "url": "heroku/ruby" },
+        { "url": "heroku/chromedriver"},
         { "url": "heroku/google-chrome" }
       ],
       "addons": ["heroku-postgresql:in-dyno"]
