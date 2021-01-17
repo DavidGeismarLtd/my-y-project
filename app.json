@@ -1,7 +1,7 @@
 {
   "buildpacks": [
     { "url": "heroku/ruby" },
-    { "url": "heroku/google-chrome" },
+    { "url": "heroku/google-chrome" }
   ],
   "environments": {
     "test": {

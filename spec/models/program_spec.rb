@@ -1,15 +1,16 @@
+# frozen_string_literal: true
+
 require 'rails_helper'
 
 RSpec.describe Program, type: :model do
-
   describe '.create_or_update_from_360' do
     let(:lms_program) do
-      {
-        '_id' => '5f58f89755fcd368997fbcf9',
-        'name' => "Parodontologie\n",
-        'description' => 'Un cours de parodonto',
-        'author' => 'test_author@gmail.com'
-      }
+      Learning360::ProgramTemplate.new({
+                                         '_id' => '5f58f89755fcd368997fbcf9',
+                                         'name' => "Parodontologie\n",
+                                         'description' => 'Un cours de parodonto',
+                                         'author' => 'test_author@gmail.com'
+                                       })
     end
     before do
       existing_program
@@ -21,7 +22,7 @@ RSpec.describe Program, type: :model do
         create(
           :program,
           lms_data: {
-            "_id" => "5f58f89755fcd368997fbcf9"
+            '_id' => '5f58f89755fcd368997fbcf9'
           }
         )
       end
