@@ -50,7 +50,7 @@ class Sellsy::ClientFromUser
   end
 
   def contact_name
-    company_name || user_full_name
+    company_name.present? ? company_name : user_full_name
   end
 
   def company_name
