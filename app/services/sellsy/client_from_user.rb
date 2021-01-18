@@ -10,6 +10,9 @@ class Sellsy::ClientFromUser
   def perform
     update_user(create_sellsy_client) unless @user.sellsy_client_id.present?
     @sellsy_client = fetch_sellsy_client(@user.sellsy_client_id)
+  rescue StandardError => e
+    # TODO, remove this when sentry is fixed
+    Sentry.capture_exception(e)
   end
 
   class << self
