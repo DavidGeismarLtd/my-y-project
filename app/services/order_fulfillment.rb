@@ -26,11 +26,11 @@ class OrderFulfillment
       payment_status: checkout_session.payment_status,
       product_id: product_id
     }
-    OrderFulfillmentMailer.confirm(order).deliver_now
+    # OrderFulfillmentMailer.confirm(order).deliver_now
     Sellsy::ClientFromUser.perform(user)
-    
+
     # TODO, create a Sellsy invoice
-    Invoice.create
+    # Invoice.create
 
     user_360 = find_or_create_360_user(user)
     user.update(learning_360_id: user_360._id) if user_360.present?
