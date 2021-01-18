@@ -13,7 +13,7 @@ class Create360LearningUserService
       mail: user.email,
       firstName: user.first_name,
       lastName: user.last_name,
-      sendCredentials: false
+      sendCredentials: true
     )
   rescue RuntimeError => e
     raise e unless e.message == "user_already_exists"
