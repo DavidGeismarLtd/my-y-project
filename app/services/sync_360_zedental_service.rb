@@ -12,6 +12,7 @@ class Sync360ZedentalService
     ActiveRecord::Base.transaction { sync_resources }
     Rails.logger.info 'Finished sync 360 --> Zedental'
     { success: 'Import Successfull' }
+    test_error
   rescue StandardError => e
     Sentry.capture_exception(e)
     { error: e.message }
