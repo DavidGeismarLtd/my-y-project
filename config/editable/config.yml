@@ -143,7 +143,7 @@ pages:
         value: Les contributeurs scientifiques
       scientific_expertise_contributors_description:
         kind: text
-        value: L’ADN de Zedental est sa capacité à mobiliser les ressources scientifiques les plus expertes pour délivrer des formations à haute valeur scientifique, dans les standards d’e-learning intégrant les outils d’ingénierie pédagogique les plus modernes facilitant l’acquisition des connaissances.Les auteurs et contributeurs scientifiques sont des Chirurgiens dentistes spécialistes, ou de spécialités médicales connexes, Chirurgien maxillo-facial et plastique, Dermatologiste, ORL, 
+        value: L’ADN de Zedental est sa capacité à mobiliser les ressources scientifiques les plus expertes pour délivrer des formations à haute valeur scientifique, dans les standards d’e-learning intégrant les outils d’ingénierie pédagogique les plus modernes facilitant l’acquisition des connaissances.Les auteurs et contributeurs scientifiques sont des Chirurgiens dentistes spécialistes, ou de spécialités médicales connexes, Chirurgien maxillo-facial et plastique, Dermatologiste, ORL,
   contact:
     description: Contact pages
     fields:
@@ -189,3 +189,24 @@ pages:
       dpc_program_info:
         kind: text
         value: Pris en charge 100%
+  thank_you:
+    description: success payment page
+    fields:
+      thank_you_title:
+        kind: text
+        value: Merci
+      thank_you_subtitle:
+        kind: text
+        value: Votre paiement a bien été pris en compte, vous allez pouvoir accéder à votre formation.
+      thank_you_block_title_1:
+        kind: text
+        value: Comment acceder à votre formation ?
+      thank_block_description_1:
+        kind: text
+        value: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras ex felis, sollicitudin hendrerit elit a, scelerisque fringilla odio. Nunc dapibus viverra libero, efficitur malesuada felis gravida et. Nunc ut metus nec leo venenatis fringilla.
+      thank_you_block_title_2:
+        kind: text
+        value: Support et autres informations utiles
+      thank_you_block_description_2:
+        kind: text
+        value: Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
