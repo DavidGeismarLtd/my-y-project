@@ -1,10 +1,14 @@
 
 import 'swiper/swiper-bundle.css';
 // import Swiper JS
-import Swiper, { Pagination } from 'swiper';
+import Swiper, { Pagination, Autoplay } from 'swiper';
+Swiper.use([Autoplay])
 Swiper.use([Pagination]);
 document.addEventListener("turbolinks:load", function(event) {
   const swiperDesktop = new Swiper('.swiper-container-desktop', {
+    autoplay: {
+      delay: 5000,
+    },
     pagination: {
       el: '.swiper-pagination',
       clickable: true,
@@ -20,6 +24,9 @@ document.addEventListener("turbolinks:load", function(event) {
   });
 
   const swiperMobile = new Swiper('.swiper-container-mobile', {
+    autoplay: {
+      delay: 5000,
+    },
     slidesPerView: 1,
     spaceBetween: 20,
     breakpoints: {
