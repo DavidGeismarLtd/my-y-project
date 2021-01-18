@@ -20,7 +20,7 @@
 <section class='px-8 lg:py-24 lg:px-48'>
   <h2 class='heading2 text-gray-900 my-2' <%= data_editables @editables['program_category_section_title']  %>><%= sanitize @editables['program_category_section_title'].value %></h2>
   <div class="lg:flex lg:flex-row mt-8">
-    <% @categories.each do |category| %>
+    <% @categories.order(:order).each do |category| %>
       <%= render 'components/card' do %>
         <div>
           <div class="flex flex-row text-gray-200 font-bold">

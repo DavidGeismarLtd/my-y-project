@@ -18,7 +18,8 @@ class CategoryDashboard < Administrate::BaseDashboard
     long_description: Field::Trix,
     created_at: Field::DateTime,
     updated_at: Field::DateTime,
-    subtitle: Field::String
+    subtitle: Field::String,
+    order: Field::Number,
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -30,6 +31,7 @@ class CategoryDashboard < Administrate::BaseDashboard
     programs
     id
     name
+    order
     description
     home_description
     long_description
@@ -42,6 +44,7 @@ class CategoryDashboard < Administrate::BaseDashboard
     id
     name
     description
+    order
     home_description
     long_description
     created_at
@@ -54,6 +57,7 @@ class CategoryDashboard < Administrate::BaseDashboard
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
     programs
+    order
     description
     home_description
     long_description
