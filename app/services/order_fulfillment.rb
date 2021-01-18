@@ -42,6 +42,9 @@ class OrderFulfillment
       start_date: now,
       end_date: now + Registration.default_duration(program)
     )
+  rescue StandardError => e
+    Sentry.capture_exception(e)
+    raise e
   end
 
   private
