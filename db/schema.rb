@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_01_13_212418) do
+ActiveRecord::Schema.define(version: 2021_01_18_165659) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -83,6 +83,7 @@ ActiveRecord::Schema.define(version: 2021_01_13_212418) do
     t.string "subtitle"
     t.text "long_description"
     t.text "home_description"
+    t.integer "position"
   end
 
   create_table "editable_fields", force: :cascade do |t|
