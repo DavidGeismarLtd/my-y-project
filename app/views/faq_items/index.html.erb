@@ -5,7 +5,7 @@
       <% @faq_items.each do |item| %>
         <div x-data="{ open: false }" class="p-4">
           <div @click="open = !open">
-            <h2 class="heading3 mb-6 flex items-center cursor-pointer">
+            <h2 class="heading3 text-lg mb-6 flex items-center cursor-pointer">
               <div x-show="!open"><%= svg_icon('plus', 'inline stroke-current text-gray-400 w-8 h-8 mr-4') %></div>
               <div x-show="open"><%= svg_icon('plus', 'inline stroke-current text-gray-400 w-8 h-8 mr-4 transform rotate-45') %></div>
               <%= item.question %>
@@ -20,7 +20,7 @@
             x-transition:leave-start="opacity-100 transform scale-100"
             x-transition:leave-end="opacity-0 transform scale-90"
           >
-            <p class="ml-12 text-md"><%= item.answer %></p>
+            <p class="ml-12 text-base"><%= item.answer %></p>
           </div>
         </div>
       <% end %>
