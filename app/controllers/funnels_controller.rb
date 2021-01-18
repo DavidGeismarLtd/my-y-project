@@ -15,6 +15,7 @@ class FunnelsController < ApplicationController
     when :ready_to_checkout
       respond_to do |format|
         format.js { render :checkout, locals: { stripe_session: stripe_session } }
+        format.html { render :redirect_to_checkout, locals: { stripe_session: stripe_session } }
       end
     end
   end
