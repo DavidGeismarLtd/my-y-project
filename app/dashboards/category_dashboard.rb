@@ -19,7 +19,7 @@ class CategoryDashboard < Administrate::BaseDashboard
     created_at: Field::DateTime,
     updated_at: Field::DateTime,
     subtitle: Field::String,
-    order: Field::Number,
+    position: Field::Number,
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -31,7 +31,7 @@ class CategoryDashboard < Administrate::BaseDashboard
     programs
     id
     name
-    order
+    position
     description
     home_description
     long_description
@@ -44,7 +44,7 @@ class CategoryDashboard < Administrate::BaseDashboard
     id
     name
     description
-    order
+    position
     home_description
     long_description
     created_at
@@ -57,7 +57,7 @@ class CategoryDashboard < Administrate::BaseDashboard
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
     programs
-    order
+    position
     description
     home_description
     long_description

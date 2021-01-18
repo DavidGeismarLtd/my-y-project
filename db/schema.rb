@@ -83,7 +83,7 @@ ActiveRecord::Schema.define(version: 2021_01_18_165659) do
     t.string "subtitle"
     t.text "long_description"
     t.text "home_description"
-    t.integer "order"
+    t.integer "position"
   end
 
   create_table "editable_fields", force: :cascade do |t|
@@ -169,7 +169,6 @@ ActiveRecord::Schema.define(version: 2021_01_18_165659) do
     t.string "kind"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.string "path"
   end
 
   create_table "products", force: :cascade do |t|
