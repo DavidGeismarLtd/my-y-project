@@ -1,15 +1,3 @@
-.boxed-cards {
-  @apply px-8;
-}
-
-@media screen and (min-width: 1024px) {
-  .boxed-cards {
-    @apply px-32;
-  }
-}
-
-@media screen and (min-width: 1280px) {
-  .boxed-cards {
-    @apply px-48;
-  }
+.boxed {
+  @apply container mx-auto px-4
 }
