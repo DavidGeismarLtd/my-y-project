@@ -53,7 +53,7 @@
   </div>
 </section>
 <section class='px-8 lg:px-48 py-24'>
-  <h3 class="heading3 mb-6 text-gray-900" <%= data_editables @editables['value_section_title']  %>><%= sanitize @editables['value_section_title'].value %></h3>
+  <h3 class="heading2 mb-6 text-gray-900" <%= data_editables @editables['value_section_title']  %>><%= sanitize @editables['value_section_title'].value %></h3>
   <div class="grid grid-cols-1 lg:grid-cols-2 mt-20">
     <% StaticPages::Values::ICONS.each_with_index do |icon, index| %>
        <%= render 'components/title_and_description',
