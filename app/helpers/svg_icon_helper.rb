@@ -1,5 +1,5 @@
 module SvgIconHelper
-  def svg_icon(name,  classes = "", width = nil, height = nil, fill = "none", stroke = "")
+  def svg_icon(name, classes = "", width = nil, height = nil, fill = "none", stroke = "")
     svg_str = File.read(
       File.join(
         Rails.root,
