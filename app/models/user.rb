@@ -8,7 +8,7 @@ class User < ApplicationRecord
   has_many :invoices, dependent: :nullify
   has_one :address, dependent: :destroy
   has_many :registrations
-  has_many :legal_notice_acceptances
+  has_many :legal_notice_acceptances, dependent: :destroy
 
   def full_name
     "#{first_name} #{last_name}"
