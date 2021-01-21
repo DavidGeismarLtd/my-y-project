@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 class User < ApplicationRecord
+  after_create :create_sellsy_client
   devise :invitable, :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable
   validates :first_name, :last_name, presence: true
@@ -16,5 +17,14 @@ class User < ApplicationRecord
 
   def current_legal_notice_acceptance
     legal_notice_acceptances.last
+  end
+
+  private
+
+  def create_sellsy_client
+    Sellsy::ClientFromUser.perform(self)
+  rescue StandardError => e
+    Rails.logger.error 'Failed to create Sellsy Client'
+    Sentry.capture_exception(e)
   end
 end

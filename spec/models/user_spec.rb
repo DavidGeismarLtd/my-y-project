@@ -13,4 +13,30 @@ RSpec.describe User, type: :model do
       end
     end
   end
+
+  describe 'Callbacks' do
+    describe 'after_create' do
+      let(:user) { create(:user) }
+      subject { user }
+      context 'when sellsy server is ok' do
+        it 'creates a Sellsy Client' do
+          client_from_user_service = double
+          allow(Sellsy::ClientFromUser).to receive(:new) { client_from_user_service }
+          expect(client_from_user_service).to receive(:perform)
+          user
+        end
+      end
+
+      context 'when Sellsy server is ko'do
+        it 'does not create the Sellsy and notifies sentry' do
+          client_from_user_service = double
+          random_error = RuntimeError.new('cannot create Sellsy client for some reason')
+          allow(Sellsy::ClientFromUser).to receive(:new) { client_from_user_service }
+          allow(client_from_user_service).to receive(:perform).and_raise(random_error)
+          expect(Sentry).to receive(:capture_exception).with(random_error)
+          user
+        end
+      end
+    end
+  end
 end
