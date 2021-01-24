@@ -17,7 +17,9 @@ module.exports = {
       black: '#E2E2E2',
       white: '#FFFFFF',
       bluegray: {
+        100: '#F7FAFC',
         800: '#2D3748',
+        900: '#1A202C'
       },
       gray: {
         100: '#FFFFFF',
@@ -537,7 +539,7 @@ module.exports = {
       default: 'background-color, border-color, color, fill, stroke, opacity, box-shadow, transform',
       colors: 'background-color, border-color, color, fill, stroke',
       opacity: 'opacity',
-      shadow: 'box-shadow',
+      shadow: 'box-s5hadow',
       transform: 'transform',
     },
     transitionTimingFunction: {

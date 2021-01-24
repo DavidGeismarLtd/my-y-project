@@ -1,6 +1,22 @@
 
 <% title "Formation #{@program.title}" %>
-
+<div class="h-24 w-full bottom-0 bg-brand-400 flex justify-around items-center lg:hidden fixed z-50 show-on-scroll" id="buy-me-mobile">
+  <div class="text-gray-200 text-lg">
+    <%= @program.price_in_euros %> €
+  </div>
+  <div>
+    <%= link_to(
+        'ACHETER',
+        checkout_path(add_to_cart: { product_id: @program.id }),
+        id: 'buy-cta-mobile',
+        class: 'cursor-pointer btn bg-bluegray-100 text-bluegray-900',
+        data: { 'program-id': @program.id },
+        remote: ready_to_checkout?,
+        method: :post
+      )
+    %>
+  </div>
+</div>
 <div class="boxed mt-12">
   <div class="flex lg:flex-row flex-wrap">
       <!-- En tête ---->
@@ -126,7 +142,11 @@
 <% if ready_to_checkout? %>
   <% content_for :head do %>
     <script src="https://js.stripe.com/v3/"></script>
+    <%= javascript_pack_tag('buy_me_on_scroll_program', 'data-turbolinks-track': 'reload' ) %>
     <%= javascript_pack_tag('stripe', 'data-turbolinks-track': 'reload' ) %>
-
+  <% end %>
+<% else %>
+  <% content_for :head do %>
+    <%= javascript_pack_tag('buy_me_on_scroll_program', 'data-turbolinks-track': 'reload' ) %>
   <% end %>
 <% end %>

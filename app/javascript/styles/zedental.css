@@ -84,3 +84,7 @@ li {
 input[type=file][data-direct-upload-url][disabled] {
   display: none;
 }
+
+.show-on-scroll {
+  display: none;
+}
