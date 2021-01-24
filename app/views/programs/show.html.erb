@@ -32,11 +32,12 @@
 
     <!-- Arguments et prix de la formation ---->
     <div class="w-full lg:w-1/3 order-2">
-      <div class="bg-gradient-to-b from-gradient-start to-gradient-end rounded-lg p-8 mb-8">
-        <div class="hidden lg:block text-gray-200 subtitle-body-large text-4xl font-light mb-8">
+      <div class="relative bg-gradient-to-b from-gradient-start to-gradient-end rounded-lg p-8 mb-8">
+        <div class="absolute top-0 left-0 right-0 bottom-0 bg-cover bg-center bg-nor-repeat z-0 bg-fabric"></div>
+        <div class="hidden lg:block text-gray-200 subtitle-body-large text-4xl font-light mb-10 z-10">
           <%= @program.price_in_euros %> €
         </div>
-        <div>
+        <div class='z-10 relative mb-10'>
           <% @program.arguments.each do |argument| %>
             <div class="flex mb-4">
               <div class="mr-4">
@@ -58,17 +59,19 @@
           </div>
         <% end %>
         </div>
-        <%= link_to(
-            'acheter',
-            checkout_path(add_to_cart: { product_id: @program.active_product.id }),
-            id:'buy-cta-desktop',
-            class: 'hidden lg:inline-block btn bg-brand-500 text-gray-200 inline-block mb-8',
-            data: { 'program-id': @program.id },
-            remote: ready_to_checkout?,
-            method: :post
-          )
-        %>
-        <button id="program-callback-open" class="btn bg-gray-900 text-gray-200 inline-block">se faire rappeler</button>
+        <div class="z-10 relative">
+          <%= link_to(
+              'acheter',
+              checkout_path(add_to_cart: { product_id: @program.active_product.id }),
+              id:'buy-cta-desktop',
+              class: 'hidden lg:inline-block btn bg-brand-500 text-gray-200 inline-block mb-4',
+              data: { 'program-id': @program.id },
+              remote: ready_to_checkout?,
+              method: :post
+            )
+          %>
+          <button id="program-callback-open" class="btn bg-gray-900 text-gray-200 inline-block">se faire rappeler</button>
+        </div>
       </div>
     </div>
 

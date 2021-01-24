@@ -3,7 +3,7 @@
 class User < ApplicationRecord
   after_create :create_sellsy_client
   devise :invitable, :database_authenticatable, :registerable,
-         :recoverable, :rememberable, :validatable
+         :recoverable, :rememberable, :validatable, :confirmable
   validates :first_name, :last_name, presence: true
   validates :password, :password_confirmation, presence: true, on: :create
   has_many :invoices, dependent: :nullify
