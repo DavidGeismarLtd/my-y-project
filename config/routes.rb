@@ -17,7 +17,8 @@ Rails.application.routes.draw do
   devise_for(
     :users,
     controllers: {
-      registrations: 'devise_users/registrations'
+      registrations: 'devise_users/registrations',
+      confirmations: 'confirmations'
     },
     path: '',
     path_names: {
