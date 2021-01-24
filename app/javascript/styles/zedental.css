@@ -87,6 +87,7 @@ input[type=file][data-direct-upload-url][disabled] {
 
 .show-on-scroll {
   display: none;
+}
 
 @media screen and (min-width: 1200px) {
   .fixed-container {
