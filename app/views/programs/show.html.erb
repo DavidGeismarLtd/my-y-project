@@ -5,7 +5,7 @@
   <div class="flex lg:flex-row flex-wrap">
       <!-- En tête ---->
     <div class="w-full lg:w-2/3 pr-4 order-1">
-      <div class="rounded-lg overflow-hidden mb-8 pb-red-500 pb-48 relative">
+      <div class="rounded-lg overflow-hidden mb-8 pb-red-500 pb-56 relative">
         <%= image_tag(url_for_image(@program, :image_cover), class: "object-cover w-full h-full absolute top-0") %>
       </div>
       <%= link_to_category_tag  @program.category.name, "singular" %>
@@ -59,7 +59,7 @@
 
     <!-- Description de la formation ---->
     <div class="w-full lg:w-2/3 pr-4 order-3">
-      <h2 class="heading2 mb-8">Description de la formation</h2>
+      <h2 class="heading3 mb-8">Description de la formation</h2>
       <div class="mb-8 max-w-prose prose"><%= sanitize @program.description %></div>
       <div class="flex flex-wrap mb-8">
         <div class="w-full pb-8 lg:pb-0">
