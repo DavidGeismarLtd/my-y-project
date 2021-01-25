@@ -1,13 +1,13 @@
 .heading1 {
-  @apply text-4xl font-bold font-sans text-gray-900 lg:text-4xl my-12 leading-none;
+  @apply text-2xl lg:text-4xl font-bold font-sans text-gray-900 lg:text-4xl my-12 leading-none;
 }
 
 .heading2 {
-  @apply text-2xl font-bold font-sans mb-6 leading-tight text-gray-900 leading-none;
+  @apply text-xl lg:text-2xl font-bold font-sans mb-6 leading-tight text-gray-900 leading-none;
 }
 
 .heading3 {
-  @apply text-xl font-bold font-sans text-gray-900 leading-none;
+  @apply text-lg lg:text-xl font-bold font-sans text-gray-900 leading-none;
 }
 
 .heading4 {
@@ -28,4 +28,16 @@
 
 .max-w-prose {
   max-width: 65ch;
+}
+
+.objectives > ul {
+  list-style: none
+}
+
+.objectives li::before {
+  content: url("../../assets/images/svg/bullet.svg");
+  font-weight: bold;
+  display: inline-block;
+  width: 2rem; /* Also needed for space (tweak if needed) */
+  margin-left: -2rem; /* Also needed for space (tweak if needed) */
 }

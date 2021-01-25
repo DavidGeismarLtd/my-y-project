@@ -34,10 +34,6 @@ ul, ol {
   @apply ml-8;
 }
 
-ul > li {
-  list-style-type: disc;
-}
-
 ol > li {
   list-style-type: decimal;
 }
