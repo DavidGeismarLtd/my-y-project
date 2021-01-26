@@ -9,7 +9,7 @@ RSpec.describe CloseEndedRegistrationsService do
 
     it 'closes ended registrations that are still open' do
       program = double("360_program", '_id': '123456789')
-      allow(LMS_CLIENT).to receive(:get_group_programs).and_return([program])
+      allow(LMS_CLIENT).to receive(:retrieve_group_program_sessions).and_return([program])
       allow(LMS_CLIENT).to receive(:remove_user_from_session).and_return('user removed')
 
       expect { CloseEndedRegistrationsService.call }.to change { Registration.closed.count }.from(0).to(2)

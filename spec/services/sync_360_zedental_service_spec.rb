@@ -26,7 +26,7 @@ describe Sync360ZedentalService do
         ]
       )
 
-    allow_any_instance_of(Learning360::Client).to receive(:get_group_programs)
+    allow_any_instance_of(Learning360::Client).to receive(:retrieve_group_program_sessions)
       .and_return(
         [
           Learning360::ProgramSession.new(
