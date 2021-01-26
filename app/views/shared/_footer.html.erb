@@ -1,5 +1,5 @@
 <div id="footer" class="relative text-gray-200 items-center pb-12 pt-24 bg-gradient-to-t from-gradient-start to-gradient-end">
-  <div class="container mx-auto grid lg:grid-cols-4 grid-cols-1 gap-8">
+  <div class="boxed grid lg:grid-cols-4 grid-cols-1 gap-8">
     <div id="footer-logo-and-subtitle" class="z-30 mb-12">
       <%= link_to root_path, class:'block mb-8' do %>
         <%= svg_logo('logo-white') %>
@@ -40,7 +40,7 @@
 
   <div class="absolute top-0 left-0 right-0 bottom-0 bg-cover bg-center bg-nor-repeat z-20 bg-fabric"></div>
   </div>
-  <div id="boring-stuff" class="container mx-auto flex flex-col lg:flex-row justify-around">
+  <div id="boring-stuff" class="boxed flex flex-col lg:flex-row justify-around">
     <%= link_to 'mentions légales', legal_notice_path, class: 'block lg:inline underline text-white mb-6' %>
     <%= link_to 'politique en matière de confidentialité', legal_notice_path, class: 'block lg:inline underline text-white mb-6' %>
     <%= link_to 'conditions générales', legal_notice_path, class: 'block lg:inline underline text-white mb-6' %>
