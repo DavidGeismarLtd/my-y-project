@@ -1,7 +1,9 @@
 # This file is copied to spec/ when you run 'rails generate rspec:install'
 require 'spec_helper'
+require 'webdrivers'
 
 ENV['RAILS_ENV'] ||= 'test'
+
 
 
 require File.expand_path('../config/environment', __dir__)
@@ -15,6 +17,8 @@ Dir[Rails.root.join('spec', 'support', '**', '*.rb')]
   .each { |f| require f }
 
 # Add additional requires below this line. Rails is not loaded until this point!
+
+Selenium::WebDriver::Chrome.path = ENV['GOOGLE_CHROME_SHIM'] if ENV['GOOGLE_CHROME_SHIM'].present?
 
 Capybara.register_driver :selenium_chrome_headless do |app|
   Capybara::Selenium::Driver.load_selenium
