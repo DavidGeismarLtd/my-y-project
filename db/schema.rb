@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_01_20_192024) do
+ActiveRecord::Schema.define(version: 2021_01_21_194014) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -126,7 +126,7 @@ ActiveRecord::Schema.define(version: 2021_01_20_192024) do
   end
 
   create_table "invoices", force: :cascade do |t|
-    t.string "sellsy_id"
+    t.string "sellsy_doc_id"
     t.string "sellsy_pdf_link"
     t.bigint "user_id"
     t.datetime "created_at", precision: 6, null: false
