@@ -1,10 +1,12 @@
 {
   "environments": {
     "test": {
+      "env": {
+        "WD_CHROME_PATH": "/app/.apt/usr/bin/google-chrome-stable"
+      },
       "buildpacks": [
         { "url": "heroku/ruby" },
-        { "url": "heroku/chromedriver"},
-        { "url": "heroku/google-chrome" }
+        { "url": "https://github.com/heroku/heroku-buildpack-google-chrome" }
       ],
       "addons": ["heroku-postgresql:in-dyno"],
       "scripts": {
