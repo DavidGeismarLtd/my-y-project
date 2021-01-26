@@ -1,12 +1,12 @@
 class CallbackFormSubmissionService
   CALLBACK_FUNNELS_IDS = {
-    'teaching' => ENV.fetch('TEACHING_CALLBACK_FUNNEL_ID'),
-    'administrative' => ENV.fetch('ADMINISTRATIVE_CALLBACK_FUNNEL_ID')
+    'teaching' => ENV.fetch('SELLSY_TEACHING_CALLBACK_FUNNEL_ID'),
+    'administrative' => ENV.fetch('SELLSY_ADMINISTRATIVE_CALLBACK_FUNNEL_ID')
   }.freeze
 
   CALLBACK_FUNNELS_INITIAL_STEPS_IDS = {
-    'teaching' => ENV.fetch('TEACHING_CALLBACK_FUNNEL_INITIAL_STEP_ID'),
-    'administrative' => ENV.fetch('ADMINISTRATIVE_CALLBACK_FUNNEL_INITIAL_STEP_ID')
+    'teaching' => ENV.fetch('SELLSY_TEACHING_CALLBACK_FUNNEL_INITIAL_STEP_ID'),
+    'administrative' => ENV.fetch('SELLSY_ADMINISTRATIVE_CALLBACK_FUNNEL_INITIAL_STEP_ID')
 }.freeze
 
 
@@ -75,15 +75,15 @@ class CallbackFormSubmissionService
     {
       linkedtype: 'prospect',
       linkedid: prospect.sellsy_prospect_id,
-      sourceid: ENV.fetch('WEBSITE_SOURCE_ID'),
+      sourceid: ENV.fetch('SELLSY_WEBSITE_SOURCE_ID'),
       name: opportunity_name,
       potential: Program.find(submission.program_id).price_in_euros,
       due_date: 48.hours.from_now.to_i,
-      funnelid: CALLBACK_FUNNELS_IDS[submission.required_expertise] || ENV.fetch('CALLBACK_FUNNEL_ID'),
-      stepid: CALLBACK_FUNNELS_INITIAL_STEPS_IDS[submission.required_expertise] || ENV.fetch('CALLBACK_FUNNEL_INITIAL_STEP_ID'),
-      proba: ENV.fetch('DEFAULT_PROBABILITY'),
+      funnelid: CALLBACK_FUNNELS_IDS[submission.required_expertise] || ENV.fetch('SELLSY_CALLBACK_FUNNEL_ID'),
+      stepid: CALLBACK_FUNNELS_INITIAL_STEPS_IDS[submission.required_expertise] || ENV.fetch('SELLSY_CALLBACK_FUNNEL_INITIAL_STEP_ID'),
+      proba: ENV.fetch('SELLSY_DEFAULT_PROBABILITY'),
       brief: opportunity_brief,
-      staffs: ENV.fetch('DAVID_DJIAN_SELLSY_STAFF_ID'),
+      staffs: ENV.fetch('SELLSY_STAFF_ID_DAVID_DJIAN'),
       contacts: prospect.sellsy_prospect_id.to_s,
       prospectable: prospect
     }

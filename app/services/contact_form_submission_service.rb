@@ -76,15 +76,15 @@ class ContactFormSubmissionService
     {
       linkedtype: 'prospect',
       linkedid: prospect.sellsy_prospect_id,
-      sourceid: ENV.fetch('WEBSITE_SOURCE_ID'),
+      sourceid: ENV.fetch('SELLSY_WEBSITE_SOURCE_ID'),
       name: opportunity_name,
       potential: 0,
       due_date: 48.hours.from_now.to_i,
-      funnelid: ENV.fetch('CONTACT_FUNNEL_ID'),
-      stepid: ENV.fetch('CONTACT_FUNNEL_INITIAL_STEP_ID'),
-      proba: ENV.fetch('DEFAULT_PROBABILITY'),
+      funnelid: ENV.fetch('SELLSY_CONTACT_FUNNEL_ID'),
+      stepid: ENV.fetch('SELLSY_CONTACT_FUNNEL_INITIAL_STEP_ID'),
+      proba: ENV.fetch('SELLSY_DEFAULT_PROBABILITY'),
       brief: opportunity_brief,
-      staffs: ENV.fetch('DAVID_DJIAN_SELLSY_STAFF_ID'),
+      staffs: ENV.fetch('SELLSY_STAFF_ID_DAVID_DJIAN'),
       contacts: prospect.sellsy_prospect_id.to_s,
       prospectable: prospect
     }

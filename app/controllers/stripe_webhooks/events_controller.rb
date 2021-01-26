@@ -1,5 +1,6 @@
 class StripeWebhooks::EventsController < ApplicationController
   class UnexpectedEventTypeError < StandardError; end
+  class EventAlreadyProcessedError < StandardError; end
   skip_before_action :verify_authenticity_token
   skip_before_action :authenticate_user!
 
@@ -19,17 +20,23 @@ class StripeWebhooks::EventsController < ApplicationController
   private
 
   def handle_event event
+    stripe_event = StripeEvent.find_or_create_by(stripe_event_id: event["id"])
+    raise EventAlreadyProcessedError if stripe_event.processed_at.present?
+
     case event.type
     when 'payment_intent.succeeded'
       payment_intent = event.data.object # contains a Stripe::PaymentIntent
       Rails.logger.info 'PaymentIntent was successful!'
     when 'checkout.session.completed'
       checkout_session = event.data.object
+      Rails.logger.info 'Checkout Session was completed successfully!'
       OrderFulfillment.perform(checkout_session)
-      Rails.logger.info 'Checkout Session was completed!'
+      Rails.logger.info 'Order success'
     else
       raise UnexpectedEventTypeError
     end
+
+    stripe_event.update(processed_at: Time.current)
   end
 
   def verify_signature(_request)

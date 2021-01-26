@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_01_21_194014) do
+ActiveRecord::Schema.define(version: 2021_01_25_222552) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -193,9 +193,9 @@ ActiveRecord::Schema.define(version: 2021_01_21_194014) do
     t.jsonb "lms_data", default: "{}", null: false
     t.bigint "author_id"
     t.boolean "published", default: false
+    t.text "goals"
     t.string "dpc_number"
     t.integer "position"
-    t.text "goals"
     t.bigint "group_id"
     t.index ["author_id"], name: "index_programs_on_author_id"
     t.index ["category_id"], name: "index_programs_on_category_id"
@@ -222,8 +222,28 @@ ActiveRecord::Schema.define(version: 2021_01_21_194014) do
     t.datetime "start_date", null: false
     t.datetime "end_date"
     t.datetime "closed_at"
+    t.bigint "session_id"
     t.index ["program_id"], name: "index_registrations_on_program_id"
+    t.index ["session_id"], name: "index_registrations_on_session_id"
     t.index ["user_id"], name: "index_registrations_on_user_id"
+  end
+
+  create_table "sessions", force: :cascade do |t|
+    t.jsonb "lms_data", default: "{}", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.bigint "program_id"
+    t.bigint "group_id"
+    t.index ["group_id"], name: "index_sessions_on_group_id"
+    t.index ["lms_data"], name: "index_sessions_on_lms_data", using: :gin
+    t.index ["program_id"], name: "index_sessions_on_program_id"
+  end
+
+  create_table "stripe_events", force: :cascade do |t|
+    t.string "stripe_event_id"
+    t.datetime "processed_at"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
   end
 
   create_table "taggings", id: :serial, force: :cascade do |t|
