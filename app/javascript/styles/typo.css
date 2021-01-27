@@ -30,11 +30,11 @@
   max-width: 65ch;
 }
 
-.objectives > ul {
+.pink-bullets > ul {
   list-style: none
 }
 
-.objectives li::before {
+.pink-bullets li::before {
   content: url("../../assets/images/svg/bullet.svg");
   font-weight: bold;
   display: inline-block;
