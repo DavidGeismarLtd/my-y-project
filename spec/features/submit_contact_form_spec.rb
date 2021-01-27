@@ -6,7 +6,7 @@ RSpec.describe 'Submit contact form', type: :feature, vcr: { cassette_name: 'sub
     before do
       create_page('contact')
     end
-    it 'displays a success flash message' do
+    xit 'displays a success flash message' do
       visit '/contact'
       within('#desktop-contact-form') do
         fill_in 'Nom de la société*', with: 'SpaceX'
