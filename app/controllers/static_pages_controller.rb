@@ -2,7 +2,7 @@
 
 class StaticPagesController < ApplicationController
   skip_before_action :authenticate_user!, except: %i[thank_you]
-  before_action :get_editable_fields
+  before_action :get_editable_fields, only: %i[our_mission home scientific_expertise thank_you]
   include Cart
 
   def our_mission
