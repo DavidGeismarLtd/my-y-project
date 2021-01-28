@@ -1,6 +1,7 @@
 class Registration < ApplicationRecord
   belongs_to :user
   belongs_to :program
+  belongs_to :session
 
   validates :user, :program, presence: true
   validates :start_date, presence: true

@@ -4,12 +4,15 @@
 class Sync360ZedentalService
   LMS_RESOURCE_TYPES = [
     Program,
-    Group
+    Group,
+    Session
   ].freeze
 
   def self.call
     Rails.logger.info 'Starting sync 360 --> Zedental'
-    ActiveRecord::Base.transaction { sync_resources }
+    ActiveRecord::Base.transaction do
+      sync_resources
+    end
     Rails.logger.info 'Finished sync 360 --> Zedental'
     { success: 'Import Successfull' }
   rescue StandardError => e
