@@ -46,7 +46,6 @@ class Invoice < ApplicationRecord
         docid:  sellsy_doc_id
       }
     )['response']['pdf']
-    binding.pry
     update(sellsy_pdf_link: "https://sellsy.com/#{resp}")
   end
 
