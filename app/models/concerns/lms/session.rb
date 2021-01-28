@@ -31,19 +31,6 @@ module Lms
           { _id: lms_session_id }.to_json
         ).first
       end
-
-      def associate_groups
-        ::Group.all.each do |group|
-          lms_sessions = LMS_CLIENT.retrieve_group_program_sessions(
-            group.lms_data['_id']
-          )
-          lms_sessions.each do |session|
-            app_session = find_by_lms_id(session._id)
-            app_session.group = group
-            app_session.save!
-          end
-        end
-      end
     end
   end
 end

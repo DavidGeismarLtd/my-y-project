@@ -12,7 +12,6 @@ class Sync360ZedentalService
     Rails.logger.info 'Starting sync 360 --> Zedental'
     ActiveRecord::Base.transaction do
       sync_resources
-      associate_resources
     end
     Rails.logger.info 'Finished sync 360 --> Zedental'
     { success: 'Import Successfull' }
@@ -27,9 +26,5 @@ class Sync360ZedentalService
         klass.create_or_update_from_360(lms_resource)
       end
     end
-  end
-
-  def self.associate_resources
-    Session.associate_groups
   end
 end
