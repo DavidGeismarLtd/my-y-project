@@ -21,3 +21,7 @@ https://www.loom.com/share/8a138e2aa5174b09b27f1398b59c904e
 - in your shell stripe events resend evt_id
 - in other shell stripe listen -f localhost:3000/stripe_webhooks/events
 - this last command will give you a signing secret (put it in your env var)
+
+# editable fields
+
+Never wrap them on a p tag ALWAYS use a div
