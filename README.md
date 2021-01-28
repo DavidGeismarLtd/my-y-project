@@ -13,3 +13,11 @@ heroku ci:debug
 http://localhost:3000/rails/mailers/
 
 
+# STRIPE
+https://www.loom.com/share/8a138e2aa5174b09b27f1398b59c904e
+- go on stripe and view test data
+- go on payments and find checkout.session.completed
+- click event details and get event id
+- in your shell stripe events resend evt_id
+- in other shell stripe listen -f localhost:3000/stripe_webhooks/events
+- this last command will give you a signing secret (put it in your env var)
