@@ -18,7 +18,7 @@ require 'vcr'
 
 VCR.configure do |c|
   c.ignore_localhost = true
-  c.ignore_hosts 'api.stripe.com'
+  c.ignore_hosts 'api.stripe.com', 'apifeed.sellsy.com'
   c.filter_sensitive_data("<STRIPE_SECRET_KEY>") { ENV["STRIPE_SECRET_KEY"] }
   c.cassette_library_dir = 'vcr_cassettes'
   c.allow_http_connections_when_no_cassette = false

@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 FactoryBot.define do
   factory :program do
     sequence(:title) { |n| "Formation #{n}" }
@@ -18,6 +20,23 @@ FactoryBot.define do
     trait :with_product do
       after(:create) do |program|
         create(:product, item: program)
+      end
+    end
+
+    trait :with_future_sessions do
+      after(:create) do |program|
+        create(
+          :session,
+          program: program,
+          start_date_time: DateTime.now + 2.days,
+          end_date_time: DateTime.now + 4.days,
+        )
+        create(
+          :session,
+          program: program,
+          start_date_time: DateTime.now + 2.days,
+          end_date_time: DateTime.now + 4.days,
+        )
       end
     end
   end
