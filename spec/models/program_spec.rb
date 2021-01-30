@@ -10,8 +10,6 @@ RSpec.describe Program, type: :model do
       create(
         :session,
         program: program_with_sessions,
-        start_date_time: DateTime.parse('2021-12-31T16:08:37.470Z'),
-        end_date_time: DateTime.parse('2022-01-22T16:08:37.470Z'),
         lms_data: {
           '_id' => '123',
           'startDate' => '2021-12-31T16:08:37.470Z'
@@ -20,8 +18,6 @@ RSpec.describe Program, type: :model do
       create(
         :session,
         program: program_with_sessions,
-        start_date_time: DateTime.parse('2021-12-27T16:08:37.470Z'),
-        end_date_time: DateTime.parse('2021-12-31T16:08:37.470Z'),
         lms_data: {
           '_id' => '234',
           'startDate' => '2021-12-27T16:08:37.470Z'

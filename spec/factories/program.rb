@@ -28,14 +28,16 @@ FactoryBot.define do
         create(
           :session,
           program: program,
-          start_date_time: DateTime.now + 2.days,
-          end_date_time: DateTime.now + 4.days,
+          lms_data: {
+            startDate: '2021-12-31T16:08:37.470Z'
+          }
         )
         create(
           :session,
           program: program,
-          start_date_time: DateTime.now + 2.days,
-          end_date_time: DateTime.now + 4.days,
+          lms_data: {
+            startDate: '2021-02-03T16:08:37.470Z'
+          }
         )
       end
     end

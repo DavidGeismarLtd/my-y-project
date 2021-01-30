@@ -4,7 +4,15 @@ RSpec.describe 'Buy a Program', type: :feature, vcr: { record: :new_episodes } d
   let(:category) { create(:category) }
   let!(:program_page) { create(:page, name: 'program') }
 
-  let(:program) { create(:program, :published, :with_product, category: category) }
+  let(:program) do
+    create(
+      :program,
+      :published,
+      :with_product,
+      :with_future_sessions,
+      category: category
+    )
+  end
   context 'When the user is not signed up' do
     context 'on product page' do
       it 'opens the stripe checkout' do
