@@ -16,5 +16,24 @@
     "turbolinks": "^5.2.0",
     "webpack-dev-server": "^3.11.0"
   },
-  "version": "0.1.0"
+  "version": "0.1.0",
+  "devDependencies": {
+    "husky": "^4.3.8",
+    "lint-staged": "^10.5.3"
+  },
+  "scripts": {
+    "postinstall": "node ./node_modules/husky/lib/installer/bin install",
+    "pre-commit": "lint-staged"
+  },
+  "lint-staged": {
+    "{app,spec}/**/*.rb": [
+      "bundle exec rubocop -a --fail-level E"
+    ]
+  },
+  "husky": {
+    "hooks": {
+      "pre-commit": "lint-staged",
+      "pre-push": "bundle exec rspec"
+    }
+  }
 }
