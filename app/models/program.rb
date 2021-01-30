@@ -4,6 +4,7 @@ class Program < ApplicationRecord
   include Lms::Program
   default_scope { order(position: :asc, updated_at: :desc) }
   has_many :products, dependent: :nullify, as: :item
+  has_many :sessions
   belongs_to :group, optional: true
   has_and_belongs_to_many :arguments
   has_one_attached :image_cover
@@ -24,15 +25,20 @@ class Program < ApplicationRecord
   scope :not_published, -> { where(published: false) }
   scope :published, -> { where(published: true) }
   scope :with_product, -> { joins(:products) }
+  scope :with_future_sessions, -> { joins(:sessions).where('sessions.start_date_time > ?', DateTime.now) }
   delegate :price_in_euros, to: :active_product
   delegate :price_in_cents, to: :active_product
   delegate :dpc?, to: :category
   delegate :masterclass?, to: :category
   delegate :university_certification?, to: :category
 
-
-
   def active_product
     products&.last
+  end
+
+  def open_for_registrations_session
+    sessions
+      .where('start_date_time > ?', DateTime.now)
+      .min_by(&:start_date_time)
   end
 end
