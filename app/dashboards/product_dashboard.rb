@@ -10,6 +10,7 @@ class ProductDashboard < Administrate::BaseDashboard
   # which determines how the attribute is displayed
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
+    # cannot be made searchable ...
     item: Field::Polymorphic.with_options(
       classes: [Program]
     ),

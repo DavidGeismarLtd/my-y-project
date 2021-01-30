@@ -13,7 +13,9 @@ class ProgramDashboard < Administrate::BaseDashboard
     category: Field::BelongsTo,
     products: Field::HasMany,
     id: Field::Number,
-    title: Field::String,
+    title: Field::String.with_options({
+      searchable: true,
+    }),
     headline: Field::String,
     description: Field::Trix,
     goals: Field::Trix,
@@ -25,6 +27,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     published: Field::Boolean,
     dpc_number: Field::String,
     argument_ids: MultipleSelectField.with_options(
+      searchable: false,
       display: :description
     )
   }.freeze
