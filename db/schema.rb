@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_01_29_075806) do
+ActiveRecord::Schema.define(version: 2021_01_29_191706) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -233,6 +233,8 @@ ActiveRecord::Schema.define(version: 2021_01_29_075806) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.bigint "program_id"
+    t.datetime "start_date_time"
+    t.datetime "end_date_time"
     t.index ["lms_data"], name: "index_sessions_on_lms_data", using: :gin
     t.index ["program_id"], name: "index_sessions_on_program_id"
   end
