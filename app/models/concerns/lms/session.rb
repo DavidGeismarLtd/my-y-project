@@ -21,6 +21,8 @@ module Lms
       def create_from_360(lms_session)
         create!(
           lms_data: lms_session,
+          start_date_time: lms_session.startDate,
+          end_date_time: lms_session.endDate,
           program_id: ::Program.find_by_lms_id(lms_session.programTemplate)&.id
         )
       end
