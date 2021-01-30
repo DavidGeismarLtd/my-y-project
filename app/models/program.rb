@@ -21,11 +21,17 @@ class Program < ApplicationRecord
     at_import.validates :title, :author, presence: true
   end
   store_accessor :lms_data, :name, :elements
-  scope :featured, -> { published.with_product.where(featured: true) }
+  scope :with_future_sessions, lambda {
+    joins(:sessions).where(
+      '(sessions.lms_data::jsonb->> ?) > ?', 'startDate', Time.now
+    )
+  }
+  scope :featured, lambda {
+    published.with_product.with_future_sessions.where(featured: true)
+  }
   scope :not_published, -> { where(published: false) }
   scope :published, -> { where(published: true) }
   scope :with_product, -> { joins(:products) }
-  scope :with_future_sessions, -> { joins(:sessions).where('sessions.start_date_time > ?', DateTime.now) }
   delegate :price_in_euros, to: :active_product
   delegate :price_in_cents, to: :active_product
   delegate :dpc?, to: :category
@@ -38,7 +44,7 @@ class Program < ApplicationRecord
 
   def open_for_registrations_session
     sessions
-      .where('start_date_time > ?', DateTime.now)
-      .min_by(&:start_date_time)
+      .future
+      .min_by(&:startDate)
   end
 end
