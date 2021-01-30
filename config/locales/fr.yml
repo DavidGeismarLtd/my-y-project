@@ -8,12 +8,16 @@ fr:
       invalid_token: "Jeton d'authentification incorrect."
       timeout: "Votre séance est expirée, veuillez vous reconnecter pour continuer."
       inactive: "Votre compte n'est pas encore activé."
+      user:
+        already_authenticated: 'Vous êtes déjà connecté'
     sessions:
       signed_in: "Réussite de la connexion."
       signed_out: "Réussite de la deconnexion."
     passwords:
       send_instructions: "Vous allez recevoir un courriel avec des instructions pour changer votre mot de passe."
       updated: "Votre mot de passe a été changé. Vous êtes maintenant connecté."
+      user:
+        updated: "Votre mot de passe a été changé. Vous êtes maintenant connecté."
     confirmations:
       send_instructions: "Vous allez recevoir un courriel avec des instructions pour confirmer votre compte."
       confirmed: "Votre compte a été confirmé. Vous êtes maintenant connecté."
