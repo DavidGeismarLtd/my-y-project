@@ -8,7 +8,7 @@
     </div>
 
     <div id="footer-programs" class="z-30 mb-12">
-      <%= link_to 'Nos formations', programs_path, class: "heading4 block mb-8" %></a>
+      <%= link_to 'Nos formations', programs_path, class: "heading4 block mb-8" %>
     <% categories_with_path.each do |category| %>
       <%= link_to category[:name], category[:path], class: 'mb-2 capitalize block link' %>
     <% end %>
@@ -16,15 +16,15 @@
 
     <div id="footer-know-more" class="z-30 mb-12">
       <div class="heading4 mb-8">En savoir plus</div>
-      <%= link_to 'Notre mission', mission_path, class: "link mb-2 block" %></a>
-      <%= link_to 'Expertise Scientifique', expertise_path, class: "link mb-2 block" %></a>
-      <%= link_to 'Méthode Pédagogique', pedagogical_path, class: "link mb-2 block" %></a>
+      <%= link_to 'Notre mission', mission_path, class: "link mb-2 block" %>
+      <%= link_to 'Expertise Scientifique', expertise_path, class: "link mb-2 block" %>
+      <%= link_to 'Méthode Pédagogique', pedagogical_path, class: "link mb-2 block" %>
     </div>
 
     <div id="footer-socials" class="z-30 mb-12">
       <div class="heading4 mb-8">Contacts</div>
-      <%= link_to 'FAQ', faq_items_path, class: "link mb-2 block" %></a>
-      <%= link_to 'Contater Zedental', contact_path, class: "link mb-2 block" %></a>
+      <%= link_to 'FAQ', faq_items_path, class: "link mb-2 block" %>
+      <%= link_to 'Contater Zedental', contact_path, class: "link mb-2 block" %>
       <div class="flex justify-between w-40 items-center">
           <a href="https://fr-fr.facebook.com/zedental/">
             <%= svg_icon('facebook', 'stroke-current text-gray-200 w-12 h-12') %>
