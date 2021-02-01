@@ -3,6 +3,30 @@
 require 'rails_helper'
 
 RSpec.describe Program, type: :model do
+
+  describe '#open_for_registrations_session' do
+    it 'returns the earliest unstarted session' do
+      program_with_sessions = create(:program)
+      create(
+        :session,
+        program: program_with_sessions,
+        lms_data: {
+          '_id' => '123',
+          'startDate' => '2021-12-31T16:08:37.470Z'
+        }
+      )
+      create(
+        :session,
+        program: program_with_sessions,
+        lms_data: {
+          '_id' => '234',
+          'startDate' => '2021-12-27T16:08:37.470Z'
+        }
+      )
+      open_session = program_with_sessions.open_for_registrations_session
+      expect(open_session._id).to eq '234'
+    end
+  end
   describe '.create_or_update_from_360' do
     let(:lms_program) do
       Learning360::ProgramTemplate.new({

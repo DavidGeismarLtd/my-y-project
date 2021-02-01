@@ -7,7 +7,7 @@ RSpec.describe 'Visit program page', type: :feature do
     before(:each) do
       create(:page, name: 'program')
       category = create(:category, :dpc)
-      @program = create(:program, :published, category: category)
+      @program = create(:program, :published, :with_future_sessions, category: category)
       product = build(:product, item: @program)
       allow(product).to receive(:create_sellsy_catalog_item) { '124356' }
       product.save!

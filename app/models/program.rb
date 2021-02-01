@@ -4,6 +4,7 @@ class Program < ApplicationRecord
   include Lms::Program
   default_scope { order(position: :asc, updated_at: :desc) }
   has_many :products, dependent: :nullify, as: :item
+  has_many :sessions
   belongs_to :group, optional: true
   has_and_belongs_to_many :arguments
   has_one_attached :image_cover
@@ -20,7 +21,14 @@ class Program < ApplicationRecord
     at_import.validates :title, :author, presence: true
   end
   store_accessor :lms_data, :name, :elements
-  scope :featured, -> { published.with_product.where(featured: true) }
+  scope :with_future_sessions, lambda {
+    joins(:sessions).where(
+      '(sessions.lms_data::jsonb->> ?) > ?', 'startDate', Time.now
+    )
+  }
+  scope :featured, lambda {
+    published.with_product.with_future_sessions.where(featured: true)
+  }
   scope :not_published, -> { where(published: false) }
   scope :published, -> { where(published: true) }
   scope :with_product, -> { joins(:products) }
@@ -30,9 +38,13 @@ class Program < ApplicationRecord
   delegate :masterclass?, to: :category
   delegate :university_certification?, to: :category
 
-
-
   def active_product
     products&.last
+  end
+
+  def open_for_registrations_session
+    sessions
+      .future
+      .min_by(&:startDate)
   end
 end

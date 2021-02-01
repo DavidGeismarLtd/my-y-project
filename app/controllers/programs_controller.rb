@@ -34,7 +34,7 @@ class ProgramsController < ApplicationController
   private
 
   def published_programs
-    @published_programs ||= Program.published.with_product
+    @published_programs ||= Program.published.with_product.with_future_sessions
   end
 
   def programs_params

@@ -26,6 +26,27 @@ describe Sync360ZedentalService do
         ]
       )
 
+    allow_any_instance_of(Learning360::Client).to receive(:retrieve_sessions)
+      .and_return(
+        [
+          Learning360::ProgramSession.new(
+            _id: '5ff5787ad215535086122c48',
+            author: 'cath.djian1@gmail.com',
+            endDate: '2021-01-31T08:44:00.000Z',
+            hasUserLimit: false,
+            name: 'parcours test',
+            programTemplate: '5f58f89755fcd368997fbcf9',
+            skills: [],
+            startDate: '2021-01-06T08:44:00.000Z',
+            tutors: ['cath.djian1@gmail.com'],
+            description: '',
+            programDuration: nil,
+            sessionCustom: '',
+            templateCustom: '',
+            validateRegistrations: false
+          )
+        ]
+      )
     allow_any_instance_of(Learning360::Client).to receive(:retrieve_group_program_sessions)
       .and_return(
         [

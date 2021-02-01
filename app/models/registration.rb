@@ -10,7 +10,10 @@ class Registration < ApplicationRecord
   scope :ended, -> { where('end_date < ?', Time.current) }
 
   def self.create_with_360(args)
-    create(args).tap(&:add_user_to_group)
+    create(args).tap do |registration|
+      registration.add_user_to_group
+      registration.add_user_to_session
+    end
   end
 
   def self.default_duration(program)
@@ -19,6 +22,13 @@ class Registration < ApplicationRecord
 
   def mark_as_closed!
     update(closed_at: Time.current)
+  end
+
+  def add_user_to_session
+    LMS_CLIENT.add_user_to_session(
+      session._id,
+      user.email
+    )
   end
 
   def add_user_to_group

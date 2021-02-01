@@ -2,6 +2,8 @@ FactoryBot.define do
   factory :registration do
     association :program
     association :user
+    association :session
+    
     start_date { 1.day.from_now }
 
     trait :open do
