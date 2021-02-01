@@ -77,6 +77,7 @@ group :development do
   gem "better_errors", "~> 2.7"
   gem "binding_of_caller"
   gem "letter_opener"
+  gem 'rubocop'
 end
 
 group :test do
