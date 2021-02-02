@@ -83,6 +83,7 @@ end
 group :test do
   gem 'capybara'
   gem 'shoulda-matchers', '~> 4.0'
+  gem 'timecop', '~> 0.9.2'
   gem 'vcr'
   gem 'webdrivers', '~> 4.0', require: false
   gem 'webmock'

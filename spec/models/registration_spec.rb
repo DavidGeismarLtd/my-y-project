@@ -4,7 +4,7 @@ RSpec.describe type: :model do
   describe 'Scopes' do
     let(:category) { create :category }
     let(:program) { create :program, category: category }
-    let(:session) { create :session }
+    let(:session) { create :session, program: program }
     let!(:closed_registration) { create :registration, :closed, program: program, session: session }
     let!(:open_registration) { create :registration, :open, program: program, session: session }
     let!(:open_ended_registration) { create :registration, :open, :ended, program: program, session: session }

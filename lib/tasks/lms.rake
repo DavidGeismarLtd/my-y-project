@@ -6,4 +6,13 @@ namespace :lms do
   task sync_360_zedental: :environment do
     Sync360ZedentalService.call
   end
+
+  desc 'Create 360 sessions'
+  task create_sessions: :environment do
+    Program.published.find_each do |program|
+      Create360LearningSessionsService.call(
+        program: program
+      )
+    end
+  end
 end

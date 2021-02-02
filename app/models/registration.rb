@@ -16,10 +16,6 @@ class Registration < ApplicationRecord
     end
   end
 
-  def self.default_duration(program)
-    program.category.name == 'dpc' ? 1.month : 1.year
-  end
-
   def mark_as_closed!
     update(closed_at: Time.current)
   end

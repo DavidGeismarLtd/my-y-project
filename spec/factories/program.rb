@@ -17,9 +17,28 @@ FactoryBot.define do
       group { create(:group, lms_data: {}) }
     end
 
+    trait :dpc do
+      association :category, :dpc
+    end
+
+    trait :university do
+      association :category, :university
+    end
+
+    trait :masterclass do
+      association :category, :masterclass
+    end
+
     trait :with_product do
       after(:create) do |program|
         create(:product, item: program)
+      end
+    end
+    trait :with_lms_data do
+      lms_data do
+        {
+          _id: '5f88a3f579baad0d43886342'
+        }
       end
     end
 
@@ -29,14 +48,16 @@ FactoryBot.define do
           :session,
           program: program,
           lms_data: {
-            startDate: '2021-12-31T16:08:37.470Z'
+            startDate: '2021-12-31T16:08:37.470Z',
+            endDate: '2022-02-31T16:08:37.470Z'
           }
         )
         create(
           :session,
           program: program,
           lms_data: {
-            startDate: '2021-02-03T16:08:37.470Z'
+            startDate: '2021-02-03T16:08:37.470Z',
+            endDate: '2021-03-31T16:08:37.470Z'
           }
         )
       end

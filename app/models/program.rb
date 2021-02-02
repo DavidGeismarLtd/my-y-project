@@ -4,7 +4,7 @@ class Program < ApplicationRecord
   include Lms::Program
   default_scope { order(position: :asc, updated_at: :desc) }
   has_many :products, dependent: :nullify, as: :item
-  has_many :sessions
+  has_many :sessions, dependent: :destroy
   belongs_to :group, optional: true
   has_and_belongs_to_many :arguments
   has_one_attached :image_cover
@@ -46,5 +46,11 @@ class Program < ApplicationRecord
     sessions
       .future
       .min_by(&:startDate)
+  end
+
+  def last_future_session
+    sessions
+      .future
+      .max_by(&:endDate)
   end
 end
