@@ -46,9 +46,9 @@ RSpec.describe 'Visit program page', type: :feature do
       product.save!
     end
 
-    it 'returns a 500' do
+    it 'returns a 404' do
       visit "/formations/#{@program.id}"
-      expect(response).to have_http_status(500)
+      expect(page).to have_content('404')
     end
   end
 
@@ -60,6 +60,7 @@ RSpec.describe 'Visit program page', type: :feature do
       product = build(:product, item: @program)
       allow(product).to receive(:create_sellsy_catalog_item) { '124356' }
       product.save!
+      visit "/formations/#{@program.id}"
     end
 
     it 'has a À venir text' do
@@ -71,25 +72,11 @@ RSpec.describe 'Visit program page', type: :feature do
     before(:each) do
       create(:page, name: 'program')
       category = create(:category, :dpc)
-      @program = create(:program, :upcoming, :with_future_sessions, category: category)
+      @program = create(:program, :published, :with_future_sessions, category: category)
       product = build(:product, item: @program)
       allow(product).to receive(:create_sellsy_catalog_item) { '124356' }
       product.save!
-    end
-
-    it "has a s'inscrire CTA" do
-      expect(page).to have_css('a.btn', text: "S'inscrire")
-    end
-  end
-
-  context 'when I visit a DPC' do
-    before(:each) do
-      create(:page, name: 'program')
-      category = create(:category, :dpc)
-      @program = create(:program, :upcoming, :with_future_sessions, category: category)
-      product = build(:product, item: @program)
-      allow(product).to receive(:create_sellsy_catalog_item) { '124356' }
-      product.save!
+      visit "/formations/#{@program.id}"
     end
 
     it "has a s'inscrire CTA" do
@@ -105,6 +92,7 @@ RSpec.describe 'Visit program page', type: :feature do
       product = build(:product, item: @program)
       allow(product).to receive(:create_sellsy_catalog_item) { '124356' }
       product.save!
+      visit "/formations/#{@program.id}"
     end
 
     it "has a s'inscrire CTA" do

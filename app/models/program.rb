@@ -6,7 +6,7 @@ class Program < ApplicationRecord
   has_many :products, dependent: :nullify, as: :item
   has_many :sessions, dependent: :destroy
   has_many :sessions
-  enum publication_status: { published: 'published', upcoming: 'upcoming', draft: 'draft' }, _prefix: :publication_status
+  enum publication_status: { published: 0, upcoming: 1, draft: 2 }, _prefix: :publication_status
   validates :publication_status, inclusion: { in: publication_statuses.keys }
   belongs_to :group, optional: true
   has_and_belongs_to_many :arguments
