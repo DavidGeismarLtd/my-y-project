@@ -17,8 +17,8 @@ class ProgramsController < ApplicationController
       value: Page.find_by_name('program').editable_fields
     }
     @editables = EditableFieldsCollection.new(editables_config)
-    @program = published_programs.find(program_params[:id])
-    @recommendation = published_programs.where.not(id: @program.id).last
+    @program = visible_programs.find(program_params[:id])
+    @recommendation = visible_programs.where.not(id: @program.id).last
   end
 
   def category
@@ -26,15 +26,15 @@ class ProgramsController < ApplicationController
   end
 
   def programs
-    return published_programs.uniq if category.is_a?(NullCategory)
+    return visible_programs.uniq if category.is_a?(NullCategory)
 
-    published_programs.where(category: category).uniq
+    visible_programs.where(category: category).uniq
   end
 
   private
 
-  def published_programs
-    @published_programs ||= Program.published.with_product.with_future_sessions
+  def visible_programs
+    @visible_programs ||= Program.visible.with_product
   end
 
   def programs_params

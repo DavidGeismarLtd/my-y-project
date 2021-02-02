@@ -21,7 +21,7 @@ class NullCategory
   end
 
   def programs
-    Program.published
+    Program.visible
   end
 
   private

@@ -4,14 +4,8 @@ module Admin
   # admin program controller
   class ProgramsController < Admin::ApplicationController
     def update
-      return handle_update(context: :published) if resource_params['published'] == '1'
-
-      handle_update(context: :draft)
-    end
-
-    def handle_update(context:)
       requested_resource.assign_attributes(resource_params)
-      if requested_resource.save(context: context)
+      if requested_resource.save(context: resource_params['publication_status'].to_sym)
         redirect_to(
           [namespace, requested_resource],
           notice: translate_with_resource('update.success')

@@ -5,19 +5,22 @@ class Program < ApplicationRecord
   default_scope { order(position: :asc, updated_at: :desc) }
   has_many :products, dependent: :nullify, as: :item
   has_many :sessions, dependent: :destroy
+  has_many :sessions
+  enum publication_status: { published: 'published', upcoming: 'upcoming', draft: 'draft' }, _prefix: :publication_status
+  validates :publication_status, inclusion: { in: publication_statuses.keys }
   belongs_to :group, optional: true
   has_and_belongs_to_many :arguments
   has_one_attached :image_cover
   belongs_to :author
   belongs_to :category, optional: true
-  with_options(on: :published) do |published|
+  with_options(on: %i[published upcoming]) do |published|
     published.validates :headline, :description, :category, :group, :duration_in_hours, presence: true
   end
-  with_options(on: %i[published draft]) do |draft|
+  with_options(on: %i[published draft upcoming]) do |draft|
     draft.validates_length_of :title, maximum: 100
     draft.validates_length_of :headline, maximum: 255
   end
-  with_options(on: %i[import draft published]) do |at_import|
+  with_options(on: %i[import draft published upcoming]) do |at_import|
     at_import.validates :title, :author, presence: true
   end
   store_accessor :lms_data, :name, :elements
@@ -27,10 +30,9 @@ class Program < ApplicationRecord
     )
   }
   scope :featured, lambda {
-    published.with_product.with_future_sessions.where(featured: true)
+    visible.where(featured: true)
   }
-  scope :not_published, -> { where(published: false) }
-  scope :published, -> { where(published: true) }
+  scope :visible, -> { where(publication_status: %w[published upcoming]) }
   scope :with_product, -> { joins(:products) }
   delegate :price_in_euros, to: :active_product
   delegate :price_in_cents, to: :active_product
