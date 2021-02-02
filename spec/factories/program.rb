@@ -10,7 +10,15 @@ FactoryBot.define do
     duration_in_hours { (5..50).to_a.sample }
 
     trait :published do
-      published { true }
+      publication_status { 'published' }
+    end
+
+    trait :draft do
+      publication_status { 'draft' }
+    end
+
+    trait :upcoming do
+      publication_status { 'upcoming' }
     end
 
     trait :with_group do
