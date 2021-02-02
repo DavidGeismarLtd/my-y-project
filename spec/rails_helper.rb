@@ -30,7 +30,7 @@ Capybara.register_driver :selenium_chrome_headless do |app|
   Capybara::Selenium::Driver.new(app, browser: :chrome, options: browser_options)
 end
 
-Capybara.default_driver = :selenium_chrome
+Capybara.default_driver = :selenium_chrome_headless
 # FOR DEBUGGING CAPYBARA USE
 # Capybara.default_driver = :selenium_chrome
 
