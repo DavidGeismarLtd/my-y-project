@@ -210,3 +210,73 @@ pages:
       thank_you_block_description_2:
         kind: text
         value: Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+  pedagogical_method:
+    description: Méthode pédagogique
+    fields:
+      title:
+        kind: text
+        value: Méthode pédagogique
+      section_1_title:
+        kind: text
+        value: Des formations d’experts, universitaires et conférenciers.
+      section_1_body:
+        kind: text
+        value: |
+          Notre Comité scientifique intervient sur le choix des sujets de formations et sur celui du ou des auteurs. Une fois le thème et le formateur identifiés, le Comité scientifique dans son ensemble ou en commission pluridisciplinaire connexe avec la thématique de la formation valide le résumé de la formation, ses objectifs et son déroulé pédagogique.
+          Les formations, une fois adaptées au support numérique, sont également relues et validées par les concepteurs et le comité scientifique.
+            mission_image:
+      section_1_image:
+        kind: image
+        value: /assets/pedagogical_method/section_1
+      section_2_title:
+        kind: text
+        value: Du savoir à la compétence
+      section_2_body_1:
+        kind: text
+        value: |
+         À l’issue de chaque formation e-learning, des cas pratiques sont proposés. Le praticien a la capacité de prendre en charge ces cas pratiques grâce au savoir nouvellement acquis. Certaines de nos formations multi niveaux intègrent, à la suite de la formation e-learning, des sessions de Travaux Dirigés, de Travaux Pratiques et de coaching au fauteuil. </br>
+         Dans une profession où le geste reste l’étape finale de l’application des connaissances et la marque de la compétence, il nous apparaît indispensable d’accompagner et de vérifier sur le plan pratique, la bonne acquisition des nouvelles connaissances.
+      section_2_body_2:
+        kind: text
+        value: "Nos Attestations universitaires combinant e-learning et travaux pratiques se concluent par un examen en présentiel : la réussite à cet examen permet à l’apprenant d’obtenir un diplôme universitaire."
+      section_2_image:
+        kind: image
+        value: /assets/pedagogical_method/section_2
+      section_3_title:
+        kind: text
+        value: Accompagnement pédagogique
+      section_3_body:
+        kind: text
+        value: |
+          Au sein de la plateforme de formation, un forum contextuel animé par le formateur permet de répondre aux divers apprenants. Le formateur a un délai de 48 heures pour répondre à ces questions ; il est souvent devancé par les autres apprenants susceptibles de répondre.
+          Une assistance de type tutorat est à votre disposition pour répondre à toutes vos questions dans un délai maximum de 48 heures.
+      section_3_image:
+        kind: image
+        value: /assets/pedagogical_method/section_3
+      section_4_title:
+        kind: text
+        value: La multiplicité des supports de formation
+      section_4_body:
+        kind: text
+        value: À chaque auteur, et en fonction de ce qu’il souhaite exprimer comme information scientifique et message pédagogique, l’ingénieur pédagogique utilisera les méthodes et logiciels qui tireront le meilleur parti de ce contenu, pour donner une solution e-learning la plus aboutie et la plus pertinente. Du texte, de l’image, de la vidéo, de l’interactivité, nous proposons les solutions qui s’adaptent le mieux à chacun en utilisant des médias différents au sein d’une même formation.
+      section_4_image:
+        kind: image
+        value: /assets/pedagogical_method/section_4
+      section_5_title:
+        kind: text
+        value: Pédagogie et apprentissage par l’erreur
+      section_5_body:
+        kind: text
+        value: |
+          L’erreur doit être intégrée comme une étape de l’apprentissage, nécessaire et source d’enseignements pour tous.
+
+          L’apprentissage n’est pas un processus linéaire. Il passe par des essais, des tâtonnements, des erreurs et bien sûr des échecs… Il y a donc bien un droit à l’erreur qui doit être reconnu et pris en compte. Le travail sur l’erreur permet d’instaurer un climat de confiance dans lequel l’erreur n’est plus stigmatisée, mais devient un matériau collectif pour la construction du savoir.
+          C’est pourquoi nous proposons des exercices auto-corrigés commentés. Ces commentaires ont un double intérêt :
+
+          - La compréhension de l'apprenant face à son erreur lorsque la réponse est fausse
+          - L’approfondissement de ses connaissances lorsque la réponse est juste.
+      section_5_image:
+        kind: image
+        value: /assets/pedagogical_method/section_5
+
+
