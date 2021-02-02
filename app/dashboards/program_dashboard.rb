@@ -24,7 +24,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     created_at: Field::DateTime,
     updated_at: Field::DateTime,
     featured: Field::Boolean,
-    published: Field::Boolean,
+    publication_status: Field::Select.with_options(collection: Program.publication_statuses.keys),
     dpc_number: Field::String,
     argument_ids: MultipleSelectField.with_options(
       searchable: false,
@@ -42,7 +42,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     author
     category
     goals
-    published
+    publication_status
     position
     argument_ids
   ].freeze
@@ -52,7 +52,7 @@ class ProgramDashboard < Administrate::BaseDashboard
   SHOW_PAGE_ATTRIBUTES = %i[
     image_cover
     featured
-    published
+    publication_status
     author
     category
     goals
@@ -73,7 +73,7 @@ class ProgramDashboard < Administrate::BaseDashboard
   FORM_ATTRIBUTES = %i[
     image_cover
     featured
-    published
+    publication_status
     author
     category
     goals

@@ -51,6 +51,7 @@ Rails.application.routes.draw do
   get '/notre-mission', to: 'static_pages#our_mission', as: 'mission'
   get '/expertise-scientifique', to: 'static_pages#scientific_expertise', as: 'expertise'
   get '/methode-pedagogique', to: 'static_pages#pedagogical_method', as: 'pedagogical'
+  get '/financement-formations', to: 'static_pages#financing', as: :fincancing
 
   namespace :stripe_webhooks do
     resources :events, only: [:create]

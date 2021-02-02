@@ -3,10 +3,10 @@
 require 'rails_helper'
 
 RSpec.describe 'Visit program page', type: :feature do
-  context 'when I visit the program page' do
+  context 'when I visit a published program with a product with upcoming sessions' do
     before(:each) do
       create(:page, name: 'program')
-      category = create(:category, :dpc)
+      category = create(:category, :masterclass)
       @program = create(:program, :published, :with_future_sessions, category: category)
       product = build(:product, item: @program)
       allow(product).to receive(:create_sellsy_catalog_item) { '124356' }
@@ -28,11 +28,75 @@ RSpec.describe 'Visit program page', type: :feature do
     end
 
     it 'has a buy CTA' do
-      expect(page).to have_css('a.btn', text: 'ACHETER')
+      expect(page).to have_css('a.btn', text: 'acheter')
     end
 
     it 'has a callback by expert CTA' do
       expect(page).to have_button('se faire rappeler')
+    end
+  end
+
+  context 'when I visit a draft program' do
+    before(:each) do
+      create(:page, name: 'program')
+      category = create(:category, :masterclass)
+      @program = create(:program, :draft, :with_future_sessions, category: category)
+      product = build(:product, item: @program)
+      allow(product).to receive(:create_sellsy_catalog_item) { '124356' }
+      product.save!
+    end
+
+    it 'returns a 404' do
+      visit "/formations/#{@program.id}"
+      expect(page).to have_content('404')
+    end
+  end
+
+  context 'when I visit an upcoming program' do
+    before(:each) do
+      create(:page, name: 'program')
+      category = create(:category, :masterclass)
+      @program = create(:program, :upcoming, :with_future_sessions, category: category)
+      product = build(:product, item: @program)
+      allow(product).to receive(:create_sellsy_catalog_item) { '124356' }
+      product.save!
+      visit "/formations/#{@program.id}"
+    end
+
+    it 'has a À venir text' do
+      expect(page).to have_content 'À venir'
+    end
+  end
+
+  context 'when I visit a DPC' do
+    before(:each) do
+      create(:page, name: 'program')
+      category = create(:category, :dpc)
+      @program = create(:program, :published, :with_future_sessions, category: category)
+      product = build(:product, item: @program)
+      allow(product).to receive(:create_sellsy_catalog_item) { '124356' }
+      product.save!
+      visit "/formations/#{@program.id}"
+    end
+
+    it "has a s'inscrire CTA" do
+      expect(page).to have_css('a.btn', text: "S'inscrire")
+    end
+  end
+
+  context 'when I visit a program with no upcoming sessions' do
+    before(:each) do
+      create(:page, name: 'program')
+      category = create(:category, :dpc)
+      @program = create(:program, :published, category: category)
+      product = build(:product, item: @program)
+      allow(product).to receive(:create_sellsy_catalog_item) { '124356' }
+      product.save!
+      visit "/formations/#{@program.id}"
+    end
+
+    it "has a s'inscrire CTA" do
+      expect(page).to have_content 'À venir'
     end
   end
 end

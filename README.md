@@ -25,3 +25,6 @@ https://www.loom.com/share/8a138e2aa5174b09b27f1398b59c904e
 # editable fields
 
 Never wrap them on a p tag ALWAYS use a div
+
+# no verify to deactivate tests
+--no-verify 

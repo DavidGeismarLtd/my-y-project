@@ -103,7 +103,7 @@ fr:
     program:
       argument_ids: Arguments
       featured: À l'affiche
-      published: Publié
+      publication_status: Status
       author: Auteur Principal
       category: Catégorie
       goals: Objectifs
