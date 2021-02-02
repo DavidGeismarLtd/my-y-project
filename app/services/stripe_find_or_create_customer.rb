@@ -1,7 +1,7 @@
 class StripeFindOrCreateCustomer
   include Countries
 
-  def initialize user
+  def initialize(user)
     Stripe.api_key = ENV.fetch('STRIPE_SECRET_KEY')
     @user = user
   end
@@ -31,7 +31,7 @@ class StripeFindOrCreateCustomer
   end
 
   class << self
-    def perform *args
+    def perform(*args)
       new(*args).perform
     end
   end
@@ -40,6 +40,7 @@ class StripeFindOrCreateCustomer
 
   def country_to_code(country)
     return COUNTRY_CODES[country.downcase] if country.present?
+
     'FR'
   end
 end

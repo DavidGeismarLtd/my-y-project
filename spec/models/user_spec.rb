@@ -27,7 +27,7 @@ RSpec.describe User, type: :model do
         end
       end
 
-      context 'when Sellsy server is ko'do
+      context 'when Sellsy server is ko' do
         it 'does not create the Sellsy and notifies sentry' do
           client_from_user_service = double
           random_error = RuntimeError.new('cannot create Sellsy client for some reason')

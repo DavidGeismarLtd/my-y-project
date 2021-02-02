@@ -6,7 +6,7 @@ class NullCategory
   end
 
   def class
-    "Category"
+    'Category'
   end
 
   def id
@@ -16,7 +16,7 @@ class NullCategory
   def initialize
     self.name = 'Nos formations'
     self.subtitle = 'Les meilleures, toutes catégories confondues.'
-    self.description = "Que ce soit sous la forme d’un DPC, d’une attestation universitaire ou bien encore d’une masterclass, trouvez ici la formation qui fera de vous un.e meilleur.e professionnel.le."
+    self.description = 'Que ce soit sous la forme d’un DPC, d’une attestation universitaire ou bien encore d’une masterclass, trouvez ici la formation qui fera de vous un.e meilleur.e professionnel.le.'
     self.long_description = nil
   end
 

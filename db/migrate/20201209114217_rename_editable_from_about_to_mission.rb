@@ -4,7 +4,7 @@ class RenameEditableFromAboutToMission < ActiveRecord::Migration[6.0]
     if about_page
       about_page.name = 'our_mission'
       about_page.save!
-      about_fields = about_page.editable_fields.where("label ILIKE ?", "about_%")
+      about_fields = about_page.editable_fields.where('label ILIKE ?', 'about_%')
       about_fields.each do |field|
         field.update!(label: field.label.sub('about_', 'mission_'))
       end

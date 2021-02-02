@@ -1,12 +1,11 @@
 # frozen_string_literal: true
+
 # class responsible for syncing zedental programs with 360
 class Create360LearningUserService
   def self.call(user)
     Rails.logger.info 'Create 360 Learning User'
     create_360_user(user)
   end
-
-  private
 
   def self.create_360_user(user)
     LMS_CLIENT.create_or_invite_user(
@@ -16,6 +15,6 @@ class Create360LearningUserService
       sendCredentials: true
     )
   rescue RuntimeError => e
-    raise e unless e.message == "user_already_exists"
+    raise e unless e.message == 'user_already_exists'
   end
 end

@@ -91,7 +91,7 @@ class Sellsy::ClientFromUser
     {
       name: @user.full_name,
       # forename: '',
-      email: @user.email,
+      email: @user.email
       # tel: '',
       # fax: '',
       # mobile: '',

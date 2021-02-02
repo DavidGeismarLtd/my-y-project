@@ -5,7 +5,7 @@ if Rails.env.production?
     user_name: ENV.fetch('MAILGUN_SMTP_LOGIN'),
     password: ENV.fetch('MAILGUN_SMTP_PASSWORD'),
     domain: 'yourapp.heroku.com',
-    authentication: :plain,
+    authentication: :plain
   }
   ActionMailer::Base.delivery_method = :smtp
 end

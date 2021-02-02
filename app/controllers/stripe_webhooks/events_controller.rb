@@ -1,5 +1,6 @@
 class StripeWebhooks::EventsController < ApplicationController
   class UnexpectedEventTypeError < StandardError; end
+
   class EventAlreadyProcessedError < StandardError; end
   skip_before_action :verify_authenticity_token
   skip_before_action :authenticate_user!
@@ -19,8 +20,8 @@ class StripeWebhooks::EventsController < ApplicationController
 
   private
 
-  def handle_event event
-    stripe_event = StripeEvent.find_or_create_by(stripe_event_id: event["id"])
+  def handle_event(event)
+    stripe_event = StripeEvent.find_or_create_by(stripe_event_id: event['id'])
     raise EventAlreadyProcessedError if stripe_event.processed_at.present?
 
     case event.type

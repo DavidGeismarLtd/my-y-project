@@ -11,7 +11,7 @@ Rails.application.routes.draw do
     resources :authors
     resources :faq_items
     resources :registrations
-    root to: "users#index"
+    root to: 'users#index'
   end
 
   devise_for(
@@ -28,7 +28,6 @@ Rails.application.routes.draw do
     }
   )
 
-
   constraints CanAccessFlipperUI do
     mount Flipper::UI.app(Flipper) => '/flipper'
   end
@@ -36,7 +35,7 @@ Rails.application.routes.draw do
   get '/sso', to: 'single_sign_on#create', as: :sso
 
   get '/profile', to: 'users#show'
-  match '/checkout', to: 'funnels#checkout', via: [:get, :post]
+  match '/checkout', to: 'funnels#checkout', via: %i[get post]
   resources :stripe_sessions, only: [:create]
   get '/contact', to: 'contact_form_submissions#new', as: :contact
   resources :contact_form_submissions, only: [:create]
@@ -44,7 +43,7 @@ Rails.application.routes.draw do
   resources :categories, only: [:update]
   resources :custom_direct_uploads, only: [:create]
   resources :callback_form_submissions, only: [:create]
-  resources :programs, only: [:index, :show], path: 'formations'
+  resources :programs, only: %i[index show], path: 'formations'
   resources :addresses, only: [:create]
   resources :faq_items, only: [:index], path: 'faq'
 

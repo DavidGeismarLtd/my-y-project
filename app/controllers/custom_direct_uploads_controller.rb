@@ -1,6 +1,6 @@
 class CustomDirectUploadsController < ActiveStorage::DirectUploadsController
   # Should only allow null_session in API context, so request is JSON format
-  protect_from_forgery with: :null_session, if: Proc.new { |c| c.request.format == 'application/json' }
+  protect_from_forgery with: :null_session, if: proc { |c| c.request.format == 'application/json' }
 
   # Also, since authenticity verification by cookie is disabled, you should implement you own logic :
   # TODO

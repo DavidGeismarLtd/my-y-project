@@ -10,309 +10,310 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_01_29_191706) do
-
+ActiveRecord::Schema.define(version: 20_210_129_191_706) do
   # These are extensions that must be enabled in order to support this database
-  enable_extension "plpgsql"
+  enable_extension 'plpgsql'
 
-  create_table "active_storage_attachments", force: :cascade do |t|
-    t.string "name", null: false
-    t.string "record_type", null: false
-    t.bigint "record_id", null: false
-    t.bigint "blob_id", null: false
-    t.datetime "created_at", null: false
-    t.index ["blob_id"], name: "index_active_storage_attachments_on_blob_id"
-    t.index ["record_type", "record_id", "name", "blob_id"], name: "index_active_storage_attachments_uniqueness", unique: true
+  create_table 'active_storage_attachments', force: :cascade do |t|
+    t.string 'name', null: false
+    t.string 'record_type', null: false
+    t.bigint 'record_id', null: false
+    t.bigint 'blob_id', null: false
+    t.datetime 'created_at', null: false
+    t.index ['blob_id'], name: 'index_active_storage_attachments_on_blob_id'
+    t.index %w[record_type record_id name blob_id], name: 'index_active_storage_attachments_uniqueness',
+                                                    unique: true
   end
 
-  create_table "active_storage_blobs", force: :cascade do |t|
-    t.string "key", null: false
-    t.string "filename", null: false
-    t.string "content_type"
-    t.text "metadata"
-    t.bigint "byte_size", null: false
-    t.string "checksum", null: false
-    t.datetime "created_at", null: false
-    t.index ["key"], name: "index_active_storage_blobs_on_key", unique: true
+  create_table 'active_storage_blobs', force: :cascade do |t|
+    t.string 'key', null: false
+    t.string 'filename', null: false
+    t.string 'content_type'
+    t.text 'metadata'
+    t.bigint 'byte_size', null: false
+    t.string 'checksum', null: false
+    t.datetime 'created_at', null: false
+    t.index ['key'], name: 'index_active_storage_blobs_on_key', unique: true
   end
 
-  create_table "addresses", force: :cascade do |t|
-    t.bigint "user_id", null: false
-    t.string "first_name"
-    t.string "last_name"
-    t.string "company_name"
-    t.string "line_1"
-    t.string "line_2"
-    t.string "zipcode"
-    t.string "city"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-    t.string "country"
-    t.index ["user_id"], name: "index_addresses_on_user_id"
+  create_table 'addresses', force: :cascade do |t|
+    t.bigint 'user_id', null: false
+    t.string 'first_name'
+    t.string 'last_name'
+    t.string 'company_name'
+    t.string 'line_1'
+    t.string 'line_2'
+    t.string 'zipcode'
+    t.string 'city'
+    t.datetime 'created_at', precision: 6, null: false
+    t.datetime 'updated_at', precision: 6, null: false
+    t.string 'country'
+    t.index ['user_id'], name: 'index_addresses_on_user_id'
   end
 
-  create_table "arguments", force: :cascade do |t|
-    t.string "description"
-    t.string "icon"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+  create_table 'arguments', force: :cascade do |t|
+    t.string 'description'
+    t.string 'icon'
+    t.datetime 'created_at', precision: 6, null: false
+    t.datetime 'updated_at', precision: 6, null: false
   end
 
-  create_table "arguments_programs", id: false, force: :cascade do |t|
-    t.bigint "argument_id", null: false
-    t.bigint "program_id", null: false
-    t.index ["argument_id", "program_id"], name: "index_arguments_programs_on_argument_id_and_program_id"
+  create_table 'arguments_programs', id: false, force: :cascade do |t|
+    t.bigint 'argument_id', null: false
+    t.bigint 'program_id', null: false
+    t.index %w[argument_id program_id], name: 'index_arguments_programs_on_argument_id_and_program_id'
   end
 
-  create_table "authors", force: :cascade do |t|
-    t.string "first_name"
-    t.string "last_name"
-    t.string "headline"
-    t.text "bio"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-    t.string "email"
-    t.boolean "scientific_committee", default: false
+  create_table 'authors', force: :cascade do |t|
+    t.string 'first_name'
+    t.string 'last_name'
+    t.string 'headline'
+    t.text 'bio'
+    t.datetime 'created_at', precision: 6, null: false
+    t.datetime 'updated_at', precision: 6, null: false
+    t.string 'email'
+    t.boolean 'scientific_committee', default: false
   end
 
-  create_table "categories", force: :cascade do |t|
-    t.string "name"
-    t.string "description"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-    t.string "subtitle"
-    t.text "long_description"
-    t.text "home_description"
-    t.integer "position"
+  create_table 'categories', force: :cascade do |t|
+    t.string 'name'
+    t.string 'description'
+    t.datetime 'created_at', precision: 6, null: false
+    t.datetime 'updated_at', precision: 6, null: false
+    t.string 'subtitle'
+    t.text 'long_description'
+    t.text 'home_description'
+    t.integer 'position'
   end
 
-  create_table "editable_fields", force: :cascade do |t|
-    t.string "label"
-    t.string "kind"
-    t.text "value"
-    t.bigint "page_id"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-    t.index ["page_id"], name: "index_editable_fields_on_page_id"
+  create_table 'editable_fields', force: :cascade do |t|
+    t.string 'label'
+    t.string 'kind'
+    t.text 'value'
+    t.bigint 'page_id'
+    t.datetime 'created_at', precision: 6, null: false
+    t.datetime 'updated_at', precision: 6, null: false
+    t.index ['page_id'], name: 'index_editable_fields_on_page_id'
   end
 
-  create_table "faq_items", force: :cascade do |t|
-    t.string "question"
-    t.text "answer"
-    t.integer "position"
+  create_table 'faq_items', force: :cascade do |t|
+    t.string 'question'
+    t.text 'answer'
+    t.integer 'position'
   end
 
-  create_table "flipper_features", force: :cascade do |t|
-    t.string "key", null: false
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-    t.index ["key"], name: "index_flipper_features_on_key", unique: true
+  create_table 'flipper_features', force: :cascade do |t|
+    t.string 'key', null: false
+    t.datetime 'created_at', precision: 6, null: false
+    t.datetime 'updated_at', precision: 6, null: false
+    t.index ['key'], name: 'index_flipper_features_on_key', unique: true
   end
 
-  create_table "flipper_gates", force: :cascade do |t|
-    t.string "feature_key", null: false
-    t.string "key", null: false
-    t.string "value"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-    t.index ["feature_key", "key", "value"], name: "index_flipper_gates_on_feature_key_and_key_and_value", unique: true
+  create_table 'flipper_gates', force: :cascade do |t|
+    t.string 'feature_key', null: false
+    t.string 'key', null: false
+    t.string 'value'
+    t.datetime 'created_at', precision: 6, null: false
+    t.datetime 'updated_at', precision: 6, null: false
+    t.index %w[feature_key key value], name: 'index_flipper_gates_on_feature_key_and_key_and_value', unique: true
   end
 
-  create_table "groups", force: :cascade do |t|
-    t.jsonb "lms_data", default: "{}", null: false
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-    t.index ["lms_data"], name: "index_groups_on_lms_data", using: :gin
+  create_table 'groups', force: :cascade do |t|
+    t.jsonb 'lms_data', default: '{}', null: false
+    t.datetime 'created_at', precision: 6, null: false
+    t.datetime 'updated_at', precision: 6, null: false
+    t.index ['lms_data'], name: 'index_groups_on_lms_data', using: :gin
   end
 
-  create_table "invoices", force: :cascade do |t|
-    t.string "sellsy_doc_id"
-    t.string "sellsy_pdf_link"
-    t.bigint "user_id"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-    t.index ["user_id"], name: "index_invoices_on_user_id"
+  create_table 'invoices', force: :cascade do |t|
+    t.string 'sellsy_doc_id'
+    t.string 'sellsy_pdf_link'
+    t.bigint 'user_id'
+    t.datetime 'created_at', precision: 6, null: false
+    t.datetime 'updated_at', precision: 6, null: false
+    t.index ['user_id'], name: 'index_invoices_on_user_id'
   end
 
-  create_table "legal_notice_acceptances", force: :cascade do |t|
-    t.bigint "user_id", null: false
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-    t.index ["user_id"], name: "index_legal_notice_acceptances_on_user_id"
+  create_table 'legal_notice_acceptances', force: :cascade do |t|
+    t.bigint 'user_id', null: false
+    t.datetime 'created_at', precision: 6, null: false
+    t.datetime 'updated_at', precision: 6, null: false
+    t.index ['user_id'], name: 'index_legal_notice_acceptances_on_user_id'
   end
 
-  create_table "opportunities", force: :cascade do |t|
-    t.string "sellsy_opportunity_id"
-    t.string "linkedtype"
-    t.string "linkedid"
-    t.string "ident"
-    t.string "sourceid"
-    t.string "due_date"
-    t.string "name"
-    t.string "potential"
-    t.string "funnelid"
-    t.string "stepid"
-    t.string "proba"
-    t.string "brief"
-    t.string "sticky_notestaffs"
-    t.string "contacts"
-    t.string "prospectable_type"
-    t.integer "prospectable_id"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-    t.string "staffs"
+  create_table 'opportunities', force: :cascade do |t|
+    t.string 'sellsy_opportunity_id'
+    t.string 'linkedtype'
+    t.string 'linkedid'
+    t.string 'ident'
+    t.string 'sourceid'
+    t.string 'due_date'
+    t.string 'name'
+    t.string 'potential'
+    t.string 'funnelid'
+    t.string 'stepid'
+    t.string 'proba'
+    t.string 'brief'
+    t.string 'sticky_notestaffs'
+    t.string 'contacts'
+    t.string 'prospectable_type'
+    t.integer 'prospectable_id'
+    t.datetime 'created_at', precision: 6, null: false
+    t.datetime 'updated_at', precision: 6, null: false
+    t.string 'staffs'
   end
 
-  create_table "pages", force: :cascade do |t|
-    t.string "name"
-    t.text "description"
-    t.string "kind"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+  create_table 'pages', force: :cascade do |t|
+    t.string 'name'
+    t.text 'description'
+    t.string 'kind'
+    t.datetime 'created_at', precision: 6, null: false
+    t.datetime 'updated_at', precision: 6, null: false
   end
 
-  create_table "products", force: :cascade do |t|
-    t.string "item_type"
-    t.integer "item_id"
-    t.integer "price_in_cents"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-    t.boolean "deprecated", default: false
-    t.string "sellsy_catalog_item_id"
+  create_table 'products', force: :cascade do |t|
+    t.string 'item_type'
+    t.integer 'item_id'
+    t.integer 'price_in_cents'
+    t.datetime 'created_at', precision: 6, null: false
+    t.datetime 'updated_at', precision: 6, null: false
+    t.boolean 'deprecated', default: false
+    t.string 'sellsy_catalog_item_id'
   end
 
-  create_table "programs", force: :cascade do |t|
-    t.string "title"
-    t.string "headline"
-    t.text "description"
-    t.integer "duration_in_hours"
-    t.bigint "category_id"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-    t.boolean "featured"
-    t.jsonb "lms_data", default: "{}", null: false
-    t.bigint "author_id"
-    t.boolean "published", default: false
-    t.text "goals"
-    t.string "dpc_number"
-    t.integer "position"
-    t.bigint "group_id"
-    t.index ["author_id"], name: "index_programs_on_author_id"
-    t.index ["category_id"], name: "index_programs_on_category_id"
-    t.index ["group_id"], name: "index_programs_on_group_id"
-    t.index ["lms_data"], name: "index_programs_on_lms_data", using: :gin
+  create_table 'programs', force: :cascade do |t|
+    t.string 'title'
+    t.string 'headline'
+    t.text 'description'
+    t.integer 'duration_in_hours'
+    t.bigint 'category_id'
+    t.datetime 'created_at', precision: 6, null: false
+    t.datetime 'updated_at', precision: 6, null: false
+    t.boolean 'featured'
+    t.jsonb 'lms_data', default: '{}', null: false
+    t.bigint 'author_id'
+    t.boolean 'published', default: false
+    t.text 'goals'
+    t.string 'dpc_number'
+    t.integer 'position'
+    t.bigint 'group_id'
+    t.index ['author_id'], name: 'index_programs_on_author_id'
+    t.index ['category_id'], name: 'index_programs_on_category_id'
+    t.index ['group_id'], name: 'index_programs_on_group_id'
+    t.index ['lms_data'], name: 'index_programs_on_lms_data', using: :gin
   end
 
-  create_table "prospects", force: :cascade do |t|
-    t.string "sellsy_prospect_id"
-    t.string "third_name"
-    t.string "third_type"
-    t.string "contact_name"
-    t.string "contact_forename"
-    t.string "contact_email"
-    t.string "contact_mobile"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-    t.string "third_email"
+  create_table 'prospects', force: :cascade do |t|
+    t.string 'sellsy_prospect_id'
+    t.string 'third_name'
+    t.string 'third_type'
+    t.string 'contact_name'
+    t.string 'contact_forename'
+    t.string 'contact_email'
+    t.string 'contact_mobile'
+    t.datetime 'created_at', precision: 6, null: false
+    t.datetime 'updated_at', precision: 6, null: false
+    t.string 'third_email'
   end
 
-  create_table "registrations", force: :cascade do |t|
-    t.bigint "program_id", null: false
-    t.bigint "user_id", null: false
-    t.datetime "start_date", null: false
-    t.datetime "end_date"
-    t.datetime "closed_at"
-    t.bigint "session_id"
-    t.index ["program_id"], name: "index_registrations_on_program_id"
-    t.index ["session_id"], name: "index_registrations_on_session_id"
-    t.index ["user_id"], name: "index_registrations_on_user_id"
+  create_table 'registrations', force: :cascade do |t|
+    t.bigint 'program_id', null: false
+    t.bigint 'user_id', null: false
+    t.datetime 'start_date', null: false
+    t.datetime 'end_date'
+    t.datetime 'closed_at'
+    t.bigint 'session_id'
+    t.index ['program_id'], name: 'index_registrations_on_program_id'
+    t.index ['session_id'], name: 'index_registrations_on_session_id'
+    t.index ['user_id'], name: 'index_registrations_on_user_id'
   end
 
-  create_table "sessions", force: :cascade do |t|
-    t.jsonb "lms_data", default: "{}", null: false
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-    t.bigint "program_id"
-    t.index ["lms_data"], name: "index_sessions_on_lms_data", using: :gin
-    t.index ["program_id"], name: "index_sessions_on_program_id"
+  create_table 'sessions', force: :cascade do |t|
+    t.jsonb 'lms_data', default: '{}', null: false
+    t.datetime 'created_at', precision: 6, null: false
+    t.datetime 'updated_at', precision: 6, null: false
+    t.bigint 'program_id'
+    t.index ['lms_data'], name: 'index_sessions_on_lms_data', using: :gin
+    t.index ['program_id'], name: 'index_sessions_on_program_id'
   end
 
-  create_table "stripe_events", force: :cascade do |t|
-    t.string "stripe_event_id"
-    t.datetime "processed_at"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+  create_table 'stripe_events', force: :cascade do |t|
+    t.string 'stripe_event_id'
+    t.datetime 'processed_at'
+    t.datetime 'created_at', precision: 6, null: false
+    t.datetime 'updated_at', precision: 6, null: false
   end
 
-  create_table "taggings", id: :serial, force: :cascade do |t|
-    t.integer "tag_id"
-    t.string "taggable_type"
-    t.integer "taggable_id"
-    t.string "tagger_type"
-    t.integer "tagger_id"
-    t.string "context", limit: 128
-    t.datetime "created_at"
-    t.index ["context"], name: "index_taggings_on_context"
-    t.index ["tag_id", "taggable_id", "taggable_type", "context", "tagger_id", "tagger_type"], name: "taggings_idx", unique: true
-    t.index ["tag_id"], name: "index_taggings_on_tag_id"
-    t.index ["taggable_id", "taggable_type", "context"], name: "taggings_taggable_context_idx"
-    t.index ["taggable_id", "taggable_type", "tagger_id", "context"], name: "taggings_idy"
-    t.index ["taggable_id"], name: "index_taggings_on_taggable_id"
-    t.index ["taggable_type"], name: "index_taggings_on_taggable_type"
-    t.index ["tagger_id", "tagger_type"], name: "index_taggings_on_tagger_id_and_tagger_type"
-    t.index ["tagger_id"], name: "index_taggings_on_tagger_id"
+  create_table 'taggings', id: :serial, force: :cascade do |t|
+    t.integer 'tag_id'
+    t.string 'taggable_type'
+    t.integer 'taggable_id'
+    t.string 'tagger_type'
+    t.integer 'tagger_id'
+    t.string 'context', limit: 128
+    t.datetime 'created_at'
+    t.index ['context'], name: 'index_taggings_on_context'
+    t.index %w[tag_id taggable_id taggable_type context tagger_id tagger_type], name: 'taggings_idx',
+                                                                                unique: true
+    t.index ['tag_id'], name: 'index_taggings_on_tag_id'
+    t.index %w[taggable_id taggable_type context], name: 'taggings_taggable_context_idx'
+    t.index %w[taggable_id taggable_type tagger_id context], name: 'taggings_idy'
+    t.index ['taggable_id'], name: 'index_taggings_on_taggable_id'
+    t.index ['taggable_type'], name: 'index_taggings_on_taggable_type'
+    t.index %w[tagger_id tagger_type], name: 'index_taggings_on_tagger_id_and_tagger_type'
+    t.index ['tagger_id'], name: 'index_taggings_on_tagger_id'
   end
 
-  create_table "tags", id: :serial, force: :cascade do |t|
-    t.string "name"
-    t.datetime "created_at"
-    t.datetime "updated_at"
-    t.integer "taggings_count", default: 0
-    t.index ["name"], name: "index_tags_on_name", unique: true
+  create_table 'tags', id: :serial, force: :cascade do |t|
+    t.string 'name'
+    t.datetime 'created_at'
+    t.datetime 'updated_at'
+    t.integer 'taggings_count', default: 0
+    t.index ['name'], name: 'index_tags_on_name', unique: true
   end
 
-  create_table "users", force: :cascade do |t|
-    t.string "email", default: "", null: false
-    t.string "encrypted_password", default: "", null: false
-    t.string "reset_password_token"
-    t.datetime "reset_password_sent_at"
-    t.datetime "remember_created_at"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-    t.boolean "admin", default: false
-    t.string "first_name"
-    t.string "last_name"
-    t.string "stripe_id"
-    t.string "sellsy_contact_id"
-    t.string "sellsy_client_id"
-    t.datetime "accepted_newsletter_at"
-    t.string "learning_360_id"
-    t.string "invitation_token"
-    t.datetime "invitation_created_at"
-    t.datetime "invitation_sent_at"
-    t.datetime "invitation_accepted_at"
-    t.integer "invitation_limit"
-    t.string "invited_by_type"
-    t.bigint "invited_by_id"
-    t.integer "invitations_count", default: 0
-    t.string "confirmation_token"
-    t.datetime "confirmed_at"
-    t.datetime "confirmation_sent_at"
-    t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
-    t.index ["email"], name: "index_users_on_email", unique: true
-    t.index ["invitation_token"], name: "index_users_on_invitation_token", unique: true
-    t.index ["invited_by_id"], name: "index_users_on_invited_by_id"
-    t.index ["invited_by_type", "invited_by_id"], name: "index_users_on_invited_by_type_and_invited_by_id"
-    t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
+  create_table 'users', force: :cascade do |t|
+    t.string 'email', default: '', null: false
+    t.string 'encrypted_password', default: '', null: false
+    t.string 'reset_password_token'
+    t.datetime 'reset_password_sent_at'
+    t.datetime 'remember_created_at'
+    t.datetime 'created_at', precision: 6, null: false
+    t.datetime 'updated_at', precision: 6, null: false
+    t.boolean 'admin', default: false
+    t.string 'first_name'
+    t.string 'last_name'
+    t.string 'stripe_id'
+    t.string 'sellsy_contact_id'
+    t.string 'sellsy_client_id'
+    t.datetime 'accepted_newsletter_at'
+    t.string 'learning_360_id'
+    t.string 'invitation_token'
+    t.datetime 'invitation_created_at'
+    t.datetime 'invitation_sent_at'
+    t.datetime 'invitation_accepted_at'
+    t.integer 'invitation_limit'
+    t.string 'invited_by_type'
+    t.bigint 'invited_by_id'
+    t.integer 'invitations_count', default: 0
+    t.string 'confirmation_token'
+    t.datetime 'confirmed_at'
+    t.datetime 'confirmation_sent_at'
+    t.index ['confirmation_token'], name: 'index_users_on_confirmation_token', unique: true
+    t.index ['email'], name: 'index_users_on_email', unique: true
+    t.index ['invitation_token'], name: 'index_users_on_invitation_token', unique: true
+    t.index ['invited_by_id'], name: 'index_users_on_invited_by_id'
+    t.index %w[invited_by_type invited_by_id], name: 'index_users_on_invited_by_type_and_invited_by_id'
+    t.index ['reset_password_token'], name: 'index_users_on_reset_password_token', unique: true
   end
 
-  add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
-  add_foreign_key "addresses", "users"
-  add_foreign_key "editable_fields", "pages"
-  add_foreign_key "invoices", "users"
-  add_foreign_key "legal_notice_acceptances", "users"
-  add_foreign_key "programs", "categories"
-  add_foreign_key "registrations", "programs"
-  add_foreign_key "registrations", "users"
-  add_foreign_key "taggings", "tags"
+  add_foreign_key 'active_storage_attachments', 'active_storage_blobs', column: 'blob_id'
+  add_foreign_key 'addresses', 'users'
+  add_foreign_key 'editable_fields', 'pages'
+  add_foreign_key 'invoices', 'users'
+  add_foreign_key 'legal_notice_acceptances', 'users'
+  add_foreign_key 'programs', 'categories'
+  add_foreign_key 'registrations', 'programs'
+  add_foreign_key 'registrations', 'users'
+  add_foreign_key 'taggings', 'tags'
 end

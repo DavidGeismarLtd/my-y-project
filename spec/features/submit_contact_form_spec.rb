@@ -1,7 +1,8 @@
 # frozen_string_literal: true
 
 require 'rails_helper'
-RSpec.describe 'Submit contact form', type: :feature, vcr: { cassette_name: 'submit_contact_form', record: :new_episodes } do
+RSpec.describe 'Submit contact form', type: :feature,
+                                      vcr: { cassette_name: 'submit_contact_form', record: :new_episodes } do
   context 'when I submit the contact form' do
     before do
       create_page('contact')

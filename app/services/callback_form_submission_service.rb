@@ -7,8 +7,7 @@ class CallbackFormSubmissionService
   CALLBACK_FUNNELS_INITIAL_STEPS_IDS = {
     'teaching' => ENV.fetch('SELLSY_TEACHING_CALLBACK_FUNNEL_INITIAL_STEP_ID'),
     'administrative' => ENV.fetch('SELLSY_ADMINISTRATIVE_CALLBACK_FUNNEL_INITIAL_STEP_ID')
-}.freeze
-
+  }.freeze
 
   def initialize(submission)
     self.submission = submission

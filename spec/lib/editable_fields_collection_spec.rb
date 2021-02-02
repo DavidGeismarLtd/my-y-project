@@ -34,7 +34,8 @@ RSpec.describe EditableFieldsCollection do
 
       it 'creates second level keys based on the label of the objects given' do
         expect(fields.collection[:editable_field][:value].keys).to match_array %w[field_with_text field_with_image]
-        expect(fields.collection[:category][:description].keys).to match_array ['dpc', 'masterclass', 'university_certification']
+        expect(fields.collection[:category][:description].keys).to match_array %w[dpc masterclass
+                                                                                  university_certification]
       end
 
       it 'creates a DataEditable entry for each instance given' do

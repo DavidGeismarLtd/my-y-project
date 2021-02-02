@@ -5,11 +5,11 @@ class Checkout
   attr_reader :current_step, :steps
   attr_accessor :customer, :billing_address, :cart
 
-  STEPS = %i(
+  STEPS = %i[
     sign_up
     billing_address
     ready_to_checkout
-  )
+  ]
 
   def steps_conditions
     {
@@ -19,14 +19,14 @@ class Checkout
     }
   end
 
-  def initialize customer:, billing_address:, cart:
+  def initialize(customer:, billing_address:, cart:)
     @customer = customer
     @billing_address = billing_address
     @cart = cart
   end
 
   def current_step
-    STEPS[( first_failing_step_index || 0) - 1].to_sym
+    STEPS[(first_failing_step_index || 0) - 1].to_sym
   end
 
   def failing_step?(step)
@@ -34,8 +34,8 @@ class Checkout
   end
 
   def passing_steps
-    steps_conditions.select do |k, v|
-      v == :initial_step || v == true
+    steps_conditions.select do |_k, v|
+      [:initial_step, true].include?(v)
     end.keys
   end
 

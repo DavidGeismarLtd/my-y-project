@@ -1,6 +1,6 @@
 RSpec.configure do |config|
   config.before(:each) do
-      FactoryBot.reload
+    FactoryBot.reload
   end
   config.before(:suite) do
     DatabaseCleaner.strategy = :truncation

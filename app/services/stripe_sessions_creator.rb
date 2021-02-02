@@ -35,9 +35,9 @@ class StripeSessionsCreator
             name: line_item[:product_name],
             images: line_item[:product_image_url].present? ? [line_item[:product_image_url]] : []
           },
-          unit_amount: line_item[:amount],
+          unit_amount: line_item[:amount]
         },
-        quantity: line_item[:quantity],
+        quantity: line_item[:quantity]
       }
     end
   end

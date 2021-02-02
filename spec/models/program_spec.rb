@@ -3,7 +3,6 @@
 require 'rails_helper'
 
 RSpec.describe Program, type: :model do
-
   describe '#open_for_registrations_session' do
     it 'returns the earliest unstarted session' do
       program_with_sessions = create(:program)

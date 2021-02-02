@@ -9,7 +9,7 @@ class DeviseUsers::RegistrationsController < Devise::RegistrationsController
     super
   end
 
-  #POST /resource
+  # POST /resource
   def create
     if params[:accepted_legal_notice_at] == '1'
       super
@@ -51,7 +51,9 @@ class DeviseUsers::RegistrationsController < Devise::RegistrationsController
   def configure_sign_up_params
     now = Time.current
     params[:user][:accepted_newsletter_at] = now if params[:user][:accepted_newsletter_at] == '1'
-    devise_parameter_sanitizer.permit(:sign_up, keys: %i[first_name last_name password email password_confirmation accepted_newsletter_at accepted_legal_notice_at])
+    devise_parameter_sanitizer.permit(:sign_up,
+                                      keys: %i[first_name last_name password email password_confirmation
+                                               accepted_newsletter_at accepted_legal_notice_at])
   end
 
   # If you have extra params to permit, append them to the sanitizer.

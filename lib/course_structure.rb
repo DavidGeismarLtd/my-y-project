@@ -3,6 +3,7 @@
 # optional class to compute course structure from flat lms api responses
 class CourseStructure
   attr_reader :structure
+
   def initialize(elements = [])
     @structure = format(elements)
   end

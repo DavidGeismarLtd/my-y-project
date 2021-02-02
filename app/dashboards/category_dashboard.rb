@@ -19,7 +19,7 @@ class CategoryDashboard < Administrate::BaseDashboard
     created_at: Field::DateTime,
     updated_at: Field::DateTime,
     subtitle: Field::String,
-    position: Field::Number,
+    position: Field::Number
   }.freeze
 
   # COLLECTION_ATTRIBUTES

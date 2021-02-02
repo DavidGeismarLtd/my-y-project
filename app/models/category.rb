@@ -7,6 +7,7 @@ class Category < ApplicationRecord
 
   def method_missing(method_name)
     return true if "#{name}?" == method_name.to_s
+
     false if method_name.to_s[-1] == '?'
   end
 end

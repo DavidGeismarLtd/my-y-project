@@ -7,6 +7,6 @@ class AddressesController < ApplicationController
   private
 
   def address_params
-    params.require(:address).permit([:user_id, :first_name, :last_name, :zipcode, :line_1, :line_2, :city])
+    params.require(:address).permit(%i[user_id first_name last_name zipcode line_1 line_2 city])
   end
 end

@@ -1,6 +1,6 @@
 FactoryBot.define do
   factory :category do
-    name { ['dpc', 'university_certification', 'masterclass'].sample }
+    name { %w[dpc university_certification masterclass].sample }
     subtitle { Faker::Company.bs }
     description { Faker::Company.bs }
 

@@ -1,14 +1,14 @@
 module SvgLogoHelper
-  def svg_logo name
+  def svg_logo(name)
     svg_str = File.read(
       File.join(
         Rails.root,
-        "app",
-        "assets",
-        "images",
-        "svg",
+        'app',
+        'assets',
+        'images',
+        'svg',
         "#{name}.svg"
-       )
+      )
     )
 
     parsed_html = Nokogiri::HTML.parse(svg_str)

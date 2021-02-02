@@ -3,7 +3,7 @@ class UsersController < ApplicationController
 
   def show; end
 
-private
+  private
 
   def set_user
     @user = current_user

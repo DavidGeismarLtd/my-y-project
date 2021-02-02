@@ -1,4 +1,4 @@
-require "administrate/base_dashboard"
+require 'administrate/base_dashboard'
 
 class ProgramDashboard < Administrate::BaseDashboard
   # ATTRIBUTE_TYPES
@@ -14,8 +14,8 @@ class ProgramDashboard < Administrate::BaseDashboard
     products: Field::HasMany,
     id: Field::Number,
     title: Field::String.with_options({
-      searchable: true,
-    }),
+                                        searchable: true
+                                      }),
     headline: Field::String,
     description: Field::Trix,
     goals: Field::Trix,

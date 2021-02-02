@@ -4,7 +4,7 @@ module AvatarHelper
       return cl_image_path(
         author&.avatar&.key,
         transformation: [
-          { gravity: 'face:auto'},
+          { gravity: 'face:auto' },
           { width: 200, height: 200, crop: 'fill' }
         ]
       )

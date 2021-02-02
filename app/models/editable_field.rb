@@ -4,7 +4,6 @@ class EditableField < ApplicationRecord
   validates :label, :kind, presence: true
   validates :label, uniqueness: { scope: :page_id }
 
-
   def image?
     %w[background_image image].include?(kind)
   end

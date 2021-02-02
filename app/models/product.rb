@@ -9,6 +9,7 @@ class Product < ApplicationRecord
 
   def price_in_euros
     return price_in_cents / 100 if price_in_cents
+
     0
   end
 

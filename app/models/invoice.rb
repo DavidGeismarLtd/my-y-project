@@ -1,5 +1,4 @@
 class Invoice < ApplicationRecord
-
   SELLSY_DOC_TYPE = 'invoice'
   include Sellsy
 
@@ -8,7 +7,7 @@ class Invoice < ApplicationRecord
   class << self
     def create_with_sellsy!(user:, amount:, row_params:)
       invoice = create(user: user)
-      invoice.tap { |i|
+      invoice.tap do |i|
         Rails.logger.info 'Creating Sellsy Invoice'
         i.create_sellsy_invoice(row_params)
         Rails.logger.info 'Marking Sellsy Invoice as due'
@@ -16,7 +15,7 @@ class Invoice < ApplicationRecord
         Rails.logger.info 'Paying Sellsy Invoice'
         i.pay!(amount, invoice.retrieve_sellsy_invoice['thirdid'])
         i.get_public_link
-      }
+      end
     end
   end
 
@@ -33,7 +32,7 @@ class Invoice < ApplicationRecord
       'Document.getOne',
       {
         doctype: SELLSY_DOC_TYPE,
-        docid:  sellsy_doc_id
+        docid: sellsy_doc_id
       }
     )['response']
   end
@@ -43,7 +42,7 @@ class Invoice < ApplicationRecord
       'Document.getPublicLink_v2',
       {
         doctype: SELLSY_DOC_TYPE,
-        docid:  sellsy_doc_id
+        docid: sellsy_doc_id
       }
     )['response']['pdf']
     update(sellsy_pdf_link: "https://sellsy.com/#{resp}")
@@ -86,7 +85,7 @@ class Invoice < ApplicationRecord
     }
   end
 
-  def sellsy_payment_params(amount, thirdid)
+  def sellsy_payment_params(amount, _thirdid)
     {
       date: Time.current.to_i,
       amount: amount,
@@ -99,15 +98,15 @@ class Invoice < ApplicationRecord
 
   def row_params
     {
-      "row_type"           => "item",
-      "row_linkedid"       => "8637492",
-      "row_name"           => "API - test",
-      "row_notes"          => "Lorem ipsum note",
-      "row_taxid"          => ENV.fetch('DEFAULT_SELLSY_TAX_ID'),
-      "row_unit"           => "forfaitaire",
-      "row_unitAmount"     => 31.9123,
-      "row_qt"             => 1,
-      "row_purchaseAmount" => 31.9123
+      'row_type' => 'item',
+      'row_linkedid' => '8637492',
+      'row_name' => 'API - test',
+      'row_notes' => 'Lorem ipsum note',
+      'row_taxid' => ENV.fetch('DEFAULT_SELLSY_TAX_ID'),
+      'row_unit' => 'forfaitaire',
+      'row_unitAmount' => 31.9123,
+      'row_qt' => 1,
+      'row_purchaseAmount' => 31.9123
     }
   end
 end

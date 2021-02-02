@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+
 class FindOrCreate360LearningUserService
   def self.call(user)
     Rails.logger.info 'Create 360 Learning User'

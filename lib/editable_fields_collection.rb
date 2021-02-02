@@ -1,5 +1,6 @@
 class EditableFieldsCollection
   attr_reader :collection
+
   def initialize(editables_config)
     @collection = to_hash(editables_config)
   end

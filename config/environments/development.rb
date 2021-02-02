@@ -10,7 +10,7 @@ Rails.application.configure do
   config.eager_load = false
 
   # ngrok http -region eu -hostname=zedental.eu.ngrok.io 3000
-  config.hosts << "zedental.eu.ngrok.io"
+  config.hosts << 'zedental.eu.ngrok.io'
 
   # Show full error reports.
   config.consider_all_requests_local = true
@@ -66,13 +66,10 @@ Rails.application.configure do
   config.file_watcher = ActiveSupport::EventedFileUpdateChecker
   config.action_mailer.delivery_method = :letter_opener
   config.action_mailer.perform_deliveries = true
-  config.action_mailer.default_url_options = { host: "http://localhost:3000/" }
-
-
+  config.action_mailer.default_url_options = { host: 'http://localhost:3000/' }
 
   logger = ActiveSupport::Logger.new(STDOUT)
   logger.formatter = config.log_formatter
   logger.level = Logger::DEBUG
   config.logger = ActiveSupport::TaggedLogging.new(logger)
-
 end

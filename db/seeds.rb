@@ -1,4 +1,5 @@
 # frozen_string_literal: true
+
 Registration.destroy_all
 Program.destroy_all
 Category.destroy_all

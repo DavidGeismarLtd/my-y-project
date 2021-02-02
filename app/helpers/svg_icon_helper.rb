@@ -1,14 +1,14 @@
 module SvgIconHelper
-  def svg_icon(name, classes = "", width = nil, height = nil, fill = "none", stroke = "")
+  def svg_icon(name, classes = '', width = nil, height = nil, fill = 'none', stroke = '')
     svg_str = File.read(
       File.join(
         Rails.root,
-        "app",
-        "assets",
-        "images",
-        "svg",
+        'app',
+        'assets',
+        'images',
+        'svg',
         "#{name}.svg"
-       )
+      )
     )
 
     parsed_html = Nokogiri::HTML.parse(svg_str)
@@ -32,9 +32,7 @@ module SvgIconHelper
   def set_attributes(node, attributes)
     attributes.each do |k, v|
       node.set_attribute(k, v)
-      if node.has_attribute?(k) && v.nil?
-        node.remove_attribute(k)
-      end
+      node.remove_attribute(k) if node.has_attribute?(k) && v.nil?
 
       path = node.css('path').first
 
@@ -46,7 +44,7 @@ module SvgIconHelper
     end
   end
 
-  def add_classes node, classes
+  def add_classes(node, classes)
     node['class'] = [node['class'], classes].compact.join(' ')
   end
 end

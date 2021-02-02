@@ -1,7 +1,7 @@
 class CallbackFormSubmission
   include ActiveModel::Model
-  attr_accessor :first_name, :last_name, :email, :message, :phone_number, :program_id
-  attr_accessor :company_name, :required_expertise
+  attr_accessor :first_name, :last_name, :email, :message, :phone_number, :program_id, :company_name,
+                :required_expertise
 
   validates :first_name, presence: true
   validates :last_name, presence: true

@@ -1,6 +1,5 @@
 require 'rails_helper'
 RSpec.describe EditableFieldsCollection do
-
   before(:each) do
     create(:category, :dpc)
   end

@@ -4,9 +4,7 @@ module Admin
   # admin program controller
   class ProgramsController < Admin::ApplicationController
     def update
-      if resource_params['published'] == '1'
-        return handle_update(context: :published)
-      end
+      return handle_update(context: :published) if resource_params['published'] == '1'
 
       handle_update(context: :draft)
     end
