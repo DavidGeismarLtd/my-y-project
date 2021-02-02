@@ -1,13 +1,20 @@
 class Registration < ApplicationRecord
   belongs_to :user
-  belongs_to :program
   belongs_to :session
+  delegate :program, to: :session
 
-  validates :user, :program, presence: true
-  validates :start_date, presence: true
+  validates :user, presence: true
   scope :open, -> { where(closed_at: nil) }
   scope :closed, -> { where.not(closed_at: nil) }
   scope :ended, -> { where('end_date < ?', Time.current) }
+
+  def start_date
+    session&.startDate
+  end
+
+  def end_date
+    session&.endDate
+  end
 
   def self.create_with_360(args)
     create(args).tap do |registration|

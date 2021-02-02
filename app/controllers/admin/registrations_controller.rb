@@ -14,6 +14,7 @@ module Admin
 
       if resource.save
         resource.add_user_to_group
+        resource.add_user_to_session
         redirect_to(
           [namespace, resource],
           notice: translate_with_resource('create.success')
@@ -33,6 +34,10 @@ module Admin
         flash[:error] = requested_resource.errors.full_messages.join('<br/>')
       end
       redirect_to action: :index
+    end
+
+    def valid_action?(name, resource = resource_class)
+      %w[edit].exclude?(name.to_s) && super
     end
 
     # Override this method to specify custom lookup behavior.

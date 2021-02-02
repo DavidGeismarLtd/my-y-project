@@ -5,7 +5,7 @@ class Program < ApplicationRecord
   default_scope { order(position: :asc, updated_at: :desc) }
   has_many :products, dependent: :nullify, as: :item
   has_many :sessions, dependent: :destroy
-  has_many :sessions
+  has_many :registrations, through: :sessions
   enum publication_status: { published: 'published', upcoming: 'upcoming', draft: 'draft' }, _prefix: :publication_status
   validates :publication_status, inclusion: { in: publication_statuses.keys }
   belongs_to :group, optional: true
