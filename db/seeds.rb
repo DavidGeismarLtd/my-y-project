@@ -92,7 +92,6 @@ Category.create([
     author_id: Author.ids.sample,
     category_id: Category.ids.sample,
     featured: [true, false].sample,
-    published: false
   )
   program.products.create(price_in_cents: (2000..5000).to_a.sample * 100)
   program.arguments.create(
