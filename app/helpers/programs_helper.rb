@@ -1,5 +1,42 @@
+# frozen_string_literal: true
+
+# helpers for programs
 module ProgramsHelper
   def other_categories(current_category_name)
     Category.pluck(:name) - [current_category_name]
+  end
+
+  def program_cta(program, klasses, id)
+    return program_upcoming_cta if program.publication_status_upcoming? || !program.open_for_registrations_session
+
+    return program_dpc_cta(klasses) if program.dpc?
+
+    program_buy_cta(program, klasses, id)
+  end
+
+  def program_upcoming_cta
+    content_tag :div, class: 'text-lg text-white mb-4' do
+      'À venir'
+    end
+  end
+
+  def program_dpc_cta(klasses)
+    link_to(
+      "S'inscrire",
+      fincancing_path,
+      class: klasses
+    )
+  end
+
+  def program_buy_cta(program, klasses, id)
+    link_to(
+      'acheter',
+      checkout_path(add_to_cart: { product_id: program.active_product.id }),
+      id: id,
+      class: klasses,
+      data: { 'program-id': program.id },
+      remote: ready_to_checkout?,
+      method: :post
+    )
   end
 end
