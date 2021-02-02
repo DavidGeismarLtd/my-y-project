@@ -1,10 +1,6 @@
 class AddStatusToPrograms < ActiveRecord::Migration[6.0]
   def up
-    execute <<-SQL
-      CREATE TYPE publication_status AS ENUM ('published', 'upcoming', 'draft');
-    SQL
-    add_column :programs, :publication_status, :publication_status, default: 'draft'
-    add_index :programs, :publication_status
+    add_column :programs, :publication_status, :integer
 
     Program.find_each do |program|
       status = program.published ? :published : :draft
@@ -15,8 +11,5 @@ class AddStatusToPrograms < ActiveRecord::Migration[6.0]
 
   def down
     remove_column :programs, :publication_status
-    execute <<-SQL
-      DROP TYPE publication_status;
-    SQL
   end
 end
