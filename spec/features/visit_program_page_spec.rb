@@ -80,7 +80,7 @@ RSpec.describe 'Visit program page', type: :feature do
     end
 
     it "has a s'inscrire CTA" do
-      expect(page).to have_css('a.btn', text: "S'inscrire")
+      expect(page).to have_css('a.btn', text: "S'INSCRIRE")
     end
   end
 

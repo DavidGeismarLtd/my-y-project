@@ -1,6 +1,6 @@
 class AddStatusToPrograms < ActiveRecord::Migration[6.0]
   def up
-    add_column :programs, :publication_status, :integer
+    add_column :programs, :publication_status, :string, default: 'draft'
 
     Program.find_each do |program|
       status = program.published ? :published : :draft
