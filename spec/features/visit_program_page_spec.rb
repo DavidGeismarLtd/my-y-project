@@ -28,7 +28,7 @@ RSpec.describe 'Visit program page', type: :feature do
     end
 
     it 'has a buy CTA' do
-      expect(page).to have_css('a.btn', text: 'ACHETER')
+      expect(page).to have_css('a.btn', text: 'acheter')
     end
 
     it 'has a callback by expert CTA' do
@@ -80,7 +80,7 @@ RSpec.describe 'Visit program page', type: :feature do
     end
 
     it "has a s'inscrire CTA" do
-      expect(page).to have_css('a.btn', text: "S'INSCRIRE")
+      expect(page).to have_css('a.btn', text: "S'inscrire")
     end
   end
 
