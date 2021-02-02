@@ -1,7 +1,7 @@
 require 'rails_helper'
 
 RSpec.describe 'Buy a Program', type: :feature, vcr: { record: :new_episodes } do
-  let(:category) { create(:category) }
+  let(:category) { create(:category, :masterclass) }
   let!(:program_page) { create(:page, name: 'program') }
 
   let(:program) do
@@ -47,7 +47,9 @@ RSpec.describe 'Buy a Program', type: :feature, vcr: { record: :new_episodes } d
       it 'ask for sign up' do
         visit program_path(id: program.id)
         find('#buy-cta-desktop').click
-        click_on 'Se connecter'
+        within 'div#devise-links' do
+          click_on '#devise-login'
+        end
         expect(page).to have_content('Connexion')
         fill_in('Email', with: user.email)
         fill_in('Mot de passe', with: 'this is secret')
