@@ -130,6 +130,7 @@ fr:
       position: Position
     product:
       deprecated: Obsolète
+      price_in_euros: Prix en euros
     author:
       avatar: avatar
       first_name: Prénom
