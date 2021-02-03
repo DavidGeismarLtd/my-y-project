@@ -121,6 +121,29 @@ fr:
       accepted_legal_notice_at: Mentions Légales
       first_name: Prénom
       last_name: Nom de famille
+    registration:
+      start_date: Début de session
+      end_date: Fin de session
+    faq_item:
+      answer: Réponse
+      question: Question
+      position: Position
+    product:
+      deprecated: Obsolète
+    author:
+      avatar: avatar
+      first_name: Prénom
+      last_name: Nom de Famille
+      headline: Accroche
+      scientific_committee: Comité scientifique
+      skills: Spécialités
+    category:
+      programs: Programmes
+      name: nom
+      position: Position
+      description: Description
+      home_description: Desc. Home
+      long_description: Desc. Longue
   helpers:
     label:
        <<: *commons
