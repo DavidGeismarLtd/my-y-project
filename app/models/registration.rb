@@ -6,7 +6,7 @@ class Registration < ApplicationRecord
   validates :user, presence: true
   scope :open, -> { where(closed_at: nil) }
   scope :closed, -> { where.not(closed_at: nil) }
-  scope :ended, -> { where('end_date < ?', Time.current) }
+  scope :ended, -> { joins(:session).where('(sessions.lms_data::jsonb->> ?) < ?', 'endDate', Time.current) }
 
   def start_date
     session&.startDate
