@@ -48,7 +48,7 @@ RSpec.describe 'Buy a Program', type: :feature, vcr: { record: :new_episodes } d
         visit program_path(id: program.id)
         find('#buy-cta-desktop').click
         within 'div#devise-links' do
-          click_on '#devise-login'
+          click_on 'Se connecter'
         end
         expect(page).to have_content('Connexion')
         fill_in('Email', with: user.email)
