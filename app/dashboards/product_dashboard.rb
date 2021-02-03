@@ -15,7 +15,7 @@ class ProductDashboard < Administrate::BaseDashboard
       classes: [Program]
     ),
     id: Field::Number,
-    price_in_cents: PriceInEurosField,
+    price_in_euros: Field::Number,
     deprecated: Field::Boolean,
     created_at: Field::DateTime,
     updated_at: Field::DateTime
@@ -29,7 +29,7 @@ class ProductDashboard < Administrate::BaseDashboard
   COLLECTION_ATTRIBUTES = %i[
     item
     id
-    price_in_cents
+    price_in_euros
     deprecated
     created_at
   ].freeze
@@ -39,7 +39,7 @@ class ProductDashboard < Administrate::BaseDashboard
   SHOW_PAGE_ATTRIBUTES = %i[
     item
     id
-    price_in_cents
+    price_in_euros
     created_at
     updated_at
   ].freeze
@@ -49,7 +49,7 @@ class ProductDashboard < Administrate::BaseDashboard
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
     item
-    price_in_cents
+    price_in_euros
   ].freeze
 
   # COLLECTION_FILTERS

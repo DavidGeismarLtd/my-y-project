@@ -46,10 +46,10 @@ module Admin
     # private
 
     def resource_params
-      p = params.require(resource_class.model_name.param_key)
-                .permit(dashboard.permitted_attributes)
-                .transform_values { |v| read_param_value(v) }
-      p.merge!({ price_in_cents: p[:price_in_cents].to_i * 100 })
+      p = params.require(resource_class.model_name.param_key).permit(dashboard.permitted_attributes).transform_values { |v| read_param_value(v) }
+      p.merge!({ price_in_cents: p[:price_in_euros].to_i * 100 })
+      p.delete(:price_in_euros)
+      p
     end
   end
 end
