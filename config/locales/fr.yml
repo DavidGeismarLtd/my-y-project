@@ -158,6 +158,7 @@ fr:
     home: accueil
     pedagogical_space: mon espace pédagogique
     about: à propos
+    help: aide
   categories:
     name:
       singular:
@@ -184,3 +185,10 @@ fr:
     - pedagogical_method:
       name: méthode pédagogique
       path: /methode-pedagogique
+  help_pages:
+    - faq:
+      name: Foire aux questions
+      path: /faq
+    - contact:
+      name: Contact
+      path: /contact
