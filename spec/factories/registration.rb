@@ -1,18 +1,14 @@
 FactoryBot.define do
   factory :registration do
-    association :program
     association :user
     association :session
-
-    start_date { 1.day.from_now }
-
     trait :open do
-      end_date { 1.month.from_now }
-    end
-
-    trait :ended do
-      start_date { 1.month.from_now }
-      end_date { 1.day.ago }
+      after(:build) do |registration|
+        registration.session = create(
+          :session,
+          :open_for_registrations
+        )
+      end
     end
 
     trait :closed do
