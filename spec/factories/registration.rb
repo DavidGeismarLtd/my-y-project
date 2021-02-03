@@ -3,19 +3,10 @@ FactoryBot.define do
     association :user
     association :session
     trait :open do
-      after(:create) do |registration|
+      after(:build) do |registration|
         registration.session = create(
           :session,
           :open_for_registrations
-        )
-      end
-    end
-
-    trait :ended do
-      after(:create) do |registration|
-        registration.session = create(
-          :session,
-          :ended
         )
       end
     end

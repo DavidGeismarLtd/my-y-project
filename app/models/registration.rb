@@ -2,17 +2,14 @@ class Registration < ApplicationRecord
   belongs_to :user
   belongs_to :session
   delegate :program, to: :session
-
   validates :user, presence: true
-  scope :open, -> { where(closed_at: nil) }
-  scope :closed, -> { where.not(closed_at: nil) }
-  scope :ended, -> { joins(:session).where('(sessions.lms_data::jsonb->> ?) < ?', 'endDate', Time.current) }
+  validates :session, presence: true
 
-  def start_date
+  def session_start_date
     session&.startDate
   end
 
-  def end_date
+  def session_end_date
     session&.endDate
   end
 

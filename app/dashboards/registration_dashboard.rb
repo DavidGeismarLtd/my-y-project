@@ -13,8 +13,8 @@ class RegistrationDashboard < Administrate::BaseDashboard
     user: Field::BelongsTo,
     session: Field::BelongsTo,
     id: Field::Number,
-    start_date: Field::DateTime,
-    end_date: Field::DateTime
+    session_start_date: Field::DateTime,
+    session_end_date: Field::DateTime
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -24,8 +24,8 @@ class RegistrationDashboard < Administrate::BaseDashboard
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
     user
-    start_date
-    end_date
+    session_start_date
+    session_end_date
     id
   ].freeze
 
@@ -33,8 +33,8 @@ class RegistrationDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
     user
-    start_date
-    end_date
+    session_start_date
+    session_end_date
     id
   ].freeze
 
