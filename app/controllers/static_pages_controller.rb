@@ -45,9 +45,21 @@ class StaticPagesController < ApplicationController
   end
 
   def pedagogical_method
-    @editables = EditableFieldsCollection.new({
-      value: Page.find_by_name('pedagogical_method').editable_fields
-    })
+    @editables =
+      EditableFieldsCollection.new(
+        {
+          value: @editable_fields
+        }
+      )
+  end
+
+  def financing
+    @editables =
+      EditableFieldsCollection.new(
+        {
+          value: @editable_fields
+        }
+      )
   end
 
   private

@@ -278,5 +278,65 @@ pages:
       section_5_image:
         kind: image
         value: /assets/pedagogical_method/section_5
+  financing:
+    description: Financement des formations
+    fields:
+      title:
+        kind: text
+        value: Financement des formations
+      section_1_title:
+        kind: text
+        value: Lorem ipsum dolor sit amet, consectetur adipiscing elit
+      section_1_body:
+        kind: text
+        value: |
+          Pellentesque at scelerisque tellus, eu dignissim ante. Cras velit felis, posuere ac dui nec, rutrum ornare ante. Aliquam consectetur pretium lorem id ullamcorper. Nullam bibendum, augue sit amet euismod laoreet, augue neque sollicitudin est, eu lobortis risus est sed purus. Proin vehicula quam odio, eget gravida magna suscipit in. Nullam fringilla lacinia porttitor. Quisque efficitur feugiat faucibus. In sapien quam, vestibulum vitae sem id, molestie varius sem. Vivamus gravida dui urna, ut euismod mauris porta in. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Nullam quam nibh, tempor non mi nec, eleifend rhoncus dolor. Vivamus sed auctor purus. Sed bibendum ligula dui, ac suscipit tortor suscipit at. Phasellus a ex arcu. Vivamus non odio mauris.
+      section_1_image:
+        kind: image
+        value: /assets/pedagogical_method/section_1
+      section_2_title:
+        kind: text
+        value: Lorem ipsum dolor sit amet, consectetur adipiscing elit
+      section_2_body_1:
+        kind: text
+        value: |
+          Pellentesque at scelerisque tellus, eu dignissim ante. Cras velit felis, posuere ac dui nec, rutrum ornare ante. Aliquam consectetur pretium lorem id ullamcorper. Nullam bibendum, augue sit amet euismod laoreet, augue neque sollicitudin est, eu lobortis risus est sed purus. Proin vehicula quam odio, eget gravida magna suscipit in. Nullam fringilla lacinia porttitor. Quisque efficitur feugiat faucibus. In sapien quam, vestibulum vitae sem id, molestie varius sem. Vivamus gravida dui urna, ut euismod mauris porta in. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Nullam quam nibh, tempor non mi nec, eleifend rhoncus dolor. Vivamus sed auctor purus. Sed bibendum ligula dui, ac suscipit tortor suscipit at. Phasellus a ex arcu. Vivamus non odio mauris.
+      section_2_body_2:
+        kind: text
+        value: |
+          Pellentesque at scelerisque tellus, eu dignissim ante. Cras velit felis, posuere ac dui nec, rutrum ornare ante. Aliquam consectetur pretium lorem id ullamcorper. Nullam bibendum, augue sit amet euismod laoreet, augue neque sollicitudin est, eu lobortis risus est sed purus. Proin vehicula quam odio, eget gravida magna suscipit in. Nullam fringilla lacinia porttitor. Quisque efficitur feugiat faucibus. In sapien quam, vestibulum vitae sem id, molestie varius sem. Vivamus gravida dui urna, ut euismod mauris porta in. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Nullam quam nibh, tempor non mi nec, eleifend rhoncus dolor. Vivamus sed auctor purus. Sed bibendum ligula dui, ac suscipit tortor suscipit at. Phasellus a ex arcu. Vivamus non odio mauris.
+      section_2_image:
+        kind: image
+        value: /assets/pedagogical_method/section_2
+      section_3_title:
+        kind: text
+        value: Lorem ipsum dolor sit amet, consectetur adipiscing elit
+      section_3_body:
+        kind: text
+        value: |
+          Pellentesque at scelerisque tellus, eu dignissim ante. Cras velit felis, posuere ac dui nec, rutrum ornare ante. Aliquam consectetur pretium lorem id ullamcorper. Nullam bibendum, augue sit amet euismod laoreet, augue neque sollicitudin est, eu lobortis risus est sed purus. Proin vehicula quam odio, eget gravida magna suscipit in. Nullam fringilla lacinia porttitor. Quisque efficitur feugiat faucibus. In sapien quam, vestibulum vitae sem id, molestie varius sem. Vivamus gravida dui urna, ut euismod mauris porta in. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Nullam quam nibh, tempor non mi nec, eleifend rhoncus dolor. Vivamus sed auctor purus. Sed bibendum ligula dui, ac suscipit tortor suscipit at. Phasellus a ex arcu. Vivamus non odio mauris.
+      section_3_image:
+        kind: image
+        value: /assets/pedagogical_method/section_3
+      section_4_title:
+        kind: text
+        value: Lorem ipsum dolor sit amet, consectetur adipiscing elit
+      section_4_body:
+        kind: text
+        value: |
+          Pellentesque at scelerisque tellus, eu dignissim ante. Cras velit felis, posuere ac dui nec, rutrum ornare ante. Aliquam consectetur pretium lorem id ullamcorper. Nullam bibendum, augue sit amet euismod laoreet, augue neque sollicitudin est, eu lobortis risus est sed purus. Proin vehicula quam odio, eget gravida magna suscipit in. Nullam fringilla lacinia porttitor. Quisque efficitur feugiat faucibus. In sapien quam, vestibulum vitae sem id, molestie varius sem. Vivamus gravida dui urna, ut euismod mauris porta in. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Nullam quam nibh, tempor non mi nec, eleifend rhoncus dolor. Vivamus sed auctor purus. Sed bibendum ligula dui, ac suscipit tortor suscipit at. Phasellus a ex arcu. Vivamus non odio mauris.
+      section_4_image:
+        kind: image
+        value: /assets/pedagogical_method/section_4
+      section_5_title:
+        kind: text
+        value: Lorem ipsum dolor sit amet, consectetur adipiscing elit
+      section_5_body:
+        kind: text
+        value: |
+          Pellentesque at scelerisque tellus, eu dignissim ante. Cras velit felis, posuere ac dui nec, rutrum ornare ante. Aliquam consectetur pretium lorem id ullamcorper. Nullam bibendum, augue sit amet euismod laoreet, augue neque sollicitudin est, eu lobortis risus est sed purus. Proin vehicula quam odio, eget gravida magna suscipit in. Nullam fringilla lacinia porttitor. Quisque efficitur feugiat faucibus. In sapien quam, vestibulum vitae sem id, molestie varius sem. Vivamus gravida dui urna, ut euismod mauris porta in. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Nullam quam nibh, tempor non mi nec, eleifend rhoncus dolor. Vivamus sed auctor purus. Sed bibendum ligula dui, ac suscipit tortor suscipit at. Phasellus a ex arcu. Vivamus non odio mauris.
+      section_5_image:
+        kind: image
+        value: /assets/pedagogical_method/section_5
 
 
