@@ -15,7 +15,7 @@ module ProgramsHelper
   end
 
   def program_upcoming_cta
-    content_tag :div, class: 'text-lg text-white mb-4' do
+    content_tag :div, class: 'text-lg mb-4 font-bold inline-block rounded bg-accent text-gray-900 uppercase px-2 my-1' do
       'À venir'
     end
   end
