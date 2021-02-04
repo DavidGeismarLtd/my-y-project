@@ -18,11 +18,11 @@ module ProgramsHelper
 
   def program_upcoming_cta(program)
     if program.upcoming_date
-      content_tag :div, class: 'text-lg mb-4 font-bold inline-block rounded bg-accent text-gray-900 px-2 my-1' do
+      content_tag :div, class: 'upcoming-tag' do
         "À partir du #{program.upcoming_date.strftime('%d/%m/%Y')}"
       end
     else
-      content_tag :div, class: 'text-lg mb-4 font-bold inline-block rounded bg-accent text-gray-900 uppercase px-2 my-1' do
+      content_tag :div, class: 'upcoming-tag uppercase' do
         'À venir'
       end
     end
