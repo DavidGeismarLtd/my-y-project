@@ -25,6 +25,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     updated_at: Field::DateTime,
     featured: Field::Boolean,
     publication_status: Field::Select.with_options(collection: Program.publication_statuses.keys),
+    upcoming_date: Field::Date,
     dpc_number: Field::String,
     argument_ids: MultipleSelectField.with_options(
       searchable: false,
@@ -43,8 +44,8 @@ class ProgramDashboard < Administrate::BaseDashboard
     category
     goals
     publication_status
+    upcoming_date
     position
-    argument_ids
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
@@ -53,6 +54,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     image_cover
     featured
     publication_status
+    upcoming_date
     author
     category
     goals
@@ -74,6 +76,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     image_cover
     featured
     publication_status
+    upcoming_date
     author
     category
     goals

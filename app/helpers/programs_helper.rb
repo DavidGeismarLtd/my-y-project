@@ -7,16 +7,24 @@ module ProgramsHelper
   end
 
   def program_cta(program, klasses, id)
-    return program_upcoming_cta if program.publication_status_upcoming? || !program.open_for_registrations_session
+    if program.publication_status_upcoming? || !program.open_for_registrations_session
+      return program_upcoming_cta(program)
+    end
 
     return program_dpc_cta(klasses) if program.dpc?
 
     program_buy_cta(program, klasses, id)
   end
 
-  def program_upcoming_cta
-    content_tag :div, class: 'text-lg mb-4 font-bold inline-block rounded bg-accent text-gray-900 uppercase px-2 my-1' do
-      'À venir'
+  def program_upcoming_cta(program)
+    if program.upcoming_date
+      content_tag :div, class: 'text-lg mb-4 font-bold inline-block rounded bg-accent text-gray-900 px-2 my-1' do
+        "À partir du #{program.upcoming_date.strftime('%d/%m/%Y')}"
+      end
+    else
+      content_tag :div, class: 'text-lg mb-4 font-bold inline-block rounded bg-accent text-gray-900 uppercase px-2 my-1' do
+        'À venir'
+      end
     end
   end
 
