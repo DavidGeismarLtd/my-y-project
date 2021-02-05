@@ -16,12 +16,12 @@
             <%= render partial: 'shared/dropdown', locals: { partial_id: "programs-items", items: categories_with_path } %>
           </div>
 
-          <div class="dropdown relatice header-link" data-target-id="about-items">
+          <div class="dropdown relative header-link" data-target-id="about-items">
             <%= I18n.t('menu.about') %>
             <%= render partial: 'shared/dropdown', locals: { partial_id: "about-items", items: about_pages_with_path } %>
           </div>
 
-          <div class="dropdown relatice header-link" data-target-id="help-items">
+          <div class="dropdown relative header-link" data-target-id="help-items">
             <%= I18n.t('menu.help') %>
             <%= render partial: 'shared/dropdown', locals: { partial_id: "help-items", items: help_pages_with_path } %>
           </div>
