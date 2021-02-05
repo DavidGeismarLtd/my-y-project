@@ -9,7 +9,7 @@ namespace :lms do
 
   desc 'Create 360 sessions'
   task create_sessions: :environment do
-    Program.published.find_each do |program|
+    Program.publication_status_published.find_each do |program|
       Create360LearningSessionsService.call(
         program: program
       )
