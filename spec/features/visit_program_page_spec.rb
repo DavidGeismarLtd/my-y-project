@@ -28,7 +28,7 @@ RSpec.describe 'Visit program page', type: :feature do
     end
 
     it 'has a buy CTA' do
-      expect(page).to have_css('a.btn', text: 'acheter')
+      expect(page).to have_css('a.btn', text: 'ACHETER')
     end
 
     it 'has a callback by expert CTA' do
@@ -52,7 +52,7 @@ RSpec.describe 'Visit program page', type: :feature do
     end
   end
 
-  context 'when I visit an upcoming program' do
+  context 'when I visit an upcoming program with no upcoming date' do
     before(:each) do
       create(:page, name: 'program')
       category = create(:category, :masterclass)
@@ -64,7 +64,23 @@ RSpec.describe 'Visit program page', type: :feature do
     end
 
     it 'has a À venir text' do
-      expect(page).to have_content 'À venir'
+      expect(page).to have_content 'À VENIR'
+    end
+  end
+
+  context 'when I visit an upcoming program with an upcoming date' do
+    before(:each) do
+      create(:page, name: 'program')
+      category = create(:category, :masterclass)
+      @program = create(:program, :upcoming, :with_future_sessions, category: category, upcoming_date: '12/12/2023')
+      product = build(:product, item: @program)
+      allow(product).to receive(:create_sellsy_catalog_item) { '124356' }
+      product.save!
+      visit "/formations/#{@program.id}"
+    end
+
+    it 'has a À venir text' do
+      expect(page).to have_content 'À partir du 12/12/2023'
     end
   end
 
@@ -80,7 +96,7 @@ RSpec.describe 'Visit program page', type: :feature do
     end
 
     it "has a s'inscrire CTA" do
-      expect(page).to have_css('a.btn', text: "S'inscrire")
+      expect(page).to have_css('a.btn', text: "S'INSCRIRE")
     end
   end
 
