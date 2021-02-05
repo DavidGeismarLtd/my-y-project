@@ -37,12 +37,11 @@
           </a>
       </div>
     </div>
-
-  <div class="absolute top-0 left-0 right-0 bottom-0 bg-cover bg-center bg-nor-repeat z-20 bg-fabric"></div>
-  </div>
-  <div id="boring-stuff" class="boxed flex flex-col lg:flex-row justify-around">
-    <%= link_to 'mentions légales', legal_notice_path, class: 'block lg:inline underline text-white mb-6' %>
-    <%= link_to 'politique en matière de confidentialité', legal_notice_path, class: 'block lg:inline underline text-white mb-6' %>
-    <%= link_to 'conditions générales', legal_notice_path, class: 'block lg:inline underline text-white mb-6' %>
+    <div id="boring-stuff" class="z-30 lg:col-span-4 col-span-1 text-center space-x-4">
+      <%= link_to 'mentions légales', legal_notice_path, class: 'block lg:inline underline text-white mb-6' %>
+      <%= link_to 'politique en matière de confidentialité', confidentiality_path, class: 'block lg:inline underline text-white mb-6' %>
+      <%= link_to 'conditions générales', terms_path, class: 'block lg:inline underline text-white mb-6' %>
+    </div>
+    <div class="bg-cover bg-center bg-nor-repeat bg-fabric"></div>
   </div>
 </div>

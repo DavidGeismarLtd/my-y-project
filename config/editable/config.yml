@@ -338,5 +338,31 @@ pages:
       section_5_image:
         kind: image
         value: /assets/pedagogical_method/section_5
-
+  legal_notice:
+    description: Financement des formations
+    fields:
+      title:
+        kind: text
+        value: Mentions légales
+      body:
+        kind: text
+        value: Lorem Ipsum
+  confidentiality:
+    description: Politique de confidentialité
+    fields:
+      title:
+        kind: text
+        value: Politique de confidentialité
+      body:
+        kind: text
+        value: Lorem Ipsum
+  terms:
+    description: Conditions Générales
+    fields:
+      title:
+        kind: text
+        value: Conditions Générales
+      body:
+        kind: text
+        value: Lorem Ipsum
 

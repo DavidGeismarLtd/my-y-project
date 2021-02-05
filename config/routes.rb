@@ -48,6 +48,8 @@ Rails.application.routes.draw do
   resources :faq_items, only: [:index], path: 'faq'
 
   get '/mentions-legales', to: 'static_pages#legal_notice', as: 'legal_notice'
+  get '/conditions-generales', to: 'static_pages#terms', as: 'terms'
+  get '/politique-de-confidentialite', to: 'static_pages#confidentiality', as: 'confidentiality'
   get '/notre-mission', to: 'static_pages#our_mission', as: 'mission'
   get '/expertise-scientifique', to: 'static_pages#scientific_expertise', as: 'expertise'
   get '/methode-pedagogique', to: 'static_pages#pedagogical_method', as: 'pedagogical'
