@@ -153,6 +153,7 @@ fr:
        <<: *commons
   menu:
     trainings: formations
+    financing: financement
     profile: mon profil
     mission: notre mission
     contact: contact

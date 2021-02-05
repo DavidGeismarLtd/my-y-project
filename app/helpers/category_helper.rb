@@ -6,10 +6,12 @@ module CategoryHelper
   end
 
   def categories_with_path
-    dropdown_items = Category.all.map do |cat|
-      { name: I18n.t("categories.name.plural.#{cat.name}"), path: programs_path(cat: cat.name) }
-    end
-    dropdown_items = dropdown_items.sort_by { |item| item[:name] }
+    Category.all.map do |cat|
+      {
+        name: I18n.t("categories.name.plural.#{cat.name}"),
+        path: programs_path(cat: cat.name)
+      }
+    end.sort_by { |item| item[:name].downcase }
   end
 
   def link_to_category_tag(name, mode = 'plural', klass = nil)

@@ -31,7 +31,7 @@ module ProgramsHelper
   def program_dpc_cta(klasses)
     link_to(
       "S'inscrire",
-      fincancing_path,
+      financing_path,
       class: klasses
     )
   end
