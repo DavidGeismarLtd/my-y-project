@@ -1,7 +1,5 @@
 class Opportunity < ApplicationRecord
-  include Sellsy
-
-  before_create :create_sellsy_opportunity
+  extend Sellsy
 
   belongs_to :prospectable, polymorphic: true
 
@@ -15,27 +13,35 @@ class Opportunity < ApplicationRecord
 
   enum linkedtype: { client: 'third', prospect: 'prospect' }
 
-  private
+  class << self
+    def create_with_sellsy(params)
+      opportunity = new(params)
+      sellsy_opportunity_id = send_request(
+        'Opportunities.create',
+        {
+          opportunity: opportunity.sellsy_opportunity_params
+        }
+      )['response']
+      if sellsy_opportunity_id.present?
+        opportunity.tap do |o|
+          o.sellsy_opportunity_id = sellsy_opportunity_id
+          o.save!
+        end
+      else
+        raise Sellsy::CreationError, 'The opportunity could not be created'
+      end
+    end
 
-  def fetch_sellsy_opportunity_current_ident
-    send_request(
-      'Opportunities.getCurrentIdent',
-      {
-      }
-    )['response']
-  end
-
-  def next_sellsy_opportunity_ident
-    fetch_sellsy_opportunity_current_ident.succ
-  end
-
-  def create_sellsy_opportunity
-    self.sellsy_opportunity_id = send_request(
-      'Opportunities.create',
-      {
-        opportunity: sellsy_opportunity_params
-      }
-    )['response']
+    def fetch_sellsy_opportunity_current_ident
+      response = send_request(
+        'Opportunities.getCurrentIdent', {}
+      )
+      if response.present?
+        response['response']
+      else
+        raise Sellsy::RetrievalError, 'could not find current opportunity intent'
+      end
+    end
   end
 
   def sellsy_opportunity_params
@@ -56,5 +62,11 @@ class Opportunity < ApplicationRecord
     params[:staffs] = staffs
     params[:contacts] = ''
     params
+  end
+
+  private
+
+  def next_sellsy_opportunity_ident
+    self.class.fetch_sellsy_opportunity_current_ident.succ
   end
 end

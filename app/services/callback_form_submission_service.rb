@@ -31,13 +31,14 @@ class CallbackFormSubmissionService
   attr_accessor :submission, :prospect
 
   def find_or_create_prospect
-    Prospect.create_with(
-      prospect_params
-    ).find_or_create_by(third_email: submission.email)
+    prospect = Prospect.find_by(third_email: submission.email)
+    return prospect if prospect.present?
+
+    Prospect.create_with_sellsy(prospect_params)
   end
 
   def create_opportunity
-    Opportunity.create!(
+    Opportunity.create_with_sellsy(
       opportunity_params
     )
   end
@@ -61,7 +62,7 @@ class CallbackFormSubmissionService
   def prospect_params
     {
       third_name: submission.company_name,
-      third_type: submission.company_name.present? ? 'company' : 'person',
+      third_type: submission.company_name.present? ? 'corporation' : 'person',
       third_email: submission.email,
       contact_name: submission.last_name,
       contact_forename: submission.first_name,

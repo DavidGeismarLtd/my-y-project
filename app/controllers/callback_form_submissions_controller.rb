@@ -12,7 +12,8 @@ class CallbackFormSubmissionsController < ApplicationController
       render 'programs/show'
     end
   rescue StandardError => e
-    flash[:error] = "Votre message n'a pas pu être envoyé. Erreur: #{e.message}"
+    flash[:error] = "Votre message n'a pas pu être envoyé."
+    Sentry.capture_exception(e)
 
     redirect_back fallback_location: program_path(callback_form_submission_params[:program_id])
   end

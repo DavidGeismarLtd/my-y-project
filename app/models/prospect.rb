@@ -1,11 +1,10 @@
 class Prospect < ApplicationRecord
-  include Sellsy
-
-  before_create :create_sellsy_prospect
+  extend Sellsy
+  after_initialize :ensure_third_name
 
   has_many :opportunities, dependent: :destroy, foreign_key: :prospectable_id
 
-  validates :sellsy_prospect_id, presence: true, on: :update
+  validates :sellsy_prospect_id, presence: true
   validates :third_name, presence: true
   validates :third_type, presence: true
   validates :third_email, presence: true
@@ -13,13 +12,21 @@ class Prospect < ApplicationRecord
   validates :contact_forename, presence: true
   validates :contact_email, presence: true
 
-  private
-
-  def create_sellsy_prospect
-    self.sellsy_prospect_id = send_request(
-      'Prospects.create',
-      sellsy_prospect_params
-    )['response']
+  class << self
+    def create_with_sellsy(params)
+      prospect = new(params)
+      prospect.sellsy_prospect_id = send_request(
+        'Prospects.create',
+        prospect.sellsy_prospect_params
+      )['response']
+      if prospect.sellsy_prospect_id.present?
+        prospect.tap do |p|
+          p.save!
+        end
+      else
+        raise Sellsy::CreationError, 'The prospect could not be created'
+      end
+    end
   end
 
   def sellsy_prospect_params
@@ -30,20 +37,26 @@ class Prospect < ApplicationRecord
   end
 
   def third_params
-    params = {}
-    params[:name] = third_name
-    params[:thirdType] = third_type
-    params[:thirdEmail] = third_email
-    params
+    {}.tap do |params|
+      params[:name] = third_name
+      params[:type] = third_type
+      params[:email] = third_email
+    end
+  end
+
+  def ensure_third_name
+    return if third_name.present?
+
+    self.third_name = "#{contact_forename} #{contact_name}"
   end
 
   def contact_params
-    params = {}
-    params[:name] = contact_name
-    params[:forename] = contact_forename
-    params[:email] = contact_email
-    params[:mobile] = contact_mobile
-    params[:tel] = contact_mobile
-    params
+    {}.tap do |params|
+      params[:name] = contact_name
+      params[:forename] = contact_forename
+      params[:email] = contact_email
+      params[:mobile] = contact_mobile
+      params[:tel] = contact_mobile
+    end
   end
 end

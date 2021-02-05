@@ -1,4 +1,6 @@
 module Sellsy
+  class CreationError < StandardError; end
+
   def send_request(method, params)
     uri = URI('https://apifeed.sellsy.com/0/')
 
@@ -29,7 +31,7 @@ module Sellsy
     JSON.parse(res.body)
   rescue StandardError => e
     Rails.logger.error "HTTP Request failed (#{e.message})"
-    nil
+    { error: e.message }
   end
 
   def auth_headers

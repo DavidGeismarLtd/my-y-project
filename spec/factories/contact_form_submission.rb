@@ -4,5 +4,9 @@ FactoryBot.define do
     last_name { 'Musk' }
     email { 'elon@musk.com' }
     message { 'We need do talk' }
+
+    trait :with_company do
+      company_name { 'Tesla' }
+    end
   end
 end

@@ -5,17 +5,12 @@ class ContactFormSubmissionService
   end
 
   def perform
-    # TODO, check with zedental if they still want us to send those emails
-    # They can be seen as transactionnal but I think they are marketing opportunities
-    # once they are on Sellsy
-    # for now I disable the sending
-
-    # send_contact_form_submission_confirmation_email_to_sender
-    # send_contact_form_submission_email_to_reciever
     ActiveRecord::Base.transaction do
       self.prospect = find_or_create_prospect
       create_opportunity
     end
+  rescue Sellsy::CreationError => e
+    Sentry.capture_exception(e)
   end
 
   class << self
@@ -37,19 +32,18 @@ class ContactFormSubmissionService
   end
 
   def find_or_create_prospect
-    self.prospect = Prospect.find_by(third_email: submission.email)
-    self.prospect = Prospect.create!(prospect_params) if prospect.blank?
+    self.prospect = Prospect.find_by(third_email: submission.email) || Prospect.create_with_sellsy(prospect_params)
   end
 
   def create_opportunity
-    Opportunity.create!(
+    Opportunity.create_with_sellsy(
       opportunity_params
     )
   end
 
   def opportunity_name
     <<-NAME.squish
-      Demande de contact: #{submission.company_name.upcase} #{submission.first_name} #{submission.last_name}
+      Demande de contact: #{submission&.company_name&.upcase} #{submission.first_name} #{submission.last_name}
     NAME
   end
 
@@ -64,7 +58,7 @@ class ContactFormSubmissionService
   def prospect_params
     {
       third_name: submission.company_name,
-      third_type: submission.company_name.present? ? 'company' : 'person',
+      third_type: submission.company_name.present? ? 'corporation' : 'person',
       third_email: submission.email,
       contact_name: submission.last_name,
       contact_forename: submission.first_name,
