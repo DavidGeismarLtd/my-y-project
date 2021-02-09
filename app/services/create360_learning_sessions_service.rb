@@ -3,7 +3,7 @@ class Create360LearningSessionsService
 
   attr_accessor :program
 
-  def initialize(program)
+  def initialize(program:)
     self.program = program
   end
 
