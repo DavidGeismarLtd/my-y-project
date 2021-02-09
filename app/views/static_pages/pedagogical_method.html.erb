@@ -3,6 +3,15 @@
       <h1 class="heading1" <%= data_editables @editables['title'] %>><%= sanitize @editables['title'].value %></h1>
     </section>
     <section class="my-20 lg:grid gap-3 lg:grid-cols-2">
+      <div class="col-span-1">
+        <h2 class="heading2"<%= data_editables @editables['section_0_title'] %>><%= sanitize @editables['section_0_title'].value %></h2>
+        <div <%= data_editables @editables['section_0_body'] %>><%= sanitize @editables['section_0_body'].value %></div>
+      </div>
+      <div class="col-span-1" <%= data_editables @editables['section_0_image'], :image  %>>
+        <img src="<%= url_for_image @editables['section_0_image'].instance %>" class='w-full rounded-lg'>
+      </div>
+    </section>
+    <section class="my-20 lg:grid gap-3 lg:grid-cols-2">
       <div class="col-span-1" <%= data_editables @editables['section_1_image'], :image  %>>
         <img src="<%= url_for_image @editables['section_1_image'].instance %>" class='w-full rounded-lg'>
       </div>

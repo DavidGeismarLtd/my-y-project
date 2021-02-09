@@ -216,6 +216,16 @@ pages:
       title:
         kind: text
         value: Méthode pédagogique
+      section_0_title:
+        kind: text
+        value: Section 0
+      section_0_body:
+        kind: text
+        value: |
+          Texte section 0
+      section_0_image:
+        kind: image
+        value: /assets/pedagogical_method/section_1
       section_1_title:
         kind: text
         value: Des formations d’experts, universitaires et conférenciers.
@@ -224,7 +234,6 @@ pages:
         value: |
           Notre Comité scientifique intervient sur le choix des sujets de formations et sur celui du ou des auteurs. Une fois le thème et le formateur identifiés, le Comité scientifique dans son ensemble ou en commission pluridisciplinaire connexe avec la thématique de la formation valide le résumé de la formation, ses objectifs et son déroulé pédagogique.
           Les formations, une fois adaptées au support numérique, sont également relues et validées par les concepteurs et le comité scientifique.
-            mission_image:
       section_1_image:
         kind: image
         value: /assets/pedagogical_method/section_1
