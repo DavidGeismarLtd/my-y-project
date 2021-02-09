@@ -9,10 +9,14 @@ namespace :lms do
 
   desc 'Create 360 sessions'
   task create_sessions: :environment do
-    Program.publication_status_published.find_each do |program|
-      Create360LearningSessionsService.call(
-        program: program
-      )
+    # heroku scheduler cannot trigger this task once a week
+    # so we trigger it everyday with a condition
+    if Date.today.saturday?
+      Program.publication_status_published.find_each do |program|
+        Create360LearningSessionsService.call(
+          program: program
+        )
+      end
     end
   end
 end
