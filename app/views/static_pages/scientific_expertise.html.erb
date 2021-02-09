@@ -30,7 +30,7 @@
 </section>
 <section class='m-auto fixed-container'>
   <div class="flex sm:flex-col sm:items-stretch md:flex-row md:justify-around md:flex-wrap md:justify-center md:items-baseline">
-    <% Author.scientific_committee.each do |author| %>
+    <% Author.scientific_committee.az_sorted.each do |author| %>
       <% if author.full_name && author.headline %>
         <%= render 'components/presentation_widget',
             title: author.full_name,
