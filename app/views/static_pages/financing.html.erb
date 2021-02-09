@@ -43,15 +43,6 @@
         </div>
       </div>
     </section>
-    <section class="my-20 lg:grid gap-3 lg:grid-cols-2">
-      <div class="col-span-1">
-        <h2 class="heading2" <%= data_editables @editables['section_5_title'] %>><%= sanitize @editables['section_5_title'].value %></h2>
-        <div class="pink-bullets" <%= data_editables @editables['section_5_body'] %>><%= sanitize @editables['section_5_body'].value %></div>
-      </div>
-      <div class="col-span-1" <%= data_editables @editables['section_5_image'], :image %>>
-        <img src="<%= url_for_image @editables['section_5_image'].instance %>" class='w-full rounded-lg'>
-      </div>
-    </section>
   </div>
 
 

@@ -328,16 +328,6 @@ pages:
       section_4_image:
         kind: image
         value: /assets/pedagogical_method/section_4
-      section_5_title:
-        kind: text
-        value: Lorem ipsum dolor sit amet, consectetur adipiscing elit
-      section_5_body:
-        kind: text
-        value: |
-          Pellentesque at scelerisque tellus, eu dignissim ante. Cras velit felis, posuere ac dui nec, rutrum ornare ante. Aliquam consectetur pretium lorem id ullamcorper. Nullam bibendum, augue sit amet euismod laoreet, augue neque sollicitudin est, eu lobortis risus est sed purus. Proin vehicula quam odio, eget gravida magna suscipit in. Nullam fringilla lacinia porttitor. Quisque efficitur feugiat faucibus. In sapien quam, vestibulum vitae sem id, molestie varius sem. Vivamus gravida dui urna, ut euismod mauris porta in. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Nullam quam nibh, tempor non mi nec, eleifend rhoncus dolor. Vivamus sed auctor purus. Sed bibendum ligula dui, ac suscipit tortor suscipit at. Phasellus a ex arcu. Vivamus non odio mauris.
-      section_5_image:
-        kind: image
-        value: /assets/pedagogical_method/section_5
   legal_notice:
     description: Financement des formations
     fields:
