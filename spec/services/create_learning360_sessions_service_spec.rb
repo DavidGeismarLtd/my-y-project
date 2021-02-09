@@ -3,7 +3,7 @@ require 'rails_helper'
 RSpec.describe Create360LearningSessionsService, type: :service do
   describe 'happy path' do
     subject do
-      Create360LearningSessionsService.call(program)
+      Create360LearningSessionsService.call(program: program)
     end
 
     def sessions_count
