@@ -33,8 +33,8 @@
     <div class="field flex items-center">
       <%= check_box_tag :accepted_legal_notice_at, "1", false, required: true, class: "field mr-2", placeholder: "Confirmation du mot de passe" %>
       <%= label_tag :accepted_legal_notice_at do %>
-        Accepter les
-        <%= link_to  "mentions légales", legal_notice_path, class: "underline" %>
+        Acceptez les
+        <%= link_to  "conditions générale et la politique de confindentialité", legal_notice_path, class: "underline" %>
       <% end %>
     </div>
 
