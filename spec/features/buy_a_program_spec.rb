@@ -66,7 +66,7 @@ RSpec.describe 'Buy a Program', type: :feature, vcr: { record: :new_episodes } d
     fill_in('Email', with: 'elon@tesla.com')
     fill_in('Mot de passe (plus de 6 caractères)', with: 'spaceXrocks')
     fill_in('Confirmation du mot de passe', with: 'spaceXrocks')
-    check('Accepter les mentions légales')
+    check('Acceptez les conditions générale et la politique de confindentialité')
     click_button 'Créer mon compte'
   end
 

@@ -111,8 +111,8 @@ RSpec.describe 'Visit program page', type: :feature do
       visit "/formations/#{@program.id}"
     end
 
-    it "has a s'inscrire CTA" do
-      expect(page).to have_content 'À venir'
+    it 'has a À VENIR tag' do
+      expect(page).to have_content 'À VENIR'
     end
   end
 end
