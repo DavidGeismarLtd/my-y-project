@@ -149,6 +149,15 @@ fr:
     label:
        <<: *commons
   activerecord:
+    models:
+      user: Utilisateurs
+      program: Programmes
+      argument: Arguments
+      product: Produits
+      category: Catégories
+      author: Formateurs
+      faq_item: FAQ
+      registration: Inscriptions
     attributes:
        <<: *commons
   menu:
