@@ -6,6 +6,10 @@ module Admin
     def update
       requested_resource.assign_attributes(resource_params)
       if requested_resource.save(context: resource_params['publication_status'].to_sym)
+        if requested_resource.publication_status_published? && requested_resource.open_for_registrations_session.nil?
+          Create360LearningSessionsService.call(program: requested_resource)
+        end
+
         redirect_to(
           [namespace, requested_resource],
           notice: translate_with_resource('update.success')
