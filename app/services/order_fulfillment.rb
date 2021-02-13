@@ -81,7 +81,7 @@ class OrderFulfillment
         program: program,
         session: program.open_for_registrations_session,
         start_date: now,
-        end_date: now + Registration.default_duration(product.item)
+        end_date: now + Session.default_duration(product.item)
       )
     end
   end
