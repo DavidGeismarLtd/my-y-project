@@ -2,7 +2,7 @@ class StripeFindOrCreateCustomer
   include Countries
 
   def initialize(user)
-    Stripe.api_key = ENV.fetch('STRIPE_SECRET_KEY')
+    Stripe.api_key = ENV.fetch('STRIPE_ACCOUNT_SECRET_KEY')
     @user = user
   end
 
