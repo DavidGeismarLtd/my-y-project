@@ -1,7 +1,7 @@
 class Registration < ApplicationRecord
   belongs_to :user
   belongs_to :session
-  delegate :program, to: :session
+  delegate :program, to: :session, allow_nil: true
   validates :user, presence: true
   validates :session, presence: true
 

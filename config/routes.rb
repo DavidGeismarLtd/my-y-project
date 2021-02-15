@@ -23,8 +23,7 @@ Rails.application.routes.draw do
     path: '',
     path_names: {
       sign_in: 'login',
-      sign_out: 'logout',
-      sign_up: 'signup'
+      sign_out: 'logout'
     }
   )
 
@@ -59,7 +58,7 @@ Rails.application.routes.draw do
     resources :events, only: [:create]
   end
 
-  root to: 'static_pages#home'
+  root to: 'programs#index'
   get '/merci', to: 'static_pages#thank_you', as: 'thank_you'
   # For details on the DSL available within this file, see https://guides.rubyonrails.org/routing.html
 end
