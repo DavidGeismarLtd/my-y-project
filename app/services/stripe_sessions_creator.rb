@@ -11,18 +11,20 @@ class StripeSessionsCreator
   end
 
   def perform
-    Stripe::Checkout::Session.create(
+    Stripe::PaymentIntent.create(
       {
-        customer: @customer,
+        # customer: @customer,
         payment_method_types: ['card'],
-        line_items: @line_items,
-        mode: 'payment',
-        success_url: Rails.application.routes.url_helpers.thank_you_url(host: @host),
-        cancel_url: Rails.application.routes.url_helpers.faq_items_url(host: @host),
-        locale: LOCALE,
-        submit_type: 'pay',
+        # line_items: @line_items,
+        amount: 100,
+        currency: 'gbp',
+        # mode: 'payment',
+        # success_url: Rails.application.routes.url_helpers.thank_you_url(host: @host),
+        # cancel_url: Rails.application.routes.url_helpers.faq_items_url(host: @host),
+        # locale: LOCALE,
+        # submit_type: 'pay',
         metadata: @metadata,
-        application_fee_amount: 100
+        application_fee_amount: 10
       },
       stripe_account: ENV.fetch('STRIPE_ACCOUNT_ID')
     )
