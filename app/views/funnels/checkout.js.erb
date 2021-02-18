@@ -1,1 +1,6 @@
-redirectToCheckout("<%= ENV.fetch('STRIPE_PLATFORM_PUBLIC_KEY') %>", "<%= stripe_session.id %>")
+redirectToCheckout(
+  "<%= ENV.fetch('STRIPE_PLATFORM_PUBLIC_KEY') %>",
+  {
+    stripeAccount: "<%= ENV.fetch('STRIPE_ACCOUNT_ID') %>"
+  },
+  "<%= stripe_session.id %>")
