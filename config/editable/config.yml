@@ -183,6 +183,18 @@ pages:
       contact_description:
         kind: text
         value: Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+  catalogue:
+    description: program#index page
+    fields:
+      title:
+        kind: text
+        value: Nos Formations
+      subtitle:
+        kind: text
+        value: Les meilleures, toutes catégories confondues.
+      description:
+        kind: text
+        value: Les meilleures, toutes catégories confondues.
   program:
     description: program#show page
     fields:
@@ -364,4 +376,3 @@ pages:
       body:
         kind: text
         value: Lorem Ipsum
-

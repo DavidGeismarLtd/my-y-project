@@ -7,33 +7,14 @@ class Product < ApplicationRecord
 
   scope :for_sale, -> { where(deprecated: false) }
 
+  def self.list_from_stripe
+    Stripe.api_key = ENV.fetch('STRIPE_ACCOUNT_SECRET_KEY')
+    Stripe::Product.list
+  end
+
   def price_in_euros
     return price_in_cents / 100 if price_in_cents
 
     0
-  end
-
-  private
-
-  def create_sellsy_catalog_item
-    self.sellsy_catalog_item_id = send_request(
-      'Catalogue.create',
-      sellsy_catalog_item_params
-    )['response']['service_id']
-  end
-
-  def sellsy_catalog_item_params
-    {
-      type: 'service',
-      service: {
-        name: item.title,
-        tradename: item.title,
-        unitAmount: price_in_euros,
-        unitAmountIsTaxesFree: 'Y',
-        actif: 'Y',
-        unit: 'forfaitaire',
-        taxrate: '0,00'
-      }
-    }
   end
 end

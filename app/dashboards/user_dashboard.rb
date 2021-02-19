@@ -20,7 +20,6 @@ class UserDashboard < Administrate::BaseDashboard
     remember_created_at: Field::DateTime,
     created_at: Field::DateTime,
     updated_at: Field::DateTime,
-    admin: Field::Boolean,
     invitation_sent_at: Field::DateTime
   }.freeze
 
@@ -32,7 +31,6 @@ class UserDashboard < Administrate::BaseDashboard
   COLLECTION_ATTRIBUTES = %i[
     id
     email
-    admin
     first_name
     last_name
   ].freeze
@@ -48,7 +46,6 @@ class UserDashboard < Administrate::BaseDashboard
     remember_created_at
     created_at
     updated_at
-    admin
     invitation_sent_at
   ].freeze
 
@@ -57,7 +54,6 @@ class UserDashboard < Administrate::BaseDashboard
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
     email
-    admin
   ].freeze
 
   # COLLECTION_FILTERS

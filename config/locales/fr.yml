@@ -150,7 +150,7 @@ fr:
        <<: *commons
   activerecord:
     models:
-      user: Utilisateurs
+      user: Administrateur
       program: Programmes
       argument: Arguments
       product: Produits

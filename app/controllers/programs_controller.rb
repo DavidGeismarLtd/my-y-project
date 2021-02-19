@@ -2,12 +2,11 @@ class ProgramsController < ApplicationController
   skip_before_action :authenticate_user!, only: %i[show index]
   before_action :set_callback_form_submission, only: [:show]
 
-  helper_method :programs, :category
+  helper_method :programs
 
   def index
     editables_config = {
-      description: [category],
-      long_description: [category]
+      value: Page.find_by_name('catalogue').editable_fields
     }
     @editables = EditableFieldsCollection.new(editables_config)
   end
