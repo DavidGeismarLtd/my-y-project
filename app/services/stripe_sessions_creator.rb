@@ -1,27 +1,30 @@
 class StripeSessionsCreator
-  CURRENCY = 'eur'
-  LOCALE = 'fr'
+  CURRENCY = 'eur'.freeze
+  LOCALE = 'fr'.freeze
 
-  def initialize(customer:, line_items:, host:, metadata:)
-    Stripe.api_key = ENV.fetch('STRIPE_SECRET_KEY')
-    @customer = customer
+  def initialize(customer_email:, line_items:, host:, metadata:)
+    Stripe.api_key = ENV.fetch('STRIPE_PLATFORM_SECRET_KEY')
+    @customer_email = customer_email
     @line_items = format_for_stripe(line_items)
     @host = host
     @metadata = metadata
   end
 
   def perform
-    Stripe::Checkout::Session.create(
-      customer: @customer,
-      payment_method_types: ['card'],
-      line_items: @line_items,
-      mode: 'payment',
-      success_url: Rails.application.routes.url_helpers.thank_you_url(host: @host),
-      cancel_url: Rails.application.routes.url_helpers.faq_items_url(host: @host),
-      locale: LOCALE,
-      submit_type: 'pay',
-      metadata: @metadata
-    )
+    Stripe::Checkout::Session.create({
+                                       customer_email: @customer_email,
+                                       payment_method_types: ['card'],
+                                       line_items: @line_items,
+                                       mode: 'payment',
+                                       success_url: Rails.application.routes.url_helpers.thank_you_url(host: @host),
+                                       cancel_url: Rails.application.routes.url_helpers.faq_items_url(host: @host),
+                                       locale: LOCALE,
+                                       submit_type: 'pay',
+                                       metadata: @metadata,
+                                       payment_intent_data: {
+                                         application_fee_amount: 123
+                                       }
+                                     }, { stripe_account: ENV.fetch('STRIPE_ACCOUNT_ID') })
   end
 
   private

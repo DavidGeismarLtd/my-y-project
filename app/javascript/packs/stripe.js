@@ -1,5 +1,5 @@
 document.addEventListener("turbolinks:load", () => {
-  window.redirectToCheckout = (pk, sessionId) => {
-    return Stripe(pk).redirectToCheckout({ sessionId })
+  window.redirectToCheckout = (pk, connectedAccount, sessionId) => {
+    return Stripe(pk, connectedAccount).redirectToCheckout({ sessionId })
   }
 });

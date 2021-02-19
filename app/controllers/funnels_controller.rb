@@ -77,8 +77,9 @@ class FunnelsController < ApplicationController
   end
 
   def stripe_session
+    # find_or_create_stripe_customer
     StripeSessionsCreator.new(
-      customer: find_or_create_stripe_customer,
+      customer_email: current_user.email,
       line_items:
         cart_items.map do |cart_item|
           image_cover_url = cart_item.item.image_cover.attached? ? url_for(cart_item.item.image_cover) : nil
