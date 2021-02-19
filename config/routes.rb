@@ -20,7 +20,7 @@ Rails.application.routes.draw do
       registrations: 'devise_users/registrations',
       confirmations: 'confirmations'
     },
-    path: '',
+    path: 'admin',
     path_names: {
       sign_in: 'login',
       sign_out: 'logout'
@@ -43,7 +43,6 @@ Rails.application.routes.draw do
   resources :custom_direct_uploads, only: [:create]
   resources :callback_form_submissions, only: [:create]
   resources :programs, only: %i[index show], path: 'formations'
-  # resources :addresses, only: [:create]
   resources :faq_items, only: [:index], path: 'faq'
 
   get '/mentions-legales', to: 'static_pages#legal_notice', as: 'legal_notice'
