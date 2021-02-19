@@ -9,9 +9,9 @@ class FunnelsController < ApplicationController
     when :sign_up
       store_user_location!
       redirect_to new_user_registration_path
-    when :billing_address
-      @user = current_user
-      @address = Address.new
+    # when :billing_address
+    #   @user = current_user
+    #   @address = Address.new
     when :ready_to_checkout
       respond_to do |format|
         format.js { render :checkout, locals: { stripe_session: stripe_session } }
@@ -29,7 +29,6 @@ class FunnelsController < ApplicationController
   def set_checkout
     @checkout = Checkout.new(
       customer: current_user || new_user,
-      billing_address: current_user&.address || new_address,
       cart: cart
     )
   end

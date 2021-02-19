@@ -3,25 +3,21 @@ class Checkout
   # It declaratively orchestrate the checkout step by step
   # It ensures conditions are fulfilled at each step
   attr_reader :current_step, :steps
-  attr_accessor :customer, :billing_address, :cart
+  attr_accessor :customer, :cart
 
   STEPS = %i[
     sign_up
-    billing_address
     ready_to_checkout
-  ]
+  ].freeze
 
   def steps_conditions
     {
-      sign_up: :initial_step,
-      billing_address: customer.present?,
-      ready_to_checkout: billing_address.present?
+      ready_to_checkout: customer.present?
     }
   end
 
-  def initialize(customer:, billing_address:, cart:)
+  def initialize(customer:, cart:)
     @customer = customer
-    @billing_address = billing_address
     @cart = cart
   end
 
@@ -35,7 +31,7 @@ class Checkout
 
   def passing_steps
     steps_conditions.select do |_k, v|
-      [:initial_step, true].include?(v)
+      [true].include?(v)
     end.keys
   end
 

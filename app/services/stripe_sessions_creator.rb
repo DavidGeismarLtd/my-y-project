@@ -13,6 +13,7 @@ class StripeSessionsCreator
   def perform
     Stripe::Checkout::Session.create({
                                        customer_email: @customer_email,
+                                       billing_address_collection: 'required',
                                        payment_method_types: ['card'],
                                        line_items: @line_items,
                                        mode: 'payment',

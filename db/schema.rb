@@ -15,14 +15,6 @@ ActiveRecord::Schema.define(version: 2021_02_15_161305) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
-  create_table "accounts", force: :cascade do |t|
-    t.string "name"
-    t.string "subdomain"
-    t.string "domain"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-  end
-
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -177,8 +169,6 @@ ActiveRecord::Schema.define(version: 2021_02_15_161305) do
     t.string "kind"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.bigint "account_id"
-    t.index ["account_id"], name: "index_pages_on_account_id"
   end
 
   create_table "products", force: :cascade do |t|
@@ -228,11 +218,9 @@ ActiveRecord::Schema.define(version: 2021_02_15_161305) do
   end
 
   create_table "registrations", force: :cascade do |t|
-    t.bigint "user_id", null: false
     t.datetime "closed_at"
     t.bigint "session_id"
     t.index ["session_id"], name: "index_registrations_on_session_id"
-    t.index ["user_id"], name: "index_registrations_on_user_id"
   end
 
   create_table "sessions", force: :cascade do |t|
@@ -305,8 +293,6 @@ ActiveRecord::Schema.define(version: 2021_02_15_161305) do
     t.string "confirmation_token"
     t.datetime "confirmed_at"
     t.datetime "confirmation_sent_at"
-    t.bigint "account_id"
-    t.index ["account_id"], name: "index_users_on_account_id"
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["invitation_token"], name: "index_users_on_invitation_token", unique: true
@@ -321,6 +307,5 @@ ActiveRecord::Schema.define(version: 2021_02_15_161305) do
   add_foreign_key "invoices", "users"
   add_foreign_key "legal_notice_acceptances", "users"
   add_foreign_key "programs", "categories"
-  add_foreign_key "registrations", "users"
   add_foreign_key "taggings", "tags"
 end
