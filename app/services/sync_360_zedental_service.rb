@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 # class responsible for syncing zedental programs with 360
-class Sync360ZedentalService
+class Sync360Service
   LMS_RESOURCE_TYPES = [
     Program,
     Group,

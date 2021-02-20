@@ -1,5 +1,5 @@
 class OrderFulfillmentMailer < ApplicationMailer
-  RECEIVER_EMAIL = 'contact@zedental.com'
+  RECEIVER_EMAIL = 'contact@starter_plan.com'
   default from: RECEIVER_EMAIL
 
   def confirm(order)

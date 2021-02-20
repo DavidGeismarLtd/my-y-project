@@ -20,24 +20,10 @@ class ProgramsController < ApplicationController
     @recommendation = visible_programs.where.not(id: @program.id).last
   end
 
-  def category
-    Category.find_by(name: programs_params[:cat]) || NullCategory.new
-  end
-
-  def programs
-    return visible_programs.uniq if category.is_a?(NullCategory)
-
-    visible_programs.where(category: category).uniq
-  end
-
   private
 
   def visible_programs
     @visible_programs ||= Program.visible.with_product
-  end
-
-  def programs_params
-    params.permit(:cat)
   end
 
   def program_params

@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 require 'rails_helper'
-describe Sync360ZedentalService do
+describe Sync360Service do
   def setup_lms_calls_mocks
     allow_any_instance_of(Learning360::Client).to receive(:program_templates)
       .and_return(

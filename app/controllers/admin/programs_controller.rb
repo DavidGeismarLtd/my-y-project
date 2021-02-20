@@ -57,7 +57,7 @@ module Admin
     end
 
     def import_360
-      service = Sync360ZedentalService.call
+      service = Sync360Service.call
       flash[:success] = 'Import effectué avec succès' if service[:success]
       if service[:error]
         flash[:error] = "Une erreur est survenue, veuillez contacter l'équipe technique : #{service[:error]}"

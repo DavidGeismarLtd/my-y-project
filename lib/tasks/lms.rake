@@ -4,7 +4,7 @@
 namespace :lms do
   desc 'Sync 360 to Zedental'
   task sync_360_zedental: :environment do
-    Sync360ZedentalService.call
+    Sync360Service.call
   end
 
   desc 'Create 360 sessions'

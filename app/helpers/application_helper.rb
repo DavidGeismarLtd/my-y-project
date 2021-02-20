@@ -1,6 +1,6 @@
 module ApplicationHelper
   def default_title
-    'ZeDental'
+    'starter_plan'
   end
 
   def title(page_title)

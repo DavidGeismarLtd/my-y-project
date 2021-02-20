@@ -9,8 +9,4 @@ class UsersController < ApplicationController
     @user = current_user
     address
   end
-
-  def address
-    @address = @user.address || Address.new
-  end
 end
