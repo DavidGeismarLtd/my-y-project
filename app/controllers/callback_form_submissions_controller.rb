@@ -1,9 +1,8 @@
 class CallbackFormSubmissionsController < ApplicationController
-  skip_before_action :authenticate_user!, only: [:create]
-
   def create
     cbfs = CallbackFormSubmission.new(callback_form_submission_params)
     if cbfs.valid?
+      # simple create in database
       CallbackFormSubmissionService.perform(cbfs)
       flash[:success] = 'Votre message a bien été envoyé à notre équipe, nous reviendrons vers vous rapidement'
       redirect_back fallback_location: root_path and return

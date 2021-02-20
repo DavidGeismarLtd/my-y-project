@@ -3,8 +3,6 @@ class StripeWebhooks::EventsController < ApplicationController
 
   class EventAlreadyProcessedError < StandardError; end
   skip_before_action :verify_authenticity_token
-  skip_before_action :authenticate_user!
-
   def create
     verify_signature(request) # Ensures that this is the Stripe Webhook that emited this event
     handle_event(event(payload, sig_header)) #

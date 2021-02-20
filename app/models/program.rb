@@ -50,6 +50,12 @@ class Program < ApplicationRecord
       .min_by(&:startDate)
   end
 
+  def visible?
+    %w[published upcoming].include?(publication_status) &&
+      active_product.present? &&
+      sessions.future.present?
+  end
+
   def last_future_session
     sessions
       .future

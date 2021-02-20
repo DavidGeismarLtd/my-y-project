@@ -11,10 +11,9 @@ class Create360LearningUserService
     LMS_CLIENT.create_or_invite_user(
       mail: user.email,
       firstName: user.first_name,
-      lastName: user.last_name,
-      sendCredentials: false
+      lastName: user.last_name
     )
   rescue RuntimeError => e
-    raise e unless e.message == 'user_already_exists'
+    raise e unless %w[user_already_exists invitation_already_exists].include?(e.message)
   end
 end

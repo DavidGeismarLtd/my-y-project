@@ -11,8 +11,9 @@ fr:
       user:
         already_authenticated: 'Vous êtes déjà connecté'
     sessions:
-      signed_in: "Réussite de la connexion."
-      signed_out: "Réussite de la deconnexion."
+      administrator:
+        signed_in: "Réussite de la connexion."
+        signed_out: "Réussite de la deconnexion."
     passwords:
       send_instructions: "Vous allez recevoir un courriel avec des instructions pour changer votre mot de passe."
       updated: "Votre mot de passe a été changé. Vous êtes maintenant connecté."
@@ -114,8 +115,15 @@ fr:
       dpc_number: Numéro DPC
       created_at: Date de création
       updated_at: Date d'édition
-    user:
+    administrator:
       email: Email
+      password: Mot de passe
+      password_confirmation: Confirmation du mot de passe
+      accepted_legal_notice_at: Mentions Légales
+      first_name: Prénom
+      last_name: Nom de famille
+    user:
+      email: email
       password: Mot de passe
       password_confirmation: Confirmation du mot de passe
       accepted_legal_notice_at: Mentions Légales
@@ -150,7 +158,8 @@ fr:
        <<: *commons
   activerecord:
     models:
-      user: Administrateur
+      administrator: Administrateur
+      user: Client
       program: Programmes
       argument: Arguments
       product: Produits

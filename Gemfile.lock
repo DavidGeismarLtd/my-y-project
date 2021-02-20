@@ -1,6 +1,6 @@
 GIT
   remote: git://github.com/DavidGeismarLtd/learning_360.git
-  revision: d38af7c78b63c98c76117c921469a7fbdae0e8d8
+  revision: b3cc17023f512a078d754948ff26b7f8b036dfe8
   branch: master
   specs:
     learning_360 (0.1.0)
@@ -226,7 +226,7 @@ GEM
     method_source (1.0.0)
     mime-types (3.3.1)
       mime-types-data (~> 3.2015)
-    mime-types-data (3.2020.1104)
+    mime-types-data (3.2021.0212)
     mimemagic (0.3.5)
     mini_magick (4.10.1)
     mini_mime (1.0.2)

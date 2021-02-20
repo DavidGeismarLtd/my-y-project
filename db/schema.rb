@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_02_15_161305) do
+ActiveRecord::Schema.define(version: 2021_02_20_124714) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -49,6 +49,29 @@ ActiveRecord::Schema.define(version: 2021_02_15_161305) do
     t.datetime "updated_at", precision: 6, null: false
     t.string "country"
     t.index ["user_id"], name: "index_addresses_on_user_id"
+  end
+
+  create_table "administrators", force: :cascade do |t|
+    t.string "email", default: "", null: false
+    t.string "encrypted_password", default: "", null: false
+    t.string "reset_password_token"
+    t.datetime "reset_password_sent_at"
+    t.datetime "remember_created_at"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.string "invitation_token"
+    t.datetime "invitation_created_at"
+    t.datetime "invitation_sent_at"
+    t.datetime "invitation_accepted_at"
+    t.integer "invitation_limit"
+    t.string "invited_by_type"
+    t.bigint "invited_by_id"
+    t.integer "invitations_count", default: 0
+    t.index ["email"], name: "index_administrators_on_email", unique: true
+    t.index ["invitation_token"], name: "index_administrators_on_invitation_token", unique: true
+    t.index ["invited_by_id"], name: "index_administrators_on_invited_by_id"
+    t.index ["invited_by_type", "invited_by_id"], name: "index_administrators_on_invited_by_type_and_invited_by_id"
+    t.index ["reset_password_token"], name: "index_administrators_on_reset_password_token", unique: true
   end
 
   create_table "arguments", force: :cascade do |t|
@@ -220,7 +243,9 @@ ActiveRecord::Schema.define(version: 2021_02_15_161305) do
   create_table "registrations", force: :cascade do |t|
     t.datetime "closed_at"
     t.bigint "session_id"
+    t.bigint "user_id"
     t.index ["session_id"], name: "index_registrations_on_session_id"
+    t.index ["user_id"], name: "index_registrations_on_user_id"
   end
 
   create_table "sessions", force: :cascade do |t|
@@ -307,5 +332,6 @@ ActiveRecord::Schema.define(version: 2021_02_15_161305) do
   add_foreign_key "invoices", "users"
   add_foreign_key "legal_notice_acceptances", "users"
   add_foreign_key "programs", "categories"
+  add_foreign_key "registrations", "users"
   add_foreign_key "taggings", "tags"
 end

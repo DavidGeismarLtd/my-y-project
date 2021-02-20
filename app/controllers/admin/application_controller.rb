@@ -7,13 +7,12 @@
 module Admin
   class ApplicationController < Administrate::ApplicationController
     include Pundit
-    before_action :authenticate_user!
     before_action :can_administrate?
 
     private
 
     def can_administrate?
-      unless ApplicationPolicy.new(current_user, nil).administrate?
+      unless ApplicationPolicy.new(current_administrator, nil).administrate?
         flash[:error] = 'Vous n\'êtes pas administrateur'
         redirect_to root_path
       end
