@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_02_20_124714) do
+ActiveRecord::Schema.define(version: 2021_02_20_144714) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -194,6 +194,15 @@ ActiveRecord::Schema.define(version: 2021_02_20_124714) do
     t.datetime "updated_at", precision: 6, null: false
   end
 
+  create_table "prices", force: :cascade do |t|
+    t.jsonb "stripe_data", default: "{}", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.bigint "product_id", null: false
+    t.index ["product_id"], name: "index_prices_on_product_id"
+    t.index ["stripe_data"], name: "index_prices_on_stripe_data", using: :gin
+  end
+
   create_table "products", force: :cascade do |t|
     t.string "item_type"
     t.integer "item_id"
@@ -202,6 +211,7 @@ ActiveRecord::Schema.define(version: 2021_02_20_124714) do
     t.datetime "updated_at", precision: 6, null: false
     t.boolean "deprecated", default: false
     t.string "sellsy_catalog_item_id"
+    t.jsonb "stripe_data", default: "{}", null: false
   end
 
   create_table "programs", force: :cascade do |t|
@@ -331,6 +341,7 @@ ActiveRecord::Schema.define(version: 2021_02_20_124714) do
   add_foreign_key "editable_fields", "pages"
   add_foreign_key "invoices", "users"
   add_foreign_key "legal_notice_acceptances", "users"
+  add_foreign_key "prices", "products"
   add_foreign_key "programs", "categories"
   add_foreign_key "registrations", "users"
   add_foreign_key "taggings", "tags"
