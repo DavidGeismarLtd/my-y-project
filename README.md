@@ -29,3 +29,7 @@ Never wrap them on a p tag ALWAYS use a div
 
 # no verify to deactivate tests
 --no-verify
+
+# copy db from zedental staging
+
+heroku pg:copy zedental-staging::DATABASE_URL DATABASE_URL -a e-commerce-360-starter-plan
