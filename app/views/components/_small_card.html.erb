@@ -6,7 +6,9 @@
 
   <!--CATEGORY-->
   <div class="p-6 sm:p-8">
-    <%= link_to_category_tag program.category.name, "singular", 'ml-0 mb-2' %>
+    <div class="tag mx-1">
+        <%= program_starting_date_tag(program) %>
+    </div>
 
     <!--TITLE-->
     <div class="h-20 mb-4 flex">

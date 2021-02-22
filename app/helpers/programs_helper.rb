@@ -47,4 +47,16 @@ module ProgramsHelper
       method: :post
     )
   end
+
+  def program_starting_date_tag(program)
+    content_tag :div, class: 'tag mx-1' do
+      if program.open_for_registrations_session
+        Date.parse(program.open_for_registrations_session.startDate).strftime('%d/%m/%Y')
+      elsif program.upcoming_date
+        program.upcoming_date.strftime('%d/%m/%Y')
+      else
+        'À venir'
+      end
+    end
+  end
 end

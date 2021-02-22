@@ -61,8 +61,8 @@ module.exports = {
       },
       accent: '#FFD029',
       gradient: {
-        end: '#282679',
-        start: '#A0216F',
+        end: '#021B79',
+        start: '#0575E6',
       }
     },
     spacing: {
