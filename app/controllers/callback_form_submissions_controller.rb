@@ -1,20 +1,20 @@
 class CallbackFormSubmissionsController < ApplicationController
   def create
-    cbfs = CallbackFormSubmission.new(callback_form_submission_params)
-    if cbfs.valid?
-      # simple create in database
-      CallbackFormSubmissionService.perform(cbfs)
-      flash[:success] = 'Votre message a bien été envoyé à notre équipe, nous reviendrons vers vous rapidement'
-      redirect_back fallback_location: root_path and return
-    else
-      @program = Program.find(callback_form_submission_params[:program_id])
-      render 'programs/show'
-    end
-  rescue StandardError => e
-    flash[:error] = "Votre message n'a pas pu être envoyé."
-    Sentry.capture_exception(e)
-
-    redirect_back fallback_location: program_path(callback_form_submission_params[:program_id])
+    #   cbfs = CallbackFormSubmission.new(callback_form_submission_params)
+    #   if cbfs.valid?
+    #     # simple create in database
+    #     CallbackFormSubmissionService.perform(cbfs)
+    #     flash[:success] = 'Votre message a bien été envoyé à notre équipe, nous reviendrons vers vous rapidement'
+    #     redirect_back fallback_location: root_path and return
+    #   else
+    #     @program = Program.find(callback_form_submission_params[:program_id])
+    #     render 'programs/show'
+    #   end
+    # rescue StandardError => e
+    #   flash[:error] = "Votre message n'a pas pu être envoyé."
+    #   Sentry.capture_exception(e)
+    #
+    #   redirect_back fallback_location: program_path(callback_form_submission_params[:program_id])
   end
 
   private
