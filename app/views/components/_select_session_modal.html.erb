@@ -1,0 +1,13 @@
+<div id="select-session-modal" class="hidden top-0 left-0 bottom-0 right-0 z-40 fixed bg-gray-800 bg-opacity-75 p-8 pt-40">
+  <div style="right: 2rem;" id="select-session-close" class= "absolute cursor-pointer">
+    <%= svg_icon('cross', 'h-6 w-8 lg:h-12 lg:w-12 text-gray-700 stroke-current') %>
+  </div>
+  <div class="h-full mx-auto flex flex-col justify-around max-w-md">
+    <%= render "funnels/select_session", sessions: sessions  %>
+  </div>
+</div>
+
+<% content_for :head do %>
+  <%= javascript_pack_tag('sessionsModal', 'data-turbolinks-track': 'reload') %>
+  <%= javascript_pack_tag('sessionPrice', 'data-turbolinks-track': 'reload') %>
+<% end %>

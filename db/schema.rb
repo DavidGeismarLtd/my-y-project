@@ -87,6 +87,12 @@ ActiveRecord::Schema.define(version: 2021_02_20_144714) do
     t.index ["argument_id", "program_id"], name: "index_arguments_programs_on_argument_id_and_program_id"
   end
 
+  create_table "arguments_sessions", id: false, force: :cascade do |t|
+    t.bigint "argument_id", null: false
+    t.bigint "session_id", null: false
+    t.index ["argument_id", "session_id"], name: "index_arguments_sessions_on_argument_id_and_session_id"
+  end
+
   create_table "authors", force: :cascade do |t|
     t.string "first_name"
     t.string "last_name"
@@ -231,6 +237,7 @@ ActiveRecord::Schema.define(version: 2021_02_20_144714) do
     t.bigint "group_id"
     t.string "publication_status", default: "draft"
     t.date "upcoming_date"
+    t.string "session_subscription_mode", default: "auto"
     t.index ["author_id"], name: "index_programs_on_author_id"
     t.index ["category_id"], name: "index_programs_on_category_id"
     t.index ["group_id"], name: "index_programs_on_group_id"

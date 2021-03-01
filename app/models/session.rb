@@ -3,15 +3,50 @@
 class Session < ApplicationRecord
   include Lms::Session
   belongs_to :program
+  has_many :products, dependent: :nullify, as: :item
+  has_and_belongs_to_many :arguments
   has_many :registrations
-  store_accessor :lms_data, :_id, :startDate, :endDate
+  store_accessor :lms_data, :_id, :startDate, :endDate, :hasUserLimit, :userLimit
   scope :future, -> { where('(lms_data::jsonb->> ?) > ?', 'startDate', Time.now) }
   scope :passed, -> { where('(lms_data::jsonb->> ?) < ?', 'startDate', Time.now) }
-
-  def self.default_duration(program)
-    program.dpc? ? 1.month : 6.months
+  scope :unlimited_user, -> { where('lms_data @> ?', '{"hasUserLimit": false}') }
+  scope :open_for_new_registrations, -> { future }
+  scope :with_product, -> { joins(:products) }
+  delegate :image_cover, to: :program
+  def title
+    "Session - #{Date.parse(startDate).strftime('%d/%m/%Y')} - #{Date.parse(endDate).strftime('%d/%m/%Y')} - #{program.title}"
   end
 
+  def price_in_euros
+    active_product&.price_in_euros || program.price_in_euros
+  end
+
+  def active_product
+    products&.last
+  end
+
+  def open_for_new_registrations?
+    !passed? && (unlimited_user? || !full?)
+  end
+
+  def passed?
+    Date.today > Date.parse(endDate)
+  end
+
+  def future?
+    Date.today < Date.parse(endDate)
+  end
+
+  def unlimited_user?
+    !hasUserLimit
+  end
+
+  def full?
+    session_users = LMS_CLIENT.retrieve_program_session_users(_id)
+    session_users.count > userLimit
+  end
+
+  # useful for session automatic creation
   class << self
     def create_with_360(program:, start_date:, end_date:)
       response = LMS_CLIENT.create_session(

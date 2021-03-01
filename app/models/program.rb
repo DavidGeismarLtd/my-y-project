@@ -7,6 +7,7 @@ class Program < ApplicationRecord
   has_many :sessions, dependent: :destroy
   has_many :registrations, through: :sessions
   enum publication_status: { published: 'published', upcoming: 'upcoming', draft: 'draft' }, _prefix: :publication_status
+  enum session_subscription_mode: { auto: 'auto', selectable: 'selectable' }, _prefix: :session_subscription_mode
   validates :publication_status, inclusion: { in: publication_statuses.keys }
   belongs_to :group, optional: true
   has_and_belongs_to_many :arguments
@@ -60,5 +61,16 @@ class Program < ApplicationRecord
     sessions
       .future
       .max_by(&:endDate)
+  end
+
+  def starting_price
+    lowest_price_sessions.present? ? lowest_price_sessions : price_in_euros
+  end
+
+  # remove free
+  def lowest_price_sessions
+    sessions.map do |session|
+      session&.active_product&.price_in_euros
+    end.compact.min
   end
 end

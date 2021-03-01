@@ -4,10 +4,7 @@ class FunnelsController < ApplicationController
   include Cart
 
   def checkout
-    respond_to do |format|
-      format.js { render :checkout, locals: { stripe_session: stripe_session } }
-      format.html { render :redirect_to_checkout, locals: { stripe_session: stripe_session } }
-    end
+    @stripe_session = stripe_session
   end
 
   private
@@ -40,7 +37,7 @@ class FunnelsController < ApplicationController
     StripeSessionsCreator.new(
       line_items:
         cart_items.map do |cart_item|
-          image_cover_url = cart_item.item.image_cover.attached? ? url_for(cart_item.item.image_cover) : nil
+          image_cover_url = cart_item.item.image_cover.attached? ? url_for(cart_item.item.image_cover) : 'http://localhost:3000/rails/active_storage/blobs/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBWlk9IiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--db730d4664e684fec32f469b90e78ddd458b0916/104069601_l.jpg'
           {
             product_name: cart_item.item.title,
             product_image_url: image_cover_url,

@@ -1,9 +1,12 @@
 <% content_for :head do %>
   <script src="https://js.stripe.com/v3/"></script>
-  <%= javascript_pack_tag('stripe', 'data-turbolinks-track': 'reload' ) %>
+  <script>
+    Stripe(
+    "<%= ENV.fetch('STRIPE_PLATFORM_PUBLIC_KEY') %>",
+    {
+      stripeAccount: "<%= ENV.fetch('STRIPE_ACCOUNT_ID') %>"
+    },
+  ).redirectToCheckout({ sessionId: "<%= @stripe_session.id %>" })
+  </script>
 <% end %>
-<div class="mx-auto w-full lg:w-1/3 p-8">
-  <% if @checkout.current_step == :billing_address %>
-     <%= render 'billing_address', user: @user, address: @address %>
-  <% end %>
-</div>
+<div style="height: 100vh" />

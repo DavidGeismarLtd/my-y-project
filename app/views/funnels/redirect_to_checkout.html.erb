@@ -2,7 +2,12 @@
   <script src="https://js.stripe.com/v3/"></script>
   <%= javascript_pack_tag('stripe', 'data-turbolinks-track': 'reload' ) %>
   <script>
-    Stripe("<%= ENV.fetch('STRIPE_PLATFORM_PUBLIC_KEY') %>").redirectToCheckout({ sessionId: "<%= stripe_session.id %>" })
+    Stripe(
+    "<%= ENV.fetch('STRIPE_PLATFORM_PUBLIC_KEY') %>",
+    {
+      stripeAccount: "<%= ENV.fetch('STRIPE_ACCOUNT_ID') %>"
+    },
+    ).redirectToCheckout({ sessionId: "<%= stripe_session.id %>" })
   </script>
 <% end %>
 <div style="height: 100vh" />
