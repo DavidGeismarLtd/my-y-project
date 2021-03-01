@@ -43,6 +43,10 @@ module Admin
     # See https://administrate-prototype.herokuapp.com/customizing_controller_actions
     # for more information
 
+    def valid_action?(name, resource = resource_class)
+      %w[edit].exclude?(name.to_s) && super
+    end
+
     # private
 
     def resource_params
