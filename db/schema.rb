@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_02_20_144714) do
+ActiveRecord::Schema.define(version: 2021_03_01_141429) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -238,10 +238,12 @@ ActiveRecord::Schema.define(version: 2021_02_20_144714) do
     t.string "publication_status", default: "draft"
     t.date "upcoming_date"
     t.string "session_subscription_mode", default: "auto"
+    t.integer "program_recommandation_id"
     t.index ["author_id"], name: "index_programs_on_author_id"
     t.index ["category_id"], name: "index_programs_on_category_id"
     t.index ["group_id"], name: "index_programs_on_group_id"
     t.index ["lms_data"], name: "index_programs_on_lms_data", using: :gin
+    t.index ["program_recommandation_id"], name: "index_programs_on_program_recommandation_id"
   end
 
   create_table "prospects", force: :cascade do |t|

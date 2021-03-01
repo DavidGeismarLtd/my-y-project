@@ -16,6 +16,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     title: Field::String.with_options({
                                         searchable: true
                                       }),
+    program_recommandation: Field::BelongsTo,
     headline: Field::String,
     description: Field::Trix,
     goals: Field::Trix,
@@ -25,6 +26,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     updated_at: Field::DateTime,
     featured: Field::Boolean,
     publication_status: Field::Select.with_options(collection: Program.publication_statuses.keys),
+    session_subscription_mode: Field::Select.with_options(collection: Program.session_subscription_modes.keys),
     upcoming_date: Field::Date,
     dpc_number: Field::String,
     argument_ids: MultipleSelectField.with_options(
@@ -43,7 +45,9 @@ class ProgramDashboard < Administrate::BaseDashboard
     author
     category
     goals
+    program_recommandation
     publication_status
+    session_subscription_mode
     upcoming_date
     position
   ].freeze
@@ -54,7 +58,9 @@ class ProgramDashboard < Administrate::BaseDashboard
     image_cover
     featured
     publication_status
+    session_subscription_mode
     upcoming_date
+    program_recommandation
     author
     category
     goals
@@ -76,7 +82,9 @@ class ProgramDashboard < Administrate::BaseDashboard
     image_cover
     featured
     publication_status
+    session_subscription_mode
     upcoming_date
+    program_recommandation
     author
     category
     goals

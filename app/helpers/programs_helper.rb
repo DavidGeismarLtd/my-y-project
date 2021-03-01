@@ -6,12 +6,12 @@ module ProgramsHelper
     Category.pluck(:name) - [current_category_name]
   end
 
-  def program_cta(program, klasses, id)
+  def program_cta(program, open_sessions, klasses, id)
     if program.publication_status_upcoming? || !program.open_for_registrations_session
       return program_upcoming_cta(program)
     end
 
-    return program_dpc_cta(klasses) if program.dpc?
+    return program_session_selectable_cta if program.session_subscription_mode_selectable? && open_sessions.present?
 
     program_buy_cta(program, klasses, id)
   end
@@ -28,14 +28,6 @@ module ProgramsHelper
     end
   end
 
-  def program_dpc_cta(klasses)
-    link_to(
-      "S'inscrire",
-      financing_path,
-      class: klasses
-    )
-  end
-
   def program_buy_cta(program, klasses, id)
     link_to(
       'acheter',
@@ -46,6 +38,12 @@ module ProgramsHelper
       remote: ready_to_checkout?,
       method: :post
     )
+  end
+
+  def program_session_selectable_cta
+    content_tag :button, class: 'select-session-open hidden lg:inline-block btn bg-brand-500 text-gray-200 inline-block mb-4' do
+      'VOIR LES SESSIONS'
+    end
   end
 
   def program_starting_date_tag(program)

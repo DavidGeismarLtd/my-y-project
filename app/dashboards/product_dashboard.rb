@@ -12,7 +12,7 @@ class ProductDashboard < Administrate::BaseDashboard
   ATTRIBUTE_TYPES = {
     # cannot be made searchable ...
     item: Field::Polymorphic.with_options(
-      classes: [Program]
+      classes: [Program, Session]
     ),
     id: Field::Number,
     price_in_euros: Field::Number,
@@ -69,6 +69,7 @@ class ProductDashboard < Administrate::BaseDashboard
   #
   def display_resource(product)
     display = "Product ##{product.id} - #{product.price_in_euros} €"
+
     display += " for #{product.item.title}" if product.item.present?
     display
   end

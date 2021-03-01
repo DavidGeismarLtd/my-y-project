@@ -16,7 +16,8 @@ class ProgramsController < ApplicationController
     }
     @editables = EditableFieldsCollection.new(editables_config)
     @program = visible_programs.find(program_params[:id])
-    @recommendation = visible_programs.where.not(id: @program.id).last
+    @open_sessions = @program.sessions.with_product.select(&:open_for_new_registrations?)
+    @recommendation = @program.program_recommandation
   end
 
   def programs

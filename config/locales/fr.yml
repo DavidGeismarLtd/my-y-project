@@ -102,6 +102,7 @@ fr:
         signed_in: vous êtes bien connecté
   common: &commons
     program:
+      program_recommandation_id: Recommandation
       argument_ids: Arguments
       featured: À l'affiche
       publication_status: Status

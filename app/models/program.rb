@@ -6,6 +6,8 @@ class Program < ApplicationRecord
   has_many :products, dependent: :nullify, as: :item
   has_many :sessions, dependent: :destroy
   has_many :registrations, through: :sessions
+  belongs_to :program_recommandation, foreign_key: :program_recommandation_id, class_name: 'Program', optional: true
+  # belongs_to :base_program, foreign_key: :program_id, class_name: 'Program'
   enum publication_status: { published: 'published', upcoming: 'upcoming', draft: 'draft' }, _prefix: :publication_status
   enum session_subscription_mode: { auto: 'auto', selectable: 'selectable' }, _prefix: :session_subscription_mode
   validates :publication_status, inclusion: { in: publication_statuses.keys }
