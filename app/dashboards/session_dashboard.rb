@@ -11,17 +11,29 @@ class SessionDashboard < Administrate::BaseDashboard
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
     id: Field::Number,
-    startDate: Field::DateTime,
-    endDate: Field::DateTime
+    program: Field::BelongsTo.with_options(
+      searchable: true,
+      searchable_fields: ['title']
+    ),
+    hasUserLimit: Field::Boolean,
+    userLimit: Field::Number,
+    startDate: Field::Date,
+    endDate: Field::Date,
+    argument_ids: MultipleSelectField.with_options(
+      searchable: false,
+      display: :description
+    )
   }.freeze
 
   # COLLECTION_ATTRIBUTES
   # an array of attributes that will be displayed on the model's index page.
-  #
   # By default, it's limited to four items to reduce clutter on index pages.
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
     id
+    program
+    hasUserLimit
+    userLimit
     startDate
     endDate
   ].freeze
@@ -30,14 +42,20 @@ class SessionDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
     id
+    program
+    hasUserLimit
+    userLimit
     startDate
     endDate
+    argument_ids
   ].freeze
 
   # FORM_ATTRIBUTES
   # an array of attributes that will be displayed
   # on the model's form (`new` and `edit`) pages.
-
+  FORM_ATTRIBUTES = %i[
+    argument_ids
+  ].freeze
   # COLLECTION_FILTERS
   # a hash that defines filters that can be used while searching via the search
   # field of the dashboard.
@@ -50,9 +68,9 @@ class SessionDashboard < Administrate::BaseDashboard
   #   }.freeze
   COLLECTION_FILTERS = {}.freeze
 
-  # Overwrite this method to customize how registrations are displayed
+  # Overwrite this method to customize how programs are displayed
   # across all pages of the admin dashboard.
-  #
+
   def display_resource(session)
     "#{session.program.title} : #{Date.parse(session.startDate).strftime('%d/%m/%Y')} - #{Date.parse(session.endDate).strftime('%d/%m/%Y')}"
   end
