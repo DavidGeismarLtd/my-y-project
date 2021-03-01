@@ -2,7 +2,7 @@
 
 # pull back prod db
 
-heroku pg:pull postgresql-curved-46223 zedental_development
+heroku pg:pull postgresql-curved-46223 essential_plan_development
 
 # To debug pipelines locally
 
@@ -33,3 +33,7 @@ Never wrap them on a p tag ALWAYS use a div
 # copy db from zedental staging
 
 heroku pg:copy zedental-staging::DATABASE_URL DATABASE_URL -a e-commerce-360-starter-plan
+
+#How to create a new session on 360Learning
+
+Tableau de bord > session de parcours > selectionner votre session > options avancées
