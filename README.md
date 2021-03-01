@@ -32,7 +32,7 @@ Never wrap them on a p tag ALWAYS use a div
 
 # copy db from zedental staging
 
-heroku pg:copy zedental-staging::DATABASE_URL DATABASE_URL -a e-commerce-360-starter-plan
+heroku pg:copy zedental-staging::DATABASE_URL DATABASE_URL -a e-commerce-360-essential-plan
 
 #How to create a new session on 360Learning
 
