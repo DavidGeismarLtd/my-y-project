@@ -14,18 +14,20 @@ Rails.application.routes.draw do
     root to: 'users#index'
   end
 
-  # devise_for(
-  #   :admins,
-  #   controllers: {
-  #     registrations: 'devise_users/registrations',
-  #     confirmations: 'confirmations'
-  #   },
-  #   path: 'admin',
-  #   path_names: {
-  #     sign_in: 'login',
-  #     sign_out: 'logout'
-  #   }
-  # )
+  devise_for(
+    :users,
+    path: '',
+    controllers: {
+      registrations: 'devise_users/registrations',
+      confirmations: 'confirmations',
+      invitations: 'devise_users/invitations'
+    },
+    path_names: {
+      sign_in: 'login',
+      sign_out: 'logout',
+      sign_up: 'signup'
+    }
+  )
 
   devise_for(
     :administrators,

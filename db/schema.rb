@@ -48,7 +48,6 @@ ActiveRecord::Schema.define(version: 2021_03_01_141429) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.string "country"
-    t.string "sellsy_id"
     t.index ["user_id"], name: "index_addresses_on_user_id"
   end
 
@@ -233,9 +232,9 @@ ActiveRecord::Schema.define(version: 2021_03_01_141429) do
     t.boolean "featured"
     t.jsonb "lms_data", default: "{}", null: false
     t.bigint "author_id"
-    t.text "goals"
     t.string "dpc_number"
     t.integer "position"
+    t.text "goals"
     t.bigint "group_id"
     t.string "publication_status", default: "draft"
     t.date "upcoming_date"

@@ -15,11 +15,9 @@ class AuthorDashboard < Administrate::BaseDashboard
     last_name: Field::String,
     avatar: Field::ActiveStorage,
     headline: Field::String,
-    scientific_committee: Field::Boolean,
     bio: Field::Trix,
     created_at: Field::DateTime,
-    updated_at: Field::DateTime,
-    skills: Field::ActsAsTaggable
+    updated_at: Field::DateTime
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -33,8 +31,6 @@ class AuthorDashboard < Administrate::BaseDashboard
     first_name
     last_name
     headline
-    scientific_committee
-    skills
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
@@ -46,8 +42,6 @@ class AuthorDashboard < Administrate::BaseDashboard
     last_name
     headline
     bio
-    scientific_committee
-    skills
     created_at
     updated_at
   ].freeze
@@ -60,9 +54,7 @@ class AuthorDashboard < Administrate::BaseDashboard
     first_name
     last_name
     headline
-    scientific_committee
     bio
-    skills
   ].freeze
 
   # COLLECTION_FILTERS

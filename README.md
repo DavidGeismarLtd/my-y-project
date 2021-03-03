@@ -1,4 +1,14 @@
 # README
+# Setup on your locale machine
+
+`bundle install`
+if you run into an error with Puma, this might save your butt
+`bundle config build.puma --with-cflags="-Wno-error=implicit-function-declaration"
+Ask for .env file, create a .env.local, .env.test
+`yarn install --check-files`
+`rails db:create db:migrate`
+`rails db:seed` -> creates an amin for your app
+`bundle exec rake editables:migrations:add_fields_or_pages`-> for your editables
 
 # pull back prod db
 

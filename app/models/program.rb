@@ -17,7 +17,7 @@ class Program < ApplicationRecord
   belongs_to :author
   belongs_to :category, optional: true
   with_options(on: %i[published upcoming]) do |published|
-    published.validates :headline, :description, :category, :group, :duration_in_hours, presence: true
+    published.validates :headline, :description, :duration_in_hours, presence: true
   end
   with_options(on: %i[published draft upcoming]) do |draft|
     draft.validates_length_of :title, maximum: 100

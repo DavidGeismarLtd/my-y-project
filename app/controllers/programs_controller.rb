@@ -11,10 +11,6 @@ class ProgramsController < ApplicationController
   end
 
   def show
-    editables_config = {
-      value: Page.find_by_name('program').editable_fields
-    }
-    @editables = EditableFieldsCollection.new(editables_config)
     @program = visible_programs.find(program_params[:id])
     @open_sessions = @program.sessions.with_product.select(&:open_for_new_registrations?)
     @recommendation = @program.program_recommandation

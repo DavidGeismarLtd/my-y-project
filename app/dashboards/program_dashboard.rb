@@ -10,7 +10,6 @@ class ProgramDashboard < Administrate::BaseDashboard
   ATTRIBUTE_TYPES = {
     image_cover: Field::ActiveStorage,
     author: Field::BelongsTo,
-    category: Field::BelongsTo,
     products: Field::HasMany,
     id: Field::Number,
     title: Field::String.with_options({
@@ -28,7 +27,6 @@ class ProgramDashboard < Administrate::BaseDashboard
     publication_status: Field::Select.with_options(collection: Program.publication_statuses.keys),
     session_subscription_mode: Field::Select.with_options(collection: Program.session_subscription_modes.keys),
     upcoming_date: Field::Date,
-    dpc_number: Field::String,
     argument_ids: MultipleSelectField.with_options(
       searchable: false,
       display: :description
@@ -43,7 +41,6 @@ class ProgramDashboard < Administrate::BaseDashboard
   COLLECTION_ATTRIBUTES = %i[
     title
     author
-    category
     goals
     program_recommandation
     publication_status
@@ -62,14 +59,12 @@ class ProgramDashboard < Administrate::BaseDashboard
     upcoming_date
     program_recommandation
     author
-    category
     goals
     id
     title
     headline
     description
     duration_in_hours
-    dpc_number
     created_at
     updated_at
     argument_ids
@@ -86,13 +81,11 @@ class ProgramDashboard < Administrate::BaseDashboard
     upcoming_date
     program_recommandation
     author
-    category
     goals
     title
     headline
     description
     duration_in_hours
-    dpc_number
     position
     argument_ids
   ].freeze

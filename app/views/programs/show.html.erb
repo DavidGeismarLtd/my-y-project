@@ -15,7 +15,6 @@
       <div class="rounded-lg overflow-hidden mb-8 pb-red-500 pb-64 relative">
         <%= image_tag(url_for_image(@program, :image_cover), class: "object-cover w-full h-full absolute top-0") %>
       </div>
-      <%= link_to_category_tag  @program.category.name, "singular" %>
       <h1 class="heading1 mt-1"><%= @program.title.strip %></h1>
       <h2 class="subtitle-body-large mb-8"><%= @program.headline.strip %></h2>
     </div>
@@ -48,16 +47,6 @@
                 <%= argument.description %>
               </div>
             </div>
-        <% end %>
-        <% if @program.dpc? && @program.dpc_number.present? %>
-          <div class="py-4">
-            <div class="text-gray-200">
-              Numéro DPC <%= @program.dpc_number %>
-            </div>
-            <div class="text-gray-200" <%= data_editables @editables['dpc_program_info']  %>>
-              <%= sanitize @editables['dpc_program_info'].value %>
-            </div>
-          </div>
         <% end %>
         </div>
         <div class="z-10 relative">
@@ -128,4 +117,8 @@
 <% if @open_sessions.present? %>
   <%= render partial: 'components/select_session_modal', locals: { sessions: @open_sessions  } %>
 <% end %>
-<%= javascript_pack_tag('buy_me_on_scroll_program', 'data-turbolinks-track': 'reload' ) %>
+<% content_for :head do %>
+  <%= javascript_pack_tag('buy_me_on_scroll_program', 'data-turbolinks-track': 'reload' ) %>
+  <script src="https://js.stripe.com/v3/"></script>
+  <%= javascript_pack_tag('stripe', 'data-turbolinks-track': 'reload' ) %>
+<% end %>
