@@ -53,6 +53,7 @@ Rails.application.routes.draw do
     resources :events, only: [:create]
   end
 
+  get '/profile', to: 'users#show', as: :profile
   root to: 'programs#index'
   get '/merci', to: 'static_pages#thank_you', as: 'thank_you'
   # For details on the DSL available within this file, see https://guides.rubyonrails.org/routing.html
