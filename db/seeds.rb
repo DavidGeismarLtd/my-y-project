@@ -9,7 +9,7 @@
 
 Administrator.create([
               {
-                email: 'david@zedental.com',
+                email: 'david@essentialplan.com',
                 password: 'password',
                 password_confirmation: 'password',
               }

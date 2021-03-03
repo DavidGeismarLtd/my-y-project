@@ -48,6 +48,7 @@ ActiveRecord::Schema.define(version: 2021_03_01_141429) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.string "country"
+    t.string "sellsy_id"
     t.index ["user_id"], name: "index_addresses_on_user_id"
   end
 
@@ -218,6 +219,7 @@ ActiveRecord::Schema.define(version: 2021_03_01_141429) do
     t.boolean "deprecated", default: false
     t.string "sellsy_catalog_item_id"
     t.jsonb "stripe_data", default: "{}", null: false
+    t.boolean "free", default: false
   end
 
   create_table "programs", force: :cascade do |t|
@@ -260,9 +262,9 @@ ActiveRecord::Schema.define(version: 2021_03_01_141429) do
   end
 
   create_table "registrations", force: :cascade do |t|
+    t.bigint "user_id", null: false
     t.datetime "closed_at"
     t.bigint "session_id"
-    t.bigint "user_id"
     t.index ["session_id"], name: "index_registrations_on_session_id"
     t.index ["user_id"], name: "index_registrations_on_user_id"
   end

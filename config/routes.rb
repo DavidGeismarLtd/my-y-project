@@ -9,7 +9,6 @@ Rails.application.routes.draw do
     resources :users
     resources :arguments
     resources :products
-    resources :categories
     resources :authors
     resources :registrations
     root to: 'users#index'

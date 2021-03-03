@@ -1,0 +1,3 @@
+# GUIDE ON HOW TO SET UP AN INSTANCE OF STARTER PLAN
+
+# Ask for admin email
