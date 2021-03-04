@@ -6,6 +6,14 @@ module ProgramsHelper
     Category.pluck(:name) - [current_category_name]
   end
 
+  def program_price_format(program)
+    return 'NA €' if program.active_product.nil?
+
+    return "À partir de #{@program.starting_price} €" if program.session_subscription_mode_selectable
+
+    "#{@program.price_in_euros} €"
+  end
+
   def program_cta(program, open_sessions, klasses, id)
     if program.publication_status_upcoming? || !program.open_for_registrations_session || program.active_product.nil?
       return program_upcoming_cta(program)

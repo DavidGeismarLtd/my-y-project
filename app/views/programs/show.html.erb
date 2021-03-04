@@ -2,7 +2,7 @@
 <% title "Formation #{@program.title}" %>
 <div class="h-24 w-full bottom-0 bg-brand-400 flex justify-around items-center lg:hidden fixed z-50 show-on-scroll transition-opacity duration-500 ease-in" id="buy-me-mobile">
   <div class="text-gray-200 text-lg">
-    À partir de <%= @program.starting_price %> €
+    <%= program_price_format(@program) %>
   </div>
   <div>
     <%= program_cta(@program, @open_sessions, 'cursor-pointer btn bg-bluegray-100 text-bluegray-900', 'buy-cta-mobile') %>
@@ -30,12 +30,18 @@
           </div>
         <% end %>
         <div class="hidden lg:block text-gray-200 subtitle-body-large text-4xl font-light mb-10 z-10">
-          <div>
-            <span class='text-md'>À partir de </span> <%= @program.starting_price %> € <span class='text-md absolute'>*</span>
-          </div>
-          <div class='text-sm'>
-            <span>*</span> Ce prix est indicatif et peut varier en fonction des différentes sessions proposées
-          </div>
+          <% if @program.session_subscription_mode_selectable? %>
+            <div>
+              <%= program_price_format(@program) %> <span class='text-md absolute'>*</span>
+            </div>
+            <div class='text-sm'>
+              <span>*</span> Ce prix est indicatif et peut varier en fonction des différentes sessions proposées
+            </div>
+          <% else %>
+            <div>
+              <%= program_price_format(@program) %>
+            </div>
+          <% end %>
         </div>
         <div class='z-10 relative mb-10'>
           <% @program.arguments.each do |argument| %>

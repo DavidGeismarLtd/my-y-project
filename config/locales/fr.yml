@@ -14,6 +14,9 @@ fr:
         already_authenticated: 'Vous êtes déjà connecté'
         not_found_in_database: "Ce compte n'existe pas"
     sessions:
+      user:
+        signed_out: Vous êtes bien déconnecté
+        signed_in: vous êtes bien connecté
       administrator:
         signed_in: "Réussite de la connexion."
         signed_out: "Réussite de la deconnexion."
@@ -98,11 +101,6 @@ fr:
       user:
         signed_up: Votre compte a bien été créé
         signed_up_but_unconfirmed: Un email de confirmation vous a été envoyé, merci de confirmer votre compte pour pouvoir vous connectez
-
-    sessions:
-      user:
-        signed_out: Vous êtes bien déconnecté
-        signed_in: vous êtes bien connecté
   common: &commons
     program:
       program_recommandation_id: Recommandation
