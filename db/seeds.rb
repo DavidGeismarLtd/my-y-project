@@ -59,7 +59,7 @@ if !Rails.env.production?
   #     icon: Argument::ICONS.keys.sample
   #   )
   #
-  #   # file = URI.open("https://res.cloudinary.com/dockcyr0z/image/upload/v1598369435/vb13pcfoit64mylb2zzob0pzbt1n.jpg")
+  #   # file = URI.open("https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg")
   #   # program.image_cover.attach(io: file, filename: 'default.jpg', content_type: 'image/jpg')
   # end
 

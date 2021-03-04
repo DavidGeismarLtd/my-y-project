@@ -10,12 +10,12 @@ module EditableHelper
   def url_for_image(field, image_method = :image)
     return url_for(field.send(image_method)) if field.send(image_method).attached?
 
-    'https://res.cloudinary.com/dockcyr0z/image/upload/v1598369435/vb13pcfoit64mylb2zzob0pzbt1n.jpg'
+    'https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg'
   end
 
   # def cloudinary_path(field, image_method = :image)
   #   return cl_image_path(field.send(image_method).key) if field.send(image_method).attached?
-  #   "https://res.cloudinary.com/dockcyr0z/image/upload/v1598369435/vb13pcfoit64mylb2zzob0pzbt1n.jpg"
+  #   "https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg"
   # end
 
   def data_editables(data_editable, editable_kind = :text)
