@@ -23,7 +23,7 @@ class ProgramsController < ApplicationController
   private
 
   def visible_programs
-    @visible_programs ||= Program.visible.with_product
+    @visible_programs ||= Program.visible
   end
 
   def program_params

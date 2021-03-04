@@ -12,15 +12,15 @@ if !Rails.env.production?
 
   Administrator.create([
                 {
-                  email: 'david@essentialplan.com',
+                  email: 'david@premiumplan.com',
                   password: 'password',
                   password_confirmation: 'password',
                 }
               ])
-              
+
   User.create([
       {
-        email: 'david@essentialplan.com',
+        email: 'david@premiumplan.com',
         password: 'password',
         password_confirmation: 'password',
       }

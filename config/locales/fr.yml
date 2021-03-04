@@ -12,6 +12,7 @@ fr:
       inactive: "Votre compte n'est pas encore activé."
       user:
         already_authenticated: 'Vous êtes déjà connecté'
+        not_found_in_database: "Ce compte n'existe pas"
     sessions:
       administrator:
         signed_in: "Réussite de la connexion."
