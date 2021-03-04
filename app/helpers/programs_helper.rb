@@ -9,7 +9,7 @@ module ProgramsHelper
   def program_price_format(program)
     return 'NA €' if program.active_product.nil?
 
-    return "À partir de #{@program.starting_price} €" if program.session_subscription_mode_selectable
+    return "À partir de #{@program.starting_price} €" if program.session_subscription_mode_selectable?
 
     "#{@program.price_in_euros} €"
   end
