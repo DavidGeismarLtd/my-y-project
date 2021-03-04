@@ -6,6 +6,14 @@ module ProgramsHelper
     Category.pluck(:name) - [current_category_name]
   end
 
+  def program_next_session_tag(program)
+    if program.open_for_registrations_session && program.upcoming_date.nil?
+      content_tag :div, class: 'tag' do
+        "Prochaine session le #{program.open_for_registrations_session.startDate.to_date.strftime('%d/%m/%Y')}"
+      end
+    end
+  end
+
   def program_price_format(program)
     return 'NA €' if program.active_product.nil?
 
