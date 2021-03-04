@@ -11,13 +11,7 @@ class DeviseUsers::RegistrationsController < Devise::RegistrationsController
 
   # POST /resource    build_resource(sign_up_params)
   def create
-    if params[:accepted_legal_notice_at] == '1'
-      super
-    else
-      build_resource(sign_up_params)
-      flash[:error] = 'Vous devez accepter les mentions légales pour créer un compte'
-      respond_with resource, location: new_user_registration_path
-    end
+    super
   end
 
   # GET /resource/edit
@@ -48,11 +42,8 @@ class DeviseUsers::RegistrationsController < Devise::RegistrationsController
 
   # If you have extra params to permit, append them to the sanitizer.
   def configure_sign_up_params
-    now = Time.current
-    params[:user][:accepted_newsletter_at] = now if params[:user][:accepted_newsletter_at] == '1'
     devise_parameter_sanitizer.permit(:sign_up,
-                                      keys: %i[first_name last_name password email password_confirmation
-                                               accepted_newsletter_at accepted_legal_notice_at rpps_number])
+                                      keys: %i[first_name last_name password email password_confirmation])
   end
 
   # If you have extra params to permit, append them to the sanitizer.
@@ -61,11 +52,11 @@ class DeviseUsers::RegistrationsController < Devise::RegistrationsController
   # end
 
   # The path used after sign up.
-  def after_sign_up_path_for(_resource)
-    return super if session[:checkout_started]
-
-    profile_path
-  end
+  # def after_sign_up_path_for(_resource)
+  #   return super if session[:checkout_started]
+  #
+  #   profile_path
+  # end
 
   # The path used after sign up for inactive accounts.
   # def after_inactive_sign_up_path_for(resource)
