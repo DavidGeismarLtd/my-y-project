@@ -25,6 +25,16 @@ if !Rails.env.production?
         password_confirmation: 'password',
       }
   ])
+
+  (1..20).each do |number|
+    User.create([
+        {
+          email: "dageismar+#{number}@gmail.com",
+          password: 'password',
+          password_confirmation: 'password',
+        }
+    ])
+  end
   # 3.times do
   #   Author.create(
   #     first_name: Faker::Name.first_name,

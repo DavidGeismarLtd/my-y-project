@@ -2,7 +2,7 @@
 
 class Find360LearningUserService
   def self.call(user)
-    Rails.logger.info 'Create 360 Learning User'
+    Rails.logger.info 'Find 360 Learning User'
     find_360_user(user)
   end
 

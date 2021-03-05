@@ -26,7 +26,7 @@ module ProgramsHelper
     if program.publication_status_upcoming? || !program.open_for_registrations_session || program.active_product.nil?
       return program_upcoming_cta(program)
     end
-
+    # open_sessions must have associated products
     return program_session_selectable_cta if program.session_subscription_mode_selectable? && open_sessions.present?
 
     program_buy_cta(program, klasses, id)

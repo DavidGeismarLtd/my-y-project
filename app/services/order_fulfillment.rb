@@ -36,10 +36,12 @@ class OrderFulfillment
   def create_registrations(products, user)
     now = Time.current
     products.each do |product|
-      program = product.item
+      item = product.item
+      session = product.item.is_a?(Program) ? item.open_for_registrations_session : item
+
       Registration.create_with_360(
         user: user,
-        session: program.open_for_registrations_session
+        session: session
       )
     end
   end

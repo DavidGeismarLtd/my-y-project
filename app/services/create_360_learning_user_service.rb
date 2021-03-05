@@ -10,8 +10,8 @@ class Create360LearningUserService
   def self.create_360_user(user)
     LMS_CLIENT.create_or_invite_user(
       mail: user.email,
-      firstName: user.first_name,
-      lastName: user.last_name
+      firstName: user&.first_name,
+      lastName: user&.last_name
     )
   rescue RuntimeError => e
     raise e unless %w[user_already_exists invitation_already_exists].include?(e.message)

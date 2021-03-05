@@ -104,6 +104,7 @@ fr:
   common: &commons
     program:
       program_recommandation_id: Recommandation
+      session_subscription_mode: Mode d'inscription à la session (si selectionnable - n'oubliez pas d'aller créer un produit pour chaque session)
       argument_ids: Arguments
       featured: À l'affiche
       publication_status: Status
