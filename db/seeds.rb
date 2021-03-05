@@ -26,7 +26,7 @@ if !Rails.env.production?
       }
   ])
 
-  (1..20).each do |number|
+  (1..10).each do |number|
     User.create([
         {
           email: "dageismar+#{number}@gmail.com",
