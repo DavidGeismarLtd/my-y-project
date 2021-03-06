@@ -8,7 +8,7 @@ module SingleSignOn
     end
 
     def url
-      "#{ENV['LMS_BASE_URL']}/profile/workspace?company=#{ENV['LEARNING_COMPANY_ID']}&jwt=#{token}"
+      "#{ENV['LMS_BASE_URL']}search/learningItems?company=#{ENV['LEARNING_COMPANY_ID']}&jwt=#{token}"
     end
 
     private
