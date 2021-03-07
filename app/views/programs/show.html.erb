@@ -116,7 +116,7 @@
 </div>
 
 <%= render partial: 'components/callback_modal', locals: { submission: @callback_form_submission, program_id: @program.id  } %>
-<% if @open_sessions.present? %>
+<% if @open_sessions.present? && @program.is_open_for_sale? && @program.session_subscription_mode_selectable? %>
   <%= render partial: 'components/select_session_modal', locals: { sessions: @open_sessions  } %>
 <% end %>
 <% content_for :head do %>
