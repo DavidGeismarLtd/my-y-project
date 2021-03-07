@@ -164,7 +164,7 @@ fr:
     models:
       administrator: Administrateur
       user: Client
-      program: Programmes
+      program: Parcours
       argument: Arguments
       product: Produits
       category: Catégories
