@@ -59,6 +59,14 @@ class Program < ApplicationRecord
       sessions.future.present?
   end
 
+  def is_open_for_sale?
+    active_product || has_future_sessions_open_for_sales?
+  end
+
+  def has_future_sessions_open_for_sales
+    sessions.future.joins(:products).present?
+  end
+
   def last_future_session
     sessions
       .future

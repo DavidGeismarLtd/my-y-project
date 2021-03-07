@@ -21,8 +21,9 @@ class Session < ApplicationRecord
     active_product&.price_in_euros || program.price_in_euros
   end
 
+  # session product or program product as default
   def active_product
-    products&.last
+    products&.last || program.active_product
   end
 
   def open_for_new_registrations?

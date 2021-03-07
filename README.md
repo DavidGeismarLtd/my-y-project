@@ -12,7 +12,7 @@ Ask for .env file, create a .env.local, .env.test
 
 # pull back prod db
 
-heroku pg:pull postgresql-curved-46223 essential_plan_development
+heroku pg:pull postgresql-amorphous-65042 premium_plan_development -a e-commerce-360-premium-plan
 
 # To debug pipelines locally
 

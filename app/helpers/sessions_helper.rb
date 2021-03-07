@@ -3,7 +3,7 @@ module SessionsHelper
     sessions.map do |session|
       [
         "#{session.lms_data['startDate'].to_datetime.strftime('%d/%m/%Y')} - #{session.lms_data['endDate'].to_datetime.strftime('%d/%m/%Y')}",
-        session.active_product.id
+        session.active_product&.id
       ]
     end
   end

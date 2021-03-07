@@ -12,7 +12,7 @@ class ProgramsController < ApplicationController
 
   def show
     @program = visible_programs.find(program_params[:id])
-    @open_sessions = @program.sessions.with_product.select(&:open_for_new_registrations?)
+    @open_sessions = @program.sessions.select(&:open_for_new_registrations?)
     @recommendation = @program.program_recommandation
   end
 
