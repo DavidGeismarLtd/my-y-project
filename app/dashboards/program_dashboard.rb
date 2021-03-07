@@ -52,40 +52,39 @@ class ProgramDashboard < Administrate::BaseDashboard
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
-    image_cover
+    id
+    title
     publication_status
+    image_cover
+    headline
+    description
+    goals
+    argument_ids
+    duration_in_hours
+    author
     session_subscription_mode
     upcoming_date
     program_recommandation
-    author
-    goals
-    id
-    title
-    headline
-    description
-    duration_in_hours
     created_at
     updated_at
-    argument_ids
   ].freeze
 
   # FORM_ATTRIBUTES
   # an array of attributes that will be displayed
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
-    image_cover
+    title
     publication_status
+    image_cover
+    headline
+    description
+    goals
+    argument_ids
+    duration_in_hours
+    author
     session_subscription_mode
     upcoming_date
     program_recommandation
-    author
-    goals
-    title
-    headline
-    description
-    duration_in_hours
-    position
-    argument_ids
   ].freeze
 
   # COLLECTION_FILTERS

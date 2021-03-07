@@ -103,6 +103,7 @@ fr:
         signed_up_but_unconfirmed: Un email de confirmation vous a été envoyé, merci de confirmer votre compte pour pouvoir vous connectez
   common: &commons
     program:
+      image_cover: Image de couverture
       program_recommandation_id: Recommandation
       session_subscription_mode: Mode d'inscription à la session
       upcoming_date: Date (à venir)
@@ -119,6 +120,7 @@ fr:
       dpc_number: Numéro DPC
       created_at: Date de création
       updated_at: Date d'édition
+      author_id: Formateur
     administrator:
       email: Email
       password: Mot de passe
