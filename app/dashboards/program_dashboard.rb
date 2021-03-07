@@ -53,7 +53,6 @@ class ProgramDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
     image_cover
-    featured
     publication_status
     session_subscription_mode
     upcoming_date
@@ -75,7 +74,6 @@ class ProgramDashboard < Administrate::BaseDashboard
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
     image_cover
-    featured
     publication_status
     session_subscription_mode
     upcoming_date
