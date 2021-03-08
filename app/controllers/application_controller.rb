@@ -4,9 +4,14 @@ class ApplicationController < ActionController::Base
   before_action :store_user_location!, if: :storable_location?
   before_action :authenticate_user!
   rescue_from Pundit::NotAuthorizedError, with: :user_not_authorized
-  # def after_sign_in_path_for(resource)
-  #   stored_location_for(resource) || root_path
-  # end
+
+  def after_sign_in_path_for(resource)
+    if resource.is_a?(Administrator)
+      stored_location_for(resource) || '/admin'
+    else
+      super
+    end
+  end
 
   # Its important that the location is NOT stored if:
   # - The request method is not GET (non idempotent)
