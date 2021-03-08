@@ -24,10 +24,11 @@ class FunnelsController < ApplicationController
     return [] unless params[:add_to_cart].present?
 
     if params[:add_to_cart]['product_id'].starts_with?('product')
-      # TODO: change how this works :(
+      # TODO: change how this works :( should be completely rethought to handle default program price
       params[:add_to_cart]['product_id'] = params[:add_to_cart]['product_id'].split('-')[1]
+      params[:add_to_cart]['session_id'] = params[:add_to_cart]['product_id'].split('-').last
     end
-    [params[:add_to_cart].permit([:product_id]).to_h.symbolize_keys]
+    [params[:add_to_cart].permit(%i[product_id session_id]).to_h.symbolize_keys]
   end
 
   def cart_items
@@ -51,7 +52,8 @@ class FunnelsController < ApplicationController
         end,
       host: ENV.fetch('STRIPE_DOMAIN'),
       metadata: {
-        product_ids: cart_items.pluck(:id).join(', ')
+        product_ids: cart_items.pluck(:id).join(', '),
+        session_id: cart.map { |item| item[:session_id] }.join(', ')
       }
     ).perform
   end
