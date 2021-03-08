@@ -2,6 +2,7 @@ fr:
   devise:
     failure:
       administrator:
+        already_authenticated: 'Vous êtes déjà connecté'
         not_found_in_database: "Ce compte n'existe pas"
       unauthenticated: "Vous devez vous connecter ou vous inscrire pour continuer."
       unconfirmed: "Vous devez confirmer votre compte pour continuer."

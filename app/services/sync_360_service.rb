@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# class responsible for syncing zedental programs with 360
+# class responsible for syncing ecommerce-premium programs with 360
 class Sync360Service
   LMS_RESOURCE_TYPES = [
     Program,
@@ -9,11 +9,11 @@ class Sync360Service
   ].freeze
 
   def self.call
-    Rails.logger.info 'Starting sync 360 --> Zedental'
+    Rails.logger.info 'Starting sync 360 --> ecommerce-premium'
     ActiveRecord::Base.transaction do
       sync_resources
     end
-    Rails.logger.info 'Finished sync 360 --> Zedental'
+    Rails.logger.info 'Finished sync 360 --> ecommerce-premium'
     { success: 'Import Successfull' }
   rescue StandardError => e
     Sentry.capture_exception(e)

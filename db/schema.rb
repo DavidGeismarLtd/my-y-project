@@ -100,7 +100,7 @@ ActiveRecord::Schema.define(version: 2021_03_01_141429) do
     t.text "bio"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.string "email", default: "pedagogie@zedental.com"
+    t.string "email", default: "pedagogie@ecommerce-premium.com"
     t.boolean "scientific_committee", default: false
   end
 

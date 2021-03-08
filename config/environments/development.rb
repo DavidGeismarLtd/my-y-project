@@ -9,8 +9,8 @@ Rails.application.configure do
   # Do not eager load code on boot.
   config.eager_load = false
 
-  # ngrok http -region eu -hostname=zedental.eu.ngrok.io 3000
-  config.hosts << 'zedental.eu.ngrok.io'
+  # ngrok http -region eu -hostname=ecommerce-premium.eu.ngrok.io 3000
+  config.hosts << 'ecommerce-premium.eu.ngrok.io'
 
   # Show full error reports.
   config.consider_all_requests_local = true

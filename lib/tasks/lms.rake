@@ -2,8 +2,8 @@
 
 # TODO: add logs
 namespace :lms do
-  desc 'Sync 360 to Zedental'
-  task sync_360_zedental: :environment do
+  desc 'Sync 360 to ecommerce-premium'
+  task sync_360_ecommerce-premium: :environment do
     Sync360Service.call
   end
 

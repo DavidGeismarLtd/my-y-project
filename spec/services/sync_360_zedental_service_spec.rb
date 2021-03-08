@@ -19,7 +19,7 @@ describe Sync360Service do
         [
           Learning360::Group.new(
             _id: '5f760c123b0aa8974e155335',
-            name: 'Les auteurs  de Zedental',
+            name: 'Les auteurs  de ecommerce-premium',
             public: false,
             parent: '5e3fcc75ed7c2c8812bfaf97'
           )
@@ -98,7 +98,7 @@ describe Sync360Service do
         :group,
         lms_data: {
           _id: '5f760c123b0aa8974e155335',
-          name: 'Les auteurs zedental avant update'
+          name: 'Les auteurs ecommerce-premium avant update'
         }
       )
       create(
@@ -121,7 +121,7 @@ describe Sync360Service do
     end
 
     it 'updates the group' do
-      expect(Group.first.lms_data['name']).to eq 'Les auteurs  de Zedental'
+      expect(Group.first.lms_data['name']).to eq 'Les auteurs  de ecommerce-premium'
     end
   end
 end

@@ -5,7 +5,7 @@ http_interactions:
     uri: http://app.360learning.com/api/v1/programs/5f88a3f579baad0d43886342/sessions?apiKey=f2baa99894f54555a7477ba82e74de75&company=5e3fcc75ed7c2c8812bfaf95
     body:
       encoding: US-ASCII
-      string: startDate=2021-02-02T11%3A56%3A20Z&endDate=2021-08-02T11%3A56%3A20Z&tutors%5B%5D=pedagogie%40zedental.com
+      string: startDate=2021-02-02T11%3A56%3A20Z&endDate=2021-08-02T11%3A56%3A20Z&tutors%5B%5D=pedagogie%40ecommerce-premium.com
     headers:
       Content-Type:
       - application/x-www-form-urlencoded

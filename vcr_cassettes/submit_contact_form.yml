@@ -1171,7 +1171,7 @@ http_interactions:
       string: '{"script":"(function(el, value) {\n  value = el.value + value;\n  if
         (el.maxLength && el.maxLength != -1){\n    value = value.slice(0, el.maxLength);\n  }\n  el.value
         = value;\n})(arguments[0], arguments[1])\n","args":[{"ELEMENT":"0.28632062688802007-6"},"lopper
-        un partenariat avec Zedental sur m"]}'
+        un partenariat avec ecommerce-premium sur m"]}'
     headers:
       Accept:
       - application/json
@@ -1849,7 +1849,7 @@ http_interactions:
     uri: https://apifeed.sellsy.com/0/
     body:
       encoding: US-ASCII
-      string: request=1&io_mode=json&do_in=%7B%22method%22%3A%22Opportunities.create%22%2C%22params%22%3A+%7B%22opportunity%22%3A%7B%22linkedtype%22%3A%22prospect%22%2C%22linkedid%22%3A%2227957450%22%2C%22ident%22%3A%22OPP-00004%22%2C%22sourceid%22%3A%22116587%22%2C%22dueDate%22%3A%221610275168%22%2C%22name%22%3A%22Demande+de+contact%3A+SPACEX+Elon+Musk%22%2C%22potential%22%3A%220%22%2C%22funnelid%22%3A%2263949%22%2C%22stepid%22%3A%22457907%22%2C%22proba%22%3A%2250%22%2C%22brief%22%3A%22++++++DEMANDE+DE+CONTACT%5Cn++++++Pour+le+prospect+Elon+Musk+SpaceX%5Cn++++++Message%3A+D%C3%A9velopper+un+partenariat+avec+Zedental+sur+mars%5Cn%22%2C%22stickyNote%22%3A%22%22%2C%22tags%22%3A%22%22%2C%22staffs%22%3A%22166549%22%2C%22contacts%22%3A%22%22%7D%7D%7D
+      string: request=1&io_mode=json&do_in=%7B%22method%22%3A%22Opportunities.create%22%2C%22params%22%3A+%7B%22opportunity%22%3A%7B%22linkedtype%22%3A%22prospect%22%2C%22linkedid%22%3A%2227957450%22%2C%22ident%22%3A%22OPP-00004%22%2C%22sourceid%22%3A%22116587%22%2C%22dueDate%22%3A%221610275168%22%2C%22name%22%3A%22Demande+de+contact%3A+SPACEX+Elon+Musk%22%2C%22potential%22%3A%220%22%2C%22funnelid%22%3A%2263949%22%2C%22stepid%22%3A%22457907%22%2C%22proba%22%3A%2250%22%2C%22brief%22%3A%22++++++DEMANDE+DE+CONTACT%5Cn++++++Pour+le+prospect+Elon+Musk+SpaceX%5Cn++++++Message%3A+D%C3%A9velopper+un+partenariat+avec+ecommerce-premium+sur+mars%5Cn%22%2C%22stickyNote%22%3A%22%22%2C%22tags%22%3A%22%22%2C%22staffs%22%3A%22166549%22%2C%22contacts%22%3A%22%22%7D%7D%7D
     headers:
       Accept-Encoding:
       - gzip;q=1.0,deflate;q=0.6,identity;q=0.3

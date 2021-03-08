@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# class responsible for syncing zedental programs with 360
+# class responsible for syncing ecommerce-premium programs with 360
 class Create360LearningUserService
   def self.call(user)
     Rails.logger.info 'Create 360 Learning User'

@@ -34,7 +34,7 @@ RSpec.describe Session, type: :model do
 
       it 'returns a session with lms_data', vcr: { record: :new_episodes, match_requests_on: %i[path method] } do
         expect(subject.lms_data).not_to eq '{}'
-        expect(subject.lms_data['author']).to eq 'jp.djian@zedental.com'
+        expect(subject.lms_data['author']).to eq 'jp.djian@ecommerce-premium.com'
       end
     end
 
