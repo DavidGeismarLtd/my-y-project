@@ -1,7 +1,7 @@
 document.addEventListener("turbolinks:load", () => {
   const sessionSelect = document.getElementById('session-select');
   const showSelectedSession = () => {
-    const target = document.getElementById(`product-${sessionSelect.value}`)
+    const target = document.getElementById(sessionSelect.value)
     target.classList.remove('hidden')
   }
   showSelectedSession()

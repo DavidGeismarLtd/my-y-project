@@ -23,6 +23,10 @@ class FunnelsController < ApplicationController
   def add_to_cart_params
     return [] unless params[:add_to_cart].present?
 
+    if params[:add_to_cart]['product_id'].starts_with?('product')
+      # TODO: change how this works :(
+      params[:add_to_cart]['product_id'] = params[:add_to_cart]['product_id'].split('-')[1]
+    end
     [params[:add_to_cart].permit([:product_id]).to_h.symbolize_keys]
   end
 
