@@ -24,7 +24,7 @@ class OrderFulfillment
   def perform
     user = User.find_or_create_by!(email: checkout_session.customer_details.email)
     products = Product.find(checkout_session.metadata[:product_ids].split(','))
-    session = Session.find(checkout_session.metadata[:session_id])
+    session = Session.find(checkout_session.metadata[:session_id]) if checkout_session.metadata[:session_id]
     # TODO, add idempotency
     user_360 = find_or_create_360_user(user)
     user.update(learning_360_id: user_360._id) if user_360.present?
