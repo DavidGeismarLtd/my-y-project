@@ -24,9 +24,11 @@ class FunnelsController < ApplicationController
     return [] unless params[:add_to_cart].present?
 
     if params[:add_to_cart]['product_id'].starts_with?('product')
+      session_id = params[:add_to_cart]['product_id'].split('-').last
+      product_id = params[:add_to_cart]['product_id'].split('-')[1]
       # TODO: change how this works :( should be completely rethought to handle default program price
-      params[:add_to_cart]['product_id'] = params[:add_to_cart]['product_id'].split('-')[1]
-      params[:add_to_cart]['session_id'] = params[:add_to_cart]['product_id'].split('-').last
+      params[:add_to_cart]['product_id'] = product_id
+      params[:add_to_cart]['session_id'] = session_id
     end
     [params[:add_to_cart].permit(%i[product_id session_id]).to_h.symbolize_keys]
   end
