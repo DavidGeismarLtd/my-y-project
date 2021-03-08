@@ -1,4 +1,4 @@
-if Rails.env.production? && ENV['SEND_EMAIL']
+if Rails.env.production?
   ActionMailer::Base.smtp_settings = {
     port: ENV.fetch('MAILGUN_SMTP_PORT'),
     address: ENV.fetch('MAILGUN_SMTP_SERVER'),
@@ -8,4 +8,5 @@ if Rails.env.production? && ENV['SEND_EMAIL']
     authentication: :plain
   }
   ActionMailer::Base.delivery_method = :smtp
+  ActionMailer::Base.perform_deliveries = ENV['SEND_EMAIL'] == 'true'
 end
