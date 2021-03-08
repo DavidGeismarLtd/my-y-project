@@ -17,6 +17,13 @@ if !Rails.env.production?
                   password_confirmation: 'password',
                 }
               ])
+Administrator.create([
+              {
+                email: 'edouard.tragin@360learning.com',
+                password: 'password',
+                password_confirmation: 'password',
+              }
+            ])
 
   User.create([
       {
