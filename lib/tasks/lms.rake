@@ -3,7 +3,7 @@
 # TODO: add logs
 namespace :lms do
   desc 'Sync 360 to ecommerce-premium'
-  task sync_360_ecommerce-premium: :environment do
+  task sync_360_ecommerce_premium: :environment do
     Sync360Service.call
   end
 

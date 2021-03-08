@@ -1,10 +1,17 @@
 class FunnelsController < ApplicationController
+  skip_before_action :authenticate_user!
   before_action :set_cart, only: [:checkout]
   before_action :set_checkout, only: [:checkout]
   include Cart
 
   def checkout
-    @stripe_session = stripe_session
+    case @checkout.current_step
+    when :sign_up
+      store_user_location!
+      redirect_to new_user_registration_path
+    when :ready_to_checkout
+      @stripe_session = stripe_session
+    end
   end
 
   private
@@ -16,6 +23,7 @@ class FunnelsController < ApplicationController
   # TODO: remove if unused
   def set_checkout
     @checkout = Checkout.new(
+      customer: current_user,
       cart: cart
     )
   end

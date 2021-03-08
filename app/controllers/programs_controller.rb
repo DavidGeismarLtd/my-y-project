@@ -1,4 +1,5 @@
 class ProgramsController < ApplicationController
+  skip_before_action :authenticate_user!, only: %i[show index]
   before_action :set_callback_form_submission, only: [:show]
 
   helper_method :programs
