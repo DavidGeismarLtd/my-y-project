@@ -54,9 +54,20 @@ Rails.application.routes.draw do
   namespace :stripe_webhooks do
     resources :events, only: [:create]
   end
-
+  resources :faq_items, only: [:index], path: 'faq'
+  get '/contact', to: 'contact_form_submissions#new', as: :contact
+  resources :contact_form_submissions, only: [:create]
   get '/profile', to: 'users#show', as: :profile
-  root to: 'programs#index'
+  root to: 'static_pages#home'
   get '/merci', to: 'static_pages#thank_you', as: 'thank_you'
+  get '/mentions-legales', to: 'static_pages#legal_notice', as: 'legal_notice'
+
+  get '/conditions-generales', to: 'static_pages#terms', as: 'terms'
+  get '/politique-de-confidentialite', to: 'static_pages#confidentiality', as: 'confidentiality'
+  get '/notre-mission', to: 'static_pages#our_mission', as: 'mission'
+  get '/expertise-scientifique', to: 'static_pages#scientific_expertise', as: 'expertise'
+  get '/methode-pedagogique', to: 'static_pages#pedagogical_method', as: 'pedagogical'
+  get '/financement-formations', to: 'static_pages#financing', as: :financing
+  get '/reglement-interieur', to: 'static_pages#house_rules', as: :house_rules
   # For details on the DSL available within this file, see https://guides.rubyonrails.org/routing.html
 end
