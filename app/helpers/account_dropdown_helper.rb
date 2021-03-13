@@ -7,5 +7,6 @@ module AccountDropdownHelper
     elsif !current_administrator
       items << { name: 'Se connecter', path: new_user_session_path }
     end
+    items
   end
 end
