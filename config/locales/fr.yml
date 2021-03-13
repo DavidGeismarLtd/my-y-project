@@ -106,7 +106,7 @@ fr:
     program:
       image_cover: Image de couverture
       program_recommandation_id: Recommandation
-      session_subscription_mode: Mode d'inscription à la session
+      session_scription_mode: Mode d'inscription à la session
       upcoming_date: Date (à venir)
       argument_ids: Arguments
       featured: À l'affiche
@@ -137,8 +137,9 @@ fr:
       first_name: Prénom
       last_name: Nom de famille
     registration:
-      start_date: Début de session
-      end_date: Fin de session
+      user: Client
+      session_start_date: Début de session
+      session_end_date: Fin de session
     faq_item:
       answer: Réponse
       question: Question

@@ -9,10 +9,6 @@
     <% end %>
     <%= link_to I18n.t('menu.trainings'), programs_path, class: "mobile-menu-link font-bold" %>
 
-    <% categories_with_path.each do |category| %>
-      <%= link_to category[:name], category[:path], class: "mobile-menu-link" %>
-    <% end %>
-
     <%= link_to I18n.t('menu.contact'), contact_path, class: "mobile-menu-link font-bold" %>
 
     <% if current_user.present? && current_user.registrations.any? %>

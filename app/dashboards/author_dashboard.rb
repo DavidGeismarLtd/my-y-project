@@ -77,6 +77,8 @@ class AuthorDashboard < Administrate::BaseDashboard
   # across all pages of the admin dashboard.
   #
   def display_resource(author)
-    author.full_name
+    return author.full_name if author.full_name.present?
+
+    author.email
   end
 end

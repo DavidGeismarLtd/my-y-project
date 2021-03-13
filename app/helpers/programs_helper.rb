@@ -2,10 +2,6 @@
 
 # helpers for programs
 module ProgramsHelper
-  def other_categories(current_category_name)
-    Category.pluck(:name) - [current_category_name]
-  end
-
   def program_next_session_tag(program)
     if program.open_for_registrations_session && program.upcoming_date.nil?
       content_tag :div, class: 'tag' do
@@ -50,10 +46,10 @@ module ProgramsHelper
   def program_buy_cta(program, klasses, id)
     link_to(
       'acheter',
-      checkout_path(add_to_cart: { product_id: program.active_product.id }),
+      checkout_path(add_to_cart: { product_id: program.active_product.id, session_id: program.open_for_registrations_session.id }),
       id: id,
       class: klasses,
-      data: { 'program-id': program.id },
+      data: { 'program-id': program.id, 'session-id': program.open_for_registrations_session.id },
       remote: ready_to_checkout?,
       method: :post
     )

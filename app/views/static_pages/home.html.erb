@@ -17,28 +17,6 @@
       </div>
   </div>
 </section>
-<section class='px-8 lg:py-24 lg:px-48'>
-  <h2 class='heading2 text-gray-900 my-2' <%= data_editables @editables['program_category_section_title']  %>><%= sanitize @editables['program_category_section_title'].value %></h2>
-  <div class="lg:flex lg:flex-row mt-8">
-    <% @categories.order(:position).each do |category| %>
-      <%= render 'components/card' do %>
-        <div>
-          <div class="flex flex-row text-gray-200 font-bold">
-            <%= svg_icon(t("categories.name.icons.#{category.name}"), 'flex-shrink-0 w-12 h-12 text-gray-200 stroke-current mr-3') %>
-            <h3 class='heading3 mb-6 text-current capitalize'>
-              <%= t("categories.name.singular.#{category.name}") %>
-            </h3>
-          </div>
-          <div <%= data_editables @editables[:category][:home_description][category.label] %> class="text-gray-200"><%= sanitize category.home_description %></div>
-
-          <div>
-            <%= link_to 'Découvrir', programs_path(cat: category.name), class: 'btn btn-brand-500 inline-block mt-8' %>
-          </div>
-        </div>
-      <% end %>
-    <% end %>
-  </div>
-</section>
 <section class='hidden lg:block'>
   <h2 class='heading2 text-gray-900 mt-12 ml-48' <%= data_editables @editables['featured_programs_section_title']  %>><%= sanitize @editables['featured_programs_section_title'].value %></h2>
   <div class="swiper-container-desktop swiper-container relative">

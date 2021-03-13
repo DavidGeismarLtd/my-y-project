@@ -36,7 +36,6 @@ class StaticPagesController < ApplicationController
   end
 
   def our_mission
-    @categories = Category.all
     @editables =
       EditableFieldsCollection.new(
         {
@@ -46,10 +45,8 @@ class StaticPagesController < ApplicationController
   end
 
   def home
-    @categories = Category.all
-    @featured_programs = Program.featured.includes([{ image_cover_attachment: :blob }, :category, { author: { avatar_attachment: :blob } }])
+    @featured_programs = Program.featured.includes([{ image_cover_attachment: :blob }, { author: { avatar_attachment: :blob } }])
     editables_config = {
-      home_description: @categories,
       value: @editable_fields
     }
     @editables = EditableFieldsCollection.new(editables_config)

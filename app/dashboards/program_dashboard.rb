@@ -16,6 +16,7 @@ class ProgramDashboard < Administrate::BaseDashboard
                                         searchable: true
                                       }),
     program_recommandation: Field::BelongsTo,
+    featured: Field::Boolean,
     headline: Field::String,
     description: Field::Trix,
     goals: Field::Trix,
@@ -42,6 +43,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     title
     author
     goals
+    featured
     program_recommandation
     publication_status
     session_subscription_mode
@@ -55,6 +57,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     id
     title
     publication_status
+    featured
     image_cover
     headline
     description
@@ -74,6 +77,7 @@ class ProgramDashboard < Administrate::BaseDashboard
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
     title
+    featured
     publication_status
     image_cover
     headline

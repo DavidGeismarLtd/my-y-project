@@ -13,7 +13,6 @@
         <div id="header-navigation" class="flex justify-around items-center">
           <div class="dropdown relative header-link" data-target-id="programs-items">
             <%= link_to I18n.t('menu.trainings'), programs_path %>
-            <%= render partial: 'shared/dropdown', locals: { partial_id: "programs-items", items: categories_with_path << { name: I18n.t("menu.financing"), path: financing_path }} %>
           </div>
 
           <div class="dropdown relative header-link" data-target-id="about-items">

@@ -42,9 +42,14 @@ class FunnelsController < ApplicationController
   end
 
   def cart_items
-    @cart_items = cart.map do |item|
-      Product.find(item[:product_id])
-    end
+    @cart_items = cart.map(&method(:build_cart_item))
+  end
+
+  def build_cart_item(item)
+    {
+      product: Product.find(item[:product_id]),
+      session: Session.find(item[:session_id])
+    }
   end
 
   def stripe_session
@@ -52,20 +57,23 @@ class FunnelsController < ApplicationController
     StripeSessionsCreator.new(
       line_items:
         cart_items.map do |cart_item|
-          image_cover_url = cart_item.item.image_cover.attached? ? url_for(cart_item.item.image_cover) : 'http://localhost:3000/rails/active_storage/blobs/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBWlk9IiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--db730d4664e684fec32f469b90e78ddd458b0916/104069601_l.jpg'
           {
-            product_name: cart_item.item.title,
-            product_image_url: image_cover_url,
-            amount: cart_item.price_in_cents,
+            product_name: cart_item[:session].title,
+            product_image_url: image_cover_url(cart_item),
+            amount: cart_item[:product].price_in_cents,
             quantity: 1
           }
         end,
       host: ENV.fetch('STRIPE_DOMAIN'),
       metadata: {
-        product_ids: cart_items.pluck(:id).join(', '),
-        session_id: cart.map { |item| item[:session_id] }.join(', ')
+        product_ids: cart_items.map { |item| item[:product].id }.join(', '),
+        session_id: cart_items.map { |item| item[:session].id }.join(', ')
       }
     ).perform
+  end
+
+  def image_cover_url(cart_item)
+    cart_item[:product].item.image_cover.attached? ? url_for(cart_item.item.image_cover) : 'http://localhost:3000/rails/active_storage/blobs/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBWlk9IiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--db730d4664e684fec32f469b90e78ddd458b0916/104069601_l.jpg'
   end
 
   def find_or_create_stripe_customer

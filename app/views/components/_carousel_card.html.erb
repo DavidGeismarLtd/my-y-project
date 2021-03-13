@@ -13,7 +13,6 @@
           style="padding-top:100%; background-image: url(<%= url_for_image program, :image_cover %>);" alt=""></div>
       </div>
       <div class="w-2/3 flex flex-col min-w-9/20">
-        <%= link_to_category_tag(program.category.name, "singular", "self-start") %>
         <div class="mb-2">
           <h3 class="heading1 m-0 trunc trunc-2">
             <%= program.title %>
