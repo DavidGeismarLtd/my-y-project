@@ -28,7 +28,7 @@
   <body>
     <style media="screen">
       .btn {
-        background: <%= GlobalConfig.first.button_color %> !important;
+        background: <%= GlobalConfig.first&.button_color || 'blue' %> !important;
       }
     </style>
     <%= render 'shared/header' %>
