@@ -11,6 +11,7 @@ Rails.application.routes.draw do
     resources :products
     resources :authors
     resources :registrations
+    resources :global_configs
     root to: 'users#index'
   end
 

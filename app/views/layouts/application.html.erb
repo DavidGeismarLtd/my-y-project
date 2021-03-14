@@ -26,7 +26,13 @@
   </head>
 
   <body>
+    <style media="screen">
+      .btn {
+        background: <%= GlobalConfig.first.button_color %> !important;
+      }
+    </style>
     <%= render 'shared/header' %>
+    <%= render 'components/mobile_menu' %>
     <% if flash[:success] %>
       <div id="flash" class="bg-green-500 text-gray-200 p-8 w-full"><%= flash[:success] %></div>
     <% end %>
