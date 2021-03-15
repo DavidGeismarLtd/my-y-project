@@ -13,7 +13,7 @@ class ContactFormSubmissionsController < ApplicationController
     @contact_form_submission = ContactFormSubmission.new(contact_form_submission_params)
     if @contact_form_submission.valid?
       # TODO, send lead data to CRM
-      ContactFormSubmissionService.perform(@contact_form_submission)
+      Ticket.create(contact_form_submission_params)
       flash[:success] = 'Votre message a bien été envoyé à notre équipe, nous reviendrons vers vous rapidement'
       redirect_to '/contact' and return
     else

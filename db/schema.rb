@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_03_13_231405) do
+ActiveRecord::Schema.define(version: 2021_03_15_064110) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -315,6 +315,23 @@ ActiveRecord::Schema.define(version: 2021_03_13_231405) do
     t.index ["name"], name: "index_tags_on_name", unique: true
   end
 
+  create_table "tickets", force: :cascade do |t|
+    t.string "first_name"
+    t.string "last_name"
+    t.string "email"
+    t.string "message"
+    t.string "phone_number"
+    t.string "status", default: "to_do"
+    t.string "required_expertise"
+    t.string "company_name"
+    t.bigint "user_id"
+    t.bigint "program_id"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["program_id"], name: "index_tickets_on_program_id"
+    t.index ["user_id"], name: "index_tickets_on_user_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "email", default: "", null: false
     t.string "encrypted_password", default: "", null: false
@@ -359,4 +376,6 @@ ActiveRecord::Schema.define(version: 2021_03_13_231405) do
   add_foreign_key "programs", "categories"
   add_foreign_key "registrations", "users"
   add_foreign_key "taggings", "tags"
+  add_foreign_key "tickets", "programs"
+  add_foreign_key "tickets", "users"
 end
