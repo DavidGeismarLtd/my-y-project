@@ -1,0 +1,118 @@
+collection:
+  basic:
+    - title
+    - author
+    - goals
+    - program_recommandation
+    - publication_status
+    - session_subscription_mode
+    - upcoming_date
+    - position
+  essential:
+    - title
+    - author
+    - goals
+    - program_recommandation
+    - publication_status
+    - session_subscription_mode
+    - upcoming_date
+    - position
+  premium:
+    - title
+    - author
+    - goals
+    - program_recommandation
+    - publication_status
+    - session_subscription_mode
+    - upcoming_date
+    - position
+  site:
+    - featured
+show_page:
+  basic:
+    - title
+    - publication_status
+    - image_cover
+    - headline
+    - description
+    - goals
+    - argument_ids
+    - duration_in_hours
+    - author
+    - created_at
+    - updated_at
+  essential:
+    - title
+    - publication_status
+    - image_cover
+    - headline
+    - description
+    - goals
+    - argument_ids
+    - duration_in_hours
+    - author
+    - created_at
+    - updated_at
+    - session_subscription_mode
+    - upcoming_date
+    - program_recommandation
+  premium:
+    - title
+    - publication_status
+    - image_cover
+    - headline
+    - description
+    - goals
+    - argument_ids
+    - duration_in_hours
+    - author
+    - created_at
+    - updated_at
+    - session_subscription_mode
+    - upcoming_date
+    - program_recommandation
+  site:
+    - featured
+form:
+  basic:
+    - title
+    - publication_status
+    - image_cover
+    - headline
+    - description
+    - goals
+    - argument_ids
+    - duration_in_hours
+    - author
+  essential:
+    - title
+    - publication_status
+    - image_cover
+    - headline
+    - description
+    - goals
+    - argument_ids
+    - duration_in_hours
+    - author
+    - created_at
+    - updated_at
+    - session_subscription_mode
+    - upcoming_date
+    - program_recommandation
+  premium:
+    - title
+    - publication_status
+    - image_cover
+    - headline
+    - description
+    - goals
+    - argument_ids
+    - duration_in_hours
+    - author
+    - created_at
+    - updated_at
+    - session_subscription_mode
+    - upcoming_date
+    - program_recommandation
+  site:
+    - featured

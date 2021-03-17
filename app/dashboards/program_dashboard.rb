@@ -24,7 +24,6 @@ class ProgramDashboard < Administrate::BaseDashboard
     position: Field::Number,
     created_at: Field::DateTime,
     updated_at: Field::DateTime,
-    featured: Field::Boolean,
     publication_status: Field::Select.with_options(collection: Program.publication_statuses.keys),
     session_subscription_mode: Field::Select.with_options(collection: Program.session_subscription_modes.keys),
     upcoming_date: Field::Date,
@@ -34,62 +33,31 @@ class ProgramDashboard < Administrate::BaseDashboard
     )
   }.freeze
 
+  %w[collection show_page form].each do |page|
+    define_singleton_method "#{page}_attributes" do
+      path = Rails.root.join('app', 'dashboards', 'fields', "#{to_s.gsub('Dashboard', '').downcase}.yml")
+      file = File.read(path)
+      attributes = YAML.safe_load(file)[page]
+      plan_attributes = attributes[Rails.application.selected_plan].map(&:to_sym)
+      plan_attributes += attributes['site'].map(&:to_sym) if Rails.application.with_site?
+      plan_attributes
+    end
+  end
   # COLLECTION_ATTRIBUTES
   # an array of attributes that will be displayed on the model's index page.
   #
   # By default, it's limited to four items to reduce clutter on index pages.
   # Feel free to add, remove, or rearrange items.
-  COLLECTION_ATTRIBUTES = %i[
-    title
-    author
-    goals
-    featured
-    program_recommandation
-    publication_status
-    session_subscription_mode
-    upcoming_date
-    position
-  ].freeze
+  COLLECTION_ATTRIBUTES = collection_attributes.freeze
 
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
-  SHOW_PAGE_ATTRIBUTES = %i[
-    id
-    title
-    publication_status
-    featured
-    image_cover
-    headline
-    description
-    goals
-    argument_ids
-    duration_in_hours
-    author
-    session_subscription_mode
-    upcoming_date
-    program_recommandation
-    created_at
-    updated_at
-  ].freeze
+  SHOW_PAGE_ATTRIBUTES = show_page_attributes.freeze
 
   # FORM_ATTRIBUTES
   # an array of attributes that will be displayed
   # on the model's form (`new` and `edit`) pages.
-  FORM_ATTRIBUTES = %i[
-    title
-    featured
-    publication_status
-    image_cover
-    headline
-    description
-    goals
-    argument_ids
-    duration_in_hours
-    author
-    session_subscription_mode
-    upcoming_date
-    program_recommandation
-  ].freeze
+  FORM_ATTRIBUTES = form_attributes.freeze
 
   # COLLECTION_FILTERS
   # a hash that defines filters that can be used while searching via the search
