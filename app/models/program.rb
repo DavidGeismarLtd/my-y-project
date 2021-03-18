@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class Program < ApplicationRecord
+  acts_as_tenant(:account)
+  belongs_to :account
   include Lms::Program
   default_scope { order(position: :asc, updated_at: :desc) }
   has_many :products, dependent: :nullify, as: :item

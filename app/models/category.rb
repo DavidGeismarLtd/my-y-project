@@ -1,5 +1,7 @@
 class Category < ApplicationRecord
+  acts_as_tenant(:account)
   has_many :programs
+  belongs_to :account
   validates :name, :description, presence: true
   validates :name, uniqueness: true
 

@@ -23,6 +23,8 @@ Rails.application.routes.draw do
     root to: 'users#index'
   end
 
+  resources :accounts, only: [:new, :create]
+
   if Rails.application.premium_plan?
     devise_for(
       :users,

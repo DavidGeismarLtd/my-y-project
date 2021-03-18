@@ -1,4 +1,6 @@
 class Product < ApplicationRecord
+  acts_as_tenant(:account)
+  belongs_to :account
   include StripeResource::Product
   belongs_to :item, polymorphic: true, optional: true
   has_many :prices

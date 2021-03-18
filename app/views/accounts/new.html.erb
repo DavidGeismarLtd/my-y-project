@@ -1,0 +1,24 @@
+<% title 'Créer un compte' %>
+<div class="mx-auto w-full lg:w-1/3 p-8">
+  <h1 class="heading1">Créer un compte</h1>
+
+  <%= form_with(model: @account, local: true) do |f| %>
+
+    <div class="field">
+      <%= f.text_field :name, autofocus: true, class: "form-field", placeholder: "Nom de votre organisation", required: true %>
+    </div>
+
+    <div class="field">
+      <%= f.text_field :subdomain, autofocus: true, class: "field form-field", placeholder: "Sous domaine", required: true %>
+    </div>
+
+    <div class="field">
+      <%= f.select :plan, [["Basic", :basic], ["Premium", :premium], ["Essential", :essential]], class: "field form-field", placeholder: "Plan", required: true %>
+    </div>
+
+
+    <div class="actions">
+      <%= f.submit "Créer mon compte", class: "actions btn btn-brand-500 inline-block mt-4" %>
+    </div>
+  <% end %>
+</div>

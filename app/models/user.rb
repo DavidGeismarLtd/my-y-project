@@ -1,7 +1,10 @@
 # frozen_string_literal: true
 
 class User < ApplicationRecord
+  acts_as_tenant(:account)
   devise :invitable, :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable, :confirmable
+  validates :email, presence: true, format: { with: Devise.email_regexp }, uniqueness: { scope: :account_id }
   has_many :registrations
+  belongs_to :account
 end

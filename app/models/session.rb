@@ -3,6 +3,7 @@
 class Session < ApplicationRecord
   include Lms::Session
   belongs_to :program
+  belongs_to :account
   has_many :products, dependent: :nullify, as: :item
   has_and_belongs_to_many :arguments
   has_many :registrations

@@ -1,4 +1,6 @@
 class Page < ApplicationRecord
+  acts_as_tenant(:account)
   has_many :editable_fields
-  validates :name, uniqueness: true
+  belongs_to :account
+  validates :name, uniqueness: { scope: :account_id }
 end

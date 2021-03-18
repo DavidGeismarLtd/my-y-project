@@ -56,6 +56,7 @@ gem 'pundit', '~> 2.1'
 gem 'stripe'
 gem 'trix-rails', require: 'trix'
 
+gem 'acts_as_tenant'
 group :development, :test do
   # Call 'byebug' anywhere in the code to stop execution and get a debugger console
   gem 'database_cleaner-active_record'
