@@ -24,7 +24,7 @@ Rails.application.routes.draw do
   end
 
   resources :accounts, only: [:new, :create]
-
+  get 'subscriptions/success', to: 'plan_subscriptions#success_redirect'
   if Rails.application.premium_plan?
     devise_for(
       :users,

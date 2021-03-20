@@ -1,6 +1,8 @@
 class Account < ApplicationRecord
   include EditablePageSupport
-  validates :plan, :subdomain, :name, presence: true
+  belongs_to :account_owner, foreign_key: :account_owner_id, class_name: 'Administrator', optional: true
+  validates :subdomain, :name, presence: true, uniqueness: true
+  has_one :plan, through: :plan_subscriptions
   has_many :pages
   has_many :editable_fields, through: :pages
   has_many :users

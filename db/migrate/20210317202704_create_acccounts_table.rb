@@ -2,6 +2,7 @@ class CreateAcccountsTable < ActiveRecord::Migration[6.0]
   def change
     create_table :accounts do |t|
       t.string :name
+      t.timestamps
     end
 
     add_reference :users, :account, index: true
@@ -18,7 +19,7 @@ class CreateAcccountsTable < ActiveRecord::Migration[6.0]
     add_reference :sessions, :account, index: true
     add_reference :stripe_events, :account, index: true
     add_reference :tickets, :account, index: true
-    
+
     account = Account.create(name: '360_learning_demo')
     %w[
       user

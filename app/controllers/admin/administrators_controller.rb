@@ -10,7 +10,7 @@ module Admin
       resource = resource_class.new(resource_params)
       authorize_resource(resource)
       if valid_email(resource.email)
-        Admin.invite!(resource_params)
+        Administrator.invite!(resource_params)
         redirect_to(
           [namespace, resource],
           notice: translate_with_resource('create.success')
