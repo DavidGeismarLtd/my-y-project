@@ -9,10 +9,10 @@ class AccountsController < ApplicationController
 
   def create
     account = Account.new(account_params)
-    plan = Plan.find(plan_params[:plan_id])
+    plan = Plan.find_by(id: plan_params[:plan_id])
+    return unless plan
+
     if account.save
-      session[:plan_id] = plan.id
-      session[:account_id] = account.id
       client = GoCardlessPro::Client.new(
         access_token: ENV['GC_ACCESS_TOKEN'],
         environment: :sandbox
@@ -20,8 +20,8 @@ class AccountsController < ApplicationController
       redirect_flow = client.redirect_flows.create(
         params: {
           description: "Plan sélectionné: #{plan.name}",
-          session_token: 'dummy_session_token',
-          success_redirect_url: 'http://ecommerce-premium.eu.ngrok.io/subscriptions/success',
+          session_token: "plan-#{plan.id}-account-#{account.id}",
+          success_redirect_url: "http://ecommerce-premium.eu.ngrok.io/subscriptions/success?plan_id=#{plan.id}&account_id=#{account.id}",
           prefilled_customer: {
             email: account.email
           }

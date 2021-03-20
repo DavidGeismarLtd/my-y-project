@@ -7,6 +7,7 @@
 module Admin
   class ApplicationController < Administrate::ApplicationController
     include Pundit
+    set_current_tenant_by_subdomain(:account, :subdomain)
     before_action :can_administrate?
 
     private

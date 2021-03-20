@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 class Session < ApplicationRecord
+  acts_as_tenant(:account)
   include Lms::Session
   belongs_to :program
   belongs_to :account

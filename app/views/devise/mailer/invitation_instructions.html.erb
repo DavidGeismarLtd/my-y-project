@@ -1,13 +1,12 @@
 <p>Bonjour </p>
-<% binding.pry %>
 <% if @resource.is_a?(User) %>
   <p>Vous avez été invité à rejoindre ecommerce-premium, pour accéder à votre formation.</p>
-<% elsif @resource.is_a?(Administrator) %>
-    <p>Félicitation pour votre subscription au plan <%= @resource.account.plan.name %></p>
-    <p> Votre e-shop est désormais disponible à l'addresse <%= root_url(subdomain: @resource.account.subdomain) %></p>
+<% elsif @resource.is_a?(Administrator) && @resource.ownable_account%>
+    <p>Félicitation pour votre subscription au plan <%= @resource.ownable_account.plans.first.name %></p>
+    <p> Votre e-shop est désormais disponible à l'addresse <%= root_url(subdomain: @resource.ownable_account.subdomain) %></p>
     <p>Veuillez d'abord accepter l'invitation et renseignez votre mot de passe</p>
 <% end %>
-<p><%= link_to "Accepter l'invitation", accept_invitation_url(@resource, subdomain: @resource.account.subdomain, invitation_token: @token) %></p>
+<p><%= link_to "Accepter l'invitation", accept_invitation_url(@resource, subdomain: @resource.ownable_account.subdomain, invitation_token: @token) %></p>
 
 
 

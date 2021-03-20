@@ -22,11 +22,6 @@
   <% end %>
 
   <div class="field flex items-center">
-    <%= f.check_box :accepted_newsletter_at, class: "field mr-2", placeholder: "Confirmation du mot de passe" %>
-    <%= f.label :accepted_newsletter_at, "Recevoir la newsletter" %>
-  </div>
-
-  <div class="field flex items-center">
     <%= check_box_tag :accepted_legal_notice_at, "1", false, required: true, class: "field mr-2", placeholder: "Confirmation du mot de passe" %>
     <%= label_tag :accepted_legal_notice_at do %>
       Acceptez les

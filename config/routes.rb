@@ -48,6 +48,9 @@ Rails.application.routes.draw do
   devise_for(
     :administrators,
     path: 'admin',
+    controllers: {
+      invitations: 'devise_administrators/invitations'
+    },
     path_names: {
       sign_in: 'login',
       sign_out: 'logout'

@@ -24,6 +24,8 @@ fr:
     passwords:
       send_instructions: "Vous allez recevoir un courriel avec des instructions pour changer votre mot de passe."
       updated: "Votre mot de passe a été changé. Vous êtes maintenant connecté."
+      administrator:
+        updated: "Votre mot de passe a été changé. Vous êtes maintenant connecté."
       user:
         updated: "Votre mot de passe a été changé. Vous êtes maintenant connecté."
     confirmations:
@@ -169,6 +171,12 @@ fr:
     label:
        <<: *commons
   activerecord:
+    errors:
+      models:
+        administrator:
+          attributes:
+            email:
+              not_found: Email n'existe pas
     models:
       administrator: Administrateur
       user: Client

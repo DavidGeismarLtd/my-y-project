@@ -6,16 +6,18 @@ class PlanSubscriptionsController < ApplicationController
       access_token: ENV['GC_ACCESS_TOKEN'],
       environment: :sandbox
     )
+
+    account = Account.find(params[:account_id])
+    plan = Plan.find(params[:plan_id])
+
     redirect_flow = client.redirect_flows.complete(
       params['redirect_flow_id'],
-      params: { session_token: 'dummy_session_token' }
+      params: { session_token: "plan-#{plan.id}-account-#{account.id}" }
     )
     puts "Mandate: #{redirect_flow.links.mandate}"
     # Save this mandate ID for the next section.
     puts "Customer: #{redirect_flow.links.customer}"
-
-    account = Account.find(session[:account_id])
-    plan = Plan.find(session[:plan_id])
+    # 40 - 1
     # Display a confirmation page to the customer, telling them their Direct Debit has been
     # set up. You could build your own, or use ours, which shows all the relevant
     # information and is translated into all the languages we support.
@@ -51,10 +53,18 @@ class PlanSubscriptionsController < ApplicationController
       gcl_links: links,
       gcl_subscription_id: subscription.id
     )
-    admin = Administrator.new(email: account.email)
+    admin = Administrator.new(email: account.email, account_id: account.id)
     admin.save(validate: false)
     account.account_owner = admin
-    binding.pry
-    admin.invite! if account.save! && ps.save!
+    if account.save! && ps.save!
+      response = Stripe::Account.create({
+                                          type: 'standard',
+                                          country: 'FR',
+                                          email: account.email
+                                        })
+      binding.pry
+      account.create_page_and_fields
+      admin.invite!
+    end
   end
 end

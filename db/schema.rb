@@ -78,6 +78,8 @@ ActiveRecord::Schema.define(version: 2021_03_20_102057) do
     t.bigint "invited_by_id"
     t.integer "invitations_count", default: 0
     t.bigint "account_id"
+    t.string "first_name"
+    t.string "last_name"
     t.index ["account_id"], name: "index_administrators_on_account_id"
     t.index ["email"], name: "index_administrators_on_email", unique: true
     t.index ["invitation_token"], name: "index_administrators_on_invitation_token", unique: true
