@@ -62,6 +62,7 @@
       <div id="flash" class="bg-red-500 text-gray-200 p-8 w-full"><%= flash[:alert] %></div>
     <% end %>
     <%= yield %>
+    <%= render 'shared/cookie_banner' unless cookies[:'_zedental-cookie-preferences'] %>
     <%= render 'shared/footer' %>
   </body>
 </html>

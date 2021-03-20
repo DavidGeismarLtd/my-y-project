@@ -1,0 +1,35 @@
+<div id="cookie-banner" class='text-gray-900 bg-gray-200 fixed p-4 md:rounded z-50 w-full transition duration-500 md:max-w-lg md:items-center opacity-100 sm:bottom-0 sm:left-0 md:left-16 md:bottom-16'>
+  <div class="hidden" id="know-more-cookie">
+    <div class="flex items-center justify-center flex-row">
+      <div class= "flex flex-col">
+        <h5 class='text-lg mb-2'>Bienvenue chez ecommerce.com !</h5>
+        <div class='mb-2'>
+        En continuant à naviguer sur ce site, vous acceptez l’utilisation de cookies pour optimiser votre expérience et vous proposer des contenus adaptés. vous pouvez vous opposer à cette utilisation
+        </div>
+        <div id="custom-select-cookies">
+          <p class='mb-2'>Vous autorisez :</p>
+          <div>Les cookies strictement necessaire (requis)</div>
+          <div>Les cookies de mesure de performance <input type="checkbox" value="performance"></div>
+          <div>Les cookies de fonctionnalités <input type="checkbox" value="functional"></div>
+          <div>Les cookies de personnalisation <input type="checkbox" value="customization"></div>
+          <div class='mb-2'>Les cookies de publicitaire <input type="checkbox" value="advertising"></div>
+          <button class="large-tag" id='set-custom-cookies'>Enregistrer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="base-cookie">
+    <div class="flex items-center justify-center flex-row ">
+      <div class= "flex flex-col">
+        <div class='mb-2'>
+          En continuant à naviguer sur ce site, vous acceptez l’utilisation de cookies pour optimiser votre expérience et vous proposer des contenus adaptés. vous pouvez vous opposer à cette utilisation
+        </div>
+        <button class="large-tag" id='accept-all-cookies' style="max-width">J’accepte</button>
+        <button type="button" name="button" class="large-tag bg-brand-500 text-white text-gray-200" id="cookie-know-more-btn">Je choisis</button>
+        <button type="button" name="button" id="no-cookie">Non merci</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%= javascript_pack_tag('cookieBanner', 'data-turbolinks-track': 'reload' ) %>
