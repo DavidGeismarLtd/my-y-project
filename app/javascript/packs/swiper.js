@@ -27,7 +27,7 @@ document.addEventListener("turbolinks:load", function(event) {
     autoplay: {
       delay: 5000,
     },
-    slidesPerView: 1.2,
+    slidesPerView: 1.1,
     spaceBetween: 20,
     breakpoints: {
       640: {

@@ -10,10 +10,20 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_03_15_064110) do
+ActiveRecord::Schema.define(version: 2021_03_20_102057) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
+
+  create_table "accounts", force: :cascade do |t|
+    t.string "name"
+    t.string "subdomain"
+    t.integer "account_owner_id"
+    t.string "email"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_owner_id"], name: "index_accounts_on_account_owner_id"
+  end
 
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
@@ -67,6 +77,8 @@ ActiveRecord::Schema.define(version: 2021_03_15_064110) do
     t.string "invited_by_type"
     t.bigint "invited_by_id"
     t.integer "invitations_count", default: 0
+    t.bigint "account_id"
+    t.index ["account_id"], name: "index_administrators_on_account_id"
     t.index ["email"], name: "index_administrators_on_email", unique: true
     t.index ["invitation_token"], name: "index_administrators_on_invitation_token", unique: true
     t.index ["invited_by_id"], name: "index_administrators_on_invited_by_id"
@@ -79,6 +91,8 @@ ActiveRecord::Schema.define(version: 2021_03_15_064110) do
     t.string "icon"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.bigint "account_id"
+    t.index ["account_id"], name: "index_arguments_on_account_id"
   end
 
   create_table "arguments_programs", id: false, force: :cascade do |t|
@@ -102,6 +116,8 @@ ActiveRecord::Schema.define(version: 2021_03_15_064110) do
     t.datetime "updated_at", precision: 6, null: false
     t.string "email", default: "pedagogie@ecommerce-premium.com"
     t.boolean "scientific_committee", default: false
+    t.bigint "account_id"
+    t.index ["account_id"], name: "index_authors_on_account_id"
   end
 
   create_table "categories", force: :cascade do |t|
@@ -113,6 +129,8 @@ ActiveRecord::Schema.define(version: 2021_03_15_064110) do
     t.text "long_description"
     t.text "home_description"
     t.integer "position"
+    t.bigint "account_id"
+    t.index ["account_id"], name: "index_categories_on_account_id"
   end
 
   create_table "editable_fields", force: :cascade do |t|
@@ -122,6 +140,8 @@ ActiveRecord::Schema.define(version: 2021_03_15_064110) do
     t.bigint "page_id"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.bigint "account_id"
+    t.index ["account_id"], name: "index_editable_fields_on_account_id"
     t.index ["page_id"], name: "index_editable_fields_on_page_id"
   end
 
@@ -129,6 +149,8 @@ ActiveRecord::Schema.define(version: 2021_03_15_064110) do
     t.string "question"
     t.text "answer"
     t.integer "position"
+    t.bigint "account_id"
+    t.index ["account_id"], name: "index_faq_items_on_account_id"
   end
 
   create_table "flipper_features", force: :cascade do |t|
@@ -148,7 +170,11 @@ ActiveRecord::Schema.define(version: 2021_03_15_064110) do
   end
 
   create_table "global_configs", force: :cascade do |t|
-    t.string "button_color"
+    t.bigint "account_id"
+    t.string "brand_color"
+    t.string "background_gradient_start"
+    t.string "background_gradient_end"
+    t.index ["account_id"], name: "index_global_configs_on_account_id"
   end
 
   create_table "groups", force: :cascade do |t|
@@ -202,6 +228,27 @@ ActiveRecord::Schema.define(version: 2021_03_15_064110) do
     t.string "kind"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.bigint "account_id"
+    t.index ["account_id"], name: "index_pages_on_account_id"
+  end
+
+  create_table "plan_subscriptions", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "plan_id", null: false
+    t.string "gcl_mandate_id"
+    t.string "gcl_subscription_id"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.jsonb "gcl_links", default: {}
+    t.index ["account_id"], name: "index_plan_subscriptions_on_account_id"
+    t.index ["plan_id"], name: "index_plan_subscriptions_on_plan_id"
+  end
+
+  create_table "plans", force: :cascade do |t|
+    t.string "price_in_cents"
+    t.string "name"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
   end
 
   create_table "prices", force: :cascade do |t|
@@ -223,6 +270,8 @@ ActiveRecord::Schema.define(version: 2021_03_15_064110) do
     t.string "sellsy_catalog_item_id"
     t.jsonb "stripe_data", default: "{}", null: false
     t.boolean "free", default: false
+    t.bigint "account_id"
+    t.index ["account_id"], name: "index_products_on_account_id"
   end
 
   create_table "programs", force: :cascade do |t|
@@ -244,6 +293,8 @@ ActiveRecord::Schema.define(version: 2021_03_15_064110) do
     t.date "upcoming_date"
     t.string "session_subscription_mode", default: "auto"
     t.integer "program_recommandation_id"
+    t.bigint "account_id"
+    t.index ["account_id"], name: "index_programs_on_account_id"
     t.index ["author_id"], name: "index_programs_on_author_id"
     t.index ["category_id"], name: "index_programs_on_category_id"
     t.index ["group_id"], name: "index_programs_on_group_id"
@@ -277,6 +328,8 @@ ActiveRecord::Schema.define(version: 2021_03_15_064110) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.bigint "program_id"
+    t.bigint "account_id"
+    t.index ["account_id"], name: "index_sessions_on_account_id"
     t.index ["lms_data"], name: "index_sessions_on_lms_data", using: :gin
     t.index ["program_id"], name: "index_sessions_on_program_id"
   end
@@ -286,6 +339,8 @@ ActiveRecord::Schema.define(version: 2021_03_15_064110) do
     t.datetime "processed_at"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.bigint "account_id"
+    t.index ["account_id"], name: "index_stripe_events_on_account_id"
   end
 
   create_table "taggings", id: :serial, force: :cascade do |t|
@@ -328,6 +383,8 @@ ActiveRecord::Schema.define(version: 2021_03_15_064110) do
     t.bigint "program_id"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.bigint "account_id"
+    t.index ["account_id"], name: "index_tickets_on_account_id"
     t.index ["program_id"], name: "index_tickets_on_program_id"
     t.index ["user_id"], name: "index_tickets_on_user_id"
   end
@@ -359,6 +416,8 @@ ActiveRecord::Schema.define(version: 2021_03_15_064110) do
     t.string "confirmation_token"
     t.datetime "confirmed_at"
     t.datetime "confirmation_sent_at"
+    t.bigint "account_id"
+    t.index ["account_id"], name: "index_users_on_account_id"
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["invitation_token"], name: "index_users_on_invitation_token", unique: true
@@ -372,6 +431,8 @@ ActiveRecord::Schema.define(version: 2021_03_15_064110) do
   add_foreign_key "editable_fields", "pages"
   add_foreign_key "invoices", "users"
   add_foreign_key "legal_notice_acceptances", "users"
+  add_foreign_key "plan_subscriptions", "accounts"
+  add_foreign_key "plan_subscriptions", "plans"
   add_foreign_key "prices", "products"
   add_foreign_key "programs", "categories"
   add_foreign_key "registrations", "users"

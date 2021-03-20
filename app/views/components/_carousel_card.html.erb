@@ -1,7 +1,7 @@
 <div class="flex items-center justify-center" style="height: 35vw">
   <div
     class="absolute w-full h-full carousel-card z-10 bg-cover bg-center bg-no-repeat"
-    style="background-image: linear-gradient(to bottom, #0575E6, rgba(2,27,121, 0.8)), url('<%= url_for_image program, :image_cover %>'); filter: blur(3px);"
+    style="background-image: linear-gradient(to bottom, <%= carousel_background_gradient_start %>, <%= carousel_background_gradient_end %>), url('<%= url_for_image program, :image_cover %>'); filter: blur(3px);"
   >
 
   </div>

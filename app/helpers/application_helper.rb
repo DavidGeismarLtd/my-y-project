@@ -11,6 +11,18 @@ module ApplicationHelper
     :user
   end
 
+  def site_config
+    @site_config ||= GlobalConfig.first
+  end
+
+  def carousel_background_gradient_start
+    site_config.background_gradient_start || '#0575E6'
+  end
+
+  def carousel_background_gradient_end
+    "#{site_config.background_gradient_end}CC" || '#021b79CC'
+  end
+
   def resource
     @user ||= User.new
   end

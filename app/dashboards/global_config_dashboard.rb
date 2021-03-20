@@ -11,7 +11,9 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
     app_logo: Field::ActiveStorage,
-    button_color: Field::String
+    brand_color: Field::String,
+    background_gradient_start: Field::String,
+    background_gradient_end: Field::String
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -21,14 +23,18 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
     app_logo
-    button_color
+    brand_color
+    background_gradient_start
+    background_gradient_end
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
     app_logo
-    button_color
+    brand_color
+    background_gradient_start
+    background_gradient_end
   ].freeze
 
   # FORM_ATTRIBUTES
@@ -36,7 +42,9 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
     app_logo
-    button_color
+    brand_color
+    background_gradient_start
+    background_gradient_end
   ].freeze
 
   # COLLECTION_FILTERS
