@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_03_20_102057) do
+ActiveRecord::Schema.define(version: 2021_03_23_215934) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -189,8 +189,10 @@ ActiveRecord::Schema.define(version: 2021_03_20_102057) do
   end
 
   create_table "global_configs", force: :cascade do |t|
-    t.string "button_color"
     t.bigint "account_id"
+    t.string "brand_color"
+    t.string "background_gradient_start"
+    t.string "background_gradient_end"
     t.string "learning_company_id"
     t.string "learning_api_key"
     t.jsonb "stripe_account", default: "{}", null: false
