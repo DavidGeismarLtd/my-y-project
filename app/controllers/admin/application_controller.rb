@@ -7,17 +7,24 @@
 module Admin
   class ApplicationController < Administrate::ApplicationController
     set_current_tenant_by_subdomain(:account, :subdomain)
-    include Administrate::Punditize
-    before_action :can_administrate?
+    before_action :authenticate_administrator
+    # include Administrate::Punditize
+    # before_action :can_administrate?
 
     private
 
-    def can_administrate?
-      unless ApplicationPolicy.new(current_administrator, nil).administrate?
-        flash[:error] = 'Vous n\'êtes pas administrateur'
-        redirect_to root_path
+    def authenticate_administrator
+      unless current_tenant.account_owner == current_administrator || current_tenant.administrators.include?(current_administrator)
+        redirect_to root_url, alert: 'Sorry You do not have enought privilege'
       end
     end
+
+    # def can_administrate?
+    #   unless ApplicationPolicy.new(current_administrator, nil).administrate?
+    #     flash[:error] = 'Vous n\'êtes pas administrateur'
+    #     redirect_to root_path
+    #   end
+    # end
 
     # Override this value to specify the number of elements to display at a time
     # on index pages. Defaults to 20.

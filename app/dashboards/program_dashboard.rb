@@ -38,8 +38,8 @@ class ProgramDashboard < Administrate::BaseDashboard
       path = Rails.root.join('app', 'dashboards', 'fields', "#{to_s.gsub('Dashboard', '').downcase}.yml")
       file = File.read(path)
       attributes = YAML.safe_load(file)[page]
-      plan_attributes = attributes[current_tenant.active_plan.name].map(&:to_sym)
-      plan_attributes += attributes['site'].map(&:to_sym) if current_tenant.has_active_site?
+      plan_attributes = attributes[ActsAsTenant.current_tenant.active_plan.name].map(&:to_sym)
+      plan_attributes += attributes['site'].map(&:to_sym) if ActsAsTenant.current_tenant.has_active_site?
       plan_attributes
     end
   end

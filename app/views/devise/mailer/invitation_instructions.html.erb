@@ -1,5 +1,4 @@
 <p>Bonjour </p>
-<% binding.pry %>
 <% if @resource.is_a?(User) %>
   <p>Vous avez été invité à rejoindre ecommerce-premium, pour accéder à votre formation.</p>
 <% elsif @resource.is_a?(Administrator) && @resource.ownable_account%>
