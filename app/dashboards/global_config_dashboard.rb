@@ -13,7 +13,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     app_logo: Field::ActiveStorage,
     brand_color: Field::String,
     background_gradient_start: Field::String,
-    background_gradient_end: Field::String
+    background_gradient_end: Field::String,
     learning_api_key: Field::String,
     learning_company_id: Field::String
   }.freeze
