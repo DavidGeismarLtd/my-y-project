@@ -2,15 +2,24 @@
 
 class GlobalConfig < ApplicationRecord
   acts_as_tenant(:account)
+  # serialize :learning_company_id, EncryptedCoder.new
+  # serialize :learning_api_key, EncryptedCoder.new
   validate :check_record, on: :create # please not that validate in this case is singular
   has_one_attached :app_logo
   validate :correct_app_logo_mime_type
   belongs_to :account
 
+  def lms_client
+    @client ||= Learning360::Client.new do |learning_client|
+      learning_client.api_key = learning_api_key
+      learning_client.company_id = learning_company_id
+    end.init!
+  end
+
   private
 
   def check_record
-    errors[:base] << 'You can only have one active Global config' if GlobalConfig.all.count === 1
+    errors[:base] << 'You can only have one active Global config' if GlobalConfig.find_by(account_id: account_id)
   end
 
   def correct_app_logo_mime_type

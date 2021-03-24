@@ -10,6 +10,7 @@ class AccountsController < ApplicationController
   def create
     account = Account.new(account_params)
     plan = Plan.find_by(id: plan_params[:plan_id])
+    website_option = AppOption.find(params[:app_option]) if params[:app_option]
     return unless plan
 
     if account.save
@@ -21,7 +22,7 @@ class AccountsController < ApplicationController
         params: {
           description: "Plan sélectionné: #{plan.name}",
           session_token: "plan-#{plan.id}-account-#{account.id}",
-          success_redirect_url: "http://ecommerce-premium.eu.ngrok.io/subscriptions/success?plan_id=#{plan.id}&account_id=#{account.id}",
+          success_redirect_url: "http://ecommerce-premium.eu.ngrok.io/subscriptions/success?plan_id=#{plan.id}&account_id=#{account.id}&option_id=#{website_option&.id}",
           prefilled_customer: {
             email: account.email
           }

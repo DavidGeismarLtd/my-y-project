@@ -20,27 +20,27 @@ class CreateAcccountsTable < ActiveRecord::Migration[6.0]
     add_reference :stripe_events, :account, index: true
     add_reference :tickets, :account, index: true
 
-    account = Account.create(name: '360_learning_demo')
-    %w[
-      user
-      administrator
-      program
-      product
-      argument
-      author
-      category
-      editable_field
-      faq_item
-      page
-      session
-      stripe_event
-      ticket
-      global_config
-    ].each do |model|
-      model.classify.constantize.find_each do |instance|
-        instance.account = account
-        instance.save
-      end
-    end
+    # account = Account.create(name: '360_learning_demo')
+    # %w[
+    #   user
+    #   administrator
+    #   program
+    #   product
+    #   argument
+    #   author
+    #   category
+    #   editable_field
+    #   faq_item
+    #   page
+    #   session
+    #   stripe_event
+    #   ticket
+    #   global_config
+    # ].each do |model|
+    #   model.classify.constantize.find_each do |instance|
+    #     instance.account = account
+    #     instance.save
+    #   end
+    # end
   end
 end

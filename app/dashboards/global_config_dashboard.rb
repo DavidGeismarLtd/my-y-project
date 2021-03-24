@@ -14,6 +14,8 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     brand_color: Field::String,
     background_gradient_start: Field::String,
     background_gradient_end: Field::String
+    learning_api_key: Field::String,
+    learning_company_id: Field::String
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -45,6 +47,8 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     brand_color
     background_gradient_start
     background_gradient_end
+    learning_api_key
+    learning_company_id
   ].freeze
 
   # COLLECTION_FILTERS

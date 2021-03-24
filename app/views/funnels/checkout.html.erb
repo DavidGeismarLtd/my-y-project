@@ -4,7 +4,7 @@
     Stripe(
     "<%= ENV.fetch('STRIPE_PLATFORM_PUBLIC_KEY') %>",
     {
-      stripeAccount: "<%= ENV.fetch('STRIPE_ACCOUNT_ID') %>"
+      stripeAccount: "<%= current_tenant.stripe_account['id'] %>"
     },
   ).redirectToCheckout({ sessionId: "<%= @stripe_session.id %>" })
   </script>

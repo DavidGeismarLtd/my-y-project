@@ -8,7 +8,7 @@ class Create360LearningUserService
   end
 
   def self.create_360_user(user)
-    LMS_CLIENT.create_or_invite_user(
+    current_tenant.lms_client.create_or_invite_user(
       mail: user.email,
       firstName: user&.first_name,
       lastName: user&.last_name,

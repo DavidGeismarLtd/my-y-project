@@ -1,4 +1,4 @@
-class PlanSubscriptionsController < ApplicationController
+class PlansSubscriptionsController < ApplicationController
   skip_before_action :authenticate_user!
 
   def success_redirect
@@ -7,8 +7,10 @@ class PlanSubscriptionsController < ApplicationController
       environment: :sandbox
     )
 
-    account = Account.find(params[:account_id])
-    plan = Plan.find(params[:plan_id])
+    account = Account.find_by(id: params[:account_id])
+    plan = Plan.find_by(id: params[:plan_id])
+    option = AppOption.find_by(id: params[:option_id]) if params[:option_id]
+    return unless plan && account
 
     redirect_flow = client.redirect_flows.complete(
       params['redirect_flow_id'],
@@ -22,16 +24,18 @@ class PlanSubscriptionsController < ApplicationController
     # set up. You could build your own, or use ours, which shows all the relevant
     # information and is translated into all the languages we support.
     puts "Confirmation URL: #{redirect_flow.confirmation_url}"
-    create_subscription(client, account, plan, redirect_flow.links)
+    create_subscription(client, account, plan, redirect_flow.links, option)
     redirect_to redirect_flow.confirmation_url
   end
 
   private
 
-  def create_subscription(client, account, plan, links)
+  def create_subscription(client, account, plan, links, option)
+    price = plan.price_in_cents
+    price += option.price_in_cents if option
     subscription = client.subscriptions.create(
       params: {
-        amount: plan.price_in_cents, # 15 GBP in pence
+        amount: price, # 15 GBP in pence
         currency: 'EUR',
         interval_unit: 'monthly',
         day_of_month: Date.today.day,
@@ -47,24 +51,38 @@ class PlanSubscriptionsController < ApplicationController
         'Idempotency-Key' => 'random_subscription_specific_string'
       }
     )
-    ps = PlanSubscription.new(
+    ps = PlansSubscription.new(
       account_id: account.id,
       plan_id: plan.id,
       gcl_links: links,
       gcl_subscription_id: subscription.id
     )
+    AppOptionsSubscription.create!(account_id: account.id, app_option_id: option.id) if option
+
     admin = Administrator.new(email: account.email, account_id: account.id)
     admin.save(validate: false)
     account.account_owner = admin
-    if account.save! && ps.save!
-      response = Stripe::Account.create({
-                                          type: 'standard',
-                                          country: 'FR',
-                                          email: account.email
-                                        })
-      binding.pry
-      account.create_page_and_fields
-      admin.invite!
-    end
+    return unless account.save! && ps.save!
+
+    stripe_account = Stripe::Account.create({
+                                              type: 'standard',
+                                              country: 'FR',
+                                              email: account.email
+                                            })
+
+    account_link = Stripe::AccountLink.create({
+                                                account: stripe_account.id,
+                                                refresh_url: ENV['MARKETING_SITE'],
+                                                return_url: ENV['MARKETING_SITE'],
+                                                type: 'account_onboarding'
+                                              })
+
+    GlobalConfig.create!(
+      stripe_account: stripe_account,
+      stripe_account_link: account_link,
+      account_id: account.id
+    )
+    account.create_page_and_fields
+    admin.invite!
   end
 end

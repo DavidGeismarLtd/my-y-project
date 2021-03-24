@@ -17,11 +17,11 @@ ActiveRecord::Schema.define(version: 2021_03_20_102057) do
 
   create_table "accounts", force: :cascade do |t|
     t.string "name"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
     t.string "subdomain"
     t.integer "account_owner_id"
     t.string "email"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
     t.index ["account_owner_id"], name: "index_accounts_on_account_owner_id"
   end
 
@@ -86,6 +86,23 @@ ActiveRecord::Schema.define(version: 2021_03_20_102057) do
     t.index ["invited_by_id"], name: "index_administrators_on_invited_by_id"
     t.index ["invited_by_type", "invited_by_id"], name: "index_administrators_on_invited_by_type_and_invited_by_id"
     t.index ["reset_password_token"], name: "index_administrators_on_reset_password_token", unique: true
+  end
+
+  create_table "app_options", force: :cascade do |t|
+    t.string "name"
+    t.integer "price_in_cents"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+  end
+
+  create_table "app_options_subscriptions", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "app_option_id", null: false
+    t.string "status", default: "active"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["account_id"], name: "index_app_options_subscriptions_on_account_id"
+    t.index ["app_option_id"], name: "index_app_options_subscriptions_on_app_option_id"
   end
 
   create_table "arguments", force: :cascade do |t|
@@ -172,11 +189,15 @@ ActiveRecord::Schema.define(version: 2021_03_20_102057) do
   end
 
   create_table "global_configs", force: :cascade do |t|
+    t.string "button_color"
     t.bigint "account_id"
-    t.string "brand_color"
-    t.string "background_gradient_start"
-    t.string "background_gradient_end"
+    t.string "learning_company_id"
+    t.string "learning_api_key"
+    t.jsonb "stripe_account", default: "{}", null: false
+    t.jsonb "stripe_account_link", default: "{}", null: false
     t.index ["account_id"], name: "index_global_configs_on_account_id"
+    t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
+    t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
   end
 
   create_table "groups", force: :cascade do |t|
@@ -234,7 +255,14 @@ ActiveRecord::Schema.define(version: 2021_03_20_102057) do
     t.index ["account_id"], name: "index_pages_on_account_id"
   end
 
-  create_table "plan_subscriptions", force: :cascade do |t|
+  create_table "plans", force: :cascade do |t|
+    t.integer "price_in_cents"
+    t.string "name"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+  end
+
+  create_table "plans_subscriptions", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.bigint "plan_id", null: false
     t.string "gcl_mandate_id"
@@ -242,15 +270,9 @@ ActiveRecord::Schema.define(version: 2021_03_20_102057) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.jsonb "gcl_links", default: {}
-    t.index ["account_id"], name: "index_plan_subscriptions_on_account_id"
-    t.index ["plan_id"], name: "index_plan_subscriptions_on_plan_id"
-  end
-
-  create_table "plans", force: :cascade do |t|
-    t.string "price_in_cents"
-    t.string "name"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.string "status", default: "active"
+    t.index ["account_id"], name: "index_plans_subscriptions_on_account_id"
+    t.index ["plan_id"], name: "index_plans_subscriptions_on_plan_id"
   end
 
   create_table "prices", force: :cascade do |t|
@@ -430,11 +452,13 @@ ActiveRecord::Schema.define(version: 2021_03_20_102057) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "addresses", "users"
+  add_foreign_key "app_options_subscriptions", "accounts"
+  add_foreign_key "app_options_subscriptions", "app_options"
   add_foreign_key "editable_fields", "pages"
   add_foreign_key "invoices", "users"
   add_foreign_key "legal_notice_acceptances", "users"
-  add_foreign_key "plan_subscriptions", "accounts"
-  add_foreign_key "plan_subscriptions", "plans"
+  add_foreign_key "plans_subscriptions", "accounts"
+  add_foreign_key "plans_subscriptions", "plans"
   add_foreign_key "prices", "products"
   add_foreign_key "programs", "categories"
   add_foreign_key "registrations", "users"

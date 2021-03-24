@@ -45,14 +45,14 @@ class Session < ApplicationRecord
   end
 
   def full?
-    session_users = LMS_CLIENT.retrieve_program_session_users(_id)
+    session_users = current_tenant.lms_client.retrieve_program_session_users(_id)
     session_users.count > userLimit
   end
 
   # useful for session automatic creation
   class << self
     def create_with_360(program:, start_date:, end_date:)
-      response = LMS_CLIENT.create_session(
+      response = current_tenant.lms_client.create_session(
         program.lms_data['_id'],
         {
           startDate: start_date.iso8601,
@@ -63,7 +63,7 @@ class Session < ApplicationRecord
       if response['status'] == 'session_created'
         create(
           program: program,
-          lms_data: LMS_CLIENT.get_session(response['_id'])
+          lms_data: current_tenant.lms_client.get_session(response['_id'])
         )
       else
         Sentry.capture_message(response['error'])

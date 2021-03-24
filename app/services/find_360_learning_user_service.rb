@@ -7,7 +7,7 @@ class Find360LearningUserService
   end
 
   def self.find_360_user(user)
-    LMS_CLIENT.get_user(user.email)
+    current_tenant.lms_client.get_user(user.email)
   rescue RuntimeError
     false
   end

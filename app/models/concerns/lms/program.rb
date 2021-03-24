@@ -6,7 +6,7 @@ module Lms
     extend ActiveSupport::Concern
     class_methods do
       def import_from_360
-        LMS_CLIENT.program_templates
+        current_tenant.current_tenant.lms_client.program_templates
       end
 
       def create_or_update_from_360(lms_program)
@@ -36,7 +36,7 @@ module Lms
       end
 
       def find_by_lms_group_id(lms_group_id)
-        lms_program_session = LMS_CLIENT.retrieve_group_program_sessions(lms_group_id).first
+        lms_program_session = current_tenant.lms_client.retrieve_group_program_sessions(lms_group_id).first
         return unless lms_program_session
 
         find_by_lms_id(lms_program_session.programTemplate)

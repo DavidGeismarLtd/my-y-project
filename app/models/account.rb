@@ -1,11 +1,39 @@
 class Account < ApplicationRecord
+  PLANS = %w[
+    premium
+    essential
+    basic
+  ].freeze
   include EditablePageSupport
   belongs_to :account_owner, foreign_key: :account_owner_id, class_name: 'Administrator', inverse_of: 'ownable_account', optional: true
   validates :subdomain, :name, presence: true, uniqueness: true
-  has_many :plan_subscriptions, dependent: :nullify
-  has_many :plans, through: :plan_subscriptions
+  has_one :global_config
+  has_many :plans_subscriptions, dependent: :nullify
+  has_many :app_options_subscriptions
+  has_many :app_options, through: :app_options_subscriptions
+  has_many :plans, through: :plans_subscriptions
   has_many :pages
   has_many :editable_fields, through: :pages
   has_many :users
   has_many :administrators
+  delegate :lms_client, to: :global_config
+
+  PLANS.each do |plan|
+    define_method("is_#{plan}?") do
+      active_plan.name == plan
+    end
+  end
+
+  def has_active_site?
+    app_options_subscriptions
+      .active
+      .joins(:app_option)
+      .where(
+        app_options: { name: 'website' }
+      ).present?
+  end
+
+  def active_plan
+    plans_subscriptions.active.first.plan
+  end
 end

@@ -6,7 +6,7 @@
 # you're free to overwrite the RESTful controller actions.
 module Admin
   class ApplicationController < Administrate::ApplicationController
-    include Pundit
+    include Administrate::Punditize
     set_current_tenant_by_subdomain(:account, :subdomain)
     before_action :can_administrate?
 

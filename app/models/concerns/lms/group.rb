@@ -6,7 +6,7 @@ module Lms
     extend ActiveSupport::Concern
     class_methods do
       def import_from_360
-        LMS_CLIENT.groups
+        current_tenant.lms_client.groups
       end
 
       def create_or_update_from_360(lms_group)

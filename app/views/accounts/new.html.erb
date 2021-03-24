@@ -22,6 +22,15 @@
     </div>
 
 
+      <h3 class='heading3 my-4'>Options</h3>
+      <% AppOption.find_each do |app_option| %>
+        <div class="field">
+          <%= app_option.name %>
+          <%= check_box_tag(:app_option, app_option.id) %>
+        </div>
+      <% end %>
+
+
 
     <div class="actions">
       <%= f.submit "Créer mon compte", class: "actions btn btn-brand-500 inline-block mt-4" %>

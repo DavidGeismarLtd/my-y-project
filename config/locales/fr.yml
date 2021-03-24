@@ -109,6 +109,8 @@ fr:
       brand_color: Couleur de marque
       background_gradient_start: Couleur de debut de gradient
       background_gradient_end: Couleur de fin de gradient
+      learning_api_key: Clef API 360Learning
+      learning_company_id: Id d'organisation 360Learning 
     program:
       image_cover: Image de couverture
       program_recommandation_id: Recommandation

@@ -24,7 +24,7 @@ class Registration < ApplicationRecord
   end
 
   def add_user_to_session
-    LMS_CLIENT.add_user_to_session(
+    current_tenant.lms_client.add_user_to_session(
       session._id,
       user.email
     )

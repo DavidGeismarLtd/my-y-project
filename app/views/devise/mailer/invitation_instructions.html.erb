@@ -1,8 +1,12 @@
 <p>Bonjour </p>
+<% binding.pry %>
 <% if @resource.is_a?(User) %>
   <p>Vous avez été invité à rejoindre ecommerce-premium, pour accéder à votre formation.</p>
 <% elsif @resource.is_a?(Administrator) && @resource.ownable_account%>
     <p>Félicitation pour votre subscription au plan <%= @resource.ownable_account.plans.first.name %></p>
+    <% if @resource.ownable_account.global_config&.stripe_account_link["url"] %>
+      <p>Veuillez finaliser la création de votre compte stripe <%= link_to "ici", @resource.ownable_account.global_config.stripe_account_link["url"] %></p>
+    <% end %>
     <p> Votre e-shop est désormais disponible à l'addresse <%= root_url(subdomain: @resource.ownable_account.subdomain) %></p>
     <p>Veuillez d'abord accepter l'invitation et renseignez votre mot de passe</p>
 <% end %>

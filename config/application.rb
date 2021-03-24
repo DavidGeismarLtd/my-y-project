@@ -39,19 +39,5 @@ module EcommercePremium
       g.assets     false
       g.rspec      false
     end
-
-    def selected_plan
-      ENV['APP_PLAN'] || 'basic'
-    end
-
-    def with_site?
-      ENV['WITH_SITE'] || false
-    end
-    
-    %w[basic essential premium].each do |plan|
-      define_method("#{plan}_plan?") do
-        selected_plan == plan
-      end
-    end
   end
 end

@@ -5,13 +5,8 @@ Rails.application.routes.draw do
       post '/import_360', on: :collection, action: :import_360
       delete :image_cover, on: :member, action: :destroy_image_cover
     end
-    if Rails.application.with_site?
-      resources :faq_items
-    end
-
-    if Rails.application.premium_plan?
-      resources :tickets
-    end
+    resources :faq_items
+    resources :tickets
     resources :sessions
     resources :administrators
     resources :users
@@ -23,9 +18,17 @@ Rails.application.routes.draw do
     root to: 'users#index'
   end
 
+  if Rails.env.production?
+    # redirects to marketing website if root_subdomain
+    get '/', to: redirect(ENV['MARKETING_SITE'], status: 302), constraints: lambda { |request| request.subdomain.blank? || ['www'].include?(request.subdomain) }
+  end
+
+
+  # ACCOUNT CREATION
   resources :accounts, only: [:new, :create]
-  get 'subscriptions/success', to: 'plan_subscriptions#success_redirect'
-  if Rails.application.premium_plan?
+  get 'subscriptions/success', to: 'plans_subscriptions#success_redirect'
+
+  constraints(Constraint::IsPremiumAccount.new) do
     devise_for(
       :users,
       path: '',
@@ -59,12 +62,15 @@ Rails.application.routes.draw do
   namespace :stripe_webhooks do
     resources :events, only: [:create]
   end
-  get '/merci', to: 'static_pages#thank_you', as: 'thank_you'
 
-  match '/checkout', to: 'funnels#checkout', via: %i[get post]
+
   resources :stripe_sessions, only: [:create]
   resources :editable_fields, only: [:update]
-  if Rails.application.with_site?
+  resources :programs, only: %i[index show], path: 'formations'
+  match '/checkout', to: 'funnels#checkout', via: %i[get post]
+  get '/merci', to: 'static_pages#thank_you', as: 'thank_you'
+
+  constraints(Constraint::IsAccountWithSite.new) do
     resources :custom_direct_uploads, only: [:create]
     resources :faq_items, only: [:index], path: 'faq'
     get '/contact', to: 'contact_form_submissions#new', as: :contact
@@ -80,5 +86,5 @@ Rails.application.routes.draw do
     resources :contact_form_submissions, only: [:create]
   end
 
-  resources :programs, only: %i[index show], path: 'formations'
+  get '/', to: redirect(ENV['MARKETING_SITE'], status: 302)
 end
