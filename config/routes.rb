@@ -25,7 +25,7 @@ Rails.application.routes.draw do
 
 
   # ACCOUNT CREATION
-  resources :accounts, only: [:new, :create]
+  resources :accounts, only: [:new, :create], constraints: lambda { |request| request.subdomain.blank? || ['www'].include?(request.subdomain) }
   get 'subscriptions/success', to: 'plans_subscriptions#success_redirect'
 
   constraints(Constraint::IsPremiumAccount.new) do
