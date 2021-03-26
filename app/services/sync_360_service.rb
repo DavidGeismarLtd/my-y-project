@@ -14,10 +14,6 @@ class Sync360Service
       sync_resources
     end
     Rails.logger.info 'Finished sync 360 --> ecommerce-premium'
-    { success: 'Import Successfull' }
-  rescue StandardError => e
-    Sentry.capture_exception(e)
-    { error: e.message }
   end
 
   def self.sync_resources

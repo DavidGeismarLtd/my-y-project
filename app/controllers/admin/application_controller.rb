@@ -5,26 +5,24 @@
 # If you want to add pagination or other controller-level concerns,
 # you're free to overwrite the RESTful controller actions.
 module Admin
+  class UnauthorizedPlanError < StandardError; end
   class ApplicationController < Administrate::ApplicationController
     set_current_tenant_by_subdomain(:account, :subdomain)
     before_action :authenticate_administrator
-    # include Administrate::Punditize
-    # before_action :can_administrate?
+    rescue_from UnauthorizedPlanError, with: :upgrade_plan_error
 
     private
 
     def authenticate_administrator
       unless current_tenant.account_owner == current_administrator || current_tenant.administrators.include?(current_administrator)
-        redirect_to root_url, alert: 'Sorry You do not have enought privilege'
+        redirect_to root_url, alert: "Vous n'avez pas les droits d'accès"
       end
     end
 
-    # def can_administrate?
-    #   unless ApplicationPolicy.new(current_administrator, nil).administrate?
-    #     flash[:error] = 'Vous n\'êtes pas administrateur'
-    #     redirect_to root_path
-    #   end
-    # end
+    def upgrade_plan_error
+      flash[:alert] = 'Vous devez mettre à jour votre plan pour accéder à cette fonctionnalité'
+      redirect_to(request.referrer || admin_root_path)
+    end
 
     # Override this value to specify the number of elements to display at a time
     # on index pages. Defaults to 20.

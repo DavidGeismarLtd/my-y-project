@@ -54,10 +54,9 @@ module Admin
 
     def import_360
       service = Sync360Service.call
-      flash[:success] = 'Import effectué avec succès' if service[:success]
-      if service[:error]
-        flash[:error] = "Une erreur est survenue, veuillez contacter l'équipe technique : #{service[:error]}"
-      end
+    # rescue => e
+    #   flash[:error] = "Une erreur est survenue, veuillez contacter l'équipe technique : #{e.message}"
+    ensure
       redirect_to admin_programs_path
     end
 

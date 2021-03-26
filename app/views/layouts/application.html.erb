@@ -27,7 +27,7 @@
 
   <body>
     <style media="screen">
-      <% if site_config&.brand_color  %>
+      <% unless site_config&.brand_color.present?  %>
         .btn {
           background: <%= GlobalConfig.first&.brand_color %> !important;
         }
@@ -36,7 +36,7 @@
           color: <%= GlobalConfig.first&.brand_color %>
         }
       <% end %>
-      <% if site_config&.background_gradient_start && site_config&.background_gradient_end  %>
+      <% if site_config&.background_gradient_start.present? && site_config&.background_gradient_end.present?  %>
         .from-gradient-start {
           --gradient-from-color: <%= site_config&.background_gradient_start %>
         }

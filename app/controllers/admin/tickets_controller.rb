@@ -37,6 +37,17 @@ module Admin
     #   end
     # end
 
+    # Raise an exception if the user is not permitted to access this resource
+    def authorize_resource(_resource)
+      unless current_administrator.account.is_premium?
+        raise UnauthorizedPlanError, "Cette fonctionnalités n'est accessible qu'en premium"
+      end
+    end
+
+    # def valid_action?(name, resource = resource_class)
+    #   %w[index].exclude?(name.to_s) && super
+    # end
+
     # Override `resource_params` if you want to transform the submitted
     # data before it's persisted. For example, the following would turn all
     # empty values into nil values. It uses other APIs such as `resource_class`

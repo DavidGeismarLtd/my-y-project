@@ -20,12 +20,14 @@ Rails.application.routes.draw do
 
   if Rails.env.production?
     # redirects to marketing website if root_subdomain
-    get '/', to: redirect(ENV['MARKETING_SITE'], status: 302), constraints: lambda { |request| request.subdomain.blank? || ['www'].include?(request.subdomain) }
+    get '/', to: redirect(ENV['MARKETING_SITE'], status: 302), constraints: lambda { |request| request.subdomain.blank? || ['www', 'app'].include?(request.subdomain) }
   end
 
 
   # ACCOUNT CREATION
-  resources :accounts, only: [:new, :create], constraints: lambda { |request| request.subdomain.blank? || ['www'].include?(request.subdomain) }
+  ActsAsTenant.without_tenant do
+    resources :accounts, only: [:new, :create], constraints: lambda { |request| request.subdomain.blank? || ['www'].include?(request.subdomain) }
+  end
   get 'subscriptions/success', to: 'plans_subscriptions#success_redirect'
 
   constraints(Constraint::IsPremiumAccount.new) do

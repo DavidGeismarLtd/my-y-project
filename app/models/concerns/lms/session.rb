@@ -6,7 +6,10 @@ module Lms
     extend ActiveSupport::Concern
     class_methods do
       def import_from_360
-        current_tenant.lms_client.retrieve_sessions
+        ActsAsTenant
+          .current_tenant
+          .lms_client
+          .retrieve_sessions
       end
 
       def create_or_update_from_360(lms_session)

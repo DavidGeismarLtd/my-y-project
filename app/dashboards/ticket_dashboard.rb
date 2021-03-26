@@ -16,6 +16,7 @@ class TicketDashboard < Administrate::BaseDashboard
     last_name: Field::String,
     company_name: Field::String,
     phone_number: Field::String,
+    message: Field::Text,
     required_expertise: Field::String,
     status: Field::Select.with_options(collection: Ticket.statuses.keys),
     user: Field::BelongsTo,
@@ -34,6 +35,7 @@ class TicketDashboard < Administrate::BaseDashboard
     email
     first_name
     last_name
+    message
     company_name
     phone_number
     required_expertise
@@ -48,6 +50,7 @@ class TicketDashboard < Administrate::BaseDashboard
     email
     first_name
     last_name
+    message
     company_name
     phone_number
     required_expertise
@@ -63,6 +66,7 @@ class TicketDashboard < Administrate::BaseDashboard
     email
     first_name
     last_name
+    message
     company_name
     phone_number
     required_expertise
