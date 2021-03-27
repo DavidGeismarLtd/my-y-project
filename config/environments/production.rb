@@ -58,7 +58,7 @@ Rails.application.configure do
 
   # Use a real queuing backend for Active Job (and separate queues per environment).
   # config.active_job.queue_adapter     = :resque
-  # config.active_job.queue_name_prefix = "ecommerce-premium_production"
+  # config.active_job.queue_name_prefix = "yunoo_production"
 
   config.action_mailer.perform_caching = false
 
@@ -89,7 +89,7 @@ Rails.application.configure do
   # Do not dump schema after migrations.
   config.active_record.dump_schema_after_migration = false
 
-  config.action_mailer.default_url_options = { host: 'https://ecommerce-premium.herokuapp.com/' }
+  config.action_mailer.default_url_options = { host: 'http://app.yunoo.io/' }
 
   # Inserts middleware to perform automatic connection switching.
   # The `database_selector` hash is used to pass options to the DatabaseSelector

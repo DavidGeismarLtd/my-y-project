@@ -4,6 +4,6 @@ FactoryBot.define do
     last_name { 'Matout' }
     headline { 'Super dentiste' }
     bio { 'Il a une dent contre les caries' }
-    email { 'pedagogie@ecommerce-premium.com' }
+    email { 'pedagogie@yunoo.com' }
   end
 end

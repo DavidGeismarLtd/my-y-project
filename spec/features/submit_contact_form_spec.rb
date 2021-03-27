@@ -14,7 +14,7 @@ RSpec.describe 'Submit contact form', type: :feature,
         fill_in 'Nom de famille*', with: 'Musk'
         fill_in 'Prénom*', with: 'Elon'
         fill_in 'Email*', with: 'elon@musk.com'
-        fill_in 'Message*', with: 'Développer un partenariat avec ecommerce-premium sur mars'
+        fill_in 'Message*', with: 'Développer un partenariat avec yunoo sur mars'
 
         click_on 'Envoyer le message'
       end

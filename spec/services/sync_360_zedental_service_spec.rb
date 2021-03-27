@@ -19,7 +19,7 @@ describe Sync360Service do
         [
           Learning360::Group.new(
             _id: '5f760c123b0aa8974e155335',
-            name: 'Les auteurs  de ecommerce-premium',
+            name: 'Les auteurs  de yunoo',
             public: false,
             parent: '5e3fcc75ed7c2c8812bfaf97'
           )
@@ -98,7 +98,7 @@ describe Sync360Service do
         :group,
         lms_data: {
           _id: '5f760c123b0aa8974e155335',
-          name: 'Les auteurs ecommerce-premium avant update'
+          name: 'Les auteurs yunoo avant update'
         }
       )
       create(
@@ -121,7 +121,7 @@ describe Sync360Service do
     end
 
     it 'updates the group' do
-      expect(Group.first.lms_data['name']).to eq 'Les auteurs  de ecommerce-premium'
+      expect(Group.first.lms_data['name']).to eq 'Les auteurs  de yunoo'
     end
   end
 end

@@ -6,9 +6,9 @@ RSpec.describe ContactFormSubmissionMailer, type: :mailer do
     let(:mail) { ContactFormSubmissionMailer.confirm(submission) }
 
     it 'renders the correct headers' do
-      expect(mail.subject).to eq('Votre message à bien été envoyé à ecommerce-premium')
+      expect(mail.subject).to eq('Votre message à bien été envoyé à yunoo')
       expect(mail.to).to eq(['elon@musk.com'])
-      expect(mail.from).to eq(['contact@ecommerce-premium.com'])
+      expect(mail.from).to eq(['contact@yunoo.com'])
     end
   end
 
@@ -17,8 +17,8 @@ RSpec.describe ContactFormSubmissionMailer, type: :mailer do
 
     it 'renders the correct headers' do
       expect(mail.subject).to eq('Nouveau message de contact de Elon Musk')
-      expect(mail.to).to eq(['contact@ecommerce-premium.com'])
-      expect(mail.from).to eq(['contact@ecommerce-premium.com'])
+      expect(mail.to).to eq(['contact@yunoo.com'])
+      expect(mail.from).to eq(['contact@yunoo.com'])
     end
   end
 end

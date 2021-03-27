@@ -40,9 +40,9 @@ Never wrap them on a p tag ALWAYS use a div
 # no verify to deactivate tests
 --no-verify
 
-# copy db from ecommerce-premium staging
+# copy db from yunoo staging
 
-heroku pg:copy ecommerce-premium-staging::DATABASE_URL DATABASE_URL -a e-commerce-360-essential-plan
+heroku pg:copy yunoo-staging::DATABASE_URL DATABASE_URL -a e-commerce-360-essential-plan
 
 #How to create a new session on 360Learning
 
