@@ -1,3 +1,7 @@
 .boxed {
   @apply container mx-auto px-4
 }
+
+.bg-brand-100 {
+  background: #4437C8;
+}

@@ -2,6 +2,8 @@
 
 class GlobalConfig < ApplicationRecord
   acts_as_tenant(:account)
+  encrypts :learning_company_id
+  encrypts :learning_api_key
   # serialize :learning_company_id, EncryptedCoder.new
   # serialize :learning_api_key, EncryptedCoder.new
   validate :check_record, on: :create # please not that validate in this case is singular
