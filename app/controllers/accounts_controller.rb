@@ -28,7 +28,7 @@ class AccountsController < ApplicationController
         params: {
           description: "Plan sélectionné: #{plan.name}",
           session_token: "plan-#{plan.id}-account-#{@account.id}",
-          success_redirect_url: "http://ecommerce-premium.eu.ngrok.io/subscriptions/success?plan_id=#{plan.id}&account_id=#{@account.id}&option_id=#{website_option&.id}",
+          success_redirect_url: "#{ENV['GC_SUCCESS_URL']}?plan_id=#{plan.id}&account_id=#{@account.id}&option_id=#{website_option&.id}",
           prefilled_customer: {
             email: @account.email
           }
