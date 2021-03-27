@@ -1,39 +1,51 @@
 <% title 'Créer un compte' %>
-<div class="mx-auto w-full lg:w-1/3 p-8">
-  <h1 class="heading1">Créer un compte</h1>
+<div class="h-full ml-0">
+  <div class='grid grid-cols-3'>
+    <div class="col-span-2 p-8">
+      <div class='header w-full h-20'>
+        YUNOO
+      </div>
+      <div class="mx-auto flex flex-col max-w-xl">
+        <h1 class="heading1">Créer un compte</h1>
 
-  <%= form_with(model: @account, local: true) do |f| %>
+        <%= form_with(model: @account, local: true) do |f| %>
 
-    <div class="field">
-      <%= f.text_field :name, autofocus: true, class: "form-field", placeholder: "Nom de votre organisation", required: true %>
+          <div class="field">
+            <%= f.text_field :name, autofocus: true, class: "form-field", placeholder: "Nom de votre organisation", required: true %>
+          </div>
+          <div class="field">
+            <%= f.text_field :email, autofocus: true, class: "field form-field", placeholder: "Email associé", required: true %>
+          </div>
+
+          <div class="field">
+            <%= f.text_field :subdomain, autofocus: true, class: "field form-field", placeholder: "Sous domaine", required: true %>
+          </div>
+
+
+          <div class="field">
+            <%= f.label 'Choose Plan' %>
+            <%= f.select :plan_id, Plan.all.map{|plan| [plan.name, plan.id ]}, class: "field form-field", placeholder: "Plan", required: true %>
+          </div>
+
+
+            <h3 class='heading3 my-4'>Options</h3>
+            <% AppOption.find_each do |app_option| %>
+              <div class="field">
+                <%= app_option.name %>
+                <%= check_box_tag(:app_option, app_option.id) %>
+              </div>
+            <% end %>
+
+
+
+          <div class="actions">
+            <%= f.submit "Créer mon compte", class: "actions btn btn-brand-500 inline-block mt-4" %>
+          </div>
+        <% end %>
+      </div>
     </div>
-    <div class="field">
-      <%= f.text_field :email, autofocus: true, class: "field form-field", placeholder: "Email associé", required: true %>
+    <div class="col-span-1">
+      <svg id="visual" width="100%" height="100vh" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1"><rect x="0" y="0" width="100%" height="100%" fill="#050f36"></rect><g fill="#4338C9"><circle r="113" cx="302" cy="247"></circle><circle r="64" cx="90" cy="150"></circle><circle r="96" cx="399" cy="787"></circle><circle r="104" cx="163" cy="725"></circle></g></svg>
     </div>
-
-    <div class="field">
-      <%= f.text_field :subdomain, autofocus: true, class: "field form-field", placeholder: "Sous domaine", required: true %>
-    </div>
-
-
-    <div class="field">
-      <%= f.label 'Choose Plan' %>
-      <%= f.select :plan_id, Plan.all.map{|plan| [plan.name, plan.id ]}, class: "field form-field", placeholder: "Plan", required: true %>
-    </div>
-
-
-      <h3 class='heading3 my-4'>Options</h3>
-      <% AppOption.find_each do |app_option| %>
-        <div class="field">
-          <%= app_option.name %>
-          <%= check_box_tag(:app_option, app_option.id) %>
-        </div>
-      <% end %>
-
-
-
-    <div class="actions">
-      <%= f.submit "Créer mon compte", class: "actions btn btn-brand-500 inline-block mt-4" %>
-    </div>
-  <% end %>
+  </div>
 </div>
