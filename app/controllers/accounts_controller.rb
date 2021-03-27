@@ -32,6 +32,7 @@ class AccountsController < ApplicationController
       redirect_to redirect_flow.redirect_url
 
     else
+      flash[:error] = @account.errors.full_messages.join('</br>').to_s
       render 'new'
     end
   end
