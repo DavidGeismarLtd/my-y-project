@@ -41,3 +41,8 @@
   width: 2rem; /* Also needed for space (tweak if needed) */
   margin-left: -2rem; /* Also needed for space (tweak if needed) */
 }
+
+.brand-name {
+  font-family: 'Alegreya Sans', sans-serif;
+  color: #4F46E4;
+}
