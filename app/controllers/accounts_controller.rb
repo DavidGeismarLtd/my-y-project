@@ -9,10 +9,15 @@ class AccountsController < ApplicationController
   end
 
   def create
-    @account = Account.new(account_params)
+    @account = Account.find_by(subdomain: account_params[:subdomain]) || Account.new(account_params)
     plan = Plan.find_by(id: plan_params[:plan_id])
     website_option = AppOption.find(params[:app_option]) if params[:app_option]
     return unless plan
+
+    if @account.active_plan
+      flash[:error] = 'Vous avez déjà un plan actif, pour upgrader, rendez vous dans votre panel admin'
+      render 'new'
+    end
 
     if @account.save
       client = GoCardlessPro::Client.new(

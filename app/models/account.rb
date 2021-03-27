@@ -1,3 +1,6 @@
+# frozen_string_literal: true
+
+# account class
 class Account < ApplicationRecord
   PLANS = %w[
     premium
@@ -35,6 +38,6 @@ class Account < ApplicationRecord
   end
 
   def active_plan
-    plans_subscriptions.active.first.plan
+    plans_subscriptions.active&.first&.plan
   end
 end
