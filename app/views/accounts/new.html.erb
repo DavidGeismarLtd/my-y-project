@@ -22,34 +22,20 @@
           <div class="field">
             <%= f.text_field :subdomain, autofocus: true, class: "field form-field", placeholder: "Sous domaine", required: true %>
           </div>
-
-
-
-            <div class='my-5'>
-              <h3 class='heading3'>Choose your plan</h3>
-            </div>
-            <div class='flex w-full justify-around'>
-              <div class='flex flex-col justify-center items-center hover:bg-brand-100 cursor-pointer'>
+          <div class='my-5'>
+            <h3 class='heading3'>Choose your plan</h3>
+          </div>
+          <div class='flex w-full justify-around plans'>
+            <% Plan.all.each_with_index do |plan, index| %>
+              <div class='flex flex-col justify-center items-center hover:bg-brand-100 cursor-pointer relative plan'>
+                <%= f.radio_button('plan_id', plan.id, class: 'absolute z-10 w-full h-full plan-radio opacity-0 cursor-pointer') %>
                 <div>
-                  <%= svg_icon("sitting-8", [], nil, 200, nil) %>
+                  <%= svg_icon(Plan::ICONS[plan.name.to_sym], [], nil, 200, nil) %>
                 </div>
-                <span>Basic</span>
+                <span><%= plan.name %></span>
               </div>
-
-              <div class='flex flex-col justify-center items-center cursor-pointer hover:bg-brand-100'>
-                <div>
-                  <%= svg_icon("standing-23", [], nil, 200, nil) %>
-                </div>
-                <span>Essential</span>
-              </div>
-
-              <div class='flex flex-col justify-center items-center cursor-pointer hover:bg-brand-100'>
-                <div>
-                  <%= svg_icon("standing-10", [], nil, 200, nil) %>
-                </div>
-                <span>Premium</span>
-              </div>
-            </div>
+            <% end %>
+          </div>
 
 
 
@@ -74,3 +60,8 @@
     </div>
   </div>
 </div>
+
+
+<% content_for :head do %>
+  <%= javascript_pack_tag('select-plan', 'data-turbolinks-track': 'reload') %>
+<% end %>
