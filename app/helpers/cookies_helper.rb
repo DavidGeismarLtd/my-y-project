@@ -8,6 +8,6 @@ module CookiesHelper
   end
 
   def cookie_preferences
-    cookies[:'_zedental-cookie-preferences']&.split(',') || []
+    cookies[:'_yunoo-cookie-preferences']&.split(',') || []
   end
 end

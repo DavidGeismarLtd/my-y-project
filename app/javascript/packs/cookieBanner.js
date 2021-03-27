@@ -8,7 +8,7 @@ function setCookiePreferences(cookiePref) {
   let d = new Date();
   d.setTime(d.getTime() + (365 * 24 * 60 * 60 * 1000));
   let expires = `expires=${d.toUTCString()};`
-  document.cookie = `_zedental-cookie-preferences=${cookiePref};${expires};path=/;`
+  document.cookie = `_yunoo-cookie-preferences=${cookiePref};${expires};path=/;`
 }
 
 document.addEventListener("turbolinks:load", function() {
