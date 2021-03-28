@@ -38,6 +38,7 @@ class ProgramDashboard < Administrate::BaseDashboard
       config = DashboardsConfig.instance.find_by_name(:program)
       attributes = config[page]
       tenant = ActsAsTenant.current_tenant
+      Rails.logger.info "page : #{page}, attributes : #{attribute}"
       plan_attributes = tenant ? attributes[tenant.active_plan.name].map(&:to_sym) : []
       plan_attributes += attributes['site'].map(&:to_sym) if tenant&.has_active_site?
       plan_attributes
