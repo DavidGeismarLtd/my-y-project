@@ -34,13 +34,13 @@ class ProgramDashboard < Administrate::BaseDashboard
   }.freeze
 
   %w[collection show_page form].each do |page|
-    define_singleton_method "#{page}_attributes" do
+    define_method "#{page}_attributes" do
       config = DashboardsConfig.instance.find_by_name(:program)
       attributes = config[page]
       tenant = ActsAsTenant.current_tenant
-      Rails.logger.info "page : #{page}, attributes : #{attributes}"
       plan_attributes = tenant ? attributes[tenant.active_plan.name].map(&:to_sym) : []
       plan_attributes += attributes['site'].map(&:to_sym) if tenant&.has_active_site?
+      binding.pry
       plan_attributes
     end
   end
@@ -49,16 +49,16 @@ class ProgramDashboard < Administrate::BaseDashboard
   #
   # By default, it's limited to four items to reduce clutter on index pages.
   # Feel free to add, remove, or rearrange items.
-  COLLECTION_ATTRIBUTES = collection_attributes
+  COLLECTION_ATTRIBUTES = new.collection_attributes.freeze
 
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
-  SHOW_PAGE_ATTRIBUTES = show_page_attributes
+  SHOW_PAGE_ATTRIBUTES = new.show_page_attributes.freeze
 
   # FORM_ATTRIBUTES
   # an array of attributes that will be displayed
   # on the model's form (`new` and `edit`) pages.
-  FORM_ATTRIBUTES = form_attributes
+  FORM_ATTRIBUTES = new.form_attributes.freeze
 
   # COLLECTION_FILTERS
   # a hash that defines filters that can be used while searching via the search
@@ -69,7 +69,7 @@ class ProgramDashboard < Administrate::BaseDashboard
   #
   #   COLLECTION_FILTERS = {
   #     open: ->(resources) { resources.where(open: true) }
-  #   }
+  #   }.freeze
   COLLECTION_FILTERS = {}.freeze
 
   # Overwrite this method to customize how programs are displayed
