@@ -15,7 +15,8 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     background_gradient_start: Field::String,
     background_gradient_end: Field::String,
     learning_api_key: Field::String,
-    learning_company_id: Field::String
+    learning_company_id: Field::String,
+    present_active_plan: Field::String
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -24,6 +25,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   # By default, it's limited to four items to reduce clutter on index pages.
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
+    present_active_plan
     app_logo
     brand_color
     background_gradient_start
@@ -33,6 +35,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
+    present_active_plan
     app_logo
     brand_color
     background_gradient_start

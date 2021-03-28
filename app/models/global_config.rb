@@ -8,12 +8,17 @@ class GlobalConfig < ApplicationRecord
   has_one_attached :app_logo
   validate :correct_app_logo_mime_type
   belongs_to :account
+  delegate :active_plan, to: :account
 
   def lms_client
     @client ||= Learning360::Client.new do |learning_client|
       learning_client.api_key = learning_api_key
       learning_client.company_id = learning_company_id
     end.init!
+  end
+
+  def present_active_plan
+    active_plan.name
   end
 
   private
