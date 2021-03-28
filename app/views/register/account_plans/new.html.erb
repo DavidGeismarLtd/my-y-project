@@ -1,0 +1,31 @@
+<h1 class="heading1">Choisissez votre plan</h1>
+<%= form_with(model: @account_plan, local: true) do |f| %>
+  <% if @account_plan.errors.any? %>
+    <div id="error_explanation">
+      <b><%= pluralize(@account_plan.errors.count, "error") %> prohibited this user profile from being saved:</b>
+
+      <ul>
+        <% @account_plan.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+  <div class='flex w-full flex-col md:flex-row justify-around plans'>
+    <% Plan.all.each_with_index do |plan, index| %>
+      <div class='flex flex-col justify-center items-center hover:bg-brand-500 cursor-pointer relative plan'>
+        <%= f.radio_button('id', plan.id, class: 'absolute z-10 w-full h-full plan-radio opacity-0 cursor-pointer') %>
+        <div>
+          <%= svg_icon(Plan::ICONS[plan.name.to_sym], [], nil, 200, nil) %>
+        </div>
+        <span class='text-xl'><%= plan.name.capitalize %></span>
+      </div>
+    <% end %>
+  </div>
+  <div class="actions text-center mt-2">
+    <%= f.submit "Valider", class: "actions btn btn-brand-500 inline-block mt-4" %>
+  </div>
+<% end %>
+<% content_for :head do %>
+  <%= javascript_pack_tag('select-plan', 'data-turbolinks-track': 'reload') %>
+<% end %>

@@ -22,13 +22,13 @@
           <div class="field">
             <%= f.text_field :subdomain, autofocus: true, class: "field form-field", placeholder: "Sous domaine", required: true %>
           </div>
-          <%= render "plans_select", f: f %>
-          <%= render "options_select" %>
+          <%# render "plans_select", f: f %>
+          <%# render "options_select" %>
 
 
 
           <div class="actions">
-            <%= f.submit "Créer mon compte", class: "actions btn btn-brand-500 inline-block mt-4" %>
+            <%= f.submit "Valider", class: "actions btn btn-brand-500 inline-block mt-4" %>
           </div>
         <% end %>
       </div>

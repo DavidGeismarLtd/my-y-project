@@ -26,7 +26,12 @@ Rails.application.routes.draw do
 
   # ACCOUNT CREATION
   ActsAsTenant.without_tenant do
-    resources :accounts, only: [:new, :create], constraints: lambda { |request| request.subdomain.blank? || ['www', 'app'].include?(request.subdomain) }
+    namespace :register do
+      resources :account_infos, only: %i[new create], path: '', constraints: lambda { |request| request.subdomain.blank? || ['www', 'app'].include?(request.subdomain) }
+      resources :account_plans, only: %i[new create], constraints: lambda { |request| request.subdomain.blank? || ['www', 'app'].include?(request.subdomain) }
+      resources :account_options, only: %i[new], constraints: lambda { |request| request.subdomain.blank? || ['www', 'app'].include?(request.subdomain) }
+      resources :accounts, only:  [:create], constraints: lambda { |request| request.subdomain.blank? || ['www', 'app'].include?(request.subdomain) }
+    end
   end
   get 'subscriptions/success', to: 'plans_subscriptions#success_redirect'
 

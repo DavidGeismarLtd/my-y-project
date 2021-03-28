@@ -1,0 +1,31 @@
+
+<h1 class="heading1">Information du compte</h1>
+
+<%= form_with(model: @account_info, local: true) do |f| %>
+  <% if @account_info.errors.any? %>
+    <div id="error_explanation">
+      <b><%= pluralize(@account_info.errors.count, "error") %> prohibited this user profile from being saved:</b>
+
+      <ul>
+        <% @account_info.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= f.text_field :name, autofocus: true, class: "form-field", placeholder: "Nom de votre organisation", required: true %>
+  </div>
+  <div class="field">
+    <%= f.text_field :email, autofocus: true, class: "field form-field", placeholder: "Email associé", required: true %>
+  </div>
+
+  <div class="field">
+    <%= f.text_field :subdomain, autofocus: true, class: "field form-field", placeholder: "Sous domaine", required: true %>
+  </div>
+
+  <div class="actions">
+    <%= f.submit "Valider", class: "actions btn btn-brand-500 inline-block mt-4" %>
+  </div>
+<% end %>
