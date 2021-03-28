@@ -11,7 +11,26 @@ document.addEventListener("turbolinks:load", () => {
   Array.from(planRadios).forEach(function(element) {
     element.addEventListener('click',function() {
       removeBackgroundFromPlans()
-      this.parentElement.classList.add('bg-brand-100')
+      if (this.checked) {
+        this.parentElement.classList.add('bg-brand-100')
+      }
+    })
+  })
+
+  const optionCheckboxes = document.getElementsByClassName("option-checkbox");
+  const options = document.getElementsByClassName("option");
+
+  const removeBackgroundFromOptions = function() {
+    Array.from(options).forEach(function(option){
+      option.classList.remove('bg-brand-100')
+    })
+  }
+  Array.from(optionCheckboxes).forEach(function(element) {
+    element.addEventListener('click',function() {
+      removeBackgroundFromOptions()
+      if (this.checked) {
+        this.parentElement.classList.add('bg-brand-100')
+      }
     })
   })
 });

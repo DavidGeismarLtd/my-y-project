@@ -39,13 +39,18 @@
 
 
 
-            <h3 class='heading3 my-4'>Options</h3>
+          <div class='my-5'>
+            <h3 class='heading3'>Options</h3>
+          </div>
+          <div class='flex w-full options'>
             <% AppOption.find_each do |app_option| %>
-              <div class="field">
-                <%= app_option.name %>
-                <%= check_box_tag(:app_option, app_option.id) %>
+              <div class="flex flex-col justify-center  items-center hover:bg-brand-100 cursor-pointer relative option max-w-xs">
+                <%= check_box_tag(:app_option, app_option.id, nil, class: 'absolute z-10 w-full h-full option-checkbox opacity-0 cursor-pointer') %>
+                <i class="fas fa-cloud text-4xl"></i>
+                <span><%= app_option.name %></span>
               </div>
             <% end %>
+          </div>
 
 
 
