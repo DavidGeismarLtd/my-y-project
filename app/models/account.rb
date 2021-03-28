@@ -28,6 +28,15 @@ class Account < ApplicationRecord
     end
   end
 
+  def change_plan(plan_name)
+    current = plans_subscriptions.active&.first
+    current.status = 'inactive'
+    new_plan = Plan.find_by(name: plan_name)
+    return unless new_plan
+
+    current.save if PlansSubscription.create!(plan_id: new_plan.id, account_id: id, status: 'active')
+  end
+
   def has_active_site?
     app_options_subscriptions
       .active

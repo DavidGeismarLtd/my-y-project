@@ -35,9 +35,8 @@ class ProgramDashboard < Administrate::BaseDashboard
 
   %w[collection show_page form].each do |page|
     define_singleton_method "#{page}_attributes" do
-      path = Rails.root.join('app', 'dashboards', 'fields', "#{to_s.gsub('Dashboard', '').downcase}.yml")
-      file = File.read(path)
-      attributes = YAML.safe_load(file)[page]
+      config = DashboardsConfig.instance.find_by_name(:program)
+      attributes = config[page]
       tenant = ActsAsTenant.current_tenant
       plan_attributes = tenant ? attributes[tenant.active_plan.name].map(&:to_sym) : []
       plan_attributes += attributes['site'].map(&:to_sym) if tenant&.has_active_site?
