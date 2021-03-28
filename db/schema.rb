@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_03_23_215934) do
+ActiveRecord::Schema.define(version: 2021_03_27_235359) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -133,7 +133,7 @@ ActiveRecord::Schema.define(version: 2021_03_23_215934) do
     t.text "bio"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.string "email", default: "pedagogie@yunoo.com"
+    t.string "email", default: "pedagogie@ecommerce-premium.com"
     t.boolean "scientific_committee", default: false
     t.bigint "account_id"
     t.index ["account_id"], name: "index_authors_on_account_id"
@@ -193,10 +193,10 @@ ActiveRecord::Schema.define(version: 2021_03_23_215934) do
     t.string "brand_color"
     t.string "background_gradient_start"
     t.string "background_gradient_end"
-    t.string "learning_company_id"
-    t.string "learning_api_key"
     t.jsonb "stripe_account", default: "{}", null: false
     t.jsonb "stripe_account_link", default: "{}", null: false
+    t.text "learning_api_key_ciphertext"
+    t.text "learning_company_id_ciphertext"
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
