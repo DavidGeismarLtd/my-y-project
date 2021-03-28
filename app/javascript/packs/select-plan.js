@@ -5,14 +5,14 @@ document.addEventListener("turbolinks:load", () => {
 
   const removeBackgroundFromPlans = function() {
     Array.from(plans).forEach(function(plan){
-      plan.classList.remove('bg-brand-100')
+      plan.classList.remove('bg-brand-500')
     })
   }
   Array.from(planRadios).forEach(function(element) {
     element.addEventListener('click',function() {
       removeBackgroundFromPlans()
       if (this.checked) {
-        this.parentElement.classList.add('bg-brand-100')
+        this.parentElement.classList.add('bg-brand-500')
       }
     })
   })
@@ -22,14 +22,14 @@ document.addEventListener("turbolinks:load", () => {
 
   const removeBackgroundFromOptions = function() {
     Array.from(options).forEach(function(option){
-      option.classList.remove('bg-brand-100')
+      option.classList.remove('bg-brand-500')
     })
   }
   Array.from(optionCheckboxes).forEach(function(element) {
     element.addEventListener('click',function() {
       removeBackgroundFromOptions()
       if (this.checked) {
-        this.parentElement.classList.add('bg-brand-100')
+        this.parentElement.classList.add('bg-brand-500')
       }
     })
   })

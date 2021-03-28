@@ -1,5 +1,6 @@
 class OrderFulfillmentMailer < ApplicationMailer
-  RECEIVER_EMAIL = 'contact@starter_plan.com'
+  # TODO: make dynamic
+  RECEIVER_EMAIL = 'contact@yunoo.com'.freeze
   default from: RECEIVER_EMAIL
 
   def confirm(order)

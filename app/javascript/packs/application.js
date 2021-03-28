@@ -15,7 +15,7 @@ require("channels")
 //
 // const images = require.context('../images', true)
 // const imagePath = (name) => images(name, true)
-import css from '../styles/starter_plan.css';
+import css from '../styles/yunoo.css';
 import defaultTheme from 'medium-editor/dist/css/themes/default.min.css';
 import 'medium-editor/dist/css/medium-editor.min.css';
 import * as editor from './mediumEditor';

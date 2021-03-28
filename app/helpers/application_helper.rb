@@ -1,6 +1,6 @@
 module ApplicationHelper
   def default_title
-    'starter_plan'
+    'Yunoo'
   end
 
   def title(page_title)
