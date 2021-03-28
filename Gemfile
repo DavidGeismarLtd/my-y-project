@@ -59,13 +59,13 @@ gem 'gocardless_pro'
 gem 'acts_as_tenant'
 gem 'annotate'
 gem 'lockbox'
-gem 'pry-byebug'
 
 group :development, :test do
   # Call 'byebug' anywhere in the code to stop execution and get a debugger console
   gem 'database_cleaner-active_record'
   gem 'dotenv-rails'
   gem 'factory_bot'
+  gem 'pry-byebug'
   gem 'rspec-rails', '~> 4.0.1'
   gem 'selenium-webdriver'
 end

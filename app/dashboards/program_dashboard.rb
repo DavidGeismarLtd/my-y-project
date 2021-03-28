@@ -40,7 +40,6 @@ class ProgramDashboard < Administrate::BaseDashboard
       tenant = ActsAsTenant.current_tenant
       plan_attributes = tenant ? attributes[tenant.active_plan.name].map(&:to_sym) : []
       plan_attributes += attributes['site'].map(&:to_sym) if tenant&.has_active_site?
-      binding.pry
       plan_attributes
     end
   end
