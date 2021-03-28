@@ -48,16 +48,16 @@ class ProgramDashboard < Administrate::BaseDashboard
   #
   # By default, it's limited to four items to reduce clutter on index pages.
   # Feel free to add, remove, or rearrange items.
-  COLLECTION_ATTRIBUTES = collection_attributes.freeze
+  COLLECTION_ATTRIBUTES = collection_attributes
 
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
-  SHOW_PAGE_ATTRIBUTES = show_page_attributes.freeze
+  SHOW_PAGE_ATTRIBUTES = show_page_attributes
 
   # FORM_ATTRIBUTES
   # an array of attributes that will be displayed
   # on the model's form (`new` and `edit`) pages.
-  FORM_ATTRIBUTES = form_attributes.freeze
+  FORM_ATTRIBUTES = form_attributes
 
   # COLLECTION_FILTERS
   # a hash that defines filters that can be used while searching via the search
@@ -68,7 +68,7 @@ class ProgramDashboard < Administrate::BaseDashboard
   #
   #   COLLECTION_FILTERS = {
   #     open: ->(resources) { resources.where(open: true) }
-  #   }.freeze
+  #   }
   COLLECTION_FILTERS = {}.freeze
 
   # Overwrite this method to customize how programs are displayed
