@@ -16,6 +16,7 @@ class Account < ApplicationRecord
   has_many :app_options_subscriptions
   has_many :app_options, through: :app_options_subscriptions
   has_many :plans, through: :plans_subscriptions
+  has_many :registrations
   has_many :pages
   has_many :editable_fields, through: :pages
   has_many :users

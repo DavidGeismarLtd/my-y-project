@@ -39,6 +39,7 @@ class OrderFulfillment
       item = product.item
       session ||= product.item.is_a?(Program) ? item.open_for_registrations_session : item
       Registration.create_with_360(
+        account: user.account,
         user: user,
         session: session
       )

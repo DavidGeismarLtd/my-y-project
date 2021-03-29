@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_03_29_101757) do
+ActiveRecord::Schema.define(version: 2021_03_29_103412) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -345,6 +345,8 @@ ActiveRecord::Schema.define(version: 2021_03_29_101757) do
     t.bigint "user_id", null: false
     t.datetime "closed_at"
     t.bigint "session_id"
+    t.bigint "account_id"
+    t.index ["account_id"], name: "index_registrations_on_account_id"
     t.index ["session_id"], name: "index_registrations_on_session_id"
     t.index ["user_id"], name: "index_registrations_on_user_id"
   end

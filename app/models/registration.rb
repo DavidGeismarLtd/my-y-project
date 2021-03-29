@@ -2,6 +2,7 @@ class Registration < ApplicationRecord
   acts_as_tenant(:account)
   belongs_to :user
   belongs_to :session
+  belongs_to :account
   delegate :program, to: :session, allow_nil: true
   validates :user, presence: true
   validates :session, presence: true
