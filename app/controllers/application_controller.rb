@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class ApplicationController < ActionController::Base
-  set_current_tenant_by_subdomain(:account, :subdomain)
+  set_current_tenant_by_subdomain_or_domain(:account, :subdomain)
   before_action :store_user_location!, if: :storable_location?
   before_action :authenticate_user!
   rescue_from Pundit::NotAuthorizedError, with: :user_not_authorized

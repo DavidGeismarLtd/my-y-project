@@ -7,7 +7,7 @@
 module Admin
   class UnauthorizedPlanError < StandardError; end
   class ApplicationController < Administrate::ApplicationController
-    set_current_tenant_by_subdomain(:account, :subdomain)
+    set_current_tenant_by_subdomain_or_domain(:account, :subdomain)
     before_action :authenticate_administrator
     rescue_from UnauthorizedPlanError, with: :upgrade_plan_error
 
