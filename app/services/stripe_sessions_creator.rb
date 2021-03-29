@@ -2,11 +2,12 @@ class StripeSessionsCreator
   CURRENCY = 'eur'.freeze
   LOCALE = 'fr'.freeze
 
-  def initialize(line_items:, host:, metadata:)
+  def initialize(line_items:, host:, metadata:, account:)
     Stripe.api_key = ENV.fetch('STRIPE_PLATFORM_SECRET_KEY')
     @line_items = format_for_stripe(line_items)
     @host = host
     @metadata = metadata
+    @account = account
   end
 
   def perform
@@ -23,7 +24,7 @@ class StripeSessionsCreator
                                        payment_intent_data: {
                                          application_fee_amount: 123
                                        }
-                                     }, { stripe_account: ENV.fetch('STRIPE_ACCOUNT_ID') })
+                                     }, { stripe_account: @account.stripe_account['id'] })
   end
 
   private

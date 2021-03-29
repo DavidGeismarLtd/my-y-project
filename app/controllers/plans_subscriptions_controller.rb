@@ -38,7 +38,7 @@ class PlansSubscriptionsController < ApplicationController
         amount: price, # 15 GBP in pence
         currency: 'EUR',
         interval_unit: 'monthly',
-        day_of_month: Date.today.day,
+        day_of_month: charge_subscription_day,
         links: {
           mandate: links.mandate
           # Mandate ID from the last section
@@ -84,5 +84,12 @@ class PlansSubscriptionsController < ApplicationController
     )
     account.create_page_and_fields
     admin.invite!
+  end
+
+  def charge_subscription_day
+    current_day = Date.today.day
+    return current_day if 28 >= current_day
+
+    -1
   end
 end

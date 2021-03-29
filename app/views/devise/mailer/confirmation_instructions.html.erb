@@ -1,3 +1,4 @@
+
 <p>Bonjour <%= @resource.first_name %>,</p>
 
 <p>
@@ -5,9 +6,11 @@
   innovantes et à la pointe, veuillez cliquer sur le lien ci-dessous pour confirmer votre e-mail.
 </p>
 
-<p><%= link_to 'Confirmer mon compte', confirmation_url(@resource, confirmation_token: @token), class: 'btn btn-brand-500' %></p>
-
-
+<% if @resource.is_a?(Administrator) %>
+  <p><%= link_to 'Confirmer mon compte', confirmation_url(@resource, subdomain: @resource.ownable_account.subdomain, confirmation_token: @token), class: 'btn btn-brand-500' %></p>
+<% else %>
+  <p><%= link_to 'Confirmer mon compte', confirmation_url(@resource, subdomain: @resource.account.subdomain, confirmation_token: @token), class: 'btn btn-brand-500' %></p>
+<% end %>
 <p>Merci et à très vite,</p>
 
 <p>L’équipe TODO</p>

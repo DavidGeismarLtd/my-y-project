@@ -10,7 +10,7 @@ class StripeFindOrCreateCustomer
     if @user.stripe_id.present?
       stripe_customer = Stripe::Customer.retrieve(
         @user.stripe_id,
-        { stripe_account: ENV.fetch('STRIPE_ACCOUNT_ID') }
+        { stripe_account: current_tenant.stripe_account['id'] }
       )
     else
       stripe_customer = Stripe::Customer.create({

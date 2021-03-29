@@ -64,11 +64,12 @@ class FunnelsController < ApplicationController
             quantity: 1
           }
         end,
-      host: ENV.fetch('STRIPE_DOMAIN'),
+      host: "#{current_tenant.subdomain}.yunoo.io",
       metadata: {
         product_ids: cart_items.map { |item| item[:product].id }.join(', '),
         session_id: cart_items.map { |item| item[:session].id }.join(', ')
-      }
+      },
+      account: current_tenant
     ).perform
   end
 

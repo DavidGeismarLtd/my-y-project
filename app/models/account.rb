@@ -21,6 +21,7 @@ class Account < ApplicationRecord
   has_many :users
   has_many :administrators
   delegate :lms_client, to: :global_config
+  delegate :stripe_account, to: :global_config
 
   PLANS.each do |plan|
     define_method("is_#{plan}?") do
