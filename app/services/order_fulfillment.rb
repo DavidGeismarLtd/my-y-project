@@ -9,8 +9,9 @@
 
 # TODO: should be completely rethought to handle product session and default product
 class OrderFulfillment
-  def initialize(checkout_session)
+  def initialize(checkout_session, stripe_event)
     self.checkout_session = checkout_session
+    self.stripe_event = stripe_event
   end
 
   class << self
@@ -19,19 +20,15 @@ class OrderFulfillment
     end
   end
 
-  attr_accessor :checkout_session
+  attr_accessor :checkout_session, :stripe_event
 
   def perform
-    user = User.find_or_create_by!(email: checkout_session.customer_details.email)
+    user = User.find(checkout_session.metadata[:user_id])
     products = Product.find(checkout_session.metadata[:product_ids].split(','))
     session = Session.find(checkout_session.metadata[:session_id]) if checkout_session.metadata[:session_id]
     # TODO, add idempotency
-    user_360 = find_or_create_360_user(user)
-    user.update(learning_360_id: user_360._id) if user_360.present?
+    user.create_on_360 unless user.learning_360_id
     create_registrations(products, user, session)
-  rescue StandardError => e
-    Sentry.capture_exception(e)
-    raise e
   end
 
   private
@@ -46,9 +43,5 @@ class OrderFulfillment
         session: session
       )
     end
-  end
-
-  def find_or_create_360_user(user)
-    FindOrCreate360LearningUserService.call(user)
   end
 end

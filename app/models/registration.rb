@@ -24,7 +24,7 @@ class Registration < ApplicationRecord
   end
 
   def add_user_to_session
-    current_tenant.lms_client.add_user_to_session(
+    lms_client.add_user_to_session(
       session._id,
       user.email
     )
@@ -49,5 +49,11 @@ class Registration < ApplicationRecord
       program: program,
       user: user
     )
+  end
+
+  private
+
+  def lms_client
+    user.account.lms_client
   end
 end

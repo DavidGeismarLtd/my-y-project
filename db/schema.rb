@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_03_27_235359) do
+ActiveRecord::Schema.define(version: 2021_03_29_101757) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -443,6 +443,7 @@ ActiveRecord::Schema.define(version: 2021_03_27_235359) do
     t.datetime "confirmed_at"
     t.datetime "confirmation_sent_at"
     t.bigint "account_id"
+    t.string "learning_360_creation_status"
     t.index ["account_id"], name: "index_users_on_account_id"
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["email"], name: "index_users_on_email", unique: true

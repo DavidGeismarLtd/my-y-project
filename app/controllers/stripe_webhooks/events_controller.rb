@@ -16,13 +16,18 @@ class StripeWebhooks::EventsController < ApplicationController
     render status: 400, json: { error: 'Invalid signature' } and return
   rescue UnexpectedEventTypeError
     render status: 200, json: {} and return
+  rescue EventAlreadyProcessedError => e
+    Sentry.capture_message("EventAlreadyProcessedError : #{e.message}")
+    render status: 200, json: {} and return
   end
 
   private
 
   def handle_event(event)
-    stripe_event = StripeEvent.find_or_create_by(stripe_event_id: event['id'])
-    raise EventAlreadyProcessedError if stripe_event.processed_at.present?
+    stripe_event = StripeEvent.find_by(stripe_event_id: event['id'])
+    raise EventAlreadyProcessedError, "event_id: #{event['id']}" if stripe_event.present?
+
+    stripe_event = StripeEvent.create(stripe_event_id: event['id'])
 
     case event.type
     when 'payment_intent.succeeded'
@@ -31,7 +36,7 @@ class StripeWebhooks::EventsController < ApplicationController
     when 'checkout.session.completed'
       checkout_session = event.data.object
       Rails.logger.info 'Checkout Session was completed successfully!'
-      OrderFulfillment.perform(checkout_session)
+      OrderFulfillment.perform(checkout_session, stripe_event)
       Rails.logger.info 'Order success'
     else
       raise UnexpectedEventTypeError
