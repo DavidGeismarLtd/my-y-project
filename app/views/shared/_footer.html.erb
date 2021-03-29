@@ -1,35 +1,24 @@
 <div id="footer" class="relative text-gray-200 items-center pb-12 pt-24 bg-gradient-to-t from-gradient-start to-gradient-end">
   <div class="boxed grid lg:grid-cols-4 grid-cols-1 gap-8">
-    <div id="footer-logo-and-subtitle" class="z-30 mb-12">
+    <div id="footer-logo-and-subtitle" class="z-30 mb-12 lg:col-span-2">
       <%= link_to root_path, class:'block mb-8' do %>
-        <%= svg_logo('logo-white') %>
+        <%= svg_logo('platform_logo_with_brand_name_white') %>
       <% end %>
       <div class="subtitle-body-large text-white">Solutions e-learning pour accompagner votre développement professionnel</div>
     </div>
 
-    <div id="footer-programs" class="z-30 mb-12">
-      <%= link_to 'Nos formations', programs_path, class: "heading4 block mb-8" %>
-    </div>
 
-    <div id="footer-know-more" class="z-30 mb-12">
+    <div id="footer-know-more" class="z-30 mb-12 flex flex-col items-center justify-center">
       <div class="heading4 mb-8">En savoir plus</div>
       <%= link_to 'Notre mission', mission_path, class: "link mb-2 block" %>
-      <%= link_to 'Expertise Scientifique', expertise_path, class: "link mb-2 block" %>
+      <%= link_to 'Expertise', expertise_path, class: "link mb-2 block" %>
       <%= link_to 'Méthode Pédagogique', pedagogical_path, class: "link mb-2 block" %>
     </div>
 
-    <div id="footer-socials" class="z-30 mb-12">
+    <div id="footer-socials" class="z-30 mb-12 flex flex-col items-center justify-center">
       <div class="heading4 mb-8">Contacts</div>
       <%= link_to 'FAQ', faq_items_path, class: "link mb-2 block" %>
-      <%= link_to 'Contacter Ecommerce', contact_path, class: "link mb-2 block" %>
-      <div class="flex w-40 items-center">
-          <a href="https://fr-fr.facebook.com/Ecommerce/">
-            <%= svg_icon('facebook', 'stroke-current text-gray-200 w-12 h-12') %>
-          </a>
-          <a href="https://www.linkedin.com/company/Ecommerce ">
-            <%= svg_icon('linkedin', 'stroke-current text-gray-200 w-12 h-12') %>
-          </a>
-      </div>
+      <%= link_to "Contacter #{current_tenant.name.capitalize}", contact_path, class: "link mb-2 block" %>
     </div>
     <div id="boring-stuff" class="z-30 lg:col-span-4 col-span-1 text-center space-x-4">
       <%= link_to 'mentions légales', legal_notice_path, class: 'block lg:inline underline text-white mb-6' %>
