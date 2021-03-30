@@ -20,7 +20,7 @@ Rails.application.routes.draw do
 
   if Rails.env.production?
     # redirects to marketing website if root_subdomain
-    get '/', to: redirect(ENV['MARKETING_SITE'], status: 302), constraints: lambda { |request| (request.subdomain.blank? && request.domain != 'yunoo.io') || ['www', 'app'].include?(request.subdomain) && request.domain == 'yunoo.io' }
+    get '/', to: redirect(ENV['MARKETING_SITE'], status: 302), constraints: lambda { |request| request.domain == 'yunoo.io' && [nil, '', 'www', 'app'].include?(request.subdomain) }
   end
 
 
