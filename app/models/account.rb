@@ -11,6 +11,7 @@ class Account < ApplicationRecord
   belongs_to :account_owner, foreign_key: :account_owner_id, class_name: 'Administrator', inverse_of: 'ownable_account', optional: true
   validates :subdomain, :name, presence: true, uniqueness: true, format: /\A[a-zA-Z0-9]+[a-zA-Z0-9-._]*[a-zA-Z0-9]+\z/
   validates :email, presence: true, uniqueness: true, format: Devise.email_regexp
+  enum status: { created: 'created', deployed: 'deployed' }
   has_one :global_config
   has_many :plans_subscriptions, dependent: :nullify
   has_many :app_options_subscriptions

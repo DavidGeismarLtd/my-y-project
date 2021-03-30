@@ -84,6 +84,7 @@ class PlansSubscriptionsController < ApplicationController
     )
     account.create_page_and_fields
     admin.invite!
+    account.update(status: 'deployed')
   end
 
   def charge_subscription_day
