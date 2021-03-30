@@ -25,6 +25,9 @@
 @import './mobile-menu';
 
 /* direct_uploads.css */
+.trix-button-group--file-tools {
+  display: none;
+}
 
 *{
   --swiper-theme-color: #ce0166;

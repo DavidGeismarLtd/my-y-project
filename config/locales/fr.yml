@@ -111,10 +111,31 @@ fr:
       background_gradient_end: Couleur de fin de gradient
       learning_api_key: Clef API 360Learning
       learning_company_id: Id d'organisation 360Learning
+    argument:
+      description: Description
+      icon: Icone
+    ticket:
+      status: Status
+      email: Email
+      first_name: Prénom
+      last_name: Nom de famille
+      message: Message
+      company_name: Société
+      phone_number: Tel
+      required_expertise: Raison
+      user: Client
+      program: Parcours
+    session:
+      program: Parcours
+      hasUserLimit: Limite d'apprenants
+      userLimit: Nombre max d'apprenants
+      startDate: Date de début
+      endDate: Date de fin
     program:
       image_cover: Image de couverture
+      program_recommandation: Recommandation
       program_recommandation_id: Recommandation
-      session_scription_mode: Mode d'inscription à la session
+      session_subscription_mode: Mode d'inscription à la session
       upcoming_date: Date (à venir)
       argument_ids: Arguments
       featured: À l'affiche

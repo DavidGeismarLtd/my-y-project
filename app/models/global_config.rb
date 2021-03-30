@@ -18,7 +18,7 @@ class GlobalConfig < ApplicationRecord
   end
 
   def present_active_plan
-    active_plan.name
+    active_plan.name.capitalize
   end
 
   private

@@ -2,6 +2,7 @@ module Register
   class AccountInfosController < ApplicationController
     layout 'platform'
     skip_before_action :authenticate_user!
+
     def new
       # An instance of AccountInfo is created just the
       # same as you would for any Active Record object.
@@ -12,6 +13,7 @@ module Register
       # Again, an instance of AccountInfo is created
       # just the same as you would for any Active
       # Record object.
+
       @account_info = AccountInfo.new(account_info_params)
 
       # The valid? method is also called just the same
@@ -24,7 +26,7 @@ module Register
         session[:account_infos] = {
           'name' => @account_info.name,
           'email' => @account_info.email,
-          'subdomain' => @account_info.subdomain
+          'subdomain' => @account_info.subdomain.downcase
         }
 
         redirect_to new_register_account_plan_path

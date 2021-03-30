@@ -30,6 +30,8 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     brand_color
     background_gradient_start
     background_gradient_end
+    learning_company_id
+    learning_api_key
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
@@ -69,4 +71,8 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   # Overwrite this method to customize how authors are displayed
   # across all pages of the admin dashboard.
   #
+
+  def display_resource(_resource)
+    'Configuration globale'
+  end
 end
