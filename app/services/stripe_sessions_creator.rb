@@ -23,7 +23,7 @@ class StripeSessionsCreator
                                        metadata: @metadata,
                                        payment_intent_data: {
                                          application_fee_amount: ApplicationFeeCalculator.call(
-                                           current_tenant.current_month_revenue,
+                                           @account.current_month_revenue,
                                            total_amount
                                          )
                                        }
@@ -33,8 +33,8 @@ class StripeSessionsCreator
   private
 
   def total_amount
-    line_items.reduce do |total, item|
-      total + item[:amount] + item[:quantity]
+    @line_items.reduce(0) do |total, item|
+      total + item[:price_data][:unit_amount] * item[:quantity]
     end
   end
 

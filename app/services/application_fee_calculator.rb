@@ -19,7 +19,8 @@ class ApplicationFeeCalculator
 
   def perform
     find_commission_rate
-    (@commission_rate * @transaction_amount) / 100 + FIXED_FEE
+    fee = (@commission_rate * @transaction_amount) / 100 + FIXED_FEE
+    fee.to_i
   end
 
   private
