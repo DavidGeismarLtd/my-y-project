@@ -6,6 +6,8 @@ module AccountDropdownHelper
       items << { name: 'Se déconnecter', path: destroy_user_session_path, method: :delete }
     elsif !current_administrator
       items << { name: 'Se connecter', path: new_user_session_path }
+    elsif current_administrator
+      items << { name: 'Se déconnecter', path: destroy_administrator_session_path, method: :delete }
     end
     items
   end
