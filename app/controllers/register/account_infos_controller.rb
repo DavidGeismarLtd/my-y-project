@@ -6,6 +6,9 @@ module Register
     def new
       # An instance of AccountInfo is created just the
       # same as you would for any Active Record object.
+      if params[:stripe] == 'fail'
+        flash[:error] = "Une erreur s'est produite et votre compte stripe ne peut être créér. Merci de nous contacter pour régler le problème"
+      end
       @account_info = AccountInfo.new
     end
 

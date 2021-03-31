@@ -22,12 +22,21 @@ class StripeSessionsCreator
                                        submit_type: 'pay',
                                        metadata: @metadata,
                                        payment_intent_data: {
-                                         application_fee_amount: 123
+                                         application_fee_amount: ApplicationFeeCalculator.call(
+                                           current_tenant.current_month_revenue,
+                                           total_amount
+                                         )
                                        }
                                      }, { stripe_account: @account.stripe_account['id'] })
   end
 
   private
+
+  def total_amount
+    line_items.reduce do |total, item|
+      total + item[:amount] + item[:quantity]
+    end
+  end
 
   def format_for_stripe(line_items)
     line_items.map do |line_item|
