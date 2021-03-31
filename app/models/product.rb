@@ -12,4 +12,16 @@ class Product < ApplicationRecord
 
     0
   end
+
+  def deprecate_predecessors
+    Product
+      .where.not(id: id)
+      .where(
+        item_type: item.class.to_s,
+        item_id: item.id
+      )
+      .update_all(
+        deprecated: true
+      )
+  end
 end

@@ -24,9 +24,11 @@ class ProgramDashboard < Administrate::BaseDashboard
     position: Field::Number,
     created_at: Field::DateTime,
     updated_at: Field::DateTime,
-    publication_status: Field::Select.with_options(collection: Program.publication_statuses.keys),
+    present_publication_status: Field::String,
+    publication_status: Field::Select.with_options(collection: Program.present_publication_status_select),
     session_subscription_mode: Field::Select.with_options(collection: Program.session_subscription_modes.keys),
     upcoming_date: Field::Date,
+    present_active_product: Field::String,
     argument_ids: MultipleSelectField.with_options(
       searchable: false,
       display: :description

@@ -16,6 +16,10 @@ module Admin
     #   Foo.find_by!(slug: param)
     # end
 
+    def scoped_resource
+      resource_class.future
+    end
+
     # The result of this lookup will be available as `requested_resource`
 
     # Override this if you have certain roles that require a subset

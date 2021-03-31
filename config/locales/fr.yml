@@ -131,6 +131,7 @@ fr:
       userLimit: Nombre max d'apprenants
       startDate: Date de début
       endDate: Date de fin
+      argument_ids: Arguments
     program:
       image_cover: Image de couverture
       program_recommandation: Recommandation
@@ -151,6 +152,12 @@ fr:
       created_at: Date de création
       updated_at: Date d'édition
       author_id: Formateur
+      present_publication_status: Status
+      present_active_product: Prix
+      publication_statuses:
+        published: Publié
+        draft: Brouillon
+        upcoming: À venir
     administrator:
       email: Email
       password: Mot de passe

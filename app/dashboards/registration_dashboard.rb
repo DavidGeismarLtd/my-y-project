@@ -26,7 +26,6 @@ class RegistrationDashboard < Administrate::BaseDashboard
     user
     session_start_date
     session_end_date
-    id
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
@@ -35,7 +34,6 @@ class RegistrationDashboard < Administrate::BaseDashboard
     user
     session_start_date
     session_end_date
-    id
   ].freeze
 
   # FORM_ATTRIBUTES

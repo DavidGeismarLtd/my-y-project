@@ -16,6 +16,27 @@ module Admin
     #   Foo.find_by!(slug: param)
     # end
 
+    def create
+      resource = resource_class.new(resource_params)
+      authorize_resource(resource)
+
+      if resource.save
+        resource.deprecate_predecessors
+        redirect_to(
+          [namespace, resource],
+          notice: translate_with_resource('create.success')
+        )
+      else
+        render :new, locals: {
+          page: Administrate::Page::Form.new(dashboard, resource)
+        }
+      end
+    end
+
+    def scoped_resource
+      resource_class.for_sale
+    end
+
     # The result of this lookup will be available as `requested_resource`
 
     # Override this if you have certain roles that require a subset

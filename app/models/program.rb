@@ -79,6 +79,22 @@ class Program < ApplicationRecord
     lowest_price_sessions.present? ? lowest_price_sessions : price_in_euros
   end
 
+  def present_publication_status
+    I18n.t("activerecord.attributes.program.publication_statuses.#{publication_status}")
+  end
+
+  def present_active_product
+    if active_product
+      "#{active_product.price_in_euros} €"
+    else
+      'NA €'
+    end
+  end
+
+  def self.present_publication_status_select
+    Program.publication_statuses.map { |k, v| [I18n.t("activerecord.attributes.program.publication_statuses.#{k}"), v] }
+  end
+
   # remove free
   def lowest_price_sessions
     sessions.map do |session|

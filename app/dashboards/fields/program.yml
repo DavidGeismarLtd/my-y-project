@@ -4,34 +4,37 @@ collection:
     - author
     - goals
     - program_recommandation
-    - publication_status
+    - present_publication_status
     - session_subscription_mode
     - upcoming_date
     - position
+    - present_active_product
   essential:
     - title
     - author
     - goals
     - program_recommandation
-    - publication_status
+    - present_publication_status
     - session_subscription_mode
     - upcoming_date
     - position
+    - present_active_product
   premium:
     - title
     - author
     - goals
     - program_recommandation
-    - publication_status
+    - present_publication_status
     - session_subscription_mode
     - upcoming_date
     - position
+    - present_active_product
   site:
     - featured
 show_page:
   basic:
     - title
-    - publication_status
+    - present_publication_status
     - image_cover
     - headline
     - description
@@ -39,11 +42,10 @@ show_page:
     - argument_ids
     - duration_in_hours
     - author
-    - created_at
-    - updated_at
+    - present_active_product
   essential:
     - title
-    - publication_status
+    - present_publication_status
     - image_cover
     - headline
     - description
@@ -56,9 +58,11 @@ show_page:
     - session_subscription_mode
     - upcoming_date
     - program_recommandation
+    - present_active_product
+    - present_active_product
   premium:
     - title
-    - publication_status
+    - present_publication_status
     - image_cover
     - headline
     - description
@@ -71,6 +75,7 @@ show_page:
     - session_subscription_mode
     - upcoming_date
     - program_recommandation
+    - present_active_product
   site:
     - featured
 form:
