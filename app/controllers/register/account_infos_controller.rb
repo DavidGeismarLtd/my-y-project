@@ -9,7 +9,11 @@ module Register
       if params[:stripe] == 'fail'
         flash[:error] = "Une erreur s'est produite et votre compte stripe ne peut être créér. Merci de nous contacter pour régler le problème"
       end
-      @account_info = AccountInfo.new
+      @account_info = AccountInfo.new(
+        name: session[:account_infos]['name'],
+        email: session[:account_infos]['email'],
+        subdomain: session[:account_infos]['subdomain']
+      )
     end
 
     def create
