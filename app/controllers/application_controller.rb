@@ -1,7 +1,8 @@
 # frozen_string_literal: true
 
 class ApplicationController < ActionController::Base
-  set_current_tenant_by_subdomain_or_domain(:account, :subdomain, :domain)
+  set_current_tenant_through_filter
+  before_action :set_current_tenant_by_subdomain_and_domain
   before_action :store_user_location!, if: :storable_location?
   before_action :authenticate_user!
   rescue_from Pundit::NotAuthorizedError, with: :user_not_authorized
@@ -12,6 +13,18 @@ class ApplicationController < ActionController::Base
     else
       super
     end
+  end
+
+  def set_current_tenant_by_subdomain_and_domain
+    current_account = if request.domain != ENV['APP_DOMAIN']
+                        Account.find_by(
+                          domain: request.domain,
+                          subdomain: request.subdomain
+                        )
+                      else
+                        Account.find_by(subdomain: request.subdomain)
+                      end
+    set_current_tenant(current_account)
   end
 
   # Its important that the location is NOT stored if:

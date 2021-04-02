@@ -6,8 +6,10 @@
 # you're free to overwrite the RESTful controller actions.
 module Admin
   class UnauthorizedPlanError < StandardError; end
+  # admin application controller
   class ApplicationController < Administrate::ApplicationController
-    set_current_tenant_by_subdomain_or_domain(:account, :subdomain, :domain)
+    set_current_tenant_through_filter
+    before_action :set_current_tenant_by_subdomain_and_domain
     before_action :authenticate_administrator
     rescue_from UnauthorizedPlanError, with: :upgrade_plan_error
 
@@ -17,6 +19,18 @@ module Admin
       unless current_tenant.account_owner == current_administrator || current_tenant.administrators.include?(current_administrator)
         redirect_to root_url, alert: "Vous n'avez pas les droits d'accès"
       end
+    end
+
+    def set_current_tenant_by_subdomain_and_domain
+      current_account = if request.domain != ENV['APP_DOMAIN']
+                          Account.find_by(
+                            domain: request.domain,
+                            subdomain: request.subdomain
+                          )
+                        else
+                          Account.find_by(subdomain: request.subdomain)
+                        end
+      set_current_tenant(current_account)
     end
 
     def upgrade_plan_error
