@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_03_31_172424) do
+ActiveRecord::Schema.define(version: 2021_04_02_202042) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -22,7 +22,7 @@ ActiveRecord::Schema.define(version: 2021_03_31_172424) do
     t.string "subdomain"
     t.integer "account_owner_id"
     t.string "email"
-    t.string "domain"
+    t.string "domain", default: "lvh.me"
     t.string "status", default: "created"
     t.integer "total_revenue", default: 0
     t.integer "current_month_revenue", default: 0

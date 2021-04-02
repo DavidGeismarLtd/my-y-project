@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+# application controller
 class ApplicationController < ActionController::Base
   set_current_tenant_through_filter
   before_action :set_current_tenant_by_subdomain_and_domain
@@ -16,14 +17,10 @@ class ApplicationController < ActionController::Base
   end
 
   def set_current_tenant_by_subdomain_and_domain
-    current_account = if request.domain != ENV['APP_DOMAIN']
-                        Account.find_by(
-                          domain: request.domain,
-                          subdomain: request.subdomain
-                        )
-                      else
-                        Account.find_by(subdomain: request.subdomain)
-                      end
+    current_account = Account.find_by(
+      domain: request.domain,
+      subdomain: request.subdomain
+    )
     set_current_tenant(current_account)
   end
 
