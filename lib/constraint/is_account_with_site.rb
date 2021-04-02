@@ -6,12 +6,16 @@ module Constraint
     def matches?(request)
       account = Account.find_by(
         domain: request.domain,
-        subdomain: request.subdomain
+        subdomain: subdomain
       )
 
       return false unless account
 
       account.has_active_site?
+    end
+
+    def subdomain
+      request.subdomain.present? ? request.subdomain : nil
     end
   end
 end

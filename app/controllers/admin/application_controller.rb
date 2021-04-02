@@ -24,9 +24,13 @@ module Admin
     def set_current_tenant_by_subdomain_and_domain
       current_account = Account.find_by(
         domain: request.domain,
-        subdomain: request.subdomain
+        subdomain: subdomain
       )
       set_current_tenant(current_account)
+    end
+
+    def subdomain
+      request.subdomain.present? ? request.subdomain : nil
     end
 
     def upgrade_plan_error
