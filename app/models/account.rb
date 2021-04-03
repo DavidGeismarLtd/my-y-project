@@ -9,7 +9,8 @@ class Account < ApplicationRecord
   ].freeze
   include EditablePageSupport
   belongs_to :account_owner, foreign_key: :account_owner_id, class_name: 'Administrator', inverse_of: 'ownable_account', optional: true
-  validates :subdomain, :name, presence: true, uniqueness: true, format: /\A[a-zA-Z0-9]+[a-zA-Z0-9-._]*[a-zA-Z0-9]+\z/
+  validates :subdomain, presence: true, format: /\A[a-zA-Z0-9]+[a-zA-Z0-9-._]*[a-zA-Z0-9]+\z/, uniqueness: { scope: :domain }
+  validates :name, presence: true
   validates :email, presence: true, uniqueness: true, format: Devise.email_regexp
   enum status: { created: 'created', deployed: 'deployed' }
   has_one :global_config

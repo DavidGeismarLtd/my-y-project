@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_04_02_202042) do
+ActiveRecord::Schema.define(version: 2021_04_03_091412) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -27,6 +27,7 @@ ActiveRecord::Schema.define(version: 2021_04_02_202042) do
     t.integer "total_revenue", default: 0
     t.integer "current_month_revenue", default: 0
     t.index ["account_owner_id"], name: "index_accounts_on_account_owner_id"
+    t.index ["subdomain", "domain"], name: "index_accounts_on_subdomain_and_domain", unique: true
   end
 
   create_table "active_storage_attachments", force: :cascade do |t|
