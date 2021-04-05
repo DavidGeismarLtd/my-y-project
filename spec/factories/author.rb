@@ -1,5 +1,6 @@
 FactoryBot.define do
   factory :author do
+    association :account
     first_name { 'Paul' }
     last_name { 'Matout' }
     headline { 'Super dentiste' }

@@ -1,13 +1,19 @@
 require 'rails_helper'
 
 RSpec.describe CallbackFormSubmissionsController, type: :controller, vcr: { record: :new_episodes } do
-  describe '.create' do
-    let(:program) { create(:program) }
-    context 'on failure' do
-      it 'notifies Sentry' do
-        allow(CallbackFormSubmissionService).to receive(:perform).and_raise
-        expect(Sentry).to receive(:capture_exception).once
-        post :create, params: {
+  describe '#create' do
+    let(:account) { create(:account) }
+    let(:author) { create(:author, account: account) }
+    let(:program) { create(:program, account: account, author: author) }
+    let(:subject) do
+      post :create, params: params
+    end
+    before do
+      allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
+    end
+    context 'with valid params' do
+      let(:params) do
+        {
           callback_form_submission: {
             first_name: 'toto',
             last_name: 'toto',
@@ -19,20 +25,26 @@ RSpec.describe CallbackFormSubmissionsController, type: :controller, vcr: { reco
             required_expertise: 'administrative'
           }
         }
-        expect(flash[:error]).to eq "Votre message n'a pas pu être envoyé."
+      end
+      it 'creates a ticket' do
+        expect { subject }.to change(Ticket, :count).by(1)
+      end
+
+      it 'shows success message' do
+        subject
+        expect(flash[:success]).to eq 'Votre message a bien été envoyé à notre équipe, nous reviendrons vers vous rapidement'
+      end
+
+      it 'redirects to the program page' do
+        expect(subject).to redirect_to(program_path(program.id))
       end
     end
-
-    context 'on success' do
-      it 'redirects to home page' do
-        active_product = double(price_in_euros: 4500)
-        allow(program).to receive(:active_product).and_return(active_product)
-        allow(Program).to receive(:find).and_return(program)
-        post :create, params: {
+    context 'with invalid params' do
+      let(:params) do
+        {
           callback_form_submission: {
             first_name: 'toto',
             last_name: 'toto',
-            email: 'toto@toto.com',
             message: 'toto',
             phone_number: '0612345678',
             program_id: program.id,
@@ -40,7 +52,13 @@ RSpec.describe CallbackFormSubmissionsController, type: :controller, vcr: { reco
             required_expertise: 'administrative'
           }
         }
-        expect(flash[:success]).to eq 'Votre message a bien été envoyé à notre équipe, nous reviendrons vers vous rapidement'
+      end
+      it 'shows error message' do
+        subject
+        expect(flash[:error]).to eq 'Email doit être rempli(e)'
+      end
+      it 'renders program#show' do
+        expect(subject).to render_template('programs/show')
       end
     end
   end

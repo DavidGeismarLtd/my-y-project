@@ -1,5 +1,16 @@
 Rails.application.routes.draw do
-  # For details on the DSL available within this file, see https://guides.rubyonrails.org/routing.html
+  # redirects to marketing website if root_subdomain
+  # ACCOUNT CREATION
+  constraints(Constraint::IsYunooPlatform.new) do
+    get '/', to: redirect(ENV['MARKETING_SITE'], status: 302)
+    namespace :register do
+      resources :account_infos, only: %i[new create], path: ''
+      resources :account_plans, only: %i[new create]
+      resources :account_options, only: %i[new]
+      resources :accounts, only:  [:create]
+    end
+    get 'subscriptions/success', to: 'plans_subscriptions#success_redirect'
+  end
   namespace :admin do
     resources :programs do
       post '/import_360', on: :collection, action: :import_360
@@ -17,23 +28,6 @@ Rails.application.routes.draw do
     resources :global_configs
     root to: 'users#index'
   end
-
-  if Rails.env.production?
-    # redirects to marketing website if root_subdomain
-    get '/', to: redirect(ENV['MARKETING_SITE'], status: 302), constraints: lambda { |request| request.domain == 'yunoo.io' && [nil, '', 'www', 'app'].include?(request.subdomain) }
-  end
-
-
-  # ACCOUNT CREATION
-  ActsAsTenant.without_tenant do
-    namespace :register do
-      resources :account_infos, only: %i[new create], path: '', constraints: lambda { |request| request.subdomain.blank? || ['www', 'app'].include?(request.subdomain) }
-      resources :account_plans, only: %i[new create], constraints: lambda { |request| request.subdomain.blank? || ['www', 'app'].include?(request.subdomain) }
-      resources :account_options, only: %i[new], constraints: lambda { |request| request.subdomain.blank? || ['www', 'app'].include?(request.subdomain) }
-      resources :accounts, only:  [:create], constraints: lambda { |request| request.subdomain.blank? || ['www', 'app'].include?(request.subdomain) }
-    end
-  end
-  get 'subscriptions/success', to: 'plans_subscriptions#success_redirect'
 
   constraints(Constraint::IsPremiumAccount.new) do
     devise_for(
@@ -78,10 +72,10 @@ Rails.application.routes.draw do
   get '/merci', to: 'static_pages#thank_you', as: 'thank_you'
 
   constraints(Constraint::IsAccountWithSite.new) do
+    root to: 'static_pages#home'
     resources :custom_direct_uploads, only: [:create]
     resources :faq_items, only: [:index], path: 'faq'
     get '/contact', to: 'contact_form_submissions#new', as: :contact
-    root to: 'static_pages#home'
     get '/mentions-legales', to: 'static_pages#legal_notice', as: 'legal_notice'
     get '/conditions-generales', to: 'static_pages#terms', as: 'terms'
     get '/politique-de-confidentialite', to: 'static_pages#confidentiality', as: 'confidentiality'
@@ -92,6 +86,4 @@ Rails.application.routes.draw do
     get '/reglement-interieur', to: 'static_pages#house_rules', as: :house_rules
     resources :contact_form_submissions, only: [:create]
   end
-
-  get '/', to: redirect(ENV['MARKETING_SITE'], status: 302)
 end

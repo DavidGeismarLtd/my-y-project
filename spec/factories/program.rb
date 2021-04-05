@@ -4,7 +4,7 @@ FactoryBot.define do
   factory :program do
     sequence(:title) { |n| "Formation #{n}" }
     association :author
-    association :category
+    association :account
     headline { Faker::Company.bs }
     description { Faker::Company.bs }
     duration_in_hours { (5..50).to_a.sample }
@@ -35,6 +35,18 @@ FactoryBot.define do
 
     trait :masterclass do
       association :category, :masterclass
+    end
+
+    trait :premium_account do
+      association :account, :premium
+    end
+
+    trait :essential_account do
+      association :account, :essential
+    end
+
+    trait :basic_account do
+      association :account, :basic
     end
 
     trait :with_product do

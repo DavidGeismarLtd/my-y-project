@@ -2,23 +2,19 @@ class CallbackFormSubmissionsController < ApplicationController
   skip_before_action :authenticate_user!, only: %i[create]
 
   def create
-    cbfs = CallbackFormSubmission.new(callback_form_submission_params)
-    if cbfs.valid?
+    @callback_form_submission = CallbackFormSubmission.new(callback_form_submission_params)
+    if @callback_form_submission.valid?
       # simple create in database
-      Ticket.create(
+      Ticket.create!(
         callback_form_submission_params.merge(user_id: current_user&.id)
       )
       flash[:success] = 'Votre message a bien été envoyé à notre équipe, nous reviendrons vers vous rapidement'
-      redirect_back fallback_location: root_path and return
+      redirect_to program_path(@callback_form_submission.program_id)
     else
-      @program = Program.find(callback_form_submission_params[:program_id])
+      flash[:error] = @callback_form_submission.errors.full_messages.join('</br>')
+      @program = Program.find(@callback_form_submission.program_id)
       render 'programs/show'
     end
-  rescue StandardError => e
-    flash[:error] = "Votre message n'a pas pu être envoyé."
-    Sentry.capture_exception(e)
-
-    redirect_back fallback_location: program_path(callback_form_submission_params[:program_id])
   end
 
   private
