@@ -24,7 +24,7 @@ class OrderFulfillment
 
   def perform
     user = User.find(checkout_session.metadata[:user_id])
-    update_account(user.account, stripe_event.data.object.amount_received)
+    update_account(user.account, stripe_event.data['object']['amount_total'])
     products = Product.find(checkout_session.metadata[:product_ids].split(','))
     session = Session.find(checkout_session.metadata[:session_id]) if checkout_session.metadata[:session_id]
     # TODO, add idempotency
@@ -36,7 +36,7 @@ class OrderFulfillment
 
   def update_account(account, amount_received)
     account.total_revenue += amount_received
-    account.current_month_revenue += stripe_event.data.object.amount_received
+    account.current_month_revenue += amount_received
     account.save
   end
 
