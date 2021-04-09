@@ -24,14 +24,17 @@ RSpec.describe 'Buy a Program', type: :feature, vcr: { record: :new_episodes } d
 
   context 'When the user is not signed up' do
     context 'on product page' do
-      it 'opens the stripe checkout', wip: true do
-        Capybara.app_host = 'http://test-program.lvh.me'
+      # within_subdomain :mysubdomain do
+      it 'opens the stripe checkout' do
+        allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
+        Capybara.app_host = 'http://mysubdomain.lvh.me'
         visit program_path(id: program.id)
         find('#buy-cta-desktop').click
         fill_signup
         fill_stripe_checkout
       end
     end
+    # end
   end
 
   context 'When the user is signed in' do
@@ -39,7 +42,7 @@ RSpec.describe 'Buy a Program', type: :feature, vcr: { record: :new_episodes } d
     context 'on product page' do
       it 'does not ask for sign up' do
         login_as user
-        visit program_path(id: program.id)
+        visit program_path(subdomain: 'my-subdomain', id: program.id)
         find('#buy-cta-desktop').click
         fill_stripe_checkout
       end
@@ -50,7 +53,7 @@ RSpec.describe 'Buy a Program', type: :feature, vcr: { record: :new_episodes } d
     let!(:user) { create(:user, account: account, password: 'this is secret', password_confirmation: 'this is secret') }
     context 'on product page' do
       it 'ask for sign up' do
-        visit program_path(id: program.id)
+        visit program_path(subdomain: 'my-subdomain', id: program.id)
         find('#buy-cta-desktop').click
         within 'div#devise-links' do
           click_on 'Se connecter'

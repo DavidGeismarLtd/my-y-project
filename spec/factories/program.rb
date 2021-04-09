@@ -88,6 +88,7 @@ FactoryBot.define do
           :session,
           account: program.account,
           program: program,
+          account: program.account,
           lms_data: {
             startDate: 1.day.from_now.iso8601(3),
             endDate: 1.month.from_now.iso8601(3)
@@ -97,9 +98,10 @@ FactoryBot.define do
           :session,
           account: program.account,
           program: program,
+          account: program.account,
           lms_data: {
-            startDate: 1.day.from_now.iso8601(3),
-            endDate: 1.month.from_now.iso8601(3)
+            startDate: 2.day.from_now.iso8601(3),
+            endDate: 2.month.from_now.iso8601(3)
           }
         )
       end

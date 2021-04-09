@@ -46,7 +46,7 @@ heroku pg:copy yunoo-staging::DATABASE_URL DATABASE_URL -a e-commerce-360-essent
 
 #How to create a new session on 360Learning
 
-Tableau de bord > session de parcours > selectionner votre session > optio
+Tableau de bord > session de parcours > selectionner votre session > options avancées
 
 #How to generate a wildcard certificate using certbot
 https://medium.com/@saurabh6790/generate-wildcard-ssl-certificate-using-lets-encrypt-certbot-273e432794d7
@@ -62,3 +62,5 @@ https://medium.com/@saurabh6790/generate-wildcard-ssl-certificate-using-lets-enc
 - SSO is ok
 - I can publish a program
 - I can buy a program in any of the modes (session selectable - auto)
+# how to add ssl for a new custom domain
+https://stackoverflow.com/questions/36851571/how-do-you-install-a-letsencrypt-ssl-certificate-on-heroku
