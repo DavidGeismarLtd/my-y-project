@@ -23,6 +23,10 @@ module SingleSignOn
       user.account.global_config.learning_company_id
     end
 
+    def sso_secret
+      user.account.global_config.learning_sso_secret
+    end
+
     def token
       exp = Time.now.to_i + 4 * 3600
       payload = {
@@ -32,7 +36,7 @@ module SingleSignOn
         email: user.email,
         expiresIn: exp
       }
-      JWT.encode payload, ENV['SSO_SECRET'], 'HS256', { typ: 'JWT' }
+      JWT.encode payload, sso_secret, 'HS256', { typ: 'JWT' }
     end
   end
 end
