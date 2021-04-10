@@ -3,20 +3,24 @@
 module SingleSignOn
   # generates the sso redirect url
   class RedirectService
-    def self.redirect_url(resource)
-      new(resource).url
+    def self.redirect_url(user)
+      new(user).url
     end
 
     def url
-      "#{ENV['LMS_BASE_URL']}search/learningItems?company=#{ENV['LEARNING_COMPANY_ID']}&jwt=#{token}"
+      "#{ENV['LMS_BASE_URL']}search/learningItems?company=#{lms_company_id}&jwt=#{token}"
     end
 
     private
 
-    attr_accessor :resource
+    attr_accessor :user
 
-    def initialize(resource)
-      self.resource = resource
+    def initialize(user)
+      self.user = user
+    end
+
+    def lms_company_id
+      user.account.global_config.learning_company_id
     end
 
     def token
@@ -24,8 +28,8 @@ module SingleSignOn
       payload = {
         # compusory fields
         iat: DateTime.now.to_i,
-        jti: resource.id,
-        email: resource.email,
+        jti: user.id,
+        email: user.email,
         expiresIn: exp
       }
       JWT.encode payload, ENV['SSO_SECRET'], 'HS256', { typ: 'JWT' }
