@@ -43,7 +43,7 @@
           <% @program.arguments.each do |argument| %>
             <div class="flex mb-4">
               <div class="mr-4">
-                <%= svg_icon(argument.icon, [], 26, 26, "none", <%= site_config&.base_text_color %>) %>
+                <%= svg_icon(argument.icon, [], 26, 26, "none", site_config&.base_text_color) %>
               </div>
               <div class="text-gray-200">
                 <%= argument.description %>
@@ -66,7 +66,7 @@
       <h2 class="heading3 mb-8">Description de la formation</h2>
       <div class="mb-8 max-w-prose prose"><%= sanitize @program.description %></div>
       <div class="flex flex-wrap mb-8">
-        <div class="pink-bullets w-full pb-8 lg:pb-0">
+        <div class="bullets w-full pb-8 lg:pb-0">
           <h3 class="heading3 mb-6">Objectifs</h3>
           <%= sanitize @program.goals %>
         </div>
