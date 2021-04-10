@@ -79,7 +79,7 @@
         <h2 class="heading2">L'expert</h2>
         <div class="flex mb-8 items-center">
           <div class="overflow-hidden rounded-full flex-shrink-0">
-            <%= image_tag(avatar_url(@program.author), class: "h-24 w-24") %>
+            <%= avatar(@author, "h-24 w-24") %>
           </div>
           <div class="pl-4">
             <div class="font-bold"><%= @program.author&.full_name %></div>

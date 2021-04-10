@@ -20,7 +20,7 @@
         </div>
         <div class="flex mb-2 items-center">
           <div class="overflow-hidden rounded-full h-18 w-18 flex-shrink-0">
-            <%= image_tag(avatar_url(program.author)) %>
+            <%= avatar(program.author) %>
           </div>
           <div class="pl-4">
             <div class="font-bold"><%= program&.author&.full_name %></div>
