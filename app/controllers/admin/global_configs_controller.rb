@@ -28,6 +28,11 @@ module Admin
     #     resource_class.with_less_stuff
     #   end
     # end
+
+    def show_search_bar?
+      false
+    end
+
     def valid_action?(name, resource = resource_class)
       %w[new delete].exclude?(name.to_s) && super
     end

@@ -2,6 +2,7 @@
 
 require 'administrate/base_dashboard'
 
+# TODO: fin a way to enable search on lms_data
 class SessionDashboard < Administrate::BaseDashboard
   # ATTRIBUTE_TYPES
   # a hash that describes the type of each of the model's fields.
@@ -15,10 +16,18 @@ class SessionDashboard < Administrate::BaseDashboard
       searchable: true,
       searchable_fields: ['title']
     ),
-    hasUserLimit: Field::Boolean,
-    userLimit: Field::Number,
-    startDate: Field::Date,
-    endDate: Field::Date,
+    hasUserLimit: Field::Boolean.with_options(
+      searchable: false
+    ),
+    userLimit: Field::Number.with_options(
+      searchable: false
+    ),
+    startDate: Field::Date.with_options(
+      searchable: false
+    ),
+    endDate: Field::Date.with_options(
+      searchable: false
+    ),
     argument_ids: MultipleSelectField.with_options(
       searchable: false,
       display: :description

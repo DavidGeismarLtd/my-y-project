@@ -10,7 +10,10 @@ class RegistrationDashboard < Administrate::BaseDashboard
   # which determines how the attribute is displayed
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
-    user: Field::BelongsTo,
+    user: Field::BelongsTo.with_options(
+      searchable: true,
+      searchable_fields: ['email']
+    ),
     session: Field::BelongsTo,
     id: Field::Number,
     session_start_date: Field::DateTime,
