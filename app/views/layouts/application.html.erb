@@ -34,12 +34,17 @@
         }
 
       <% end %>
+      <% if site_config&.brand_color %>
+        .text-brand-500 {
+          color: <%= site_config&.brand_color %>
+        }
+        .bg-brand-500 {
+          background: <%= site_config&.brand_color %>
+        }
+      <% end %>
       <% if site_config&.base_text_color %>
         * {
           color: <%= site_config&.base_text_color %> !important
-        }
-        .text-brand-500 {
-          color: <%= site_config&.base_text_color %>
         }
       <% end %>
       <% if site_config&.background_gradient_start.present? && site_config&.background_gradient_end.present?  %>
