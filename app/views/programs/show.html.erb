@@ -43,7 +43,7 @@
           <% @program.arguments.each do |argument| %>
             <div class="flex mb-4">
               <div class="mr-4">
-                <%= svg_icon(argument.icon, [], 26, 26, "none", "white") %>
+                <%= svg_icon(argument.icon, [], 26, 26, "none", <%= site_config&.base_text_color %>) %>
               </div>
               <div class="text-gray-200">
                 <%= argument.description %>
