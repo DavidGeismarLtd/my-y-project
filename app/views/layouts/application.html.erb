@@ -27,13 +27,19 @@
 
   <body>
     <style media="screen">
-      <% if site_config&.brand_color %>
+      <% if site_config&.btn_background_color %>
         .btn {
-          background: <%= site_config&.brand_color %> !important;
+          background: <%= site_config&.btn_background_color %> !important;
+          color: <%= site_config&.btn_text_color %> !important;
         }
 
+      <% end %>
+      <% if site_config&.base_text_color %>
+        * {
+          color: <%= site_config&.base_text_color %> !important
+        }
         .text-brand-500 {
-          color: <%= site_config&.brand_color %>
+          color: <%= site_config&.base_text_color %>
         }
       <% end %>
       <% if site_config&.background_gradient_start.present? && site_config&.background_gradient_end.present?  %>
@@ -41,7 +47,7 @@
           --gradient-from-color: <%= site_config&.background_gradient_start %>
         }
 
-        .from-gradient-end {
+        .to-gradient-end {
           --gradient-to-color: <%= site_config&.background_gradient_end %>
         }
       <% end %>

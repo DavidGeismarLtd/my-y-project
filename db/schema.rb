@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_04_10_075614) do
+ActiveRecord::Schema.define(version: 2021_04_10_091329) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -203,6 +203,9 @@ ActiveRecord::Schema.define(version: 2021_04_10_075614) do
     t.text "learning_api_key_ciphertext"
     t.text "learning_company_id_ciphertext"
     t.text "learning_sso_secret_ciphertext"
+    t.string "btn_background_color"
+    t.string "btn_text_color"
+    t.string "base_text_color"
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin

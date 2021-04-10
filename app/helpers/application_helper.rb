@@ -16,11 +16,11 @@ module ApplicationHelper
   end
 
   def carousel_background_gradient_start
-    site_config.background_gradient_start || '#0575E6'
+    site_config.background_gradient_start.present? ? site_config.background_gradient_start : '#0575E6'
   end
 
   def carousel_background_gradient_end
-    "#{site_config.background_gradient_end}CC" || '#021b79CC'
+    site_config.background_gradient_end.present? ? "#{site_config.background_gradient_end}CC" : '#021b79CC'
   end
 
   def resource

@@ -17,7 +17,10 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     learning_api_key: Field::String,
     learning_company_id: Field::String,
     learning_sso_secret: Field::String,
-    present_active_plan: Field::String
+    present_active_plan: Field::String,
+    btn_background_color: Field::String,
+    btn_text_color: Field::String,
+    base_text_color: Field::String
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -31,9 +34,9 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     brand_color
     background_gradient_start
     background_gradient_end
-    learning_company_id
-    learning_sso_secret
-    learning_api_key
+    btn_background_color
+    btn_text_color
+    base_text_color
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
@@ -44,6 +47,9 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     brand_color
     background_gradient_start
     background_gradient_end
+    btn_background_color
+    btn_text_color
+    base_text_color
   ].freeze
 
   # FORM_ATTRIBUTES
@@ -54,6 +60,9 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     brand_color
     background_gradient_start
     background_gradient_end
+    btn_background_color
+    btn_text_color
+    base_text_color
     learning_api_key
     learning_company_id
     learning_sso_secret
