@@ -16,6 +16,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     background_gradient_end: Field::String,
     learning_api_key: Field::String,
     learning_company_id: Field::String,
+    learning_sso_secret: Field::String,
     present_active_plan: Field::String
   }.freeze
 
@@ -31,6 +32,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     background_gradient_start
     background_gradient_end
     learning_company_id
+    learning_sso_secret
     learning_api_key
   ].freeze
 
@@ -54,6 +56,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     background_gradient_end
     learning_api_key
     learning_company_id
+    learning_sso_secret
   ].freeze
 
   # COLLECTION_FILTERS

@@ -111,6 +111,7 @@ fr:
       background_gradient_end: Couleur de fin de gradient
       learning_api_key: Clef API 360Learning
       learning_company_id: Id d'organisation 360Learning
+      learning_sso_secret: Secret SSO
     argument:
       description: Description
       icon: Icone
