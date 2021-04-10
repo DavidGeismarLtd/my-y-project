@@ -12,7 +12,7 @@ module ApplicationHelper
   end
 
   def site_config
-    @site_config ||= GlobalConfig.first
+    @site_config ||= current_tenant.global_config
   end
 
   def carousel_background_gradient_start
