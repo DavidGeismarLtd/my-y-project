@@ -105,6 +105,8 @@ fr:
         signed_up_but_unconfirmed: Un email de confirmation vous a été envoyé, merci de confirmer votre compte pour pouvoir vous connectez
   common: &commons
     global_config:
+      font_css_rule: Typo règle css
+      font_href: Lien typo
       present_active_plan: Plan
       brand_color: Couleur de marque
       base_text_color: Couleur de base texte

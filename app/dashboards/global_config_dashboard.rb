@@ -14,6 +14,8 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     brand_color: Field::String,
     background_gradient_start: Field::String,
     background_gradient_end: Field::String,
+    font_href: Field::String,
+    font_css_rule: Field::String,
     learning_api_key: Field::String,
     learning_company_id: Field::String,
     learning_sso_secret: Field::String,
@@ -50,6 +52,8 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     btn_background_color
     btn_text_color
     base_text_color
+    font_href
+    font_css_rule
   ].freeze
 
   # FORM_ATTRIBUTES
@@ -66,6 +70,8 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     learning_api_key
     learning_company_id
     learning_sso_secret
+    font_href
+    font_css_rule
   ].freeze
 
   # COLLECTION_FILTERS

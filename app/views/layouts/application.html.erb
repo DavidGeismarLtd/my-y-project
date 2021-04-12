@@ -11,8 +11,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
-
-    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <% if site_config&.font_href %>
+      <link rel="preconnect" href="<%= site_config.font_href %>" rel="stylesheet">
+    <% else %>
+      <link rel="preconnect" href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <% end %>
     <%= favicon_link_tag 'favicon.svg' %>
     <%= stylesheet_pack_tag 'application' %>
     <%= stylesheet_pack_tag 'swiper' %>
@@ -27,33 +30,39 @@
 
   <body>
     <style media="screen">
+      <% if site_config&.font_css_rule %>
+        * {
+          font-family: <%= raw site_config.font_css_rule %>
+        }
+
+      <% end %>
       <% if site_config&.btn_background_color %>
         .btn {
-          background: <%= site_config&.btn_background_color %> !important;
-          color: <%= site_config&.btn_text_color %> !important;
+          background: <%= raw site_config&.btn_background_color %> !important;
+          color: <%= raw site_config&.btn_text_color %> !important;
         }
 
       <% end %>
       <% if site_config&.brand_color %>
         .text-brand-500 {
-          color: <%= site_config&.brand_color %>
+          color: <%= raw site_config&.brand_color %>
         }
         .bg-brand-500 {
-          background: <%= site_config&.brand_color %>
+          background: <%= raw site_config&.brand_color %>
         }
       <% end %>
       <% if site_config&.base_text_color %>
         * {
-          color: <%= site_config&.base_text_color %> !important
+          color: <%= raw site_config&.base_text_color %> !important
         }
       <% end %>
       <% if site_config&.background_gradient_start.present? && site_config&.background_gradient_end.present?  %>
         .from-gradient-start {
-          --gradient-from-color: <%= site_config&.background_gradient_start %>
+          --gradient-from-color: <%= raw site_config&.background_gradient_start %>
         }
 
         .to-gradient-end {
-          --gradient-to-color: <%= site_config&.background_gradient_end %>
+          --gradient-to-color: <%= raw site_config&.background_gradient_end %>
         }
       <% end %>
 
