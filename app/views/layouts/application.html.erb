@@ -11,10 +11,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
-    <% if site_config&.font_href %>
-      <link rel="preconnect" href="<%= site_config.font_href %>" rel="stylesheet">
+    <% if site_config&.font_href.present? %>
+      <link href="<%= site_config.font_href %>" rel="stylesheet">
     <% else %>
-      <link rel="preconnect" href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;300;400;500;700;800;900&display=swap" rel="stylesheet">
+      <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;300;400;500;700;800;900&display=swap" rel="stylesheet">
     <% end %>
     <% if site_config&.app_favicon&.attached? %>
       <link rel="shortcut icon" href="<%= url_for(site_config.app_favicon) %>" />
@@ -34,20 +34,19 @@
 
   <body>
     <style media="screen">
-      <% if site_config&.font_css_rule %>
+      <% if site_config&.font_css_rule.present? %>
         * {
           font-family: <%= raw site_config.font_css_rule %>
-        }
-
+        } *
       <% end %>
-      <% if site_config&.btn_background_color %>
+      <% if site_config&.btn_background_color.present? %>
         .btn {
           background: <%= raw site_config&.btn_background_color %> !important;
           color: <%= raw site_config&.btn_text_color %> !important;
         }
 
       <% end %>
-      <% if site_config&.brand_color %>
+      <% if site_config&.brand_color.present? %>
         .text-brand-500 {
           color: <%= raw site_config&.brand_color %>
         }
@@ -55,7 +54,7 @@
           background: <%= raw site_config&.brand_color %>
         }
       <% end %>
-      <% if site_config&.base_text_color %>
+      <% if site_config&.base_text_color.present? %>
         * {
           color: <%= raw site_config&.base_text_color %> !important
         }
