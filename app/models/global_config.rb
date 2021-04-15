@@ -7,6 +7,7 @@ class GlobalConfig < ApplicationRecord
   encrypts :learning_sso_secret
   validate :check_record, on: :create # please not that validate in this case is singular
   has_one_attached :app_logo
+  has_one_attached :app_favicon
   validate :correct_app_logo_mime_type
   belongs_to :account
   delegate :active_plan, to: :account

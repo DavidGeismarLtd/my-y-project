@@ -16,7 +16,11 @@
     <% else %>
       <link rel="preconnect" href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;300;400;500;700;800;900&display=swap" rel="stylesheet">
     <% end %>
-    <%= favicon_link_tag 'favicon.svg' %>
+    <% if site_config&.app_favicon&.attached? %>
+      <link rel="shortcut icon" href="<%= url_for(site_config.app_favicon) %>" />
+    <% else %>
+      <%= favicon_link_tag 'favicon.svg' %>
+    <% end %>
     <%= stylesheet_pack_tag 'application' %>
     <%= stylesheet_pack_tag 'swiper' %>
 

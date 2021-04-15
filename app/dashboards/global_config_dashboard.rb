@@ -11,6 +11,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
     app_logo: Field::ActiveStorage,
+    app_favicon: Field::ActiveStorage,
     brand_color: Field::String,
     background_gradient_start: Field::String,
     background_gradient_end: Field::String,
@@ -33,6 +34,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   COLLECTION_ATTRIBUTES = %i[
     present_active_plan
     app_logo
+    app_favicon
     brand_color
     background_gradient_start
     background_gradient_end
@@ -46,6 +48,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   SHOW_PAGE_ATTRIBUTES = %i[
     present_active_plan
     app_logo
+    app_favicon
     brand_color
     background_gradient_start
     background_gradient_end
@@ -61,6 +64,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
     app_logo
+    app_favicon
     brand_color
     background_gradient_start
     background_gradient_end
