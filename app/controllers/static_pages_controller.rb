@@ -49,7 +49,7 @@ class StaticPagesController < ApplicationController
     editables_config = {
       value: @editable_fields
     }
-    @editables = EditableFieldsCollection.new(editables_config)
+    @editables = EditabeFieldsCollection.new(editables_config)
   end
 
   def thank_you
