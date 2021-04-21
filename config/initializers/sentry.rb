@@ -2,6 +2,15 @@ if Rails.env.production?
   Sentry.init do |config|
     config.dsn = ENV['SENTRY_DSN']
 
+    config.send_default_pii = true
+    # report exceptions rescued by ActionDispatch::ShowExceptions or ActionDispatch::DebugExceptions middlewares
+    # the default value is true
+    config.rails.report_rescued_exceptions = true
+
+    # this gem also provides a new breadcrumb logger that accepts instrumentations from ActiveSupport
+    # it's not activated by default, but you can enable it with
+    config.breadcrumbs_logger = [:active_support_logger]
+
     # To activate performance monitoring, set one of these options.
     # We recommend adjusting the value in production:
     config.traces_sample_rate = 0.5
