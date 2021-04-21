@@ -73,6 +73,7 @@ Rails.application.routes.draw do
 
   constraints(Constraint::IsAccountWithSite.new) do
     root to: 'static_pages#home'
+
     resources :custom_direct_uploads, only: [:create]
     resources :faq_items, only: [:index], path: 'faq'
     get '/contact', to: 'contact_form_submissions#new', as: :contact
@@ -85,5 +86,8 @@ Rails.application.routes.draw do
     get '/financement-formations', to: 'static_pages#financing', as: :financing
     get '/reglement-interieur', to: 'static_pages#house_rules', as: :house_rules
     resources :contact_form_submissions, only: [:create]
+  end
+  constraints(Constraint::IsAccountWithoutSite.new) do
+    root to: 'programs#index', as: :root_without_site
   end
 end
