@@ -14,6 +14,7 @@ class Account < ApplicationRecord
   validates :email, presence: true, uniqueness: true, format: Devise.email_regexp
   enum status: { created: 'created', deployed: 'deployed' }
   has_one :global_config
+  has_many :programs, dependent: :nullify
   has_many :plans_subscriptions, dependent: :nullify
   has_many :app_options_subscriptions
   has_many :app_options, through: :app_options_subscriptions

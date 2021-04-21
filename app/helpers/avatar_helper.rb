@@ -1,7 +1,7 @@
 module AvatarHelper
   def avatar(author, klasses = nil)
     if author&.avatar&.attached?
-      image_tag(avatar_url(@program.author), class: klasses)
+      image_tag(avatar_url(author), class: klasses)
     else
       image_tag('user_icon.png', class: klasses)
     end
