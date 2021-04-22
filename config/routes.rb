@@ -70,6 +70,7 @@ Rails.application.routes.draw do
   resources :programs, only: %i[index show], path: 'formations'
   match '/checkout', to: 'funnels#checkout', via: %i[get post]
   get '/merci', to: 'static_pages#thank_you', as: 'thank_you'
+  get '/stripe_account_links/generate', to: 'stripe_account_links#generate_link', as: :generate_stripe_account_link
 
   constraints(Constraint::IsAccountWithSite.new) do
     root to: 'static_pages#home'

@@ -72,7 +72,7 @@ class PlansSubscriptionsController < ApplicationController
 
     account_link = Stripe::AccountLink.create({
                                                 account: stripe_account.id,
-                                                refresh_url: new_register_account_plan_url(stripe: 'fail'),
+                                                refresh_url: generate_stripe_account_link_url(stripe_account_id: stripe_account.id),
                                                 return_url: ENV['MARKETING_SITE'],
                                                 type: 'account_onboarding'
                                               })
