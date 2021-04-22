@@ -72,7 +72,11 @@ class PlansSubscriptionsController < ApplicationController
 
     account_link = Stripe::AccountLink.create({
                                                 account: stripe_account.id,
-                                                refresh_url: generate_stripe_account_link_url(stripe_account_id: stripe_account.id),
+                                                refresh_url: generate_stripe_account_link_url(
+                                                  stripe_account_id: stripe_account['id'],
+                                                  domain: 'app.yunoo.io',
+                                                  subdomain: nil
+                                                ),
                                                 return_url: ENV['MARKETING_SITE'],
                                                 type: 'account_onboarding'
                                               })
