@@ -30,6 +30,15 @@ ActiveRecord::Schema.define(version: 2021_05_04_123426) do
     t.index ["subdomain", "domain"], name: "index_accounts_on_subdomain_and_domain", unique: true
   end
 
+  create_table "accounts_learning_management_systems", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "learning_management_system_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["account_id"], name: "index_accounts_learning_management_systems_on_account_id"
+    t.index ["learning_management_system_id"], name: "lms"
+  end
+
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -251,7 +260,9 @@ ActiveRecord::Schema.define(version: 2021_05_04_123426) do
     t.datetime "updated_at", precision: 6, null: false
     t.jsonb "gcl_links", default: {}
     t.string "status", default: "active"
+    t.bigint "learning_management_system_id"
     t.index ["account_id"], name: "index_plans_subscriptions_on_account_id"
+    t.index ["learning_management_system_id"], name: "index_plans_subscriptions_on_learning_management_system_id"
     t.index ["plan_id"], name: "index_plans_subscriptions_on_plan_id"
   end
 
@@ -296,6 +307,7 @@ ActiveRecord::Schema.define(version: 2021_05_04_123426) do
     t.string "session_subscription_mode", default: "auto"
     t.integer "program_recommandation_id"
     t.bigint "account_id"
+    t.bigint "learning_management_system_id"
     t.index ["account_id"], name: "index_programs_on_account_id"
     t.index ["author_id"], name: "index_programs_on_author_id"
     t.index ["category_id"], name: "index_programs_on_category_id"
@@ -319,6 +331,7 @@ ActiveRecord::Schema.define(version: 2021_05_04_123426) do
     t.datetime "updated_at", precision: 6, null: false
     t.bigint "program_id"
     t.bigint "account_id"
+    t.bigint "learning_management_system_id"
     t.index ["account_id"], name: "index_sessions_on_account_id"
     t.index ["lms_data"], name: "index_sessions_on_lms_data", using: :gin
     t.index ["program_id"], name: "index_sessions_on_program_id"

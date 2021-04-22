@@ -22,6 +22,10 @@ Rails.application.routes.draw do
     end
     get 'subscriptions/success', to: 'plans_subscriptions#success_redirect'
   end
+
+  namespace :super_admins do
+    resources :users
+  end
   namespace :admin do
     resources :programs do
       post '/import_360', on: :collection, action: :import_360
@@ -40,6 +44,8 @@ Rails.application.routes.draw do
     resources :app_styles
     root to: 'users#index'
   end
+
+  devise_for(:super_admins)
 
   constraints(Constraint::IsPremiumAccount.new) do
     devise_for(

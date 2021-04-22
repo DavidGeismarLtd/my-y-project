@@ -4,7 +4,7 @@
     <%= link_to "Se connecter", new_session_path(resource_name), class: "inline-block link mt-4" %><br />
   <% end %>
 
-  <%- if controller_name != 'registrations' %>
+  <%- if devise_mapping.registerable? && controller_name != 'registrations' %>
     <span class="mr-2">Pas encore client ?</span>
     <%= link_to "Créer un compte", new_registration_path(resource_name), class: "inline-block link mt-4" %><br />
   <% end %>
