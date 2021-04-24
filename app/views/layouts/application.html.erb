@@ -17,7 +17,8 @@
       <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;300;400;500;700;800;900&display=swap" rel="stylesheet">
     <% end %>
     <% if site_config&.app_favicon&.attached? %>
-      <link rel="shortcut icon" href="<%= polymorphic_url(site_config.app_favicon, protocol: 'https') %>" />
+    <%# polymorphic_url(site_config.app_favicon, protocol: 'https')  %>
+      <link rel="shortcut icon" href="<%= url_for(site_config.app_favicon) %>" />
     <% else %>
       <%= favicon_link_tag 'favicon.svg' %>
     <% end %>
