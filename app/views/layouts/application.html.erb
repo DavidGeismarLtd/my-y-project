@@ -18,7 +18,7 @@
     <% end %>
     <% if site_config&.app_favicon&.attached? %>
     <%# polymorphic_url(site_config.app_favicon, protocol: 'https')  %>
-      <link rel="shortcut icon" href="<%= url_for(site_config.app_favicon) %>" />
+      <link rel="shortcut icon" href="<%= cloudinary_url(site_config.app_favicon, secure: true) %>" />
     <% else %>
       <%= favicon_link_tag 'favicon.svg' %>
     <% end %>
