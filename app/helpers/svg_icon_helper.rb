@@ -1,5 +1,6 @@
 module SvgIconHelper
-  def svg_icon(name, classes = '', width = nil, height = nil, fill = 'none', stroke = '')
+  def svg_icon(name, classes = '', width = nil, height = nil, fill = 'none', stroke = '#FFFF')
+    stroke = stroke.present? ? stroke : '#FFFF'
     svg_str = File.read(
       File.join(
         Rails.root,
@@ -13,7 +14,6 @@ module SvgIconHelper
 
     parsed_html = Nokogiri::HTML.parse(svg_str)
     svg_node = parsed_html.css('svg').first
-
     set_attributes(
       svg_node,
       {

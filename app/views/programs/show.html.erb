@@ -12,7 +12,7 @@
       <!-- En tête ---->
     <div class="w-full lg:w-2/3 pr-4 order-1">
       <div class="rounded-lg overflow-hidden mb-8 pb-red-500 pb-64 relative">
-        <%= image_tag(url_for_image(@program, :image_cover), class: "object-cover w-full h-full absolute top-0") %>
+        <%= image_tag(url_for_image(@program, :image_cover, height: 256, quality: 'auto', crop: 'scale'), class: "object-cover w-full h-full absolute top-0") %>
       </div>
       <h1 class="heading1 mt-1"><%= @program.title.strip %></h1>
       <h2 class="subtitle-body-large mb-8"><%= @program.headline.strip %></h2>
@@ -42,7 +42,7 @@
           <% @program.arguments.each do |argument| %>
             <div class="flex mb-4">
               <div class="mr-4">
-                <%= svg_icon(argument.icon, [], 26, 26, "none", site_config&.base_text_color) %>
+                <%= svg_icon(argument.icon, [], 26, 26, "none", site_config.base_text_color ) %>
               </div>
               <div class="text-gray-200">
                 <%= argument.description %>

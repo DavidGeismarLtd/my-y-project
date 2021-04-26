@@ -7,8 +7,8 @@ module EditableHelper
     'editable-image' if current_administrator
   end
 
-  def url_for_image(field, image_method = :image)
-    return url_for(field.send(image_method)) if field.send(image_method).attached?
+  def url_for_image(field, image_method = :image, options = {})
+    return cl_image_path(field.send(image_method).key, options) if field.send(image_method).attached?
 
     Program::DEFAULT_IMG_COVER
   end
