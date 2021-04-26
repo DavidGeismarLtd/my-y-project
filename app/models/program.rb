@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 class Program < ApplicationRecord
+  DEFAULT_IMG_COVER = 'https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg'
   acts_as_tenant(:account)
   belongs_to :account
   include Lms::Program

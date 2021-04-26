@@ -10,7 +10,7 @@ module EditableHelper
   def url_for_image(field, image_method = :image)
     return url_for(field.send(image_method)) if field.send(image_method).attached?
 
-    'https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg'
+    Program::DEFAULT_IMG_COVER
   end
 
   # def cloudinary_path(field, image_method = :image)

@@ -80,7 +80,8 @@ class FunnelsController < ApplicationController
   end
 
   def image_cover_url(cart_item)
-    cart_item[:product].item.image_cover.attached? ? url_for(cart_item.item.image_cover) : 'http://localhost:3000/rails/active_storage/blobs/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBWlk9IiwiZXhwIjpudWxsLCJwdXIiOiJibG9iX2lkIn19--db730d4664e684fec32f469b90e78ddd458b0916/104069601_l.jpg'
+    program = cart_item[:product].item
+    program.image_cover.attached? ? program.image_cover.service_url : Program::DEFAULT_IMG_COVER
   end
 
   def find_or_create_stripe_customer
