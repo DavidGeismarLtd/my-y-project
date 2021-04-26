@@ -1,27 +1,36 @@
 require 'rails_helper'
 
 RSpec.describe 'Buy a Program', type: :feature, vcr: { record: :new_episodes } do
-  let(:category) { create(:category, :masterclass) }
-  let!(:program_page) { create(:page, name: 'program') }
-
+  let(:account) { create(:account, :with_active_premium_plan, subdomain: 'test-program') }
+  let(:global_config) { create(:global_config, account: account) }
+  let!(:program_page) { create(:page, account: account, name: 'program') }
+  let(:author) { create(:author, account: account) }
   let(:program) do
     create(
       :program,
       :published,
       :with_product,
       :with_future_sessions,
-      category: category
+      account: account,
+      author: author
     )
   end
+
+  before do
+    allow_any_instance_of(ApplicationHelper).to receive(:site_config).and_return(global_config)
+  end
+
   context 'When the user is not signed up' do
     context 'on product page' do
       it 'opens the stripe checkout' do
+        Capybara.app_host = 'http://test-program.lvh.me'
         visit program_path(id: program.id)
         find('#buy-cta-desktop').click
+        binding.pry
         expect(page).to have_content('Créer un compte')
-
+        binding.pry
         fill_signup
-        fill_billing_address
+        binding.pry
         fill_stripe_checkout
       end
     end

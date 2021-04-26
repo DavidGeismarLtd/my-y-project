@@ -47,7 +47,7 @@ Rails.application.configure do
 
   config.consider_all_requests_local = false
 
-  config.action_dispatch.show_exceptions = true
+  config.action_dispatch.show_exceptions = false
 
 
   # Raises error for missing translations.

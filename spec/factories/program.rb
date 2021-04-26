@@ -51,9 +51,16 @@ FactoryBot.define do
 
     trait :with_product do
       after(:create) do |program|
-        create(:product, item: program)
+        create(:product, item: program, account: program.account)
       end
     end
+
+    trait :with_author do
+      after(:create) do |program|
+        create(:author, account: program.account)
+      end
+    end
+
     trait :with_lms_data do
       lms_data do
         {
@@ -66,14 +73,16 @@ FactoryBot.define do
       after(:create) do |program|
         create(
           :session,
+          account: program.account,
           program: program,
           lms_data: {
             startDate: '2021-12-31T16:08:37.470Z',
-            endDate: '2022-02-31T16:08:37.470Z'
+            endDate: '2022-02-19T16:08:37.470Z'
           }
         )
         create(
           :session,
+          account: program.account,
           program: program,
           lms_data: {
             startDate: '2021-02-03T16:08:37.470Z',

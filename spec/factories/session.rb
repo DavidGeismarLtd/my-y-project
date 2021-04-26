@@ -1,6 +1,7 @@
 FactoryBot.define do
   factory :session do
     association :program
+    association :account
 
     trait :open_for_registrations do
       lms_data do

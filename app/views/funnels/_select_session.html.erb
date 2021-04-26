@@ -10,7 +10,7 @@
       </div>
       <div class="session-prices">
         <% sessions.each do |session| %>
-          <div class='hidden session-price w-full text-center' id="product-<%= session.active_product.id %>-session-<%= session.id %>">
+          <div class='hidden session-price w-full text-center' id="product-<%= session.active_product&.id %>-session-<%= session.id %>">
             <div>Prix : <span class='text-brand-500 text-md'><%=  session_price(session) %></span></div>
             <div class="mt-4  flex flex-col items-center">
               <h3 class='text-md'>Les avantages :</h3>
