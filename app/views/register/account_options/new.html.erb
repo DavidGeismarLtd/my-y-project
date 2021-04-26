@@ -14,17 +14,20 @@
   <div class='flex w-full flex-col md:flex-row justify-around plans'>
     <div class='flex w-full flex-col md:flex-row options'>
       <% AppOption.find_each do |app_option| %>
-        <div class="flex flex-col justify-center  items-center hover:bg-brand-500 hover:text-white p-2 cursor-pointer relative option">
-          <%= f.check_box(:app_options, { multiple: true, class: 'absolute z-10 w-full h-full option-checkbox opacity-0 cursor-pointer'}, app_option.id) %>
-          <i class="fas fa-cloud text-4xl"></i>
-          <span class='text-xl'><%= app_option.name %></span>
+        <div class="flex flex-col items-center">
+          <div class="flex flex-col justify-center  items-center hover:bg-brand-500 hover:text-white p-2 cursor-pointer relative option">
+            <%= f.check_box(:app_options, { multiple: true, class: 'absolute z-10 w-full h-full option-checkbox opacity-0 cursor-pointer'}, app_option.id) %>
+            <i class="fas fa-cloud text-4xl"></i>
+            <span class='text-xl'><%= app_option.name %></span>
+          </div>
+          <%= link_to 'En savoir plus', "#{ENV['MARKETING_SITE']}##{app_option.name}", class: 'hover:underline', target: 'blank' %>
         </div>
       <% end %>
     </div>
   </div>
   <div class="actions mt-2">
     <%= link_to "Précédent", new_register_account_plan_path, class: "actions btn bg-gray-900 inline-block mt-4" %>
-    <%= f.submit "Valider", class: "actions btn btn-brand-500 inline-block mt-4" %>
+    <%= f.submit "Suivant", class: "actions btn btn-brand-500 inline-block mt-4" %>
   </div>
 <% end %>
 <% content_for :head do %>

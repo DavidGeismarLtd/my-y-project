@@ -8,6 +8,12 @@ module Register
     end
 
     def create
+      if params[:register_account_plan].nil?
+        flash[:alert] = 'Vous devez sélectionner un plan'
+        @account_plan = AccountPlan.new
+        render :new and return
+      end
+
       @account_plan = AccountPlan.new(account_plan_params)
 
       if @account_plan.valid?
