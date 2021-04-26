@@ -69,7 +69,7 @@ class FunnelsController < ApplicationController
             quantity: 1
           }
         end,
-      host: "#{current_tenant.subdomain}.yunoo.io",
+      host: app_host,
       metadata: {
         user_id: current_user.id,
         product_ids: cart_items.map { |item| item[:product].id }.join(', '),

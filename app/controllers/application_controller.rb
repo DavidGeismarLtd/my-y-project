@@ -37,6 +37,11 @@ class ApplicationController < ActionController::Base
     request.get? && is_navigational_format? && !devise_controller? && !request.xhr?
   end
 
+  def app_host
+    port = Rails.env.development? ? ':3000' : nil
+    "#{current_tenant.subdomain}.#{current_tenant.domain}#{port}"
+  end
+
   def store_user_location!
     # :user is the scope we are authenticating
     store_location_for(:user, request.fullpath)

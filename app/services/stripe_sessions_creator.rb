@@ -17,7 +17,7 @@ class StripeSessionsCreator
                                        line_items: @line_items,
                                        mode: 'payment',
                                        success_url: Rails.application.routes.url_helpers.thank_you_url(host: @host),
-                                       cancel_url: Rails.application.routes.url_helpers.root_url(host: @host),
+                                       cancel_url: cancel_url,
                                        locale: LOCALE,
                                        submit_type: 'pay',
                                        metadata: @metadata,
@@ -31,6 +31,11 @@ class StripeSessionsCreator
   end
 
   private
+
+  def cancel_url
+    program = Product.find(@metadata[:product_ids]).item
+    Rails.application.routes.url_helpers.program_url(program.id, host: @host)
+  end
 
   def total_amount
     @line_items.reduce(0) do |total, item|
