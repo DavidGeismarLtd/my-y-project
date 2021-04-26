@@ -5,6 +5,11 @@ class FunnelsController < ApplicationController
   include Cart
 
   def checkout
+    if current_administrator
+      flash[:notice] = "Vous ne pouvez pas acheter de formation en tant qu'administrateur"
+      program = Product.find(add_to_cart_params.first[:product_id]).item
+      redirect_to program_path(program.id) and return
+    end
     case @checkout.current_step
     when :sign_up
       store_user_location!

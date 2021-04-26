@@ -11,7 +11,7 @@ class Checkout
 
   def steps_conditions
     {
-      sign_up: :initial_step,
+      sign_up: customer.nil?,
       ready_to_checkout: customer.present?
     }
   end
@@ -30,8 +30,8 @@ class Checkout
   end
 
   def passing_steps
-    steps_conditions.select do |_k, v|
-      [:initial_step, true].include?(v)
+    steps_conditions.select do |_step, condition|
+      condition == true
     end.keys
   end
 

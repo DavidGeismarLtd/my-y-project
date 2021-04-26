@@ -138,7 +138,7 @@ ActiveRecord::Schema.define(version: 2021_04_12_092803) do
     t.text "bio"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.string "email", default: "pedagogie@ecommerce-premium.com"
+    t.string "email", default: "pedagogie@yunoo.com"
     t.boolean "scientific_committee", default: false
     t.bigint "account_id"
     t.index ["account_id"], name: "index_authors_on_account_id"
