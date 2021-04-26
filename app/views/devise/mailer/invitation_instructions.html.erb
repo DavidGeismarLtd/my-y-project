@@ -13,7 +13,7 @@
   <p><%= link_to "Accepter l'invitation", accept_invitation_url(@resource, subdomain: @resource.ownable_account.subdomain, invitation_token: @token) %></p>
   <!-- resource is an invited admin -->
 <% elsif @resource.is_a?(Administrator) %>
-  <p>Vous avez été invité à rejoindre <%= @resource.account.name.capitalize %></p>
+  <p>Vous avez été invité à rejoindre <%= @resource.account.name.capitalize %> en tant qu'administrateur.</p>
   <p><%= link_to "Accepter l'invitation", accept_invitation_url(@resource, subdomain: @resource.account.subdomain, invitation_token: @token) %></p>
 <% end %>
 <p>L’équipe <%= @resource.account.name.capitalize %></p>
