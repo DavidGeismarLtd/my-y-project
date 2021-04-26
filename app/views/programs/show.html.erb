@@ -1,5 +1,5 @@
 <% title "Formation #{@program.title}" %>
-<div class="h-24 w-full bottom-0 bg-brand-400 flex justify-around items-center lg:hidden fixed z-50 show-on-scroll transition-opacity duration-500 ease-in" id="buy-me-mobile">
+<div class="h-24 w-full bottom-0 bg-brand-500 flex justify-around items-center lg:hidden fixed z-50 show-on-scroll transition-opacity duration-500 ease-in" id="buy-me-mobile">
   <div class="text-gray-200 text-lg">
     <%= program_price_format(@program) %>
   </div>
@@ -24,7 +24,7 @@
       <div class="relative bg-gradient-to-b from-gradient-start to-gradient-end rounded-lg p-8 mb-8">
         <div class="absolute top-0 left-0 right-0 bottom-0 bg-cover bg-center bg-nor-repeat z-0 bg-fabric"></div>
         <%= program_next_session_tag(@program) %>
-        <div class="hidden lg:block text-gray-200 subtitle-body-large text-4xl font-light mb-10 z-10">
+        <div class="text-gray-200 subtitle-body-large text-4xl font-light mb-10 z-10">
           <% if @program.session_subscription_mode_selectable? %>
             <div>
               <%= program_price_format(@program) %> <span class='text-md absolute'>*</span>

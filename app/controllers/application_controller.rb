@@ -4,6 +4,7 @@
 class ApplicationController < ActionController::Base
   set_current_tenant_through_filter
   before_action :set_current_tenant_by_subdomain_and_domain
+  before_action :set_global_editables
   before_action :store_user_location!, if: :storable_location?
   before_action :authenticate_user!
   rescue_from Pundit::NotAuthorizedError, with: :user_not_authorized
@@ -35,6 +36,18 @@ class ApplicationController < ActionController::Base
   # - The request is an Ajax request as this can lead to very unexpected behaviour.
   def storable_location?
     request.get? && is_navigational_format? && !devise_controller? && !request.xhr?
+  end
+
+  def set_global_editables
+    return if @global_editables
+
+    global_editables = Page.find_by(name: 'all')
+                           .editable_fields
+                           .where.not(kind: %w[background_image image])
+
+    @global_editables = EditableFieldsCollection.new(
+      value: global_editables
+    )
   end
 
   def app_host

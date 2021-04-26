@@ -29,18 +29,14 @@ class StaticPagesController < ApplicationController
     @scientific_committee = Author.az_sorted.includes([{ avatar_attachment: :blob }])
     @editables =
       EditableFieldsCollection.new(
-        {
-          value: @editable_fields
-        }
+        value: @editable_fields
       )
   end
 
   def our_mission
     @editables =
       EditableFieldsCollection.new(
-        {
-          value: @editable_fields
-        }
+        value: @editable_fields
       )
   end
 
@@ -55,9 +51,7 @@ class StaticPagesController < ApplicationController
   def thank_you
     @editables =
       EditableFieldsCollection.new(
-        {
-          value: @editable_fields
-        }
+        value: @editable_fields
       )
     empty_cart
   end
