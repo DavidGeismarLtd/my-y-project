@@ -1,12 +1,12 @@
 <p>Bonjour </p>
   <!-- resource is a invited client -->
 <% if @resource.is_a?(User) %>
-  <p>Vous avez été invité à rejoindre yunoo, pour accéder à votre formation.</p>
+  <p>Vous avez été invité à rejoindre <%= @resource.account.name.capitalize %>, pour accéder à votre formation.</p>
   <!-- checking if resource is the creator of the account -->
 <% elsif @resource.is_a?(Administrator) && @resource.ownable_account %>
   <p>Félicitation pour votre subscription au plan <%= @resource.ownable_account.plans.first.name %></p>
   <% if @resource.ownable_account.global_config&.stripe_account_link["url"] %>
-    <p>Veuillez finaliser la création de votre compte stripe <%= link_to "ici", @resource.ownable_account.global_config.stripe_account_link["url"] %></p>
+    <p>Veuillez finaliser la création de votre compte Stripe <%= link_to "ici", @resource.ownable_account.global_config.stripe_account_link["url"] %></p>
   <% end %>
   <p> Votre e-shop est désormais disponible à l'addresse <%= admin_root_url(subdomain: @resource.ownable_account.subdomain) %></p>
   <p>Veuillez d'abord accepter l'invitation et renseignez votre mot de passe</p>
@@ -16,4 +16,4 @@
   <p>Vous avez été invité à rejoindre <%= @resource.account.name.capitalize %></p>
   <p><%= link_to "Accepter l'invitation", accept_invitation_url(@resource, subdomain: @resource.account.subdomain, invitation_token: @token) %></p>
 <% end %>
-<p>L’équipe Ecommerce</p>
+<p>L’équipe <%= @resource.account.name.capitalize %></p>
