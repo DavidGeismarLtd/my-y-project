@@ -10,6 +10,7 @@ class Session < ApplicationRecord
   has_many :registrations
   store_accessor :lms_data, :_id, :startDate, :endDate, :hasUserLimit, :userLimit
   scope :future, -> { where('(lms_data::jsonb->> ?) > ?', 'startDate', Time.now) }
+  scope :future_end_date, -> { where('(lms_data::jsonb->> ?) > ?', 'endDate', Time.now) }
   scope :passed, -> { where('(lms_data::jsonb->> ?) < ?', 'startDate', Time.now) }
   scope :unlimited_user, -> { where('lms_data @> ?', '{"hasUserLimit": false}') }
   scope :open_for_new_registrations, -> { future }

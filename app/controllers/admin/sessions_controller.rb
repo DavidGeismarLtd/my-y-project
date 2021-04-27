@@ -20,7 +20,11 @@ module Admin
     end
 
     def scoped_resource
-      resource_class.future
+      resource_class.future_end_date
+    end
+
+    def valid_action?(name, resource = resource_class)
+      %w[new].exclude?(name.to_s) && super
     end
 
     # The result of this lookup will be available as `requested_resource`

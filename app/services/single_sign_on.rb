@@ -8,7 +8,7 @@ module SingleSignOn
     end
 
     def url
-      "#{ENV['LMS_BASE_URL']}search/learningItems?company=#{lms_company_id}&jwt=#{token}"
+      "#{lms_base_url}search/learningItems?company=#{lms_company_id}&jwt=#{token}"
     end
 
     private
@@ -19,12 +19,20 @@ module SingleSignOn
       self.user = user
     end
 
+    def lms_base_url
+      global_config.lms_base_url
+    end
+
     def lms_company_id
-      user.account.global_config.learning_company_id
+      global_config.learning_company_id
     end
 
     def sso_secret
-      user.account.global_config.learning_sso_secret
+      global_config.learning_sso_secret
+    end
+
+    def global_config
+      @global_config ||= user.account.global_config
     end
 
     def token

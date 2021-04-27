@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_04_12_092803) do
+ActiveRecord::Schema.define(version: 2021_04_27_214636) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -165,6 +165,9 @@ ActiveRecord::Schema.define(version: 2021_04_12_092803) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.bigint "account_id"
+    t.string "link_text"
+    t.string "link_href"
+    t.string "method"
     t.index ["account_id"], name: "index_editable_fields_on_account_id"
     t.index ["page_id"], name: "index_editable_fields_on_page_id"
   end
@@ -208,6 +211,7 @@ ActiveRecord::Schema.define(version: 2021_04_12_092803) do
     t.string "base_text_color"
     t.string "font_href"
     t.string "font_css_rule"
+    t.string "lms_base_url"
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin

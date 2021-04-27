@@ -20,6 +20,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     learning_api_key: Field::String,
     learning_company_id: Field::String,
     learning_sso_secret: Field::String,
+    lms_base_url: Field::String,
     present_active_plan: Field::String,
     btn_background_color: Field::String,
     btn_text_color: Field::String,
@@ -32,6 +33,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   # By default, it's limited to four items to reduce clutter on index pages.
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
+    lms_base_url
     present_active_plan
     app_logo
     app_favicon
@@ -46,6 +48,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
+    lms_base_url
     present_active_plan
     app_logo
     app_favicon
@@ -73,6 +76,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     base_text_color
     learning_api_key
     learning_company_id
+    lms_base_url
     learning_sso_secret
     font_href
     font_css_rule
