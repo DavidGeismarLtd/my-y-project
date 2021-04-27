@@ -13,16 +13,18 @@
           <div class='hidden session-price w-full text-center' id="product-<%= session.active_product&.id %>-session-<%= session.id %>">
             <div>Prix : <span class='text-brand-500 text-md'><%=  session_price(session) %></span></div>
             <div class="mt-4  flex flex-col items-center">
-              <h3 class='text-md'>Les avantages :</h3>
-              <% session.arguments.each do |argument| %>
-                <div class="flex mb-4 mt-2">
-                  <div class="mr-4">
-                    <%= svg_icon(argument.icon, [], 26, 26, "none", "black") %>
+              <% if session.arguments.present? %>
+                <h3 class='text-md'>Les avantages :</h3>
+                <% session.arguments.each do |argument| %>
+                  <div class="flex mb-4 mt-2">
+                    <div class="mr-4">
+                      <%= svg_icon(argument.icon, [], 26, 26, "none", "black") %>
+                    </div>
+                    <div>
+                      <%= argument.description %>
+                    </div>
                   </div>
-                  <div>
-                    <%= argument.description %>
-                  </div>
-                </div>
+                <% end %>
               <% end %>
             </div>
           </div>
