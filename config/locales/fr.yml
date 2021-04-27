@@ -34,10 +34,12 @@ fr:
       user:
         updated: "Votre mot de passe a été changé. Vous êtes maintenant connecté."
     confirmations:
-      send_instructions: "Vous allez recevoir un courriel avec des instructions pour confirmer votre compte."
-      confirmed: "Votre compte a été confirmé. Vous êtes maintenant connecté."
+      new:
+        resend_confirmation_instructions: "Renvoyer le courriel de confirmation"
       user:
         confirmed: "Votre compte a été confirmé. Vous êtes maintenant connecté."
+      send_instructions: "Vous allez recevoir un courriel avec des instructions pour confirmer votre compte."
+      confirmed: "Votre compte a été confirmé. Vous êtes maintenant connecté."
     registrations:
       signed_up: "Votre inscription est enregistrée. Si elle est activé, un courriel de confirmation vous a été envoyé."
       updated: "Votre mise à jour a été prise en compte."
@@ -58,9 +60,6 @@ fr:
       links:
         didnt_receive_confirmation_instructions?: "Vous n'avez pas reçu de courriel de confirmation?"
         didnt_receive_unlock_instructions?: "Vous n'avez pas reçu de courriel de déverrouillage de votre compte?"
-    confirmations:
-      new:
-        resend_confirmation_instructions: "Renvoyer le courriel de confirmation"
     mailer:
       confirmation_instructions:
         welcome: "Bienvenu(e)"
