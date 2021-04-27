@@ -9,7 +9,7 @@
       <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "field form-field", placeholder: "Email", required: true, value: (resource.pending_reconfirmation? ? resource.unconfirmed_email : resource.email) %>
 
       <div class="actions">
-        <%= f.submit "Resend confirmation instructions", class: "actions btn btn-brand-500 inline-block mt-8" %>
+        <%= f.submit "Resend confirmation instructions", class: "actions btn-primary btn-brand-500 inline-block mt-8" %>
       </div>
     <% end %>
   </div>

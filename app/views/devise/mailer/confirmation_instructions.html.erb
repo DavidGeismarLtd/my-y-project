@@ -7,9 +7,9 @@
 </p>
 
 <% if @resource.is_a?(Administrator) %>
-  <p><%= link_to 'Confirmer mon compte', confirmation_url(@resource, subdomain: @resource.ownable_account.subdomain, confirmation_token: @token), class: 'btn btn-brand-500' %></p>
+  <p><%= link_to 'Confirmer mon compte', confirmation_url(@resource, subdomain: @resource.ownable_account.subdomain, confirmation_token: @token), class: 'btn-primary btn-brand-500' %></p>
 <% else %>
-  <p><%= link_to 'Confirmer mon compte', confirmation_url(@resource, subdomain: @resource.account.subdomain, confirmation_token: @token), class: 'btn btn-brand-500' %></p>
+  <p><%= link_to 'Confirmer mon compte', confirmation_url(@resource, subdomain: @resource.account.subdomain, confirmation_token: @token), class: 'btn-primary btn-brand-500' %></p>
 <% end %>
 <p>Merci et à très vite,</p>
 
