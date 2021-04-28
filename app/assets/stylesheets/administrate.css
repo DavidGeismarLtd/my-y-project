@@ -4,3 +4,6 @@
 .trix-button--icon-attach {
   display: none !important;
 }
+.attribute-data--active-storage img {
+    max-height: 300px;
+}
