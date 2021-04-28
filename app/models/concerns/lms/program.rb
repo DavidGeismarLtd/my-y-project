@@ -24,6 +24,7 @@ module Lms
       def create_from_360(lms_program)
         new(
           title: lms_program.name,
+          description: sanitize_description(lms_program.description),
           lms_data: lms_program,
           author_id: find_or_create_author(lms_program)&.id
         ).save!(context: :import)
@@ -50,6 +51,10 @@ module Lms
           'lms_data @> ?',
           { _id: lms_program_id }.to_json
         ).first
+      end
+
+      def sanitize_description(lms_description)
+        ActionView::Base.full_sanitizer.sanitize(lms_description)
       end
     end
   end
