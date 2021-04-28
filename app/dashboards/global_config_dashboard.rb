@@ -12,9 +12,9 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   ATTRIBUTE_TYPES = {
     app_logo: Field::ActiveStorage,
     app_favicon: Field::ActiveStorage,
-    brand_color: Field::String,
-    background_gradient_start: Field::String,
-    background_gradient_end: Field::String,
+    brand_color: ColorField,
+    background_gradient_start: ColorField,
+    background_gradient_end: ColorField,
     font_href: Field::String,
     font_css_rule: Field::String,
     learning_api_key: Field::String,
@@ -22,9 +22,9 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     learning_sso_secret: Field::String,
     lms_base_url: Field::String,
     present_active_plan: Field::String,
-    btn_background_color: Field::String,
-    btn_text_color: Field::String,
-    base_text_color: Field::String
+    btn_background_color: ColorField,
+    btn_text_color: ColorField,
+    base_text_color: ColorField
   }.freeze
 
   # COLLECTION_ATTRIBUTES
