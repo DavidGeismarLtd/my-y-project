@@ -71,6 +71,7 @@ Rails.application.routes.draw do
   match '/checkout', to: 'funnels#checkout', via: %i[get post]
   get '/merci', to: 'static_pages#thank_you', as: 'thank_you'
   get '/stripe_account_links/generate', to: 'stripe_account_links#generate_link', as: :generate_stripe_account_link
+  get '/conditions-generales', to: 'static_pages#terms', as: 'terms'
   constraints(Constraint::IsAccountWithSite.new) do
     root to: 'static_pages#home'
 
@@ -78,7 +79,6 @@ Rails.application.routes.draw do
     resources :faq_items, only: [:index], path: 'faq'
     get '/contact', to: 'contact_form_submissions#new', as: :contact
     get '/mentions-legales', to: 'static_pages#legal_notice', as: 'legal_notice'
-    get '/conditions-generales', to: 'static_pages#terms', as: 'terms'
     get '/politique-de-confidentialite', to: 'static_pages#confidentiality', as: 'confidentiality'
     get '/notre-mission', to: 'static_pages#our_mission', as: 'mission'
     get '/expertise-scientifique', to: 'static_pages#scientific_expertise', as: 'expertise'
