@@ -49,7 +49,7 @@ module Admin
     #     transform_values { |value| value == "" ? nil : value }
     # end
     def valid_action?(name, resource = resource_class)
-      %w[new].exclude?(name.to_s) && super
+      %w[new destroy].exclude?(name.to_s) && super
     end
 
     def import_360

@@ -61,7 +61,7 @@ module Admin
     # end
 
     def valid_action?(name, resource = resource_class)
-      %w[new].exclude?(name.to_s) && super
+      %w[new destroy edit].exclude?(name.to_s) && super
     end
 
     # See https://administrate-prototype.herokuapp.com/customizing_controller_actions

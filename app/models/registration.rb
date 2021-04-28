@@ -32,19 +32,19 @@ class Registration < ApplicationRecord
     )
   end
 
-  def add_user_to_group
-    AddUserTo360LearningGroupService.call(
-      program: program,
-      user: user
-    )
-  end
-
-  def remove_user_from_group
-    RemoveUserFrom360LearningGroupService.call(
-      program: program,
-      user: user
-    )
-  end
+  # def add_user_to_group
+  #   AddUserTo360LearningGroupService.call(
+  #     program: program,
+  #     user: user
+  #   )
+  # end
+  #
+  # def remove_user_from_group
+  #   RemoveUserFrom360LearningGroupService.call(
+  #     program: program,
+  #     user: user
+  #   )
+  # end
 
   def remove_user_from_session
     RemoveUserFrom360LearningSessionService.call(
