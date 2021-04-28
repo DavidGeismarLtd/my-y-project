@@ -15,8 +15,6 @@ module Lms
         mail: email,
         firstName: first_name,
         lastName: last_name,
-        password: SecureRandom.hex,
-        sendCredentials: false,
         lang: 'fr'
       )
       update(
