@@ -2,17 +2,18 @@ class StripeSessionsCreator
   CURRENCY = 'eur'.freeze
   LOCALE = 'fr'.freeze
 
-  def initialize(line_items:, host:, metadata:, account:)
+  def initialize(line_items:, host:, metadata:, account:, user_email:)
     Stripe.api_key = ENV.fetch('STRIPE_PLATFORM_SECRET_KEY')
     @line_items = format_for_stripe(line_items)
     @host = host
+    @user_email = user_email
     @metadata = metadata
     @account = account
   end
 
   def perform
     Stripe::Checkout::Session.create({
-                                       billing_address_collection: 'required',
+                                       customer_email: @user_email,
                                        payment_method_types: ['card'],
                                        line_items: @line_items,
                                        mode: 'payment',

@@ -2,15 +2,15 @@
 
 class Program < ApplicationRecord
   DEFAULT_IMG_COVER = 'https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg'
+  before_destroy :deprecate_products
   acts_as_tenant(:account)
   belongs_to :account
   include Lms::Program
   default_scope { order(position: :asc, updated_at: :desc) }
-  has_many :products, dependent: :nullify, as: :item
+  has_many :products, as: :item
   has_many :sessions, dependent: :destroy
   has_many :registrations, through: :sessions
   belongs_to :program_recommandation, foreign_key: :program_recommandation_id, class_name: 'Program', optional: true
-  # belongs_to :base_program, foreign_key: :program_id, class_name: 'Program'
   enum publication_status: { published: 'published', upcoming: 'upcoming', draft: 'draft' }, _prefix: :publication_status
   enum session_subscription_mode: { auto: 'auto', selectable: 'selectable' }, _prefix: :session_subscription_mode
   validates :publication_status, inclusion: { in: publication_statuses.keys }
@@ -40,8 +40,6 @@ class Program < ApplicationRecord
   }
   scope :visible, -> { where(publication_status: %w[published upcoming]) }
   scope :with_product, -> { joins(:products) }
-  delegate :price_in_euros, to: :active_product
-  delegate :price_in_cents, to: :active_product
   delegate :dpc?, to: :category
   delegate :masterclass?, to: :category
   delegate :university_certification?, to: :category
@@ -64,6 +62,14 @@ class Program < ApplicationRecord
 
   def is_open_for_sale?
     active_product || has_future_sessions_open_for_sales?
+  end
+
+  def price_in_euros
+    active_product&.price_in_euros || 'NA'
+  end
+
+  def price_in_cents
+    active_product&.price_in_cents || 'NA'
   end
 
   def has_future_sessions_open_for_sales?
@@ -94,6 +100,10 @@ class Program < ApplicationRecord
 
   def self.present_publication_status_select
     Program.publication_statuses.map { |k, v| [I18n.t("activerecord.attributes.program.publication_statuses.#{k}"), v] }
+  end
+
+  def deprecate_products
+    products.update_all(deprecated: true)
   end
 
   # remove free

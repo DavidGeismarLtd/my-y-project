@@ -60,6 +60,7 @@ class FunnelsController < ApplicationController
   def stripe_session
     # find_or_create_stripe_customer
     StripeSessionsCreator.new(
+      user_email: current_user.email,
       line_items:
         cart_items.map do |cart_item|
           {
