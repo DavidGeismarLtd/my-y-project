@@ -15,6 +15,7 @@ module Lms
         mail: email,
         firstName: first_name,
         lastName: last_name,
+        sendCredentials: 'true',
         lang: 'fr'
       )
       update(
