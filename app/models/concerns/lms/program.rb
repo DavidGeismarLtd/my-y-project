@@ -12,6 +12,10 @@ module Lms
           .program_templates
       end
 
+      def learning_company_id
+        ActsAsTenant.current_tenant.global_config.learning_company_id
+      end
+
       def create_or_update_from_360(lms_program)
         existing_zed_program = find_by_lms_id(lms_program._id)
         if existing_zed_program
@@ -22,12 +26,18 @@ module Lms
       end
 
       def create_from_360(lms_program)
-        new(
+        program = new(
           title: lms_program.name,
           description: sanitize_description(lms_program.description),
           lms_data: lms_program,
           author_id: find_or_create_author(lms_program)&.id
-        ).save!(context: :import)
+        )
+        program.save!(context: :import)
+        lms_default_image = open("https://app.360learning.com/api/medias/program/template/#{lms_program._id}?company=#{learning_company_id}")
+        program.image_cover.attach(
+          io: lms_default_image,
+          filename: 'default'
+        )
       end
 
       def find_or_create_author(lms_program)
