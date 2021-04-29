@@ -1,4 +1,7 @@
-
+<% class_eval do
+    include MailerHelper
+  end 
+%>
 <p>Bonjour <%= @resource.first_name %>,</p>
 
 <p>
