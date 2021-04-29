@@ -4,6 +4,7 @@ RSpec.describe 'Buy a Program', type: :feature, vcr: { record: :new_episodes } d
   let(:account) { create(:account, :with_active_premium_plan, subdomain: 'test-program') }
   let(:global_config) { create(:global_config, account: account) }
   let!(:program_page) { create(:page, account: account, name: 'program') }
+
   let(:author) { create(:author, account: account) }
   let(:program) do
     create(
@@ -17,6 +18,7 @@ RSpec.describe 'Buy a Program', type: :feature, vcr: { record: :new_episodes } d
   end
 
   before do
+    create_page('all', account)
     allow_any_instance_of(ApplicationHelper).to receive(:site_config).and_return(global_config)
   end
 
@@ -26,11 +28,8 @@ RSpec.describe 'Buy a Program', type: :feature, vcr: { record: :new_episodes } d
         Capybara.app_host = 'http://test-program.lvh.me'
         visit program_path(id: program.id)
         find('#buy-cta-desktop').click
-        binding.pry
         expect(page).to have_content('Créer un compte')
-        binding.pry
         fill_signup
-        binding.pry
         fill_stripe_checkout
       end
     end
@@ -75,16 +74,7 @@ RSpec.describe 'Buy a Program', type: :feature, vcr: { record: :new_episodes } d
     fill_in('Email', with: 'elon@tesla.com')
     fill_in('Mot de passe (plus de 6 caractères)', with: 'spaceXrocks')
     fill_in('Confirmation du mot de passe', with: 'spaceXrocks')
-    check('Acceptez les conditions générale et la politique de confindentialité')
     click_button 'Créer mon compte'
-  end
-
-  def fill_billing_address
-    fill_in('address[company_name]', with: 'Tesla')
-    fill_in('address[line_1]', with: '1 xxx street')
-    fill_in('address[zipcode]', with: '123456')
-    fill_in('address[city]', with: 'SF')
-    click_button 'Enregistrer mon adresse de facturation'
   end
 
   def fill_stripe_checkout

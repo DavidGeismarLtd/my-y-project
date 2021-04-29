@@ -8,6 +8,7 @@ class Program < ApplicationRecord
   include Lms::Program
   default_scope { order(position: :asc, updated_at: :desc) }
   has_many :products, as: :item
+  has_many :tickets, dependent: :nullify
   has_many :sessions, dependent: :destroy
   has_many :registrations, through: :sessions
   belongs_to :program_recommandation, foreign_key: :program_recommandation_id, class_name: 'Program', optional: true
