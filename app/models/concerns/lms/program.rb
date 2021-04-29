@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require 'open-uri'
 module Lms
   # import/sync methods for programs
   module Program
@@ -33,7 +34,9 @@ module Lms
           author_id: find_or_create_author(lms_program)&.id
         )
         program.save!(context: :import)
-        lms_default_image = open("https://app.36earning.com/api/medias/program/template/#{lms_program._id}?company=#{learning_company_id}")
+        lms_default_image = URI.open(
+          "https://app.360learning.com/api/medias/program/template/#{lms_program._id}?company=#{learning_company_id}"
+        )
         program.image_cover.attach(
           io: lms_default_image,
           filename: 'default'
