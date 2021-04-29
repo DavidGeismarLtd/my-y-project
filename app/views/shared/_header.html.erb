@@ -3,7 +3,7 @@
     <div class="flex items-center justify-between">
       <%= link_to root_path do %>
         <div class="w-20 lg:w-24">
-          <%= site_config&.app_logo&.attached? ? cl_image_tag(url_for(site_config.app_logo)) : svg_logo('platform_logo_with_brand_name') %>
+          <%= app_styles&.app_logo&.attached? ? cl_image_tag(url_for(app_config.app_logo)) : svg_logo('platform_logo_with_brand_name') %>
         </div>
       <% end %>
       <div id="open-mobile-menu" class="lg:hidden">

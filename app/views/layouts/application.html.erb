@@ -11,13 +11,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
-    <% if site_config&.font_href.present? %>
-      <link href="<%= site_config.font_href %>" rel="stylesheet">
+    <% if app_styles&.font_href.present? %>
+      <link href="<%= app_styles.font_href %>" rel="stylesheet">
     <% else %>
       <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;300;400;500;700;800;900&display=swap" rel="stylesheet">
     <% end %>
-    <% if site_config&.app_favicon&.attached? %>
-      <link rel="shortcut icon" href="<%= cloudinary_url(site_config.app_favicon.key, secure: true) %>" />
+    <% if app_styles&.app_favicon&.attached? %>
+      <link rel="shortcut icon" href="<%= cloudinary_url(app_styles.app_favicon.key, secure: true) %>" />
     <% else %>
       <%= favicon_link_tag 'favicon.svg' %>
     <% end %>
@@ -34,38 +34,38 @@
 
   <body>
     <style media="screen">
-      <% if site_config&.font_css_rule.present? %>
+      <% if app_styles&.font_css_rule.present? %>
         * {
-          font-family: <%= raw site_config.font_css_rule %>
+          font-family: <%= raw app_styles.font_css_rule %>
         } *
       <% end %>
-      <% if site_config&.btn_background_color.present? %>
+      <% if app_styles&.btn_background_color.present? %>
         .btn-primary {
-          background: <%= raw site_config&.btn_background_color %> !important;
-          color: <%= raw site_config&.btn_text_color %> !important;
+          background: <%= raw app_styles&.btn_background_color %> !important;
+          color: <%= raw app_styles&.btn_text_color %> !important;
         }
 
       <% end %>
-      <% if site_config&.brand_color.present? %>
+      <% if app_styles&.brand_color.present? %>
         .text-brand-500 {
-          color: <%= raw site_config&.brand_color %>
+          color: <%= raw app_styles&.brand_color %>
         }
         .bg-brand-500 {
-          background: <%= raw site_config&.brand_color %>
+          background: <%= raw app_styles&.brand_color %>
         }
       <% end %>
-      <% if site_config&.base_text_color.present? %>
+      <% if app_styles&.base_text_color.present? %>
         * {
-          color: <%= raw site_config&.base_text_color %> !important
+          color: <%= raw app_styles&.base_text_color %> !important
         }
       <% end %>
-      <% if site_config&.background_gradient_start.present? && site_config&.background_gradient_end.present?  %>
+      <% if app_styles&.background_gradient_start.present? && app_styles&.background_gradient_end.present?  %>
         .from-gradient-start {
-          --gradient-from-color: <%= raw site_config&.background_gradient_start %>
+          --gradient-from-color: <%= raw app_styles&.background_gradient_start %>
         }
 
         .to-gradient-end {
-          --gradient-to-color: <%= raw site_config&.background_gradient_end %>
+          --gradient-to-color: <%= raw app_styles&.background_gradient_end %>
         }
       <% end %>
 

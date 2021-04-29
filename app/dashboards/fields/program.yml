@@ -5,7 +5,7 @@ collection:
     - goals
     - program_recommandation
     - present_publication_status
-    - session_subscription_mode
+    - present_session_subscription_mode
     - upcoming_date
     - position
     - present_active_product
@@ -15,7 +15,7 @@ collection:
     - goals
     - program_recommandation
     - present_publication_status
-    - session_subscription_mode
+    - present_session_subscription_mode
     - upcoming_date
     - position
     - present_active_product
@@ -25,7 +25,7 @@ collection:
     - goals
     - program_recommandation
     - present_publication_status
-    - session_subscription_mode
+    - present_session_subscription_mode
     - upcoming_date
     - position
     - present_active_product
@@ -55,7 +55,7 @@ show_page:
     - author
     - created_at
     - updated_at
-    - session_subscription_mode
+    - present_session_subscription_mode
     - upcoming_date
     - program_recommandation
     - present_active_product
@@ -72,7 +72,7 @@ show_page:
     - author
     - created_at
     - updated_at
-    - session_subscription_mode
+    - present_session_subscription_mode
     - upcoming_date
     - program_recommandation
     - present_active_product

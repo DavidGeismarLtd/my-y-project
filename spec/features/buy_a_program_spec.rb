@@ -19,7 +19,7 @@ RSpec.describe 'Buy a Program', type: :feature, vcr: { record: :new_episodes } d
 
   before do
     create_page('all', account)
-    allow_any_instance_of(ApplicationHelper).to receive(:site_config).and_return(global_config)
+    allow_any_instance_of(ApplicationHelper).to receive(:app_config).and_return(global_config)
   end
 
   context 'When the user is not signed up' do

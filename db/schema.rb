@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_04_27_214636) do
+ActiveRecord::Schema.define(version: 2021_04_29_152752) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -110,6 +110,21 @@ ActiveRecord::Schema.define(version: 2021_04_27_214636) do
     t.index ["app_option_id"], name: "index_app_options_subscriptions_on_app_option_id"
   end
 
+  create_table "app_styles", force: :cascade do |t|
+    t.string "btn_background_color"
+    t.string "btn_text_color"
+    t.string "base_text_color"
+    t.string "brand_color"
+    t.string "background_gradient_start"
+    t.string "background_gradient_end"
+    t.string "font_href"
+    t.string "font_css_rule"
+    t.bigint "account_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["account_id"], name: "index_app_styles_on_account_id"
+  end
+
   create_table "arguments", force: :cascade do |t|
     t.string "description"
     t.string "icon"
@@ -198,19 +213,11 @@ ActiveRecord::Schema.define(version: 2021_04_27_214636) do
 
   create_table "global_configs", force: :cascade do |t|
     t.bigint "account_id"
-    t.string "brand_color"
-    t.string "background_gradient_start"
-    t.string "background_gradient_end"
     t.jsonb "stripe_account", default: "{}", null: false
     t.jsonb "stripe_account_link", default: "{}", null: false
     t.text "learning_api_key_ciphertext"
     t.text "learning_company_id_ciphertext"
     t.text "learning_sso_secret_ciphertext"
-    t.string "btn_background_color"
-    t.string "btn_text_color"
-    t.string "base_text_color"
-    t.string "font_href"
-    t.string "font_css_rule"
     t.string "lms_base_url"
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
@@ -476,6 +483,7 @@ ActiveRecord::Schema.define(version: 2021_04_27_214636) do
   add_foreign_key "addresses", "users"
   add_foreign_key "app_options_subscriptions", "accounts"
   add_foreign_key "app_options_subscriptions", "app_options"
+  add_foreign_key "app_styles", "accounts"
   add_foreign_key "editable_fields", "pages"
   add_foreign_key "invoices", "users"
   add_foreign_key "legal_notice_acceptances", "users"

@@ -11,16 +11,20 @@ module ApplicationHelper
     :user
   end
 
-  def site_config
-    @site_config ||= current_tenant.global_config
+  def app_styles
+    @app_styles ||= current_tenant.app_style
+  end
+
+  def app_config
+    @app_config ||= current_tenant.global_config
   end
 
   def carousel_background_gradient_start
-    site_config.background_gradient_start.present? ? site_config.background_gradient_start : '#0575E6'
+    app_styles.background_gradient_start.present? ? app_styles.background_gradient_start : '#0575E6'
   end
 
   def carousel_background_gradient_end
-    site_config.background_gradient_end.present? ? "#{site_config.background_gradient_end}CC" : '#021b79CC'
+    app_styles.background_gradient_end.present? ? "#{app_styles.background_gradient_end}CC" : '#021b79CC'
   end
 
   def resource

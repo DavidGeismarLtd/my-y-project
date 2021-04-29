@@ -103,17 +103,18 @@ fr:
         signed_up: Votre compte a bien été créé
         signed_up_but_unconfirmed: Un email de confirmation vous a été envoyé, merci de confirmer votre compte pour pouvoir vous connectez
   common: &commons
-    global_config:
-      lms_base_url: URL LMS
-      font_css_rule: Typo règle css
-      font_href: Lien typo
-      present_active_plan: Plan
+    app_style:
       brand_color: Couleur de marque
       base_text_color: Couleur de base texte
       btn_background_color: Couleur de fond des bouttons
       btn_text_color: Couleur du texte des bouttons
       background_gradient_start: Couleur de debut de gradient
       background_gradient_end: Couleur de fin de gradient
+      font_css_rule: Typo règle css
+      font_href: Lien typo
+    global_config:
+      lms_base_url: URL LMS
+      present_active_plan: Plan
       learning_api_key: Clef API 360Learning
       learning_company_id: Id d'organisation 360Learning
       learning_sso_secret: Secret SSO
@@ -160,6 +161,9 @@ fr:
       author_id: Formateur
       present_publication_status: Status
       present_active_product: Prix
+      session_subscription_modes:
+        auto: Automatique
+        selectable: Selectionnable
       publication_statuses:
         published: Publié
         draft: Brouillon
@@ -217,6 +221,7 @@ fr:
       administrator: Administrateur
       user: Client
       program: Parcours
+      app_style: Styles
       global_config: Configuration globale
       argument: Arguments
       product: Produits

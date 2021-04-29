@@ -91,6 +91,10 @@ class Program < ApplicationRecord
     I18n.t("activerecord.attributes.program.publication_statuses.#{publication_status}")
   end
 
+  def present_session_subscription_mode
+    I18n.t("activerecord.attributes.program.session_subscription_modes.#{session_subscription_mode}")
+  end
+
   def present_active_product
     if active_product
       "#{active_product.price_in_euros} €"
@@ -101,6 +105,10 @@ class Program < ApplicationRecord
 
   def self.present_publication_status_select
     Program.publication_statuses.map { |k, v| [I18n.t("activerecord.attributes.program.publication_statuses.#{k}"), v] }
+  end
+
+  def self.present_session_subscription_modes_select
+    Program.session_subscription_modes.map { |k, v| [I18n.t("activerecord.attributes.program.session_subscription_modes.#{k}"), v] }
   end
 
   def deprecate_products

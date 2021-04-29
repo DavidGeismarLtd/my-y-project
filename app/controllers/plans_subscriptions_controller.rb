@@ -86,6 +86,9 @@ class PlansSubscriptionsController < ApplicationController
       stripe_account_link: account_link,
       account_id: account.id
     )
+    AppStyle.create!(
+      account_id: account.id
+    )
     account.create_page_and_fields
     admin.invite!
     account.update(status: 'deployed')

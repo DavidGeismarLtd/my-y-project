@@ -10,21 +10,11 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   # which determines how the attribute is displayed
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
-    app_logo: Field::ActiveStorage,
-    app_favicon: Field::ActiveStorage,
-    brand_color: ColorField,
-    background_gradient_start: ColorField,
-    background_gradient_end: ColorField,
-    font_href: Field::String,
-    font_css_rule: Field::String,
     learning_api_key: Field::String,
     learning_company_id: Field::String,
     learning_sso_secret: Field::String,
     lms_base_url: Field::String,
-    present_active_plan: Field::String,
-    btn_background_color: ColorField,
-    btn_text_color: ColorField,
-    base_text_color: ColorField
+    present_active_plan: Field::String
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -35,14 +25,6 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   COLLECTION_ATTRIBUTES = %i[
     lms_base_url
     present_active_plan
-    app_logo
-    app_favicon
-    brand_color
-    background_gradient_start
-    background_gradient_end
-    btn_background_color
-    btn_text_color
-    base_text_color
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
@@ -50,36 +32,16 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   SHOW_PAGE_ATTRIBUTES = %i[
     lms_base_url
     present_active_plan
-    app_logo
-    app_favicon
-    brand_color
-    background_gradient_start
-    background_gradient_end
-    btn_background_color
-    btn_text_color
-    base_text_color
-    font_href
-    font_css_rule
   ].freeze
 
   # FORM_ATTRIBUTES
   # an array of attributes that will be displayed
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
-    app_logo
-    app_favicon
-    brand_color
-    background_gradient_start
-    background_gradient_end
-    btn_background_color
-    btn_text_color
-    base_text_color
     learning_api_key
     learning_company_id
     lms_base_url
     learning_sso_secret
-    font_href
-    font_css_rule
   ].freeze
 
   # COLLECTION_FILTERS

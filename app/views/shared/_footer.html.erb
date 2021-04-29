@@ -3,7 +3,7 @@
     <div id="footer-logo-and-subtitle" class="z-30 mb-12 lg:col-span-2">
       <%= link_to root_path, class:'block mb-8' do %>
         <div class="w-20 lg:w-24">
-          <%= site_config&.app_logo&.attached? ? cl_image_tag(url_for(site_config.app_logo)) : svg_logo('platform_logo_with_brand_name_white') %>
+          <%= app_styles&.app_logo&.attached? ? cl_image_tag(url_for(app_config.app_logo)) : svg_logo('platform_logo_with_brand_name_white') %>
         </div>
       <% end %>
       <div class="subtitle-body-large text-gray-200" <%= data_editables @global_editables['footer_catch_phrase']  %>><%= sanitize @global_editables['footer_catch_phrase'].value %></div>
