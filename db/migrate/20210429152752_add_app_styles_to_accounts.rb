@@ -20,8 +20,8 @@ class AddAppStylesToAccounts < ActiveRecord::Migration[6.0]
         btn_text_color: account.global_config&.btn_text_color,
         base_text_color: account.global_config&.base_text_color,
         brand_color: account.global_config&.brand_color,
-        background_gradient_start: account&.global_config.background_gradient_start,
-        background_gradient_end: account&.global_config.background_gradient_end,
+        background_gradient_start: account.global_config&.background_gradient_start,
+        background_gradient_end: account.global_config&.background_gradient_end,
         font_href: account.global_config&.font_href,
         font_css_rule: account.global_config&.font_css_rule,
       )
