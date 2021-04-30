@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_04_30_065535) do
+ActiveRecord::Schema.define(version: 2021_04_30_161042) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -233,44 +233,6 @@ ActiveRecord::Schema.define(version: 2021_04_30_065535) do
     t.index ["lms_data"], name: "index_groups_on_lms_data", using: :gin
   end
 
-  create_table "invoices", force: :cascade do |t|
-    t.string "sellsy_doc_id"
-    t.string "sellsy_pdf_link"
-    t.bigint "user_id"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-    t.index ["user_id"], name: "index_invoices_on_user_id"
-  end
-
-  create_table "legal_notice_acceptances", force: :cascade do |t|
-    t.bigint "user_id", null: false
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-    t.index ["user_id"], name: "index_legal_notice_acceptances_on_user_id"
-  end
-
-  create_table "opportunities", force: :cascade do |t|
-    t.string "sellsy_opportunity_id"
-    t.string "linkedtype"
-    t.string "linkedid"
-    t.string "ident"
-    t.string "sourceid"
-    t.string "due_date"
-    t.string "name"
-    t.string "potential"
-    t.string "funnelid"
-    t.string "stepid"
-    t.string "proba"
-    t.string "brief"
-    t.string "sticky_notestaffs"
-    t.string "contacts"
-    t.string "prospectable_type"
-    t.integer "prospectable_id"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-    t.string "staffs"
-  end
-
   create_table "pages", force: :cascade do |t|
     t.string "name"
     t.text "description"
@@ -317,7 +279,6 @@ ActiveRecord::Schema.define(version: 2021_04_30_065535) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.boolean "deprecated", default: false
-    t.string "sellsy_catalog_item_id"
     t.jsonb "stripe_data", default: "{}", null: false
     t.boolean "free", default: false
     t.bigint "account_id"
@@ -350,19 +311,6 @@ ActiveRecord::Schema.define(version: 2021_04_30_065535) do
     t.index ["group_id"], name: "index_programs_on_group_id"
     t.index ["lms_data"], name: "index_programs_on_lms_data", using: :gin
     t.index ["program_recommandation_id"], name: "index_programs_on_program_recommandation_id"
-  end
-
-  create_table "prospects", force: :cascade do |t|
-    t.string "sellsy_prospect_id"
-    t.string "third_name"
-    t.string "third_type"
-    t.string "contact_name"
-    t.string "contact_forename"
-    t.string "contact_email"
-    t.string "contact_mobile"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-    t.string "third_email"
   end
 
   create_table "registrations", force: :cascade do |t|
@@ -455,8 +403,6 @@ ActiveRecord::Schema.define(version: 2021_04_30_065535) do
     t.string "first_name"
     t.string "last_name"
     t.string "stripe_id"
-    t.string "sellsy_contact_id"
-    t.string "sellsy_client_id"
     t.datetime "accepted_newsletter_at"
     t.string "learning_360_id"
     t.string "invitation_token"
@@ -487,8 +433,6 @@ ActiveRecord::Schema.define(version: 2021_04_30_065535) do
   add_foreign_key "app_options_subscriptions", "app_options"
   add_foreign_key "app_styles", "accounts"
   add_foreign_key "editable_fields", "pages"
-  add_foreign_key "invoices", "users"
-  add_foreign_key "legal_notice_acceptances", "users"
   add_foreign_key "plans_subscriptions", "accounts"
   add_foreign_key "plans_subscriptions", "plans"
   add_foreign_key "prices", "products"

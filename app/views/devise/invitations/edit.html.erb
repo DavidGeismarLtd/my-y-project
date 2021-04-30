@@ -21,15 +21,6 @@
     </div>
   <% end %>
 
-  <div class="field flex items-center">
-    <%= check_box_tag :accepted_legal_notice_at, "1", false, required: true, class: "field mr-2", placeholder: "Confirmation du mot de passe" %>
-    <%= label_tag :accepted_legal_notice_at do %>
-      Acceptez les
-      <%= link_to  "conditions générales de vente (CGV) et d'utilisation (CGU)", legal_notice_path, class: "underline" %>, et la
-      <%= link_to "politique de confidentialité", confidentiality_path, class: "underline" %>
-    <% end %>
-  </div>
-
   <div class="actions">
     <%= f.submit t("devise.invitations.edit.submit_button"), class: "actions btn-primary  inline-block mt-4" %>
   </div>
