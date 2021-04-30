@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_04_29_152752) do
+ActiveRecord::Schema.define(version: 2021_04_30_065535) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -111,8 +111,8 @@ ActiveRecord::Schema.define(version: 2021_04_29_152752) do
   end
 
   create_table "app_styles", force: :cascade do |t|
-    t.string "btn_background_color"
-    t.string "btn_text_color"
+    t.string "btn_primary_background_color"
+    t.string "btn_primary_text_color"
     t.string "base_text_color"
     t.string "brand_color"
     t.string "background_gradient_start"
@@ -122,6 +122,8 @@ ActiveRecord::Schema.define(version: 2021_04_29_152752) do
     t.bigint "account_id", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.string "btn_secondary_background_color"
+    t.string "btn_secondary_text_color"
     t.index ["account_id"], name: "index_app_styles_on_account_id"
   end
 

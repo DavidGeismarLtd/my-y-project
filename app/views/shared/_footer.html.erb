@@ -9,19 +9,19 @@
       <div class="subtitle-body-large text-gray-200" <%= data_editables @global_editables['footer_catch_phrase']  %>><%= sanitize @global_editables['footer_catch_phrase'].value %></div>
     </div>
     <% if current_tenant.has_active_site? %>
-      <div id="footer-know-more" class="z-30 mb-12 flex flex-col items-center justify-center">
+      <div id="footer-know-more" class="z-30 mb-12 flex flex-col items-center justify-center text-white">
         <div class="heading4 mb-8">En savoir plus</div>
         <%= link_to 'Notre mission', mission_path, class: "link mb-2 block" %>
         <%= link_to 'Expertise', expertise_path, class: "link mb-2 block" %>
         <%= link_to 'Méthode Pédagogique', pedagogical_path, class: "link mb-2 block" %>
       </div>
 
-      <div id="footer-socials" class="z-30 mb-12 flex flex-col items-center justify-center">
+      <div id="footer-socials" class="z-30 mb-12 flex flex-col items-center justify-center text-white">
         <div class="heading4 mb-8">Contacts</div>
         <%= link_to 'FAQ', faq_items_path, class: "link mb-2 block" %>
         <%= link_to "Contacter #{current_tenant.name.capitalize}", contact_path, class: "link mb-2 block" %>
       </div>
-      <div id="boring-stuff" class="z-30 lg:col-span-4 col-span-1 text-center space-x-4">
+      <div id="boring-stuff" class="z-30 lg:col-span-4 col-span-1 text-center space-x-4 text-white">
         <%= link_to 'mentions légales', legal_notice_path, class: 'block lg:inline underline text-white mb-6' %>
         <%= link_to 'politique en matière de confidentialité', confidentiality_path, class: 'block lg:inline underline text-white mb-6' %>
         <%= link_to 'conditions générales', terms_path, class: 'block lg:inline underline text-white mb-6' %>

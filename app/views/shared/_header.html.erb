@@ -37,11 +37,11 @@
           <% end %>
         </div>
         <% if current_administrator%>
-          <%= link_to 'Espace Admin', admin_root_path, class: "btn-primary btn-brand-500 btn-sm max-w-xxs" %>
+          <%= link_to 'Espace Admin', admin_root_path, class: "btn-primary  btn-sm max-w-xxs" %>
         <% end %>
         <% if current_tenant&.is_premium? %>
           <% if current_user.present? && current_user.registrations.any? %>
-            <%= link_to I18n.t('menu.pedagogical_space'), pedagogical_space_path, class: "btn-primary btn-brand-500 btn-sm max-w-xxs", target: '_blank' %>
+            <%= link_to I18n.t('menu.pedagogical_space'), pedagogical_space_path, class: "btn-primary  btn-sm max-w-xxs", target: '_blank' %>
           <% end %>
         <% end %>
       </div>

@@ -1,6 +1,6 @@
 <% title "Formation #{@program.title}" %>
 <div class="h-24 w-full bottom-0 bg-brand-500 flex justify-around items-center lg:hidden fixed z-50 show-on-scroll transition-opacity duration-500 ease-in" id="buy-me-mobile">
-  <div class="text-gray-200 text-lg">
+  <div class="text-gray-200 text-lg text-white">
     <%= program_price_format(@program) %>
   </div>
   <div>
@@ -33,7 +33,7 @@
               <span>*</span> Ce prix est indicatif et peut varier en fonction des différentes sessions proposées
             </div>
           <% else %>
-            <div>
+            <div class='text-gray-200'>
               <%= program_price_format(@program) %>
             </div>
           <% end %>
@@ -42,7 +42,7 @@
           <% @program.arguments.each do |argument| %>
             <div class="flex mb-4">
               <div class="mr-4">
-                <%= svg_icon(argument.icon, [], 26, 26, "none", app_styles.base_text_color ) %>
+                <%= svg_icon(argument.icon, [], 26, 26, "none" ) %>
               </div>
               <div class="text-gray-200">
                 <%= argument.description %>
@@ -52,9 +52,9 @@
         </div>
         <div class="z-10 relative">
           <div>
-            <%= program_cta(@program, @open_sessions, 'hidden lg:inline-block btn-primary btn-brand-500 text-gray-200 inline-block mb-4', 'buy-cta-desktop') %>
+            <%= program_cta(@program, @open_sessions, 'btn-primary inline-block mb-4', 'buy-cta-desktop') %>
           </div>
-          <button id="program-callback-open" class="btn bg-gray-900 text-gray-200 inline-block">se faire rappeler</button>
+          <button id="program-callback-open" class="btn-secondary inline-block">se faire rappeler</button>
         </div>
       </div>
     </div>

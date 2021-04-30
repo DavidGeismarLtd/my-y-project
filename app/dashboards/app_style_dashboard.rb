@@ -17,8 +17,10 @@ class AppStyleDashboard < Administrate::BaseDashboard
     background_gradient_end: ColorField,
     font_href: Field::String,
     font_css_rule: Field::String,
-    btn_background_color: ColorField,
-    btn_text_color: ColorField,
+    btn_primary_background_color: ColorField,
+    btn_primary_text_color: ColorField,
+    btn_secondary_background_color: ColorField,
+    btn_secondary_text_color: ColorField,
     base_text_color: ColorField
   }.freeze
 
@@ -33,8 +35,10 @@ class AppStyleDashboard < Administrate::BaseDashboard
     brand_color
     background_gradient_start
     background_gradient_end
-    btn_background_color
-    btn_text_color
+    btn_primary_background_color
+    btn_primary_text_color
+    btn_secondary_background_color
+    btn_secondary_text_color
     base_text_color
   ].freeze
 
@@ -46,8 +50,10 @@ class AppStyleDashboard < Administrate::BaseDashboard
     brand_color
     background_gradient_start
     background_gradient_end
-    btn_background_color
-    btn_text_color
+    btn_primary_background_color
+    btn_primary_text_color
+    btn_secondary_background_color
+    btn_secondary_text_color
     base_text_color
     font_href
     font_css_rule
@@ -62,8 +68,10 @@ class AppStyleDashboard < Administrate::BaseDashboard
     brand_color
     background_gradient_start
     background_gradient_end
-    btn_background_color
-    btn_text_color
+    btn_primary_background_color
+    btn_primary_text_color
+    btn_secondary_background_color
+    btn_secondary_text_color
     base_text_color
     font_href
     font_css_rule
