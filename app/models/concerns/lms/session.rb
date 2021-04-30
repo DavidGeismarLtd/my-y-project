@@ -4,6 +4,10 @@ module Lms
   # import/sync methods for programs
   module Session
     extend ActiveSupport::Concern
+    def lms_access_url
+      "#{ActsAsTenant.current_tenant.global_config.lms_base_url}/session/#{_id}/home"
+    end
+
     class_methods do
       def import_from_360
         ActsAsTenant

@@ -2,12 +2,11 @@
 
 class Program < ApplicationRecord
   DEFAULT_IMG_COVER = 'https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg'
-  before_destroy :deprecate_products
   acts_as_tenant(:account)
   belongs_to :account
   include Lms::Program
   default_scope { order(position: :asc, updated_at: :desc) }
-  has_many :products, as: :item
+  has_many :products, as: :item, dependent: :destroy
   has_many :tickets, dependent: :nullify
   has_many :sessions, dependent: :destroy
   has_many :registrations, through: :sessions
@@ -109,10 +108,6 @@ class Program < ApplicationRecord
 
   def self.present_session_subscription_modes_select
     Program.session_subscription_modes.map { |k, v| [I18n.t("activerecord.attributes.program.session_subscription_modes.#{k}"), v] }
-  end
-
-  def deprecate_products
-    products.update_all(deprecated: true)
   end
 
   # remove free

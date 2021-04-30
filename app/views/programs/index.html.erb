@@ -32,7 +32,13 @@
         <%= render partial: 'components/small_card', locals: { program: program } %>
       </div>
       <div class="hidden md:block z-20">
-        <%= render partial: 'components/big_card', locals: { program: program } %>
+        <%= render partial: 'components/big_card',
+            locals: {
+              program: program,
+              cta_text: "Découvrir",
+              cta_path: program_path(program)
+            }
+        %>
       </div>
     <% end %>
   </div>

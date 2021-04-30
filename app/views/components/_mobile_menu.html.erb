@@ -10,13 +10,13 @@
       <% end %>
     <% end %>
     <%= link_to I18n.t('menu.trainings'), programs_path, class: "mobile-menu-link font-bold" %>
-    
+
     <% if current_tenant.has_active_site? %>
       <%= link_to I18n.t('menu.contact'), contact_path, class: "mobile-menu-link font-bold" %>
     <% end %>
 
     <% if current_user.present? && current_user.registrations.any? %>
-      <%= link_to I18n.t('menu.pedagogical_space'), sso_path, class: "mobile-menu-link font-bold " %>
+      <%= link_to I18n.t('menu.pedagogical_space'), pedagogical_space_path, class: "mobile-menu-link font-bold", target: '_blank' %>
     <% end %>
 
     <% account_items.each do |item| %>

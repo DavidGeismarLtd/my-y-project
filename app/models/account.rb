@@ -52,6 +52,12 @@ class Account < ApplicationRecord
       ).present?
   end
 
+  def sso_active?
+    global_config.learning_sso_secret.present? &&
+      global_config.lms_base_url.present? &&
+      is_premium?
+  end
+
   def active_plan
     plans_subscriptions.active&.first&.plan
   end
