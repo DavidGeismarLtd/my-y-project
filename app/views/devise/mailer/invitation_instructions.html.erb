@@ -18,7 +18,15 @@
   <!-- resource is an invited admin -->
 <% elsif @resource.is_a?(Administrator) %>
   <p>Vous avez été invité à rejoindre <%= @resource.account.name.capitalize %> en tant qu'administrateur.</p>
-  <p><%= link_to "Accepter l'invitation", accept_invitation_url(@resource, subdomain: @resource.account.subdomain, invitation_token: @token) %></p>
+  <p>Attention en vous connectant en tant qu'administrateur, vous avez la possibilité de :</p>
+  <ul>
+    <li>Modifier les contenus du site</li>
+    <li>Importer les formations depuis 360</li>
+    <li>Gérer les prix associés aux formations</li>
+    <li>Et bien d'autres choses encore !</li>
+  </ul>
+  <p>Avec de grands pouvoirs viennent de grandes responsabilités ! Agissez avec prudence.</p>
+  <p>Pour finaliser votre inscription, merci <%= link_to "d'accepter l'invitation", accept_invitation_url(@resource, subdomain: @resource.account.subdomain, invitation_token: @token) %></p>
 <% end %>
 <% if @resource.is_a?(Administrator) && @resource.ownable_account %>
   <p>L’équipe Yunoo</p>
