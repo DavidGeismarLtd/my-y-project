@@ -1,3 +1,7 @@
+<% class_eval do
+    include MailerHelper
+  end
+%>
 <p>Hello <%= @email %>!</p>
 
 <% if @resource.try(:unconfirmed_email?) %>
@@ -5,3 +9,4 @@
 <% else %>
   <p>We're contacting you to notify you that your email has been changed to <%= @resource.email %>.</p>
 <% end %>
+<%= account_logo(@resource.account) %>

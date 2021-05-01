@@ -35,6 +35,7 @@ Rails.application.routes.draw do
       :users,
       path: '',
       controllers: {
+        sessions: 'devise_users/sessions',
         registrations: 'devise_users/registrations',
         confirmations: 'confirmations',
         invitations: 'devise_users/invitations'
@@ -54,7 +55,8 @@ Rails.application.routes.draw do
     :administrators,
     path: 'admin',
     controllers: {
-      invitations: 'devise_administrators/invitations'
+      invitations: 'devise_administrators/invitations',
+      sessions: 'devise_administrators/sessions',
     },
     path_names: {
       sign_in: 'login',

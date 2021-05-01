@@ -104,7 +104,7 @@ fr:
         signed_up_but_unconfirmed: Un email de confirmation vous a été envoyé, merci de confirmer votre compte pour pouvoir vous connectez
   common: &commons
     app_style:
-      brand_color: Couleur de marque
+      callback_modal_background: Couleur de fond Popup contact
       base_text_color: Couleur de base texte
       btn_primary_background_color: Couleur fond bouttons primaires
       btn_primary_text_color: Couleur texte des bouttons primaires
@@ -112,7 +112,7 @@ fr:
       btn_secondary_text_color: Couleur texte des bouttons secondaires
       background_gradient_start: Couleur de debut de gradient
       background_gradient_end: Couleur de fin de gradient
-      font_css_rule: Typo règle css
+      font_css_rule: Valeur règle css (font-family)
       font_href: Lien typo
     global_config:
       lms_base_url: URL LMS

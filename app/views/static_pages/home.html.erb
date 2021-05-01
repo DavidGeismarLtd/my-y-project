@@ -1,7 +1,7 @@
 <% title 'Accueil' %>
 <section class='relative overflow-hidden text-center py-12 lg:py-24 px-8  lg:px-48'>
-  <h1 class="z-30 relative heading1 text-gray-200 max-w-2xl m-auto" <%= data_editables @editables['hero_title']  %>><%= sanitize @editables['hero_title'].value %></h1>
-  <div class='z-30 relative text-gray-200 subtitle-body-large m-auto max-w-md mt-8' <%= data_editables @editables['hero_subtitle']  %>><p class='text-gray-200'><%= sanitize  @editables['hero_subtitle'].value %></p></div>
+  <h1 class="z-30 relative heading1 max-w-2xl m-auto text-color-gradient-bg" <%= data_editables @editables['hero_title']  %>><%= sanitize @editables['hero_title'].value %></h1>
+  <div class='z-30 relative subtitle-body-large m-auto max-w-md mt-8 text-color-gradient-bg' <%= data_editables @editables['hero_subtitle']  %>><%= sanitize  @editables['hero_subtitle'].value %></div>
   <div <%= data_editables @editables['hero_background_image'], :image %> class="absolute top-0 left-0 right-0 bottom-0 bg-cover bg-center bg-nor-repeat z-20 bg-fabric" style="background-image: url('<%= url_for_image @editables['hero_background_image'].instance %>')"></div>
   <div class="absolute top-0 left-0 right-0 bottom-0 bg-gradient-to-b from-gradient-start to-gradient-end z-0"></div>
 </section>
@@ -17,8 +17,11 @@
       </div>
   </div>
 </section>
+<!-- carousel section -->
 <section class='hidden lg:block'>
+  <!-- carousel section title -->
   <h2 class='heading2 text-gray-900 mt-12 ml-48' <%= data_editables @editables['featured_programs_section_title']  %>><%= sanitize @editables['featured_programs_section_title'].value %></h2>
+  <!-- carousel swiper -->
   <div class="swiper-container-desktop swiper-container relative">
       <div class="swiper-wrapper">
         <% @featured_programs.each do |featured_program| %>

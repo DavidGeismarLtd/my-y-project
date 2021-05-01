@@ -51,17 +51,25 @@
           color: <%= raw app_styles&.btn_secondary_text_color %> !important;
         }
       <% end %>
-      <% if app_styles&.brand_color.present? %>
+      <% if app_styles&.callback_modal_background.present? %>
+        .callback-modal-background-color {
+          background: <%= raw app_styles&.callback_modal_background %>
+        }
         .text-brand-500 {
-          color: <%= raw app_styles&.brand_color %>
+          color: <%= raw app_styles&.callback_modal_background %>
         }
         .bg-brand-500 {
-          background: <%= raw app_styles&.brand_color %>
+          background: <%= raw app_styles&.callback_modal_background %>
         }
       <% end %>
       <% if app_styles&.base_text_color.present? %>
         * {
           color: <%= raw app_styles&.base_text_color %>;
+        }
+      <% end %>
+      <% if app_styles&.text_color_on_gradient.present? %>
+        .text-color-gradient-bg {
+          color: <%= raw app_styles&.text_color_on_gradient %>;
         }
       <% end %>
       <% if app_styles&.background_gradient_start.present? && app_styles&.background_gradient_end.present?  %>

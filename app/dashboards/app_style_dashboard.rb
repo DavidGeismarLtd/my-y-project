@@ -11,8 +11,9 @@ class AppStyleDashboard < Administrate::BaseDashboard
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
     app_logo: Field::ActiveStorage,
+    app_logo_footer: Field::ActiveStorage,
     app_favicon: Field::ActiveStorage,
-    brand_color: ColorField,
+    callback_modal_background: ColorField,
     background_gradient_start: ColorField,
     background_gradient_end: ColorField,
     font_href: Field::String,
@@ -21,6 +22,7 @@ class AppStyleDashboard < Administrate::BaseDashboard
     btn_primary_text_color: ColorField,
     btn_secondary_background_color: ColorField,
     btn_secondary_text_color: ColorField,
+    text_color_on_gradient: ColorField,
     base_text_color: ColorField
   }.freeze
 
@@ -31,8 +33,9 @@ class AppStyleDashboard < Administrate::BaseDashboard
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
     app_logo
+    app_logo_footer
     app_favicon
-    brand_color
+    callback_modal_background
     background_gradient_start
     background_gradient_end
     btn_primary_background_color
@@ -40,14 +43,16 @@ class AppStyleDashboard < Administrate::BaseDashboard
     btn_secondary_background_color
     btn_secondary_text_color
     base_text_color
+    text_color_on_gradient
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
     app_logo
+    app_logo_footer
     app_favicon
-    brand_color
+    callback_modal_background
     background_gradient_start
     background_gradient_end
     btn_primary_background_color
@@ -55,6 +60,7 @@ class AppStyleDashboard < Administrate::BaseDashboard
     btn_secondary_background_color
     btn_secondary_text_color
     base_text_color
+    text_color_on_gradient
     font_href
     font_css_rule
   ].freeze
@@ -64,8 +70,9 @@ class AppStyleDashboard < Administrate::BaseDashboard
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
     app_logo
+    app_logo_footer
     app_favicon
-    brand_color
+    callback_modal_background
     background_gradient_start
     background_gradient_end
     btn_primary_background_color
@@ -73,6 +80,7 @@ class AppStyleDashboard < Administrate::BaseDashboard
     btn_secondary_background_color
     btn_secondary_text_color
     base_text_color
+    text_color_on_gradient
     font_href
     font_css_rule
   ].freeze

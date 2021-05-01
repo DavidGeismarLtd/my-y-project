@@ -1,3 +1,7 @@
+<% class_eval do
+    include MailerHelper
+  end
+%>
 <p>Bonjour </p>
   <!-- resource is a invited client -->
 <% if @resource.is_a?(User) %>
@@ -17,3 +21,4 @@
   <p><%= link_to "Accepter l'invitation", accept_invitation_url(@resource, subdomain: @resource.account.subdomain, invitation_token: @token) %></p>
 <% end %>
 <p>L’équipe <%= @resource.account.name.capitalize %></p>
+<%= account_logo(@resource.account) %>
