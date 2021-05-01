@@ -107,15 +107,30 @@
       <div class="lg:ml-4">
         <% if @recommendation %>
           <h3 class="heading3 mb-6">Une formation qui pourrait aussi vous intéresser</h3>
-          <%= render partial: 'components/small_card', locals: { program: @recommendation, cta_text: 'Découvrir', cta_path: program_path(program), cta_target: nil } %>
+          <%= render partial: 'components/small_card',
+            locals: {
+              program: @recommendation,
+              cta_text: 'Découvrir',
+              cta_path: program_path(@recommendation),
+              cta_target: nil
+            }
+          %>
         <% end %>
       </div>
     </div>
   </div>
 </div>
-<%= render partial: 'components/callback_modal', locals: { submission: @callback_form_submission, program_id: @program.id  } %>
+<%= render partial: 'components/callback_modal',
+  locals: {
+    submission: @callback_form_submission,
+    program_id: @program.id
+  }
+%>
 <% if @open_sessions.present? && @program.is_open_for_sale? && @program.session_subscription_mode_selectable? %>
-  <%= render partial: 'components/select_session_modal', locals: { sessions: @open_sessions  } %>
+  <%= render partial: 'components/select_session_modal',
+    locals: {
+      sessions: @open_sessions
+    } %>
 <% end %>
 <% content_for :head do %>
   <%= javascript_pack_tag('buy_me_on_scroll_program', 'data-turbolinks-track': 'reload' ) %>
