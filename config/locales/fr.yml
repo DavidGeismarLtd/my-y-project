@@ -106,6 +106,7 @@ fr:
     app_style:
       callback_modal_background: Couleur de fond Popup contact
       base_text_color: Couleur de base texte
+      text_color_on_gradient: Couleur de texte sur fond gradient
       btn_primary_background_color: Couleur fond bouttons primaires
       btn_primary_text_color: Couleur texte des bouttons primaires
       btn_secondary_background_color: Couleur fond bouttons secondaires

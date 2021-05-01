@@ -2,30 +2,6 @@
   @apply block text-center uppercase rounded-lg shadow-lg tracking-wide px-8 py-4 font-bold cursor-pointer;
 }
 
-.btn-primary {
-  @apply btn bg-brand-500 text-gray-200;
-}
-
-.btn-secondary {
-  @apply btn bg-gray-900 text-gray-200
-}
-
-.btn-black {
-  @apply btn bg-black;
-}
-
-.btn-white {
-  @apply btn bg-white;
-}
-
-.btn-border {
-  @apply btn border-2 border-black shadow-none;
-}
-
 .btn-sm {
   @apply btn text-sm px-6 py-2;
-}
-
-.btn-xs {
-  @apply btn text-xs;
 }

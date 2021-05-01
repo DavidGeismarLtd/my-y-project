@@ -3,7 +3,7 @@ module MailerHelper
   def account_logo(account)
     styles = account.app_style
     url = if styles.app_logo.attached?
-            image_tag(styles&.app_logo)
+            cloudinary_url(styles&.app_logo.key, secure: true)
           else
             CLOUDINARY_LOGO_URL
           end

@@ -33,9 +33,6 @@ class TicketDashboard < Administrate::BaseDashboard
     first_name
     last_name
     message
-    company_name
-    phone_number
-    required_expertise
     user
     program
   ].freeze
@@ -48,9 +45,6 @@ class TicketDashboard < Administrate::BaseDashboard
     first_name
     last_name
     message
-    company_name
-    phone_number
-    required_expertise
     user
     program
   ].freeze
@@ -64,9 +58,6 @@ class TicketDashboard < Administrate::BaseDashboard
     first_name
     last_name
     message
-    company_name
-    phone_number
-    required_expertise
     user
     program
   ].freeze

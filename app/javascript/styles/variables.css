@@ -1,0 +1,33 @@
+:root {
+  --btn-primary-background-color: #4437C8;
+  --btn-primary-text-color: #FFFFFF;
+  --btn-secondary-background-color: #140027;
+  --btn-secondary-text-color: #FFFFFF;
+  --callback-modal-background: #0575e6;
+  --base-text-color: #140027;
+  --text-color-on-gradient: #FFFFFF;
+  --gradient-from-color: #0575E6;
+  --gradient-to-color: #021B79;
+}
+
+* {
+  color: var(--base-text-color);
+}
+
+.text-color-gradient-bg {
+  color: var(--text-color-on-gradient);
+}
+
+.btn-primary {
+  background: var(--btn-primary-background-color);
+  color: var(--btn-primary-text-color);
+}
+
+.btn-secondary {
+  background: var(--btn-secondary-background-color);
+  color: var(--btn-secondary-text-color);
+}
+
+.callback-modal-background-color {
+  background: var(--callback-modal-background);
+}

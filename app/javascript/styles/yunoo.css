@@ -4,6 +4,7 @@
 
 /* CUSTOM STYLES */
 
+@import "./variables.css";
 @import "./typo.css";
 @import "./section.css";
 @import "./layout.css";
