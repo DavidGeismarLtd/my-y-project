@@ -5,7 +5,8 @@
 <p>Bonjour </p>
   <!-- resource is a invited client -->
 <% if @resource.is_a?(User) %>
-  <p>Vous avez été invité à rejoindre <%= @resource.account.name.capitalize %>, pour accéder à votre formation.</p>
+  <p>Vous êtes invité à créer un compte sur <%= @resource.account.name.capitalize %> pour accéder à une formation.</p>
+  <p><%= link_to "Accepter l'invitation", accept_invitation_url(@resource, subdomain: @resource.account.subdomain, invitation_token: @token) %></p>
   <!-- checking if resource is the creator of the account -->
 <% elsif @resource.is_a?(Administrator) && @resource.ownable_account %>
   <p>Félicitation pour votre subscription au plan <%= @resource.ownable_account.plans.first.name %></p>
