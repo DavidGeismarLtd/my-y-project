@@ -14,6 +14,7 @@ class RegistrationDashboard < Administrate::BaseDashboard
       searchable: true,
       searchable_fields: ['email']
     ),
+    program_presenter: Field::Text,
     session: Field::BelongsTo,
     id: Field::Number,
     session_start_date: Field::DateTime,
@@ -27,6 +28,7 @@ class RegistrationDashboard < Administrate::BaseDashboard
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
     user
+    program_presenter
     session_start_date
     session_end_date
   ].freeze
@@ -35,6 +37,7 @@ class RegistrationDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
     user
+    program_presenter
     session_start_date
     session_end_date
   ].freeze

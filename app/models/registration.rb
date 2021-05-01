@@ -21,6 +21,10 @@ class Registration < ApplicationRecord
     end
   end
 
+  def program_presenter
+    program&.title
+  end
+
   def mark_as_closed!
     update(closed_at: Time.current)
   end
