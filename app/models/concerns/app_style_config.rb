@@ -14,7 +14,7 @@ module AppStyleConfig
 
   BASE_STYLES.each do |base_style_attribute, base_style_value|
     define_method("#{base_style_attribute}_with_default") do
-      send(base_style_attribute) if send(base_style_attribute).present?
+      return send(base_style_attribute) if send(base_style_attribute).present?
 
       base_style_value
     end
