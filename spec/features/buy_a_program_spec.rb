@@ -34,38 +34,35 @@ RSpec.describe 'Buy a Program', type: :feature, vcr: { record: :new_episodes } d
     end
   end
 
-  # context 'When the user is signed in' do
-  #   let(:user) { create(:user) }
-  #   context 'on product page' do
-  #     it 'does not ask for sign up' do
-  #       login_as user
-  #       visit program_path(id: program.id)
-  #       find('#buy-cta-desktop').click
-  #
-  #       fill_billing_address
-  #       fill_stripe_checkout
-  #     end
-  #   end
-  # end
+  context 'When the user is signed in' do
+    let(:user) { create(:user, account: account) }
+    context 'on product page' do
+      it 'does not ask for sign up' do
+        login_as user
+        visit program_path(id: program.id)
+        find('#buy-cta-desktop').click
+        fill_stripe_checkout
+      end
+    end
+  end
 
-  # context 'When the user is signed out' do
-  #   let!(:user) { create(:user, password: 'this is secret', password_confirmation: 'this is secret') }
-  #   context 'on product page' do
-  #     it 'ask for sign up' do
-  #       visit program_path(id: program.id)
-  #       find('#buy-cta-desktop').click
-  #       within 'div#devise-links' do
-  #         click_on 'Se connecter'
-  #       end
-  #       expect(page).to have_content('Connexion')
-  #       fill_in('Email', with: user.email)
-  #       fill_in('Mot de passe', with: 'this is secret')
-  #       click_button('Se connecter')
-  #       fill_billing_address
-  #       fill_stripe_checkout
-  #     end
-  #   end
-  # end
+  context 'When the user is signed out' do
+    let!(:user) { create(:user, account: account, password: 'this is secret', password_confirmation: 'this is secret') }
+    context 'on product page' do
+      it 'ask for sign up' do
+        visit program_path(id: program.id)
+        find('#buy-cta-desktop').click
+        within 'div#devise-links' do
+          click_on 'Se connecter'
+        end
+        expect(page).to have_content('Connexion')
+        fill_in('Email', with: user.email)
+        fill_in('Mot de passe', with: 'this is secret')
+        click_button('Se connecter')
+        fill_stripe_checkout
+      end
+    end
+  end
 
   def fill_signup
     fill_in('Prénom', with: 'Elon')
