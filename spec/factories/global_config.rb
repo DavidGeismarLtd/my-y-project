@@ -1,15 +1,122 @@
 FactoryBot.define do
   factory :global_config do
     association :account
-    brand_color { 'premium' }
-    background_gradient_start { 'premium' }
-    background_gradient_end { 'premium' }
-    stripe_account { 'premium' }
+    stripe_account do
+      {
+        'id' => 'acct_1IaKGiH5kQnfrFrG',
+        'type' => 'standard',
+        'email' => 'nisofiv877@irahada.com',
+        'object' => 'account',
+        'country' => 'FR',
+        'created' => 1_617_021_153,
+        'metadata' => {
+
+        },
+        'settings' => {
+          'payouts' => {
+            'schedule' => {
+              'interval' => 'daily',
+              'delay_days' => 7
+            },
+            'statement_descriptor' => nil,
+            'debit_negative_balances' => true
+          },
+          'branding' => {
+            'icon' => nil,
+            'logo' => nil,
+            'primary_color' => nil,
+            'secondary_color' => nil
+          },
+          'payments' => {
+            'statement_descriptor' => nil,
+            'statement_descriptor_kana' => nil,
+            'statement_descriptor_kanji' => nil
+          },
+          'dashboard' => {
+            'timezone' => 'Etc/UTC',
+            'display_name' => 'DAVID GEISMAR LTD'
+          },
+          'card_issuing' => {
+            'tos_acceptance' => {
+              'ip' => nil,
+              'date' => nil
+            }
+          },
+          'card_payments' => {
+            'decline_on' => {
+              'avs_failure' => false,
+              'cvc_failure' => true
+            },
+            'statement_descriptor_prefix' => nil
+          },
+          'bacs_debit_payments' => {
+
+          },
+          'sepa_debit_payments' => {
+
+          }
+        },
+        'capabilities' => {
+
+        },
+        'requirements' => {
+          'errors' => [],
+          'past_due' => [
+            'external_account',
+            'tos_acceptance.date',
+            'tos_acceptance.ip'
+          ],
+          'currently_due' => [
+            'business_profile.product_description',
+            'business_profile.support_phone',
+            'business_profile.url',
+            'email',
+            'external_account',
+            'tos_acceptance.date',
+            'tos_acceptance.ip'
+          ],
+          'eventually_due' => [
+            'business_profile.product_description',
+            'business_profile.support_phone',
+            'business_profile.url',
+            'email',
+            'external_account',
+            'tos_acceptance.date',
+            'tos_acceptance.ip'
+          ],
+          'disabled_reason' => 'requirements.past_due',
+          'current_deadline' => nil,
+          'pending_verification' => []
+        },
+        'business_type' => nil,
+        'tos_acceptance' => {
+          'ip' => nil,
+          'date' => nil,
+          'user_agent' => nil
+        },
+        'charges_enabled' => false,
+        'payouts_enabled' => false,
+        'business_profile' => {
+          'mcc' => nil,
+          'url' => nil,
+          'name' => nil,
+          'support_url' => nil,
+          'support_email' => nil,
+          'support_phone' => nil,
+          'support_address' => nil,
+          'product_description' => nil
+        },
+        'default_currency' => 'eur',
+        'details_submitted' => false,
+        'external_accounts' => {
+          'url' => '/v1/accounts/acct_1IaKGiH5kQnfrFrG/external_accounts',
+          'data' => [],
+          'object' => 'list',
+          'has_more' => false,
+          'total_count' => 0
+        }
+      }
+    end
     stripe_account_link { 'premium' }
-    btn_background_color { 'premium' }
-    btn_text_color { 'premium' }
-    base_text_color { 'premium' }
-    font_href { 'premium' }
-    font_css_rule { 'premium' }
   end
 end
