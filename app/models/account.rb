@@ -13,18 +13,18 @@ class Account < ApplicationRecord
   validates :name, presence: true
   validates :email, presence: true, uniqueness: true, format: Devise.email_regexp
   enum status: { created: 'created', deployed: 'deployed' }
-  has_one :global_config
-  has_one :app_style
-  has_many :programs, dependent: :nullify
-  has_many :plans_subscriptions, dependent: :nullify
+  has_one :global_config, dependent: :destroy
+  has_one :app_style, dependent: :destroy
+  has_many :programs, dependent: :destroy
+  has_many :plans_subscriptions, dependent: :destroy
   has_many :app_options_subscriptions
-  has_many :app_options, through: :app_options_subscriptions
+  has_many :app_options, through: :app_options_subscriptions, dependent: :destroy
   has_many :plans, through: :plans_subscriptions
-  has_many :registrations
-  has_many :pages
-  has_many :editable_fields, through: :pages
-  has_many :users
-  has_many :administrators
+  has_many :registrations, dependent: :destroy
+  has_many :pages, dependent: :destroy
+  has_many :editable_fields, dependent: :destroy
+  has_many :users, dependent: :destroy
+  has_many :administrators, dependent: :destroy
   delegate :lms_client, to: :global_config
   delegate :stripe_account, to: :global_config
 
