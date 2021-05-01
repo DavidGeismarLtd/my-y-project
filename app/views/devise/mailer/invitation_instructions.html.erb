@@ -2,7 +2,7 @@
     include MailerHelper
   end
 %>
-<p>Bonjour </p>
+<p>Bonjour <%= @resource.email %> </p>
   <!-- resource is a invited client -->
 <% if @resource.is_a?(User) %>
   <p>Vous êtes invité à créer un compte sur <%= @resource.account.name.capitalize %> pour accéder à une formation.</p>
@@ -12,7 +12,7 @@
   <p>Félicitation pour votre subscription au plan <%= @resource.ownable_account.plans.first.name %>.</p>
   <p> Votre site - catalogue de formations - est désormais disponible à l'addresse <%= programs_url(subdomain: @resource.ownable_account.subdomain) %></p>
   <% if @resource.ownable_account.global_config&.stripe_account_link["url"] %>
-    <p>Pour commencer à vendre vos formations en ligne, vous devez finaliser la création de votre compte Stripe en cliquant sur ce <%= link_to "lien", @resource.ownable_account.global_config.stripe_account_link["url"] %></p>
+    <p>Pour commencer à vendre vos formations en ligne, vous devez finaliser la création de votre compte Stripe en cliquant sur ce <%= link_to "lien", @resource.ownable_account.global_config.stripe_account_link["url"] %>.</p>
   <% end %>
   <p>Pour finaliser la création de votre compte Yunoo, veuillez également <%= link_to "accepter l'invitation", accept_invitation_url(@resource, subdomain: @resource.ownable_account.subdomain, invitation_token: @token) %> puis renseigner votre mot de passe.</p>
   <!-- resource is an invited admin -->
@@ -26,11 +26,11 @@
     <li>Et bien d'autres choses encore !</li>
   </ul>
   <p>Avec de grands pouvoirs viennent de grandes responsabilités ! Agissez avec prudence.</p>
-  <p>Pour finaliser votre inscription, merci <%= link_to "d'accepter l'invitation", accept_invitation_url(@resource, subdomain: @resource.account.subdomain, invitation_token: @token) %></p>
+  <p>Pour finaliser votre inscription, merci <%= link_to "d'accepter l'invitation", accept_invitation_url(@resource, subdomain: @resource.account.subdomain, invitation_token: @token) %>.</p>
 <% end %>
 <% if @resource.is_a?(Administrator) && @resource.ownable_account %>
-  <p>L’équipe Yunoo</p>
+  <p>L’équipe Yunoo.</p>
 <% else %>
-  <p>L’équipe <%= @resource.account.name.capitalize %></p>
+  <p>L’équipe <%= @resource.account.name.capitalize %>.</p>
 <% end %>
 <%= account_logo(@resource.account) %>
