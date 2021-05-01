@@ -16,7 +16,6 @@
   <div class="absolute top-0 left-0 right-0 bottom-0 bg-cover bg-center bg-nor-repeat z-20 bg-fabric"></div>
   <div class="absolute top-0 left-0 right-0 bottom-0 bg-gradient-to-b from-gradient-start to-gradient-end z-0"></div>
 </section>
-
 <% if programs.count >= 5 %>
   <div class="min-h-24 boxed grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
     <% programs.each do |program| %>
@@ -24,6 +23,19 @@
         <%= render partial: 'components/small_card', locals: { program: program } %>
       </div>
     <% end %>
+  </div>
+<% elsif programs.blank? %>
+  <div class="min-h-24 boxed grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-4 min">
+    <div class="big-card mb-8 lg:flex lg:flex-col mx-auto">
+      <% if current_administrator %>
+        <h1 class="heading1 mb-16">Vous n'avez pas encore de formations publiées</h1>
+        <p class='text-lg'>Rendez-vous dans votre <%= link_to 'Espace Admin', admin_root_path, class: 'underline' %> pour importer vos formations depuis 36OLearning et publier votre première formation. </p>
+        <p class='text-lg'> Vous pourrez également y personnaliser le design de votre site internet. </p>
+      <% else %>
+        <h1 class="heading2 mb-16">Il n'y a pas encore de formations disponibles</h1>
+        <p class='text-lg'>Revenez nous voir plus tard pour découvrir les formations proposées.</p>
+      <% end %>
+  </div>
   </div>
 <% else %>
   <div class="min-h-24 boxed grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-4 min">

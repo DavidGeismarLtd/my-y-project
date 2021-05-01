@@ -9,13 +9,12 @@
   <p><%= link_to "Accepter l'invitation", accept_invitation_url(@resource, subdomain: @resource.account.subdomain, invitation_token: @token) %></p>
   <!-- checking if resource is the creator of the account -->
 <% elsif @resource.is_a?(Administrator) && @resource.ownable_account %>
-  <p>Félicitation pour votre subscription au plan <%= @resource.ownable_account.plans.first.name %></p>
+  <p>Félicitation pour votre subscription au plan <%= @resource.ownable_account.plans.first.name %>.</p>
   <p> Votre site - catalogue de formations - est désormais disponible à l'addresse <%= programs_url(subdomain: @resource.ownable_account.subdomain) %></p>
   <% if @resource.ownable_account.global_config&.stripe_account_link["url"] %>
     <p>Pour commencer à vendre vos formations en ligne, vous devez finaliser la création de votre compte Stripe en cliquant sur ce <%= link_to "lien", @resource.ownable_account.global_config.stripe_account_link["url"] %></p>
   <% end %>
-  <p>Pour finaliser la création de votre compte YUNOO, veuillez également accepter l'invitation en cliquant sur le lien qui suit puis renseigner votre mot de passe </p>
-  <p><%= link_to "Accepter l'invitation", accept_invitation_url(@resource, subdomain: @resource.ownable_account.subdomain, invitation_token: @token) %></p>
+  <p>Pour finaliser la création de votre compte Yunoo, veuillez également <%= link_to "accepter l'invitation", accept_invitation_url(@resource, subdomain: @resource.ownable_account.subdomain, invitation_token: @token) %> puis renseigner votre mot de passe.</p>
   <!-- resource is an invited admin -->
 <% elsif @resource.is_a?(Administrator) %>
   <p>Vous avez été invité à rejoindre <%= @resource.account.name.capitalize %> en tant qu'administrateur.</p>
