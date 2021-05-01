@@ -11,7 +11,7 @@
       <div class="swiper-wrapper">
         <% @featured_programs.each do |featured_program| %>
           <div class="swiper-slide">
-            <%= render partial: 'components/small_card', locals: { program: featured_program} %>
+            <%= render partial: 'components/small_card', locals: { program: featured_program , cta_text: 'Découvrir', cta_path: program_path(featured_program), cta_target: nil } %>
           </div>
         <% end %>
       </div>

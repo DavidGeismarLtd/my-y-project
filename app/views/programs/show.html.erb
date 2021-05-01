@@ -107,7 +107,7 @@
       <div class="lg:ml-4">
         <% if @recommendation %>
           <h3 class="heading3 mb-6">Une formation qui pourrait aussi vous intéresser</h3>
-          <%= render partial: 'components/small_card', locals: { program: @recommendation } %>
+          <%= render partial: 'components/small_card', locals: { program: @recommendation, cta_text: 'Découvrir', cta_path: program_path(program), cta_target: nil } %>
         <% end %>
       </div>
     </div>

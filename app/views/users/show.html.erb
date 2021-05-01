@@ -1,13 +1,15 @@
 <% title 'Profil' %>
 <div class="boxed">
   <h1 class="heading1">Profil de <%= @user.first_name %> <%= @user.last_name %></h1>
+  <p class='mb-6 text-lg'>email : <%= @user.email %></p>
   <h3 class="heading3 underline mb-2">Vos parcours</h3>
   <% @user.registrations.each do |registration| %>
     <%= render partial: 'components/big_card',
         locals: {
           program: registration.program,
           cta_text: 'Accéder',
-          cta_path: registration.session.lms_access_url
+          cta_path: registration.session.lms_access_url,
+          target: '_blank'
         }
     %>
   <% end %>
