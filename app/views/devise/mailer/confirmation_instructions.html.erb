@@ -1,12 +1,11 @@
 <% class_eval do
     include MailerHelper
-  end 
+  end
 %>
-<p>Bonjour <%= @resource.first_name %>,</p>
-
+<p>Bonjour <%= @resource.full_name %>,</p>
+<p>Vous venez de créer un compte sur <%= @resource.account.name.capitalize %> avec succès.</p>
 <p>
-  Pour être sûr(e) de ne pas passer à côté des formations les plus complètes,
-  innovantes et à la pointe, veuillez cliquer sur le lien ci-dessous pour confirmer votre e-mail.
+  Pour être sûr(e) de ne pas passer à côté de formations qui pourraient vous intéressez, veuillez cliquer sur le lien ci-dessous pour confirmer votre e-mail.
 </p>
 
 <% if @resource.is_a?(Administrator) %>
@@ -16,5 +15,5 @@
 <% end %>
 <p>Merci et à très vite,</p>
 
-<p>L’équipe <%= @resource.account.name.capitalize %></p>
+<p>L’équipe <%= @resource.account.name.capitalize %>.</p>
 <%= account_logo(@resource.account) %>

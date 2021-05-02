@@ -8,4 +8,8 @@ class User < ApplicationRecord
   validates :email, presence: true, format: { with: Devise.email_regexp }, uniqueness: { scope: :account_id }
   has_many :registrations, dependent: :destroy
   belongs_to :account
+
+  def full_name
+    "#{first_name} #{last_name}"
+  end
 end
