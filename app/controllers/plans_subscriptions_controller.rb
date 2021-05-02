@@ -1,5 +1,6 @@
 class PlansSubscriptionsController < ApplicationController
   skip_before_action :authenticate_user!
+  skip_before_action :set_global_editables
 
   def success_redirect
     client = GoCardlessPro::Client.new(

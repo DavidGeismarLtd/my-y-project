@@ -2,6 +2,7 @@ module Register
   class AccountInfosController < ApplicationController
     layout 'platform'
     skip_before_action :authenticate_user!
+    skip_before_action :set_global_editables
 
     def new
       # An instance of AccountInfo is created just the

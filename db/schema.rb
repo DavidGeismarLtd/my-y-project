@@ -183,9 +183,6 @@ ActiveRecord::Schema.define(version: 2021_05_01_074340) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.bigint "account_id"
-    t.string "link_text"
-    t.string "link_href"
-    t.string "method"
     t.index ["account_id"], name: "index_editable_fields_on_account_id"
     t.index ["page_id"], name: "index_editable_fields_on_page_id"
   end
