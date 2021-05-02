@@ -18,7 +18,7 @@ module Register
 
       if @account.active_plan
         flash[:error] = 'Vous avez déjà un plan actif, pour upgrader, rendez vous dans votre panel admin'
-        render 'new'
+        redirect_to '/register/new'
       end
 
       if @account.save
@@ -40,7 +40,7 @@ module Register
 
       else
         flash[:error] = @account.errors.full_messages.join('</br>').to_s
-        render 'new'
+        redirect_to '/register/new'
       end
     end
 

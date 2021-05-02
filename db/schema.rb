@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_05_01_074340) do
+ActiveRecord::Schema.define(version: 2021_05_02_144619) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -111,20 +111,20 @@ ActiveRecord::Schema.define(version: 2021_05_01_074340) do
   end
 
   create_table "app_styles", force: :cascade do |t|
-    t.string "btn_primary_background_color"
-    t.string "btn_primary_text_color"
-    t.string "base_text_color"
-    t.string "callback_modal_background"
-    t.string "background_gradient_start"
-    t.string "background_gradient_end"
+    t.string "btn_primary_background_color", default: "#4437C8"
+    t.string "btn_primary_text_color", default: "#FFFAFC"
+    t.string "base_text_color", default: "#140027"
+    t.string "callback_modal_background", default: "#0575e6"
+    t.string "background_gradient_start", default: "#0575E6"
+    t.string "background_gradient_end", default: "#021B79"
     t.string "font_href"
     t.string "font_css_rule"
     t.bigint "account_id", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.string "btn_secondary_background_color"
-    t.string "btn_secondary_text_color"
-    t.string "text_color_on_gradient"
+    t.string "btn_secondary_background_color", default: "#140027"
+    t.string "btn_secondary_text_color", default: "#FFFAFC"
+    t.string "text_color_on_gradient", default: "#FFFAFC"
     t.index ["account_id"], name: "index_app_styles_on_account_id"
   end
 
