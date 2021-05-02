@@ -99,8 +99,6 @@ form:
     - argument_ids
     - duration_in_hours
     - author
-    - created_at
-    - updated_at
     - session_subscription_mode
     - upcoming_date
     - program_recommandation
@@ -114,8 +112,6 @@ form:
     - argument_ids
     - duration_in_hours
     - author
-    - created_at
-    - updated_at
     - session_subscription_mode
     - upcoming_date
     - program_recommandation
