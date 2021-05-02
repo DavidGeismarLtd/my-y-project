@@ -21,7 +21,7 @@ module StripeWebhooks
     rescue UnexpectedEventTypeError
       render status: 200, json: {} and return
     rescue EventAlreadyProcessedError => e
-      Sentry.capture_message("EventAlreadyProcessedError : #{e.message}")
+      Sentry.capture_exception(e)
       render status: 200, json: {} and return
     end
 
