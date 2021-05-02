@@ -144,6 +144,7 @@ fr:
       argument_ids: Arguments
     program:
       image_cover: Image de couverture
+      present_session_subscription_mode: Mode d'inscription à la session
       program_recommandation: Recommandation
       program_recommandation_id: Recommandation
       session_subscription_mode: Mode d'inscription à la session

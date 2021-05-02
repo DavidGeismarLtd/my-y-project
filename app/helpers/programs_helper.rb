@@ -56,7 +56,7 @@ module ProgramsHelper
   end
 
   def program_session_selectable_cta
-    content_tag :button, class: 'select-session-open hidden lg:inline-block btn btn-primary text-gray-200 inline-block mb-4' do
+    content_tag :button, class: 'select-session-open lg:inline-block btn btn-primary text-gray-200 inline-block mb-4' do
       'VOIR LES SESSIONS'
     end
   end
