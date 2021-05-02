@@ -267,6 +267,7 @@ module.exports = {
     }),
     minHeight: {
       '0': '0',
+      '500': '500px',
       full: '100%',
       screen: '100vh',
     },
