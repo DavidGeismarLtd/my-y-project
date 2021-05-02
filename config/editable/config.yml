@@ -45,10 +45,10 @@ pages:
     fields:
       hero_title:
         kind: text
-        value: Solutions e-learning pour accompagner votre développement professionnel. Attestations universitaires, DPC, Masterclass …
+        value: Solutions e-learning pour accompagner votre développement professionnel.
       hero_subtitle:
         kind: text
-        value: Masterclass, DPC, attestations universitaires, le meilleur pour votre parcours professionnel.
+        value: Le meilleur pour votre parcours professionnel.
       hero_background_image:
         kind: background_image
         value: /assets/home-hero.jpg
@@ -66,10 +66,10 @@ pages:
         value: /assets/card-image.jpg
       scientific_comity_title:
         kind: text
-        value: Comité scientifique
+        value: Nos formateurs
       scientific_comity_description:
         kind: text
-        value: Description du comité scientifique
+        value: Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
       value_0_description:
         kind: text
         value: Combinant les dernières innovations en matière de e-learning et les dernières technologies accessibles pour une expérience fluide, agréable, et qualifiante.
@@ -78,22 +78,22 @@ pages:
         value: Une plateforme technologique innovante
       value_1_title:
         kind: text
-        value: La reconnaissance de ses pairs
+        value: La reconnaissance professionelle
       value_1_description:
         kind: text
-        value: La publication digitale des formations des meilleurs enseignants et experts, les partenariats remarqués avec des Universités et nombre de Sociétés Scientifiques confortent les choix exigeants de Ecommerce.
+        value: Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
       value_2_title:
         kind: text
         value: La solidité fondée sur 20 ans d’expérience
       value_2_description:
         kind: text
-        value: Innover, créer, concevoir, organiser … attestations Universitaires, masterclass, DPC, webinar en direct… et toujours l’ambition de mettre à la disposition des praticiens les meilleures formations
+        value: Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
       value_3_title:
         kind: text
         value: La volonté de faire progresser votre carrière
       value_3_description:
         kind: text
-        value: Les meilleurs experts scientifiques c’est l’ADN de Ecommerce, sa marque de fabrique ! Avec une ingénierie pédagogique / transmettre connaissance / le geste / compétence / savoir faire
+        value: Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
   our_mission:
     description: page describing who we are
     fields:
@@ -165,25 +165,25 @@ pages:
     fields:
       scientifc_expertise_title_hero:
         kind: text
-        value: Expertise scientifique
+        value: Expertise
       scientifc_expertise_para_1_hero:
         kind: text
-        value: Ecommerce.com, créé en 2001, est une société scientifique dédiée aux professionnels de santé dentaire. Les formations délivrées en plusieurs formats, DPC, Attestations Universitaires, Master Class, sont réalisées en mode e-learning, et pour certaines en mode mixte associant le mode présentiel pour les TP et TD.
+        value: Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
       scientific_expertise_para_2_hero:
         kind: text
-        value: Le comité scientifique veille à la qualité scientifique des publications. Les partenariats universitaires confortent la légitimité et la rigueur scientifique de la plateforme de formation. À ce jour plus de 100 auteurs dont un grand nombre d’Universitaires PU PH ont contribué au contenu scientifique pluridisciplinaire de Ecommerce.com.
+        value: Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
       scientific_expertise_committee_title:
         kind: text
-        value: Le comité scientifique
+        value: Nos Formateurs
       scientific_expertise_committee_description:
         kind: text
-        value: Notre Comité scientifique est composé de praticiens renommés, chacun expert d’une spécialité de la dentisterie. Son rôle est d’identifier les auteurs les plus à même de concevoir les formations, de vérifier leurs approches pédagogiques et scientifiques et enfin de valider les formations avant que celles-ci ne soient publiées.
+        value: Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
       scientific_expertise_contributors_title:
         kind: text
-        value: Les contributeurs scientifiques
+        value: Nos contributeurs
       scientific_expertise_contributors_description:
         kind: text
-        value: L’ADN de Ecommerce est sa capacité à mobiliser les ressources scientifiques les plus expertes pour délivrer des formations à haute valeur scientifique, dans les standards d’e-learning intégrant les outils d’ingénierie pédagogique les plus modernes facilitant l’acquisition des connaissances.Les auteurs et contributeurs scientifiques sont des Chirurgiens dentistes spécialistes, ou de spécialités médicales connexes, Chirurgien maxillo-facial et plastique, Dermatologiste, ORL,
+        value: Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
   contact:
     description: Contact pages
     fields:
@@ -223,12 +223,6 @@ pages:
       contact_description:
         kind: text
         value: Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-  program:
-    description: program#show page
-    fields:
-      dpc_program_info:
-        kind: text
-        value: Pris en charge 100%
   thank_you:
     description: success payment page
     fields:
@@ -261,19 +255,16 @@ pages:
         value: Section 0
       section_0_body:
         kind: text
-        value: |
-          Texte section 0
+        value: Texte section 0
       section_0_image:
         kind: image
         value: /assets/pedagogical_method/section_1
       section_1_title:
         kind: text
-        value: Des formations d’experts, universitaires et conférenciers.
+        value: Des formations à la pointe
       section_1_body:
         kind: text
-        value: |
-          Notre Comité scientifique intervient sur le choix des sujets de formations et sur celui du ou des auteurs. Une fois le thème et le formateur identifiés, le Comité scientifique dans son ensemble ou en commission pluridisciplinaire connexe avec la thématique de la formation valide le résumé de la formation, ses objectifs et son déroulé pédagogique.
-          Les formations, une fois adaptées au support numérique, sont également relues et validées par les concepteurs et le comité scientifique.
+        value: Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
       section_1_image:
         kind: image
         value: /assets/pedagogical_method/section_1
@@ -282,12 +273,10 @@ pages:
         value: Du savoir à la compétence
       section_2_body_1:
         kind: text
-        value: |
-         À l’issue de chaque formation e-learning, des cas pratiques sont proposés. Le praticien a la capacité de prendre en charge ces cas pratiques grâce au savoir nouvellement acquis. Certaines de nos formations multi niveaux intègrent, à la suite de la formation e-learning, des sessions de Travaux Dirigés, de Travaux Pratiques et de coaching au fauteuil. </br>
-         Dans une profession où le geste reste l’étape finale de l’application des connaissances et la marque de la compétence, il nous apparaît indispensable d’accompagner et de vérifier sur le plan pratique, la bonne acquisition des nouvelles connaissances.
+        value: Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
       section_2_body_2:
         kind: text
-        value: "Nos Attestations universitaires combinant e-learning et travaux pratiques se concluent par un examen en présentiel : la réussite à cet examen permet à l’apprenant d’obtenir un diplôme universitaire."
+        value: Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
       section_2_image:
         kind: image
         value: /assets/pedagogical_method/section_2
@@ -296,9 +285,7 @@ pages:
         value: Accompagnement pédagogique
       section_3_body:
         kind: text
-        value: |
-          Au sein de la plateforme de formation, un forum contextuel animé par le formateur permet de répondre aux divers apprenants. Le formateur a un délai de 48 heures pour répondre à ces questions ; il est souvent devancé par les autres apprenants susceptibles de répondre.
-          Une assistance de type tutorat est à votre disposition pour répondre à toutes vos questions dans un délai maximum de 48 heures.
+        value: Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
       section_3_image:
         kind: image
         value: /assets/pedagogical_method/section_3
@@ -307,7 +294,7 @@ pages:
         value: La multiplicité des supports de formation
       section_4_body:
         kind: text
-        value: À chaque auteur, et en fonction de ce qu’il souhaite exprimer comme information scientifique et message pédagogique, l’ingénieur pédagogique utilisera les méthodes et logiciels qui tireront le meilleur parti de ce contenu, pour donner une solution e-learning la plus aboutie et la plus pertinente. Du texte, de l’image, de la vidéo, de l’interactivité, nous proposons les solutions qui s’adaptent le mieux à chacun en utilisant des médias différents au sein d’une même formation.
+        value: Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
       section_4_image:
         kind: image
         value: /assets/pedagogical_method/section_4
@@ -338,8 +325,7 @@ pages:
         value: Lorem ipsum dolor sit amet, consectetur adipiscing elit
       section_1_body:
         kind: text
-        value: |
-          Pellentesque at scelerisque tellus, eu dignissim ante. Cras velit felis, posuere ac dui nec, rutrum ornare ante. Aliquam consectetur pretium lorem id ullamcorper. Nullam bibendum, augue sit amet euismod laoreet, augue neque sollicitudin est, eu lobortis risus est sed purus. Proin vehicula quam odio, eget gravida magna suscipit in. Nullam fringilla lacinia porttitor. Quisque efficitur feugiat faucibus. In sapien quam, vestibulum vitae sem id, molestie varius sem. Vivamus gravida dui urna, ut euismod mauris porta in. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Nullam quam nibh, tempor non mi nec, eleifend rhoncus dolor. Vivamus sed auctor purus. Sed bibendum ligula dui, ac suscipit tortor suscipit at. Phasellus a ex arcu. Vivamus non odio mauris.
+        value: Pellentesque at scelerisque tellus, eu dignissim ante. Cras velit felis, posuere ac dui nec, rutrum ornare ante. Aliquam consectetur pretium lorem id ullamcorper. Nullam bibendum, augue sit amet euismod laoreet, augue neque sollicitudin est, eu lobortis risus est sed purus. Proin vehicula quam odio, eget gravida magna suscipit in. Nullam fringilla lacinia porttitor. Quisque efficitur feugiat faucibus. In sapien quam, vestibulum vitae sem id, molestie varius sem. Vivamus gravida dui urna, ut euismod mauris porta in. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Nullam quam nibh, tempor non mi nec, eleifend rhoncus dolor. Vivamus sed auctor purus. Sed bibendum ligula dui, ac suscipit tortor suscipit at. Phasellus a ex arcu. Vivamus non odio mauris.
       section_1_image:
         kind: image
         value: /assets/pedagogical_method/section_1
