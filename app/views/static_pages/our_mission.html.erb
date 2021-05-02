@@ -16,7 +16,7 @@
       <% StaticPages::Values::ICONS.each_with_index do |icon, index| %>
         <%= render 'components/title_and_description',
             index: index,
-            icon: icon,
+            icon: nil,
             editable_title: @editables["value_#{index}_title"],
             editable_description: @editables["value_#{index}_description"]
          %>
