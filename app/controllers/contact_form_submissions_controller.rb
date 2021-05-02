@@ -30,7 +30,6 @@ class ContactFormSubmissionsController < ApplicationController
   def contact_form_submission_params
     params.require(:contact_form_submission)
           .permit(
-            :company_name,
             :first_name,
             :last_name,
             :email,

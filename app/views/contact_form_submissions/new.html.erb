@@ -14,7 +14,6 @@
         <h2 class="heading3 mb-6" <%= data_editables @editables['contact_subtitle'] %>><%= sanitize @editables['contact_subtitle'].value %></h2>
         <div class='mb-12' <%= data_editables @editables['contact_description'] %>><p><%= sanitize @editables['contact_description'].value %></p></div>
         <%= form_with scope: :contact_form_submission, model: @contact_form_submission, url: contact_form_submissions_path, class: "mb-12 text-center" do |f| %>
-          <%= f.text_field :company_name, placeholder: "Nom de la société*", class: "form-field" %>
           <%= f.text_field :last_name, placeholder: "Nom de famille*", class: "form-field" %>
           <%= f.text_field :first_name, placeholder: "Prénom*", class: "form-field" %>
           <%= f.text_field :email, placeholder: "Email*", required: true, class: "form-field" %>
