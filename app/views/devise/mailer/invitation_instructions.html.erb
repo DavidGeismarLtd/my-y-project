@@ -10,7 +10,7 @@
   <!-- checking if resource is the creator of the account -->
 <% elsif @resource.is_a?(Administrator) && @resource.ownable_account %>
   <p>Félicitation pour votre subscription au plan <%= @resource.ownable_account.plans.first.name %>.</p>
-  <p> Votre site - catalogue de formations - est désormais disponible à l'addresse <%= programs_url(subdomain: @resource.ownable_account.subdomain) %></p>
+  <p> Votre site - catalogue de formations - est désormais disponible à l'adresse <%= programs_url(subdomain: @resource.ownable_account.subdomain) %></p>
   <% if @resource.ownable_account.global_config&.stripe_account_link["url"] %>
     <p>Pour commencer à vendre vos formations en ligne, vous devez finaliser la création de votre compte Stripe en cliquant sur ce <%= link_to "lien", @resource.ownable_account.global_config.stripe_account_link["url"] %>.</p>
   <% end %>
