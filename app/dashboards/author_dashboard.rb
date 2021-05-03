@@ -14,6 +14,7 @@ class AuthorDashboard < Administrate::BaseDashboard
     first_name: Field::String,
     last_name: Field::String,
     email: Field::String,
+    featured: Field::Boolean,
     avatar: Field::ActiveStorage,
     headline: Field::String,
     bio: Field::Trix,
@@ -31,6 +32,7 @@ class AuthorDashboard < Administrate::BaseDashboard
     first_name
     last_name
     email
+    featured
     headline
   ].freeze
 
@@ -40,6 +42,7 @@ class AuthorDashboard < Administrate::BaseDashboard
     avatar
     first_name
     last_name
+    featured
     email
     headline
     bio
@@ -54,6 +57,7 @@ class AuthorDashboard < Administrate::BaseDashboard
     avatar
     first_name
     last_name
+    featured
     email
     headline
     bio

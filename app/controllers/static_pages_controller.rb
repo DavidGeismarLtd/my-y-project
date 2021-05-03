@@ -11,7 +11,7 @@ class StaticPagesController < ApplicationController
   ].freeze
 
   skip_before_action :authenticate_user!, except: %i[thank_you]
-  before_action :set_editable_fields, only: STANDARD_EDITABLE_PAGES + %i[our_mission home thank_you scientific_expertise]
+  before_action :set_editable_fields, only: STANDARD_EDITABLE_PAGES + %i[our_mission home thank_you expertise]
   include Cart
 
   STANDARD_EDITABLE_PAGES.each do |page_name|
@@ -25,8 +25,8 @@ class StaticPagesController < ApplicationController
     end
   end
 
-  def scientific_expertise
-    @scientific_committee = Author.az_sorted.includes([{ avatar_attachment: :blob }])
+  def expertise
+    @featured_authors = Author.featured.az_sorted.includes([{ avatar_attachment: :blob }])
     @editables =
       EditableFieldsCollection.new(
         value: @editable_fields

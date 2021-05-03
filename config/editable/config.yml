@@ -61,13 +61,13 @@ pages:
       value_section_title:
         kind: text
         value: Ecommerce c’est
-      scientific_comity_image:
+      comity_image:
         kind: image
         value: /assets/card-image.jpg
-      scientific_comity_title:
+      comity_title:
         kind: text
         value: Nos formateurs
-      scientific_comity_description:
+      comity_description:
         kind: text
         value: Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
       value_0_description:
@@ -160,28 +160,28 @@ pages:
       program_categories_title:
         kind: text
         value: Les différentes catégories de formation
-  scientific_expertise:
+  expertise:
     description: page showing off scientific committee and authors
     fields:
-      scientifc_expertise_title_hero:
+      expertise_title_hero:
         kind: text
         value: Expertise
-      scientifc_expertise_para_1_hero:
+      expertise_para_1_hero:
         kind: text
         value: Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-      scientific_expertise_para_2_hero:
+      expertise_para_2_hero:
         kind: text
         value: Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-      scientific_expertise_committee_title:
+      expertise_section_1_title:
         kind: text
         value: Nos Formateurs
-      scientific_expertise_committee_description:
+      expertise_section_1_description:
         kind: text
         value: Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-      scientific_expertise_contributors_title:
+      expertise_section_2_title:
         kind: text
         value: Nos contributeurs
-      scientific_expertise_contributors_description:
+      expertise_section_2_description:
         kind: text
         value: Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
   contact:

@@ -203,7 +203,7 @@ fr:
       first_name: Prénom
       last_name: Nom de Famille
       headline: Accroche
-      scientific_committee: Comité scientifique
+      featured: A l'affiche
       skills: Spécialités
     category:
       programs: Programmes
@@ -267,8 +267,8 @@ fr:
       name: notre mission
       path: /notre-mission
     - scientific_expertise:
-      name: expertise scientifique
-      path: /expertise-scientifique
+      name: expertise
+      path: /expertise
     - pedagogical_method:
       name: méthode pédagogique
       path: /methode-pedagogique

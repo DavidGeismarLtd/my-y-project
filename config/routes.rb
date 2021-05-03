@@ -84,7 +84,7 @@ Rails.application.routes.draw do
     get '/mentions-legales', to: 'static_pages#legal_notice', as: 'legal_notice'
     get '/politique-de-confidentialite', to: 'static_pages#confidentiality', as: 'confidentiality'
     get '/notre-mission', to: 'static_pages#our_mission', as: 'mission'
-    get '/expertise-scientifique', to: 'static_pages#scientific_expertise', as: 'expertise'
+    get '/expertise', to: 'static_pages#expertise', as: 'expertise'
     get '/methode-pedagogique', to: 'static_pages#pedagogical_method', as: 'pedagogical'
     get '/financement-formations', to: 'static_pages#financing', as: :financing
     get '/reglement-interieur', to: 'static_pages#house_rules', as: :house_rules
