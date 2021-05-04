@@ -46,4 +46,11 @@ heroku pg:copy yunoo-staging::DATABASE_URL DATABASE_URL -a e-commerce-360-essent
 
 #How to create a new session on 360Learning
 
-Tableau de bord > session de parcours > selectionner votre session > options avancées
+Tableau de bord > session de parcours > selectionner votre session > optio
+
+#How to generate a wildcard certificate using certbot
+https://medium.com/@saurabh6790/generate-wildcard-ssl-certificate-using-lets-encrypt-certbot-273e432794d7
+1. sudo ./certbot-auto certonly \
+--server https://acme-v02.api.letsencrypt.org/directory \
+--manual --preferred-challenges dns \
+-d *.yunoo-staging.com -d yunoo-staging.com
