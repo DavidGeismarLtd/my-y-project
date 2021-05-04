@@ -4,21 +4,20 @@
 class Sync360Service
   LMS_RESOURCE_TYPES = [
     Program,
-    Group,
     Session
   ].freeze
 
-  def self.call
+  def self.call(account_id = nil)
     Rails.logger.info 'Starting sync 360 --> yunoo'
     ActiveRecord::Base.transaction do
-      sync_resources
+      sync_resources(account_id)
     end
     Rails.logger.info 'Finished sync 360 --> yunoo'
   end
 
-  def self.sync_resources
+  def self.sync_resources(account_id)
     LMS_RESOURCE_TYPES.each do |klass|
-      klass.import_from_360.each do |lms_resource|
+      klass.import_from_360(account_id).each do |lms_resource|
         klass.create_or_update_from_360(lms_resource)
       end
     end

@@ -1,8 +1,8 @@
 Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
-  config.hosts << "360_learning_demo.lvh.me"
-  config.hosts << "superorg.lvh.me"
-  config.hosts << "kris.lvh.me"
+  config.hosts << "premium-test.lvh.me"
+  config.hosts << "essential-test.lvh.me"
+  config.hosts << "basic-test.lvh.me"
   config.hosts << "birp.lvh.me"
   config.hosts << "karis.lvh.me"
   config.hosts << "brup.lvh.me"
@@ -42,6 +42,7 @@ Rails.application.configure do
   # Store uploaded files on the local file system (see config/storage.yml for options).
   config.active_storage.service = :cloudinary
 
+  config.active_job.queue_adapter = :sidekiq
   # Don't care if the mailer can't send.
   config.action_mailer.raise_delivery_errors = false
 

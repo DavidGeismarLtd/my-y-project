@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_05_03_085428) do
+ActiveRecord::Schema.define(version: 2021_05_04_123426) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -85,6 +85,7 @@ ActiveRecord::Schema.define(version: 2021_05_03_085428) do
     t.bigint "account_id"
     t.string "first_name"
     t.string "last_name"
+    t.boolean "super_admin", default: false
     t.index ["account_id"], name: "index_administrators_on_account_id"
     t.index ["email"], name: "index_administrators_on_email", unique: true
     t.index ["invitation_token"], name: "index_administrators_on_invitation_token", unique: true
@@ -224,13 +225,6 @@ ActiveRecord::Schema.define(version: 2021_05_03_085428) do
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
   end
 
-  create_table "groups", force: :cascade do |t|
-    t.jsonb "lms_data", default: "{}", null: false
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-    t.index ["lms_data"], name: "index_groups_on_lms_data", using: :gin
-  end
-
   create_table "pages", force: :cascade do |t|
     t.string "name"
     t.text "description"
@@ -297,7 +291,6 @@ ActiveRecord::Schema.define(version: 2021_05_03_085428) do
     t.string "dpc_number"
     t.integer "position"
     t.text "goals"
-    t.bigint "group_id"
     t.string "publication_status", default: "draft"
     t.date "upcoming_date"
     t.string "session_subscription_mode", default: "auto"
@@ -306,7 +299,6 @@ ActiveRecord::Schema.define(version: 2021_05_03_085428) do
     t.index ["account_id"], name: "index_programs_on_account_id"
     t.index ["author_id"], name: "index_programs_on_author_id"
     t.index ["category_id"], name: "index_programs_on_category_id"
-    t.index ["group_id"], name: "index_programs_on_group_id"
     t.index ["lms_data"], name: "index_programs_on_lms_data", using: :gin
     t.index ["program_recommandation_id"], name: "index_programs_on_program_recommandation_id"
   end
@@ -341,6 +333,18 @@ ActiveRecord::Schema.define(version: 2021_05_03_085428) do
     t.jsonb "data", default: "{}", null: false
     t.index ["account_id"], name: "index_stripe_events_on_account_id"
     t.index ["data"], name: "index_stripe_events_on_data", using: :gin
+  end
+
+  create_table "super_admins", force: :cascade do |t|
+    t.string "email", default: "", null: false
+    t.string "encrypted_password", default: "", null: false
+    t.string "reset_password_token"
+    t.datetime "reset_password_sent_at"
+    t.datetime "remember_created_at"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["email"], name: "index_super_admins_on_email", unique: true
+    t.index ["reset_password_token"], name: "index_super_admins_on_reset_password_token", unique: true
   end
 
   create_table "taggings", id: :serial, force: :cascade do |t|

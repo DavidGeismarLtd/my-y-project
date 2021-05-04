@@ -6,11 +6,17 @@ module Lms
   module Program
     extend ActiveSupport::Concern
     class_methods do
-      def import_from_360
-        ActsAsTenant
-          .current_tenant
-          .lms_client
-          .program_templates
+      def tenant(account_id)
+        return Account.find(account_id) if account_id
+
+        ActsAsTenant.current_tenant
+      end
+
+      def import_from_360(account_id = nil)
+        ActsAsTenant.current_tenant = tenant(account_id) if account_id
+        ActsAsTenant.current_tenant
+                    .lms_client
+                    .program_templates
       end
 
       def learning_company_id
