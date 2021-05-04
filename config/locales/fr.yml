@@ -189,6 +189,7 @@ fr:
     registration:
       program_presenter: Parcours
       user_id: Client
+      user: Client
       session_id: Session
       session_start_date: Début de session
       session_end_date: Fin de session
