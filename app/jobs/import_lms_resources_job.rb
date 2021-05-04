@@ -4,12 +4,6 @@ class ImportLmsResourcesJob < ApplicationJob
   sidekiq_options retry: false
 
   def perform(account_id)
-    service = Sync360Service.call(account_id)
-  rescue StandardError => e
-    if Rails.env.production?
-      Sentry.capture_exception(e)
-    else
-      raise e
-    end
+    Sync360Service.call(account_id)
   end
 end
