@@ -37,7 +37,8 @@ module Lms
           title: lms_program.name,
           description: sanitize_description(lms_program.description),
           lms_data: lms_program,
-          author_id: find_or_create_author(lms_program)&.id
+          author_id: find_or_create_author(lms_program)&.id,
+          default_lms_image_url: "https://app.360learning.com/api/medias/program/template/#{lms_program._id}?company=#{learning_company_id}"
         )
         program.save!(context: :import)
         # begin
