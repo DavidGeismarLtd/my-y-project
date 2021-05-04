@@ -14,7 +14,6 @@ class Program < ApplicationRecord
   enum publication_status: { published: 'published', upcoming: 'upcoming', draft: 'draft' }, _prefix: :publication_status
   enum session_subscription_mode: { auto: 'auto', selectable: 'selectable' }, _prefix: :session_subscription_mode
   validates :publication_status, inclusion: { in: publication_statuses.keys }
-  belongs_to :group, optional: true
   has_and_belongs_to_many :arguments
   has_one_attached :image_cover
   belongs_to :author

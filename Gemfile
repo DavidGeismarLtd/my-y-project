@@ -27,6 +27,8 @@ gem 'enumerize'
 
 gem 'httparty'
 
+gem 'sidekiq'
+
 gem 'flipper-active_record'
 
 gem 'flipper-ui'

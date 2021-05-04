@@ -9,7 +9,15 @@ module Lms
     end
 
     class_methods do
-      def import_from_360
+      def tenant(account_id)
+        return Account.find(account_id) if account_id
+
+        ActsAsTenant.current_tenant
+      end
+
+      def import_from_360(account_id = nil)
+        ActsAsTenant.current_tenant = tenant(account_id) if account_id
+
         ActsAsTenant
           .current_tenant
           .lms_client

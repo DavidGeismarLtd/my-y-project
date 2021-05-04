@@ -53,17 +53,13 @@ module Admin
     end
 
     def import_360
-      service = Sync360Service.call
-    rescue Learning360::ApiResponseError => e
-      if e.message == 'missing_company_id'
+      global_config = current_tenant.global_config
+      if global_config.learning_api_key.blank? || global_config.learning_company_id.blank?
         flash[:error] = "Veuillez renseignez vos identifiants d'API 360Learning dans l'onglet configuration globale"
-      elsif %w[invalid_company_id invalid_api_key].include?(e.message)
-        flash[:error] = "Vos identifiants d'api 360Learning sont invalides"
+      else
+        ImportLmsResourcesJob.perform_later(current_tenant.id)
       end
-    rescue StandardError => e
-      Sentry.capture_exception(exception)
-      flash[:error] = "Une erreur est survenue, veuillez contacter l'équipe technique"
-    ensure
+      flash[:alert] = "L'import est en cours, vous pourrez rafraichir la page dans quelques instants et vos formations vont apparaitre"
       redirect_to admin_programs_path
     end
 
