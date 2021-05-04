@@ -1,5 +1,4 @@
 class ImportLmsResourcesJob < ApplicationJob
-  include Sidekiq::Worker
   queue_as :default
   sidekiq_options retry: false
 
