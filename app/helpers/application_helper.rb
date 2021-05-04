@@ -12,12 +12,14 @@ module ApplicationHelper
   end
 
   def app_styles
-    @app_styles ||= current_tenant.app_style
+    @app_styles ||= current_tenant&.app_style || default_app_styles
   end
 
   def app_config
     @app_config ||= current_tenant.global_config
   end
+
+  def default_app_styles; end
 
   def carousel_background_gradient_start
     app_styles.background_gradient_start.present? ? app_styles.background_gradient_start : '#0575E6'

@@ -59,6 +59,8 @@ gem 'gocardless_pro'
 gem 'acts_as_tenant'
 gem 'annotate'
 gem 'lockbox'
+gem 'devise_masquerade'
+
 
 group :development, :test do
   # Call 'byebug' anywhere in the code to stop execution and get a debugger console

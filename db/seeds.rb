@@ -2,6 +2,7 @@
 if !Rails.env.production?
 
   Account.destroy_all
+  SuperAdmin.destroy_all
   # User.destroy_all
   # Administrator.destroy_all
 
@@ -112,6 +113,13 @@ if !Rails.env.production?
 #                 # account_id: platform_account.id
 #               }
 #             ])
+  SuperAdmin.create!(
+    {
+      email: 'david@superadmin.com',
+      password: 'password',
+      password_confirmation: 'password',
+    }
+  )
   Administrator.create!([
                 {
                   email: 'david@premiumplan.com',

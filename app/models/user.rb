@@ -4,7 +4,7 @@ class User < ApplicationRecord
   include Lms::User
   acts_as_tenant(:account)
   devise :invitable, :database_authenticatable, :registerable,
-         :recoverable, :rememberable, :validatable, :confirmable
+         :recoverable, :rememberable, :validatable, :confirmable, :masqueradable
   validates :email, presence: true, format: { with: Devise.email_regexp }, uniqueness: { scope: :account_id }
   has_many :registrations, dependent: :destroy
   belongs_to :account
