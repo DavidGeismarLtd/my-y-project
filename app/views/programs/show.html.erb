@@ -26,10 +26,10 @@
         <%= program_next_session_tag(@program) %>
         <div class="text-color-gradient-bg subtitle-body-large text-4xl font-light mb-10 z-10">
           <% if @program.session_subscription_mode_selectable? %>
-            <div>
+            <div class='text-color-gradient-bg'>
               <%= program_price_format(@program) %> <span class='text-md absolute'>*</span>
             </div>
-            <div class='text-sm'>
+            <div class='text-sm text-color-gradient-bg'>
               <span>*</span> Ce prix est indicatif et peut varier en fonction des différentes sessions proposées
             </div>
           <% else %>
