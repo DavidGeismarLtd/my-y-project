@@ -54,3 +54,11 @@ https://medium.com/@saurabh6790/generate-wildcard-ssl-certificate-using-lets-enc
 --server https://acme-v02.api.letsencrypt.org/directory \
 --manual --preferred-challenges dns \
 -d *.yunoo-staging.com -d yunoo-staging.com
+
+#List of critical manual tests to perform
+
+- Import of programs and sessions are okay
+- I can create a product
+- SSO is ok
+- I can publish a program
+- I can buy a program in any of the modes (session selectable - auto)
