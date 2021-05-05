@@ -18,6 +18,10 @@
   color: var(--text-color-on-gradient);
 }
 
+.text-color-gradient-bg * {
+  color: var(--text-color-on-gradient);
+}
+
 .btn-primary {
   background: var(--btn-primary-background-color);
   color: var(--btn-primary-text-color);
