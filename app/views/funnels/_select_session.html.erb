@@ -6,7 +6,7 @@
       <div class="">
         <%= select_tag "add_to_cart[product_id]", options_for_select(
           sessions_select(sessions)
-        ), class: 'text-md', id: 'session-select' %>
+        ), class: 'text-md text-center', id: 'session-select' %>
       </div>
       <div class="session-prices">
         <% sessions.each do |session| %>

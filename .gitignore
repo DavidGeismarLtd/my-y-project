@@ -39,3 +39,5 @@ yarn-debug.log*
 .env*
 .env.local
 failure.txt
+
+dump.rdb
