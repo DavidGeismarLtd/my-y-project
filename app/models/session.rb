@@ -30,7 +30,7 @@ class Session < ApplicationRecord
   end
 
   def open_for_new_registrations?
-    !passed? && (unlimited_user? || !full?)
+    !passed? && (unlimited_user? || !full?) && active_product
   end
 
   def passed?

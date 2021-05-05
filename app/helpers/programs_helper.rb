@@ -19,7 +19,7 @@ module ProgramsHelper
   end
 
   def program_cta(program, open_sessions, klasses, id)
-    if program.publication_status_upcoming? || !program.open_for_registrations_session || program.active_product.nil?
+    if program.publication_status_upcoming? || !program.open_for_registrations_session || (program.active_product.nil? && program.session_subscription_mode_auto?)
       return program_upcoming_cta(program)
     end
 
