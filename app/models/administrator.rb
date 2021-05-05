@@ -8,5 +8,5 @@ class Administrator < ApplicationRecord
   belongs_to :account
   validates :email, presence: true, format: { with: Devise.email_regexp }, uniqueness: { scope: :account_id }
   devise :invitable, :database_authenticatable, :registerable,
-         :recoverable, :rememberable, :validatable, :masqueradable
+         :recoverable, :rememberable, :validatable
 end

@@ -33,8 +33,14 @@ Rails.application.routes.draw do
       }
     )
     namespace :super_admin do
-      resources :users
-      resources :administrators
+      resources :users do
+        get 'masquerade', to: 'users#masquerade', as: :masquerade
+        get 'reinvite', to: 'users#reinvite', as: :reinvite
+      end
+      resources :administrators do
+        get 'masquerade', to: 'administrators#masquerade', as: :masquerade
+        get 'reinvite', to: 'administrators#reinvite', as: :reinvite
+      end
     end
 
     get 'subscriptions/success', to: 'plans_subscriptions#success_redirect'
@@ -78,6 +84,9 @@ Rails.application.routes.draw do
     resources :callback_form_submissions, only: [:create]
     get '/sso', to: 'single_sign_on#create', as: :sso
     get '/profile', to: 'users#show', as: :profile
+    get 'users/masquerade/:user_id', to: 'users#masquerade_login', as: :user_masquerade
+    get 'administrators/masquerade/:administrator_id', to: 'administrators#masquerade_login', as: :administrator_masquerade
+
   end
 
   devise_for(

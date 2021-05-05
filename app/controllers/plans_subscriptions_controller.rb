@@ -70,7 +70,7 @@ class PlansSubscriptionsController < ApplicationController
                                               country: 'FR',
                                               email: account.email
                                             })
-
+    binding.pry
     account_link = Stripe::AccountLink.create({
                                                 account: stripe_account.id,
                                                 refresh_url: generate_stripe_account_link_url(

@@ -3,32 +3,31 @@
 # application controller
 class ApplicationController < ActionController::Base
   set_current_tenant_through_filter
-  before_action :masquerade!
   before_action :set_current_tenant_by_subdomain_and_domain, unless: -> { request.domain == ENV['PLATFORM_DOMAIN'] }
   before_action :set_global_editables, unless: -> { request.domain == ENV['PLATFORM_DOMAIN'] }
   before_action :store_user_location!, if: :storable_location?
   before_action :authenticate_user!
   rescue_from Pundit::NotAuthorizedError, with: :user_not_authorized
 
-  def masquerade!
-    binding.pry
-    return if params[Devise.masquerade_param.to_s].blank?
-
-    klass = if params[:masqueraded_resource_class].blank?
-              if Devise.masqueraded_resource_class
-                Devise.masqueraded_resource_class
-              elsif defined?(User)
-                User
-              end
-            else
-              params[:masqueraded_resource_class].constantize
-            end
-    return unless klass
-
-    resource = GlobalID::Locator.locate_signed params[Devise.masquerade_param], for: 'masquerade'
-
-    masquerade_sign_in(resource) if resource
-  end
+  # def masquerade!
+  #   binding.pry
+  #   return if params[Devise.masquerade_param.to_s].blank?
+  #
+  #   klass = if params[:masqueraded_resource_class].blank?
+  #             if Devise.masqueraded_resource_class
+  #               Devise.masqueraded_resource_class
+  #             elsif defined?(User)
+  #               User
+  #             end
+  #           else
+  #             params[:masqueraded_resource_class].constantize
+  #           end
+  #   return unless klass
+  #
+  #   resource = GlobalID::Locator.locate_signed params[Devise.masquerade_param], for: 'masquerade'
+  #
+  #   masquerade_sign_in(resource) if resource
+  # end
 
   def after_sign_in_path_for(resource)
     if resource.is_a?(Administrator)
