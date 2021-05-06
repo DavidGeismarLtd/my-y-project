@@ -18,7 +18,7 @@ class ApplicationController < ActionController::Base
   end
 
   def base_app(request)
-    ENV['PLATFORM_SUBDOMAINS'].include?(request.subdomain) && request.domain == ENV['PLATFORM_DOMAIN']
+    ENV['PLATFORM_SUBDOMAINS'].split(',').include?(request.subdomain) && request.domain == ENV['PLATFORM_DOMAIN']
   end
 
   def set_current_tenant_by_subdomain_and_domain
