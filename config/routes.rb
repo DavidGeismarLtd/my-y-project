@@ -3,7 +3,7 @@ Rails.application.routes.draw do
   # ACCOUNT CREATION
   devise_for(
     :super_admins,
-    path: 'super_admin',
+    path: 'super-admin',
     path_names: {
       sign_in: 'login',
       sign_out: 'logout'
@@ -12,7 +12,7 @@ Rails.application.routes.draw do
       sessions: 'devise_super_admins/sessions',
     }
   )
-  
+
   constraints(Constraint::IsYunooPlatform.new) do
     require "sidekiq/web"
     Sidekiq::Web.use Rack::Auth::Basic do |username, password|

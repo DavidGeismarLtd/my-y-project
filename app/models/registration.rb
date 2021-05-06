@@ -29,10 +29,12 @@ class Registration < ApplicationRecord
     update(closed_at: Time.current)
   end
 
+  # to do store the result of this call in db for debug
+  # {"status"=>"unable to invite user using this email"}
   def add_user_to_session
     lms_client.add_user_to_session(
       session._id,
-      user.email
+      ERB::Util.url_encode(user.email)
     )
   end
 
