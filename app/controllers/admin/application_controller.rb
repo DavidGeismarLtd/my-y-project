@@ -16,7 +16,6 @@ module Admin
     private
 
     def authenticate_administrator
-      return
       unless current_tenant.account_owner == current_administrator || current_tenant.administrators.include?(current_administrator)
         redirect_to root_url, alert: "Vous n'avez pas les droits d'accès"
       end
