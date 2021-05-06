@@ -1,6 +1,18 @@
 Rails.application.routes.draw do
   # redirects to marketing website if root_subdomain
   # ACCOUNT CREATION
+  devise_for(
+    :super_admins,
+    path: 'super_admin',
+    path_names: {
+      sign_in: 'login',
+      sign_out: 'logout'
+    },
+    controllers: {
+      sessions: 'devise_super_admins/sessions',
+    }
+  )
+  
   constraints(Constraint::IsYunooPlatform.new) do
     require "sidekiq/web"
     Sidekiq::Web.use Rack::Auth::Basic do |username, password|
@@ -21,17 +33,6 @@ Rails.application.routes.draw do
       resources :accounts, only:  [:create]
     end
 
-    devise_for(
-      :super_admins,
-      path: 'super_admin',
-      path_names: {
-        sign_in: 'login',
-        sign_out: 'logout'
-      },
-      controllers: {
-        sessions: 'devise_super_admins/sessions',
-      }
-    )
     namespace :super_admin do
       resources :users do
         get 'masquerade', to: 'users#masquerade', as: :masquerade

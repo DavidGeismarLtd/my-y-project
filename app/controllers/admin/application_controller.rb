@@ -9,7 +9,7 @@ module Admin
   # admin application controller
   class ApplicationController < Administrate::ApplicationController
     set_current_tenant_through_filter
-    before_action :set_current_tenant_by_subdomain_and_domain, unless: -> { request.subdomain == 'app' && request.domain == ENV['PLATFORM_DOMAIN'] }
+    before_action :set_current_tenant_by_subdomain_and_domain
     before_action :authenticate_administrator
     rescue_from UnauthorizedPlanError, with: :upgrade_plan_error
 

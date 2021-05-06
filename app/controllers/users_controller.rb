@@ -1,6 +1,8 @@
 class UsersController < ApplicationController
+  skip_before_action :authenticate_user!, only: %i[masquerade_login]
+  before_action :authenticate_super_admin!, only: %i[masquerade_login]
   before_action :set_user, only: [:show]
-  http_basic_authenticate_with name: ENV['MASQUERADE_LOGIN'], password: ENV['MASQUERADE_PASSWORD'], only: [:masquerade_login]
+  # http_basic_authenticate_with name: ENV['MASQUERADE_LOGIN'], password: ENV['MASQUERADE_PASSWORD'], only: [:masquerade_login]
 
   def show; end
 
