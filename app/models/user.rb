@@ -2,6 +2,7 @@
 
 class User < ApplicationRecord
   include Lms::User
+  has_many :tickets, dependent: :nullify
   acts_as_tenant(:account)
   devise :invitable, :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable, :confirmable

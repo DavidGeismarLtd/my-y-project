@@ -13,6 +13,9 @@
     --base-text-color: <%= raw app_styles&.base_text_color_with_default %>;
     --text-color-on-gradient: <%= raw app_styles&.text_color_on_gradient_with_default %>;
     --swiper-pagination-color: <%= raw app_styles&.callback_modal_background_with_default %>;
+    --tag-background-color: <%= raw app_styles&.tag_background_color %>;
+    --tag-text-color: <%= raw app_styles&.tag_text_color %>;
+
   }
 
   <% if app_styles&.background_gradient_start.present? && app_styles&.background_gradient_end.present?  %>

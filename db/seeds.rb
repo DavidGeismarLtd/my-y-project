@@ -8,7 +8,7 @@ if !Rails.env.production?
   SuperAdmin.destroy_all
 
   price = 100
-  %w[basic essential premium ].each do |plan_type|
+  %w[ premium ].each do |plan_type|
     plan = Plan.create!(
       price_in_cents: price,
       name: plan_type,
@@ -39,11 +39,14 @@ if !Rails.env.production?
                                                 return_url: ENV['MARKETING_SITE'],
                                                 type: 'account_onboarding'
                                               })
-
     GlobalConfig.create!(
       stripe_account: stripe_account,
       stripe_account_link: account_link,
-      account_id: account.id
+      account_id: account.id,
+      learning_company_id: ENV['LEARNING_COMPANY_ID'],
+      learning_api_key: ENV['LEARNING_API_KEY'],
+      learning_sso_secret: ENV['SSO_SECRET'],
+      lms_base_url: ENV['LMS_BASE_URL']
     )
     AppStyle.create!(
       account_id: account.id
@@ -54,6 +57,7 @@ if !Rails.env.production?
       account_id: account.id,
       plan_id: plan.id
     )
+    Sync360Service.call(account.id)
   end
 
   app_option_website = AppOption.create!(
@@ -81,14 +85,14 @@ if !Rails.env.production?
                   account_id: Account.find_by_name('premium-test').id
                 }
               ])
-  Administrator.create!([
-              {
-                email: 'david@basicplan.com',
-                password: 'password',
-                password_confirmation: 'password',
-                account_id: Account.find_by_name('basic-test').id
-              }
-            ])
+  # Administrator.create!([
+  #             {
+  #               email: 'david@basicplan.com',
+  #               password: 'password',
+  #               password_confirmation: 'password',
+  #               account_id: Account.find_by_name('basic-test').id
+  #             }
+  #           ])
 
   User.create!(
       {
@@ -99,12 +103,12 @@ if !Rails.env.production?
       }
   )
 
-  User.create!({
-    email: 'user@basicplan.com',
-    password: 'password',
-    password_confirmation: 'password',
-    account_id: Account.find_by_name('basic-test').id
-  })
+  # User.create!({
+  #   email: 'user@basicplan.com',
+  #   password: 'password',
+  #   password_confirmation: 'password',
+  #   account_id: Account.find_by_name('basic-test').id
+  # })
 
   editable_config_path = Rails.root.join('config', 'editable', 'config.yml')
   editables = YAML.safe_load(File.open(editable_config_path.to_s))

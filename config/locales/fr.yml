@@ -104,6 +104,8 @@ fr:
         signed_up_but_unconfirmed: Un email de confirmation vous a été envoyé, merci de confirmer votre compte pour pouvoir vous connectez
   common: &commons
     app_style:
+      tag_background_color: Couleur de fond des tags
+      tag_text_color: Couleur du texte des tags
       callback_modal_background: Couleur de fond Popup contact
       base_text_color: Couleur de base texte
       text_color_on_gradient: Couleur de texte sur fond gradient

@@ -4,7 +4,7 @@
 module ProgramsHelper
   def program_next_session_tag(program)
     if program.open_for_registrations_session && program.upcoming_date.nil?
-      content_tag :div, class: 'tag' do
+      content_tag :div, class: 'tag accent-tag' do
         "Prochaine session le #{program.open_for_registrations_session.startDate.to_date.strftime('%d/%m/%Y')}"
       end
     end
@@ -33,11 +33,11 @@ module ProgramsHelper
 
   def program_upcoming_cta(program)
     if program.upcoming_date
-      content_tag :div, class: 'upcoming-tag' do
+      content_tag :div, class: 'upcoming-tag accent-tag' do
         "À partir du #{program.upcoming_date.strftime('%d/%m/%Y')}"
       end
     else
-      content_tag :div, class: 'upcoming-tag uppercase' do
+      content_tag :div, class: 'upcoming-tag uppercase accent-tag' do
         'À venir'
       end
     end
@@ -62,7 +62,7 @@ module ProgramsHelper
   end
 
   def program_starting_date_tag(program)
-    content_tag :div, class: 'tag mx-1' do
+    content_tag :div, class: 'tag mx-1 accent-tag' do
       if program.open_for_registrations_session
         Date.parse(program.open_for_registrations_session.startDate).strftime('%d/%m/%Y')
       elsif program.upcoming_date

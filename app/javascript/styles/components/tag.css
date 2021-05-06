@@ -1,11 +1,11 @@
 .tag {
-  @apply text-sm font-bold inline-block rounded bg-accent text-gray-900 uppercase px-2 my-1 whitespace-no-wrap;
+  @apply text-sm font-bold inline-block rounded uppercase px-2 my-1 whitespace-no-wrap;
 }
 
 .upcoming-tag {
-  @apply text-lg mb-4 font-bold inline-block rounded bg-accent text-gray-900 px-2 my-1
+  @apply text-lg mb-4 font-bold inline-block rounded px-2 my-1
 }
 
 .large-tag {
-  @apply text-lg mb-4 font-bold inline-block rounded bg-accent text-gray-900 px-2 my-1
+  @apply text-lg mb-4 font-bold inline-block rounded px-2 my-1
 }
