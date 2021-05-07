@@ -20,14 +20,14 @@ module ProgramsHelper
     humanized_money_with_symbol program.price
   end
 
-  def program_cta(program, open_sessions, klasses, id)
+  def program_cta(program, klasses, id)
     if program.is_not_open_for_sale? || (program.active_product.nil? && program.session_subscription_mode_auto?)
       return program_upcoming_cta(program)
     end
 
     # open_sessions must have associated products
     if program.is_open_for_sale?
-      return program_session_selectable_cta if program.session_subscription_mode_selectable? && open_sessions.present?
+      return program_session_selectable_cta if program.has_selectable_saleable_sessions?
 
       program_buy_cta(program, klasses, id)
     end

@@ -4,7 +4,7 @@
     <%= program_price_format(@program) %>
   </div>
   <div>
-    <%= program_cta(@program, @open_sessions, 'cursor-pointer btn bg-bluegray-100 text-bluegray-900', 'buy-cta-mobile') %>
+    <%= program_cta(@program, 'cursor-pointer btn bg-bluegray-100 text-bluegray-900', 'buy-cta-mobile') %>
   </div>
 </div>
 <div class="boxed mt-12">
@@ -52,7 +52,7 @@
         </div>
         <div class="z-10 relative">
           <div>
-            <%= program_cta(@program, @open_sessions, 'btn btn-primary inline-block mb-4', 'buy-cta-desktop') %>
+            <%= program_cta(@program, 'btn btn-primary inline-block mb-4', 'buy-cta-desktop') %>
           </div>
           <button id="program-callback-open" class="btn btn-secondary inline-block"><%= I18n.t('views.programs.show.callback_cta') %></button>
         </div>
@@ -126,7 +126,7 @@
     program_id: @program.id
   }
 %>
-<% if @open_sessions.present? && @program.is_open_for_sale? && @program.session_subscription_mode_selectable? %>
+<% if @program.is_open_for_sale? && @program.session_subscription_mode_selectable? %>
   <%= render partial: 'components/select_session_modal',
     locals: {
       sessions: @open_sessions

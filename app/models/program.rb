@@ -82,6 +82,10 @@ class Program < ApplicationRecord
     end
   end
 
+  def has_selectable_saleable_sessions?
+    session_subscription_mode_selectable? && has_future_sessions_open_for_sales?
+  end
+
   def starting_price
     lowest_price_sessions.present? ? lowest_price_sessions : price
   end
