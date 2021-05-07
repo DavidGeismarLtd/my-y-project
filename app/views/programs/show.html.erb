@@ -13,6 +13,7 @@
     <div class="w-full lg:w-2/3 pr-4 order-1">
       <div class="rounded-lg overflow-hidden mb-8 pb-red-500 pb-64 relative">
         <%= image_tag(url_for_image(@program, :image_cover, height: 256, quality: 'auto', crop: 'scale'), class: "object-cover w-full h-full absolute top-0") %>
+        <%= image_tag(image_cover_url_with_fallbacks(@program, height: 256, quality: 'auto', crop: 'scale'), class: "object-cover w-full h-full absolute top-0") %>
       </div>
       <h1 class="heading1 mt-1"><%= @program.title.strip %></h1>
       <h2 class="subtitle-body-large mb-8"><%= @program.headline.strip %></h2>
