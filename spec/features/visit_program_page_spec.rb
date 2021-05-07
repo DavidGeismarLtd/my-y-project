@@ -7,7 +7,7 @@ RSpec.describe 'Visit program page', type: :feature do
     before(:each) do
       create(:page, name: 'program')
       category = create(:category, :masterclass)
-      @program = create(:program, :published, :with_future_sessions, category: category)
+      @program = create(:program, :published, :with_future_start_date_sessions, category: category)
       product = build(:product, item: @program)
       allow(product).to receive(:create_sellsy_catalog_item) { '124356' }
       product.save!
@@ -40,7 +40,7 @@ RSpec.describe 'Visit program page', type: :feature do
     before(:each) do
       create(:page, name: 'program')
       category = create(:category, :masterclass)
-      @program = create(:program, :draft, :with_future_sessions, category: category)
+      @program = create(:program, :draft, :with_future_start_date_sessions, category: category)
       product = build(:product, item: @program)
       allow(product).to receive(:create_sellsy_catalog_item) { '124356' }
       product.save!
@@ -56,7 +56,7 @@ RSpec.describe 'Visit program page', type: :feature do
     before(:each) do
       create(:page, name: 'program')
       category = create(:category, :masterclass)
-      @program = create(:program, :upcoming, :with_future_sessions, category: category)
+      @program = create(:program, :upcoming, :with_future_start_date_sessions, category: category)
       product = build(:product, item: @program)
       allow(product).to receive(:create_sellsy_catalog_item) { '124356' }
       product.save!
@@ -72,7 +72,7 @@ RSpec.describe 'Visit program page', type: :feature do
     before(:each) do
       create(:page, name: 'program')
       category = create(:category, :masterclass)
-      @program = create(:program, :upcoming, :with_future_sessions, category: category, upcoming_date: '12/12/2023')
+      @program = create(:program, :upcoming, :with_future_start_date_sessions, category: category, upcoming_date: '12/12/2023')
       product = build(:product, item: @program)
       allow(product).to receive(:create_sellsy_catalog_item) { '124356' }
       product.save!
@@ -88,7 +88,7 @@ RSpec.describe 'Visit program page', type: :feature do
     before(:each) do
       create(:page, name: 'program')
       category = create(:category, :dpc)
-      @program = create(:program, :published, :with_future_sessions, category: category)
+      @program = create(:program, :published, :with_future_start_date_sessions, category: category)
       product = build(:product, item: @program)
       allow(product).to receive(:create_sellsy_catalog_item) { '124356' }
       product.save!

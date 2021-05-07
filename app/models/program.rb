@@ -14,7 +14,7 @@ class Program < ApplicationRecord
   has_many :registrations, through: :sessions
   belongs_to :program_recommandation, foreign_key: :program_recommandation_id, class_name: 'Program', optional: true
   enum publication_status: { published: 'published', upcoming: 'upcoming', draft: 'draft' }, _prefix: :publication_status
-  enum session_subscription_mode: { auto: 'auto', selectable: 'selectable' }, _prefix: :session_subscription_mode
+  enum session_subscription_mode: { sliding: 'sliding', unique: 'unique', selectable: 'selectable' }, _prefix: :session_subscription_mode
   validates :publication_status, inclusion: { in: publication_statuses.keys }
   has_and_belongs_to_many :arguments
   has_one_attached :image_cover
@@ -31,11 +31,6 @@ class Program < ApplicationRecord
     at_import.validates :title, :author, presence: true
   end
   store_accessor :lms_data, :name, :elements
-  scope :with_future_sessions, lambda {
-    joins(:sessions).where(
-      '(sessions.lms_data::jsonb->> ?) > ?', 'startDate', Time.now
-    )
-  }
   scope :featured, lambda {
     visible.where(featured: true)
   }
@@ -50,19 +45,24 @@ class Program < ApplicationRecord
   end
 
   def open_for_registrations_session
-    sessions
-      .future
-      .min_by(&:startDate)
-  end
-
-  def visible?
-    %w[published upcoming].include?(publication_status) &&
-      active_product.present? &&
-      sessions.future.present?
+    case session_subscription_mode
+    when :sliding
+      sessions
+        .future_start_date
+        .min_by(&:startDate)
+    when :unique
+      sessions
+        .future_end_date
+        .min_by(&:start_date)
+    end
   end
 
   def is_open_for_sale?
-    active_product || has_future_sessions_open_for_sales?
+    active_product && has_future_sessions_open_for_sales?
+  end
+
+  def is_not_open_for_sale?
+    publication_status_upcoming? || !open_for_registrations_session
   end
 
   def price
@@ -74,13 +74,12 @@ class Program < ApplicationRecord
   end
 
   def has_future_sessions_open_for_sales?
-    sessions.future.joins(:products).present?
-  end
-
-  def last_future_session
-    sessions
-      .future
-      .max_by(&:endDate)
+    case session_subscription_mode
+    when :sliding
+      sessions.future_start_date.joins(:products).present?
+    when :unique, :selectable
+      sessions.future_end_date.joins(:products).present?
+    end
   end
 
   def starting_price

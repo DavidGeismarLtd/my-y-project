@@ -9,11 +9,11 @@ class Session < ApplicationRecord
   has_and_belongs_to_many :arguments
   has_many :registrations
   store_accessor :lms_data, :_id, :startDate, :endDate, :hasUserLimit, :userLimit
-  scope :future, -> { where('(lms_data::jsonb->> ?) > ?', 'startDate', Time.now) }
+  scope :future_start_date, -> { where('(lms_data::jsonb->> ?) > ?', 'startDate', Time.now) }
   scope :future_end_date, -> { where('(lms_data::jsonb->> ?) > ?', 'endDate', Time.now) }
   scope :passed, -> { where('(lms_data::jsonb->> ?) < ?', 'startDate', Time.now) }
   scope :unlimited_user, -> { where('lms_data @> ?', '{"hasUserLimit": false}') }
-  scope :open_for_new_registrations, -> { future }
+  scope :open_for_new_registrations, -> { future_start_date }
   scope :with_product, -> { joins(:products) }
   delegate :image_cover, to: :program
   def title
@@ -30,14 +30,10 @@ class Session < ApplicationRecord
   end
 
   def open_for_new_registrations?
-    !passed? && (unlimited_user? || !full?) && active_product
+    future_end_date? && (unlimited_user? || !full?) && active_product
   end
 
-  def passed?
-    Date.today > Date.parse(endDate)
-  end
-
-  def future?
+  def future_end_date?
     Date.today < Date.parse(endDate)
   end
 
@@ -48,27 +44,5 @@ class Session < ApplicationRecord
   def full?
     session_users = current_tenant.lms_client.retrieve_program_session_users(_id)
     session_users.count > userLimit
-  end
-
-  # useful for session automatic creation
-  class << self
-    def create_with_360(program:, start_date:, end_date:)
-      response = current_tenant.lms_client.create_session(
-        program.lms_data['_id'],
-        {
-          startDate: start_date.iso8601,
-          endDate: end_date.iso8601,
-          'tutors[]' => [program.author.email]
-        }
-      )
-      if response['status'] == 'session_created'
-        create(
-          program: program,
-          lms_data: current_tenant.lms_client.get_session(response['_id'])
-        )
-      else
-        Sentry.capture_message(response['error'])
-      end
-    end
   end
 end

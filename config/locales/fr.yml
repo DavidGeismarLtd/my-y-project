@@ -168,7 +168,8 @@ fr:
       present_publication_status: Status
       present_active_product: Prix
       session_subscription_modes:
-        auto: Automatique
+        sliding: Glissante
+        unique: Session Unique
         selectable: Selectionnable
       publication_statuses:
         published: Publié

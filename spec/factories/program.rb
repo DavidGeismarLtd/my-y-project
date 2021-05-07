@@ -69,7 +69,7 @@ FactoryBot.define do
       end
     end
 
-    trait :with_future_sessions do
+    trait :with_future_start_date_sessions do
       after(:create) do |program|
         create(
           :session,

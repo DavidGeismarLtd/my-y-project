@@ -11,7 +11,7 @@ RSpec.describe 'Buy a Program', type: :feature, vcr: { record: :new_episodes } d
       :program,
       :published,
       :with_product,
-      :with_future_sessions,
+      :with_future_start_date_sessions,
       account: account,
       author: author
     )
