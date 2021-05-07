@@ -44,7 +44,7 @@ class Program < ApplicationRecord
     products&.last
   end
 
-  def open_for_registrations_session
+  def open_for_registrations_sessions
     case session_subscription_mode
     when :sliding
       sessions
@@ -54,6 +54,7 @@ class Program < ApplicationRecord
       sessions
         .future_end_date
         .min_by(&:start_date)
+    when :selectable
     end
   end
 
@@ -61,7 +62,7 @@ class Program < ApplicationRecord
     active_product && has_future_sessions_open_for_sales?
   end
 
-  def is_not_open_for_sale?
+  def is_upcoming_tag?
     publication_status_upcoming? || !open_for_registrations_session
   end
 

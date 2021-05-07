@@ -16,16 +16,32 @@ class ProgramDecorator < Draper::Decorator
     "#{price_in_euros} €"
   end
 
-  def program_cta(program, open_sessions, klasses, id)
+  def program_cta(klasses, id)
+    # upcoming tag
+    # when program is status upcoming
+    # or when published
+    # but has no product
+    # - in mode sliding
+    #  - no session with future_start_date
+    # - in mode unique
+    #  - no session with future_en_date
+    # in mode selectable
+    # - no session with future_end_date
+    # - sessions_with_future_end_date but no product on the program or in any of the sessions
     if program.is_not_open_for_sale? || (program.active_product.nil? && program.session_subscription_mode_auto?)
       return program_upcoming_cta(program)
     end
 
-    # open_sessions must have associated products
     if program.is_open_for_sale?
+
+      # program in mode selectable && published => displays the select
+      # logic for displaying the sessions inside the select but that's it
+      # program has sessions_with_future_end_date
+      # program has a product or sessions_with_future_end_date has a product
       return program_session_selectable_cta if program.session_subscription_mode_selectable? && open_sessions.present?
 
-      program_buy_cta(program, klasses, id)
+      # program is published + program has product + program is in mode unique or sliding
+      program_buy_cta(klasses, id)
     end
   end
 
@@ -41,7 +57,7 @@ class ProgramDecorator < Draper::Decorator
     end
   end
 
-  def program_buy_cta(program, klasses, id)
+  def program_buy_cta(klasses, id)
     link_to(
       'acheter',
       checkout_path(add_to_cart: { product_id: program.active_product.id, session_id: program.open_for_registrations_session.id }),
