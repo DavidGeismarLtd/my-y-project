@@ -281,6 +281,16 @@ en:
         starting_from: Starting from
       next_session_tag: 'Next session : '
       upcoming_tag: Coming soon
+      index:
+        admin:
+          no_programs:
+            subtitle: Please navigate to your
+            title: You haven't published a course yet
+            message: You'll be able to customize the design of your website and import all your courses from 360Learning.
+        customer:
+          no_programs:
+            subtitle: We don't have any courses available yet
+            message: Come back soon to discover our courses...
       show:
         callback_cta: Request details
         description: In a few words

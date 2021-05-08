@@ -294,6 +294,16 @@ fr:
         starting_from: À partir de
       next_session_tag: Prochaine session le
       upcoming_tag: À venir
+      index:
+        admin:
+          no_programs:
+            subtitle: Rendez-vous dans votre
+            title: Vous n'avez pas encore de formations publiées
+            message: Vous pourrez y personnaliser le design de votre site internet et y importer vos formations depuis 36OLearning.
+        customer:
+          no_programs:
+            subtitle: Il n'y a pas encore de formations disponibles
+            message: Revenez nous voir plus tard pour découvrir les formations proposées.
       show:
         callback_cta: Se faire rappeler
         description: Description

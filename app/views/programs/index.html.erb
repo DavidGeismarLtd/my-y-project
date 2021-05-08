@@ -28,12 +28,12 @@
   <div class="min-h-24 boxed grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-4 min">
     <div class="big-card mb-8 lg:flex lg:flex-col mx-auto">
       <% if current_administrator %>
-        <h1 class="heading1 mb-16">Vous n'avez pas encore de formations publiées</h1>
-        <p class='text-lg'>Rendez-vous dans votre <%= link_to 'Espace Admin', admin_root_path, class: 'underline' %> pour importer vos formations depuis 36OLearning et publier votre première formation. </p>
-        <p class='text-lg'> Vous pourrez également y personnaliser le design de votre site internet. </p>
+        <h1 class="heading1 mb-16"><%= I18n.t('views.programs.index.admin.no_programs.title') %></h1>
+        <p class='text-lg'><%= I18n.t('views.programs.index.admin.no_programs.subtitle') %> <%= link_to I18n.t('menu.admin_space'), admin_root_path, class: 'underline' %> </p>
+        <p class='text-lg'> <%= I18n.t('views.programs.index.admin.no_programs.message') %></p>
       <% else %>
-        <h1 class="heading2 mb-16">Il n'y a pas encore de formations disponibles</h1>
-        <p class='text-lg'>Revenez nous voir plus tard pour découvrir les formations proposées.</p>
+        <h1 class="heading2 mb-16"><%= I18n.t('views.programs.index.customer.no_programs.subtitle') %></h1>
+        <p class='text-lg'><%= I18n.t('views.programs.index.customer.no_programs.message') %></p>
       <% end %>
   </div>
   </div>

@@ -292,7 +292,6 @@ ActiveRecord::Schema.define(version: 2021_05_08_110523) do
     t.string "session_subscription_mode", default: "auto"
     t.integer "program_recommandation_id"
     t.bigint "account_id"
-    t.string "lms_default_image"
     t.index ["account_id"], name: "index_programs_on_account_id"
     t.index ["author_id"], name: "index_programs_on_author_id"
     t.index ["category_id"], name: "index_programs_on_category_id"
