@@ -1,6 +1,5 @@
 class StripeSessionsCreator
   CURRENCY = 'eur'.freeze
-  LOCALE = 'fr'.freeze
 
   def initialize(line_items:, host:, metadata:, account:, user_email:)
     Stripe.api_key = ENV.fetch('STRIPE_PLATFORM_SECRET_KEY')
@@ -19,7 +18,7 @@ class StripeSessionsCreator
                                        mode: 'payment',
                                        success_url: Rails.application.routes.url_helpers.thank_you_url(host: @host),
                                        cancel_url: cancel_url,
-                                       locale: LOCALE,
+                                       locale: @account.global_config.locale,
                                        submit_type: 'pay',
                                        metadata: @metadata,
                                        payment_intent_data: {
