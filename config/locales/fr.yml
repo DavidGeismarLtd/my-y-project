@@ -200,6 +200,7 @@ fr:
       question: Question
       position: Position
     product:
+      price: Prix (en unité)
       deprecated: Obsolète
       price_cents: Prix
     author:
