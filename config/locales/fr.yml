@@ -288,6 +288,8 @@ fr:
         message: Message
         submit: Envoyer
     programs:
+      price:
+        starting_from: À partir de
       next_session_tag: Prochaine session le
       upcoming_tag: À venir
       show:

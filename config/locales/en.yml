@@ -277,6 +277,8 @@ en:
         message: Message
         submit: Confirm
     programs:
+      price:
+        starting_from: Starting from
       next_session_tag: 'Next session : '
       upcoming_tag: Coming soon
       show:
