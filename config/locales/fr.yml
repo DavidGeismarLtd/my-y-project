@@ -305,6 +305,7 @@ fr:
             subtitle: Il n'y a pas encore de formations disponibles
             message: Revenez nous voir plus tard pour découvrir les formations proposées.
       show:
+        buy_cta: Acheter
         callback_cta: Se faire rappeler
         description: Description
         goals: Objectifs

@@ -14,7 +14,7 @@ module ProgramsHelper
     return 'NA' if program.active_product.nil? && program.session_subscription_mode_auto?
 
     if program.session_subscription_mode_selectable?
-      return "#{I18n.programs.price.starting_from} #{humanized_money_with_symbol(program.starting_price)}"
+      return "#{I18n.t('views.programs.price.starting_from')} #{humanized_money_with_symbol(program.starting_price)}"
     end
 
     humanized_money_with_symbol program.price
@@ -47,7 +47,7 @@ module ProgramsHelper
 
   def program_buy_cta(program, klasses, id)
     link_to(
-      'acheter',
+      I18n.t('views.programs.show.buy_cta'),
       checkout_path(add_to_cart: { product_id: program.active_product.id, session_id: program.open_for_registrations_session.id }),
       id: id,
       class: klasses,

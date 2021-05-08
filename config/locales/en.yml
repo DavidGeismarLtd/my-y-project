@@ -292,6 +292,7 @@ en:
             subtitle: We don't have any courses available yet
             message: Come back soon to discover our courses...
       show:
+        buy_cta: Buy
         callback_cta: Request details
         description: In a few words
         goals: Goals
