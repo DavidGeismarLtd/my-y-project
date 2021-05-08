@@ -20,8 +20,8 @@ class Session < ApplicationRecord
     "Session - #{Date.parse(startDate).strftime('%d/%m/%Y')} - #{Date.parse(endDate).strftime('%d/%m/%Y')} - #{program.title}"
   end
 
-  def price_in_euros
-    active_product&.price_in_euros || program.price_in_euros
+  def price
+    active_product&.price || program.price
   end
 
   # session product or program product as default

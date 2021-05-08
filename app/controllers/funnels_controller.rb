@@ -60,13 +60,15 @@ class FunnelsController < ApplicationController
   def stripe_session
     # find_or_create_stripe_customer
     StripeSessionsCreator.new(
+      current_tenant,
       user_email: current_user.email,
+      currency: cart_items.first[:product].price_currency,
       line_items:
         cart_items.map do |cart_item|
           {
             product_name: cart_item[:session].title,
             product_image_url: image_cover_url(cart_item),
-            amount: cart_item[:product].price_in_cents,
+            amount: cart_item[:product].price_cents,
             quantity: 1
           }
         end,
@@ -75,8 +77,7 @@ class FunnelsController < ApplicationController
         user_id: current_user.id,
         product_ids: cart_items.map { |item| item[:product].id }.join(', '),
         session_id: cart_items.map { |item| item[:session].id }.join(', ')
-      },
-      account: current_tenant
+      }
     ).perform
   end
 

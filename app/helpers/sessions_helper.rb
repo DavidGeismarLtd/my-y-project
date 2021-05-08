@@ -21,6 +21,6 @@ module SessionsHelper
 
   # can a product be free ???
   def session_price(session)
-    "#{session.price_in_euros}€"
+    "#{session.price}€"
   end
 end

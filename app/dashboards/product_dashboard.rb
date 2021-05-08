@@ -15,7 +15,8 @@ class ProductDashboard < Administrate::BaseDashboard
       classes: [Program, Session]
     ),
     id: Field::Number,
-    price_in_euros: Field::Number,
+    price: PriceField,
+    price_currency: Field::Select.with_options(collection: %w[EUR USD]),
     deprecated: Field::Boolean,
     created_at: Field::DateTime,
     updated_at: Field::DateTime
@@ -28,7 +29,8 @@ class ProductDashboard < Administrate::BaseDashboard
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
     item
-    price_in_euros
+    price
+    price_currency
     deprecated
   ].freeze
 
@@ -36,7 +38,8 @@ class ProductDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
     item
-    price_in_euros
+    price
+    price_currency
   ].freeze
 
   # FORM_ATTRIBUTES
@@ -44,7 +47,8 @@ class ProductDashboard < Administrate::BaseDashboard
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
     item
-    price_in_euros
+    price
+    price_currency
   ].freeze
 
   # COLLECTION_FILTERS
@@ -63,7 +67,7 @@ class ProductDashboard < Administrate::BaseDashboard
   # across all pages of the admin dashboard.
   #
   def display_resource(product)
-    display = "Product ##{product.id} - #{product.price_in_euros} €"
+    display = "Product ##{product.id} - #{product.price_cents} #{product.price_currency}"
 
     display += " for #{product.item.title}" if product.item.present?
     display

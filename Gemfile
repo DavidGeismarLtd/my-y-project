@@ -23,6 +23,8 @@ gem 'cloudinary', '~> 1.12.0'
 # gem 'bcrypt', '~> 3.1.7'
 gem 'devise'
 
+gem 'money-rails', '~>1.12'
+
 gem 'enumerize'
 
 gem 'httparty'

@@ -1,17 +1,9 @@
 class Product < ApplicationRecord
+  monetize :price_cents
   acts_as_tenant(:account)
   belongs_to :account
-  include StripeResource::Product
-  belongs_to :item, polymorphic: true, optional: true
-  has_many :prices
-
+  belongs_to :item, polymorphic: true
   scope :for_sale, -> { where(deprecated: false) }
-
-  def price_in_euros
-    return price_in_cents / 100 if price_in_cents
-
-    0
-  end
 
   def deprecate_predecessors
     Product

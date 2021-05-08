@@ -1,27 +1,22 @@
 class StripeSessionsCreator
-  CURRENCY = 'eur'.freeze
-  LOCALE = 'fr'.freeze
-
-  def initialize(line_items:, host:, metadata:, account:, user_email:)
+  def initialize(account, options = {})
     Stripe.api_key = ENV.fetch('STRIPE_PLATFORM_SECRET_KEY')
-    @line_items = format_for_stripe(line_items)
-    @host = host
-    @user_email = user_email
-    @metadata = metadata
+    @options = options
+    @formatted_items = format_for_stripe(@options[:line_items])
     @account = account
   end
 
   def perform
     Stripe::Checkout::Session.create({
-                                       customer_email: @user_email,
+                                       customer_email: @options[:user_email],
                                        payment_method_types: ['card'],
-                                       line_items: @line_items,
+                                       line_items: @formatted_items,
                                        mode: 'payment',
-                                       success_url: Rails.application.routes.url_helpers.thank_you_url(host: @host),
+                                       success_url: success_url,
                                        cancel_url: cancel_url,
-                                       locale: LOCALE,
+                                       locale: 'fr',
                                        submit_type: 'pay',
-                                       metadata: @metadata,
+                                       metadata: @options[:metadata],
                                        payment_intent_data: {
                                          application_fee_amount: ApplicationFeeCalculator.call(
                                            @account.current_month_revenue,
@@ -33,13 +28,23 @@ class StripeSessionsCreator
 
   private
 
+  def success_url
+    Rails
+      .application
+      .routes
+      .url_helpers
+      .thank_you_url(
+        host: @options[:host]
+      )
+  end
+
   def cancel_url
-    program = Product.find(@metadata[:product_ids]).item
-    Rails.application.routes.url_helpers.program_url(program.id, host: @host)
+    program = Product.find(@options[:metadata][:product_ids]).item
+    Rails.application.routes.url_helpers.program_url(program.id, host: @options[:host])
   end
 
   def total_amount
-    @line_items.reduce(0) do |total, item|
+    @formatted_items.reduce(0) do |total, item|
       total + item[:price_data][:unit_amount] * item[:quantity]
     end
   end
@@ -48,7 +53,7 @@ class StripeSessionsCreator
     line_items.map do |line_item|
       {
         price_data: {
-          currency: CURRENCY,
+          currency: @options[:currency],
           product_data: {
             name: line_item[:product_name],
             images: line_item[:product_image_url].present? ? [line_item[:product_image_url]] : []

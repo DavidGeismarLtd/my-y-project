@@ -63,12 +63,12 @@ class Program < ApplicationRecord
     active_product || has_future_sessions_open_for_sales?
   end
 
-  def price_in_euros
-    active_product&.price_in_euros || 'NA'
+  def price
+    active_product&.price || 'NA'
   end
 
-  def price_in_cents
-    active_product&.price_in_cents || 'NA'
+  def price_cents
+    active_product&.price_cents || 'NA'
   end
 
   def has_future_sessions_open_for_sales?
@@ -82,7 +82,7 @@ class Program < ApplicationRecord
   end
 
   def starting_price
-    lowest_price_sessions.present? ? lowest_price_sessions : price_in_euros
+    lowest_price_sessions.present? ? lowest_price_sessions : price
   end
 
   def present_publication_status
@@ -95,7 +95,7 @@ class Program < ApplicationRecord
 
   def present_active_product
     if active_product
-      "#{active_product.price_in_euros} €"
+      "#{active_product.price} €"
     else
       'NA €'
     end
@@ -112,7 +112,7 @@ class Program < ApplicationRecord
   # remove free
   def lowest_price_sessions
     sessions.map do |session|
-      session&.active_product&.price_in_euros
+      session&.active_product&.price
     end.compact.min
   end
 end

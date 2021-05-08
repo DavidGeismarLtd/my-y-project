@@ -16,23 +16,6 @@ module Admin
     #   Foo.find_by!(slug: param)
     # end
 
-    def create
-      resource = resource_class.new(resource_params)
-      authorize_resource(resource)
-
-      if resource.save
-        resource.deprecate_predecessors
-        redirect_to(
-          [namespace, resource],
-          notice: translate_with_resource('create.success')
-        )
-      else
-        render :new, locals: {
-          page: Administrate::Page::Form.new(dashboard, resource)
-        }
-      end
-    end
-
     def scoped_resource
       resource_class.for_sale
     end
@@ -66,15 +49,6 @@ module Admin
 
     def valid_action?(name, resource = resource_class)
       %w[edit].exclude?(name.to_s) && super
-    end
-
-    # private
-
-    def resource_params
-      p = params.require(resource_class.model_name.param_key).permit(dashboard.permitted_attributes).transform_values { |v| read_param_value(v) }
-      p.merge!({ price_in_cents: p[:price_in_euros].to_i * 100 })
-      p.delete(:price_in_euros)
-      p
     end
   end
 end

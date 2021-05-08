@@ -15,7 +15,7 @@ RSpec.describe 'Visit program page', type: :feature do
     end
 
     it 'displays the program price' do
-      expect(page).to have_content @program.price_in_euros
+      expect(page).to have_content @program.price
     end
 
     it 'displays the program description' do

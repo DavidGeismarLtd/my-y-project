@@ -1,5 +1,5 @@
 class NilProduct
-  def price_in_euros
+  def price
     'NA'
   end
 
