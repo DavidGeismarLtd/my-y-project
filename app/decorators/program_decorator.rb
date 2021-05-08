@@ -47,10 +47,18 @@ class ProgramDecorator < Draper::Decorator
   def program_buy_cta(klasses, html_id)
     h.link_to(
       I18n.t('views.programs.show.buy_cta'),
-      h.checkout_path(add_to_cart: { product_id: active_product.id, session_id: open_for_registrations_session.id }),
+      h.checkout_path(
+        add_to_cart: {
+          product_id: active_product.id,
+          session_id: open_for_registrations_session.id
+        }
+      ),
       id: html_id,
       class: klasses,
-      data: { 'program-id': id, 'session-id': open_for_registrations_session.id },
+      data: {
+        'program-id': id,
+        'session-id': open_for_registrations_session.id
+      },
       remote: h.ready_to_checkout?,
       method: :post
     )
