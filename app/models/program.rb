@@ -44,6 +44,10 @@ class Program < ApplicationRecord
     products&.last
   end
 
+  def session_subscription_mode_auto?
+    session_subscription_mode_sliding? || session_subscription_mode_unique?
+  end
+
   # a program is flagged as upcoming if it's status is upcoming
   # or it is published but has no products associated directly
   # or via a future sessions
