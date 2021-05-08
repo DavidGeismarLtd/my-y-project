@@ -4,15 +4,15 @@
   </div>
   <div class="h-full mx-auto flex flex-col justify-around max-w-md">
     <div>
-      <h2 class="heading3 mb-6 text-white">Formulaire de contact</h2>
-      <p class='mb-12 text-white'>Remplissez ce formulaire pour être rappelé par un expert</p>
+      <h2 class="heading3 mb-6 text-white"><%= I18n.t('views.callback_modal.title') %></h2>
+      <p class='mb-12 text-white'><%= I18n.t('views.callback_modal.subtitle') %></p>
       <%= form_with local: true, model: submission, class: "mb-12 text-center text-gray-900" do |f| %>
-        <%= f.text_field :last_name, placeholder: "Nom de famille", required: true, class: "form-field" %>
-        <%= f.text_field :first_name, placeholder: "Prénom", required: true, class: "form-field" %>
-        <%= f.text_field :email, placeholder: "Email", required: true, class: "form-field" %>
-        <%= f.text_area :message, placeholder: "Message", required: true, class: "form-field mb-8", style: 'color: black;' %>
+        <%= f.text_field :last_name, placeholder: I18n.t('views.callback_modal.form.last_name'), required: true, class: "form-field" %>
+        <%= f.text_field :first_name, placeholder: I18n.t('views.callback_modal.form.first_name'), required: true, class: "form-field" %>
+        <%= f.text_field :email, placeholder: I18n.t('views.callback_modal.form.email'), required: true, class: "form-field" %>
+        <%= f.text_area :message, placeholder: I18n.t('views.callback_modal.form.message'), required: true, class: "form-field mb-8", style: 'color: black;' %>
         <%= f.hidden_field :program_id, value: program_id ,class: "form-field mb-8" %>
-        <%= f.submit "Envoyer le message", class: 'btn btn-primary' %>
+        <%= f.submit I18n.t('views.callback_modal.form.submit'), class: 'btn btn-primary' %>
       <% end %>
     </div>
   </div>

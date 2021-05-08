@@ -6,7 +6,7 @@ class FunnelsController < ApplicationController
 
   def checkout
     if current_administrator
-      flash[:notice] = "Vous ne pouvez pas acheter de formation en tant qu'administrateur"
+      flash[:notice] = I18n.t('funnels.errors.buy_as_admin')
       program = Product.find(add_to_cart_params.first[:product_id]).item
       redirect_to program_path(program.id) and return
     end

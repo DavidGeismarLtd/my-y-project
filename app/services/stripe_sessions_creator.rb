@@ -14,7 +14,7 @@ class StripeSessionsCreator
                                        mode: 'payment',
                                        success_url: success_url,
                                        cancel_url: cancel_url,
-                                       locale: 'fr',
+                                       locale: @account.global_config.locale,
                                        submit_type: 'pay',
                                        metadata: @options[:metadata],
                                        payment_intent_data: {

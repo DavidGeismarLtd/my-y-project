@@ -5,7 +5,7 @@ module Admin
     #
     # def update
     #   super
-    #   send_foo_updated_email(requested_resource)
+    #   binding.pry
     # end
 
     # Override this method to specify custom lookup behavior.

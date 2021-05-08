@@ -4,6 +4,7 @@
 class ApplicationController < ActionController::Base
   set_current_tenant_through_filter
   before_action :set_current_tenant_by_subdomain_and_domain, unless: -> { base_app(request) }
+  around_action :set_locale
   before_action :set_global_editables, unless: -> { base_app(request) }
   before_action :store_user_location!, if: :storable_location?
   before_action :authenticate_user!
@@ -57,6 +58,13 @@ class ApplicationController < ActionController::Base
   def app_host
     port = Rails.env.development? ? ':3000' : nil
     "#{current_tenant.subdomain}.#{current_tenant.domain}#{port}"
+  end
+
+  def set_locale(&action)
+    I18n.with_locale(
+      current_tenant.global_config.locale,
+      &action
+    )
   end
 
   def store_user_location!

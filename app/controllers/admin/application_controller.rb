@@ -10,10 +10,18 @@ module Admin
   class ApplicationController < Administrate::ApplicationController
     set_current_tenant_through_filter
     before_action :set_current_tenant_by_subdomain_and_domain
+    around_action :set_locale
     before_action :authenticate_administrator
     rescue_from UnauthorizedPlanError, with: :upgrade_plan_error
 
     private
+
+    def set_locale(&action)
+      I18n.with_locale(
+        current_tenant.global_config.locale,
+        &action
+      )
+    end
 
     def authenticate_administrator
       unless current_tenant.account_owner == current_administrator || current_tenant.administrators.include?(current_administrator)

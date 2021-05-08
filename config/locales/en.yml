@@ -1,33 +1,289 @@
-# Files in the config/locales directory are used for internationalization
-# and are automatically loaded by Rails. If you want to use locales other
-# than English, add the necessary files in this directory.
-#
-# To use the locales, use `I18n.t`:
-#
-#     I18n.t 'hello'
-#
-# In views, this is aliased to just `t`:
-#
-#     <%= t('hello') %>
-#
-# To use a different locale, set it with `I18n.locale`:
-#
-#     I18n.locale = :es
-#
-# This would use the information in config/locales/es.yml.
-#
-# The following keys must be escaped otherwise they will not be retrieved by
-# the default I18n backend:
-#
-# true, false, on, off, yes, no
-#
-# Instead, surround them with single quotes.
-#
-# en:
-#   'true': 'foo'
-#
-# To learn more, please read the Rails Internationalization guide
-# available at https://guides.rubyonrails.org/i18n.html.
-
 en:
-  hello: "Hello world"
+  # devise:
+  #   failure:
+  #     administrator:
+  #       already_authenticated: 'You're already authenticated'
+  #       not_found_in_database: "This account does'nt match our records"
+  #     unauthenticated: "You need to sign in or sign up before continuing."
+  #     unconfirmed: "You have to confirm your email address before continuing."
+  #     locked: "You have signed up successfully. However, we could not sign you in because your account is locked."
+  #     invalid: "Invalid %{authentication_keys} or password."
+  #     invalid_token: "Jeton d'authentification incorrect."
+  #     timeout: "Your session expired. Please sign in again to continue."
+  #     inactive: "You have signed up successfully. However, we could not sign you in because your account is not yet activated."
+  #     user:
+  #       already_authenticated: "You are already signed in."
+  #       not_found_in_database: "Invalid %{authentication_keys} or password."
+  #   sessions:
+  #     user:
+  #       signed_out: "Signed out successfully."
+  #       signed_in: "Signed in successfully."
+  #     administrator:
+  #       signed_in: "Signed in successfully."
+  #       signed_out: "Signed out successfully."
+  #   passwords:
+  #     edit:
+  #       change_your_password: "Please change your password"
+  #       change_my_password: "Please change your password"
+  #     new:
+  #       send_me_reset_password_instructions: "Envoyez-moi un courriel pour changer mon mot de passe"
+  #     send_instructions: "You will receive an email with instructions for how to unlock your account in a few minutes."
+  #       updated: "Your password has been changed successfully. You are now signed in."
+  #     administrator:
+  #       updated: "Your password has been changed successfully. You are now signed in."
+  #     user:
+  #       updated: "Your password has been changed successfully. You are now signed in."
+  #   confirmations:
+  #     new:
+  #       resend_confirmation_instructions: "Renvoyer le courriel de confirmation"
+  #     user:
+  #       confirmed: "Votre compte a été confirmé. Vous êtes maintenant connecté."
+  #     send_instructions: "Vous allez recevoir un courriel avec des instructions pour confirmer votre compte."
+  #     confirmed: "Votre compte a été confirmé. Vous êtes maintenant connecté."
+  #   registrations:
+  #     signed_up: "Votre inscription est enregistrée. Si elle est activé, un courriel de confirmation vous a été envoyé."
+  #     updated: "Votre mise à jour a été prise en compte."
+  #     destroyed: "Bye! Votre compte est annulé. Nous souhaitons vous revoir bientôt."
+  #   unlocks:
+  #     send_instructions: "Vous allez recevoir un courriel avec des instructions pour déverrouiller votre compte."
+  #     unlocked: "Votre compte est déverrouillé. Vous êtes maintenant connecté."
+  #   mailer:
+  #     confirmation_instructions: "Instructions de confirmation"
+  #     reset_password_instructions: "Instructions pour changer le mot de passe"
+  #     unlock_instructions: "Instructions pour déverrouiller le compte"
+  #   common:
+  #     forgot_your_password?: "Mot de passe oublié?"
+  #     hello: "Bonjour"
+  #     sign_in: "Se connecter"
+  #     sign_up: "Se déconnecter"
+  #   shared:
+  #     links:
+  #       didnt_receive_confirmation_instructions?: "Vous n'avez pas reçu de courriel de confirmation?"
+  #       didnt_receive_unlock_instructions?: "Vous n'avez pas reçu de courriel de déverrouillage de votre compte?"
+  #   mailer:
+  #     confirmation_instructions:
+  #       welcome: "Bienvenu(e)"
+  #       you_can_confirm_your_account_through_the_link_below: "Vous pouvez confirmer votre compte via le lien ci-dessous"
+  #       confirm_my_account: "Confirmer mon compte"
+  #     reset_password_instructions:
+  #       # For "Someone has requested a link to change your password, and you can do this through the link below."
+  #       reset_password_instruction: "Quelqu'un a demandé un lien pour changer votre mot de passe. Vous pouvez le faire via le lien ci-dessous."
+  #       change_my_password: "Changer mon mot de passe"
+  #       # For "If you didn't request this, please ignore this email."
+  #       wrong_request_instruction: "Si vous n'avez pas demandé ce changement, ignorez ce message."
+  #       # For "Your password won't change until you access the link above and create a new one."
+  #       unchange_password_message: "Votre mot de passe ne sera pas changé tant vous n'aurez pas accédé au lien ci-dessus pour en créer un nouveau."
+  #     unlock_instructions:
+  #       # For "Your account has been locked due to an excessive amount of unsuccessful sign in attempts."
+  #       locked_account_message: "Votre compte est verrouillé car vous avez échoué lors de votre identification trop de fois."
+  #       # For "Click the link below to unlock your account"
+  #       unlock_account_instruction: "Cliquez sur le lien ci-dessous pour déverrouiller votre compte"
+  #       unlock_my_account: "Déverrouiller mon compte"
+  #   registrations:
+  #     edit:
+  #       edit: "Modifier"
+  #       # For "leave blank if you don't want to change it"
+  #       password_instruction: "Ne pas remplir si vous ne voulez pas le changer"
+  #       # For "we need your current password to confirm your changes"
+  #       current_password_instruction: "Vous devez remplir votre mot de passe en cours pour confirmer vos changement"
+  #       update: "Mettre à jour"
+  #       cancel_my_account: "Annuler mon compte"
+  #       unhappy?: "Pas content(e)?"
+  #       are_you_sure?: "Êtes-vous sûr?"
+  #       back: "Retour"
+  #   unlocks:
+  #     new:
+  #       resend_unlock_instructions: "Renvoyez le mail pour déverrouiller mon compte"
+  #
+  #     user:
+  #       not_found_in_database: Ce compte n'existe pas
+  #       unauthenticated: Vous devez vous authentifier pour poursuivre
+  #   registrations:
+  #     user:
+  #       signed_up: Votre compte a bien été créé
+  #       signed_up_but_unconfirmed: Un email de confirmation vous a été envoyé, merci de confirmer votre compte pour pouvoir vous connectez
+  common: &commons
+    app_style:
+      tag_background_color: Tags background color
+      tag_text_color: Tags text color
+      callback_modal_background: Background color contact modal
+      base_text_color: Base text color
+      text_color_on_gradient: Text color on gradient background
+      btn_primary_background_color: Primary buttons background color
+      btn_primary_text_color: Primary buttons text color
+      btn_secondary_background_color: Background color secondary buttons
+      btn_secondary_text_color: Text color secondary buttons
+      background_gradient_start: Starting gradient color
+      background_gradient_end: End gradient color
+      font_css_rule: Css rule (font-family)
+      font_href: Typo link
+    global_config:
+      lms_base_url: LMS base url
+      present_active_plan: Plan
+      learning_api_key: Api key 360Learning
+      learning_company_id: Organisation Id 360Learning
+      learning_sso_secret: Secret SSO
+    argument:
+      description: Description
+      icon: Icon
+    ticket:
+      status: Status
+      email: Email
+      first_name: First name
+      last_name: Last name
+      message: Message
+      company_name: Company name
+      phone_number: Tel
+      user: Client
+      program: Program
+    session:
+      program: Program
+      hasUserLimit: Has user limit
+      userLimit: User limit
+      startDate: Start date
+      endDate: End date
+      argument_ids: Arguments
+    program:
+      image_cover: Image Cover
+      present_session_subscription_mode: Registration mode
+      program_recommandation: Program recommandation
+      program_recommandation_id: Recommandation
+      session_subscription_mode: Registration mode
+      upcoming_date: Upcoming date
+      argument_ids: Arguments
+      featured: Featured
+      publication_status: Status
+      author: Author
+      category: Category
+      goals: Goals
+      title: Title
+      headline: Headline
+      description: Description
+      duration_in_hours: Duration (in hours)
+      created_at: Created at
+      updated_at: Updated at
+      author_id: Author
+      present_publication_status: Status
+      present_active_product: Price
+      session_subscription_modes:
+        auto: auto
+        selectable: selectable
+      publication_statuses:
+        published: Published
+        draft: Draft
+        upcoming: Upcoming
+    administrator:
+      email: Email
+      password: Password
+      password_confirmation: Password confirmation
+      accepted_legal_notice_at: Legal notice
+      first_name: First name
+      last_name: Family name
+    user:
+      email: email
+      password: password
+      password_confirmation:  Password confirmation
+      accepted_legal_notice_at: Legal notice
+      first_name: First name
+      last_name: Family name
+    registration:
+      program_presenter: Program
+      user_id: Client
+      user: Client
+      session_id: Session
+      session_start_date: Session start date
+      session_end_date: Session end date
+    faq_item:
+      answer: Answer
+      question: Question
+      position: Position
+    product:
+      deprecated: Deprecated
+      price_in_euros: Price
+    author:
+      avatar: Avatar
+      first_name: First name
+      last_name: Family name
+      headline: Headline
+      featured: Featured
+  helpers:
+    label:
+       <<: *commons
+  activerecord:
+    errors:
+      models:
+        administrator:
+          attributes:
+            email:
+              not_found: Email not found
+    models:
+      administrator: Admins
+      user: Clients
+      program: Programs
+      app_style: Styles
+      global_config: Advanced Configuration
+      argument: Arguments
+      product: Products
+      category: Catégories
+      author: Authors
+      faq_item: FAQ
+      registration: Registrations
+    attributes:
+       <<: *commons
+  menu:
+    admin_space: Admin Space
+    trainings: Courses
+    profile: Profile
+    mission: Our vision
+    contact: Contact
+    home: Home
+    pedagogical_space: Pedagogical space
+    about: About
+    help: Help
+  program_card:
+    cta_text: Find out more
+    duration_unit: hours
+  funnels:
+    errors:
+      buy_as_admin: "Admin can't buy courses"
+  about_pages:
+    - our_mission:
+      name: our mission
+      path: /our-mission
+    - expertise:
+      name: expertise
+      path: /expertise
+    - pedagogical_method:
+      name: pedagogical method
+      path: /pedagogical-method
+  help_pages:
+    - faq:
+      name: FAQ
+      path: /faq
+    - contact:
+      name: Contact
+      path: /contact
+  path:
+    programs: courses
+  views:
+    terms_and_conditions: Terms and conditions
+    callback_modal:
+      title: Contact form
+      subtitle: We will come back to you as soon as possible.
+      form:
+        first_name: First name
+        last_name: Name
+        email: Email
+        message: Message
+        submit: Confirm
+    programs:
+      price:
+        starting_from: Starting from
+      next_session_tag: 'Next session : '
+      upcoming_tag: Coming soon
+      show:
+        callback_cta: Request details
+        description: In a few words
+        goals: Goals
+        course_modules: Course modules
+        trainer: Trainer

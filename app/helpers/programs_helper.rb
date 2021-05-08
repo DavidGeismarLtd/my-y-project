@@ -5,7 +5,7 @@ module ProgramsHelper
   def program_next_session_tag(program)
     if program.open_for_registrations_session && program.upcoming_date.nil?
       content_tag :div, class: 'tag accent-tag' do
-        "Prochaine session le #{program.open_for_registrations_session.startDate.to_date.strftime('%d/%m/%Y')}"
+        "#{I18n.t('views.programs.next_session_tag')} #{session_formatted_date(program.open_for_registrations_session.startDate)}"
       end
     end
   end
@@ -14,7 +14,7 @@ module ProgramsHelper
     return 'NA' if program.active_product.nil? && program.session_subscription_mode_auto?
 
     if program.session_subscription_mode_selectable?
-      return "À partir de #{humanized_money_with_symbol(program.starting_price)} "
+      return "#{I18n.programs.price.starting_from} #{humanized_money_with_symbol(program.starting_price)}"
     end
 
     humanized_money_with_symbol program.price
@@ -40,7 +40,7 @@ module ProgramsHelper
       end
     else
       content_tag :div, class: 'upcoming-tag uppercase accent-tag' do
-        'À venir'
+        I18n.t('views.programs.upcoming_tag')
       end
     end
   end
@@ -70,7 +70,7 @@ module ProgramsHelper
       elsif program.upcoming_date
         program.upcoming_date.strftime('%d/%m/%Y')
       else
-        'À venir'
+        I18n.t('views.programs.upcoming_tag')
       end
     end
   end

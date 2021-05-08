@@ -54,28 +54,28 @@
           <div>
             <%= program_cta(@program, @open_sessions, 'btn btn-primary inline-block mb-4', 'buy-cta-desktop') %>
           </div>
-          <button id="program-callback-open" class="btn btn-secondary inline-block">se faire rappeler</button>
+          <button id="program-callback-open" class="btn btn-secondary inline-block"><%= I18n.t('views.programs.show.callback_cta') %></button>
         </div>
       </div>
     </div>
 
 
-    <!-- Description de la formation ---->
+    <!-- <%= I18n.t('views.programs.show.description') %> ---->
     <div class="w-full lg:w-2/3 pr-4 order-3">
-      <h2 class="heading3 mb-8">Description de la formation</h2>
+      <h2 class="heading3 mb-8"><%= I18n.t('views.programs.show.description') %></h2>
       <div class="mb-8 max-w-prose prose"><%= sanitize @program.description %></div>
       <div class="flex flex-wrap mb-8">
         <div class="bullets w-full pb-8 lg:pb-0">
-          <h3 class="heading3 mb-6">Objectifs</h3>
+          <h3 class="heading3 mb-6"><%= I18n.t('views.programs.show.goals') %></h3>
           <%= sanitize @program.goals %>
         </div>
       </div>
     </div>
 
-    <!-- L'expert ---->
+    <!-- <%= I18n.t('views.programs.show.trainer') %> ---->
     <div class="w-full lg:w-1/3 order-4">
       <div class="lg:ml-4">
-        <h2 class="heading2">L'expert</h2>
+        <h2 class="heading2"><%= I18n.t('views.programs.show.trainer') %></h2>
         <div class="flex mb-8 items-center">
           <div class="overflow-hidden rounded-full flex-shrink-0">
             <%= avatar(@program.author, "h-24 w-24") %>
@@ -91,9 +91,9 @@
       </div>
     </div>
 
-    <!-- Contenu de la formation ---->
+    <!-- Course content ---->
     <div class="w-full lg:w-2/3 pr-4 order-4">
-      <h2 class="heading2">Contenu de la formation</h2>
+      <h2 class="heading2"><%= I18n.t('views.programs.show.course_modules') %></h2>
       <div class="mb-8">
         <div class="uppercase tracking-wide text-gray-700 font-bold text-sm"><%= @program.title %></div>
         <% @program.elements&.each do |element| %>
@@ -110,7 +110,7 @@
           <%= render partial: 'components/small_card',
             locals: {
               program: @recommendation,
-              cta_text: 'Découvrir',
+              cta_text: I18n.t('program_card.cta_text'),
               cta_path: program_path(@recommendation),
               cta_target: nil
             }

@@ -243,6 +243,7 @@ fr:
     attributes:
        <<: *commons
   menu:
+    admin_space: Espace Admin
     trainings: formations
     financing: financement
     profile: mon profil
@@ -252,22 +253,12 @@ fr:
     pedagogical_space: mon espace pédagogique
     about: à propos
     help: aide
-  categories:
-    name:
-      singular:
-        dpc: DPC
-        university_certification: attestation universitaire
-        masterclass: masterclass
-        all_programs: toutes nos formations
-      plural:
-        dpc: DPC
-        university_certification: attestations universitaires
-        masterclass: masterclass
-        all_programs: toutes nos formations
-      icons:
-        dpc: recycle
-        university_certification: bookmark
-        masterclass: star
+  program_card:
+    cta_text: Découvrir
+    duration_unit: heures
+  funnels:
+    errors:
+      buy_as_admin: "Vous ne pouvez pas acheter de formation en tant qu'administrateur"
   about_pages:
     - our_mission:
       name: notre mission
@@ -285,3 +276,27 @@ fr:
     - contact:
       name: Contact
       path: /contact
+  path:
+    programs: formations
+  views:
+    terms_and_conditions: Conditions Générales
+    callback_modal:
+      title: Formulaire de contact
+      subtitle: Nous vous recontacterons au plus vite
+      form:
+        first_name: Prénom
+        last_name: Nom
+        email: Email
+        message: Message
+        submit: Envoyer
+    programs:
+      price:
+        starting_from: À partir de
+      next_session_tag: Prochaine session le
+      upcoming_tag: À venir
+      show:
+        callback_cta: Se faire rappeler
+        description: Description
+        goals: Objectifs
+        course_modules: Contenu de la formation
+        trainer: Le formateur
