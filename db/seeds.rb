@@ -10,7 +10,7 @@ if !Rails.env.production?
   price = 100
   %w[ premium ].each do |plan_type|
     plan = Plan.create!(
-      price_in_cents: price,
+      price: price,
       name: plan_type,
     )
 
@@ -62,7 +62,7 @@ if !Rails.env.production?
 
   app_option_website = AppOption.create!(
     name: 'website',
-    price_in_cents: 79,
+    price: 79,
   )
 
   premium_with_site_subscription = AppOptionsSubscription.create!(

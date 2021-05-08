@@ -32,8 +32,8 @@ class PlansSubscriptionsController < ApplicationController
   private
 
   def create_subscription(client, account, plan, links, option)
-    price = plan.price_in_cents
-    price += option.price_in_cents if option
+    price = plan.price_cents
+    price += option.price_cents if option
     subscription = client.subscriptions.create(
       params: {
         amount: price, # 15 GBP in pence

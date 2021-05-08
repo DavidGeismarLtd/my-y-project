@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_05_08_093533) do
+ActiveRecord::Schema.define(version: 2021_05_08_110523) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -95,9 +95,10 @@ ActiveRecord::Schema.define(version: 2021_05_08_093533) do
 
   create_table "app_options", force: :cascade do |t|
     t.string "name"
-    t.integer "price_in_cents"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.integer "price_cents", default: 0, null: false
+    t.string "price_currency", default: "EUR", null: false
   end
 
   create_table "app_options_subscriptions", force: :cascade do |t|
@@ -237,10 +238,11 @@ ActiveRecord::Schema.define(version: 2021_05_08_093533) do
   end
 
   create_table "plans", force: :cascade do |t|
-    t.integer "price_in_cents"
     t.string "name"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.integer "price_cents", default: 0, null: false
+    t.string "price_currency", default: "EUR", null: false
   end
 
   create_table "plans_subscriptions", force: :cascade do |t|
