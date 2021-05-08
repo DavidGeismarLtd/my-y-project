@@ -4,7 +4,7 @@
 class ApplicationController < ActionController::Base
   set_current_tenant_through_filter
   before_action :set_current_tenant_by_subdomain_and_domain, unless: -> { base_app(request) }
-  around_action :set_locale
+  around_action :set_locale, unless: -> { base_app(request) }
   before_action :set_global_editables, unless: -> { base_app(request) }
   before_action :store_user_location!, if: :storable_location?
   before_action :authenticate_user!
@@ -19,7 +19,15 @@ class ApplicationController < ActionController::Base
   end
 
   def base_app(request)
-    ENV['PLATFORM_SUBDOMAINS'].split(',').include?(request.subdomain) && request.domain == ENV['PLATFORM_DOMAIN']
+    platform_subdomain?(request) && request.domain == ENV['PLATFORM_DOMAIN']
+  end
+
+  def platform_subdomain?(request)
+    if Rails.env.development?
+      request.subdomain.blank?
+    else
+      ENV['PLATFORM_SUBDOMAINS'].split(',').include?(request.subdomain)
+    end
   end
 
   def set_current_tenant_by_subdomain_and_domain

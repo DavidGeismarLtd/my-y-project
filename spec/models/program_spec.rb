@@ -4,26 +4,87 @@ require 'rails_helper'
 
 RSpec.describe Program, type: :model do
   describe '#open_for_registrations_session' do
-    it 'returns the earliest unstarted session' do
-      program_with_sessions = create(:program)
-      create(
-        :session,
-        program: program_with_sessions,
-        lms_data: {
-          '_id' => '123',
-          'startDate' => '2021-12-31T16:08:37.470Z'
-        }
-      )
-      create(
-        :session,
-        program: program_with_sessions,
-        lms_data: {
-          '_id' => '234',
-          'startDate' => '2021-12-27T16:08:37.470Z'
-        }
-      )
-      open_session = program_with_sessions.open_for_registrations_session
-      expect(open_session._id).to eq '234'
+    let(:account) { create(:account, :with_active_premium_plan, subdomain: 'test-program') }
+    context 'when session_subscription_mode sliding' do
+      let(:program_with_sessions) { create(:program, :sliding, account: account) }
+      it 'returns the session with the min start date in the future' do
+        create(
+          :session,
+          program: program_with_sessions,
+          account: account,
+          lms_data: {
+            '_id' => '123',
+            'startDate' => '2021-12-31T16:08:37.470Z'
+          }
+        )
+        create(
+          :session,
+          program: program_with_sessions,
+          account: account,
+          lms_data: {
+            '_id' => '234',
+            'startDate' => '2021-12-27T16:08:37.470Z'
+          }
+        )
+        open_session = program_with_sessions.open_for_registrations_session
+        expect(open_session._id).to eq '234'
+      end
+    end
+
+    context 'when session_subscription_mode unique' do
+      it 'returns the min start date in the past as long as the end_date is in the future' do
+        program_with_sessions = create(:program, :unique, account: account)
+        create(
+          :session,
+          program: program_with_sessions,
+          account: account,
+          lms_data: {
+            '_id' => '123',
+            'startDate' => '2021-02-18T16:08:37.470Z',
+            'endDate' => '2021-12-27T16:08:37.470Z'
+          }
+        )
+        create(
+          :session,
+          program: program_with_sessions,
+          account: account,
+          lms_data: {
+            '_id' => '234',
+            'startDate' => '2021-12-27T16:08:37.470Z',
+            'endDate' => '2021-12-29T16:08:37.470Z'
+          }
+        )
+        open_session = program_with_sessions.open_for_registrations_session
+        expect(open_session._id).to eq '123'
+      end
+    end
+
+    context 'when session_subscription_mode selectable' do
+      it 'returns the min start date in the past as long as the end_date is in the future' do
+        program_with_sessions = create(:program, :selectable, account: account)
+        create(
+          :session,
+          program: program_with_sessions,
+          account: account,
+          lms_data: {
+            '_id' => '123',
+            'startDate' => '2021-02-18T16:08:37.470Z',
+            'endDate' => '2021-12-29T16:08:37.470Z'
+          }
+        )
+        create(
+          :session,
+          program: program_with_sessions,
+          account: account,
+          lms_data: {
+            '_id' => '234',
+            'startDate' => '2021-12-27T16:08:37.470Z',
+            'endDate' => '2021-12-29T16:08:37.470Z'
+          }
+        )
+        open_session = program_with_sessions.open_for_registrations_session
+        expect(open_session._id).to eq '123'
+      end
     end
   end
   describe '.create_or_update_from_360' do
@@ -46,6 +107,7 @@ RSpec.describe Program, type: :model do
       let(:existing_program) do
         create(
           :program,
+          account: account,
           lms_data: {
             '_id' => '5f58f89755fcd368997fbcf9'
           }
