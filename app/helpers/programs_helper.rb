@@ -11,7 +11,7 @@ module ProgramsHelper
   end
 
   def program_price_format(program)
-    return 'NA €' if program.active_product.nil? && program.session_subscription_mode_auto?
+    return 'NA' if program.active_product.nil? && program.session_subscription_mode_auto?
 
     if program.session_subscription_mode_selectable?
       return "À partir de #{humanized_money_with_symbol(program.starting_price)} "

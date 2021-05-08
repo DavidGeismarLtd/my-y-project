@@ -95,9 +95,9 @@ class Program < ApplicationRecord
 
   def present_active_product
     if active_product
-      "#{active_product.price} €"
+      humanized_money_with_symbol(active_product.price)
     else
-      'NA €'
+      'NA'
     end
   end
 
