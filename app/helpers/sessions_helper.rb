@@ -16,7 +16,7 @@ module SessionsHelper
   end
 
   def session_formatted_date(date)
-    l(date.to_date, format: '%d. %B %Y')
+    l(date.to_date, format: '%d. %b %Y')
   end
 
   # can a product be free ???

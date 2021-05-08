@@ -5,7 +5,7 @@
     <div class="flex justify-between">
       <div class="flex items-center">
         <div class="subtitle-body-large text-2xl font-bold mr-4"><%= program.duration_in_hours %></div>
-        <div class="small font-thin leading-4">heures <br> de formation</div>
+        <div class="small font-thin leading-4"><%= I18n.t('program_card.duration_unit') %></div>
       </div>
       <div>
         <%= link_to cta_text, cta_path, class: "btn btn-primary", target: target %>
