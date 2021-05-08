@@ -60,6 +60,22 @@ if !Rails.env.production?
     Sync360Service.call(account.id)
   end
 
+  Program.limit(2) do |program|
+    Product.create(
+      item: program,
+      price: [100, 250.5, 300].sample,
+      price_currency: %w[EUR USD].sample
+    )
+  end
+
+  Session.limit(3).each do |session|
+    Product.create(
+      item: session,
+      price: [100, 250.5, 300].sample,
+      price_currency: %w[EUR USD].sample
+    )
+  end
+  
   app_option_website = AppOption.create!(
     name: 'website',
     price: 79,

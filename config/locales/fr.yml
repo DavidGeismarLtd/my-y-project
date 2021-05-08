@@ -203,6 +203,7 @@ fr:
       price: Prix (en unité)
       deprecated: Obsolète
       price_cents: Prix
+      price_currency: Devise
     author:
       avatar: avatar
       first_name: Prénom

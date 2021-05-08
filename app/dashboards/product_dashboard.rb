@@ -3,6 +3,7 @@
 require 'administrate/base_dashboard'
 
 class ProductDashboard < Administrate::BaseDashboard
+  include MoneyRails::ActionViewExtension
   # ATTRIBUTE_TYPES
   # a hash that describes the type of each of the model's fields.
   #
