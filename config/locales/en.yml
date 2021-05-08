@@ -166,8 +166,9 @@ en:
       present_publication_status: Status
       present_active_product: Price
       session_subscription_modes:
-        auto: auto
-        selectable: selectable
+        sliding: Sliding
+        unique: Unique
+        selectable: Selectable
       publication_statuses:
         published: Published
         draft: Draft
@@ -266,6 +267,9 @@ en:
   path:
     programs: courses
   views:
+    sessions:
+      from: From
+      to: to
     terms_and_conditions: Terms and conditions
     callback_modal:
       title: Contact form
@@ -277,6 +281,8 @@ en:
         message: Message
         submit: Confirm
     programs:
+      date:
+        starting_from: Starting the
       price:
         starting_from: Starting from
       next_session_tag: 'Next session : '
@@ -292,7 +298,13 @@ en:
             subtitle: We don't have any courses available yet
             message: Come back soon to discover our courses...
       show:
+        select_session:
+          label: Please choose a session
+          price: Price
+          advantages: Specials
+          cta_text: Continue
         buy_cta: Buy
+        session_selectable_cta: OPEN SESSIONS
         callback_cta: Request details
         description: In a few words
         goals: Goals

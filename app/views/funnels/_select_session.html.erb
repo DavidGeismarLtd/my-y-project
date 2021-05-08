@@ -1,7 +1,7 @@
 <div class="mb-6 max-w-xl bg-bluegray-100 p-8">
     <%= form_tag(checkout_path, class: 'flex flex-col justify-around items-center h-full') do %>
       <div class="text-lg mb-4">
-        <%= label_tag "Veuillez selectionner une session" %>
+        <%= label_tag I18n.t("views.programs.show.select_session.label") %>
       </div>
       <div class="">
         <%= select_tag "add_to_cart[product_id]", options_for_select(
@@ -11,10 +11,10 @@
       <div class="session-prices">
         <% sessions.each do |session| %>
           <div class='hidden session-price w-full text-center' id="product-<%= session.active_product&.id %>-session-<%= session.id %>">
-            <div>Prix : <span class='text-brand-500 text-md'><%=  session_price(session) %></span></div>
+            <div><%= I18n.t('views.programs.show.select_session.price') %> : <span class='text-brand-500 text-md'><%=  session_price(session) %></span></div>
             <div class="mt-4  flex flex-col items-center">
               <% if session.arguments.present? %>
-                <h3 class='text-md'>Les avantages :</h3>
+                <h3 class='text-md'><%= I18n.t('views.programs.show.select_session.advantages') %> </h3>
                 <% session.arguments.each do |argument| %>
                   <div class="flex mb-4 mt-2">
                     <div class="mr-4">
@@ -31,7 +31,7 @@
         <% end %>
       </div>
       <div class="">
-        <%= submit_tag 'CONTINUER', class: 'btn btn btn-primary text-gray-200' %>
+        <%= submit_tag I18n.t('views.programs.show.select_session.cta_text'), class: 'btn btn btn-primary text-gray-200' %>
       </div>
     <% end %>
 </div>

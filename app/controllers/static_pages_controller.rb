@@ -41,7 +41,7 @@ class StaticPagesController < ApplicationController
   end
 
   def home
-    @featured_programs = Program.featured.includes([{ image_cover_attachment: :blob }, { author: { avatar_attachment: :blob } }])
+    @featured_programs = Program.featured.includes([{ image_cover_attachment: :blob }, { author: { avatar_attachment: :blob } }]).decorate
     editables_config = {
       value: @editable_fields
     }

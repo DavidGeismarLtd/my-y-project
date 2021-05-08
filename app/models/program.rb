@@ -44,8 +44,37 @@ class Program < ApplicationRecord
     products&.last
   end
 
-  def open_for_registrations_sessions
-    case session_subscription_mode
+  # a program is flagged as upcoming if it's status is upcoming
+  # or it is published but has no products associated directly
+  # or via a future sessions
+  def upcoming?
+    publication_status_upcoming? ||
+      (publication_status_published? && !direct_or_future_sessions_product?)
+  end
+
+  def selectable?
+    publication_status_published? &&
+      session_subscription_mode_selectable? &&
+      direct_or_future_sessions_product?
+  end
+
+  def direct_or_future_sessions_product?
+    case session_subscription_mode.to_sym
+    when :sliding, :unique
+      direct_product_with_open_session?
+    when :selectable
+      direct_product_with_open_session? ||
+        future_sessions_with_product?
+    end
+  end
+
+  def direct_product_with_open_session?
+    active_product.present? &&
+      open_for_registrations_session.present?
+  end
+
+  def open_for_registrations_session
+    case session_subscription_mode.to_sym
     when :sliding
       sessions
         .future_start_date
@@ -53,17 +82,30 @@ class Program < ApplicationRecord
     when :unique
       sessions
         .future_end_date
-        .min_by(&:start_date)
+        .min_by(&:startDate)
     when :selectable
+      sessions
+        .future_end_date
+        .min_by(&:startDate)
     end
   end
 
-  def is_open_for_sale?
-    active_product && has_future_sessions_open_for_sales?
-  end
-
-  def is_upcoming_tag?
-    publication_status_upcoming? || !open_for_registrations_session
+  def open_for_registrations_sessions
+    case session_subscription_mode.to_sym
+    when :sliding
+      sessions
+        .future_start_date
+        .min_by(&:startDate)
+        .to_a
+    when :unique
+      sessions
+        .future_end_date
+        .min_by(&:startDate)
+        .to_a
+    when :selectable
+      sessions
+        .future_end_date
+    end
   end
 
   def price
@@ -74,8 +116,8 @@ class Program < ApplicationRecord
     active_product&.price_cents || 'NA'
   end
 
-  def has_future_sessions_open_for_sales?
-    case session_subscription_mode
+  def future_sessions_with_product?
+    case session_subscription_mode.to_sym
     when :sliding
       sessions.future_start_date.joins(:products).present?
     when :unique, :selectable
@@ -83,20 +125,20 @@ class Program < ApplicationRecord
     end
   end
 
-  def has_selectable_saleable_sessions?
-    session_subscription_mode_selectable? && has_future_sessions_open_for_sales?
-  end
-
   def starting_price
     lowest_price_sessions.present? ? lowest_price_sessions : price
   end
 
   def present_publication_status
-    I18n.t("activerecord.attributes.program.publication_statuses.#{publication_status}")
+    I18n.t(
+      "activerecord.attributes.program.publication_statuses.#{publication_status}"
+    )
   end
 
   def present_session_subscription_mode
-    I18n.t("activerecord.attributes.program.session_subscription_modes.#{session_subscription_mode}")
+    I18n.t(
+      "activerecord.attributes.program.session_subscription_modes.#{session_subscription_mode}"
+    )
   end
 
   def present_active_product
@@ -108,11 +150,23 @@ class Program < ApplicationRecord
   end
 
   def self.present_publication_status_select
-    Program.publication_statuses.map { |k, v| [I18n.t("activerecord.attributes.program.publication_statuses.#{k}"), v] }
+    Program.publication_statuses.map do |k, v|
+      [
+        I18n.t(
+          "activerecord.attributes.program.publication_statuses.#{k}"
+        ), v
+      ]
+    end
   end
 
   def self.present_session_subscription_modes_select
-    Program.session_subscription_modes.map { |k, v| [I18n.t("activerecord.attributes.program.session_subscription_modes.#{k}"), v] }
+    Program.session_subscription_modes.map do |k, v|
+      [
+        I18n.t(
+          "activerecord.attributes.program.session_subscription_modes.#{k}"
+        ), v
+      ]
+    end
   end
 
   # remove free

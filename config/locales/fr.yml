@@ -280,6 +280,9 @@ fr:
   path:
     programs: formations
   views:
+    sessions:
+      from: Du
+      to: au
     terms_and_conditions: Conditions Générales
     callback_modal:
       title: Formulaire de contact
@@ -291,6 +294,8 @@ fr:
         message: Message
         submit: Envoyer
     programs:
+      date:
+        starting_from: À partir de
       price:
         starting_from: À partir de
       next_session_tag: Prochaine session le
@@ -306,7 +311,13 @@ fr:
             subtitle: Il n'y a pas encore de formations disponibles
             message: Revenez nous voir plus tard pour découvrir les formations proposées.
       show:
+        select_session:
+          label: Veuillez selectionner une session
+          price: Prix
+          advantages: Les avantages
+          cta_text: Continuer
         buy_cta: Acheter
+        session_selectable_cta: VOIR LES SESSIONS
         callback_cta: Se faire rappeler
         description: Description
         goals: Objectifs

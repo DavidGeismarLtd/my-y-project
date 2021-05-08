@@ -12,12 +12,12 @@ class ProgramsController < ApplicationController
   end
 
   def show
-    @program = visible_programs.find(program_params[:id])
+    @program = visible_programs.find(program_params[:id]).decorate
     @recommendation = @program.program_recommandation
   end
 
   def programs
-    visible_programs.uniq
+    visible_programs.decorate.uniq
   end
 
   private

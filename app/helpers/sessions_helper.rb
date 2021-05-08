@@ -12,7 +12,10 @@ module SessionsHelper
   end
 
   def present_session_date_range(startDate, endDate)
-    "Du #{session_formatted_date(startDate)} au #{session_formatted_date(endDate)}"
+    "#{I18n.t('views.sessions.from')} \
+    #{session_formatted_date(startDate)} \
+    #{I18n.t('views.sessions.to')} \
+    #{session_formatted_date(endDate)}"
   end
 
   def session_formatted_date(date)
