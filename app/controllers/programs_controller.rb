@@ -13,7 +13,7 @@ class ProgramsController < ApplicationController
 
   def show
     @program = visible_programs.find(program_params[:id]).decorate
-    @recommendation = @program.program_recommandation
+    @recommendation = @program.program_recommandation.decorate
   end
 
   def programs
