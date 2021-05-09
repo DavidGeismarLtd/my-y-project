@@ -19,7 +19,6 @@ class Program < ApplicationRecord
   has_and_belongs_to_many :arguments
   has_one_attached :image_cover
   belongs_to :author
-  belongs_to :category, optional: true
   with_options(on: %i[published upcoming]) do |published|
     published.validates :headline, :description, :duration_in_hours, presence: true
   end
@@ -36,9 +35,6 @@ class Program < ApplicationRecord
   }
   scope :visible, -> { where(publication_status: %w[published upcoming]) }
   scope :with_product, -> { joins(:products) }
-  delegate :dpc?, to: :category
-  delegate :masterclass?, to: :category
-  delegate :university_certification?, to: :category
 
   def active_product
     products&.last

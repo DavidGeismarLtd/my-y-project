@@ -123,6 +123,7 @@ fr:
       learning_api_key: Clef API 360Learning
       learning_company_id: Id d'organisation 360Learning
       learning_sso_secret: Secret SSO
+      locale: Langue du site
     argument:
       description: Description
       icon: Icone
@@ -323,3 +324,7 @@ fr:
         goals: Objectifs
         course_modules: Contenu de la formation
         trainer: Le formateur
+  admin:
+    boolean:
+      false: Non
+      true: Oui

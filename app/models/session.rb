@@ -9,10 +9,10 @@ class Session < ApplicationRecord
   has_and_belongs_to_many :arguments
   has_many :registrations
   store_accessor :lms_data, :_id, :startDate, :endDate, :hasUserLimit, :userLimit
-  scope :future_start_date, -> { where('(lms_data::jsonb->> ?) > ?', 'startDate', Time.now) }
-  scope :future_end_date, -> { where('(lms_data::jsonb->> ?) > ?', 'endDate', Time.now) }
-  scope :passed, -> { where('(lms_data::jsonb->> ?) < ?', 'startDate', Time.now) }
-  scope :unlimited_user, -> { where('lms_data @> ?', '{"hasUserLimit": false}') }
+  scope :future_start_date, -> { where('(sessions.lms_data::jsonb->> ?) > ?', 'startDate', Time.now) }
+  scope :future_end_date, -> { where('(sessions.lms_data::jsonb->> ?) > ?', 'endDate', Time.now) }
+  scope :passed, -> { where('(sessions.lms_data::jsonb->> ?) < ?', 'startDate', Time.now) }
+  scope :unlimited_user, -> { where('sessions.lms_data @> ?', '{"hasUserLimit": false}') }
   scope :open_for_new_registrations, -> { future_start_date }
   scope :with_product, -> { joins(:products) }
   delegate :image_cover, to: :program

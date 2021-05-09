@@ -38,14 +38,23 @@ module Admin
     end
 
     def filtered_sessions(search_term)
-      Session.joins(:program).where(
-        'programs.title ilike ?',
-        "%#{search_term}%"
-      )
+      Session
+        .future_end_date
+        .joins(:program)
+        .where(
+          'programs.title ilike ?',
+          "%#{search_term}%"
+        ).order(:program_id)
+        .order(
+          "sessions.lms_data ->'startDate'"
+        )
     end
 
     def scoped_resource
-      resource_class.future_end_date
+      resource_class
+        .future_end_date
+        .order(:program_id)
+        .order("lms_data ->'startDate'")
     end
 
     def valid_action?(name, resource = resource_class)

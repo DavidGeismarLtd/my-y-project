@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_05_08_180339) do
+ActiveRecord::Schema.define(version: 2021_05_09_194130) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -49,21 +49,6 @@ ActiveRecord::Schema.define(version: 2021_05_08_180339) do
     t.string "checksum", null: false
     t.datetime "created_at", null: false
     t.index ["key"], name: "index_active_storage_blobs_on_key", unique: true
-  end
-
-  create_table "addresses", force: :cascade do |t|
-    t.bigint "user_id", null: false
-    t.string "first_name"
-    t.string "last_name"
-    t.string "company_name"
-    t.string "line_1"
-    t.string "line_2"
-    t.string "zipcode"
-    t.string "city"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-    t.string "country"
-    t.index ["user_id"], name: "index_addresses_on_user_id"
   end
 
   create_table "administrators", force: :cascade do |t|
@@ -165,19 +150,6 @@ ActiveRecord::Schema.define(version: 2021_05_08_180339) do
     t.index ["account_id"], name: "index_authors_on_account_id"
   end
 
-  create_table "categories", force: :cascade do |t|
-    t.string "name"
-    t.string "description"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-    t.string "subtitle"
-    t.text "long_description"
-    t.text "home_description"
-    t.integer "position"
-    t.bigint "account_id"
-    t.index ["account_id"], name: "index_categories_on_account_id"
-  end
-
   create_table "editable_fields", force: :cascade do |t|
     t.string "label"
     t.string "kind"
@@ -265,7 +237,6 @@ ActiveRecord::Schema.define(version: 2021_05_08_180339) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.boolean "deprecated", default: false
-    t.jsonb "stripe_data", default: "{}", null: false
     t.boolean "free", default: false
     t.bigint "account_id"
     t.integer "price_cents", default: 0, null: false
@@ -278,7 +249,6 @@ ActiveRecord::Schema.define(version: 2021_05_08_180339) do
     t.string "headline"
     t.text "description"
     t.integer "duration_in_hours"
-    t.bigint "category_id"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.boolean "featured"
@@ -294,7 +264,6 @@ ActiveRecord::Schema.define(version: 2021_05_08_180339) do
     t.bigint "account_id"
     t.index ["account_id"], name: "index_programs_on_account_id"
     t.index ["author_id"], name: "index_programs_on_author_id"
-    t.index ["category_id"], name: "index_programs_on_category_id"
     t.index ["lms_data"], name: "index_programs_on_lms_data", using: :gin
     t.index ["program_recommandation_id"], name: "index_programs_on_program_recommandation_id"
   end
@@ -341,33 +310,6 @@ ActiveRecord::Schema.define(version: 2021_05_08_180339) do
     t.datetime "updated_at", precision: 6, null: false
     t.index ["email"], name: "index_super_admins_on_email", unique: true
     t.index ["reset_password_token"], name: "index_super_admins_on_reset_password_token", unique: true
-  end
-
-  create_table "taggings", id: :serial, force: :cascade do |t|
-    t.integer "tag_id"
-    t.string "taggable_type"
-    t.integer "taggable_id"
-    t.string "tagger_type"
-    t.integer "tagger_id"
-    t.string "context", limit: 128
-    t.datetime "created_at"
-    t.index ["context"], name: "index_taggings_on_context"
-    t.index ["tag_id", "taggable_id", "taggable_type", "context", "tagger_id", "tagger_type"], name: "taggings_idx", unique: true
-    t.index ["tag_id"], name: "index_taggings_on_tag_id"
-    t.index ["taggable_id", "taggable_type", "context"], name: "taggings_taggable_context_idx"
-    t.index ["taggable_id", "taggable_type", "tagger_id", "context"], name: "taggings_idy"
-    t.index ["taggable_id"], name: "index_taggings_on_taggable_id"
-    t.index ["taggable_type"], name: "index_taggings_on_taggable_type"
-    t.index ["tagger_id", "tagger_type"], name: "index_taggings_on_tagger_id_and_tagger_type"
-    t.index ["tagger_id"], name: "index_taggings_on_tagger_id"
-  end
-
-  create_table "tags", id: :serial, force: :cascade do |t|
-    t.string "name"
-    t.datetime "created_at"
-    t.datetime "updated_at"
-    t.integer "taggings_count", default: 0
-    t.index ["name"], name: "index_tags_on_name", unique: true
   end
 
   create_table "tickets", force: :cascade do |t|
@@ -423,16 +365,13 @@ ActiveRecord::Schema.define(version: 2021_05_08_180339) do
   end
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
-  add_foreign_key "addresses", "users"
   add_foreign_key "app_options_subscriptions", "accounts"
   add_foreign_key "app_options_subscriptions", "app_options"
   add_foreign_key "app_styles", "accounts"
   add_foreign_key "editable_fields", "pages"
   add_foreign_key "plans_subscriptions", "accounts"
   add_foreign_key "plans_subscriptions", "plans"
-  add_foreign_key "programs", "categories"
   add_foreign_key "registrations", "users"
-  add_foreign_key "taggings", "tags"
   add_foreign_key "tickets", "programs"
   add_foreign_key "tickets", "users"
 end

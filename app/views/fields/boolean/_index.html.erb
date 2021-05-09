@@ -11,7 +11,7 @@ as a string representation of the boolean value.
 [1]: http://www.rubydoc.info/gems/administrate/Administrate/Field/Boolean
 %>
 <% if field.to_s == 'false' %>
-  <div class='field--boolean'>Non</div>
+  <div class='field--boolean'><%= I18n.t('admin.boolean.false') %></div>
 <% elsif field.to_s == 'true' %>
-  <div class='field--boolean'>Oui</div>
+  <div class='field--boolean'><%= I18n.t('admin.boolean.true') %></div>
 <% end %>

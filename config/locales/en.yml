@@ -118,6 +118,7 @@ en:
       font_css_rule: Css rule (font-family)
       font_href: Typo link
     global_config:
+      locale: Language
       lms_base_url: LMS base url
       present_active_plan: Plan
       learning_api_key: Api key 360Learning
@@ -310,3 +311,7 @@ en:
         goals: Goals
         course_modules: Course modules
         trainer: Trainer
+  admin:
+    boolean:
+      false: "False"
+      true: "True"

@@ -19,12 +19,20 @@ class ApplicationController < ActionController::Base
   end
 
   def base_app(request)
-    platform_subdomain?(request) && request.domain == ENV['PLATFORM_DOMAIN']
+    platform_subdomain?(request) && platform_domain?(request)
+  end
+
+  def platform_domain?(request)
+    if Rails.env.development?
+      request.domain == ENV['PLATFORM_DOMAIN'] || request.domain == 'ngrok.io'
+    else
+      request.domain == ENV['PLATFORM_DOMAIN']
+    end
   end
 
   def platform_subdomain?(request)
     if Rails.env.development?
-      request.subdomain.blank?
+      request.subdomain.blank? || request.subdomain == 'yunoo.eu'
     else
       ENV['PLATFORM_SUBDOMAINS'].split(',').include?(request.subdomain)
     end
