@@ -1,47 +1,47 @@
-<div class="small-card">
-  <!--IMAGE-->
-  <%= link_to program_path(program) do %>
+<%= link_to program_path(program) do %>
+  <div class="small-card">
+    <!--IMAGE-->
+
     <div class="bg-cover bg-center h-48" style="background-image: url(<%= url_for_image(program, :image_cover, height: 192, crop: 'scale', quality: 'auto')   %> )"></div>
-  <% end %>
 
-  <!--CATEGORY-->
-  <div class="p-6 sm:p-8">
-    <%= program.program_starting_date_tag%>
 
-    <div class="tag accent-tag mx-1">
-      <%= program.program_price_format %>
-    </div>
+    <!--CATEGORY-->
+    <div class="p-6 sm:p-8">
+      <%= program.program_starting_date_tag%>
 
-    <!--TITLE-->
-    <div class="h-20 mb-4 flex">
-      <%= link_to program_path(program) do %>
+      <div class="tag accent-tag mx-1">
+        <%= program.program_price_format %>
+      </div>
+
+      <!--TITLE-->
+      <div class="h-20 mb-4 flex">
         <h3 class="text-lg leading-none font-bold trunc trunc-3">
           <%= program.title %>
         </h3>
-      <% end %>
-    </div>
+      </div>
 
-    <!-- Author -->
-    <div class="flex mb-8">
-      <div class="overflow-hidden rounded-full h-18 w-18 flex-shrink-0">
-        <%= avatar(program.author) %>
-      </div>
-      <div class="pl-4">
-        <div class="whitespace-no-wrap font-bold"><%= program.author&.full_name %></div>
-        <div class="h-18 trunc trunc-3"><%= program.author&.headline %></div>
-      </div>
-    </div>
-    <div class="flex justify-between items-end">
-      <div>
-        <div class="subtitle-body-large font-bold"> <%= program.duration_in_hours %> </div>
-        <div class="small text-gray-900">
-          <span>heures de </span><br />
-          <span>formation</span>
+      <!-- Author -->
+      <div class="flex mb-8">
+        <div class="overflow-hidden rounded-full h-18 w-18 flex-shrink-0">
+          <%= avatar(program.author) %>
+        </div>
+        <div class="pl-4">
+          <div class="whitespace-no-wrap font-bold"><%= program.author&.full_name %></div>
+          <div class="h-18 trunc trunc-3"><%= program.author&.headline %></div>
         </div>
       </div>
-      <div>
-        <%= link_to cta_text, cta_path, class: "btn btn-primary", target: cta_target %>
+      <div class="flex justify-between items-end">
+        <div>
+          <div class="subtitle-body-large font-bold"> <%= program.duration_in_hours %> </div>
+          <div class="small text-gray-900">
+            <span>heures de </span><br />
+            <span>formation</span>
+          </div>
+        </div>
+        <div>
+          <%= link_to cta_text, cta_path, class: "btn btn-primary", target: cta_target %>
+        </div>
       </div>
     </div>
   </div>
-</div>
+<% end %>
