@@ -1,0 +1,34 @@
+class SuperAdmin
+  class AccountsController < ApplicationController
+    before_action :set_account, only: %i[show edit update]
+    def index
+      @accounts = Account.all
+    end
+
+    def edit; end
+
+    def update
+      if @account.update(account_params)
+        flash[:success] = 'Account successfully updated'
+        redirect_to super_admin_accounts_path(@account)
+      else
+        render :edit
+      end
+    end
+
+    private
+
+    def set_account
+      @account = Account.find(params[:id])
+    end
+
+    def account_params
+      params.require(:account).permit(
+        :subdomain,
+        :domain,
+        :email,
+        payment_config: {}
+      )
+    end
+  end
+end

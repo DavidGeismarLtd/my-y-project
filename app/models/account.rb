@@ -13,6 +13,7 @@ class Account < ApplicationRecord
   validates :name, presence: true, uniqueness: true
   validates :email, presence: true, uniqueness: true, format: Devise.email_regexp
   enum status: { created: 'created', deployed: 'deployed' }
+  store_accessor :payment_config, :first_tier_percentage, :second_tier_percentage, :third_tier_percentage, :fixed_fee
   has_one :global_config, dependent: :destroy
   has_one :app_style, dependent: :destroy
   has_many :programs, dependent: :destroy
