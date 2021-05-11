@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_05_09_194130) do
+ActiveRecord::Schema.define(version: 2021_05_10_233255) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -26,6 +26,7 @@ ActiveRecord::Schema.define(version: 2021_05_09_194130) do
     t.string "status", default: "created"
     t.integer "total_revenue", default: 0
     t.integer "current_month_revenue", default: 0
+    t.jsonb "payment_config", default: {"fixed_fee"=>75.0, "first_tier_percentage"=>10, "third_tier_percentage"=>5, "second_tier_percentage"=>7.5}, null: false
     t.index ["account_owner_id"], name: "index_accounts_on_account_owner_id"
     t.index ["subdomain", "domain"], name: "index_accounts_on_subdomain_and_domain", unique: true
   end
@@ -195,6 +196,7 @@ ActiveRecord::Schema.define(version: 2021_05_09_194130) do
     t.text "learning_sso_secret_ciphertext"
     t.string "lms_base_url"
     t.string "locale", default: "fr"
+    t.boolean "user_space", default: false
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
@@ -262,6 +264,7 @@ ActiveRecord::Schema.define(version: 2021_05_09_194130) do
     t.string "session_subscription_mode", default: "sliding"
     t.integer "program_recommandation_id"
     t.bigint "account_id"
+    t.string "default_lms_image_url"
     t.index ["account_id"], name: "index_programs_on_account_id"
     t.index ["author_id"], name: "index_programs_on_author_id"
     t.index ["lms_data"], name: "index_programs_on_lms_data", using: :gin
@@ -355,6 +358,7 @@ ActiveRecord::Schema.define(version: 2021_05_09_194130) do
     t.datetime "confirmation_sent_at"
     t.bigint "account_id"
     t.string "learning_360_creation_status"
+    t.string "yunoo_creation_event"
     t.index ["account_id"], name: "index_users_on_account_id"
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["email"], name: "index_users_on_email", unique: true

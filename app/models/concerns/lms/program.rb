@@ -39,11 +39,14 @@ module Lms
           title: lms_program.name,
           description: sanitize_description(lms_program.description),
           lms_data: lms_program,
-          author_id: find_or_create_author(lms_program)&.id,
-          default_lms_image_url: default_img_url
+          author_id: find_or_create_author(lms_program)&.id
         )
         dimensions = FastImage.size(default_img_url)
-        binding.pry
+        program.default_lms_img = {
+          url: default_img_url,
+          width: dimensions[0],
+          height: dimensions[1]
+        }
         program.save!(context: :import)
         # begin
         #   lms_default_image = URI.open(
