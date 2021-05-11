@@ -42,6 +42,9 @@ gem 'learning_360', git: 'git://github.com/DavidGeismarLtd/learning_360.git', br
 gem 'jwt'
 
 gem 'sentry-rails'
+
+gem 'fastimage'
+
 # Use Active Storage variant
 # gem 'image_processing', '~> 1.2'
 # Reduces boot times through caching; required in config/boot.rb

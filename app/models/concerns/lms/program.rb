@@ -4,6 +4,7 @@ require 'open-uri'
 module Lms
   # import/sync methods for programs
   module Program
+    BASE_IMG_URL = 'https://app.360learning.com/api/medias/program/template'
     extend ActiveSupport::Concern
     class_methods do
       def tenant(account_id)
@@ -33,13 +34,16 @@ module Lms
       end
 
       def create_from_360(lms_program)
+        default_img_url = "#{BASE_IMG_URL}/#{lms_program._id}?company=#{learning_company_id}"
         program = new(
           title: lms_program.name,
           description: sanitize_description(lms_program.description),
           lms_data: lms_program,
           author_id: find_or_create_author(lms_program)&.id,
-          default_lms_image_url: "https://app.360learning.com/api/medias/program/template/#{lms_program._id}?company=#{learning_company_id}"
+          default_lms_image_url: default_img_url
         )
+        dimensions = FastImage.size(default_img_url)
+        binding.pry
         program.save!(context: :import)
         # begin
         #   lms_default_image = URI.open(
