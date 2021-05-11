@@ -8,6 +8,15 @@ module Lms
 
     def find_on_360
       lms_client.get_user(email)
+      update(
+        learning_360_id: response&._id
+      )
+    end
+
+    def find_or_create_on_360
+      find_on_360
+    rescue Learning360::ApiResponseError => e
+      create_on_360 if e.message == 'user_not_found'
     end
 
     def create_on_360
@@ -16,7 +25,7 @@ module Lms
         firstName: first_name,
         lastName: last_name,
         sendCredentials: 'true',
-        lang: 'fr'
+        lang: account.global_config.locale
       )
       update(
         learning_360_creation_status: response&.status,

@@ -28,7 +28,7 @@ class OrderFulfillment
     products = Product.find(checkout_session.metadata[:product_ids].split(','))
     session = Session.find(checkout_session.metadata[:session_id]) if checkout_session.metadata[:session_id]
     # TODO, add idempotency
-    user.create_on_360 unless user.learning_360_id
+    user.find_or_create_on_360 unless user.learning_360_id
     create_registrations(products, user, session)
   end
 
