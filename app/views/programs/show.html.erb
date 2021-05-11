@@ -4,7 +4,9 @@
     <%= @program.program_price_format %>
   </div>
   <div>
-    <%= @program.program_cta('cursor-pointer btn bg-bluegray-100 text-bluegray-900', 'buy-cta-mobile') %>
+    <%= @program.program_cta(
+    'cursor-pointer btn bg-bluegray-100 text-bluegray-900',
+    'buy-cta-mobile') %>
   </div>
 </div>
 <div class="boxed mt-12">
@@ -12,7 +14,12 @@
       <!-- En tête ---->
     <div class="w-full lg:w-2/3 pr-4 order-1">
       <div class="rounded-lg overflow-hidden mb-8 pb-red-500 pb-64 relative">
-        <%= image_tag(url_for_image(@program, :image_cover, height: 256, quality: 'auto', crop: 'scale'), class: "object-cover w-full h-full absolute top-0") %>
+        <%= image_tag(
+          @program.image_cover_url_with_fallbacks(
+            height: 256,
+            quality: 'auto',
+            crop: 'scale'
+          ), class: "object-cover w-full h-full absolute top-0") %>
       </div>
       <h1 class="heading1 mt-1"><%= @program.title.strip %></h1>
       <h2 class="subtitle-body-large mb-8"><%= @program.headline.strip %></h2>

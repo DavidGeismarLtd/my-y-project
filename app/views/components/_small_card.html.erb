@@ -2,7 +2,12 @@
   <div class="small-card">
     <!--IMAGE-->
 
-    <div class="bg-cover bg-center h-48" style="background-image: url(<%= url_for_image(program, :image_cover, height: 192, crop: 'scale', quality: 'auto')   %> )"></div>
+    <div class="bg-cover bg-center h-48"
+        style="background-image: url(
+          <%= program.image_cover_url_with_fallbacks(
+             height: 192, crop: 'scale', quality: 'auto')
+           %> )">
+    </div>
 
 
     <!--CATEGORY-->

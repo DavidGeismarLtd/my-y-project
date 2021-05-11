@@ -57,7 +57,8 @@ module Admin
       if global_config.learning_api_key.blank? || global_config.learning_company_id.blank?
         flash[:error] = "Veuillez renseignez vos identifiants d'API 360Learning dans l'onglet configuration globale"
       else
-        ImportLmsResourcesJob.perform_later(current_tenant.id)
+        Sync360Service.call(current_tenant.id)
+        # ImportLmsResourcesJob.perform_now(current_tenant.id)
       end
       flash[:alert] = "L'import est en cours, vous pourrez rafraichir la page dans quelques instants et vos formations vont apparaitre"
       redirect_to admin_programs_path

@@ -262,6 +262,8 @@ ActiveRecord::Schema.define(version: 2021_05_11_125232) do
     t.string "session_subscription_mode", default: "sliding"
     t.integer "program_recommandation_id"
     t.bigint "account_id"
+    t.string "default_lms_image_url"
+    t.jsonb "default_lms_image", default: "{}", null: false
     t.index ["account_id"], name: "index_programs_on_account_id"
     t.index ["author_id"], name: "index_programs_on_author_id"
     t.index ["lms_data"], name: "index_programs_on_lms_data", using: :gin
