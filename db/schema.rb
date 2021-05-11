@@ -103,8 +103,8 @@ ActiveRecord::Schema.define(version: 2021_05_11_125232) do
     t.string "callback_modal_background", default: "#0575e6"
     t.string "background_gradient_start", default: "#0575E6"
     t.string "background_gradient_end", default: "#021B79"
-    t.string "font_href"
-    t.string "font_css_rule"
+    t.string "font_href", default: "https://fonts.googleapis.com/css2?family=Raleway:wght@200;300;400;500;700;800;900&display=swap"
+    t.string "font_css_rule", default: "'Raleway', sans-serif;"
     t.bigint "account_id", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
