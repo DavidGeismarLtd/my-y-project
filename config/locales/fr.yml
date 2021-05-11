@@ -317,6 +317,7 @@ fr:
           price: Prix
           advantages: Les avantages
           cta_text: Continuer
+        recommandation: Une formation qui pourrait aussi vous intéresser
         buy_cta: Acheter
         session_selectable_cta: VOIR LES SESSIONS
         callback_cta: Se faire rappeler
