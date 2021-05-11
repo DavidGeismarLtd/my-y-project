@@ -4,7 +4,7 @@ class ProgramDecorator < Draper::Decorator
 
   def image_cover_url_with_fallbacks(options = {})
     if image_cover.attached?
-      cl_image_path(image_cover.key, options)
+      h.cl_image_path(image_cover.key, options)
     elsif default_lms_image_valid?
       resize_img_params = scale_default_lms_image(options)
       base_url = default_lms_image['url'].to_s
