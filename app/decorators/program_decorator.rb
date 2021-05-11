@@ -2,6 +2,45 @@
 class ProgramDecorator < Draper::Decorator
   delegate_all
 
+  def image_cover_url_with_fallbacks(options = {})
+    if image_cover.attached?
+      cl_image_path(image_cover.key, options)
+    elsif default_lms_image_valid?
+      resize_img_params = scale_default_lms_image(options)
+      base_url = default_lms_image['url'].to_s
+      base_url += "&w=#{resize_img_params[:width]}" if resize_img_params[:width]
+      base_url += "&h=#{resize_img_params[:height]}" if resize_img_params[:height]
+      base_url
+    else
+      Program::DEFAULT_IMG_COVER
+    end
+  end
+
+  def scale_default_lms_image(options)
+    return options if options[:height] && options[:width]
+
+    if options[:height]
+      factor = options[:height].to_f / default_lms_image['height'].to_f
+      return {
+        height: options[:height],
+        width: default_lms_image['width'].to_f * factor
+      }
+    elsif options[:width]
+      factor = options[:width].to_f / default_lms_image['width'].to_f
+      return {
+        width: options[:width],
+        height: default_lms_image['height'].to_f * factor
+      }
+    end
+    {}
+  end
+
+  def default_lms_image_valid?
+    default_lms_image.present? &&
+      default_lms_image['width'].present? &&
+      default_lms_image['height'].present?
+  end
+
   def program_next_session_tag
     return unless open_for_registrations_session && upcoming_date.nil?
 

@@ -42,7 +42,7 @@ module Lms
           author_id: find_or_create_author(lms_program)&.id
         )
         dimensions = FastImage.size(default_img_url)
-        program.default_lms_img = {
+        program.default_lms_image = {
           url: default_img_url,
           width: dimensions[0],
           height: dimensions[1]
