@@ -5,10 +5,6 @@ class CreateTableOptions < ActiveRecord::Migration[6.0]
       t.integer :price_in_cents
       t.timestamps
     end
-    AppOption.create(
-      name: 'website',
-      price_in_cents: 79*100,
-    )
     create_table :app_options_subscriptions do |t|
       t.references :account, null: false, foreign_key: true
       t.references :app_option, null: false, foreign_key: true

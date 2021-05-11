@@ -48,10 +48,8 @@ gem 'sentry-rails'
 gem 'bootsnap', '>= 1.4.2', require: false
 
 gem 'acts_as_list', '~> 1.0'
-gem 'acts-as-taggable-on', '~> 6.0'
 gem 'administrate'
 gem 'administrate-field-active_storage'
-gem 'administrate-field-acts_as_taggable'
 gem 'administrate-field-trix'
 gem 'devise_invitable', '~> 2.0.0'
 gem 'faker', git: 'https://github.com/faker-ruby/faker.git', branch: 'master'
