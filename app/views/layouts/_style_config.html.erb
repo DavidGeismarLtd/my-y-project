@@ -2,8 +2,9 @@
   <% if app_styles&.font_css_rule.present? %>
     * {
       font-family: <%= raw app_styles.font_css_rule %>
-    } *
+    }
   <% end %>
+
   :root {
     --btn-primary-background-color: <%= raw app_styles&.btn_primary_background_color_with_default %>;
     --btn-primary-text-color: <%= raw app_styles&.btn_primary_text_color_with_default %>;
@@ -15,7 +16,6 @@
     --swiper-pagination-color: <%= raw app_styles&.callback_modal_background_with_default %>;
     --tag-background-color: <%= raw app_styles&.tag_background_color %>;
     --tag-text-color: <%= raw app_styles&.tag_text_color %>;
-
   }
 
   <% if app_styles&.background_gradient_start.present? && app_styles&.background_gradient_end.present?  %>
