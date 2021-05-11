@@ -24,6 +24,8 @@ module SessionsHelper
 
   # can a product be free ???
   def session_price(session)
+    return session.price if session.price == 'NA'
+
     humanized_money_with_symbol session.price
   end
 end

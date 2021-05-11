@@ -103,8 +103,17 @@ class Program < ApplicationRecord
         .min_by(&:startDate)
         .to_a
     when :selectable
-      sessions
-        .future_end_date
+      # if program has active product
+      # by default session take the product of the program
+      if active_product
+        sessions
+          .future_end_date
+      else
+        # if it doesnt only select session with active_product
+        sessions
+          .future_end_date
+          .select(&:active_product)
+      end
     end
   end
 
