@@ -64,10 +64,11 @@ if !Rails.env.production?
     program.update(
       session_subscription_mode: %w[sliding unique selectable].sample,
       publication_status: %w[upcoming published].sample,
+      upcoming_date: [nil, nil, Date.parse('12/12/2023')].sample,
       headline: 'random',
       duration_in_hours: 15,
     )
-    
+
     Product.create(
       item: program,
       price: [100, 250.5, 300].sample,

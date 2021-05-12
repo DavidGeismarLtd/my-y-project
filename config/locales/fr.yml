@@ -296,7 +296,7 @@ fr:
         submit: Envoyer
     programs:
       date:
-        starting_from: À partir de
+        starting_from: À partir du
       price:
         starting_from: À partir de
       next_session_tag: Prochaine session le
