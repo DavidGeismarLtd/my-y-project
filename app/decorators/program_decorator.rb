@@ -66,7 +66,7 @@ class ProgramDecorator < Draper::Decorator
   def program_cta(klasses, html_id)
     return program_upcoming_cta if upcoming?
 
-    return program_session_selectable_cta if selectable?
+    return program_session_selectable_cta(klasses) if selectable?
 
     program_buy_cta(klasses, html_id)
   end
@@ -103,8 +103,8 @@ class ProgramDecorator < Draper::Decorator
     )
   end
 
-  def program_session_selectable_cta
-    h.content_tag :button, class: 'select-session-open lg:inline-block btn btn-primary text-gray-200 inline-block mb-4' do
+  def program_session_selectable_cta(klasses = nil)
+    h.content_tag :button, class: "select-session-open btn btn-primary #{klasses}" do
       I18n.t('views.programs.show.session_selectable_cta')
     end
   end

@@ -1,11 +1,11 @@
 <% title "Formation #{@program.title}" %>
-<div class="h-24 w-full bottom-0 bg-brand-500 flex justify-around items-center lg:hidden fixed z-50 show-on-scroll transition-opacity duration-500 ease-in" id="buy-me-mobile">
-  <div class="text-gray-200 text-lg text-white">
+<div class="callback-modal-background-color h-24 w-full bottom-0 flex justify-around items-center lg:hidden fixed z-50 show-on-scroll transition-opacity duration-500 ease-in" id="buy-me-mobile">
+  <div class="text-gray-200 text-lg px-4">
     <%= @program.program_price_format %>
   </div>
   <div>
     <%= @program.program_cta(
-    'cursor-pointer btn bg-bluegray-100 text-bluegray-900',
+    'm-4',
     'buy-cta-mobile') %>
   </div>
 </div>
