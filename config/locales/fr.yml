@@ -280,6 +280,60 @@ fr:
       path: /contact
   path:
     programs: formations
+  mailers:
+    team_with_name: L’équipe %{account_name}.
+    team: L’équipe
+    hello: "Bonjour %{identifier},"
+    thank_you: Merci et à très vite,
+    unlock_instructions:
+      unlock: 'Unlock my account'
+      locked_reason: Votre compte a été bloqué après de trop nombreuses tentatives de connexion
+      click_to_unlock: Veuillez cliquer sur le lien pour débloquer votre compte.
+    email_changed:
+      unconfirmed_email: Nous vous contactons pour vous informer que votre email a été modifié à %{unconfirmed_email}.
+      confirmed_email: Nous vous contactons pour vous informer que votre email a été modifié à %{email}
+    password_change:
+      confirm: Nous vous confirmons que votre mot de passe a été changé.
+    invitation_instructions:
+      confirm_yunoo_account_html: "<p>Pour finaliser la création de votre compte Yunoo, veuillez également %{accept_invitation_link} puis renseigner votre mot de passe.</p>"
+      accept_invitation: Accepter l'invitation
+      accept_invitation_v2: d'accepter l'invitation
+      account_owner:
+        confirm_stripe: "Pour commencer à vendre vos formations en ligne, vous devez finaliser la création de votre compte Stripe en cliquant sur ce "
+      administrator:
+        content_html: "<p>Vous avez été invité à rejoindre %{account_name} en tant qu'administrateur.</p>
+          <p>Attention en vous connectant en tant qu'administrateur, vous avez la possibilité de :</p>
+          <ul>
+            <li>Modifier les contenus du site</li>
+            <li>Importer les formations depuis 360</li>
+            <li>Gérer les prix associés aux formations</li>
+            <li>Et bien d'autres choses encore !</li>
+          </ul>
+          <p>Avec de grands pouvoirs viennent de grandes responsabilités ! Agissez avec prudence.</p>
+          <p>Pour finaliser votre inscription, merci %{accept_invitation_link}.</p>"
+        congrats_html:  "<p>Félicitation pour votre subscription au plan %{plan}.</p>
+          <p> Votre site - catalogue de formations - est désormais disponible à l'adresse %{site_url}</p>"
+      user:
+        content_html: <p>Vous êtes invité à créer un compte sur %{account_name} pour accéder à une formation.</p>
+    confirmation_instructions:
+      main_content_html: "<p>Vous venez de créer un compte sur %{account_name}> avec succès.</p>
+                          <p>Pour être sûr(e) de ne pas passer à côté de formations qui pourraient vous intéressez, veuillez cliquer sur le lien ci-dessous pour confirmer votre e-mail.</p>"
+      confirm_account: Confirmer mon compte
+    reset_password_instructions:
+      change_password: Changer mon mot de passe
+      click_to_change_password_html: '<p>Vous venez de soumettre une demande de réinitialisation de votre mot de passe.</p>
+                                      <p>Cliquez sur le lien ci-dessous pour réinitialiser votre mot de passe</p>'
+      how_to_change_password_html: "<p>Quelques conseils pour bien choisir votre nouveau mot de passe :</p>
+      <ul>
+        <li>Évitez les informations personnelles</li>
+        <li>N'utilisez pas le même mot de passe que pour d'autres sites ou applications</li>
+        <li>Si vous n'avez pas d'idée, vous pouvez utiliser le générateur de mot de passe proposé par la CNIL</li>
+      </ul>
+
+      <p>Vous n'êtes pas à l'origine de cette demande ?</p>
+      <p>Il est peut-être possible qu'une personne ait accidentellement saisi votre e-mail. Dans tous les cas, nous vous conseillons de modifier votre mot de passe.</p>
+
+      <p>Merci et à très vite.</p>"
   views:
     sessions:
       from: Du

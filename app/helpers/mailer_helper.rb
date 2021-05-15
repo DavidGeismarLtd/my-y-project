@@ -9,4 +9,25 @@ module MailerHelper
           end
     image_tag(url, height: '50px')
   end
+
+  def signature(resource)
+    account_name = 'Yunoo'
+    account_name = resource.account.name.capitalize if account_owner(resource)
+    content_tag :div do
+      content_tag :p do
+        I18n.t(
+          'mailers.team_with_name',
+          account_name: account_name
+        )
+      end
+      content_tag :p do
+        I18n.t('mailers.thank_you')
+      end
+      account_logo(resource.account)
+    end
+  end
+
+  def account_owner(resource)
+    resource.is_a?(Administrator) && resource.ownable_account
+  end
 end

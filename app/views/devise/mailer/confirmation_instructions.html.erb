@@ -2,18 +2,31 @@
     include MailerHelper
   end
 %>
-<p>Bonjour <%= @resource.full_name %>,</p>
-<p>Vous venez de créer un compte sur <%= @resource.account.name.capitalize %> avec succès.</p>
-<p>
-  Pour être sûr(e) de ne pas passer à côté de formations qui pourraient vous intéressez, veuillez cliquer sur le lien ci-dessous pour confirmer votre e-mail.
-</p>
+<p><%= I18n.t('mailers.hello', identifier: @resource.email) %></p>
+<%= raw I18n.t(
+    'mailers.confirmation_instructions.main_content_html',
+    account_name: @resource.account.name.capitalize
+  ) %>
 
 <% if @resource.is_a?(Administrator) %>
-  <p><%= link_to 'Confirmer mon compte', confirmation_url(@resource, subdomain: @resource.ownable_account.subdomain, confirmation_token: @token, host: @resource.account.domain), class: 'btn btn-primary ' %></p>
+  <p><%= link_to(
+          I18n.t('mailers.hello.confirmation_instructions.confirm_account'),
+          confirmation_url(
+            @resource,
+            subdomain: @resource.ownable_account.subdomain,
+            confirmation_token: @token,
+            host: @resource.account.domain
+          ),
+          class: 'btn btn-primary ') %></p>
 <% else %>
-  <p><%= link_to 'Confirmer mon compte', confirmation_url(@resource, subdomain: @resource.account.subdomain, confirmation_token: @token, host: @resource.account.domain), class: 'btn btn-primary ' %></p>
+  <p><%= link_to(
+          I18n.t('mailers.confirmation_instructions.confirm_account'),
+          confirmation_url(
+            @resource,
+            subdomain: @resource.account.subdomain,
+            confirmation_token: @token,
+            host: @resource.account.domain
+          ),
+          class: 'btn btn-primary ') %></p>
 <% end %>
-<p>Merci et à très vite,</p>
-
-<p>L’équipe <%= @resource.account.name.capitalize %>.</p>
-<%= account_logo(@resource.account) %>
+<%= signature(@resource) %>

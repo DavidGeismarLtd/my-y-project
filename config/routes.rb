@@ -120,11 +120,11 @@ Rails.application.routes.draw do
     resources :custom_direct_uploads, only: [:create]
     resources :faq_items, only: [:index], path: 'faq'
     get '/contact', to: 'contact_form_submissions#new', as: :contact
-    get '/mentions-legales', to: 'static_pages#legal_notice', as: 'legal_notice'
+    get '/terms-and-conditions', to: 'static_pages#legal_notice', as: 'legal_notice'
     get '/politique-de-confidentialite', to: 'static_pages#confidentiality', as: 'confidentiality'
-    get '/notre-mission', to: 'static_pages#our_mission', as: 'mission'
+    get '/our-mission', to: 'static_pages#our_mission', as: 'mission'
     get '/expertise', to: 'static_pages#expertise', as: 'expertise'
-    get '/methode-pedagogique', to: 'static_pages#pedagogical_method', as: 'pedagogical'
+    get '/methodology', to: 'static_pages#pedagogical_method', as: 'pedagogical'
     get '/financement-formations', to: 'static_pages#financing', as: :financing
     get '/reglement-interieur', to: 'static_pages#house_rules', as: :house_rules
     resources :contact_form_submissions, only: [:create]

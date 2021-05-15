@@ -2,18 +2,15 @@
     include MailerHelper
   end
 %>
-<p>Bonjour <%= @resource.email %>!</p>
+<p><%= I18n.t('mailers.hello', identifier: @resource.email) %></p>
 
-<p>Votre compte a été bloqué après de trop nombreuses tentatives de connexion</p>
+<p><%= I18n.t('mailers.unlock_instructions.locked_reason') %></p>
 
-<p>Veuillez cliquer sur le lien pour débloquer votre compte.</p>
+<p><%= I18n.t('mailers.unlock_instructions.click_to_unlock') %></p>
 
-<p><%= link_to 'Unlock my account', unlock_url(@resource, unlock_token: @token) %></p>
+<p><%= link_to(
+        I18n.t('mailers.unlock_instructions.unlock'),
+        unlock_url(@resource, unlock_token: @token)
+      ) %></p>
 
-<% if @resource.is_a?(Administrator) && @resource.ownable_account %>
-  <p>L’équipe Yunoo.</p>
-<% else %>
-  <p>L’équipe <%= @resource.account.name.capitalize %>.</p>
-<% end %>
-
-<%= account_logo(@resource.account) %>
+<%= signature(@resource) %>
