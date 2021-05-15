@@ -277,8 +277,8 @@ en:
       locked_reason: Your account was blocked after too many connection attempts
       click_to_unlock: Please click to unlock your account
     email_changed:
-      unconfirmed_email: We are contacting you to inform you that your email was changed %{unconfirmed_email}.
-      confirmed_email: We are contacting you to inform you that your email was changed : %{email}
+      unconfirmed_email: 'We are contacting you to inform you that your email was changed %{unconfirmed_email}.'
+      confirmed_email: 'We are contacting you to inform you that your email was changed : %{email}'
     password_change:
       confirm: This mail is to confirm that your password was changed
     invitation_instructions:
@@ -288,28 +288,17 @@ en:
       account_owner:
         confirm_stripe: "To start selling courses online, you must create your stripe account by clicking this link "
       administrator:
-        content_html: "<p>You were invited to join %{account_name} as an admin.</p>
-          <p>As an admin, you can :</p>
-          <ul>
-            <li>Edit website contents</li>
-            <li>Import courses from 360</li>
-            <li>Handle product and prices</li>
-            <li>And a lot more !</li>
-          </ul>
-          <p>To start using your account, please accpept this invitation %{accept_invitation_link}.</p>"
-        congrats_html:  "<p>Congratulation for your subscription to the %{plan} plan.</p>
-          <p> Your website is accessible at the following url : %{site_url}</p>"
+        content_html: "<p>You were invited to join %{account_name} as an admin.</p><p>As an admin, you can :</p><ul><li>Edit website contents</li><li>Import courses from 360</li><li>Handle product and prices</li><li>And a lot more !</li></ul><p>To start using your account, please accpept this invitation %{accept_invitation_link}.</p>"
+        congrats_html:  "<p>Congratulation for your subscription to the %{plan} plan.</p><p> Your website is accessible at the following url : %{site_url}</p>"
       user:
         content_html: <p>You're invited to create an account on %{account_name} to access your course.</p>
     confirmation_instructions:
-      main_content_html: "<p>You successfully created an account on %{account_name}>.</p>
-                          <p>Please click the following link to confirm your account.</p>"
+      main_content_html: "<p>You successfully created an account on %{account_name}>.</p><p>Please click the following link to confirm your account.</p>"
       confirm_account: Confirm account
     reset_password_instructions:
       change_password: Change password
-      click_to_change_password_html: '<p>This mail was sent following a request to change passwords.</p>
-                                      <p>Click the following link to change your password</p>'
-      how_to_change_password_html: ""
+      click_to_change_password_html: '<p>This mail was sent following a request to change passwords.</p><p>Click the following link to change your password</p>'
+      how_to_change_password_html: '<p></p>'
   views:
     sessions:
       from: From

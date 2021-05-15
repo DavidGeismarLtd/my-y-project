@@ -290,8 +290,8 @@ fr:
       locked_reason: Votre compte a été bloqué après de trop nombreuses tentatives de connexion
       click_to_unlock: Veuillez cliquer sur le lien pour débloquer votre compte.
     email_changed:
-      unconfirmed_email: Nous vous contactons pour vous informer que votre email a été modifié à %{unconfirmed_email}.
-      confirmed_email: Nous vous contactons pour vous informer que votre email a été modifié à %{email}
+      unconfirmed_email: 'Nous vous contactons pour vous informer que votre email a été modifié à %{unconfirmed_email}.'
+      confirmed_email: 'Nous vous contactons pour vous informer que votre email a été modifié à %{email}'
     password_change:
       confirm: Nous vous confirmons que votre mot de passe a été changé.
     invitation_instructions:
