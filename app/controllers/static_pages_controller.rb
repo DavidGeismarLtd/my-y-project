@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 class StaticPagesController < ApplicationController
+  layout 'platform', only: :platform_terms
   STANDARD_EDITABLE_PAGES = %i[
     house_rules
     pedagogical_method
@@ -55,6 +56,8 @@ class StaticPagesController < ApplicationController
       )
     empty_cart
   end
+
+  def platform_terms; end
 
   private
 

@@ -2,18 +2,11 @@
 
 require 'rails_helper'
 RSpec.describe EditableFieldsCollection do
-  def create_categories
-    create :category, :dpc
-    create :category, :masterclass
-    create :category, :university
-  end
-
   def create_editable_fields
     create :editable_field, :with_text, label: 'field_with_text'
     create :editable_field, :with_image, label: 'field_with_image'
   end
   before(:each) do
-    create_categories
     create_editable_fields
   end
 

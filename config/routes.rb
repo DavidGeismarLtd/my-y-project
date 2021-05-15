@@ -13,6 +13,7 @@ Rails.application.routes.draw do
     }
   )
 
+  get '/terms-and-conditions', to: 'static_pages#platform_terms'
   constraints(Constraint::IsYunooPlatform.new) do
     require "sidekiq/web"
     Sidekiq::Web.use Rack::Auth::Basic do |username, password|
@@ -82,7 +83,6 @@ Rails.application.routes.draw do
     get '/profile', to: 'users#show', as: :profile
     get 'users/masquerade/:user_id', to: 'users#masquerade_login', as: :user_masquerade
     get 'administrators/masquerade/:administrator_id', to: 'administrators#masquerade_login', as: :administrator_masquerade
-
   end
 
   devise_for(
@@ -108,7 +108,7 @@ Rails.application.routes.draw do
   match '/checkout', to: 'funnels#checkout', via: %i[get post]
   get '/merci', to: 'static_pages#thank_you', as: 'thank_you'
   get '/stripe_account_links/generate', to: 'stripe_account_links#generate_link', as: :generate_stripe_account_link
-  get '/conditions-generales', to: 'static_pages#terms', as: 'terms'
+  get '/terms', to: 'static_pages#terms', as: 'terms'
   constraints(Constraint::IsAccountWithSite.new) do
     root to: 'static_pages#home'
 

@@ -12,6 +12,7 @@ RSpec.describe 'Buy a Program', type: :feature, vcr: { record: :new_episodes } d
       :published,
       :with_product,
       :with_future_start_date_sessions,
+      session_subscription_mode: session_subscription_mode,
       account: account,
       author: author
     )
@@ -23,59 +24,169 @@ RSpec.describe 'Buy a Program', type: :feature, vcr: { record: :new_episodes } d
     Capybara.app_host = 'http://test-program.lvh.me'
     # allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
   end
-
-  context 'When the user is not signed up' do
-    context 'on product page' do
-      # within_subdomain :mysubdomain do
-      it 'opens the stripe checkout' do
-        allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
-        visit program_path(id: program.id)
-        find('#buy-cta-desktop').click
-        fill_signup
-        fill_stripe_checkout
-      end
-    end
-    # end
-  end
-
-  context 'When the user is signed in' do
-    let(:user) { create(:user, account: account) }
-    context 'on product page' do
-      it 'does not ask for sign up' do
-        visit user_session_path(subdomain: 'test-program')
-        sign_in user
-        visit program_path(subdomain: 'test-program', id: program.id)
-        find('#buy-cta-desktop').click
-        fill_stripe_checkout
-      end
-    end
-  end
-
-  context 'When the user is signed out' do
-    let!(:user) do
-      create(
-        :user,
-        account: account,
-        password: 'this is secret',
-        password_confirmation: 'this is secret'
-      )
-    end
-    context 'on product page' do
-      it 'ask for sign up' do
-        visit program_path(subdomain: 'test-program', id: program.id)
-        find('#buy-cta-desktop').click
-        within 'div#devise-links' do
-          click_on 'Se connecter'
+  context 'sliding program' do
+    let(:session_subscription_mode) { 'sliding' }
+    context 'When the user is not signed up' do
+      context 'on product page' do
+        # within_subdomain :mysubdomain do
+        it 'opens the stripe checkout' do
+          allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
+          visit program_path(id: program.id)
+          find('#buy-cta-desktop').click
+          fill_signup
+          fill_stripe_checkout
         end
-        expect(page).to have_content('Connexion')
-        fill_in('Email', with: user.email)
-        fill_in('Mot de passe', with: 'this is secret')
-        click_button('Se connecter')
-        fill_stripe_checkout
+      end
+      # end
+    end
+
+    context 'When the user is signed in' do
+      let(:user) { create(:user, account: account) }
+      context 'on product page' do
+        it 'does not ask for sign up' do
+          visit user_session_path(subdomain: 'test-program')
+          sign_in user
+          visit program_path(subdomain: 'test-program', id: program.id)
+          find('#buy-cta-desktop').click
+          fill_stripe_checkout
+        end
+      end
+    end
+
+    context 'When the user is signed out' do
+      let!(:user) do
+        create(
+          :user,
+          account: account,
+          password: 'this is secret',
+          password_confirmation: 'this is secret'
+        )
+      end
+      context 'on product page' do
+        it 'ask for sign up' do
+          visit program_path(subdomain: 'test-program', id: program.id)
+          find('#buy-cta-desktop').click
+          within 'div#devise-links' do
+            click_on 'Se connecter'
+          end
+          expect(page).to have_content('Connexion')
+          fill_in('Email', with: user.email)
+          fill_in('Mot de passe', with: 'this is secret')
+          click_button('Se connecter')
+          fill_stripe_checkout
+        end
       end
     end
   end
 
+  context 'unique program' do
+    let(:session_subscription_mode) { 'unique'}
+    context 'When the user is not signed up' do
+      context 'on product page' do
+        # within_subdomain :mysubdomain do
+        it 'opens the stripe checkout' do
+          allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
+          visit program_path(id: program.id)
+          find('#buy-cta-desktop').click
+          fill_signup
+          fill_stripe_checkout
+        end
+      end
+      # end
+    end
+
+    context 'When the user is signed in' do
+      let(:user) { create(:user, account: account) }
+      context 'on product page' do
+        it 'does not ask for sign up' do
+          visit user_session_path(subdomain: 'test-program')
+          sign_in user
+          visit program_path(subdomain: 'test-program', id: program.id)
+          find('#buy-cta-desktop').click
+          fill_stripe_checkout
+        end
+      end
+    end
+
+    context 'When the user is signed out' do
+      let!(:user) do
+        create(
+          :user,
+          account: account,
+          password: 'this is secret',
+          password_confirmation: 'this is secret'
+        )
+      end
+      context 'on product page' do
+        it 'ask for sign up' do
+          visit program_path(subdomain: 'test-program', id: program.id)
+          find('#buy-cta-desktop').click
+          within 'div#devise-links' do
+            click_on 'Se connecter'
+          end
+          expect(page).to have_content('Connexion')
+          fill_in('Email', with: user.email)
+          fill_in('Mot de passe', with: 'this is secret')
+          click_button('Se connecter')
+          fill_stripe_checkout
+        end
+      end
+    end
+  end
+
+  context 'selectable program' do
+    let(:session_subscription_mode) { 'selectable'}
+    context 'When the user is not signed up' do
+      context 'on product page' do
+        it 'opens the stripe checkout' do
+          visit program_path(id: program.id)
+          find('.select-session-open').click
+          find('#select-session-submit').click
+          fill_signup
+          fill_stripe_checkout
+        end
+      end
+    end
+
+    context 'When the user is signed in' do
+      let(:user) { create(:user, account: account) }
+      context 'on product page' do
+        it 'does not ask for sign up' do
+          sign_in user
+          visit program_path(subdomain: 'test-program', id: program.id)
+          find('.select-session-open').click
+          find('#select-session-submit').click
+          fill_stripe_checkout
+          sign_out user
+        end
+      end
+    end
+
+    context 'When the user is signed out' do
+      let!(:user) do
+        create(
+          :user,
+          account: account,
+          password: 'this is secret',
+          password_confirmation: 'this is secret'
+        )
+      end
+      context 'on product page' do
+        it 'ask for sign up' do
+          visit program_path(subdomain: 'test-program', id: program.id)
+          find('.select-session-open').click
+          within 'div#devise-links' do
+            click_on 'Se connecter'
+          end
+          expect(page).to have_content('Connexion')
+          fill_in('Email', with: user.email)
+          fill_in('Mot de passe', with: 'this is secret')
+          click_button('Se connecter')
+          fill_stripe_checkout
+        end
+      end
+    end
+  end
   def fill_signup
     fill_in('Prénom', with: 'Elon')
     fill_in('Nom', with: 'Musk')
