@@ -19,7 +19,9 @@ RSpec.describe 'Buy a Program', type: :feature, vcr: { record: :new_episodes } d
 
   before do
     create_page('all', account)
-    # allow_any_instance_of(ApplicationHelper).to receive(:app_config).and_return(global_config)
+    ENV['PLATFORM_SUBDOMAINS'] = 'app, www'
+    Capybara.app_host = 'http://test-program.lvh.me'
+    # allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
   end
 
   context 'When the user is not signed up' do
@@ -27,7 +29,6 @@ RSpec.describe 'Buy a Program', type: :feature, vcr: { record: :new_episodes } d
       # within_subdomain :mysubdomain do
       it 'opens the stripe checkout' do
         allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
-        Capybara.app_host = 'http://mysubdomain.lvh.me'
         visit program_path(id: program.id)
         find('#buy-cta-desktop').click
         fill_signup
@@ -41,8 +42,9 @@ RSpec.describe 'Buy a Program', type: :feature, vcr: { record: :new_episodes } d
     let(:user) { create(:user, account: account) }
     context 'on product page' do
       it 'does not ask for sign up' do
-        login_as user
-        visit program_path(subdomain: 'my-subdomain', id: program.id)
+        visit user_session_path(subdomain: 'test-program')
+        sign_in user
+        visit program_path(subdomain: 'test-program', id: program.id)
         find('#buy-cta-desktop').click
         fill_stripe_checkout
       end
@@ -50,10 +52,17 @@ RSpec.describe 'Buy a Program', type: :feature, vcr: { record: :new_episodes } d
   end
 
   context 'When the user is signed out' do
-    let!(:user) { create(:user, account: account, password: 'this is secret', password_confirmation: 'this is secret') }
+    let!(:user) do
+      create(
+        :user,
+        account: account,
+        password: 'this is secret',
+        password_confirmation: 'this is secret'
+      )
+    end
     context 'on product page' do
       it 'ask for sign up' do
-        visit program_path(subdomain: 'my-subdomain', id: program.id)
+        visit program_path(subdomain: 'test-program', id: program.id)
         find('#buy-cta-desktop').click
         within 'div#devise-links' do
           click_on 'Se connecter'

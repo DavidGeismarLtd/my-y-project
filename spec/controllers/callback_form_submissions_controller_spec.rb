@@ -20,9 +20,7 @@ RSpec.describe CallbackFormSubmissionsController, type: :controller, vcr: { reco
             email: 'toto@toto.com',
             message: 'toto',
             phone_number: '0612345678',
-            program_id: program.id,
-            company_name: 'Company Name',
-            required_expertise: 'administrative'
+            program_id: program.id
           }
         }
       end

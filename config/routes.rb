@@ -75,11 +75,6 @@ Rails.application.routes.draw do
         registrations: 'devise_users/registrations',
         confirmations: 'confirmations',
         invitations: 'devise_users/invitations'
-      },
-      path_names: {
-        sign_in: 'login',
-        sign_out: 'logout',
-        sign_up: 'signup'
       }
     )
     resources :callback_form_submissions, only: [:create]
