@@ -257,7 +257,7 @@ en:
       path: /expertise
     - pedagogical_method:
       name: pedagogical method
-      path: /pedagogical-method
+      path: /methodology
   help_pages:
     - faq:
       name: FAQ
