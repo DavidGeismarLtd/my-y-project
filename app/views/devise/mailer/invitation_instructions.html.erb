@@ -21,10 +21,8 @@
   <%= raw I18n.t(
         "mailers.invitation_instructions.administrator.congrats_html",
         plan: @resource.ownable_account.plans.first.name,
-        site_url: link_to(
-          programs_url(
-            subdomain: @resource.ownable_account.subdomain
-          )
+        site_url: programs_url(
+          subdomain: @resource.ownable_account.subdomain
         )
       ) %>
   <% if @resource.ownable_account.global_config&.stripe_account_link["url"] %>
