@@ -348,3 +348,8 @@ en:
     boolean:
       false: "False"
       true: "True"
+    programs:
+      import:
+        errors:
+          no_creds: Please fill your 360 api credentials in the Global configuration tab
+        wait: Currently importing from 360, please reload the page in a few seconds

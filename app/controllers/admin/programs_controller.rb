@@ -55,10 +55,10 @@ module Admin
     def import_360
       global_config = current_tenant.global_config
       if global_config.learning_api_key.blank? || global_config.learning_company_id.blank?
-        flash[:error] = "Veuillez renseignez vos identifiants d'API 360Learning dans l'onglet configuration globale"
+        flash[:error] = I18n.t('admin.programs.import.errors.no_creds')
       else
         ImportLmsResourcesJob.perform_later(current_tenant.id)
-        flash[:alert] = "L'import est en cours, vous pourrez rafraichir la page dans quelques instants et vos formations vont apparaitre"
+        flash[:alert] = I18n.t('admin.programs.import.wait')
       end
       redirect_to admin_programs_path
     end

@@ -383,3 +383,8 @@ fr:
     boolean:
       false: Non
       true: Oui
+    programs:
+      import:
+        errors:
+          no_creds: Veuillez renseignez vos identifiants d'API 360Learning dans l'onglet configuration globale
+        wait: L'import est en cours, vous pourrez rafraichir la page dans quelques instants et vos formations vont apparaitre 
