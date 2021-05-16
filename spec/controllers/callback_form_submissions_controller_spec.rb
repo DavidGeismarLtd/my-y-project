@@ -2,15 +2,38 @@ require 'rails_helper'
 
 RSpec.describe CallbackFormSubmissionsController, type: :controller, vcr: { record: :new_episodes } do
   describe '#create' do
-    let(:account) { create(:account) }
-    let(:author) { create(:author, account: account) }
-    let(:program) { create(:program, account: account, author: author) }
+    let(:account) do
+      create(
+        :account,
+        :with_active_premium_plan,
+        :with_website,
+        :with_global_config
+      )
+    end
+    let(:author) do
+      create(
+        :author,
+        account: account
+      )
+    end
+    let(:program) do
+      create(
+        :program,
+        account: account,
+        author: author
+      )
+    end
+
     let(:subject) do
       post :create, params: params
     end
+
     before do
       allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
+      create_page('all', account)
+      ENV['PLATFORM_SUBDOMAINS'] = 'app, www'
     end
+
     context 'with valid params' do
       let(:params) do
         {
@@ -19,7 +42,6 @@ RSpec.describe CallbackFormSubmissionsController, type: :controller, vcr: { reco
             last_name: 'toto',
             email: 'toto@toto.com',
             message: 'toto',
-            phone_number: '0612345678',
             program_id: program.id
           }
         }
@@ -45,9 +67,7 @@ RSpec.describe CallbackFormSubmissionsController, type: :controller, vcr: { reco
             last_name: 'toto',
             message: 'toto',
             phone_number: '0612345678',
-            program_id: program.id,
-            company_name: 'Company Name',
-            required_expertise: 'administrative'
+            program_id: program.id
           }
         }
       end

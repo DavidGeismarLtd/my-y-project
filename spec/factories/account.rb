@@ -5,12 +5,34 @@ FactoryBot.define do
     domain { 'lvh.me' }
     email { Faker::Internet.email }
 
+    trait :with_global_config do
+      after(:create) do |account|
+        create(
+          :global_config,
+          account: account
+        )
+      end
+    end
+
     trait :with_active_premium_plan do
       after(:create) do |account|
         create(
           :plans_subscription,
           account: account,
           plan: create(:plan, :premium)
+        )
+      end
+    end
+
+    trait :with_website do
+      after(:create) do |account|
+        app_option = create(
+          :app_option
+        )
+        create(
+          :app_options_subscription,
+          app_option: app_option,
+          account: account
         )
       end
     end

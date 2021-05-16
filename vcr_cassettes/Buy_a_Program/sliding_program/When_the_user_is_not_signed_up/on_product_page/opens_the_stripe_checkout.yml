@@ -1,0 +1,67 @@
+---
+http_interactions:
+- request:
+    method: get
+    uri: https://chromedriver.storage.googleapis.com/LATEST_RELEASE_90.0.4430
+    body:
+      encoding: US-ASCII
+      string: ''
+    headers:
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - "*/*"
+      User-Agent:
+      - Ruby
+      Host:
+      - chromedriver.storage.googleapis.com
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      X-Guploader-Uploadid:
+      - ABg5-UykF1E5ceOz95qyNfNJjjIE86WgnaJLxKH-u1DbGNVaQpBwUQYfdDoexXe4frmJHUKZtFUsy8bdAFsSqwRGjcb43CWrMg
+      Expires:
+      - Sun, 16 May 2021 07:28:49 GMT
+      Date:
+      - Sun, 16 May 2021 06:28:49 GMT
+      Last-Modified:
+      - Mon, 15 Mar 2021 16:49:53 GMT
+      Etag:
+      - '"d2764d366e72dba0978ff152de4f9ecc"'
+      X-Goog-Generation:
+      - '1615826993699929'
+      X-Goog-Metageneration:
+      - '1'
+      X-Goog-Stored-Content-Encoding:
+      - identity
+      X-Goog-Stored-Content-Length:
+      - '12'
+      Content-Type:
+      - text/plain
+      Content-Language:
+      - en
+      X-Goog-Hash:
+      - crc32c=W0nSpQ==
+      - md5=0nZNNm5y26CXj/FS3k+ezA==
+      X-Goog-Storage-Class:
+      - STANDARD
+      Accept-Ranges:
+      - bytes
+      Content-Length:
+      - '12'
+      Server:
+      - UploadServer
+      Age:
+      - '1885'
+      Cache-Control:
+      - public, max-age=3600
+      Alt-Svc:
+      - h3-29=":443"; ma=2592000,h3-T051=":443"; ma=2592000,h3-Q050=":443"; ma=2592000,h3-Q046=":443";
+        ma=2592000,h3-Q043=":443"; ma=2592000,quic=":443"; ma=2592000; v="46,43"
+    body:
+      encoding: UTF-8
+      string: 90.0.4430.24
+  recorded_at: Sun, 16 May 2021 07:00:14 GMT
+recorded_with: VCR 6.0.0

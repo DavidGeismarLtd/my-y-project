@@ -4,7 +4,7 @@ FactoryBot.define do
   factory :program do
     sequence(:title) { |n| "Formation #{n}" }
     association :author
-    association :account
+    # association :account
     session_subscription_mode { 'sliding' }
     headline { Faker::Company.bs }
     description { Faker::Company.bs }
@@ -26,10 +26,6 @@ FactoryBot.define do
       group { create(:group, lms_data: {}) }
     end
 
-    trait :dpc do
-      association :category, :dpc
-    end
-
     trait :sliding do
       session_subscription_mode { 'sliding' }
     end
@@ -40,14 +36,6 @@ FactoryBot.define do
 
     trait :selectable do
       session_subscription_mode { 'selectable' }
-    end
-
-    trait :university do
-      association :category, :university
-    end
-
-    trait :masterclass do
-      association :category, :masterclass
     end
 
     trait :premium_account do
@@ -64,7 +52,11 @@ FactoryBot.define do
 
     trait :with_product do
       after(:create) do |program|
-        create(:product, item: program, account: program.account)
+        create(
+          :product,
+          item: program,
+          account: program.account
+        )
       end
     end
 
@@ -88,7 +80,6 @@ FactoryBot.define do
           :session,
           account: program.account,
           program: program,
-          account: program.account,
           lms_data: {
             startDate: 1.day.from_now.iso8601(3),
             endDate: 1.month.from_now.iso8601(3)
@@ -98,7 +89,6 @@ FactoryBot.define do
           :session,
           account: program.account,
           program: program,
-          account: program.account,
           lms_data: {
             startDate: 2.day.from_now.iso8601(3),
             endDate: 2.month.from_now.iso8601(3)

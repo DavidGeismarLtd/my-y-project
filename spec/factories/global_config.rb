@@ -1,6 +1,7 @@
 FactoryBot.define do
   factory :global_config do
     association :account
+    locale { 'fr' }
     stripe_account do
       {
         'id' => 'acct_1IaKGiH5kQnfrFrG',

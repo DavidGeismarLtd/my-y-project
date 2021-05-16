@@ -1,11 +1,33 @@
 require 'rails_helper'
 
 RSpec.describe 'Buy a Program', type: :feature, vcr: { record: :new_episodes } do
-  let(:account) { create(:account, :with_active_premium_plan, subdomain: 'test-program') }
-  let!(:global_config) { create(:global_config, account: account) }
-  let!(:program_page) { create(:page, account: account, name: 'program') }
-  let!(:app_style) { create(:app_style, account: account) }
-  let(:author) { create(:author, account: account) }
+  let(:account) do
+    create(
+      :account,
+      :with_active_premium_plan,
+      :with_global_config,
+      subdomain: 'test-program'
+    )
+  end
+  let!(:program_page) do
+    create(
+      :page,
+      account: account,
+      name: 'program'
+    )
+  end
+  let!(:app_style) do
+    create(
+      :app_style,
+      account: account
+    )
+  end
+  let(:author) do
+    create(
+      :author,
+      account: account
+    )
+  end
   let(:program) do
     create(
       :program,
@@ -24,6 +46,7 @@ RSpec.describe 'Buy a Program', type: :feature, vcr: { record: :new_episodes } d
     Capybara.app_host = 'http://test-program.lvh.me'
     # allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
   end
+
   context 'sliding program' do
     let(:session_subscription_mode) { 'sliding' }
     context 'When the user is not signed up' do

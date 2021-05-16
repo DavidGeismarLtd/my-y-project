@@ -264,13 +264,13 @@ fr:
   about_pages:
     - our_mission:
       name: notre mission
-      path: /notre-mission
+      path: /our-mission
     - scientific_expertise:
       name: expertise
       path: /expertise
     - pedagogical_method:
       name: méthode pédagogique
-      path: /methode-pedagogique
+      path: /methodology
   help_pages:
     - faq:
       name: Foire aux questions
