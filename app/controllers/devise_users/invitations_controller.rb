@@ -8,7 +8,13 @@ class DeviseUsers::InvitationsController < Devise::InvitationsController
   def configure_update_params
     devise_parameter_sanitizer.permit(
       :accept_invitation,
-      keys: %i[first_name last_name password password_confirmation invitation_token]
+      keys: %i[
+        first_name
+        last_name
+        password
+        password_confirmation
+        invitation_token
+      ]
     )
   end
 

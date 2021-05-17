@@ -19,12 +19,14 @@ class ApplicationController < ActionController::Base
   end
 
   def base_app(request)
-    platform_subdomain?(request) && platform_domain?(request)
+    platform_subdomain?(request) &&
+      platform_domain?(request)
   end
 
   def platform_domain?(request)
     if Rails.env.development?
-      request.domain == ENV['PLATFORM_DOMAIN'] || request.domain == 'ngrok.io'
+      request.domain == ENV['PLATFORM_DOMAIN'] ||
+        request.domain == 'ngrok.io'
     else
       request.domain == ENV['PLATFORM_DOMAIN']
     end
@@ -32,9 +34,12 @@ class ApplicationController < ActionController::Base
 
   def platform_subdomain?(request)
     if Rails.env.development?
-      request.subdomain.blank? || request.subdomain == 'yunoo.eu'
+      request.subdomain.blank? ||
+        request.subdomain == 'yunoo.eu'
     else
-      ENV['PLATFORM_SUBDOMAINS'].split(',').include?(request.subdomain)
+      ENV['PLATFORM_SUBDOMAINS']
+        .split(',')
+        .include?(request.subdomain)
     end
   end
 
@@ -56,7 +61,10 @@ class ApplicationController < ActionController::Base
   #    infinite redirect loop.
   # - The request is an Ajax request as this can lead to very unexpected behaviour.
   def storable_location?
-    request.get? && is_navigational_format? && !devise_controller? && !request.xhr?
+    request.get? &&
+      is_navigational_format? &&
+      !devise_controller? &&
+      !request.xhr?
   end
 
   def set_global_editables
@@ -64,7 +72,13 @@ class ApplicationController < ActionController::Base
 
     global_editables = Page.find_by(name: 'all')
                            .editable_fields
-                           .where.not(kind: %w[background_image image])
+                           .where
+                           .not(
+                             kind: %w[
+                               background_image
+                               image
+                             ]
+                           )
 
     @global_editables = EditableFieldsCollection.new(
       value: global_editables

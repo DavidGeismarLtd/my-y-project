@@ -16,9 +16,15 @@ module Admin
           notice: translate_with_resource('create.success')
         )
       else
-        resource.errors.add(:base, "Merci d'indiquer un email valide")
+        resource.errors.add(
+          :base,
+          I18n.t('admin.users.errors.invalid_email')
+        )
         render :new, locals: {
-          page: Administrate::Page::Form.new(dashboard, resource)
+          page: Administrate::Page::Form.new(
+            dashboard,
+            resource
+          )
         }
       end
     end

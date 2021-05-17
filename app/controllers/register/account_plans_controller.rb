@@ -10,7 +10,7 @@ module Register
 
     def create
       if params[:register_account_plan].nil?
-        flash[:alert] = 'Vous devez sélectionner un plan'
+        flash[:alert] = I18n.t('register.errors.select_plan')
         @account_plan = AccountPlan.new
         render :new and return
       end

@@ -28,10 +28,15 @@ module StripeWebhooks
     private
 
     def handle_event(event)
-      stripe_event = StripeEvent.find_by(stripe_event_id: event['id'])
+      stripe_event = StripeEvent.find_by(
+        stripe_event_id: event['id']
+      )
       raise EventAlreadyProcessedError, "event_id: #{event['id']}" if stripe_event.present?
 
-      stripe_event = StripeEvent.create(stripe_event_id: event['id'], data: event)
+      stripe_event = StripeEvent.create(
+        stripe_event_id: event['id'],
+        data: event
+      )
 
       case event.type
 
@@ -46,7 +51,10 @@ module StripeWebhooks
       when 'checkout.session.completed'
         checkout_session = event.data.object
         Rails.logger.info 'Checkout Session was completed successfully!'
-        OrderFulfillment.perform(checkout_session, stripe_event)
+        OrderFulfillment.perform(
+          checkout_session,
+          stripe_event
+        )
         Rails.logger.info 'Order success'
       else
         raise UnexpectedEventTypeError
@@ -61,7 +69,9 @@ module StripeWebhooks
 
     def event(payload, sig_header)
       @event ||= Stripe::Webhook.construct_event(
-        payload, sig_header, ENV.fetch('STRIPE_WEBHOOK_SECRET')
+        payload,
+        sig_header,
+        ENV.fetch('STRIPE_WEBHOOK_SECRET')
       )
     end
 

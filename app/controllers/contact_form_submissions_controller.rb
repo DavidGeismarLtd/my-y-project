@@ -4,23 +4,28 @@ class ContactFormSubmissionsController < ApplicationController
   before_action :set_contact_form_submission, only: [:new]
 
   def new
-    @editables = EditableFieldsCollection.new({
-                                                value: Page.find_by_name('contact').editable_fields
-                                              })
+    @editables = EditableFieldsCollection.new(
+      value: Page.find_by_name('contact').editable_fields
+    )
   end
 
   def create
-    @contact_form_submission = ContactFormSubmission.new(contact_form_submission_params)
+    @contact_form_submission = ContactFormSubmission.new(
+      contact_form_submission_params
+    )
     if @contact_form_submission.valid?
       # TODO, send lead data to CRM
       Ticket.create(contact_form_submission_params)
-      flash[:success] = 'Votre message a bien été envoyé à notre équipe, nous reviendrons vers vous rapidement'
+      flash[:success] = I18n.t('contact_form_submission.success')
       redirect_to '/contact' and return
     else
       render :new
     end
   rescue StandardError => e
-    flash[:error] = "Votre message n'a pas pu être envoyé. Erreur: #{e.message}"
+    flash[:error] = I18n.t(
+      'contact_form_submission.error',
+      error_message: e.message
+    )
 
     redirect_back fallback_location: contact_path
   end

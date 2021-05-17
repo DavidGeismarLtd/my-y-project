@@ -21,7 +21,10 @@ module Admin
         )
       else
         render :new, locals: {
-          page: Administrate::Page::Form.new(dashboard, resource)
+          page: Administrate::Page::Form.new(
+            dashboard,
+            resource
+          )
         }
       end
     end
@@ -29,7 +32,9 @@ module Admin
     def destroy
       if requested_resource.destroy
         requested_resource.remove_user_from_session
-        flash[:notice] = translate_with_resource('destroy.success')
+        flash[:notice] = translate_with_resource(
+          'destroy.success'
+        )
       else
         flash[:error] = requested_resource.errors.full_messages.join('<br/>')
       end

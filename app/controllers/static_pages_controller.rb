@@ -19,15 +19,15 @@ class StaticPagesController < ApplicationController
     define_method(page_name) do
       @editables =
         EditableFieldsCollection.new(
-          {
-            value: @editable_fields
-          }
+          value: @editable_fields
         )
     end
   end
 
   def expertise
-    @featured_authors = Author.featured.az_sorted.includes([{ avatar_attachment: :blob }])
+    @featured_authors = Author.featured.az_sorted.includes(
+      [{ avatar_attachment: :blob }]
+    )
     @editables =
       EditableFieldsCollection.new(
         value: @editable_fields
@@ -42,11 +42,16 @@ class StaticPagesController < ApplicationController
   end
 
   def home
-    @featured_programs = Program.featured.includes([{ image_cover_attachment: :blob }, { author: { avatar_attachment: :blob } }]).decorate
+    @featured_programs = Program.featured.includes([
+                                                     { image_cover_attachment: :blob },
+                                                     { author: { avatar_attachment: :blob } }
+                                                   ]).decorate
     editables_config = {
       value: @editable_fields
     }
-    @editables = EditableFieldsCollection.new(editables_config)
+    @editables = EditableFieldsCollection.new(
+      editables_config
+    )
   end
 
   def thank_you

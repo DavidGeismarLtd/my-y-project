@@ -26,8 +26,13 @@ module Admin
       resources = filtered_sessions(search_term) if search_term.present?
       resources = apply_collection_includes(resources)
       resources = order.apply(resources)
-      resources = resources.page(params[:_page]).per(records_per_page)
-      page = Administrate::Page::Collection.new(dashboard, order: order)
+      resources = resources
+                  .page(params[:_page])
+                  .per(records_per_page)
+      page = Administrate::Page::Collection.new(
+        dashboard,
+        order: order
+      )
 
       render locals: {
         resources: resources,

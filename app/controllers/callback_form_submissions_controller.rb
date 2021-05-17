@@ -2,13 +2,17 @@ class CallbackFormSubmissionsController < ApplicationController
   skip_before_action :authenticate_user!, only: %i[create]
 
   def create
-    @callback_form_submission = CallbackFormSubmission.new(callback_form_submission_params)
+    @callback_form_submission = CallbackFormSubmission.new(
+      callback_form_submission_params
+    )
     if @callback_form_submission.valid?
       # simple create in database
       Ticket.create!(
-        callback_form_submission_params.merge(user_id: current_user&.id)
+        callback_form_submission_params.merge(
+          user_id: current_user&.id
+        )
       )
-      flash[:success] = 'Votre message a bien été envoyé à notre équipe, nous reviendrons vers vous rapidement'
+      flash[:success] = I18n.t('callback_form_submission.success')
       redirect_to program_path(@callback_form_submission.program_id)
     else
       flash[:error] = @callback_form_submission.errors.full_messages.join('</br>')

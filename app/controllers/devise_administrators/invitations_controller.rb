@@ -9,7 +9,13 @@ class DeviseAdministrators::InvitationsController < Devise::InvitationsControlle
     now = Time.current
     devise_parameter_sanitizer.permit(
       :accept_invitation,
-      keys: %i[first_name last_name password password_confirmation invitation_token]
+      keys: %i[
+        first_name
+        last_name
+        password
+        password_confirmation
+        invitation_token
+      ]
     )
   end
 

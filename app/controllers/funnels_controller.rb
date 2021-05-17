@@ -7,7 +7,9 @@ class FunnelsController < ApplicationController
   def checkout
     if current_administrator
       flash[:notice] = I18n.t('funnels.errors.buy_as_admin')
-      program = Product.find(add_to_cart_params.first[:product_id]).item
+      program = Product.find(
+        add_to_cart_params.first[:product_id]
+      ).item
       redirect_to program_path(program.id) and return
     end
     case @checkout.current_step
@@ -75,8 +77,12 @@ class FunnelsController < ApplicationController
       host: app_host,
       metadata: {
         user_id: current_user.id,
-        product_ids: cart_items.map { |item| item[:product].id }.join(', '),
-        session_id: cart_items.map { |item| item[:session].id }.join(', ')
+        product_ids: cart_items.map do |item|
+          item[:product].id
+        end.join(', '),
+        session_id: cart_items.map do |item|
+          item[:session].id
+        end.join(', ')
       }
     ).perform
   end

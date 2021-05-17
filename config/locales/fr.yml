@@ -1,7 +1,12 @@
 fr:
+  register:
+    errors:
+      select_plan: 'Vous devez sélectionner un plan'
+      stripe_creation: "Une erreur s'est produite et votre compte stripe ne peut être créér. Merci de nous contacter pour régler le problème"
   devise:
     failure:
       administrator:
+        already_authenticated_as_user: "Vous êtes déjà connecté en tant qu'utilisateur, veuillez d'abord vous déconnecter"
         already_authenticated: 'Vous êtes déjà connecté'
         not_found_in_database: "Ce compte n'existe pas"
       unauthenticated: "Vous devez vous connecter ou vous inscrire pour continuer."
@@ -12,6 +17,7 @@ fr:
       timeout: "Votre séance est expirée, veuillez vous reconnecter pour continuer."
       inactive: "Votre compte n'est pas encore activé."
       user:
+        already_authenticated_as_admin: "Vous êtes déjà connecté en tant qu'admin, veuillez d'abord vous déconnecter"
         already_authenticated: 'Vous êtes déjà connecté'
         not_found_in_database: "Ce compte n'existe pas"
     sessions:
@@ -334,6 +340,11 @@ fr:
       <p>Il est peut-être possible qu'une personne ait accidentellement saisi votre e-mail. Dans tous les cas, nous vous conseillons de modifier votre mot de passe.</p>
 
       <p>Merci et à très vite.</p>"
+  contact_form_submission:
+    success: 'Votre message a bien été envoyé à notre équipe, nous reviendrons vers vous rapidement'
+    error: "Votre message n'a pas pu etre envoyé : %{error_message}"
+  callback_form_submission:
+    success: 'Votre message a bien été envoyé à notre équipe, nous reviendrons vers vous rapidement'
   views:
     sessions:
       from: Du
@@ -383,8 +394,14 @@ fr:
     boolean:
       false: Non
       true: Oui
+    administrators:
+      errors:
+        invalid_email: Merci d'indiquer un email valide
+    users:
+      errors:
+        invalid_email: Merci d'indiquer un email valide
     programs:
       import:
         errors:
           no_creds: Veuillez renseignez vos identifiants d'API 360Learning dans l'onglet configuration globale
-        wait: L'import est en cours, vous pourrez rafraichir la page dans quelques instants et vos formations vont apparaitre 
+        wait: L'import est en cours, vous pourrez rafraichir la page dans quelques instants et vos formations vont apparaitre

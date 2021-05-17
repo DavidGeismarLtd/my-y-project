@@ -5,14 +5,19 @@ module Admin
   class ProgramsController < Admin::ApplicationController
     def update
       requested_resource.assign_attributes(resource_params)
-      if requested_resource.save(context: resource_params['publication_status'].to_sym)
+      if requested_resource.save(
+        context: resource_params['publication_status'].to_sym
+      )
         redirect_to(
           [namespace, requested_resource],
           notice: translate_with_resource('update.success')
         )
       else
         render :edit, locals: {
-          page: Administrate::Page::Form.new(dashboard, requested_resource)
+          page: Administrate::Page::Form.new(
+            dashboard,
+            requested_resource
+          )
         }
       end
     end
@@ -55,9 +60,13 @@ module Admin
     def import_360
       global_config = current_tenant.global_config
       if global_config.learning_api_key.blank? || global_config.learning_company_id.blank?
-        flash[:error] = I18n.t('admin.programs.import.errors.no_creds')
+        flash[:error] = I18n.t(
+          'admin.programs.import.errors.no_creds'
+        )
       else
-        ImportLmsResourcesJob.perform_later(current_tenant.id)
+        ImportLmsResourcesJob.perform_later(
+          current_tenant.id
+        )
         flash[:alert] = I18n.t('admin.programs.import.wait')
       end
       redirect_to admin_programs_path
