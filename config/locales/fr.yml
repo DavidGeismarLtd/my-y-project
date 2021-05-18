@@ -219,13 +219,9 @@ fr:
       headline: Accroche
       featured: A l'affiche
       skills: Spécialités
-    category:
-      programs: Programmes
-      name: nom
-      position: Position
-      description: Description
-      home_description: Desc. Home
-      long_description: Desc. Longue
+    group_item:
+      present_group_name: Nom du groupe
+      item: Nom du Parcours ou session
   helpers:
     label:
        <<: *commons
@@ -237,6 +233,8 @@ fr:
             email:
               not_found: Email n'existe pas
     models:
+      group: Groupes
+      group_item: Automatisation Groupes
       administrator: Administrateur
       user: Client
       program: Parcours

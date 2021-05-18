@@ -18,7 +18,7 @@ class Registration < ApplicationRecord
   def self.create_with_360(args)
     create(args).tap do |registration|
       registration.add_user_to_session
-      registrations.add_user_to_group
+      registration.add_user_to_group
     end
   end
 
@@ -41,10 +41,10 @@ class Registration < ApplicationRecord
 
   def add_user_to_group
     group_item = GroupItem.find_by(
-      item_type: 'session',
+      item_type: 'Session',
       item_id: session.id
     ) || GroupItem.find_by(
-      item_type: 'program',
+      item_type: 'Program',
       item_id: session.program.id
     )
 

@@ -137,6 +137,9 @@ en:
       last_name: Family name
       headline: Headline
       featured: Featured
+    group_item:
+      present_group_name: Group name
+      item: Program or session name
   helpers:
     label:
        <<: *commons
@@ -148,6 +151,8 @@ en:
             email:
               not_found: Email not found
     models:
+      group: Groups
+      group_item: Group Automation
       administrator: Admins
       user: Clients
       program: Programs
