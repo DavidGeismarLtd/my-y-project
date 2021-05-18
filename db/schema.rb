@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_05_15_090037) do
+ActiveRecord::Schema.define(version: 2021_05_17_213308) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -200,6 +200,26 @@ ActiveRecord::Schema.define(version: 2021_05_15_090037) do
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
   end
 
+  create_table "group_items", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "item_type"
+    t.integer "item_id"
+    t.bigint "group_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["account_id"], name: "index_group_items_on_account_id"
+    t.index ["group_id"], name: "index_group_items_on_group_id"
+  end
+
+  create_table "groups", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.jsonb "lms_data", default: "{}", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["account_id"], name: "index_groups_on_account_id"
+    t.index ["lms_data"], name: "index_groups_on_lms_data", using: :gin
+  end
+
   create_table "pages", force: :cascade do |t|
     t.string "name"
     t.text "description"
@@ -369,6 +389,9 @@ ActiveRecord::Schema.define(version: 2021_05_15_090037) do
   add_foreign_key "app_options_subscriptions", "app_options"
   add_foreign_key "app_styles", "accounts"
   add_foreign_key "editable_fields", "pages"
+  add_foreign_key "group_items", "accounts"
+  add_foreign_key "group_items", "groups"
+  add_foreign_key "groups", "accounts"
   add_foreign_key "plans_subscriptions", "accounts"
   add_foreign_key "plans_subscriptions", "plans"
   add_foreign_key "registrations", "users"

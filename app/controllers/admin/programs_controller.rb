@@ -64,7 +64,7 @@ module Admin
           'admin.programs.import.errors.no_creds'
         )
       else
-        ImportLmsResourcesJob.perform_later(
+        ImportLmsResourcesJob.perform_now(
           current_tenant.id
         )
         flash[:alert] = I18n.t('admin.programs.import.wait')

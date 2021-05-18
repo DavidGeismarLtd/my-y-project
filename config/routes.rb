@@ -60,6 +60,8 @@ Rails.application.routes.draw do
     resources :faq_items
     resources :tickets
     resources :administrators
+    resources :groups
+    resources :group_items
     resources :users
     resources :registrations
     resources :global_configs
