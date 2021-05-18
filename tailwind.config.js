@@ -14,6 +14,7 @@ module.exports = {
     colors: {
       transparent: 'transparent',
       current: 'currentColor',
+      error: '#FF0034',
       black: '#E2E2E2',
       white: '#FFFFFF',
       bluegray: {
