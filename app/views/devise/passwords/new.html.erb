@@ -1,6 +1,8 @@
-<% title 'Mot de passe oublié' %>
+<% title I18n.t('views.devise.passwords.new.title') %>
 <div class="mx-auto w-full lg:w-1/3 p-8">
-  <h1 class="heading1">Mot de passe oublié</h1>
+  <h1 class="heading1">
+    <%= I18n.t('views.devise.passwords.new.title') %>
+  </h1>
 
   <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post }) do |f| %>
   <%= render "devise/shared/error_messages", resource: resource %>
@@ -11,7 +13,7 @@
   </div>
 
   <div class="actions">
-    <%= f.submit "réinitialiser le mot de passe", class: "actions btn btn-primary  inline-block mt-8" %>
+    <%= f.submit I18n.t('views.devise.passwords.new.change_password'), class: "actions btn btn-primary  inline-block mt-8" %>
   </div>
   <% end %>
 

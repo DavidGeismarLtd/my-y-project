@@ -239,7 +239,7 @@ fr:
         user:
           attributes:
             email:
-              not_found: n'existe pas    
+              not_found: n'existe pas
     models:
       administrator: Administrateur
       user: Client
@@ -394,6 +394,11 @@ fr:
         goals: Objectifs
         course_modules: Contenu de la formation
         trainer: Le formateur
+    devise:
+      passwords:
+        new:
+          title: Mot de passe oublié
+          change_password: réinitialiser le mot de passe
   admin:
     boolean:
       false: Non

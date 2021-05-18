@@ -278,6 +278,11 @@ en:
         goals: Goals
         course_modules: Course modules
         trainer: Trainer
+    devise:
+      passwords:
+        new:
+          title: Forgot your password
+          change_password: Change your password
   admin:
     boolean:
       false: "False"
