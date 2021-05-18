@@ -236,6 +236,10 @@ fr:
           attributes:
             email:
               not_found: Email n'existe pas
+        user:
+          attributes:
+            email:
+              not_found: n'existe pas    
     models:
       administrator: Administrateur
       user: Client

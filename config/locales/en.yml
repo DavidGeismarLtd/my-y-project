@@ -143,6 +143,10 @@ en:
           attributes:
             email:
               not_found: Email not found
+        user:
+          attributes:
+            email:
+              not_found: Email not found
     models:
       administrator: Admins
       user: Clients
