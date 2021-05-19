@@ -206,7 +206,7 @@ en:
   path:
     programs: courses
   mailers:
-    team_with_name: Team @ %{account_name}.
+    team_with_name: Team @%{account_name}.
     team: Team
     hello: "Hi %{identifier},"
     thank_you: Thank you

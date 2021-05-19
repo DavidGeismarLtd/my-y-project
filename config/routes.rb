@@ -54,14 +54,14 @@ Rails.application.routes.draw do
       delete :image_cover, on: :member, action: :destroy_image_cover
     end
     resources :sessions
+    resources :groups
+    resources :group_items
     resources :products
     resources :authors
     resources :arguments
     resources :faq_items
     resources :tickets
     resources :administrators
-    resources :groups
-    resources :group_items
     resources :users
     resources :registrations
     resources :global_configs
