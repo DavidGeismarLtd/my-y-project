@@ -81,13 +81,6 @@ class PlansSubscriptionsController < ApplicationController
                                                 type: 'account_onboarding'
                                               })
 
-    link = Stripe::AccountLink.create({
-                                        account: 'acct_1Idy7ABUpQQtI4b4',
-                                        refresh_url: 'https://www.yunoo.io',
-                                        return_url: 'https://www.yunoo.io',
-                                        type: 'account_onboarding'
-                                      })
-
     GlobalConfig.create!(
       stripe_account: stripe_account,
       stripe_account_link: account_link,
