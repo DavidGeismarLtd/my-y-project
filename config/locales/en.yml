@@ -231,7 +231,7 @@ en:
       user:
         content_html: <p>You're invited to create an account on %{account_name} to access your course.</p>
     confirmation_instructions:
-      main_content_html: "<p>You successfully created an account on %{account_name}>.</p><p>Please click the following link to confirm your account.</p>"
+      main_content_html: "<p>You successfully created an account on %{account_name}.</p><p>Please click the following link to confirm your account.</p>"
       confirm_account: Confirm account
     reset_password_instructions:
       change_password: Change password
