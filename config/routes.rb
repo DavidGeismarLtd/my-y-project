@@ -9,23 +9,25 @@ Rails.application.routes.draw do
       sign_out: 'logout'
     },
     controllers: {
-      sessions: 'devise_super_admins/sessions',
+      sessions: 'devise_super_admins/sessions'
     }
   )
 
   get '/terms-and-conditions', to: 'static_pages#platform_terms'
   constraints(Constraint::IsYunooPlatform.new) do
-    require "sidekiq/web"
-    Sidekiq::Web.use Rack::Auth::Basic do |username, password|
-      # Protect against timing attacks:
-      # - See https://codahale.com/a-lesson-in-timing-attacks/
-      # - See https://thisdata.com/blog/timing-attacks-against-string-comparison/
-      # - Use & (do not use &&) so that it doesn't short circuit.
-      # - Use digests to stop length information leaking (see also ActiveSupport::SecurityUtils.variable_size_secure_compare)
-      ActiveSupport::SecurityUtils.secure_compare(::Digest::SHA256.hexdigest(username), ::Digest::SHA256.hexdigest(ENV["SIDEKIQ_USERNAME"])) &
-        ActiveSupport::SecurityUtils.secure_compare(::Digest::SHA256.hexdigest(password), ::Digest::SHA256.hexdigest(ENV["SIDEKIQ_PASSWORD"]))
-    end if Rails.env.production? || Rails.env.staging?
-    mount Sidekiq::Web, at: "/sidekiq"
+    require 'sidekiq/web'
+    if Rails.env.production? || Rails.env.staging?
+      Sidekiq::Web.use Rack::Auth::Basic do |username, password|
+        # Protect against timing attacks:
+        # - See https://codahale.com/a-lesson-in-timing-attacks/
+        # - See https://thisdata.com/blog/timing-attacks-against-string-comparison/
+        # - Use & (do not use &&) so that it doesn't short circuit.
+        # - Use digests to stop length information leaking (see also ActiveSupport::SecurityUtils.variable_size_secure_compare)
+        ActiveSupport::SecurityUtils.secure_compare(::Digest::SHA256.hexdigest(username), ::Digest::SHA256.hexdigest(ENV['SIDEKIQ_USERNAME'])) &
+          ActiveSupport::SecurityUtils.secure_compare(::Digest::SHA256.hexdigest(password), ::Digest::SHA256.hexdigest(ENV['SIDEKIQ_PASSWORD']))
+      end
+    end
+    mount Sidekiq::Web, at: '/sidekiq'
     get '/', to: redirect(ENV['MARKETING_SITE'], status: 302)
     namespace :register do
       resources :account_infos, only: %i[new create], path: ''
@@ -34,11 +36,12 @@ Rails.application.routes.draw do
       resources :accounts, only:  [:create]
     end
 
-    namespace :super_admin do
+    namespace :super_admin, path: 'super-admin' do
       resources :users do
         get 'masquerade', to: 'users#masquerade', as: :masquerade
         get 'reinvite', to: 'users#reinvite', as: :reinvite
       end
+      resources :accounts, only: %i[show index edit update]
       resources :administrators do
         get 'masquerade', to: 'administrators#masquerade', as: :masquerade
         get 'reinvite', to: 'administrators#reinvite', as: :reinvite
@@ -92,7 +95,7 @@ Rails.application.routes.draw do
     path: 'admin',
     controllers: {
       invitations: 'devise_administrators/invitations',
-      sessions: 'devise_administrators/sessions',
+      sessions: 'devise_administrators/sessions'
     },
     path_names: {
       sign_in: 'login',
@@ -102,7 +105,6 @@ Rails.application.routes.draw do
   namespace :stripe_webhooks do
     resources :events, only: [:create]
   end
-
 
   resources :stripe_sessions, only: [:create]
   resources :editable_fields, only: [:update]

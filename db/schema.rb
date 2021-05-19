@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_05_17_213308) do
+ActiveRecord::Schema.define(version: 2021_05_19_171411) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -26,6 +26,7 @@ ActiveRecord::Schema.define(version: 2021_05_17_213308) do
     t.string "status", default: "created"
     t.integer "total_revenue", default: 0
     t.integer "current_month_revenue", default: 0
+    t.jsonb "payment_config", default: {"fixed_fee"=>0.0, "first_tier_percentage"=>7.5, "third_tier_percentage"=>3.5, "second_tier_percentage"=>5.0}, null: false
     t.index ["account_owner_id"], name: "index_accounts_on_account_owner_id"
     t.index ["subdomain", "domain"], name: "index_accounts_on_subdomain_and_domain", unique: true
   end
@@ -334,6 +335,16 @@ ActiveRecord::Schema.define(version: 2021_05_17_213308) do
     t.index ["reset_password_token"], name: "index_super_admins_on_reset_password_token", unique: true
   end
 
+  create_table "tax_rates", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "product_id", null: false
+    t.decimal "percentage", precision: 4, scale: 2
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["account_id"], name: "index_tax_rates_on_account_id"
+    t.index ["product_id"], name: "index_tax_rates_on_product_id"
+  end
+
   create_table "tickets", force: :cascade do |t|
     t.string "first_name"
     t.string "last_name"
@@ -395,6 +406,8 @@ ActiveRecord::Schema.define(version: 2021_05_17_213308) do
   add_foreign_key "plans_subscriptions", "accounts"
   add_foreign_key "plans_subscriptions", "plans"
   add_foreign_key "registrations", "users"
+  add_foreign_key "tax_rates", "accounts"
+  add_foreign_key "tax_rates", "products"
   add_foreign_key "tickets", "programs"
   add_foreign_key "tickets", "users"
 end

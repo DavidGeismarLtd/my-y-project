@@ -6,8 +6,9 @@ class ApplicationFeeCalculator
     new(current_month_revenue, transaction_amount).perform
   end
 
-  def initialize(current_month_revenue, transaction_amount)
-    @expected_month_revenue = current_month_revenue + transaction_amount
+  def initialize(account, transaction_amount)
+    @account = account
+    @expected_month_revenue = @account.current_month_revenue + transaction_amount
     @transaction_amount = transaction_amount
   end
 
@@ -30,9 +31,9 @@ class ApplicationFeeCalculator
 
   def fees
     {
-      first_tier: @expected_month_revenue < BASE_MONTH_REVENUE_LIMIT,
-      second_tier: BASE_MONTH_REVENUE_LIMIT < @expected_month_revenue && @expected_month_revenue < HIGH_MONTH_REVENU_LIMIT,
-      third_tier: HIGH_MONTH_REVENU_LIMIT < @expected_month_revenue
+      first_tier_percentage: @expected_month_revenue < BASE_MONTH_REVENUE_LIMIT,
+      second_tier_percentage: BASE_MONTH_REVENUE_LIMIT < @expected_month_revenue && @expected_month_revenue < HIGH_MONTH_REVENU_LIMIT,
+      third_tier_percentage: HIGH_MONTH_REVENU_LIMIT < @expected_month_revenue
     }
   end
 end
