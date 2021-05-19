@@ -4,7 +4,7 @@
 class ApplicationController < ActionController::Base
   set_current_tenant_through_filter
   before_action :set_current_tenant_by_subdomain_and_domain, unless: -> { base_app(request) }
-  around_action :set_locale, unless: -> { base_app(request) }
+  around_action :set_locale
   before_action :set_global_editables, unless: -> { base_app(request) }
   before_action :store_user_location!, if: :storable_location?
   before_action :authenticate_user!
@@ -91,10 +91,25 @@ class ApplicationController < ActionController::Base
   end
 
   def set_locale(&action)
+    locale = if base_app(request)
+               extract_locale_from_accept_language_header
+             else
+               current_tenant.global_config.locale
+             end
     I18n.with_locale(
-      current_tenant.global_config.locale,
+      locale,
       &action
     )
+  end
+
+  def extract_locale_from_accept_language_header
+    accept_language = request.env['HTTP_ACCEPT_LANGUAGE']
+    return unless accept_language
+
+    accept_language = accept_language.scan(/^[a-z]{2}/).first
+    return accept_language if %w[fr en].include?(accept_language)
+
+    'fr'
   end
 
   def store_user_location!
