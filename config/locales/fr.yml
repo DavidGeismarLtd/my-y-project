@@ -411,7 +411,7 @@ fr:
         wait: L'import est en cours, vous pourrez rafraichir la page dans quelques instants et vos formations vont apparaitre
   cookie_banner:
     accept_general: En continuant à naviguer sur ce site, vous acceptez l’utilisation de cookies pour optimiser votre expérience et vous proposer des contenus adaptés. vous pouvez vous opposer à cette utilisation
-    authorizing: Vous autorisez :
+    authorizing: 'Vous autorisez:'
     required: Les cookies strictement necessaire (requis)
     performance: Les cookies de mesure de performance
     featured: Les cookies de fonctionnalités
