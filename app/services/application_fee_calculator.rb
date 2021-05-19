@@ -1,12 +1,6 @@
 class ApplicationFeeCalculator
   BASE_MONTH_REVENUE_LIMIT = 1000 * 100
   HIGH_MONTH_REVENU_LIMIT = 10_000 * 100
-  FIXED_FEE = 0.75 * 100
-  COMMISSION_RATES = {
-    first_tier: 10,
-    second_tier: 7.5,
-    third_tier: 5
-  }.freeze
 
   def self.call(current_month_revenue, transaction_amount)
     new(current_month_revenue, transaction_amount).perform
@@ -19,7 +13,7 @@ class ApplicationFeeCalculator
 
   def perform
     find_commission_rate
-    fee = (@commission_rate * @transaction_amount) / 100 + FIXED_FEE
+    fee = (@commission_rate * @transaction_amount) / 100 + @account.payment_config['fixed_fee']
     fee.to_i
   end
 
@@ -28,7 +22,7 @@ class ApplicationFeeCalculator
   def find_commission_rate
     fees.each do |commission_tier, condition|
       if condition
-        @commission_rate = COMMISSION_RATES[commission_tier]
+        @commission_rate = @account.payment_config[commission_tier.to_s]
         break
       end
     end
