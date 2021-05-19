@@ -285,6 +285,7 @@ fr:
   path:
     programs: formations
   mailers:
+    link: lien
     team_with_name: L’équipe %{account_name}.
     team: L’équipe
     hello: "Bonjour %{identifier},"
@@ -315,7 +316,7 @@ fr:
           </ul>
           <p>Avec de grands pouvoirs viennent de grandes responsabilités ! Agissez avec prudence.</p>
           <p>Pour finaliser votre inscription, merci %{accept_invitation_link}.</p>"
-        congrats_html:  "<p>Félicitation pour votre subscription au plan %{plan}.</p>
+        congrats_html:  "<p>Félicitation pour votre subscription à Yunoo.</p>
           <p> Votre site - catalogue de formations - est désormais disponible à l'adresse %{site_url}</p>"
       user:
         content_html: <p>Vous êtes invité à créer un compte sur %{account_name} pour accéder à une formation.</p>
@@ -408,3 +409,12 @@ fr:
         errors:
           no_creds: Veuillez renseignez vos identifiants d'API 360Learning dans l'onglet configuration globale
         wait: L'import est en cours, vous pourrez rafraichir la page dans quelques instants et vos formations vont apparaitre
+  cookie_banner:
+    accept_general: En continuant à naviguer sur ce site, vous acceptez l’utilisation de cookies pour optimiser votre expérience et vous proposer des contenus adaptés. vous pouvez vous opposer à cette utilisation
+    authorizing: Vous autorisez :
+    required: Les cookies strictement necessaire (requis)
+    performance: Les cookies de mesure de performance
+    featured: Les cookies de fonctionnalités
+    personnalization: Les cookies de personnalisation
+    advertizing: Les cookies de publicitaire
+    save: Enregistrer

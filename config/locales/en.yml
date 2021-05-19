@@ -206,6 +206,7 @@ en:
   path:
     programs: courses
   mailers:
+    link: link
     team_with_name: Team @%{account_name}.
     team: Team
     hello: "Hi %{identifier},"
@@ -227,7 +228,7 @@ en:
         confirm_stripe: "To start selling courses online, you must create your stripe account by clicking this link "
       administrator:
         content_html: "<p>You were invited to join %{account_name} as an admin.</p><p>As an admin, you can :</p><ul><li>Edit website contents</li><li>Import courses from 360</li><li>Handle product and prices</li><li>And a lot more !</li></ul><p>To start using your account, please accpept this invitation %{accept_invitation_link}.</p>"
-        congrats_html:  "<p>Congratulation for your subscription to the %{plan} plan.</p><p> Your website is accessible at the following url : %{site_url}</p>"
+        congrats_html:  "<p>Congratulation for your subscription to Yunoo.</p><p> Your website is accessible at the following url : %{site_url}</p>"
       user:
         content_html: <p>You're invited to create an account on %{account_name} to access your course.</p>
     confirmation_instructions:
@@ -307,3 +308,12 @@ en:
         errors:
           no_creds: Please fill your 360 api credentials in the Global configuration tab
         wait: Currently importing from 360, please reload the page in a few seconds
+  cookie_banner:
+    accept_general: This site uses cookies, that you can accept by clicking this button
+    authorizing: You can choose what you authorize
+    required: Only necessary cookies
+    performance: Performance cookies
+    featured: Feature cookies
+    personnalization: Personnalisation cookies
+    advertizing: Ads cookies
+    save: Save

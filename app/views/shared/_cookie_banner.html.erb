@@ -2,18 +2,20 @@
   <div class="hidden" id="know-more-cookie">
     <div class="flex items-center justify-center flex-row">
       <div class= "flex flex-col">
-        <h5 class='text-lg mb-2'>Bienvenue chez ecommerce.com !</h5>
+        <!-- <h5 class='text-lg mb-2'>Bienvenue chez ecommerce.com !</h5> -->
         <div class='mb-2'>
-        En continuant à naviguer sur ce site, vous acceptez l’utilisation de cookies pour optimiser votre expérience et vous proposer des contenus adaptés. vous pouvez vous opposer à cette utilisation
+          <%= I18n.t('cookie_banner.accept_general') %>
         </div>
         <div id="custom-select-cookies">
-          <p class='mb-2'>Vous autorisez :</p>
-          <div>Les cookies strictement necessaire (requis)</div>
-          <div>Les cookies de mesure de performance <input type="checkbox" value="performance"></div>
-          <div>Les cookies de fonctionnalités <input type="checkbox" value="functional"></div>
-          <div>Les cookies de personnalisation <input type="checkbox" value="customization"></div>
-          <div class='mb-2'>Les cookies de publicitaire <input type="checkbox" value="advertising"></div>
-          <button class="large-tag accent-tag" id='set-custom-cookies'>Enregistrer</button>
+          <p class='mb-2'>
+            <%= I18n.t('cookie_banner.authorizing') %>
+          </p>
+          <div><%= I18n.t('cookie_banner.required') %></div>
+          <div><%= I18n.t('cookie_banner.performance') %> <input type="checkbox" value="performance"></div>
+          <div><%= I18n.t('cookie_banner.features') %><input type="checkbox" value="functional"></div>
+          <div><%= I18n.t('cookie_banner.personnalization') %> <input type="checkbox" value="customization"></div>
+          <div class='mb-2'><%= I18n.t('cookie_banner.advertizing') %> <input type="checkbox" value="advertising"></div>
+          <button class="large-tag accent-tag" id='set-custom-cookies'><%= I18n.t('cookie_banner.save') %></button>
         </div>
       </div>
     </div>

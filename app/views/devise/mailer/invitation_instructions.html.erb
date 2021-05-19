@@ -31,7 +31,7 @@
             "mailers.invitation_instructions.account_owner.confirm_stripe"
           ) %>
       <%= link_to(
-            "lien",
+            I18n.t("mailers.link"),
             @resource.ownable_account.global_config.stripe_account_link["url"]
           )
         %>.</p>

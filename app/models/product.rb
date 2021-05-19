@@ -1,4 +1,5 @@
 class Product < ApplicationRecord
+  after_create :deprecate_predecessors
   monetize :price_cents
   acts_as_tenant(:account)
   belongs_to :account

@@ -74,7 +74,7 @@ class PlansSubscriptionsController < ApplicationController
                                                 account: stripe_account.id,
                                                 refresh_url: generate_stripe_account_link_url(
                                                   stripe_account_id: stripe_account['id'],
-                                                  domain: 'app.yunoo.io',
+                                                  domain: ENV['PLATFORM_ROOT_DOMAIN'],
                                                   subdomain: nil
                                                 ),
                                                 return_url: ENV['MARKETING_SITE'],
