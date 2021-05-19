@@ -19,7 +19,7 @@ class StripeSessionsCreator
                                        metadata: @options[:metadata],
                                        payment_intent_data: {
                                          application_fee_amount: ApplicationFeeCalculator.call(
-                                           @account.current_month_revenue,
+                                           @account,
                                            total_amount
                                          )
                                        }
