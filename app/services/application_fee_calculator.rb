@@ -14,7 +14,7 @@ class ApplicationFeeCalculator
 
   def perform
     find_commission_rate
-    fee = (@commission_rate * @transaction_amount) / 100 + @account.payment_config['fixed_fee']
+    fee = (@commission_rate.to_f * @transaction_amount) / 100 + @account.payment_config['fixed_fee'].to_f
     fee.to_i
   end
 
