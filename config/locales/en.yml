@@ -309,6 +309,9 @@ en:
           no_creds: Please fill your 360 api credentials in the Global configuration tab
         wait: Currently importing from 360, please reload the page in a few seconds
   cookie_banner:
+    accept: Accept
+    choose: Choose
+    no_thanks: No thank
     accept_general: This site uses cookies, that you can accept by clicking this button
     authorizing: You can choose what you authorize
     required: Only necessary cookies

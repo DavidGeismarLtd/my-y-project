@@ -13,8 +13,8 @@ module MailerHelper
   end
 
   def signature(resource)
-    account_name = 'Yunoo'
-    account_name = resource.account.name.capitalize if account_owner(resource)
+    account_name = resource.account.name.capitalize if resource.account
+    account_name = 'Yunoo' if account_owner(resource)
     content_tag :div do
       content_tag(:p,
                   I18n.t(
