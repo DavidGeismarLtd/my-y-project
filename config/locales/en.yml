@@ -295,6 +295,10 @@ en:
         new:
           title: Forgot your password
           change_password: Change your password
+    users:
+      show:
+        cta_text: 'Access'
+        heading: Your courses
   admin:
     boolean:
       false: "False"

@@ -396,6 +396,10 @@ fr:
         new:
           title: Mot de passe oublié
           change_password: réinitialiser le mot de passe
+    users:
+      show:
+        cta_text: 'Accéder'
+        heading: Vos parcours
   admin:
     boolean:
       false: Non
