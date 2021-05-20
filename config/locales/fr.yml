@@ -253,6 +253,8 @@ fr:
     trainings: formations
     financing: financement
     profile: mon profil
+    logout: Se déconnecter
+    login: Se connecter
     mission: notre mission
     contact: contact
     home: accueil
