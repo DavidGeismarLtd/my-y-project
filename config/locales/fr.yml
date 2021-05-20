@@ -347,6 +347,41 @@ fr:
   callback_form_submission:
     success: 'Votre message a bien été envoyé à notre équipe, nous reviendrons vers vous rapidement'
   views:
+    devise:
+      passwords:
+        edit:
+          confirm_password: "Confirm new password"
+          change_password: "Changer mon mot de passe"
+      confirmations:
+        new:
+          title: Renvoyer les instructions de confirmation
+          cta: Renvoyer les instructions
+      invitations:
+        edit:
+          first_name: Prénom
+          last_name: Nom
+          password: Mot de passe (plus de 6 caractères)
+          password_confirmation: Confirmation du mot de passe
+      registrations:
+        new:
+          first_name: Prénom
+          last_name: Nom
+          email: Email
+          password: Mot de passe (plus de 6 caractères)
+          password_confirmation: Confirmation du mot de passe
+          create_account: "Créer mon compte"
+      sessions:
+        new:
+          email: Email
+          password: "Mot de passe"
+      shared:
+        links:
+          already_client: Déjà client ?
+          not_client_yet: Pas encore client ?
+          create_account: Créer un compte
+          forgot_password: Mot de passe oublié ?
+          not_received_confirmation_email: Vous n'avez pas reçu d'email de confirmation ?
+          login: Se connecter
     sessions:
       from: Du
       to: au

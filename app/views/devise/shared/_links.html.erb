@@ -1,20 +1,20 @@
 <div id= 'devise-links'>
   <%- if controller_name != 'sessions' %>
-    <span class="mr-2">Déjà client ?</span>
-    <%= link_to "Se connecter", new_session_path(resource_name), class: "inline-block link mt-4" %><br />
+    <span class="mr-2"><%= I18n.t('views.devise.shared.links.already_client') %></span>
+    <%= link_to I18n.t('views.devise.shared.links.login'), new_session_path(resource_name), class: "inline-block link mt-4" %><br />
   <% end %>
 
   <%- if devise_mapping.registerable? && controller_name != 'registrations' %>
     <span class="mr-2">Pas encore client ?</span>
-    <%= link_to "Créer un compte", new_registration_path(resource_name), class: "inline-block link mt-4" %><br />
+    <%= link_to I18n.t('views.devise.shared.links.create_account'), new_registration_path(resource_name), class: "inline-block link mt-4" %><br />
   <% end %>
 
   <%- if devise_mapping.recoverable? && controller_name != 'passwords' && controller_name != 'registrations' %>
-    <%= link_to "Mot de passe oublié ?", new_password_path(resource_name), class: "link" %><br />
+    <%= link_to I18n.t('views.devise.shared.links.forgot_password'), new_password_path(resource_name), class: "link" %><br />
   <% end %>
 
   <%- if devise_mapping.confirmable? && controller_name != 'confirmations' %>
-    <%= link_to "Vous n'avez pas reçu d'email de confirmation ?", new_confirmation_path(resource_name) %><br />
+    <%= link_to I18n.t('views.devise.shared.links.not_received_confirmation_email'), new_confirmation_path(resource_name) %><br />
   <% end %>
 
   <%- if devise_mapping.lockable? && resource_class.unlock_strategy_enabled?(:email) && controller_name != 'unlocks' %>

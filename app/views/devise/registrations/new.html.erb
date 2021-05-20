@@ -6,28 +6,28 @@
     <%= render "devise/shared/error_messages", resource: resource %>
 
     <div class="field">
-      <%= f.text_field :first_name, autofocus: true, autocomplete: "given-name", class: "form-field", placeholder: "Prénom", required: true %>
+      <%= f.text_field :first_name, autofocus: true, autocomplete: "given-name", class: "form-field", placeholder: I18n.t('views.devise.registrations.new.firs_name'), required: true %>
     </div>
 
     <div class="field">
-      <%= f.text_field :last_name, autofocus: true, autocomplete: "family-name", class: "field form-field", placeholder: "Nom", required: true %>
+      <%= f.text_field :last_name, autofocus: true, autocomplete: "family-name", class: "field form-field", placeholder: I18n.t('views.devise.registrations.new.last_name'), required: true %>
     </div>
 
     <div class="field">
-      <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "field form-field", placeholder: "Email", required: true %>
+      <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "field form-field", placeholder: I18n.t('views.devise.registrations.new.email'), required: true %>
     </div>
 
     <div class="field">
-      <%= f.password_field :password, autocomplete: "new-password", class: "field form-field", placeholder: "Mot de passe (plus de 6 caractères)", required: true, minlength: 6  %>
+      <%= f.password_field :password, autocomplete: "new-password", class: "field form-field", placeholder: I18n.t('views.devise.registrations.new.password'), required: true, minlength: 6  %>
     </div>
 
     <div class="field">
-      <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "field form-field", placeholder: "Confirmation du mot de passe", required: true, minlength: 6 %>
+      <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "field form-field", placeholder: I18n.t('views.devise.registrations.new.password_confirmation'), required: true, minlength: 6 %>
     </div>
 
 
     <div class="actions">
-      <%= f.submit "Créer mon compte", class: "actions btn btn-primary  inline-block mt-4" %>
+      <%= f.submit  I18n.t('views.devise.registrations.new.create_account'), class: "actions btn btn-primary  inline-block mt-4" %>
     </div>
   <% end %>
 

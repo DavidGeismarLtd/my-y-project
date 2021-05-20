@@ -246,6 +246,41 @@ en:
   callback_form_submission:
     success: Your message was successfully sent, we will come back to you shortly
   views:
+    devise:
+      passwords:
+        edit:
+          confirm_password: "Confirm new password"
+          change_password: "Change password"
+      confirmations:
+        new:
+          title: Send confirmation instructions
+          cta: Send instructions
+      invitations:
+        edit:
+          first_name: First name
+          last_name: Last name
+          password: Password
+          password_confirmation: Password confirmation
+      registrations:
+        new:
+          first_name: First name
+          last_name: Last name
+          email: Email
+          password: Password
+          password_confirmation: Password confirmation
+          create_account: Create my account
+      sessions:
+        new:
+          email: Email
+          password: Password
+      shared:
+        links:
+          already_client: Already client ?
+          not_client_yet: Not client yet ?
+          create_account: Create account
+          forgot_password: Forgotten password
+          not_received_confirmation_email: Didnt receive confirmation email ?
+          login: Login
     sessions:
       from: From
       to: to
