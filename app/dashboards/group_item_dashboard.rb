@@ -12,7 +12,8 @@ class GroupItemDashboard < Administrate::BaseDashboard
   ATTRIBUTE_TYPES = {
     # cannot be made searchable ...
     item: Field::Polymorphic.with_options(
-      classes: [Program, Session]
+      classes: [Program, Session],
+      order: "lms_data ->'name' ASC"
     ),
     group: Field::BelongsTo,
     present_group_name: Field::String,

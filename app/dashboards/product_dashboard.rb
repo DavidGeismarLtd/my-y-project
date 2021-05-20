@@ -13,7 +13,8 @@ class ProductDashboard < Administrate::BaseDashboard
   ATTRIBUTE_TYPES = {
     # cannot be made searchable ...
     item: Field::Polymorphic.with_options(
-      classes: [Program, Session]
+      classes: [Program, Session],
+      order: "lms_data ->'name' ASC"
     ),
     id: Field::Number,
     price: PriceField,
