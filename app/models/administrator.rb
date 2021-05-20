@@ -7,6 +7,6 @@ class Administrator < ApplicationRecord
   # admin has account_id on it
   belongs_to :account
   validates :email, presence: true, format: { with: Devise.email_regexp }, uniqueness: { scope: :account_id }
-  devise :invitable, :database_authenticatable, :registerable,
+  devise :invitable, :database_authenticatable,
          :recoverable, :rememberable, :validatable
 end

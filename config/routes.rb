@@ -78,6 +78,7 @@ Rails.application.routes.draw do
       path: '',
       controllers: {
         sessions: 'devise_users/sessions',
+        registrations: 'devise_users/registrations',
         confirmations: 'confirmations',
         invitations: 'devise_users/invitations'
       }
