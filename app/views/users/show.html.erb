@@ -6,7 +6,7 @@
   <% @user.registrations.each do |registration| %>
     <%= render partial: 'components/big_card',
         locals: {
-          program: registration.program,
+          program: registration.program.decorate,
           cta_text: 'Accéder',
           cta_path: registration.session.lms_access_url,
           target: '_blank'
