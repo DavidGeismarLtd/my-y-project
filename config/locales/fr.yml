@@ -349,6 +349,9 @@ fr:
   views:
     devise:
       passwords:
+        new:
+          title: Mot de passe oublié
+          change_password: réinitialiser le mot de passe
         edit:
           confirm_password: "Confirm new password"
           change_password: "Changer mon mot de passe"
@@ -364,6 +367,7 @@ fr:
           password_confirmation: Confirmation du mot de passe
       registrations:
         new:
+          title: Créer un compte
           first_name: Prénom
           last_name: Nom
           email: Email
@@ -372,6 +376,9 @@ fr:
           create_account: "Créer mon compte"
       sessions:
         new:
+          title: Connexion
+          connect: Se connecter
+          remember_me: Se souvenir de moi
           email: Email
           password: "Mot de passe"
       shared:
@@ -426,11 +433,6 @@ fr:
         goals: Objectifs
         course_modules: Contenu de la formation
         trainer: Le formateur
-    devise:
-      passwords:
-        new:
-          title: Mot de passe oublié
-          change_password: réinitialiser le mot de passe
     users:
       show:
         cta_text: 'Accéder'

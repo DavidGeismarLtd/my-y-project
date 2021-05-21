@@ -248,6 +248,9 @@ en:
   views:
     devise:
       passwords:
+        new:
+          title: Forgot your password
+          change_password: Change your password
         edit:
           confirm_password: "Confirm new password"
           change_password: "Change password"
@@ -263,6 +266,7 @@ en:
           password_confirmation: Password confirmation
       registrations:
         new:
+          title: Create an account
           first_name: First name
           last_name: Last name
           email: Email
@@ -271,6 +275,9 @@ en:
           create_account: Create my account
       sessions:
         new:
+          title: Sign in
+          connect: Login
+          remember_me: Remember me
           email: Email
           password: Password
       shared:
@@ -325,11 +332,6 @@ en:
         goals: Goals
         course_modules: Course modules
         trainer: Trainer
-    devise:
-      passwords:
-        new:
-          title: Forgot your password
-          change_password: Change your password
     users:
       show:
         cta_text: 'Access'

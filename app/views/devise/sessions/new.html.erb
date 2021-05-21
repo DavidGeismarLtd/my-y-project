@@ -1,6 +1,6 @@
 <% title 'Connexion' %>
 <div class="mx-auto w-full lg:w-1/3 p-8">
-  <h1 class="heading1">Connexion</h1>
+  <h1 class="heading1"><%= I18n.t("views.devise.sessions.new.title") %></h1>
 
   <div class="pb-8">
     <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
@@ -10,11 +10,11 @@
       <% if devise_mapping.rememberable? %>
         <div class="field py-4">
           <%= f.check_box :remember_me %>
-          <%= f.label :remember_me, 'Se souvenir de moi' %>
+          <%= f.label :remember_me, I18n.t("views.devise.sessions.new.remember_me") %>
         </div>
       <% end %>
 
-      <%= f.submit "Se connecter", class: "actions btn btn-primary  inline-block mt-8" %>
+      <%= f.submit I18n.t("views.devise.sessions.new.connect"), class: "actions btn btn-primary  inline-block mt-8" %>
     <% end %>
   </div>
   <%= render "devise/shared/links" %>
