@@ -5,7 +5,11 @@ module Lms
   module Session
     extend ActiveSupport::Concern
     def lms_access_url
-      "#{ActsAsTenant.current_tenant.global_config.lms_base_url}/session/#{_id}/home"
+      tenant_lms_base_url = ActsAsTenant.current_tenant.global_config.lms_base_url
+      lms_base_url = 'https://app.360learning.com/'
+      lms_base_url = tenant_lms_base_url if tenant_lms_base_url.present?
+
+      "#{lms_base_url}/session/#{_id}/home"
     end
 
     class_methods do
