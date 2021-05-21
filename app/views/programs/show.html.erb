@@ -37,7 +37,7 @@
               <%= @program.program_price_format %> <span class='text-md absolute'>*</span>
             </div>
             <div class='text-sm text-color-gradient-bg'>
-              <span>*</span> Ce prix est indicatif et peut varier en fonction des différentes sessions proposées
+              <span>*</span> <%= I18n.t('views.programs.show.indicative_price') %>
             </div>
           <% else %>
             <div class='text-color-gradient-bg'>
