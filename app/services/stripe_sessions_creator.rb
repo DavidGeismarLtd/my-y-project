@@ -4,6 +4,10 @@ class StripeSessionsCreator
     @options = options
     @formatted_items = format_for_stripe(@options[:line_items])
     @account = account
+    @tax_rate_ids = Stripe::TaxRate.list(
+      {},
+      { stripe_account: @account.stripe_account['id'] }
+    )['data'].map { |tax_rate| tax_rate['id'] }
   end
 
   def perform
@@ -60,7 +64,7 @@ class StripeSessionsCreator
           },
           unit_amount: line_item[:amount]
         },
-        dynamic_tax_rates: ['txr_1ItFP7KKjaxwtHS6pEwzSnIA'],
+        dynamic_tax_rates: @tax_rate_ids,
         quantity: line_item[:quantity]
       }
     end
