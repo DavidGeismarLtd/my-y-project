@@ -2,12 +2,12 @@ class StripeSessionsCreator
   def initialize(account, options = {})
     Stripe.api_key = ENV.fetch('STRIPE_PLATFORM_SECRET_KEY')
     @options = options
-    @formatted_items = format_for_stripe(@options[:line_items])
     @account = account
     @tax_rate_ids = Stripe::TaxRate.list(
-      {},
-      { stripe_account: @account.stripe_account['id'] }
+      { active: true },
+      { stripe_account: account.stripe_account['id'] }
     )['data'].map { |tax_rate| tax_rate['id'] }
+    @formatted_items = format_for_stripe(@options[:line_items])
   end
 
   def perform
