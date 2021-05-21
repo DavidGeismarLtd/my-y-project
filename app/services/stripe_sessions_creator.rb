@@ -60,6 +60,7 @@ class StripeSessionsCreator
           },
           unit_amount: line_item[:amount]
         },
+        dynamic_tax_rates: ['txr_1ItFP7KKjaxwtHS6pEwzSnIA'],
         quantity: line_item[:quantity]
       }
     end
