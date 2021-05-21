@@ -27,21 +27,23 @@ if !Rails.env.production?
     admin.save(validate: false)
     account.account_owner = admin
     account.save
-    stripe_account = Stripe::Account.create({
-                                              type: 'standard',
-                                              country: 'FR',
-                                              email: account.email
-                                            })
+    # stripe_account = Stripe::Account.create({
+    #                                           type: 'standard',
+    #                                           country: 'FR',
+    #                                           email: account.email
+    #                                         })
 
-    account_link = Stripe::AccountLink.create({
-                                                account: stripe_account.id,
-                                                refresh_url: 'http://app.yunoo.io',
-                                                return_url: ENV['MARKETING_SITE'],
-                                                type: 'account_onboarding'
-                                              })
+    # account_link = Stripe::AccountLink.create({
+    #                                             account: stripe_account.id,
+    #                                             refresh_url: 'http://app.yunoo.io',
+    #                                             return_url: ENV['MARKETING_SITE'],
+    #                                             type: 'account_onboarding'
+    #                                           })
     GlobalConfig.create!(
-      stripe_account: stripe_account,
-      stripe_account_link: account_link,
+      stripe_account: {
+        "id": ENV["STRIPE_STAGING_CONNECTED_ACCOUNT_ID"]
+      },
+      # stripe_account_link: account_link,
       account_id: account.id,
       learning_company_id: ENV['LEARNING_COMPANY_ID'],
       learning_api_key: ENV['LEARNING_API_KEY'],
