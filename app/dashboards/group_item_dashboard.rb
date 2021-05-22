@@ -15,8 +15,12 @@ class GroupItemDashboard < Administrate::BaseDashboard
       classes: [Program, Session],
       order: "lms_data ->'name' ASC"
     ),
-    group: Field::BelongsTo,
-    present_group_name: Field::String,
+    group: Field::BelongsTo.with_options(
+      searchable: false
+    ),
+    present_group_name: Field::String.with_options(
+      searchable: false
+    ),
     created_at: Field::DateTime,
     updated_at: Field::DateTime
   }.freeze
