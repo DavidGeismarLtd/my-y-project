@@ -43,7 +43,7 @@ module Admin
     end
 
     def valid_action?(name, resource = resource_class)
-      %w[edit destroy].exclude?(name.to_s) && super
+      %w[edit destroy new].exclude?(name.to_s) && super
     end
 
     # Override this method to specify custom lookup behavior.
