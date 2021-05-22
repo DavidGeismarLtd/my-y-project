@@ -233,19 +233,40 @@ fr:
             email:
               not_found: n'existe pas
     models:
-      group: Groupes
-      group_item: Automatisation Groupes
-      administrator: Administrateur
-      user: Client
-      program: Parcours
-      app_style: Styles
+      group:
+        one: Groupe
+        other: Groupes
+      group_item:
+        one: Automatisation Groupe
+        other: Automatisations Groupe
+      administrator:
+        one: Administrateur
+        other: Administrateurs
+      user:
+        one: Client
+        other: Clients
+      program:
+        one: Parcours
+        other: Parcours
+      app_style:
+        one: Styles
+        other: Styles
       global_config: Configuration globale
-      argument: Arguments
-      product: Produits
-      category: Catégories
-      author: Formateurs
-      faq_item: FAQ
-      registration: Inscriptions
+      argument:
+        one: Argument
+        other: Arguments
+      product:
+        one: Produit
+        other: Produits
+      author:
+        one: Formateur
+        other: Formateurs
+      faq_item:
+        one: FAQ
+        other: FAQs
+      registration:
+        one: Inscription
+        other: Inscriptions
     attributes:
        <<: *commons
   menu:

@@ -155,19 +155,40 @@ en:
             email:
               not_found: Email not found
     models:
-      group: Groups
-      group_item: Group Automation
-      administrator: Admins
-      user: Clients
-      program: Programs
-      app_style: Styles
+      group:
+        one: Group
+        other: Groups
+      group_item:
+        one: Group Automation
+        other: Group Automations
+      administrator:
+        one: Admin
+        other: Admins
+      user:
+        one: Client
+        other: Clients
+      program:
+        one: Program
+        other: Programs
+      app_style:
+        one: Styles
+        other: Styles
       global_config: Advanced Configuration
-      argument: Arguments
-      product: Products
-      category: Catégories
-      author: Authors
-      faq_item: FAQ
-      registration: Registrations
+      argument:
+        one: Argument
+        other: Arguments
+      product:
+        one: Product
+        other: Products
+      author:
+        one: Author
+        other: Authors
+      faq_item:
+        one: FAQ
+        other: FAQ
+      registration:
+        one: Registration
+        other: Registrations
     attributes:
        <<: *commons
   menu:
