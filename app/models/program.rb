@@ -159,22 +159,18 @@ class Program < ApplicationRecord
   end
 
   def self.present_publication_status_select
-    Program.publication_statuses.map do |k, v|
-      [
-        I18n.t(
-          "activerecord.attributes.program.publication_statuses.#{k}"
-        ), v
-      ]
+    Program.publication_statuses.map do |k, _v|
+      Translator.new(k) do |k|
+        I18n.t "activerecord.attributes.program.publication_statuses.#{k}"
+      end
     end
   end
 
   def self.present_session_subscription_modes_select
-    Program.session_subscription_modes.map do |k, v|
-      [
-        I18n.t(
-          "activerecord.attributes.program.session_subscription_modes.#{k}"
-        ), v
-      ]
+    Program.session_subscription_modes.map do |k, _v|
+      Translator.new(k) do |k|
+        I18n.t "activerecord.attributes.program.session_subscription_modes.#{k}"
+      end
     end
   end
 

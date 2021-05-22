@@ -30,8 +30,12 @@ class ProgramDashboard < Administrate::BaseDashboard
     present_publication_status: Field::String.with_options(
       searchable: false
     ),
-    publication_status: Field::Select.with_options(collection: Program.present_publication_status_select),
-    session_subscription_mode: Field::Select.with_options(collection: Program.present_session_subscription_modes_select),
+    publication_status: ImprovedSelectField.with_options(
+      collection: Program.present_publication_status_select
+    ),
+    session_subscription_mode: ImprovedSelectField.with_options(
+      collection: Program.present_session_subscription_modes_select
+    ),
     upcoming_date: Field::Date,
     present_active_product: Field::String.with_options(
       searchable: false
