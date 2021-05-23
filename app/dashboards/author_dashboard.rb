@@ -32,7 +32,6 @@ class AuthorDashboard < Administrate::BaseDashboard
     first_name
     last_name
     email
-    featured
     headline
   ].freeze
 
@@ -42,7 +41,6 @@ class AuthorDashboard < Administrate::BaseDashboard
     avatar
     first_name
     last_name
-    featured
     email
     headline
     bio
@@ -57,7 +55,6 @@ class AuthorDashboard < Administrate::BaseDashboard
     avatar
     first_name
     last_name
-    featured
     email
     headline
     bio
