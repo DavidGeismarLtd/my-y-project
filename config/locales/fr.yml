@@ -460,6 +460,8 @@ fr:
         cta_text: 'Accéder'
         heading: Vos parcours
   admin:
+    logout: Se déconnecter
+    import_cta: Importer Parcours 360
     boolean:
       false: Non
       true: Oui

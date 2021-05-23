@@ -359,6 +359,8 @@ en:
         cta_text: 'Access'
         heading: Your courses
   admin:
+    logout: Logout
+    import_cta: Import 360 programs
     boolean:
       false: "False"
       true: "True"
