@@ -9,26 +9,23 @@ module Admin
     def create
       resource = resource_class.new(resource_params)
       authorize_resource(resource)
-      if valid_email(resource.email)
-        Administrator.invite!(resource_params)
-        redirect_to(
-          [namespace, resource],
-          notice: translate_with_resource('create.success')
-        )
+      if resource.valid?(:create_via_admin_dashboard) # validate email and max_num_admins
+        invite(resource)
       else
-        resource.errors.add(
-          :base,
-          I18n.t('admin.administrators.errors.invalid_email')
-        )
         render :new, locals: {
           page: Administrate::Page::Form.new(dashboard, resource)
         }
       end
     end
 
-    def valid_email(email)
-      email.match(Devise.email_regexp)
+    def invite(resource)
+      Administrator.invite!(resource_params)
+      redirect_to(
+        [namespace, resource],
+        notice: translate_with_resource('create.success')
+      )
     end
+
     # def update
     #   super
     #   send_foo_updated_email(requested_resource)

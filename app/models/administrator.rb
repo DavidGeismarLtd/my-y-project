@@ -1,12 +1,43 @@
 # frozen_string_literal: true
 
+# administrator class
 class Administrator < ApplicationRecord
   acts_as_tenant(:account)
   # account owner account has administrator account on it
   has_one :ownable_account, class_name: 'Account', foreign_key: :account_owner_id, inverse_of: 'account_owner'
   # admin has account_id on it
   belongs_to :account
-  validates :email, presence: true, format: { with: Devise.email_regexp }, uniqueness: { scope: :account_id }
   devise :invitable, :database_authenticatable,
          :recoverable, :rememberable, :validatable
+  # This adds another email-validation on top of devise email validation
+  # resulting in 2 error messages
+  # check if there's way to scope email validation on account without having this extra one
+  validates :email, presence: true, format: { with: Devise.email_regexp }, uniqueness: { scope: :account_id }
+  validate :max_num_admins
+  validate :only_email_and_max_num_admins, on: [:create_via_admin_dashboard]
+  with_options(on: %i[import draft published upcoming]) do |at_import|
+    at_import.validates :title, :author, presence: true
+  end
+
+  def max_num_admins
+    return if Administrator.count < 3
+
+    errors.add(
+      :max_num_admins,
+      I18n.t(
+        'activerecord.errors.models.administrator.max_reached'
+      )
+    )
+  end
+
+  private
+
+  def only_email_and_max_num_admins
+    # removes all errors except the given keys.
+    # so if you want to check email and max_num_admins
+    errors.slice!(
+      :email,
+      :max_num_admins
+    )
+  end
 end

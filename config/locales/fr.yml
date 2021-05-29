@@ -225,6 +225,7 @@ fr:
     errors:
       models:
         administrator:
+          max_reached: 'Vous pouvez ajoutter au maximum 3 admins'
           attributes:
             email:
               not_found: Email n'existe pas

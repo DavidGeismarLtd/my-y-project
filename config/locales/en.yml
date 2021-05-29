@@ -147,6 +147,7 @@ en:
     errors:
       models:
         administrator:
+          max_reached: You can't have more than 3 admins
           attributes:
             email:
               not_found: Email not found
