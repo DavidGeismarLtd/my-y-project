@@ -64,23 +64,16 @@ fr:
         didnt_receive_unlock_instructions?: "Vous n'avez pas reçu de courriel de déverrouillage de votre compte?"
     mailer:
       confirmation_instructions:
-        welcome: "Bienvenu(e)"
-        you_can_confirm_your_account_through_the_link_below: "Vous pouvez confirmer votre compte via le lien ci-dessous"
-        confirm_my_account: "Confirmer mon compte"
+        subject: '%{account_name} - Instructions de confirmation du compte'
       reset_password_instructions:
-        # For "Someone has requested a link to change your password, and you can do this through the link below."
-        reset_password_instruction: "Quelqu'un a demandé un lien pour changer votre mot de passe. Vous pouvez le faire via le lien ci-dessous."
-        change_my_password: "Changer mon mot de passe"
-        # For "If you didn't request this, please ignore this email."
-        wrong_request_instruction: "Si vous n'avez pas demandé ce changement, ignorez ce message."
-        # For "Your password won't change until you access the link above and create a new one."
-        unchange_password_message: "Votre mot de passe ne sera pas changé tant vous n'aurez pas accédé au lien ci-dessus pour en créer un nouveau."
+        subject: 'Changement de mot de passe'
       unlock_instructions:
-        # For "Your account has been locked due to an excessive amount of unsuccessful sign in attempts."
-        locked_account_message: "Votre compte est verrouillé car vous avez échoué lors de votre identification trop de fois."
-        # For "Click the link below to unlock your account"
-        unlock_account_instruction: "Cliquez sur le lien ci-dessous pour déverrouiller votre compte"
-        unlock_my_account: "Déverrouiller mon compte"
+        subject: Comment débloquer votre compte
+      invitation_instructions:
+        user:
+          subject: "Vous avez été invité à rejoindre %{account_name} pour participer à une formation"
+        administrator:
+          subject: "Vous avez été invité à rejoindre %{account_name} en tant qu'admin"
     registrations:
       edit:
         edit: "Modifier"
@@ -345,7 +338,7 @@ fr:
       user:
         content_html: <p>Vous êtes invité à créer un compte sur %{account_name} pour accéder à une formation.</p>
     confirmation_instructions:
-      main_content_html: "<p>Vous venez de créer un compte sur %{account_name}> avec succès.</p>
+      main_content_html: "<p>Vous venez de créer un compte sur %{account_name} avec succès.</p>
                           <p>Pour être sûr(e) de ne pas passer à côté de formations qui pourraient vous intéressez, veuillez cliquer sur le lien ci-dessous pour confirmer votre e-mail.</p>"
       confirm_account: Confirmer mon compte
     reset_password_instructions:

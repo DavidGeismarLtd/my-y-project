@@ -1,32 +1,18 @@
-<% class_eval do
-    include MailerHelper
-  end
-%>
+
 <p><%= I18n.t('mailers.hello', identifier: @resource.email) %></p>
 <%= raw I18n.t(
     'mailers.confirmation_instructions.main_content_html',
     account_name: @resource.account.name.capitalize
   ) %>
 
-<% if @resource.is_a?(Administrator) %>
-  <p><%= link_to(
-          I18n.t('mailers.hello.confirmation_instructions.confirm_account'),
-          confirmation_url(
-            @resource,
-            subdomain: @resource.ownable_account.subdomain,
-            confirmation_token: @token,
-            host: @resource.account.domain
-          ),
-          class: 'btn btn-primary ') %></p>
-<% else %>
-  <p><%= link_to(
-          I18n.t('mailers.confirmation_instructions.confirm_account'),
-          confirmation_url(
-            @resource,
-            subdomain: @resource.account.subdomain,
-            confirmation_token: @token,
-            host: @resource.account.domain
-          ),
-          class: 'btn btn-primary ') %></p>
-<% end %>
+<p><%= link_to(
+        I18n.t('mailers.confirmation_instructions.confirm_account'),
+        confirmation_url(
+          @resource,
+          subdomain: @resource.account.subdomain,
+          confirmation_token: @token,
+          host: @resource.account.domain
+        ),
+        class: 'btn btn-primary ') %></p>
+
 <%= signature(@resource) %>

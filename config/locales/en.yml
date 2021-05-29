@@ -31,6 +31,14 @@ en:
       edit:
         change_your_password: Please change your password
         change_my_password: Please change your password
+    mailer:
+      confirmation_instructions:
+        subject: "%{account_name} - Confirmation Instructions"
+      invitation_instructions:
+        user:
+          subject: "You are invited to join %{account_name} to follow a course"
+        administrator:
+          subject: "You were invited to join %{account_name} as an admin"
   common: &commons
     app_style:
       tag_background_color: Tags background color
