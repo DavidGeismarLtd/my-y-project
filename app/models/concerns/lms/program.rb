@@ -21,6 +21,7 @@ module Lms
         if existing_zed_program
           existing_zed_program.update_attribute('lms_data', lms_program)
           create_courses_program(existing_zed_program)
+          create_programs_skills(existing_zed_program)
         else
           create_from_360(lms_program)
         end
@@ -42,6 +43,7 @@ module Lms
         }
         program.save!(context: :import)
         create_courses_program(program)
+        create_programs_skills(program)
       end
 
       def create_courses_program(program)
@@ -54,6 +56,15 @@ module Lms
             yunoo_title: course.name,
             course_id: course.id,
             program_id: program.id
+          )
+        end
+      end
+
+      def create_programs_skills(program)
+        program.skills.each do |skill_id|
+          ProgramsSkill.create(
+            program: program,
+            skill: ::Skill.find_by_lms_id(skill_id)
           )
         end
       end

@@ -4,6 +4,7 @@ class ProgramsController < ApplicationController
   protect_from_forgery except: [:search]
 
   def index
+    @skills = Skill.all
     @programs = visible_programs.decorate.uniq
     editables_config = {
       value: Page.find_by_name('catalogue').editable_fields
