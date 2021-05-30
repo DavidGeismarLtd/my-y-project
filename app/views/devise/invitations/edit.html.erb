@@ -9,7 +9,7 @@
     <%= f.text_field :first_name, autofocus: true, autocomplete: "fname", class: "form-field", placeholder: I18n.t('views.devise.invitations.edit.first_name'), autocomplete: "firstname" %>
   </div>
   <div class="field">
-    <%= f.text_field :last_name, autofocus: true, autocomplete: "lname", class: "field form-field", placeholder: I18n.t('views.devise.invitations.edit.las_tname'), autocomplete: "lastname" %>
+    <%= f.text_field :last_name, autofocus: true, autocomplete: "lname", class: "field form-field", placeholder: I18n.t('views.devise.invitations.edit.last_name'), autocomplete: "lastname" %>
   </div>
   <% if f.object.class.require_password_on_accepting %>
     <div class="field">
