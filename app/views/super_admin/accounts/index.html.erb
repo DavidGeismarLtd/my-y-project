@@ -21,6 +21,9 @@
               <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                 Resend Invite
               </th>
+              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                Destroy
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -41,6 +44,14 @@
                 </td>
                 <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
                   <%= link_to "Edit", edit_super_admin_account_path(account.id) %>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                  <%= link_to(
+                        "Destroy",
+                        super_admin_account_path(account.id),
+                        method: :delete,
+                        data: {confirm: "Are you sure?"}
+                      ) %>
                 </td>
               </tr>
             <% end %>

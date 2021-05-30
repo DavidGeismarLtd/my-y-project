@@ -41,7 +41,7 @@ Rails.application.routes.draw do
         get 'masquerade', to: 'users#masquerade', as: :masquerade
         get 'reinvite', to: 'users#reinvite', as: :reinvite
       end
-      resources :accounts, only: %i[show index edit update]
+      resources :accounts
       resources :administrators do
         get 'masquerade', to: 'administrators#masquerade', as: :masquerade
         get 'reinvite', to: 'administrators#reinvite', as: :reinvite
