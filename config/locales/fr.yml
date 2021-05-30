@@ -70,6 +70,8 @@ fr:
       unlock_instructions:
         subject: Comment débloquer votre compte
       invitation_instructions:
+        account_owner:
+          subject: "Félicitation pour votre inscription sur Yunoo ! %{account_name} a bien été déployé."
         user:
           subject: "Vous avez été invité à rejoindre %{account_name} pour participer à une formation"
         administrator:

@@ -8,23 +8,27 @@ module Devise
 
       case key.to_s
       when 'invitation_instructions'
-        if resource.is_a?(Administrator)
-          I18n.t(
-            'devise.mailer.invitation_instructions.administrator.subject',
-            account_name: resource.account.name.capitalize
-          )
-        else
-          I18n.t(
-            'devise.mailer.invitation_instructions.user.subject',
-            account_name: resource.account.name.capitalize
-          )
-        end
+        subject_for_invitation_instructions
       when 'confirmation_instructions'
         I18n.t(
           'devise.mailer.confirmation_instructions.subject',
           account_name: resource.account.name.capitalize
         )
       end
+    end
+
+    def subject_for_invitation_instructions
+      user_type = if resource.is_a?(Administrator)
+                    'administrator'
+                  elsif resource.ownable_account
+                    'account_owner'
+                  else
+                    'user'
+                  end
+      I18n.t(
+        "devise.mailer.invitation_instructions.#{user_type}.subject",
+        account_name: resource.account.name.capitalize
+      )
     end
   end
 end

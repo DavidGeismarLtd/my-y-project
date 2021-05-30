@@ -35,6 +35,8 @@ en:
       confirmation_instructions:
         subject: "%{account_name} - Confirmation Instructions"
       invitation_instructions:
+        account_owner:
+          subject: "Your subscription to Yunoo is now active! %{account_name} is deployed and running."
         user:
           subject: "You are invited to join %{account_name} to follow a course"
         administrator:
