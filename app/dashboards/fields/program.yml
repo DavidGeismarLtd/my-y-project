@@ -6,7 +6,6 @@ collection:
     - present_publication_status
     - present_session_subscription_mode
     - upcoming_date
-    - position
     - present_active_product
   essential:
     - title

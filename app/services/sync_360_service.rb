@@ -4,6 +4,7 @@
 class Sync360Service
   LMS_RESOURCE_TYPES = [
     Course,
+    Skill,
     Group,
     Program,
     Session

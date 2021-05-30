@@ -330,6 +330,15 @@ ActiveRecord::Schema.define(version: 2021_06_09_130947) do
     t.index ["program_id"], name: "index_sessions_on_program_id"
   end
 
+  create_table "skills", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.jsonb "lms_data", default: "{}", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["account_id"], name: "index_skills_on_account_id"
+    t.index ["lms_data"], name: "index_skills_on_lms_data", using: :gin
+  end
+
   create_table "stripe_events", force: :cascade do |t|
     t.string "stripe_event_id"
     t.datetime "processed_at"
@@ -417,6 +426,7 @@ ActiveRecord::Schema.define(version: 2021_06_09_130947) do
   add_foreign_key "plans_subscriptions", "accounts"
   add_foreign_key "plans_subscriptions", "plans"
   add_foreign_key "registrations", "users"
+  add_foreign_key "skills", "accounts"
   add_foreign_key "tickets", "programs"
   add_foreign_key "tickets", "users"
 end
