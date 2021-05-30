@@ -2,7 +2,7 @@
 <section
   class="-mb-24 pb-32 pt-16 overflow-hidden relative"
  >
-  <div class="boxed z-30 relative">
+  <div class="boxed z-30 relative flex">
     <div class="w-full lg:w-1/2">
       <h1 class="heading1 text-color-gradient-bg mt-0 mb-4 capitalize" <%= data_editables @editables['title']  %>><%= sanitize @editables['title'].value %></h1>
       <h2 class="subtitle-body-large  text-color-gradient-bg mb-6" <%= data_editables @editables['subtitle']  %>><%= sanitize @editables['subtitle'].value %></h2>
@@ -12,47 +12,28 @@
         </div>
       </div>
     </div>
+    <!-- Search -->
+    <div class="max-w-xs w-1/2 lg:max-w-md">
+      <label for="search" class="sr-only">Search</label>
+      <div class="relative text-white focus-within:text-gray-600">
+        <div class="pointer-events-none absolute inset-y-0 left-0 pl-3 flex items-center">
+          <!-- Heroicon name: solid/search -->
+          <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" />
+          </svg>
+        </div>
+        <input id="search-programs" class="block w-full text-white bg-white bg-opacity-20 py-2 pl-10 pr-3 border border-transparent rounded-md leading-5 focus:text-gray-900 placeholder-white focus:outline-none focus:bg-opacity-100 focus:border-transparent focus:placeholder-gray-500 focus:ring-0 sm:text-sm" placeholder="Search" type="search" name="search">
+      </div>
+    </div>
   </div>
   <div class="absolute top-0 left-0 right-0 bottom-0 bg-cover bg-center bg-nor-repeat z-20 bg-fabric"></div>
   <div class="absolute top-0 left-0 right-0 bottom-0 bg-gradient-to-b from-gradient-start to-gradient-end z-0"></div>
 </section>
-<% if programs.count >= 5 %>
-  <div class="min-h-24 boxed grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-    <% programs.each do |program| %>
-      <div class="z-20">
-        <%= render partial: 'components/small_card', locals: { program: program, cta_text: I18n.t('program_card.cta_text'), cta_path: program_path(program), cta_target: nil } %>
-      </div>
-    <% end %>
-  </div>
-<% elsif programs.blank? %>
-  <div class="min-h-24 boxed grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-4 min">
-    <div class="big-card mb-8 lg:flex lg:flex-col mx-auto">
-      <% if current_administrator %>
-        <h1 class="heading1 mb-16"><%= I18n.t('views.programs.index.admin.no_programs.title') %></h1>
-        <p class='text-lg'><%= I18n.t('views.programs.index.admin.no_programs.subtitle') %> <%= link_to I18n.t('menu.admin_space'), admin_root_path, class: 'underline' %> </p>
-        <p class='text-lg'> <%= I18n.t('views.programs.index.admin.no_programs.message') %></p>
-      <% else %>
-        <h1 class="heading2 mb-16"><%= I18n.t('views.programs.index.customer.no_programs.subtitle') %></h1>
-        <p class='text-lg'><%= I18n.t('views.programs.index.customer.no_programs.message') %></p>
-      <% end %>
-  </div>
-  </div>
-<% else %>
-  <div class="min-h-24 boxed grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-4 min">
-    <% programs.each do |program| %>
-      <div class="block md:hidden z-20">
-        <%= render partial: 'components/small_card', locals: { program: program, cta_text: I18n.t('program_card.cta_text'), cta_path: program_path(program), cta_target: nil } %>
-      </div>
-      <div class="hidden md:block z-20">
-        <%= render partial: 'components/big_card',
-            locals: {
-              program: program,
-              cta_text: I18n.t('program_card.cta_text'),
-              cta_path: program_path(program),
-              target: nil
-            }
-        %>
-      </div>
-    <% end %>
-  </div>
+<div id="program-list">
+  <%= render partial: 'programs/collection', locals: { programs: @programs } %>
+</div>
+
+<% content_for :head do %>
+  <%= javascript_pack_tag('search-programs', 'data-turbolinks-track': 'reload' ) %>
+  <%= javascript_pack_tag('displayMore', 'data-turbolinks-track': 'reload' ) %>
 <% end %>
