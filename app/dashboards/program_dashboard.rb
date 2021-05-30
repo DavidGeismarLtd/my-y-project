@@ -21,7 +21,6 @@ class ProgramDashboard < Administrate::BaseDashboard
     description: Field::Trix,
     goals: Field::Trix,
     duration_in_hours: Field::Number,
-    position: Field::Number,
     created_at: Field::DateTime,
     updated_at: Field::DateTime,
     present_session_subscription_mode: Field::String.with_options(
