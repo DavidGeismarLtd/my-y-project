@@ -7,7 +7,7 @@ class Program < ApplicationRecord
   acts_as_tenant(:account)
   belongs_to :account
   include Lms::Program
-  default_scope { order(position: :asc, updated_at: :desc) }
+  default_scope { order(updated_at: :desc) }
   has_many :products, as: :item, dependent: :destroy
   has_many :tickets, dependent: :nullify
   has_many :sessions, dependent: :destroy
