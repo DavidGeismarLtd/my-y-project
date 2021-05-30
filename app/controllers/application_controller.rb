@@ -94,7 +94,7 @@ class ApplicationController < ActionController::Base
     locale = if base_app(request)
                extract_locale_from_accept_language_header
              else
-               current_tenant.global_config.locale
+               current_tenant.global_config.locale || extract_locale_from_accept_language_header
              end
     I18n.with_locale(
       locale,
