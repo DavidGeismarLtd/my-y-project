@@ -1,6 +1,6 @@
 class SuperAdmin
   class AccountsController < ApplicationController
-    before_action :set_account, only: %i[show edit update destroy]
+    before_action :set_account, only: %i[show edit update]
     def index
       @accounts = Account.all
     end
@@ -16,11 +16,11 @@ class SuperAdmin
       end
     end
 
-    def destroy
-      @account.destroy
-      flash[:success] = 'Account successfully destroyed'
-      redirect_to super_admin_accounts_path
-    end
+    # def destroy
+    #   @account.destroy
+    #   flash[:success] = 'Account successfully destroyed'
+    #   redirect_to super_admin_accounts_path
+    # end
 
     private
 
