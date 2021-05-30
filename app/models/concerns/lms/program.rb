@@ -69,6 +69,15 @@ module Lms
         end
       end
 
+      def create_programs_skills(program)
+        program.skills.each do |skill_id|
+          ProgramsSkill.create(
+            program: program,
+            skill: ::Skill.find_by_lms_id(skill_id)
+          )
+        end
+      end
+
       def find_or_create_author(lms_program)
         author = Author.find_by_email(lms_program.author)
         return author if author
