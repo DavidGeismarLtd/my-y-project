@@ -35,16 +35,14 @@ class AppStyleDashboard < Administrate::BaseDashboard
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
     app_logo
-    app_logo_footer
-    app_favicon
-    callback_modal_background
-    background_gradient_start
-    background_gradient_end
+    base_text_color
     btn_primary_background_color
     btn_primary_text_color
     btn_secondary_background_color
     btn_secondary_text_color
-    base_text_color
+    callback_modal_background
+    background_gradient_start
+    background_gradient_end
     text_color_on_gradient
   ].freeze
 
