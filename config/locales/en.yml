@@ -119,14 +119,14 @@ en:
       password_confirmation: Password confirmation
       accepted_legal_notice_at: Legal notice
       first_name: First name
-      last_name: Family name
+      last_name: Last name
     user:
       email: email
       password: password
       password_confirmation:  Password confirmation
       accepted_legal_notice_at: Legal notice
       first_name: First name
-      last_name: Family name
+      last_name: Last name
     registration:
       program_presenter: Program
       user_id: Client
@@ -139,12 +139,14 @@ en:
       question: Question
       position: Position
     product:
+      price: Price (in units)
       deprecated: Deprecated
+      price_currency: Currency
       price_in_euros: Price
     author:
       avatar: Avatar
       first_name: First name
-      last_name: Family name
+      last_name: Last name
       headline: Headline
       featured: Featured
     group_item:

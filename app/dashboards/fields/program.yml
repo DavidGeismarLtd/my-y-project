@@ -2,7 +2,6 @@ collection:
   basic:
     - title
     - author
-    - goals
     - program_recommandation
     - present_publication_status
     - present_session_subscription_mode
@@ -12,7 +11,6 @@ collection:
   essential:
     - title
     - author
-    - goals
     - program_recommandation
     - present_publication_status
     - present_session_subscription_mode
@@ -21,7 +19,6 @@ collection:
   premium:
     - title
     - author
-    - goals
     - program_recommandation
     - present_publication_status
     - present_session_subscription_mode
