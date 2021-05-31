@@ -93,7 +93,7 @@ class ProgramDecorator < Draper::Decorator
         }
       ),
       id: html_id,
-      class: klasses,
+      class: "btn btn-primary #{klasses}",
       data: {
         'program-id': id,
         'session-id': open_for_registrations_session.id
