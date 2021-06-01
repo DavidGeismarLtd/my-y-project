@@ -61,7 +61,7 @@ module Lms
       end
 
       def create_programs_skills(program)
-        program.skills.each do |skill_id|
+        program.lms_data['skills'].each do |skill_id|
           ProgramsSkill.create(
             program: program,
             skill: ::Skill.find_by_lms_id(skill_id)

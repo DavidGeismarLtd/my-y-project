@@ -15,7 +15,8 @@ class Program < ApplicationRecord
   has_many :registrations, through: :sessions
   has_many :courses_programs, dependent: :destroy
   has_many :courses, through: :courses_programs
-  has_many :programs_skills
+  has_many :programs_skills, dependent: :destroy
+  has_many :skills, through: :programs_skills
   belongs_to :program_recommandation, foreign_key: :program_recommandation_id, class_name: 'Program', optional: true
   enum publication_status: { published: 'published', upcoming: 'upcoming', draft: 'draft' }, _prefix: :publication_status
   enum session_subscription_mode: { sliding: 'sliding', unique: 'unique', selectable: 'selectable' }, _prefix: :session_subscription_mode
@@ -35,7 +36,7 @@ class Program < ApplicationRecord
   with_options(on: %i[import draft published upcoming]) do |at_import|
     at_import.validates :title, :author, presence: true
   end
-  store_accessor :lms_data, :name, :elements, :skills
+  store_accessor :lms_data, :name, :elements
   scope :featured, lambda {
     visible.where(featured: true)
   }

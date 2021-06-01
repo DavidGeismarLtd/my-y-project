@@ -19,7 +19,7 @@ class ProgramsController < ApplicationController
 
   def search
     search_term = params[:programs][:searchTerm]
-    filters = params[:programs][:filters]
+    filters = params[:programs][:activeFilters]
     @filtered_programs = Program.where(nil)
     if filters.present?
       skill_ids = Skill.find_by_name(filters).pluck(:id)
