@@ -32,6 +32,11 @@
   color: var(--btn-primary-text-color);
 }
 
+.active-filter-tag {
+  background: var(--btn-primary-background-color) !important;
+  color: var(--btn-primary-text-color) !important;
+}
+
 .btn-secondary {
   background: var(--btn-secondary-background-color);
   color: var(--btn-secondary-text-color);
