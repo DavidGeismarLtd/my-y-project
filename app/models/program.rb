@@ -36,7 +36,7 @@ class Program < ApplicationRecord
   with_options(on: %i[import draft published upcoming]) do |at_import|
     at_import.validates :title, :author, presence: true
   end
-  store_accessor :lms_data, :name, :elements, :skills
+  store_accessor :lms_data, :name, :elements
   scope :featured, lambda {
     visible.where(featured: true)
   }
