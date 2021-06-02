@@ -91,7 +91,6 @@ fr:
     unlocks:
       new:
         resend_unlock_instructions: "Renvoyez le mail pour déverrouiller mon compte"
-
       user:
         not_found_in_database: Ce compte n'existe pas
         unauthenticated: Vous devez vous authentifier pour poursuivre
@@ -211,6 +210,8 @@ fr:
       featured: A l'affiche
       skills: Spécialités
     group_item:
+      item_id: Session Ou Parcours
+      group_id: Groupe
       present_group_name: Nom du groupe
       item: Nom du Parcours ou session
   helpers:
@@ -229,6 +230,9 @@ fr:
             email:
               not_found: n'existe pas
     models:
+      item:
+        one: Session Ou Parcours
+        other: Sessions ou Parcours
       group:
         one: Groupe
         other: Groupes
@@ -241,6 +245,9 @@ fr:
       user:
         one: Client
         other: Clients
+      session:
+        one: Session
+        other: Sessions
       program:
         one: Parcours
         other: Parcours
