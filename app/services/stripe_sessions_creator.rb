@@ -69,4 +69,9 @@ class StripeSessionsCreator
       }
     end
   end
+
+  def set_stripe_api_mode(account)
+    env_var = account.stripe_mode_test? ? 'STRIPE_PLATFORM_TEST_SECRET_KEY' : 'STRIPE_PLATFORM_SECRET_KEY'
+    Stripe.api_key = ENV.fetch(env_var)
+  end
 end
