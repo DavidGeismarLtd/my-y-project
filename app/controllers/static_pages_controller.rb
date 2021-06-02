@@ -11,7 +11,7 @@ class StaticPagesController < ApplicationController
     terms
   ].freeze
 
-  skip_before_action :authenticate_user!, except: %i[thank_you]
+  skip_before_action :authenticate_user!
   before_action :set_editable_fields, only: STANDARD_EDITABLE_PAGES + %i[our_mission home thank_you expertise]
   include Cart
 

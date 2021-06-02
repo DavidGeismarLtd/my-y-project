@@ -112,7 +112,7 @@ Rails.application.routes.draw do
   resources :editable_fields, only: [:update]
   resources :programs, only: %i[index show]
   match '/checkout', to: 'funnels#checkout', via: %i[get post]
-  get '/merci', to: 'static_pages#thank_you', as: 'thank_you'
+  get '/thank-you', to: 'static_pages#thank_you', as: 'thank_you'
   get '/stripe_account_links/generate', to: 'stripe_account_links#generate_link', as: :generate_stripe_account_link
   get '/terms', to: 'static_pages#terms', as: 'terms'
   constraints(Constraint::IsAccountWithSite.new) do
