@@ -1,4 +1,10 @@
 en:
+  administrate:
+    actions:
+      destroy: Delete
+      show_resource: Back to %{name}
+    navigation:
+      back_to_app: Back to catalog
   register:
     errors:
       select_plan: 'Please select a plan'
@@ -178,34 +184,37 @@ en:
         one: Admin
         other: Admins
       user:
-        one: Client
-        other: Clients
+        one: Customer
+        other: Customers
       program:
         one: Program
         other: Programs
       app_style:
-        one: Styles
-        other: Styles
-      global_config: Advanced Configuration
+        one: Design settings
+        other: Design settings
+      global_config: General Configuration
       argument:
-        one: Argument
-        other: Arguments
+        one: Selling point
+        other: Selling points
       product:
         one: Product
         other: Products
       author:
-        one: Author
-        other: Authors
+        one: Facilitator
+        other: Facilitators
       faq_item:
         one: FAQ
         other: FAQ
       registration:
         one: Registration
         other: Registrations
+      ticket:
+        one: Request
+        other: Requests
     attributes:
        <<: *commons
   menu:
-    admin_space: Admin Space
+    admin_space: Settings
     trainings: Courses
     profile: Profile
     logout: logout
@@ -213,7 +222,7 @@ en:
     mission: Our vision
     contact: Contact
     home: Home
-    pedagogical_space: Pedagogical space
+    pedagogical_space: My trainings
     about: About
     help: Help
   program_card:
