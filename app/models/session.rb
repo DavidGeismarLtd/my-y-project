@@ -5,9 +5,10 @@ class Session < ApplicationRecord
   include Lms::Session
   belongs_to :program
   belongs_to :account
-  has_many :products, dependent: :nullify, as: :item
+  has_many :products, dependent: :destroy, as: :item
+  has_many :group_items, as: :item, dependent: :destroy
   has_and_belongs_to_many :arguments
-  has_many :registrations
+  has_many :registrations, dependent: :destroy
   store_accessor :lms_data, :_id, :startDate, :endDate, :hasUserLimit, :userLimit
   scope :future_start_date, -> { where('(sessions.lms_data::jsonb->> ?) > ?', 'startDate', Time.now) }
   scope :future_end_date, -> { where('(sessions.lms_data::jsonb->> ?) > ?', 'endDate', Time.now) }

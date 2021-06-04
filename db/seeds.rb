@@ -62,6 +62,13 @@ if !Rails.env.production?
     Sync360Service.call(account.id)
   end
 
+  4.times do
+    Argument.create(
+      description: Faker::Company.bs,
+      icon: %w[ clock chat check bookmark ].sample
+    )
+  end
+
   Program.find_each.each do |program|
     program.update(
       session_subscription_mode: %w[sliding unique selectable].sample,
@@ -69,6 +76,21 @@ if !Rails.env.production?
       upcoming_date: [nil, nil, Date.parse('12/12/2023')].sample,
       headline: 'random',
       duration_in_hours: 15,
+      argument_ids: Argument.all.pluck(:id)
+    )
+
+    Ticket.create(
+      first_name: Faker::Name.first_name,
+      last_name: Faker::Name.last_name,
+      email: Faker::Internet.email,
+      message: Faker::Company.bs,
+      program_id: program.id
+    )
+
+    GroupItem.create(
+      group: Group.order("RANDOM()").first,
+      item_type: 'Program',
+      item_id: program.id
     )
 
     Product.create(
@@ -83,6 +105,11 @@ if !Rails.env.production?
       item: session,
       price: [100, 250.5, 300].sample,
       price_currency: %w[EUR USD].sample
+    )
+    GroupItem.create(
+      group: Group.order("RANDOM()").first,
+      item_type: 'Session',
+      item_id: session.id
     )
   end
 
@@ -103,6 +130,7 @@ if !Rails.env.production?
       password_confirmation: 'password',
     }
   )
+
   Administrator.create!([
                 {
                   email: 'david@premiumplan.com',
@@ -111,14 +139,6 @@ if !Rails.env.production?
                   account_id: Account.find_by_name('premium-test').id
                 }
               ])
-  # Administrator.create!([
-  #             {
-  #               email: 'david@basicplan.com',
-  #               password: 'password',
-  #               password_confirmation: 'password',
-  #               account_id: Account.find_by_name('basic-test').id
-  #             }
-  #           ])
 
   User.create!(
       {
@@ -128,6 +148,21 @@ if !Rails.env.production?
         account_id: Account.find_by_name('premium-test').id
       }
   )
+
+  Session.find_each do |session|
+    Registration.create(
+      user_id: User.first.id,
+      session_id: session.id
+    )
+  end
+  # Administrator.create!([
+  #             {
+  #               email: 'david@basicplan.com',
+  #               password: 'password',
+  #               password_confirmation: 'password',
+  #               account_id: Account.find_by_name('basic-test').id
+  #             }
+  #           ])
 
   # User.create!({
   #   email: 'user@basicplan.com',

@@ -9,6 +9,7 @@ class Program < ApplicationRecord
   include Lms::Program
   default_scope { order(updated_at: :desc) }
   has_many :products, as: :item, dependent: :destroy
+  has_many :group_items, as: :item, dependent: :destroy
   has_many :tickets, dependent: :nullify
   has_many :sessions, dependent: :destroy
   has_many :registrations, through: :sessions

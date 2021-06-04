@@ -46,6 +46,11 @@ module Admin
       redirect_to(request.referrer || admin_root_path)
     end
 
+    def lms_test_account?
+      current_tenant.subdomain == 'demo' &&
+        current_tenant.domain == 'yunoo.io'
+    end
+
     # Override this value to specify the number of elements to display at a time
     # on index pages. Defaults to 20.
     # def records_per_page
