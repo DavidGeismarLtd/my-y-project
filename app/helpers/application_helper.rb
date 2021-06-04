@@ -29,6 +29,11 @@ module ApplicationHelper
     app_styles.background_gradient_end.present? ? "#{app_styles.background_gradient_end}CC" : '#021b79CC'
   end
 
+  def lms_test_account?
+    current_tenant.subdomain == 'demo' &&
+      current_tenant.domain == 'yunoo.io'
+  end
+
   def resource
     @user ||= User.new
   end

@@ -2,6 +2,8 @@
 
 # administrator class
 class Administrator < ApplicationRecord
+  MAX_PER_ACCOUNT = 3
+  MAX_PER_ACCOUNT_TEST = 10
   acts_as_tenant(:account)
   # account owner account has administrator account on it
   has_one :ownable_account, class_name: 'Account', foreign_key: :account_owner_id, inverse_of: 'account_owner'
@@ -20,7 +22,7 @@ class Administrator < ApplicationRecord
   end
 
   def max_num_admins
-    return if Administrator.count < 3
+    return if Administrator.count < max_admins_per_account
 
     errors.add(
       :max_num_admins,
@@ -31,6 +33,12 @@ class Administrator < ApplicationRecord
   end
 
   private
+
+  def max_admins_per_account
+    return MAX_PER_ACCOUNT_TEST if ApplicationController.helpers.lms_test_account?
+
+    MAX_PER_ACCOUNT
+  end
 
   def only_email_and_max_num_admins
     # removes all errors except the given keys.
