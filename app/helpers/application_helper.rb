@@ -33,6 +33,11 @@ module ApplicationHelper
     @user ||= User.new
   end
 
+  def stripe_public_key
+    env_var = current_tenant.stripe_mode_test? ? 'STRIPE_PLATFORM_TEST_PUBLIC_KEY' : 'STRIPE_PLATFORM_PUBLIC_KEY'
+    ENV.fetch(env_var)
+  end
+
   def devise_mapping
     @devise_mapping ||= Devise.mappings[:user]
   end

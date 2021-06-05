@@ -1,5 +1,5 @@
 redirectToCheckout(
-  "<%= ENV.fetch('STRIPE_PLATFORM_PUBLIC_KEY') %>",
+  "<%= stripe_public_key %>",
   {
     stripeAccount: "<%= current_tenant.stripe_account['id'] %>"
   },

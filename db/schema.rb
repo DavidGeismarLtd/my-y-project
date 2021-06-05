@@ -290,17 +290,6 @@ ActiveRecord::Schema.define(version: 2021_06_02_085816) do
     t.index ["program_recommandation_id"], name: "index_programs_on_program_recommandation_id"
   end
 
-  create_table "programs_skills", force: :cascade do |t|
-    t.bigint "account_id", null: false
-    t.bigint "program_id", null: false
-    t.bigint "skill_id", null: false
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-    t.index ["account_id"], name: "index_programs_skills_on_account_id"
-    t.index ["program_id"], name: "index_programs_skills_on_program_id"
-    t.index ["skill_id"], name: "index_programs_skills_on_skill_id"
-  end
-
   create_table "registrations", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.datetime "closed_at"
@@ -320,15 +309,6 @@ ActiveRecord::Schema.define(version: 2021_06_02_085816) do
     t.index ["account_id"], name: "index_sessions_on_account_id"
     t.index ["lms_data"], name: "index_sessions_on_lms_data", using: :gin
     t.index ["program_id"], name: "index_sessions_on_program_id"
-  end
-
-  create_table "skills", force: :cascade do |t|
-    t.bigint "account_id", null: false
-    t.jsonb "lms_data", default: "{}", null: false
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-    t.index ["account_id"], name: "index_skills_on_account_id"
-    t.index ["lms_data"], name: "index_skills_on_lms_data", using: :gin
   end
 
   create_table "stripe_events", force: :cascade do |t|
@@ -414,11 +394,7 @@ ActiveRecord::Schema.define(version: 2021_06_02_085816) do
   add_foreign_key "groups", "accounts"
   add_foreign_key "plans_subscriptions", "accounts"
   add_foreign_key "plans_subscriptions", "plans"
-  add_foreign_key "programs_skills", "accounts"
-  add_foreign_key "programs_skills", "programs"
-  add_foreign_key "programs_skills", "skills"
   add_foreign_key "registrations", "users"
-  add_foreign_key "skills", "accounts"
   add_foreign_key "tickets", "programs"
   add_foreign_key "tickets", "users"
 end
