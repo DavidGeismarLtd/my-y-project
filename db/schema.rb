@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_05_30_184151) do
+ActiveRecord::Schema.define(version: 2021_06_02_085816) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -27,6 +27,7 @@ ActiveRecord::Schema.define(version: 2021_05_30_184151) do
     t.integer "total_revenue", default: 0
     t.integer "current_month_revenue", default: 0
     t.jsonb "payment_config", default: {"fixed_fee"=>0.0, "first_tier_percentage"=>7.5, "third_tier_percentage"=>3.5, "second_tier_percentage"=>5.0}, null: false
+    t.string "stripe_mode", default: "test"
     t.index ["account_owner_id"], name: "index_accounts_on_account_owner_id"
     t.index ["subdomain", "domain"], name: "index_accounts_on_subdomain_and_domain", unique: true
   end

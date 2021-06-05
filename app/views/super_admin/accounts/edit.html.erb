@@ -15,6 +15,10 @@
         <%= f.text_field :email, class: "field form-field", required: true %>
       </div>
       <div class="field py-4">
+        <%= f.label :stripe_mode %><br />
+        <%= f.select :stripe_mode,Account.stripe_modes, class: "field form-field", required: true %>
+      </div>
+      <div class="field py-4">
         <%= f.label :payment_config %><br />
         <%= f.fields :payment_config, model: OpenStruct.new(f.object.payment_config) do |field| %>
           <%= field.label :first_tier_percentage %>

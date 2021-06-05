@@ -1,6 +1,6 @@
 class StripeSessionsCreator
   def initialize(account, options = {})
-    Stripe.api_key = ENV.fetch('STRIPE_PLATFORM_SECRET_KEY')
+    Stripe.api_key = stripe_platform_secret_key(account)
     @options = options
     @account = account
     @tax_rate_ids = Stripe::TaxRate.list(
@@ -68,5 +68,10 @@ class StripeSessionsCreator
         quantity: line_item[:quantity]
       }
     end
+  end
+
+  def stripe_platform_secret_key(account)
+    env_var = account.stripe_mode_test? ? 'STRIPE_PLATFORM_TEST_SECRET_KEY' : 'STRIPE_PLATFORM_SECRET_KEY'
+    ENV.fetch(env_var)
   end
 end
