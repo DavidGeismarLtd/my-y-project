@@ -47,11 +47,20 @@
 <script>
   // console.log('heyyyy')
   // alert('hey')
-  const headerSearchInput = document.getElementById('header-search-programs')
   document.addEventListener("turbolinks:load", () => {
+    const headerSearchInput = document.getElementById('header-search-programs')
+    const logo = document.getElementById('logo-header')
+    const burgermenu = document.getElementById('open-mobile-menu')
+    const programHero = document.getElementById('hero-programs')
+    const programList = document.getElementById('program-list')
     // console.log('heyyyy')
     document.getElementById('header-search-icon').addEventListener('click', () => {
       // console.log('clicked')
+      programHero.classList.toggle('opacity-0')
+      programHero.classList.toggle('-mb-64')
+      logo.classList.toggle('hidden');
+      burgermenu.classList.toggle('hidden');
+      // headerSearchInput.classList.toggle('hidden')
       headerSearchInput.classList.toggle('w-0')
       headerSearchInput.classList.toggle('w-100')
     })
