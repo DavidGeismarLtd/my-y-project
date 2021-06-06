@@ -1,11 +1,11 @@
 import axios from 'axios'
 
 document.addEventListener("turbolinks:load", () => {
-  let searchField = document.getElementById("search-programs");
+  let searchFields = document.getElementsByClassName("search-programs");
   let activeFilters = document.getElementsByClassName('active-filter-tag')
 
 
-  const searchPrograms = () => {
+  const searchPrograms = (searchField) => {
     axios.post('/programs/search.js', {
         programs: {
           searchTerm: searchField.value,
@@ -16,10 +16,10 @@ document.addEventListener("turbolinks:load", () => {
       document.getElementById("program-list").innerHTML = response.data;
     })
   }
-  searchField.addEventListener(
+  [...searchFields].map(searchField => searchField.addEventListener(
     "keyup",
-    searchPrograms
-  )
+    () => searchPrograms(searchField)
+  ))
 
   var filterByTag = function() {
     this.classList.toggle('active-filter-tag')
