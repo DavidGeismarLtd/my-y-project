@@ -16,10 +16,12 @@ document.addEventListener("turbolinks:load", () => {
       document.getElementById("program-list").innerHTML = response.data;
     })
   }
-  [...searchFields].map(searchField => searchField.addEventListener(
-    "keyup",
-    () => searchPrograms(searchField)
-  ))
+  Array.from(searchFields).forEach(searchField =>
+    searchField.addEventListener(
+      "keyup",
+      () => searchPrograms(searchField)
+    )
+  )
 
   var filterByTag = function() {
     this.classList.toggle('active-filter-tag')

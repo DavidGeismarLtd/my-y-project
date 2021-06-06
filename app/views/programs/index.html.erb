@@ -1,7 +1,5 @@
 <% title 'Formations' %>
-<section
-  class="-mb-24 pb-32 pt-16 overflow-hidden relative"
- >
+<section id='hero-programs' class="transition-all duration-700 ease-in-out -mb-24 pb-32 pt-16 overflow-hidden relative mb-3">
   <div class="boxed z-30 relative flex flex-col md:flex-row">
     <div class="w-full lg:w-1/2">
       <h1 class="heading1 text-color-gradient-bg mt-0 mb-4 capitalize" <%= data_editables @editables['title']  %>><%= sanitize @editables['title'].value %></h1>
@@ -18,9 +16,10 @@
   <div class="absolute top-0 left-0 right-0 bottom-0 bg-cover bg-center bg-nor-repeat z-20 bg-fabric"></div>
   <div class="absolute top-0 left-0 right-0 bottom-0 bg-gradient-to-b from-gradient-start to-gradient-end z-0"></div>
 </section>
-<div id="program-list">
+<div id="program-list" class='transition-all duration-300 ease-in-out'>
   <%= render partial: 'programs/collection', locals: { programs: @programs } %>
 </div>
 
 <% content_for :head do %>
+<%= javascript_pack_tag 'search-programs', 'data-turbolinks-track': 'reload' %>
 <% end %>
