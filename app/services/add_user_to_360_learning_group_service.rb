@@ -3,7 +3,7 @@ class AddUserTo360LearningGroupService
     def call(program:, user:)
       current_tenant.lms_client.add_user_to_group(
         program.group.lms_data['_id'],
-        user.email
+        user.lms_email
       )
     end
   end

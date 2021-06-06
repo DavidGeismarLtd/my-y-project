@@ -34,7 +34,7 @@ module Lms
 
     def create_or_invite_user_params(session = nil)
       base = {
-        mail: email,
+        mail: lms_email,
         firstName: first_name,
         lastName: last_name,
         sendCredentials: 'true',

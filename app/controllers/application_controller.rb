@@ -116,4 +116,10 @@ class ApplicationController < ActionController::Base
     # :user is the scope we are authenticating
     store_location_for(:user, request.fullpath)
   end
+
+  def email_alias(email)
+    alias_key = "+#{current_tenant.name.gsub!(/[^0-9A-Za-z]/, '').downcase}"
+    email_parts = email.split('@')
+    "#{email_parts[0]}#{alias_key}@#{email_parts[1]}"
+  end
 end
