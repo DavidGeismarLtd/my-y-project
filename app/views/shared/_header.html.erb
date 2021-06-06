@@ -44,3 +44,16 @@
     </div>
   </div>
 </div>
+<script>
+  // console.log('heyyyy')
+  // alert('hey')
+  const headerSearchInput = document.getElementById('header-search-programs')
+  document.addEventListener("turbolinks:load", () => {
+    // console.log('heyyyy')
+    document.getElementById('header-search-icon').addEventListener('click', () => {
+      // console.log('clicked')
+      headerSearchInput.classList.toggle('w-0')
+      headerSearchInput.classList.toggle('w-100')
+    })
+  })
+</script>
