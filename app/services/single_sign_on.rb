@@ -3,6 +3,7 @@
 module SingleSignOn
   # generates the sso redirect url
   class RedirectService
+    include LmsHelper
     def self.redirect_url(user)
       new(user).url
     end
@@ -41,7 +42,7 @@ module SingleSignOn
         # compusory fields
         iat: DateTime.now.to_i,
         jti: user.id,
-        email: user.email,
+        email: email_alias(user),
         expiresIn: exp
       }
       JWT.encode payload, sso_secret, 'HS256', { typ: 'JWT' }

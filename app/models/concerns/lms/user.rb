@@ -10,7 +10,7 @@ module Lms
     end
 
     def find_on_360
-      response = lms_client.get_user(email)
+      response = lms_client.get_user(lms_email)
       update(
         learning_360_id: response&._id
       )

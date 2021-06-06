@@ -9,6 +9,8 @@
 
 # TODO: should be completely rethought to handle product session and default product
 class OrderFulfillment
+  include LmsHelper
+
   def initialize(checkout_session, stripe_event)
     self.checkout_session = checkout_session
     self.stripe_event = stripe_event
@@ -28,7 +30,8 @@ class OrderFulfillment
     products = Product.find(checkout_session.metadata[:product_ids].split(','))
     session = Session.find(checkout_session.metadata[:session_id]) if checkout_session.metadata[:session_id]
 
-    user.update(lms_email: email_alias(user.email)) unless user.lms_email.present?
+    binding.pry
+    user.update(lms_email: email_alias(user)) unless user.lms_email.present?
     user.find_or_create_on_360(session) unless user.learning_360_id
     create_registrations(products, user, session)
   end
