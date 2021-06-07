@@ -53,16 +53,37 @@
     const burgermenu = document.getElementById('open-mobile-menu')
     const programHero = document.getElementById('hero-programs')
     const programList = document.getElementById('program-list')
+    const closeSearch = document.getElementById('close-search')
+    const searchIcon = document.getElementById('header-search-icon')
     // console.log('heyyyy')
-    document.getElementById('header-search-icon').addEventListener('click', () => {
+    searchIcon.addEventListener('click', () => {
       // console.log('clicked')
       programHero.classList.toggle('opacity-0')
       programHero.classList.toggle('-mb-64')
       logo.classList.toggle('hidden');
       burgermenu.classList.toggle('hidden');
-      // headerSearchInput.classList.toggle('hidden')
       headerSearchInput.classList.toggle('w-0')
-      headerSearchInput.classList.toggle('w-100')
+      headerSearchInput.classList.toggle('z-10')
+      headerSearchInput.classList.toggle('header-search')
+      searchIcon.classList.toggle('hidden')
+      searchIcon.classList.toggle('z-10')
+      headerSearchInput.focus();
+      closeSearch.classList.toggle('hidden')
+      closeSearch.classList.toggle('z-10')
+    })
+    closeSearch.addEventListener('click', () => {
+      // console.log('clicked')
+      programHero.classList.toggle('opacity-0')
+      programHero.classList.toggle('-mb-64')
+      logo.classList.toggle('hidden');
+      burgermenu.classList.toggle('hidden');
+      headerSearchInput.classList.toggle('w-0')
+      headerSearchInput.classList.toggle('z-10')
+      headerSearchInput.classList.toggle('header-search')
+      searchIcon.classList.toggle('hidden')
+      searchIcon.classList.toggle('z-10')
+      closeSearch.classList.toggle('hidden')
+      closeSearch.classList.toggle('z-10')
     })
   })
 </script>

@@ -6,6 +6,7 @@ document.addEventListener("turbolinks:load", () => {
   let activeFilters = document.getElementsByClassName('active-filter-tag')
 
   let programList = document.getElementById('program-list')
+
   const insertLoader = () => {
     programList.innerHTML = loaderTemplate();
   }
