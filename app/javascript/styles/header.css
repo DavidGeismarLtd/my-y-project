@@ -1,3 +1,7 @@
 .header-link {
   @apply whitespace-no-wrap uppercase mr-4 hover:underline
 }
+
+.header-search {
+  @apply py-2 pl-10 pr-3 w-100
+}

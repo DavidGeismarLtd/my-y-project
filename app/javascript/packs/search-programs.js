@@ -4,8 +4,10 @@ document.addEventListener("turbolinks:load", () => {
   let searchFields = document.getElementsByClassName("search-programs");
   let activeFilters = document.getElementsByClassName('active-filter-tag')
 
+  let programList = document.getElementById('program-list')
 
   const searchPrograms = (searchField) => {
+    programList.innerHTML = '<div class="fa-3x text-center h-screen"> <i id="loader" class="fas fa-circle-notch fa-spin"></i></div>';
     axios.post('/programs/search.js', {
         programs: {
           searchTerm: searchField.value,
@@ -13,7 +15,7 @@ document.addEventListener("turbolinks:load", () => {
         }
     })
     .then(function (response) {
-      document.getElementById("program-list").innerHTML = response.data;
+      programList.innerHTML = response.data;
     })
   }
   Array.from(searchFields).forEach(searchField =>
