@@ -1,6 +1,20 @@
 import axios from 'axios';
 import { debounce, loaderTemplate } from './utilities';
 
+// Returns a function, that, as long as it continues to be invoked, will not
+// be triggered. The function will be called after it stops being called for
+// `wait` milliseconds.
+const debounce = (func, wait) => {
+  let timeout;
+  return function executedFunction(...args) {
+    const later = () => {
+      clearTimeout(timeout);
+      func(...args);
+    };
+    clearTimeout(timeout);
+    timeout = setTimeout(later, wait);
+  };
+};
 document.addEventListener("turbolinks:load", () => {
   let searchFields = document.getElementsByClassName("search-programs");
   let activeFilters = document.getElementsByClassName('active-filter-tag')
