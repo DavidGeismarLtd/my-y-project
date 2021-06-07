@@ -382,7 +382,7 @@ en:
         heading: Your courses
   admin:
     logout: Logout
-    import_cta: Import 360 programs
+    import_cta: Import 360
     boolean:
       false: "False"
       true: "True"

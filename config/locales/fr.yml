@@ -464,7 +464,7 @@ fr:
         heading: Vos parcours
   admin:
     logout: Se déconnecter
-    import_cta: Importer Parcours 360
+    import_cta: Import 360
     boolean:
       false: Non
       true: Oui
