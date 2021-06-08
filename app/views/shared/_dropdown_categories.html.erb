@@ -1,0 +1,5 @@
+<div id="categories-dropdown" class="p-4 bg-white z-20 absolute rounded-lg shadow-xl hidden right-0">
+  <% Skill.find_each do |skill| %>
+    <%= link_to skill.name, programs_path(skill: skill.id), class: "block tracking-wide p-2 hover:bg-gray-200" %>
+  <% end %>
+</div>

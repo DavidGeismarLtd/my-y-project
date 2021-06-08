@@ -3,16 +3,18 @@
 <section id='hero-programs' class="transition-all duration-700 ease-in-out -mb-24 pb-32 pt-16 overflow-hidden relative mb-3">
   <div class="boxed z-30 relative flex flex-col md:flex-row">
     <div class="w-full lg:w-1/2">
-      <h1 class="heading1 text-color-gradient-bg mt-0 mb-4 capitalize" <%= data_editables @editables['title']  %>><%= sanitize @editables['title'].value %></h1>
-      <h2 class="subtitle-body-large  text-color-gradient-bg mb-6" <%= data_editables @editables['subtitle']  %>><%= sanitize @editables['subtitle'].value %></h2>
-      <div>
-        <div class="text-color-gradient-bg" <%= data_editables @editables['description']  %>>
-          <%= sanitize @editables['description'].value %>
+      <% if @featured_skill %>
+        <h1 class="heading1 text-color-gradient-bg mt-0 mb-4 capitalize"><%= @featured_skill.name %> Courses</h1>
+      <% else %>
+        <h1 class="heading1 text-color-gradient-bg mt-0 mb-4 capitalize" <%= data_editables @editables['title']  %>><%= sanitize @editables['title'].value %></h1>
+        <h2 class="subtitle-body-large  text-color-gradient-bg mb-6" <%= data_editables @editables['subtitle']  %>><%= sanitize @editables['subtitle'].value %></h2>
+        <div>
+          <div class="text-color-gradient-bg" <%= data_editables @editables['description']  %>>
+            <%= sanitize @editables['description'].value %>
+          </div>
         </div>
-      </div>
+      <% end %>
     </div>
-    <!-- Search -->
-    <%= render partial: 'programs/search_bar' %>
   </div>
   <div class="absolute top-0 left-0 right-0 bottom-0 bg-cover bg-center bg-nor-repeat z-20 bg-fabric"></div>
   <div class="absolute top-0 left-0 right-0 bottom-0 bg-gradient-to-b from-gradient-start to-gradient-end z-0"></div>

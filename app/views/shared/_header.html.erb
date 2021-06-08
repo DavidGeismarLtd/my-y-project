@@ -6,31 +6,18 @@
           <%= logo %>
         </div>
       <% end %>
-      <div class="sm:block hidden w-full relative">
-        <label for="search" class="sr-only">Search</label>
-        <div class="flex items-center float-right text-bluegray-900">
-          <input id="header-search-programs"
-                 placeholder="Search for anything"
-                 class="mr-3 background-red z-10 search-programs transition-width duration-1000 ease-in-out w-0 block bg-white bg-opacity-20 border border-transparent rounded-md leading-5 text-gray-900 focus:outline-none focus:bg-opacity-100 focus:border-transparent focus:placeholder-gray-500 focus:ring-0 sm:text-sm"
-                name="search">
-          <div id='close-search' class="hidden absolute right-0 bottom-1 cursor-pointer mr-3 pl-3">        <!-- Heroicon name: solid/search -->
-            <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg""><path d="M18.657 7.843L7.343 19.157m0-11.314l11.314 11.314L7.343 7.843z" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <div id='header-search-icon' class="absolute right-0 cursor-pointer mr-3 pl-3">        <!-- Heroicon name: solid/search -->
-            <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-              <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" />
-            </svg>
-          </div>
+      <% if Skill.count > 0 %>
+        <div class="hidden md:block ml-6 dropdown relative header-link" data-target-id="categories-dropdown">
+          <%= link_to I18n.t('menu.trainings'), programs_path %>
+          <%= render partial: 'shared/dropdown_categories' %>
         </div>
-      </div>
+      <% end %>
+      <%= render 'shared/search_bar' %>
       <div id="open-mobile-menu" class="lg:hidden">
         <svg width="18" height="15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 13.5h16M1 1.5h16H1zm0 6h16H1z" stroke="#454545" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
       <div class="hidden lg:flex justify-around items-center">
         <div id="header-navigation" class="flex justify-around items-center">
-          <div class="dropdown relative header-link" data-target-id="programs-items">
-            <%= link_to I18n.t('menu.trainings'), programs_path %>
-          </div>
           <% if current_tenant&.has_active_site? %>
             <div class="dropdown relative header-link" data-target-id="about-items">
               <%= I18n.t('menu.about') %>
@@ -65,46 +52,3 @@
     </div>
   </div>
 </div>
-<script>
-  // console.log('heyyyy')
-  // alert('hey')
-  document.addEventListener("turbolinks:load", () => {
-    const headerSearchInput = document.getElementById('header-search-programs')
-    const logo = document.getElementById('logo-header')
-    const burgermenu = document.getElementById('open-mobile-menu')
-    const programHero = document.getElementById('hero-programs')
-    const programList = document.getElementById('program-list')
-    const closeSearch = document.getElementById('close-search')
-    const searchIcon = document.getElementById('header-search-icon')
-    // console.log('heyyyy')
-    searchIcon.addEventListener('click', () => {
-      // console.log('clicked')
-      programHero.classList.toggle('opacity-0')
-      programHero.classList.toggle('-mb-64')
-      logo.classList.toggle('hidden');
-      burgermenu.classList.toggle('hidden');
-      headerSearchInput.classList.toggle('w-0')
-      headerSearchInput.classList.toggle('z-10')
-      headerSearchInput.classList.toggle('header-search')
-      searchIcon.classList.toggle('hidden')
-      searchIcon.classList.toggle('z-10')
-      headerSearchInput.focus();
-      closeSearch.classList.toggle('hidden')
-      closeSearch.classList.toggle('z-10')
-    })
-    closeSearch.addEventListener('click', () => {
-      // console.log('clicked')
-      programHero.classList.toggle('opacity-0')
-      programHero.classList.toggle('-mb-64')
-      logo.classList.toggle('hidden');
-      burgermenu.classList.toggle('hidden');
-      headerSearchInput.classList.toggle('w-0')
-      headerSearchInput.classList.toggle('z-10')
-      headerSearchInput.classList.toggle('header-search')
-      searchIcon.classList.toggle('hidden')
-      searchIcon.classList.toggle('z-10')
-      closeSearch.classList.toggle('hidden')
-      closeSearch.classList.toggle('z-10')
-    })
-  })
-</script>

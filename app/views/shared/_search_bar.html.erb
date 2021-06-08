@@ -1,0 +1,31 @@
+<div class="w-full hidden md:block mr-3">
+  <label for="search" class="sr-only">Search</label>
+  <div class="relative text-bluegray-900">
+    <div class="pointer-events-none absolute inset-y-0 left-0 pl-3 flex items-center">
+      <!-- Heroicon name: solid/search -->
+      <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" />
+      </svg>
+    </div>
+    <input id="header-search-programs" class="focus:outline-none search-programs block w-full bg-white bg-opacity-20 py-2 pl-10 pr-3 border border-black rounded-full leading-5 text-gray-900 placeholder-white focus:bg-opacity-100  focus:placeholder-gray-500 focus:ring-0 sm:text-sm" placeholder="Search" name="search">
+  </div>
+</div>
+<div class="md:hidden w-full relative">
+  <label for="search" class="sr-only">Search</label>
+  <div class="flex items-center float-right text-bluegray-900 md:hidden">
+    <input id="header-search-programs-mobile"
+           placeholder="Search for anything"
+           class="mr-3 z-10 search-programs transition-width duration-1000 ease-in-out w-0 block bg-white bg-opacity-20 border border-transparent rounded-md leading-5 text-gray-900 focus:outline-none focus:bg-opacity-100 focus:border-transparent focus:placeholder-gray-500 focus:ring-0 sm:text-sm"
+          name="search">
+    <div id='close-search' class="hidden absolute right-0 bottom-1 cursor-pointer mr-3 pl-3">        <!-- Heroicon name: solid/search -->
+      <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg""><path d="M18.657 7.843L7.343 19.157m0-11.314l11.314 11.314L7.343 7.843z" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div id='header-search-icon-mobile' class="absolute right-0 cursor-pointer mr-3 pl-3">        <!-- Heroicon name: solid/search -->
+      <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" />
+      </svg>
+    </div>
+  </div>
+</div>
+
+<%= javascript_pack_tag 'header-search', 'data-turbolinks-track': 'reload' %>

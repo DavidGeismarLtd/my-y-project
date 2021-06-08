@@ -5,7 +5,8 @@ class ProgramsController < ApplicationController
 
   def index
     @skills = Skill.all
-    @programs = visible_programs.decorate.uniq
+    @featured_skill = Skill.find_by(id: params[:skill])
+    @programs = scoped_programs
     editables_config = {
       value: Page.find_by_name('catalogue').editable_fields
     }
@@ -45,6 +46,19 @@ class ProgramsController < ApplicationController
   end
 
   private
+
+  def scoped_programs
+    if params[:skill]
+      @programs = Program
+                  .joins(:programs_skills)
+                  .where('programs_skills.skill_id': params[:skill])
+                  .visible
+                  .decorate
+                  .uniq
+    else
+      visible_programs.decorate.uniq
+    end
+  end
 
   def visible_programs
     @visible_programs ||= Program.visible

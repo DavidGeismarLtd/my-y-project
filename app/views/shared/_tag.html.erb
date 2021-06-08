@@ -1,6 +1,8 @@
-<div class='ml-2'>
-  <!-- This example requires Tailwind CSS v2.0+ -->
-    <span data-value='<%= skill.name %>' class="filter-tag inline-flex rounded-full items-center py-1 px-3 text-sm font-medium btn-primary bg-gray-100 text-bluegray-900 <%= klasses %>">
-    <%= skill.name %>
-  </span>
-</div>
+<%= link_to programs_path(skill: skill.id) do %>
+  <div class='ml-2'>
+    <!-- This example requires Tailwind CSS v2.0+ -->
+      <span data-value='<%= skill.name %>' class="filter-tag inline-flex rounded-full items-center py-1 px-3 text-sm font-medium btn-primary bg-gray-100 text-bluegray-900 <%= klasses %>">
+      <%= skill.name %>
+    </span>
+  </div>
+<% end %>
