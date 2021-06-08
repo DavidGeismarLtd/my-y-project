@@ -30,8 +30,7 @@ class OrderFulfillment
     products = Product.find(checkout_session.metadata[:product_ids].split(','))
     session = Session.find(checkout_session.metadata[:session_id]) if checkout_session.metadata[:session_id]
 
-    binding.pry
-    user.update(lms_email: email_alias(user)) unless user.lms_email.present?
+    user.update(lms_email: user.lms_email_alias) unless user.lms_email.present?
     user.find_or_create_on_360(session) unless user.learning_360_id
     create_registrations(products, user, session)
   end
