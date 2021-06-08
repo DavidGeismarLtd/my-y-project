@@ -20,27 +20,34 @@ document.addEventListener("turbolinks:load", () => {
   let activeFilters = document.getElementsByClassName('active-filter-tag')
 
   let programList = document.getElementById('program-list')
-
+  const insertLoader = () => {
+    programList.innerHTML = '<div class="fa-3x text-center h-screen"> <i id="loader" class="fas fa-circle-notch fa-spin"></i></div>';
+  }
   const searchPrograms = (searchField) => {
     console.log('searchiin with debounce...')
-    programList.innerHTML = '<div class="fa-3x text-center h-screen"> <i id="loader" class="fas fa-circle-notch fa-spin"></i></div>';
+    insertLoader();
+    setTimeout(
+      () =>  searchProgramsRequest(searchField),
+      500
+    )
+  }
+
+  const searchProgramsRequest = (searchField) => {
     axios.post('/programs/search.js', {
-        programs: {
-          searchTerm: searchField.value,
-          activeFilters: [...activeFilters].map(filter => filter.getAttribute('data-value'))
-        }
+      programs: {
+        searchTerm: searchField.value,
+        activeFilters: [...activeFilters].map(filter => filter.getAttribute('data-value'))
+      }
     })
     .then(function (response) {
       programList.innerHTML = response.data;
     })
   }
+
   Array.from(searchFields).forEach(searchField =>
     searchField.addEventListener(
       "keyup",
-      debounce(
-        () => searchPrograms(searchField),
-        300
-      )
+       () => searchPrograms(searchField),
     )
   )
 
