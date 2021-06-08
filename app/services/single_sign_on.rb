@@ -41,7 +41,7 @@ module SingleSignOn
         # compusory fields
         iat: DateTime.now.to_i,
         jti: user.id,
-        email: user.email,
+        email: user.lms_email_alias,
         expiresIn: exp
       }
       JWT.encode payload, sso_secret, 'HS256', { typ: 'JWT' }
