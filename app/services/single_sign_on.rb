@@ -3,7 +3,6 @@
 module SingleSignOn
   # generates the sso redirect url
   class RedirectService
-    include LmsHelper
     def self.redirect_url(user)
       new(user).url
     end

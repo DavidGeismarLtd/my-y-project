@@ -9,8 +9,6 @@
 
 # TODO: should be completely rethought to handle product session and default product
 class OrderFulfillment
-  include LmsHelper
-
   def initialize(checkout_session, stripe_event)
     self.checkout_session = checkout_session
     self.stripe_event = stripe_event
