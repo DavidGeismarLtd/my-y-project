@@ -12,7 +12,9 @@
           <%= render partial: 'shared/dropdown_categories' %>
         </div>
       <% end %>
-      <%= render 'shared/search_bar' %>
+      <% if params[:action] == 'index' && params[:controller] == 'programs'%>
+        <%= render 'shared/search_bar' %>
+      <% end %>
       <div id="open-mobile-menu" class="lg:hidden">
         <svg width="18" height="15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 13.5h16M1 1.5h16H1zm0 6h16H1z" stroke="#454545" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
