@@ -14,11 +14,18 @@ document.addEventListener("turbolinks:load", () => {
     searchProgramsRequest(searchField);
   }
 
+  const skillParam = () => {
+    var url_string = window.location.href;
+    var url = new URL(url_string);
+    console.log(url)
+    url.searchParams.get("skill");
+  }
   const searchProgramsRequest = (searchField) => {
+    console.log(skillParam())
     axios.post('/programs/search.js', {
       programs: {
         searchTerm: searchField.value,
-        activeFilters: [...activeFilters].map(filter => filter.getAttribute('data-value'))
+        activeFilters: [ skillParam() ]
       }
     })
     .then(function (response) {

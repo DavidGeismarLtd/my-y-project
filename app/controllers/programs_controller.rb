@@ -23,7 +23,8 @@ class ProgramsController < ApplicationController
     filters = params[:programs][:activeFilters]
     @filtered_programs = Program.visible
     if filters.present?
-      skill_ids = Skill.find_by_name(filters).pluck(:id)
+      skill_ids = Skill.find_by_id(filters)
+      binding.pry
       @filtered_programs = Program
                            .joins(:programs_skills)
                            .where(
