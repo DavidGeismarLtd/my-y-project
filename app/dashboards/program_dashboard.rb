@@ -11,6 +11,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     image_cover: Field::ActiveStorage,
     author: Field::BelongsTo,
     products: Field::HasMany,
+    courses_programs: Field::HasMany,
     id: Field::Number,
     title: Field::String.with_options({
                                         searchable: true

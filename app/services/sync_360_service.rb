@@ -3,6 +3,7 @@
 # class responsible for syncing yunoo programs with 360
 class Sync360Service
   LMS_RESOURCE_TYPES = [
+    Course,
     Group,
     Program,
     Session

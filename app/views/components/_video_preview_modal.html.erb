@@ -1,0 +1,8 @@
+<div id="video-preview-modal" class="hidden bg-opacity-75 bg-gray-900 top-0 left-0 bottom-0 right-0 z-50 fixed p-8 pt-20 text-white">
+  <div style="right: 2rem;" id="video-preview-modal-close" class= "absolute cursor-pointer">
+    <%= svg_icon('cross', 'h-6 w-8 lg:h-12 lg:w-12 text-gray-700 stroke-current') %>
+  </div>
+  <div class="h-full mx-auto flex flex-col justify-around md:p-20">
+    <iframe id='video-preview-iframe' class="h-full w-full" src="" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  </div>
+</div>

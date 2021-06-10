@@ -28,6 +28,7 @@ module Lms
         existing_zed_program = find_by_lms_id(lms_program._id)
         if existing_zed_program
           existing_zed_program.update_attribute('lms_data', lms_program)
+          create_courses_program(existing_zed_program)
         else
           create_from_360(lms_program)
         end
@@ -48,17 +49,21 @@ module Lms
           height: dimensions[1]
         }
         program.save!(context: :import)
-        # begin
-        #   lms_default_image = URI.open(
-        #     "https://app.360learning.com/api/medias/program/template/#{lms_program._id}?company=#{learning_company_id}"
-        #   )
-        #   program.image_cover.attach(
-        #     io: lms_default_image,
-        #     filename: 'default'
-        #   )
-        # rescue Errno::ENOENT, SocketError => e
-        #   binding.pry
-        # end
+        create_courses_program(program)
+      end
+
+      def create_courses_program(program)
+        program.elements.each_with_index do |element, index|
+          course = ::Course.find_by_lms_id(element['_id'])
+          next unless course
+
+          ::CoursesProgram.create(
+            position: index,
+            yunoo_title: course.name,
+            course_id: course.id,
+            program_id: program.id
+          )
+        end
       end
 
       def find_or_create_author(lms_program)
