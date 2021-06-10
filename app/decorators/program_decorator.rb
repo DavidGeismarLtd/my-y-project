@@ -110,13 +110,15 @@ class ProgramDecorator < Draper::Decorator
   end
 
   def program_starting_date_tag
-    h.content_tag :div, class: 'tag mx-1 accent-tag' do
-      if open_for_registrations_session
-        Date.parse(open_for_registrations_session.startDate).strftime('%d/%m/%Y')
-      elsif upcoming_date
-        upcoming_date.strftime('%d/%m/%Y')
-      else
-        I18n.t('views.programs.upcoming_tag')
+    unless session_subscription_mode_unique?
+      h.content_tag :div, class: 'tag mx-1 accent-tag' do
+        if open_for_registrations_session
+          Date.parse(open_for_registrations_session.startDate).strftime('%d/%m/%Y')
+        elsif upcoming_date
+          upcoming_date.strftime('%d/%m/%Y')
+        else
+          I18n.t('views.programs.upcoming_tag')
+        end
       end
     end
   end
