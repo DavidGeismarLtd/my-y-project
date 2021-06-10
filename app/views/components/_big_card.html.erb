@@ -54,7 +54,7 @@
     </div>
 
     <div class='flex mt-6'>
-      <% program.skills.each do |skill| %>
+      <% program.skills.limit(4).each do |skill| %>
         <%= render partial: 'shared/tag', locals: { skill: skill, klasses: 'active-tag' } %>
       <% end %>
     </div>
