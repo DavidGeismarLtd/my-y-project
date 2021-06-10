@@ -104,7 +104,7 @@
       <div class="mb-8">
         <div class="uppercase tracking-wide text-gray-700 font-bold text-sm"><%= @program.title %></div>
         <% @program.courses_programs&.order(:position).each do |course_program| %>
-          <div class="<%= preview_classes(course_program) %> program-course my-2 small p-2" data-preview-url='<%=course_program.preview_video_url %>'>
+          <div class="<%= preview_classes(course_program) %> program-course my-2 small p-2" data-preview-url='<%=course_program.preview_video_url %>?rel=1&enablejsapi=1'>
             <span><%= course_program.yunoo_title %></span>
             <% if course_program.preview_video_url.present?%>
               <i class="fas fa-play"></i>

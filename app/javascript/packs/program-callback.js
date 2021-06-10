@@ -12,18 +12,13 @@ document.addEventListener("turbolinks:load", () => {
   })
 });
 
-var stopVideo = function ( ) {
-	var iframe = document.getElementById( '#video-preview-iframe');
-	if ( iframe ) {
-    iframe[0].contentWindow.postMessage('{"event":"command","func":"' + 'stopVideo' + '","args":""}', '*');
-	}
-};
-
 document.addEventListener("turbolinks:load", () => {
+
   const closeModal = () => {
-    stopVideo();
+    document.getElementById('video-preview-iframe').src = ''
     document.getElementById("video-preview-modal").classList.add('hidden');
   }
+
   document.getElementById("video-preview-modal-close").addEventListener("click", closeModal)
   document.addEventListener("keyup", (event) => {
     if(!document.getElementById("video-preview-modal").classList.contains("hidden") && event.keyCode === 27 && event.isComposing === false) closeModal();
