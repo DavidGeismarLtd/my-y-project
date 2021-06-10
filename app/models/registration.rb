@@ -34,7 +34,7 @@ class Registration < ApplicationRecord
   def add_user_to_session
     lms_client.add_user_to_session(
       session._id,
-      ERB::Util.url_encode(user.email)
+      ERB::Util.url_encode(user.lms_email)
     )
   end
 

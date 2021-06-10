@@ -34,7 +34,6 @@ RSpec.describe 'Visit catalog', type: :feature do
 
   context 'with draft programs with product' do
     it 'displays 0 programs' do
-      binding.pry
       create_list(
         :program,
         5,
