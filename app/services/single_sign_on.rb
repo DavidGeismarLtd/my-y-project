@@ -8,7 +8,7 @@ module SingleSignOn
     end
 
     def url
-      "#{lms_base_url}search/learningItems?company=#{lms_company_id}&jwt=#{token}"
+      "#{lms_base_url}search/learningItems?&learningitem=programSessions&learningitem=paths&sortOrder=mostRecent&company=#{lms_company_id}&jwt=#{token}"
     end
 
     private
