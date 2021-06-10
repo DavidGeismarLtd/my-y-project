@@ -4,7 +4,7 @@ class ProgramsController < ApplicationController
   protect_from_forgery except: [:search]
 
   def index
-    @skills = Skill.all
+    @skills = Skill.most_used(2)
     @featured_skill = Skill.find_by(id: params[:skill])
     @programs = scoped_programs
     editables_config = {
@@ -24,7 +24,6 @@ class ProgramsController < ApplicationController
     @filtered_programs = Program.visible
     if filters.present?
       skill_ids = Skill.find_by_id(filters)
-      binding.pry
       @filtered_programs = Program
                            .joins(:programs_skills)
                            .where(

@@ -223,6 +223,8 @@ en:
     attributes:
        <<: *commons
   menu:
+    all_programs: All Courses
+    categories: Catégories
     admin_space: Settings
     trainings: Courses
     profile: Profile

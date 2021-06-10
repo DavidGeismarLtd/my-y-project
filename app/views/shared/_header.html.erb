@@ -8,31 +8,21 @@
       <% end %>
       <% if Skill.count > 0 %>
         <div class="hidden md:block ml-6 dropdown relative header-link" data-target-id="categories-dropdown">
-          <%= link_to I18n.t('menu.trainings'), programs_path %>
-          <%= render partial: 'shared/dropdown_categories' %>
+          <%= link_to I18n.t('menu.categories'), programs_path %>
+          <%= render partial: 'shared/dropdown_categories', locals: { skills: @skills } %>
         </div>
       <% end %>
-      <% if params[:action] == 'index' && params[:controller] == 'programs'%>
+      <% if params[:action] == 'index' && params[:controller] == 'programs' && !params[:skill]%>
         <%= render 'shared/search_bar' %>
+      <% end %>
+      <% if params[:skill]%>
+        <%= link_to I18n.t('menu.all_programs'), programs_path, class: 'uppercase hidden md:block' %>
       <% end %>
       <div id="open-mobile-menu" class="lg:hidden">
         <svg width="18" height="15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 13.5h16M1 1.5h16H1zm0 6h16H1z" stroke="#454545" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
       <div class="hidden lg:flex justify-around items-center">
         <div id="header-navigation" class="flex justify-around items-center">
-          <% if current_tenant&.has_active_site? %>
-            <div class="dropdown relative header-link" data-target-id="about-items">
-              <%= I18n.t('menu.about') %>
-              <%= render partial: 'shared/dropdown', locals: { partial_id: "about-items", items: about_pages_with_path } %>
-            </div>
-          <% end %>
-
-          <% if current_tenant&.has_active_site? %>
-            <div class="dropdown relative header-link" data-target-id="help-items">
-              <%= I18n.t('menu.help') %>
-              <%= render partial: 'shared/dropdown', locals: { partial_id: "help-items", items: help_pages_with_path } %>
-            </div>
-          <% end %>
           <% if current_tenant&.is_premium? %>
             <div class="dropdown relative header-link" data-target-id="account-items">
               <svg class="text-brand-500 stroke-current h-8 w-8" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">

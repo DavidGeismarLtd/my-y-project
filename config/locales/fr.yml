@@ -285,6 +285,8 @@ fr:
     attributes:
        <<: *commons
   menu:
+    all_programs: Toutes les Formations
+    categories: Catégories
     admin_space: Espace Admin
     trainings: formations
     financing: financement
