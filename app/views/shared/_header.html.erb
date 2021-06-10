@@ -9,7 +9,7 @@
       <% if Skill.count > 0 %>
         <div class="hidden md:block ml-6 dropdown relative header-link" data-target-id="categories-dropdown">
           <%= link_to I18n.t('menu.categories'), programs_path %>
-          <%= render partial: 'shared/dropdown_categories', locals: { skills: @skills } %>
+          <%= render partial: 'shared/dropdown_categories', locals: { categories: @categories } %>
         </div>
       <% end %>
       <% if params[:action] == 'index' && params[:controller] == 'programs' && !params[:skill]%>

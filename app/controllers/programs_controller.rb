@@ -4,7 +4,6 @@ class ProgramsController < ApplicationController
   protect_from_forgery except: [:search]
 
   def index
-    @skills = Skill.most_used(2)
     @featured_skill = Skill.find_by(id: params[:skill])
     @programs = scoped_programs
     editables_config = {

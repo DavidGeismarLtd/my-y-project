@@ -4,6 +4,7 @@
 class ApplicationController < ActionController::Base
   set_current_tenant_through_filter
   before_action :set_current_tenant_by_subdomain_and_domain, unless: -> { base_app(request) }
+  before_action :set_categories
   around_action :set_locale
   before_action :set_global_editables, unless: -> { base_app(request) }
   before_action :store_user_location!, if: :storable_location?
@@ -110,6 +111,10 @@ class ApplicationController < ActionController::Base
     return accept_language if %w[fr en].include?(accept_language)
 
     'fr'
+  end
+
+  def set_categories
+    @categories = Skill.most_used(2)
   end
 
   def store_user_location!

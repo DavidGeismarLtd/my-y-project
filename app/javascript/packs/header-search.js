@@ -18,13 +18,13 @@ document.addEventListener("turbolinks:load", () => {
   })
 
   const updateHeader = () => {
-    logo.classList.toggle('hidden');
-    burgermenu.classList.toggle('hidden');
+    // logo.classList.toggle('hidden');
+    // burgermenu.classList.toggle('hidden');
     classToggle(headerSearchInputMobile, 'w-0', 'z-10', 'header-search')
     classToggle(searchIconMobile, 'hidden', 'z-10')
     classToggle(closeSearch, 'hidden', 'z-10')
   }
-  
+
   searchIconMobile.addEventListener('click', () => {
     classToggle(programHero, 'opacity-0', '-mb-64')
     updateHeader()
