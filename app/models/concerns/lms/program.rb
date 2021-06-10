@@ -6,22 +6,14 @@ module Lms
   module Program
     BASE_IMG_URL = 'https://app.360learning.com/api/medias/program/template'
     extend ActiveSupport::Concern
+    include Resource
+
     class_methods do
-      def tenant(account_id)
-        return Account.find(account_id) if account_id
-
-        ActsAsTenant.current_tenant
-      end
-
       def import_from_360(account_id = nil)
         ActsAsTenant.current_tenant = tenant(account_id) if account_id
         ActsAsTenant.current_tenant
                     .lms_client
                     .program_templates
-      end
-
-      def learning_company_id
-        ActsAsTenant.current_tenant.global_config.learning_company_id
       end
 
       def create_or_update_from_360(lms_program)

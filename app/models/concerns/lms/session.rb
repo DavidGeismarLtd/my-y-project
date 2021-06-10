@@ -4,6 +4,8 @@ module Lms
   # import/sync methods for programs
   module Session
     extend ActiveSupport::Concern
+    include Resource
+
     def lms_access_url
       tenant_lms_base_url = ActsAsTenant.current_tenant.global_config.lms_base_url
       lms_base_url = 'https://app.360learning.com/'
@@ -13,12 +15,6 @@ module Lms
     end
 
     class_methods do
-      def tenant(account_id)
-        return Account.find(account_id) if account_id
-
-        ActsAsTenant.current_tenant
-      end
-
       def import_from_360(account_id = nil)
         ActsAsTenant.current_tenant = tenant(account_id) if account_id
 
