@@ -29,13 +29,6 @@ module Lms
         group.update!(attributes)
         group
       end
-
-      def find_by_lms_id(lms_group_id)
-        where(
-          'lms_data @> ?',
-          { _id: lms_group_id }.to_json
-        ).first
-      end
     end
   end
 end

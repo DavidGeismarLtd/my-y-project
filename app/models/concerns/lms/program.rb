@@ -74,13 +74,6 @@ module Lms
         find_by_lms_id(lms_program_session.programTemplate)
       end
 
-      def find_by_lms_id(lms_program_id)
-        where(
-          'lms_data @> ?',
-          { _id: lms_program_id }.to_json
-        ).first
-      end
-
       def sanitize_description(lms_description)
         ActionView::Base.full_sanitizer.sanitize(lms_description)
       end

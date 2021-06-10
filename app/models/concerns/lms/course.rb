@@ -29,13 +29,6 @@ module Lms
         course.update!(attributes)
         course
       end
-
-      def find_by_lms_id(lms_course_id)
-        where(
-          'lms_data @> ?',
-          { _id: lms_course_id }.to_json
-        ).first
-      end
     end
   end
 end
