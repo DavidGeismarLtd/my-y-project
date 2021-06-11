@@ -9,6 +9,8 @@ document.addEventListener("turbolinks:load", () => {
   const programList = document.getElementById('program-list')
   const closeSearch = document.getElementById('close-search')
   const searchIconMobile = document.getElementById('header-search-icon-mobile')
+  const hearderMobile = document.getElementById('header-mobile-search')
+
   headerSearchInputDesktop.addEventListener('focus', () => {
     classToggle(programHero, 'opacity-0', '-mb-64')
   })
@@ -20,7 +22,7 @@ document.addEventListener("turbolinks:load", () => {
   const updateHeader = () => {
     // logo.classList.toggle('hidden');
     // burgermenu.classList.toggle('hidden');
-    classToggle(headerSearchInputMobile, 'w-0', 'z-10', 'header-search')
+    classToggle(hearderMobile, '-mt-16')
     classToggle(searchIconMobile, 'hidden', 'z-10')
     classToggle(closeSearch, 'hidden', 'z-10')
   }

@@ -385,6 +385,9 @@ fr:
   callback_form_submission:
     success: 'Votre message a bien été envoyé à notre équipe, nous reviendrons vers vous rapidement'
   views:
+    header:
+      search_input:
+        placeholder: Rechercher des formations
     devise:
       passwords:
         new:
