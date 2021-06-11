@@ -270,6 +270,9 @@ fr:
       product:
         one: Produit
         other: Produits
+      ticket:
+        one: Demande
+        other: Demandes
       author:
         one: Formateur
         other: Formateurs
@@ -277,8 +280,8 @@ fr:
         one: FAQ
         other: FAQs
       registration:
-        one: Inscription
-        other: Inscriptions
+        one: Achat
+        other: Achats
     attributes:
        <<: *commons
   menu:

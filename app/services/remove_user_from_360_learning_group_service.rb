@@ -3,7 +3,7 @@ class RemoveUserFrom360LearningGroupService
     def call(program:, user:)
       current_tenant.lms_client.remove_user_from_group(
         program.group.lms_data['_id'],
-        user.email
+        user.lms_email
       )
     end
   end

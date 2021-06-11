@@ -10,6 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
+
 ActiveRecord::Schema.define(version: 2021_06_09_130947) do
 
   # These are extensions that must be enabled in order to support this database
@@ -394,6 +395,7 @@ ActiveRecord::Schema.define(version: 2021_06_09_130947) do
     t.datetime "confirmation_sent_at"
     t.bigint "account_id"
     t.string "learning_360_creation_status"
+    t.string "lms_email"
     t.index ["account_id"], name: "index_users_on_account_id"
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["email"], name: "index_users_on_email", unique: true

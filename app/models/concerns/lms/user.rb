@@ -10,7 +10,7 @@ module Lms
     end
 
     def find_on_360
-      response = lms_client.get_user(email)
+      response = lms_client.get_user(lms_email)
       update(
         learning_360_id: response&._id
       )
@@ -34,7 +34,7 @@ module Lms
 
     def create_or_invite_user_params(session = nil)
       base = {
-        mail: email,
+        mail: lms_email,
         firstName: first_name,
         lastName: last_name,
         sendCredentials: 'true',

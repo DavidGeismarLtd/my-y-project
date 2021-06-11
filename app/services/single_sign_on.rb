@@ -8,7 +8,7 @@ module SingleSignOn
     end
 
     def url
-      "#{lms_base_url}search/learningItems?company=#{lms_company_id}&jwt=#{token}"
+      "#{lms_base_url}search/learningItems?&learningitem=programSessions&learningitem=paths&sortOrder=mostRecent&company=#{lms_company_id}&jwt=#{token}"
     end
 
     private
@@ -41,7 +41,7 @@ module SingleSignOn
         # compusory fields
         iat: DateTime.now.to_i,
         jti: user.id,
-        email: user.email,
+        email: user.lms_email_alias,
         expiresIn: exp
       }
       JWT.encode payload, sso_secret, 'HS256', { typ: 'JWT' }

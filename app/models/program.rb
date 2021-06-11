@@ -23,7 +23,9 @@ class Program < ApplicationRecord
   has_one_attached :image_cover
   belongs_to :author
   with_options(on: %i[published upcoming]) do |published|
-    published.validates :headline, :description, :duration_in_hours, presence: true
+    published.validates :duration_in_hours, presence: true
+    published.validates_length_of :headline, minimum: 5, maximum: 200, allow_blank: false
+    published.validates_length_of :description, minimum: 5, maximum: 900, allow_blank: false
   end
   with_options(on: %i[published draft upcoming]) do |draft|
     draft.validates_length_of :title, maximum: 100
