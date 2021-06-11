@@ -14,17 +14,24 @@ describe ProgramDecorator do
         end
       end
       context 'with upcoming date' do
-        let(:program) { create(:program, :upcoming, upcoming_date: Date.parse('23/12/2020'), account: account)}
+        let(:program) do
+          create(
+            :program,
+            :upcoming,
+            upcoming_date: Date.new(2020, 12, 23),
+            account: account
+          )
+        end
         it 'should return the upcoming cta with the upcoming date' do
           subject = ProgramDecorator.new(program)
           cta = subject.program_cta('test-class', 'test-id')
-          expect(cta).to have_text('À partir de 23. déc. 2020')
+          expect(cta).to have_text('À partir du 23. déc. 2020')
         end
       end
     end
     context 'published' do
       context 'with no direct product and no session with product' do
-        let(:program) { create(:program, :published, account: account)}
+        let(:program) { create(:program, :published, account: account) }
         it 'should return the upcoming cta' do
           subject = ProgramDecorator.new(program)
           cta = subject.program_cta('test-class', 'test-id')

@@ -53,6 +53,7 @@ show_page:
     - present_session_subscription_mode
     - upcoming_date
     - program_recommandation
+    - courses_programs
     - present_active_product
     - present_active_product
   premium:
@@ -71,6 +72,7 @@ show_page:
     - upcoming_date
     - program_recommandation
     - present_active_product
+    - courses_programs
   site:
     - featured
 form:

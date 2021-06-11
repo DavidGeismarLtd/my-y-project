@@ -90,6 +90,7 @@ en:
       endDate: End date
       argument_ids: Arguments
     program:
+      courses_programs: Courses
       image_cover: Image Cover
       present_session_subscription_mode: Registration mode
       program_recommandation: Program recommandation
@@ -144,6 +145,11 @@ en:
       answer: Answer
       question: Question
       position: Position
+    courses_program:
+      program_id: Program
+      course_id: Course
+      yunoo_title: Yunoo title
+      preview_video_url: Video Preview (URL embedded youtube)
     product:
       price: Price (in units)
       deprecated: Deprecated
@@ -196,6 +202,9 @@ en:
       argument:
         one: Selling point
         other: Selling points
+      courses_program:
+        one: Course
+        other: Courses
       product:
         one: Product
         other: Products

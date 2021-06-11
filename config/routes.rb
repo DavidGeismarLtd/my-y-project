@@ -58,6 +58,7 @@ Rails.application.routes.draw do
     end
     resources :sessions
     # resources :groups
+    resources :courses_programs
     resources :group_items
     resources :products
     resources :authors

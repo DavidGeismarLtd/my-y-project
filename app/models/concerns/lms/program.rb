@@ -6,13 +6,9 @@ module Lms
   module Program
     BASE_IMG_URL = 'https://app.360learning.com/api/medias/program/template'
     extend ActiveSupport::Concern
+    include Resource
+
     class_methods do
-      def tenant(account_id)
-        return Account.find(account_id) if account_id
-
-        ActsAsTenant.current_tenant
-      end
-
       def import_from_360(account_id = nil)
         ActsAsTenant.current_tenant = tenant(account_id) if account_id
         ActsAsTenant.current_tenant
@@ -20,14 +16,11 @@ module Lms
                     .program_templates
       end
 
-      def learning_company_id
-        ActsAsTenant.current_tenant.global_config.learning_company_id
-      end
-
       def create_or_update_from_360(lms_program)
         existing_zed_program = find_by_lms_id(lms_program._id)
         if existing_zed_program
           existing_zed_program.update_attribute('lms_data', lms_program)
+          create_courses_program(existing_zed_program)
         else
           create_from_360(lms_program)
         end
@@ -48,17 +41,21 @@ module Lms
           height: dimensions[1]
         }
         program.save!(context: :import)
-        # begin
-        #   lms_default_image = URI.open(
-        #     "https://app.360learning.com/api/medias/program/template/#{lms_program._id}?company=#{learning_company_id}"
-        #   )
-        #   program.image_cover.attach(
-        #     io: lms_default_image,
-        #     filename: 'default'
-        #   )
-        # rescue Errno::ENOENT, SocketError => e
-        #   binding.pry
-        # end
+        create_courses_program(program)
+      end
+
+      def create_courses_program(program)
+        program.elements.each_with_index do |element, index|
+          course = ::Course.find_by_lms_id(element['_id'])
+          next unless course
+
+          ::CoursesProgram.create(
+            position: index,
+            yunoo_title: course.name,
+            course_id: course.id,
+            program_id: program.id
+          )
+        end
       end
 
       def find_or_create_author(lms_program)
@@ -75,13 +72,6 @@ module Lms
         return unless lms_program_session
 
         find_by_lms_id(lms_program_session.programTemplate)
-      end
-
-      def find_by_lms_id(lms_program_id)
-        where(
-          'lms_data @> ?',
-          { _id: lms_program_id }.to_json
-        ).first
       end
 
       def sanitize_description(lms_description)

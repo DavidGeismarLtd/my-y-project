@@ -3,8 +3,8 @@
 FactoryBot.define do
   factory :program do
     sequence(:title) { |n| "Formation #{n}" }
-    association :author
-    # association :account
+    author
+    account
     session_subscription_mode { 'sliding' }
     headline { Faker::Company.bs }
     description { Faker::Company.bs }

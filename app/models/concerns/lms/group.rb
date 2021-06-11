@@ -4,13 +4,8 @@ module Lms
   # import/sync methods for groups
   module Group
     extend ActiveSupport::Concern
+    include Resource
     class_methods do
-      def tenant(account_id)
-        return Account.find(account_id) if account_id
-
-        ActsAsTenant.current_tenant
-      end
-
       def import_from_360(account_id = nil)
         ActsAsTenant.current_tenant = tenant(account_id) if account_id
 
@@ -33,13 +28,6 @@ module Lms
 
         group.update!(attributes)
         group
-      end
-
-      def find_by_lms_id(lms_group_id)
-        where(
-          'lms_data @> ?',
-          { _id: lms_group_id }.to_json
-        ).first
       end
     end
   end

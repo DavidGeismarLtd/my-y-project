@@ -10,7 +10,8 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_06_06_065225) do
+
+ActiveRecord::Schema.define(version: 2021_06_09_130947) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -150,6 +151,25 @@ ActiveRecord::Schema.define(version: 2021_06_06_065225) do
     t.boolean "featured", default: false
     t.bigint "account_id"
     t.index ["account_id"], name: "index_authors_on_account_id"
+  end
+
+  create_table "courses", force: :cascade do |t|
+    t.jsonb "lms_data", default: "{}", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["lms_data"], name: "index_courses_on_lms_data", using: :gin
+  end
+
+  create_table "courses_programs", force: :cascade do |t|
+    t.bigint "course_id", null: false
+    t.bigint "program_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.integer "position"
+    t.string "yunoo_title"
+    t.string "preview_video_url"
+    t.index ["course_id"], name: "index_courses_programs_on_course_id"
+    t.index ["program_id"], name: "index_courses_programs_on_program_id"
   end
 
   create_table "editable_fields", force: :cascade do |t|
@@ -389,6 +409,8 @@ ActiveRecord::Schema.define(version: 2021_06_06_065225) do
   add_foreign_key "app_options_subscriptions", "accounts"
   add_foreign_key "app_options_subscriptions", "app_options"
   add_foreign_key "app_styles", "accounts"
+  add_foreign_key "courses_programs", "courses"
+  add_foreign_key "courses_programs", "programs"
   add_foreign_key "editable_fields", "pages"
   add_foreign_key "group_items", "accounts"
   add_foreign_key "group_items", "groups"

@@ -103,12 +103,16 @@
       <h2 class="heading2"><%= I18n.t('views.programs.show.course_modules') %></h2>
       <div class="mb-8">
         <div class="uppercase tracking-wide text-gray-700 font-bold text-sm"><%= @program.title %></div>
-        <% @program.elements&.each do |element| %>
-          <div class="bg-gray-200 my-2 small p-2"><%= element["title"] %></div>
+        <% @program.courses_programs&.order(:position).each do |course_program| %>
+          <div class="<%= preview_classes(course_program) %> program-course my-2 small p-2" data-preview-url='<%=course_program.preview_video_url %>?rel=1&enablejsapi=1'>
+            <span><%= course_program.yunoo_title %></span>
+            <% if course_program.preview_video_url.present?%>
+              <i class="fas fa-play"></i>
+            <% end %>
+          </div>
         <% end %>
       </div>
     </div>
-
     <!-- Recommandation ---->
     <div class="w-full lg:w-1/3 order-6">
       <div class="lg:ml-4">
@@ -133,6 +137,7 @@
     program_id: @program.id
   }
 %>
+<%= render partial: 'components/video_preview_modal' %>
 <% if @program.selectable? %>
   <%= render partial: 'components/select_session_modal',
     locals: {
@@ -140,6 +145,7 @@
       sessions: @program.open_for_registrations_sessions
     } %>
 <% end %>
+
 <% content_for :head do %>
   <%= javascript_pack_tag('buy_me_on_scroll_program', 'data-turbolinks-track': 'reload' ) %>
   <script src="https://js.stripe.com/v3/"></script>

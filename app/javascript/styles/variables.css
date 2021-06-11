@@ -24,6 +24,9 @@
   color: var(--text-color-on-gradient);
 }
 
+.bg-primary {
+  background: var(--btn-primary-background-color);
+}
 .btn-primary {
   background: var(--btn-primary-background-color);
   color: var(--btn-primary-text-color);
