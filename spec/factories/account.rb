@@ -5,7 +5,6 @@ FactoryBot.define do
     subdomain { 'random' }
     domain { 'lvh.me' }
     email { Faker::Internet.email }
-
     trait :with_global_config do
       after(:create) do |account|
         create(
