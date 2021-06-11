@@ -146,25 +146,6 @@
     } %>
 <% end %>
 
-<!-- <script>
-  $(document).ready(function() {
-  autoPlayYouTubeModal();
-});
-
-function autoPlayYouTubeModal() {
-  var trigger = $('.trigger');
-  trigger.click(function(e) {
-    e.preventDefault();
-    var theModal = $(this).data("target");
-    var videoSRC = $(this).attr("src");
-    var videoSRCauto = videoSRC + "?autoplay=1";
-    $(theModal + ' iframe').attr('src', videoSRCauto);
-    $(theModal).on('hidden.bs.modal', function(e) {
-      $(theModal + ' iframe').attr('src', '');
-    });
-  });
-};
-</script> -->
 <% content_for :head do %>
   <%= javascript_pack_tag('buy_me_on_scroll_program', 'data-turbolinks-track': 'reload' ) %>
   <script src="https://js.stripe.com/v3/"></script>
