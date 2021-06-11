@@ -26,7 +26,6 @@ document.addEventListener("turbolinks:load", () => {
     axios.post('/programs/search.js', {
       programs: {
         searchTerm: searchField.value,
-        activeFilters: [ skillParam() ]
       }
     })
     .then(function (response) {

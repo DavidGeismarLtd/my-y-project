@@ -19,17 +19,7 @@ class ProgramsController < ApplicationController
 
   def search
     search_term = params[:programs][:searchTerm]
-    filters = params[:programs][:activeFilters]
     @filtered_programs = Program.visible
-    if filters.present?
-      skill_ids = Skill.find_by_id(filters)
-      @filtered_programs = Program
-                           .joins(:programs_skills)
-                           .where(
-                             'programs_skills.skill_id IN (?)',
-                             skill_ids
-                           )
-    end
     if search_term.present?
       query = 'title ILIKE ? '\
         'OR description ILIKE ? '\
