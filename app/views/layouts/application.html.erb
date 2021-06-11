@@ -28,6 +28,11 @@
   </head>
 
   <body>
+    <style>
+      .light-bg-primary {
+        background: <%= hex_color_to_rgba(current_tenant&.app_style.btn_primary_background_color, 0.05) %>
+      }
+    </style>
     <%= render 'layouts/style_config' %>
     <%= render 'shared/header' %>
     <%= render 'components/mobile_menu' %>
