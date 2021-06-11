@@ -13,10 +13,18 @@ document.addEventListener("turbolinks:load", () => {
   const heroTitle = document.getElementById('hero-title')
   headerSearchInputDesktop.addEventListener('focus', () => {
     classToggle(programHero, 'opacity-0', '-mb-64')
+    classToggle(heroTitle, 'hidden')
+  })
+
+  headerSearchInputMobile.addEventListener('blur', () => {
+    classToggle(heroTitle, 'hidden')
+    classToggle(programHero, 'opacity-0', '-mb-64')
+    updateHeader()
   })
 
   headerSearchInputDesktop.addEventListener('blur', () => {
     classToggle(programHero, 'opacity-0', '-mb-64')
+    classToggle(heroTitle, 'hidden')
   })
 
   const updateHeader = () => {
@@ -28,8 +36,8 @@ document.addEventListener("turbolinks:load", () => {
   }
 
   searchIconMobile.addEventListener('click', () => {
-    classToggle(heroTitle, 'hidden')
     classToggle(programHero, 'opacity-0', '-mb-64')
+    classToggle(heroTitle, 'hidden')
     updateHeader()
     headerSearchInputMobile.focus();
   })

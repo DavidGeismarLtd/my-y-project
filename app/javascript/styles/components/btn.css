@@ -1,5 +1,5 @@
 .btn {
-  @apply block text-center uppercase rounded-lg shadow-lg tracking-wide px-8 py-4 font-bold cursor-pointer;
+  @apply block text-center uppercase rounded-lg shadow-lg tracking-wide px-5 py-3 md:px-8 md:py-4 font-bold cursor-pointer;
 }
 
 .btn-sm {
