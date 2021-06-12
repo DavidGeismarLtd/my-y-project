@@ -18,8 +18,9 @@ as defined by the routes in the `admin/` namespace
       )
   %>
   <% website_only_resources = %w[faq_items] %>
+  <% sidebar_no_display = %w[courses_programs] %>
   <% Administrate::Namespace.new(namespace).resources_with_index_route.each do |resource| %>
-  <% unless website_only_resources.include?(resource) && !current_tenant.has_active_site? %>
+  <% unless (website_only_resources.include?(resource) || sidebar_no_display.include?(resource)) && !current_tenant.has_active_site? %>
     <%= link_to(
       display_resource_name(resource),
       resource_index_route(resource),
