@@ -14,6 +14,11 @@ Ask for .env file, create a .env.local, .env.test
 
 heroku pg:pull postgresql-polished-03301 ecommmerce_saas_multitenant_development -a e-commerce-360-multitenant
 
+# pull back staging db
+
+heroku pg:pull postgresql-spherical-20492 ecommmerce_saas_multitenant_development -a e-commerce-360-staging
+
+
 # To debug pipelines locally
 
 heroku ci:debug
