@@ -14,15 +14,8 @@ document.addEventListener("turbolinks:load", () => {
     insertLoader();
     searchProgramsRequest(searchField);
   }
-
-  const skillParam = () => {
-    var url_string = window.location.href;
-    var url = new URL(url_string);
-    console.log(url)
-    url.searchParams.get("skill");
-  }
+  
   const searchProgramsRequest = (searchField) => {
-    console.log(skillParam())
     axios.post('/programs/search.js', {
       programs: {
         searchTerm: searchField.value,
