@@ -1,0 +1,40 @@
+<% if programs.count >= 5 %>
+  <div class="min-h-24 boxed grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    <% programs.each do |program| %>
+      <div class="z-20">
+        <%= render partial: 'components/small_card', locals: { program: program, cta_text: I18n.t('program_card.cta_text'), cta_path: program_path(program), cta_target: nil } %>
+      </div>
+    <% end %>
+  </div>
+<% elsif programs.blank? %>
+  <div class="min-h-24 boxed grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-4 min">
+    <div class="big-card mb-8 lg:flex lg:flex-col mx-auto">
+      <% if current_administrator %>
+        <h1 class="heading1 mb-16"><%= I18n.t('views.programs.index.admin.no_programs.title') %></h1>
+        <p class='text-lg'><%= I18n.t('views.programs.index.admin.no_programs.subtitle') %> <%= link_to I18n.t('menu.admin_space'), admin_root_path, class: 'underline' %> </p>
+        <p class='text-lg'> <%= I18n.t('views.programs.index.admin.no_programs.message') %></p>
+      <% else %>
+        <h1 class="heading2 mb-16"><%= I18n.t('views.programs.index.customer.no_programs.subtitle') %></h1>
+        <p class='text-lg'><%= I18n.t('views.programs.index.customer.no_programs.message') %></p>
+      <% end %>
+  </div>
+  </div>
+<% else %>
+  <div class="min-h-24 boxed grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-4 min">
+    <% programs.each do |program| %>
+      <div class="block md:hidden z-20">
+        <%= render partial: 'components/small_card', locals: { program: program, cta_text: I18n.t('program_card.cta_text'), cta_path: program_path(program), cta_target: nil } %>
+      </div>
+      <div class="hidden md:block z-20">
+        <%= render partial: 'components/big_card',
+            locals: {
+              program: program,
+              cta_text: I18n.t('program_card.cta_text'),
+              cta_path: program_path(program),
+              target: nil
+            }
+        %>
+      </div>
+    <% end %>
+  </div>
+<% end %>

@@ -13,9 +13,17 @@
     <!--CATEGORY-->
     <div class="p-6 sm:p-8">
       <%# program.program_starting_date_tag%>
-      <div class="tag accent-tag mx-1 mb-3">
-        <%= program.program_price_format %>
+      <div class="flex justify-between">
+        <div class="tag accent-tag mx-1 mb-3">
+          <%= program.program_price_format %>
+        </div>
+        <div class='flex'>
+          <% program.skills.limit(2).each do |skill| %>
+            <%= render partial: 'shared/tag', locals: { skill: skill, klasses: 'active-tag' } %>
+          <% end %>
+        </div>
       </div>
+
 
       <!--TITLE-->
       <div class="h-18 mb-4 flex">

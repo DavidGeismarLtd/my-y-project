@@ -113,15 +113,15 @@ if !Rails.env.production?
     )
   end
 
-  app_option_website = AppOption.create!(
-    name: 'website',
-    price: 79,
-  )
+  # app_option_website = AppOption.create!(
+  #   name: 'website',
+  #   price: 79,
+  # )
 
-  premium_with_site_subscription = AppOptionsSubscription.create!(
-    account_id: Account.find_by_name('premium-test').id,
-    app_option_id: app_option_website.id
-  )
+  # premium_with_site_subscription = AppOptionsSubscription.create!(
+  #   account_id: Account.find_by_name('premium-test').id,
+  #   # app_option_id: app_option_website.id
+  # )
 
   SuperAdmin.create!(
     {

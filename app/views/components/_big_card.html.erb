@@ -52,6 +52,13 @@
     <div class="prose h-full max-w-prose trunc trunc-10">
       <%= sanitize program.description %>
     </div>
+
+    <div class='flex mt-6'>
+      <% program.skills.limit(4).each do |skill| %>
+        <%= render partial: 'shared/tag', locals: { skill: skill, klasses: 'active-tag' } %>
+      <% end %>
+    </div>
+
   </div>
 </div>
 <div class="lg:hidden">

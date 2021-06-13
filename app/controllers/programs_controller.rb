@@ -1,10 +1,11 @@
 class ProgramsController < ApplicationController
-  skip_before_action :authenticate_user!, only: %i[show index]
+  skip_before_action :authenticate_user!, only: %i[show index search]
   before_action :set_callback_form_submission, only: [:show]
-
-  helper_method :programs
+  protect_from_forgery except: [:search]
 
   def index
+    @featured_skill = Skill.find_by(id: params[:skill])
+    @programs = scoped_programs
     editables_config = {
       value: Page.find_by_name('catalogue').editable_fields
     }
@@ -16,11 +17,37 @@ class ProgramsController < ApplicationController
     @recommendation = @program.program_recommandation&.decorate
   end
 
-  def programs
-    visible_programs.decorate.uniq
+  def search
+    search_term = params[:programs][:searchTerm]
+    @filtered_programs = Program.visible
+    if search_term.present?
+      query = 'title ILIKE ? '\
+        'OR description ILIKE ? '\
+        'OR headline ILIKE ?'
+      @filtered_programs = @filtered_programs.where(
+        query,
+        "%#{search_term}%",
+        "%#{search_term}%",
+        "%#{search_term}%"
+      )
+    end
+    @filtered_programs = @filtered_programs.decorate.uniq
   end
 
   private
+
+  def scoped_programs
+    if params[:skill]
+      @programs = Program
+                  .joins(:programs_skills)
+                  .where('programs_skills.skill_id': params[:skill])
+                  .visible
+                  .decorate
+                  .uniq
+    else
+      visible_programs.decorate.uniq
+    end
+  end
 
   def visible_programs
     @visible_programs ||= Program.visible

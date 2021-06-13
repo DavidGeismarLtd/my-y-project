@@ -285,6 +285,8 @@ fr:
     attributes:
        <<: *commons
   menu:
+    all_programs: Toutes les Formations
+    categories: Catégories
     admin_space: Espace Admin
     trainings: formations
     financing: financement
@@ -383,6 +385,9 @@ fr:
   callback_form_submission:
     success: 'Votre message a bien été envoyé à notre équipe, nous reviendrons vers vous rapidement'
   views:
+    header:
+      search_input:
+        placeholder: Rechercher des formations
     devise:
       passwords:
         new:
@@ -446,6 +451,7 @@ fr:
       next_session_tag: Prochaine session le
       upcoming_tag: À venir
       index:
+        featured_category: 'Formations en %{category}'
         admin:
           no_programs:
             subtitle: Rendez-vous dans votre

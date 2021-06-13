@@ -111,6 +111,9 @@ module.exports = {
       ...theme('colors'),
       default: theme('colors.gray.300', 'currentColor'),
     }),
+    transitionProperty: {
+      'width': 'width'
+    },
     borderOpacity: theme => theme('opacity'),
     borderRadius: {
       none: '0',

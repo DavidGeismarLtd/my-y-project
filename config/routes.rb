@@ -111,7 +111,9 @@ Rails.application.routes.draw do
 
   resources :stripe_sessions, only: [:create]
   resources :editable_fields, only: [:update]
-  resources :programs, only: %i[index show]
+  resources :programs, only: %i[index show] do
+     post '/search', on: :collection, to: 'programs#search'
+  end
   match '/checkout', to: 'funnels#checkout', via: %i[get post]
   get '/thank-you', to: 'static_pages#thank_you', as: 'thank_you'
   get '/stripe_account_links/generate', to: 'stripe_account_links#generate_link', as: :generate_stripe_account_link
