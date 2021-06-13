@@ -16,20 +16,12 @@ document.addEventListener("turbolinks:load", () => {
     classToggle(heroTitle, 'hidden')
   })
 
-  headerSearchInputMobile.addEventListener('blur', () => {
-    classToggle(heroTitle, 'hidden')
-    classToggle(programHero, 'opacity-0', '-mb-64')
-    updateHeader()
-  })
-
   headerSearchInputDesktop.addEventListener('blur', () => {
     classToggle(programHero, 'opacity-0', '-mb-64')
     classToggle(heroTitle, 'hidden')
   })
 
   const updateHeader = () => {
-    // logo.classList.toggle('hidden');
-    // burgermenu.classList.toggle('hidden');
     classToggle(hearderMobile, '-mt-16')
     classToggle(searchIconMobile, 'hidden', 'z-10')
     classToggle(closeSearch, 'hidden', 'z-10')

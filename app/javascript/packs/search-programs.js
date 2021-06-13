@@ -3,7 +3,6 @@ import { debounce, loaderTemplate } from './utilities';
 
 document.addEventListener("turbolinks:load", () => {
   let searchFields = document.getElementsByClassName("search-programs");
-  let activeFilters = document.getElementsByClassName('active-filter-tag')
 
   let programList = document.getElementById('program-list')
 
@@ -14,7 +13,7 @@ document.addEventListener("turbolinks:load", () => {
     insertLoader();
     searchProgramsRequest(searchField);
   }
-  
+
   const searchProgramsRequest = (searchField) => {
     axios.post('/programs/search.js', {
       programs: {
