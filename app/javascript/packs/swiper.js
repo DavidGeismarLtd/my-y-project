@@ -29,9 +29,9 @@ document.addEventListener("turbolinks:load", function(event) {
   });
 
   const swiperMobile = new Swiper('.swiper-container-mobile', {
-    autoplay: {
-      delay: 5000,
-    },
+    // autoplay: {
+    //   delay: 5000,
+    // },
     slidesPerView: 1,
     spaceBetween: 20,
     // Navigation arrows
@@ -41,7 +41,7 @@ document.addEventListener("turbolinks:load", function(event) {
     },
     breakpoints: {
       640: {
-        slidesPerView: 2,
+        slidesPerView: 1,
       },
     }
   });

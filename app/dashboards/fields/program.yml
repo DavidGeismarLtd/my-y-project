@@ -72,6 +72,7 @@ show_page:
     - program_recommandation
     - present_active_product
     - courses_programs
+    - programs_skills
   site:
     - featured
 form:

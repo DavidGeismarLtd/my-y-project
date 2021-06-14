@@ -12,6 +12,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     author: Field::BelongsTo,
     products: Field::HasMany,
     courses_programs: Field::HasMany,
+    programs_skills: Field::HasMany,
     id: Field::Number,
     title: Field::String.with_options({
                                         searchable: true

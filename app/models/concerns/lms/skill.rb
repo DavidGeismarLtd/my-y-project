@@ -29,7 +29,14 @@ module Lms
 
       def find_by_lms_id_and_upsert(lms_id, attributes = {})
         skill = find_by_lms_id(lms_id)
-        return create!(attributes) unless skill
+        unless skill
+          # we only update yunoo_name on create
+          return create!(
+            attributes.merge(
+              yunoo_name: attributes[:lms_data].name[0..13]
+            )
+          )
+        end
 
         skill.update!(attributes)
         skill

@@ -224,7 +224,7 @@ en:
        <<: *commons
   menu:
     all_programs: All Courses
-    categories: Catégories
+    skills: Skills
     admin_space: Settings
     trainings: Courses
     profile: Profile
@@ -362,7 +362,7 @@ en:
       date:
         starting_from: Starting the
       price:
-        starting_from: Starting from
+        starting_from: From
       next_session_tag: 'Next session : '
       upcoming_tag: Coming soon
       index:
