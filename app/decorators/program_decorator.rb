@@ -42,6 +42,7 @@ class ProgramDecorator < Draper::Decorator
   end
 
   def program_next_session_tag
+    return if session_subscription_mode_unique? && upcoming_date.nil?
     return unless open_for_registrations_session && upcoming_date.nil?
 
     h.content_tag :div, class: 'tag accent-tag next-session' do
