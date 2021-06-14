@@ -49,7 +49,7 @@ class SkillDashboard < Administrate::BaseDashboard
   COLLECTION_FILTERS = {}.freeze
 
   def display_resource(skill)
-    skill.yunoo_name
+    skill.name
   end
   # Overwrite this method to customize how authors are displayed
   # across all pages of the admin dashboard.
