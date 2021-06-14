@@ -21,6 +21,7 @@ class Program < ApplicationRecord
   enum publication_status: { published: 'published', upcoming: 'upcoming', draft: 'draft' }, _prefix: :publication_status
   enum session_subscription_mode: { sliding: 'sliding', unique: 'unique', selectable: 'selectable' }, _prefix: :session_subscription_mode
   validates :publication_status, inclusion: { in: publication_statuses.keys }
+  validate :limit_arguments
   has_and_belongs_to_many :arguments
   has_one_attached :image_cover
   belongs_to :author
@@ -42,6 +43,15 @@ class Program < ApplicationRecord
   }
   scope :visible, -> { where(publication_status: %w[published upcoming]) }
   scope :with_product, -> { joins(:products) }
+
+  def limit_arguments
+    if arguments.count > 4
+      errors.add(
+        :max_arguments_limit,
+        'Vous ne pouvez pas avoir plus de 3 arguments de vente'
+      )
+    end
+  end
 
   def active_product
     products&.last
