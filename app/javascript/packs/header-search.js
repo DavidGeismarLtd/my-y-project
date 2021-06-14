@@ -18,11 +18,6 @@ document.addEventListener("turbolinks:load", () => {
     classToggle(heroTitle, 'hidden')
   })
 
-  headerSearchInputDesktop.addEventListener('blur', () => {
-    classToggle(programHero, 'opacity-0', '-mb-64')
-    classToggle(heroTitle, 'hidden')
-  })
-
   const updateHeader = () => {
     classToggle(hearderMobile, '-mt-16')
     classToggle(searchIconMobile, 'hidden', 'z-10')
