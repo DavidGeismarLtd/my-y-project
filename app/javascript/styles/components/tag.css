@@ -1,5 +1,5 @@
 .tag {
-  @apply text-sm font-bold inline-block rounded uppercase px-2 my-1 whitespace-no-wrap;
+  @apply text-sm font-bold inline-block rounded px-2 my-1 whitespace-no-wrap;
 }
 
 .upcoming-tag {

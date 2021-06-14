@@ -187,6 +187,8 @@ fr:
       accepted_legal_notice_at: Mentions Légales
       first_name: Prénom
       last_name: Nom de famille
+    skill:
+      yunoo_name: Titre yunoo
     registration:
       program_presenter: Parcours
       user_id: Client
@@ -267,6 +269,9 @@ fr:
       courses_program:
         one: Module
         other: Modules
+      skill:
+        one: Compétence
+        other: Compétences
       product:
         one: Produit
         other: Produits
@@ -286,7 +291,7 @@ fr:
        <<: *commons
   menu:
     all_programs: Toutes les Formations
-    categories: Catégories
+    skills: Compétences
     admin_space: Espace Admin
     trainings: formations
     financing: financement

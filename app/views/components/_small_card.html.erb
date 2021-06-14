@@ -12,14 +12,14 @@
 
     <!--CATEGORY-->
     <div class="p-6 sm:p-8">
-      <%# program.program_starting_date_tag%>
       <div class="flex justify-between">
         <div class="tag accent-tag mx-1 mb-3">
           <%= program.program_price_format %>
         </div>
         <div class='flex'>
-          <% program.skills.limit(2).each do |skill| %>
-            <%= render partial: 'shared/tag', locals: { skill: skill, klasses: 'active-tag' } %>
+          <% ceil = program.session_subscription_mode_selectable? ? 1 : 2 %>
+          <% program.skills.limit(ceil).each do |skill| %>
+            <%= render partial: 'shared/tag', locals: { skill: skill, klasses: 'active-tag text-xs whitespace-no-wrap' } %>
           <% end %>
         </div>
       </div>
@@ -27,8 +27,8 @@
 
       <!--TITLE-->
       <div class="h-18 mb-4 flex">
-        <h3 class="text-lg leading-none font-bold trunc trunc-3">
-          <%= program.title %>
+        <h3 class="text-md md:text-lg leading-none font-bold trunc trunc-3">
+          <%= program.title.downcase[0..69].capitalize %>
         </h3>
       </div>
 

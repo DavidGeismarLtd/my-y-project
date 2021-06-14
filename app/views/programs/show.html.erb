@@ -21,7 +21,12 @@
             crop: 'scale'
           ), class: "object-cover w-full h-full absolute top-0") %>
       </div>
-      <h1 class="heading1 mt-1"><%= @program.title.strip %></h1>
+      <div class='flex mb-8'>
+        <% @program.skills.limit(2).each do |skill| %>
+          <%= render partial: 'shared/tag', locals: { skill: skill, klasses: 'active-tag text-sm' } %>
+        <% end %>
+      </div>
+      <h1 class="heading1 mt-1 mb-8"><%= @program.title.strip %></h1>
       <h2 class="subtitle-body-large mb-8"><%= @program.headline.strip %></h2>
     </div>
 

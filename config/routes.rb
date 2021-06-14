@@ -63,6 +63,8 @@ Rails.application.routes.draw do
     resources :products
     resources :authors
     resources :arguments
+    resources :skills
+    resources :programs_skills, only: :show
     constraints(Constraint::IsAccountWithSite.new) do
       resources :faq_items
     end
