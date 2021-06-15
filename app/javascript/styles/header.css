@@ -1,5 +1,5 @@
 .header-link {
-  @apply whitespace-no-wrap uppercase mr-4 hover:underline
+  @apply whitespace-nowrap uppercase mr-4 hover:underline
 }
 
 .header-search {
