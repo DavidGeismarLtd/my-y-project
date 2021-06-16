@@ -20,11 +20,10 @@
 
   <% if app_styles&.background_gradient_start.present? && app_styles&.background_gradient_end.present?  %>
     .from-gradient-start {
-      --gradient-from-color: <%= raw app_styles&.background_gradient_start %>
+      --tw-gradient-from: <%= raw app_styles&.background_gradient_start %>;
     }
-
     .to-gradient-end {
-      --gradient-to-color: <%= raw app_styles&.background_gradient_end %>
+      --tw-gradient-to: <%= raw app_styles&.background_gradient_end %>;
     }
   <% end %>
 </style>
