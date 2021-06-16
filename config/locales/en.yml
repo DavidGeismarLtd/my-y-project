@@ -227,7 +227,7 @@ en:
        <<: *commons
   menu:
     all_programs: All Courses
-    skills: Skills
+    skills: Catégories
     admin_space: Settings
     trainings: Courses
     profile: Profile

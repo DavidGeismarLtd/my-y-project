@@ -291,7 +291,7 @@ fr:
        <<: *commons
   menu:
     all_programs: Toutes les Formations
-    skills: Compétences
+    skills: Catégories
     admin_space: Espace Admin
     trainings: formations
     financing: financement
