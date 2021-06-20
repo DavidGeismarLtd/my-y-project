@@ -66,7 +66,7 @@
           <div>
             <%= @program.program_cta('inline-block mb-4', 'buy-cta-desktop') %>
           </div>
-          <button id="program-callback-open" class="btn btn-secondary inline-block"><%= I18n.t('views.programs.show.callback_cta') %></button>
+          <button data-target-id="program-callback-modal" class="open-modal btn btn-secondary inline-block"><%= I18n.t('views.programs.show.callback_cta') %></button>
         </div>
       </div>
     </div>
@@ -109,7 +109,7 @@
       <div class="mb-8">
         <div class="uppercase tracking-wide text-gray-700 font-bold text-sm"><%= @program.title %></div>
         <% @program.courses_programs&.order(:position).each do |course_program| %>
-          <div class="<%= preview_classes(course_program) %> program-course my-2 small p-2" data-preview-url='<%=course_program.preview_video_url %>?rel=1&enablejsapi=1'>
+          <div class="<%= preview_classes(course_program) %> program-course my-2 small p-2" <%= preview_attributes(course_program) %>>
             <span><%= course_program.yunoo_title %></span>
             <% if course_program.preview_video_url.present?%>
               <i class="fas fa-play"></i>
