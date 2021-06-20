@@ -1,23 +1,20 @@
-<div id="program-callback-modal" class="hidden top-0 left-0 bottom-0 right-0 z-50 fixed callback-modal-background-color p-8 pt-20 text-white">
-  <div style="right: 2rem;" id="program-callback-close" class= "absolute cursor-pointer">
-    <%= svg_icon('cross', 'h-6 w-8 lg:h-12 lg:w-12 text-gray-700 stroke-current') %>
-  </div>
+<%= render layout: 'shared/modal', locals: { modal_id: "program-callback-modal", modal_layout_klasses: 'callback-modal-background-color  text-white' } do %>
   <div class="h-full mx-auto flex flex-col justify-around max-w-md">
-    <div>
-      <h2 class="heading3 mb-6 text-white"><%= I18n.t('views.callback_modal.title') %></h2>
-      <p class='mb-12 text-white'><%= I18n.t('views.callback_modal.subtitle') %></p>
-      <%= form_with local: true, model: submission, class: "mb-12 text-center text-gray-900" do |f| %>
-        <%= f.text_field :last_name, placeholder: I18n.t('views.callback_modal.form.last_name'), required: true, class: "form-field" %>
-        <%= f.text_field :first_name, placeholder: I18n.t('views.callback_modal.form.first_name'), required: true, class: "form-field" %>
-        <%= f.text_field :email, placeholder: I18n.t('views.callback_modal.form.email'), required: true, class: "form-field" %>
-        <%= f.text_area :message, placeholder: I18n.t('views.callback_modal.form.message'), required: true, class: "form-field mb-8", style: 'color: black;' %>
-        <%= f.hidden_field :program_id, value: program_id ,class: "form-field mb-8" %>
-        <%= f.submit I18n.t('views.callback_modal.form.submit'), class: 'btn btn-primary' %>
-      <% end %>
-    </div>
+     <div>
+        <h2 class="heading3 mb-6 text-white"><%= I18n.t('views.callback_modal.title') %></h2>
+        <p class='mb-12 text-white'><%= I18n.t('views.callback_modal.subtitle') %></p>
+        <%= form_with local: true, model: submission, class: "mb-12 text-center text-gray-900" do |f| %>
+          <%= f.text_field :last_name, placeholder: I18n.t('views.callback_modal.form.last_name'), required: true, class: "form-field" %>
+          <%= f.text_field :first_name, placeholder: I18n.t('views.callback_modal.form.first_name'), required: true, class: "form-field" %>
+          <%= f.text_field :email, placeholder: I18n.t('views.callback_modal.form.email'), required: true, class: "form-field" %>
+          <%= f.text_area :message, placeholder: I18n.t('views.callback_modal.form.message'), required: true, class: "form-field mb-8", style: 'color: black;' %>
+          <%= f.hidden_field :program_id, value: program_id ,class: "form-field mb-8" %>
+          <%= f.submit I18n.t('views.callback_modal.form.submit'), class: 'btn btn-primary' %>
+        <% end %>
+      </div>
   </div>
-</div>
+<% end %>
 
 <% content_for :head do %>
-  <%= javascript_pack_tag('program-callback', 'data-turbolinks-track': 'reload') %>
+  <%= javascript_pack_tag('modal', 'data-turbolinks-track': 'reload') %>
 <% end %>

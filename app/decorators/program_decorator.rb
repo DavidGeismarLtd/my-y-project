@@ -105,7 +105,11 @@ class ProgramDecorator < Draper::Decorator
   end
 
   def program_session_selectable_cta(klasses = nil)
-    h.content_tag :button, class: "select-session-open btn btn-primary #{klasses}" do
+    h.content_tag(
+      :button,
+      class: "open-modal btn btn-primary #{klasses}",
+      data: { target_id: 'select-session-modal' }
+    ) do
       I18n.t('views.programs.show.session_selectable_cta')
     end
   end
