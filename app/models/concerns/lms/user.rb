@@ -19,7 +19,9 @@ module Lms
     def find_or_create_on_360(session = nil)
       find_on_360
     rescue Learning360::ApiResponseError => e
-      create_on_360(session) if e.message == 'user_not_found'
+      raise e unless e.message == 'user_not_found'
+
+      create_on_360(session)
     end
 
     def create_on_360(session = nil)
@@ -27,6 +29,23 @@ module Lms
         create_or_invite_user_params(session)
       )
       update(
+        learning_360_creation_status: response&.status,
+        learning_360_id: response&._id
+      )
+    rescue Learning360::ApiResponseError => e
+      raise e unless e.message == 'unavailableEmails'
+
+      create_on_360_with_alias(session)
+    end
+
+    def create_on_360_with_alias(session = nil)
+      response = lms_client.create_or_invite_user(
+        create_or_invite_user_params(
+          session
+        ).merge!(mail: lms_email_alias)
+      )
+      update(
+        lms_email: lms_email_alias,
         learning_360_creation_status: response&.status,
         learning_360_id: response&._id
       )
