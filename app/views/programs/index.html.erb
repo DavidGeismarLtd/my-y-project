@@ -14,9 +14,7 @@
         <h2 id='hero-subtitle' class="subtitle-body-large  text-color-gradient-bg mb-6" <%= data_editables @editables['subtitle']  %>><%= sanitize @editables['subtitle'].value %></h2>
         <div class="mb-6 flex flex-wrap">
           <% Skill.most_used(10).each do |skill| %>
-            <% 3.times do %>
-              <%= render 'shared/tag', skill: skill, klasses: 'active-tag mb-2' %>
-            <% end %>
+            <%= render 'shared/tag', skill: skill, klasses: 'active-tag mb-2' %>
           <% end %>
         </div>
         <div>
