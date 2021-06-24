@@ -6,7 +6,9 @@
   <div>
     <%= @program.program_cta(
     'm-4',
-    'buy-cta-mobile') %>
+    'buy-cta-mobile',
+    session[:cart]
+    ) %>
   </div>
 </div>
 <div class="boxed mt-12">
@@ -64,7 +66,7 @@
         </div>
         <div class="z-10 relative">
           <div>
-            <%= @program.program_cta('inline-block mb-4', 'buy-cta-desktop') %>
+            <%= @program.program_cta('inline-block mb-4', 'buy-cta-desktop', session[:cart]) %>
           </div>
           <button data-target-id="program-callback-modal" class="open-modal btn btn-secondary inline-block"><%= I18n.t('views.programs.show.callback_cta') %></button>
         </div>

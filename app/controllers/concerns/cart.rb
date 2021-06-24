@@ -2,7 +2,8 @@ module Cart
   extend ActiveSupport::Concern
 
   def cart
-    session[:cart].map(&:symbolize_keys)
+    current_cart ||= []
+    current_cart.map(&:symbolize_keys)
   end
 
   def cart=(items)
@@ -14,10 +15,14 @@ module Cart
     session[:cart] = []
   end
 
-  # Not used for now but to add some day when we want to handle multiple products in cart
+  def cart_items
+    @cart_items = cart.map(&method(:build_cart_item))
+  end
 
-  # def add_to_cart(items)
-  #   temp_cart = cart
-  #   self.cart = temp_cart + items
-  # end
+  def build_cart_item(item)
+    {
+      product: Product.find(item[:product_id]),
+      session: Session.find(item[:session_id])
+    }
+  end
 end

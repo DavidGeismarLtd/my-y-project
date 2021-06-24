@@ -120,6 +120,12 @@ Rails.application.routes.draw do
   get '/thank-you', to: 'static_pages#thank_you', as: 'thank_you'
   get '/stripe_account_links/generate', to: 'stripe_account_links#generate_link', as: :generate_stripe_account_link
   get '/terms', to: 'static_pages#terms', as: 'terms'
+
+  get '/add_to_cart', to: 'carts#add', as: :add_to_cart
+  get '/remove_from_cart', to: 'carts#remove', as: :remove_from_cart
+  get '/cart', to: 'carts#show', as: :cart
+  get '/cart/checkout', to: 'carts#checkout', as: :cart_checkout
+
   constraints(Constraint::IsAccountWithSite.new) do
     root to: 'static_pages#home'
 

@@ -64,12 +64,12 @@ class ProgramDecorator < Draper::Decorator
     humanized_money_with_symbol price
   end
 
-  def program_cta(klasses, html_id)
+  def program_cta(klasses, html_id, cart_session)
     return program_upcoming_cta if upcoming?
 
     return program_session_selectable_cta(klasses) if selectable?
 
-    program_buy_cta(klasses, html_id)
+    program_buy_cta(klasses, html_id, cart_session)
   end
 
   def program_upcoming_cta
@@ -84,24 +84,50 @@ class ProgramDecorator < Draper::Decorator
     end
   end
 
-  def program_buy_cta(klasses, html_id)
-    h.link_to(
-      I18n.t('views.programs.show.buy_cta'),
-      h.checkout_path(
-        add_to_cart: {
-          product_id: active_product.id,
-          session_id: open_for_registrations_session.id
-        }
-      ),
-      id: html_id,
-      class: "btn btn-primary #{klasses}",
-      data: {
-        'program-id': id,
-        'session-id': open_for_registrations_session.id
-      },
-      remote: h.ready_to_checkout?,
-      method: :post
-    )
+  def cart_cta(cart_session)
+    h.content_tag :div, class: 'mb-2' do
+      if cart_session&.pluck('product_id')&.include?(active_product.id.to_s)
+        h.link_to(
+          'Remove from cart',
+          h.remove_from_cart_path(
+            product_id: active_product.id
+          ),
+          class: 'btn btn-primary'
+        )
+      else
+        h.link_to(
+          'Add to cart',
+          h.add_to_cart_path(
+            product_id: active_product.id,
+            session_id: open_for_registrations_session.id
+          ),
+          class: 'btn btn-primary'
+        )
+      end
+    end
+  end
+
+  def program_buy_cta(klasses, html_id, cart_session)
+    h.content_tag :div do
+      cart_cta(cart_session) +
+        h.link_to(
+          I18n.t('views.programs.show.buy_cta'),
+          h.checkout_path(
+            add_to_cart: {
+              product_id: active_product.id,
+              session_id: open_for_registrations_session.id
+            }
+          ),
+          id: html_id,
+          class: "btn btn-primary #{klasses}",
+          data: {
+            'program-id': id,
+            'session-id': open_for_registrations_session.id
+          },
+          remote: h.ready_to_checkout?,
+          method: :post
+        )
+    end
   end
 
   def program_session_selectable_cta(klasses = nil)

@@ -24,6 +24,12 @@
             </div>
           <% end %>
         </div>
+        <%= link_to cart_path do %>
+          <div id='cart' class='relative'>
+            <%= count_cart_items_tag %>
+            <i class="fas fa-cart-plus" style='font-size: 3rem'></i>
+          </div>
+        <% end %>
         <% if current_administrator%>
           <%= link_to I18n.t('menu.admin_space'), admin_root_path, class: "btn btn-primary  btn-sm max-w-xxs" %>
         <% end %>

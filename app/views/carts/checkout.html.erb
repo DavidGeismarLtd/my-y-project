@@ -1,0 +1,12 @@
+<% content_for :head do %>
+  <script src="https://js.stripe.com/v3/"></script>
+  <script>
+    Stripe(
+    "<%= stripe_public_key %>",
+    {
+      stripeAccount: "<%= current_tenant.stripe_account['id'] %>"
+    },
+  ).redirectToCheckout({ sessionId: "<%= @stripe_session.id %>" })
+  </script>
+<% end %>
+<div style="height: 100vh" />

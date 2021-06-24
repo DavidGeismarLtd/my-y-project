@@ -23,9 +23,9 @@ class FunnelsController < ApplicationController
 
   private
 
-  def set_cart
-    self.cart = add_to_cart_params unless add_to_cart_params.empty?
-  end
+  # def set_cart
+  #   self.cart = add_to_cart_params unless add_to_cart_params.empty?
+  # end
 
   # TODO: remove if unused
   def set_checkout
@@ -46,17 +46,6 @@ class FunnelsController < ApplicationController
       params[:add_to_cart]['session_id'] = session_id
     end
     [params[:add_to_cart].permit(%i[product_id session_id]).to_h.symbolize_keys]
-  end
-
-  def cart_items
-    @cart_items = cart.map(&method(:build_cart_item))
-  end
-
-  def build_cart_item(item)
-    {
-      product: Product.find(item[:product_id]),
-      session: Session.find(item[:session_id])
-    }
   end
 
   def stripe_session
