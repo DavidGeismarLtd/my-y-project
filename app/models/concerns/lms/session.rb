@@ -11,7 +11,7 @@ module Lms
       lms_base_url = 'https://app.360learning.com/'
       lms_base_url = tenant_lms_base_url if tenant_lms_base_url.present?
 
-      "#{lms_base_url}/session/#{_id}/home"
+      "#{lms_base_url}session/#{_id}/home"
     end
 
     class_methods do

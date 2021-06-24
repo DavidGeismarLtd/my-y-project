@@ -5,7 +5,7 @@ class GlobalConfig < ApplicationRecord
   encrypts :learning_company_id
   encrypts :learning_api_key
   encrypts :learning_sso_secret
-  validate :check_record, on: :create # please not that validate in this case is singular
+  validates_format_of :lms_base_url, with: %r{.*/\z}
   belongs_to :account
   delegate :active_plan, to: :account
 
