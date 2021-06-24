@@ -92,7 +92,7 @@ class ProgramDecorator < Draper::Decorator
           h.remove_from_cart_path(
             product_id: active_product.id
           ),
-          class: 'btn btn-primary'
+          class: 'btn bg-gray-200'
         )
       else
         h.link_to(
@@ -112,8 +112,8 @@ class ProgramDecorator < Draper::Decorator
       cart_cta(cart_session) +
         h.link_to(
           I18n.t('views.programs.show.buy_cta'),
-          h.checkout_path(
-            add_to_cart: {
+          h.direct_checkouts_path(
+            direct_buy: {
               product_id: active_product.id,
               session_id: open_for_registrations_session.id
             }

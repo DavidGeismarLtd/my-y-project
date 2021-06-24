@@ -86,11 +86,6 @@ class ApplicationController < ActionController::Base
     )
   end
 
-  def app_host
-    port = Rails.env.development? ? ':3000' : nil
-    "#{current_tenant.subdomain}.#{current_tenant.domain}#{port}"
-  end
-
   def set_locale(&action)
     locale = if base_app(request)
                extract_locale_from_accept_language_header

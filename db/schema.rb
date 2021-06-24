@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_06_13_204743) do
+ActiveRecord::Schema.define(version: 2021_06_24_090506) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -171,6 +171,18 @@ ActiveRecord::Schema.define(version: 2021_06_13_204743) do
     t.index ["program_id"], name: "index_courses_programs_on_program_id"
   end
 
+  create_table "credits", force: :cascade do |t|
+    t.integer "quantity"
+    t.string "item_type"
+    t.integer "item_id"
+    t.bigint "account_id", null: false
+    t.bigint "partner_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["account_id"], name: "index_credits_on_account_id"
+    t.index ["partner_id"], name: "index_credits_on_partner_id"
+  end
+
   create_table "editable_fields", force: :cascade do |t|
     t.string "label"
     t.string "kind"
@@ -181,6 +193,18 @@ ActiveRecord::Schema.define(version: 2021_06_13_204743) do
     t.bigint "account_id"
     t.index ["account_id"], name: "index_editable_fields_on_account_id"
     t.index ["page_id"], name: "index_editable_fields_on_page_id"
+  end
+
+  create_table "employees", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "partner_id", null: false
+    t.string "first_name"
+    t.string "last_name"
+    t.string "email"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["account_id"], name: "index_employees_on_account_id"
+    t.index ["partner_id"], name: "index_employees_on_partner_id"
   end
 
   create_table "faq_items", force: :cascade do |t|
@@ -216,6 +240,7 @@ ActiveRecord::Schema.define(version: 2021_06_13_204743) do
     t.text "learning_sso_secret_ciphertext"
     t.string "lms_base_url"
     t.string "locale"
+    t.string "shop_currency", default: "EUR", null: false
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
@@ -251,6 +276,32 @@ ActiveRecord::Schema.define(version: 2021_06_13_204743) do
     t.index ["account_id"], name: "index_pages_on_account_id"
   end
 
+  create_table "partners", force: :cascade do |t|
+    t.string "email", default: "", null: false
+    t.string "encrypted_password", default: "", null: false
+    t.string "reset_password_token"
+    t.datetime "reset_password_sent_at"
+    t.datetime "remember_created_at"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.bigint "account_id"
+    t.string "name"
+    t.string "invitation_token"
+    t.datetime "invitation_created_at"
+    t.datetime "invitation_sent_at"
+    t.datetime "invitation_accepted_at"
+    t.integer "invitation_limit"
+    t.string "invited_by_type"
+    t.bigint "invited_by_id"
+    t.integer "invitations_count", default: 0
+    t.index ["account_id"], name: "index_partners_on_account_id"
+    t.index ["email"], name: "index_partners_on_email", unique: true
+    t.index ["invitation_token"], name: "index_partners_on_invitation_token", unique: true
+    t.index ["invited_by_id"], name: "index_partners_on_invited_by_id"
+    t.index ["invited_by_type", "invited_by_id"], name: "index_partners_on_invited_by_type_and_invited_by_id"
+    t.index ["reset_password_token"], name: "index_partners_on_reset_password_token", unique: true
+  end
+
   create_table "plans", force: :cascade do |t|
     t.string "name"
     t.datetime "created_at", precision: 6, null: false
@@ -281,7 +332,6 @@ ActiveRecord::Schema.define(version: 2021_06_13_204743) do
     t.boolean "free", default: false
     t.bigint "account_id"
     t.integer "price_cents", default: 0, null: false
-    t.string "price_currency", default: "EUR", null: false
     t.index ["account_id"], name: "index_products_on_account_id"
   end
 
@@ -431,7 +481,11 @@ ActiveRecord::Schema.define(version: 2021_06_13_204743) do
   add_foreign_key "app_styles", "accounts"
   add_foreign_key "courses_programs", "courses"
   add_foreign_key "courses_programs", "programs"
+  add_foreign_key "credits", "accounts"
+  add_foreign_key "credits", "partners"
   add_foreign_key "editable_fields", "pages"
+  add_foreign_key "employees", "accounts"
+  add_foreign_key "employees", "partners"
   add_foreign_key "group_items", "accounts"
   add_foreign_key "group_items", "groups"
   add_foreign_key "groups", "accounts"

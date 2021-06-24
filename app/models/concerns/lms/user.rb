@@ -16,17 +16,17 @@ module Lms
       )
     end
 
-    def find_or_create_on_360(session = nil)
+    def find_or_create_on_360(sessions = nil)
       find_on_360
     rescue Learning360::ApiResponseError => e
       raise e unless e.message == 'user_not_found'
 
-      create_on_360(session)
+      create_on_360(sessions)
     end
 
-    def create_on_360(session = nil)
+    def create_on_360(sessions = nil)
       response = lms_client.create_or_invite_user(
-        create_or_invite_user_params(session)
+        create_or_invite_user_params(sessions)
       )
       update(
         learning_360_creation_status: response&.status,
@@ -38,10 +38,10 @@ module Lms
       create_on_360_with_alias(session)
     end
 
-    def create_on_360_with_alias(session = nil)
+    def create_on_360_with_alias(sessions = nil)
       response = lms_client.create_or_invite_user(
         create_or_invite_user_params(
-          session
+          sessions
         ).merge!(mail: lms_email_alias)
       )
       update(
@@ -51,7 +51,7 @@ module Lms
       )
     end
 
-    def create_or_invite_user_params(session = nil)
+    def create_or_invite_user_params(sessions = nil)
       base = {
         mail: lms_email,
         firstName: first_name,
@@ -60,23 +60,46 @@ module Lms
         lang: account.global_config.locale || 'fr'
       }
 
-      return base unless session
+      return base unless sessions
 
-      group_item = GroupItem.find_by(
+      group_items = sessions_group_items(sessions)
+      return base if group_items.empty?
+
+      base.merge!(
+        groups: group_items_params(group_items)
+      )
+    end
+
+    def group_items_params(group_items)
+      hash = {}
+      count = 0
+      group_items.each do |group_item|
+        unless hash.values.include?(group_item.group._id)
+          count += 1
+          hash[count.to_s] = group_item.group._id
+        end
+      end
+      hash
+    end
+
+    def sessions_group_items(sessions)
+      items = []
+      sessions.each do |session|
+        items.push(
+          session_group_item(session)
+        )
+      end
+      items.uniq
+    end
+
+    def session_group_item(session)
+      GroupItem.find_by(
         item_type: 'Session',
         item_id: session.id
       ) || GroupItem.find_by(
         item_type: 'Program',
         item_id: session.program.id
       )
-
-      return base unless group_item
-
-      base.merge!({
-                    groups: {
-                      '0': group_item.group._id
-                    }
-                  })
     end
   end
 end

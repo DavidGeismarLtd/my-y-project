@@ -11,9 +11,9 @@ module CartHelper
 
   def cart_total
     total_price = 0
-    session[:cart].map do |item|
+    session[:cart].map(&:symbolize_keys).map do |item|
       total_price += Product.find(item[:product_id]).price_cents
     end
-    total_price
+    humanized_money_with_symbol(Money.new(total_price))
   end
 end

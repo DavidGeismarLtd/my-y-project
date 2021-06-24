@@ -1,10 +1,9 @@
 # encoding : utf-8
 Money.locale_backend = :i18n
 MoneyRails.configure do |config|
-
   # To set the default currency
   #
-  config.default_currency = :eur
+  config.default_currency = -> { ActsAsTenant.current_tenant&.global_config&.shop_currency || 'EUR' }
 
   # Set default bank object
   #

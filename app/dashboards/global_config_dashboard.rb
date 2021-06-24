@@ -15,6 +15,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     learning_sso_secret: Field::String,
     lms_base_url: Field::String,
     present_active_plan: Field::String,
+    shop_currency: Field::Select.with_options(collection: %w[EUR USD]),
     locale: Field::Select.with_options(collection: %w[fr en])
   }.freeze
 
@@ -26,6 +27,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   COLLECTION_ATTRIBUTES = %i[
     lms_base_url
     present_active_plan
+    shop_currency
     locale
   ].freeze
 
@@ -34,6 +36,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   SHOW_PAGE_ATTRIBUTES = %i[
     lms_base_url
     present_active_plan
+    shop_currency
     locale
   ].freeze
 
@@ -45,6 +48,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     learning_company_id
     lms_base_url
     learning_sso_secret
+    shop_currency
     locale
   ].freeze
 
