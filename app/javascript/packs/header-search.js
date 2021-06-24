@@ -13,9 +13,16 @@ document.addEventListener("turbolinks:load", () => {
   const heroTitle = document.getElementById('hero-title')
   const heroSubTitle = document.getElementById('hero-subtitle')
 
-  headerSearchInputDesktop.addEventListener('focus', () => {
-    classToggle(programHero, 'opacity-0', '-mb-64')
+  const toggleHero = () => {
+    classToggle(programHero, 'opacity-0', 'h-0')
     classToggle(heroTitle, 'hidden')
+  }
+
+  const searchBarEvents = ['focus']
+
+
+  headerSearchInputDesktop.addEventListener('focus', () => {
+    toggleHero()
   })
 
   const updateHeader = () => {

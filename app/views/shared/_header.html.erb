@@ -7,19 +7,8 @@
           <%= logo %>
         </div>
       <% end %>
-      <% if params[:action] == 'index' && params[:controller] == 'programs' && !params[:skill]%>
-        <%= render 'shared/search_bar' %>
-      <% end %>
       <% if (params[:skill]) || (params[:action] == 'show' && params[:controller] == 'programs') %>
         <%= link_to I18n.t('menu.all_programs'), programs_path, class: 'uppercase hidden md:block' %>
-      <% end %>
-      <% if !params[:skill] && params[:action] == 'index' && params[:controller] == 'programs' %>
-
-        <div id='header-search-icon-mobile' class="md:hidden right-0 cursor-pointer mr-3 pl-3">        <!-- Heroicon name: solid/search -->
-          <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-            <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" />
-          </svg>
-        </div>
       <% end %>
       <div id="open-mobile-menu" class="lg:hidden">
         <svg width="18" height="15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 13.5h16M1 1.5h16H1zm0 6h16H1z" stroke="#454545" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
