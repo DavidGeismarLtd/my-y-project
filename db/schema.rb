@@ -22,7 +22,7 @@ ActiveRecord::Schema.define(version: 2021_06_13_204743) do
     t.string "subdomain"
     t.integer "account_owner_id"
     t.string "email"
-    t.string "domain", default: "yunoo-staging.com"
+    t.string "domain", default: "lvh.me"
     t.string "status", default: "created"
     t.integer "total_revenue", default: 0
     t.integer "current_month_revenue", default: 0

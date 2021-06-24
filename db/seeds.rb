@@ -45,8 +45,8 @@ if !Rails.env.production?
       },
       # stripe_account_link: account_link,
       account_id: account.id,
-      learning_company_id: ENV['ECOCERT_LEARNING_COMPANY_ID'],
-      learning_api_key: ENV['ECOCERT_LEARNING_API_KEY'],
+      learning_company_id: ENV['LEARNING_COMPANY_ID'],
+      learning_api_key: ENV['LEARNING_API_KEY'],
       learning_sso_secret: ENV['SSO_SECRET'],
       lms_base_url: ENV['LMS_BASE_URL']
     )
