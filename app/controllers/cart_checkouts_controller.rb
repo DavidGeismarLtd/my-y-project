@@ -2,7 +2,7 @@ class CartCheckoutsController < ApplicationController
   skip_before_action :authenticate_user!
 
   def create
-    guard_from_administrator_buy
+    prevent_administrator_checkout
 
     checkout = CheckoutService.new(
       customer: current_user,
@@ -22,7 +22,7 @@ class CartCheckoutsController < ApplicationController
 
   private
 
-  def guard_from_administrator_buy
+  def prevent_administrator_checkout
     if current_administrator
       flash[:notice] = I18n.t('funnels.errors.buy_as_admin')
       program = Product.find(

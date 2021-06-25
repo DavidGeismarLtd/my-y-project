@@ -1,12 +1,13 @@
 class CartsController < ApplicationController
   include Cart
   skip_before_action :authenticate_user!
+  skip_before_action :verify_authenticity_token, only: :add
 
   def add
-    unless cart_includes_product(params[:product_id])
+    unless cart_includes_product(checkout_params[:product_id])
       session[:cart].push(
-        product_id: params[:product_id],
-        session_id: params[:session_id]
+        product_id: checkout_params[:product_id],
+        session_id: checkout_params[:session_id]
       )
     end
     @items_count = cart.count
@@ -33,5 +34,20 @@ class CartsController < ApplicationController
         session: Session.find(item[:session_id])
       }
     end
+  end
+
+  private
+
+  def checkout_params
+    return [] unless params[:checkout].present?
+
+    if params[:checkout]['product_id'].starts_with?('product')
+      session_id = params[:checkout]['product_id'].split('-').last
+      product_id = params[:checkout]['product_id'].split('-')[1]
+      # TODO: change how this works :( should be completely rethought to handle default program price
+      params[:checkout]['product_id'] = product_id
+      params[:checkout]['session_id'] = session_id
+    end
+    params[:checkout].permit(%i[product_id session_id]).to_h.symbolize_keys
   end
 end

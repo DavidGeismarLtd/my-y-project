@@ -67,7 +67,7 @@ class ProgramDecorator < Draper::Decorator
   def program_cta(klasses, html_id, cart_session)
     return program_upcoming_cta if upcoming?
 
-    return program_session_selectable_cta(klasses) if selectable?
+    return program_session_selectable_cta(cart_session, klasses) if selectable?
 
     program_buy_cta(klasses, html_id, cart_session)
   end
@@ -98,8 +98,10 @@ class ProgramDecorator < Draper::Decorator
         h.link_to(
           'Add to cart',
           h.add_to_cart_path(
-            product_id: active_product.id,
-            session_id: open_for_registrations_session.id
+            checkout: {
+              product_id: active_product.id,
+              session_id: open_for_registrations_session.id
+            }
           ),
           class: 'btn btn-primary'
         )
@@ -113,7 +115,7 @@ class ProgramDecorator < Draper::Decorator
         h.link_to(
           I18n.t('views.programs.show.buy_cta'),
           h.direct_checkouts_path(
-            direct_buy: {
+            checkout: {
               product_id: active_product.id,
               session_id: open_for_registrations_session.id
             }
@@ -130,13 +132,25 @@ class ProgramDecorator < Draper::Decorator
     end
   end
 
-  def program_session_selectable_cta(klasses = nil)
-    h.content_tag(
-      :button,
-      class: "open-modal btn btn-primary #{klasses}",
-      data: { target_id: 'select-session-modal' }
-    ) do
-      I18n.t('views.programs.show.session_selectable_cta')
+  def program_session_selectable_cta(cart_session, klasses = nil)
+    # checking if one of the session was added to the cart already
+    product_id = (cart_session&.pluck('product_id') & sessions.map { |s| s.active_product.id.to_s }).first
+    if product_id
+      h.link_to(
+        'Remove from cart',
+        h.remove_from_cart_path(
+          product_id: product_id
+        ),
+        class: 'btn bg-gray-200 mb-2'
+      )
+    else
+      h.content_tag(
+        :button,
+        class: "open-modal btn btn-primary #{klasses}",
+        data: { target_id: 'select-session-modal' }
+      ) do
+        I18n.t('views.programs.show.session_selectable_cta')
+      end
     end
   end
 

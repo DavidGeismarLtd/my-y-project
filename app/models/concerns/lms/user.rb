@@ -35,7 +35,7 @@ module Lms
     rescue Learning360::ApiResponseError => e
       raise e unless e.message == 'unavailableEmails'
 
-      create_on_360_with_alias(session)
+      create_on_360_with_alias(sessions)
     end
 
     def create_on_360_with_alias(sessions = nil)

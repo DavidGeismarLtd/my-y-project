@@ -1,10 +1,10 @@
 <div class="mb-6 max-w-xl bg-bluegray-100 p-8">
-    <%= form_tag(checkout_path, class: 'flex flex-col justify-around items-center h-full') do %>
+    <%= form_tag(direct_checkouts_path, class: 'flex flex-col justify-around items-center h-full') do %>
       <div class="text-lg mb-4">
         <%= label_tag I18n.t("views.programs.show.select_session.label") %>
       </div>
       <div class="">
-        <%= select_tag "add_to_cart[product_id]", options_for_select(
+        <%= select_tag "checkout[product_id]", options_for_select(
           sessions_select(sessions)
         ), class: 'text-md sm:text-base text-center', id: 'session-select' %>
       </div>
@@ -31,6 +31,13 @@
         <% end %>
       </div>
       <div class="">
+        <%= submit_tag(
+              'Add to cart',
+              class: 'btn btn btn-primary text-gray-200 mb-2',
+              id: 'select-session-submit',
+              formaction: add_to_cart_path,
+              method: :get
+            ) %>
         <%= submit_tag(
               I18n.t('views.programs.show.select_session.cta_text'),
               class: 'btn btn btn-primary text-gray-200',

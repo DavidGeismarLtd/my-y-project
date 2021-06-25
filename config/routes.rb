@@ -122,8 +122,8 @@ Rails.application.routes.draw do
   get '/stripe_account_links/generate', to: 'stripe_account_links#generate_link', as: :generate_stripe_account_link
   get '/terms', to: 'static_pages#terms', as: 'terms'
 
-  get '/add_to_cart', to: 'carts#add', as: :add_to_cart
-  get '/remove_from_cart', to: 'carts#remove', as: :remove_from_cart
+  match '/add_to_cart', to: 'carts#add',  via: %i[get post], as: :add_to_cart
+  match '/remove_from_cart', to: 'carts#remove', via: %i[get post], as: :remove_from_cart
   get '/cart', to: 'carts#show', as: :cart
 
   constraints(Constraint::IsAccountWithSite.new) do
