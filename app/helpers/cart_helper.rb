@@ -3,7 +3,7 @@ module CartHelper
     session[:cart] ||= []
     count_items = session[:cart].count
     if count_items > 0
-      content_tag :div, id: 'cart-items-count', class: 'absolute bg-red rounded-full', style: 'background: red; top: 0px; right: 0px; width: 20px; text-align: center' do
+      content_tag :div, id: 'cart-items-count', class: 'absolute bg-red rounded-full', style: 'background: red; top: -12px; right: -6px; width: 20px; text-align: center' do
         count_items.to_s
       end
     end

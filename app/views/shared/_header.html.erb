@@ -1,6 +1,9 @@
 <div id="header" class="flex items-center w-full py-8 shadow-xl h-12 lg:h-32 bg-white sticky top-0 z-40">
   <div id="header-container" class="boxed w-full relative">
     <div class="flex items-center justify-between">
+      <div id="open-mobile-menu" class="lg:hidden cursor-pointer">
+        <svg width="18" height="15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 13.5h16M1 1.5h16H1zm0 6h16H1z" stroke="#454545" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
       <%= link_to root_path do %>
         <div class="w-20 lg:w-24" id='logo-header'>
           <%= logo %>
@@ -9,8 +12,13 @@
       <% if (params[:skill]) || (params[:action] == 'show' && params[:controller] == 'programs') %>
         <%= link_to I18n.t('menu.all_programs'), programs_path, class: 'uppercase hidden md:block' %>
       <% end %>
-      <div id="open-mobile-menu" class="lg:hidden">
-        <svg width="18" height="15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 13.5h16M1 1.5h16H1zm0 6h16H1z" stroke="#454545" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class='lg:hidden'>
+        <%= link_to cart_path, class: 'mx-6' do %>
+          <div class='cart relative'>
+            <%= count_cart_items_tag %>
+            <i class="fas fa-cart-plus text-xl"></i>
+          </div>
+        <% end %>
       </div>
       <div class="hidden lg:flex justify-around items-center">
         <% if current_administrator%>
@@ -26,7 +34,7 @@
         <% end %>
         <div id="header-navigation" class="flex justify-around items-center">
           <%= link_to cart_path, class: 'mx-6' do %>
-            <div id='cart' class='relative'>
+            <div class='cart relative'>
               <%= count_cart_items_tag %>
               <i class="fas fa-cart-plus text-xl"></i>
             </div>
