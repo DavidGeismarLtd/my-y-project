@@ -33,14 +33,14 @@
       <div class="">
         <%= submit_tag(
               'Add to cart',
-              class: 'btn btn btn-primary text-gray-200 mb-2',
+              class: 'btn btn-primary text-gray-200 mb-2 w-full',
               id: 'select-session-submit',
               formaction: add_to_cart_path,
               method: :get
             ) %>
         <%= submit_tag(
-              I18n.t('views.programs.show.select_session.cta_text'),
-              class: 'btn btn btn-primary text-gray-200',
+              I18n.t('views.programs.show.select_session.buy_now_cta'),
+              class: 'btn btn-tertiary',
               id: 'select-session-submit'
             ) %>
       </div>

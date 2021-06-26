@@ -472,9 +472,10 @@ fr:
           label: Veuillez selectionner une session
           price: Prix
           advantages: Les avantages
-          cta_text: Continuer
+          add_to_cart: Ajouter au panier
+          buy_now_cta: Acheter dès maintenant
         recommandation: Une formation qui pourrait aussi vous intéresser
-        buy_cta: Acheter
+        buy_now_cta: Acheter dès maintenant
         session_selectable_cta: VOIR LES SESSIONS
         callback_cta: Se faire rappeler
         description: Description

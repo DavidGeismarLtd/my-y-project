@@ -87,24 +87,30 @@ class ProgramDecorator < Draper::Decorator
   def cart_cta(cart_session)
     h.content_tag :div, class: 'mb-2' do
       if cart_session&.pluck('product_id')&.include?(active_product.id.to_s)
-        h.link_to(
-          'Remove from cart',
-          h.remove_from_cart_path(
-            product_id: active_product.id
-          ),
-          class: 'btn bg-gray-200'
-        )
+        h.content_tag :div, class: 'text-center' do
+          h.link_to(
+            'Remove from cart ',
+            h.remove_from_cart_path(
+              product_id: active_product.id
+            ),
+            class: 'text-color-gradient-bg text-lg text-semibold hover:underline'
+          ) +
+            h.content_tag(:i, '', class: 'fas fa-cart-plus text-xl text-color-gradient-bg')
+        end
       else
-        h.link_to(
-          'Add to cart',
-          h.add_to_cart_path(
-            checkout: {
-              product_id: active_product.id,
-              session_id: open_for_registrations_session.id
-            }
-          ),
-          class: 'btn btn-primary'
-        )
+        h.content_tag :div, class: 'text-center' do
+          h.link_to(
+            'Ajouter au panier',
+            h.add_to_cart_path(
+              checkout: {
+                product_id: active_product.id,
+                session_id: open_for_registrations_session.id
+              }
+            ),
+            class: 'text-color-gradient-bg text-lg text-center text-semibold hover:underline'
+          ) +
+            h.content_tag(:i, '', class: 'fas fa-cart-plus text-xl text-color-gradient-bg')
+        end
       end
     end
   end
@@ -113,7 +119,7 @@ class ProgramDecorator < Draper::Decorator
     h.content_tag :div do
       cart_cta(cart_session) +
         h.link_to(
-          I18n.t('views.programs.show.buy_cta'),
+          I18n.t('views.programs.show.buy_now_cta'),
           h.direct_checkouts_path(
             checkout: {
               product_id: active_product.id,
@@ -121,7 +127,7 @@ class ProgramDecorator < Draper::Decorator
             }
           ),
           id: html_id,
-          class: "btn btn-primary #{klasses}",
+          class: "btn btn-tertiary w-full  #{klasses}",
           data: {
             'program-id': id,
             'session-id': open_for_registrations_session.id
@@ -146,7 +152,7 @@ class ProgramDecorator < Draper::Decorator
     else
       h.content_tag(
         :button,
-        class: "open-modal btn btn-primary #{klasses}",
+        class: "open-modal btn btn-primary w-full #{klasses}",
         data: { target_id: 'select-session-modal' }
       ) do
         I18n.t('views.programs.show.session_selectable_cta')

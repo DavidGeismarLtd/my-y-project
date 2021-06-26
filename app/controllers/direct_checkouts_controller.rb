@@ -2,7 +2,7 @@ class DirectCheckoutsController < ApplicationController
   skip_before_action :authenticate_user!
 
   def create
-    prevent_administrator_checkout
+    prevent_administrator_checkout and return if current_administrator
 
     checkout = CheckoutService.new(
       customer: current_user,
@@ -23,13 +23,11 @@ class DirectCheckoutsController < ApplicationController
   private
 
   def prevent_administrator_checkout
-    if current_administrator
-      flash[:notice] = I18n.t('funnels.errors.buy_as_admin')
-      program = Product.find(
-        checkout_params.first[:product_id]
-      ).item
-      redirect_to program_path(program.id) and return
-    end
+    flash[:notice] = I18n.t('funnels.errors.buy_as_admin')
+    program = Product.find(
+      checkout_params.first[:product_id]
+    ).item
+    redirect_to program_path(program.id)
   end
 
   def checkout_params
