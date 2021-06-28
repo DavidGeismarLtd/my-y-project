@@ -75,7 +75,7 @@ if !Rails.env.production?
   Program.find_each.each do |program|
     program.update(
       session_subscription_mode: %w[sliding unique selectable].sample,
-      publication_status: %w[upcoming published].sample,
+      publication_status: %w[published].sample,
       upcoming_date: [nil, nil, Date.parse('12/12/2023')].sample,
       headline: 'random',
       duration_in_hours: 15,
