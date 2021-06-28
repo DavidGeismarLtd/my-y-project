@@ -141,7 +141,7 @@ class ProgramDecorator < Draper::Decorator
     product_id = (cart_session&.pluck('product_id') & sessions.map { |s| s.active_product.id.to_s }).first
     if product_id
       h.link_to(
-        'Remove from cart',
+        I18n.t('ctas.cart.remove'),
         h.remove_from_cart_path(
           product_id: product_id
         ),
