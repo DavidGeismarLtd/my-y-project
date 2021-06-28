@@ -9,7 +9,6 @@
     "test": {
       "env": {
         "WD_CHROME_PATH": "/app/.apt/usr/bin/google-chrome-stable"
-        "RAILS_ENV": "preview"
       },
       "buildpacks": [
         { "url": "heroku/ruby" },
