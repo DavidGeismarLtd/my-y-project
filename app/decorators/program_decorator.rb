@@ -93,7 +93,7 @@ class ProgramDecorator < Draper::Decorator
             h.remove_from_cart_path(
               product_id: active_product.id
             ),
-            class: 'btn btn-secondary'
+            class: 'btn btn-secondary remove-from-cart'
           )
         end
       else
@@ -106,7 +106,7 @@ class ProgramDecorator < Draper::Decorator
                 session_id: open_for_registrations_session.id
               }
             ),
-            class: 'btn btn-secondary'
+            class: 'btn btn-secondary add-to-cart'
           )
         end
       end

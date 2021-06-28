@@ -96,7 +96,6 @@ if !Rails.env.production?
     Product.create(
       item: program,
       price: [100, 250.5, 300].sample,
-      price_currency: %w[EUR USD].sample
     )
   end
 
@@ -104,7 +103,6 @@ if !Rails.env.production?
     Product.create(
       item: session,
       price: [100, 250.5, 300].sample,
-      price_currency: %w[EUR USD].sample
     )
     GroupItem.create(
       group: Group.order("RANDOM()").first,
