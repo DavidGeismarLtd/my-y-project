@@ -69,7 +69,7 @@ class ProgramDecorator < Draper::Decorator
 
     return program_session_selectable_cta(cart_session, klasses) if selectable?
 
-    program_buy_cta(klasses, html_id, cart_session)
+    program_buy_cta(klasses, html_id)
   end
 
   def program_upcoming_cta
@@ -85,54 +85,53 @@ class ProgramDecorator < Draper::Decorator
   end
 
   def cart_cta(cart_session)
-    h.content_tag :div, class: 'mb-4' do
-      if cart_session&.pluck('product_id')&.include?(active_product.id.to_s)
-        h.content_tag :div, class: 'text-center' do
-          h.link_to(
-            I18n.t('ctas.cart.remove'),
-            h.remove_from_cart_path(
-              product_id: active_product.id
-            ),
-            class: 'btn btn-secondary remove-from-cart'
-          )
-        end
-      else
-        h.content_tag :div, class: 'text-center' do
-          h.link_to(
-            I18n.t('ctas.cart.add'),
-            h.add_to_cart_path(
-              checkout: {
-                product_id: active_product.id,
-                session_id: open_for_registrations_session.id
-              }
-            ),
-            class: 'btn btn-secondary add-to-cart'
-          )
-        end
-      end
-    end
-  end
+    return if upcoming? || selectable?
 
-  def program_buy_cta(klasses, html_id, cart_session)
-    h.content_tag :div do
-      cart_cta(cart_session) +
+    if cart_session&.pluck('product_id')&.include?(active_product.id.to_s)
+      h.content_tag :div, class: 'text-center' do
         h.link_to(
-          I18n.t('views.programs.show.buy_now_cta'),
-          h.direct_checkouts_path(
+          I18n.t('ctas.cart.remove'),
+          h.remove_from_cart_path(
+            product_id: active_product.id
+          ),
+          class: 'btn btn-secondary remove-from-cart'
+        )
+      end
+    else
+      h.content_tag :div, class: 'text-center' do
+        h.link_to(
+          I18n.t('ctas.cart.add'),
+          h.add_to_cart_path(
             checkout: {
               product_id: active_product.id,
               session_id: open_for_registrations_session.id
             }
           ),
-          id: html_id,
-          class: "btn btn-primary w-full  #{klasses}",
-          data: {
-            'program-id': id,
-            'session-id': open_for_registrations_session.id
-          },
-          remote: h.ready_to_checkout?,
-          method: :post
+          class: 'btn btn-secondary add-to-cart'
         )
+      end
+    end
+  end
+
+  def program_buy_cta(klasses, html_id)
+    h.content_tag :div do
+      h.link_to(
+        I18n.t('views.programs.show.buy_now_cta'),
+        h.direct_checkouts_path(
+          checkout: {
+            product_id: active_product.id,
+            session_id: open_for_registrations_session.id
+          }
+        ),
+        id: html_id,
+        class: "btn btn-primary w-full  #{klasses}",
+        data: {
+          'program-id': id,
+          'session-id': open_for_registrations_session.id
+        },
+        remote: h.ready_to_checkout?,
+        method: :post
+      )
     end
   end
 
