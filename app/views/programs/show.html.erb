@@ -68,7 +68,7 @@
           <div>
             <%= @program.program_cta('inline-block mb-4', 'buy-cta-desktop', session[:cart]) %>
           </div>
-          <button data-target-id="program-callback-modal" class="open-modal btn btn-secondary inline-block w-full"><%= I18n.t('views.programs.show.callback_cta') %></button>
+          <a href='#' data-target-id="program-callback-modal" class="open-modal text-color-gradient-bg inline-block w-full text-center text-lg"><%= I18n.t('views.programs.show.callback_cta') %></a>
         </div>
       </div>
     </div>

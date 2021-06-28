@@ -5,6 +5,7 @@ document.addEventListener("turbolinks:load", () => {
   const modalOpenElements = document.getElementsByClassName('open-modal')
   // alert('hoo')
   const openModal = (element) => {
+    event.preventDefault();
     const targetId = element.getAttribute('data-target-id');
     const modal = document.getElementById(targetId)
     body.style.height = '100vh';

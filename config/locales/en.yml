@@ -416,6 +416,10 @@ en:
         errors:
           no_creds: Please fill your 360 api credentials in the Global configuration tab
         wait: Currently importing from 360, please reload the page in a few seconds
+  ctas:
+    cart:
+      add: Add to cart
+      remove: Remove from cart
   cookie_banner:
     accept: Accept
     choose: Choose

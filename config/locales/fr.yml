@@ -503,6 +503,10 @@ fr:
         errors:
           no_creds: Veuillez renseignez vos identifiants d'API 360Learning dans l'onglet configuration globale
         wait: L'import est en cours, vous pourrez rafraichir la page dans quelques instants et vos formations vont apparaitre
+  ctas:
+    cart:
+      add: Ajouter au panier
+      remove: Enlever du panier
   cookie_banner:
     accept: J'accepte
     choose: Je choisis

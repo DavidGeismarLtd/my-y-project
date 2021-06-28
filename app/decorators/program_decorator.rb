@@ -78,38 +78,36 @@ class ProgramDecorator < Draper::Decorator
         "#{I18n.t('views.programs.date.starting_from')} #{l(upcoming_date, format: '%d. %b %Y')}"
       end
     else
-      h.content_tag :div, class: 'upcoming-tag uppercase accent-tag' do
+      h.content_tag :div, class: 'w-full max-w-hello text-center justify-center upcoming-tag uppercase accent-tag' do
         I18n.t('views.programs.upcoming_tag')
       end
     end
   end
 
   def cart_cta(cart_session)
-    h.content_tag :div, class: 'mb-2' do
+    h.content_tag :div, class: 'mb-4' do
       if cart_session&.pluck('product_id')&.include?(active_product.id.to_s)
         h.content_tag :div, class: 'text-center' do
           h.link_to(
-            'Remove from cart ',
+            I18n.t('ctas.cart.remove'),
             h.remove_from_cart_path(
               product_id: active_product.id
             ),
-            class: 'text-color-gradient-bg text-lg text-semibold hover:underline'
-          ) +
-            h.content_tag(:i, '', class: 'fas fa-cart-plus text-xl text-color-gradient-bg')
+            class: 'btn btn-secondary'
+          )
         end
       else
         h.content_tag :div, class: 'text-center' do
           h.link_to(
-            'Ajouter au panier',
+            I18n.t('ctas.cart.add'),
             h.add_to_cart_path(
               checkout: {
                 product_id: active_product.id,
                 session_id: open_for_registrations_session.id
               }
             ),
-            class: 'text-color-gradient-bg text-lg text-center text-semibold hover:underline'
-          ) +
-            h.content_tag(:i, '', class: 'fas fa-cart-plus text-xl text-color-gradient-bg')
+            class: 'btn btn-secondary'
+          )
         end
       end
     end
@@ -127,7 +125,7 @@ class ProgramDecorator < Draper::Decorator
             }
           ),
           id: html_id,
-          class: "btn btn-tertiary w-full  #{klasses}",
+          class: "btn btn-primary w-full  #{klasses}",
           data: {
             'program-id': id,
             'session-id': open_for_registrations_session.id
