@@ -16,11 +16,14 @@ if !Rails.env.production?
 
     price += 100
 
+    domain = Rails.env.preview? ? 'herokuapp.com' : 'lvh.me'
+    subdomain = Rails.env.preview? ? ENV['HEROKU_APP_NAME'] : "#{plan_type}-test"
+
     account = Account.create!(
       name: "#{plan_type}-test",
       email: "accountowner@#{plan_type}.com",
-      domain: 'lvh.me',
-      subdomain: "#{plan_type}-test"
+      domain: domain,
+      subdomain: subdomain
     )
 
     admin = Administrator.new(email: account.email, account_id: account.id)
