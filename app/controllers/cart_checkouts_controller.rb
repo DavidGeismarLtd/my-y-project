@@ -2,7 +2,11 @@ class CartCheckoutsController < ApplicationController
   skip_before_action :authenticate_user!
 
   def create
-    prevent_administrator_checkout
+    # prevent admin checkout
+    if current_administrator
+      flash[:notice] = I18n.t('funnels.errors.buy_as_admin')
+      redirect_to cart_path and return
+    end
 
     checkout = CheckoutService.new(
       customer: current_user,
@@ -18,17 +22,5 @@ class CartCheckoutsController < ApplicationController
     end
 
     render 'checkouts/checkout'
-  end
-
-  private
-
-  def prevent_administrator_checkout
-    if current_administrator
-      flash[:notice] = I18n.t('funnels.errors.buy_as_admin')
-      program = Product.find(
-        add_to_cart_params.first[:product_id]
-      ).item
-      redirect_to cart_path and return
-    end
   end
 end

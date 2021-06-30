@@ -1,7 +1,7 @@
 <section id='hero-programs' class="transition-all duration-700 ease-in-out pb-8 pt-16 overflow-hidden relative mb-3">
   <div class="z-30 relative flex flex-col md:flex-row">
-    <div class="w-full lg:w-1/2">
-        <h1 id='hero-title' class="heading1 ml-4 text-color-gradient-bg mt-0 mb-4 capitalize">Votre panier</h1>
+    <div class="w-full lg:w-1/2 m-auto">
+        <h1 class="heading2 ml-4 text-color-gradient-bg mt-0 mb-4 capitalize">Votre panier</h1>
     </div>
   </div>
   <div class="absolute top-0 left-0 right-0 bottom-0 bg-cover bg-center bg-nor-repeat z-20 bg-fabric"></div>
@@ -72,9 +72,7 @@
 			<% end %>
 		</div>
 	<% else %>
-		<div class="flex flex-col divide-y bg-white rounded-md h-full">
-			<h3>Votre panier est vide</h3>
-		</div>
+	  <%= render 'empty_cart' %>
 	<% end %>
 </div>
 
