@@ -9,7 +9,7 @@
           <%= logo %>
         </div>
       <% end %>
-      <% if (params[:skill]) || (params[:action] == 'show' && params[:controller] == 'programs') %>
+      <% if (params[:skill]) || (params[:action] == 'show' && %w[programs carts].include?(params[:controller])) %>
         <%= link_to I18n.t('menu.all_programs'), programs_path, class: 'uppercase hidden md:block' %>
       <% end %>
       <div class='lg:hidden'>
