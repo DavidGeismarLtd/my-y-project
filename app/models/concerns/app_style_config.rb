@@ -5,6 +5,8 @@ module AppStyleConfig
     btn_primary_text_color: '#FFFAFC',
     btn_secondary_background_color: '#140027',
     btn_secondary_text_color: '#FFFAFC',
+    btn_tertiary_background_color: '#FFFAFC',
+    btn_tertiary_text_color: '#140027',
     callback_modal_background: '#0575e6',
     base_text_color: '#140027',
     text_color_on_gradient: '#FFFAFC',

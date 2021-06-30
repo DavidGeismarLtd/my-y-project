@@ -22,6 +22,8 @@ class AppStyleDashboard < Administrate::BaseDashboard
     btn_primary_text_color: ColorField,
     btn_secondary_background_color: ColorField,
     btn_secondary_text_color: ColorField,
+    btn_tertiary_background_color: ColorField,
+    btn_tertiary_text_color: ColorField,
     text_color_on_gradient: ColorField,
     base_text_color: ColorField,
     tag_background_color: ColorField,
@@ -81,6 +83,8 @@ class AppStyleDashboard < Administrate::BaseDashboard
     btn_primary_text_color
     btn_secondary_background_color
     btn_secondary_text_color
+    btn_tertiary_background_color
+    btn_tertiary_text_color
     base_text_color
     text_color_on_gradient
     tag_background_color

@@ -94,7 +94,7 @@ class ProgramDecorator < Draper::Decorator
           h.remove_from_cart_path(
             product_id: active_product.id
           ),
-          class: 'btn btn-secondary remove-from-cart'
+          class: 'btn btn-tertiary remove-from-cart'
         )
       end
     else
@@ -144,7 +144,7 @@ class ProgramDecorator < Draper::Decorator
         h.remove_from_cart_path(
           product_id: product_id
         ),
-        class: 'btn bg-gray-200 mb-2'
+        class: 'btn btn-tertiary mb-2'
       )
     else
       h.content_tag(

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_06_24_090506) do
+ActiveRecord::Schema.define(version: 2021_06_30_180713) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -115,6 +115,8 @@ ActiveRecord::Schema.define(version: 2021_06_24_090506) do
     t.string "text_color_on_gradient", default: "#FFFAFC"
     t.string "tag_background_color", default: "#FFD029"
     t.string "tag_text_color", default: "#140027"
+    t.string "btn_tertiary_background_color", default: "#FFFAFC"
+    t.string "btn_tertiary_text_color", default: "#140027"
     t.index ["account_id"], name: "index_app_styles_on_account_id"
   end
 
