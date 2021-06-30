@@ -509,6 +509,7 @@ fr:
     cart:
       add: Ajouter au panier
       remove: Enlever du panier
+      access: Accéder au panier
   cookie_banner:
     accept: J'accepte
     choose: Je choisis

@@ -90,10 +90,8 @@ class ProgramDecorator < Draper::Decorator
     if cart_session&.pluck('product_id')&.include?(active_product.id.to_s)
       h.content_tag :div, class: 'text-center' do
         h.link_to(
-          I18n.t('ctas.cart.remove'),
-          h.remove_from_cart_path(
-            product_id: active_product.id
-          ),
+          I18n.t('ctas.cart.access'),
+          h.cart_path,
           class: 'btn btn-tertiary remove-from-cart'
         )
       end

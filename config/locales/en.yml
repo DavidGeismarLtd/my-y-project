@@ -422,6 +422,7 @@ en:
     cart:
       add: Add to cart
       remove: Remove from cart
+      access: Go to cart
   cookie_banner:
     accept: Accept
     choose: Choose
