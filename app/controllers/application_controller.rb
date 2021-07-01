@@ -112,8 +112,10 @@ class ApplicationController < ActionController::Base
     @featured_skills = Skill.most_used(20)
   end
 
-  def store_user_location!
+  def store_user_location!(params = nil)
     # :user is the scope we are authenticating
-    store_location_for(:user, request.fullpath)
+    url = request.fullpath
+    url += "?#{params.to_query}" if params
+    store_location_for(:user, url)
   end
 end

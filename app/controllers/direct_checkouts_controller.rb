@@ -11,10 +11,10 @@ class DirectCheckoutsController < ApplicationController
     )
     case checkout.current_step
     when :sign_up
-      store_user_location!
+      store_user_location!(checkout: checkout_params.first)
       redirect_to new_user_registration_path and return
     when :ready_to_checkout
-      session[:direct_buy] = checkout_params
+      session[:direct_buy] = checkout_params.to_a
       @stripe_session = checkout.stripe_session
     end
     render 'checkouts/checkout'
