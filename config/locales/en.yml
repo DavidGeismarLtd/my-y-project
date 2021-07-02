@@ -123,6 +123,7 @@ en:
     administrator:
       email: Email
       password: Password
+      email_recipient: Email notifications receiver
       password_confirmation: Password confirmation
       accepted_legal_notice_at: Legal notice
       first_name: First name
@@ -171,6 +172,7 @@ en:
     errors:
       models:
         administrator:
+          already_email_recipient: 'You've already defined an email receiver'
           max_reached: You can't have more than 3 admins
           attributes:
             email:

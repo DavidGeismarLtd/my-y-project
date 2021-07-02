@@ -1,0 +1,13 @@
+<div>
+  <p>Vous avez reçu une nouvelle demande sur <%= @account.name %></p>
+  <p>
+    Parcours : <%= @ticket.program.title %>
+  </p>
+  <p>
+    From : <%= @ticket.full_name %>
+  </p>
+  <p>
+    Message : <%= @ticket.message %>
+  </p>
+</div>
+<%= signature(@ticket) %>

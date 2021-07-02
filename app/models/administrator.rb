@@ -16,6 +16,7 @@ class Administrator < ApplicationRecord
   # check if there's way to scope email validation on account without having this extra one
   validates :email, presence: true, format: { with: Devise.email_regexp }, uniqueness: { scope: :account_id }
   validate :max_num_admins
+  validate :single_email_recipient_per_account
   validate :only_email_and_max_num_admins, on: [:create_via_admin_dashboard]
   with_options(on: %i[import draft published upcoming]) do |at_import|
     at_import.validates :title, :author, presence: true
@@ -28,6 +29,17 @@ class Administrator < ApplicationRecord
       :max_num_admins,
       I18n.t(
         'activerecord.errors.models.administrator.max_reached'
+      )
+    )
+  end
+
+  def single_email_recipient_per_account
+    return unless account.email_recipient
+
+    errors.add(
+      :max_email_recipients,
+      I18n.t(
+        'activerecord.errors.models.administrator.already_email_recipient'
       )
     )
   end
