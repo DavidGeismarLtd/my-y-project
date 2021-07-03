@@ -231,7 +231,7 @@ fr:
       models:
         administrator:
           max_reached: 'Vous pouvez ajoutter au maximum 3 admins'
-          already_email_recipient: 'Vous avez déjà défini un récipiendaire des notifications emails'
+          already_email_recipient: Vous avez déjà défini un récipiendaire des notifications emails
           attributes:
             email:
               not_found: Email n'existe pas

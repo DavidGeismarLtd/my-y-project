@@ -172,7 +172,7 @@ en:
     errors:
       models:
         administrator:
-          already_email_recipient: 'You've already defined an email receiver'
+          already_email_recipient: You've already defined an email receiver
           max_reached: You can't have more than 3 admins
           attributes:
             email:
