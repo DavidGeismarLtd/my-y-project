@@ -4,12 +4,16 @@ RSpec.describe 'Cookie banner', type: :feature do
     create(
       :account,
       :with_active_premium_plan,
-      :with_website,
-      :with_global_config
+      :with_global_config,
+      :with_app_style,
+      subdomain: 'test-program'
     )
   end
   before do
-    create_page('home', account)
+    ENV['PLATFORM_SUBDOMAINS'] = 'app, www'
+    Capybara.app_host = 'http://test-program.lvh.me'
+    create_page('catalogue', account)
+    create_page('all', account)
     visit '/'
     page.driver.browser.manage.delete_all_cookies
   end

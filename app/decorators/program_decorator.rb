@@ -135,7 +135,7 @@ class ProgramDecorator < Draper::Decorator
 
   def program_session_selectable_cta(cart_session, klasses = nil)
     # checking if one of the session was added to the cart already
-    product_id = (cart_session&.pluck('product_id') & sessions.map { |s| s.active_product.id.to_s }).first
+    product_id = cart_session ? (cart_session&.pluck('product_id') & sessions.map { |s| s.active_product.id.to_s }).first : nil
     if product_id
       h.link_to(
         I18n.t('ctas.cart.access'),

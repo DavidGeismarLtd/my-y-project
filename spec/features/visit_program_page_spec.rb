@@ -49,7 +49,6 @@ RSpec.describe 'Visit program page', type: :feature do
   context 'when I visit a draft program' do
     before(:each) do
       create(:page, name: 'program')
-      category = create(:category, :masterclass)
       @program = create(:program, :draft, :with_future_start_date_sessions, category: category)
       product = build(:product, item: @program)
       allow(product).to receive(:create_sellsy_catalog_item) { '124356' }
@@ -65,7 +64,6 @@ RSpec.describe 'Visit program page', type: :feature do
   context 'when I visit an upcoming program with no upcoming date' do
     before(:each) do
       create(:page, name: 'program')
-      category = create(:category, :masterclass)
       @program = create(:program, :upcoming, :with_future_start_date_sessions, category: category)
       product = build(:product, item: @program)
       allow(product).to receive(:create_sellsy_catalog_item) { '124356' }
@@ -81,7 +79,6 @@ RSpec.describe 'Visit program page', type: :feature do
   context 'when I visit an upcoming program with an upcoming date' do
     before(:each) do
       create(:page, name: 'program')
-      category = create(:category, :masterclass)
       @program = create(:program, :upcoming, :with_future_start_date_sessions, category: category, upcoming_date: '12/12/2023')
       product = build(:product, item: @program)
       allow(product).to receive(:create_sellsy_catalog_item) { '124356' }

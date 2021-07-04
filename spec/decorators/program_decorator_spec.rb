@@ -1,6 +1,6 @@
 require 'rails_helper'
 # spec path/to/my_spec.rb -e "focus"
-
+# need to be updated with the latest cart ctas
 describe ProgramDecorator do
   describe '#program_cta' do
     let(:account) { create(:account, :with_active_premium_plan, subdomain: 'test-program') }
@@ -9,7 +9,7 @@ describe ProgramDecorator do
         let(:program) { create(:program, :upcoming, account: account) }
         it 'should return the upcoming cta' do
           subject = ProgramDecorator.new(program)
-          cta = subject.program_cta('test-class', 'test-id')
+          cta = subject.program_cta('test-class', 'test-id', {})
           expect(cta).to have_text(I18n.t('views.programs.upcoming_tag'))
         end
       end
@@ -24,7 +24,7 @@ describe ProgramDecorator do
         end
         it 'should return the upcoming cta with the upcoming date' do
           subject = ProgramDecorator.new(program)
-          cta = subject.program_cta('test-class', 'test-id')
+          cta = subject.program_cta('test-class', 'test-id', {})
           expect(cta).to have_text('À partir du 23. déc. 2020')
         end
       end
@@ -34,16 +34,16 @@ describe ProgramDecorator do
         let(:program) { create(:program, :published, account: account) }
         it 'should return the upcoming cta' do
           subject = ProgramDecorator.new(program)
-          cta = subject.program_cta('test-class', 'test-id')
+          cta = subject.program_cta('test-class', 'test-id', {})
           expect(cta).to have_text(I18n.t('views.programs.upcoming_tag'))
         end
       end
       context 'and selectable' do
         context 'with no product' do
-          let(:program) { create(:program, :published, :selectable, account: account)}
+          let(:program) { create(:program, :published, :selectable, account: account) }
           it 'should return the upcoming cta' do
             subject = ProgramDecorator.new(program)
-            cta = subject.program_cta('test-class', 'test-id')
+            cta = subject.program_cta('test-class', 'test-id', {})
             expect(cta).to have_text(I18n.t('views.programs.upcoming_tag'))
           end
         end
@@ -54,7 +54,7 @@ describe ProgramDecorator do
             let!(:product) { create(:product, item: program, account: account) }
             it 'should return the upcoming cta' do
               subject = ProgramDecorator.new(program)
-              cta = subject.program_cta('test-class', 'test-id')
+              cta = subject.program_cta('test-class', 'test-id', {})
               expect(cta).to have_text(I18n.t('views.programs.upcoming_tag'))
             end
           end
@@ -67,7 +67,7 @@ describe ProgramDecorator do
             let!(:product) { create(:product, item: session, account: account) }
             it 'should return the selectable cta' do
               subject = ProgramDecorator.new(program)
-              cta = subject.program_cta('test-class', 'test-id')
+              cta = subject.program_cta('test-class', 'test-id', {})
               expect(cta).to have_text(I18n.t('views.programs.show.session_selectable_cta'))
             end
           end
@@ -78,7 +78,7 @@ describe ProgramDecorator do
             let!(:product) { create(:product, item: session, account: account) }
             it 'should return the selectable cta' do
               subject = ProgramDecorator.new(program)
-              cta = subject.program_cta('test-class', 'test-id')
+              cta = subject.program_cta('test-class', 'test-id', {})
               expect(cta).to have_text(I18n.t('views.programs.show.session_selectable_cta'))
             end
           end
@@ -89,7 +89,7 @@ describe ProgramDecorator do
             let!(:product) { create(:product, item: session, account: account) }
             it 'should return the upcoming cta' do
               subject = ProgramDecorator.new(program)
-              cta = subject.program_cta('test-class', 'test-id')
+              cta = subject.program_cta('test-class', 'test-id', {})
               expect(cta).to have_text(I18n.t('views.programs.upcoming_tag'))
             end
           end
@@ -101,7 +101,7 @@ describe ProgramDecorator do
             let(:program) { create(:program, :published, :sliding, account: account)}
             it 'should return the upcoming cta' do
               subject = ProgramDecorator.new(program)
-              cta = subject.program_cta('test-class', 'test-id')
+              cta = subject.program_cta('test-class', 'test-id', {})
               expect(cta).to have_text(I18n.t('views.programs.upcoming_tag'))
             end
           end
@@ -113,7 +113,7 @@ describe ProgramDecorator do
             let!(:product) { create(:product, item: program, account: account) }
             it 'should return the upcoming cta' do
               subject = ProgramDecorator.new(program)
-              cta = subject.program_cta('test-class', 'test-id')
+              cta = subject.program_cta('test-class', 'test-id', {})
               expect(cta).to have_text(I18n.t('views.programs.upcoming_tag'))
             end
           end
@@ -122,7 +122,7 @@ describe ProgramDecorator do
             let!(:session) { create(:session, :with_future_start_date_and_end_date, program: program, account: account)}
             let!(:product) { create(:product, item: program, account: account) }
             let(:subject) { ProgramDecorator.new(program) }
-            let(:cta) { subject.program_cta('test-class', 'test-id') }
+            let(:cta) { subject.program_cta('test-class', 'test-id', {}) }
 
             describe 'should return the buy cta' do
               it 'should have the buy cta text' do
@@ -140,7 +140,7 @@ describe ProgramDecorator do
             let!(:product) { create(:product, item: session, account: account) }
             it 'should return the upcoming cta' do
               subject = ProgramDecorator.new(program)
-              cta = subject.program_cta('test-class', 'test-id')
+              cta = subject.program_cta('test-class', 'test-id', {})
               expect(cta).to have_text(I18n.t('views.programs.upcoming_tag'))
             end
           end
@@ -152,7 +152,7 @@ describe ProgramDecorator do
           let(:program) { create(:program, :published, :unique, account: account)}
           it 'should return the upcoming cta' do
             subject = ProgramDecorator.new(program)
-            cta = subject.program_cta('test-class', 'test-id')
+            cta = subject.program_cta('test-class', 'test-id', {})
             expect(cta).to have_text(I18n.t('views.programs.upcoming_tag'))
           end
         end
@@ -163,7 +163,7 @@ describe ProgramDecorator do
             let!(:product) { create(:product, item: program, account: account) }
             it 'should return the buy cta' do
               subject = ProgramDecorator.new(program)
-              cta = subject.program_cta('test-class', 'test-id')
+              cta = subject.program_cta('test-class', 'test-id', {})
               expect(cta).to have_text(I18n.t('views.programs.show.buy_cta'))
             end
           end
@@ -172,7 +172,7 @@ describe ProgramDecorator do
             let!(:session) { create(:session, :with_future_start_date_and_end_date, program: program, account: account)}
             let!(:product) { create(:product, item: program, account: account) }
             let(:subject) { ProgramDecorator.new(program) }
-            let(:cta) { subject.program_cta('test-class', 'test-id') }
+            let(:cta) { subject.program_cta('test-class', 'test-id', {}) }
 
             describe 'should return the buy cta' do
               it 'should have the buy cta text' do
@@ -190,7 +190,7 @@ describe ProgramDecorator do
             let!(:product) { create(:product, item: session, account: account) }
             it 'should return the upcoming cta' do
               subject = ProgramDecorator.new(program)
-              cta = subject.program_cta('test-class', 'test-id')
+              cta = subject.program_cta('test-class', 'test-id', {})
               expect(cta).to have_text(I18n.t('views.programs.upcoming_tag'))
             end
           end

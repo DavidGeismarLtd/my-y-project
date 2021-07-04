@@ -394,7 +394,7 @@ fr:
   views:
     cart:
       show:
-        total: 'Total :'
+        total: Total
         title: Votre panier
         checkout: Payer
         by_author: Par
