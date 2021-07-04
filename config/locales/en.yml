@@ -307,7 +307,7 @@ en:
   views:
     cart:
       show:
-        total: Total :
+        total: 'Total :'
         title: Your Cart
         checkout: Checkout
         by_author: By
