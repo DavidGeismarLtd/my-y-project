@@ -115,8 +115,8 @@ ActiveRecord::Schema.define(version: 2021_06_30_180713) do
     t.string "text_color_on_gradient", default: "#FFFAFC"
     t.string "tag_background_color", default: "#FFD029"
     t.string "tag_text_color", default: "#140027"
-    t.string "btn_tertiary_background_color", default: "#FFFAFC"
-    t.string "btn_tertiary_text_color", default: "#140027"
+    t.string "btn_tertiary_background_color", default: "#E61C1A"
+    t.string "btn_tertiary_text_color", default: "#FFFFFF"
     t.index ["account_id"], name: "index_app_styles_on_account_id"
   end
 

@@ -305,6 +305,15 @@ en:
   callback_form_submission:
     success: Your message was successfully sent, we will come back to you shortly
   views:
+    cart:
+      show:
+        total: Total :
+        title: Your Cart
+        checkout: Checkout
+        by_author: By
+        remove: Remove
+        empty_cart: Your cart is empty. Keep shopping to find a course!
+        continue_sales: Keep shopping
     header:
       search_input:
         placeholder: Search for courses

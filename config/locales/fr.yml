@@ -392,6 +392,15 @@ fr:
   callback_form_submission:
     success: 'Votre message a bien été envoyé à notre équipe, nous reviendrons vers vous rapidement'
   views:
+    cart:
+      show:
+        total: Total :
+        title: Votre panier
+        checkout: Payer
+        by_author: Par
+        remove: Enlever
+        empty_cart: Votre panier est vide. Continuez vos achats et trouvez un cours !
+        continue_sales: Continuer vos achats
     header:
       search_input:
         placeholder: Rechercher des formations
