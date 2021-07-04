@@ -7,7 +7,6 @@ RSpec.describe 'Visit catalog', type: :feature do
     create(
       :account,
       :with_active_premium_plan,
-      :with_website,
       :with_global_config,
       subdomain: 'test-program'
     )

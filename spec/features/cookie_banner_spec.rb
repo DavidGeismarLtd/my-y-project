@@ -1,7 +1,15 @@
 require 'rails_helper'
 RSpec.describe 'Cookie banner', type: :feature do
+  let(:account) do
+    create(
+      :account,
+      :with_active_premium_plan,
+      :with_website,
+      :with_global_config
+    )
+  end
   before do
-    create_page('home')
+    create_page('home', account)
     visit '/'
     page.driver.browser.manage.delete_all_cookies
   end

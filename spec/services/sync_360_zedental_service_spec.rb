@@ -2,7 +2,16 @@
 
 require 'rails_helper'
 describe Sync360Service do
+  let(:account) do
+    create(
+      :account,
+      :with_active_premium_plan,
+      :with_global_config,
+      subdomain: 'test-program'
+    )
+  end
   def setup_lms_calls_mocks
+    allow(ActsAsTenant).to receive(:current_tenant).and_return
     allow_any_instance_of(Learning360::Client).to receive(:program_templates)
       .and_return(
         [
@@ -71,7 +80,7 @@ describe Sync360Service do
   end
   context 'resources dont exist' do
     before do
-      setup_lms_calls_mocks
+      setup_lms_calls_mocks(account)
       described_class.call
     end
     it 'creates the programs' do

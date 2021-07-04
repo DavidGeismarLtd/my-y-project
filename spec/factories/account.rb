@@ -14,6 +14,15 @@ FactoryBot.define do
       end
     end
 
+    trait :with_app_style do
+      after(:create) do |account|
+        create(
+          :app_style,
+          account: account
+        )
+      end
+    end
+
     trait :with_active_premium_plan do
       after(:create) do |account|
         create(
