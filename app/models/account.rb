@@ -39,6 +39,12 @@ class Account < ApplicationRecord
     end
   end
 
+  def email_recipient
+    administrators.where(
+      email_recipient: true
+    ).first
+  end
+
   def change_plan(plan_name)
     current = plans_subscriptions.active&.first
     current.status = 'inactive'

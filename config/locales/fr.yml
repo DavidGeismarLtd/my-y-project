@@ -176,6 +176,7 @@ fr:
         draft: Brouillon
         upcoming: À venir
     administrator:
+      email_recipient: Recipiendaire des notifications emails
       email: Email
       password: Mot de passe
       password_confirmation: Confirmation du mot de passe
@@ -232,6 +233,7 @@ fr:
       models:
         administrator:
           max_reached: 'Vous pouvez ajoutter au maximum 3 admins'
+          already_email_recipient: Vous avez déjà défini un récipiendaire des notifications emails
           attributes:
             email:
               not_found: Email n'existe pas
