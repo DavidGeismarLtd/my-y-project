@@ -47,6 +47,11 @@
   color: var(--btn-secondary-text-color);
 }
 
+.btn-tertiary {
+  background: var(--btn-tertiary-background-color);
+  color: var(--btn-tertiary-text-color);
+}
+
 .callback-modal-background-color {
   background: var(--callback-modal-background);
 }

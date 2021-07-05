@@ -11,6 +11,8 @@ FactoryBot.define do
     font_css_rule { '#4437C8' }
     btn_secondary_background_color { '#4437C8' }
     btn_secondary_text_color { '#4437C8' }
+    btn_tertiary_background_color { '#4437C8' }
+    btn_tertiary_text_color { '#4437C8' }
     text_color_on_gradient { '#4437C8' }
   end
 end

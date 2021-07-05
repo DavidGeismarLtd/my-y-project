@@ -18,7 +18,6 @@ class ProductDashboard < Administrate::BaseDashboard
     ),
     id: Field::Number,
     price: PriceField,
-    price_currency: Field::Select.with_options(collection: %w[EUR USD]),
     deprecated: Field::Boolean,
     created_at: Field::DateTime,
     updated_at: Field::DateTime
@@ -32,7 +31,6 @@ class ProductDashboard < Administrate::BaseDashboard
   COLLECTION_ATTRIBUTES = %i[
     item
     price
-    price_currency
     deprecated
   ].freeze
 
@@ -41,7 +39,6 @@ class ProductDashboard < Administrate::BaseDashboard
   SHOW_PAGE_ATTRIBUTES = %i[
     item
     price
-    price_currency
   ].freeze
 
   # FORM_ATTRIBUTES
@@ -50,7 +47,6 @@ class ProductDashboard < Administrate::BaseDashboard
   FORM_ATTRIBUTES = %i[
     item
     price
-    price_currency
   ].freeze
 
   # COLLECTION_FILTERS

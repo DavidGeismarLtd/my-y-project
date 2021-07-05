@@ -90,12 +90,12 @@ RSpec.describe 'Buy a Program', type: :feature, vcr: { record: :new_episodes } d
           visit program_path(subdomain: 'test-program', id: program.id)
           find('#buy-cta-desktop').click
           within 'div#devise-links' do
-            click_on 'Se connecter'
+            click_on I18n.t('views.devise.shared.links.login')
           end
           expect(page).to have_content('Connexion')
-          fill_in('Email', with: user.email)
-          fill_in('Mot de passe', with: 'this is secret')
-          click_button('Se connecter')
+          fill_in(I18n.t('views.devise.sessions.new.email'), with: user.email)
+          fill_in(I18n.t('views.devise.sessions.new.password'), with: 'this is secret')
+          click_button(I18n.t('views.devise.shared.links.login'))
           fill_stripe_checkout
         end
       end
@@ -103,7 +103,7 @@ RSpec.describe 'Buy a Program', type: :feature, vcr: { record: :new_episodes } d
   end
 
   context 'unique program' do
-    let(:session_subscription_mode) { 'unique'}
+    let(:session_subscription_mode) { 'unique' }
     context 'When the user is not signed up' do
       context 'on product page' do
         # within_subdomain :mysubdomain do
@@ -211,12 +211,12 @@ RSpec.describe 'Buy a Program', type: :feature, vcr: { record: :new_episodes } d
     end
   end
   def fill_signup
-    fill_in('Prénom', with: 'Elon')
-    fill_in('Nom', with: 'Musk')
-    fill_in('Email', with: 'elon@tesla.com')
-    fill_in('Mot de passe (plus de 6 caractères)', with: 'spaceXrocks')
-    fill_in('Confirmation du mot de passe', with: 'spaceXrocks')
-    click_button 'Créer mon compte'
+    fill_in(I18n.t('views.devise.registrations.new.first_name'), with: 'Elon')
+    fill_in(I18n.t('views.devise.registrations.new.last_name'), with: 'Musk')
+    fill_in(I18n.t('views.devise.registrations.new.email'), with: 'elon@tesla.com')
+    fill_in(I18n.t('views.devise.registrations.new.password'), with: 'spaceXrocks')
+    fill_in(I18n.t('views.devise.registrations.new.password_confirmation'), with: 'spaceXrocks')
+    click_button I18n.t('views.devise.registrations.new.create_account')
   end
 
   def fill_stripe_checkout

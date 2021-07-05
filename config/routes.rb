@@ -116,10 +116,16 @@ Rails.application.routes.draw do
   resources :programs, only: %i[index show] do
      post '/search', on: :collection, to: 'programs#search'
   end
-  match '/checkout', to: 'funnels#checkout', via: %i[get post]
+  match '/cart-checkout', to: 'cart_checkouts#create', via: %i[get post], as: :cart_checkouts
+  match '/direct-checkout', to: 'direct_checkouts#create', via: %i[get post], as: :direct_checkouts
   get '/thank-you', to: 'static_pages#thank_you', as: 'thank_you'
   get '/stripe_account_links/generate', to: 'stripe_account_links#generate_link', as: :generate_stripe_account_link
   get '/terms', to: 'static_pages#terms', as: 'terms'
+
+  match '/add_to_cart', to: 'carts#add',  via: %i[get post], as: :add_to_cart
+  match '/remove_from_cart', to: 'carts#remove', via: %i[get post], as: :remove_from_cart
+  get '/cart', to: 'carts#show', as: :cart
+
   constraints(Constraint::IsAccountWithSite.new) do
     root to: 'static_pages#home'
 

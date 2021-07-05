@@ -1,11 +1,14 @@
 class StripeSessionsCreator
-  def initialize(account, options = {})
-    Stripe.api_key = stripe_platform_secret_key(account)
-    @options = options
-    @account = account
+  include Rails.application.routes.url_helpers
+  def initialize(user, cart, checkout_type)
+    Stripe.api_key = stripe_platform_secret_key(user.account)
+    @checkout_type = checkout_type
+    @user = user
+    @options = build_options(user, cart.map { |item| build_cart_item(item)})
+    @account = user.account
     @tax_rate_ids = Stripe::TaxRate.list(
       { active: true },
-      { stripe_account: account.stripe_account['id'] }
+      { stripe_account: user.account.stripe_account['id'] }
     )['data'].map { |tax_rate| tax_rate['id'] }
     @formatted_items = format_for_stripe(@options[:line_items])
   end
@@ -32,6 +35,39 @@ class StripeSessionsCreator
 
   private
 
+  def build_cart_item(item)
+    {
+      product: Product.find(item[:product_id]),
+      session: Session.find(item[:session_id])
+    }
+  end
+
+  def build_options(user, cart_items)
+    {
+      user_email: user.email,
+      currency: user.account.global_config.shop_currency,
+      line_items:
+        cart_items.map do |cart_item|
+          {
+            product_name: cart_item[:session].title,
+            product_image_url: image_cover_url(cart_item),
+            amount: cart_item[:product].price_cents,
+            quantity: 1
+          }
+        end,
+      host: app_host,
+      metadata: {
+        user_id: user.id,
+        product_ids: cart_items.map do |item|
+          item[:product].id
+        end.join(', '),
+        session_ids: cart_items.map do |item|
+          item[:session].id
+        end.join(', ')
+      }
+    }
+  end
+
   def success_url
     Rails
       .application
@@ -43,8 +79,10 @@ class StripeSessionsCreator
   end
 
   def cancel_url
+    return cart_url(host: @options[:host]) if @checkout_type == :cart
+
     program = Product.find(@options[:metadata][:product_ids]).item
-    Rails.application.routes.url_helpers.program_url(program.id, host: @options[:host])
+    program_url(program.id, host: @options[:host])
   end
 
   def total_amount
@@ -68,6 +106,16 @@ class StripeSessionsCreator
         quantity: line_item[:quantity]
       }
     end
+  end
+
+  def app_host
+    port = Rails.env.development? ? ':3000' : nil
+    "#{@user.account.subdomain}.#{@user.account.domain}#{port}"
+  end
+
+  def image_cover_url(cart_item)
+    program = cart_item[:product].item
+    program.image_cover.attached? ? program.image_cover.service_url : Program::DEFAULT_IMG_COVER
   end
 
   def stripe_platform_secret_key(account)

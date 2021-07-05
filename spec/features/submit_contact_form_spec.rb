@@ -10,6 +10,7 @@ RSpec.describe 'Submit contact form', type: :feature,
         :with_active_premium_plan,
         :with_website,
         :with_global_config,
+        :with_app_style,
         subdomain: 'test-program'
       )
     end

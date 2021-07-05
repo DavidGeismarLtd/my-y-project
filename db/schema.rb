@@ -10,6 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
+
 ActiveRecord::Schema.define(version: 2021_07_02_162227) do
 
   # These are extensions that must be enabled in order to support this database
@@ -116,6 +117,8 @@ ActiveRecord::Schema.define(version: 2021_07_02_162227) do
     t.string "text_color_on_gradient", default: "#FFFAFC"
     t.string "tag_background_color", default: "#FFD029"
     t.string "tag_text_color", default: "#140027"
+    t.string "btn_tertiary_background_color", default: "#E61C1A"
+    t.string "btn_tertiary_text_color", default: "#FFFFFF"
     t.index ["account_id"], name: "index_app_styles_on_account_id"
   end
 
@@ -217,6 +220,7 @@ ActiveRecord::Schema.define(version: 2021_07_02_162227) do
     t.text "learning_sso_secret_ciphertext"
     t.string "lms_base_url"
     t.string "locale"
+    t.string "shop_currency", default: "EUR", null: false
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
@@ -282,7 +286,6 @@ ActiveRecord::Schema.define(version: 2021_07_02_162227) do
     t.boolean "free", default: false
     t.bigint "account_id"
     t.integer "price_cents", default: 0, null: false
-    t.string "price_currency", default: "EUR", null: false
     t.index ["account_id"], name: "index_products_on_account_id"
   end
 

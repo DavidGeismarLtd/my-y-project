@@ -1,6 +1,7 @@
 # frozen_string_literal: true
-if !Rails.env.production?
-   include Rails.application.routes.url_helpers
+
+unless Rails.env.production?
+  include Rails.application.routes.url_helpers
 
   Account.destroy_all
   Plan.destroy_all
@@ -8,19 +9,22 @@ if !Rails.env.production?
   SuperAdmin.destroy_all
 
   price = 100
-  %w[ premium ].each do |plan_type|
+  %w[premium].each do |plan_type|
     plan = Plan.create!(
       price: price,
-      name: plan_type,
+      name: plan_type
     )
 
     price += 100
 
+    domain = Rails.env.preview? ? 'herokuapp.com' : 'lvh.me'
+    subdomain = Rails.env.preview? ? ENV['HEROKU_APP_NAME'] : "#{plan_type}-test"
+
     account = Account.create!(
       name: "#{plan_type}-test",
       email: "accountowner@#{plan_type}.com",
-      domain: 'lvh.me',
-      subdomain: "#{plan_type}-test"
+      domain: domain,
+      subdomain: subdomain
     )
 
     admin = Administrator.new(email: account.email, account_id: account.id)
@@ -41,7 +45,7 @@ if !Rails.env.production?
     #                                           })
     GlobalConfig.create!(
       stripe_account: {
-        "id": ENV["STRIPE_STAGING_CONNECTED_ACCOUNT_ID"]
+        "id": ENV['STRIPE_STAGING_CONNECTED_ACCOUNT_ID']
       },
       # stripe_account_link: account_link,
       account_id: account.id,
@@ -65,14 +69,21 @@ if !Rails.env.production?
   4.times do
     Argument.create(
       description: Faker::Company.bs,
-      icon: %w[ clock chat check bookmark ].sample
+      icon: %w[clock chat check bookmark].sample
     )
   end
+
+  Author.first.update(
+    first_name: 'David',
+    last_name: 'GEISMAR',
+    headline: 'Formateur expert',
+    bio: 'Plus de 10 ans d exp dans la formation'
+  )
 
   Program.find_each.each do |program|
     program.update(
       session_subscription_mode: %w[sliding unique selectable].sample,
-      publication_status: %w[upcoming published].sample,
+      publication_status: %w[published].sample,
       upcoming_date: [nil, nil, Date.parse('12/12/2023')].sample,
       headline: 'random',
       duration_in_hours: 15,
@@ -88,26 +99,24 @@ if !Rails.env.production?
     )
 
     GroupItem.create(
-      group: Group.order("RANDOM()").first,
+      group: Group.order('RANDOM()').first,
       item_type: 'Program',
       item_id: program.id
     )
 
     Product.create(
       item: program,
-      price: [100, 250.5, 300].sample,
-      price_currency: %w[EUR USD].sample
+      price: [100, 250.5, 300].sample
     )
   end
 
   Session.limit(3).each do |session|
     Product.create(
       item: session,
-      price: [100, 250.5, 300].sample,
-      price_currency: %w[EUR USD].sample
+      price: [100, 250.5, 300].sample
     )
     GroupItem.create(
-      group: Group.order("RANDOM()").first,
+      group: Group.order('RANDOM()').first,
       item_type: 'Session',
       item_id: session.id
     )
@@ -127,26 +136,26 @@ if !Rails.env.production?
     {
       email: 'david@superadmin.com',
       password: 'password',
-      password_confirmation: 'password',
+      password_confirmation: 'password'
     }
   )
 
   Administrator.create!([
-                {
-                  email: 'david@premiumplan.com',
-                  password: 'password',
-                  password_confirmation: 'password',
-                  account_id: Account.find_by_name('premium-test').id
-                }
-              ])
+                          {
+                            email: 'david@premiumplan.com',
+                            password: 'password',
+                            password_confirmation: 'password',
+                            account_id: Account.find_by_name('premium-test').id
+                          }
+                        ])
 
   User.create!(
-      {
-        email: 'user@premiumplan.com',
-        password: 'password',
-        password_confirmation: 'password',
-        account_id: Account.find_by_name('premium-test').id
-      }
+    {
+      email: 'user@premiumplan.com',
+      password: 'password',
+      password_confirmation: 'password',
+      account_id: Account.find_by_name('premium-test').id
+    }
   )
 
   Session.find_each do |session|
@@ -187,7 +196,7 @@ if !Rails.env.production?
                                kind: field_config['kind'],
                                value: field_config['value'],
                                page_id: page.id,
-                               account_id: account.id,
+                               account_id: account.id
                              })
       end
     end

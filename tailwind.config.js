@@ -4,6 +4,22 @@ module.exports = {
   important: false,
   separator: ':',
   theme: {
+    minWidth: {
+       '0': '0',
+       '1/4': '25%',
+       '1/2': '50%',
+       '3/4': '75%',
+       'full': '100%',
+       '180': '180px',
+       '280': '280px',
+     },
+     maxWidth: {
+       '0': '0',
+       '1/4': '25%',
+       '1/2': '50%',
+       '3/4': '75%',
+       'full': '100%',
+     },
     screens: {
       xs: '320px',
       sm: '375px',
@@ -188,6 +204,8 @@ module.exports = {
       '2xl': '2.5rem',
       '3xl': '3rem',
       '4xl': '3.5rem',
+      '5xl': '5rem',
+      '10xl': '10rem',
     },
     fontWeight: {
       hairline: '100',

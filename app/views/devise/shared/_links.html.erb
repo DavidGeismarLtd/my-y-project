@@ -1,4 +1,4 @@
-<div id= 'devise-links'>
+<div id='devise-links'>
   <%- if controller_name != 'sessions' %>
     <span class="mr-2"><%= I18n.t('views.devise.shared.links.already_client') %></span>
     <%= link_to I18n.t('views.devise.shared.links.login'), new_session_path(resource_name), class: "inline-block link mt-4" %><br />

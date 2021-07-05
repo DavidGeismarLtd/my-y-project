@@ -25,11 +25,9 @@ class OrderFulfillment
   def perform
     user = User.find(checkout_session.metadata[:user_id])
     update_account(user.account, stripe_event.data['data']['object']['amount_total'])
-    products = Product.find(checkout_session.metadata[:product_ids].split(','))
-    session = Session.find(checkout_session.metadata[:session_id]) if checkout_session.metadata[:session_id]
-
-    user.find_or_create_on_360(session) unless user.learning_360_id
-    create_registrations(products, user, session)
+    sessions = Session.find(checkout_session.metadata[:session_ids].split(','))
+    user.find_or_create_on_360(sessions) unless user.learning_360_id
+    create_registrations(sessions, user)
   end
 
   private
@@ -40,11 +38,9 @@ class OrderFulfillment
     account.save
   end
 
-  def create_registrations(products, user, session = nil)
+  def create_registrations(sessions, user)
     now = Time.current
-    products.each do |product|
-      item = product.item
-      session ||= product.item.is_a?(Program) ? item.open_for_registrations_session : item
+    sessions.each do |session|
       Registration.create_with_360(
         account: user.account,
         user: user,

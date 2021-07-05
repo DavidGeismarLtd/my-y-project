@@ -58,6 +58,8 @@ en:
       btn_primary_text_color: Primary buttons text color
       btn_secondary_background_color: Background color secondary buttons
       btn_secondary_text_color: Text color secondary buttons
+      btn_tertiary_background_color: Background color tertiary buttons
+      btn_tertiary_text_color: Text color secondary buttons
       background_gradient_start: Starting gradient color
       background_gradient_end: End gradient color
       font_css_rule: Css rule (font-family)
@@ -305,6 +307,15 @@ en:
   callback_form_submission:
     success: Your message was successfully sent, we will come back to you shortly
   views:
+    cart:
+      show:
+        total: Total
+        title: Your Cart
+        checkout: Checkout
+        by_author: By
+        remove: Remove
+        empty_cart: Your cart is empty. Keep shopping to find a course!
+        continue_sales: Keep shopping
     header:
       search_input:
         placeholder: Search for courses
@@ -387,7 +398,8 @@ en:
           label: Please choose a session
           price: Price
           advantages: Specials
-          cta_text: Continue
+          add_to_cart: Add to cart
+          buy_now_cta: Buy now
         buy_cta: Buy
         recommandation: Another course that you might find interesting
         session_selectable_cta: OPEN SESSIONS
@@ -417,6 +429,11 @@ en:
         errors:
           no_creds: Please fill your 360 api credentials in the Global configuration tab
         wait: Currently importing from 360, please reload the page in a few seconds
+  ctas:
+    cart:
+      add: Add to cart
+      remove: Remove from cart
+      access: Go to cart
   cookie_banner:
     accept: Accept
     choose: Choose

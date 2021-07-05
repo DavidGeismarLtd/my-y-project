@@ -7,14 +7,22 @@ RSpec.describe 'Visit catalog', type: :feature do
     create(
       :account,
       :with_active_premium_plan,
-      :with_website,
       :with_global_config,
+      :with_app_style,
       subdomain: 'test-program'
+    )
+  end
+
+  let(:author) do
+    create(
+      :author,
+      account: account
     )
   end
 
   before do
     create_page('all', account)
+    create_page('catalogue', account)
     ENV['PLATFORM_SUBDOMAINS'] = 'app, www'
     Capybara.app_host = 'http://test-program.lvh.me'
   end
@@ -25,9 +33,10 @@ RSpec.describe 'Visit catalog', type: :feature do
         :program,
         5,
         :published,
-        account: account
+        account: account,
+        author: author
       )
-      visit '/formations'
+      visit '/programs'
       expect(page).to have_css('.small-card', count: 0)
     end
   end
@@ -39,9 +48,10 @@ RSpec.describe 'Visit catalog', type: :feature do
         5,
         :draft,
         :with_product,
-        account: account
+        account: account,
+        author: author
       )
-      visit '/formations'
+      visit '/programs'
       expect(page).to have_css('.small-card', count: 0)
     end
   end
@@ -53,9 +63,10 @@ RSpec.describe 'Visit catalog', type: :feature do
         5,
         :upcoming,
         :with_product,
-        account: account
+        account: account,
+        author: author
       )
-      visit '/formations'
+      visit '/programs'
       expect(page).to have_css('.small-card', count: 5)
     end
   end
@@ -67,9 +78,10 @@ RSpec.describe 'Visit catalog', type: :feature do
         5,
         :published,
         :with_product,
-        account: account
+        account: account,
+        author: author
       )
-      visit '/formations'
+      visit '/programs'
       expect(page).to have_css('.small-card', count: 5)
       expect(page).to have_content('Formation 1')
       expect(page).to have_content('Formation 2')

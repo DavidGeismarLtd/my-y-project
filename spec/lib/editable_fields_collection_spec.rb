@@ -2,12 +2,21 @@
 
 require 'rails_helper'
 RSpec.describe EditableFieldsCollection do
-  def create_editable_fields
-    create :editable_field, :with_text, label: 'field_with_text'
-    create :editable_field, :with_image, label: 'field_with_image'
+  def create_editable_fields(account)
+    create :editable_field, :with_text, label: 'field_with_text', account: account
+    create :editable_field, :with_image, label: 'field_with_image', account: account
+  end
+  let(:account) do
+    create(
+      :account,
+      :with_active_premium_plan,
+      :with_website,
+      :with_global_config,
+      subdomain: 'test-program'
+    )
   end
   before(:each) do
-    create_editable_fields
+    create_editable_fields(account)
   end
 
   let(:fields) do

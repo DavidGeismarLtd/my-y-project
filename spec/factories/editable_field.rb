@@ -1,6 +1,7 @@
 FactoryBot.define do
   factory :editable_field do
     association :page, factory: :page
+    association :account
     label { Faker::Company.bs }
     kind { %w[image text].sample }
     value { Faker::Company.bs }

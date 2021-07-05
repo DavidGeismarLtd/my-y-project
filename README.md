@@ -55,10 +55,15 @@ Tableau de bord > session de parcours > selectionner votre session > options ava
 
 #How to generate a wildcard certificate using certbot
 https://medium.com/@saurabh6790/generate-wildcard-ssl-certificate-using-lets-encrypt-certbot-273e432794d7
-1. sudo ./certbot-auto certonly \
---server https://acme-v02.api.letsencrypt.org/directory \
---manual --preferred-challenges dns \
--d *.yunoo-staging.com -d yunoo-staging.com
+1.
+
+sudo certbot certonly --manual \
+ --preferred-challenges=dns \
+ --email davidgeismar@yunoo.io \
+ --server https://acme-v02.api.letsencrypt.org/directory \
+ --agree-tos \
+ --manual-public-ip-logging-ok \
+ -d "*.yunoo.io"
 
 #List of critical manual tests to perform
 

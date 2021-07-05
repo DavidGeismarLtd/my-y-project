@@ -64,10 +64,10 @@ class ProgramDecorator < Draper::Decorator
     humanized_money_with_symbol price
   end
 
-  def program_cta(klasses, html_id)
+  def program_cta(klasses, html_id, cart_session)
     return program_upcoming_cta if upcoming?
 
-    return program_session_selectable_cta(klasses) if selectable?
+    return program_session_selectable_cta(cart_session, klasses) if selectable?
 
     program_buy_cta(klasses, html_id)
   end
@@ -78,39 +78,78 @@ class ProgramDecorator < Draper::Decorator
         "#{I18n.t('views.programs.date.starting_from')} #{l(upcoming_date, format: '%d. %b %Y')}"
       end
     else
-      h.content_tag :div, class: 'upcoming-tag uppercase accent-tag' do
+      h.content_tag :div, class: 'w-full max-w-hello text-center justify-center upcoming-tag uppercase accent-tag' do
         I18n.t('views.programs.upcoming_tag')
       end
     end
   end
 
-  def program_buy_cta(klasses, html_id)
-    h.link_to(
-      I18n.t('views.programs.show.buy_cta'),
-      h.checkout_path(
-        add_to_cart: {
-          product_id: active_product.id,
-          session_id: open_for_registrations_session.id
-        }
-      ),
-      id: html_id,
-      class: "btn btn-primary #{klasses}",
-      data: {
-        'program-id': id,
-        'session-id': open_for_registrations_session.id
-      },
-      remote: h.ready_to_checkout?,
-      method: :post
-    )
+  def cart_cta(cart_session)
+    return if upcoming? || selectable?
+
+    if cart_session&.pluck('product_id')&.include?(active_product.id.to_s)
+      h.content_tag :div, class: 'text-center' do
+        h.link_to(
+          I18n.t('ctas.cart.access'),
+          h.cart_path,
+          class: 'btn btn-tertiary remove-from-cart'
+        )
+      end
+    else
+      h.content_tag :div, class: 'text-center' do
+        h.link_to(
+          I18n.t('ctas.cart.add'),
+          h.add_to_cart_path(
+            checkout: {
+              product_id: active_product.id,
+              session_id: open_for_registrations_session.id
+            }
+          ),
+          class: 'btn btn-secondary add-to-cart'
+        )
+      end
+    end
   end
 
-  def program_session_selectable_cta(klasses = nil)
-    h.content_tag(
-      :button,
-      class: "open-modal btn btn-primary #{klasses}",
-      data: { target_id: 'select-session-modal' }
-    ) do
-      I18n.t('views.programs.show.session_selectable_cta')
+  def program_buy_cta(klasses, html_id)
+    h.content_tag :div do
+      h.link_to(
+        I18n.t('views.programs.show.buy_now_cta'),
+        h.direct_checkouts_path(
+          checkout: {
+            product_id: active_product.id,
+            session_id: open_for_registrations_session.id
+          }
+        ),
+        id: html_id,
+        class: "btn btn-primary w-full  #{klasses}",
+        data: {
+          'program-id': id,
+          'session-id': open_for_registrations_session.id
+        },
+        remote: h.ready_to_checkout?,
+        method: :post
+      )
+    end
+  end
+
+  def program_session_selectable_cta(cart_session, klasses = nil)
+    # checking if one of the session was added to the cart already
+    product_id = cart_session ? (cart_session&.pluck('product_id') & sessions.map { |s| s.active_product.id.to_s }).first : nil
+    if product_id
+      h.link_to(
+        I18n.t('ctas.cart.access'),
+        h.cart_path,
+        class: 'btn btn-tertiary mb-2'
+      )
+    else
+      h.content_tag(
+        :button,
+        class: "open-modal btn btn-primary w-full #{klasses}",
+        data: { target_id: 'select-session-modal' }
+      ) do
+        I18n.t('views.programs.show.session_selectable_cta')
+      end
     end
   end
 

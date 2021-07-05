@@ -3,8 +3,8 @@
 require 'rails_helper'
 
 RSpec.describe Program, type: :model do
+  let(:account) { create(:account, :with_active_premium_plan, subdomain: 'test-program') }
   describe '#open_for_registrations_session' do
-    let(:account) { create(:account, :with_active_premium_plan, subdomain: 'test-program') }
     context 'when session_subscription_mode sliding' do
       let(:program_with_sessions) { create(:program, :sliding, account: account) }
       it 'returns the session with the min start date in the future' do

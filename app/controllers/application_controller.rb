@@ -86,11 +86,6 @@ class ApplicationController < ActionController::Base
     )
   end
 
-  def app_host
-    port = Rails.env.development? ? ':3000' : nil
-    "#{current_tenant.subdomain}.#{current_tenant.domain}#{port}"
-  end
-
   def set_locale(&action)
     locale = if base_app(request)
                extract_locale_from_accept_language_header
@@ -117,8 +112,10 @@ class ApplicationController < ActionController::Base
     @featured_skills = Skill.most_used(20)
   end
 
-  def store_user_location!
+  def store_user_location!(params = nil)
     # :user is the scope we are authenticating
-    store_location_for(:user, request.fullpath)
+    url = request.fullpath
+    url += "?#{params.to_query}" if params
+    store_location_for(:user, url)
   end
 end

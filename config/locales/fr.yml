@@ -109,6 +109,8 @@ fr:
       btn_primary_text_color: Couleur texte des bouttons primaires
       btn_secondary_background_color: Couleur fond bouttons secondaires
       btn_secondary_text_color: Couleur texte des bouttons secondaires
+      btn_tertiary_background_color: Couleur fond bouttons tertiaires
+      btn_tertiary_text_color: Couleur texte des bouttons tertiaires
       background_gradient_start: Couleur de debut de gradient
       background_gradient_end: Couleur de fin de gradient
       font_css_rule: Valeur règle css (font-family)
@@ -392,6 +394,15 @@ fr:
   callback_form_submission:
     success: 'Votre message a bien été envoyé à notre équipe, nous reviendrons vers vous rapidement'
   views:
+    cart:
+      show:
+        total: Total
+        title: Votre panier
+        checkout: Payer
+        by_author: Par
+        remove: Enlever
+        empty_cart: Votre panier est vide. Continuez vos achats et trouvez un cours !
+        continue_sales: Continuer vos achats
     header:
       search_input:
         placeholder: Rechercher des formations
@@ -474,9 +485,10 @@ fr:
           label: Veuillez selectionner une session
           price: Prix
           advantages: Les avantages
-          cta_text: Continuer
+          add_to_cart: Ajouter au panier
+          buy_now_cta: Acheter dès maintenant
         recommandation: Une formation qui pourrait aussi vous intéresser
-        buy_cta: Acheter
+        buy_now_cta: Acheter dès maintenant
         session_selectable_cta: VOIR LES SESSIONS
         callback_cta: Se faire rappeler
         description: Description
@@ -504,6 +516,11 @@ fr:
         errors:
           no_creds: Veuillez renseignez vos identifiants d'API 360Learning dans l'onglet configuration globale
         wait: L'import est en cours, vous pourrez rafraichir la page dans quelques instants et vos formations vont apparaitre
+  ctas:
+    cart:
+      add: Ajouter au panier
+      remove: Enlever du panier
+      access: Accéder au panier
   cookie_banner:
     accept: J'accepte
     choose: Je choisis

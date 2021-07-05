@@ -1,0 +1,81 @@
+<section id='hero-programs' class="transition-all duration-700 ease-in-out pb-8 pt-16 overflow-hidden relative mb-3">
+  <div class="z-30 relative flex flex-col md:flex-row">
+    <div class="w-full lg:w-1/2 m-auto">
+        <h1 class="heading2 ml-4 text-color-gradient-bg mt-0 mb-4 capitalize"><%= I18n.t('views.cart.show.title') %></h1>
+    </div>
+  </div>
+  <div class="absolute top-0 left-0 right-0 bottom-0 bg-cover bg-center bg-nor-repeat z-20 bg-fabric"></div>
+  <div class="absolute top-0 left-0 right-0 bottom-0 bg-gradient-to-b from-gradient-start to-gradient-end z-0"></div>
+</section>
+<div class="md:boxed relative min-h-24 flex flex-col md:flex-row w-full p-6 space-y-4 sm:p-10">
+	<% if @products_sessions.present? %>
+    <div class="flex flex-col w-full md:w-2/6 pt-10 md:order-2 md:pl-6">
+      <div>
+        <div class='text-lg'><%= I18n.t('views.cart.show.total') %><span class="font-semibold ml-2 text-2xl"><%= cart_total %></span></div>
+      </div>
+      <%= link_to(
+            I18n.t('views.cart.show.checkout'),
+            cart_checkouts_path,
+            class: 'btn btn-primary mt-2',
+            method: :post
+        )%>
+
+    </div>
+		<div class="flex flex-col divide-y bg-white w-full md:w-4/6">
+			<% @products_sessions.each do |product_session| %>
+				<div class="flex flex-col py-6 sm:flex-row sm:justify-between shadow-cart">
+					<div class="flex w-full space-x-2 sm:space-x-4 md:p-10">
+						<%= image_tag(
+							product_session[:session].program.decorate.image_cover_url_with_fallbacks(
+								quality: 'auto',
+								crop: 'scale'
+							), class: "flex-shrink-0 object-cover w-20 h-20 border-transparent rounded outline-none") %>
+						<div class="flex flex-col justify-between w-full pb-4">
+							<div class="flex flex-col md:flex-row justify-between w-full pb-2 space-x-2">
+  								<div class="space-y-1">
+  									<div class="text-md md:text-lg font-semibold leading-snug"><%= product_session[:session].program.title %></div>
+                    <% if product_session[:session].program.author.full_name.present? %>
+    									<p class="text-sm">
+    										<%= I18n.t('views.cart.show.by_author') %> <%= product_session[:session].program.author.full_name %>
+    									</p>
+                    <% end %>
+  								</div>
+								<div class="text-left md:text-right">
+									<p class="text-lg font-semibold">
+										<%= humanized_money_with_symbol(product_session[:product].price) %>
+									</p>
+								</div>
+							</div>
+							<div class="flex text-sm divide-x">
+								<button class="flex items-center px-2 py-1 pl-0 space-x-1">
+									<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="w-4 h-4 fill-current">
+										<path d="M96,472a23.82,23.82,0,0,0,23.579,24H392.421A23.82,23.82,0,0,0,416,472V152H96Zm32-288H384V464H128Z"></path>
+										<rect width="32" height="200" x="168" y="216"></rect>
+										<rect width="32" height="200" x="240" y="216"></rect>
+										<rect width="32" height="200" x="312" y="216"></rect>
+										<path d="M328,88V40c0-13.458-9.488-24-21.6-24H205.6C193.488,16,184,26.542,184,40V88H64v32H448V88ZM216,48h80V88H216Z"></path>
+									</svg>
+									<%= link_to(
+				           		  I18n.t('views.cart.show.remove'),
+						          	remove_from_cart_path(
+						             product_id: product_session[:product].id,
+						           	),
+					         ) %>
+								</button>
+								<button class="flex items-center px-2 py-1 space-x-1">
+								</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			<% end %>
+		</div>
+	<% else %>
+	  <%= render 'empty_cart' %>
+	<% end %>
+</div>
+
+<% content_for :head do %>
+  <script src="https://js.stripe.com/v3/"></script>
+  <%= javascript_pack_tag('stripe', 'data-turbolinks-track': 'reload' ) %>
+<% end %>
