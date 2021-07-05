@@ -10,7 +10,6 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-
 ActiveRecord::Schema.define(version: 2021_07_02_162227) do
 
   # These are extensions that must be enabled in order to support this database
@@ -175,6 +174,29 @@ ActiveRecord::Schema.define(version: 2021_07_02_162227) do
     t.index ["program_id"], name: "index_courses_programs_on_program_id"
   end
 
+  create_table "credit_requests", force: :cascade do |t|
+    t.integer "amount"
+    t.string "status"
+    t.bigint "program_id", null: false
+    t.index ["program_id"], name: "index_credit_requests_on_program_id"
+  end
+
+  create_table "credits", force: :cascade do |t|
+    t.integer "quantity"
+    t.string "item_type"
+    t.integer "item_id"
+    t.bigint "account_id", null: false
+    t.bigint "partner_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.string "status", default: "valid"
+    t.date "expiry_date"
+    t.bigint "employee_id"
+    t.index ["account_id"], name: "index_credits_on_account_id"
+    t.index ["employee_id"], name: "index_credits_on_employee_id"
+    t.index ["partner_id"], name: "index_credits_on_partner_id"
+  end
+
   create_table "editable_fields", force: :cascade do |t|
     t.string "label"
     t.string "kind"
@@ -185,6 +207,21 @@ ActiveRecord::Schema.define(version: 2021_07_02_162227) do
     t.bigint "account_id"
     t.index ["account_id"], name: "index_editable_fields_on_account_id"
     t.index ["page_id"], name: "index_editable_fields_on_page_id"
+  end
+
+  create_table "employees", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "partner_id", null: false
+    t.string "first_name"
+    t.string "last_name"
+    t.string "email"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.string "lms_email"
+    t.string "learning_360_creation_status"
+    t.string "learning_360_id"
+    t.index ["account_id"], name: "index_employees_on_account_id"
+    t.index ["partner_id"], name: "index_employees_on_partner_id"
   end
 
   create_table "faq_items", force: :cascade do |t|
@@ -256,6 +293,41 @@ ActiveRecord::Schema.define(version: 2021_07_02_162227) do
     t.index ["account_id"], name: "index_pages_on_account_id"
   end
 
+  create_table "partners", force: :cascade do |t|
+    t.string "email", default: "", null: false
+    t.string "encrypted_password", default: "", null: false
+    t.string "reset_password_token"
+    t.datetime "reset_password_sent_at"
+    t.datetime "remember_created_at"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.bigint "account_id"
+    t.string "name"
+    t.string "invitation_token"
+    t.datetime "invitation_created_at"
+    t.datetime "invitation_sent_at"
+    t.datetime "invitation_accepted_at"
+    t.integer "invitation_limit"
+    t.string "invited_by_type"
+    t.bigint "invited_by_id"
+    t.integer "invitations_count", default: 0
+    t.index ["account_id"], name: "index_partners_on_account_id"
+    t.index ["email"], name: "index_partners_on_email", unique: true
+    t.index ["invitation_token"], name: "index_partners_on_invitation_token", unique: true
+    t.index ["invited_by_id"], name: "index_partners_on_invited_by_id"
+    t.index ["invited_by_type", "invited_by_id"], name: "index_partners_on_invited_by_type_and_invited_by_id"
+    t.index ["reset_password_token"], name: "index_partners_on_reset_password_token", unique: true
+  end
+
+  create_table "partners_price_list_items", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "partner_id", null: false
+    t.bigint "price_list_item_id", null: false
+    t.index ["account_id"], name: "index_partners_price_list_items_on_account_id"
+    t.index ["partner_id"], name: "index_partners_price_list_items_on_partner_id"
+    t.index ["price_list_item_id"], name: "index_partners_price_list_items_on_price_list_item_id"
+  end
+
   create_table "plans", force: :cascade do |t|
     t.string "name"
     t.datetime "created_at", precision: 6, null: false
@@ -275,6 +347,14 @@ ActiveRecord::Schema.define(version: 2021_07_02_162227) do
     t.string "status", default: "active"
     t.index ["account_id"], name: "index_plans_subscriptions_on_account_id"
     t.index ["plan_id"], name: "index_plans_subscriptions_on_plan_id"
+  end
+
+  create_table "price_list_items", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.integer "floor_credit_count"
+    t.integer "ceiling_credit_count"
+    t.integer "applicable_price"
+    t.index ["account_id"], name: "index_price_list_items_on_account_id"
   end
 
   create_table "products", force: :cascade do |t|
@@ -307,6 +387,8 @@ ActiveRecord::Schema.define(version: 2021_07_02_162227) do
     t.bigint "account_id"
     t.string "default_lms_image_url"
     t.jsonb "default_lms_image", default: "{}", null: false
+    t.boolean "b2b"
+    t.integer "b2b_credit_value"
     t.index ["account_id"], name: "index_programs_on_account_id"
     t.index ["author_id"], name: "index_programs_on_author_id"
     t.index ["lms_data"], name: "index_programs_on_lms_data", using: :gin
@@ -325,13 +407,13 @@ ActiveRecord::Schema.define(version: 2021_07_02_162227) do
   end
 
   create_table "registrations", force: :cascade do |t|
-    t.bigint "user_id", null: false
     t.datetime "closed_at"
     t.bigint "session_id"
     t.bigint "account_id"
+    t.string "learner_type"
+    t.integer "learner_id"
     t.index ["account_id"], name: "index_registrations_on_account_id"
     t.index ["session_id"], name: "index_registrations_on_session_id"
-    t.index ["user_id"], name: "index_registrations_on_user_id"
   end
 
   create_table "sessions", force: :cascade do |t|
@@ -376,6 +458,33 @@ ActiveRecord::Schema.define(version: 2021_07_02_162227) do
     t.datetime "updated_at", precision: 6, null: false
     t.index ["email"], name: "index_super_admins_on_email", unique: true
     t.index ["reset_password_token"], name: "index_super_admins_on_reset_password_token", unique: true
+  end
+
+  create_table "taggings", id: :serial, force: :cascade do |t|
+    t.integer "tag_id"
+    t.string "taggable_type"
+    t.integer "taggable_id"
+    t.string "tagger_type"
+    t.integer "tagger_id"
+    t.string "context", limit: 128
+    t.datetime "created_at"
+    t.index ["context"], name: "index_taggings_on_context"
+    t.index ["tag_id", "taggable_id", "taggable_type", "context", "tagger_id", "tagger_type"], name: "taggings_idx", unique: true
+    t.index ["tag_id"], name: "index_taggings_on_tag_id"
+    t.index ["taggable_id", "taggable_type", "context"], name: "taggings_taggable_context_idx"
+    t.index ["taggable_id", "taggable_type", "tagger_id", "context"], name: "taggings_idy"
+    t.index ["taggable_id"], name: "index_taggings_on_taggable_id"
+    t.index ["taggable_type"], name: "index_taggings_on_taggable_type"
+    t.index ["tagger_id", "tagger_type"], name: "index_taggings_on_tagger_id_and_tagger_type"
+    t.index ["tagger_id"], name: "index_taggings_on_tagger_id"
+  end
+
+  create_table "tags", id: :serial, force: :cascade do |t|
+    t.string "name"
+    t.datetime "created_at"
+    t.datetime "updated_at"
+    t.integer "taggings_count", default: 0
+    t.index ["name"], name: "index_tags_on_name", unique: true
   end
 
   create_table "tickets", force: :cascade do |t|
@@ -435,17 +544,26 @@ ActiveRecord::Schema.define(version: 2021_07_02_162227) do
   add_foreign_key "app_styles", "accounts"
   add_foreign_key "courses_programs", "courses"
   add_foreign_key "courses_programs", "programs"
+  add_foreign_key "credit_requests", "programs"
+  add_foreign_key "credits", "accounts"
+  add_foreign_key "credits", "partners"
   add_foreign_key "editable_fields", "pages"
+  add_foreign_key "employees", "accounts"
+  add_foreign_key "employees", "partners"
   add_foreign_key "group_items", "accounts"
   add_foreign_key "group_items", "groups"
   add_foreign_key "groups", "accounts"
+  add_foreign_key "partners_price_list_items", "accounts"
+  add_foreign_key "partners_price_list_items", "partners"
+  add_foreign_key "partners_price_list_items", "price_list_items"
   add_foreign_key "plans_subscriptions", "accounts"
   add_foreign_key "plans_subscriptions", "plans"
+  add_foreign_key "price_list_items", "accounts"
   add_foreign_key "programs_skills", "accounts"
   add_foreign_key "programs_skills", "programs"
   add_foreign_key "programs_skills", "skills"
-  add_foreign_key "registrations", "users"
   add_foreign_key "skills", "accounts"
+  add_foreign_key "taggings", "tags"
   add_foreign_key "tickets", "programs"
   add_foreign_key "tickets", "users"
 end
