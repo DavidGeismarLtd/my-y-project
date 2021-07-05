@@ -80,6 +80,8 @@ unless Rails.env.production?
     bio: 'Plus de 10 ans d exp dans la formation'
   )
 
+  # TODO create a selectable with no product
+
   Program.find_each.each do |program|
     program.update(
       session_subscription_mode: %w[sliding unique selectable].sample,
