@@ -5,7 +5,7 @@ class TicketMailer < ApplicationMailer
     @ticket = params[:ticket]
     @account = @ticket.account
     mail(
-      to: @account.email_recipient,
+      to: @account.email_recipient.email,
       subject: 'Vous avez reçu une nouvelle demande'
     )
   end
