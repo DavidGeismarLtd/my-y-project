@@ -55,7 +55,7 @@ class ProgramDecorator < Draper::Decorator
   end
 
   def program_price_format
-    return 'NA' if (active_product.nil? && session_subscription_mode_auto?) || starting_price.downcase == 'na'
+    return 'NA' if (active_product.nil? && session_subscription_mode_auto?) || starting_price.is_a?(String)
 
     if session_subscription_mode_selectable?
       return "#{I18n.t('views.programs.price.starting_from')} #{humanized_money_with_symbol(starting_price)}"
