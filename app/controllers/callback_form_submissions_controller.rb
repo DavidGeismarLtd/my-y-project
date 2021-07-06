@@ -13,7 +13,7 @@ class CallbackFormSubmissionsController < ApplicationController
         )
       )
       if ticket.save
-        TicketMailer.with(ticket: ticket).summary.deliver
+        TicketMailer.with(ticket: ticket).summary.deliver if current_tenant.email_recipient
         flash[:success] = I18n.t('callback_form_submission.success')
         redirect_to program_path(@callback_form_submission.program_id)
       end
