@@ -3,7 +3,18 @@
 require 'rails_helper'
 
 RSpec.describe Program, type: :model do
-  let(:account) { create(:account, :with_active_premium_plan, subdomain: 'test-program') }
+  let(:account) do
+    create(
+      :account,
+      :with_active_premium_plan,
+      :with_global_config,
+      subdomain: 'test-program'
+    )
+  end
+
+  before do
+    allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
+  end
   describe '#open_for_registrations_session' do
     context 'when session_subscription_mode sliding' do
       let(:program_with_sessions) { create(:program, :sliding, account: account) }
@@ -94,7 +105,10 @@ RSpec.describe Program, type: :model do
           '_id' => '5f58f89755fcd368997fbcf9',
           'name' => "Parodontologie\n",
           'description' => 'Un cours de parodonto',
-          'author' => 'test_author@gmail.com'
+          'author' => 'test_author@gmail.com',
+          'elements' => [{
+            '_id': '12378'
+          }]
         }
       )
     end

@@ -67,21 +67,29 @@ RSpec.describe 'Buy a Program', type: :feature, vcr: { record: :new_episodes } d
     create_page('all', account)
     ENV['PLATFORM_SUBDOMAINS'] = 'app, www'
     Capybara.app_host = 'http://test-program.lvh.me'
-    # allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
+    allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
   end
 
-  it 'adds multiple elements to cart and enables checkout' do
-    allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
+  it 'adds to cart a unique program' do
     visit program_path(id: unique_program.id)
     find('.add-to-cart').click
+    tag = find(:css, '#cart-items-count')
+    expect(tag).to have_text('1', wait: 3)
+  end
+
+  it 'adds to cart a sliding program' do
     visit program_path(id: sliding_program.id)
     find('.add-to-cart').click
+    tag = find(:css, '#cart-items-count')
+    expect(tag).to have_text('1', wait: 3)
+  end
+
+  it 'adds to cart a selectable program' do
     visit program_path(id: selectable_program.id)
     find('button[data-target-id="select-session-modal"]').click
     find('.add-to-cart-selectable-session').click
     tag = find(:css, '#cart-items-count')
-    expect(tag).to have_text('3', wait: 3)
-    # fill_stripe_checkout
+    expect(tag).to have_text('1', wait: 3)
   end
 
   def fill_signup

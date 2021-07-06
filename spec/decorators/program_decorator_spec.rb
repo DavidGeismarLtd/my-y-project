@@ -50,7 +50,7 @@ describe ProgramDecorator do
 
         context 'with direct product' do
           context 'with no session with future end date' do
-            let(:program) { create(:program, :published, :selectable, account: account)}
+            let(:program) { create(:program, :published, :selectable, account: account) }
             let!(:product) { create(:product, item: program, account: account) }
             it 'should return the upcoming cta' do
               subject = ProgramDecorator.new(program)
@@ -126,7 +126,7 @@ describe ProgramDecorator do
 
             describe 'should return the buy cta' do
               it 'should have the buy cta text' do
-                expect(cta).to have_text(I18n.t('views.programs.show.buy_cta'))
+                expect(cta).to have_text(I18n.t('views.programs.show.buy_now_cta'))
               end
 
               it 'should have ther right attributes'
@@ -164,7 +164,7 @@ describe ProgramDecorator do
             it 'should return the buy cta' do
               subject = ProgramDecorator.new(program)
               cta = subject.program_cta('test-class', 'test-id', {})
-              expect(cta).to have_text(I18n.t('views.programs.show.buy_cta'))
+              expect(cta).to have_text(I18n.t('views.programs.show.buy_now_cta'))
             end
           end
           context 'with session with_future_start_date_and_future_end_date' do
@@ -176,7 +176,7 @@ describe ProgramDecorator do
 
             describe 'should return the buy cta' do
               it 'should have the buy cta text' do
-                expect(cta).to have_text(I18n.t('views.programs.show.buy_cta'))
+                expect(cta).to have_text(I18n.t('views.programs.show.buy_now_cta'))
               end
 
               it 'should have ther right attributes'
