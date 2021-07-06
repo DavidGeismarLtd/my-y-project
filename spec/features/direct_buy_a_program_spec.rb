@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe 'Buy a Program', type: :feature, vcr: { record: :new_episodes } do
+RSpec.describe 'Direct Buy a program', type: :feature, vcr: { record: :new_episodes } do
   let(:account) do
     create(
       :account,
