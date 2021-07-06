@@ -34,14 +34,14 @@
         <%= submit_tag(
               I18n.t('ctas.cart.add'),
               class: 'btn btn-secondary mb-2 w-full add-to-cart-selectable-session',
-              id: 'select-session-submit',
+              id: 'select-session-submit-add-cart',
               formaction: add_to_cart_path,
               method: :get
             ) %>
         <%= submit_tag(
               I18n.t('views.programs.show.select_session.buy_now_cta'),
               class: 'btn btn-primary',
-              id: 'select-session-submit'
+              id: 'select-session-submit-buy-now'
             ) %>
       </div>
     <% end %>

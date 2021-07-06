@@ -19,6 +19,8 @@ Dir[Rails.root.join('spec', 'support', '**', '*.rb')]
 
 Selenium::WebDriver::Chrome.path = ENV['GOOGLE_CHROME_SHIM'] if ENV['GOOGLE_CHROME_SHIM'].present?
 
+Capybara.default_max_wait_time = 5
+
 Capybara.register_driver :selenium_chrome_headless do |app|
   Capybara::Selenium::Driver.load_selenium
   browser_options = ::Selenium::WebDriver::Chrome::Options.new.tap do |opts|
