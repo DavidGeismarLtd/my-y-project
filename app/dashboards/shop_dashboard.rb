@@ -12,7 +12,7 @@ class ShopDashboard < Administrate::BaseDashboard
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
     id: Field::Number,
-    currency: Field::String,
+    currency: Field::Select.with_options(collection: %w[EUR USD]),
     current_month_revenue: Field::Number,
     locale: Field::Select.with_options(collection: %w[fr en]),
     total_revenue: Field::Number,
