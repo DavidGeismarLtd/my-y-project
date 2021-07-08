@@ -63,7 +63,7 @@ module Lms
       return base unless sessions
 
       group_items = sessions_group_items(sessions)
-      return base if group_items.empty?
+      return base if group_items.blank?
 
       base.merge!(
         groups: group_items_params(group_items)
