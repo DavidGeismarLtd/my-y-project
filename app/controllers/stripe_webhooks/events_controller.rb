@@ -39,18 +39,24 @@ module StripeWebhooks
       )
 
       case event.type
-
-      # when 'charge.suceeded'
-      #   user = User.find(checkout_session.metadata[:user_id])
-      #   account = user.account
-      #   TODO this should be done here but for some reason metadata is not provided
-      #   ApplicationFeeCalculator.call()
-      when 'payment_intent.succeeded'
-        payment_intent = event.data.object # contains a Stripe::PaymentIntent
-        Rails.logger.info 'PaymentIntent was successful!'
       when 'checkout.session.completed'
-        checkout_session = event.data.object
         Rails.logger.info 'Checkout Session was completed successfully!'
+        checkout_session = event.data.object
+        user = User.find(checkout_session.metadata[:user_id])
+        payment_intent = Stripe::PaymentIntent.retrieve(
+          checkout_session.payment_intent,
+          { stripe_account: user.account.stripe_account['id'] }
+        )
+        shop = user.account.shops.first
+        Transaction.create!(
+          account: user.account,
+          shop: shop,
+          amount: payment_intent.amount,
+          application_fee_amount: payment_intent.application_fee_amount,
+          stripe_payment_intent: payment_intent,
+          stripe_checkout_session: checkout_session
+        )
+        update_shop(shop, checkout_session.amount_total)
         OrderFulfillment.perform(
           checkout_session,
           stripe_event
@@ -65,6 +71,12 @@ module StripeWebhooks
 
     def verify_signature(_request)
       event(payload, sig_header)
+    end
+
+    def update_shop(shop, amount_received)
+      shop.total_revenue += amount_received
+      shop.current_month_revenue = shop.current_month_summed_transactions
+      shop.save
     end
 
     def event(payload, sig_header)

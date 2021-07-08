@@ -7,6 +7,7 @@ class DirectCheckoutsController < ApplicationController
     checkout = CheckoutService.new(
       customer: current_user,
       checkout_type: :direct_buy,
+      shop: current_shop,
       session: session
     )
     case checkout.current_step

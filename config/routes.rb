@@ -57,6 +57,7 @@ Rails.application.routes.draw do
       delete :image_cover, on: :member, action: :destroy_image_cover
     end
     resources :sessions
+    resources :shops
     # resources :groups
     resources :courses_programs
     resources :group_items
@@ -77,23 +78,28 @@ Rails.application.routes.draw do
     root to: 'users#index'
   end
 
-  constraints(Constraint::IsPremiumAccount.new) do
-    devise_for(
-      :users,
-      path: '',
-      controllers: {
-        sessions: 'devise_users/sessions',
-        registrations: 'devise_users/registrations',
-        confirmations: 'confirmations',
-        invitations: 'devise_users/invitations'
-      }
-    )
-    resources :callback_form_submissions, only: [:create]
-    get '/sso', to: 'single_sign_on#create', as: :sso
-    get '/profile', to: 'users#show', as: :profile
-    get 'users/masquerade/:user_id', to: 'users#masquerade_login', as: :user_masquerade
-    get 'administrators/masquerade/:administrator_id', to: 'administrators#masquerade_login', as: :administrator_masquerade
+  namespace :stripe_webhooks do
+    resources :events, only: [:create]
   end
+
+  resources :stripe_sessions, only: [:create]
+
+  root to: 'programs#index'
+  devise_for(
+    :users,
+    path: '',
+    controllers: {
+      sessions: 'devise_users/sessions',
+      registrations: 'devise_users/registrations',
+      confirmations: 'confirmations',
+      invitations: 'devise_users/invitations'
+    }
+  )
+  resources :callback_form_submissions, only: [:create]
+  get '/sso', to: 'single_sign_on#create', as: :sso
+  get '/profile', to: 'users#show', as: :profile
+  get 'users/masquerade/:user_id', to: 'users#masquerade_login', as: :user_masquerade
+  get 'administrators/masquerade/:administrator_id', to: 'administrators#masquerade_login', as: :administrator_masquerade
 
   devise_for(
     :administrators,
@@ -107,11 +113,6 @@ Rails.application.routes.draw do
       sign_out: 'logout'
     }
   )
-  namespace :stripe_webhooks do
-    resources :events, only: [:create]
-  end
-
-  resources :stripe_sessions, only: [:create]
   resources :editable_fields, only: [:update]
   resources :programs, only: %i[index show] do
      post '/search', on: :collection, to: 'programs#search'
@@ -126,20 +127,20 @@ Rails.application.routes.draw do
   match '/remove_from_cart', to: 'carts#remove', via: %i[get post], as: :remove_from_cart
   get '/cart', to: 'carts#show', as: :cart
 
-  constraints(Constraint::IsAccountWithSite.new) do
-    root to: 'static_pages#home'
+  # constraints(Constraint::IsAccountWithSite.new) do
+  #   root to: 'static_pages#home'
 
-    resources :custom_direct_uploads, only: [:create]
-    resources :faq_items, only: [:index], path: 'faq'
-    get '/contact', to: 'contact_form_submissions#new', as: :contact
-    get '/terms-and-conditions', to: 'static_pages#legal_notice', as: 'legal_notice'
-    get '/confidentiality', to: 'static_pages#confidentiality', as: 'confidentiality'
-    get '/our-mission', to: 'static_pages#our_mission', as: 'mission'
-    get '/expertise', to: 'static_pages#expertise', as: 'expertise'
-    get '/methodology', to: 'static_pages#pedagogical_method', as: 'pedagogical'
-    resources :contact_form_submissions, only: [:create]
-  end
-  constraints(Constraint::IsAccountWithoutSite.new) do
-    root to: 'programs#index', as: :root_without_site
-  end
+  #   resources :custom_direct_uploads, only: [:create]
+  #   resources :faq_items, only: [:index], path: 'faq'
+  #   get '/contact', to: 'contact_form_submissions#new', as: :contact
+  #   get '/terms-and-conditions', to: 'static_pages#legal_notice', as: 'legal_notice'
+  #   get '/confidentiality', to: 'static_pages#confidentiality', as: 'confidentiality'
+  #   get '/our-mission', to: 'static_pages#our_mission', as: 'mission'
+  #   get '/expertise', to: 'static_pages#expertise', as: 'expertise'
+  #   get '/methodology', to: 'static_pages#pedagogical_method', as: 'pedagogical'
+  #   resources :contact_form_submissions, only: [:create]
+  # end
+
+
+
 end

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_07_02_162227) do
+ActiveRecord::Schema.define(version: 2021_07_07_093016) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -344,6 +344,19 @@ ActiveRecord::Schema.define(version: 2021_07_02_162227) do
     t.index ["program_id"], name: "index_sessions_on_program_id"
   end
 
+  create_table "shops", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "currency"
+    t.integer "current_month_revenue", default: 0
+    t.integer "total_revenue", default: 0
+    t.jsonb "payment_config", default: {"fixed_fee"=>75.0, "first_tier_percentage"=>10, "third_tier_percentage"=>5, "second_tier_percentage"=>7.5}, null: false
+    t.string "locale"
+    t.boolean "default", default: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["account_id"], name: "index_shops_on_account_id"
+  end
+
   create_table "skills", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.jsonb "lms_data", default: "{}", null: false
@@ -391,6 +404,19 @@ ActiveRecord::Schema.define(version: 2021_07_02_162227) do
     t.index ["account_id"], name: "index_tickets_on_account_id"
     t.index ["program_id"], name: "index_tickets_on_program_id"
     t.index ["user_id"], name: "index_tickets_on_user_id"
+  end
+
+  create_table "transactions", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "shop_id", null: false
+    t.jsonb "stripe_payment_intent", default: "{}", null: false
+    t.jsonb "stripe_checkout_session", default: "{}", null: false
+    t.integer "application_fee_amount"
+    t.integer "amount"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["account_id"], name: "index_transactions_on_account_id"
+    t.index ["shop_id"], name: "index_transactions_on_shop_id"
   end
 
   create_table "users", force: :cascade do |t|
@@ -444,7 +470,10 @@ ActiveRecord::Schema.define(version: 2021_07_02_162227) do
   add_foreign_key "programs_skills", "programs"
   add_foreign_key "programs_skills", "skills"
   add_foreign_key "registrations", "users"
+  add_foreign_key "shops", "accounts"
   add_foreign_key "skills", "accounts"
   add_foreign_key "tickets", "programs"
   add_foreign_key "tickets", "users"
+  add_foreign_key "transactions", "accounts"
+  add_foreign_key "transactions", "shops"
 end

@@ -18,6 +18,7 @@ class Account < ApplicationRecord
   has_one :global_config, dependent: :destroy
   has_one :app_style, dependent: :destroy
   has_many :programs, dependent: :destroy
+  has_many :shops, dependent: :destroy
   has_many :skills, dependent: :destroy
   has_many :group_items, dependent: :destroy
   has_many :groups, dependent: :destroy
@@ -37,6 +38,14 @@ class Account < ApplicationRecord
     define_method("is_#{plan}?") do
       active_plan.name == plan
     end
+  end
+
+  def supported_locales
+    shops.pluck(:locale).split('|')
+  end
+
+  def default_shop
+    shops.where(default: true).first
   end
 
   def email_recipient

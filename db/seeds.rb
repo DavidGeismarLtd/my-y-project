@@ -59,6 +59,12 @@ unless Rails.env.production?
     )
     account.create_page_and_fields
 
+    Shop.create(
+      account_id: account.id,
+      locale: 'fr',
+      currency: 'EUR',
+      default: true,
+    )
     PlansSubscription.create!(
       account_id: account.id,
       plan_id: plan.id

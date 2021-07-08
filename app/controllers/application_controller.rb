@@ -19,6 +19,10 @@ class ApplicationController < ActionController::Base
     end
   end
 
+  def current_shop
+    current_tenant.shops.first
+  end
+
   def base_app(request)
     platform_subdomain?(request) &&
       platform_domain?(request)

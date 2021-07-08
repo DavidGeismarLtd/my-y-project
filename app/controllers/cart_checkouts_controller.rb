@@ -11,6 +11,7 @@ class CartCheckoutsController < ApplicationController
     checkout = CheckoutService.new(
       customer: current_user,
       checkout_type: :cart,
+      shop: current_shop,
       session: session
     )
     case checkout.current_step
