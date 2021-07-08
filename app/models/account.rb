@@ -40,10 +40,6 @@ class Account < ApplicationRecord
     end
   end
 
-  def supported_locales
-    shops.pluck(:locale).split('|')
-  end
-
   def default_shop
     shops.where(default: true).first
   end
