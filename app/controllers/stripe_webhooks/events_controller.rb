@@ -76,7 +76,7 @@ module StripeWebhooks
     def update_shop(shop, amount_received, application_fee_amount)
       shop.total_revenue += amount_received
       shop.current_month_revenue = shop.current_month_summed_transactions
-      shop.total_application_fee += application_fee_amount
+      shop.total_application_fee_amount += application_fee_amount
       shop.save
     end
 

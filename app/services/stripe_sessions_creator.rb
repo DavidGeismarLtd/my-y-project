@@ -22,7 +22,7 @@ class StripeSessionsCreator
                                        mode: 'payment',
                                        success_url: success_url,
                                        cancel_url: cancel_url,
-                                       locale: @account.global_config.locale,
+                                       locale: @shop.locale,
                                        submit_type: 'pay',
                                        metadata: @options[:metadata],
                                        payment_intent_data: {
