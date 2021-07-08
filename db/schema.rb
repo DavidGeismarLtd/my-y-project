@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_07_08_131643) do
+ActiveRecord::Schema.define(version: 2021_07_08_142706) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -349,6 +349,7 @@ ActiveRecord::Schema.define(version: 2021_07_08_131643) do
     t.boolean "default", default: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.integer "total_application_fee_amount", default: 0
     t.index ["account_id"], name: "index_shops_on_account_id"
   end
 

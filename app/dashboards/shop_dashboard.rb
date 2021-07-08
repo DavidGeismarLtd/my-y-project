@@ -14,8 +14,9 @@ class ShopDashboard < Administrate::BaseDashboard
     id: Field::Number,
     currency: Field::String,
     current_month_revenue: Field::Number,
-    locale: Field::String,
-    total_revenue: Field::Number
+    locale: Field::Select.with_options(collection: %w[fr en]),
+    total_revenue: Field::Number,
+    total_application_fee_amount: Field::Number
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -35,6 +36,7 @@ class ShopDashboard < Administrate::BaseDashboard
     currency
     current_month_revenue
     total_revenue
+    total_application_fee_amount
   ].freeze
 
   # FORM_ATTRIBUTES

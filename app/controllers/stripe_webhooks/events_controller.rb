@@ -56,7 +56,7 @@ module StripeWebhooks
           stripe_payment_intent: payment_intent,
           stripe_checkout_session: checkout_session
         )
-        update_shop(shop, checkout_session.amount_total)
+        update_shop(shop, checkout_session.amount_total, payment_intent.application_fee_amount)
         OrderFulfillment.perform(
           checkout_session,
           stripe_event
@@ -73,9 +73,10 @@ module StripeWebhooks
       event(payload, sig_header)
     end
 
-    def update_shop(shop, amount_received)
+    def update_shop(shop, amount_received, application_fee_amount)
       shop.total_revenue += amount_received
       shop.current_month_revenue = shop.current_month_summed_transactions
+      shop.total_application_fee += application_fee_amount
       shop.save
     end
 
