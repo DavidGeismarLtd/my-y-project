@@ -1,7 +1,4 @@
 class ApplicationFeeCalculator
-  BASE_MONTH_REVENUE_LIMIT = 1000 * 100
-  HIGH_MONTH_REVENU_LIMIT = 10_000 * 100
-
   def self.call(shop, transaction_amount)
     new(shop, transaction_amount).perform
   end
@@ -31,9 +28,9 @@ class ApplicationFeeCalculator
 
   def fees
     {
-      first_tier_percentage: @expected_month_revenue < BASE_MONTH_REVENUE_LIMIT,
-      second_tier_percentage: BASE_MONTH_REVENUE_LIMIT < @expected_month_revenue && @expected_month_revenue < HIGH_MONTH_REVENU_LIMIT,
-      third_tier_percentage: HIGH_MONTH_REVENU_LIMIT < @expected_month_revenue
+      first_tier_percentage: @expected_month_revenue < @shop.payment_config['low_monthly_revenue_limit'],
+      second_tier_percentage: @shop.payment_config['low_monthly_revenue_limit'] < @expected_month_revenue && @expected_month_revenue < @shop.payment_config['high_monthly_revenue_limit'],
+      third_tier_percentage: @shop.payment_config['high_monthly_revenue_limit'] < @expected_month_revenue
     }
   end
 end

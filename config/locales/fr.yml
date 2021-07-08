@@ -175,6 +175,11 @@ fr:
         published: Publié
         draft: Brouillon
         upcoming: À venir
+    shop:
+      currency: Devise
+      locale: Langue
+      current_month_revenue: Revenu généré durant le mois
+      total_revenue: Revenu total généré
     administrator:
       email_recipient: Recipiendaire des notifications emails
       email: Email
@@ -245,6 +250,9 @@ fr:
             email:
               not_found: n'existe pas
     models:
+      shop:
+        one: Boutique
+        other: Boutiques
       item:
         one: Session Ou Parcours
         other: Sessions ou Parcours

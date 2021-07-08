@@ -122,6 +122,11 @@ en:
         published: Published
         draft: Draft
         upcoming: Upcoming
+    shop:
+      currency: Currency
+      locale: Language
+      current_month_revenue: Current month revenue
+      total_revenue: Total revenue
     administrator:
       email: Email
       password: Password
@@ -184,6 +189,9 @@ en:
             email:
               not_found: Email not found
     models:
+      shop:
+        one: Shop
+        other: Shops
       skills:
         one: Skill
         other: Skills
