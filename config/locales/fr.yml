@@ -180,6 +180,7 @@ fr:
       locale: Langue
       current_month_revenue: Revenu généré durant le mois
       total_revenue: Revenu total généré
+      total_application_fee_amount: Frais de plateforme
     administrator:
       email_recipient: Recipiendaire des notifications emails
       email: Email

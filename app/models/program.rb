@@ -103,6 +103,7 @@ class Program < ApplicationRecord
     when :selectable
       sessions
         .future_end_date
+        .includes(%i[arguments_sessions arguments])
         .min_by(&:startDate)
     end
   end
@@ -152,7 +153,8 @@ class Program < ApplicationRecord
   end
 
   def starting_price
-    lowest_price_sessions.present? ? lowest_price_sessions : price
+    min_price_session = lowest_price_sessions
+    min_price_session.present? ? min_price_session : price
   end
 
   def present_publication_status

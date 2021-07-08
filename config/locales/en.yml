@@ -127,6 +127,7 @@ en:
       locale: Language
       current_month_revenue: Current month revenue
       total_revenue: Total revenue
+      total_application_fee_amount: Application Fee
     administrator:
       email: Email
       password: Password
