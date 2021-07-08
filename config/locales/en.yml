@@ -179,6 +179,9 @@ en:
   activerecord:
     errors:
       models:
+        shop:
+          prevent_update_currency_after_first_transaction: You can't change the Shop currency
+          single_shop_per_account: You can only have one shop per account
         administrator:
           already_email_recipient: You've already defined an email receiver
           max_reached: You can't have more than 3 admins

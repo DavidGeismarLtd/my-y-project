@@ -17,7 +17,6 @@ class Shop < ApplicationRecord
           'activerecord.errors.models.shop.prevent_update_currency_after_first_transaction'
         )
       )
-
     end
   end
 
