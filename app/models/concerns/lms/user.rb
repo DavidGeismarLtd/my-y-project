@@ -70,6 +70,7 @@ module Lms
       )
     end
 
+    # upon creation of user on 360 we can directly add him to the groups he's supposed to be part of
     def group_items_params(group_items)
       hash = {}
       count = 0
@@ -89,7 +90,7 @@ module Lms
           session_group_item(session)
         )
       end
-      items.uniq
+      items.uniq.compact!
     end
 
     def session_group_item(session)
