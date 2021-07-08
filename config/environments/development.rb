@@ -1,12 +1,12 @@
 Rails.application.configure do
   config.after_initialize do
-    Bullet.enable        = true
-    Bullet.alert         = true
-    Bullet.bullet_logger = true
-    Bullet.console       = true
-  # Bullet.growl         = true
-    Bullet.rails_logger  = true
-    Bullet.add_footer    = true
+    Bullet.enable        = false
+    Bullet.alert         = false
+    Bullet.bullet_logger = false
+    Bullet.console       = false
+  # Bullet.growl         = false
+    Bullet.rails_logger  = false
+    Bullet.add_footer    = false
   end
   # Settings specified here will take precedence over those in config/application.rb.
   config.hosts << "premium-test.lvh.me"
