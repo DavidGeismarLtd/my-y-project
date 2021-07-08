@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_07_08_071651) do
+ActiveRecord::Schema.define(version: 2021_07_08_131643) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -24,9 +24,6 @@ ActiveRecord::Schema.define(version: 2021_07_08_071651) do
     t.string "email"
     t.string "domain", default: "lvh.me"
     t.string "status", default: "created"
-    t.integer "total_revenue", default: 0
-    t.integer "current_month_revenue", default: 0
-    t.jsonb "payment_config", default: {"fixed_fee"=>0.0, "first_tier_percentage"=>7.5, "third_tier_percentage"=>3.5, "second_tier_percentage"=>5.0}, null: false
     t.string "stripe_mode", default: "test"
     t.index ["account_owner_id"], name: "index_accounts_on_account_owner_id"
     t.index ["subdomain", "domain"], name: "index_accounts_on_subdomain_and_domain", unique: true
@@ -218,8 +215,6 @@ ActiveRecord::Schema.define(version: 2021_07_08_071651) do
     t.text "learning_company_id_ciphertext"
     t.text "learning_sso_secret_ciphertext"
     t.string "lms_base_url"
-    t.string "locale"
-    t.string "shop_currency", default: "EUR", null: false
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin

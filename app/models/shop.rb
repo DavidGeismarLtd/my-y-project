@@ -36,7 +36,7 @@ class Shop < ApplicationRecord
   def current_month_summed_transactions
     transactions.where(
       created_at: DateTime.now.beginning_of_month..Time.now
-    ).pluck(:amount).reduce(:+)
+    ).pluck(:amount).reduce(:+) || 0
   end
 
   def single_shop_per_account

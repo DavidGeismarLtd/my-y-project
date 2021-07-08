@@ -1,7 +1,6 @@
 FactoryBot.define do
   factory :account do
     name { Faker::Company.bs }
-    current_month_revenue { 100 }
     subdomain { 'random' }
     domain { 'lvh.me' }
     email { Faker::Internet.email }
