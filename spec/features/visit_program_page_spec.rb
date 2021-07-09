@@ -51,8 +51,8 @@ RSpec.describe 'Visit program page', type: :feature do
       expect(page).to have_content @program.author.bio
     end
 
-    it 'has a buy CTA', :focus do
-      expect(page).to have_css('a.btn', text: I18n.t('views.programs.show.buy_now_cta'))
+    it 'has a buy CTA' do
+      expect(page).to have_css('a.btn', text: I18n.t('views.programs.show.buy_now_cta').upcase)
     end
 
     it 'has a callback by expert CTA' do
