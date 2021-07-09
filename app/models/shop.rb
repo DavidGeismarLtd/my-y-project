@@ -39,7 +39,7 @@ class Shop < ApplicationRecord
   end
 
   def single_shop_per_account
-    return unless account.shops.count > 0
+    return if account.shops.count <= 0
 
     errors.add(
       :max_account,
