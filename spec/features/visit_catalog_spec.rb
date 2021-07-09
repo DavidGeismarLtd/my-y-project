@@ -38,7 +38,7 @@ RSpec.describe 'Visit catalog', type: :feature do
         author: author
       )
       visit '/programs'
-      expect(page).to have_css('.small-card', count: 0)
+      expect(page).to have_css('.small-card', count: 5)
     end
   end
 
