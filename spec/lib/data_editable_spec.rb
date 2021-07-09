@@ -1,14 +1,14 @@
 require 'rails_helper'
 RSpec.describe EditableFieldsCollection do
   before(:each) do
-    create(:category, :dpc)
+    create(:author)
   end
-  let(:field) { Category.first }
-  let(:param) { :description }
+  let(:field) { Author.first }
+  let(:param) { :first_name }
   let(:data_editable) { DataEditable.new(field, param) }
   describe 'route' do
     it 'should return the correct Update route for the given ressource' do
-      expect(data_editable.route).to eq "/categories/#{field.id}"
+      expect(data_editable.route).to eq "/authors/#{field.id}"
     end
   end
 
