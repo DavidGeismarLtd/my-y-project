@@ -56,7 +56,7 @@ RSpec.describe 'Visit program page', type: :feature do
     end
 
     it 'has a callback by expert CTA' do
-      expect(page).to have_button(I18n.t('views.programs.show.callback_cta'))
+      expect(page).to have_content(I18n.t('views.programs.show.callback_cta'))
     end
   end
 
@@ -97,7 +97,7 @@ RSpec.describe 'Visit program page', type: :feature do
     end
 
     it 'has a upcoming text' do
-      expect(page).to have_content I18n.t('views.programs.upcoming_tag')
+      expect(page).to have_content I18n.t('views.programs.upcoming_tag').upcase
     end
   end
 
@@ -118,7 +118,7 @@ RSpec.describe 'Visit program page', type: :feature do
     end
 
     it 'has a À venir text' do
-      expect(page).to have_content 'À partir du 12/12/2023'
+      expect(page).to have_content 'À partir du 12. déc. 2023'
     end
   end
 
@@ -137,7 +137,7 @@ RSpec.describe 'Visit program page', type: :feature do
     end
 
     it 'has a upcoming tag' do
-      expect(page).to have_content I18n.t('views.programs.upcoming_tag')
+      expect(page).to have_content I18n.t('views.programs.upcoming_tag').upcase
     end
   end
 end

@@ -3,9 +3,9 @@
 require 'rails_helper'
 RSpec.describe EditableFieldsCollection do
   pending 'this breaks because there is no more author'
-  def create_editable_fields(account)
-    create :editable_field, :with_text, label: 'field_with_text', account: account
-    create :editable_field, :with_image, label: 'field_with_image', account: account
+  def create_editable_fields(_account)
+    create :editable_field, :with_text, label: 'field_with_text', account: Account.first
+    create :editable_field, :with_image, label: 'field_with_image', account: Account.first
   end
 
   before(:all) do

@@ -3,7 +3,7 @@
 require 'rails_helper'
 
 RSpec.describe Program, type: :model do
-  let(:account) do
+  let!(:account) do
     create(
       :account,
       :with_active_premium_plan,
