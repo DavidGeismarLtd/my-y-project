@@ -1,7 +1,7 @@
 class Shop < ApplicationRecord
   acts_as_tenant(:account)
   belongs_to :account
-  has_many :transactions
+  has_many :payment_transactions
 
   validates :locale, uniqueness: { scope: :account_id }
   validates :currency, presence: true
@@ -10,7 +10,7 @@ class Shop < ApplicationRecord
   validate :single_default_shop
   # Check how to do that
   def prevent_update_currency_after_first_transaction
-    if transactions.count > 0 && currency_changed?
+    if payment_transactions.count > 0 && currency_changed?
       errors.add(
         :prevent_update_currency_after_first_transaction,
         I18n.t(
@@ -33,7 +33,7 @@ class Shop < ApplicationRecord
   end
 
   def current_month_summed_transactions
-    transactions.where(
+    payment_transactions.where(
       created_at: DateTime.now.beginning_of_month..Time.now
     ).pluck(:amount).sum || 0
   end

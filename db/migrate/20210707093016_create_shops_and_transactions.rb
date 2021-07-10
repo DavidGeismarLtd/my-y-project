@@ -27,7 +27,7 @@ class CreateShopsAndTransactions < ActiveRecord::Migration[6.0]
       )
     end
 
-    create_table :transactions do |t|
+    create_table :payment_transactions do |t|
       t.references :account, null: false, foreign_key: true
       t.references :shop, null: false, foreign_key: true
       t.jsonb :stripe_payment_intent, null: false, default: '{}'

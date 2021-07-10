@@ -28,14 +28,14 @@ RSpec.describe Shop, type: :model do
     context 'with transactions in the current month' do
       it 'sums transactions' do
         create(
-          :transaction,
+          :payment_transaction,
           amount: 150,
           created_at: Date.today,
           account: account,
           shop: shop
         )
         create(
-          :transaction,
+          :payment_transaction,
           amount: 170,
           created_at: Date.today.beginning_of_month,
           account: account,

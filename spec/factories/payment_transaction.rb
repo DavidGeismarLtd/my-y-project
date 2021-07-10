@@ -1,5 +1,5 @@
 FactoryBot.define do
-  factory :transaction do
+  factory :payment_transaction do
     association :account
     association :shop
     amount { 100_000 }
