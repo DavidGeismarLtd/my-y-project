@@ -13,7 +13,7 @@ class ProgramsController < ApplicationController
   end
 
   def show
-    @program = visible_programs.find(program_params[:id]).decorate
+    @program = visible_programs.includes(%i[sessions author arguments]).find(program_params[:id]).decorate
     @recommendation = @program.program_recommandation&.decorate
   end
 
@@ -42,6 +42,7 @@ class ProgramsController < ApplicationController
                   .joins(:programs_skills)
                   .where('programs_skills.skill_id': params[:skill])
                   .visible
+                  .includes(programs_associations)
                   .decorate
                   .uniq
     else
@@ -50,7 +51,11 @@ class ProgramsController < ApplicationController
   end
 
   def visible_programs
-    @visible_programs ||= Program.visible
+    @visible_programs ||= Program.visible.includes(programs_associations)
+  end
+
+  def programs_associations
+    [{ image_cover_attachment: :blob }, { author: { avatar_attachment: :blob } }, :sessions]
   end
 
   def program_params

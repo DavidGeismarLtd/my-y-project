@@ -6,10 +6,11 @@ RSpec.describe CallbackFormSubmissionsController, type: :controller, vcr: { reco
       create(
         :account,
         :with_active_premium_plan,
-        :with_website,
+        :with_shop,
         :with_global_config
       )
     end
+
     let(:author) do
       create(
         :author,

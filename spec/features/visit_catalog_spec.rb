@@ -9,6 +9,7 @@ RSpec.describe 'Visit catalog', type: :feature do
       :with_active_premium_plan,
       :with_global_config,
       :with_app_style,
+      :with_shop,
       subdomain: 'test-program'
     )
   end
@@ -37,7 +38,7 @@ RSpec.describe 'Visit catalog', type: :feature do
         author: author
       )
       visit '/programs'
-      expect(page).to have_css('.small-card', count: 0)
+      expect(page).to have_css('.small-card', count: 5)
     end
   end
 

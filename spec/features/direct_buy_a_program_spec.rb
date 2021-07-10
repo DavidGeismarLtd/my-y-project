@@ -6,9 +6,11 @@ RSpec.describe 'Direct Buy a program', type: :feature, vcr: { record: :new_episo
       :account,
       :with_active_premium_plan,
       :with_global_config,
+      :with_shop,
       subdomain: 'test-program'
     )
   end
+
   let!(:program_page) do
     create(
       :page,
@@ -175,7 +177,6 @@ RSpec.describe 'Direct Buy a program', type: :feature, vcr: { record: :new_episo
           visit program_path(subdomain: 'test-program', id: program.id)
           find('.select-session-open').click
           find('#select-session-submit-buy-now').click
-          binding.pry
           # fill_stripe_checkout
           # sign_out user
         end

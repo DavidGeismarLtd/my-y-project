@@ -6,6 +6,7 @@ RSpec.describe 'Cookie banner', type: :feature do
       :with_active_premium_plan,
       :with_global_config,
       :with_app_style,
+      :with_shop,
       subdomain: 'test-program'
     )
   end

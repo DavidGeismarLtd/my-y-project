@@ -7,9 +7,9 @@ RSpec.describe 'Visit program page', type: :feature do
     create(
       :account,
       :with_active_premium_plan,
-      :with_website,
       :with_global_config,
       :with_app_style,
+      :with_shop,
       subdomain: 'test-program'
     )
   end
@@ -25,16 +25,21 @@ RSpec.describe 'Visit program page', type: :feature do
     before(:each) do
       create_page('all', account)
       create(:page, name: 'program', account: account)
-      @program = create(:program, :published, :with_future_start_date_sessions, author: author, account: account)
-      product = build(:product, item: @program)
-      product.save!
+      @program = create(
+        :program,
+        :published,
+        :with_future_start_date_sessions,
+        :with_product,
+        author: author,
+        account: account
+      )
       ENV['PLATFORM_SUBDOMAINS'] = 'app, www'
       Capybara.app_host = 'http://test-program.lvh.me'
       visit "/programs/#{@program.id}"
     end
 
     it 'displays the program price' do
-      expect(page).to have_content @program.price
+      expect(page).to have_content humanized_money_with_symbol(@program.price)
     end
 
     it 'displays the program description' do
@@ -47,11 +52,11 @@ RSpec.describe 'Visit program page', type: :feature do
     end
 
     it 'has a buy CTA' do
-      expect(page).to have_css('a.btn', text: 'ACHETER')
+      expect(page).to have_css('a.btn', text: I18n.t('views.programs.show.buy_now_cta').upcase)
     end
 
     it 'has a callback by expert CTA' do
-      expect(page).to have_button(I18n.t('views.programs.show.callback_cta'))
+      expect(page).to have_content(I18n.t('views.programs.show.callback_cta'))
     end
   end
 
@@ -59,14 +64,20 @@ RSpec.describe 'Visit program page', type: :feature do
     before(:each) do
       create_page('all', account)
       create(:page, name: 'program')
-      @program = create(:program, :draft, :with_future_start_date_sessions, author: author, account: account)
-      product = build(:product, item: @program)
-      product.save!
+      @program = create(
+        :program,
+        :draft,
+        :with_future_start_date_sessions,
+        :with_product,
+        author: author,
+        account: account
+      )
     end
 
     it 'returns a 404' do
-      visit "/programs/#{@program.id}"
-      expect(page).to have_content('404')
+      expect do
+        visit "/programs/#{@program.id}"
+      end.to raise_error(ActiveRecord::RecordNotFound)
     end
   end
 
@@ -74,14 +85,19 @@ RSpec.describe 'Visit program page', type: :feature do
     before(:each) do
       create_page('all', account)
       create(:page, name: 'program')
-      @program = create(:program, :upcoming, :with_future_start_date_sessions, author: author, account: account)
-      product = build(:product, item: @program)
-      product.save!
+      @program = create(
+        :program,
+        :upcoming,
+        :with_future_start_date_sessions,
+        :with_product,
+        author: author,
+        account: account
+      )
       visit "/programs/#{@program.id}"
     end
 
-    it 'has a À venir text' do
-      expect(page).to have_content 'À VENIR'
+    it 'has a upcoming text' do
+      expect(page).to have_content I18n.t('views.programs.upcoming_tag').upcase
     end
   end
 
@@ -89,14 +105,20 @@ RSpec.describe 'Visit program page', type: :feature do
     before(:each) do
       create_page('all', account)
       create(:page, name: 'program')
-      @program = create(:program, :upcoming, :with_future_start_date_sessions, upcoming_date: '12/12/2023', author: author, account: account)
-      product = build(:product, item: @program)
-      product.save!
+      @program = create(
+        :program,
+        :upcoming,
+        :with_future_start_date_sessions,
+        :with_product,
+        upcoming_date: '12/12/2023',
+        author: author,
+        account: account
+      )
       visit "/programs/#{@program.id}"
     end
 
     it 'has a À venir text' do
-      expect(page).to have_content 'À partir du 12/12/2023'
+      expect(page).to have_content 'À partir du 12. déc. 2023'
     end
   end
 
@@ -104,14 +126,18 @@ RSpec.describe 'Visit program page', type: :feature do
     before(:each) do
       create_page('all', account)
       create(:page, name: 'program')
-      @program = create(:program, :published, account: account, author: author)
-      product = build(:product, item: @program)
-      product.save!
+      @program = create(
+        :program,
+        :published,
+        :with_product,
+        account: account,
+        author: author
+      )
       visit "/programs/#{@program.id}"
     end
 
-    it 'has a À VENIR tag' do
-      expect(page).to have_content 'À VENIR'
+    it 'has a upcoming tag' do
+      expect(page).to have_content I18n.t('views.programs.upcoming_tag').upcase
     end
   end
 end

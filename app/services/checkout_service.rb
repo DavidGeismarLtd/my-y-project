@@ -1,9 +1,10 @@
 class CheckoutService
   attr_accessor :customer, :checkout_type, :session
 
-  def initialize(customer:, checkout_type:, session:)
+  def initialize(customer:, checkout_type:, shop:, session:)
     @customer = customer
     @checkout_type = checkout_type
+    @shop = shop
     @session = session
   end
 
@@ -17,6 +18,7 @@ class CheckoutService
     StripeSessionsCreator.new(
       @customer,
       @session[@checkout_type].map(&:symbolize_keys),
+      @shop,
       @checkout_type
     ).perform
   end

@@ -6,6 +6,7 @@ RSpec.describe 'Buy a Program', type: :feature, vcr: { record: :new_episodes } d
       :account,
       :with_active_premium_plan,
       :with_global_config,
+      :with_shop,
       subdomain: 'test-program'
     )
   end

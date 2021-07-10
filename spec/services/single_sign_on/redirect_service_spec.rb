@@ -2,7 +2,16 @@
 
 require 'rails_helper'
 describe SingleSignOn::RedirectService do
-  let(:resource) { build(:user) }
+  let(:account) do
+    create(
+      :account,
+      :with_active_premium_plan,
+      :with_global_config,
+      :with_shop,
+      subdomain: 'test-program'
+    )
+  end
+  let(:resource) { build(:user, account: account) }
   it 'returns a redirect url with a jwt token and the company id' do
     expect(
       described_class.redirect_url(resource)

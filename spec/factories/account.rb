@@ -1,7 +1,6 @@
 FactoryBot.define do
   factory :account do
     name { Faker::Company.bs }
-    current_month_revenue { 100 }
     subdomain { 'random' }
     domain { 'lvh.me' }
     email { Faker::Internet.email }
@@ -9,6 +8,15 @@ FactoryBot.define do
       after(:create) do |account|
         create(
           :global_config,
+          account: account
+        )
+      end
+    end
+
+    trait :with_shop do
+      after(:create) do |account|
+        create(
+          :shop,
           account: account
         )
       end

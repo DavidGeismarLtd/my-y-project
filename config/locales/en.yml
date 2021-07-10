@@ -122,6 +122,12 @@ en:
         published: Published
         draft: Draft
         upcoming: Upcoming
+    shop:
+      currency: Currency
+      locale: Language
+      current_month_revenue: Current month revenue
+      total_revenue: Total revenue
+      total_application_fee_amount: Application Fee
     administrator:
       email: Email
       password: Password
@@ -173,6 +179,9 @@ en:
   activerecord:
     errors:
       models:
+        shop:
+          prevent_update_currency_after_first_transaction: You can't change the Shop currency
+          single_shop_per_account: You can only have one shop per account
         administrator:
           already_email_recipient: You've already defined an email receiver
           max_reached: You can't have more than 3 admins
@@ -184,6 +193,9 @@ en:
             email:
               not_found: Email not found
     models:
+      shop:
+        one: Shop
+        other: Shops
       skills:
         one: Skill
         other: Skills

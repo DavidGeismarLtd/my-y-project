@@ -175,6 +175,12 @@ fr:
         published: Publié
         draft: Brouillon
         upcoming: À venir
+    shop:
+      currency: Devise
+      locale: Langue
+      current_month_revenue: Revenu généré durant le mois
+      total_revenue: Revenu total généré
+      total_application_fee_amount: Frais de plateforme
     administrator:
       email_recipient: Recipiendaire des notifications emails
       email: Email
@@ -231,6 +237,9 @@ fr:
   activerecord:
     errors:
       models:
+        shop:
+          prevent_update_currency_after_first_transaction: Vous ne pouvez pas changer la devise de la boutique
+          single_shop_per_account: Vous ne pouvez avoir qu'une boutique par compte
         administrator:
           max_reached: 'Vous pouvez ajoutter au maximum 3 admins'
           already_email_recipient: Vous avez déjà défini un récipiendaire des notifications emails
@@ -242,6 +251,9 @@ fr:
             email:
               not_found: n'existe pas
     models:
+      shop:
+        one: Boutique
+        other: Boutiques
       item:
         one: Session Ou Parcours
         other: Sessions ou Parcours

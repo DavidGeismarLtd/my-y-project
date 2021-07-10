@@ -16,9 +16,13 @@ module Admin
 
     private
 
+    def current_shop
+      current_tenant.shops.first
+    end
+
     def set_locale(&action)
       I18n.with_locale(
-        current_tenant.global_config.locale,
+        current_shop.locale,
         &action
       )
     end

@@ -1,10 +1,11 @@
 class StripeSessionsCreator
   include Rails.application.routes.url_helpers
-  def initialize(user, cart, checkout_type)
+  def initialize(user, cart, shop, checkout_type)
     Stripe.api_key = stripe_platform_secret_key(user.account)
     @checkout_type = checkout_type
     @user = user
-    @options = build_options(user, cart.map { |item| build_cart_item(item)})
+    @shop = shop
+    @options = build_options(user, cart.map { |item| build_cart_item(item) })
     @account = user.account
     @tax_rate_ids = Stripe::TaxRate.list(
       { active: true },
@@ -21,12 +22,12 @@ class StripeSessionsCreator
                                        mode: 'payment',
                                        success_url: success_url,
                                        cancel_url: cancel_url,
-                                       locale: @account.global_config.locale,
+                                       locale: @shop.locale,
                                        submit_type: 'pay',
                                        metadata: @options[:metadata],
                                        payment_intent_data: {
                                          application_fee_amount: ApplicationFeeCalculator.call(
-                                           @account,
+                                           @shop,
                                            total_amount
                                          )
                                        }
@@ -45,7 +46,7 @@ class StripeSessionsCreator
   def build_options(user, cart_items)
     {
       user_email: user.email,
-      currency: user.account.global_config.shop_currency,
+      currency: @shop.currency,
       line_items:
         cart_items.map do |cart_item|
           {
@@ -57,6 +58,7 @@ class StripeSessionsCreator
         end,
       host: app_host,
       metadata: {
+        shop_id: @shop.id,
         user_id: user.id,
         product_ids: cart_items.map do |item|
           item[:product].id

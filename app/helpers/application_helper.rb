@@ -15,6 +15,10 @@ module ApplicationHelper
     @app_styles ||= current_tenant&.app_style || default_app_styles
   end
 
+  def current_shop
+    @shop
+  end
+
   def app_config
     @app_config ||= current_tenant.global_config
   end

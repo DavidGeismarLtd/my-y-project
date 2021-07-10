@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_07_02_162227) do
+ActiveRecord::Schema.define(version: 2021_07_08_142706) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -24,9 +24,6 @@ ActiveRecord::Schema.define(version: 2021_07_02_162227) do
     t.string "email"
     t.string "domain", default: "lvh.me"
     t.string "status", default: "created"
-    t.integer "total_revenue", default: 0
-    t.integer "current_month_revenue", default: 0
-    t.jsonb "payment_config", default: {"fixed_fee"=>0.0, "first_tier_percentage"=>7.5, "third_tier_percentage"=>3.5, "second_tier_percentage"=>5.0}, null: false
     t.string "stripe_mode", default: "test"
     t.index ["account_owner_id"], name: "index_accounts_on_account_owner_id"
     t.index ["subdomain", "domain"], name: "index_accounts_on_subdomain_and_domain", unique: true
@@ -218,8 +215,6 @@ ActiveRecord::Schema.define(version: 2021_07_02_162227) do
     t.text "learning_company_id_ciphertext"
     t.text "learning_sso_secret_ciphertext"
     t.string "lms_base_url"
-    t.string "locale"
-    t.string "shop_currency", default: "EUR", null: false
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
@@ -253,6 +248,19 @@ ActiveRecord::Schema.define(version: 2021_07_02_162227) do
     t.datetime "updated_at", precision: 6, null: false
     t.bigint "account_id"
     t.index ["account_id"], name: "index_pages_on_account_id"
+  end
+
+  create_table "payment_transactions", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "shop_id", null: false
+    t.jsonb "stripe_payment_intent", default: "{}", null: false
+    t.jsonb "stripe_checkout_session", default: "{}", null: false
+    t.integer "application_fee_amount"
+    t.integer "amount"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["account_id"], name: "index_payment_transactions_on_account_id"
+    t.index ["shop_id"], name: "index_payment_transactions_on_shop_id"
   end
 
   create_table "plans", force: :cascade do |t|
@@ -342,6 +350,20 @@ ActiveRecord::Schema.define(version: 2021_07_02_162227) do
     t.index ["account_id"], name: "index_sessions_on_account_id"
     t.index ["lms_data"], name: "index_sessions_on_lms_data", using: :gin
     t.index ["program_id"], name: "index_sessions_on_program_id"
+  end
+
+  create_table "shops", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "currency"
+    t.integer "current_month_revenue", default: 0
+    t.integer "total_revenue", default: 0
+    t.jsonb "payment_config", default: {"fixed_fee"=>0.0, "first_tier_percentage"=>7.5, "third_tier_percentage"=>3.5, "second_tier_percentage"=>5.0, "low_monthly_revenue_limit"=>100000, "high_monthly_revenue_limit"=>1000000}, null: false
+    t.string "locale"
+    t.boolean "default", default: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.integer "total_application_fee_amount", default: 0
+    t.index ["account_id"], name: "index_shops_on_account_id"
   end
 
   create_table "skills", force: :cascade do |t|
@@ -438,12 +460,15 @@ ActiveRecord::Schema.define(version: 2021_07_02_162227) do
   add_foreign_key "group_items", "accounts"
   add_foreign_key "group_items", "groups"
   add_foreign_key "groups", "accounts"
+  add_foreign_key "payment_transactions", "accounts"
+  add_foreign_key "payment_transactions", "shops"
   add_foreign_key "plans_subscriptions", "accounts"
   add_foreign_key "plans_subscriptions", "plans"
   add_foreign_key "programs_skills", "accounts"
   add_foreign_key "programs_skills", "programs"
   add_foreign_key "programs_skills", "skills"
   add_foreign_key "registrations", "users"
+  add_foreign_key "shops", "accounts"
   add_foreign_key "skills", "accounts"
   add_foreign_key "tickets", "programs"
   add_foreign_key "tickets", "users"

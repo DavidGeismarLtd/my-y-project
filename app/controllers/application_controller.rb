@@ -19,6 +19,10 @@ class ApplicationController < ActionController::Base
     end
   end
 
+  def current_shop
+    current_tenant.shops.first
+  end
+
   def base_app(request)
     platform_subdomain?(request) &&
       platform_domain?(request)
@@ -90,7 +94,7 @@ class ApplicationController < ActionController::Base
     locale = if base_app(request)
                extract_locale_from_accept_language_header
              else
-               current_tenant.global_config.locale || extract_locale_from_accept_language_header
+               current_shop.locale || extract_locale_from_accept_language_header
              end
     I18n.with_locale(
       locale,

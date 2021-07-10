@@ -4,13 +4,21 @@ RSpec.describe ApplicationFeeCalculator do
   describe '.perform' do
     let(:account) do
       create(
-        :account,
+        :account
+      )
+    end
+
+    let(:shop) do
+      create(
+        :shop,
+        account: account,
         current_month_revenue: current_month_revenue
       )
     end
+
     subject do
       ApplicationFeeCalculator.call(
-        account,
+        shop,
         transaction_amount
       )
     end
@@ -41,14 +49,17 @@ RSpec.describe ApplicationFeeCalculator do
     end
 
     context 'with custom payment_configuration' do
-      let(:account) do
-        create(:account,
+      let(:shop) do
+        create(:shop,
                current_month_revenue: current_month_revenue,
+               account: account,
                payment_config: {
                  first_tier_percentage: 7.5,
                  second_tier_percentage: 7.5,
                  third_tier_percentage: 5,
-                 fixed_fee: 25
+                 fixed_fee: 25,
+                 low_monthly_revenue_limit: 1000 * 100,
+                 high_monthly_revenue_limit: 10_000 * 100
                })
       end
       context 'the post transaction current month revenue is < 1000 €' do
