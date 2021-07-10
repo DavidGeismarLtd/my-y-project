@@ -48,7 +48,7 @@ module StripeWebhooks
           { stripe_account: user.account.stripe_account['id'] }
         )
         shop = user.account.shops.first
-        Transaction.create!(
+        PaymentTransaction.create!(
           account: user.account,
           shop: shop,
           amount: payment_intent.amount,
