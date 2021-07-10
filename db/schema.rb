@@ -250,6 +250,19 @@ ActiveRecord::Schema.define(version: 2021_07_08_142706) do
     t.index ["account_id"], name: "index_pages_on_account_id"
   end
 
+  create_table "payment_transactions", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "shop_id", null: false
+    t.jsonb "stripe_payment_intent", default: "{}", null: false
+    t.jsonb "stripe_checkout_session", default: "{}", null: false
+    t.integer "application_fee_amount"
+    t.integer "amount"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["account_id"], name: "index_payment_transactions_on_account_id"
+    t.index ["shop_id"], name: "index_payment_transactions_on_shop_id"
+  end
+
   create_table "plans", force: :cascade do |t|
     t.string "name"
     t.datetime "created_at", precision: 6, null: false
@@ -402,19 +415,6 @@ ActiveRecord::Schema.define(version: 2021_07_08_142706) do
     t.index ["user_id"], name: "index_tickets_on_user_id"
   end
 
-  create_table "transactions", force: :cascade do |t|
-    t.bigint "account_id", null: false
-    t.bigint "shop_id", null: false
-    t.jsonb "stripe_payment_intent", default: "{}", null: false
-    t.jsonb "stripe_checkout_session", default: "{}", null: false
-    t.integer "application_fee_amount"
-    t.integer "amount"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-    t.index ["account_id"], name: "index_transactions_on_account_id"
-    t.index ["shop_id"], name: "index_transactions_on_shop_id"
-  end
-
   create_table "users", force: :cascade do |t|
     t.string "email", default: "", null: false
     t.string "encrypted_password", default: "", null: false
@@ -460,6 +460,8 @@ ActiveRecord::Schema.define(version: 2021_07_08_142706) do
   add_foreign_key "group_items", "accounts"
   add_foreign_key "group_items", "groups"
   add_foreign_key "groups", "accounts"
+  add_foreign_key "payment_transactions", "accounts"
+  add_foreign_key "payment_transactions", "shops"
   add_foreign_key "plans_subscriptions", "accounts"
   add_foreign_key "plans_subscriptions", "plans"
   add_foreign_key "programs_skills", "accounts"
@@ -470,6 +472,4 @@ ActiveRecord::Schema.define(version: 2021_07_08_142706) do
   add_foreign_key "skills", "accounts"
   add_foreign_key "tickets", "programs"
   add_foreign_key "tickets", "users"
-  add_foreign_key "transactions", "accounts"
-  add_foreign_key "transactions", "shops"
 end
