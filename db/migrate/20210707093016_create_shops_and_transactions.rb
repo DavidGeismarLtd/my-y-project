@@ -19,11 +19,11 @@ class CreateShopsAndTransactions < ActiveRecord::Migration[6.0]
     Account.find_each do |account|
       Shop.create(
         account: account,
-        currency: account.global_config.shop_currency || 'EUR',
+        currency: account.global_config&.shop_currency || 'EUR',
         current_month_revenue: account.current_month_revenue,
         total_revenue: account.total_revenue,
         payment_config: account.payment_config,
-        locale: account.global_config.locale || 'fr',
+        locale: account.global_config&.locale || 'fr',
       )
     end
 
