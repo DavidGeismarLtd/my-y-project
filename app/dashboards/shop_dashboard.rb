@@ -26,17 +26,13 @@ class ShopDashboard < Administrate::BaseDashboard
   COLLECTION_ATTRIBUTES = %i[
     currency
     locale
-    current_month_revenue
-    total_revenue
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
     currency
-    current_month_revenue
-    total_revenue
-    total_application_fee_amount
+    locale
   ].freeze
 
   # FORM_ATTRIBUTES
