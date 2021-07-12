@@ -412,7 +412,7 @@ en:
           advantages: Specials
           add_to_cart: Add to cart
           buy_now_cta: Buy now
-        buy_cta: Buy
+        buy_now_cta: Buy now
         recommandation: Another course that you might find interesting
         session_selectable_cta: OPEN SESSIONS
         callback_cta: Request details
