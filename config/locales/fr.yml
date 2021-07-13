@@ -406,6 +406,15 @@ fr:
   callback_form_submission:
     success: 'Votre message a bien été envoyé à notre équipe, nous reviendrons vers vous rapidement'
   views:
+    thank_you:
+      title: Merci
+      subtitle: Votre paiement a bien été pris en compte, nous vous remercions pour votre confiance
+      cta: Accéder à la formation
+      important_informations: Informations importantes
+      about_training: Le suivi de votre formation se déroule sur l'application de notre partenaire 360Learning. Vous pouvez vous connectez à cet espace, soit directement en utilisant l'identifiant et le mot de passe qui vous ont été transmis par email.
+        Soit via votre compte %{account_name}en cliquant sur le bouton "Mon espace pédagogique" dans votre barred de navigation.
+      support: Support
+      support_details: En cas de problème avec votre formation, vous pouvez nous contacter via l'addresse de support, disponible sur notre site internet.
     cart:
       show:
         total: Total

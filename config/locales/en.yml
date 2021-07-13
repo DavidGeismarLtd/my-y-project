@@ -319,6 +319,15 @@ en:
   callback_form_submission:
     success: Your message was successfully sent, we will come back to you shortly
   views:
+    thank_you:
+      title: Thank you
+      subtitle: Your payment was successfull and you will be able to start your course soon !
+      cta: Access course
+      important_informations: Important
+      about_training: You will follow your course on our partner platform 360Learning. You can connect to 360Learning by using your login and password that were sent to you by email, or
+        directly by clicking on the button "Pedagogical space" on your navigation panel.
+      support: Support
+      support_details: If there is any problem with your course, you can contact us at the support email available on our website.
     cart:
       show:
         total: Total

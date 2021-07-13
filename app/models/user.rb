@@ -15,7 +15,7 @@ class User < ApplicationRecord
   end
 
   def lms_email_alias
-    alias_key = "+#{account.name.gsub(/[^0-9A-Za-z]/, '')&.downcase}"
+    alias_key = "##{account.name.gsub(/[^0-9A-Za-z]/, '')&.downcase}"
     email_parts = email.split('@')
     "#{email_parts[0]}#{alias_key}@#{email_parts[1]}"
   end
