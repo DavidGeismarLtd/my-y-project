@@ -33,6 +33,8 @@ Devise.setup do |config|
   config.parent_mailer = 'ActionMailer::Base'
 
   config.omniauth :facebook, ENV['FACEBOOK_APP_ID'], ENV['FACEBOOK_SECRET']
+  config.omniauth :google_oauth2, ENV["GOOGLE_CLIENT_ID"], ENV["GOOGLE_CLIENT_SECRET"], access_type: "online", scope: 'userinfo.email,userinfo.profile', skip_jwt: true
+
 
   # ==> ORM configuration
   # Load and configure the ORM. Supports :active_record (default) and

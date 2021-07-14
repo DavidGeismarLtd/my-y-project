@@ -1,15 +1,14 @@
-<div class="mx-auto w-full lg:w-1/2 p-8">
+<div class="mx-auto w-full lg:w-500  p-8">
 
-  <h1 class="heading1"><%= I18n.t('views.devise.confirmations.new.title') %></h1>
-  <div class="pb-8">
+  <div class='text-bold text-lg py-8 border-b-black border-b-2 text-center'><%= I18n.t('views.devise.confirmations.new.title') %></div>
+  <div class="pb-8 mt-8">
     <%= form_for(resource, as: resource_name, url: confirmation_path(resource_name), html: { method: :post }) do |f| %>
       <%= render "devise/shared/error_messages", resource: resource %>
 
-      <%= f.label :email %>
-      <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "field form-field", placeholder: "Email", required: true, value: (resource.pending_reconfirmation? ? resource.unconfirmed_email : resource.email) %>
+      <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "field form-field border-black tracking-wide px-5 py-3", placeholder: "Email", required: true, value: (resource.pending_reconfirmation? ? resource.unconfirmed_email : resource.email) %>
 
       <div class="actions">
-        <%= f.submit I18n.t('views.devise.confirmations.new.cta'), class: "actions btn btn-primary inline-block mt-8" %>
+        <%= f.submit I18n.t('views.devise.confirmations.new.cta'), class: "actions btn btn-primary  inline-block mt-4 w-full" %>
       </div>
     <% end %>
   </div>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class='h-full'>
   <head>
     <meta charset="UTF-8">
     <title><%= yield(:title).present? ?  yield(:title) : default_title %></title>
@@ -27,29 +27,33 @@
     <script src="https://kit.fontawesome.com/d42c90e7ee.js" crossorigin="anonymous"></script>
   </head>
 
-  <body>
+  <body class='h-full'>
     <style>
       .light-bg-primary {
         background: <%= hex_color_to_rgba(current_tenant&.app_style.btn_primary_background_color, 0.05) %>
       }
     </style>
     <%= render 'layouts/style_config' %>
-    <%= render 'shared/header' %>
-    <%= render 'components/mobile_menu' %>
-    <% if flash[:success] %>
-      <div id="flash" class="bg-green-500 text-gray-200 p-8 w-full"><%= flash[:success] %></div>
-    <% end %>
-    <% if flash[:error] %>
-      <div id="flash" class="bg-red-500 text-gray-200 p-8 w-full"><%= flash[:error] %></div>
-    <% end %>
-    <% if flash[:notice] %>
-      <div id="flash" class="bg-blue-500 text-gray-200 p-8 w-full"><%= flash[:notice] %></div>
-    <% end %>
-    <% if flash[:alert] %>
-      <div id="flash" class="bg-red-500 text-gray-200 p-8 w-full"><%= flash[:alert] %></div>
-    <% end %>
-    <%= yield %>
-    <%= render 'shared/cookie_banner' unless cookies[:'_yunoo-cookie-preferences'] %>
-    <%= render 'shared/footer' %>
+    <div class='flex flex-col h-full'>
+      <%= render 'shared/header' %>
+      <%= render 'components/mobile_menu' %>
+      <% if flash[:success] %>
+        <div id="flash" class="bg-green-500 text-gray-200 p-8 w-full"><%= flash[:success] %></div>
+      <% end %>
+      <% if flash[:error] %>
+        <div id="flash" class="bg-red-500 text-gray-200 p-8 w-full"><%= flash[:error] %></div>
+      <% end %>
+      <% if flash[:notice] %>
+        <div id="flash" class="bg-blue-500 text-gray-200 p-8 w-full"><%= flash[:notice] %></div>
+      <% end %>
+      <% if flash[:alert] %>
+        <div id="flash" class="bg-red-500 text-gray-200 p-8 w-full"><%= flash[:alert] %></div>
+      <% end %>
+      <div class='flex flex-col flex-grow-1'>
+        <%= yield %>
+      </div>
+      <%= render 'shared/cookie_banner' unless cookies[:'_yunoo-cookie-preferences'] %>
+      <%= render 'shared/footer' %>
+    </div>
   </body>
 </html>

@@ -6,7 +6,7 @@ class User < ApplicationRecord
   acts_as_tenant(:account)
   devise :invitable, :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable, :confirmable
-  devise :omniauthable, omniauth_providers: %i[facebook]
+  devise :omniauthable, omniauth_providers: %i[facebook google_oauth2]
   validates :email, presence: true, format: { with: Devise.email_regexp }, uniqueness: { scope: :account_id }
   has_many :registrations, dependent: :destroy
   belongs_to :account
@@ -25,11 +25,16 @@ class User < ApplicationRecord
     where(provider: auth.provider, uid: auth.uid).first_or_create do |user|
       user.email = auth.info.email
       user.password = Devise.friendly_token[0, 20]
-      user.name = auth.info.name   # assuming the user model has a name
-      user.image = auth.info.image # assuming the user model has an image
-      # If you are using confirmable and the provider(s) you use validate emails,
-      # uncomment the line below to skip the confirmation emails.
-      # user.skip_confirmation!
+      user.first_name = auth.info.first_name
+      user.last_name = auth.info.last_name
+    end
+  end
+
+  def self.new_with_session(params, session)
+    super.tap do |user|
+      if data = session['devise.google_oauth2'] && session['devise.google_oauth2_data']['extra']['raw_info']
+        user.email = data['email'] if user.email.blank?
+      end
     end
   end
 end
