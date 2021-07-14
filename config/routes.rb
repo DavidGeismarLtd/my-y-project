@@ -92,9 +92,11 @@ Rails.application.routes.draw do
       sessions: 'devise_users/sessions',
       registrations: 'devise_users/registrations',
       confirmations: 'confirmations',
-      invitations: 'devise_users/invitations'
+      invitations: 'devise_users/invitations',
+      omniauth_callbacks: 'devise_users/omniauth_callbacks'
     }
   )
+
   resources :callback_form_submissions, only: [:create]
   get '/sso', to: 'single_sign_on#create', as: :sso
   get '/profile', to: 'users#show', as: :profile

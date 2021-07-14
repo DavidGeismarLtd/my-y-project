@@ -3,6 +3,7 @@
   <h1 class="heading1"><%= I18n.t("views.devise.sessions.new.title") %></h1>
 
   <div class="pb-8">
+    <%= button_to "Sign in with Facebook", user_facebook_omniauth_authorize_path %>
     <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
       <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "field form-field", placeholder: I18n.t('views.devise.sessions.new.email'), required: true %>
       <%= f.password_field :password, autocomplete: "current-password", class: "field form-field", placeholder: I18n.t('views.devise.sessions.new.password'), required: true %>
