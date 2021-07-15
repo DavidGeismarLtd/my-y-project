@@ -10,6 +10,9 @@ en:
       select_plan: 'Please select a plan'
       stripe_creation: An error happened and your stripe account couldn't be created, please contact customer support
   devise:
+    omniauth_callbacks:
+      user:
+        success: You successfully logged in
     failure:
       administrator:
         already_authenticated_as_user: You're already logged in as a user, please logout first
@@ -342,8 +345,8 @@ en:
         placeholder: Search for courses
     devise:
       omniauth:
-        google_auth: Continuer avec Google
-        facebook_auth: Continuer avec Facebook
+        google_auth: Continue with Google
+        facebook_auth: Continue with Facebook
       passwords:
         new:
           title: Forgot your password
