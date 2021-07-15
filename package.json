@@ -35,8 +35,7 @@
   },
   "husky": {
     "hooks": {
-      "pre-commit": "lint-staged",
-      "pre-push": "bundle exec rspec"
+      "pre-commit": "lint-staged"
     }
   }
 }
