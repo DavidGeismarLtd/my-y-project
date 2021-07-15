@@ -5,7 +5,9 @@
       <%= button_to user_google_oauth2_omniauth_authorize_path, class: 'btn btn-primary bg-googleRed mb-6 w-full' do %>
          <i class="fab fa-google text-white mr-2"></i>   Continue with Google
       <% end %>
-
+      <%= button_to user_facebook_omniauth_authorize_path, class: 'btn btn-primary bg-facebookBlue mb-6 w-full' do %>
+          <i class="fab fa-facebook text-white mr-2 text-md"></i> Continue with Facebook
+      <% end %>
       <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
         <%= render "devise/shared/error_messages", resource: resource %>
 
