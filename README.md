@@ -65,6 +65,9 @@ sudo certbot certonly --manual \
  --manual-public-ip-logging-ok \
  -d "*.yunoo.io"
 
+# Setup a new customer
+
+Add custom valid callback url for different providers (facebook, google)
 #List of critical manual tests to perform
 
 - Import of programs and sessions are okay

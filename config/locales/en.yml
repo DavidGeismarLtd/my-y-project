@@ -341,6 +341,9 @@ en:
       search_input:
         placeholder: Search for courses
     devise:
+      omniauth:
+        google_auth: Continuer avec Google
+        facebook_auth: Continuer avec Facebook
       passwords:
         new:
           title: Forgot your password

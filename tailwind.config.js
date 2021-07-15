@@ -28,6 +28,8 @@ module.exports = {
       xl: '1280px',
     },
     colors: {
+      facebookBlue: '#0473E6',
+      googleRed: '#E94334',
       transparent: 'transparent',
       current: 'currentColor',
       error: '#FF0034',
@@ -187,6 +189,10 @@ module.exports = {
     flexShrink: {
       '0': '0',
       default: '1',
+    },
+     flexGrow: {
+      '0': '0',
+      '1': '1',
     },
     fontFamily: {
       sans: [
@@ -389,6 +395,7 @@ module.exports = {
       '9/12': '75%',
       '10/12': '83.333333%',
       '11/12': '91.666667%',
+      '500': '500px',
       full: '100%',
       screen: '100vw',
     }),

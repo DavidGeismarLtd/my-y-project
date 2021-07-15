@@ -4,6 +4,9 @@ fr:
       select_plan: 'Vous devez sélectionner un plan'
       stripe_creation: "Une erreur s'est produite et votre compte stripe ne peut être créér. Merci de nous contacter pour régler le problème"
   devise:
+    omniauth_callbacks:
+      user:
+        success: Vous vous êtes connecté avec succès
     failure:
       administrator:
         already_authenticated_as_user: "Vous êtes déjà connecté en tant qu'utilisateur, veuillez d'abord vous déconnecter"
@@ -428,6 +431,9 @@ fr:
       search_input:
         placeholder: Rechercher des formations
     devise:
+      omniauth:
+        google_auth: Continuer avec Google
+        facebook_auth: Continuer avec Facebook
       passwords:
         new:
           title: Mot de passe oublié
@@ -456,7 +462,7 @@ fr:
           create_account: "Créer mon compte"
       sessions:
         new:
-          title: Connexion
+          title: Connecter vous à votre compte %{account_name} !
           connect: Se connecter
           remember_me: Se souvenir de moi
           email: Email
