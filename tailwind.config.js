@@ -28,6 +28,7 @@ module.exports = {
       xl: '1280px',
     },
     colors: {
+      facebookBlue: '#0473E6',
       googleRed: '#E94334',
       transparent: 'transparent',
       current: 'currentColor',
