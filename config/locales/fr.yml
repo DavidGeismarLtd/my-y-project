@@ -431,6 +431,9 @@ fr:
       search_input:
         placeholder: Rechercher des formations
     devise:
+      omniauth:
+        google_auth: Continuer avec Google
+        facebook_auth: Continuer avec Facebook
       passwords:
         new:
           title: Mot de passe oublié

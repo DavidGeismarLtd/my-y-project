@@ -3,10 +3,10 @@
   <div class='text-bold text-lg py-8 border-b-black border-b-2 text-center'><%= I18n.t('views.devise.registrations.new.title') %></div>
    <div class="pb-8 mt-8">
       <%= button_to user_google_oauth2_omniauth_authorize_path, class: 'btn btn-primary bg-googleRed mb-6 w-full' do %>
-         <i class="fab fa-google text-white mr-2"></i>   Continue with Google
+         <i class="fab fa-google text-white mr-2"></i>   <%= I18n.t('views.devise.omniauth.google_auth') %>
       <% end %>
       <%= button_to user_facebook_omniauth_authorize_path, class: 'btn btn-primary bg-facebookBlue mb-6 w-full' do %>
-          <i class="fab fa-facebook text-white mr-2 text-md"></i> Continue with Facebook
+          <i class="fab fa-facebook text-white mr-2 text-md"></i> <%= I18n.t('views.devise.omniauth.facebook_auth') %>
       <% end %>
       <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
         <%= render "devise/shared/error_messages", resource: resource %>
