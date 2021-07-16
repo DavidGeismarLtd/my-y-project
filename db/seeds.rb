@@ -9,8 +9,9 @@ unless Rails.env.production?
   SuperAdmin.destroy_all
 
   price = 100
+  accounts = Rails.env.preview? ? %w[premium] : %w[premium basic]
 
-  %w[premium basic].each do |plan_type|
+  accounts.each do |plan_type|
     plan = Plan.create!(
       price: price,
       name: plan_type
