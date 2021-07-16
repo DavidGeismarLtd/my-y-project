@@ -9,7 +9,8 @@ unless Rails.env.production?
   SuperAdmin.destroy_all
 
   price = 100
-  %w[premium].each do |plan_type|
+
+  %w[premium basic].each do |plan_type|
     plan = Plan.create!(
       price: price,
       name: plan_type
@@ -37,12 +38,12 @@ unless Rails.env.production?
     #                                           email: account.email
     #                                         })
 
-    # account_link = Stripe::AccountLink.create({
-    #                                             account: stripe_account.id,
-    #                                             refresh_url: 'http://app.yunoo.io',
-    #                                             return_url: ENV['MARKETING_SITE'],
-    #                                             type: 'account_onboarding'
-    #                                           })
+    # # account_link = Stripe::AccountLink.create({
+    # #                                             account: stripe_account.id,
+    # #                                             refresh_url: 'http://app.yunoo.io',
+    # #                                             return_url: ENV['MARKETING_SITE'],
+    # #                                             type: 'account_onboarding'
+    # #                                           })
     GlobalConfig.create!(
       stripe_account: {
         "id": ENV['STRIPE_STAGING_CONNECTED_ACCOUNT_ID']
@@ -69,6 +70,9 @@ unless Rails.env.production?
       account_id: account.id,
       plan_id: plan.id
     )
+  end
+
+  Account.find_each.each do |account|
     Sync360Service.call(account.id)
   end
 

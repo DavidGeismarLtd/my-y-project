@@ -20,15 +20,15 @@
         </div>
 
         <div class="field">
-          <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "field form-field border-black tracking-wide px-5 py-3", placeholder: I18n.t('views.devise.registrations.new.email'), required: true %>
+          <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "field form-field border-black tracking-wide px-5 py-3", placeholder: I18n.t('views.devise.registrations.new.email')  %>
         </div>
 
         <div class="field">
-          <%= f.password_field :password, autocomplete: "new-password", class: "field form-field border-black tracking-wide px-5 py-3", placeholder: I18n.t('views.devise.registrations.new.password'), required: true, minlength: 6  %>
+          <%= f.password_field :password, autocomplete: "new-password", class: "field form-field border-black tracking-wide px-5 py-3", placeholder: I18n.t('views.devise.registrations.new.password')   %>
         </div>
 
         <div class="field">
-          <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "field form-field border-black tracking-wide px-5 py-3", placeholder: I18n.t('views.devise.registrations.new.password_confirmation'), required: true, minlength: 6 %>
+          <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "field form-field border-black tracking-wide px-5 py-3", placeholder: I18n.t('views.devise.registrations.new.password_confirmation') %>
         </div>
 
 
