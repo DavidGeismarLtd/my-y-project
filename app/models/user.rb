@@ -5,9 +5,8 @@ class User < ApplicationRecord
   has_many :tickets, dependent: :nullify
   acts_as_tenant(:account)
   devise :invitable, :database_authenticatable, :registerable,
-         :recoverable, :rememberable, :validatable, :confirmable
+         :recoverable, :validatable, :rememberable, :confirmable, request_keys: %i[subdomain domain]
   devise :omniauthable, omniauth_providers: %i[facebook google_oauth2]
-  validates :email, presence: true, format: { with: Devise.email_regexp }, uniqueness: { scope: :account_id }
   has_many :registrations, dependent: :destroy
   belongs_to :account
 
@@ -36,5 +35,13 @@ class User < ApplicationRecord
         user.email = data['email'] if user.email.blank?
       end
     end
+  end
+
+  def self.find_for_authentication(warden_conditions)
+    account = Account.find_by(
+      subdomain: warden_conditions[:subdomain],
+      domain: warden_conditions[:domain]
+    )
+    where(email: warden_conditions[:email], account_id: account.id).first
   end
 end

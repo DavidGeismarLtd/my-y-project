@@ -32,6 +32,8 @@ Devise.setup do |config|
   # Configure the parent class responsible to send e-mails.
   config.parent_mailer = 'ActionMailer::Base'
 
+  config.request_keys = [:subdomain, :domain]
+
   config.omniauth :facebook, ENV['FACEBOOK_APP_ID'], ENV['FACEBOOK_SECRET'], scope: 'email',
     info_fields: 'email, first_name, last_name',
     image_size: 'square',  # 50x50, guaranteed ratio
