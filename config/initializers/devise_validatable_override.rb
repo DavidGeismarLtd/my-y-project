@@ -21,10 +21,18 @@ module Devise
         base.class_eval do
           validates_presence_of   :email, if: :email_required?
           if Devise.activerecord51?
-            validates_uniqueness_of :email, scope: :account_id,  allow_blank: true, case_sensitive: true, if: :will_save_change_to_email?
+            if base != SuperAdmin
+              validates_uniqueness_of :email, scope: :account_id,  allow_blank: true, case_sensitive: true, if: :will_save_change_to_email?
+            else
+              validates_uniqueness_of :email, allow_blank: true, case_sensitive: true, if: :will_save_change_to_email?
+            end
             validates_format_of     :email, with: email_regexp, allow_blank: true, if: :will_save_change_to_email?
           else
-            validates_uniqueness_of :email, scope: :account_id, allow_blank: true, if: :email_changed?
+            if base != SuperAdmin
+              validates_uniqueness_of :email, scope: :account_id, allow_blank: true, if: :email_changed?
+            else
+              validates_uniqueness_of :email, allow_blank: true, if: :email_changed?
+            end
             validates_format_of     :email, with: email_regexp, allow_blank: true, if: :email_changed?
           end
 
