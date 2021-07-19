@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_07_15_190238) do
+ActiveRecord::Schema.define(version: 2021_07_19_141233) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -48,34 +48,6 @@ ActiveRecord::Schema.define(version: 2021_07_15_190238) do
     t.string "checksum", null: false
     t.datetime "created_at", null: false
     t.index ["key"], name: "index_active_storage_blobs_on_key", unique: true
-  end
-
-  create_table "administrators", force: :cascade do |t|
-    t.string "email", default: "", null: false
-    t.string "encrypted_password", default: "", null: false
-    t.string "reset_password_token"
-    t.datetime "reset_password_sent_at"
-    t.datetime "remember_created_at"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-    t.string "invitation_token"
-    t.datetime "invitation_created_at"
-    t.datetime "invitation_sent_at"
-    t.datetime "invitation_accepted_at"
-    t.integer "invitation_limit"
-    t.string "invited_by_type"
-    t.bigint "invited_by_id"
-    t.integer "invitations_count", default: 0
-    t.bigint "account_id"
-    t.string "first_name"
-    t.string "last_name"
-    t.boolean "email_recipient", default: false
-    t.index ["account_id"], name: "index_administrators_on_account_id"
-    t.index ["email"], name: "index_administrators_on_email", unique: true
-    t.index ["invitation_token"], name: "index_administrators_on_invitation_token", unique: true
-    t.index ["invited_by_id"], name: "index_administrators_on_invited_by_id"
-    t.index ["invited_by_type", "invited_by_id"], name: "index_administrators_on_invited_by_type_and_invited_by_id"
-    t.index ["reset_password_token"], name: "index_administrators_on_reset_password_token", unique: true
   end
 
   create_table "app_options", force: :cascade do |t|
@@ -443,6 +415,8 @@ ActiveRecord::Schema.define(version: 2021_07_15_190238) do
     t.string "lms_email"
     t.string "provider"
     t.string "uid"
+    t.string "type"
+    t.boolean "email_recipient", default: false
     t.index ["account_id"], name: "index_users_on_account_id"
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["email", "account_id"], name: "index_users_on_email_and_account_id", unique: true

@@ -10,6 +10,7 @@ unless Rails.env.production?
   AppOption.destroy_all
   SuperAdmin.destroy_all
 
+
   price = 100
   accounts = Rails.env.preview? ? %w[premium] : %w[premium basic]
 
@@ -31,7 +32,12 @@ unless Rails.env.production?
       subdomain: subdomain
     )
 
-    admin = Administrator.new(email: account.email, account_id: account.id)
+    admin = Administrator.new(
+      email: account.email,
+      account_id: account.id,
+      password: 'password',
+      password_confirmation: 'password'
+    )
     admin.save(validate: false)
     account.account_owner = admin
     account.save

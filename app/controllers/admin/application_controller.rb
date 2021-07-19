@@ -10,8 +10,7 @@ module Admin
   class ApplicationController < Administrate::ApplicationController
     set_current_tenant_through_filter
     before_action :set_current_tenant_by_subdomain_and_domain
-    around_action :set_locale
-    before_action :authenticate_administrator
+    # around_action :set_locale
     rescue_from UnauthorizedPlanError, with: :upgrade_plan_error
 
     private
@@ -25,12 +24,6 @@ module Admin
         current_shop.locale,
         &action
       )
-    end
-
-    def authenticate_administrator
-      unless current_tenant.account_owner == current_administrator || current_tenant.administrators.include?(current_administrator)
-        redirect_to root_url, alert: "Vous n'avez pas les droits d'accès"
-      end
     end
 
     def set_current_tenant_by_subdomain_and_domain

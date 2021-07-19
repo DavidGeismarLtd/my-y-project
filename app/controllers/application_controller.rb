@@ -5,15 +5,16 @@ class ApplicationController < ActionController::Base
   set_current_tenant_through_filter
   before_action :set_current_tenant_by_subdomain_and_domain, unless: -> { base_app(request) }
   before_action :set_featured_skills
-  around_action :set_locale
+  # around_action :set_locale
   before_action :set_global_editables, unless: -> { base_app(request) }
   before_action :store_user_location!, if: :storable_location?
   before_action :authenticate_user!
   rescue_from Pundit::NotAuthorizedError, with: :user_not_authorized
 
   def after_sign_in_path_for(resource)
-    if resource.is_a?(Administrator)
-      stored_location_for(resource) || '/admin'
+    binding.pry
+    if resource.admin?
+      '/admin'
     else
       super
     end

@@ -30,7 +30,6 @@ class Account < ApplicationRecord
   has_many :pages, dependent: :destroy
   has_many :editable_fields, dependent: :destroy
   has_many :users, dependent: :destroy
-  has_many :administrators, dependent: :destroy
   delegate :lms_client, to: :global_config
   delegate :stripe_account, to: :global_config
 
@@ -45,9 +44,7 @@ class Account < ApplicationRecord
   end
 
   def email_recipient
-    administrators.where(
-      email_recipient: true
-    ).first
+    users.where(type: 'Administrator', email_recipient: true).first
   end
 
   def change_plan(plan_name)

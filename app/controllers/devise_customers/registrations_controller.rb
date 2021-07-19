@@ -1,21 +1,18 @@
 # frozen_string_literal: true
 
-class DeviseUsers::InvitationsController < Devise::InvitationsController
-  before_action :configure_update_params, only: [:update]
+class DeviseCustomers::RegistrationsController < Devise::RegistrationsController
+  before_action :configure_sign_up_params, only: [:create]
+  # before_action :configure_account_update_params, only: [:update]
 
-  protected
+  # GET /resource/sign_up
+  def new
+    super
+  end
 
-  def configure_update_params
-    devise_parameter_sanitizer.permit(
-      :accept_invitation,
-      keys: %i[
-        first_name
-        last_name
-        password
-        password_confirmation
-        invitation_token
-      ]
-    )
+  # POST /resource    build_resource(sign_up_params)
+  def create
+    params[:user] = params[:user]&.merge(type: 'Customer')
+    super
   end
 
   # GET /resource/edit
@@ -45,13 +42,20 @@ class DeviseUsers::InvitationsController < Devise::InvitationsController
   # protected
 
   # If you have extra params to permit, append them to the sanitizer.
-  # def configure_sign_up_params
-  #   now = Time.current
-  #   params[:user][:accepted_newsletter_at] = now if params[:user][:accepted_newsletter_at] == '1'
-  #   devise_parameter_sanitizer.permit(:sign_up,
-  #                                     keys: %i[first_name last_name password email password_confirmation
-  #                                              accepted_newsletter_at accepted_legal_notice_at])
-  # end
+  def configure_sign_up_params
+    params[:user][:lms_email] = params[:user][:email]
+    devise_parameter_sanitizer.permit(
+      :sign_up,
+      keys: %i[
+        first_name
+        last_name
+        password
+        email
+        lms_email
+        password_confirmation
+      ]
+    )
+  end
 
   # If you have extra params to permit, append them to the sanitizer.
   # def configure_account_update_params
@@ -59,8 +63,10 @@ class DeviseUsers::InvitationsController < Devise::InvitationsController
   # end
 
   # The path used after sign up.
-  # def after_sign_up_path_for(resource)
-  #   super(resource)
+  # def after_sign_up_path_for(_resource)
+  #   return super if session[:checkout_started]
+  #
+  #   profile_path
   # end
 
   # The path used after sign up for inactive accounts.

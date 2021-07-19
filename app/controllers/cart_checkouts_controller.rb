@@ -3,7 +3,7 @@ class CartCheckoutsController < ApplicationController
 
   def create
     # prevent admin checkout
-    if current_administrator
+    if current_user&.admin?
       flash[:notice] = I18n.t('funnels.errors.buy_as_admin')
       redirect_to cart_path and return
     end

@@ -39,7 +39,7 @@ module Admin
 
     # Raise an exception if the user is not permitted to access this resource
     def authorize_resource(_resource)
-      unless current_administrator.account.is_premium?
+      unless current_user&.admin?.account.is_premium?
         raise UnauthorizedPlanError, "Cette fonctionnalités n'est accessible qu'en premium"
       end
     end

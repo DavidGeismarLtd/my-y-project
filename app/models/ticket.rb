@@ -3,7 +3,7 @@ class Ticket < ApplicationRecord
   enum status: { to_do: 'À traiter', doing: 'En cours', done: 'Traité' }, _prefix: :status
   belongs_to :program, optional: true
   belongs_to :account
-  belongs_to :user, optional: true
+  belongs_to :customer, optional: true, foreign_key: 'user_id'
   validates :first_name, presence: true
   validates :last_name, presence: true
   validates :email, presence: true

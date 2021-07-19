@@ -89,11 +89,8 @@ Rails.application.routes.draw do
     :users,
     path: '',
     controllers: {
-      sessions: 'devise_users/sessions',
-      registrations: 'devise_users/registrations',
-      confirmations: 'confirmations',
-      invitations: 'devise_users/invitations',
-      omniauth_callbacks: 'devise_users/omniauth_callbacks'
+      registrations: 'devise_customers/registrations',
+      omniauth_callbacks: 'devise_customers/omniauth_callbacks'
     }
   )
 
@@ -103,18 +100,18 @@ Rails.application.routes.draw do
   get 'users/masquerade/:user_id', to: 'users#masquerade_login', as: :user_masquerade
   get 'administrators/masquerade/:administrator_id', to: 'administrators#masquerade_login', as: :administrator_masquerade
 
-  devise_for(
-    :administrators,
-    path: 'admin',
-    controllers: {
-      invitations: 'devise_administrators/invitations',
-      sessions: 'devise_administrators/sessions'
-    },
-    path_names: {
-      sign_in: 'login',
-      sign_out: 'logout'
-    }
-  )
+  # devise_for(
+  #   :administrators,
+  #   path: 'admin',
+  #   controllers: {
+  #     invitations: 'devise_administrators/invitations',
+  #     sessions: 'devise_administrators/sessions'
+  #   },
+  #   path_names: {
+  #     sign_in: 'login',
+  #     sign_out: 'logout'
+  #   }
+  # )
   resources :editable_fields, only: [:update]
   resources :programs, only: %i[index show] do
      post '/search', on: :collection, to: 'programs#search'
