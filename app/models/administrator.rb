@@ -10,7 +10,7 @@ class Administrator < ApplicationRecord
   # admin has account_id on it
   belongs_to :account
   devise :invitable, :database_authenticatable,
-         :recoverable, :rememberable, :validatable
+         :recoverable, :rememberable, :validatable, request_keys: %i[subdomain domain]
   # This adds another email-validation on top of devise email validation
   # resulting in 2 error messages
   # check if there's way to scope email validation on account without having this extra one
@@ -59,5 +59,13 @@ class Administrator < ApplicationRecord
       :email,
       :max_num_admins
     )
+  end
+
+  def self.find_for_authentication(warden_conditions)
+    account = Account.find_by(
+      subdomain: warden_conditions[:subdomain],
+      domain: warden_conditions[:domain]
+    )
+    where(email: warden_conditions[:email], account_id: account.id).first
   end
 end

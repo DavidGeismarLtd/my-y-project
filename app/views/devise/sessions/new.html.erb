@@ -3,7 +3,7 @@
   <div class='text-bold text-lg py-8 border-b-black border-b-2 text-center'><%= I18n.t("views.devise.sessions.new.title", account_name: current_tenant&.name) %></div>
 
   <div class="pb-8 mt-8">
-    <% unless request.path == "/admin/login" %>
+    <% unless request.path.include?("admin") %>
       <%= button_to user_google_oauth2_omniauth_authorize_path, class: 'btn btn-primary bg-googleRed mb-6 w-full' do %>
         <i class="fab fa-google text-white mr-2"></i>
         <%= I18n.t('views.devise.omniauth.google_auth') %>

@@ -4,6 +4,8 @@ unless Rails.env.production?
   include Rails.application.routes.url_helpers
 
   Account.destroy_all
+  Administrator.destroy_all
+  User.destroy_all
   Plan.destroy_all
   AppOption.destroy_all
   SuperAdmin.destroy_all
@@ -33,18 +35,6 @@ unless Rails.env.production?
     admin.save(validate: false)
     account.account_owner = admin
     account.save
-    # stripe_account = Stripe::Account.create({
-    #                                           type: 'standard',
-    #                                           country: 'FR',
-    #                                           email: account.email
-    #                                         })
-
-    # # account_link = Stripe::AccountLink.create({
-    # #                                             account: stripe_account.id,
-    # #                                             refresh_url: 'http://app.yunoo.io',
-    # #                                             return_url: ENV['MARKETING_SITE'],
-    # #                                             type: 'account_onboarding'
-    # #                                           })
     GlobalConfig.create!(
       stripe_account: {
         "id": ENV['STRIPE_STAGING_CONNECTED_ACCOUNT_ID']
@@ -72,9 +62,25 @@ unless Rails.env.production?
       plan_id: plan.id
     )
   end
+  # TODO This fucks up users important to figure out why
+  # Sync360Service.call( Account.first.id)
 
-  Account.find_each.each do |account|
-    Sync360Service.call(account.id)
+  Account.find_each do |account|
+    admin = Administrator.new(
+      email: "david@#{account.name}.com",
+      password: 'password',
+      password_confirmation: 'password',
+      account_id: account.id
+    )
+
+    admin.save(validate: false)
+
+    User.create!(
+      email: "user@#{account.name}.com",
+      password: 'password',
+      password_confirmation: 'password',
+      account_id: account.id
+    )
   end
 
   4.times do
@@ -93,7 +99,7 @@ unless Rails.env.production?
 
   # TODO create a selectable with no product
 
-  Program.find_each.each do |program|
+  Program.find_each do |program|
     program.update(
       session_subscription_mode: %w[sliding unique selectable].sample,
       publication_status: %w[published].sample,
@@ -135,16 +141,6 @@ unless Rails.env.production?
     )
   end
 
-  # app_option_website = AppOption.create!(
-  #   name: 'website',
-  #   price: 79,
-  # )
-
-  # premium_with_site_subscription = AppOptionsSubscription.create!(
-  #   account_id: Account.find_by_name('premium-test').id,
-  #   # app_option_id: app_option_website.id
-  # )
-
   SuperAdmin.create!(
     {
       email: 'david@superadmin.com',
@@ -153,45 +149,12 @@ unless Rails.env.production?
     }
   )
 
-  Administrator.create!([
-                          {
-                            email: 'david@premiumplan.com',
-                            password: 'password',
-                            password_confirmation: 'password',
-                            account_id: Account.find_by_name('premium-test').id
-                          }
-                        ])
-
-  User.create!(
-    {
-      email: 'user@premiumplan.com',
-      password: 'password',
-      password_confirmation: 'password',
-      account_id: Account.find_by_name('premium-test').id
-    }
-  )
-
-  Session.find_each do |session|
-    Registration.create(
-      user_id: User.first.id,
-      session_id: session.id
-    )
-  end
-  # Administrator.create!([
-  #             {
-  #               email: 'david@basicplan.com',
-  #               password: 'password',
-  #               password_confirmation: 'password',
-  #               account_id: Account.find_by_name('basic-test').id
-  #             }
-  #           ])
-
-  # User.create!({
-  #   email: 'user@basicplan.com',
-  #   password: 'password',
-  #   password_confirmation: 'password',
-  #   account_id: Account.find_by_name('basic-test').id
-  # })
+  # Session.find_each do |session|
+  #   Registration.create(
+  #     user_id: User.first.id,
+  #     session_id: session.id
+  #   )
+  # end
 
   editable_config_path = Rails.root.join('config', 'editable', 'config.yml')
   editables = YAML.safe_load(File.open(editable_config_path.to_s))
