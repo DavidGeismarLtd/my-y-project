@@ -3,6 +3,6 @@ class SuperAdmin < ApplicationRecord
          :recoverable, :rememberable, :validatable
 
   def self.find_for_authentication(warden_conditions)
-    where(email: warden_conditions[:email], account_id: account.id).first
+    where(email: warden_conditions[:email]).first
   end
 end
