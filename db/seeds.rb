@@ -11,7 +11,7 @@ unless Rails.env.production?
   SuperAdmin.destroy_all
 
   price = 100
-  accounts = Rails.env.preview? ? %w[premium] : %w[premium basic]
+  accounts = Rails.env.preview? ? %w[premium] : %w[premium]
 
   accounts.each do |plan_type|
     plan = Plan.create!(
@@ -63,7 +63,7 @@ unless Rails.env.production?
     )
   end
   # TODO This fucks up users important to figure out why
-  # Sync360Service.call( Account.first.id)
+  Sync360Service.call( Account.first.id)
 
   Account.find_each do |account|
     admin = Administrator.new(
@@ -90,12 +90,12 @@ unless Rails.env.production?
     )
   end
 
-  Author.first.update(
-    first_name: 'David',
-    last_name: 'GEISMAR',
-    headline: 'Formateur expert',
-    bio: 'Plus de 10 ans d exp dans la formation'
-  )
+  # Author.first.update(
+  #   first_name: 'David',
+  #   last_name: 'GEISMAR',
+  #   headline: 'Formateur expert',
+  #   bio: 'Plus de 10 ans d exp dans la formation'
+  # )
 
   # TODO create a selectable with no product
 
