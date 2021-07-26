@@ -19,7 +19,9 @@ class Account < ApplicationRecord
   has_one :app_style, dependent: :destroy
   has_many :programs, dependent: :destroy
   has_many :shops, dependent: :destroy
+  has_many :authors, dependent: :destroy
   has_many :skills, dependent: :destroy
+  has_many :sessions, dependent: :destroy
   has_many :group_items, dependent: :destroy
   has_many :groups, dependent: :destroy
   has_many :plans_subscriptions, dependent: :destroy

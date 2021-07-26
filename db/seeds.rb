@@ -11,30 +11,31 @@ unless Rails.env.production?
   SuperAdmin.destroy_all
 
   price = 100
-  accounts = Rails.env.preview? ? %w[premium] : %w[premium]
+  accounts = Rails.env.preview? ? %w[premium] : %w[basic premium]
 
-  accounts.each do |plan_type|
+  accounts.each do |account_name|
     plan = Plan.create!(
       price: price,
-      name: plan_type
+      name: account_name
     )
 
     price += 100
 
     domain = Rails.env.preview? ? 'herokuapp.com' : 'lvh.me'
-    subdomain = Rails.env.preview? ? ENV['HEROKU_APP_NAME'] : "#{plan_type}-test"
+    subdomain = Rails.env.preview? ? ENV['HEROKU_APP_NAME'] : "#{account_name}-test"
 
     account = Account.create!(
-      name: "#{plan_type}-test",
-      email: "accountowner@#{plan_type}.com",
+      name: "#{account_name}-test",
+      email: "accountowner@#{account_name}.com",
       domain: domain,
       subdomain: subdomain
     )
 
-    admin = Administrator.new(email: account.email, account_id: account.id)
-    admin.save(validate: false)
-    account.account_owner = admin
+    account_owner = Administrator.new(email: account.email, account_id: account.id)
+    account_owner.save(validate: false)
+    account.account_owner = account_owner
     account.save
+    ActsAsTenant.current_tenant = account
     GlobalConfig.create!(
       stripe_account: {
         "id": ENV['STRIPE_STAGING_CONNECTED_ACCOUNT_ID']
@@ -53,7 +54,7 @@ unless Rails.env.production?
 
     Shop.create(
       account_id: account.id,
-      locale: 'fr',
+      locale: ['fr', 'en'].sample,
       currency: 'EUR',
       default: true,
     )
@@ -61,11 +62,8 @@ unless Rails.env.production?
       account_id: account.id,
       plan_id: plan.id
     )
-  end
-  # TODO This fucks up users important to figure out why
-  Sync360Service.call( Account.first.id)
+    Sync360Service.call(account.id)
 
-  Account.find_each do |account|
     admin = Administrator.new(
       email: "david@#{account.name}.com",
       password: 'password',
@@ -75,13 +73,31 @@ unless Rails.env.production?
 
     admin.save(validate: false)
 
-    User.create!(
+    user = User.new(
       email: "user@#{account.name}.com",
       password: 'password',
       password_confirmation: 'password',
       account_id: account.id
     )
+
+    user.skip_confirmation!
+    user.save!
+
+    account.authors.first.update(
+      first_name: 'David',
+      last_name: 'GEISMAR',
+      headline: 'Formateur expert',
+      bio: 'Plus de 10 ans d exp dans la formation'
+    )
+
+    account.sessions.each do |session|
+      Registration.create(
+        user_id: User.first.id,
+        session_id: session.id
+      )
+    end
   end
+
 
   4.times do
     Argument.create(
@@ -90,55 +106,50 @@ unless Rails.env.production?
     )
   end
 
-  # Author.first.update(
-  #   first_name: 'David',
-  #   last_name: 'GEISMAR',
-  #   headline: 'Formateur expert',
-  #   bio: 'Plus de 10 ans d exp dans la formation'
-  # )
-
   # TODO create a selectable with no product
+  Account.find_each do |account|
+    ActsAsTenant.current_tenant = account
+    account.programs.each do |program|
+      program.update(
+        session_subscription_mode: %w[sliding unique selectable].sample,
+        publication_status: %w[published].sample,
+        upcoming_date: [nil, nil, Date.parse('12/12/2023')].sample,
+        headline: 'random',
+        duration_in_hours: 15,
+        argument_ids: Argument.all.pluck(:id)
+      )
 
-  Program.find_each do |program|
-    program.update(
-      session_subscription_mode: %w[sliding unique selectable].sample,
-      publication_status: %w[published].sample,
-      upcoming_date: [nil, nil, Date.parse('12/12/2023')].sample,
-      headline: 'random',
-      duration_in_hours: 15,
-      argument_ids: Argument.all.pluck(:id)
-    )
+      Ticket.create(
+        first_name: Faker::Name.first_name,
+        last_name: Faker::Name.last_name,
+        email: Faker::Internet.email,
+        message: Faker::Company.bs,
+        program_id: program.id
+      )
 
-    Ticket.create(
-      first_name: Faker::Name.first_name,
-      last_name: Faker::Name.last_name,
-      email: Faker::Internet.email,
-      message: Faker::Company.bs,
-      program_id: program.id
-    )
+      GroupItem.create(
+        group: Group.order('RANDOM()').first,
+        item_type: 'Program',
+        item_id: program.id
+      )
 
-    GroupItem.create(
-      group: Group.order('RANDOM()').first,
-      item_type: 'Program',
-      item_id: program.id
-    )
+      Product.create(
+        item: program,
+        price: [100, 250.5, 300].sample
+      )
+    end
 
-    Product.create(
-      item: program,
-      price: [100, 250.5, 300].sample
-    )
-  end
-
-  Session.limit(3).each do |session|
-    Product.create(
-      item: session,
-      price: [100, 250.5, 300].sample
-    )
-    GroupItem.create(
-      group: Group.order('RANDOM()').first,
-      item_type: 'Session',
-      item_id: session.id
-    )
+    account.sessions.limit(3).each do |session|
+      Product.create(
+        item: session,
+        price: [100, 250.5, 300].sample
+      )
+      GroupItem.create(
+        group: Group.order('RANDOM()').first,
+        item_type: 'Session',
+        item_id: session.id
+      )
+    end
   end
 
   SuperAdmin.create!(
@@ -148,13 +159,6 @@ unless Rails.env.production?
       password_confirmation: 'password'
     }
   )
-
-  # Session.find_each do |session|
-  #   Registration.create(
-  #     user_id: User.first.id,
-  #     session_id: session.id
-  #   )
-  # end
 
   editable_config_path = Rails.root.join('config', 'editable', 'config.yml')
   editables = YAML.safe_load(File.open(editable_config_path.to_s))
