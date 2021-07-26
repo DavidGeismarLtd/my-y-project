@@ -1,27 +1,35 @@
-e# README
+# README
 # Setup on your locale machine
 
-`bundle install`
-if you run into an error with Puma, this might save your butt
-`bundle config build.puma --with-cflags="-Wno-error=implicit-function-declaration"
-Ask for .env file, create a .env.local, .env.test
-`yarn install --check-files`
-`rails db:create db:migrate`
-`rails db:seed` -> creates an amin for your app
-`bundle exec rake editables:migrations:add_fields_or_pages`-> for your editables
+- Install the gems using `bundle install`.
+- Ask for .env file, create a .env.local, .env.test
+- Install yarn packages using `yarn install --check-files`
+- Setup the database with `rake db:create db:setup`.
+- For editable files, run the command `bundle exec rake editables:migrations:add_fields_or_pages`
+
+PS: If you run into an error with Puma, this might save your butt
+```
+bundle config build.puma --with-cflags="-Wno-error=implicit-function-declaration"
+```
 
 # pull back prod db
 
+```
 heroku pg:pull postgresql-polished-03301 ecommmerce_saas_multitenant_development -a e-commerce-360-multitenant
+```
 
 # pull back staging db
 
+```
 heroku pg:pull postgresql-spherical-20492 ecommmerce_saas_multitenant_development -a e-commerce-360-staging
+```
 
 
 # To debug pipelines locally
 
+```
 heroku ci:debug
+```
 
 # Preview emails
 
@@ -43,11 +51,16 @@ https://www.loom.com/share/8a138e2aa5174b09b27f1398b59c904e
 Never wrap them on a p tag ALWAYS use a div
 
 # no verify to deactivate tests
+
+```
 --no-verify
+```
 
 # copy db from yunoo staging
 
+```
 heroku pg:copy yunoo-staging::DATABASE_URL DATABASE_URL -a e-commerce-360-essential-plan
+```
 
 #How to create a new session on 360Learning
 
@@ -57,6 +70,7 @@ Tableau de bord > session de parcours > selectionner votre session > options ava
 https://medium.com/@saurabh6790/generate-wildcard-ssl-certificate-using-lets-encrypt-certbot-273e432794d7
 1.
 
+```
 sudo certbot certonly --manual \
  --preferred-challenges=dns \
  --email davidgeismar@yunoo.io \
@@ -64,6 +78,7 @@ sudo certbot certonly --manual \
  --agree-tos \
  --manual-public-ip-logging-ok \
  -d "*.yunoo.io"
+```
 
 # Setup a new customer
 
