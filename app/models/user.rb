@@ -44,7 +44,11 @@ class User < ApplicationRecord
     type == 'Customer'
   end
 
+  def account_owner?
+    type == 'AccountOwner'
+  end
+
   def admin?
-    type == 'Administrator'
+    %w[Administrator AccountOwner].include?(type)
   end
 end

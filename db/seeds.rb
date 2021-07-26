@@ -33,15 +33,15 @@ unless Rails.env.production?
     )
 
     ActsAsTenant.current_tenant = account
-    admin = Administrator.new(
+    account_owner = AccountOwner.new(
       email: account.email,
       account_id: account.id,
       password: 'password',
       password_confirmation: 'password'
     )
-    admin.skip_confirmation!
-    admin.save(validate: false)
-    account.account_owner = admin
+    account_owner.skip_confirmation!
+    account_owner.save(validate: false)
+    account.account_owner = account_owner
     account.save
     GlobalConfig.create!(
       stripe_account: {
@@ -72,7 +72,7 @@ unless Rails.env.production?
     Sync360Service.call(account.id)
 
     admin = Administrator.new(
-      email: "david@#{account.name}.com",
+      email: "admin@#{account.name}.com",
       password: 'password',
       password_confirmation: 'password',
       account_id: account.id

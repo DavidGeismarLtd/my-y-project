@@ -37,16 +37,9 @@ module Admin
     #   end
     # end
 
-    # Raise an exception if the user is not permitted to access this resource
-    def authorize_resource(_resource)
-      unless current_user&.admin?.account.is_premium?
-        raise UnauthorizedPlanError, "Cette fonctionnalités n'est accessible qu'en premium"
-      end
+    def valid_action?(name, resource = resource_class)
+      %w[new edit destroy].exclude?(name.to_s) && super
     end
-
-    # def valid_action?(name, resource = resource_class)
-    #   %w[index].exclude?(name.to_s) && super
-    # end
 
     # Override `resource_params` if you want to transform the submitted
     # data before it's persisted. For example, the following would turn all

@@ -8,7 +8,7 @@ class Account < ApplicationRecord
     basic
   ].freeze
   include EditablePageSupport
-  belongs_to :account_owner, foreign_key: :account_owner_id, class_name: 'Administrator', inverse_of: 'ownable_account', optional: true
+  belongs_to :account_owner, foreign_key: :account_owner_id, class_name: 'AccountOwner', inverse_of: 'ownable_account', optional: true
   validates :subdomain, presence: true, format: /\A[a-zA-Z0-9]+[a-zA-Z0-9-._]*[a-zA-Z0-9]+\z/, uniqueness: { scope: :domain }
   validates :name, presence: true, uniqueness: true
   validates :email, presence: true, uniqueness: true, format: Devise.email_regexp
@@ -41,6 +41,10 @@ class Account < ApplicationRecord
     define_method("is_#{plan}?") do
       active_plan.name == plan
     end
+  end
+
+  def account_owner_email
+    account_owner.email
   end
 
   def default_shop
