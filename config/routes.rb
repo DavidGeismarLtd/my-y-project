@@ -98,19 +98,6 @@ Rails.application.routes.draw do
   get '/profile', to: 'users#show', as: :profile
   get 'users/masquerade/:user_id', to: 'users#masquerade_login', as: :user_masquerade
   get 'administrators/masquerade/:administrator_id', to: 'administrators#masquerade_login', as: :administrator_masquerade
-
-  # devise_for(
-  #   :administrators,
-  #   path: 'admin',
-  #   controllers: {
-  #     invitations: 'devise_administrators/invitations',
-  #     sessions: 'devise_administrators/sessions'
-  #   },
-  #   path_names: {
-  #     sign_in: 'login',
-  #     sign_out: 'logout'
-  #   }
-  # )
   resources :editable_fields, only: [:update]
   resources :programs, only: %i[index show] do
      post '/search', on: :collection, to: 'programs#search'

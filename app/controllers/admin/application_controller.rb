@@ -9,6 +9,7 @@ module Admin
   class ApplicationController < Administrate::ApplicationController
     set_current_tenant_through_filter
     before_action :set_current_tenant_by_subdomain_and_domain
+    before_action :authorize_administrator
     around_action :set_locale
 
     private
@@ -30,6 +31,12 @@ module Admin
         subdomain: subdomain
       )
       set_current_tenant(current_account)
+    end
+
+    def authorize_administrator
+      unless current_tenant.account_owner == current_user || current_tenant.administrators.include?(current_user)
+        redirect_to root_url, alert: "Vous n'avez pas les droits d'accès"
+      end
     end
 
     def subdomain
