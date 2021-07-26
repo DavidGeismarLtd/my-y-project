@@ -36,6 +36,10 @@ class User < ApplicationRecord
     where(email: warden_conditions[:email], account_id: account.id).first
   end
 
+  def super_admin?
+    type == 'SuperAdmin'
+  end
+
   def customer?
     type == 'Customer'
   end

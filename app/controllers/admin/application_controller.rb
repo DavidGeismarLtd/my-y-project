@@ -5,13 +5,11 @@
 # If you want to add pagination or other controller-level concerns,
 # you're free to overwrite the RESTful controller actions.
 module Admin
-  class UnauthorizedPlanError < StandardError; end
   # admin application controller
   class ApplicationController < Administrate::ApplicationController
     set_current_tenant_through_filter
     before_action :set_current_tenant_by_subdomain_and_domain
-    # around_action :set_locale
-    rescue_from UnauthorizedPlanError, with: :upgrade_plan_error
+    around_action :set_locale
 
     private
 
@@ -36,11 +34,6 @@ module Admin
 
     def subdomain
       request.subdomain.present? ? request.subdomain : nil
-    end
-
-    def upgrade_plan_error
-      flash[:alert] = 'Vous devez mettre à jour votre plan pour accéder à cette fonctionnalité'
-      redirect_to(request.referrer || admin_root_path)
     end
 
     def lms_test_account?

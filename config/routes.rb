@@ -58,7 +58,6 @@ Rails.application.routes.draw do
     end
     resources :sessions
     resources :shops
-    # resources :groups
     resources :courses_programs
     resources :group_items
     resources :products
@@ -71,11 +70,11 @@ Rails.application.routes.draw do
     end
     resources :tickets
     resources :administrators
-    resources :users
+    resources :customers
     resources :registrations
     resources :global_configs
     resources :app_styles
-    root to: 'users#index'
+    root to: 'customers#index'
   end
 
   namespace :stripe_webhooks do
