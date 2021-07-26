@@ -2,8 +2,8 @@ class AdminValidator < ActiveModel::Validator
   MAX_PER_ACCOUNT = 3
   MAX_PER_ACCOUNT_TEST = 10
   def validate(record)
-    if User.admin.count > max_admins_per_account
-      errors.add(
+    if Administrator.count > max_admins_per_account
+      record.errors.add(
         :max_num_admins,
         I18n.t(
           'activerecord.errors.models.administrator.max_reached'
@@ -12,7 +12,7 @@ class AdminValidator < ActiveModel::Validator
     end
 
     if record.account.email_recipient
-      errors.add(
+      record.errors.add(
         :max_email_recipients,
         I18n.t(
           'activerecord.errors.models.administrator.already_email_recipient'

@@ -7,14 +7,14 @@ module MailerHelper
           else
             CLOUDINARY_LOGO_URL
           end
-    url = CLOUDINARY_LOGO_URL if account_owner(resource)
+    url = CLOUDINARY_LOGO_URL if resource.account_owner?
 
     image_tag(url, height: '50px')
   end
 
   def signature(resource)
     account_name = resource.account.name.capitalize if resource.account
-    account_name = 'Yunoo' if account_owner(resource)
+    account_name = 'Yunoo' if resource.account_owner?
     content_tag :div do
       content_tag(:p,
                   I18n.t(
@@ -24,9 +24,5 @@ module MailerHelper
         content_tag(:p, I18n.t('mailers.thank_you')) +
         account_logo(resource)
     end
-  end
-
-  def account_owner(resource)
-    resource.is_a?(Administrator) && resource.ownable_account
   end
 end
