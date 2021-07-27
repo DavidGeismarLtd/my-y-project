@@ -7,7 +7,7 @@ module Register
 
     def new
       @account = Account.new
-      @administrator = Administrator.new
+      @account_owner = AccountOwner.new
     end
 
     def create
