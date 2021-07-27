@@ -23,7 +23,7 @@ class OrderFulfillment
   attr_accessor :checkout_session, :stripe_event
 
   def perform
-    user = User.find(checkout_session.metadata[:user_id])
+    user = Customer.find(checkout_session.metadata[:user_id])
     sessions = Session.find(checkout_session.metadata[:session_ids].split(','))
     user.find_or_create_on_360(sessions) unless user.learning_360_id
     create_registrations(sessions, user)
