@@ -11,7 +11,6 @@ class DeviseCustomers::RegistrationsController < Devise::RegistrationsController
 
   # POST /resource    build_resource(sign_up_params)
   def create
-    params[:user] = params[:user]&.merge(type: 'Customer')
     super
   end
 
