@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_07_19_141233) do
+ActiveRecord::Schema.define(version: 2021_07_28_135155) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -359,18 +359,6 @@ ActiveRecord::Schema.define(version: 2021_07_19_141233) do
     t.index ["data"], name: "index_stripe_events_on_data", using: :gin
   end
 
-  create_table "super_admins", force: :cascade do |t|
-    t.string "email", default: "", null: false
-    t.string "encrypted_password", default: "", null: false
-    t.string "reset_password_token"
-    t.datetime "reset_password_sent_at"
-    t.datetime "remember_created_at"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-    t.index ["email"], name: "index_super_admins_on_email", unique: true
-    t.index ["reset_password_token"], name: "index_super_admins_on_reset_password_token", unique: true
-  end
-
   create_table "tickets", force: :cascade do |t|
     t.string "first_name"
     t.string "last_name"
@@ -415,7 +403,7 @@ ActiveRecord::Schema.define(version: 2021_07_19_141233) do
     t.string "lms_email"
     t.string "provider"
     t.string "uid"
-    t.string "type"
+    t.string "type", default: "Customer"
     t.boolean "email_recipient", default: false
     t.index ["account_id"], name: "index_users_on_account_id"
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true

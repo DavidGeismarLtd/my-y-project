@@ -1,5 +1,6 @@
 {
   "name": "yunoo",
+  "engines" : { "node" : "15.10.0" },
   "private": true,
   "dependencies": {
     "@rails/actioncable": "^6.0.0",
