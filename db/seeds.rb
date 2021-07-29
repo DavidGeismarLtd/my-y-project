@@ -25,7 +25,7 @@ unless Rails.env.production?
     subdomain = Rails.env.preview? ? ENV['HEROKU_APP_NAME'] : "#{account_name}-test"
 
     account = Account.create!(
-      name: "#{account_name}-test",
+      name: "#{account_name}",
       email: "accountowner@#{account_name}.com",
       domain: domain,
       subdomain: subdomain
