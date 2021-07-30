@@ -26,12 +26,11 @@ unless Rails.env.production?
     subdomain = Rails.env.preview? ? ENV['HEROKU_APP_NAME'] : "#{account_name}-test"
 
     account = Account.create!(
-      name: "#{account_name}-test",
+      name: "#{account_name}",
       email: "accountowner@#{account_name}.com",
       domain: domain,
       subdomain: subdomain
     )
-
     ActsAsTenant.current_tenant = account
     account_owner = AccountOwner.new(
       email: account.email,
@@ -40,9 +39,11 @@ unless Rails.env.production?
       password_confirmation: 'password'
     )
     account_owner.skip_confirmation!
+    account_owner = Administrator.new(email: account.email, account_id: account.id)
     account_owner.save(validate: false)
     account.account_owner = account_owner
     account.save
+    ActsAsTenant.current_tenant = account
     GlobalConfig.create!(
       stripe_account: {
         "id": ENV['STRIPE_STAGING_CONNECTED_ACCOUNT_ID']
@@ -61,7 +62,7 @@ unless Rails.env.production?
 
     Shop.create(
       account_id: account.id,
-      locale: 'fr',
+      locale: ['fr', 'en'].sample,
       currency: 'EUR',
       default: true,
     )
@@ -86,10 +87,8 @@ unless Rails.env.production?
       password_confirmation: 'password',
       account_id: account.id
     )
-
     customer.skip_confirmation!
     customer.save!
-
     account.authors.first.update(
       first_name: 'David',
       last_name: 'GEISMAR',
@@ -105,19 +104,13 @@ unless Rails.env.production?
     end
   end
 
+
   4.times do
     Argument.create(
       description: Faker::Company.bs,
       icon: %w[clock chat check bookmark].sample
     )
   end
-
-  Author.first.update(
-    first_name: 'David',
-    last_name: 'GEISMAR',
-    headline: 'Formateur expert',
-    bio: 'Plus de 10 ans d exp dans la formation'
-  )
 
   # TODO create a selectable with no product
   Account.find_each do |account|
