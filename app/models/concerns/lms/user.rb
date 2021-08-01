@@ -63,6 +63,7 @@ module Lms
       return base unless sessions
 
       group_items = sessions_group_items(sessions)
+
       return base if group_items.blank?
 
       base.merge!(
@@ -91,6 +92,7 @@ module Lms
         )
       end
       items.uniq.compact!
+      items
     end
 
     def session_group_item(session)
