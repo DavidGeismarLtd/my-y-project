@@ -40,6 +40,7 @@ class ShopDashboard < Administrate::BaseDashboard
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
     currency
+    locale
   ].freeze
   # COLLECTION_FILTERS
   # a hash that defines filters that can be used while searching via the search
