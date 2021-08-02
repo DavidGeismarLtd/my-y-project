@@ -1,5 +1,11 @@
-class MigrateAdministrators < ActiveRecord::Migration[6.0]
+class MigrateUsers < ActiveRecord::Migration[6.0]
   def change
+    # add type customer to all users
+    User.find_each do |user|
+      user.type = 'Customer'
+      user.save(validate: false)
+    end
+    # create admin and accountowner
     sql = 'Select * from administrators'
     administrators = ActiveRecord::Base.connection.execute(sql)
     administrators.to_a.each do |admin_attrs|
