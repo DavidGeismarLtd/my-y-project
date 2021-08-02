@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_07_15_190238) do
+ActiveRecord::Schema.define(version: 2021_07_28_135155) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -443,6 +443,8 @@ ActiveRecord::Schema.define(version: 2021_07_15_190238) do
     t.string "lms_email"
     t.string "provider"
     t.string "uid"
+    t.string "type", default: "Customer"
+    t.boolean "email_recipient", default: false
     t.index ["account_id"], name: "index_users_on_account_id"
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["email", "account_id"], name: "index_users_on_email_and_account_id", unique: true

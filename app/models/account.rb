@@ -8,7 +8,7 @@ class Account < ApplicationRecord
     basic
   ].freeze
   include EditablePageSupport
-  belongs_to :account_owner, foreign_key: :account_owner_id, class_name: 'Administrator', inverse_of: 'ownable_account', optional: true
+  belongs_to :account_owner, foreign_key: :account_owner_id, class_name: 'AccountOwner', inverse_of: 'ownable_account', optional: true
   validates :subdomain, presence: true, format: /\A[a-zA-Z0-9]+[a-zA-Z0-9-._]*[a-zA-Z0-9]+\z/, uniqueness: { scope: :domain }
   validates :name, presence: true, uniqueness: true
   validates :email, presence: true, uniqueness: true, format: Devise.email_regexp
@@ -33,6 +33,7 @@ class Account < ApplicationRecord
   has_many :editable_fields, dependent: :destroy
   has_many :users, dependent: :destroy
   has_many :administrators, dependent: :destroy
+  has_many :customers, dependent: :destroy
   delegate :lms_client, to: :global_config
   delegate :stripe_account, to: :global_config
 
@@ -42,14 +43,16 @@ class Account < ApplicationRecord
     end
   end
 
+  def account_owner_email
+    account_owner.email
+  end
+
   def default_shop
     shops.where(default: true).first
   end
 
   def email_recipient
-    administrators.where(
-      email_recipient: true
-    ).first
+    users.where(type: 'Administrator', email_recipient: true).first
   end
 
   def change_plan(plan_name)

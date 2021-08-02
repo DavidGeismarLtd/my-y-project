@@ -10,6 +10,7 @@ unless Rails.env.production?
   AppOption.destroy_all
   SuperAdmin.destroy_all
 
+
   price = 100
   accounts = Rails.env.preview? ? %w[premium] : %w[basic premium]
 
@@ -30,7 +31,14 @@ unless Rails.env.production?
       domain: domain,
       subdomain: subdomain
     )
-
+    ActsAsTenant.current_tenant = account
+    account_owner = AccountOwner.new(
+      email: account.email,
+      account_id: account.id,
+      password: 'password',
+      password_confirmation: 'password'
+    )
+    account_owner.skip_confirmation!
     account_owner = Administrator.new(email: account.email, account_id: account.id)
     account_owner.save(validate: false)
     account.account_owner = account_owner
@@ -65,24 +73,22 @@ unless Rails.env.production?
     Sync360Service.call(account.id)
 
     admin = Administrator.new(
-      email: "david@#{account.name}.com",
+      email: "admin@#{account.name}.com",
       password: 'password',
       password_confirmation: 'password',
       account_id: account.id
     )
-
+    admin.skip_confirmation!
     admin.save(validate: false)
 
-    user = User.new(
-      email: "user@#{account.name}.com",
+    customer = Customer.new(
+      email: "customer@#{account.name}.com",
       password: 'password',
       password_confirmation: 'password',
       account_id: account.id
     )
-
-    user.skip_confirmation!
-    user.save!
-
+    customer.skip_confirmation!
+    customer.save!
     account.authors.first.update(
       first_name: 'David',
       last_name: 'GEISMAR',
@@ -92,7 +98,7 @@ unless Rails.env.production?
 
     account.sessions.each do |session|
       Registration.create(
-        user_id: User.first.id,
+        user_id: Customer.first.id,
         session_id: session.id
       )
     end

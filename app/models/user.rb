@@ -1,28 +1,20 @@
 # frozen_string_literal: true
 
 class User < ApplicationRecord
-  include Lms::User
-  has_many :tickets, dependent: :nullify
   acts_as_tenant(:account)
   devise :invitable, :database_authenticatable, :registerable,
          :recoverable, :validatable, :rememberable, :confirmable, request_keys: %i[subdomain domain]
   devise :omniauthable, omniauth_providers: %i[facebook google_oauth2]
-  has_many :registrations, dependent: :destroy
   belongs_to :account
 
   def full_name
     "#{first_name} #{last_name}"
   end
 
-  def lms_email_alias
-    alias_key = "##{account.name.gsub(/[^0-9A-Za-z]/, '')&.downcase}"
-    email_parts = email.split('@')
-    "#{email_parts[0]}#{alias_key}@#{email_parts[1]}"
-  end
-
   def self.from_omniauth(auth)
     where(provider: auth.provider, uid: auth.uid).first_or_create do |user|
       user.email = auth.info.email
+      user.type = 'Customer'
       user.password = Devise.friendly_token[0, 20]
       user.first_name = auth.info.first_name
       user.last_name = auth.info.last_name
@@ -43,5 +35,21 @@ class User < ApplicationRecord
       domain: warden_conditions[:domain]
     )
     where(email: warden_conditions[:email], account_id: account.id).first
+  end
+
+  def super_admin?
+    type == 'SuperAdmin'
+  end
+
+  def customer?
+    type == 'Customer'
+  end
+
+  def account_owner?
+    type == 'AccountOwner'
+  end
+
+  def admin?
+    %w[Administrator AccountOwner].include?(type)
   end
 end

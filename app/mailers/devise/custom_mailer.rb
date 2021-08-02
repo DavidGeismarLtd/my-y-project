@@ -18,9 +18,9 @@ module Devise
     end
 
     def subject_for_invitation_instructions
-      user_type = if resource.ownable_account
+      user_type = if resource.account_owner?
                     'account_owner'
-                  elsif resource.is_a?(Administrator)
+                  elsif resource.admin?
                     'administrator'
                   else
                     'user'

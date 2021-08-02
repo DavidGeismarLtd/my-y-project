@@ -2,7 +2,7 @@ class DirectCheckoutsController < ApplicationController
   skip_before_action :authenticate_user!
 
   def create
-    prevent_administrator_checkout and return if current_administrator
+    prevent_administrator_checkout and return if current_user&.admin?
 
     checkout = CheckoutService.new(
       customer: current_user,

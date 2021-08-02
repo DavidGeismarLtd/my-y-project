@@ -1,9 +1,9 @@
 <% title 'Profil' %>
 <div class="boxed">
-  <h1 class="heading1"><%= @user.first_name %> <%= @user.last_name %></h1>
-  <p class='mb-6 text-lg'>email : <%= @user.email %></p>
+  <h1 class="heading1"><%= current_user.first_name %> <%= current_user.last_name %></h1>
+  <p class='mb-6 text-lg'>email : <%= current_user.email %></p>
   <h3 class="heading3 underline mb-2"><%= I18n.t('views.users.show.heading') %></h3>
-  <% @user.registrations.each do |registration| %>
+  <% current_user.registrations.each do |registration| %>
     <%= render partial: 'components/big_card',
         locals: {
           program: registration.program.decorate,

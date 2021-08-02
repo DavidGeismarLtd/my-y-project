@@ -1,10 +1,10 @@
 module EditableHelper
   def editable_text_class
-    'editable editable-text' if current_administrator
+    'editable editable-text' if current_user&.admin?
   end
 
   def editable_image_class
-    'editable-image' if current_administrator
+    'editable-image' if current_user&.admin?
   end
 
   def url_for_image(field, image_method = :image, options = {})
@@ -19,7 +19,7 @@ module EditableHelper
   # end
 
   def data_editables(data_editable, editable_kind = :text)
-    if current_administrator
+    if current_user&.admin?
       "data-editablemodel=#{data_editable.model} data-editableroute=#{data_editable.route} data-editableparam=#{data_editable.param} data-editablekind=#{editable_kind}"
     end
   end
