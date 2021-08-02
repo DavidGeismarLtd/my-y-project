@@ -24,6 +24,9 @@ fr:
         already_authenticated: 'Vous êtes déjà connecté'
         not_found_in_database: "Ce compte n'existe pas"
     sessions:
+      super_admin:
+        signed_out: Vous êtes bien déconnecté
+        signed_in: vous êtes bien connecté
       user:
         signed_out: Vous êtes bien déconnecté
         signed_in: vous êtes bien connecté
