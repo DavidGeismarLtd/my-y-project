@@ -16,7 +16,7 @@ class TicketDashboard < Administrate::BaseDashboard
     last_name: Field::String,
     message: Field::Text,
     status: Field::Select.with_options(collection: Ticket.statuses.keys),
-    user: Field::BelongsTo,
+    customer: Field::BelongsTo,
     program: Field::BelongsTo,
     created_at: Field::DateTime,
     updated_at: Field::DateTime
@@ -33,7 +33,7 @@ class TicketDashboard < Administrate::BaseDashboard
     first_name
     last_name
     message
-    user
+    customer
     program
   ].freeze
 
@@ -45,7 +45,7 @@ class TicketDashboard < Administrate::BaseDashboard
     first_name
     last_name
     message
-    user
+    customer
     program
   ].freeze
 
@@ -58,7 +58,7 @@ class TicketDashboard < Administrate::BaseDashboard
     first_name
     last_name
     message
-    user
+    customer
     program
   ].freeze
 
