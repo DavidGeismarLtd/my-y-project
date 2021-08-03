@@ -75,7 +75,7 @@ module Lms
     def group_items_params(group_items)
       hash = {}
       count = 0
-      group_items.each do |group_item|
+      group_items.uniq.compact.each do |group_item|
         unless hash.values.include?(group_item.group._id)
           count += 1
           hash[count.to_s] = group_item.group._id
@@ -91,8 +91,7 @@ module Lms
           session_group_item(session)
         )
       end
-      items.uniq.compact!
-      items
+      items.uniq.compact
     end
 
     def session_group_item(session)
