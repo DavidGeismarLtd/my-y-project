@@ -42,10 +42,6 @@ Rails.application.routes.draw do
         get 'reinvite', to: 'users#reinvite', as: :reinvite
       end
       resources :accounts
-      resources :administrators do
-        get 'masquerade', to: 'administrators#masquerade', as: :masquerade
-        get 'reinvite', to: 'administrators#reinvite', as: :reinvite
-      end
     end
 
     get 'subscriptions/success', to: 'plans_subscriptions#success_redirect'
@@ -97,7 +93,6 @@ Rails.application.routes.draw do
   get '/sso', to: 'single_sign_on#create', as: :sso
   get '/profile', to: 'users#show', as: :profile
   get 'users/masquerade/:user_id', to: 'users#masquerade_login', as: :user_masquerade
-  get 'administrators/masquerade/:administrator_id', to: 'administrators#masquerade_login', as: :administrator_masquerade
   resources :editable_fields, only: [:update]
   resources :programs, only: %i[index show] do
      post '/search', on: :collection, to: 'programs#search'
