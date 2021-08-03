@@ -16,6 +16,20 @@ module Lms
       )
     end
 
+    def add_to_groups_on_360(sessions = nil)
+      if sessions.present?
+        # for every sessions checks if there is a group automation on program or session associated
+        group_items = sessions_group_items(sessions)
+        group_items.uniq.compact.each do |group_item|
+          lms_client.add_user_to_group(
+            group_item.group_.id,
+            user_email,
+            {}
+          )
+        end
+      end
+    end
+
     def find_or_create_on_360(sessions = nil)
       find_on_360
     rescue Learning360::ApiResponseError => e

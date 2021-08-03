@@ -25,7 +25,11 @@ class OrderFulfillment
   def perform
     user = Customer.find(checkout_session.metadata[:user_id])
     sessions = Session.find(checkout_session.metadata[:session_ids].split(','))
-    user.find_or_create_on_360(sessions) unless user.learning_360_id
+    if user.learning_360_id
+      user.add_to_groups_on_360(sessions)
+    else
+      user.find_or_create_on_360(sessions)
+    end
     create_registrations(sessions, user)
   end
 
