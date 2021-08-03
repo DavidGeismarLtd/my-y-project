@@ -122,6 +122,7 @@ fr:
       font_css_rule: Valeur règle css (font-family)
       font_href: Lien typo
     global_config:
+      account_owner: Propriétaire du compte
       lms_base_url: URL LMS
       present_active_plan: Plan
       learning_api_key: Clef API 360Learning

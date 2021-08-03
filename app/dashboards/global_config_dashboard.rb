@@ -14,7 +14,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     learning_company_id: Field::String,
     learning_sso_secret: Field::String,
     lms_base_url: Field::String,
-    present_active_plan: Field::String
+    account_owner: Field::String
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -24,14 +24,14 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
     lms_base_url
-    present_active_plan
+    account_owner
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
     lms_base_url
-    present_active_plan
+    account_owner
   ].freeze
 
   # FORM_ATTRIBUTES
