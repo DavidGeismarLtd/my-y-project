@@ -4,7 +4,6 @@ unless Rails.env.production?
   include Rails.application.routes.url_helpers
 
   Account.destroy_all
-  Administrator.destroy_all
   User.destroy_all
   Plan.destroy_all
   AppOption.destroy_all
@@ -39,7 +38,8 @@ unless Rails.env.production?
       password_confirmation: 'password'
     )
     account_owner.skip_confirmation!
-    account_owner = Administrator.new(email: account.email, account_id: account.id)
+    account_owner = AccountOwner.new(email: account.email, account_id: account.id)
+    account_owner.skip_confirmation!
     account_owner.save(validate: false)
     account.account_owner = account_owner
     account.save

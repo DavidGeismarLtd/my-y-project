@@ -22,7 +22,7 @@ module Lms
         group_items = sessions_group_items(sessions)
         group_items.uniq.compact.each do |group_item|
           lms_client.add_user_to_group(
-            group_item.group_.id,
+            group_item.group._id,
             user_email,
             {}
           )
