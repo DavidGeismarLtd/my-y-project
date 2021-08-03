@@ -14,7 +14,9 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     learning_company_id: Field::String,
     learning_sso_secret: Field::String,
     lms_base_url: Field::String,
-    account_owner: Field::String
+    account_owner: Field::String,
+    account_name: Field::String,
+    account_subdomain: Field::String
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -25,6 +27,8 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   COLLECTION_ATTRIBUTES = %i[
     lms_base_url
     account_owner
+    account_name
+    account_subdomain
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
@@ -32,6 +36,8 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   SHOW_PAGE_ATTRIBUTES = %i[
     lms_base_url
     account_owner
+    account_name
+    account_subdomain
   ].freeze
 
   # FORM_ATTRIBUTES

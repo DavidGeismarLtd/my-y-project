@@ -68,6 +68,8 @@ en:
       font_css_rule: Css rule (font-family)
       font_href: Typo link
     global_config:
+      account_name: Account name
+      account_subdomain: Account subdomain
       account_owner: Account owner
       locale: Language
       lms_base_url: LMS base url

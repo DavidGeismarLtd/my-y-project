@@ -20,6 +20,14 @@ class GlobalConfig < ApplicationRecord
     active_plan.name.capitalize
   end
 
+  def account_name
+    account.name
+  end
+
+  def account_subdomain
+    account.subdomain
+  end
+
   def account_owner
     account.account_owner.email
   end
