@@ -36,11 +36,13 @@ module Lms
           author_id: find_or_create_author(lms_program)&.id
         )
         dimensions = FastImage.size(default_img_url)
-        program.default_lms_image = {
-          url: default_img_url,
-          width: dimensions[0],
-          height: dimensions[1]
-        }
+        if dimensions
+          program.default_lms_image = {
+            url: default_img_url,
+            width: dimensions[0],
+            height: dimensions[1]
+          }
+        end
         program.save!(context: :import)
         create_courses_program(program)
         create_programs_skills(program)
