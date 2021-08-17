@@ -98,6 +98,7 @@ en:
       endDate: End date
       argument_ids: Arguments
     program:
+      lms_title: LMS Title
       courses_programs: Courses
       image_cover: Image Cover
       present_session_subscription_mode: Registration mode
@@ -111,7 +112,7 @@ en:
       author: Author
       category: Category
       goals: Goals
-      title: Title
+      title: Yunoo Title
       headline: Headline
       description: Description
       duration_in_hours: Duration (in hours)

@@ -1,6 +1,7 @@
 collection:
   basic:
     - title
+    - lms_title
     - author
     - program_recommandation
     - present_publication_status
@@ -9,6 +10,7 @@ collection:
     - present_active_product
   essential:
     - title
+    - lms_title
     - author
     - program_recommandation
     - present_publication_status
@@ -17,6 +19,7 @@ collection:
     - present_active_product
   premium:
     - title
+    - lms_title
     - author
     - program_recommandation
     - present_publication_status
@@ -28,6 +31,7 @@ collection:
 show_page:
   basic:
     - title
+    - lms_title
     - present_publication_status
     - image_cover
     - headline
@@ -39,6 +43,7 @@ show_page:
     - present_active_product
   essential:
     - title
+    - lms_title
     - present_publication_status
     - image_cover
     - headline
@@ -57,6 +62,7 @@ show_page:
     - present_active_product
   premium:
     - title
+    - lms_title
     - present_publication_status
     - image_cover
     - headline
