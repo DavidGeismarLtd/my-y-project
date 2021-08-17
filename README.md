@@ -15,7 +15,7 @@ bundle config build.puma --with-cflags="-Wno-error=implicit-function-declaration
 # pull back prod db
 
 ```
-heroku pg:pull postgresql-corrugated-04858ecommmerce_saas_multitenant_development -a e-commerce-360-multitenant
+heroku pg:pull postgresql-corrugated-04858 ecommmerce_saas_multitenant_development -a e-commerce-360-multitenant
 ```
 
 # pull back staging db

@@ -17,6 +17,9 @@ class ProgramDashboard < Administrate::BaseDashboard
     title: Field::String.with_options({
                                         searchable: true
                                       }),
+    lms_title: Field::String.with_options({
+                                            searchable: true
+                                          }),
     program_recommandation: Field::BelongsTo,
     featured: Field::Boolean,
     headline: Field::String,
