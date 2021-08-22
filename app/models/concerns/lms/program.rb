@@ -8,6 +8,25 @@ module Lms
     extend ActiveSupport::Concern
     include Resource
 
+    def default_image_config
+      dimensions = default_image_dimensions
+      return unless dimensions
+
+      {
+        url: default_image_url,
+        width: dimensions[0],
+        height: dimensions[1]
+      }
+    end
+
+    def default_image_url
+      "#{BASE_IMG_URL}/#{lms_data['_id']}?company=#{::Program.learning_company_id}"
+    end
+
+    def default_image_dimensions
+      FastImage.size(default_image_url)
+    end
+
     class_methods do
       def import_from_360(account_id = nil)
         ActsAsTenant.current_tenant = tenant(account_id) if account_id
@@ -21,7 +40,8 @@ module Lms
         if existing_zed_program
           existing_zed_program.update_attributes(
             lms_title: lms_program.name,
-            lms_data: lms_program
+            lms_data: lms_program,
+            default_lms_image: existing_zed_program.default_image_config
           )
           create_courses_program(existing_zed_program)
           create_programs_skills(existing_zed_program)
@@ -31,7 +51,6 @@ module Lms
       end
 
       def create_from_360(lms_program)
-        default_img_url = "#{BASE_IMG_URL}/#{lms_program._id}?company=#{learning_company_id}"
         program = new(
           title: lms_program.name,
           lms_title: lms_program.name,
@@ -39,14 +58,7 @@ module Lms
           lms_data: lms_program,
           author_id: find_or_create_author(lms_program)&.id
         )
-        dimensions = FastImage.size(default_img_url)
-        if dimensions
-          program.default_lms_image = {
-            url: default_img_url,
-            width: dimensions[0],
-            height: dimensions[1]
-          }
-        end
+        program.default_lms_image = program.default_image_config
         program.save!(context: :import)
         create_courses_program(program)
         create_programs_skills(program)
