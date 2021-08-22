@@ -186,6 +186,8 @@ en:
   activerecord:
     errors:
       models:
+        author:
+          avatar_file_size_to_big: The file you are trying to upload is too big
         shop:
           prevent_update_currency_after_first_transaction: You can't change the Shop currency
           single_shop_per_account: You can only have one shop per account

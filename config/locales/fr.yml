@@ -247,6 +247,8 @@ fr:
   activerecord:
     errors:
       models:
+        author:
+          avatar_file_size_to_big: L'image est trop volumineuse, veuillez en choisir une autres
         shop:
           prevent_update_currency_after_first_transaction: Vous ne pouvez pas changer la devise de la boutique
           single_shop_per_account: Vous ne pouvez avoir qu'une boutique par compte
