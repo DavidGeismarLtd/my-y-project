@@ -9,6 +9,7 @@ class ProgramDashboard < Administrate::BaseDashboard
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
     image_cover: Field::ActiveStorage,
+    default_lms_image: LmsImageField,
     author: Field::BelongsTo,
     products: Field::HasMany,
     courses_programs: Field::HasMany,
@@ -50,31 +51,58 @@ class ProgramDashboard < Administrate::BaseDashboard
     )
   }.freeze
 
-  %w[collection show_page form].each do |page|
-    define_method "#{page}_attributes" do
-      config = DashboardsConfig.instance.find_by_name(:program)
-      attributes = config[page]
-      tenant = ActsAsTenant.current_tenant
-      plan_attributes = tenant ? attributes[tenant.active_plan.name].map(&:to_sym) : []
-      plan_attributes += attributes['site'].map(&:to_sym) if tenant&.has_active_site?
-      plan_attributes
-    end
-  end
-  # COLLECTION_ATTRIBUTES
-  # an array of attributes that will be displayed on the model's index page.
-  #
-  # By default, it's limited to four items to reduce clutter on index pages.
-  # Feel free to add, remove, or rearrange items.
-  COLLECTION_ATTRIBUTES = new.collection_attributes.freeze
+  COLLECTION_ATTRIBUTES = %i[
+    title
+    lms_title
+    author
+    program_recommandation
+    present_publication_status
+    present_session_subscription_mode
+    upcoming_date
+    present_active_product
+  ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
-  SHOW_PAGE_ATTRIBUTES = new.show_page_attributes.freeze
+  SHOW_PAGE_ATTRIBUTES = %i[
+    title
+    lms_title
+    present_publication_status
+    default_lms_image
+    image_cover
+    headline
+    description
+    goals
+    argument_ids
+    duration_in_hours
+    author
+    created_at
+    updated_at
+    present_session_subscription_mode
+    upcoming_date
+    program_recommandation
+    present_active_product
+    courses_programs
+    programs_skills
+  ].freeze
 
   # FORM_ATTRIBUTES
   # an array of attributes that will be displayed
   # on the model's form (`new` and `edit`) pages.
-  FORM_ATTRIBUTES = new.form_attributes.freeze
+  FORM_ATTRIBUTES = %i[
+    title
+    publication_status
+    image_cover
+    headline
+    description
+    goals
+    argument_ids
+    duration_in_hours
+    author
+    session_subscription_mode
+    upcoming_date
+    program_recommandation
+  ].freeze
 
   # COLLECTION_FILTERS
   # a hash that defines filters that can be used while searching via the search

@@ -153,9 +153,10 @@ fr:
       endDate: Date de fin
       argument_ids: Arguments
     program:
+      default_lms_image: Image par défaut (LMS)
       lms_title: Titre LMS
       courses_programs: Modules
-      image_cover: Image de couverture
+      image_cover: Image de couverture (Priorité sur image LMS si uploadée)
       present_session_subscription_mode: Mode d'inscription à la session
       program_recommandation: Recommandation
       program_recommandation_id: Recommandation
