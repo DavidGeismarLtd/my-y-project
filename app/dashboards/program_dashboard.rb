@@ -8,8 +8,7 @@ class ProgramDashboard < Administrate::BaseDashboard
   # which determines how the attribute is displayed
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
-    image_cover: Field::ActiveStorage,
-    default_lms_image: LmsImageField,
+    image_cover: LmsImageField,
     author: Field::BelongsTo,
     products: Field::HasMany,
     courses_programs: Field::HasMany,
@@ -68,7 +67,6 @@ class ProgramDashboard < Administrate::BaseDashboard
     title
     lms_title
     present_publication_status
-    default_lms_image
     image_cover
     headline
     description

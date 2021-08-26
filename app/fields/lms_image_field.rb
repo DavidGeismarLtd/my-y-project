@@ -2,5 +2,5 @@
 
 require 'administrate/field/base'
 
-class LmsImageField < Administrate::Field::Base
+class LmsImageField < Administrate::Field::ActiveStorage
 end
