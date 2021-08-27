@@ -10,6 +10,8 @@
   <% end %>
   <div>
     <%= field.can_add_attachment? ? "Add:" : "Replace:" %>
-    <%= f.file_field field.attribute, multiple: field.many?, direct_upload: field.direct? %>
+    <div class="flex">
+      <%= f.file_field field.attribute, multiple: field.many?, direct_upload: field.direct? %>
+    </div>
   </div>
 </div>

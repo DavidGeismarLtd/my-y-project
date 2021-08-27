@@ -1,0 +1,18 @@
+<% if field.attached? %>
+  <%= render partial: 'fields/active_storage/index', locals: { field: field } %>
+  <%= link_to "Delete img", image_cover_admin_program_path(field.data.record.id), method: :delete, style: 'background: red; padding: 5px; color: white' %>
+<% elsif field.data.record.default_lms_image["url"].present? %>
+  <style media="screen">
+    .cell-data--lms-image-field img {
+      max-height: <%= field.index_preview_size.first %>px;
+    }
+  </style>
+  <%= image_tag field.data.record.default_lms_image["url"], height: field.index_preview_size %>
+  <div class="" style='background: blue; color: white; padding: 5px;'>
+    Default img (LMS)
+  </div>
+<% else %>
+  <div class="" style='height: <%= field.index_preview_size.first %>px'>
+
+  </div>
+<% end %>

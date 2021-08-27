@@ -79,6 +79,9 @@ module Admin
     def destroy_image_cover
       image_cover = requested_resource.image_cover
       image_cover.purge
+      flash[:success] = I18n.t(
+        'admin.programs.image_cover_purge.success'
+      )
       redirect_back(fallback_location: requested_resource)
     end
   end

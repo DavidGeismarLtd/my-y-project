@@ -156,7 +156,7 @@ fr:
       default_lms_image: Image par défaut (LMS)
       lms_title: Titre LMS
       courses_programs: Modules
-      image_cover: Image de couverture (Priorité sur image LMS si uploadée)
+      image_cover: Image de couverture
       present_session_subscription_mode: Mode d'inscription à la session
       program_recommandation: Recommandation
       program_recommandation_id: Recommandation
@@ -549,6 +549,8 @@ fr:
       errors:
         invalid_email: Merci d'indiquer un email valide
     programs:
+      image_cover_purge:
+        success: L'image de couverture a bien été supprimé.
       import:
         errors:
           no_creds: Veuillez renseignez vos identifiants d'API 360Learning dans l'onglet configuration globale

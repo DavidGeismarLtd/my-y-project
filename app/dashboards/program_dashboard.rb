@@ -51,6 +51,7 @@ class ProgramDashboard < Administrate::BaseDashboard
   }.freeze
 
   COLLECTION_ATTRIBUTES = %i[
+    image_cover
     title
     lms_title
     author

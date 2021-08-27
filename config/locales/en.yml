@@ -459,6 +459,8 @@ en:
       errors:
         invalid_email: This is not a valid email
     programs:
+      image_cover_purge:
+        success: Image cover successfully deleted
       import:
         errors:
           no_creds: Please fill your 360 api credentials in the Global configuration tab
