@@ -9,7 +9,7 @@ class ApplicationController < ActionController::Base
   before_action :set_global_editables, unless: -> { base_app(request) }
   before_action :store_user_location!, if: :storable_location?
   before_action :authenticate_user!
-  rescue_from Pundit::NotAuthorizedError, with: :user_not_authorized
+  include Pundit
 
   def after_sign_in_path_for(resource)
     if resource.admin?
