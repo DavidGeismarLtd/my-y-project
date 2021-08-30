@@ -13,7 +13,7 @@
         <h1 id='hero-title' class="heading1 text-color-gradient-bg mt-0 mb-4 capitalize" <%= data_editables @editables['title']  %>><%= sanitize @editables['title'].value %></h1>
         <h2 id='hero-subtitle' class="subtitle-body-large  text-color-gradient-bg mb-6" <%= data_editables @editables['subtitle']  %>><%= sanitize @editables['subtitle'].value %></h2>
         <div class="mb-6 flex flex-wrap">
-          <% Skill.most_used(10).each do |skill| %>
+          <% Skill.most_used(10, current_tenant).each do |skill| %>
             <%= render 'shared/tag', skill: skill, klasses: 'active-tag mb-2' %>
           <% end %>
         </div>

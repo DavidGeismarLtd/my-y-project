@@ -9,13 +9,13 @@ class Skill < ApplicationRecord
     where('(lms_data::jsonb->> ?) IN (?)', 'name', name)
   end
 
-  def self.most_used(limit)
+  def self.most_used(limit, tenant)
     Skill.where(
       id: ActiveRecord::Base.connection.execute(
         "SELECT programs_skills.skill_id,
          count(*) FROM programs_skills INNER JOIN
          programs ON programs_skills.program_id=programs.id
-         WHERE programs.publication_status IN ( 'upcoming', 'published')
+         WHERE programs.publication_status IN ( 'upcoming', 'published') AND programs_skills.account_id = #{tenant.id}
          GROUP BY skill_id ORDER BY count DESC".squish
       ).to_a.first(limit).map { |record| record['skill_id'] }
     )

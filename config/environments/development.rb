@@ -10,6 +10,7 @@ Rails.application.configure do
   end
   # Settings specified here will take precedence over those in config/application.rb.
   config.hosts << "premium-test.lvh.me"
+  config.hosts << "ecocert.lvh.me"
   config.hosts << "basic-test.lvh.me"
   config.hosts << "essential-test.lvh.me"
   config.hosts << "basic-test.lvh.me"
