@@ -31,11 +31,11 @@ class Program < ApplicationRecord
     published.validates_length_of :description, minimum: 5, maximum: 900, allow_blank: false
   end
   with_options(on: %i[published draft upcoming]) do |draft|
-    draft.validates_length_of :title, maximum: 100
+    draft.validates_length_of :yunoo_title, maximum: 100
     draft.validates_length_of :headline, maximum: 255
   end
   with_options(on: %i[import draft published upcoming]) do |at_import|
-    at_import.validates :title, :author, presence: true
+    at_import.validates :yunoo_title, :author, presence: true
   end
   store_accessor :lms_data, :name, :elements
   scope :featured, lambda {

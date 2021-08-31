@@ -21,7 +21,7 @@ class ProgramsController < ApplicationController
     search_term = params[:programs][:searchTerm]
     @filtered_programs = Program.visible
     if search_term.present?
-      query = 'title ILIKE ? '\
+      query = 'yunoo_title ILIKE ? '\
         'OR description ILIKE ? '\
         'OR headline ILIKE ?'
       @filtered_programs = @filtered_programs.where(
