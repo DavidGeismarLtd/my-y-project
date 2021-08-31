@@ -153,6 +153,8 @@ fr:
       endDate: Date de fin
       argument_ids: Arguments
     program:
+      no_available_open_session: Il n'y a aucune session qui correspond au mode choisi
+      open_for_registrations_session_presenter: Vos clients seront ajoutés à la session
       default_lms_image: Image par défaut (LMS)
       lms_title: Titre LMS
       courses_programs: Modules
@@ -550,6 +552,12 @@ fr:
       errors:
         invalid_email: Merci d'indiquer un email valide
     programs:
+      session_subscription_mode:
+        explanations:
+          title: Vous pouvez configurer différent modes d'inscription à la session
+          sliding: '<strong>Glissant</strong> : le client est automatiquement ajouté à la session ayant la  <strong>"date de début" la plus proche dans le futur.</strong>'
+          unique: '<strong>Unique </strong> : Une unique session longue associée au parcours. Le client est automatiquement ajouté à la session <strong>avec la date de début la plus tot - passée ou future -</strong> ayant <strong>une date de fin dans le futur</strong>.'
+          selectable: '<strong>Selectionnable </strong> : Le client sélectionne la session qui lui convient le mieux. Les sessions selectionnables auront forcément une <strong>date de fin dans le futur</strong>'
       image_cover_purge:
         success: L'image de couverture a bien été supprimé.
       import:

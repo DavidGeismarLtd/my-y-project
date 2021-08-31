@@ -20,6 +20,9 @@ class ProgramDashboard < Administrate::BaseDashboard
     lms_title: Field::String.with_options({
                                             searchable: true
                                           }),
+    open_for_registrations_session_presenter: Field::String.with_options(
+      searchable: false
+    ),
     program_recommandation: Field::BelongsTo,
     featured: Field::Boolean,
     headline: Field::String,
@@ -78,6 +81,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     created_at
     updated_at
     present_session_subscription_mode
+    open_for_registrations_session_presenter
     upcoming_date
     program_recommandation
     present_active_product

@@ -122,6 +122,8 @@ en:
       author_id: Author
       present_publication_status: Status
       present_active_product: Price
+      no_available_open_session: There are no session that match the mode you selected
+      open_for_registrations_session_presenter: Customers will be added to the following session
       session_subscription_modes:
         sliding: Sliding
         unique: Unique
@@ -460,6 +462,12 @@ en:
       errors:
         invalid_email: This is not a valid email
     programs:
+      session_subscription_mode:
+        explanations:
+          title: Yunoo enables you to configure different Registration mode
+          sliding: '<strong>Sliding </strong> : Customer will automatically be added to the session with the <strong>earliest future starting date</strong>'
+          unique: '<strong>Unique </strong> : You only have a single long session for the program. User is automatically added to the session with <strong>the earliest - past or future - starting date</strong> and that has a <strong>future ending date</strong>.'
+          selectable: '<strong>Selectable </strong> : User can select the sessions that work best for him. Session available to users will necessarily have a <strong>future end date</strong>'
       image_cover_purge:
         success: Image cover successfully deleted
       import:

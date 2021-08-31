@@ -90,6 +90,16 @@ class Program < ApplicationRecord
       open_for_registrations_session.present?
   end
 
+  def open_for_registrations_session_presenter
+    session = open_for_registrations_session
+    return I18n.t('activerecord.attributes.program.no_available_open_session') unless session
+
+    "#{I18n.t('views.sessions.from')} \
+    #{Date.parse(session.startDate).strftime('%d/%m/%Y')} \
+     #{I18n.t('views.sessions.to')} \
+     #{Date.parse(session.endDate).strftime('%d/%m/%Y')}"
+  end
+
   def open_for_registrations_session
     case session_subscription_mode.to_sym
     when :sliding
