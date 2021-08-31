@@ -111,7 +111,7 @@
 
     <!-- Course content ---->
     <div class="w-full lg:w-2/3 pr-4 order-4">
-      <h2 class="heading2"><%= I18n.t('views.programs.show.course_modules') %></h2>
+      <h2 class="heading2"><%= I18n.t('views.programs.show.course_modules') %> <%= I18n.t('views.programs.show.program_duration', hours: @program.duration_in_hours) %></h2>
       <div class="mb-8">
         <div class="uppercase tracking-wide text-gray-700 font-bold text-sm"><%= @program.title %></div>
         <% @program.courses_programs&.order(:position).each do |course_program| %>
