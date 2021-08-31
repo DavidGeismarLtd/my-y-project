@@ -14,9 +14,9 @@ class ProgramDashboard < Administrate::BaseDashboard
     courses_programs: Field::HasMany,
     programs_skills: Field::HasMany,
     id: Field::Number,
-    title: Field::String.with_options({
-                                        searchable: true
-                                      }),
+    yunoo_title: Field::String.with_options({
+                                              yunoo_title: true
+                                            }),
     lms_title: Field::String.with_options({
                                             searchable: true
                                           }),
@@ -52,7 +52,7 @@ class ProgramDashboard < Administrate::BaseDashboard
 
   COLLECTION_ATTRIBUTES = %i[
     image_cover
-    title
+    yunoo_title
     lms_title
     author
     program_recommandation
@@ -65,7 +65,7 @@ class ProgramDashboard < Administrate::BaseDashboard
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
-    title
+    yunoo_title
     lms_title
     present_publication_status
     image_cover
@@ -89,7 +89,7 @@ class ProgramDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
-    title
+    yunoo_title
     publication_status
     image_cover
     headline
@@ -119,6 +119,6 @@ class ProgramDashboard < Administrate::BaseDashboard
   # across all pages of the admin dashboard.
   #
   def display_resource(program)
-    program.title
+    program.yunoo_title
   end
 end

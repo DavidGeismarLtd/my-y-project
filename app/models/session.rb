@@ -17,8 +17,8 @@ class Session < ApplicationRecord
   scope :open_for_new_registrations, -> { future_start_date }
   scope :with_product, -> { joins(:products) }
   delegate :image_cover, to: :program
-  def title
-    "Session - #{Date.parse(startDate).strftime('%d/%m/%Y')} - #{Date.parse(endDate).strftime('%d/%m/%Y')} - #{program.title}"
+  def yunoo_title
+    "Session - #{Date.parse(startDate).strftime('%d/%m/%Y')} - #{Date.parse(endDate).strftime('%d/%m/%Y')} - #{program.yunoo_title}"
   end
 
   def price

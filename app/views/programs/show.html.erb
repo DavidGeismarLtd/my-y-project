@@ -1,4 +1,4 @@
-<% title "Formation #{@program.title}" %>
+<% title "Formation #{@program.yunoo_title}" %>
 <!-- bandeau only mobile -->
 <div class="callback-modal-background-color h-24 w-full bottom-0 flex justify-around items-center lg:hidden fixed z-50 show-on-scroll transition-opacity duration-500 ease-in" id="buy-me-mobile">
   <div class="text-gray-200 text-lg px-4">
@@ -29,7 +29,7 @@
           <%= render partial: 'shared/tag', locals: { skill: skill, klasses: 'active-tag text-sm' } %>
         <% end %>
       </div>
-      <h1 class="heading1 mt-1 mb-8"><%= @program.title.strip %></h1>
+      <h1 class="heading1 mt-1 mb-8"><%= @program.yunoo_title.strip %></h1>
       <h2 class="subtitle-body-large mb-8"><%= @program.headline.strip %></h2>
     </div>
 
@@ -113,7 +113,7 @@
     <div class="w-full lg:w-2/3 pr-4 order-4">
       <h2 class="heading2"><%= I18n.t('views.programs.show.course_modules') %> <%= I18n.t('views.programs.show.program_duration', hours: @program.duration_in_hours) %></h2>
       <div class="mb-8">
-        <div class="uppercase tracking-wide text-gray-700 font-bold text-sm"><%= @program.title %></div>
+        <div class="uppercase tracking-wide text-gray-700 font-bold text-sm"><%= @program.yunoo_title %></div>
         <% @program.courses_programs&.order(:position).each do |course_program| %>
           <div class="<%= preview_classes(course_program) %> program-course my-2 small p-2" <%= preview_attributes(course_program) %>>
             <span><%= course_program.yunoo_title %></span>

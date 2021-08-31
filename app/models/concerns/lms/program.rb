@@ -36,15 +36,16 @@ module Lms
       end
 
       def create_or_update_from_360(lms_program)
-        existing_zed_program = find_by_lms_id(lms_program._id)
-        if existing_zed_program
-          existing_zed_program.update_attributes(
+        existing_program = find_by_lms_id(lms_program._id)
+        if existing_program
+          existing_program.assign_attributes(
             lms_title: lms_program.name,
             lms_data: lms_program,
-            default_lms_image: existing_zed_program.default_image_config
+            default_lms_image: existing_program.default_image_config
           )
-          create_courses_program(existing_zed_program)
-          create_programs_skills(existing_zed_program)
+          existing_program.save(validate: false)
+          create_courses_program(existing_program)
+          create_programs_skills(existing_program)
         else
           create_from_360(lms_program)
         end

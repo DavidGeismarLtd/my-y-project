@@ -67,7 +67,7 @@ class ProductDashboard < Administrate::BaseDashboard
   def display_resource(product)
     display = "Product ##{product.id} - #{humanized_money_with_symbol(product.price)}"
 
-    display += " for #{product.item.title}" if product.item.present?
+    display += " for #{product.item.yunoo_title}" if product.item.present?
     display
   end
 end

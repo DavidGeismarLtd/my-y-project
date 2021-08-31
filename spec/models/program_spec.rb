@@ -140,7 +140,7 @@ RSpec.describe Program, type: :model do
       end
       let(:existing_author) { nil }
       it 'creates the program' do
-        expect(Program.first.title).to eq "Parodontologie\n"
+        expect(Program.first.yunoo_title).to eq "Parodontologie\n"
       end
     end
 

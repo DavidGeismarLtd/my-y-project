@@ -113,7 +113,7 @@ en:
       author: Author
       category: Category
       goals: Goals
-      title: Yunoo Title
+      yunoo_title: Yunoo Title
       headline: Headline
       description: Description
       duration_in_hours: Duration (in hours)

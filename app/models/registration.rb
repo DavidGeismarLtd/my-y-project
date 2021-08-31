@@ -22,7 +22,7 @@ class Registration < ApplicationRecord
   end
 
   def program_presenter
-    program&.title
+    program&.yunoo_title
   end
 
   def mark_as_closed!

@@ -47,7 +47,7 @@ module Admin
         .future_end_date
         .joins(:program)
         .where(
-          'programs.title ilike ?',
+          'programs.lms_title ilike ?',
           "%#{search_term}%"
         ).order(:program_id)
         .order(

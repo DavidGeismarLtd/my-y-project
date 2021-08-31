@@ -50,7 +50,7 @@ class StripeSessionsCreator
       line_items:
         cart_items.map do |cart_item|
           {
-            product_name: cart_item[:session].title,
+            product_name: cart_item[:session].yunoo_title,
             product_image_url: image_cover_url(cart_item),
             amount: cart_item[:product].price_cents,
             quantity: 1

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_08_12_222408) do
+ActiveRecord::Schema.define(version: 2021_08_31_090042) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -22,7 +22,7 @@ ActiveRecord::Schema.define(version: 2021_08_12_222408) do
     t.string "subdomain"
     t.integer "account_owner_id"
     t.string "email"
-    t.string "domain", default: "lvh.me"
+    t.string "domain", default: "yunoo.io"
     t.string "status", default: "created"
     t.string "stripe_mode", default: "test"
     t.index ["account_owner_id"], name: "index_accounts_on_account_owner_id"
@@ -146,7 +146,7 @@ ActiveRecord::Schema.define(version: 2021_08_12_222408) do
     t.text "bio"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.string "email", default: "pedagogie@yunoo.com"
+    t.string "email", default: "pedagogie@ecommerce-premium.com"
     t.boolean "featured", default: false
     t.bigint "account_id"
     t.index ["account_id"], name: "index_authors_on_account_id"
@@ -297,7 +297,7 @@ ActiveRecord::Schema.define(version: 2021_08_12_222408) do
   end
 
   create_table "programs", force: :cascade do |t|
-    t.string "title"
+    t.string "yunoo_title"
     t.string "headline"
     t.text "description"
     t.integer "duration_in_hours"
