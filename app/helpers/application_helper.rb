@@ -43,7 +43,7 @@ module ApplicationHelper
   end
 
   def stripe_public_key
-    env_var = current_tenant.stripe_mode_test? ? 'STRIPE_PLATFORM_TEST_PUBLIC_KEY' : 'STRIPE_PLATFORM_PUBLIC_KEY'
+    env_var = current_tenant.stripe_payment_mode_test? ? 'STRIPE_PLATFORM_TEST_PUBLIC_KEY' : 'STRIPE_PLATFORM_PUBLIC_KEY'
     ENV.fetch(env_var)
   end
 

@@ -15,8 +15,8 @@
         <%= f.text_field :email, class: "field form-field", required: true %>
       </div>
       <div class="field py-4">
-        <%= f.label :stripe_mode %><br />
-        <%= f.select :stripe_mode,Account.stripe_modes, class: "field form-field", required: true %>
+        <%= f.label :stripe_payment_mode %><br />
+        <%= f.select :stripe_payment_mode, Account.stripe_payment_modes, class: "field form-field", required: true %>
       </div>
       <div class="field py-4">
         <%= f.label :payment_config %><br />
