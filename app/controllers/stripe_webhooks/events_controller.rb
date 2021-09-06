@@ -84,7 +84,7 @@ module StripeWebhooks
       @event ||= Stripe::Webhook.construct_event(
         payload,
         sig_header,
-        ENV.fetch('STRIPE_WEBHOOK_SECRET')
+        ENV.fetch('STRIPE_WEBHOOK_LIVE_SECRET')
       )
     end
 
