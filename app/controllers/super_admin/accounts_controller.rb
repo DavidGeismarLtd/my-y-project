@@ -33,7 +33,7 @@ class SuperAdmin
         :subdomain,
         :domain,
         :email,
-        :stripe_mode,
+        :stripe_payment_mode,
         payment_config: {}
       )
     end

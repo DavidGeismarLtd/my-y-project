@@ -84,8 +84,13 @@ module StripeWebhooks
       @event ||= Stripe::Webhook.construct_event(
         payload,
         sig_header,
-        ENV.fetch('STRIPE_WEBHOOK_LIVE_SECRET')
+        stripe_webhook_secret
       )
+    end
+
+    def stripe_webhook_secret
+      webhook_env_var = user.account.stripe_account_mode_live? ? 'STRIPE_WEBHOOK_LIVE_SECRET' : 'STRIPE_WEBHOOK_TEST_SECRET'
+      ENV.fetch(webhook_env_var)
     end
 
     def payload
