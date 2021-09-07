@@ -28,7 +28,8 @@ unless Rails.env.production?
       name: "#{account_name}",
       email: "accountowner@#{account_name}.com",
       domain: domain,
-      subdomain: subdomain
+      subdomain: subdomain,
+      stripe_account_mode: "test",
     )
     ActsAsTenant.current_tenant = account
     account_owner = AccountOwner.new(

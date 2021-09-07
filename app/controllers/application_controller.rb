@@ -20,7 +20,7 @@ class ApplicationController < ActionController::Base
   end
 
   def current_shop
-    current_tenant.shops.first
+    current_tenant&.shops&.first
   end
 
   def base_app(request)
@@ -94,7 +94,7 @@ class ApplicationController < ActionController::Base
     locale = if base_app(request)
                extract_locale_from_accept_language_header
              else
-               current_shop.locale || extract_locale_from_accept_language_header
+               current_shop&.locale || extract_locale_from_accept_language_header
              end
     I18n.with_locale(
       locale,
