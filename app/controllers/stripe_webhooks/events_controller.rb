@@ -10,8 +10,11 @@ module StripeWebhooks
     skip_before_action :authenticate_user!
 
     def create
-      verify_signature(request) # Ensures that this is the Stripe Webhook that emited this event
-      handle_event(event(payload, sig_header)) #
+      if JSON.parse(payload)['type'] == 'checkout.session.completed'
+        verify_signature(request) # Ensures that this is the Stripe Webhook that emited this event
+        # only handle checkout.session.completed
+        handle_event(event(payload, sig_header)) #
+      end
 
       render status: 200, json: {}
     rescue JSON::ParserError
@@ -88,12 +91,10 @@ module StripeWebhooks
       )
     end
 
-    def stripe_webhook_secret(_payload)
-      # user_id = JSON.parse(payload)['data']['object']['metadata']['user_id']
-      # account = User.find(user_id).account
-      # webhook_env_var = account.stripe_account_mode_live? ? 'STRIPE_WEBHOOK_LIVE_SECRET' : 'STRIPE_WEBHOOK_TEST_SECRET'
-      # TODO Change
-      webhook_env_var = 'STRIPE_WEBHOOK_LIVE_SECRET'
+    def stripe_webhook_secret(payload)
+      user_id = JSON.parse(payload)['data']['object']['metadata']['user_id']
+      account = User.find(user_id).account
+      webhook_env_var = account.stripe_account_mode_live? ? 'STRIPE_WEBHOOK_LIVE_SECRET' : 'STRIPE_WEBHOOK_TEST_SECRET'
       ENV.fetch(webhook_env_var)
     end
 
