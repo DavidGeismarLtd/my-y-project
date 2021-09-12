@@ -22,5 +22,6 @@ namespace :accounts do
     main_account.account_owner = super_admin
 
     main_account.save
+    main_account.create_page_and_fields
   end
 end

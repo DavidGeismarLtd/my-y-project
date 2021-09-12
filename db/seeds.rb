@@ -179,25 +179,5 @@ unless Rails.env.production?
 
   main_account.save
 
-  editable_config_path = Rails.root.join('config', 'editable', 'config.yml')
-  editables = YAML.safe_load(File.open(editable_config_path.to_s))
-  Account.find_each do |account|
-    editables['pages'].each do |page_name, page_config|
-      page = Page.create(
-        name: page_name,
-        description: page_config['description'],
-        kind: page_config['kind'],
-        account_id: account.id
-      )
-      page_config['fields'].each do |field_name, field_config|
-        EditableField.create({
-                               label: field_name,
-                               kind: field_config['kind'],
-                               value: field_config['value'],
-                               page_id: page.id,
-                               account_id: account.id
-                             })
-      end
-    end
-  end
+  main_account.create_page_and_fields
 end
