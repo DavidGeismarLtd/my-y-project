@@ -1,0 +1,26 @@
+namespace :accounts do
+  desc 'create main account'
+  task create_main_account: :environment do
+    Account.create!(
+      subdomain: 'app',
+      domain: 'yunoo.io',
+      email: 'david@superadmin.com',
+      name: 'main_app'
+    )
+
+    main_account = Account.find_by_name('main_app')
+
+    super_admin = AccountOwner.create!(
+      {
+        email: 'david@superadmin.com',
+        password: 'password',
+        password_confirmation: 'password',
+        account_id: main_account.id
+      }
+    )
+
+    main_account.account_owner = super_admin
+
+    main_account.save
+  end
+end
