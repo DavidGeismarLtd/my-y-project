@@ -1,4 +1,4 @@
 # frozen_string_literal: true
 
-class CoursesProgramPolicy < ApplicationPolicy
+class GlobalConfigPolicy < ApplicationPolicy
 end

@@ -281,7 +281,10 @@ fr:
       administrator:
         one: Administrateur
         other: Administrateurs
-      user:
+      manager:
+        one: Manager
+        other: Managers
+      customer:
         one: Client
         other: Clients
       session:

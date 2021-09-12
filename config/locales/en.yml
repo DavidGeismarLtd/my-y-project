@@ -217,7 +217,7 @@ en:
       group_item:
         one: Group Automation
         other: Group Automations
-      administrator:
+      manager:
         one: Admin
         other: Admins
       user:

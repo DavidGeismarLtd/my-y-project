@@ -54,7 +54,7 @@ Rails.application.routes.draw do
       resources :faq_items
     end
     resources :tickets
-    resources :administrators
+    resources :managers
     resources :customers
     resources :registrations
     resources :global_configs
