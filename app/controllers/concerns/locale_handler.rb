@@ -2,21 +2,20 @@
 module LocaleHandler
   extend ActiveSupport::Concern
   included do
-    around_action :set_locale, unless: -> { base_app(request) }
+    around_action :set_locale
   end
 
   protected
 
   def set_locale(&action)
-    locale = if base_app(request)
-               extract_locale_from_accept_language_header
-             else
-               current_shop&.locale || extract_locale_from_accept_language_header
-             end
     I18n.with_locale(
-      locale,
+      current_locale,
       &action
     )
+  end
+
+  def current_locale
+    current_shop.locale || extract_locale_from_accept_language_header
   end
 
   def extract_locale_from_accept_language_header
