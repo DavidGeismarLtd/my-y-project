@@ -33,7 +33,6 @@ class Account < ApplicationRecord
   has_many :pages, dependent: :destroy
   has_many :editable_fields, dependent: :destroy
   has_many :users, dependent: :destroy
-  has_many :administrators, dependent: :destroy
   has_many :customers, dependent: :destroy
   delegate :lms_client, to: :global_config
   delegate :stripe_account, to: :global_config
