@@ -14,9 +14,9 @@ class ApplicationController < ActionController::Base
 
   def after_sign_in_path_for(resource)
     if resource.super_admin?
-      super_admin_accounts_path
+      stored_location_for(resource) || super_admin_accounts_path
     elsif resource.manager? || resource.account_owner?
-      '/admin'
+      stored_location_for(resource) || '/admin'
     else
       super
     end
