@@ -11,6 +11,10 @@ module ApplicationHelper
     :user
   end
 
+  def base_account?
+    current_tenant == Account.find_by_name(Account::MAIN_APP_NAME)
+  end
+
   def app_styles
     @app_styles ||= current_tenant&.app_style || default_app_styles
   end
