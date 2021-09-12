@@ -9,8 +9,8 @@
       </div>
       <div class="hidden lg:flex justify-around items-center">
         <div id="header-navigation" class="flex justify-around items-center">
-          <% if current_super_admin %>
-            <%= link_to 'logout', destroy_super_admin_session_path, method: :delete %>
+          <% if current_user %>
+            <%= link_to 'logout', destroy_user_session_path, method: :delete %>
           <% end %>
         </div>
       </div>
