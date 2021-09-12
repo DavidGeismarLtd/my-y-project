@@ -7,7 +7,6 @@ unless Rails.env.production?
   User.destroy_all
   Plan.destroy_all
   AppOption.destroy_all
-  SuperAdmin.destroy_all
 
 
   price = 100
@@ -158,14 +157,27 @@ unless Rails.env.production?
       )
     end
   end
-
-  SuperAdmin.create!(
-    {
-      email: 'david@superadmin.com',
-      password: 'password',
-      password_confirmation: 'password'
-    }
+  main_account = Account.create!(
+     subdomain: "app",
+     domain: "lvh.me",
+     email: "david@superadmin.com",
+     name: 'main_app'
   )
+
+  super_admin = AccountOwner.new(
+    email: 'david@superadmin.com',
+    password: 'password',
+    password_confirmation: 'password',
+    account_id: main_account.id,
+  )
+
+  super_admin.skip_confirmation!
+
+  super_admin.save!
+
+  main_account.account_owner = super_admin
+
+  main_account.save
 
   editable_config_path = Rails.root.join('config', 'editable', 'config.yml')
   editables = YAML.safe_load(File.open(editable_config_path.to_s))
