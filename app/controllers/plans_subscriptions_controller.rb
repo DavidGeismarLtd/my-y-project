@@ -60,7 +60,7 @@ class PlansSubscriptionsController < ApplicationController
     )
     AppOptionsSubscription.create!(account_id: account.id, app_option_id: option.id) if option
 
-    admin = Administrator.new(email: account.email, account_id: account.id)
+    admin = Manager.new(email: account.email, account_id: account.id)
     admin.save(validate: false)
     account.account_owner = admin
     return unless account.save! && ps.save!

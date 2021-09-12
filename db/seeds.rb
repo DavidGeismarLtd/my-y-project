@@ -73,7 +73,7 @@ unless Rails.env.production?
     )
     Sync360Service.call(account.id)
 
-    admin = Administrator.new(
+    admin = Manager.new(
       email: "admin@#{account.name}.com",
       password: 'password',
       password_confirmation: 'password',

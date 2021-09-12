@@ -50,7 +50,11 @@ class User < ApplicationRecord
     type == 'AccountOwner'
   end
 
+  def manager?
+    type == 'Manager'
+  end
+
   def admin?
-    %w[Administrator AccountOwner].include?(type)
+    %w[Manager AccountOwner].include?(type)
   end
 end

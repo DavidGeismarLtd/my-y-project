@@ -53,7 +53,7 @@ class Account < ApplicationRecord
   end
 
   def email_recipient
-    users.where(type: 'Administrator', email_recipient: true).first
+    users.where(type: 'Manager', email_recipient: true).first
   end
 
   def change_plan(plan_name)

@@ -17,7 +17,7 @@
             invitation_token: @token)
           ) %> </p>
   <!-- checking if resource is the creator of the account -->
-<% elsif @resource.is_a?(Administrator) && @resource.ownable_account %>
+<% elsif @resource.is_a?(Manager) && @resource.ownable_account %>
   <%= raw I18n.t(
         "mailers.invitation_instructions.administrator.congrats_html",
         plan: @resource.ownable_account.plans.first.name,
@@ -50,7 +50,7 @@
        )
     )%>
   <!-- resource is an invited admin -->
-<% elsif @resource.is_a?(Administrator) %>
+<% elsif @resource.is_a?(Manager) %>
 
   <%= raw I18n.t(
       'mailers.invitation_instructions.administrator.content_html',
