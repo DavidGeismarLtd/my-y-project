@@ -12,7 +12,9 @@ class ApplicationController < ActionController::Base
   include Pundit
 
   def after_sign_in_path_for(resource)
-    if resource.admin?
+    if resource.super_admin?
+      super_admin_accounts_path
+    elsif resource.manager? || resource.account_owner?
       '/admin'
     else
       super
