@@ -3,7 +3,7 @@ namespace :accounts do
   task create_main_account: :environment do
     Account.create!(
       subdomain: 'app',
-      domain: 'yunoo.io',
+      domain: ENV['APP_DOMAIN'],
       email: 'david@superadmin.com',
       name: 'main_app'
     )
