@@ -1,17 +1,6 @@
 Rails.application.routes.draw do
   # redirects to marketing website if root_subdomain
   # ACCOUNT CREATION
-  devise_for(
-    :super_admins,
-    path: 'super-admin',
-    path_names: {
-      sign_in: 'login',
-      sign_out: 'logout'
-    },
-    controllers: {
-      sessions: 'devise_super_admins/sessions'
-    }
-  )
 
   get '/terms-and-conditions', to: 'static_pages#platform_terms'
   constraints(Constraint::IsYunooPlatform.new) do
