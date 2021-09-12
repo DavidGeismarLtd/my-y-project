@@ -39,7 +39,11 @@ class User < ApplicationRecord
   end
 
   def super_admin?
-    type == 'SuperAdmin'
+    admin? && account.name == Account::MAIN_APP_NAME
+  end
+
+  def admin?
+    manager? || account_owner?
   end
 
   def customer?
@@ -50,7 +54,11 @@ class User < ApplicationRecord
     type == 'AccountOwner'
   end
 
+  def manager?
+    type == 'Manager'
+  end
+
   def admin?
-    %w[Administrator AccountOwner].include?(type)
+    %w[Manager AccountOwner].include?(type)
   end
 end

@@ -1,8 +1,8 @@
-class AdminValidator < ActiveModel::Validator
+class ManagerValidator < ActiveModel::Validator
   MAX_PER_ACCOUNT = 2
   MAX_PER_ACCOUNT_TEST = 10
   def validate(record)
-    if Administrator.count > max_admins_per_account
+    if Manager.count > max_admins_per_account
       record.errors.add(
         :max_num_admins,
         I18n.t(

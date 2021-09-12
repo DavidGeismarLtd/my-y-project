@@ -2,7 +2,7 @@
 
 module Admin
   # Admin controller for user
-  class AdministratorsController < Admin::ApplicationController
+  class ManagersController < Admin::ApplicationController
     # Overwrite any of the RESTful controller actions to implement custom behavior
     # For example, you may want to send an email after a foo is updated.
 
@@ -19,7 +19,7 @@ module Admin
     end
 
     def invite(resource)
-      Administrator.invite!(resource_params)
+      Manager.invite!(resource_params)
       redirect_to(
         [namespace, resource],
         notice: translate_with_resource('create.success')

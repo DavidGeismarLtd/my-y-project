@@ -7,7 +7,6 @@ unless Rails.env.production?
   User.destroy_all
   Plan.destroy_all
   AppOption.destroy_all
-  SuperAdmin.destroy_all
 
 
   price = 100
@@ -73,7 +72,7 @@ unless Rails.env.production?
     )
     Sync360Service.call(account.id)
 
-    admin = Administrator.new(
+    admin = Manager.new(
       email: "admin@#{account.name}.com",
       password: 'password',
       password_confirmation: 'password',
@@ -159,33 +158,40 @@ unless Rails.env.production?
     end
   end
 
-  SuperAdmin.create!(
-    {
-      email: 'david@superadmin.com',
-      password: 'password',
-      password_confirmation: 'password'
-    }
+  main_account = Account.create!(
+     subdomain: "app",
+     domain: "lvh.me",
+     email: "david@superadmin.com",
+     name: 'main_app'
   )
 
-  editable_config_path = Rails.root.join('config', 'editable', 'config.yml')
-  editables = YAML.safe_load(File.open(editable_config_path.to_s))
-  Account.find_each do |account|
-    editables['pages'].each do |page_name, page_config|
-      page = Page.create(
-        name: page_name,
-        description: page_config['description'],
-        kind: page_config['kind'],
-        account_id: account.id
-      )
-      page_config['fields'].each do |field_name, field_config|
-        EditableField.create({
-                               label: field_name,
-                               kind: field_config['kind'],
-                               value: field_config['value'],
-                               page_id: page.id,
-                               account_id: account.id
-                             })
-      end
-    end
-  end
+  ActsAsTenant.current_tenant = main_account
+
+  super_admin = AccountOwner.new(
+    email: 'david@superadmin.com',
+    password: 'password',
+    password_confirmation: 'password',
+    account_id: main_account.id,
+  )
+
+  AppStyle.create!(
+    account_id: main_account.id
+  )
+
+  Shop.create(
+    account_id: main_account.id,
+    locale: 'fr',
+    currency: 'EUR',
+    default: true,
+  )
+
+  super_admin.skip_confirmation!
+
+  super_admin.save!
+
+  main_account.account_owner = super_admin
+
+  main_account.save
+
+  main_account.create_page_and_fields
 end

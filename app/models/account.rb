@@ -7,6 +7,7 @@ class Account < ApplicationRecord
     essential
     basic
   ].freeze
+  MAIN_APP_NAME = 'main_app'
   include EditablePageSupport
   belongs_to :account_owner, foreign_key: :account_owner_id, class_name: 'AccountOwner', inverse_of: 'ownable_account', optional: true
   validates :subdomain, presence: true, format: /\A[a-zA-Z0-9]+[a-zA-Z0-9-._]*[a-zA-Z0-9]+\z/, uniqueness: { scope: :domain }
@@ -33,7 +34,6 @@ class Account < ApplicationRecord
   has_many :pages, dependent: :destroy
   has_many :editable_fields, dependent: :destroy
   has_many :users, dependent: :destroy
-  has_many :administrators, dependent: :destroy
   has_many :customers, dependent: :destroy
   delegate :lms_client, to: :global_config
   delegate :stripe_account, to: :global_config
@@ -53,7 +53,7 @@ class Account < ApplicationRecord
   end
 
   def email_recipient
-    users.where(type: 'Administrator', email_recipient: true).first
+    users.where(type: 'Manager', email_recipient: true).first
   end
 
   def change_plan(plan_name)

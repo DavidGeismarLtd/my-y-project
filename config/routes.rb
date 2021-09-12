@@ -1,17 +1,6 @@
 Rails.application.routes.draw do
   # redirects to marketing website if root_subdomain
   # ACCOUNT CREATION
-  devise_for(
-    :super_admins,
-    path: 'super-admin',
-    path_names: {
-      sign_in: 'login',
-      sign_out: 'logout'
-    },
-    controllers: {
-      sessions: 'devise_super_admins/sessions'
-    }
-  )
 
   get '/terms-and-conditions', to: 'static_pages#platform_terms'
   constraints(Constraint::IsYunooPlatform.new) do
@@ -28,7 +17,7 @@ Rails.application.routes.draw do
       end
     end
     mount Sidekiq::Web, at: '/sidekiq'
-    get '/', to: redirect(ENV['MARKETING_SITE'], status: 302)
+    # get '/', to: redirect(ENV['MARKETING_SITE'], status: 302)
     namespace :register do
       resources :account_infos, only: %i[new create], path: ''
       resources :account_plans, only: %i[new create]
@@ -65,7 +54,7 @@ Rails.application.routes.draw do
       resources :faq_items
     end
     resources :tickets
-    resources :administrators
+    resources :managers
     resources :customers
     resources :registrations
     resources :global_configs
@@ -84,8 +73,8 @@ Rails.application.routes.draw do
     :users,
     path: '',
     controllers: {
-      registrations: 'devise_customers/registrations',
-      omniauth_callbacks: 'devise_customers/omniauth_callbacks'
+      registrations: 'devise_users/registrations',
+      omniauth_callbacks: 'devise_users/omniauth_callbacks'
     }
   )
 

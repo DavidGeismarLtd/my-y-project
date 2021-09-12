@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 # administrator class
-class Administrator < User
-  validates_with AdminValidator
+class Manager < User
+  validates_with ManagerValidator
   validate :only_email_and_max_num_admins, on: [:create_via_admin_dashboard]
   def only_email_and_max_num_admins
     # removes all errors except the given keys.

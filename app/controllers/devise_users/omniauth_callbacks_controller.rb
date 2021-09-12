@@ -1,4 +1,4 @@
-class DeviseCustomers::OmniauthCallbacksController < Devise::OmniauthCallbacksController
+class DeviseUsers::OmniauthCallbacksController < Devise::OmniauthCallbacksController
   # See https://github.com/omniauth/omniauth/wiki/FAQ#rails-session-is-clobbered-after-callback-on-developer-strategy
   skip_before_action :verify_authenticity_token, only: :facebook
 

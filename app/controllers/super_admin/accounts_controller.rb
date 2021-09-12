@@ -1,13 +1,17 @@
-class SuperAdmin
+module SuperAdmin
   class AccountsController < ApplicationController
     before_action :set_account, only: %i[show edit update]
     def index
+      authorize(:super_admin_dashboard, :index?)
       @accounts = Account.all
     end
 
-    def edit; end
+    def edit
+      authorize(:super_admin_dashboard, :edit?)
+    end
 
     def update
+      authorize(:super_admin_dashboard, :update?)
       if @account.update(account_params)
         flash[:success] = 'Account successfully updated'
         redirect_to super_admin_accounts_path(@account)

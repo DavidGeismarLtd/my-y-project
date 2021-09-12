@@ -17,7 +17,7 @@ class DeviseMailerPreview < ActionMailer::Preview
 
   def invitation_instructions_admin
     Devise::CustomMailer.invitation_instructions(
-      Administrator.new(
+      Manager.new(
         email: 'admintest@gmail.com',
         account_id: Account.first.id
       ),
