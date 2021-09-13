@@ -9,23 +9,10 @@ Rails.application.configure do
     Bullet.add_footer    = false
   end
   # Settings specified here will take precedence over those in config/application.rb.
-  config.hosts << "premium-test.lvh.me"
+  config.hosts << "premium.lvh.me"
   config.hosts << "app.lvh.me"
   config.hosts << "ecocert.lvh.me"
-  config.hosts << "basic-test.lvh.me"
-  config.hosts << "essential-test.lvh.me"
-  config.hosts << "basic-test.lvh.me"
-  config.hosts << "birp.lvh.me"
-  config.hosts << "karis.lvh.me"
-  config.hosts << "brup.lvh.me"
-  config.hosts << "feu.lvh.me"
-  config.hosts << "puee.lvh.me"
-  config.hosts << "tiranos.lvh.me"
-  config.hosts << "premium-test.lvh.me"
-  config.hosts << "basic-test.lvh.me"
-  config.hosts << "pecrate.lvh.me"
-  config.hosts << "demo.lvh.me"
-  config.hosts << "test-stripe-staging-7.lvh.me"
+  config.hosts << "basic.lvh.me"
   # In the development environment your application's code is reloaded on
   # every request. This slows down response time but is perfect for development
   # since you don't have to restart the web server when you make code changes.

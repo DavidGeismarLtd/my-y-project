@@ -21,7 +21,7 @@ unless Rails.env.production?
     price += 100
 
     domain = Rails.env.preview? ? 'herokuapp.com' : 'lvh.me'
-    subdomain = Rails.env.preview? ? ENV['HEROKU_APP_NAME'] : "#{account_name}-test"
+    subdomain = Rails.env.preview? ? ENV['HEROKU_APP_NAME'] : "#{account_name}"
 
     account = Account.create!(
       name: "#{account_name}",
