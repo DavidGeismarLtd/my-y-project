@@ -11,9 +11,12 @@ module StripeWebhooks
 
     def create
       if JSON.parse(payload)['type'] == 'checkout.session.completed'
-        verify_signature(request) # Ensures that this is the Stripe Webhook that emited this event
-        # only handle checkout.session.completed
-        handle_event(event(payload, sig_header)) #
+        # necessary cause webhook is posting on main_app which is scoped to tenant
+        ActsAsTenant.without_tenant do
+          verify_signature(request) # Ensures that this is the Stripe Webhook that emited this event
+          # only handle checkout.session.completed
+          handle_event(event(payload, sig_header)) #
+        end
       end
 
       render status: 200, json: {}
