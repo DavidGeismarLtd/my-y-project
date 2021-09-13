@@ -1,4 +1,4 @@
-module SuperAdmin
+class SuperAdmin
   class UsersController < ApplicationController
     def index
       authorize :super_admin_dashboard, :index?
