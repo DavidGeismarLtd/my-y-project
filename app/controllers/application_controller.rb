@@ -58,6 +58,6 @@ class ApplicationController < ActionController::Base
   end
 
   def set_featured_skills
-    @featured_skills = Skill.most_used(20, current_tenant)
+    @featured_skills ||= Skill.most_used(20, current_tenant)
   end
 end

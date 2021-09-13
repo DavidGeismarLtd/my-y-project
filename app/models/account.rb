@@ -74,6 +74,10 @@ class Account < ApplicationRecord
       ).present?
   end
 
+  def base_account?
+    name == Account::MAIN_APP_NAME
+  end
+
   def sso_active?
     global_config.learning_sso_secret.present? &&
       global_config.lms_base_url.present? &&

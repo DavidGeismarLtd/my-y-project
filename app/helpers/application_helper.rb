@@ -12,7 +12,7 @@ module ApplicationHelper
   end
 
   def base_account?
-    current_tenant == Account.find_by_name(Account::MAIN_APP_NAME)
+    current_tenant.base_account?
   end
 
   def app_styles
