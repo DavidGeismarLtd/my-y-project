@@ -10,6 +10,7 @@ class ApplicationController < ActionController::Base
   before_action :set_featured_skills
   before_action :set_global_editables
   before_action :store_user_location!, if: :storable_location?
+  before_action :masquerade!
   before_action :authenticate_user!
 
   def after_sign_in_path_for(resource)
