@@ -85,4 +85,6 @@ Rails.application.configure do
   logger.formatter = config.log_formatter
   logger.level = Logger::DEBUG
   config.logger = ActiveSupport::TaggedLogging.new(logger)
+
+  config.session_store :cookie_store, key: 'yunoo_dev', :domain => '.lvh.me'
 end
