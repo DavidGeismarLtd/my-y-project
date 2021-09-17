@@ -1,19 +1,18 @@
 # frozen_string_literal: true
 
 class UserPolicy < ApplicationPolicy
-  def masquerade_login?
-    @user.super_admin?
-  end
+  include MasqueradeSharedPolicy
 
-  def masquerade?
-    return false if non_admin? || @record.nil?
-
-    return true if @user.super_admin?
-
-    @user.account_id == @record.account_id
-  end
-
-  def non_admin?
-    !@user || @user.customer?
+  %i[
+    new?
+    update?
+    create?
+    destroy?
+    show?
+    index?
+    edit?
+    masquerade_login?
+  ].each do |action|
+    define_method(action) { super_admin? }
   end
 end

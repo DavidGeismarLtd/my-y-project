@@ -9,36 +9,34 @@ class ApplicationPolicy
     @record = record
   end
 
-  def new?
-    is_account_manager?
-  end
-
-  def update?
-    is_account_manager?
-  end
-
-  def create?
-    is_account_manager?
-  end
-
-  def destroy?
-    is_account_manager?
-  end
-
-  def show?
-    is_account_manager?
+  %i[
+    new?
+    update?
+    create?
+    destroy?
+    show?
+    edit?
+  ].each do |action|
+    define_method(action) { is_account_manager? }
   end
 
   def index?
     (@user.manager? || @user.account_owner?) && @user.account == ActsAsTenant.current_tenant
   end
 
-  def edit?
-    is_account_manager?
-  end
-
+  # FIXME: replace by accout_manager?
+  # FIXME should be named current_account_mananger? to be accurate
+  # or manager_of_current_account? to be even clearer
   def is_account_manager?
     (@user.manager? || @user.account_owner?) && @user.account == record.account
+  end
+
+  %i[customer? manager? account_owner? super_admin?].each do |role|
+    define_method(role) { @user.send(role) }
+  end
+
+  def non_admin?
+    @user.nil? || customer?
   end
 
   class Scope

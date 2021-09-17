@@ -78,7 +78,7 @@ to display a collection of resources in an HTML table.
         <% end %>
 
         <td>
-          <% if resource != current_user %>
+          <% if show_action?(:masquerade, resource) %>
             <%= link_to(
               'Sign in as',
               masquerade_path(
@@ -87,7 +87,7 @@ to display a collection of resources in an HTML table.
               class: "action-edit"
             ) %>
           <% else %>
-            You
+            -
           <% end %>
         </td>
 
