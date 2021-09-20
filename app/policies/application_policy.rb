@@ -28,11 +28,11 @@ class ApplicationPolicy
   # FIXME should be named current_account_mananger? to be accurate
   # or manager_of_current_account? to be even clearer
   def is_account_manager?
-    (@user.manager? || @user.account_owner?) && @user.account == record.account
+    @user && (@user.manager? || @user.account_owner?) && @user.account == record.account
   end
 
   %i[customer? manager? account_owner? super_admin?].each do |role|
-    define_method(role) { @user.send(role) }
+    define_method(role) { @user && @user.send(role) }
   end
 
   def non_admin?

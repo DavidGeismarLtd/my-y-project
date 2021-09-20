@@ -10,7 +10,10 @@ module DeviseUsers
     alias account_owner_masquerade? user_masquerade?
 
     def masquerade_authorize!
-      authorize(masquerading_current_user, :masquerade?) unless params[:action] == 'back'
+      target = find_masqueradable_resource
+      return true if params[:action] == 'back'
+
+      authorize(target, :masquerade?)
     end
 
     def after_masquerade_path_for(resource)
