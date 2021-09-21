@@ -35,7 +35,7 @@ and renders all form fields for a resource's editable attributes.
   <% page_attributes = current_user.super_admin? ? page.attributes : page.attributes.reject {|attr| attr.attribute == :payment_config } %>
 
   <% page_attributes.each do |attribute| -%>
-    <% unless attribute.attribute == :payment_config && !current_user.super_admin? %>
+    <% if attribute_policy(attribute.attribute, current_user) %>
       <div class="field-unit field-unit--<%= attribute.html_class %> field-unit--<%= requireness(attribute) %>">
         <%= render_field attribute, f: f %>
       </div>
