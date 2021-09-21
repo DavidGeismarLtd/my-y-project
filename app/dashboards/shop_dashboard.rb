@@ -39,7 +39,6 @@ class ShopDashboard < Administrate::BaseDashboard
     locale
     current_month_revenue
     total_revenue
-    total_application_fee_amount
     payment_config
   ].freeze
 
