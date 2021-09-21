@@ -1,5 +1,6 @@
 module Admin
   class ShopsController < Admin::ApplicationController
+    helper_method :restricted_attributes, :attribute_policy
     # Overwrite any of the RESTful controller actions to implement custom behavior
     # For example, you may want to send an email after a foo is updated.
     #
@@ -32,16 +33,38 @@ module Admin
     #   end
     # end
 
+    def scoped_resource
+      if current_user.super_admin?
+        ActsAsTenant.without_tenant do
+          Shop.all
+        end
+      else
+        Shop.all
+      end
+    end
+
     # Override `resource_params` if you want to transform the submitted
     # data before it's persisted. For example, the following would turn all
     # empty values into nil values. It uses other APIs such as `resource_class`
     # and `dashboard`:
     #
-    # def resource_params
-    #   params.require(resource_class.model_name.param_key).
-    #     permit(dashboard.permitted_attributes).
-    #     transform_values { |value| value == "" ? nil : value }
-    # end
+    def resource_params
+      params.require(resource_class.model_name.param_key)
+            .permit(dashboard.permitted_attributes)
+            .transform_values { |value| value == '' ? nil : value }
+    end
+
+    def restrict_permitted_attributes
+      return dashboard.permitted_attributes if current_user.super_admin?
+
+      dashboard.permitted_attributes.reject { |attr| attr == :payment_config }
+    end
+
+    def attribute_policy(attribute_name, user)
+      return user.super_admin? if %i[payment_config account account].include?(attribute_name)
+
+      true
+    end
 
     # See https://administrate-prototype.herokuapp.com/customizing_controller_actions
     # for more information

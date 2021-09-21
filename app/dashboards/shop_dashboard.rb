@@ -13,10 +13,12 @@ class ShopDashboard < Administrate::BaseDashboard
   ATTRIBUTE_TYPES = {
     id: Field::Number,
     currency: Field::Select.with_options(collection: %w[EUR USD]),
+    account: Field::BelongsTo,
     current_month_revenue: Field::Number,
     locale: Field::Select.with_options(collection: %w[fr en]),
     total_revenue: Field::Number,
-    total_application_fee_amount: Field::Number
+    total_application_fee_amount: Field::Number,
+    payment_config: Field::JSONB
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -24,6 +26,7 @@ class ShopDashboard < Administrate::BaseDashboard
   # By default, it's limited to four items to reduce clutter on index pages.
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
+    account
     currency
     locale
   ].freeze
@@ -31,8 +34,13 @@ class ShopDashboard < Administrate::BaseDashboard
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
+    account
     currency
     locale
+    current_month_revenue
+    total_revenue
+    total_application_fee_amount
+    payment_config
   ].freeze
 
   # FORM_ATTRIBUTES
@@ -41,6 +49,7 @@ class ShopDashboard < Administrate::BaseDashboard
   FORM_ATTRIBUTES = %i[
     currency
     locale
+    payment_config
   ].freeze
   # COLLECTION_FILTERS
   # a hash that defines filters that can be used while searching via the search

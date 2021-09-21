@@ -2,8 +2,12 @@
 
 class User < ApplicationRecord
   acts_as_tenant(:account)
-  devise :invitable, :database_authenticatable, :registerable,
-         :recoverable, :validatable, :rememberable, :confirmable, request_keys: %i[subdomain domain]
+  devise(
+    :invitable, :database_authenticatable, :registerable,
+    :masqueradable,
+    :recoverable, :validatable, :rememberable, :confirmable,
+    request_keys: %i[subdomain domain]
+  )
   devise :omniauthable, omniauth_providers: %i[facebook google_oauth2]
   belongs_to :account
 

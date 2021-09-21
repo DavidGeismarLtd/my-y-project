@@ -45,6 +45,8 @@ gem 'sentry-rails'
 
 gem 'fastimage'
 
+gem 'administrate-field-jsonb'
+
 # Use Active Storage variant
 # gem 'image_processing', '~> 1.2'
 # Reduces boot times through caching; required in config/boot.rb
@@ -60,6 +62,7 @@ gem 'administrate'
 gem 'administrate-field-active_storage'
 gem 'administrate-field-trix'
 gem 'devise_invitable', '~> 2.0.0'
+gem 'devise_masquerade'
 gem 'faker', git: 'https://github.com/faker-ruby/faker.git', branch: 'master'
 gem 'image_processing'
 gem 'pundit', '~> 2.1'

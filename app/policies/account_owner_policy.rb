@@ -1,4 +1,5 @@
 # frozen_string_literal: true
 
-class AccountOwnerPolicy < ApplicationPolicy
+class AccountOwnerPolicy < UserPolicy
+  include MasqueradeSharedPolicy
 end
