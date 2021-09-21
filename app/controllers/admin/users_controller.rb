@@ -2,7 +2,7 @@
 
 module Admin
   # Administration for users
-  class UsersController < Admin::SuperAdminBaseController
+  class UsersController < Admin::ApplicationController
     helper_method :polymorphic_path
 
     def scoped_resource

@@ -1,17 +1,5 @@
 Rails.application.routes.draw do
-  # redirects to marketing website if root_subdomain
-  # ACCOUNT CREATION
-  devise_for(
-    :super_admins,
-    path: 'super-admin',
-    path_names: {
-      sign_in: 'login',
-      sign_out: 'logout'
-    },
-    controllers: {
-      sessions: 'devise_super_admins/sessions'
-    }
-  )
+  # redirects to marketing website if root_subdomai
 
   get '/terms-and-conditions', to: 'static_pages#platform_terms'
   constraints(Constraint::IsYunooPlatform.new) do
@@ -106,5 +94,4 @@ Rails.application.routes.draw do
   match '/add_to_cart', to: 'carts#add',  via: %i[get post], as: :add_to_cart
   match '/remove_from_cart', to: 'carts#remove', via: %i[get post], as: :remove_from_cart
   get '/cart', to: 'carts#show', as: :cart
-
 end
