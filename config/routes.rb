@@ -69,6 +69,7 @@ Rails.application.routes.draw do
     resources :app_styles
     resources :users
     resources :accounts
+    resources :shops
     root to: 'customers#index'
   end
 

@@ -11,9 +11,13 @@ class AccountDashboard < Administrate::BaseDashboard
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
     id: Field::Number,
-    account_owner_email: Field::String,
     name: Field::String,
-    subdomain: Field::String
+    subdomain: Field::String,
+    domain: Field::String,
+    status: Field::String,
+    stripe_payment_mode: Field::String,
+    stripe_account_mode: Field::String,
+    shops: Field::HasMany
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -24,7 +28,10 @@ class AccountDashboard < Administrate::BaseDashboard
   COLLECTION_ATTRIBUTES = %i[
     name
     subdomain
-    account_owner_email
+    domain
+    status
+    stripe_payment_mode
+    stripe_account_mode
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
@@ -32,7 +39,21 @@ class AccountDashboard < Administrate::BaseDashboard
   SHOW_PAGE_ATTRIBUTES = %i[
     name
     subdomain
-    account_owner_email
+    domain
+    status
+    stripe_payment_mode
+    stripe_account_mode
+    shops
+  ].freeze
+
+  # on the model's form (`new` and `edit`) pages.
+  FORM_ATTRIBUTES = %i[
+    name
+    subdomain
+    domain
+    status
+    stripe_payment_mode
+    stripe_account_mode
   ].freeze
 
   # COLLECTION_FILTERS

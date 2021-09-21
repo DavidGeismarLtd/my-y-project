@@ -32,7 +32,7 @@ module Admin
     # end
 
     def valid_action?(name, resource = resource_class)
-      %w[new destroy edit].exclude?(name.to_s) && super
+      %w[].exclude?(name.to_s) && super
     end
 
     # Override this method to specify custom lookup behavior.
@@ -49,11 +49,22 @@ module Admin
     # this will be used to set the records shown on the `index` action.
     #
     def scoped_resource
-      Account.where(
-        id: current_tenant.id
-      )
+      ActsAsTenant.without_tenant do
+        Account.all
+      end
     end
 
+    # # WIP
+    # def polymorphic_path(array, opts = {})
+    #   puts "array #{array.size}"
+    #   puts array
+    #   puts "opts #{opts}"
+    #
+    #   _namespace = array.first
+    #   resource = array.last
+    #
+    #   admin_user_path(resource)
+    # end
     # Override `resource_params` if you want to transform the submitted
     # data before it's persisted. For example, the following would turn all
     # empty values into nil values. It uses other APIs such as `resource_class`

@@ -17,7 +17,7 @@ class ApplicationPolicy
     show?
     edit?
   ].each do |action|
-    define_method(action) { is_account_manager? }
+    define_method(action) { is_account_manager? || is_super_admin? }
   end
 
   def index?
@@ -29,6 +29,10 @@ class ApplicationPolicy
   # or manager_of_current_account? to be even clearer
   def is_account_manager?
     @user && (@user.manager? || @user.account_owner?) && @user.account == record.account
+  end
+
+  def is_super_admin?
+    @user.super_admin?
   end
 
   %i[customer? manager? account_owner? super_admin?].each do |role|
