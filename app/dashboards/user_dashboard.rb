@@ -11,6 +11,7 @@ class UserDashboard < Administrate::BaseDashboard
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
     id: Field::Number,
+    type: Field::String,
     account: Field::BelongsTo,
     email: Field::String,
     lms_email: Field::String,
@@ -32,6 +33,7 @@ class UserDashboard < Administrate::BaseDashboard
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
     account
+    type
     email
     lms_email
     first_name
@@ -42,6 +44,7 @@ class UserDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
     account
+    type
     email
     lms_email
     first_name
