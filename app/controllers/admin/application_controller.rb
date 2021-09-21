@@ -13,6 +13,7 @@ module Admin
     include Administrate::Punditize
     include LocaleHandler
 
+    helper 'admin/navigation'
     helper :masquerades_url
   end
 end
