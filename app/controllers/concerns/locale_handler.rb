@@ -2,7 +2,7 @@
 module LocaleHandler
   extend ActiveSupport::Concern
   included do
-    # around_action :set_locale
+    around_action :set_locale
   end
 
   protected
