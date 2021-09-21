@@ -1,4 +1,6 @@
 class CoursesProgram < ApplicationRecord
+  acts_as_tenant(:account)
+  belongs_to :account
   belongs_to :course
   belongs_to :program
   validate :uniqueness_course_program_position, on: :create
