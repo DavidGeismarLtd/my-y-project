@@ -93,7 +93,6 @@ Rails.application.routes.draw do
   resources :callback_form_submissions, only: [:create]
   get '/sso', to: 'single_sign_on#create', as: :sso
   get '/profile', to: 'users#show', as: :profile
-  #get 'users/masquerade/:user_id', to: 'users#masquerade_login', as: :user_masquerade
   resources :editable_fields, only: [:update]
   resources :programs, only: %i[index show] do
      post '/search', on: :collection, to: 'programs#search'
@@ -107,21 +106,5 @@ Rails.application.routes.draw do
   match '/add_to_cart', to: 'carts#add',  via: %i[get post], as: :add_to_cart
   match '/remove_from_cart', to: 'carts#remove', via: %i[get post], as: :remove_from_cart
   get '/cart', to: 'carts#show', as: :cart
-
-  # constraints(Constraint::IsAccountWithSite.new) do
-  #   root to: 'static_pages#home'
-
-  #   resources :custom_direct_uploads, only: [:create]
-  #   resources :faq_items, only: [:index], path: 'faq'
-  #   get '/contact', to: 'contact_form_submissions#new', as: :contact
-  #   get '/terms-and-conditions', to: 'static_pages#legal_notice', as: 'legal_notice'
-  #   get '/confidentiality', to: 'static_pages#confidentiality', as: 'confidentiality'
-  #   get '/our-mission', to: 'static_pages#our_mission', as: 'mission'
-  #   get '/expertise', to: 'static_pages#expertise', as: 'expertise'
-  #   get '/methodology', to: 'static_pages#pedagogical_method', as: 'pedagogical'
-  #   resources :contact_form_submissions, only: [:create]
-  # end
-
-
 
 end
