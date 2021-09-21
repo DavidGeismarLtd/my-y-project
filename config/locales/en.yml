@@ -10,6 +10,9 @@ en:
       select_plan: 'Please select a plan'
       stripe_creation: An error happened and your stripe account couldn't be created, please contact customer support
   devise:
+    registration:
+      terms_of_use: Terms of Use
+      accept_terms: By signing up, you agree to our
     omniauth_callbacks:
       user:
         success: You successfully logged in

@@ -35,6 +35,7 @@
         <div class="actions">
           <%= f.submit  I18n.t('views.devise.registrations.new.create_account'), class: "actions btn btn-primary  inline-block mt-4 w-full" %>
         </div>
+        <div class='text-sm text-center mt-2'><%= I18n.t("devise.registration.accept_terms") %> <%= link_to I18n.t("devise.registration.terms_of_use"), terms_path %> </div>
       <% end %>
     </div>
 
