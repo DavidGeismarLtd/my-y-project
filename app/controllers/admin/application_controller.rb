@@ -14,6 +14,5 @@ module Admin
     include LocaleHandler
 
     helper :masquerades_url
-    helper 'admin/navigation'
   end
 end

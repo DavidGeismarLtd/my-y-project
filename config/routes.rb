@@ -54,7 +54,7 @@ Rails.application.routes.draw do
     end
     resources :sessions
     resources :shops
-    resources :courses_programs
+    resources :courses_programs, except: :index
     resources :group_items
     resources :products
     resources :authors
