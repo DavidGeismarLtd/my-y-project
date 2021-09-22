@@ -17,7 +17,9 @@ class ProductDashboard < Administrate::BaseDashboard
       order: "lms_data ->'name' ASC"
     ),
     id: Field::Number,
-    price: PriceField,
+    price: PriceField.with_options(
+      searchable: false
+    ),
     deprecated: Field::Boolean,
     created_at: Field::DateTime,
     updated_at: Field::DateTime
