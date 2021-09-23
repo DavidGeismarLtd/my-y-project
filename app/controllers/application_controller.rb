@@ -2,6 +2,7 @@
 
 # application controller
 class ApplicationController < ActionController::Base
+  include PunditRescue
   include Pundit
   include TenantSetter
   include ShopIdentification
