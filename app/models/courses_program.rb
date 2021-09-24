@@ -3,6 +3,7 @@ class CoursesProgram < ApplicationRecord
   belongs_to :account
   belongs_to :course
   belongs_to :program
+  validates :course_id, uniqueness: { scope: :program_id }
   validate :uniqueness_course_program_position, on: :create
 
   def uniqueness_course_program_position

@@ -30,9 +30,9 @@ module Lms
     class_methods do
       def import_from_360(account_id = nil)
         ActsAsTenant.current_tenant = tenant(account_id) if account_id
-        ActsAsTenant.current_tenant
-                    .lms_client
-                    .program_templates
+        @imported_programs = ActsAsTenant.current_tenant
+                                         .lms_client
+                                         .program_templates
       end
 
       def create_or_update_from_360(lms_program)
@@ -66,6 +66,7 @@ module Lms
       end
 
       def create_courses_program(program)
+        destroy_diff_courses_program(program)
         program.elements.each_with_index do |element, index|
           course = ::Course.find_by_lms_id(element['_id'])
           next unless course
@@ -76,6 +77,27 @@ module Lms
             course_id: course.id,
             program_id: program.id
           )
+        end
+      end
+
+      def destroy_diff_courses_program(program)
+        # TO DO some elements are not course be aware
+        lms_course_from_program__ids = program.elements.map { |element| element['_id'] }.compact
+        courses_program_course_lms_ids = program.courses.map(&:_id)
+
+        courses_program_to_destroy_course__ids = courses_program_course_lms_ids - lms_course_from_program__ids
+
+        binding.pry
+        if courses_program_to_destroy_course__ids.present?
+          courses_programs_to_destroy = CoursesProgram
+                                        .joins(:course)
+                                        .where(program_id: program.id)
+                                        .where(
+                                          'courses.lms_data @>',
+                                          { _id: courses_program_to_destroy_course__ids }.to_json
+                                        )
+          binding.pry
+          courses_programs_to_destroy.destroy_all
         end
       end
 

@@ -20,7 +20,9 @@ class Sync360Service
 
   def self.sync_resources(account_id)
     LMS_RESOURCE_TYPES.each do |klass|
-      klass.import_from_360(account_id).each do |lms_resource|
+      resources_360 = klass.import_from_360(account_id)
+      klass.destroy_diff if klass == Course
+      resources_360.each do |lms_resource|
         klass.create_or_update_from_360(lms_resource)
       end
     end
