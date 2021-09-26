@@ -80,27 +80,6 @@ module Lms
         end
       end
 
-      def destroy_diff_courses_program(program)
-        # TO DO some elements are not course be aware
-        lms_course_from_program__ids = program.elements.map { |element| element['_id'] }.compact
-        courses_program_course_lms_ids = program.courses.map(&:_id)
-
-        courses_program_to_destroy_course__ids = courses_program_course_lms_ids - lms_course_from_program__ids
-
-        binding.pry
-        if courses_program_to_destroy_course__ids.present?
-          courses_programs_to_destroy = CoursesProgram
-                                        .joins(:course)
-                                        .where(program_id: program.id)
-                                        .where(
-                                          'courses.lms_data @>',
-                                          { _id: courses_program_to_destroy_course__ids }.to_json
-                                        )
-          binding.pry
-          courses_programs_to_destroy.destroy_all
-        end
-      end
-
       def create_programs_skills(program)
         program.lms_data['skills'].each do |skill_id|
           ProgramsSkill.create(
@@ -128,6 +107,30 @@ module Lms
 
       def sanitize_description(lms_description)
         ActionView::Base.full_sanitizer.sanitize(lms_description)
+      end
+
+      private
+
+      def destroy_diff_courses_program(program)
+        # TO DO some elements are not course be aware
+        lms_course_from_program__ids = program.elements.map { |element| element['_id'] }.compact
+        courses_program_course_lms_ids = program.courses.map(&:_id)
+
+        courses_program_to_destroy_course__ids = courses_program_course_lms_ids - lms_course_from_program__ids
+
+        binding.pry
+        if courses_program_to_destroy_course__ids.present?
+          courses_programs_to_destroy = CoursesProgram
+                                        .joins(:course)
+                                        .where(program_id: program.id)
+                                        .where(
+                                          "courses.lms_data->>'_id' IN (?)",
+                                          courses_program_to_destroy_course__ids
+                                        )
+          binding.pry
+          courses_programs_to_destroy.destroy_all
+          binding.pry
+        end
       end
     end
   end
