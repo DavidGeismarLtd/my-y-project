@@ -23,14 +23,14 @@
     <%= javascript_pack_tag 'flash', 'data-turbolinks-track': 'reload' %>
     <%= javascript_pack_tag 'mobile-menu', 'data-turbolinks-track': 'reload' %>
     <%= javascript_pack_tag 'swiper', 'data-turbolinks-track': 'reload' %>
-    <% if ENV['GOOGLE_ANALYTICS_ACCOUNT_ID'] && ENV['GOOGLE_ANALYTICS_PROPERTY_ID'] %>
+    <% if ENV['GOOGLE_ANALYTICS_ACCOUNT_ID'] && current_tenant.google_analytics_measurement_id %>
       <!-- Global site tag (gtag.js) - Google Analytics -->
       <script async src="https://www.googletagmanager.com/gtag/js?id=<%= ENV['GOOGLE_ANALYTICS_ACCOUNT_ID'] %>"></script>
       <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
-        gtag('config', '<%= ENV['GOOGLE_ANALYTICS_PROPERTY_ID'] %>' );
+        gtag('config', current_tenant.google_analytics_measurement_id );
       </script>
     <% end %>
     <%= yield :head %>
