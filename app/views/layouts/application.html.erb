@@ -30,7 +30,7 @@
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
-        gtag('config', current_tenant.google_analytics_measurement_id );
+        gtag('config', '<%= current_tenant.google_analytics_measurement_id %>' );
       </script>
     <% end %>
     <%= yield :head %>
