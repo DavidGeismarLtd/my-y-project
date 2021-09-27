@@ -118,18 +118,16 @@ module Lms
 
         courses_program_to_destroy_course__ids = courses_program_course_lms_ids - lms_course_from_program__ids
 
-        binding.pry
         if courses_program_to_destroy_course__ids.present?
+          binding.pry
           courses_programs_to_destroy = CoursesProgram
                                         .joins(:course)
-                                        .where(program_id: program.id)
+                                        .where(program_id: 10)
                                         .where(
-                                          "courses.lms_data->>'_id' IN (?)",
-                                          courses_program_to_destroy_course__ids
+                                          "courses.lms_data->>'_id' ?| array[:ids]",
+                                          %w[604541c85bbec2473a962eeb 603d763a28dc3c2ae051ed2a]
                                         )
-          binding.pry
           courses_programs_to_destroy.destroy_all
-          binding.pry
         end
       end
     end
