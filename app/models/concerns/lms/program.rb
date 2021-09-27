@@ -73,6 +73,15 @@ module Lms
           course = ::Course.find_by_lms_id(element['_id'])
           next unless course
 
+          existing_course_program = ::CoursesProgram.find_by(
+            course_id: course.id,
+            program_id: program.id
+          )
+          if existing_course_program
+            existing_course_program.update(position: index)
+            next
+          end
+
           ::CoursesProgram.create(
             position: index,
             yunoo_title: course.name,
@@ -114,23 +123,22 @@ module Lms
       private
 
       def destroy_diff_courses_program(program)
-        # TO DO some elements are not course be aware
-        lms_course_from_program__ids = program.elements.map { |element| element['_id'] }.compact
-        courses_program_course_lms_ids = program.courses.map(&:_id)
-
-        courses_program_to_destroy_course__ids = courses_program_course_lms_ids - lms_course_from_program__ids
-
-        if courses_program_to_destroy_course__ids.present?
-          binding.pry
-          courses_programs_to_destroy = CoursesProgram
-                                        .joins(:course)
-                                        .where(program_id: 10)
-                                        .where(
-                                          "courses.lms_data->>'_id' ?| array[:ids]",
-                                          %w[604541c85bbec2473a962eeb 603d763a28dc3c2ae051ed2a]
-                                        )
-          courses_programs_to_destroy.destroy_all
+        course_ids = courses_program_to_destroy_course__ids(program)
+        if course_ids.present?
+          ::CoursesProgram
+            .find_by_program_and_course_ids(program.id, course_ids)
+            .destroy_all
         end
+      end
+
+      def courses_program_to_destroy_course__ids(program)
+        program.courses.map(&:_id) - lms_course_from_program__ids(program)
+      end
+
+      def lms_course_from_program__ids(program)
+        program.elements.map do |element|
+          element['_id'] if element['type'] == 'course'
+        end.compact
       end
     end
   end

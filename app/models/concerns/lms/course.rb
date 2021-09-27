@@ -23,17 +23,6 @@ module Lms
         )
       end
 
-      def destroy_diff
-        # diff between course I have internally and course from import
-        courses__ids_to_delete = ::Course.all.map(&:_id) - @imported_courses.map(&:_id)
-        binding.pry
-        if courses__ids_to_delete.present?
-          courses_to_delete = find_by_lms_id(courses__ids_to_delete)
-          # this will destroy all associated course_programs
-          courses_to_delete.destroy_all
-        end
-      end
-
       def find_by_lms_id_and_upsert(lms_id, attributes = {})
         course = find_by_lms_id(lms_id)
         return create!(attributes) unless course
