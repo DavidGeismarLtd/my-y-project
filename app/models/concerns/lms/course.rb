@@ -2,7 +2,6 @@
 
 module Lms
   # import/sync methods for groups
-  # During import courses that are delete on 360 are automatically deleted here too
   module Course
     extend ActiveSupport::Concern
     include Resource
