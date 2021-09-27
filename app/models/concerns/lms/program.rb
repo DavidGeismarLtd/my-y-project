@@ -68,6 +68,8 @@ module Lms
       def create_courses_program(program)
         destroy_diff_courses_program(program)
         program.elements.each_with_index do |element, index|
+          next unless element['type'] == 'course'
+
           course = ::Course.find_by_lms_id(element['_id'])
           next unless course
 
