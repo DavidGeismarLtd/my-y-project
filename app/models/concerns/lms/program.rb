@@ -66,9 +66,21 @@ module Lms
       end
 
       def create_courses_program(program)
+        destroy_diff_courses_program(program)
         program.elements.each_with_index do |element, index|
+          next unless element['type'] == 'course'
+
           course = ::Course.find_by_lms_id(element['_id'])
           next unless course
+
+          existing_course_program = ::CoursesProgram.find_by(
+            course_id: course.id,
+            program_id: program.id
+          )
+          if existing_course_program
+            existing_course_program.update(position: index)
+            next
+          end
 
           ::CoursesProgram.create(
             position: index,
@@ -106,6 +118,27 @@ module Lms
 
       def sanitize_description(lms_description)
         ActionView::Base.full_sanitizer.sanitize(lms_description)
+      end
+
+      private
+
+      def destroy_diff_courses_program(program)
+        course_ids = courses_program_to_destroy_course__ids(program)
+        if course_ids.present?
+          ::CoursesProgram
+            .find_by_program_and_course_ids(program.id, course_ids)
+            .destroy_all
+        end
+      end
+
+      def courses_program_to_destroy_course__ids(program)
+        program.courses.map(&:_id) - lms_course_from_program__ids(program)
+      end
+
+      def lms_course_from_program__ids(program)
+        program.elements.map do |element|
+          element['_id'] if element['type'] == 'course'
+        end.compact
       end
     end
   end

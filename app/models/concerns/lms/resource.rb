@@ -19,10 +19,13 @@ module Lms
       end
 
       def find_by_lms_id(lms_resource_id)
-        where(
+        collection = where(
           'lms_data @> ?',
           { _id: lms_resource_id }.to_json
-        ).first
+        )
+        return collection if lms_resource_id.is_a?(Array)
+
+        collection.first
       end
     end
   end

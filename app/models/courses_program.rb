@@ -3,18 +3,14 @@ class CoursesProgram < ApplicationRecord
   belongs_to :account
   belongs_to :course
   belongs_to :program
-  validate :uniqueness_course_program_position, on: :create
+  validates :course_id, uniqueness: { scope: :program_id }
 
-  def uniqueness_course_program_position
-    if CoursesProgram.find_by(
-      course_id: course.id,
-      program_id: program.id,
-      position: position
-    )
-      errors.add(
-        :not_unique,
-        'only one course program combination course program position'
+  def self.find_by_program_and_course_ids(program_id, course_ids)
+    joins(:course)
+      .where(program_id: program_id)
+      .where(
+        "courses.lms_data->>'_id' IN (?)",
+        course_ids
       )
-    end
   end
 end
