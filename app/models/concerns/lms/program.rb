@@ -30,9 +30,9 @@ module Lms
     class_methods do
       def import_from_360(account_id = nil)
         ActsAsTenant.current_tenant = tenant(account_id) if account_id
-        @imported_programs = ActsAsTenant.current_tenant
-                                         .lms_client
-                                         .program_templates
+        ActsAsTenant.current_tenant
+                    .lms_client
+                    .program_templates
       end
 
       def create_or_update_from_360(lms_program)
