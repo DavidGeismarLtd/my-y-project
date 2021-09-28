@@ -1,4 +1,8 @@
 fr:
+  user:
+    delete: Supprimer votre compte
+  popup:
+    confirm: Êtes vous sur ?
   user_not_authorized: Vous n'êtes pas autorisé à accéder à cette resource
   register:
     errors:

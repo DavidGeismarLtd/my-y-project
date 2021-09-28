@@ -19,6 +19,7 @@ module.exports = {
        '1/2': '50%',
        '3/4': '75%',
        'full': '100%',
+       '280': '280px',
      },
     screens: {
       xs: '320px',
@@ -289,6 +290,7 @@ module.exports = {
       '4xl': '56rem',
       '5xl': '64rem',
       '6xl': '72rem',
+      '280': '280px',
       full: '100%',
       prose: '65ch',
       ...breakpoints(theme('screens')),

@@ -24,14 +24,6 @@ Rails.application.routes.draw do
       resources :accounts, only:  [:create]
     end
 
-    namespace :super_admin, path: 'super-admin' do
-      resources :users do
-        #get 'masquerade', to: 'users#masquerade', as: :masquerade
-        get 'reinvite', to: 'users#reinvite', as: :reinvite
-      end
-      resources :accounts
-    end
-
     get 'subscriptions/success', to: 'plans_subscriptions#success_redirect'
   end
 
@@ -80,6 +72,7 @@ Rails.application.routes.draw do
 
   resources :callback_form_submissions, only: [:create]
   get '/sso', to: 'single_sign_on#create', as: :sso
+  resources :users, only: [:destroy]
   get '/profile', to: 'users#show', as: :profile
   resources :editable_fields, only: [:update]
   resources :programs, only: %i[index show] do

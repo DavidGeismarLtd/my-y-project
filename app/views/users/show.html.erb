@@ -2,7 +2,9 @@
 <div class="boxed">
   <h1 class="heading1"><%= current_user.first_name %> <%= current_user.last_name %></h1>
   <p class='mb-6 text-lg'>email : <%= current_user.email %></p>
-  <h3 class="heading3 underline mb-2"><%= I18n.t('views.users.show.heading') %></h3>
+  <% if current_user.registrations.any? %>
+    <h3 class="heading3 underline mb-2"><%= I18n.t('views.users.show.heading') %></h3>
+  <% end %>
   <% current_user.registrations.each do |registration| %>
     <%= render partial: 'components/big_card',
         locals: {
@@ -14,4 +16,13 @@
         }
     %>
   <% end %>
+  <% if current_user.registrations.empty? %>
+    <%= link_to(
+          I18n.t('user.delete'),
+          user_path(current_user),
+          method: :delete,
+          data: {confirm: I18n.t('popup.confirm')},
+          class: 'btn bg-googleRed max-w-280'
+        ) %>
+    <% end %>
 </div>

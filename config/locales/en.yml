@@ -1,4 +1,8 @@
 en:
+  user:
+    delete: Delete your account
+  popup:
+    confirm: Are you sure ?
   user_not_authorized: You are not authorized to access this resource
   administrate:
     actions:
