@@ -1,6 +1,6 @@
 Rails.application.routes.draw do
   # redirects to marketing website if root_subdomai
-
+  get '/privacy-policy', to: 'static_pages#privacy_policy'
   get '/terms-and-conditions', to: 'static_pages#platform_terms'
   constraints(Constraint::IsYunooPlatform.new) do
     require 'sidekiq/web'
