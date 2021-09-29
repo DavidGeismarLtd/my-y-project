@@ -13,6 +13,7 @@ fr:
   devise:
     registration:
       terms_of_use: Conditions générales
+      and: et notre
       accept_terms: En vous inscrivant, vous accepter nos
     omniauth_callbacks:
       user:

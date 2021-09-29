@@ -19,6 +19,7 @@ en:
   devise:
     registration:
       terms_of_use: Terms of Use
+      and: and our
       accept_terms: By signing up, you agree to our
     omniauth_callbacks:
       user:
