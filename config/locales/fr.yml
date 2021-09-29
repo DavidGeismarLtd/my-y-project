@@ -1,4 +1,10 @@
 fr:
+  user:
+    delete:
+      cta: Supprimer votre compte
+      success: 'Votre compte a bien été supprimé. Nous sommes désolé de vous voir partir'
+  popup:
+    confirm: Êtes vous sur ?
   user_not_authorized: Vous n'êtes pas autorisé à accéder à cette resource
   register:
     errors:

@@ -7,8 +7,8 @@ class UserPolicy < ApplicationPolicy
     new?
     update?
     create?
-    destroy?
     show?
+    destroy?
     index?
     edit?
     masquerade_login?
