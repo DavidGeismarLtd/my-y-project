@@ -17,14 +17,33 @@ namespace :editables do
             current_page.kind = page_config['kind']
           end
           page_config['fields'].each do |field_name, field_config|
-            EditableField.create({
-                                   label: field_name,
-                                   kind: field_config['kind'],
-                                   value: field_config['value'],
-                                   page_id: page.id
-                                 })
+            EditableField.create(
+               account: account,
+               label: field_name,
+               kind: field_config['kind'],
+               value: field_config['value'],
+               page: page
+            )
           end
         end
+      end
+    end
+
+    task destroy_old_pages_and_fields: :environment do
+      %w[
+        home
+        our_mission
+        expertise
+        contact
+        pedagogical_method
+        financing
+        legal_notice
+        house_rules
+        confidentiality
+      ].each do |old_page_name|
+        Page.where(
+          name: old_page_name
+        ).destroy_all
       end
     end
 
