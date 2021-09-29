@@ -13,6 +13,7 @@ fr:
   devise:
     registration:
       terms_of_use: Conditions générales
+      and: et notre
       accept_terms: En vous inscrivant, vous accepter nos
     omniauth_callbacks:
       user:
@@ -434,6 +435,7 @@ fr:
   callback_form_submission:
     success: 'Votre message a bien été envoyé à notre équipe, nous reviendrons vers vous rapidement'
   views:
+    privacy_policy: Politique de confidentialité
     thank_you:
       title: Merci
       subtitle: Votre paiement a bien été pris en compte, nous vous remercions pour votre confiance

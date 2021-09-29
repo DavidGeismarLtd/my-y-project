@@ -3,16 +3,12 @@
 class StaticPagesController < ApplicationController
   layout 'platform', only: :platform_terms
   STANDARD_EDITABLE_PAGES = %i[
-    house_rules
-    pedagogical_method
-    financing
-    legal_notice
-    confidentiality
+    privacy_policy
     terms
   ].freeze
 
   skip_before_action :authenticate_user!
-  before_action :set_editable_fields, only: STANDARD_EDITABLE_PAGES + %i[our_mission home thank_you expertise]
+  before_action :set_editable_fields, only: STANDARD_EDITABLE_PAGES + %i[thank_you]
   include Cart
 
   STANDARD_EDITABLE_PAGES.each do |page_name|
@@ -22,36 +18,6 @@ class StaticPagesController < ApplicationController
           value: @editable_fields
         )
     end
-  end
-
-  def expertise
-    @featured_authors = Author.featured.az_sorted.includes(
-      [{ avatar_attachment: :blob }]
-    )
-    @editables =
-      EditableFieldsCollection.new(
-        value: @editable_fields
-      )
-  end
-
-  def our_mission
-    @editables =
-      EditableFieldsCollection.new(
-        value: @editable_fields
-      )
-  end
-
-  def home
-    @featured_programs = Program.featured.includes([
-                                                     { image_cover_attachment: :blob },
-                                                     { author: { avatar_attachment: :blob } }
-                                                   ]).decorate
-    editables_config = {
-      value: @editable_fields
-    }
-    @editables = EditableFieldsCollection.new(
-      editables_config
-    )
   end
 
   def thank_you

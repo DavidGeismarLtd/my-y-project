@@ -19,6 +19,7 @@ en:
   devise:
     registration:
       terms_of_use: Terms of Use
+      and: and our
       accept_terms: By signing up, you agree to our
     omniauth_callbacks:
       user:
@@ -341,6 +342,7 @@ en:
   callback_form_submission:
     success: Your message was successfully sent, we will come back to you shortly
   views:
+    privacy_policy: Privacy policy
     thank_you:
       title: Thank you
       subtitle: Your payment was successfull and you will be able to start your course soon !
