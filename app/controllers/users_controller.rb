@@ -4,8 +4,9 @@ class UsersController < ApplicationController
   def destroy
     user = User.find(params[:id])
     if user
+      authorize(user)
       user.destroy
-      flash[:success] = 'Votre compte a bien été supprimé. Nous sommes désolé de vous voir partir'
+      flash[:success] = I18n.t('user.delete.success')
       redirect_to root_path
     end
   end

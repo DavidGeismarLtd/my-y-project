@@ -18,11 +18,11 @@
   <% end %>
   <% if current_user.registrations.empty? %>
     <%= link_to(
-          I18n.t('user.delete'),
+          I18n.t('user.delete.cta'),
           user_path(current_user),
           method: :delete,
           data: {confirm: I18n.t('popup.confirm')},
-          class: 'btn bg-googleRed max-w-280'
+          class: 'btn bg-googleRed max-w-280 text-white'
         ) %>
     <% end %>
 </div>
