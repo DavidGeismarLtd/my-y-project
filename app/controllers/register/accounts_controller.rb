@@ -7,13 +7,11 @@ module Register
 
     def new
       @account = Account.new
-      @account_owner = AccountOwner.new
     end
 
     def create
       @account = Account.find_by(subdomain: account_params[:subdomain]) || Account.new(account_params)
-      plan = Plan.find_by(plan_params)
-      website_option = AppOption.find_by(id: app_option_params[:app_options])
+      plan = Plan.find_by_name('premium')
       return unless plan
 
       if @account.active_plan
@@ -30,7 +28,7 @@ module Register
           params: {
             description: "Plan sélectionné: #{plan.name}",
             session_token: "plan-#{plan.id}-account-#{@account.id}",
-            success_redirect_url: "#{ENV['GC_SUCCESS_URL']}?plan_id=#{plan.id}&account_id=#{@account.id}&option_id=#{website_option&.id}",
+            success_redirect_url: "#{ENV['GC_SUCCESS_URL']}?plan_id=#{plan.id}&account_id=#{@account.id}",
             prefilled_customer: {
               email: @account.email
             }
@@ -40,28 +38,12 @@ module Register
 
       else
         flash[:error] = @account.errors.full_messages.join('</br>').to_s
-        redirect_to '/register/new'
+        render :new
       end
     end
 
     def account_params
-      {
-        name: session[:account_infos]['name'],
-        subdomain: session[:account_infos]['subdomain'],
-        email: session[:account_infos]['email']
-      }
-    end
-
-    def plan_params
-      {
-        id: session[:account_infos]['plan_id']
-      }
-    end
-
-    def app_option_params
-      params.require(:register_account_options).permit(
-        app_options: []
-      )
+      params.require(:account).permit(:name, :email, :subdomain)
     end
   end
 end
