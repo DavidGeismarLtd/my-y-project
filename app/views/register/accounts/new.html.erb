@@ -1,12 +1,12 @@
 <h1 class="heading1">Information du compte</h1>
 
-<%= form_with(model: @account_info, local: true) do |f| %>
-  <% if @account_info.errors.any? %>
+<%= form_with(model: @account, url: register_accounts_path, local: true) do |f| %>
+  <% if @account.errors.any? %>
     <div id="error_explanation">
-      <b><%= pluralize(@account_info.errors.count, "error") %> prohibited this user profile from being saved:</b>
+      <b><%= pluralize(@account.errors.count, "error") %> prohibited this user profile from being saved:</b>
 
       <ul>
-        <% @account_info.errors.full_messages.each do |message| %>
+        <% @account.errors.full_messages.each do |message| %>
           <li><%= message %></li>
         <% end %>
       </ul>
@@ -21,7 +21,7 @@
   </div>
 
   <div class="field">
-    <%= f.text_field :subdomain, autofocus: true, class: "field form-field", placeholder: "Sous domaine", required: true %>
+    <%= f.text_field :subdomain, autofocus: true, class: "field form-field w-1/2", placeholder: "Sous domaine", required: true %><div class='w-1/2 inline shadow-sm p-2'>.yunoo.io</div>
   </div>
 
   <div class="actions">

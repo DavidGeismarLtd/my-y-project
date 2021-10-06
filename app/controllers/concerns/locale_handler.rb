@@ -15,7 +15,7 @@ module LocaleHandler
   end
 
   def current_locale
-    current_shop.locale || extract_locale_from_accept_language_header
+    current_shop&.locale || extract_locale_from_accept_language_header
   end
 
   def extract_locale_from_accept_language_header

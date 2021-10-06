@@ -32,4 +32,45 @@ namespace :accounts do
     main_account.save
     main_account.create_page_and_fields
   end
+
+  task :create_demo_account, [:subdomain] => [:environment] do |task, args|
+    Account.create!(
+      subdomain: args[:subdomain],
+      domain: ENV['APP_DOMAIN'],
+      email: 'davidgeismar@yunoo.io',
+      name: args[:subdomain]
+    )
+
+    demo_account = Account.find_by_name(args[:subdomain])
+
+    super_admin = AccountOwner.create!(
+      {
+        email: 'davidgeismar@yunoo.io',
+        password: 'password',
+        password_confirmation: 'password',
+        account_id: demo_account.id
+      }
+    )
+
+    demo_account.account_owner = super_admin
+    AppStyle.create!(
+      account_id: demo_account.id
+    )
+
+    GlobalConfig.create!(
+      account_id: demo_account.id,
+      stripe_account: {
+        "id": "acct_1ISJ3cIZF7JaAS7j"
+      }
+    )
+
+    Shop.create!(
+      account_id: demo_account.id,
+      locale: 'fr',
+      currency: 'EUR',
+      default: true,
+    )
+    demo_account.save
+    demo_account.create_page_and_fields
+  end
 end
