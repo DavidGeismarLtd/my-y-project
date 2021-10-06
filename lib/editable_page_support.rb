@@ -4,7 +4,7 @@ module EditablePageSupport
     editables = YAML.safe_load(File.open(editable_config_path.to_s))
 
     editables['pages'].each do |page_name, page_config|
-      page = Page.find_or_create_by!(name: page_name, account: self) do |current_page|
+      page = Page.find_or_create_by(name: page_name, account_id: self.id) do |current_page|
         current_page.description = page_config['description']
         current_page.kind = page_config['kind']
       end
