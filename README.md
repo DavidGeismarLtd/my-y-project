@@ -95,4 +95,4 @@ https://stackoverflow.com/questions/36851571/how-do-you-install-a-letsencrypt-ss
 
 #creating a new demo_account
 
-bundle exec rake accounts:create_demo_account\["subdomain"\]
+bundle exec rake accounts:create_demo_account\["boutique"\]
