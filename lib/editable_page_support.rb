@@ -9,7 +9,7 @@ module EditablePageSupport
         current_page.kind = page_config['kind']
       end
       page_config['fields'].each do |field_name, field_config|
-        EditableField.create!(
+        EditableField.create(
                                account: self,
                                label: field_name,
                                kind: field_config['kind'],
