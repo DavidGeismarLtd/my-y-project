@@ -44,6 +44,7 @@ class PlansSubscriptionsController < ApplicationController
 
   def set_account
     @account = Account.find_by(id: params[:account_id])
+    logger.debug "set_account account: #{@account.attributes.inspect}"
   end
 
   def set_plan
@@ -56,15 +57,16 @@ class PlansSubscriptionsController < ApplicationController
   end
 
   def create_account_dependencies
-    @account.create_account_owner(
+    logger.debug "account: #{@account.attributes.inspect}"
+    @account.create_account_owner!(
       email: @account.email,
       account: @account
     )
-    @account.create_global_config(
+    @account.create_global_config!(
       stripe_account: stripe_account,
       stripe_account_link: stripe_account_link
     )
-    @account.create_app_style
+    @account.create_app_style!
     @account.shops.create(
       currency: 'EUR',
       locale: 'fr'
