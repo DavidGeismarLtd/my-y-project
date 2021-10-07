@@ -58,10 +58,13 @@ class PlansSubscriptionsController < ApplicationController
 
   def create_account_dependencies
     logger.debug "account: #{@account.attributes.inspect}"
-    @account.create_account_owner!(
+    account_owner = AccountOwner.new(
       email: @account.email,
       account: @account
     )
+    account_owner.skip_confirmation!
+    account_owner.save(validate: false)
+    @account.update(account_owner_id: account_owner.id)
     @account.create_global_config!(
       stripe_account: stripe_account,
       stripe_account_link: stripe_account_link
