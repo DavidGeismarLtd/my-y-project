@@ -99,6 +99,7 @@ class PlansSubscriptionsController < ApplicationController
     @stripe_account_link ||= Stripe::AccountLink.create(
       account: stripe_account.id,
       refresh_url: generate_stripe_account_link_url(
+        protocol: 'https',
         stripe_account_id: stripe_account['id'],
         domain: ENV['PLATFORM_ROOT_DOMAIN'],
         subdomain: nil
