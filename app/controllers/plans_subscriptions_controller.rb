@@ -44,11 +44,14 @@ class PlansSubscriptionsController < ApplicationController
 
   def create_subscription
     create_plan_subscription
-    create_account_owner
     create_account_dependencies
   end
 
   def create_account_dependencies
+    @account.create_account_owner(
+      email: @account.email,
+      account: @account
+    )
     @account.create_global_config(
       stripe_account: stripe_account,
       stripe_account_link: stripe_account_link
@@ -59,6 +62,7 @@ class PlansSubscriptionsController < ApplicationController
       locale: 'fr'
     )
     @account.create_page_and_fields
+    @account.account_owner.invite!
     @account.update(status: 'deployed')
   end
 
@@ -89,13 +93,6 @@ class PlansSubscriptionsController < ApplicationController
       return_url: ENV['MARKETING_SITE'],
       type: 'account_onboarding'
     )
-  end
-
-  def create_account_owner
-    account_owner = AccountOwner.new(account: @account, email: @account.email)
-    account_owner.invite!
-    @account.account_owner = account_owner
-    @account.save
   end
 
   def gcl_subscription

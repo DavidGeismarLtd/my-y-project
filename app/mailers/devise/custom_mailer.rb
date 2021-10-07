@@ -20,7 +20,7 @@ module Devise
     def subject_for_invitation_instructions
       user_type = if resource.account_owner?
                     'account_owner'
-                  elsif resource.admin?
+                  elsif resource.manager?
                     'administrator'
                   else
                     'user'
