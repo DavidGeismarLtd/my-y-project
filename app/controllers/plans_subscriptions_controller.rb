@@ -4,6 +4,9 @@ class PlansSubscriptionsController < ApplicationController
   before_action :set_account, :set_plan
 
   def success_redirect
+    # in staging we create test account, in prod prod account
+    Stripe.api_key = stripe_platform_secret_key
+
     return unless @plan && @account
 
     puts "Mandate: #{gcl_redirect_flow.links.mandate}"
@@ -19,6 +22,11 @@ class PlansSubscriptionsController < ApplicationController
   end
 
   private
+
+  def stripe_platform_secret_key
+    env_var = Rails.env.production? ? 'STRIPE_PLATFORM_SECRET_KEY' : 'STRIPE_PLATFORM_TEST_SECRET_KEY'
+    ENV.fetch(env_var)
+  end
 
   def gcl_redirect_flow
     @redirect_flow ||= gcl_client.redirect_flows.complete(
