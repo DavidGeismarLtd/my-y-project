@@ -15,6 +15,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     header_video: Field::String,
     programs_skills: Field::HasMany,
     id: Field::Number,
+    future_sessions: Field::HasMany.with_options(sort_by: :id, class_name: 'Session'),
     yunoo_title: Field::String.with_options({
                                               yunoo_title: true
                                             }),
@@ -89,6 +90,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     present_active_product
     courses_programs
     programs_skills
+    future_sessions
   ].freeze
 
   # FORM_ATTRIBUTES
