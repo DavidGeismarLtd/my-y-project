@@ -1,0 +1,18 @@
+<div class="w-full h-full z-10 cursor-pointer absolute open-modal video-preview-modal-open"
+     data-preview-url="https://player.vimeo.com/video/327487850?h=34eddbc8e1?rel=1&enablejsapi=1"
+     data-target-id="video-preview-modal"
+     style='filter: blur(5px) '
+  >
+  <%= image_tag(
+    @program.image_cover_url_with_fallbacks(
+      height: 256,
+      quality: 'auto',
+      crop: 'scale'
+    ), class: "object-cover w-full h-full absolute top-0") %>
+</div>
+<i
+  data-preview-url="<%= @program.header_video %>?rel=1&enablejsapi=1"
+  data-target-id="video-preview-modal"
+  class="transform hover:scale-150 cursor-pointer z-10 fas fa-play text-4xl absolute open-modal video-preview-modal-open"
+  style="top: 45%; left: 45%; color: var(--btn-primary-background-color)">
+</i>

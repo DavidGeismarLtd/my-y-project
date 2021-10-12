@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_09_26_140257) do
+ActiveRecord::Schema.define(version: 2021_10_11_214859) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -311,6 +311,7 @@ ActiveRecord::Schema.define(version: 2021_09_26_140257) do
     t.string "default_lms_image_url"
     t.jsonb "default_lms_image", default: "{}", null: false
     t.string "lms_title"
+    t.string "header_video"
     t.index ["account_id"], name: "index_programs_on_account_id"
     t.index ["author_id"], name: "index_programs_on_author_id"
     t.index ["lms_data"], name: "index_programs_on_lms_data", using: :gin

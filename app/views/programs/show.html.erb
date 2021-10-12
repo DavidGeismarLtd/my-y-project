@@ -14,15 +14,14 @@
 </div>
 <div class="boxed mt-12">
   <div class="flex lg:flex-row flex-wrap">
-      <!-- En tête ---->
+    <!-- En tête ---->
     <div class="w-full lg:w-2/3 pr-4 order-1">
       <div class="rounded-lg overflow-hidden mb-8 pb-red-500 pb-64 relative">
-        <%= image_tag(
-          @program.image_cover_url_with_fallbacks(
-            height: 256,
-            quality: 'auto',
-            crop: 'scale'
-          ), class: "object-cover w-full h-full absolute top-0") %>
+        <% if @program.header_video %>
+          <%= render 'header_video' %>
+        <% else %>
+          <%= render 'header_image' %>
+        <% end %>
       </div>
       <div class='flex mb-8'>
         <% @program.skills.limit(2).each do |skill| %>
@@ -32,8 +31,6 @@
       <h1 class="heading1 mt-1 mb-8"><%= @program.yunoo_title.strip %></h1>
       <h2 class="subtitle-body-large mb-8"><%= @program.headline.strip %></h2>
     </div>
-
-
     <!-- Arguments et prix de la formation ---->
     <div class="w-full lg:w-1/3 order-2">
       <div class="relative bg-gradient-to-b from-gradient-start to-gradient-end rounded-lg p-8 mb-8">
@@ -118,7 +115,7 @@
           <div class="<%= preview_classes(course_program) %> program-course my-2 small p-2" <%= preview_attributes(course_program) %>>
             <span><%= course_program.yunoo_title %></span>
             <% if course_program.preview_video_url.present?%>
-              <i class="fas fa-play"></i>
+              <span class='hover:underline'>PREVIEW <i class="fas fa-play"></i></span>
             <% end %>
           </div>
         <% end %>
