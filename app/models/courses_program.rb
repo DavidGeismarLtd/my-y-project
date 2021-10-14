@@ -4,6 +4,7 @@ class CoursesProgram < ApplicationRecord
   belongs_to :course
   belongs_to :program
   validates :course_id, uniqueness: { scope: :program_id }
+  validates_with EmbeddedVideoValidator
   validates :preview_video_url, format: { without: /\s/ }, allow_blank: true
 
   def self.find_by_program_and_course_ids(program_id, course_ids)

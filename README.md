@@ -1,4 +1,7 @@
 # README
+# yarn
+- install node < v15
+- yarn install
 # Setup on your locale machine
 
 - Install the gems using `bundle install`.
