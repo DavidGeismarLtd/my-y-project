@@ -29,7 +29,7 @@ Rails.application.routes.draw do
       post '/import_360', on: :collection, action: :import_360
       delete :image_cover, on: :member, action: :destroy_image_cover
     end
-    resources :sessions
+    resources :sessions, except: :index
     resources :shops
     resources :courses_programs, except: :index
     resources :group_items
