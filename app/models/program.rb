@@ -54,6 +54,10 @@ class Program < ApplicationRecord
     end
   end
 
+  def future_sessions
+    sessions.future_end_date
+  end
+
   def active_product
     products&.last
   end

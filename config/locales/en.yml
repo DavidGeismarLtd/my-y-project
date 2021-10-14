@@ -115,6 +115,8 @@ en:
       endDate: End date
       argument_ids: Arguments
     program:
+      programs_skills: Skills
+      future_sessions: Future Sessions
       header_video: Video du header
       default_lms_image: Default image from LMS
       lms_title: LMS Title
