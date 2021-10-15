@@ -25,7 +25,7 @@ class Program < ApplicationRecord
   validate :limit_arguments
   has_and_belongs_to_many :arguments
   has_one_attached :image_cover
-  belongs_to :author
+  belongs_to :author, optional: true
   with_options(on: %i[published upcoming]) do |published|
     published.validates :duration_in_hours, presence: true
     published.validates_length_of :headline, minimum: 5, maximum: 200, allow_blank: false

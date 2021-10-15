@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_10_11_214859) do
+ActiveRecord::Schema.define(version: 2021_10_15_160852) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -97,7 +97,7 @@ ActiveRecord::Schema.define(version: 2021_10_11_214859) do
     t.string "icon"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.bigint "account_id"
+    t.bigint "account_id", null: false
     t.index ["account_id"], name: "index_arguments_on_account_id"
   end
 
@@ -122,7 +122,7 @@ ActiveRecord::Schema.define(version: 2021_10_11_214859) do
     t.datetime "updated_at", precision: 6, null: false
     t.string "email", default: "pedagogie@yunoo.com"
     t.boolean "featured", default: false
-    t.bigint "account_id"
+    t.bigint "account_id", null: false
     t.index ["account_id"], name: "index_authors_on_account_id"
   end
 
@@ -154,7 +154,7 @@ ActiveRecord::Schema.define(version: 2021_10_11_214859) do
     t.bigint "page_id"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.bigint "account_id"
+    t.bigint "account_id", null: false
     t.index ["account_id"], name: "index_editable_fields_on_account_id"
     t.index ["page_id"], name: "index_editable_fields_on_page_id"
   end
@@ -176,7 +176,7 @@ ActiveRecord::Schema.define(version: 2021_10_11_214859) do
   end
 
   create_table "global_configs", force: :cascade do |t|
-    t.bigint "account_id"
+    t.bigint "account_id", null: false
     t.jsonb "stripe_account", default: "{}", null: false
     t.jsonb "stripe_account_link", default: "{}", null: false
     t.text "learning_api_key_ciphertext"
@@ -279,7 +279,7 @@ ActiveRecord::Schema.define(version: 2021_10_11_214859) do
     t.date "upcoming_date"
     t.string "session_subscription_mode", default: "sliding"
     t.integer "program_recommandation_id"
-    t.bigint "account_id"
+    t.bigint "account_id", null: false
     t.string "default_lms_image_url"
     t.jsonb "default_lms_image", default: "{}", null: false
     t.string "lms_title"
@@ -304,8 +304,8 @@ ActiveRecord::Schema.define(version: 2021_10_11_214859) do
   create_table "registrations", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.datetime "closed_at"
-    t.bigint "session_id"
-    t.bigint "account_id"
+    t.bigint "session_id", null: false
+    t.bigint "account_id", null: false
     t.index ["account_id"], name: "index_registrations_on_account_id"
     t.index ["session_id"], name: "index_registrations_on_session_id"
     t.index ["user_id"], name: "index_registrations_on_user_id"
@@ -315,8 +315,8 @@ ActiveRecord::Schema.define(version: 2021_10_11_214859) do
     t.jsonb "lms_data", default: "{}", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.bigint "program_id"
-    t.bigint "account_id"
+    t.bigint "program_id", null: false
+    t.bigint "account_id", null: false
     t.index ["account_id"], name: "index_sessions_on_account_id"
     t.index ["lms_data"], name: "index_sessions_on_lms_data", using: :gin
     t.index ["program_id"], name: "index_sessions_on_program_id"
@@ -351,7 +351,7 @@ ActiveRecord::Schema.define(version: 2021_10_11_214859) do
     t.datetime "processed_at"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.bigint "account_id"
+    t.bigint "account_id", null: false
     t.jsonb "data", default: "{}", null: false
     t.index ["account_id"], name: "index_stripe_events_on_account_id"
     t.index ["data"], name: "index_stripe_events_on_data", using: :gin

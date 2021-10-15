@@ -5,6 +5,7 @@ class Author < ApplicationRecord
   acts_as_tenant(:account)
   belongs_to :account
   has_one_attached :avatar
+  has_many :programs, dependent: :nullify
   validates :first_name, :last_name, :bio, :email, presence: true
   validates_length_of :headline, maximum: 30, allow_blank: true
   validates :avatar, attached: true, content_type: %i[png jpg jpeg], size: {
