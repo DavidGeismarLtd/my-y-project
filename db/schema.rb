@@ -11,7 +11,6 @@
 # It's strongly recommended that you check this file into your version control system.
 
 ActiveRecord::Schema.define(version: 2021_10_11_214859) do
-
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -50,34 +49,6 @@ ActiveRecord::Schema.define(version: 2021_10_11_214859) do
     t.string "checksum", null: false
     t.datetime "created_at", null: false
     t.index ["key"], name: "index_active_storage_blobs_on_key", unique: true
-  end
-
-  create_table "administrators", force: :cascade do |t|
-    t.string "email", default: "", null: false
-    t.string "encrypted_password", default: "", null: false
-    t.string "reset_password_token"
-    t.datetime "reset_password_sent_at"
-    t.datetime "remember_created_at"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-    t.string "invitation_token"
-    t.datetime "invitation_created_at"
-    t.datetime "invitation_sent_at"
-    t.datetime "invitation_accepted_at"
-    t.integer "invitation_limit"
-    t.string "invited_by_type"
-    t.bigint "invited_by_id"
-    t.integer "invitations_count", default: 0
-    t.bigint "account_id"
-    t.string "first_name"
-    t.string "last_name"
-    t.boolean "email_recipient", default: false
-    t.index ["account_id"], name: "index_administrators_on_account_id"
-    t.index ["email"], name: "index_administrators_on_email", unique: true
-    t.index ["invitation_token"], name: "index_administrators_on_invitation_token", unique: true
-    t.index ["invited_by_id"], name: "index_administrators_on_invited_by_id"
-    t.index ["invited_by_type", "invited_by_id"], name: "index_administrators_on_invited_by_type_and_invited_by_id"
-    t.index ["reset_password_token"], name: "index_administrators_on_reset_password_token", unique: true
   end
 
   create_table "app_options", force: :cascade do |t|
@@ -152,6 +123,20 @@ ActiveRecord::Schema.define(version: 2021_10_11_214859) do
     t.boolean "featured", default: false
     t.bigint "account_id"
     t.index ["account_id"], name: "index_authors_on_account_id"
+  end
+
+  create_table "banners", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "shop_id", null: false
+    t.string "name"
+    t.string "status"
+    t.date "valid_from"
+    t.date "valid_until"
+    t.text "website_banner_text"
+    t.string "website_banner_color", default: "#4437C8"
+    t.string "website_banner_text_color", default: "#140027"
+    t.index ["account_id"], name: "index_banners_on_account_id"
+    t.index ["shop_id"], name: "index_banners_on_shop_id"
   end
 
   create_table "courses", force: :cascade do |t|
@@ -236,6 +221,34 @@ ActiveRecord::Schema.define(version: 2021_10_11_214859) do
     t.index ["lms_data"], name: "index_groups_on_lms_data", using: :gin
   end
 
+  create_table "marketing_actions", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "shop_id", null: false
+    t.string "name"
+    t.string "code"
+    t.string "type"
+    t.string "status", default: "inactive"
+    t.string "application_scope", default: "custom"
+    t.string "discount_type", default: "percentage"
+    t.integer "discount_value"
+    t.integer "quantity_emitted"
+    t.integer "quantity_remaining"
+    t.index ["account_id"], name: "index_marketing_actions_on_account_id"
+    t.index ["shop_id"], name: "index_marketing_actions_on_shop_id"
+  end
+
+  create_table "marketing_actions_items", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "shop_id", null: false
+    t.bigint "marketing_action_id", null: false
+    t.string "item_type"
+    t.integer "item_id"
+    t.integer "quantity_used"
+    t.index ["account_id"], name: "index_marketing_actions_items_on_account_id"
+    t.index ["marketing_action_id"], name: "index_marketing_actions_items_on_marketing_action_id"
+    t.index ["shop_id"], name: "index_marketing_actions_items_on_shop_id"
+  end
+
   create_table "pages", force: :cascade do |t|
     t.string "name"
     t.text "description"
@@ -316,6 +329,17 @@ ActiveRecord::Schema.define(version: 2021_10_11_214859) do
     t.index ["author_id"], name: "index_programs_on_author_id"
     t.index ["lms_data"], name: "index_programs_on_lms_data", using: :gin
     t.index ["program_recommandation_id"], name: "index_programs_on_program_recommandation_id"
+  end
+
+  create_table "programs_shops", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "program_id", null: false
+    t.bigint "shop_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["account_id"], name: "index_programs_shops_on_account_id"
+    t.index ["program_id"], name: "index_programs_shops_on_program_id"
+    t.index ["shop_id"], name: "index_programs_shops_on_shop_id"
   end
 
   create_table "programs_skills", force: :cascade do |t|
@@ -444,22 +468,43 @@ ActiveRecord::Schema.define(version: 2021_10_11_214859) do
   add_foreign_key "app_options_subscriptions", "accounts"
   add_foreign_key "app_options_subscriptions", "app_options"
   add_foreign_key "app_styles", "accounts"
+  add_foreign_key "arguments", "accounts"
+  add_foreign_key "authors", "accounts"
+  add_foreign_key "banners", "accounts"
+  add_foreign_key "banners", "shops"
   add_foreign_key "courses_programs", "courses"
   add_foreign_key "courses_programs", "programs"
+  add_foreign_key "editable_fields", "accounts"
   add_foreign_key "editable_fields", "pages"
+  add_foreign_key "global_configs", "accounts"
   add_foreign_key "group_items", "accounts"
   add_foreign_key "group_items", "groups"
   add_foreign_key "groups", "accounts"
+  add_foreign_key "marketing_actions", "accounts"
+  add_foreign_key "marketing_actions", "shops"
+  add_foreign_key "marketing_actions_items", "accounts"
+  add_foreign_key "marketing_actions_items", "marketing_actions"
+  add_foreign_key "marketing_actions_items", "shops"
   add_foreign_key "payment_transactions", "accounts"
   add_foreign_key "payment_transactions", "shops"
   add_foreign_key "plans_subscriptions", "accounts"
   add_foreign_key "plans_subscriptions", "plans"
+  add_foreign_key "programs", "accounts"
+  add_foreign_key "programs", "authors"
+  add_foreign_key "programs_shops", "accounts"
+  add_foreign_key "programs_shops", "programs"
+  add_foreign_key "programs_shops", "shops"
   add_foreign_key "programs_skills", "accounts"
   add_foreign_key "programs_skills", "programs"
   add_foreign_key "programs_skills", "skills"
+  add_foreign_key "registrations", "accounts"
+  add_foreign_key "registrations", "sessions"
   add_foreign_key "registrations", "users"
+  add_foreign_key "sessions", "accounts"
+  add_foreign_key "sessions", "programs"
   add_foreign_key "shops", "accounts"
   add_foreign_key "skills", "accounts"
+  add_foreign_key "stripe_events", "accounts"
   add_foreign_key "tickets", "programs"
   add_foreign_key "tickets", "users"
 end
