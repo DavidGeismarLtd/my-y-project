@@ -10,7 +10,11 @@ module Register
     end
 
     def create
-      @account = Account.find_by(subdomain: account_params[:subdomain]) || Account.new(account_params)
+      if Account.find_by(subdomain: account_params[:subdomain])
+        flash[:error] = 'Subdomain already taken'
+        render :new
+      end
+      @account = Account.new(account_params)
       plan = Plan.find_by_name('premium')
       return unless plan
 

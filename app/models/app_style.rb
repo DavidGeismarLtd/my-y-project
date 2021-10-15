@@ -15,6 +15,7 @@ class AppStyle < ApplicationRecord
   end
 
   def check_record
-    errors[:base] << 'Seulement un seul style possible' if AppStyle.find_by(account_id: account_id)
+    logger.debug "set_account account: #{account_id}"
+    errors[:base] << 'Seulement un seul style possible' if AppStyle.exists?(account_id: account_id)
   end
 end

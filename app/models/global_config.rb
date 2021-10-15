@@ -35,6 +35,6 @@ class GlobalConfig < ApplicationRecord
   private
 
   def check_record
-    errors[:base] << 'You can only have one active Global config' if GlobalConfig.find_by(account_id: account_id)
+    errors[:base] << 'You can only have one active Global config' if GlobalConfig.exists?(account_id: account_id)
   end
 end

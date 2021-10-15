@@ -43,12 +43,12 @@ class PlansSubscriptionsController < ApplicationController
   end
 
   def set_account
-    @account = Account.find_by(id: params[:account_id])
+    @account = Account.find(params[:account_id])
     logger.debug "set_account account: #{@account.attributes.inspect}"
   end
 
   def set_plan
-    @plan = Plan.find_by(id: params[:plan_id])
+    @plan = Plan.find(params[:plan_id])
   end
 
   def create_subscription
