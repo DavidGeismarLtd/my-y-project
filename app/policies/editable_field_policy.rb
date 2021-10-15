@@ -9,6 +9,6 @@ class EditableFieldPolicy
   end
 
   def update?
-    @user.admin? && @user.account == @record.account
+    user.super_admin? || (@user.admin? && @user.account == @record.account)
   end
 end
