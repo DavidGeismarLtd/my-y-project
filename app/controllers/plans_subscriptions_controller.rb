@@ -5,20 +5,22 @@ class PlansSubscriptionsController < ApplicationController
 
   def success_redirect
     # in staging we create test account, in prod prod account
-    Stripe.api_key = stripe_platform_secret_key
+    ActsAsTenant.without_tenant do
+      Stripe.api_key = stripe_platform_secret_key
 
-    return unless @plan && @account
+      return unless @plan && @account
 
-    puts "Mandate: #{gcl_redirect_flow.links.mandate}"
-    # Save this mandate ID for the next section.
-    puts "Customer: #{gcl_redirect_flow.links.customer}"
-    # 40 - 1
-    # Display a confirmation page to the customer, telling them their Direct Debit has been
-    # set up. You could build your own, or use ours, which shows all the relevant
-    # information and is translated into all the languages we support.
-    puts "Confirmation URL: #{gcl_redirect_flow.confirmation_url}"
-    create_subscription
-    redirect_to gcl_redirect_flow.confirmation_url
+      puts "Mandate: #{gcl_redirect_flow.links.mandate}"
+      # Save this mandate ID for the next section.
+      puts "Customer: #{gcl_redirect_flow.links.customer}"
+      # 40 - 1
+      # Display a confirmation page to the customer, telling them their Direct Debit has been
+      # set up. You could build your own, or use ours, which shows all the relevant
+      # information and is translated into all the languages we support.
+      puts "Confirmation URL: #{gcl_redirect_flow.confirmation_url}"
+      create_subscription
+      redirect_to gcl_redirect_flow.confirmation_url
+    end
   end
 
   private
