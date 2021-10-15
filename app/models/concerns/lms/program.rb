@@ -81,7 +81,6 @@ module Lms
             existing_course_program.update(position: index)
             next
           end
-
           ::CoursesProgram.create(
             position: index,
             yunoo_title: course.name,

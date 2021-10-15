@@ -1,9 +1,9 @@
 module CourseHelper
   def preview_classes(course)
     if course.preview_video_url.present?
-      'open-modal cursor-pointer video-preview-modal-open light-bg-primary flex justify-between items-center video-preview-modal-open'
+      'open-modal cursor-pointer video-preview-modal-open medium-bg-primary flex justify-between items-center video-preview-modal-open'
     else
-      'bg-gray-200'
+      'light-bg-primary'
     end
   end
 

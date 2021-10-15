@@ -12,7 +12,7 @@ class Account < ApplicationRecord
   belongs_to :account_owner, foreign_key: :account_owner_id, class_name: 'AccountOwner', inverse_of: 'ownable_account', optional: true
   validates :subdomain, presence: true, format: /\A[a-zA-Z0-9]+[a-zA-Z0-9-._]*[a-zA-Z0-9]+\z/, uniqueness: { scope: :domain }
   validates :name, presence: true, uniqueness: true
-  validates :email, presence: true, uniqueness: true, format: Devise.email_regexp
+  validates :email, presence: true, format: Devise.email_regexp
   enum status: { created: 'created', deployed: 'deployed' }
   enum stripe_payment_mode: { test: 'test', live: 'live' }, _prefix: :stripe_payment_mode
   enum stripe_account_mode: { test: 'test', live: 'live' }, _prefix: :stripe_account_mode

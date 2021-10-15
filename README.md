@@ -1,4 +1,7 @@
 # README
+# yarn
+- install node < v15
+- yarn install
 # Setup on your locale machine
 
 - Install the gems using `bundle install`.
@@ -92,3 +95,7 @@ Add custom valid callback url for different providers (facebook, google)
 - I can buy a program in any of the modes (session selectable - auto)
 # how to add ssl for a new custom domain
 https://stackoverflow.com/questions/36851571/how-do-you-install-a-letsencrypt-ssl-certificate-on-heroku
+
+#creating a new demo_account
+
+bundle exec rake accounts:create_demo_account\["boutique"\]

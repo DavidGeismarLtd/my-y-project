@@ -12,8 +12,10 @@ class ProgramDashboard < Administrate::BaseDashboard
     author: Field::BelongsTo,
     products: Field::HasMany,
     courses_programs: Field::HasMany,
+    header_video: Field::String,
     programs_skills: Field::HasMany,
     id: Field::Number,
+    future_sessions: Field::HasMany.with_options(sort_by: :id, class_name: 'Session'),
     yunoo_title: Field::String.with_options({
                                               yunoo_title: true
                                             }),
@@ -69,6 +71,7 @@ class ProgramDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
     yunoo_title
+    header_video
     lms_title
     present_publication_status
     image_cover
@@ -87,6 +90,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     present_active_product
     courses_programs
     programs_skills
+    future_sessions
   ].freeze
 
   # FORM_ATTRIBUTES
@@ -105,6 +109,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     session_subscription_mode
     upcoming_date
     program_recommandation
+    header_video
   ].freeze
 
   # COLLECTION_FILTERS

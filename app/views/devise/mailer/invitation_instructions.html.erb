@@ -4,7 +4,7 @@
 %>
 <p><%= I18n.t('mailers.hello', identifier: @resource.email) %></p>
   <!-- resource is a invited client -->
-<% if @resource.is_a?(User) %>
+<% if @resource.customer? %>
   <%= raw I18n.t(
         'mailers.invitation_instructions.user.content_html',
         account_name: @resource.account.name.capitalize
@@ -20,7 +20,6 @@
 <% elsif @resource.account_owner? %>
   <%= raw I18n.t(
         "mailers.invitation_instructions.administrator.congrats_html",
-        plan: @resource.ownable_account.plans.first.name,
         site_url: programs_url(
           subdomain: @resource.ownable_account.subdomain
         )
@@ -32,7 +31,7 @@
           ) %>
       <%= link_to(
             I18n.t("mailers.link"),
-            @resource.ownable_account.global_config.stripe_account_link["url"]
+            @resource.account.global_config.stripe_account_link["url"]
           )
         %>.</p>
   <% end %>

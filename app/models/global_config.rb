@@ -5,7 +5,7 @@ class GlobalConfig < ApplicationRecord
   encrypts :learning_company_id
   encrypts :learning_api_key
   encrypts :learning_sso_secret
-  validates_format_of :lms_base_url, with: %r{.*/\z}
+  validates_format_of :lms_base_url, with: %r{.*/\z}, allow_blank: true
   belongs_to :account
   delegate :active_plan, to: :account
 

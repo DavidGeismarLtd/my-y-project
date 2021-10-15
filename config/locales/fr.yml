@@ -1,4 +1,10 @@
 fr:
+  embedded_videos:
+    wrong_format: Le format de cette vidéo n'est pas supporté. Providers supportés Vimeo, Youtube
+    youtube:
+      wrong_format: Le format de l'url embedd youtube doit être https://www.youtube.com/embed/
+    vimeo:
+      wrong_format: Le format de l'url embedd vimeo doit être https://player.vimeo.com/
   user:
     delete:
       cta: Supprimer votre compte
@@ -164,6 +170,8 @@ fr:
       endDate: Date de fin
       argument_ids: Arguments
     program:
+      programs_skills: Compétences
+      future_sessions: Sessions Futures
       no_available_open_session: Il n'y a aucune session qui correspond au mode choisi
       open_for_registrations_session_presenter: Vos clients seront ajoutés à la session
       default_lms_image: Image par défaut (LMS)
@@ -237,7 +245,7 @@ fr:
       program_id: Parcours
       course_id: Module
       yunoo_title: Titre Yunoo
-      preview_video_url: Preview vidéo (URL embed youtube)
+      preview_video_url: Preview vidéo (URL embed youtube ou vimeo)
     product:
       price: Prix (en unité)
       deprecated: Obsolète
@@ -534,7 +542,7 @@ fr:
             subtitle: Il n'y a pas encore de formations disponibles
             message: Revenez nous voir plus tard pour découvrir les formations proposées.
       show:
-        program_duration: (%{ hours } h. total)
+        program_duration: (%{hours} h. total)
         indicative_price: Ce prix est indicatif et peut varier en fonction des différentes sessions proposées
         select_session:
           label: Veuillez selectionner une session

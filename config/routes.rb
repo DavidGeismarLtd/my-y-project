@@ -18,10 +18,7 @@ Rails.application.routes.draw do
     mount Sidekiq::Web, at: '/sidekiq'
     # get '/', to: redirect(ENV['MARKETING_SITE'], status: 302)
     namespace :register do
-      resources :account_infos, only: %i[new create], path: ''
-      resources :account_plans, only: %i[new create]
-      resources :account_options, only: %i[new]
-      resources :accounts, only:  [:create]
+      resources :accounts, only: %i[new create], path: ''
     end
 
     get 'subscriptions/success', to: 'plans_subscriptions#success_redirect'
@@ -32,7 +29,7 @@ Rails.application.routes.draw do
       post '/import_360', on: :collection, action: :import_360
       delete :image_cover, on: :member, action: :destroy_image_cover
     end
-    resources :sessions
+    resources :sessions, except: :index
     resources :shops
     resources :courses_programs, except: :index
     resources :group_items
