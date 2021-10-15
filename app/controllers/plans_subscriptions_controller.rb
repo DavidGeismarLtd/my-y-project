@@ -123,7 +123,7 @@ class PlansSubscriptionsController < ApplicationController
           # Mandate ID from the last section
         },
         metadata: {
-          subscription_number: 'ABC1234'
+          subscription_number: "sub-#{account.name.undescore}-#{account.id}"
         }
       },
       headers: {
