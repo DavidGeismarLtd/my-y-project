@@ -7,8 +7,9 @@ module MailerHelper
           else
             CLOUDINARY_LOGO_URL
           end
-    url = CLOUDINARY_LOGO_URL if resource.account_owner?
-
+    unless resource.is_a?(Ticket)
+      url = CLOUDINARY_LOGO_URL if resource.account_owner?
+    end
     image_tag(url, height: '50px')
   end
 
