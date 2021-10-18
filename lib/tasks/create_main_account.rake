@@ -56,7 +56,11 @@ namespace :accounts do
     AppStyle.create!(
       account_id: demo_account.id
     )
-
+    
+    PlansSubscription.create(
+      plan: Plan.find_by_name('premium'),
+      account: demo_account
+    )
     GlobalConfig.create!(
       account_id: demo_account.id,
       stripe_account: {
