@@ -17,7 +17,7 @@
     <!-- En tête ---->
     <div class="w-full lg:w-2/3 pr-4 order-1">
       <div class="rounded-lg overflow-hidden mb-8 pb-red-500 pb-64 relative">
-        <% if @program.header_video %>
+        <% if @program.header_video.present? %>
           <%= render 'header_video' %>
         <% else %>
           <%= render 'header_image' %>
