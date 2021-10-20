@@ -55,6 +55,7 @@ Rails.application.routes.draw do
   end
 
   resources :stripe_sessions, only: [:create]
+  resources :invoices, only: [:index, :show]
 
   root to: 'programs#index'
   devise_for(

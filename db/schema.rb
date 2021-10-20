@@ -217,6 +217,36 @@ ActiveRecord::Schema.define(version: 2021_11_07_225723) do
     t.index ["lms_data"], name: "index_groups_on_lms_data", using: :gin
   end
 
+  create_table "invoice_items", force: :cascade do |t|
+    t.string "name"
+    t.string "description"
+    t.decimal "unit_price"
+    t.integer "qty"
+    t.decimal "vat_rate"
+    t.bigint "invoice_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["invoice_id"], name: "index_invoice_items_on_invoice_id"
+  end
+
+  create_table "invoices", force: :cascade do |t|
+    t.string "company_name"
+    t.string "to_full_name"
+    t.string "to_address"
+    t.string "to_email"
+    t.string "to_phone"
+    t.string "status"
+    t.string "vat_number"
+    t.decimal "vat_rate"
+    t.decimal "discount"
+    t.bigint "user_id", null: false
+    t.bigint "account_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["account_id"], name: "index_invoices_on_account_id"
+    t.index ["user_id"], name: "index_invoices_on_user_id"
+  end
+
   create_table "pages", force: :cascade do |t|
     t.string "name"
     t.text "description"
@@ -436,6 +466,9 @@ ActiveRecord::Schema.define(version: 2021_11_07_225723) do
   add_foreign_key "group_items", "accounts"
   add_foreign_key "group_items", "groups"
   add_foreign_key "groups", "accounts"
+  add_foreign_key "invoice_items", "invoices"
+  add_foreign_key "invoices", "accounts"
+  add_foreign_key "invoices", "users"
   add_foreign_key "payment_transactions", "accounts"
   add_foreign_key "payment_transactions", "shops"
   add_foreign_key "plans_subscriptions", "accounts"

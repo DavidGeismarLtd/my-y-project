@@ -47,6 +47,7 @@ class Customer < User
   include Lms::User
   has_many :tickets, dependent: :nullify, foreign_key: 'user_id'
   has_many :registrations, dependent: :destroy, foreign_key: 'user_id'
+  has_many :invoices
 
   def lms_email_alias
     alias_key = "##{account.name.gsub(/[^0-9A-Za-z]/, '')&.downcase}"
