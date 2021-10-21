@@ -3,12 +3,26 @@ class OrderFulfillmentMailer < ApplicationMailer
   RECEIVER_EMAIL = 'contact@yunoo.io'.freeze
   default from: RECEIVER_EMAIL
 
-  def confirm(order)
-    @program = Product.find(order[:product_id]).item
-    @order = order
+  def confirm
+    invoice = Invoice.find(invoice)
+    attachments['invoice.pdf'] = WickedPdf.new.pdf_from_string(
+      render_to_string(
+        pdf: "Invoice No. #{invoice.id}",
+        page_size: 'A4',
+        template: 'invoices/show.html.erb',
+        layout: 'pdf.html',
+        orientation: 'Landscape',
+        lowquality: true,
+        zoom: 1,
+        dpi: 75,
+        locals: {
+          invoice: invoice
+        }
+      )
+    )
     logger.info 'sending order confirmation email...'
     mail(
-      to: order[:email],
+      to: params[:customer_email],
       subject: 'Votre commande a bien été traitée, voici votre confirmation'
     )
   end

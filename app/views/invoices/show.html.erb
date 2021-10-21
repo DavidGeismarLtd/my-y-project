@@ -99,12 +99,14 @@
         <table>
           <tr>
             <td class="title">
-              <img src="https://www.sparksuite.com/images/logo.png" style="width: 100%; max-width: 300px" />
+              <% if invoice.account.app_style&.app_logo&.attached? %>
+                <%= cl_image_tag(url_for(invoice.account.app_style.app_logo), style: "width: 100%; max-width: 300px") %>
+              <% end %>
             </td>
 
             <td>
-              Invoice #: <%= @invoice.id %><br />
-              Created: <%= @invoice.created_at.strftime('%d/%m/%Y') %><br />
+              Invoice #: <%= invoice.id %><br />
+              Created: <%= invoice.created_at.strftime('%d/%m/%Y') %><br />
             </td>
           </tr>
         </table>
@@ -116,17 +118,19 @@
         <table>
           <tr>
             <td>
-              <%= @account.name %><br />
-              <%# address %>
-              12345 Sunny Road<br />
-              Sunnyville, CA 12345
+              <%= invoice.from_company_name %><br />
+              <%= invoice.from_line_1 %><br />
+              <%= invoice.from_line_2 %><br />
+              <%= invoice.from_city %> <%= invoice.from_postal_code %><br />
+              <%= invoice.from_country %>
             </td>
 
             <td>
-              <%# compnay or user name %>
-              Acme Corp.<br />
-              John Doe<br />
-              <%= @invoice.from_email %>
+              <%= invoice.to_full_name %><br />
+              <%= invoice.to_line_1 %><br />
+              <%= invoice.to_line_2 %><br />
+              <%= invoice.to_city %> <%= invoice.to_postal_code %><br />
+              <%= invoice.to_country %>
             </td>
           </tr>
         </table>
@@ -147,14 +151,15 @@
 
     <tr class="heading">
       <td>Item</td>
-
-      <td>Price</td>
+      <td>Quantity</td>
+      <td>Subtotal</td>
     </tr>
-    <% @invoice.invoice_items.each do |invoice_item| %>
+
+    <% invoice.invoice_items.each do |invoice_item| %>
       <tr class="item">
         <td><%= invoice_item.description %></td>
-
-        <td><%= invoice_item.total_price %></td>
+        <td><%= invoice_item.quantity %></td>
+        <td><%= humanized_money_with_symbol(invoice_item.amount_subtotal) %></td>
       </tr>
     <% end %>
     <%# <tr class="item last">
@@ -166,7 +171,7 @@
     <tr class="total">
       <td></td>
 
-      <td>Total: $385.00</td>
+      <td>Total: <%= humanized_money_with_symbol(invoice.amount_total) %></td>
     </tr>
   </table>
 </div>

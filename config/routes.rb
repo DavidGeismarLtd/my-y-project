@@ -47,6 +47,7 @@ Rails.application.routes.draw do
     resources :users
     resources :accounts
     resources :shops
+    resources :billing_details
     root to: 'customers#index'
   end
 

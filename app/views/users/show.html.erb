@@ -2,6 +2,12 @@
 <div class="boxed">
   <h1 class="heading1"><%= current_user.first_name %> <%= current_user.last_name %></h1>
   <p class='mb-6 text-lg'>email : <%= current_user.email %></p>
+  <% if current_user.invoices.any? %>
+    <h3 class="heading3 underline mb-2"><%= I18n.t('views.users.show.invoices') %></h3>
+    <% current_user.invoices.each do |invoice| %>
+      <%= link_to 'DOWNLOAD PDF', invoice_path(invoice, format: :pdf) %>
+    <% end %>
+  <% end %>
   <% if current_user.registrations.any? %>
     <h3 class="heading3 underline mb-2"><%= I18n.t('views.users.show.heading') %></h3>
   <% end %>

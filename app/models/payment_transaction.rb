@@ -26,4 +26,6 @@ class PaymentTransaction < ApplicationRecord
   acts_as_tenant(:account)
   belongs_to :account
   belongs_to :shop
+  belongs_to :user
+  has_one :invoice
 end

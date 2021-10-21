@@ -9,9 +9,10 @@
 
 # TODO: should be completely rethought to handle product session and default product
 class OrderFulfillment
-  def initialize(checkout_session, stripe_event)
+  def initialize(checkout_session, stripe_event, payment_transaction)
     self.checkout_session = checkout_session
     self.stripe_event = stripe_event
+    self.payment_transaction = payment_transaction
   end
 
   class << self
@@ -20,7 +21,7 @@ class OrderFulfillment
     end
   end
 
-  attr_accessor :checkout_session, :stripe_event
+  attr_accessor :checkout_session, :stripe_event, :payment_transaction
 
   def perform
     user = Customer.find(checkout_session.metadata[:user_id])
@@ -31,7 +32,8 @@ class OrderFulfillment
       checkout_session,
       shop,
       user,
-      user.account.stripe_account['id']
+      user.account.stripe_account['id'],
+      payment_transaction
     ).perform
     # if user is not first_time buyer
     if user.learning_360_id

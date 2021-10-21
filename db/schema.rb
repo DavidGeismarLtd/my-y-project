@@ -133,6 +133,21 @@ ActiveRecord::Schema.define(version: 2021_11_07_225723) do
     t.index ["account_id"], name: "index_authors_on_account_id"
   end
 
+  create_table "billing_details", force: :cascade do |t|
+    t.boolean "send_invoice_after_checkout", default: false
+    t.string "company_name"
+    t.string "line_1_address"
+    t.string "line_2_address"
+    t.string "city"
+    t.string "country"
+    t.string "email"
+    t.string "postal_code"
+    t.bigint "account_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["account_id"], name: "index_billing_details_on_account_id"
+  end
+
   create_table "courses", force: :cascade do |t|
     t.jsonb "lms_data", default: "{}", null: false
     t.datetime "created_at", precision: 6, null: false
@@ -218,10 +233,10 @@ ActiveRecord::Schema.define(version: 2021_11_07_225723) do
   end
 
   create_table "invoice_items", force: :cascade do |t|
-    t.string "name"
     t.string "description"
-    t.decimal "unit_price"
-    t.integer "qty"
+    t.integer "amount_subtotal_cents"
+    t.string "currency"
+    t.integer "quantity"
     t.decimal "vat_rate"
     t.bigint "invoice_id", null: false
     t.datetime "created_at", precision: 6, null: false
@@ -230,20 +245,34 @@ ActiveRecord::Schema.define(version: 2021_11_07_225723) do
   end
 
   create_table "invoices", force: :cascade do |t|
-    t.string "company_name"
+    t.string "from_company_name"
+    t.string "from_line_1"
+    t.string "from_line_2"
+    t.string "from_city"
+    t.string "from_country"
+    t.string "from_postal_code"
+    t.string "from_email"
     t.string "to_full_name"
-    t.string "to_address"
+    t.string "to_line_1"
+    t.string "to_line_2"
+    t.string "to_city"
+    t.string "to_country"
+    t.string "to_postal_code"
     t.string "to_email"
     t.string "to_phone"
     t.string "status"
-    t.string "vat_number"
-    t.decimal "vat_rate"
-    t.decimal "discount"
+    t.string "tax_number"
+    t.integer "amount_tax_cents"
+    t.integer "amount_subtotal_cents"
+    t.integer "amount_total_cents"
+    t.string "currency"
     t.bigint "user_id", null: false
+    t.bigint "payment_transaction_id", null: false
     t.bigint "account_id", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.index ["account_id"], name: "index_invoices_on_account_id"
+    t.index ["payment_transaction_id"], name: "index_invoices_on_payment_transaction_id"
     t.index ["user_id"], name: "index_invoices_on_user_id"
   end
 
@@ -266,8 +295,10 @@ ActiveRecord::Schema.define(version: 2021_11_07_225723) do
     t.integer "amount"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.bigint "user_id"
     t.index ["account_id"], name: "index_payment_transactions_on_account_id"
     t.index ["shop_id"], name: "index_payment_transactions_on_shop_id"
+    t.index ["user_id"], name: "index_payment_transactions_on_user_id"
   end
 
   create_table "plans", force: :cascade do |t|
@@ -458,6 +489,7 @@ ActiveRecord::Schema.define(version: 2021_11_07_225723) do
   add_foreign_key "app_styles", "accounts"
   add_foreign_key "arguments", "accounts"
   add_foreign_key "authors", "accounts"
+  add_foreign_key "billing_details", "accounts"
   add_foreign_key "courses_programs", "courses"
   add_foreign_key "courses_programs", "programs"
   add_foreign_key "editable_fields", "accounts"
@@ -468,6 +500,7 @@ ActiveRecord::Schema.define(version: 2021_11_07_225723) do
   add_foreign_key "groups", "accounts"
   add_foreign_key "invoice_items", "invoices"
   add_foreign_key "invoices", "accounts"
+  add_foreign_key "invoices", "payment_transactions"
   add_foreign_key "invoices", "users"
   add_foreign_key "payment_transactions", "accounts"
   add_foreign_key "payment_transactions", "shops"

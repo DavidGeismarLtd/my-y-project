@@ -1,22 +1,23 @@
 class InvoiceCreationService
   attr_reader :checkout_session, :shop, :stripe_connected_account_id, :user
 
-  def initialize(checkout_session, shop, user, stripe_connected_account_id)
+  def initialize(checkout_session, shop, user, stripe_connected_account_id, payment_transaction)
     @checkout_session = checkout_session
     @user = user
+    @account = user.account
     @shop = shop
     @stripe_connected_account_id = stripe_connected_account_id
+    @payment_transaction = payment_transaction
+    @stripe_customer = Stripe::Customer.retrieve(
+      checkout_session.customer,
+      stripe_connected_account_header
+    )
   end
 
   def perform
     create_invoice
     create_invoice_items
-
-    # Stripe::Invoice.create({
-    #                         customer: checkout_session.customer,
-    #                         description: "Invoice for #{user.full_name}"
-    #                       },
-    #                       stripe_connected_account_header)
+    OrderFulfillmentMailer.with(customer_email: @user.email).confirm
   end
 
   private
@@ -24,9 +25,28 @@ class InvoiceCreationService
   def create_invoice
     # for address get_stripe customer
     @invoice = @user.invoices.build(
-      to_email: checkout_session.customer_email,
-      to_full_name: @user.full_name,
-      account_id: @user.account.id
+      account_id: @account.id,
+      payment_transaction_id: @payment_transaction.id,
+      from_company_name: @account.billing_detail.company_name,
+      from_line_1: @account.billing_detail.line_1_address,
+      from_line_2: @account.billing_detail.line_2_address,
+      from_city: @account.billing_detail.city,
+      from_postal_code: @account.billing_detail.postal_code,
+      from_country: @account.billing_detail.country,
+      from_email: @account.billing_detail.email,
+      # invoice_number:
+      to_email: @stripe_customer.email,
+      to_full_name: @stripe_customer.name,
+      to_city: @stripe_customer.address.city,
+      to_country: @stripe_customer.address.country,
+      to_line_1: @stripe_customer.address.line1,
+      to_line_2: @stripe_customer.address.line2,
+      to_postal_code: @stripe_customer.address.postal_code,
+      tax_number: @checkout_session.customer_details.tax_ids&.first&.value,
+      amount_subtotal_cents: @checkout_session.amount_subtotal,
+      amount_total_cents: @checkout_session.amount_total,
+      amount_tax_cents: @checkout_session.total_details.amount_tax,
+      currency: @checkout_session.currency
     )
     @invoice.save!
   end
@@ -57,21 +77,11 @@ class InvoiceCreationService
 
   def create_invoice_item(line_item)
     @invoice.invoice_items.create!(
-      name: line_item['description'],
-      price: line_item['amount_subtotal'],
-      qty: 1
+      amount_subtotal: line_item.amount_subtotal,
+      description: line_item.description,
+      currency: line_item.currency,
+      quantity: line_item.quantity
     )
-    # Stripe::InvoiceItem.create(
-    #   {
-    #     unit_amount: line_item['amount_subtotal'],
-    #     quantity: 1,
-    #     description: line_item['description'],
-    #     customer: checkout_session.customer,
-    #     currency: shop.currency,
-    #     tax_rates: applicable_tax_rate_ids
-    #   },
-    #   stripe_connected_account_header
-    # )
   end
 
   def applicable_tax_rate_ids
@@ -81,15 +91,7 @@ class InvoiceCreationService
       { stripe_account: stripe_connected_account_id }
     )['data']
     tax_rates.map do |tax_rate|
-      tax_rate.id if tax_rate['country'] == customer_country
+      tax_rate.id if tax_rate['country'] == @stripe_customer.address.country
     end.compact
-  end
-
-  def customer_country
-    @customer ||= Stripe::Customer.retrieve(
-      checkout_session.customer,
-      stripe_connected_account_header
-    )
-    @customer.address['country']
   end
 end

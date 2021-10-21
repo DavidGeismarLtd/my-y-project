@@ -11,7 +11,10 @@ class InvoicesController < ApplicationController
                orientation: 'Landscape',
                lowquality: true,
                zoom: 1,
-               dpi: 75
+               dpi: 75,
+               locals: {
+                 invoice: @invoice
+               }
       end
     end
   end
