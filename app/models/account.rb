@@ -35,8 +35,7 @@ class Account < ApplicationRecord
   has_many :editable_fields, dependent: :destroy
   has_many :users, dependent: :destroy
   has_many :customers, dependent: :destroy
-  delegate :lms_client, to: :global_config
-  delegate :stripe_account, to: :global_config
+  delegate :lms_client, :google_analytics_account_id, :google_analytics_measurement_id, :stripe_account, to: :global_config
 
   PLANS.each do |plan|
     define_method("is_#{plan}?") do
