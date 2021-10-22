@@ -2,7 +2,7 @@
 
 FactoryBot.define do
   factory :program do
-    sequence(:title) { |n| "Formation #{n}" }
+    sequence(:yunoo_title) { |n| "Formation #{n}" }
     author
     account
     session_subscription_mode { 'sliding' }

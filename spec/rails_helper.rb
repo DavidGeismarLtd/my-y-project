@@ -105,5 +105,10 @@ RSpec.configure do |config|
   config.include Devise::Test::ControllerHelpers, type: :view
   config.include(Shoulda::Matchers::ActiveModel, type: :model)
   config.include(Shoulda::Matchers::ActiveRecord, type: :model)
+  config.include(ActionDispatch::TestProcess::FixtureFile)
 end
 FactoryBot.find_definitions
+# spec/rails_helper.rb
+FactoryBot::SyntaxRunner.class_eval do
+  include ActionDispatch::TestProcess
+end
