@@ -58,9 +58,7 @@ class ProgramDashboard < Administrate::BaseDashboard
   COLLECTION_ATTRIBUTES = %i[
     image_cover
     yunoo_title
-    lms_title
     author
-    program_recommandation
     present_publication_status
     present_session_subscription_mode
     upcoming_date
