@@ -16,7 +16,9 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     lms_base_url: Field::String,
     account_owner: Field::String,
     account_name: Field::String,
-    account_subdomain: Field::String
+    account_subdomain: Field::String,
+    google_analytics_measurement_id: Field::String,
+    google_analytics_account_id: Field::String
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -38,6 +40,8 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     account_owner
     account_name
     account_subdomain
+    google_analytics_measurement_id
+    google_analytics_account_id
   ].freeze
 
   # FORM_ATTRIBUTES
@@ -48,6 +52,8 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     learning_company_id
     lms_base_url
     learning_sso_secret
+    google_analytics_measurement_id
+    google_analytics_account_id
   ].freeze
 
   # COLLECTION_FILTERS

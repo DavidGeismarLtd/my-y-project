@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_10_15_160852) do
+ActiveRecord::Schema.define(version: 2021_10_22_125722) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -26,7 +26,7 @@ ActiveRecord::Schema.define(version: 2021_10_15_160852) do
     t.string "status", default: "created"
     t.string "stripe_payment_mode", default: "test"
     t.string "stripe_account_mode", default: "live"
-    t.string "google_analytics_measurement_id"
+    t.string "yunoo_google_analytics_measurement_id"
     t.index ["account_owner_id"], name: "index_accounts_on_account_owner_id"
     t.index ["subdomain", "domain"], name: "index_accounts_on_subdomain_and_domain", unique: true
   end
@@ -183,6 +183,8 @@ ActiveRecord::Schema.define(version: 2021_10_15_160852) do
     t.text "learning_company_id_ciphertext"
     t.text "learning_sso_secret_ciphertext"
     t.string "lms_base_url"
+    t.string "google_analytics_measurement_id"
+    t.string "google_analytics_account_id"
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
