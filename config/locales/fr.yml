@@ -445,6 +445,19 @@ fr:
   callback_form_submission:
     success: 'Votre message a bien été envoyé à notre équipe, nous reviendrons vers vous rapidement'
   views:
+    invoices:
+      show:
+        title: Facture
+        tax_number: Numéro de TVA
+        created_at: Émise le
+        payment_method:
+          label: Méthode de paiement
+          card: Carte
+        header:
+          item: Désignation
+          quantity: Quantité
+          subtotal: Montant (HT)
+        total: Total
     privacy_policy: Politique de confidentialité
     thank_you:
       title: Merci

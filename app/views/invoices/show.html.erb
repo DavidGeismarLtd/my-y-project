@@ -105,8 +105,8 @@
             </td>
 
             <td>
-              Invoice #: <%= invoice.id %><br />
-              Created: <%= invoice.created_at.strftime('%d/%m/%Y') %><br />
+              <%= I18n.t('views.invoices.show.title') %> <%= invoice.id %><br />
+              <%= I18n.t('views.invoices.show.created_at') %> : <%= invoice.created_at.strftime('%d/%m/%Y') %><br />
             </td>
           </tr>
         </table>
@@ -120,7 +120,9 @@
             <td>
               <%= invoice.from_company_name %><br />
               <%= invoice.from_line_1 %><br />
-              <%= invoice.from_line_2 %><br />
+              <% if invoice.from_line_2.present? %>
+                <%= invoice.from_line_2 %><br />
+              <% end %>
               <%= invoice.from_city %> <%= invoice.from_postal_code %><br />
               <%= invoice.from_country %>
             </td>
@@ -128,9 +130,14 @@
             <td>
               <%= invoice.to_full_name %><br />
               <%= invoice.to_line_1 %><br />
-              <%= invoice.to_line_2 %><br />
+              <% if invoice.to_line_2.present? %>
+                <%= invoice.to_line_2 %><br />
+              <% end %>
               <%= invoice.to_city %> <%= invoice.to_postal_code %><br />
-              <%= invoice.to_country %>
+              <%= invoice.to_country %><br />
+              <% if invoice.tax_number.present? %>
+                <%= I18n.t('views.invoices.show.tax_number')  %> <%= invoice.tax_number %>
+              <% end %>
             </td>
           </tr>
         </table>
@@ -138,40 +145,33 @@
     </tr>
 
     <tr class="heading">
-      <td>Payment Method</td>
-
-      <td>Check #</td>
+      <td><%= I18n.t('views.invoices.show.payment_method.label') %> : <%= I18n.t('views.invoices.show.payment_method.card') %></td>
     </tr>
 
-    <tr class="details">
+    <!-- <tr class="details">
       <td>Check</td>
 
-      <td>1000</td>
-    </tr>
+      <td>1000</td> -->
+    <!-- </tr> -->
 
     <tr class="heading">
-      <td>Item</td>
-      <td>Quantity</td>
-      <td>Subtotal</td>
+      <td><%= I18n.t('views.invoices.show.header.item') %></td>
+      <td><%= I18n.t('views.invoices.show.header.quantity') %></td>
+      <td><%= I18n.t('views.invoices.show.header.subtotal') %></td>
     </tr>
 
     <% invoice.invoice_items.each do |invoice_item| %>
       <tr class="item">
         <td><%= invoice_item.description %></td>
         <td><%= invoice_item.quantity %></td>
-        <td><%= humanized_money_with_symbol(invoice_item.amount_subtotal) %></td>
+        <td><%= humanized_money_with_symbol(invoice_item.amount_subtotal) %> </td>
       </tr>
     <% end %>
-    <%# <tr class="item last">
-      <td>Domain name (1 year)</td>
-
-      <td>$10.00</td>
-    </tr> %>
 
     <tr class="total">
       <td></td>
 
-      <td>Total: <%= humanized_money_with_symbol(invoice.amount_total) %></td>
+      <td><%= I18n.t('views.invoices.show.total') %> : <%= humanized_money_with_symbol(invoice.amount_total) %></td>
     </tr>
   </table>
 </div>

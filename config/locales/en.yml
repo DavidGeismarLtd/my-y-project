@@ -353,6 +353,19 @@ en:
   callback_form_submission:
     success: Your message was successfully sent, we will come back to you shortly
   views:
+    invoices:
+      show:
+        title: Invoice
+        created_at: Created on
+        tax_number: VAT number
+        payment_method:
+          label: Payment Method
+          card: Card
+        header:
+          item: Item
+          quantity: Quantity
+          subtotal: Amount
+        total: Total
     privacy_policy: Privacy policy
     thank_you:
       title: Thank you
