@@ -153,6 +153,15 @@ fr:
     argument:
       description: Description
       icon: Icone
+    billing_detail:
+      email: Email
+      send_invoice_after_checkout: Envoie automatique
+      company_name: Raison Sociale
+      line_1_address: Addresse ligne 1
+      line_2_address: Addresse ligne 2
+      city: Ville
+      country: Pays
+      postal_code: Code Postal
     ticket:
       status: Status
       email: Email
@@ -287,6 +296,9 @@ fr:
             email:
               not_found: n'existe pas
     models:
+      billing_details:
+        one: Facturation
+        other: Facturation
       shop:
         one: Boutique
         other: Boutiques
@@ -447,9 +459,11 @@ fr:
   views:
     invoices:
       show:
+        subtotal: Total (HT)
+        total: Total
         title: Facture
         tax_number: Numéro de TVA
-        created_at: Émise le
+        created_at: Emise le
         payment_method:
           label: Méthode de paiement
           card: Carte
@@ -457,7 +471,6 @@ fr:
           item: Désignation
           quantity: Quantité
           subtotal: Montant (HT)
-        total: Total
     privacy_policy: Politique de confidentialité
     thank_you:
       title: Merci
@@ -577,6 +590,7 @@ fr:
       show:
         cta_text: 'Accéder'
         heading: Vos parcours
+        invoices: Vos factures
   admin:
     logout: Se déconnecter
     import_cta: Import 360

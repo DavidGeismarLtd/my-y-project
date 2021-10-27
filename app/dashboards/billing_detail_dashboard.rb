@@ -11,12 +11,15 @@ class BillingDetailDashboard < Administrate::BaseDashboard
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
     company_name: Field::String,
+    send_invoice_after_checkout: Field::Boolean,
     line_1_address: Field::String,
     line_2_address: Field::String,
     city: Field::String,
     country: Field::String,
     email: Field::String,
-    postal_code: Field::String
+    postal_code: Field::String,
+    company_number: Field::String,
+    tax_number: Field::String
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -57,6 +60,9 @@ class BillingDetailDashboard < Administrate::BaseDashboard
     country
     postal_code
     email
+    company_number
+    send_invoice_after_checkout
+    tax_number
   ].freeze
 
   # COLLECTION_FILTERS

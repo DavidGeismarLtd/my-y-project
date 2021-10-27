@@ -2,25 +2,36 @@
 <div class="boxed">
   <h1 class="heading1"><%= current_user.first_name %> <%= current_user.last_name %></h1>
   <p class='mb-6 text-lg'>email : <%= current_user.email %></p>
-  <% if current_user.invoices.any? %>
-    <h3 class="heading3 underline mb-2"><%= I18n.t('views.users.show.invoices') %></h3>
-    <% current_user.invoices.each do |invoice| %>
-      <%= link_to 'DOWNLOAD PDF', invoice_path(invoice, format: :pdf) %>
-    <% end %>
-  <% end %>
+
+  <div class="tabs inline mb-6">
+    <h3 class="heading3 inline cursor-pointer mr-6 underline" id='registrations-heading'><%= I18n.t('views.users.show.heading') %></h3>
+    <h3 class="heading3 inline cursor-pointer" id='invoices-heading'><%= I18n.t('views.users.show.invoices') %></h3>
+  </div>
   <% if current_user.registrations.any? %>
-    <h3 class="heading3 underline mb-2"><%= I18n.t('views.users.show.heading') %></h3>
+  <div id="registrations-content">
+      <% current_user.registrations.each do |registration| %>
+        <%= render partial: 'components/big_card',
+            locals: {
+              program: registration.program.decorate,
+              cta_text: I18n.t('views.users.show.cta_text'),
+              cta_path: registration.session.lms_access_url,
+              price: false,
+              target: '_blank'
+            }
+        %>
+      <% end %>
+    </div>
   <% end %>
-  <% current_user.registrations.each do |registration| %>
-    <%= render partial: 'components/big_card',
-        locals: {
-          program: registration.program.decorate,
-          cta_text: I18n.t('views.users.show.cta_text'),
-          cta_path: registration.session.lms_access_url,
-          price: false,
-          target: '_blank'
-        }
-    %>
+  <% if current_user.invoices.any? %>
+    <div id="invoices-content" class='hidden'>
+      <ul>
+        <% current_user.invoices.each do |invoice| %>
+        <li>
+          <%= link_to "DOWNLOAD PDF for #{invoice.id}", invoice_path(invoice, format: :pdf) %>
+        </li>
+        <% end %>
+      </ul>
+    </div>
   <% end %>
   <% if current_user.registrations.empty? %>
     <%= link_to(
@@ -32,3 +43,23 @@
         ) %>
     <% end %>
 </div>
+
+<script type="text/javascript">
+  const invoiceTab = document.getElementById('invoices-heading')
+  const registrationTab = document.getElementById('registrations-heading')
+  const registrationContent = document.getElementById('registrations-content')
+  const invoiceContent = document.getElementById('invoices-content')
+  invoiceTab.addEventListener('click', () => {
+    invoiceTab.classList.add('underline')
+    registrationTab.classList.remove('underline')
+    invoiceContent.classList.remove('hidden')
+    registrationContent.classList.add('hidden')
+  })
+
+  registrationTab.addEventListener('click', () => {
+    invoiceTab.classList.remove('underline')
+    registrationTab.classList.add('underline')
+    registrationContent.classList.remove('hidden')
+    invoiceContent.classList.add('hidden')
+  })
+</script>

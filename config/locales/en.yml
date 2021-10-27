@@ -96,6 +96,15 @@ en:
       learning_api_key: Api key 360Learning
       learning_company_id: Organisation Id 360Learning
       learning_sso_secret: Secret SSO
+    billing_detail:
+      email: Email
+      send_invoice_after_checkout: Send Invoice automatically
+      company_name: Company Name
+      line_1_address: Addresse line 1
+      line_2_address: Addresse line 2
+      city: City
+      country: Country
+      postal_code: Zip Code
     argument:
       description: Description
       icon: Icon
@@ -227,10 +236,13 @@ en:
             email:
               not_found: Email not found
     models:
+      billing_detail:
+        one: Billing detail
+        other: Billing detail
       shop:
         one: Shop
         other: Shops
-      skills:
+      skill:
         one: Skill
         other: Skills
       group:
@@ -355,6 +367,7 @@ en:
   views:
     invoices:
       show:
+        subtotal: Total (HT)
         title: Invoice
         created_at: Created on
         tax_number: VAT number
@@ -483,6 +496,7 @@ en:
         trainer: Trainer
     users:
       show:
+        invoices: Vos factures
         cta_text: 'Access'
         heading: Your courses
   admin:

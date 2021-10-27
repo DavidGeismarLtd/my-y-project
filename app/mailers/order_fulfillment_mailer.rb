@@ -13,7 +13,7 @@ class OrderFulfillmentMailer < ApplicationMailer
         layout: 'pdf.html',
         orientation: 'Landscape',
         lowquality: true,
-        formats: :HTML,
+        formats: :html,
         encoding: 'utf8',
         zoom: 1,
         dpi: 75,
