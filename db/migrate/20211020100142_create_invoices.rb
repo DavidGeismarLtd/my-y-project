@@ -2,6 +2,7 @@ class CreateInvoices < ActiveRecord::Migration[6.0]
   def change
     create_table :invoices do |t|
       t.string :from_company_name
+      t.string :from_tax_number
       t.string :from_line_1
       t.string :from_line_2
       t.string :from_city
@@ -17,7 +18,7 @@ class CreateInvoices < ActiveRecord::Migration[6.0]
       t.string :to_email
       t.string :to_phone
       t.string :status
-      t.string :tax_number
+      t.string :to_tax_number
       t.integer :amount_tax_cents
       t.integer :amount_subtotal_cents
       t.integer :amount_total_cents

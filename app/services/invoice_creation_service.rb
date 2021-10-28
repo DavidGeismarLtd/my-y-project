@@ -34,7 +34,7 @@ class InvoiceCreationService
       from_postal_code: @account.billing_detail.postal_code,
       from_country: @account.billing_detail.country,
       from_email: @account.billing_detail.email,
-      # invoice_number:
+      from_tax_number: @account.billing_detail.tax_number,
       to_email: @stripe_customer.email,
       to_full_name: @stripe_customer.name,
       to_city: @stripe_customer.address.city,
@@ -42,7 +42,7 @@ class InvoiceCreationService
       to_line_1: @stripe_customer.address.line1,
       to_line_2: @stripe_customer.address.line2,
       to_postal_code: @stripe_customer.address.postal_code,
-      tax_number: @checkout_session.customer_details.tax_ids&.first&.value,
+      to_tax_number: @checkout_session.customer_details.tax_ids&.first&.value,
       amount_subtotal_cents: @checkout_session.amount_subtotal,
       amount_total_cents: @checkout_session.amount_total,
       amount_tax_cents: @checkout_session.total_details.amount_tax,

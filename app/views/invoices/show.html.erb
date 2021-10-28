@@ -119,6 +119,8 @@
           <tr>
             <td>
               <%= invoice.from_company_name %><br />
+              <%= invoice.from_email %> <br>
+              Numéro de TVA : <%= invoice.from_tax_number %> <br>
               <%= invoice.from_line_1 %><br />
               <% if invoice.from_line_2.present? %>
                 <%= invoice.from_line_2 %><br />
@@ -135,8 +137,8 @@
               <% end %>
               <%= invoice.to_city %> <%= invoice.to_postal_code %><br />
               <%= invoice.to_country %><br />
-              <% if invoice.tax_number.present? %>
-                <%= I18n.t('views.invoices.show.tax_number')  %> <%= invoice.tax_number %>
+              <% if invoice.to_tax_number.present? %>
+                <%= I18n.t('views.invoices.show.tax_number')  %> <%= invoice.to_tax_number %>
               <% end %>
             </td>
           </tr>

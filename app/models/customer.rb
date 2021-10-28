@@ -46,7 +46,6 @@
 class Customer < User
   include Lms::User
   has_many :tickets, dependent: :nullify, foreign_key: 'user_id'
-  has_many :registrations, dependent: :destroy, foreign_key: 'user_id'
   has_many :payment_transactions, dependent: :nullify, foreign_key: 'user_id'
   has_many :invoices, dependent: :destroy, foreign_key: 'user_id'
 

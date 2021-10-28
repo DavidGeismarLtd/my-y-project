@@ -28,13 +28,15 @@ class OrderFulfillment
     sessions = Session.find(checkout_session.metadata[:session_ids].split(','))
     shop = Shop.find(checkout_session.metadata[:shop_id])
 
-    InvoiceCreationService.new(
-      checkout_session,
-      shop,
-      user,
-      user.account.stripe_account['id'],
-      payment_transaction
-    ).perform
+    if user.account.billing_detail.send_invoice_after_checkout
+      InvoiceCreationService.new(
+        checkout_session,
+        shop,
+        user,
+        user.account.stripe_account['id'],
+        payment_transaction
+      ).perform
+    end
     # if user is not first_time buyer
     if user.learning_360_id
       user.add_to_groups_on_360(sessions)
