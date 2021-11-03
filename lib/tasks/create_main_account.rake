@@ -33,7 +33,7 @@ namespace :accounts do
     main_account.create_page_and_fields
   end
 
-  task :create_demo_account, [:subdomain] => [:environment] do |task, args|
+  task :create_demo_account, [:subdomain, :account_owner_email] => [:environment] do |task, args|
     Account.create!(
       subdomain: args[:subdomain],
       domain: ENV['APP_DOMAIN'],
@@ -45,7 +45,7 @@ namespace :accounts do
 
     super_admin = AccountOwner.create!(
       {
-        email: 'davidgeismar@yunoo.io',
+        email: args[:account_owner_email],
         password: 'password',
         password_confirmation: 'password',
         account_id: demo_account.id
@@ -56,7 +56,7 @@ namespace :accounts do
     AppStyle.create!(
       account_id: demo_account.id
     )
-    
+
     PlansSubscription.create(
       plan: Plan.find_by_name('premium'),
       account: demo_account
