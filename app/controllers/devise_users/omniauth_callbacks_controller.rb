@@ -5,6 +5,13 @@ class DeviseUsers::OmniauthCallbacksController < Devise::OmniauthCallbacksContro
   def facebook
     # You need to implement the method below in your model (e.g. app/models/user.rb)
     @user = User.from_omniauth(request.env['omniauth.auth'])
+    Rails.logger.info 'User from omniauth'
+    Rails.logger.info 'User inspect'
+    Rails.logger.debug @user.inspect
+    Rails.logger.info 'User valid?'
+    Rails.logger.debug @user.valid?
+    Rails.logger.info 'User errors?'
+    Rails.logger.debug @user.errors
 
     if @user.persisted?
       sign_in_and_redirect @user, event: :authentication # this will throw if @user is not activated
