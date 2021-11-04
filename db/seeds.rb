@@ -70,6 +70,17 @@ unless Rails.env.production?
       account_id: account.id,
       plan_id: plan.id
     )
+    account.create_billing_detail!(
+      send_invoice_after_checkout: true,
+      company_name: Faker::Company.bs,
+      company_number: Faker::Company.ein,
+      line_1_address: Faker::Address.street_address,
+      city: Faker::Address.city,
+      country: Faker::Address.country,
+      postal_code: Faker::Address.postcode,
+      email: Faker::Internet.email,
+      tax_number: Faker::Finance.vat_number
+    )
     Sync360Service.call(account.id)
 
     admin = Manager.new(

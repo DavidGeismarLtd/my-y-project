@@ -46,6 +46,7 @@ class Account < ApplicationRecord
   has_many :shops, dependent: :destroy
   has_many :authors, dependent: :destroy
   has_many :skills, dependent: :destroy
+  has_many :arguments, dependent: :destroy
   has_many :sessions, dependent: :destroy
   has_many :group_items, dependent: :destroy
   has_many :groups, dependent: :destroy

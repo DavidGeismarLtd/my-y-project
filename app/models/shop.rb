@@ -25,7 +25,7 @@
 class Shop < ApplicationRecord
   acts_as_tenant(:account)
   belongs_to :account
-  has_many :payment_transactions
+  has_many :payment_transactions, dependent: :destroy
 
   validates :locale, uniqueness: { scope: :account_id }
   validates :currency, presence: true

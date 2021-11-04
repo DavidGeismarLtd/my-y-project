@@ -29,13 +29,14 @@ class OrderFulfillment
     shop = Shop.find(checkout_session.metadata[:shop_id])
 
     if user.account.billing_detail.send_invoice_after_checkout
-      InvoiceCreationService.new(
-        checkout_session,
-        shop,
-        user,
+      binding.pry
+      InvoiceCreationJob.perform_later(
+        checkout_session.to_json,
+        shop.id,
+        user.id,
         user.account.stripe_account['id'],
-        payment_transaction
-      ).perform
+        payment_transaction.id
+      )
     end
     # if user is not first_time buyer
     if user.learning_360_id

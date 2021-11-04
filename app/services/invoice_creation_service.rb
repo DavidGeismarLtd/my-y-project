@@ -1,15 +1,15 @@
 class InvoiceCreationService
   attr_reader :checkout_session, :shop, :stripe_connected_account_id, :user
 
-  def initialize(checkout_session, shop, user, stripe_connected_account_id, payment_transaction)
-    @checkout_session = checkout_session
-    @user = user
-    @account = user.account
-    @shop = shop
+  def initialize(checkout_session, shop_id, user_id, stripe_connected_account_id, payment_transaction_id)
+    @checkout_session = JSON.parse(checkout_session)
+    @user = User.find(user_id)
+    @account = @user.account
+    @shop = Shop.find(shop_id)
     @stripe_connected_account_id = stripe_connected_account_id
-    @payment_transaction = payment_transaction
+    @payment_transaction = PaymentTransaction.find(payment_transaction_id)
     @stripe_customer = Stripe::Customer.retrieve(
-      checkout_session.customer,
+      @checkout_session['customer'],
       stripe_connected_account_header
     )
   end
@@ -42,18 +42,18 @@ class InvoiceCreationService
       to_line_1: @stripe_customer.address.line1,
       to_line_2: @stripe_customer.address.line2,
       to_postal_code: @stripe_customer.address.postal_code,
-      to_tax_number: @checkout_session.customer_details.tax_ids&.first&.value,
-      amount_subtotal_cents: @checkout_session.amount_subtotal,
-      amount_total_cents: @checkout_session.amount_total,
-      amount_tax_cents: @checkout_session.total_details.amount_tax,
-      currency: @checkout_session.currency
+      to_tax_number: @checkout_session['customer_details']['tax_ids']&.first.try(:[], 'value'),
+      amount_subtotal_cents: @checkout_session['amount_subtotal'],
+      amount_total_cents: @checkout_session['amount_total'],
+      amount_tax_cents: @checkout_session['total_details']['amount_tax'],
+      currency: @checkout_session['currency']
     )
     @invoice.save!
   end
 
   def checkout_line_items
     Stripe::Checkout::Session.list_line_items(
-      checkout_session.id,
+      @checkout_session['id'],
       {},
       stripe_connected_account_header
     )
