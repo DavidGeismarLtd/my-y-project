@@ -4,8 +4,8 @@
   <p class='mb-6 text-lg'>email : <%= current_user.email %></p>
 
   <div class="tabs inline mb-6">
-    <h3 class="heading3 inline cursor-pointer mr-6 underline" id='registrations-heading'><%= I18n.t('views.users.show.heading') %></h3>
-    <h3 class="heading3 inline cursor-pointer" id='invoices-heading'><%= I18n.t('views.users.show.invoices') %></h3>
+    <h3 class="heading3 inline cursor-pointer mr-6 underline hover:underline" id='registrations-heading'><%= I18n.t('views.users.show.heading') %></h3>
+    <h3 class="heading3 inline cursor-pointer hover:underline" id='invoices-heading'><%= I18n.t('views.users.show.invoices') %></h3>
   </div>
   <% if current_user.registrations.any? %>
   <div id="registrations-content">
@@ -27,7 +27,7 @@
       <ul>
         <% current_user.invoices.each do |invoice| %>
         <li>
-          <%= link_to "DOWNLOAD PDF for #{invoice.id}", invoice_path(invoice, format: :pdf) %>
+          <%= link_to I18n.t('views.users.show.download_invoice', invoice_number: invoice.id, invoice_date: invoice.created_at.strftime('%d/%m/%Y')), invoice_path(invoice, format: :pdf), class: 'hover:underline' %>
         </li>
         <% end %>
       </ul>

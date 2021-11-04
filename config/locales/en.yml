@@ -496,9 +496,10 @@ en:
         trainer: Trainer
     users:
       show:
-        invoices: Vos factures
+        invoices: Invoices
         cta_text: 'Access'
         heading: Your courses
+        download_invoice: Download invoice N* %{invoice_number} emitted on %{invoice_date}
   admin:
     logout: Logout
     import_cta: Import 360

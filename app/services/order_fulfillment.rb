@@ -29,7 +29,6 @@ class OrderFulfillment
     shop = Shop.find(checkout_session.metadata[:shop_id])
 
     if user.account.billing_detail.send_invoice_after_checkout
-      binding.pry
       InvoiceCreationJob.perform_later(
         checkout_session.to_json,
         shop.id,

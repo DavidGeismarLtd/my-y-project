@@ -591,6 +591,7 @@ fr:
         cta_text: 'Accéder'
         heading: Vos parcours
         invoices: Vos factures
+        download_invoice: Télécharger la facture N° %{invoice_number} du %{invoice_date}
   admin:
     logout: Se déconnecter
     import_cta: Import 360
