@@ -5,23 +5,8 @@ class OrderFulfillmentMailer < ApplicationMailer
 
   def confirm
     @invoice = params[:invoice]
-    attachments['invoice.pdf'] = WickedPdf.new.pdf_from_string(
-      render_to_string(
-        pdf: "Invoice No. #{@invoice.id}",
-        page_size: 'A4',
-        template: 'invoices/show.html.erb',
-        layout: 'pdf.html',
-        orientation: 'Landscape',
-        lowquality: true,
-        formats: :html,
-        encoding: 'utf8',
-        zoom: 1,
-        dpi: 75,
-        locals: {
-          invoice: @invoice
-        }
-      )
-    )
+    invoice_file_path = PdfCreationService.new(@invoice).perform
+    attachments['invoice.pdf'] = File.read(invoice_file_path)
     logger.info 'sending order confirmation email...'
     mail(
       to: @invoice.user.email,
