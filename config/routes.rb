@@ -62,6 +62,7 @@ Rails.application.routes.draw do
     path: '',
     controllers: {
       registrations: 'devise_users/registrations',
+      sessions: 'devise_users/sessions',
       omniauth_callbacks: 'devise_users/omniauth_callbacks',
       masquerades: 'devise_users/masquerades'
     }

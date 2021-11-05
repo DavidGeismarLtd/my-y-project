@@ -1,4 +1,6 @@
 fr:
+  stripe_account_created:
+    success: Votre compte stripe a été connecté à votre plateforme Yunoo avec succès.
   embedded_videos:
     wrong_format: Le format de cette vidéo n'est pas supporté. Providers supportés Vimeo, Youtube
     youtube:

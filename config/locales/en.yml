@@ -1,4 +1,6 @@
 en:
+  stripe_account_created:
+    success: Your stripe account was successfully connected to Yunoo !
   embedded_videos:
     wrong_format: 'Unsupported format. Supported providers are Youtube or vimeo'
     youtube:
