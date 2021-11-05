@@ -154,6 +154,8 @@ fr:
       description: Description
       icon: Icone
     billing_detail:
+      invoice_prefix: Préfixe facturation
+      current_increment: Point de départ incrémentation
       email: Email
       send_invoice_after_checkout: Envoie automatique
       company_name: Raison Sociale

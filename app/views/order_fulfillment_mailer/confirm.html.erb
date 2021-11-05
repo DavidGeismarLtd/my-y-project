@@ -231,6 +231,7 @@
                                   <br>
                                   Nous avons bien reçu votre commande qui est en cours de traitement.
                                   <hr>
+                                  <p>Voici votre facture <%= cl_image_tag(@invoice.pdf_record, flags: "attachment") %></p>
                                   Récapitulatif <br>
                                   <% @invoice.invoice_items.each do |invoice_item| %>
                                     Formation: <%= invoice_item.description %> <br>

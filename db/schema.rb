@@ -147,6 +147,8 @@ ActiveRecord::Schema.define(version: 2021_11_07_225723) do
     t.datetime "updated_at", precision: 6, null: false
     t.string "company_number"
     t.string "tax_number"
+    t.string "invoice_prefix"
+    t.integer "current_increment", default: 0
     t.index ["account_id"], name: "index_billing_details_on_account_id"
   end
 
@@ -274,6 +276,7 @@ ActiveRecord::Schema.define(version: 2021_11_07_225723) do
     t.bigint "account_id", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.string "number"
     t.index ["account_id"], name: "index_invoices_on_account_id"
     t.index ["payment_transaction_id"], name: "index_invoices_on_payment_transaction_id"
     t.index ["user_id"], name: "index_invoices_on_user_id"

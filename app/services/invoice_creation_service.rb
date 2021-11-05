@@ -26,6 +26,7 @@ class InvoiceCreationService
     # for address get_stripe customer
     @invoice = @user.invoices.build(
       account_id: @account.id,
+      number: @account.billing_detail.generate_next_invoice_number,
       payment_transaction_id: @payment_transaction.id,
       from_company_name: @account.billing_detail.company_name,
       from_line_1: @account.billing_detail.line_1_address,
@@ -49,6 +50,10 @@ class InvoiceCreationService
       currency: @checkout_session['currency']
     )
     @invoice.save!
+    PdfCreationService.new(@invoice).perform
+    @account.billing_detail.update(
+      current_increment: @account.billing_detail.current_increment + 1
+    )
   end
 
   def checkout_line_items

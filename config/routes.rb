@@ -41,6 +41,7 @@ Rails.application.routes.draw do
     resources :tickets
     resources :managers
     resources :customers
+    resources :invoices
     resources :registrations
     resources :global_configs
     resources :app_styles

@@ -5,7 +5,7 @@ class PdfCreationService
 
   def perform
     pdf = ActionController::Base.new.render_to_string(
-      pdf: "Invoice No. #{@invoice.id}",
+      pdf: "Invoice No. #{@invoice.number}",
       page_size: 'A4',
       template: 'invoices/show.html.erb',
       layout: 'pdf.html',
@@ -19,12 +19,14 @@ class PdfCreationService
         invoice: @invoice
       }
     )
-    invoice_local_path = "/tmp/invoice-#{@invoice.id}.pdf"
+    invoice_local_path = "/tmp/invoice-#{@invoice.number}.pdf"
 
     File.open(invoice_local_path, 'wb') do |file|
       file << pdf
     end
-
-    invoice_local_path
+    @invoice.pdf_record.attach(
+      io: File.open(invoice_local_path),
+      filename: "#{@invoice.number}.pdf"
+    )
   end
 end

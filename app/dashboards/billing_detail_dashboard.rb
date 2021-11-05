@@ -19,7 +19,9 @@ class BillingDetailDashboard < Administrate::BaseDashboard
     email: Field::String,
     postal_code: Field::String,
     company_number: Field::String,
-    tax_number: Field::String
+    tax_number: Field::String,
+    invoice_prefix: Field::String,
+    current_increment: Field::Number
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -47,6 +49,8 @@ class BillingDetailDashboard < Administrate::BaseDashboard
     country
     postal_code
     email
+    invoice_prefix
+    current_increment
   ].freeze
 
   # FORM_ATTRIBUTES
@@ -63,6 +67,7 @@ class BillingDetailDashboard < Administrate::BaseDashboard
     company_number
     send_invoice_after_checkout
     tax_number
+    invoice_prefix
   ].freeze
 
   # COLLECTION_FILTERS

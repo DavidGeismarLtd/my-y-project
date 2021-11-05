@@ -5,8 +5,6 @@ class OrderFulfillmentMailer < ApplicationMailer
 
   def confirm
     @invoice = params[:invoice]
-    invoice_file_path = PdfCreationService.new(@invoice).perform
-    attachments['invoice.pdf'] = File.read(invoice_file_path)
     logger.info 'sending order confirmation email...'
     mail(
       to: @invoice.user.email,
