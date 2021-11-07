@@ -56,7 +56,6 @@ gem 'omniauth-google-oauth2'
 gem 'omniauth-facebook'
 gem 'omniauth-rails_csrf_protection'
 
-
 gem 'acts_as_list', '~> 1.0'
 gem 'administrate'
 gem 'administrate-field-active_storage'
@@ -70,7 +69,6 @@ gem 'stripe'
 gem 'trix-rails', require: 'trix'
 gem 'gocardless_pro'
 gem 'acts_as_tenant'
-gem 'annotate'
 gem 'lockbox'
 gem 'active_storage_validations'
 
@@ -82,6 +80,7 @@ group :development, :test do
   gem 'pry-byebug'
   gem 'rspec-rails', '~> 4.0.1'
   gem 'selenium-webdriver'
+  gem 'annotate'
 end
 
 group :development do
