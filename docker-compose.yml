@@ -1,0 +1,39 @@
+version: "3.9"
+services:
+  db:
+    image: postgres
+    volumes:
+      - ./tmp/db:/var/lib/postgresql/data
+    environment:
+      POSTGRES_PASSWORD: password
+    ports:
+      - '5432:5432'
+  webpacker:
+    build: .
+    command: ./bin/webpack-dev-server
+    environment:
+      WEBPACKER_DEV_SERVER_HOST: 0.0.0.0
+      NODE_ENV: development
+      RAILS_ENV: development
+    volumes:
+      - .:/yunoo
+      - bundle_path:/bundle # New
+    ports:
+      - '3035:3035'
+    depends_on:
+      - db
+  web:
+    build: .
+    volumes:
+      - .:/yunoo
+      - bundle_path:/bundle # New
+    environment:
+      - BUNDLE_PATH=/bundle/vendor #New
+    command: bash -c "rm -f tmp/pids/server.pid && bundle exec rails s -p 3000 -b '0.0.0.0'"
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+
+volumes:
+  bundle_path: # New
