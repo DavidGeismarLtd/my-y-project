@@ -12,7 +12,7 @@ class ApplicationController < ActionController::Base
   before_action :set_global_editables
   before_action :store_user_location!, if: :storable_location?
   before_action :masquerade!
-  before_action :authenticate_user!
+  before_action :authenticate_user!, except: :switch_locale
   before_action :set_skills, :set_languages
   helper :masquerades_url
 
@@ -22,6 +22,11 @@ class ApplicationController < ActionController::Base
     else
       super
     end
+  end
+
+  def switch_locale
+    session[:locale] = Language.find(params[:language_id]).code
+    redirect_back(fallback_location: root_path)
   end
 
   def store_user_location!(params = nil)

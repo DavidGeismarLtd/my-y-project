@@ -1,0 +1,9 @@
+<div class="mb-6 flex flex-wrap">
+  <span class='mr-2 text-color-gradient-bg'><%= I18n.t(
+          'views.programs.index.filter_by_language') %></span>
+  <% Program.available_languages.each do |available_language| %>
+    <%= link_to programs_path(language: available_language.id) do %>
+      <%= svg_icon("flags/#{available_language.code}", 'flag inline mr-2', 20, nil, nil, nil) %>
+    <% end %>
+  <% end %>
+</div>

@@ -31,6 +31,7 @@ Rails.application.routes.draw do
       post '/import_360', on: :collection, action: :import_360
       delete :image_cover, on: :member, action: :destroy_image_cover
     end
+    resources :languages, except: :index
     resources :sessions, except: :index
     resources :languages, except: :index
     resources :shops
@@ -74,6 +75,7 @@ Rails.application.routes.draw do
     }
   )
   resources :callback_form_submissions, only: [:create]
+  get '/switch_locale/:language_id', to: 'application#switch_locale', as: :switch_locale
   get '/sso', to: 'single_sign_on#create', as: :sso
   get 'tenant/maintenance', to: 'maintenances#show', as: :under_maintenance
   resources :users, only: [:destroy]

@@ -37,6 +37,8 @@ class GlobalConfig < ApplicationRecord
   encrypts :learning_api_key
   encrypts :learning_sso_secret
   validates_format_of :lms_base_url, with: %r{.*/\z}, allow_blank: true
+  has_many :global_configs_languages, dependent: :destroy
+  has_many :languages, through: :global_configs_languages
   belongs_to :account
   delegate :active_plan, to: :account
   has_one_attached :program_index_og_image

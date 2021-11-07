@@ -22,6 +22,9 @@
 #  fk_rails_...  (page_id => pages.id)
 #
 class EditableField < ApplicationRecord
+  extend Mobility
+  acts_as_tenant(:account)
+  translates :value, type: :text
   belongs_to :page
   belongs_to :account
   has_one_attached :image

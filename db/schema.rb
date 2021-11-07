@@ -208,6 +208,15 @@ ActiveRecord::Schema.define(version: 2021_12_07_155753) do
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
   end
 
+  create_table "global_configs_languages", force: :cascade do |t|
+    t.bigint "global_config_id", null: false
+    t.bigint "language_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["global_config_id"], name: "index_global_configs_languages_on_global_config_id"
+    t.index ["language_id"], name: "index_global_configs_languages_on_language_id"
+  end
+
   create_table "group_items", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.string "item_type"
@@ -290,6 +299,31 @@ ActiveRecord::Schema.define(version: 2021_12_07_155753) do
     t.bigint "program_id", null: false
     t.index ["language_id"], name: "index_languages_programs_on_language_id"
     t.index ["program_id"], name: "index_languages_programs_on_program_id"
+  end
+
+  create_table "mobility_string_translations", force: :cascade do |t|
+    t.string "locale", null: false
+    t.string "key", null: false
+    t.string "value"
+    t.string "translatable_type"
+    t.bigint "translatable_id"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["translatable_id", "translatable_type", "key"], name: "index_mobility_string_translations_on_translatable_attribute"
+    t.index ["translatable_id", "translatable_type", "locale", "key"], name: "index_mobility_string_translations_on_keys", unique: true
+    t.index ["translatable_type", "key", "value", "locale"], name: "index_mobility_string_translations_on_query_keys"
+  end
+
+  create_table "mobility_text_translations", force: :cascade do |t|
+    t.string "locale", null: false
+    t.string "key", null: false
+    t.text "value"
+    t.string "translatable_type"
+    t.bigint "translatable_id"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["translatable_id", "translatable_type", "key"], name: "index_mobility_text_translations_on_translatable_attribute"
+    t.index ["translatable_id", "translatable_type", "locale", "key"], name: "index_mobility_text_translations_on_keys", unique: true
   end
 
   create_table "pages", force: :cascade do |t|
@@ -525,6 +559,8 @@ ActiveRecord::Schema.define(version: 2021_12_07_155753) do
   add_foreign_key "editable_fields", "accounts"
   add_foreign_key "editable_fields", "pages"
   add_foreign_key "global_configs", "accounts"
+  add_foreign_key "global_configs_languages", "global_configs"
+  add_foreign_key "global_configs_languages", "languages"
   add_foreign_key "group_items", "accounts"
   add_foreign_key "group_items", "groups"
   add_foreign_key "groups", "accounts"

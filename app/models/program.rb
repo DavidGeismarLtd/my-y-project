@@ -68,6 +68,8 @@ class Program < ApplicationRecord
   belongs_to :author, optional: true
 
   has_many :products, as: :item, dependent: :destroy
+  has_many :languages_programs
+  has_many :languages, through: :languages_programs
   has_many :group_items, as: :item, dependent: :destroy
   has_many :tickets, dependent: :nullify
   has_many :sessions, dependent: :destroy
@@ -328,6 +330,12 @@ class Program < ApplicationRecord
     else
       'NA'
     end
+  end
+
+  def self.available_languages
+    Language.find(
+      LanguagesProgram.pluck(:language_id).uniq
+    )
   end
 
   def self.present_publication_status_select
