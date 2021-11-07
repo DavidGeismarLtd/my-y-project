@@ -1,5 +1,27 @@
 # frozen_string_literal: true
 
+# == Schema Information
+#
+# Table name: sessions
+#
+#  id         :bigint           not null, primary key
+#  lms_data   :jsonb            not null
+#  created_at :datetime         not null
+#  updated_at :datetime         not null
+#  account_id :bigint           not null
+#  program_id :bigint           not null
+#
+# Indexes
+#
+#  index_sessions_on_account_id  (account_id)
+#  index_sessions_on_lms_data    (lms_data) USING gin
+#  index_sessions_on_program_id  (program_id)
+#
+# Foreign Keys
+#
+#  fk_rails_...  (account_id => accounts.id)
+#  fk_rails_...  (program_id => programs.id)
+#
 class Session < ApplicationRecord
   acts_as_tenant(:account)
   include Lms::Session

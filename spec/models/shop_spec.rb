@@ -1,5 +1,29 @@
 # frozen_string_literal: true
 
+# == Schema Information
+#
+# Table name: shops
+#
+#  id                           :bigint           not null, primary key
+#  currency                     :string
+#  current_month_revenue        :integer          default(0)
+#  default                      :boolean          default(FALSE)
+#  locale                       :string
+#  payment_config               :jsonb            not null
+#  total_application_fee_amount :integer          default(0)
+#  total_revenue                :integer          default(0)
+#  created_at                   :datetime         not null
+#  updated_at                   :datetime         not null
+#  account_id                   :bigint           not null
+#
+# Indexes
+#
+#  index_shops_on_account_id  (account_id)
+#
+# Foreign Keys
+#
+#  fk_rails_...  (account_id => accounts.id)
+#
 require 'rails_helper'
 
 RSpec.describe Shop, type: :model do

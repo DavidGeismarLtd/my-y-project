@@ -1,3 +1,21 @@
+# == Schema Information
+#
+# Table name: products
+#
+#  id          :bigint           not null, primary key
+#  deprecated  :boolean          default(FALSE)
+#  free        :boolean          default(FALSE)
+#  item_type   :string
+#  price_cents :integer          default(0), not null
+#  created_at  :datetime         not null
+#  updated_at  :datetime         not null
+#  account_id  :bigint
+#  item_id     :integer
+#
+# Indexes
+#
+#  index_products_on_account_id  (account_id)
+#
 class Product < ApplicationRecord
   after_create :deprecate_predecessors
   monetize :price_cents
