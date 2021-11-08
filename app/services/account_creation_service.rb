@@ -67,6 +67,7 @@ class AccountCreationService
         host: ENV['PLATFORM_ROOT_DOMAIN']
       ),
       return_url: new_user_session_url(
+        protocol: 'https',
         host: @account.domain,
         subdomain: @account.subdomain,
         from_redirection: 'stripe'
