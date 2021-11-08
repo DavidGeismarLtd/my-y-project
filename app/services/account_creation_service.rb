@@ -6,18 +6,18 @@ class AccountCreationService
   end
 
   def perform
-    # ActiveRecord::Base.transaction do
-    @account = Account.new(
-      subdomain: @subdomain,
-      domain: ENV['APP_DOMAIN'],
-      email: @account_owner_email,
-      name: @subdomain
-    )
+    ActiveRecord::Base.transaction do
+      @account = Account.new(
+        subdomain: @subdomain,
+        domain: ENV['APP_DOMAIN'],
+        email: @account_owner_email,
+        name: @subdomain
+      )
 
-    @account.save!
-    create_plan_subscription
-    create_account_dependencies
-    # end
+      @account.save!
+      create_plan_subscription
+      create_account_dependencies
+    end
   end
 
   private
