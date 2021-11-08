@@ -110,7 +110,6 @@ class Program < ApplicationRecord
        _prefix: :publication_status
   enum session_subscription_mode: { sliding: 'sliding', unique: 'unique', selectable: 'selectable' },
        _prefix: :session_subscription_mode
-
   validates :publication_status, inclusion: { in: publication_statuses.keys }
   validates_with EmbeddedVideoValidator
   validate :limit_arguments
