@@ -17,6 +17,7 @@ class InvoiceCreationService
   def perform
     create_invoice
     create_invoice_items
+    PdfCreationService.new(@invoice).perform
     OrderFulfillmentMailer.with(invoice: @invoice).confirm.deliver
   end
 
@@ -50,7 +51,6 @@ class InvoiceCreationService
       currency: @checkout_session['currency']
     )
     @invoice.save!
-    PdfCreationService.new(@invoice).perform
     @account.billing_detail.update(
       current_increment: @account.billing_detail.current_increment + 1
     )

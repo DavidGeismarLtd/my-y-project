@@ -26,9 +26,11 @@
     <div id="invoices-content" class='hidden'>
       <ul>
         <% current_user.invoices.each do |invoice| %>
-        <li>
-          <%= link_to I18n.t('views.users.show.download_invoice', invoice_number: invoice.id, invoice_date: invoice.created_at.strftime('%d/%m/%Y')), invoice.pdf_record.service_url, class: 'hover:underline' %>
-        </li>
+          <% if invoice.pdf_record.attached? %>
+            <li>
+              <%= link_to I18n.t('views.users.show.download_invoice', invoice_number: invoice.id, invoice_date: invoice.created_at.strftime('%d/%m/%Y')), invoice.pdf_record.service_url, class: 'hover:underline' %>
+            </li>
+          <% end %>
         <% end %>
       </ul>
     </div>

@@ -380,7 +380,8 @@ en:
           item: Item
           quantity: Quantity
           subtotal: Amount
-        total: Total
+          tax: Taxes
+          total: Total
     privacy_policy: Privacy policy
     thank_you:
       title: Thank you

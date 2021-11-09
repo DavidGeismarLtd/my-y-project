@@ -462,7 +462,7 @@ fr:
     invoices:
       show:
         subtotal: Total (HT)
-        total: Total
+        total: Total (TTC)
         title: Facture
         tax_number: Numéro de TVA
         created_at: Emise le
@@ -473,6 +473,8 @@ fr:
           item: Désignation
           quantity: Quantité
           subtotal: Montant (HT)
+          tax: Taxes
+          total: Total (TTC)
     privacy_policy: Politique de confidentialité
     thank_you:
       title: Merci
