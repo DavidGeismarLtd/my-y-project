@@ -344,6 +344,12 @@ fr:
       product:
         one: Produit
         other: Produits
+      invoice:
+        one: Facture
+        other: Factures
+      billing_detail:
+        one: Détails de facturation
+        other: Détails de facturation
       ticket:
         one: Demande
         other: Demandes

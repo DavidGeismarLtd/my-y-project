@@ -272,6 +272,12 @@ en:
       courses_program:
         one: Course
         other: Courses
+      invoice:
+        one: Invoice
+        other: Invoices
+      billing_detail:
+        one: Billing Details
+        other: Billing Details
       product:
         one: Product
         other: Products
