@@ -404,6 +404,11 @@ fr:
     team: L’équipe
     hello: "Bonjour %{identifier},"
     thank_you: Merci et à très vite,
+    order_fulfillment:
+      confirm:
+        content_html: '<p>Nous avons bien reçu votre paiement et vous remercions pour votre confiance.</p>
+          <p>Vous avez du recevoir vos identifiants pour accéder à notre accadémie en ligne.</p>
+          <p>Voici le récapitulatif de vos achats ainsi que votre facture en pièce jointe :</p>'
     unlock_instructions:
       unlock: 'Unlock my account'
       locked_reason: Votre compte a été bloqué après de trop nombreuses tentatives de connexion
