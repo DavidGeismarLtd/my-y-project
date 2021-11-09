@@ -31,6 +31,7 @@ class BillingDetailDashboard < Administrate::BaseDashboard
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
     company_name
+    tax_number
     company_number
     line_1_address
     line_2_address
@@ -44,6 +45,7 @@ class BillingDetailDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
     company_name
+    tax_number
     company_number
     line_1_address
     line_2_address
@@ -70,6 +72,7 @@ class BillingDetailDashboard < Administrate::BaseDashboard
     send_invoice_after_checkout
     tax_number
     invoice_prefix
+    current_increment
   ].freeze
 
   # COLLECTION_FILTERS

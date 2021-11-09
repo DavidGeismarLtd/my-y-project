@@ -30,6 +30,7 @@ class InvoiceCreationService
       number: @account.billing_detail.generate_next_invoice_number,
       payment_transaction_id: @payment_transaction.id,
       from_company_name: @account.billing_detail.company_name,
+      from_company_number: @account.billing_detail.company_number,
       from_line_1: @account.billing_detail.line_1_address,
       from_line_2: @account.billing_detail.line_2_address,
       from_city: @account.billing_detail.city,
