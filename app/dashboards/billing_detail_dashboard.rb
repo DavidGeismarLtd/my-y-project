@@ -31,6 +31,7 @@ class BillingDetailDashboard < Administrate::BaseDashboard
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
     company_name
+    company_number
     line_1_address
     line_2_address
     city
@@ -43,6 +44,7 @@ class BillingDetailDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
     company_name
+    company_number
     line_1_address
     line_2_address
     city
@@ -58,13 +60,13 @@ class BillingDetailDashboard < Administrate::BaseDashboard
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
     company_name
+    company_number
     line_1_address
     line_2_address
     city
     country
     postal_code
     email
-    company_number
     send_invoice_after_checkout
     tax_number
     invoice_prefix
