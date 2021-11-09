@@ -1,5 +1,5 @@
 <p><%= I18n.t('mailers.hello', identifier: @invoice.user.full_name ) %></p>
-<%= raw I18n.t('mailers.order_fulfillment.confirm.content_html') %>
+<%= raw I18n.t('mailers.order_fulfillment.confirm.content_html', invoice_email: @invoice.from_email) %>
 <ul>
   <% @invoice.invoice_items.each do |invoice_item| %>
     <li>Formation: <%= invoice_item.description %></li>

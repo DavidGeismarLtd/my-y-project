@@ -336,9 +336,9 @@ en:
     thank_you: Thank you
     order_fulfillment:
       confirm:
-        content_html: '<p>Nous avons bien reçu votre paiement et vous remercions pour votre confiance.</p>
-          <p>Vous avez du recevoir vos identifiants pour accéder à notre accadémie en ligne.</p>
-          <p>Voici le récapitulatif de vos achats ainsi que votre facture en pièce jointe :</p>'
+        content_html: "<p>Your payment was successfull. We thank you for trusting us in your training.</p>
+          <p>You have received access to our training platform, if that's not the case please contact us at : %{invoice_email}</p>
+          <p>Please find a recap of your order here and your invoice attached:</p>"
     unlock_instructions:
       unlock: 'Unlock my account'
       locked_reason: Your account was blocked after too many connection attempts
