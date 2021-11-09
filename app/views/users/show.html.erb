@@ -4,8 +4,12 @@
   <p class='mb-6 text-lg'>email : <%= current_user.email %></p>
 
   <div class="tabs inline mb-6">
-    <h3 class="heading3 inline cursor-pointer mr-6 underline hover:underline" id='registrations-heading'><%= I18n.t('views.users.show.heading') %></h3>
-    <h3 class="heading3 inline cursor-pointer hover:underline" id='invoices-heading'><%= I18n.t('views.users.show.invoices') %></h3>
+    <% if current_user.registrations.any? %>
+      <h3 class="heading3 inline cursor-pointer mr-6 underline hover:underline" id='registrations-heading'><%= I18n.t('views.users.show.heading') %></h3>
+    <% end %>
+    <% if current_user.invoices.any? %>
+      <h3 class="heading3 inline cursor-pointer hover:underline" id='invoices-heading'><%= I18n.t('views.users.show.invoices') %></h3>
+    <% end %>
   </div>
   <% if current_user.registrations.any? %>
   <div id="registrations-content">
