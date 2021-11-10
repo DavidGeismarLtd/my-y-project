@@ -14,6 +14,7 @@ module Admin
     include DomainIdentification
     include Administrate::Punditize
     include LocaleHandler
+    include AdminRedirectionSupport
 
     helper 'admin/navigation'
     helper :masquerades_url

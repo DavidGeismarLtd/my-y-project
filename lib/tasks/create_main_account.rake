@@ -1,5 +1,20 @@
 namespace :accounts do
   desc 'create main account'
+
+  task :add_languages, %i[languages subdomain] => [:environment] do |_task, args|
+    account = Account.find_by_subdomain(args[:subdomain])
+    languages = Language.where(code: args[:languages])
+    gc = account.global_config
+    languages.each do |language|
+      GlobalConfigsLanguage.create(
+        language: language,
+        global_config: gc
+      )
+    end
+    languages.each do |language|
+    end
+  end
+  end
   task create_main_account: :environment do
     Account.create!(
       subdomain: 'app',

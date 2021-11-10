@@ -31,7 +31,7 @@ as well as a link to its edit page.
     ) if valid_action?(:edit) && show_action?(:edit, page.resource) %>
   </div>
 </header>
-<% translatable_attributes = %w[description] %>
+<% translatable_attributes = %w[description goals] %>
 <section class="main-content__body">
   <dl>
     <% page.attributes.each do |attribute| %>
@@ -45,7 +45,7 @@ as well as a link to its edit page.
             ) %> <%= translation.locale %>
           </dt>
           <dd class="attribute-data attribute-data--<%=attribute.html_class%>"
-              ><%= translation.value %></dd>
+              ><%= translation.value %> <%= link_to 'edit', edit_admin_mobility_text_translation_path(translation, after_action_redirect: admin_program_path(page.resource)) %></dd>
         <% end %>
       <% else %>
         <dt class="attribute-label" id="<%= attribute.name %>">

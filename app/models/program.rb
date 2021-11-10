@@ -113,6 +113,8 @@ class Program < ApplicationRecord
   validates :publication_status, inclusion: { in: publication_statuses.keys }
   validates_with EmbeddedVideoValidator
   validate :limit_arguments
+  translates :headline, :description, :goals, :yunoo_title, type: :text
+
   validates :image_cover, content_type: %i[png jpg jpeg], size: {
     less_than: 1.megabytes,
     message: I18n.t('activerecord.errors.models.file_size_to_big')

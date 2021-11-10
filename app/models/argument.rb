@@ -21,6 +21,8 @@
 #
 class Argument < ApplicationRecord
   acts_as_tenant(:account)
+  extend Mobility
+
   ICONS = {
     clock: 'clock',
     chat: 'chat',
@@ -32,6 +34,7 @@ class Argument < ApplicationRecord
   validates :description, presence: true
   validates :icon, presence: true
   validates :icon, inclusion: { in: ICONS.stringify_keys.keys }
+  translates :description, type: :text
 
   enum icon: ICONS
 end
