@@ -98,4 +98,4 @@ https://stackoverflow.com/questions/36851571/how-do-you-install-a-letsencrypt-ss
 
 #creating a new demo_account
 
-heroku run bundle exec rake accounts:create_account\["test-boutique","davidgeismar+testboutique@yunoo.io"\] -a e-commerce-360-multitenant
+heroku run bundle exec rake accounts:create_account\["shop","davidgeismar+shop@yunoo.io"\] -a e-commerce-360-multitenant
