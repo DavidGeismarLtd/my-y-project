@@ -33,7 +33,6 @@ class ProductDashboard < Administrate::BaseDashboard
   COLLECTION_ATTRIBUTES = %i[
     item
     price
-    deprecated
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
