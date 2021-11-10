@@ -24,7 +24,7 @@
 class EditableField < ApplicationRecord
   extend Mobility
   acts_as_tenant(:account)
-  translates :value, type: :text
+  translates :value
   belongs_to :page
   belongs_to :account
   has_one_attached :image
