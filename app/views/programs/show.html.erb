@@ -35,6 +35,14 @@
     <div class="w-full lg:w-1/3 order-2">
       <div class="relative bg-gradient-to-b from-gradient-start to-gradient-end rounded-lg p-8 mb-8">
         <div class="absolute top-0 left-0 right-0 bottom-0 bg-cover bg-center bg-nor-repeat z-0 bg-fabric"></div>
+        <div class="mb-4">
+          <% if @program.languages.present? %>
+            <span class='mr-2 text-white'>Disponible en</span>
+            <% @program.languages.each do |language| %>
+              <%= svg_icon("flags/#{language.code}", 'flag inline mr-2', 20, nil, nil, nil) %>
+            <% end %>
+          <% end %>
+        </div>
         <%= @program.program_next_session_tag %>
         <div class="text-color-gradient-bg subtitle-body-large text-4xl font-light mb-10 z-10">
           <% if @program.session_subscription_mode_selectable? %>

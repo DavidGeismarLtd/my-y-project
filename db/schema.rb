@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_11_09_075444) do
+ActiveRecord::Schema.define(version: 2021_11_10_180019) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -248,6 +248,13 @@ ActiveRecord::Schema.define(version: 2021_11_09_075444) do
     t.index ["invoice_id"], name: "index_invoice_items_on_invoice_id"
   end
 
+  create_table "languages", force: :cascade do |t|
+    t.string "code"
+    t.string "name"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+  end
+
   create_table "invoices", force: :cascade do |t|
     t.string "from_company_name"
     t.string "from_tax_number"
@@ -281,6 +288,13 @@ ActiveRecord::Schema.define(version: 2021_11_09_075444) do
     t.index ["account_id"], name: "index_invoices_on_account_id"
     t.index ["payment_transaction_id"], name: "index_invoices_on_payment_transaction_id"
     t.index ["user_id"], name: "index_invoices_on_user_id"
+  end
+
+  create_table "languages_programs", force: :cascade do |t|
+    t.bigint "language_id", null: false
+    t.bigint "program_id", null: false
+    t.index ["language_id"], name: "index_languages_programs_on_language_id"
+    t.index ["program_id"], name: "index_languages_programs_on_program_id"
   end
 
   create_table "pages", force: :cascade do |t|
@@ -509,6 +523,8 @@ ActiveRecord::Schema.define(version: 2021_11_09_075444) do
   add_foreign_key "invoices", "accounts"
   add_foreign_key "invoices", "payment_transactions"
   add_foreign_key "invoices", "users"
+  add_foreign_key "languages_programs", "languages"
+  add_foreign_key "languages_programs", "programs"
   add_foreign_key "payment_transactions", "accounts"
   add_foreign_key "payment_transactions", "shops"
   add_foreign_key "plans_subscriptions", "accounts"

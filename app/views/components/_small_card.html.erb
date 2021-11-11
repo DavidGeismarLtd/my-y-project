@@ -19,29 +19,38 @@
         <div class='flex'>
           <% ceil = program.session_subscription_mode_selectable? ? 1 : 2 %>
           <% program.skills.limit(ceil).each do |skill| %>
-            <%= render partial: 'shared/tag', locals: { skill: skill, klasses: 'active-tag text-xs whitespace-no-wrap' } %>
+            <%= render partial: 'shared/tag', locals: { skill: skill, klasses: 'active-tag text-sm whitespace-no-wrap' } %>
           <% end %>
         </div>
       </div>
 
 
       <!--TITLE-->
-      <div class="h-24 mb-4 flex">
-        <h3 class="text-md md:text-lg leading-none font-bold trunc trunc-4">
+      <div class="space-y-6 flex flex-col mb-2 <%= program.languages.present? ? 'h-24' : 'h-16' %>">
+        <h3 class="text-md leading-tight font-bold trunc trunc-2">
           <%= program.yunoo_title[0..69] %>
         </h3>
+        <% if program.languages.present? %>
+          <div class="mt-1">
+            <span class='mr-2 text-sm'><%= I18n.t('languages.available_in') %></span>
+            <% program.languages.each do |language| %>
+              <%= svg_icon("flags/#{language.code}", 'flag inline mr-1/2', 15, nil, nil, nil) %>
+            <% end %>
+          </div>
+        <% end %>
       </div>
 
       <!-- Author -->
-      <div class="flex mb-8">
+      <div class="flex mb-4">
         <div class="overflow-hidden rounded-full h-18 w-18 flex-shrink-0">
           <%= avatar(program.author) %>
         </div>
         <div class="pl-4">
           <div class="whitespace-no-wrap font-bold"><%= program.author&.full_name %></div>
-          <div class="h-18 trunc trunc-3"><%= program.author&.headline %></div>
+          <div class="trunc trunc-1"><%= program.author&.headline %></div>
         </div>
       </div>
+      <!-- Duration and CTA -->
       <div class="flex justify-between items-end">
         <div>
           <div class="subtitle-body-large font-bold"> <%= program.duration_in_hours %> </div>

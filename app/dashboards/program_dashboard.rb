@@ -14,6 +14,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     courses_programs: Field::HasMany,
     header_video: Field::String,
     programs_skills: Field::HasMany,
+    languages: Field::HasMany,
     id: Field::Number,
     future_sessions: Field::HasMany.with_options(sort_by: :id, class_name: 'Session'),
     yunoo_title: Field::String.with_options({
@@ -58,6 +59,7 @@ class ProgramDashboard < Administrate::BaseDashboard
   COLLECTION_ATTRIBUTES = %i[
     image_cover
     yunoo_title
+    languages
     author
     present_publication_status
     present_session_subscription_mode
@@ -70,6 +72,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     yunoo_title
     header_video
     lms_title
+    languages
     present_publication_status
     image_cover
     headline
@@ -95,6 +98,7 @@ class ProgramDashboard < Administrate::BaseDashboard
   FORM_ATTRIBUTES = %i[
     yunoo_title
     publication_status
+    languages
     image_cover
     headline
     description

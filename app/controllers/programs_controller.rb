@@ -1,7 +1,7 @@
 class ProgramsController < ApplicationController
   skip_before_action :authenticate_user!, only: %i[show index search]
   before_action :set_callback_form_submission, only: [:show]
-  protect_from_forgery except: [:search]
+  protect_from_forgery except: %i[search filter_programs]
 
   def index
     @featured_skill = Skill.find_by(id: params[:skill])
@@ -32,6 +32,20 @@ class ProgramsController < ApplicationController
       )
     end
     @filtered_programs = @filtered_programs.decorate.uniq
+  end
+
+  def filter_programs
+    # filter by theme
+    @filtered_programs = Program.visible
+    if eval(params[:skill_ids]).present?
+      @filtered_programs = @filtered_programs.joins(:programs_skills).where('programs_skills.skill_id': eval(params[:skill_ids]))
+    end
+    if eval(params[:language_ids]).present?
+      @filtered_programs = @filtered_programs.joins(:languages_programs).where('languages_programs.language_id': eval(params[:language_ids]))
+    end
+    @filtered_programs = @filtered_programs.decorate.uniq
+
+    render partial: 'filter_programs', locals: { programs: @filtered_programs }
   end
 
   private

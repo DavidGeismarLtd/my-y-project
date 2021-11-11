@@ -30,6 +30,7 @@ Rails.application.routes.draw do
       delete :image_cover, on: :member, action: :destroy_image_cover
     end
     resources :sessions, except: :index
+    resources :languages, except: :index
     resources :shops
     resources :courses_programs, except: :index
     resources :group_items
@@ -70,7 +71,7 @@ Rails.application.routes.draw do
       masquerades: 'devise_users/masquerades'
     }
   )
-
+  get '/filter-programs', to: "programs#filter_programs", as: :filter_programs
   resources :callback_form_submissions, only: [:create]
   get '/sso', to: 'single_sign_on#create', as: :sso
   resources :users, only: [:destroy]
