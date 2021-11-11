@@ -28,13 +28,4 @@
   <%= render partial: 'programs/collection', locals: { programs: @programs } %>
 </div>
 
-<style media="screen">
-  .flag.active {
-    width: 40px;
-  }
-  .skill.active {
-    background: var(--btn-primary-background-color) !important;
-    color: var(--btn-primary-text-color) !important;
-  }
-</style>
 <%= javascript_pack_tag 'filterPrograms', 'data-turbolinks-track': 'reload' %>
