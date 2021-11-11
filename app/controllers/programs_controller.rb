@@ -37,11 +37,11 @@ class ProgramsController < ApplicationController
   def filter_programs
     # filter by theme
     @filtered_programs = Program.visible
-    if eval(params[:skill_ids]).present?
-      @filtered_programs = @filtered_programs.joins(:programs_skills).where('programs_skills.skill_id': eval(params[:skill_ids]))
+    if params[:skill_ids].present?
+      @filtered_programs = @filtered_programs.joins(:programs_skills).where('programs_skills.skill_id': params[:skill_ids])
     end
-    if eval(params[:language_ids]).present?
-      @filtered_programs = @filtered_programs.joins(:languages_programs).where('languages_programs.language_id': eval(params[:language_ids]))
+    if params[:language_ids].present?
+      @filtered_programs = @filtered_programs.joins(:languages_programs).where('languages_programs.language_id': params[:language_ids])
     end
     @filtered_programs = @filtered_programs.decorate.uniq
 

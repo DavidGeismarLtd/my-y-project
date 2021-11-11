@@ -61,7 +61,7 @@
       }
       console.log(filterCacheFlags)
       let programWrapper = document.getElementById('program-list')
-      fetch(`/filter-programs?language_ids=${encodeURIComponent(JSON.stringify(filterCacheFlags))}&skill_ids=${encodeURIComponent(JSON.stringify(filterCacheTags))}`)
+      fetch(`/filter-programs?language_ids[]=${encodeURIComponent(JSON.stringify(filterCacheFlags))}&skill_ids[]=${encodeURIComponent(JSON.stringify(filterCacheTags))}`)
         .then(response => response.text())
         .then(data => {
           console.log(data)
@@ -80,7 +80,7 @@
       }
       console.log(filterCacheTags)
       let programWrapper = document.getElementById('program-list')
-      fetch(`/filter-programs?language_ids=${encodeURIComponent(JSON.stringify(filterCacheFlags))}&skill_ids=${encodeURIComponent(JSON.stringify(filterCacheTags))}`)
+      fetch(`/filter-programs?language_ids[]=${encodeURIComponent(JSON.stringify(filterCacheFlags))}&skill_ids[]=${encodeURIComponent(JSON.stringify(filterCacheTags))}`)
         .then(response => response.text())
         .then(data => {
           console.log(data)
