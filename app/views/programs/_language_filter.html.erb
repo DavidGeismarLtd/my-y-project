@@ -4,28 +4,12 @@
   <% Program.available_languages.each do |available_language| %>
     <%= svg_icon(
       "flags/#{available_language.code}",
-      'flag inline mr-4 cursor-pointer',
+      'flag filter inline mr-4 cursor-pointer',
         25,
         nil,
         nil,
         nil,
-        { 'data-id' => available_language.id }
+        { 'data-id' => available_language.id, 'data-param' => 'language' }
       ) %>
   <% end %>
 </div>
-
-
-<style media="screen">
-  .active-flag {
-    width: 40px;
-  }
-</style>
-
-<!-- <script type="text/javascript">
-  flags = document.getElementsByClassName('flag')
-  Array.from(flags).forEach(flag => {
-    flag.addEventListener('click', () => {
-      flag.classList.toggle('active-flag')
-    })
-  })
-</script> -->

@@ -17,7 +17,7 @@
             <% if skill.yunoo_name.present? %>
               <div class='ml-2'>
                 <!-- This example requires Tailwind CSS v2.0+ -->
-                  <span data-value='<%= skill.name %>' data-param='skill' data-id='<%= skill.id %>' class="cursor-pointer filter-tag inline-flex rounded-full items-center py-1 px-3 font-medium btn-primary bg-gray-100 text-bluegray-900 mb-2">
+                  <span data-value='<%= skill.name %>' data-param='skill' data-id='<%= skill.id %>' class="cursor-pointer filter skill inline-flex rounded-full items-center py-1 px-3 font-medium btn-primary bg-gray-100 text-bluegray-900 mb-2">
                   <%= skill.yunoo_name %>
                 </span>
               </div>
@@ -42,50 +42,13 @@
   <%= render partial: 'programs/collection', locals: { programs: @programs } %>
 </div>
 
-<script type="text/javascript">
-  filters = document.getElementsByClassName('filter-tag ')
-  let filterCacheTags = []
-  let filterCacheFlags = []
-  let buildParams = function(filter) {
-    return filter.getAttribute('data-id')
+<style media="screen">
+  .flag.active {
+    width: 40px;
   }
-  flags = document.getElementsByClassName('flag')
-  Array.from(flags).forEach(flag => {
-    flag.addEventListener('click', () => {
-      if (flag.classList.contains('active-flag')) {
-        filterCacheFlags = filterCacheFlags.filter(item => item !== buildParams(flag))
-        flag.classList.remove('active-flag')
-      } else {
-        filterCacheFlags.push(buildParams(flag))
-        flag.classList.add('active-flag')
-      }
-      console.log(filterCacheFlags)
-      let programWrapper = document.getElementById('program-list')
-      fetch(`/filter-programs?language_ids[]=${encodeURIComponent(JSON.stringify(filterCacheFlags))}&skill_ids[]=${encodeURIComponent(JSON.stringify(filterCacheTags))}`)
-        .then(response => response.text())
-        .then(data => {
-          console.log(data)
-          programWrapper.innerHTML = data;
-        });
-    })
-  })
-  Array.from(filters).forEach(filter => {
-    filter.addEventListener('click', () => {
-      if (filter.classList.contains('active-tag')) {
-        filterCacheTags = filterCacheTags.filter(item => item !== buildParams(filter))
-        filter.classList.remove('active-tag')
-      } else {
-        filterCacheTags.push(buildParams(filter))
-        filter.classList.add('active-tag')
-      }
-      console.log(filterCacheTags)
-      let programWrapper = document.getElementById('program-list')
-      fetch(`/filter-programs?language_ids[]=${encodeURIComponent(JSON.stringify(filterCacheFlags))}&skill_ids[]=${encodeURIComponent(JSON.stringify(filterCacheTags))}`)
-        .then(response => response.text())
-        .then(data => {
-          console.log(data)
-          programWrapper.innerHTML = data;
-        });
-    })
-  })
-</script>
+  .skill.active {
+    background: var(--btn-primary-background-color) !important;
+    color: var(--btn-primary-text-color) !important;
+  }
+</style>
+<%= javascript_pack_tag 'filterPrograms', 'data-turbolinks-track': 'reload' %>
