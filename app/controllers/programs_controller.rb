@@ -1,5 +1,5 @@
 class ProgramsController < ApplicationController
-  skip_before_action :authenticate_user!, only: %i[show index search]
+  skip_before_action :authenticate_user!, only: %i[show index search filter_programs]
   before_action :set_callback_form_submission, only: [:show]
   protect_from_forgery except: %i[search filter_programs]
 
