@@ -29,7 +29,7 @@ class AccountCreationService
     )
     account_owner.skip_confirmation!
     account_owner.save(validate: false)
-    @account.update(account_owner_id: account_owner.id)
+    @account.update!(account_owner_id: account_owner.id)
     @account.create_global_config!(
       stripe_account: stripe_account,
       stripe_account_link: stripe_account_link
