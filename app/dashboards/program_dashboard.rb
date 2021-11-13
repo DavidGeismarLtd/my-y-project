@@ -61,7 +61,6 @@ class ProgramDashboard < Administrate::BaseDashboard
     author
     present_publication_status
     present_session_subscription_mode
-    upcoming_date
     present_active_product
   ].freeze
 
@@ -83,7 +82,6 @@ class ProgramDashboard < Administrate::BaseDashboard
     updated_at
     present_session_subscription_mode
     open_for_registrations_session_presenter
-    upcoming_date
     program_recommandation
     present_active_product
     courses_programs
@@ -105,7 +103,6 @@ class ProgramDashboard < Administrate::BaseDashboard
     duration_in_hours
     author
     session_subscription_mode
-    upcoming_date
     program_recommandation
     header_video
   ].freeze

@@ -6,18 +6,18 @@ class AccountCreationService
   end
 
   def perform
-    # ActiveRecord::Base.transaction do
-    @account = Account.new(
-      subdomain: @subdomain,
-      domain: ENV['APP_DOMAIN'],
-      email: @account_owner_email,
-      name: @subdomain
-    )
+    ActiveRecord::Base.transaction do
+      @account = Account.new(
+        subdomain: @subdomain,
+        domain: ENV['APP_DOMAIN'],
+        email: @account_owner_email,
+        name: @subdomain
+      )
 
-    @account.save!
-    create_plan_subscription
-    create_account_dependencies
-    # end
+      @account.save!
+      create_plan_subscription
+      create_account_dependencies
+    end
   end
 
   private
@@ -67,6 +67,7 @@ class AccountCreationService
         host: ENV['PLATFORM_ROOT_DOMAIN']
       ),
       return_url: new_user_session_url(
+        protocol: 'https',
         host: @account.domain,
         subdomain: @account.subdomain,
         from_redirection: 'stripe'

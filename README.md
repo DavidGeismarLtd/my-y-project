@@ -240,4 +240,5 @@ Add custom valid callback url for different providers (facebook, google)
 
 ### creating a new demo<sub>account</sub>
 
-    bundle exec rake accounts:create_demo_account\["boutique"\]
+heroku run bundle exec rake accounts:create_account\["shop","davidgeismar+shop@yunoo.io"\] -a e-commerce-360-multitenant
+

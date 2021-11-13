@@ -232,7 +232,7 @@ class Program < ApplicationRecord
   end
 
   def self.present_publication_status_select
-    Program.publication_statuses.map do |k, _v|
+    Program.publication_statuses.reject { |pub_status| pub_status == 'upcoming' }.map do |k, _v|
       Translator.new(k) do |k|
         I18n.t "activerecord.attributes.program.publication_statuses.#{k}"
       end
