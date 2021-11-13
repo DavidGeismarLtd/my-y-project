@@ -12,18 +12,7 @@
       <% else %>
         <h1 id='hero-title' class="heading1 text-color-gradient-bg mt-0 mb-4 capitalize" <%= data_editables @editables['title']  %>><%= sanitize @editables['title'].value %></h1>
         <h2 id='hero-subtitle' class="subtitle-body-large  text-color-gradient-bg mb-6" <%= data_editables @editables['subtitle']  %>><%= sanitize @editables['subtitle'].value %></h2>
-        <div class="mb-6 flex flex-wrap tags">
-          <% Skill.most_used(10, current_tenant).each do |skill| %>
-            <% if skill.yunoo_name.present? %>
-              <div class='ml-2'>
-                <!-- This example requires Tailwind CSS v2.0+ -->
-                  <span data-value='<%= skill.name %>' data-param='skill' data-id='<%= skill.id %>' class="cursor-pointer filter skill inline-flex rounded-full items-center py-1 px-3 font-medium btn-primary bg-gray-100 text-bluegray-900 mb-2">
-                  <%= skill.yunoo_name %>
-                </span>
-              </div>
-            <% end %>
-          <% end %>
-        </div>
+        <%= render 'skill_filters', cached: true %>
         <% if Program.available_languages.present? %>
           <%= render 'language_filter' %>
         <% end %>
