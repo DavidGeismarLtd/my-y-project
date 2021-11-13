@@ -18,7 +18,7 @@ gem 'turbolinks', '~> 5'
 # Build JSON APIs with ease. Read more: https://github.com/rails/jbuilder
 gem 'jbuilder', '~> 2.7'
 # gem 'redis', '~> 4.0'
-gem 'cloudinary', '~> 1.12.0'
+gem 'cloudinary'
 # Use Active Model has_secure_password
 # gem 'bcrypt', '~> 3.1.7'
 gem 'devise', github: 'heartcombo/devise'
@@ -78,9 +78,10 @@ group :development, :test do
   gem 'dotenv-rails'
   gem 'factory_bot'
   gem 'pry-byebug'
-  gem 'rspec-rails', '~> 4.0.1'
+  gem 'rspec-rails'
   gem 'selenium-webdriver'
   gem 'annotate'
+  gem 'letter_opener'
 end
 
 group :development do
@@ -91,7 +92,6 @@ group :development do
   # Spring speeds up development by keeping your application running in the background. Read more: https://github.com/rails/spring
   gem 'better_errors', '~> 2.7'
   gem 'binding_of_caller'
-  gem 'letter_opener'
   gem 'rubocop'
   gem 'spring'
   gem 'spring-watcher-listen', '~> 2.0.0'
