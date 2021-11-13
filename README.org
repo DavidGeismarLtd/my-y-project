@@ -60,13 +60,13 @@ bundle exec rake editables:migrations:add_fields_or_pages
 ** pull back prod db
 
 #+begin_src shell
-heroku pg:pull postgresql-corrugated-04858 ecommmerce_saas_multitenant_development -a e-commerce-360-multitenant
+heroku pg:pull postgresql-corrugated-04858 postgres://postgres:password@localhost/ecommmerce_saas_multitenant_development -a e-commerce-360-multitenant
 #+end_src
 
 ** pull back staging db
 
 #+begin_src shell
-heroku pg:pull postgresql-spherical-20492 ecommmerce_saas_multitenant_development -a e-commerce-360-staging
+heroku pg:pull postgresql-spherical-20492 postgres://postgres:password@localhost/ecommmerce_saas_multitenant_development -a e-commerce-360-staging
 #+end_src
 
 

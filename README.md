@@ -82,27 +82,27 @@
 1.  Structure
 
     1.  Without Postgresql installed
-    
+
             brew install libpq
             bundle config build.pg --with-opt-dir="/usr/local/opt/libpq"
-    
+
     2.  Commands
-    
+
             bundle exec rails db:create
             bundle exec rails db:migrate
-    
+
     3.  Drop development database
-    
+
             bundle exec rails db:drop
 
 2.  Seed & commands
 
     1.  Seed
-    
+
             bundle exec rails db:seed
-    
+
     2.  Editable files
-    
+
             bundle exec rake editables:migrations:add_fields_or_pages
 
 
@@ -115,14 +115,13 @@
 
 ## pull back prod db
 
-    heroku pg:pull postgresql-corrugated-04858 ecommmerce_saas_multitenant_development -a e-commerce-360-multitenant
-
+    heroku pg:pull postgresql-corrugated-04858 postgres://postgres:password@localhost/ecommmerce_saas_multitenant_development -a e-commerce-360-multitenant
 
 <a id="org73747d8"></a>
 
 ## pull back staging db
 
-    heroku pg:pull postgresql-spherical-20492 ecommmerce_saas_multitenant_development -a e-commerce-360-staging
+    heroku pg:pull postgresql-spherical-20492 postgres://postgres:password@localhost/ecommmerce_saas_multitenant_development -a e-commerce-360-staging
 
 
 <a id="orgda75bf0"></a>
@@ -242,4 +241,3 @@ Add custom valid callback url for different providers (facebook, google)
 ### creating a new demo<sub>account</sub>
 
     bundle exec rake accounts:create_demo_account\["boutique"\]
-
