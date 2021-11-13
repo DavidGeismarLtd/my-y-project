@@ -18,6 +18,11 @@
 !/tmp/pids/
 !/tmp/pids/.keep
 
+# Ignore redis files, but keep the directory.
+/tmp/redis/*
+!/tmp/redis/
+!/tmp/redis/.keep
+
 # Ignore uploaded files in development.
 /storage/*
 !/storage/.keep
