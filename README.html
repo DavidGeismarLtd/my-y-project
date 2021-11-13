@@ -1,0 +1,562 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<!-- 2021-11-13 Sat 14:18 -->
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>360 SAS Multitenant</title>
+<meta name="author" content="David Sylla" />
+<meta name="generator" content="Org Mode" />
+<style>
+  #content { max-width: 60em; margin: auto; }
+  .title  { text-align: center;
+             margin-bottom: .2em; }
+  .subtitle { text-align: center;
+              font-size: medium;
+              font-weight: bold;
+              margin-top:0; }
+  .todo   { font-family: monospace; color: red; }
+  .done   { font-family: monospace; color: green; }
+  .priority { font-family: monospace; color: orange; }
+  .tag    { background-color: #eee; font-family: monospace;
+            padding: 2px; font-size: 80%; font-weight: normal; }
+  .timestamp { color: #bebebe; }
+  .timestamp-kwd { color: #5f9ea0; }
+  .org-right  { margin-left: auto; margin-right: 0px;  text-align: right; }
+  .org-left   { margin-left: 0px;  margin-right: auto; text-align: left; }
+  .org-center { margin-left: auto; margin-right: auto; text-align: center; }
+  .underline { text-decoration: underline; }
+  #postamble p, #preamble p { font-size: 90%; margin: .2em; }
+  p.verse { margin-left: 3%; }
+  pre {
+    border: 1px solid #e6e6e6;
+    border-radius: 3px;
+    background-color: #f2f2f2;
+    padding: 8pt;
+    font-family: monospace;
+    overflow: auto;
+    margin: 1.2em;
+  }
+  pre.src {
+    position: relative;
+    overflow: auto;
+  }
+  pre.src:before {
+    display: none;
+    position: absolute;
+    top: -8px;
+    right: 12px;
+    padding: 3px;
+    color: #555;
+    background-color: #f2f2f299;
+  }
+  pre.src:hover:before { display: inline; margin-top: 14px;}
+  /* Languages per Org manual */
+  pre.src-asymptote:before { content: 'Asymptote'; }
+  pre.src-awk:before { content: 'Awk'; }
+  pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-C:before { content: 'C'; }
+  /* pre.src-C++ doesn't work in CSS */
+  pre.src-clojure:before { content: 'Clojure'; }
+  pre.src-css:before { content: 'CSS'; }
+  pre.src-D:before { content: 'D'; }
+  pre.src-ditaa:before { content: 'ditaa'; }
+  pre.src-dot:before { content: 'Graphviz'; }
+  pre.src-calc:before { content: 'Emacs Calc'; }
+  pre.src-emacs-lisp:before { content: 'Emacs Lisp'; }
+  pre.src-fortran:before { content: 'Fortran'; }
+  pre.src-gnuplot:before { content: 'gnuplot'; }
+  pre.src-haskell:before { content: 'Haskell'; }
+  pre.src-hledger:before { content: 'hledger'; }
+  pre.src-java:before { content: 'Java'; }
+  pre.src-js:before { content: 'Javascript'; }
+  pre.src-latex:before { content: 'LaTeX'; }
+  pre.src-ledger:before { content: 'Ledger'; }
+  pre.src-lisp:before { content: 'Lisp'; }
+  pre.src-lilypond:before { content: 'Lilypond'; }
+  pre.src-lua:before { content: 'Lua'; }
+  pre.src-matlab:before { content: 'MATLAB'; }
+  pre.src-mscgen:before { content: 'Mscgen'; }
+  pre.src-ocaml:before { content: 'Objective Caml'; }
+  pre.src-octave:before { content: 'Octave'; }
+  pre.src-org:before { content: 'Org mode'; }
+  pre.src-oz:before { content: 'OZ'; }
+  pre.src-plantuml:before { content: 'Plantuml'; }
+  pre.src-processing:before { content: 'Processing.js'; }
+  pre.src-python:before { content: 'Python'; }
+  pre.src-R:before { content: 'R'; }
+  pre.src-ruby:before { content: 'Ruby'; }
+  pre.src-sass:before { content: 'Sass'; }
+  pre.src-scheme:before { content: 'Scheme'; }
+  pre.src-screen:before { content: 'Gnu Screen'; }
+  pre.src-sed:before { content: 'Sed'; }
+  pre.src-sh:before { content: 'shell'; }
+  pre.src-sql:before { content: 'SQL'; }
+  pre.src-sqlite:before { content: 'SQLite'; }
+  /* additional languages in org.el's org-babel-load-languages alist */
+  pre.src-forth:before { content: 'Forth'; }
+  pre.src-io:before { content: 'IO'; }
+  pre.src-J:before { content: 'J'; }
+  pre.src-makefile:before { content: 'Makefile'; }
+  pre.src-maxima:before { content: 'Maxima'; }
+  pre.src-perl:before { content: 'Perl'; }
+  pre.src-picolisp:before { content: 'Pico Lisp'; }
+  pre.src-scala:before { content: 'Scala'; }
+  pre.src-shell:before { content: 'Shell Script'; }
+  pre.src-ebnf2ps:before { content: 'ebfn2ps'; }
+  /* additional language identifiers per "defun org-babel-execute"
+       in ob-*.el */
+  pre.src-cpp:before  { content: 'C++'; }
+  pre.src-abc:before  { content: 'ABC'; }
+  pre.src-coq:before  { content: 'Coq'; }
+  pre.src-groovy:before  { content: 'Groovy'; }
+  /* additional language identifiers from org-babel-shell-names in
+     ob-shell.el: ob-shell is the only babel language using a lambda to put
+     the execution function name together. */
+  pre.src-bash:before  { content: 'bash'; }
+  pre.src-csh:before  { content: 'csh'; }
+  pre.src-ash:before  { content: 'ash'; }
+  pre.src-dash:before  { content: 'dash'; }
+  pre.src-ksh:before  { content: 'ksh'; }
+  pre.src-mksh:before  { content: 'mksh'; }
+  pre.src-posh:before  { content: 'posh'; }
+  /* Additional Emacs modes also supported by the LaTeX listings package */
+  pre.src-ada:before { content: 'Ada'; }
+  pre.src-asm:before { content: 'Assembler'; }
+  pre.src-caml:before { content: 'Caml'; }
+  pre.src-delphi:before { content: 'Delphi'; }
+  pre.src-html:before { content: 'HTML'; }
+  pre.src-idl:before { content: 'IDL'; }
+  pre.src-mercury:before { content: 'Mercury'; }
+  pre.src-metapost:before { content: 'MetaPost'; }
+  pre.src-modula-2:before { content: 'Modula-2'; }
+  pre.src-pascal:before { content: 'Pascal'; }
+  pre.src-ps:before { content: 'PostScript'; }
+  pre.src-prolog:before { content: 'Prolog'; }
+  pre.src-simula:before { content: 'Simula'; }
+  pre.src-tcl:before { content: 'tcl'; }
+  pre.src-tex:before { content: 'TeX'; }
+  pre.src-plain-tex:before { content: 'Plain TeX'; }
+  pre.src-verilog:before { content: 'Verilog'; }
+  pre.src-vhdl:before { content: 'VHDL'; }
+  pre.src-xml:before { content: 'XML'; }
+  pre.src-nxml:before { content: 'XML'; }
+  /* add a generic configuration mode; LaTeX export needs an additional
+     (add-to-list 'org-latex-listings-langs '(conf " ")) in .emacs */
+  pre.src-conf:before { content: 'Configuration File'; }
+
+  table { border-collapse:collapse; }
+  caption.t-above { caption-side: top; }
+  caption.t-bottom { caption-side: bottom; }
+  td, th { vertical-align:top;  }
+  th.org-right  { text-align: center;  }
+  th.org-left   { text-align: center;   }
+  th.org-center { text-align: center; }
+  td.org-right  { text-align: right;  }
+  td.org-left   { text-align: left;   }
+  td.org-center { text-align: center; }
+  dt { font-weight: bold; }
+  .footpara { display: inline; }
+  .footdef  { margin-bottom: 1em; }
+  .figure { padding: 1em; }
+  .figure p { text-align: center; }
+  .equation-container {
+    display: table;
+    text-align: center;
+    width: 100%;
+  }
+  .equation {
+    vertical-align: middle;
+  }
+  .equation-label {
+    display: table-cell;
+    text-align: right;
+    vertical-align: middle;
+  }
+  .inlinetask {
+    padding: 10px;
+    border: 2px solid gray;
+    margin: 10px;
+    background: #ffffcc;
+  }
+  #org-div-home-and-up
+   { text-align: right; font-size: 70%; white-space: nowrap; }
+  textarea { overflow-x: auto; }
+  .linenr { font-size: smaller }
+  .code-highlighted { background-color: #ffff00; }
+  .org-info-js_info-navigation { border-style: none; }
+  #org-info-js_console-label
+    { font-size: 10px; font-weight: bold; white-space: nowrap; }
+  .org-info-js_search-highlight
+    { background-color: #ffff00; color: #000000; font-weight: bold; }
+  .org-svg { width: 90%; }
+</style>
+<link rel="stylesheet" type="text/css" href="https://fniessen.github.io/org-html-themes/src/readtheorg_theme/css/htmlize.css"/>
+<link rel="stylesheet" type="text/css" href="https://fniessen.github.io/org-html-themes/src/readtheorg_theme/css/readtheorg.css"/>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.4/js/bootstrap.min.js"></script>
+<script type="text/javascript" src="https://fniessen.github.io/org-html-themes/src/lib/js/jquery.stickytableheaders.min.js"></script>
+<script type="text/javascript" src="https://fniessen.github.io/org-html-themes/src/readtheorg_theme/js/readtheorg.js"></script>
+</head>
+<body>
+<div id="content" class="content">
+<h1 class="title">360 SAS Multitenant</h1>
+<div id="table-of-contents" role="doc-toc">
+<h2>Table of Contents</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#org7ac8960">1. INSTALL</a>
+<ul>
+<li><a href="#org457d6a3">1.1. NodeJS &amp; Yarn</a>
+<ul>
+<li><a href="#org7ad23ab">1.1.1. Install node &lt; v15</a></li>
+<li><a href="#org5454810">1.1.2. Yarn</a></li>
+</ul>
+</li>
+<li><a href="#orgb03c9f6">1.2. Setup</a>
+<ul>
+<li><a href="#org860b222">1.2.1. Packages</a></li>
+<li><a href="#org7ddec06">1.2.2. Database</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#org63cc87e">2. MANAGING DATABASES</a>
+<ul>
+<li><a href="#org44fbd44">2.1. pull back prod db</a></li>
+<li><a href="#orge27fd32">2.2. pull back staging db</a></li>
+</ul>
+</li>
+<li><a href="#orgf888f17">3. MANAGING PIPELINES</a>
+<ul>
+<li><a href="#org510b988">3.1. To debug pipelines locally</a></li>
+<li><a href="#orgbb423d7">3.2. Preview emails</a></li>
+</ul>
+</li>
+<li><a href="#orgeae08e8">4. STRIPE</a></li>
+<li><a href="#org8ae37c1">5. OTHER</a>
+<ul>
+<li><a href="#org4214c42">5.1. editable fields</a></li>
+<li><a href="#org6f12ea2">5.2. no verify to deactivate tests</a></li>
+<li><a href="#org9f15186">5.3. copy db from yunoo staging</a></li>
+<li><a href="#orgab4313c">5.4. How to create a new session on 360Learning</a></li>
+<li><a href="#orgdad709f">5.5. How to generate a wildcard certificate using certbot</a></li>
+<li><a href="#orgbfffc02">5.6. Setup a new customer</a>
+<ul>
+<li><a href="#org213fd15">5.6.1. List of critical manual tests to perform</a></li>
+<li><a href="#org86b962a">5.6.2. how to add ssl for a new custom domain</a></li>
+<li><a href="#org0a103f9">5.6.3. creating a new demo<sub>account</sub></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+
+<div id="outline-container-org7ac8960" class="outline-2">
+<h2 id="org7ac8960"><span class="section-number-2">1.</span> INSTALL</h2>
+<div class="outline-text-2" id="text-1">
+</div>
+<div id="outline-container-org457d6a3" class="outline-3">
+<h3 id="org457d6a3"><span class="section-number-3">1.1.</span> NodeJS &amp; Yarn</h3>
+<div class="outline-text-3" id="text-1-1">
+</div>
+<div id="outline-container-org7ad23ab" class="outline-4">
+<h4 id="org7ad23ab"><span class="section-number-4">1.1.1.</span> Install node &lt; v15</h4>
+<div class="outline-text-4" id="text-1-1-1">
+<div class="org-src-container">
+<pre class="src src-shell"><span style="color: #ECBE7B;">curl</span> -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh | bash
+nvm install $<span style="color: #51afef;">(</span><span style="color: #ECBE7B;">cat</span> .node-version<span style="color: #51afef;">)</span>
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org5454810" class="outline-4">
+<h4 id="org5454810"><span class="section-number-4">1.1.2.</span> Yarn</h4>
+<div class="outline-text-4" id="text-1-1-2">
+<div class="org-src-container">
+<pre class="src src-shell">yarn install --check-files
+</pre>
+</div>
+</div>
+</div>
+</div>
+
+<div id="outline-container-orgb03c9f6" class="outline-3">
+<h3 id="orgb03c9f6"><span class="section-number-3">1.2.</span> Setup</h3>
+<div class="outline-text-3" id="text-1-2">
+</div>
+<div id="outline-container-org860b222" class="outline-4">
+<h4 id="org860b222"><span class="section-number-4">1.2.1.</span> Packages</h4>
+<div class="outline-text-4" id="text-1-2-1">
+</div>
+<ol class="org-ol">
+<li><a id="orge37f78e"></a>Install the gems<br />
+<div class="outline-text-5" id="text-1-2-1-1">
+<div class="org-src-container">
+<pre class="src src-shell">bundle install
+</pre>
+</div>
+</div>
+</li>
+<li><a id="orgf6f0e6f"></a>Install yarn packages<br />
+<div class="outline-text-5" id="text-1-2-1-2">
+<div class="org-src-container">
+<pre class="src src-shell">yarn install --check-files
+</pre>
+</div>
+</div>
+</li>
+<li><a id="org17ef9b0"></a>Environement variables<br />
+<div class="outline-text-5" id="text-1-2-1-3">
+<p>
+Ask for .env file, create a .env.local, .env.test
+</p>
+</div>
+</li>
+</ol>
+</div>
+<div id="outline-container-org7ddec06" class="outline-4">
+<h4 id="org7ddec06"><span class="section-number-4">1.2.2.</span> Database</h4>
+<div class="outline-text-4" id="text-1-2-2">
+</div>
+<ol class="org-ol">
+<li><a id="org6446ad6"></a>Structure<br />
+<ol class="org-ol">
+<li><a id="org7e977c4"></a>Without Postgresql installed<br />
+<div class="outline-text-6" id="text-1-2-2-1-1">
+<div class="org-src-container">
+<pre class="src src-shell">brew install libpq
+bundle config build.pg --with-opt-dir=<span style="color: #98be65;">"/usr/local/opt/libpq"</span>
+</pre>
+</div>
+</div>
+</li>
+<li><a id="org0cb9674"></a>Commands<br />
+<div class="outline-text-6" id="text-1-2-2-1-2">
+<div class="org-src-container">
+<pre class="src src-shell">bundle exec rails db:create
+bundle exec rails db:migrate
+</pre>
+</div>
+</div>
+</li>
+<li><a id="org7c6b27e"></a>Drop development database<br />
+<div class="outline-text-6" id="text-1-2-2-1-3">
+<div class="org-src-container">
+<pre class="src src-shell">bundle exec rails db:drop
+</pre>
+</div>
+</div>
+</li>
+</ol>
+</li>
+<li><a id="orga9c43d5"></a>Seed &amp; commands<br />
+<ol class="org-ol">
+<li><a id="orga1a428c"></a>Seed<br />
+<div class="outline-text-6" id="text-1-2-2-2-1">
+<pre class="example">
+bundle exec rails db:seed
+</pre>
+</div>
+</li>
+<li><a id="org1dd97d5"></a>Editable files<br />
+<div class="outline-text-6" id="text-1-2-2-2-2">
+<pre class="example">
+bundle exec rake editables:migrations:add_fields_or_pages
+</pre>
+</div>
+</li>
+</ol>
+</li>
+</ol>
+</div>
+</div>
+</div>
+
+
+
+<div id="outline-container-org63cc87e" class="outline-2">
+<h2 id="org63cc87e"><span class="section-number-2">2.</span> MANAGING DATABASES</h2>
+<div class="outline-text-2" id="text-2">
+</div>
+<div id="outline-container-org44fbd44" class="outline-3">
+<h3 id="org44fbd44"><span class="section-number-3">2.1.</span> pull back prod db</h3>
+<div class="outline-text-3" id="text-2-1">
+<div class="org-src-container">
+<pre class="src src-shell">heroku pg:pull postgresql-corrugated-04858 ecommmerce_saas_multitenant_development -a e-commerce-360-multitenant
+</pre>
+</div>
+</div>
+</div>
+
+<div id="outline-container-orge27fd32" class="outline-3">
+<h3 id="orge27fd32"><span class="section-number-3">2.2.</span> pull back staging db</h3>
+<div class="outline-text-3" id="text-2-2">
+<div class="org-src-container">
+<pre class="src src-shell">heroku pg:pull postgresql-spherical-20492 ecommmerce_saas_multitenant_development -a e-commerce-360-staging
+</pre>
+</div>
+</div>
+</div>
+</div>
+
+
+<div id="outline-container-orgf888f17" class="outline-2">
+<h2 id="orgf888f17"><span class="section-number-2">3.</span> MANAGING PIPELINES</h2>
+<div class="outline-text-2" id="text-3">
+</div>
+<div id="outline-container-org510b988" class="outline-3">
+<h3 id="org510b988"><span class="section-number-3">3.1.</span> To debug pipelines locally</h3>
+<div class="outline-text-3" id="text-3-1">
+<div class="org-src-container">
+<pre class="src src-shell">heroku ci:debug
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orgbb423d7" class="outline-3">
+<h3 id="orgbb423d7"><span class="section-number-3">3.2.</span> Preview emails</h3>
+<div class="outline-text-3" id="text-3-2">
+<p>
+<a href="http://localhost:3000/rails/mailers/">http://localhost:3000/rails/mailers/</a>
+</p>
+</div>
+</div>
+</div>
+
+
+<div id="outline-container-orgeae08e8" class="outline-2">
+<h2 id="orgeae08e8"><span class="section-number-2">4.</span> STRIPE</h2>
+<div class="outline-text-2" id="text-4">
+<p>
+<a href="https://dashboard.stripe.com/dashboard">https://dashboard.stripe.com/dashboard</a>
+<a href="https://www.loom.com/share/8a138e2aa5174b09b27f1398b59c904e">https://www.loom.com/share/8a138e2aa5174b09b27f1398b59c904e</a>
+</p>
+<ul class="org-ul">
+<li>go on stripe and view test data</li>
+<li>go on payments and find checkout.session.completed</li>
+<li>click event details and get event id</li>
+<li>in your shell stripe events resend evt<sub>id</sub></li>
+<li>in other shell stripe listen -f localhost:3000/stripe<sub>webhooks</sub>/events</li>
+<li>this last command will give you a signing secret (put it in your env var)</li>
+<li>vcard test data = Code 4242 4242 4242 4242</li>
+</ul>
+</div>
+</div>
+
+<div id="outline-container-org8ae37c1" class="outline-2">
+<h2 id="org8ae37c1"><span class="section-number-2">5.</span> OTHER</h2>
+<div class="outline-text-2" id="text-5">
+</div>
+<div id="outline-container-org4214c42" class="outline-3">
+<h3 id="org4214c42"><span class="section-number-3">5.1.</span> editable fields</h3>
+<div class="outline-text-3" id="text-5-1">
+<p>
+Never wrap them on a p tag ALWAYS use a div
+</p>
+</div>
+</div>
+
+<div id="outline-container-org6f12ea2" class="outline-3">
+<h3 id="org6f12ea2"><span class="section-number-3">5.2.</span> no verify to deactivate tests</h3>
+<div class="outline-text-3" id="text-5-2">
+<p>
+```
+&#x2013;no-verify
+```
+</p>
+</div>
+</div>
+
+<div id="outline-container-org9f15186" class="outline-3">
+<h3 id="org9f15186"><span class="section-number-3">5.3.</span> copy db from yunoo staging</h3>
+<div class="outline-text-3" id="text-5-3">
+<div class="org-src-container">
+<pre class="src src-shell">heroku pg:copy yunoo-staging::DATABASE_URL DATABASE_URL -a e-commerce-360-essential-plan
+</pre>
+</div>
+</div>
+</div>
+
+<div id="outline-container-orgab4313c" class="outline-3">
+<h3 id="orgab4313c"><span class="section-number-3">5.4.</span> How to create a new session on 360Learning</h3>
+<div class="outline-text-3" id="text-5-4">
+<p>
+Tableau de bord &gt; session de parcours &gt; selectionner votre session &gt; options avancées
+</p>
+</div>
+</div>
+
+<div id="outline-container-orgdad709f" class="outline-3">
+<h3 id="orgdad709f"><span class="section-number-3">5.5.</span> How to generate a wildcard certificate using certbot</h3>
+<div class="outline-text-3" id="text-5-5">
+<p>
+<a href="https://medium.com/@saurabh6790/generate-wildcard-ssl-certificate-using-lets-encrypt-certbot-273e432794d7">https://medium.com/@saurabh6790/generate-wildcard-ssl-certificate-using-lets-encrypt-certbot-273e432794d7</a>
+</p>
+<ol class="org-ol">
+<li></li>
+</ol>
+
+<div class="org-src-container">
+<pre class="src src-shell"><span style="color: #ECBE7B;">sudo</span> certbot certonly --manual <span style="color: #98be65;">\</span>
+ --preferred-challenges=dns <span style="color: #98be65;">\</span>
+ --email davidgeismar@yunoo.io <span style="color: #98be65;">\</span>
+ --server https://acme-v02.api.letsencrypt.org/directory <span style="color: #98be65;">\</span>
+ --agree-tos <span style="color: #98be65;">\</span>
+ --manual-public-ip-logging-ok <span style="color: #98be65;">\</span>
+ -d <span style="color: #98be65;">"*.yunoo.io"</span>
+</pre>
+</div>
+</div>
+</div>
+
+<div id="outline-container-orgbfffc02" class="outline-3">
+<h3 id="orgbfffc02"><span class="section-number-3">5.6.</span> Setup a new customer</h3>
+<div class="outline-text-3" id="text-5-6">
+<p>
+Add custom valid callback url for different providers (facebook, google)
+</p>
+</div>
+<div id="outline-container-org213fd15" class="outline-4">
+<h4 id="org213fd15"><span class="section-number-4">5.6.1.</span> List of critical manual tests to perform</h4>
+<div class="outline-text-4" id="text-5-6-1">
+<ul class="org-ul">
+<li>Import of programs and sessions are okay</li>
+<li>I can create a product</li>
+<li>SSO is ok</li>
+<li>I can publish a program</li>
+<li>I can buy a program in any of the modes (session selectable - auto)</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org86b962a" class="outline-4">
+<h4 id="org86b962a"><span class="section-number-4">5.6.2.</span> how to add ssl for a new custom domain</h4>
+<div class="outline-text-4" id="text-5-6-2">
+<p>
+<a href="https://stackoverflow.com/questions/36851571/how-do-you-install-a-letsencrypt-ssl-certificate-on-heroku">https://stackoverflow.com/questions/36851571/how-do-you-install-a-letsencrypt-ssl-certificate-on-heroku</a>
+</p>
+</div>
+</div>
+
+<div id="outline-container-org0a103f9" class="outline-4">
+<h4 id="org0a103f9"><span class="section-number-4">5.6.3.</span> creating a new demo<sub>account</sub></h4>
+<div class="outline-text-4" id="text-5-6-3">
+<div class="org-src-container">
+<pre class="src src-shell">bundle exec rake accounts:create_demo_account<span style="color: #98be65;">\["boutique"\]</span>
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="postamble" class="status">
+<p class="author">Author: David Sylla</p>
+<p class="date">Created: 2021-11-13 Sat 14:18</p>
+</div>
+</body>
+</html>

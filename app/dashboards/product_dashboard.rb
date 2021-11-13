@@ -14,7 +14,7 @@ class ProductDashboard < Administrate::BaseDashboard
     # cannot be made searchable ...
     item: Field::Polymorphic.with_options(
       classes: [Program, Session],
-      order: "lms_data ->'name' ASC"
+      order: "lms_data->'name' ASC".arel_sql
     ),
     id: Field::Number,
     price: PriceField.with_options(

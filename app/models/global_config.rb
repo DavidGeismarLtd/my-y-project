@@ -1,5 +1,30 @@
 # frozen_string_literal: true
 
+# == Schema Information
+#
+# Table name: global_configs
+#
+#  id                              :bigint           not null, primary key
+#  learning_api_key_ciphertext     :text
+#  learning_company_id_ciphertext  :text
+#  learning_sso_secret_ciphertext  :text
+#  lms_base_url                    :string
+#  stripe_account                  :jsonb            not null
+#  stripe_account_link             :jsonb            not null
+#  account_id                      :bigint           not null
+#  google_analytics_account_id     :string
+#  google_analytics_measurement_id :string
+#
+# Indexes
+#
+#  index_global_configs_on_account_id           (account_id)
+#  index_global_configs_on_stripe_account       (stripe_account) USING gin
+#  index_global_configs_on_stripe_account_link  (stripe_account_link) USING gin
+#
+# Foreign Keys
+#
+#  fk_rails_...  (account_id => accounts.id)
+#
 class GlobalConfig < ApplicationRecord
   acts_as_tenant(:account)
   encrypts :learning_company_id

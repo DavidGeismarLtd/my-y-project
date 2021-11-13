@@ -1,24 +1,24 @@
 source 'https://rubygems.org'
 git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
-ruby '2.6.6'
+ruby '2.7.3'
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
-gem 'rails', '~> 6.0.3', '>= 6.0.3.2'
+gem 'rails', '6.1.4.1'
 # Use postgresql as the database for Active Record
 gem 'pg', '>= 0.18', '< 2.0'
 # Use Puma as the app server
-gem 'puma', '~> 4.1'
+gem 'puma', '~> 5.0'
 # Use SCSS for stylesheets
 gem 'sass-rails', '>= 6'
 # Transpile app-like JavaScript. Read more: https://github.com/rails/webpacker
-gem 'webpacker', '~> 4.0'
+gem 'webpacker', '~> 5.0'
 # Turbolinks makes navigating your web application faster. Read more: https://github.com/turbolinks/turbolinks
 gem 'turbolinks', '~> 5'
 # Build JSON APIs with ease. Read more: https://github.com/rails/jbuilder
 gem 'jbuilder', '~> 2.7'
 # gem 'redis', '~> 4.0'
-gem 'cloudinary', '~> 1.12.0'
+gem 'cloudinary'
 # Use Active Model has_secure_password
 # gem 'bcrypt', '~> 3.1.7'
 gem 'devise', github: 'heartcombo/devise'
@@ -56,7 +56,6 @@ gem 'omniauth-google-oauth2'
 gem 'omniauth-facebook'
 gem 'omniauth-rails_csrf_protection'
 
-
 gem 'acts_as_list', '~> 1.0'
 gem 'administrate'
 gem 'administrate-field-active_storage'
@@ -70,7 +69,6 @@ gem 'stripe'
 gem 'trix-rails', require: 'trix'
 gem 'gocardless_pro'
 gem 'acts_as_tenant'
-gem 'annotate'
 gem 'lockbox'
 gem 'active_storage_validations'
 
@@ -80,8 +78,10 @@ group :development, :test do
   gem 'dotenv-rails'
   gem 'factory_bot'
   gem 'pry-byebug'
-  gem 'rspec-rails', '~> 4.0.1'
+  gem 'rspec-rails'
   gem 'selenium-webdriver'
+  gem 'annotate'
+  gem 'letter_opener'
 end
 
 group :development do
@@ -92,7 +92,6 @@ group :development do
   # Spring speeds up development by keeping your application running in the background. Read more: https://github.com/rails/spring
   gem 'better_errors', '~> 2.7'
   gem 'binding_of_caller'
-  gem 'letter_opener'
   gem 'rubocop'
   gem 'spring'
   gem 'spring-watcher-listen', '~> 2.0.0'

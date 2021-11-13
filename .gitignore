@@ -18,6 +18,11 @@
 !/tmp/pids/
 !/tmp/pids/.keep
 
+# Ignore redis files, but keep the directory.
+/tmp/redis/*
+!/tmp/redis/
+!/tmp/redis/.keep
+
 # Ignore uploaded files in development.
 /storage/*
 !/storage/.keep
@@ -41,3 +46,12 @@ yarn-debug.log*
 failure.txt
 
 dump.rdb
+
+/public/packs
+/public/packs-test
+/node_modules
+/yarn-error.log
+yarn-debug.log*
+.yarn-integrity
+/README.pdf
+/README.tex

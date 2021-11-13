@@ -1,6 +1,28 @@
 # frozen_string_literal: true
 
-# Author class
+# == Schema Information
+#
+# Table name: authors
+#
+#  id         :bigint           not null, primary key
+#  bio        :text
+#  email      :string           default("pedagogie@yunoo.com")
+#  featured   :boolean          default(FALSE)
+#  first_name :string
+#  headline   :string
+#  last_name  :string
+#  created_at :datetime         not null
+#  updated_at :datetime         not null
+#  account_id :bigint           not null
+#
+# Indexes
+#
+#  index_authors_on_account_id  (account_id)
+#
+# Foreign Keys
+#
+#  fk_rails_...  (account_id => accounts.id)
+#
 class Author < ApplicationRecord
   acts_as_tenant(:account)
   belongs_to :account

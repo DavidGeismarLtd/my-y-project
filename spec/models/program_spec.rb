@@ -1,5 +1,42 @@
 # frozen_string_literal: true
 
+# == Schema Information
+#
+# Table name: programs
+#
+#  id                        :bigint           not null, primary key
+#  default_lms_image         :jsonb            not null
+#  default_lms_image_url     :string
+#  description               :text
+#  duration_in_hours         :integer
+#  featured                  :boolean
+#  goals                     :text
+#  header_video              :string
+#  headline                  :string
+#  lms_data                  :jsonb            not null
+#  lms_title                 :string
+#  publication_status        :string           default("draft")
+#  session_subscription_mode :string           default("sliding")
+#  upcoming_date             :date
+#  yunoo_title               :string
+#  created_at                :datetime         not null
+#  updated_at                :datetime         not null
+#  account_id                :bigint           not null
+#  author_id                 :bigint
+#  program_recommandation_id :integer
+#
+# Indexes
+#
+#  index_programs_on_account_id                 (account_id)
+#  index_programs_on_author_id                  (author_id)
+#  index_programs_on_lms_data                   (lms_data) USING gin
+#  index_programs_on_program_recommandation_id  (program_recommandation_id)
+#
+# Foreign Keys
+#
+#  fk_rails_...  (account_id => accounts.id)
+#  fk_rails_...  (author_id => authors.id)
+#
 require 'rails_helper'
 
 RSpec.describe Program, type: :model do

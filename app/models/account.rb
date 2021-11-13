@@ -1,6 +1,27 @@
 # frozen_string_literal: true
 
-# account class
+# == Schema Information
+#
+# Table name: accounts
+#
+#  id                                    :bigint           not null, primary key
+#  domain                                :string           default("lvh.me")
+#  email                                 :string
+#  name                                  :string
+#  status                                :string           default("created")
+#  stripe_account_mode                   :string           default("live")
+#  stripe_payment_mode                   :string           default("test")
+#  subdomain                             :string
+#  created_at                            :datetime         not null
+#  updated_at                            :datetime         not null
+#  account_owner_id                      :integer
+#  yunoo_google_analytics_measurement_id :string
+#
+# Indexes
+#
+#  index_accounts_on_account_owner_id      (account_owner_id)
+#  index_accounts_on_subdomain_and_domain  (subdomain,domain) UNIQUE
+#
 class Account < ApplicationRecord
   PLANS = %w[
     premium
@@ -9,8 +30,10 @@ class Account < ApplicationRecord
   ].freeze
   MAIN_APP_NAME = 'main_app'
   include EditablePageSupport
-  belongs_to :account_owner, foreign_key: :account_owner_id, class_name: 'AccountOwner', inverse_of: 'ownable_account', optional: true
-  validates :subdomain, presence: true, format: /\A[a-zA-Z0-9]+[a-zA-Z0-9-._]*[a-zA-Z0-9]+\z/, uniqueness: { scope: :domain }
+  belongs_to :account_owner, foreign_key: :account_owner_id, class_name: 'AccountOwner', inverse_of: 'ownable_account',
+                             optional: true
+  validates :subdomain, presence: true, format: /\A[a-zA-Z0-9]+[a-zA-Z0-9-._]*[a-zA-Z0-9]+\z/,
+                        uniqueness: { scope: :domain }
   validates :name, presence: true, uniqueness: true
   validates :email, presence: true, format: Devise.email_regexp
   enum status: { created: 'created', deployed: 'deployed' }
@@ -35,7 +58,8 @@ class Account < ApplicationRecord
   has_many :editable_fields, dependent: :destroy
   has_many :users, dependent: :destroy
   has_many :customers, dependent: :destroy
-  delegate :lms_client, :google_analytics_account_id, :google_analytics_measurement_id, :stripe_account, to: :global_config
+  delegate :lms_client, :google_analytics_account_id, :google_analytics_measurement_id, :stripe_account,
+           to: :global_config
 
   PLANS.each do |plan|
     define_method("is_#{plan}?") do

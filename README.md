@@ -1,101 +1,244 @@
-# README
-# yarn
-- install node < v15
-- yarn install
-# Setup on your locale machine
 
-- Install the gems using `bundle install`.
-- Ask for .env file, create a .env.local, .env.test
-- Install yarn packages using `yarn install --check-files`
-- Setup the database with `rake db:create db:setup`.
-- For editable files, run the command `bundle exec rake editables:migrations:add_fields_or_pages`
+# Table of Contents
 
-PS: If you run into an error with Puma, this might save your butt
-```
-bundle config build.puma --with-cflags="-Wno-error=implicit-function-declaration"
-```
+1.  [INSTALL](#orgd25b6f9)
+    1.  [NodeJS & Yarn](#org463100b)
+        1.  [Install node < v15](#org9d62a7e)
+        2.  [Yarn](#org3d67de5)
+    2.  [Setup](#org2610b08)
+        1.  [Packages](#org02261d6)
+        2.  [Database](#orge9e7f71)
+2.  [MANAGING DATABASES](#orgd5f04ba)
+    1.  [pull back prod db](#org75da0fb)
+    2.  [pull back staging db](#org73747d8)
+3.  [MANAGING PIPELINES](#orgda75bf0)
+    1.  [To debug pipelines locally](#orgbed49db)
+    2.  [Preview emails](#org5d1a178)
+4.  [STRIPE](#org697f5ce)
+5.  [OTHER](#orgdb7bd1e)
+    1.  [editable fields](#org29d010b)
+    2.  [no verify to deactivate tests](#org5b13b4d)
+    3.  [copy db from yunoo staging](#orgea5bfb6)
+    4.  [How to create a new session on 360Learning](#org77b3bb2)
+    5.  [How to generate a wildcard certificate using certbot](#org4a61bba)
+    6.  [Setup a new customer](#orge2c3e98)
+        1.  [List of critical manual tests to perform](#org1860df4)
+        2.  [how to add ssl for a new custom domain](#orgf3360d1)
+        3.  [creating a new demo<sub>account</sub>](#org11c9d02)
 
-# pull back prod db
-
-```
-heroku pg:pull postgresql-corrugated-04858 ecommmerce_saas_multitenant_development -a e-commerce-360-multitenant
-```
-
-# pull back staging db
-
-```
-heroku pg:pull postgresql-spherical-20492 ecommmerce_saas_multitenant_development -a e-commerce-360-staging
-```
 
 
-# To debug pipelines locally
+<a id="orgd25b6f9"></a>
 
-```
-heroku ci:debug
-```
+# INSTALL
 
-# Preview emails
 
-http://localhost:3000/rails/mailers/
+<a id="org463100b"></a>
 
+## NodeJS & Yarn
+
+
+<a id="org9d62a7e"></a>
+
+### Install node < v15
+
+    curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh | bash
+    nvm install $(cat .node-version)
+
+
+<a id="org3d67de5"></a>
+
+### Yarn
+
+    yarn install --check-files
+
+
+<a id="org2610b08"></a>
+
+## Setup
+
+
+<a id="org02261d6"></a>
+
+### Packages
+
+1.  Install the gems
+
+        bundle install
+
+2.  Install yarn packages
+
+        yarn install --check-files
+
+3.  Environement variables
+
+    Ask for .env file, create a .env.local, .env.test
+
+
+<a id="orge9e7f71"></a>
+
+### Database
+
+1.  Structure
+
+    1.  Without Postgresql installed
+
+            brew install libpq
+            bundle config build.pg --with-opt-dir="/usr/local/opt/libpq"
+
+    2.  Commands
+
+            bundle exec rails db:create
+            bundle exec rails db:migrate
+
+    3.  Drop development database
+
+            bundle exec rails db:drop
+
+2.  Seed & commands
+
+    1.  Seed
+
+            bundle exec rails db:seed
+
+    2.  Editable files
+
+            bundle exec rake editables:migrations:add_fields_or_pages
+
+
+<a id="orgd5f04ba"></a>
+
+# MANAGING DATABASES
+
+
+<a id="org75da0fb"></a>
+
+## pull back prod db
+
+    heroku pg:pull postgresql-corrugated-04858 postgres://postgres:password@localhost/ecommmerce_saas_multitenant_development -a e-commerce-360-multitenant
+
+<a id="org73747d8"></a>
+
+## pull back staging db
+
+    heroku pg:pull postgresql-spherical-20492 postgres://postgres:password@localhost/ecommmerce_saas_multitenant_development -a e-commerce-360-staging
+
+
+<a id="orgda75bf0"></a>
+
+# MANAGING PIPELINES
+
+
+<a id="orgbed49db"></a>
+
+## To debug pipelines locally
+
+    heroku ci:debug
+
+
+<a id="org5d1a178"></a>
+
+## Preview emails
+
+<http://localhost:3000/rails/mailers/>
+
+
+<a id="org697f5ce"></a>
 
 # STRIPE
-https://dashboard.stripe.com/dashboard
-https://www.loom.com/share/8a138e2aa5174b09b27f1398b59c904e
-- go on stripe and view test data
-- go on payments and find checkout.session.completed
-- click event details and get event id
-- in your shell stripe events resend evt_id
-- in other shell stripe listen -f localhost:3000/stripe_webhooks/events
-- this last command will give you a signing secret (put it in your env var)
 
-# editable fields
+<https://dashboard.stripe.com/dashboard>
+<https://www.loom.com/share/8a138e2aa5174b09b27f1398b59c904e>
+
+-   go on stripe and view test data
+-   go on payments and find checkout.session.completed
+-   click event details and get event id
+-   in your shell stripe events resend evt<sub>id</sub>
+-   in other shell stripe listen -f localhost:3000/stripe<sub>webhooks</sub>/events
+-   this last command will give you a signing secret (put it in your env var)
+-   vcard test data = Code 4242 4242 4242 4242
+
+
+<a id="orgdb7bd1e"></a>
+
+# OTHER
+
+
+<a id="org29d010b"></a>
+
+## editable fields
 
 Never wrap them on a p tag ALWAYS use a div
 
-# no verify to deactivate tests
 
-```
---no-verify
-```
+<a id="org5b13b4d"></a>
 
-# copy db from yunoo staging
+## no verify to deactivate tests
 
-```
-heroku pg:copy yunoo-staging::DATABASE_URL DATABASE_URL -a e-commerce-360-essential-plan
-```
+\`\`\`
+&#x2013;no-verify
+\`\`\`
 
-#How to create a new session on 360Learning
+
+<a id="orgea5bfb6"></a>
+
+## copy db from yunoo staging
+
+    heroku pg:copy yunoo-staging::DATABASE_URL DATABASE_URL -a e-commerce-360-essential-plan
+
+
+<a id="org77b3bb2"></a>
+
+## How to create a new session on 360Learning
 
 Tableau de bord > session de parcours > selectionner votre session > options avancées
 
-#How to generate a wildcard certificate using certbot
-https://medium.com/@saurabh6790/generate-wildcard-ssl-certificate-using-lets-encrypt-certbot-273e432794d7
-1.
 
-```
-sudo certbot certonly --manual \
- --preferred-challenges=dns \
- --email davidgeismar@yunoo.io \
- --server https://acme-v02.api.letsencrypt.org/directory \
- --agree-tos \
- --manual-public-ip-logging-ok \
- -d "*.yunoo.io"
-```
+<a id="org4a61bba"></a>
 
-# Setup a new customer
+## How to generate a wildcard certificate using certbot
+
+<https://medium.com/@saurabh6790/generate-wildcard-ssl-certificate-using-lets-encrypt-certbot-273e432794d7>
+
+1.  
+
+    sudo certbot certonly --manual \
+     --preferred-challenges=dns \
+     --email davidgeismar@yunoo.io \
+     --server https://acme-v02.api.letsencrypt.org/directory \
+     --agree-tos \
+     --manual-public-ip-logging-ok \
+     -d "*.yunoo.io"
+
+
+<a id="orge2c3e98"></a>
+
+## Setup a new customer
 
 Add custom valid callback url for different providers (facebook, google)
-#List of critical manual tests to perform
 
-- Import of programs and sessions are okay
-- I can create a product
-- SSO is ok
-- I can publish a program
-- I can buy a program in any of the modes (session selectable - auto)
-# how to add ssl for a new custom domain
-https://stackoverflow.com/questions/36851571/how-do-you-install-a-letsencrypt-ssl-certificate-on-heroku
 
-#creating a new demo_account
+<a id="org1860df4"></a>
+
+### List of critical manual tests to perform
+
+-   Import of programs and sessions are okay
+-   I can create a product
+-   SSO is ok
+-   I can publish a program
+-   I can buy a program in any of the modes (session selectable - auto)
+
+
+<a id="orgf3360d1"></a>
+
+### how to add ssl for a new custom domain
+
+<https://stackoverflow.com/questions/36851571/how-do-you-install-a-letsencrypt-ssl-certificate-on-heroku>
+
+
+<a id="org11c9d02"></a>
+
+### creating a new demo<sub>account</sub>
 
 heroku run bundle exec rake accounts:create_account\["shop","davidgeismar+shop@yunoo.io"\] -a e-commerce-360-multitenant
+

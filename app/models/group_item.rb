@@ -1,3 +1,25 @@
+# == Schema Information
+#
+# Table name: group_items
+#
+#  id         :bigint           not null, primary key
+#  item_type  :string
+#  created_at :datetime         not null
+#  updated_at :datetime         not null
+#  account_id :bigint           not null
+#  group_id   :bigint           not null
+#  item_id    :integer
+#
+# Indexes
+#
+#  index_group_items_on_account_id  (account_id)
+#  index_group_items_on_group_id    (group_id)
+#
+# Foreign Keys
+#
+#  fk_rails_...  (account_id => accounts.id)
+#  fk_rails_...  (group_id => groups.id)
+#
 class GroupItem < ApplicationRecord
   acts_as_tenant(:account)
   belongs_to :account
