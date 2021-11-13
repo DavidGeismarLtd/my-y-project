@@ -1,5 +1,8 @@
 # encoding : utf-8
 Money.locale_backend = :i18n
+money_gem_dir = Gem::Specification.find_by_name("money-rails").gem_dir
+require "#{money_gem_dir}/lib/money-rails/helpers/action_view_extension"
+
 MoneyRails.configure do |config|
   # Sets the default currency
   config.default_currency = -> { ActsAsTenant.current_tenant&.shops&.first&.currency || 'EUR' }
