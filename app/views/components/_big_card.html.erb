@@ -37,11 +37,10 @@
       <h3 class="font-extrabold text-md trunc trunc-2">
         <%= link_to program.yunoo_title, program_path(program) %>
       </h3>
-      <div class="mb-4">
+      <div class="mb-4 text-md">
         <% if program.languages.present? %>
-          <span class='mr-2 text-sm'><%= I18n.t('languages.available_in') %></span>
           <% program.languages.each do |language| %>
-            <%= svg_icon("flags/#{language.code}", 'flag inline mr-2', 20, nil, nil, nil) %>
+            <%= ISO3166::Country[language.associated_country].emoji_flag %>
           <% end %>
         <% end %>
       </div>

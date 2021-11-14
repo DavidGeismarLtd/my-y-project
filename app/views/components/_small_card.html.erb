@@ -26,17 +26,16 @@
 
 
       <!--TITLE-->
-      <div class="space-y-6 flex flex-col mb-2 <%= program.languages.present? ? 'h-24' : 'h-16' %>">
+      <div class="flex flex-col mb-2 <%= program.languages.present? ? 'h-24' : 'h-16' %>">
         <h3 class="text-md leading-tight font-bold trunc trunc-2">
           <%= program.yunoo_title[0..69] %>
         </h3>
         <% if program.languages.present? %>
-          <div class="mt-1">
-            <span class='mr-2 text-sm'><%= I18n.t('languages.available_in') %></span>
+          <span class='mr-2 text-md mt-0'>
             <% program.languages.each do |language| %>
-              <%= svg_icon("flags/#{language.code}", 'flag inline mr-1/2', 15, nil, nil, nil) %>
+              <%= ISO3166::Country[language.associated_country].emoji_flag %>
             <% end %>
-          </div>
+          </span>
         <% end %>
       </div>
 

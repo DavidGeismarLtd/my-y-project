@@ -37,10 +37,12 @@
         <div class="absolute top-0 left-0 right-0 bottom-0 bg-cover bg-center bg-nor-repeat z-0 bg-fabric"></div>
         <div class="mb-4">
           <% if @program.languages.present? %>
-            <span class='mr-2 text-white'>Disponible en</span>
-            <% @program.languages.each do |language| %>
-              <%= svg_icon("flags/#{language.code}", 'flag inline mr-2', 20, nil, nil, nil) %>
-            <% end %>
+            <span class='mr-2 text-white text-md'>
+              <%= I18n.t('languages.available_in') %>
+              <% @program.languages.each do |language| %>
+                <%= ISO3166::Country[language.associated_country].emoji_flag %>
+              <% end %>
+            </span>
           <% end %>
         </div>
         <%= @program.program_next_session_tag %>

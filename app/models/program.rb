@@ -38,6 +38,7 @@
 #  fk_rails_...  (author_id => authors.id)
 #
 class Program < ApplicationRecord
+  include CacheSupport
   include MoneyRails::ActionViewExtension
 
   DEFAULT_IMG_COVER = 'https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg'
@@ -108,9 +109,13 @@ class Program < ApplicationRecord
   end
 
   def self.available_languages
-    Language.find(
-      LanguagesProgram.pluck(:language_id).uniq
-    )
+    data = Rails.cache.fetch(default_cache_key)
+    if data.blank?
+      data = Language.find(LanguagesProgram.pluck(:language_id).uniq)
+      Rails.cache.write(default_cache_key, data)
+    end
+
+    data
   end
 
   # a program is flagged as upcoming if it's status is upcoming
