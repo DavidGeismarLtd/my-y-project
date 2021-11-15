@@ -10,7 +10,8 @@ class OrderFulfillmentMailer < ApplicationMailer
     attachments[pdf.blob.filename.to_s] = { mime_type: pdf.blob.content_type, content: pdf.blob.download }
     mail(
       to: @invoice.user.email,
-      subject: 'Votre commande a bien été traitée, voici votre confirmation'
+      from: @invoice.from_email,
+      subject: "Votre facture pour votre formation avec #{@invoice.account.name}"
     )
   end
 end
