@@ -2,52 +2,29 @@
 
 require 'rails_helper'
 describe FilterProgramsService do
-  let(:account) { create(:account, subdomain: 'my_random_subdomain') }
-  let(:skill_one) { create(:skill, account: account, yunoo_name: 'skill_1') }
-  let(:skill_two) { create(:skill, account: account, yunoo_name: 'skill_2') }
-  let(:french_language) { create(:language, code: 'fr') }
-  let(:english_language) { create(:language, code: 'en') }
-  let(:skill_one_program) { create(:program, account: account) }
-  let(:skill_two_program) { create(:program, account: account) }
-  let(:french_program) { create(:program, account: account) }
-  let(:english_program) { create(:program, account: account) }
-  let(:skill_one_english_program) { create(:program, account: account) }
-
   before do
+    account = create(:account, subdomain: 'my_random_subdomain')
     allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
-    create(
-      :programs_skill,
-      account: account,
-      program: skill_one_program,
-      skill: skill_one
-    )
-    create(
-      :programs_skill,
-      account: account,
-      program: skill_two_program,
-      skill: skill_two
-    )
-    create(
-      :programs_skill,
-      account: account,
-      program: skill_one_english_program,
-      skill: skill_one
-    )
-    create(
-      :languages_program,
-      language: skill_one_english_program,
-      program: english_program
-    )
-    create(
-      :languages_program,
-      language: french_language,
-      program: french_program
-    )
-    create(
-      :languages_program,
-      language: english_language,
-      program: english_program
-    )
+    skill_one = create(:skill, account: account, yunoo_name: 'skill_1')
+    skill_two = create(:skill, account: account, yunoo_name: 'skill_2')
+    french_language = create(:language, code: 'fr')
+    english_language = create(:language, code: 'en')
+    skill_one_program = create(:program, account: account)
+    skill_two_program = build(:program, account: account)
+    skill_two_program.save!
+    french_program = build(:program, account: account)
+    french_program.save!
+    english_program = build(:program, account: account)
+    english_program.save!
+    skill_one_english_program = build(:program, account: account)
+    skill_one_english_program.save!
+
+    build(:programs_skill, account: account, program: skill_one_program, skill: skill_one).save!
+    build(:programs_skill, account: account, program: skill_two_program, skill: skill_two).save!
+    build(:programs_skill, account: account, program: skill_one_english_program, skill: skill_one).save!
+    build(:languages_program, language: english_language, program: skill_one_english_program).save!
+    build(:languages_program, language: french_language, program: french_program).save!
+    build(:languages_program, language: english_language, program: english_program).save!
   end
   # create programs with different skills and available languages
   context 'search for a skill should render all programs with that skill' do

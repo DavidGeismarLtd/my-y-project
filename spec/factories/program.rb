@@ -4,7 +4,7 @@ FactoryBot.define do
   factory :program do
     sequence(:yunoo_title) { |n| "Formation #{n}" }
     association :author
-    association :account
+    account { build(:account) }
     session_subscription_mode { 'sliding' }
     headline { Faker::Company.bs }
     description { Faker::Company.bs }
