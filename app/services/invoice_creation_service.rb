@@ -27,7 +27,7 @@ class InvoiceCreationService
     # for address get_stripe customer
     @invoice = @user.invoices.build(
       account_id: @account.id,
-      number: @account.billing_detail.generate_next_invoice_number,
+      number: @account.billing_detail.next_invoice_number,
       payment_transaction_id: @payment_transaction.id,
       from_company_name: @account.billing_detail.company_name,
       from_company_number: @account.billing_detail.company_number,

@@ -36,7 +36,7 @@ class BillingDetail < ApplicationRecord
             presence: true, on: :update
   validates :current_increment, numericality: { greater_than_or_equal_to: 0 }, on: :update
 
-  def generate_next_invoice_number
+  def next_invoice_number
     "#{invoice_prefix}#{current_increment + 1}"
   end
 end
