@@ -8,6 +8,7 @@ class InvoiceCreationService
     @shop = Shop.find(shop_id)
     @stripe_connected_account_id = stripe_connected_account_id
     @payment_transaction = PaymentTransaction.find(payment_transaction_id)
+    Stripe.api_key = stripe_platform_secret_key(@account)
     @stripe_customer = Stripe::Customer.retrieve(
       @checkout_session['customer'],
       stripe_connected_account_header
@@ -82,5 +83,10 @@ class InvoiceCreationService
       currency: line_item.currency,
       quantity: line_item.quantity
     )
+  end
+
+  def stripe_platform_secret_key(account)
+    env_var = account.stripe_account_mode? ? 'STRIPE_PLATFORM_TEST_SECRET_KEY' : 'STRIPE_PLATFORM_SECRET_KEY'
+    ENV.fetch(env_var)
   end
 end
