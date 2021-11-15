@@ -54,7 +54,7 @@ module StripeWebhooks
           { stripe_account: user.account.stripe_account['id'] }
         )
         shop = user.account.shops.first
-        pt = PaymentTransaction.new(
+        pt = PaymentTransaction.create!(
           account: user.account,
           user: user,
           shop: shop,
@@ -63,7 +63,6 @@ module StripeWebhooks
           stripe_payment_intent: payment_intent,
           stripe_checkout_session: checkout_session
         )
-        pt.save!
         update_shop(shop, checkout_session.amount_total, payment_intent.application_fee_amount)
         OrderFulfillment.perform(
           checkout_session,
