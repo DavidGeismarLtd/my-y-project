@@ -32,7 +32,7 @@
         <% current_user.invoices.each do |invoice| %>
           <% if invoice.pdf_record.attached? %>
             <li>
-              <%= link_to I18n.t('views.users.show.download_invoice', invoice_number: invoice.id, invoice_date: invoice.created_at.strftime('%d/%m/%Y')), invoice.pdf_record.service_url, class: 'hover:underline' %>
+              <%= link_to I18n.t('views.users.show.download_invoice', invoice_number: invoice.number, invoice_date: invoice.created_at.strftime('%d/%m/%Y')), invoice.pdf_record.service_url, class: 'hover:underline' %>
             </li>
           <% end %>
         <% end %>
@@ -50,22 +50,4 @@
     <% end %>
 </div>
 
-<script type="text/javascript">
-  const invoiceTab = document.getElementById('invoices-heading')
-  const registrationTab = document.getElementById('registrations-heading')
-  const registrationContent = document.getElementById('registrations-content')
-  const invoiceContent = document.getElementById('invoices-content')
-  invoiceTab.addEventListener('click', () => {
-    invoiceTab.classList.add('underline')
-    registrationTab.classList.remove('underline')
-    invoiceContent.classList.remove('hidden')
-    registrationContent.classList.add('hidden')
-  })
-
-  registrationTab.addEventListener('click', () => {
-    invoiceTab.classList.remove('underline')
-    registrationTab.classList.add('underline')
-    registrationContent.classList.remove('hidden')
-    invoiceContent.classList.add('hidden')
-  })
-</script>
+<%= javascript_pack_tag('userShowTabs.js', 'data-turbolinks-track': 'reload' ) %>
