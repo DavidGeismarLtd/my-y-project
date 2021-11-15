@@ -1,20 +1,29 @@
-let filterCache = []
-let buildParams = (filter) => {
-  return `&${filter.getAttribute('data-param')}_ids[]=${filter.getAttribute('data-id')}`
+const queryString = require('query-string');
+
+let filterCache = {
+  skill_ids: [],
+  language_ids: []
 }
+
 const filterPrograms = (filterCache) => {
-  fetch(`/filter-programs?${filterCache.join('&')}`)
+  fetch(`/filter-programs?${queryString.stringify(filterCache)}`)
   .then(response => response.text())
   .then(data => document.getElementById('program-list').innerHTML = data)
 }
+
 const filters = document.getElementsByClassName('filter')
+
 const removeFilterFromCache = (filter) => {
-  filterCache = filterCache.filter(item => item !== buildParams(filter))
+  let cache = filterCache[`${filter.getAttribute('data-param')}_ids`]
+  const index = cache.indexOf(filter.getAttribute('data-id'));
+  if (index > -1) {
+    cache.splice(index, 1);
+  }
   filter.classList.remove('active')
 }
 
 const addFilterToCache = (filter) => {
-  filterCache.push(buildParams(filter))
+  filterCache[`${filter.getAttribute('data-param')}_ids`].push(filter.getAttribute('data-id'))
   filter.classList.add('active')
 }
 
