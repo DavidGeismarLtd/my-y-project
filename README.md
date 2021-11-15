@@ -117,6 +117,7 @@
 
     heroku pg:pull postgresql-corrugated-04858 postgres://postgres:password@localhost/ecommmerce_saas_multitenant_development -a e-commerce-360-multitenant
 
+    rake after_production_db_pull:update_accounts_subdomain
 <a id="org73747d8"></a>
 
 ## pull back staging db
@@ -241,4 +242,3 @@ Add custom valid callback url for different providers (facebook, google)
 ### creating a new demo<sub>account</sub>
 
 heroku run bundle exec rake accounts:create_account\["shop","davidgeismar+shop@yunoo.io"\] -a e-commerce-360-multitenant
-
