@@ -96,6 +96,9 @@ en:
       learning_api_key: Api key 360Learning
       learning_company_id: Organisation Id 360Learning
       learning_sso_secret: Secret SSO
+    invoice:
+      pdf_record: PDF
+      number: Number
     billing_detail:
       invoice_prefix: Préfixe facturation
       current_increment: Point de départ incrémentation

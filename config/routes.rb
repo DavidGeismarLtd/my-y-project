@@ -41,13 +41,13 @@ Rails.application.routes.draw do
     resources :tickets
     resources :managers
     resources :customers
-    resources :invoices
     resources :registrations
     resources :global_configs
     resources :app_styles
     resources :users
     resources :accounts
     resources :shops
+    resources :invoices
     resources :billing_details
     root to: 'customers#index'
   end

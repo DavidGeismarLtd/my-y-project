@@ -153,6 +153,9 @@ fr:
     argument:
       description: Description
       icon: Icone
+    invoice:
+      pdf_record: PDF
+      number: Numéro de facture
     billing_detail:
       invoice_prefix: Préfixe facturation
       current_increment: Point de départ incrémentation
