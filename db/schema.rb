@@ -248,13 +248,6 @@ ActiveRecord::Schema.define(version: 2021_11_10_180019) do
     t.index ["invoice_id"], name: "index_invoice_items_on_invoice_id"
   end
 
-  create_table "languages", force: :cascade do |t|
-    t.string "code"
-    t.string "name"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-  end
-
   create_table "invoices", force: :cascade do |t|
     t.string "from_company_name"
     t.string "from_tax_number"
@@ -288,6 +281,13 @@ ActiveRecord::Schema.define(version: 2021_11_10_180019) do
     t.index ["account_id"], name: "index_invoices_on_account_id"
     t.index ["payment_transaction_id"], name: "index_invoices_on_payment_transaction_id"
     t.index ["user_id"], name: "index_invoices_on_user_id"
+  end
+
+  create_table "languages", force: :cascade do |t|
+    t.string "code"
+    t.string "name"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
   end
 
   create_table "languages_programs", force: :cascade do |t|
