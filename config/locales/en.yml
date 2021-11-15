@@ -96,6 +96,17 @@ en:
       learning_api_key: Api key 360Learning
       learning_company_id: Organisation Id 360Learning
       learning_sso_secret: Secret SSO
+    billing_detail:
+      invoice_prefix: Préfixe facturation
+      current_increment: Point de départ incrémentation
+      email: Email
+      send_invoice_after_checkout: Send Invoice automatically
+      company_name: Company Name
+      line_1_address: Addresse line 1
+      line_2_address: Addresse line 2
+      city: City
+      country: Country
+      postal_code: Zip Code
     argument:
       description: Description
       icon: Icon
@@ -227,10 +238,13 @@ en:
             email:
               not_found: Email not found
     models:
+      billing_detail:
+        one: Billing detail
+        other: Billing detail
       shop:
         one: Shop
         other: Shops
-      skills:
+      skill:
         one: Skill
         other: Skills
       group:
@@ -258,6 +272,12 @@ en:
       courses_program:
         one: Course
         other: Courses
+      invoice:
+        one: Invoice
+        other: Invoices
+      billing_detail:
+        one: Billing Details
+        other: Billing Details
       product:
         one: Product
         other: Products
@@ -320,6 +340,11 @@ en:
     team: Team
     hello: "Hi %{identifier},"
     thank_you: Thank you
+    order_fulfillment:
+      confirm:
+        content_html: "<p>Your payment was successfull. We thank you for trusting us in your training.</p>
+          <p>You have received access to our training platform, if that's not the case please contact us at : %{invoice_email}</p>
+          <p>Please find a recap of your order here and your invoice attached:</p>"
     unlock_instructions:
       unlock: 'Unlock my account'
       locked_reason: Your account was blocked after too many connection attempts
@@ -353,6 +378,21 @@ en:
   callback_form_submission:
     success: Your message was successfully sent, we will come back to you shortly
   views:
+    invoices:
+      show:
+        subtotal: Total (HT)
+        title: Invoice
+        created_at: Created on
+        tax_number: VAT number
+        payment_method:
+          label: Payment Method
+          card: Card
+        header:
+          item: Item
+          quantity: Quantity
+          subtotal: Amount
+          tax: Taxes
+          total: Total
     privacy_policy: Privacy policy
     thank_you:
       title: Thank you
@@ -470,8 +510,10 @@ en:
         trainer: Trainer
     users:
       show:
+        invoices: Invoices
         cta_text: 'Access'
         heading: Your courses
+        download_invoice: Download invoice N* %{invoice_number} emitted on %{invoice_date}
   admin:
     logout: Logout
     import_cta: Import 360

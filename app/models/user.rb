@@ -53,6 +53,7 @@ class User < ApplicationRecord
     :recoverable, :validatable, :rememberable, :confirmable,
     request_keys: %i[subdomain domain]
   )
+  has_many :registrations, dependent: :destroy
   devise :omniauthable, omniauth_providers: %i[facebook google_oauth2]
   belongs_to :account
 

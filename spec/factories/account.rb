@@ -13,6 +13,15 @@ FactoryBot.define do
       end
     end
 
+    trait :with_billing_detail do
+      after(:create) do |account|
+        create(
+          :billing_detail,
+          account: account
+        )
+      end
+    end
+
     trait :with_shop do
       after(:create) do |account|
         create(

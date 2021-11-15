@@ -54,8 +54,9 @@ module StripeWebhooks
           { stripe_account: user.account.stripe_account['id'] }
         )
         shop = user.account.shops.first
-        PaymentTransaction.create!(
+        pt = PaymentTransaction.create!(
           account: user.account,
+          user: user,
           shop: shop,
           amount: payment_intent.amount,
           application_fee_amount: payment_intent.application_fee_amount,
@@ -65,7 +66,8 @@ module StripeWebhooks
         update_shop(shop, checkout_session.amount_total, payment_intent.application_fee_amount)
         OrderFulfillment.perform(
           checkout_session,
-          stripe_event
+          stripe_event,
+          pt
         )
         Rails.logger.info 'Order success'
       else

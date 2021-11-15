@@ -9,9 +9,10 @@
 
 # TODO: should be completely rethought to handle product session and default product
 class OrderFulfillment
-  def initialize(checkout_session, stripe_event)
+  def initialize(checkout_session, stripe_event, payment_transaction)
     self.checkout_session = checkout_session
     self.stripe_event = stripe_event
+    self.payment_transaction = payment_transaction
   end
 
   class << self
@@ -20,11 +21,22 @@ class OrderFulfillment
     end
   end
 
-  attr_accessor :checkout_session, :stripe_event
+  attr_accessor :checkout_session, :stripe_event, :payment_transaction
 
   def perform
     user = Customer.find(checkout_session.metadata[:user_id])
     sessions = Session.find(checkout_session.metadata[:session_ids].split(','))
+    shop = Shop.find(checkout_session.metadata[:shop_id])
+    I18n.locale = shop.locale
+    if user.account.billing_detail.send_invoice_after_checkout
+      InvoiceCreationJob.perform_later(
+        checkout_session.to_json,
+        shop.id,
+        user.id,
+        user.account.stripe_account['id'],
+        payment_transaction.id
+      )
+    end
     # if user is not first_time buyer
     if user.learning_360_id
       user.add_to_groups_on_360(sessions)

@@ -25,6 +25,9 @@ class StripeSessionsCreator
                                        locale: @shop.locale,
                                        submit_type: 'pay',
                                        metadata: @options[:metadata],
+                                       tax_id_collection: {
+                                         enabled: true
+                                       },
                                        payment_intent_data: {
                                          application_fee_amount: ApplicationFeeCalculator.call(
                                            @shop,

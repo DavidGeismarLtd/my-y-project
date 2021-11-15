@@ -41,12 +41,14 @@ Rails.application.routes.draw do
     resources :tickets
     resources :managers
     resources :customers
+    resources :invoices
     resources :registrations
     resources :global_configs
     resources :app_styles
     resources :users
     resources :accounts
     resources :shops
+    resources :billing_details
     root to: 'customers#index'
   end
 
@@ -55,6 +57,7 @@ Rails.application.routes.draw do
   end
 
   resources :stripe_sessions, only: [:create]
+  resources :invoices, only: [:index, :show]
 
   root to: 'programs#index'
   devise_for(

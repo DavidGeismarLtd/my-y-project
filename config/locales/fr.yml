@@ -153,6 +153,17 @@ fr:
     argument:
       description: Description
       icon: Icone
+    billing_detail:
+      invoice_prefix: Préfixe facturation
+      current_increment: Point de départ incrémentation
+      email: Email
+      send_invoice_after_checkout: Envoie automatique
+      company_name: Raison Sociale
+      line_1_address: Addresse ligne 1
+      line_2_address: Addresse ligne 2
+      city: Ville
+      country: Pays
+      postal_code: Code Postal
     ticket:
       status: Status
       email: Email
@@ -287,6 +298,9 @@ fr:
             email:
               not_found: n'existe pas
     models:
+      billing_details:
+        one: Facturation
+        other: Facturation
       shop:
         one: Boutique
         other: Boutiques
@@ -330,6 +344,12 @@ fr:
       product:
         one: Produit
         other: Produits
+      invoice:
+        one: Facture
+        other: Factures
+      billing_detail:
+        one: Détails de facturation
+        other: Détails de facturation
       ticket:
         one: Demande
         other: Demandes
@@ -390,6 +410,11 @@ fr:
     team: L’équipe
     hello: "Bonjour %{identifier},"
     thank_you: Merci et à très vite,
+    order_fulfillment:
+      confirm:
+        content_html: "<p>Nous avons bien reçu votre paiement et vous remercions pour votre confiance.</p>
+          <p>Vous avez du recevoir vos identifiants pour accéder à notre accadémie en ligne. Si ce n'est pas le cas merci de contacter %{invoice_email} </p>
+          <p>Voici le récapitulatif de vos achats ainsi que votre facture en pièce jointe :</p>"
     unlock_instructions:
       unlock: 'Unlock my account'
       locked_reason: Votre compte a été bloqué après de trop nombreuses tentatives de connexion
@@ -445,6 +470,22 @@ fr:
   callback_form_submission:
     success: 'Votre message a bien été envoyé à notre équipe, nous reviendrons vers vous rapidement'
   views:
+    invoices:
+      show:
+        subtotal: Total (HT)
+        total: Total (TTC)
+        title: Facture
+        tax_number: Numéro de TVA
+        created_at: Emise le
+        payment_method:
+          label: Méthode de paiement
+          card: Carte
+        header:
+          item: Désignation
+          quantity: Quantité
+          subtotal: Montant (HT)
+          tax: Taxes
+          total: Total (TTC)
     privacy_policy: Politique de confidentialité
     thank_you:
       title: Merci
@@ -564,6 +605,8 @@ fr:
       show:
         cta_text: 'Accéder'
         heading: Vos parcours
+        invoices: Vos factures
+        download_invoice: Télécharger la facture N° %{invoice_number} du %{invoice_date}
   admin:
     logout: Se déconnecter
     import_cta: Import 360

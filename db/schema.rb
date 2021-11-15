@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_11_07_225723) do
+ActiveRecord::Schema.define(version: 2021_11_09_075444) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -133,6 +133,25 @@ ActiveRecord::Schema.define(version: 2021_11_07_225723) do
     t.index ["account_id"], name: "index_authors_on_account_id"
   end
 
+  create_table "billing_details", force: :cascade do |t|
+    t.boolean "send_invoice_after_checkout", default: false
+    t.string "company_name"
+    t.string "line_1_address"
+    t.string "line_2_address"
+    t.string "city"
+    t.string "country"
+    t.string "email"
+    t.string "postal_code"
+    t.bigint "account_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.string "company_number"
+    t.string "tax_number"
+    t.string "invoice_prefix"
+    t.integer "current_increment", default: 0
+    t.index ["account_id"], name: "index_billing_details_on_account_id"
+  end
+
   create_table "courses", force: :cascade do |t|
     t.jsonb "lms_data", default: "{}", null: false
     t.datetime "created_at", precision: 6, null: false
@@ -217,6 +236,53 @@ ActiveRecord::Schema.define(version: 2021_11_07_225723) do
     t.index ["lms_data"], name: "index_groups_on_lms_data", using: :gin
   end
 
+  create_table "invoice_items", force: :cascade do |t|
+    t.string "description"
+    t.integer "amount_subtotal_cents"
+    t.string "currency"
+    t.integer "quantity"
+    t.decimal "vat_rate"
+    t.bigint "invoice_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["invoice_id"], name: "index_invoice_items_on_invoice_id"
+  end
+
+  create_table "invoices", force: :cascade do |t|
+    t.string "from_company_name"
+    t.string "from_tax_number"
+    t.string "from_line_1"
+    t.string "from_line_2"
+    t.string "from_city"
+    t.string "from_country"
+    t.string "from_postal_code"
+    t.string "from_email"
+    t.string "to_full_name"
+    t.string "to_line_1"
+    t.string "to_line_2"
+    t.string "to_city"
+    t.string "to_country"
+    t.string "to_postal_code"
+    t.string "to_email"
+    t.string "to_phone"
+    t.string "status"
+    t.string "to_tax_number"
+    t.integer "amount_tax_cents"
+    t.integer "amount_subtotal_cents"
+    t.integer "amount_total_cents"
+    t.string "currency"
+    t.bigint "user_id", null: false
+    t.bigint "payment_transaction_id", null: false
+    t.bigint "account_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.string "number"
+    t.string "from_company_number"
+    t.index ["account_id"], name: "index_invoices_on_account_id"
+    t.index ["payment_transaction_id"], name: "index_invoices_on_payment_transaction_id"
+    t.index ["user_id"], name: "index_invoices_on_user_id"
+  end
+
   create_table "pages", force: :cascade do |t|
     t.string "name"
     t.text "description"
@@ -236,8 +302,10 @@ ActiveRecord::Schema.define(version: 2021_11_07_225723) do
     t.integer "amount"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.bigint "user_id"
     t.index ["account_id"], name: "index_payment_transactions_on_account_id"
     t.index ["shop_id"], name: "index_payment_transactions_on_shop_id"
+    t.index ["user_id"], name: "index_payment_transactions_on_user_id"
   end
 
   create_table "plans", force: :cascade do |t|
@@ -428,6 +496,7 @@ ActiveRecord::Schema.define(version: 2021_11_07_225723) do
   add_foreign_key "app_styles", "accounts"
   add_foreign_key "arguments", "accounts"
   add_foreign_key "authors", "accounts"
+  add_foreign_key "billing_details", "accounts"
   add_foreign_key "courses_programs", "courses"
   add_foreign_key "courses_programs", "programs"
   add_foreign_key "editable_fields", "accounts"
@@ -436,6 +505,10 @@ ActiveRecord::Schema.define(version: 2021_11_07_225723) do
   add_foreign_key "group_items", "accounts"
   add_foreign_key "group_items", "groups"
   add_foreign_key "groups", "accounts"
+  add_foreign_key "invoice_items", "invoices"
+  add_foreign_key "invoices", "accounts"
+  add_foreign_key "invoices", "payment_transactions"
+  add_foreign_key "invoices", "users"
   add_foreign_key "payment_transactions", "accounts"
   add_foreign_key "payment_transactions", "shops"
   add_foreign_key "plans_subscriptions", "accounts"
