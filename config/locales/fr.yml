@@ -161,6 +161,8 @@ fr:
       company_name: Raison Sociale
       line_1_address: Addresse ligne 1
       line_2_address: Addresse ligne 2
+      tax_number: Numéro de TVA
+      company_number: SIREN
       city: Ville
       country: Pays
       postal_code: Code Postal
