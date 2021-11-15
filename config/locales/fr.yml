@@ -157,6 +157,7 @@ fr:
       pdf_record: PDF
       number: Numéro de facture
     billing_detail:
+      next_invoice_number: Prochain numéro de facture
       invoice_prefix: Préfixe facturation
       current_increment: Point de départ incrémentation
       email: Email
