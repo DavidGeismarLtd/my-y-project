@@ -66,6 +66,7 @@ GEM
       erubi (~> 1.4)
       rails-dom-testing (~> 2.0)
       rails-html-sanitizer (~> 1.1, >= 1.2.0)
+    active_record_query_trace (1.8)
     active_storage_validations (0.9.5)
       rails (>= 5.2.0)
     activejob (6.1.4.1)
@@ -522,9 +523,11 @@ GEM
 
 PLATFORMS
   x86_64-darwin-19
+  x86_64-darwin-20
   x86_64-linux
 
 DEPENDENCIES
+  active_record_query_trace
   active_storage_validations
   acts_as_list (~> 1.0)
   acts_as_tenant

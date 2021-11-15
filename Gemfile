@@ -89,6 +89,7 @@ group :development, :test do
   gem 'selenium-webdriver'
   gem 'annotate'
   gem 'letter_opener'
+  gem 'active_record_query_trace'
 end
 
 group :development do
