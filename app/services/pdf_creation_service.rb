@@ -9,7 +9,7 @@ class PdfCreationService
       page_size: 'A4',
       template: 'invoices/show.html.erb',
       layout: 'pdf.html',
-      orientation: 'Landscape',
+      orientation: 'Portrait',
       lowquality: true,
       formats: :html,
       encoding: 'utf8',

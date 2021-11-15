@@ -29,12 +29,12 @@
 #
 #  fk_rails_...  (account_id => accounts.id)
 #
-# Author class
 class BillingDetail < ApplicationRecord
   acts_as_tenant(:account)
   belongs_to :account
   validates :company_name, :line_1_address, :city, :country, :email, :postal_code, :company_number, :tax_number,
             presence: true, on: :update
+  validates :current_increment, numericality: { greater_than_or_equal_to: 0 }
 
   def generate_next_invoice_number
     "#{invoice_prefix}#{current_increment + 1}"
