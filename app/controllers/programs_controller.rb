@@ -13,7 +13,7 @@ class ProgramsController < ApplicationController
   end
 
   def show
-    @program = visible_programs.includes(%i[sessions author arguments]).find(program_params[:id]).decorate
+    @program = visible_programs.includes(%i[sessions author arguments languages]).find(program_params[:id]).decorate
     @recommendation = @program.program_recommandation&.decorate
   end
 
