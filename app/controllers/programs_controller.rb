@@ -1,5 +1,5 @@
 class ProgramsController < ApplicationController
-  skip_before_action :authenticate_user!, only: %i[show index search filter_programs]
+  skip_before_action :authenticate_user!, only: %i[show index filter_programs]
   before_action :set_callback_form_submission, only: [:show]
   protect_from_forgery except: %i[search filter_programs]
 
@@ -15,23 +15,6 @@ class ProgramsController < ApplicationController
   def show
     @program = visible_programs.includes(%i[sessions author arguments]).find(program_params[:id]).decorate
     @recommendation = @program.program_recommandation&.decorate
-  end
-
-  def search
-    search_term = params[:programs][:searchTerm]
-    @filtered_programs = Program.visible
-    if search_term.present?
-      query = 'yunoo_title ILIKE ? '\
-        'OR description ILIKE ? '\
-        'OR headline ILIKE ?'
-      @filtered_programs = @filtered_programs.where(
-        query,
-        "%#{search_term}%",
-        "%#{search_term}%",
-        "%#{search_term}%"
-      )
-    end
-    @filtered_programs = @filtered_programs.decorate.uniq
   end
 
   def filter_programs

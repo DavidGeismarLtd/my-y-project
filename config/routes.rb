@@ -77,9 +77,6 @@ Rails.application.routes.draw do
   resources :users, only: [:destroy]
   get '/profile', to: 'users#show', as: :profile
   resources :editable_fields, only: [:update]
-  resources :programs, only: %i[index show] do
-     post '/search', on: :collection, to: 'programs#search'
-  end
   match '/cart-checkout', to: 'cart_checkouts#create', via: %i[get post], as: :cart_checkouts
   match '/direct-checkout', to: 'direct_checkouts#create', via: %i[get post], as: :direct_checkouts
   get '/thank-you', to: 'static_pages#thank_you', as: 'thank_you'
