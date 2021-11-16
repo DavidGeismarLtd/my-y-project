@@ -1,4 +1,6 @@
 fr:
+  languages:
+    available_in: Disponible en
   stripe_account_created:
     success: Votre compte stripe a été connecté à votre plateforme Yunoo avec succès.
   embedded_videos:
@@ -580,6 +582,7 @@ fr:
       next_session_tag: Prochaine session le
       upcoming_tag: À venir
       index:
+        filter_by_language: 'Filtrer par langues :'
         featured_category: 'Formations en %{category}'
         admin:
           no_programs:

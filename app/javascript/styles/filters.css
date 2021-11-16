@@ -1,0 +1,4 @@
+.filter.active {
+  background: var(--btn-primary-background-color) !important;
+  color: var(--btn-primary-text-color) !important;
+}
