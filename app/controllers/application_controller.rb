@@ -8,7 +8,6 @@ class ApplicationController < ActionController::Base
   include ShopIdentification
   include DomainIdentification
   include LocaleHandler
-  before_action :set_featured_skills
   before_action :set_global_editables
   before_action :store_user_location!, if: :storable_location?
   before_action :masquerade!
@@ -58,9 +57,5 @@ class ApplicationController < ActionController::Base
     @global_editables = EditableFieldsCollection.new(
       value: global_editables
     )
-  end
-
-  def set_featured_skills
-    @featured_skills ||= Skill.most_used(20, current_tenant)
   end
 end

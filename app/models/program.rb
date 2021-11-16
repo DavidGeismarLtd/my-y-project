@@ -108,10 +108,10 @@ class Program < ApplicationRecord
     session_subscription_mode_sliding? || session_subscription_mode_unique?
   end
 
-  def self.available_languages
+  def self.published_available_languages_cached(tenant)
     data = Rails.cache.fetch(default_cache_key)
     if data.blank?
-      data = Language.find(LanguagesProgram.pluck(:language_id).uniq)
+      data = Language.in_published_programs(tenant)
       Rails.cache.write(default_cache_key, data)
     end
 
