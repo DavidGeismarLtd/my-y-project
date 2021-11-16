@@ -42,10 +42,16 @@ class Program < ApplicationRecord
   include MoneyRails::ActionViewExtension
 
   DEFAULT_IMG_COVER = 'https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg'
+  PUBLICATION_STATUS_ORDER = %i[published draft upcoming]
+  scope :order_by_publication_status, lambda {
+                                        order(Arel.sql(PUBLICATION_STATUS_ORDER.map do |publication_status|
+                                                         "publication_status='#{publication_status}' DESC"
+                                                       end.join(', ')))
+                                      }
+
   acts_as_tenant(:account)
   belongs_to :account
   include Lms::Program
-  default_scope { order(updated_at: :desc) }
   has_many :products, as: :item, dependent: :destroy
   has_many :group_items, as: :item, dependent: :destroy
   has_many :tickets, dependent: :nullify
