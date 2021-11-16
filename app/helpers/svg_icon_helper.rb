@@ -1,5 +1,5 @@
 module SvgIconHelper
-  def svg_icon(name, classes = '', width = nil, height = nil, fill = 'none', stroke = '#FFFF')
+  def svg_icon(name, classes = '', width = nil, height = nil, fill = 'none', stroke = '#FFFF', data_attributes = nil)
     stroke = stroke.present? ? stroke : '#FFFF'
     svg_str = File.read(
       File.join(
@@ -16,18 +16,28 @@ module SvgIconHelper
     svg_node = parsed_html.css('svg').first
     set_attributes(
       svg_node,
-      {
-        'width' => width,
-        'height' => height,
-        'fill' => fill,
-        'stroke' => stroke
-      }
+      svg_details(width, height, fill, stroke)
     )
+    add_data_attributes(svg_node, data_attributes) if data_attributes
     add_classes(svg_node, classes) unless classes.empty?
     raw svg_node.to_html
   end
 
   private
+
+  def base_details(width, height)
+    {
+      'width' => width,
+      'height' => height
+    }
+  end
+
+  def svg_details(width, height, fill, stroke)
+    details = base_details(width, height)
+    details.merge!('fill' => fill) if fill
+    details.merge!('stroke' => stroke) if stroke
+    details
+  end
 
   def set_attributes(node, attributes)
     attributes.each do |k, v|
@@ -41,6 +51,12 @@ module SvgIconHelper
       else
         path.set_attribute(k, v)
       end
+    end
+  end
+
+  def add_data_attributes(node, data = {})
+    data.each do |key, value|
+      node[key] = value
     end
   end
 

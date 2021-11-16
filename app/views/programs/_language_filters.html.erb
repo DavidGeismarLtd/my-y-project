@@ -1,0 +1,5 @@
+<% Program.available_languages.each do |available_language| %>
+  <span class="cursor-pointer ml-2 filter inline-flex rounded-full items-center py-1 px-3 font-medium btn-primary bg-gray-100 text-lg mb-2" data-id="<%=available_language.id%>" data-param="language">
+    <%= ISO3166::Country[available_language.associated_country].emoji_flag %>
+  </span>
+<% end %>

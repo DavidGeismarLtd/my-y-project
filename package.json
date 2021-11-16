@@ -13,6 +13,7 @@
     "medium-editor": "^5.23.3",
     "medium-editor-autolist": "^1.0.1",
     "postcss": "^7.0.39",
+    "querystring": "^0.2.1",
     "stimulus": "^1.1.1",
     "swiper": "^6.1.1",
     "tailwindcss": "npm:@tailwindcss/postcss7-compat@^2.2.17",

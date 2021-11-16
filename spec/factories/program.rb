@@ -3,8 +3,8 @@
 FactoryBot.define do
   factory :program do
     sequence(:yunoo_title) { |n| "Formation #{n}" }
-    author
-    account
+    association :author
+    account { build(:account) }
     session_subscription_mode { 'sliding' }
     headline { Faker::Company.bs }
     description { Faker::Company.bs }
@@ -73,6 +73,21 @@ FactoryBot.define do
         {
           _id: '5f88a3f579baad0d43886342'
         }
+      end
+    end
+
+    trait :with_skills do
+      after(:create) do |program|
+        skill = create(
+          :skill,
+          account: program.account
+        )
+        create(
+          :programs_skill,
+          account: program.account,
+          program: program,
+          skill: skill
+        )
       end
     end
 

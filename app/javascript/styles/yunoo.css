@@ -26,6 +26,7 @@
 
 @import './header';
 @import './mobile-menu';
+@import './filters.css';
 
 /* direct_uploads.css */
 .trix-button-group--file-tools {

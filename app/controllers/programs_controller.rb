@@ -1,7 +1,7 @@
 class ProgramsController < ApplicationController
-  skip_before_action :authenticate_user!, only: %i[show index search]
+  skip_before_action :authenticate_user!, only: %i[show index filter_programs]
   before_action :set_callback_form_submission, only: [:show]
-  protect_from_forgery except: [:search]
+  protect_from_forgery except: %i[search filter_programs]
 
   def index
     @featured_skill = Skill.find_by(id: params[:skill])
@@ -13,25 +13,15 @@ class ProgramsController < ApplicationController
   end
 
   def show
-    @program = visible_programs.includes(%i[sessions author arguments]).find(program_params[:id]).decorate
+    @program = visible_programs.includes(%i[sessions author arguments languages]).find(program_params[:id]).decorate
     @recommendation = @program.program_recommandation&.decorate
   end
 
-  def search
-    search_term = params[:programs][:searchTerm]
-    @filtered_programs = Program.visible
-    if search_term.present?
-      query = 'yunoo_title ILIKE ? '\
-        'OR description ILIKE ? '\
-        'OR headline ILIKE ?'
-      @filtered_programs = @filtered_programs.where(
-        query,
-        "%#{search_term}%",
-        "%#{search_term}%",
-        "%#{search_term}%"
-      )
-    end
-    @filtered_programs = @filtered_programs.decorate.uniq
+  def filter_programs
+    # filter by theme
+    @filtered_programs = FilterProgramsService.new(params).perform
+
+    render partial: 'filter_programs', locals: { programs: @filtered_programs }
   end
 
   private
