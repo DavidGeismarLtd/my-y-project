@@ -6,7 +6,7 @@ let filterCache = {
 }
 
 const filterPrograms = (filterCache) => {
-  fetch(`/filter-programs?${queryString.stringify(filterCache)}`)
+  fetch(`/filter-programs?${queryString.stringify(filterCache, { arrayFormat: 'bracket' })}`)
   .then(response => response.text())
   .then(data => document.getElementById('program-list').innerHTML = data)
 }
