@@ -132,6 +132,7 @@ en:
       endDate: End date
       argument_ids: Arguments
     program:
+      languages: Languages
       programs_skills: Skills
       future_sessions: Future Sessions
       header_video: Video du header

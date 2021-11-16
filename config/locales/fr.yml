@@ -189,6 +189,7 @@ fr:
       endDate: Date de fin
       argument_ids: Arguments
     program:
+      languages: Langues
       programs_skills: Compétences
       future_sessions: Sessions Futures
       no_available_open_session: Il n'y a aucune session qui correspond au mode choisi
