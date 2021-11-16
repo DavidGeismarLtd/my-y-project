@@ -6,7 +6,10 @@ let filterCache = {
 }
 
 const filterPrograms = (filterCache) => {
-  fetch(`/filter-programs?${queryString.stringify(filterCache, { arrayFormat: 'bracket' })}`)
+  fetch(
+    `/filter-programs?${queryString.stringify(filterCache, { arrayFormat: 'bracket' })}`,{
+    headers: {"X-Requested-With": "XMLHttpRequest" }
+  })
   .then(response => response.text())
   .then(data => document.getElementById('program-list').innerHTML = data)
 }
