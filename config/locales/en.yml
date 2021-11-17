@@ -531,6 +531,7 @@ en:
         heading: Your courses
         download_invoice: Download invoice N* %{invoice_number} emitted on %{invoice_date}
     contact:
+      submit: Submit
       optional: Optional
   admin:
     logout: Logout
