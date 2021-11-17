@@ -2,7 +2,7 @@ class TicketsController < ApplicationController
   skip_before_action :authenticate_user!, only: %i[create]
 
   def create
-    @ticket = current_user.customer? ? current_user.tickets.new(ticket_params) : Ticket.new(ticket_params)
+    @ticket = current_user&.customer? ? current_user.tickets.new(ticket_params) : Ticket.new(ticket_params)
     if @ticket.save
       TicketMailer.with(ticket: @ticket).summary.deliver if current_tenant.email_recipient
       flash[:success] = I18n.t('callback_form_submission.success')
