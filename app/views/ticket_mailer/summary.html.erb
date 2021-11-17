@@ -1,11 +1,15 @@
 <div>
-  <p>You have received a new request from <%= @account.name %></p>
-  <p>
-    Parcours : <%= @ticket.program.yunoo_title %>
-  </p>
+  <p>New request on your Yunoo platform : <%= @account.name %></p>
+  <% if @ticket.program %>
+    <p>
+      Parcours : <%= @ticket.program.yunoo_title %>
+    </p>
+  <% end %>
   <p>
     From : <%= @ticket.full_name %>
   </p>
+  <p>Company : <%= @ticket.company_name %></p>
+  <p>Number of learners : <%= @ticket.learners_count %></p>
   <p>
     Message : <%= @ticket.message %>
   </p>
