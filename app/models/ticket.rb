@@ -2,17 +2,21 @@
 #
 # Table name: tickets
 #
-#  id         :bigint           not null, primary key
-#  email      :string
-#  first_name :string
-#  last_name  :string
-#  message    :string
-#  status     :string           default(NULL)
-#  created_at :datetime         not null
-#  updated_at :datetime         not null
-#  account_id :bigint
-#  program_id :bigint
-#  user_id    :bigint
+#  id                 :bigint           not null, primary key
+#  company_name       :string
+#  email              :string
+#  first_name         :string
+#  last_name          :string
+#  learners_count     :string
+#  message            :string
+#  phone_number       :string
+#  status             :string           default(NULL)
+#  themes_of_interest :text
+#  created_at         :datetime         not null
+#  updated_at         :datetime         not null
+#  account_id         :bigint
+#  program_id         :bigint
+#  user_id            :bigint
 #
 # Indexes
 #
@@ -27,16 +31,31 @@
 #
 class Ticket < ApplicationRecord
   acts_as_tenant(:account)
-  enum status: { to_do: 'À traiter', doing: 'En cours', done: 'Traité' }, _prefix: :status
   belongs_to :program, optional: true
   belongs_to :account
   belongs_to :customer, optional: true, foreign_key: 'user_id'
-  validates :first_name, presence: true
-  validates :last_name, presence: true
-  validates :email, presence: true
-  validates :message, presence: true
+  enum status: { to_do: 'to_do', doing: 'doing', done: 'done' }, _prefix: :status
+  enum learners_count: { one: 'one', two_to_ten: 'two_to_ten', eleven_to_one_hundred: 'eleven_to_one_hundred',
+                         more_than_one_hundred: 'more_than_one_hundred' }
+  validates :first_name, :last_name, :email, :message, presence: true
 
   def full_name
     "#{first_name} #{last_name}"
+  end
+
+  def self.present_status_select
+    statuses.map do |k, _v|
+      Translator.new(k) do |k|
+        I18n.t "activerecord.attributes.ticket.statuses.#{k}"
+      end
+    end
+  end
+
+  def self.present_learners_count_select
+    learners_counts.map do |k, _v|
+      Translator.new(k) do |k|
+        I18n.t "activerecord.attributes.ticket.learners_counts.#{k}"
+      end
+    end
   end
 end

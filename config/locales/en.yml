@@ -126,6 +126,11 @@ en:
       phone_number: Tel
       user: Client
       program: Program
+      learners_counts:
+        one: '1'
+        two_to_ten: 'De 2 à 11'
+        eleven_to_one_hundred: 'De 11 à 100'
+        more_than_one_hundred: 'Plus de 100'
     session:
       program: Program
       hasUserLimit: Has user limit
@@ -522,6 +527,8 @@ en:
         cta_text: 'Access'
         heading: Your courses
         download_invoice: Download invoice N* %{invoice_number} emitted on %{invoice_date}
+    contact:
+      optional: Optional
   admin:
     logout: Logout
     import_cta: Import 360

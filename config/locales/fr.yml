@@ -173,6 +173,8 @@ fr:
       country: Pays
       postal_code: Code Postal
     ticket:
+      learners_count: Nombre d'apprenants à former
+      phone: Téléphone
       status: Status
       email: Email
       first_name: Prénom
@@ -183,6 +185,15 @@ fr:
       required_expertise: Raison
       user: Client
       program: Parcours
+      statuses:
+        to_do: "À traiter"
+        doing: En cours
+        done: Traité
+      learners_counts:
+        one: '1'
+        two_to_ten: 'De 2 à 11'
+        eleven_to_one_hundred: 'De 11 à 100'
+        more_than_one_hundred: 'Plus de 100'
     session:
       program: Parcours
       hasUserLimit: Limite d'apprenants
@@ -374,6 +385,7 @@ fr:
     attributes:
        <<: *commons
   menu:
+    contact_us: Nous contacter
     all_programs: Toutes les Formations
     skills: Catégories
     admin_space: Espace Admin
@@ -617,6 +629,8 @@ fr:
         heading: Vos parcours
         invoices: Vos factures
         download_invoice: Télécharger la facture N° %{invoice_number} du %{invoice_date}
+    contact:
+      optional: Optionel
   admin:
     logout: Se déconnecter
     import_cta: Import 360

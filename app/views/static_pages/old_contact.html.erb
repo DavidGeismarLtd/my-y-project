@@ -1,0 +1,59 @@
+<% title 'Contact' %>
+<div class="boxed">
+  <h1 class="heading1" <%= data_editables @editables['page_title']  %>><%= sanitize @editables['page_title'].value %></h1>
+  <div class="flex">
+    <div class="w-full flex flex-col lg:w-7/12">
+      <div class="w-full">
+        <h2 class="heading3 mb-6" <%= data_editables @editables['page_subtitle_1'] %>><%= sanitize @editables['page_subtitle_1'].value %></h2>
+        <div class='mb-10 pink-bullets' <%= data_editables @editables['page_description_1'] %>>
+          <%= sanitize @editables['page_description_1'].value %>
+        </div>
+      </div>
+
+      <div id="mobile-contact-form" class="w-full lg:hidden">
+        <h2 class="heading3 mb-6" <%= data_editables @editables['contact_subtitle'] %>><%= sanitize @editables['contact_subtitle'].value %></h2>
+        <div class='mb-12 pink-bullets' <%= data_editables @editables['contact_description'] %>><p><%= sanitize @editables['contact_description'].value %></p></div>
+        <%= form_with local: true, model: @contact_form, class: "mb-12 text-center" do |f| %>
+          <%= f.text_field :last_name, placeholder: "Nom de famille", required: true, class: "form-field" %>
+          <%= f.text_field :first_name, placeholder: "Prénom", required: true, class: "form-field" %>
+          <%= f.text_field :email, placeholder: "Email", required: true, class: "form-field" %>
+          <%= f.text_field :phone_number, placeholder: "Numéro de téléphone", class: "form-field" %>
+          <%= f.text_area :message, placeholder: "Message", required: true, class: "form-field mb-8" %>
+          <%= f.submit "Envoyer le message", class: 'btn btn-primary' %>
+        <% end %>
+      </div>
+      <div id="social-blocks">
+        <h2 class="heading3 mb-6" <%= data_editables @editables['socials_subtitle'] %>><%= sanitize @editables['socials_subtitle'].value %></h2>
+        <div id="facebook-block" class="flex pb-12">
+          <div id=facebook-icon class="pr-8 pt-2">
+            <svg width="45" height="44" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M43.5 22.128C43.5 10.456 34.1 1 22.5 1s-21 9.456-21 21.128C1.5 32.673 9.18 41.414 19.219 43V28.235h-5.335v-6.107h5.335v-4.655c0-5.295 3.133-8.22 7.931-8.22 2.299 0 4.702.413 4.702.413v5.197h-2.649c-2.608 0-3.422 1.628-3.422 3.3v3.965h5.824l-.931 6.107H25.78V43C35.821 41.414 43.5 32.673 43.5 22.128z" stroke="#454545" stroke-width="2" stroke-linejoin="round"/></svg>
+          </div>
+          <div id="facebook-text">
+            <div class="font-bold pb-4 pink-bullets" <%= data_editables @editables['facebook_subtitle'] %>><%= sanitize @editables['facebook_subtitle'].value %></div>
+            <div class="pb-4 pink-bullets" <%= data_editables @editables['facebook_description'] %>><%= sanitize @editables['facebook_description'].value %></div>
+            <a class="link" href="">Accéder à la page</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hidden lg:block pl-12 lg:w-5/12">
+      <div id="desktop-contact-form" class="hidden lg:block">
+        <h2 class="heading3 mb-6" <%= data_editables @editables['contact_subtitle'] %>><%= sanitize @editables['contact_subtitle'].value %></h2>
+        <div class='mb-12 pink-bullets' <%= data_editables @editables['contact_description'] %>><p><%= sanitize @editables['contact_description'].value %></p></div>
+        <%= form_with local: true, model: @contact_form_submission, class: "mb-12 text-center" do |f| %>
+          <%= f.text_field :last_name, placeholder: "Nom de famille", required: true, class: "form-field" %>
+          <%= f.text_field :first_name, placeholder: "Prénom", required: true, class: "form-field" %>
+          <%= f.text_field :email, placeholder: "Email", required: true, class: "form-field" %>
+          <%= f.text_field :company_name, placeholder: "Entreprise", class: "form-field" %>
+          <% Ticket.learners_counts.keys.each do |learners_count| %>
+            <%= f.radio_button :learners_count, learners_count %>
+            <%= f.label learners_count.to_sym %>
+          <% end %>
+          <%= f.text_field :phone_number, placeholder: "Numéro de téléphone", class: "form-field" %>
+          <%= f.text_area :message, placeholder: "Message", required: true, class: "form-field mb-2" %>
+          <%= f.submit "Envoyer le message", class: 'btn btn-primary mt-2' %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

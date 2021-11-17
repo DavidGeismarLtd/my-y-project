@@ -1,7 +1,7 @@
 <% Skill.most_used_in_published_programs(10, current_tenant).each do |skill| %>
   <% if skill.yunoo_name.present? %>
     <!-- This example requires Tailwind CSS v2.0+ -->
-    <span data-value='<%= skill.name %>' data-param='skill' data-id='<%= skill.id %>' class="cursor-pointer filter ml-2 inline-flex rounded-full items-center py-1 px-3 font-medium btn-primary bg-gray-100 text-bluegray-900 mb-2">
+    <span data-value='<%= skill.name %>' data-param='skill' data-id='<%= skill.id %>' class="cursor-pointer filter ml-2 inline-flex rounded-full items-center py-1 px-3 font-medium btn-primary bg-white text-black mb-2">
       <%= skill.yunoo_name %>
     </span>
   <% end %>

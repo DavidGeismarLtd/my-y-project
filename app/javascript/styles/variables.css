@@ -27,6 +27,15 @@
 .bg-primary {
   background: var(--btn-primary-background-color);
 }
+
+.text-color-primary {
+  color: var(--btn-primary-text-color);
+}
+
+.text-color-primary * {
+  color: var(--btn-primary-text-color);
+}
+
 .btn-primary {
   background: var(--btn-primary-background-color);
   color: var(--btn-primary-text-color);
