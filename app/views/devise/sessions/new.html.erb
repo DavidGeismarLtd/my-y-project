@@ -13,8 +13,8 @@
       <% end %>
     <% end %>
     <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
-      <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "field form-field border-black tracking-wide px-5 py-3", placeholder: I18n.t('views.devise.sessions.new.email'), required: true %>
-      <%= f.password_field :password, autocomplete: "current-password", class: "field form-field border-black tracking-wide px-5 py-3", placeholder: I18n.t('views.devise.sessions.new.password'), required: true %>
+      <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "field form-field border-gray-300 tracking-wide px-5 py-3", placeholder: I18n.t('views.devise.sessions.new.email'), required: true %>
+      <%= f.password_field :password, autocomplete: "current-password", class: "field form-field border-gray-300 tracking-wide px-5 py-3", placeholder: I18n.t('views.devise.sessions.new.password'), required: true %>
 
       <%= f.submit I18n.t("views.devise.sessions.new.connect"), class: "actions btn btn-primary inline-block w-full" %>
     <% end %>

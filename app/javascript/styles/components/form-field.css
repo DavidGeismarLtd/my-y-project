@@ -1,5 +1,5 @@
 .form-field {
-  @apply font-bold w-full rounded-lg p-2 mb-6 border-2 border-solid border-gray-200 focus:border-black;
+  @apply font-bold w-full rounded-lg p-2 mb-6 border-2 border-solid border-gray-200 focus:border-gray-300;
 }
 
 .form-field::placeholder {

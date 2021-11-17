@@ -10,12 +10,12 @@
         <% if @minimum_password_length %>
           <em>(<%= @minimum_password_length %> caractères minimums)</em><br />
         <% end %>
-        <%= f.password_field :password, autofocus: true, autocomplete: "new-password", class: "field form-field border-black tracking-wide px-5 py-3", required: true %>
+        <%= f.password_field :password, autofocus: true, autocomplete: "new-password", class: "field form-field border-gray-300 tracking-wide px-5 py-3", required: true %>
       </div>
 
       <div class="field py-4">
         <%= f.label :password_confirmation, I18n.t("views.devise.passwords.edit.confirm_password") %><br />
-        <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "field form-field border-black tracking-wide px-5 py-3", required: true %>
+        <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "field form-field border-gray-300 tracking-wide px-5 py-3", required: true %>
       </div>
       <%= f.submit I18n.t("views.devise.passwords.edit.change_password"), class: "actions btn btn-primary  inline-block mt-4 w-full" %>
     <% end %>
