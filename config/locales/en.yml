@@ -73,19 +73,19 @@ en:
           subject: "You were invited to join %{account_name} as an admin"
   common: &commons
     app_style:
-      tag_background_color: Tags background color
-      tag_text_color: Tags text color
+      tag_background_color: Tags background color (price tag)
+      tag_text_color: Tags text color (price tag)
       callback_modal_background: Background color contact modal
       base_text_color: Base text color
-      text_color_on_gradient: Text color on gradient background
-      btn_primary_background_color: Primary buttons background color
-      btn_primary_text_color: Primary buttons text color
-      btn_secondary_background_color: Background color secondary buttons
-      btn_secondary_text_color: Text color secondary buttons
-      btn_tertiary_background_color: Background color tertiary buttons
-      btn_tertiary_text_color: Text color secondary buttons
-      background_gradient_start: Starting gradient color
-      background_gradient_end: End gradient color
+      text_color_on_gradient: Text color on gradient background (homepage, objectives on training page)
+      btn_primary_background_color: Primary buttons background color (Find out more, Buy now)
+      btn_primary_text_color: Primary buttons text color (Find out more, Buy now)
+      btn_secondary_background_color: Background color secondary buttons (Add to cart)
+      btn_secondary_text_color: Text color secondary buttons (Add to cart)
+      btn_tertiary_background_color: Background color tertiary buttons (Access cart)
+      btn_tertiary_text_color: Text color secondary buttons (Access cart)
+      background_gradient_start: Starting gradient color (homepage, goals on training page)
+      background_gradient_end: End gradient color (homepage, goals on training page)
       font_css_rule: Css rule (font-family)
       font_href: Typo link
     global_config:
