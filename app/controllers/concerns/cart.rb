@@ -2,12 +2,12 @@ module Cart
   extend ActiveSupport::Concern
 
   def cart
-    session[:cart] ||= []
-    session[:cart].map(&:symbolize_keys)
+    session["cart_#{current_tenant.id}"] ||= []
+    session["cart_#{current_tenant.id}"].map(&:symbolize_keys)
   end
 
   def empty_cart
-    session[:cart] = []
+    session["cart_#{current_tenant.id}"] = []
   end
 
   def cart_items

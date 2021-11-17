@@ -8,7 +8,7 @@
     <%= @program.program_cta(
     'm-4',
     'buy-cta-mobile',
-    session[:cart]
+    session["cart_#{current_tenant.id}"]
     ) %>
   </div>
 </div>
@@ -74,10 +74,10 @@
         </div>
         <div class="z-10 relative">
           <div class='mb-4'>
-            <%= @program.cart_cta(session[:cart]) %>
+            <%= @program.cart_cta(session["cart_#{current_tenant.id}"]) %>
           </div>
           <div>
-            <%= @program.program_cta('inline-block mb-4', 'buy-cta-desktop', session[:cart]) %>
+            <%= @program.program_cta('inline-block mb-4', 'buy-cta-desktop', session["cart_#{current_tenant.id}"]) %>
           </div>
           <a href='#' data-target-id="program-callback-modal" class="open-modal text-color-gradient-bg inline-block w-full text-center text-lg"><%= I18n.t('views.programs.show.callback_cta') %></a>
         </div>

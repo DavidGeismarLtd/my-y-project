@@ -5,7 +5,7 @@ class CartsController < ApplicationController
 
   def add
     unless cart_includes_product(checkout_params[:product_id])
-      session[:cart].push(
+      session["cart_#{current_tenant.id}"].push(
         product_id: checkout_params[:product_id],
         session_id: checkout_params[:session_id]
       )
@@ -18,7 +18,7 @@ class CartsController < ApplicationController
 
   def remove
     cart ||= []
-    session[:cart].delete_if do |item|
+    session["cart_#{current_tenant.id}"].delete_if do |item|
       item['product_id'] == params[:product_id]
     end
     @items_count = cart.count
