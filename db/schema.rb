@@ -22,7 +22,7 @@ ActiveRecord::Schema.define(version: 2021_11_17_141638) do
     t.string "subdomain"
     t.integer "account_owner_id"
     t.string "email"
-    t.string "domain", default: "lvh.me"
+    t.string "domain", default: "yunoo.io"
     t.string "status", default: "created"
     t.string "stripe_payment_mode", default: "test"
     t.string "stripe_account_mode", default: "live"
@@ -127,7 +127,7 @@ ActiveRecord::Schema.define(version: 2021_11_17_141638) do
     t.text "bio"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.string "email", default: "pedagogie@yunoo.com"
+    t.string "email", default: "pedagogie@ecommerce-premium.com"
     t.boolean "featured", default: false
     t.bigint "account_id", null: false
     t.index ["account_id"], name: "index_authors_on_account_id"

@@ -126,11 +126,13 @@ en:
       phone_number: Tel
       user: Client
       program: Program
+      learners_count: How many people do you wish to train?
+      themes_of_interest: Topics of interest
       learners_counts:
         one: '1'
-        two_to_ten: 'De 2 à 11'
-        eleven_to_one_hundred: 'De 11 à 100'
-        more_than_one_hundred: 'Plus de 100'
+        two_to_ten: Between 2 and 10
+        eleven_to_one_hundred: Between 11 and 100
+        more_than_one_hundred: More than 100
     session:
       program: Program
       hasUserLimit: Has user limit
@@ -308,13 +310,14 @@ en:
     attributes:
        <<: *commons
   menu:
+    contact_us: Contact
     all_programs: All Courses
     skills: Catégories
     admin_space: Settings
     trainings: Courses
     profile: Profile
     logout: logout
-    login: login
+    login: Login
     mission: Our vision
     contact: Contact
     home: Home

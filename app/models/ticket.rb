@@ -10,7 +10,7 @@
 #  learners_count     :string
 #  message            :string
 #  phone_number       :string
-#  status             :string           default(NULL)
+#  status             :string           default("to_do")
 #  themes_of_interest :text
 #  created_at         :datetime         not null
 #  updated_at         :datetime         not null
