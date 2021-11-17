@@ -4,6 +4,24 @@ module.exports = {
   important: false,
   separator: ':',
   theme: {
+    extend: {
+      colors: {
+        facebookBlue: '#0473E6',
+        googleRed: '#E94334',
+        transparent: 'transparent',
+        current: 'currentColor',
+        error: '#FF0034',
+        brand: {
+          500: '#4437C8',
+          200: '#041136'
+        },
+        accent: '#FFD029',
+        gradient: {
+          end: '#021B79',
+          start: '#0575E6',
+        }
+      }
+    },
     minWidth: {
        '0': '0',
        '1/4': '25%',
@@ -27,60 +45,6 @@ module.exports = {
       md: '768px',
       lg: '1024px',
       xl: '1280px',
-    },
-    colors: {
-      facebookBlue: '#0473E6',
-      googleRed: '#E94334',
-      transparent: 'transparent',
-      current: 'currentColor',
-      error: '#FF0034',
-      black: '#E2E2E2',
-      white: '#FFFFFF',
-      bluegray: {
-        100: '#F7FAFC',
-        800: '#2D3748',
-        900: '#1A202C'
-      },
-      gray: {
-        100: '#FFFFFF',
-        200: '#FFFAFC',
-        800: '#14233A',
-        900: '#140027',
-      },
-      green: {
-        100: '#f0fff4',
-        200: '#c6f6d5',
-        300: '#9ae6b4',
-        400: '#68d391',
-        500: '#48bb78',
-        600: '#38a169',
-        700: '#2f855a',
-        800: '#276749',
-        900: '#22543d',
-      },
-      red: {
-        500: '#db0744',
-      },
-      blue: {
-        100: '#ebf8ff',
-        200: '#bee3f8',
-        300: '#90cdf4',
-        400: '#63b3ed',
-        500: '#4299e1',
-        600: '#3182ce',
-        700: '#2b6cb0',
-        800: '#2c5282',
-        900: '#2a4365',
-      },
-      brand: {
-        500: '#4437C8',
-        200: '#041136'
-      },
-      accent: '#FFD029',
-      gradient: {
-        end: '#021B79',
-        start: '#0575E6',
-      }
     },
     spacing: {
       px: '1px',

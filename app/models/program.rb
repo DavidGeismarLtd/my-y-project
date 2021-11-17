@@ -61,7 +61,7 @@ class Program < ApplicationRecord
   has_many :courses, through: :courses_programs
   has_many :programs_skills, dependent: :destroy
   has_many :skills, through: :programs_skills
-  has_many :languages_programs
+  has_many :languages_programs, dependent: :destroy
   has_many :languages, through: :languages_programs
   belongs_to :program_recommandation, foreign_key: :program_recommandation_id, class_name: 'Program', optional: true
   enum publication_status: { published: 'published', upcoming: 'upcoming', draft: 'draft' },
@@ -115,10 +115,10 @@ class Program < ApplicationRecord
   end
 
   def self.published_available_languages_cached(tenant)
-    data = Rails.cache.fetch(default_cache_key)
+    data = Rails.cache.fetch(default_cache_key) if tenant
     if data.blank?
       data = Language.in_published_programs(tenant)
-      Rails.cache.write(default_cache_key, data)
+      Rails.cache.write(default_cache_key, data) if tenant
     end
 
     data

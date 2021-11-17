@@ -127,3 +127,21 @@ pages:
                   <h2>Children's Information</h2>
                   <p>Another part of our priority is adding protection for children while using the internet. We encourage parents and guardians to observe, participate in, and/or monitor and guide their online activity.</p>
                   <p>REPLACE WITH YOUR COMPANY NAME does not knowingly collect any Personal Identifiable Information from children under the age of 13. If you think that your child provided this kind of information on our website, we strongly encourage you to contact us immediately and we will do our best efforts to promptly remove such information from our records.</p>'
+  contact:
+    description: Contact pages
+    fields:
+      page_title_1:
+        kind: text
+        value: Contactez-nous
+      page_title_2:
+        kind: text
+        value: Send message
+      page_description_1:
+        kind: text
+        value: Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+      email:
+        kind: text
+        value: support@workcation.com
+      phone_number:
+        kind: text
+        value: +1 (555) 123-4567

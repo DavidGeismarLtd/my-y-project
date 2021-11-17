@@ -1,6 +1,6 @@
 class ProgramsController < ApplicationController
   skip_before_action :authenticate_user!, only: %i[show index filter_programs]
-  before_action :set_callback_form_submission, only: [:show]
+  before_action :set_ticket, only: [:show]
   protect_from_forgery except: %i[search filter_programs]
 
   def index
@@ -52,7 +52,7 @@ class ProgramsController < ApplicationController
     params.permit(:id)
   end
 
-  def set_callback_form_submission
-    @callback_form_submission = CallbackFormSubmission.new
+  def set_ticket
+    @ticket = Ticket.new
   end
 end

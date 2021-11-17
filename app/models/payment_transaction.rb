@@ -29,5 +29,5 @@ class PaymentTransaction < ApplicationRecord
   belongs_to :account
   belongs_to :shop
   belongs_to :user
-  has_one :invoice
+  has_one :invoice, dependent: :destroy
 end

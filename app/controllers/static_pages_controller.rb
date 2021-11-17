@@ -8,7 +8,7 @@ class StaticPagesController < ApplicationController
   ].freeze
 
   skip_before_action :authenticate_user!
-  before_action :set_editable_fields, only: STANDARD_EDITABLE_PAGES + %i[thank_you]
+  before_action :set_editable_fields, only: STANDARD_EDITABLE_PAGES + %i[thank_you contact]
   include Cart
 
   STANDARD_EDITABLE_PAGES.each do |page_name|
@@ -18,6 +18,14 @@ class StaticPagesController < ApplicationController
           value: @editable_fields
         )
     end
+  end
+
+  def contact
+    @editables =
+      EditableFieldsCollection.new(
+        value: @editable_fields
+      )
+    @contact_form = Ticket.new
   end
 
   def thank_you

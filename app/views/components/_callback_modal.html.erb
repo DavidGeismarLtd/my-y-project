@@ -3,7 +3,7 @@
      <div>
         <h2 class="heading3 mb-6 text-white"><%= I18n.t('views.callback_modal.title') %></h2>
         <p class='mb-12 text-white'><%= I18n.t('views.callback_modal.subtitle') %></p>
-        <%= form_with local: true, model: submission, class: "mb-12 text-center text-gray-900" do |f| %>
+        <%= form_with local: true, model: ticket, class: "mb-12 text-center text-gray-900" do |f| %>
           <%= f.text_field :last_name, placeholder: I18n.t('views.callback_modal.form.last_name'), required: true, class: "form-field" %>
           <%= f.text_field :first_name, placeholder: I18n.t('views.callback_modal.form.first_name'), required: true, class: "form-field" %>
           <%= f.text_field :email, placeholder: I18n.t('views.callback_modal.form.email'), required: true, class: "form-field" %>

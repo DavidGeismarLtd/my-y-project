@@ -2,6 +2,8 @@ Rails.application.routes.draw do
   # redirects to marketing website if root_subdomai
   get '/privacy-policy', to: 'static_pages#privacy_policy'
   get '/terms-and-conditions', to: 'static_pages#platform_terms'
+  get '/contact', to: 'static_pages#contact', as: :contact
+
   constraints(Constraint::IsYunooPlatform.new) do
     require 'sidekiq/web'
     if Rails.env.production? || Rails.env.staging?
@@ -78,6 +80,7 @@ Rails.application.routes.draw do
   get '/profile', to: 'users#show', as: :profile
   resources :editable_fields, only: [:update]
   resources :programs, only: %i[index show]
+  resources :tickets, only: :create
   match '/cart-checkout', to: 'cart_checkouts#create', via: %i[get post], as: :cart_checkouts
   match '/direct-checkout', to: 'direct_checkouts#create', via: %i[get post], as: :direct_checkouts
   get '/thank-you', to: 'static_pages#thank_you', as: 'thank_you'

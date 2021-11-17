@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_11_10_180019) do
+ActiveRecord::Schema.define(version: 2021_11_17_141638) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -22,7 +22,7 @@ ActiveRecord::Schema.define(version: 2021_11_10_180019) do
     t.string "subdomain"
     t.integer "account_owner_id"
     t.string "email"
-    t.string "domain", default: "lvh.me"
+    t.string "domain", default: "yunoo.io"
     t.string "status", default: "created"
     t.string "stripe_payment_mode", default: "test"
     t.string "stripe_account_mode", default: "live"
@@ -127,7 +127,7 @@ ActiveRecord::Schema.define(version: 2021_11_10_180019) do
     t.text "bio"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.string "email", default: "pedagogie@yunoo.com"
+    t.string "email", default: "pedagogie@ecommerce-premium.com"
     t.boolean "featured", default: false
     t.bigint "account_id", null: false
     t.index ["account_id"], name: "index_authors_on_account_id"
@@ -459,6 +459,10 @@ ActiveRecord::Schema.define(version: 2021_11_10_180019) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.bigint "account_id"
+    t.string "company_name"
+    t.string "learners_count"
+    t.text "themes_of_interest"
+    t.string "phone_number"
     t.index ["account_id"], name: "index_tickets_on_account_id"
     t.index ["program_id"], name: "index_tickets_on_program_id"
     t.index ["user_id"], name: "index_tickets_on_user_id"

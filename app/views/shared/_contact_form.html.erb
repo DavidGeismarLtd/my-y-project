@@ -1,0 +1,59 @@
+<%= form_with local: true, model: ticket, class: "mt-6 grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:gap-x-8" do |f| %>
+    <div>
+      <%= f.label :last_name, class: "block text-sm font-medium text-gray-900" %>
+      <div class="mt-1">
+        <%= f.text_field :last_name, required: true, class: "py-3 px-4 block w-full shadow-sm text-gray-900 focus:ring-indigo-500 focus:border-indigo-500 border-gray-300 border-solid border-2 rounded-md" %>
+      </div>
+    </div>
+    <div>
+      <%= f.label :first_name, class: "block text-sm font-medium text-gray-900" %>
+      <div class="mt-1">
+        <%= f.text_field :first_name, required: true, class: "py-3 px-4 block w-full shadow-sm text-gray-900 focus:ring-indigo-500 focus:border-indigo-500 border-gray-300 border-solid border-2 rounded-md" %>
+      </div>
+    </div>
+    <div>
+      <%= f.label :email, required: true, class: "block text-sm font-medium text-gray-900" %>
+      <div class="mt-1">
+        <%= f.text_field :email, required: true, class: "py-3 px-4 block w-full shadow-sm text-gray-900 focus:ring-indigo-500 focus:border-indigo-500 border-gray-300 border-solid border-2 rounded-md" %>
+      </div>
+    </div>
+    <div>
+      <div class="flex justify-between">
+        <%= f.label :phone, required: false, class: "block text-sm font-medium text-gray-900" %>
+        <span id="phone-optional" class="text-sm text-gray-500"><%= I18n.t("views.contact.optional") %></span>
+      </div>
+      <div class="mt-1">
+        <%= f.text_field :phone_number, required: false, class: "py-3 px-4 block w-full shadow-sm text-gray-900 focus:ring-indigo-500 focus:border-indigo-500 border-gray-300 border-solid border-2 rounded-md" %>
+      </div>
+    </div>
+    <div>
+      <div class="flex justify-between">
+        <%= f.label :company_name, required: false, class: "block text-sm font-medium text-gray-900" %>
+        <span id="phone-optional" class="text-sm text-gray-500"><%= I18n.t("views.contact.optional") %></span>
+      </div>
+      <div class="mt-1">
+        <%= f.text_field :company_name, required: false, class: "py-3 px-4 block w-full shadow-sm text-gray-900 focus:ring-indigo-500 focus:border-indigo-500 border-gray-300 border-solid border-2 rounded-md" %>
+      </div>
+    </div>
+    <div class="">
+      <%= f.label :learners_count, required: false, class: "block text-sm font-medium text-gray-900" %>
+      <div class="mt-1">
+        <% Ticket.learners_counts.keys.each do |learners_count_status| %>
+          <%= f.radio_button :learners_count, learners_count_status %>
+          <%= f.label I18n.t("activerecord.attributes.ticket.learners_counts.#{learners_count_status}"), class: 'mr-2' %>
+        <% end %>
+      </div>
+    </div>
+    <div class="sm:col-span-2">
+      <div class="flex justify-between">
+        <%= f.label :message, required: true, class: "block text-sm font-medium text-gray-900" %>
+        <span id="message-max" class="text-sm text-gray-500">Max. 500 characters</span>
+      </div>
+      <div class="mt-1">
+        <%= f.text_area :message, placeholder: "Message", required: true, class: "py-3 px-4 block w-full shadow-sm text-gray-900 focus:ring-indigo-500 focus:border-indigo-500 border border-gray-300 border-solid border-2 rounded-md"%>
+      </div>
+    </div>
+    <div class="sm:col-span-2 sm:flex sm:justify-end">
+      <%= f.submit "Envoyer le message", class: 'mt-2 cursor-pointer w-full inline-flex items-center justify-center px-6 py-3 border border-transparent rounded-md shadow-sm text-base font-medium btn-primary focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:w-auto' %>
+    </div>
+<% end %>

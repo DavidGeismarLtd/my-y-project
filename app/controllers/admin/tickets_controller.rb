@@ -38,7 +38,7 @@ module Admin
     # end
 
     def valid_action?(name, resource = resource_class)
-      %w[new edit destroy].exclude?(name.to_s) && super
+      %w[].exclude?(name.to_s) && super
     end
 
     # Override `resource_params` if you want to transform the submitted

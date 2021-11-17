@@ -2,7 +2,8 @@
 
 unless Rails.env.production?
   include Rails.application.routes.url_helpers
-
+  Rails.cache.clear
+  GlobalConfig.destroy_all
   Account.destroy_all
   User.destroy_all
   Plan.destroy_all

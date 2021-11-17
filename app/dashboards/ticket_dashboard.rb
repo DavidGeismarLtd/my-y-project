@@ -12,14 +12,21 @@ class TicketDashboard < Administrate::BaseDashboard
   ATTRIBUTE_TYPES = {
     id: Field::Number,
     email: Field::String,
+    company_name: Field::String,
     first_name: Field::String,
     last_name: Field::String,
+    phone_number: Field::String,
     message: Field::Text,
-    status: Field::Select.with_options(collection: Ticket.statuses.keys),
+    status: ImprovedSelectField.with_options(
+      collection: Ticket.present_status_select
+    ),
     customer: Field::BelongsTo,
     program: Field::BelongsTo,
     created_at: Field::DateTime,
-    updated_at: Field::DateTime
+    updated_at: Field::DateTime,
+    learners_count: ImprovedSelectField.with_options(
+      collection: Ticket.present_learners_count_select
+    )
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -32,9 +39,11 @@ class TicketDashboard < Administrate::BaseDashboard
     email
     first_name
     last_name
+    company_name
     message
     customer
     program
+    learners_count
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
@@ -44,6 +53,9 @@ class TicketDashboard < Administrate::BaseDashboard
     email
     first_name
     last_name
+    company_name
+    phone_number
+    learners_count
     message
     customer
     program
@@ -57,6 +69,9 @@ class TicketDashboard < Administrate::BaseDashboard
     email
     first_name
     last_name
+    company_name
+    phone_number
+    learners_count
     message
     customer
     program

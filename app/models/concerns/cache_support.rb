@@ -10,7 +10,7 @@ module CacheSupport
 
   class_methods do
     def default_cache_key
-      "#{to_s.underscore}_account_#{ActsAsTenant.current_tenant.id}"
+      "#{to_s.underscore}_account_#{ActsAsTenant.current_tenant&.id}"
     end
   end
 end
