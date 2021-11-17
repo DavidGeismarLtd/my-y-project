@@ -5,6 +5,7 @@ class CheckoutService
     @customer = customer
     @checkout_type = checkout_type
     @shop = shop
+    @account = shop.account
     @session = session
   end
 
@@ -17,7 +18,7 @@ class CheckoutService
   def stripe_session
     StripeSessionsCreator.new(
       @customer,
-      @session[@checkout_type].map(&:symbolize_keys),
+      @session["#{@checkout_type}_#{@account.id}"].map(&:symbolize_keys),
       @shop,
       @checkout_type
     ).perform
