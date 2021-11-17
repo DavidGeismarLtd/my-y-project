@@ -37,7 +37,8 @@ class Ticket < ApplicationRecord
   enum status: { to_do: 'to_do', doing: 'doing', done: 'done' }, _prefix: :status
   enum learners_count: { one: 'one', two_to_ten: 'two_to_ten', eleven_to_one_hundred: 'eleven_to_one_hundred',
                          more_than_one_hundred: 'more_than_one_hundred' }
-  validates :first_name, :last_name, :email, :message, presence: true
+  validates :first_name, :last_name, :email, presence: true
+  validates_length_of :message, minimum: 5, maximum: 500
 
   def full_name
     "#{first_name} #{last_name}"
