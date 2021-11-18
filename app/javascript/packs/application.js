@@ -18,6 +18,7 @@ require("channels")
 import css from '../styles/yunoo.css';
 import defaultTheme from 'medium-editor/dist/css/themes/default.min.css';
 import 'medium-editor/dist/css/medium-editor.min.css';
+import 'flag-icon-css/css/flag-icons.min.css'
 import * as editor from './mediumEditor';
 import ContentEditable from './contentEditable';
 import { initDropdown } from './dropdown'
