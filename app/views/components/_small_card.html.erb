@@ -32,9 +32,7 @@
         </h3>
         <% if program.languages.present? %>
           <span class='mr-2 text-md mt-0'>
-            <% program.languages.each do |language| %>
-              <%= ISO3166::Country[language.associated_country].emoji_flag %>
-            <% end %>
+            <%= render 'shared/available_languages', program: program %>
           </span>
         <% end %>
       </div>

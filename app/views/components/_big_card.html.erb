@@ -39,9 +39,7 @@
       </h3>
       <div class="mb-4 text-md">
         <% if program.languages.present? %>
-          <% program.languages.each do |language| %>
-            <%= ISO3166::Country[language.associated_country].emoji_flag %>
-          <% end %>
+          <%= render 'shared/available_languages', program: program %>
         <% end %>
       </div>
     </div>

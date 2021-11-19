@@ -39,9 +39,7 @@
           <% if @program.languages.present? %>
             <span class='mr-2 text-white text-md'>
               <%= I18n.t('languages.available_in') %>
-              <% @program.languages.each do |language| %>
-                <%= ISO3166::Country[language.associated_country].emoji_flag %>
-              <% end %>
+              <%= render 'shared/available_languages', program: @program %>
             </span>
           <% end %>
         </div>

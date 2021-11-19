@@ -11,6 +11,9 @@ module.exports = {
         transparent: 'transparent',
         current: 'currentColor',
         error: '#FF0034',
+        gray: {
+          100: '#FAFAFA'
+        },
         brand: {
           500: '#4437C8',
           200: '#041136'

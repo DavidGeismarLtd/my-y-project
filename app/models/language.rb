@@ -33,7 +33,7 @@ class Language < ApplicationRecord
     ).to_a.map { |record| record['language_id'] }
   end
 
-  def associated_country
+  def associated_country_code
     ASSOCIATED_COUNTRIES[code]
   end
 end
