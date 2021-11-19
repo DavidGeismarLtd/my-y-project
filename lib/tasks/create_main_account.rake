@@ -14,7 +14,6 @@ namespace :accounts do
     languages.each do |language|
     end
   end
-  end
   task create_main_account: :environment do
     Account.create!(
       subdomain: 'app',

@@ -33,3 +33,6 @@ document.addEventListener("turbolinks:load", function (event) {
   // editable content
   new ContentEditable('text').init();
 });
+
+require("trix")
+require("@rails/actiontext")

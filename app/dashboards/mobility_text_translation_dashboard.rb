@@ -12,8 +12,8 @@ class MobilityTextTranslationDashboard < Administrate::BaseDashboard
   ATTRIBUTE_TYPES = {
     id: Field::Number,
     locale: Field::Select.with_options(collection: %w[fr en]),
-    key: Field::Select.with_options(collection: %w[headline description]),
-    value: Field::Text,
+    key: Field::Select.with_options(collection: %w[headline description goals yunoo_title]),
+    value: Field::Trix,
     translatable: Field::Polymorphic.with_options(
       classes: [Program]
     )
@@ -64,6 +64,6 @@ class MobilityTextTranslationDashboard < Administrate::BaseDashboard
   # across all pages of the admin dashboard.
   #
   def display_resource(resource)
-    "#{resource.locale.upcase} - #{resource.key} - #{resource.value}"
+    "#{resource.locale.upcase} - #{resource.translatable.yunoo_title} - #{resource.key} "
   end
 end

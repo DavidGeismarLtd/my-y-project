@@ -20,11 +20,6 @@ class ProgramDashboard < Administrate::BaseDashboard
     courses_programs: Field::HasMany,
     header_video: Field::String,
     programs_skills: Field::HasMany,
-    headline_translations: Field::HasMany.with_options(
-      scope_using_resource: ->(resource, associated_class) { associated_class.where(translatable_type: 'Program', translatable_id: resource.id, key: 'headline') }
-    ),
-    description_translations: Field::HasMany,
-    mobility_text_translations: Field::HasMany,
     languages: Field::HasMany,
     id: Field::Number,
     sessions_with_future_end_date: Field::HasMany.with_options(sort_by: :id, class_name: 'Session'),
@@ -119,7 +114,6 @@ class ProgramDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
-    headline_translations
     yunoo_title
     seo_title
     meta_description
@@ -128,8 +122,6 @@ class ProgramDashboard < Administrate::BaseDashboard
     publication_status
     languages
     image_cover
-    description_translations
-    goals
     argument_ids
     duration_in_hours
     duration_in_minutes

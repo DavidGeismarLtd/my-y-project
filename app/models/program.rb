@@ -10,7 +10,7 @@
 #  duration_in_hours         :integer          default(0)
 #  duration_in_minutes       :integer          default(0)
 #  featured                  :boolean
-#  goals                     :text
+#  goals                     :text             default("")
 #  header_video              :string
 #  headline                  :string
 #  lms_data                  :jsonb            not null

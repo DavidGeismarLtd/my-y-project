@@ -7,12 +7,12 @@ module AdminRedirectionSupport
     helper 'admin/dashboard_url_overrides'
 
     alias_method :original_redirect_to, :redirect_to
-    alias_method :redirect_to, :dinamic_back_redirect_to
+    alias_method :redirect_to, :dynamic_back_redirect_to
   end
 
   protected
 
-  def dinamic_back_redirect_to(*args)
+  def dynamic_back_redirect_to(*args)
     if params[:after_action_redirect].present?
       original_redirect_to params[:after_action_redirect]
     else

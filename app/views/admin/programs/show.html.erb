@@ -37,15 +37,43 @@ as well as a link to its edit page.
     <% page.attributes.each do |attribute| %>
       <% if translatable_attributes.include?(attribute.name) %>
         <% translations = MobilityTextTranslation.where(translatable: page.resource, key: attribute.name) %>
-        <% translations.each do |translation| %>
+        <% current_tenant.available_languages.each do |available_language| %>
+          <% translation = MobilityTextTranslation.find_by(translatable: page.resource, key: attribute.name, locale: available_language.code) %>
+          <% if translation %>
+            <% method = 'edit' %>
+            <% path = edit_admin_mobility_text_translation_path(
+                translation,
+                after_action_redirect: admin_program_path(page.resource),
+                mobility_text_translation: {
+                  key: attribute.name,
+                  translatable: {
+                    value: page.resource.to_global_id.to_s
+                  }
+                }) %>
+            <% translation_value = translation.value %>
+          <% else %>
+            <% method = 'create' %>
+            <% path = new_admin_mobility_text_translation_path(
+                after_action_redirect: admin_program_path(page.resource),
+                mobility_text_translation: {
+                  key: attribute.name,
+                  locale: available_language.code,
+                  translatable: {
+                    value: page.resource.to_global_id.to_s
+                  }
+                }
+              ) %>
+            <% translation_value = nil%>
+          <% end %>
           <dt class="attribute-label" id="<%= attribute.name %>">
             <%= t(
               "helpers.label.#{resource_name}.#{attribute.name}",
               default: page.resource.class.human_attribute_name(attribute.name),
-            ) %> <%= translation.locale %>
+            ) %> <%= available_language.code %>
           </dt>
-          <dd class="attribute-data attribute-data--<%=attribute.html_class%>"
-              ><%= translation.value %> <%= link_to 'edit', edit_admin_mobility_text_translation_path(translation, after_action_redirect: admin_program_path(page.resource)) %></dd>
+          <dd class="attribute-data attribute-data--<%=attribute.html_class%>">
+            <%= translation_value %> <%= link_to method, path%>
+          </dd>
         <% end %>
       <% else %>
         <dt class="attribute-label" id="<%= attribute.name %>">
