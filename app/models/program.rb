@@ -298,6 +298,10 @@ class Program < ApplicationRecord
     active_product&.price_cents || 'NA'
   end
 
+  def short_yunoo_title
+    yunoo_title[0..69] if yunoo_title
+  end
+
   def future_sessions_with_product?
     @future_sessions_with_product ||=
       case session_subscription_mode.to_sym
