@@ -9,6 +9,8 @@ module TenantSetter
       domain: request.domain,
       subdomain: subdomain
     )
+    redirect_to ENV['BASE_APP'] unless current_account
+
     set_current_tenant(current_account)
   end
 end

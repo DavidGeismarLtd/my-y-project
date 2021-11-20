@@ -177,6 +177,8 @@ unless Rails.env.production?
      name: 'main_app'
   )
 
+  main_account.create_global_config
+
   ActsAsTenant.current_tenant = main_account
 
   super_admin = AccountOwner.new(
