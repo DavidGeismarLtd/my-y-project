@@ -1,5 +1,5 @@
 .heading1 {
-  @apply text-2xl lg:text-4xl font-bold lg:text-4xl my-12 leading-none;
+  @apply text-xl lg:text-4xl font-bold my-12 leading-none;
 }
 
 .heading2 {
@@ -15,7 +15,7 @@
 }
 
 .subtitle-body-large {
-  @apply font-light text-lg;
+  @apply font-light text-md md:text-lg;
 }
 
 .small {
