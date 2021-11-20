@@ -1,6 +1,4 @@
 class TicketMailer < ApplicationMailer
-  default from: 'contact@yunoo.io'
-
   def summary
     @ticket = params[:ticket]
     @account = @ticket.account
