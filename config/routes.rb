@@ -35,7 +35,8 @@ Rails.application.routes.draw do
     resources :sessions, except: :index
     resources :languages, except: :index
     resources :shops
-    resources :mobility_text_translations
+    resources :mobility_string_translations, except: :index
+    resources :mobility_text_translations, except: :index
     resources :courses_programs, except: :index
     resources :group_items
     resources :products

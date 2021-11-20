@@ -364,6 +364,12 @@ fr:
         one: Styles
         other: Styles
       global_config: Configuration globale
+      mobility_text_translation:
+        one: Traduction
+        other: Traductions
+      mobility_string_translation:
+        one: Traduction
+        other: Traductions
       argument:
         one: Argument
         other: Arguments

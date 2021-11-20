@@ -29,12 +29,23 @@ class Argument < ApplicationRecord
     check: 'check',
     bookmark: 'bookmark'
   }.freeze
+  TRANSLATABLE_ATTRIBUTES = {
+    description: :string
+  }
   belongs_to :account
   has_and_belongs_to_many :programs
   validates :description, presence: true
   validates :icon, presence: true
   validates :icon, inclusion: { in: ICONS.stringify_keys.keys }
-  translates :description, type: :text
+  translates :description, type: :string
 
   enum icon: ICONS
+
+  def present_for_translation
+    "Argument - #{icon}"
+  end
+
+  def self.translatable_attributes
+    TRANSLATABLE_ATTRIBUTES
+  end
 end

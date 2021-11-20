@@ -147,6 +147,6 @@ class ProgramDashboard < Administrate::BaseDashboard
   # across all pages of the admin dashboard.
   #
   def display_resource(program)
-    program.yunoo_title
+    program.lms_title
   end
 end

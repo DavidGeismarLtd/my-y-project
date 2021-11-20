@@ -17,7 +17,6 @@ as well as a link to its edit page.
 %>
 
 <% content_for(:title) { t("administrate.actions.show_resource", name: page.page_title) } %>
-
 <header class="main-content__header" role="banner">
   <h1 class="main-content__page-title">
     <%= content_for(:title) %>
@@ -31,38 +30,41 @@ as well as a link to its edit page.
     ) if valid_action?(:edit) && show_action?(:edit, page.resource) %>
   </div>
 </header>
-<% translatable_attributes = %w[description goals] %>
 <section class="main-content__body">
   <dl>
     <% page.attributes.each do |attribute| %>
-      <% if translatable_attributes.include?(attribute.name) %>
-        <% translations = MobilityTextTranslation.where(translatable: page.resource, key: attribute.name) %>
+      <% resource_klass = page.resource.class %>
+      <% if resource_klass&.translatable_attributes.try(:[], attribute.name.to_sym) %>
+        <% klass = "Mobility#{resource_klass.translatable_attributes[attribute.name.to_sym].to_s.classify}Translation".constantize %>
+        <% translations = klass.where(translatable: page.resource, key: attribute.name) %>
         <% current_tenant.available_languages.each do |available_language| %>
-          <% translation = MobilityTextTranslation.find_by(translatable: page.resource, key: attribute.name, locale: available_language.code) %>
+          <% translation = klass.find_by(translatable: page.resource, key: attribute.name, locale: available_language.code) %>
           <% if translation %>
             <% method = 'edit' %>
-            <% path = edit_admin_mobility_text_translation_path(
-                translation,
-                after_action_redirect: admin_program_path(page.resource),
-                mobility_text_translation: {
-                  key: attribute.name,
-                  translatable: {
-                    value: page.resource.to_global_id.to_s
-                  }
-                }) %>
+            <% path = send("edit_admin_#{klass.to_s.underscore}_path",
+                  translation,
+                  after_action_redirect: send("admin_#{resource_klass.to_s.underscore}_path", page.resource),
+                  klass.to_s.underscore.to_sym => {
+                    key: attribute.name,
+                    translatable: {
+                      value: page.resource.to_global_id.to_s
+                    }
+                  })
+                %>
             <% translation_value = translation.value %>
           <% else %>
             <% method = 'create' %>
-            <% path = new_admin_mobility_text_translation_path(
-                after_action_redirect: admin_program_path(page.resource),
-                mobility_text_translation: {
-                  key: attribute.name,
-                  locale: available_language.code,
-                  translatable: {
-                    value: page.resource.to_global_id.to_s
-                  }
-                }
-              ) %>
+            <% path = send(
+                "new_admin_#{klass.to_s.underscore}_path",
+                  after_action_redirect: send("admin_#{resource_klass.to_s.underscore}_path", page.resource),
+                  klass.to_s.underscore.to_sym => {
+                    key: attribute.name,
+                    locale: available_language.code,
+                    translatable: {
+                      value: page.resource.to_global_id.to_s
+                    }
+                  })
+            %>
             <% translation_value = nil%>
           <% end %>
           <dt class="attribute-label" id="<%= attribute.name %>">
