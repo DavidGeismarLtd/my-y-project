@@ -16,7 +16,8 @@ class Language < ApplicationRecord
     'es' => 'ES',
     'it' => 'IT',
     'ru' => 'RU',
-    'pt' => 'PT'
+    'pt' => 'PT',
+    'nl' => 'NL'
   }
   has_many :programs, through: :languages_programs
   validates :code, presence: true, uniqueness: true
