@@ -115,28 +115,29 @@ class Program < ApplicationRecord
     products&.last
   end
 
+  # SEO defaults chosen based on https://www.thoughtshift.co.uk/pimp-my-serp-are-open-graph-og-tags-more-important-than-meta-data/
   def seo_title_with_default
     return seo_title if seo_title.present?
 
-    yunoo_title
+    yunoo_title[0..60]
   end
 
   def meta_description_with_default
     return meta_description if meta_description.present?
 
-    description
+    description[0..155]
   end
 
   def og_title_with_default
     return og_title if og_title.present?
 
-    yunoo_title
+    yunoo_title[0..95]
   end
 
   def og_description_with_default
     return og_description if og_description.present?
 
-    ActionView::Base.full_sanitizer.sanitize(description)
+    ActionView::Base.full_sanitizer.sanitize(description)[0..200]
   end
 
   def og_image_with_default
@@ -148,7 +149,7 @@ class Program < ApplicationRecord
   def image_fallbacks
     return image_cover.service_url if image_cover.attached?
 
-    return default_lms_image['url'] if default_lms_image['url'].present?
+    return "default_lms_image['url']&w=1200&h=630" if default_lms_image['url'].present?
 
     DEFAULT_IMG_COVER
   end
