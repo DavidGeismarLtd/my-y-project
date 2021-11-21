@@ -212,6 +212,7 @@ en:
       question: Question
       position: Position
     courses_program:
+      visible: Show
       program_id: Program
       course_id: Course
       yunoo_title: Yunoo title

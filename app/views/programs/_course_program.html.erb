@@ -1,0 +1,6 @@
+<div class="<%= preview_classes(course_program) %> program-course my-2 small p-2" <%= preview_attributes(course_program) %>>
+  <span><%= course_program.yunoo_title %></span>
+  <% if course_program.preview_video_url.present?%>
+    <span class='hover:underline'>PREVIEW <i class="fas fa-play"></i></span>
+  <% end %>
+</div>

@@ -120,12 +120,9 @@
       <div class="mb-8">
         <div class="uppercase tracking-wide text-gray-700 font-bold text-sm"><%= @program.yunoo_title %></div>
         <% @program.courses_programs&.order(:position).each do |course_program| %>
-          <div class="<%= preview_classes(course_program) %> program-course my-2 small p-2" <%= preview_attributes(course_program) %>>
-            <span><%= course_program.yunoo_title %></span>
-            <% if course_program.preview_video_url.present?%>
-              <span class='hover:underline'>PREVIEW <i class="fas fa-play"></i></span>
-            <% end %>
-          </div>
+          <% if course_program.visible %>
+            <%= render 'course_program', course_program: course_program %>
+          <% end %>
         <% end %>
       </div>
     </div>

@@ -5,6 +5,7 @@
 #  id                :bigint           not null, primary key
 #  position          :integer
 #  preview_video_url :string
+#  visible           :boolean          default(TRUE)
 #  yunoo_title       :string
 #  created_at        :datetime         not null
 #  updated_at        :datetime         not null

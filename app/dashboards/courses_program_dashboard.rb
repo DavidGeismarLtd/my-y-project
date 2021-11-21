@@ -12,6 +12,7 @@ class CoursesProgramDashboard < Administrate::BaseDashboard
   ATTRIBUTE_TYPES = {
     id: Field::Number,
     yunoo_title: Field::String,
+    visible: Field::Boolean,
     program: Field::BelongsTo,
     position: Field::Number,
     preview_video_url: Field::String
@@ -25,6 +26,7 @@ class CoursesProgramDashboard < Administrate::BaseDashboard
   COLLECTION_ATTRIBUTES = %i[
     yunoo_title
     program
+    visible
     position
     preview_video_url
   ].freeze
@@ -34,6 +36,7 @@ class CoursesProgramDashboard < Administrate::BaseDashboard
   SHOW_PAGE_ATTRIBUTES = %i[
     yunoo_title
     program
+    visible
     position
     preview_video_url
   ].freeze
@@ -43,6 +46,7 @@ class CoursesProgramDashboard < Administrate::BaseDashboard
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
     yunoo_title
+    visible
     preview_video_url
   ].freeze
 

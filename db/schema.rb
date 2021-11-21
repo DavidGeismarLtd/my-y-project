@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_11_17_141638) do
+ActiveRecord::Schema.define(version: 2021_11_21_104409) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -22,7 +22,7 @@ ActiveRecord::Schema.define(version: 2021_11_17_141638) do
     t.string "subdomain"
     t.integer "account_owner_id"
     t.string "email"
-    t.string "domain", default: "yunoo.io"
+    t.string "domain", default: "lvh.me"
     t.string "status", default: "created"
     t.string "stripe_payment_mode", default: "test"
     t.string "stripe_account_mode", default: "live"
@@ -127,7 +127,7 @@ ActiveRecord::Schema.define(version: 2021_11_17_141638) do
     t.text "bio"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.string "email", default: "pedagogie@ecommerce-premium.com"
+    t.string "email", default: "pedagogie@yunoo.com"
     t.boolean "featured", default: false
     t.bigint "account_id", null: false
     t.index ["account_id"], name: "index_authors_on_account_id"
@@ -168,6 +168,7 @@ ActiveRecord::Schema.define(version: 2021_11_17_141638) do
     t.string "yunoo_title"
     t.string "preview_video_url"
     t.bigint "account_id"
+    t.boolean "visible", default: true
     t.index ["account_id"], name: "index_courses_programs_on_account_id"
     t.index ["course_id"], name: "index_courses_programs_on_course_id"
     t.index ["program_id"], name: "index_courses_programs_on_program_id"
