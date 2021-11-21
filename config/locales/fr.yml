@@ -403,7 +403,12 @@ fr:
     help: aide
   program_card:
     cta_text: Découvrir
-    duration_unit: heures
+    duration_unit:
+      hours: heures
+      hour: heure
+      minute: minute
+      minutes: minutes
+      short_minutes: min
   funnels:
     errors:
       buy_as_admin: "Vous ne pouvez pas acheter de formation en tant qu'administrateur"

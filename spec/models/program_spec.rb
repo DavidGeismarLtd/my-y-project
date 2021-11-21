@@ -8,7 +8,8 @@
 #  default_lms_image         :jsonb            not null
 #  default_lms_image_url     :string
 #  description               :text
-#  duration_in_hours         :integer
+#  duration_in_hours         :integer          default(0)
+#  duration_in_minutes       :integer          default(0)
 #  featured                  :boolean
 #  goals                     :text
 #  header_video              :string

@@ -48,13 +48,8 @@
         </div>
       </div>
       <!-- Duration and CTA -->
-      <div class="flex justify-between items-end">
-        <div>
-          <div class="subtitle-body-large font-bold"> <%= program.duration_in_hours %> </div>
-          <div class="small text-gray-900">
-            <span><%= I18n.t('program_card.duration_unit') %></span>
-          </div>
-        </div>
+      <div class="flex justify-between items-center">
+        <%= render 'components/duration', program: program %>
         <div>
           <%= link_to cta_text, cta_path, class: "btn btn-primary", target: cta_target %>
         </div>

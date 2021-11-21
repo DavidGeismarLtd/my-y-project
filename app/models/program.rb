@@ -8,7 +8,8 @@
 #  default_lms_image         :jsonb            not null
 #  default_lms_image_url     :string
 #  description               :text
-#  duration_in_hours         :integer
+#  duration_in_hours         :integer          default(0)
+#  duration_in_minutes       :integer          default(0)
 #  featured                  :boolean
 #  goals                     :text
 #  header_video              :string
@@ -99,6 +100,18 @@ class Program < ApplicationRecord
         :max_arguments_limit,
         'Vous ne pouvez pas avoir plus de 3 arguments de vente'
       )
+    end
+  end
+
+  def duration_unit
+    if duration_in_hours > 1
+      'hours'
+    elsif duration_in_hours == 1
+      'hour'
+    elsif duration_in_minutes > 1
+      'minutes'
+    elsif duration_in_minutes == 1
+      'minute'
     end
   end
 

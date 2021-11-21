@@ -6,7 +6,7 @@
 #
 #  id         :bigint           not null, primary key
 #  bio        :text
-#  email      :string           default("pedagogie@ecommerce-premium.com")
+#  email      :string           default("pedagogie@yunoo.com")
 #  featured   :boolean          default(FALSE)
 #  first_name :string
 #  headline   :string
