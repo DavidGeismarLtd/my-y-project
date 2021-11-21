@@ -74,7 +74,7 @@ as well as a link to its edit page.
             ) %> <%= available_language.code %>
           </dt>
           <dd class="attribute-data attribute-data--<%=attribute.html_class%>">
-            <%= translation_value %> <%= link_to method, path%>
+            <%= translation_value %> <%= link_to I18n.t("admin.mobility_translations.#{method}"), path%>
           </dd>
         <% end %>
       <% else %>

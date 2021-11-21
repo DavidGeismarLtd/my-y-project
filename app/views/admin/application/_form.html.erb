@@ -22,6 +22,61 @@
       <%= render_field attribute, f: f %>
     </div>
   <% end -%>
+  <% resource_klass = page.resource.class %>
+  <% if resource_klass&.translatable_attributes.try(:[], attribute.name.to_sym) %>
+    <% klass = "Mobility#{resource_klass.translatable_attributes[attribute.name.to_sym].to_s.classify}Translation".constantize %>
+    <% translations = klass.where(translatable: page.resource, key: attribute.name) %>
+    <% current_tenant.available_languages.each do |available_language| %>
+      <% translation = klass.find_by(translatable: page.resource, key: attribute.name, locale: available_language.code) %>
+      <% if translation %>
+        <% method = 'edit' %>
+        <% path = send("edit_admin_#{klass.to_s.underscore}_path",
+              translation,
+              after_action_redirect: send("admin_#{resource_klass.to_s.underscore}_path", page.resource),
+              klass.to_s.underscore.to_sym => {
+                key: attribute.name,
+                translatable: {
+                  value: page.resource.to_global_id.to_s
+                }
+              })
+            %>
+        <% translation_value = translation.value %>
+      <% else %>
+        <% method = 'create' %>
+        <% path = send(
+            "new_admin_#{klass.to_s.underscore}_path",
+              after_action_redirect: send("admin_#{resource_klass.to_s.underscore}_path", page.resource),
+              klass.to_s.underscore.to_sym => {
+                key: attribute.name,
+                locale: available_language.code,
+                translatable: {
+                  value: page.resource.to_global_id.to_s
+                }
+              })
+        %>
+        <% translation_value = nil%>
+      <% end %>
+      <dt class="attribute-label" id="<%= attribute.name %>">
+        <%= t(
+          "helpers.label.#{resource_name}.#{attribute.name}",
+          default: page.resource.class.human_attribute_name(attribute.name),
+        ) %> <%= available_language.code %>
+      </dt>
+      <dd class="attribute-data attribute-data--<%=attribute.html_class%>">
+        <%= translation_value %> <%= link_to method, path%>
+      </dd>
+    <% end %>
+  <% else %>
+    <dt class="attribute-label" id="<%= attribute.name %>">
+    <%= t(
+      "helpers.label.#{resource_name}.#{attribute.name}",
+      default: page.resource.class.human_attribute_name(attribute.name),
+    ) %>
+    </dt>
+
+    <dd class="attribute-data attribute-data--<%=attribute.html_class%>"
+        ><%= render_field attribute, page: page %></dd>
+  <% end %>
   <%= hidden_field_tag :after_action_redirect, params[:after_action_redirect] %>
   <div class="form-actions">
     <%= f.submit %>

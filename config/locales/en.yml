@@ -147,6 +147,16 @@ en:
       startDate: Start date
       endDate: End date
       argument_ids: Arguments
+    mobility_text_translation:
+      value: Translation
+      key: Field to translate
+      translatable: Translatable entity
+      locale: Language
+    mobility_string_translation:
+      value: Translation
+      key: Field to translate
+      translatable: Translatable entity
+      locale: Language
     program:
       og_title: OG title
       og_description: OG Description
@@ -322,6 +332,12 @@ en:
       ticket:
         one: Request
         other: Requests
+      mobility_text_translation:
+        one: Translation
+        other: Translations
+      mobility_string_translation:
+        one: Translation
+        other: Translations
     attributes:
        <<: *commons
   menu:
@@ -580,6 +596,9 @@ en:
     users:
       errors:
         invalid_email: This is not a valid email
+    mobility_translations:
+      create: Create this translation
+      edit: Edit this translation
     programs:
       session_subscription_mode:
         explanations:
