@@ -6,7 +6,6 @@
 #
 #  id                        :bigint           not null, primary key
 #  default_lms_image         :jsonb            not null
-#  default_lms_image_url     :string
 #  description               :text
 #  duration_in_hours         :integer          default(0)
 #  duration_in_minutes       :integer          default(0)
@@ -17,6 +16,8 @@
 #  lms_data                  :jsonb            not null
 #  lms_title                 :string
 #  meta_description          :text
+#  og_description            :text
+#  og_title                  :string
 #  publication_status        :string           default("draft")
 #  seo_title                 :string
 #  session_subscription_mode :string           default("sliding")
@@ -76,6 +77,7 @@ class Program < ApplicationRecord
   validate :limit_arguments
   has_and_belongs_to_many :arguments
   has_one_attached :image_cover
+  has_one_attached :og_image
   belongs_to :author, optional: true
   with_options(on: %i[published upcoming]) do |published|
     published.validates :duration_in_hours, presence: true
@@ -123,6 +125,32 @@ class Program < ApplicationRecord
     return meta_description if meta_description.present?
 
     description
+  end
+
+  def og_title_with_default
+    return og_title if og_title.present?
+
+    yunoo_title
+  end
+
+  def og_description_with_default
+    return og_description if og_description.present?
+
+    description
+  end
+
+  def og_image_with_default
+    return og_image.service_url if og_image.attached?
+
+    image_fallbacks
+  end
+
+  def image_fallbacks
+    return image_cover.service_url if image_cover.attached?
+
+    return default_lms_image['url'] if default_lms_image['url'].present?
+
+    DEFAULT_IMG_COVER
   end
 
   def session_subscription_mode_auto?

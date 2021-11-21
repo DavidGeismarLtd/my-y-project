@@ -10,6 +10,8 @@
 #  learning_sso_secret_ciphertext  :text
 #  lms_base_url                    :string
 #  program_index_meta_description  :text
+#  program_index_og_description    :text
+#  program_index_og_title          :string
 #  program_index_seo_title         :string
 #  stripe_account                  :jsonb            not null
 #  stripe_account_link             :jsonb            not null
@@ -35,6 +37,7 @@ class GlobalConfig < ApplicationRecord
   validates_format_of :lms_base_url, with: %r{.*/\z}, allow_blank: true
   belongs_to :account
   delegate :active_plan, to: :account
+  has_one_attached :program_index_og_image
 
   def lms_client
     @client ||= Learning360::Client.new do |learning_client|

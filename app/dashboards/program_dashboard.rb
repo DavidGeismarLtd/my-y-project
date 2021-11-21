@@ -36,6 +36,8 @@ class ProgramDashboard < Administrate::BaseDashboard
     duration_in_hours: Field::Number,
     created_at: Field::DateTime,
     updated_at: Field::DateTime,
+    og_title: Field::String,
+    og_description: Field::Text,
     present_session_subscription_mode: Field::String.with_options(
       searchable: false
     ),
@@ -72,7 +74,9 @@ class ProgramDashboard < Administrate::BaseDashboard
   SHOW_PAGE_ATTRIBUTES = %i[
     yunoo_title
     seo_title
+    og_title
     meta_description
+    og_description
     header_video
     lms_title
     languages
@@ -102,6 +106,8 @@ class ProgramDashboard < Administrate::BaseDashboard
     yunoo_title
     seo_title
     meta_description
+    og_title
+    og_description
     publication_status
     languages
     image_cover

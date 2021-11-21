@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_11_21_155124) do
+ActiveRecord::Schema.define(version: 2021_11_21_185402) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -214,6 +214,8 @@ ActiveRecord::Schema.define(version: 2021_11_21_155124) do
     t.string "google_analytics_account_id"
     t.string "program_index_seo_title"
     t.text "program_index_meta_description"
+    t.string "program_index_og_title"
+    t.text "program_index_og_description"
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
@@ -374,13 +376,14 @@ ActiveRecord::Schema.define(version: 2021_11_21_155124) do
     t.string "session_subscription_mode", default: "sliding"
     t.integer "program_recommandation_id"
     t.bigint "account_id", null: false
-    t.string "default_lms_image_url"
     t.jsonb "default_lms_image", default: "{}", null: false
     t.string "lms_title"
     t.string "header_video"
     t.integer "duration_in_minutes", default: 0
     t.text "meta_description"
     t.string "seo_title"
+    t.string "og_title"
+    t.text "og_description"
     t.index ["account_id"], name: "index_programs_on_account_id"
     t.index ["author_id"], name: "index_programs_on_author_id"
     t.index ["lms_data"], name: "index_programs_on_lms_data", using: :gin
