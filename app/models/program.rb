@@ -125,7 +125,7 @@ class Program < ApplicationRecord
   def meta_description_with_default
     return meta_description if meta_description.present?
 
-    description[0..155]
+    ActionView::Base.full_sanitizer.sanitize(description)[0..155]
   end
 
   def og_title_with_default
