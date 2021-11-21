@@ -136,7 +136,7 @@ class Program < ApplicationRecord
   def og_description_with_default
     return og_description if og_description.present?
 
-    description
+    ActionView::Base.full_sanitizer.sanitize(description)
   end
 
   def og_image_with_default
