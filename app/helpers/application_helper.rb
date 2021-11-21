@@ -15,6 +15,10 @@ module ApplicationHelper
     end
   end
 
+  def default_og_type
+    'website'
+  end
+
   def title(page_title)
     content_for(:title) { page_title.to_s }
   end
@@ -33,6 +37,10 @@ module ApplicationHelper
 
   def og_image(og_image)
     content_for(:og_image) { og_image.to_s }
+  end
+
+  def og_type(og_type)
+    content_for(:og_type) { og_type.to_s }
   end
 
   def resource_name

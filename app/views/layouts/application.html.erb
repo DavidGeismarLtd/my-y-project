@@ -7,6 +7,7 @@
     <meta property="og:title" content="<%= yield(:og_title).present? ?  yield(:og_title) : default_title %>" />
     <meta property="og:description" content="<%= yield(:og_description).present? ?  yield(:og_description) : default_description %>" />
     <meta property="og:image" content="<%= yield(:og_image).present? ?  yield(:og_image) : default_image %>" />
+    <meta property="og:type" content="<%= yield(:og_type).present? ?  yield(:og_type) : default_og_type %>">
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <%= csrf_meta_tags %>
