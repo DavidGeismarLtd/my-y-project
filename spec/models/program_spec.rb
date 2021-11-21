@@ -8,14 +8,17 @@
 #  default_lms_image         :jsonb            not null
 #  default_lms_image_url     :string
 #  description               :text
-#  duration_in_hours         :integer
+#  duration_in_hours         :integer          default(0)
+#  duration_in_minutes       :integer          default(0)
 #  featured                  :boolean
 #  goals                     :text
 #  header_video              :string
 #  headline                  :string
 #  lms_data                  :jsonb            not null
 #  lms_title                 :string
+#  meta_description          :text
 #  publication_status        :string           default("draft")
+#  seo_title                 :string
 #  session_subscription_mode :string           default("sliding")
 #  upcoming_date             :date
 #  yunoo_title               :string

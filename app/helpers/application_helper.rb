@@ -3,8 +3,16 @@ module ApplicationHelper
     'Yunoo'
   end
 
+  def default_description
+    'Please add a description here to improve SEO'
+  end
+
   def title(page_title)
-    content_for(:title) { "#{page_title} | #{default_title}" }
+    content_for(:title) { page_title.to_s }
+  end
+
+  def description(page_description)
+    content_for(:description) { page_description.to_s }
   end
 
   def resource_name

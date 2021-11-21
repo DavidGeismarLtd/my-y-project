@@ -9,6 +9,8 @@
 #  learning_company_id_ciphertext  :text
 #  learning_sso_secret_ciphertext  :text
 #  lms_base_url                    :string
+#  program_index_meta_description  :text
+#  program_index_seo_title         :string
 #  stripe_account                  :jsonb            not null
 #  stripe_account_link             :jsonb            not null
 #  account_id                      :bigint           not null

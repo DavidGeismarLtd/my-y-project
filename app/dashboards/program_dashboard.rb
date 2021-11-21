@@ -9,6 +9,7 @@ class ProgramDashboard < Administrate::BaseDashboard
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
     image_cover: LmsImageField,
+    meta_description: Field::Text,
     author: Field::BelongsTo,
     products: Field::HasMany,
     courses_programs: Field::HasMany,
@@ -20,6 +21,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     yunoo_title: Field::String.with_options({
                                               yunoo_title: true
                                             }),
+    seo_title: Field::String,
     lms_title: Field::String.with_options({
                                             searchable: true
                                           }),
@@ -69,6 +71,8 @@ class ProgramDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
     yunoo_title
+    seo_title
+    meta_description
     header_video
     lms_title
     languages
@@ -96,6 +100,8 @@ class ProgramDashboard < Administrate::BaseDashboard
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
     yunoo_title
+    seo_title
+    meta_description
     publication_status
     languages
     image_cover

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_11_21_104409) do
+ActiveRecord::Schema.define(version: 2021_11_21_155124) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -212,6 +212,8 @@ ActiveRecord::Schema.define(version: 2021_11_21_104409) do
     t.string "lms_base_url"
     t.string "google_analytics_measurement_id"
     t.string "google_analytics_account_id"
+    t.string "program_index_seo_title"
+    t.text "program_index_meta_description"
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
@@ -360,7 +362,7 @@ ActiveRecord::Schema.define(version: 2021_11_21_104409) do
     t.string "yunoo_title"
     t.string "headline"
     t.text "description"
-    t.integer "duration_in_hours"
+    t.integer "duration_in_hours", default: 0
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.boolean "featured"
@@ -376,6 +378,9 @@ ActiveRecord::Schema.define(version: 2021_11_21_104409) do
     t.jsonb "default_lms_image", default: "{}", null: false
     t.string "lms_title"
     t.string "header_video"
+    t.integer "duration_in_minutes", default: 0
+    t.text "meta_description"
+    t.string "seo_title"
     t.index ["account_id"], name: "index_programs_on_account_id"
     t.index ["author_id"], name: "index_programs_on_author_id"
     t.index ["lms_data"], name: "index_programs_on_lms_data", using: :gin

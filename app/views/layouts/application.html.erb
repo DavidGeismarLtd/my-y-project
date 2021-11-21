@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8">
     <title><%= yield(:title).present? ?  yield(:title) : default_title %></title>
+    <meta name="description" content="<%= yield(:description).present? ?  yield(:description) : default_description %>"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>

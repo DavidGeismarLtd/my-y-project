@@ -141,6 +141,7 @@ en:
       endDate: End date
       argument_ids: Arguments
     program:
+      meta_description: Meta Description
       languages: Languages
       programs_skills: Skills
       future_sessions: Future Sessions
