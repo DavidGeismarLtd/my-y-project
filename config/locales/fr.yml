@@ -143,6 +143,10 @@ fr:
       font_css_rule: Valeur règle css (font-family)
       font_href: Lien typo
     global_config:
+      program_index_seo_title: Titre SEO page catalogue (index)
+      program_index_meta_description: Meta description page catalogue (index)
+      program_index_og_title: OG title page catalogue (index)
+      program_index_og_description: OG description page catalogue (index)
       account_name: Nom du compte
       account_subdomain: Sous domaine
       account_owner: Propriétaire du compte
@@ -202,6 +206,9 @@ fr:
       endDate: Date de fin
       argument_ids: Arguments
     program:
+      og_title: OG title
+      og_description: OG Description
+      meta_description: Description Meta
       languages: Langues
       programs_skills: Compétences
       future_sessions: Sessions Futures

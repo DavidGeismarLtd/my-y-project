@@ -1,10 +1,38 @@
 module ApplicationHelper
   def default_title
-    'Yunoo'
+    current_tenant.name.capitalize
+  end
+
+  def default_description
+    'This website sells online trainings to help you improve your professional skills'
+  end
+
+  def default_image
+    if current_tenant.app_logo.attached?
+      current_tenant.app_logo.service_url
+    else
+      'https://res.cloudinary.com/dockcyr0z/image/upload/v1637518913/yunoo_logo_dpogwy.png'
+    end
   end
 
   def title(page_title)
-    content_for(:title) { "#{page_title} | #{default_title}" }
+    content_for(:title) { page_title.to_s }
+  end
+
+  def description(page_description)
+    content_for(:description) { page_description.to_s }
+  end
+
+  def og_title(og_title)
+    content_for(:og_title) { og_title.to_s }
+  end
+
+  def og_description(og_description)
+    content_for(:og_description) { og_description.to_s }
+  end
+
+  def og_image(og_image)
+    content_for(:og_image) { og_image.to_s }
   end
 
   def resource_name

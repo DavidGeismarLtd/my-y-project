@@ -18,7 +18,11 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     account_name: Field::String,
     account_subdomain: Field::String,
     google_analytics_measurement_id: Field::String,
-    google_analytics_account_id: Field::String
+    google_analytics_account_id: Field::String,
+    program_index_seo_title: Field::String,
+    program_index_meta_description: Field::Text,
+    program_index_og_title: Field::String,
+    program_index_og_description: Field::Text
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -42,6 +46,10 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     account_subdomain
     google_analytics_measurement_id
     google_analytics_account_id
+    program_index_seo_title
+    program_index_meta_description
+    program_index_og_title
+    program_index_og_description
   ].freeze
 
   # FORM_ATTRIBUTES
@@ -54,6 +62,10 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     learning_sso_secret
     google_analytics_measurement_id
     google_analytics_account_id
+    program_index_seo_title
+    program_index_meta_description
+    program_index_og_title
+    program_index_og_description
   ].freeze
 
   # COLLECTION_FILTERS
