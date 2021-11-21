@@ -8,7 +8,12 @@ class ProgramDashboard < Administrate::BaseDashboard
   # which determines how the attribute is displayed
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
-    image_cover: LmsImageField,
+    image_cover: LmsImageField.with_options(
+      index_preview_size: [200, 200],
+      destroy_url: proc do |_namespace, _resource, attachment|
+        [:image_cover_admin_program, { attachment_id: attachment.id }]
+      end
+    ),
     meta_description: Field::Text,
     author: Field::BelongsTo,
     products: Field::HasMany,
