@@ -149,7 +149,7 @@ class Program < ApplicationRecord
   def image_fallbacks
     return image_cover.service_url if image_cover.attached?
 
-    return "default_lms_image['url']&w=1200&h=630" if default_lms_image['url'].present?
+    return "#{default_lms_image['url']}&w=1200&h=630" if default_lms_image['url'].present?
 
     DEFAULT_IMG_COVER
   end
