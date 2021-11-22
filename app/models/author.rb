@@ -24,6 +24,13 @@
 #  fk_rails_...  (account_id => accounts.id)
 #
 class Author < ApplicationRecord
+  extend Mobility
+  TRANSLATABLE_ATTRIBUTES = {
+    bio: :text,
+    headline: :string
+  }
+  translates :bio, type: :text
+  translates :headline, type: :string
   acts_as_tenant(:account)
   belongs_to :account
   has_one_attached :avatar
