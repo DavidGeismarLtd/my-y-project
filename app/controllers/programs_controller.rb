@@ -1,55 +1,37 @@
 class ProgramsController < ApplicationController
   skip_before_action :authenticate_user!, only: %i[show index filter_programs]
   before_action :set_ticket, only: [:show]
-  protect_from_forgery except: %i[search filter_programs]
+  before_action :set_programs, only: %i[index]
+  # protect_from_forgery except: %i[search filter_programs]
 
   def index
-    @featured_skill = Skill.find_by(id: params[:skill])
-    @programs = scoped_programs
     editables_config = {
       value: Page.find_by_name('catalogue').editable_fields
     }
     @editables = EditableFieldsCollection.new(editables_config)
+    respond_to do |format|
+      format.js { render partial: 'programs/collection', locals: { programs: @programs } }
+      format.html { render 'index' }
+    end
   end
 
   def show
-    @program = visible_programs.includes(%i[sessions author arguments languages]).find(program_params[:id]).decorate
+    @program = Program.visible
+                      .includes([
+                                  { image_cover_attachment: :blob },
+                                  { author: { avatar_attachment: :blob } },
+                                  :sessions,
+                                  :author,
+                                  :arguments,
+                                  :languages
+                                ]).find(params[:id]).decorate
     @recommendation = @program.program_recommandation&.decorate
-  end
-
-  def filter_programs
-    # filter by theme
-    @filtered_programs = FilterProgramsService.new(params).perform
-
-    render partial: 'filter_programs', locals: { programs: @filtered_programs }
   end
 
   private
 
-  def scoped_programs
-    if params[:skill]
-      @programs = Program
-                  .joins(:programs_skills)
-                  .where('programs_skills.skill_id': params[:skill])
-                  .visible
-                  .includes(programs_associations)
-                  .decorate
-                  .uniq
-    else
-      visible_programs.decorate.uniq
-    end
-  end
-
-  def visible_programs
-    @visible_programs ||= Program.visible.includes(programs_associations)
-  end
-
-  def programs_associations
-    [{ image_cover_attachment: :blob }, { author: { avatar_attachment: :blob } }, :sessions]
-  end
-
-  def program_params
-    params.permit(:id)
+  def set_programs
+    @programs = FilterProgramsService.new(params).perform
   end
 
   def set_ticket

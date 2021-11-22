@@ -73,7 +73,6 @@ Rails.application.routes.draw do
       masquerades: 'devise_users/masquerades'
     }
   )
-  get '/filter-programs', to: "programs#filter_programs", as: :filter_programs
   resources :callback_form_submissions, only: [:create]
   get '/sso', to: 'single_sign_on#create', as: :sso
   resources :users, only: [:destroy]
