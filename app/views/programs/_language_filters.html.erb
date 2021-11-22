@@ -1,5 +1,5 @@
 <% Program.published_available_languages_cached(current_tenant).each do |available_language| %>
-  <span class="cursor-pointer ml-2 filter inline-flex rounded-full items-center py-1 px-3 font-medium btn-primary bg-white text-lg mb-2" data-id="<%=available_language.id%>" data-param="language">
+  <span id='language-<%= available_language.id %>'  class="cursor-pointer ml-2 filter inline-flex rounded-full items-center py-1 px-3 font-medium btn-primary bg-white text-lg mb-2" data-id="<%=available_language.id%>" data-param="language">
     <span class="flag-icon flag-icon-<%= available_language.associated_country_code.downcase %>"></span>
   </span>
 <% end %>

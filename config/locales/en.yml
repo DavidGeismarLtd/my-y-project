@@ -89,6 +89,10 @@ en:
       font_css_rule: Css rule (font-family)
       font_href: Typo link
     global_config:
+      program_index_seo_title: SEO Title catalogue page (index)
+      program_index_meta_description: Meta description catalogue page (index)
+      program_index_og_title: OG title catalogue page(index)
+      program_index_og_description: OG description catalogue page (index)
       account_name: Account name
       account_subdomain: Account subdomain
       account_owner: Account owner
@@ -141,6 +145,9 @@ en:
       endDate: End date
       argument_ids: Arguments
     program:
+      og_title: OG title
+      og_description: OG Description
+      meta_description: Meta Description
       languages: Languages
       programs_skills: Skills
       future_sessions: Future Sessions

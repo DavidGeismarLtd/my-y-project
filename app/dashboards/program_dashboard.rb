@@ -8,7 +8,13 @@ class ProgramDashboard < Administrate::BaseDashboard
   # which determines how the attribute is displayed
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
-    image_cover: LmsImageField,
+    image_cover: LmsImageField.with_options(
+      index_preview_size: [200, 200],
+      destroy_url: proc do |_namespace, _resource, attachment|
+        [:image_cover_admin_program, { attachment_id: attachment.id }]
+      end
+    ),
+    meta_description: Field::Text,
     author: Field::BelongsTo,
     products: Field::HasMany,
     courses_programs: Field::HasMany,
@@ -20,6 +26,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     yunoo_title: Field::String.with_options({
                                               yunoo_title: true
                                             }),
+    seo_title: Field::String,
     lms_title: Field::String.with_options({
                                             searchable: true
                                           }),
@@ -35,6 +42,8 @@ class ProgramDashboard < Administrate::BaseDashboard
     duration_in_minutes: Field::Number,
     created_at: Field::DateTime,
     updated_at: Field::DateTime,
+    og_title: Field::String,
+    og_description: Field::Text,
     present_session_subscription_mode: Field::String.with_options(
       searchable: false
     ),
@@ -70,6 +79,10 @@ class ProgramDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
     yunoo_title
+    seo_title
+    og_title
+    meta_description
+    og_description
     header_video
     lms_title
     languages
@@ -98,6 +111,10 @@ class ProgramDashboard < Administrate::BaseDashboard
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
     yunoo_title
+    seo_title
+    meta_description
+    og_title
+    og_description
     publication_status
     languages
     image_cover
