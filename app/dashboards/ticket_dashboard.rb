@@ -42,10 +42,8 @@ class TicketDashboard < Administrate::BaseDashboard
     last_name
     company_name
     message
-    customer
     program
     sent_at
-    learners_count
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES

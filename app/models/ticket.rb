@@ -39,6 +39,7 @@ class Ticket < ApplicationRecord
                          more_than_one_hundred: 'more_than_one_hundred' }
   validates :first_name, :last_name, :email, presence: true
   validates_length_of :message, minimum: 5, maximum: 500
+  default_scope { order(created_at: :desc) }
 
   def full_name
     "#{first_name} #{last_name}"
