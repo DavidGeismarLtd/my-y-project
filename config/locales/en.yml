@@ -498,6 +498,7 @@ en:
       form:
         first_name: First name
         last_name: Name
+        phone_number: Phone
         email: Email
         message: Message
         submit: Confirm

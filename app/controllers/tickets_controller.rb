@@ -4,7 +4,7 @@ class TicketsController < ApplicationController
   def create
     @ticket = current_user&.customer? ? current_user.tickets.new(ticket_params) : Ticket.new(ticket_params)
     if @ticket.save
-      TicketMailer.with(ticket: @ticket).summary.deliver if current_tenant.email_recipient
+      TicketMailer.with(ticket: @ticket).summary.deliver
       flash[:success] = I18n.t('callback_form_submission.success')
     else
       flash[:error] = @ticket.errors.full_messages.join('</br>')

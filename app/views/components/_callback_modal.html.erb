@@ -7,6 +7,7 @@
           <%= f.text_field :last_name, placeholder: I18n.t('views.callback_modal.form.last_name'), required: true, class: "form-field" %>
           <%= f.text_field :first_name, placeholder: I18n.t('views.callback_modal.form.first_name'), required: true, class: "form-field" %>
           <%= f.text_field :email, placeholder: I18n.t('views.callback_modal.form.email'), required: true, class: "form-field" %>
+          <%= f.text_field :phone_number, placeholder: I18n.t('views.callback_modal.form.phone_number'), class: "form-field" %>
           <%= f.text_area :message, placeholder: I18n.t('views.callback_modal.form.message'), required: true, class: "form-field mb-8", style: 'color: black;' %>
           <%= f.hidden_field :program_id, value: program_id ,class: "form-field mb-8" %>
           <%= f.submit I18n.t('views.callback_modal.form.submit'), class: 'btn btn-primary' %>
