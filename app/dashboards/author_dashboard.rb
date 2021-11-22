@@ -15,9 +15,9 @@ class AuthorDashboard < Administrate::BaseDashboard
     last_name: Field::String,
     email: Field::String,
     featured: Field::Boolean,
-    avatar: Field::ActiveStorage,
     headline: Field::String,
     bio: Field::Trix,
+    avatar: Field::ActiveStorage,
     created_at: Field::DateTime,
     updated_at: Field::DateTime
   }.freeze
@@ -55,8 +55,6 @@ class AuthorDashboard < Administrate::BaseDashboard
     first_name
     last_name
     email
-    headline
-    bio
   ].freeze
 
   # COLLECTION_FILTERS

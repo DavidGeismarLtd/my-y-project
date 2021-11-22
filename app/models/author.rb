@@ -44,8 +44,12 @@ class Author < ApplicationRecord
   scope :az_sorted, -> { order(:last_name) }
   scope :featured, -> { where(featured: true) }
 
-  def translatable_attributes
+  def self.translatable_attributes
     TRANSLATABLE_ATTRIBUTES
+  end
+
+  def present_for_translation
+    "Author - #{full_name} - #{email}"
   end
 
   def full_name
