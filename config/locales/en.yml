@@ -121,6 +121,7 @@ en:
       description: Description
       icon: Icon
     ticket:
+      sent_at: Envoyé le
       status: Status
       email: Email
       first_name: First name

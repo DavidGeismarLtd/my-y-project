@@ -22,6 +22,7 @@ class TicketDashboard < Administrate::BaseDashboard
     ),
     customer: Field::BelongsTo,
     program: Field::BelongsTo,
+    sent_at: Field::String,
     created_at: Field::DateTime,
     updated_at: Field::DateTime,
     learners_count: ImprovedSelectField.with_options(
@@ -43,6 +44,7 @@ class TicketDashboard < Administrate::BaseDashboard
     message
     customer
     program
+    sent_at
     learners_count
   ].freeze
 
@@ -58,6 +60,7 @@ class TicketDashboard < Administrate::BaseDashboard
     learners_count
     message
     customer
+    sent_at
     program
   ].freeze
 

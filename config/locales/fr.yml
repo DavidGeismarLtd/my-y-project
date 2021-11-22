@@ -177,6 +177,7 @@ fr:
       country: Pays
       postal_code: Code Postal
     ticket:
+      sent_at: Envoyé le
       learners_count: Nombre d'apprenants à former
       phone: Téléphone
       status: Status

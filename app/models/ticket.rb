@@ -44,6 +44,10 @@ class Ticket < ApplicationRecord
     "#{first_name} #{last_name}"
   end
 
+  def sent_at
+    created_at.strftime('%d/%m/%Y at %H:%M:%S')
+  end
+
   def self.present_status_select
     statuses.map do |k, _v|
       Translator.new(k) do |k|
