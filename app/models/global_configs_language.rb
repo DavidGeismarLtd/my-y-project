@@ -21,4 +21,5 @@
 class GlobalConfigsLanguage < ApplicationRecord
   belongs_to :language
   belongs_to :global_config
+  validates :language_id, uniqueness: { scope: :global_config_id }
 end

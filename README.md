@@ -244,6 +244,9 @@ Add custom valid callback url for different providers (facebook, google)
 #### creating the account with the subdomain and the account owner email
 heroku run bundle exec rake accounts:create_account\["shop","davidgeismar+shop@yunoo.io"\] -a e-commerce-360-multitenant
 
+### adding languages to an account
+rake accounts:add_languages\["es it","prestashop"\]
+
 #### adding the redirect uri for facebook and google
 
 ##### Google

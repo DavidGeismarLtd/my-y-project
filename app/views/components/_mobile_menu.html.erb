@@ -31,7 +31,7 @@
         <% current_tenant.global_config.languages.each do |language| %>
           <div class='text-center'>
             <%= link_to switch_locale_path(language.id) do %>
-                <%= language.code %>   <span class='p-1'><%= svg_icon("flags/#{language.code}", 'flag inline mr-1/2', 20, nil, nil, nil) %> </span>
+              <span class="flag-icon flag-icon-<%= language.associated_country_code.downcase %>"></span>
             <% end %>
           </div>
         <% end %>

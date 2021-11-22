@@ -3,6 +3,10 @@ module ApplicationHelper
     current_tenant.name.capitalize
   end
 
+  def current_language
+    @current_language ||= Language.find_by_code(I18n.locale)
+  end
+
   def default_description
     'This website sells online trainings to help you improve your professional skills'
   end

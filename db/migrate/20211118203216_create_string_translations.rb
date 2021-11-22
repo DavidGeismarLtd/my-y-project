@@ -31,6 +31,12 @@ class CreateStringTranslations < ActiveRecord::Migration[6.1]
           ActiveRecord::Base.connection.execute(sanitized)
         end
       end
+      account.authors.each do |author|
+        %w[headline].each do |attr|
+          sanitized = sanitize_sql_array(['insert into mobility_string_translations (created_at, updated_at, locale, key, value, translatable_type, translatable_id) values (?, ?, ?, ?, ?, ?, ?)', Time.now, Time.now, lang, attr, author.read_attribute(attr), 'Author', author.id])
+          ActiveRecord::Base.connection.execute(sanitized)
+        end
+      end
       account.skills.each do |skill|
         %w[yunoo_name].each do |attr|
           sanitized = sanitize_sql_array(['insert into mobility_string_translations (created_at, updated_at, locale, key, value, translatable_type, translatable_id) values (?, ?, ?, ?, ?, ?, ?)', Time.now, Time.now, lang, attr, skill.read_attribute(attr), 'Skill', skill.id])

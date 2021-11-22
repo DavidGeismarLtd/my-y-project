@@ -1,6 +1,6 @@
 <div class="ml-2 header-lang-switch-container relative">
   <div id="header-lang-switch-button" class="flex cursor-pointer items-center">
-    <%= svg_icon("flags/#{I18n.locale}", 'flag inline mr-1/2', 20, nil, nil, nil) %>
+    <span class="flag-icon flag-icon-<%= current_language.associated_country_code.downcase %>"></span>
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M12.0978 6.6136L8.77624 10.0286C8.63577 10.169 8.44534 10.2479 8.2468 10.2479C8.04826 10.2479 7.85783 10.169 7.71735 10.0286L4.39833 6.6136C4.35075 6.56703 4.31295 6.51142 4.28715 6.45003C4.26134 6.38864 4.24805 6.3227 4.24805 6.2561C4.24805 6.18949 4.26134 6.12356 4.28715 6.06216C4.31295 6.00077 4.35075 5.94516 4.39833 5.8986C4.49191 5.80547 4.6185 5.7532 4.75046 5.7532L11.7444 5.75195C11.81 5.75195 11.875 5.7649 11.9357 5.79007C11.9963 5.81523 12.0514 5.85211 12.0978 5.8986C12.1453 5.94516 12.1831 6.00077 12.2089 6.06216C12.2348 6.12356 12.248 6.18949 12.248 6.2561C12.248 6.3227 12.2348 6.38864 12.2089 6.45003C12.1831 6.51142 12.1453 6.56703 12.0978 6.6136Z" fill="#262A3E"></path>
     </svg>
@@ -8,9 +8,7 @@
   <div id="header-lang-switch-dropdown" class="bg-white hidden absolute p-1" style='right: 8px;'>
     <% current_tenant.global_config.languages.reject { |language| language.code == I18n.locale.to_s }.each do |language| %>
       <%= link_to switch_locale_path(language.id) do %>
-        <span class='p-1'>
-          <%= svg_icon("flags/#{language.code}", 'flag inline mr-1/2', 20, nil, nil, nil) %>
-        <!-- </span> -->
+        <span class="flag-icon flag-icon-<%= language.associated_country_code.downcase %>"></span>
       <% end %>
     <% end %>
   </div>
