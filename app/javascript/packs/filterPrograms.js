@@ -1,5 +1,5 @@
 const queryString = require('query-string');
-document.addEventListener('DOMContentLoaded', (event) => {
+document.addEventListener("turbolinks:load", () => {
   const filterCache = queryString.parse(location.search, { arrayFormat: 'bracket' });
   const activateFilters = (filterKind) => {
     if (filterCache[`${filterKind}_ids`]) {
