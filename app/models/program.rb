@@ -6,7 +6,6 @@
 #
 #  id                        :bigint           not null, primary key
 #  default_lms_image         :jsonb            not null
-#  default_lms_image_url     :string
 #  description               :text
 #  duration_in_hours         :integer          default(0)
 #  duration_in_minutes       :integer          default(0)
@@ -16,7 +15,11 @@
 #  headline                  :string
 #  lms_data                  :jsonb            not null
 #  lms_title                 :string
+#  meta_description          :text
+#  og_description            :text
+#  og_title                  :string
 #  publication_status        :string           default("draft")
+#  seo_title                 :string
 #  session_subscription_mode :string           default("sliding")
 #  upcoming_date             :date
 #  yunoo_title               :string
@@ -103,12 +106,16 @@ class Program < ApplicationRecord
     end
   end
 
-  def duration_unit
+  def duration_unit_hours
     if duration_in_hours > 1
       'hours'
     elsif duration_in_hours == 1
       'hour'
-    elsif duration_in_minutes > 1
+    end
+  end
+
+  def duration_unit_minutes
+    if duration_in_minutes > 1
       'minutes'
     elsif duration_in_minutes == 1
       'minute'
