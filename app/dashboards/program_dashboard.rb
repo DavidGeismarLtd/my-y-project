@@ -71,7 +71,6 @@ class ProgramDashboard < Administrate::BaseDashboard
   COLLECTION_ATTRIBUTES = %i[
     image_cover
     yunoo_title
-    languages
     author
     present_publication_status
     present_session_subscription_mode

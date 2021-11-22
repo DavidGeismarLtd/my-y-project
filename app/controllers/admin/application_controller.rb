@@ -13,7 +13,7 @@ module Admin
     include ShopIdentification
     include DomainIdentification
     include Administrate::Punditize
-    include LocaleHandler
+    include AdminLocaleHandler
     include AdminRedirectionSupport
 
     helper 'admin/navigation'

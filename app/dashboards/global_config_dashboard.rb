@@ -19,6 +19,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     account_name: Field::String,
     account_subdomain: Field::String,
     maintenance_message: Field::Trix,
+    backoffice_language: Field::Select.with_options(collection: %w[fr en]),
     google_analytics_measurement_id: Field::String,
     google_analytics_account_id: Field::String,
     program_index_seo_title: Field::String,
@@ -38,6 +39,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     account_name
     account_subdomain
     maintenance_mode
+    backoffice_language
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
@@ -55,6 +57,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     program_index_meta_description
     program_index_og_title
     program_index_og_description
+    backoffice_language
   ].freeze
 
   # FORM_ATTRIBUTES
@@ -73,6 +76,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     program_index_meta_description
     program_index_og_title
     program_index_og_description
+    backoffice_language
   ].freeze
 
   # COLLECTION_FILTERS
