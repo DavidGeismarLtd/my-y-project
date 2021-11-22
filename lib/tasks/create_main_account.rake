@@ -3,7 +3,8 @@ namespace :accounts do
 
   task :add_languages, %i[languages subdomain] => [:environment] do |_task, args|
     account = Account.find_by_subdomain(args[:subdomain])
-    languages = Language.where(code: args[:languages])
+    language_codes = args[:languages].split ' '
+    languages = Language.where(code: language_codes)
     gc = account.global_config
     languages.each do |language|
       GlobalConfigsLanguage.create(
