@@ -39,6 +39,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     description: Field::Trix,
     goals: Field::Trix,
     duration_in_hours: Field::Number,
+    duration_in_minutes: Field::Number,
     created_at: Field::DateTime,
     updated_at: Field::DateTime,
     og_title: Field::String,
@@ -92,6 +93,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     goals
     argument_ids
     duration_in_hours
+    duration_in_minutes
     author
     created_at
     updated_at
@@ -121,6 +123,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     goals
     argument_ids
     duration_in_hours
+    duration_in_minutes
     author
     session_subscription_mode
     program_recommandation

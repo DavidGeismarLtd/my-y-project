@@ -334,7 +334,12 @@ en:
     help: Help
   program_card:
     cta_text: Find out more
-    duration_unit: hours
+    duration_unit:
+      hours: hours
+      hour: hour
+      minute: minute
+      minutes: minutes
+      short_minutes: min
   funnels:
     errors:
       buy_as_admin: "Admin can't buy courses"

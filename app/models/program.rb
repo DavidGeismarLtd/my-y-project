@@ -107,6 +107,22 @@ class Program < ApplicationRecord
     end
   end
 
+  def duration_unit_hours
+    if duration_in_hours > 1
+      'hours'
+    elsif duration_in_hours == 1
+      'hour'
+    end
+  end
+
+  def duration_unit_minutes
+    if duration_in_minutes > 1
+      'minutes'
+    elsif duration_in_minutes == 1
+      'minute'
+    end
+  end
+
   def future_sessions
     sessions.future_end_date
   end

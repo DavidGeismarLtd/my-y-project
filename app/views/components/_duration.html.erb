@@ -1,0 +1,23 @@
+<div>
+  <% if program.duration_in_hours > 0 && program.duration_in_minutes > 0 %>
+    <span class='font-bold text-md'><%= program.duration_in_hours %></span> <span class="small text-gray-900"><%= I18n.t("program_card.duration_unit.#{program.duration_unit_hours}") %></span><br>
+    <span class='font-bold text-md'><%= program.duration_in_minutes %></span> <span class="small text-gray-900"><%= I18n.t("program_card.duration_unit.short_minutes") %></span>
+  <% elsif program.duration_in_hours > 0 %>
+    <div class="subtitle-body-large font-bold">
+      <%= program.duration_in_hours %>
+    </div>
+  <% elsif program.duration_in_minutes > 0 %>
+    <div class="subtitle-body-large font-bold">
+      <%= program.duration_in_minutes %>
+    </div>
+  <% end %>
+  <% unless program.duration_in_hours > 0 && program.duration_in_minutes > 0 %>
+    <div class="small text-gray-900">
+      <span>
+        <% unit = program.duration_in_hours.zero? ? program.duration_unit_minutes : program.duration_unit_hours%>
+        <%= I18n.t("program_card.duration_unit.#{unit}") %>
+      </span>
+    </div>
+  <% end %>
+
+</div>
