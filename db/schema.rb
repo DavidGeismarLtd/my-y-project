@@ -396,6 +396,7 @@ ActiveRecord::Schema.define(version: 2021_11_21_185402) do
     t.bigint "skill_id", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.boolean "visible", default: false
     t.index ["account_id"], name: "index_programs_skills_on_account_id"
     t.index ["program_id"], name: "index_programs_skills_on_program_id"
     t.index ["skill_id"], name: "index_programs_skills_on_skill_id"

@@ -311,6 +311,8 @@ fr:
   activerecord:
     errors:
       models:
+        programs_skill:
+          too_many_visible_skills: Vous ne pouvez avoir que 2 compétence visible par programme
         author:
           avatar_file_size_to_big: L'image est trop volumineuse, veuillez en choisir une autres
         shop:

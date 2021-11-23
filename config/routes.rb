@@ -40,7 +40,7 @@ Rails.application.routes.draw do
     resources :authors
     resources :arguments
     resources :skills
-    resources :programs_skills, only: :show
+    resources :programs_skills, only: [:show, :edit, :update]
     resources :tickets
     resources :managers
     resources :customers

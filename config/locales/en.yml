@@ -245,6 +245,8 @@ en:
   activerecord:
     errors:
       models:
+        programs_skill:
+          too_many_visible_skills: You can only have two visible skill per program
         author:
           avatar_file_size_to_big: The file you are trying to upload is too big
         shop:

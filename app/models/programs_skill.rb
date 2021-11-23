@@ -3,6 +3,7 @@
 # Table name: programs_skills
 #
 #  id         :bigint           not null, primary key
+#  visible    :boolean          default(FALSE)
 #  created_at :datetime         not null
 #  updated_at :datetime         not null
 #  account_id :bigint           not null
@@ -27,4 +28,16 @@ class ProgramsSkill < ApplicationRecord
   belongs_to :skill
   belongs_to :program
   validates :skill_id, uniqueness: { scope: :program_id }
+  validate :max_visible_skills_per_programs
+
+  def max_visible_skills_per_programs
+    if visible && program.visible_skills.count >= 2
+      errors.add(
+        :too_many_visible_skills,
+        I18n.t(
+          'activerecord.errors.models.programs_skill.too_many_visible_skills'
+        )
+      )
+    end
+  end
 end

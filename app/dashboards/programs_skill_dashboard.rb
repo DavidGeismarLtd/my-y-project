@@ -10,7 +10,8 @@ class ProgramsSkillDashboard < Administrate::BaseDashboard
   # which determines how the attribute is displayed
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
-    skill: Field::BelongsTo
+    skill: Field::BelongsTo,
+    visible: Field::Boolean
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -20,19 +21,21 @@ class ProgramsSkillDashboard < Administrate::BaseDashboard
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
     skill
+    visible
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
     skill
+    visible
   ].freeze
 
   # FORM_ATTRIBUTES
   # an array of attributes that will be displayed
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
-    skill
+    visible
   ].freeze
 
   # COLLECTION_FILTERS

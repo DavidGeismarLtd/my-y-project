@@ -10,7 +10,7 @@
 #  duration_in_hours         :integer          default(0)
 #  duration_in_minutes       :integer          default(0)
 #  featured                  :boolean
-#  goals                     :text
+#  goals                     :text             default("")
 #  header_video              :string
 #  headline                  :string
 #  lms_data                  :jsonb            not null
@@ -97,6 +97,10 @@ class Program < ApplicationRecord
   }
   scope :visible, -> { where(publication_status: %w[published upcoming]) }
   scope :with_product, -> { joins(:products) }
+
+  def visible_skills
+    programs_skills.where(visible: true)
+  end
 
   def limit_arguments
     if arguments.count > 4

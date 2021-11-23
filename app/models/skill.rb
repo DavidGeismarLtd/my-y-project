@@ -25,7 +25,9 @@ class Skill < ApplicationRecord
   store_accessor :lms_data, :_id, :name, :author, :isMain
   validates_length_of :yunoo_name, maximum: 14, allow_blank: true
   scope :most_used_in_published_programs, lambda { |limit, tenant|
-                                            where(id: most_used_in_published_programs_ids(limit, tenant))
+                                            where(
+                                              id: most_used_in_published_programs_ids(limit, tenant)
+                                            )
                                           }
 
   def self.find_by_name(name)
@@ -37,7 +39,7 @@ class Skill < ApplicationRecord
       "SELECT programs_skills.skill_id,
        count(*) FROM programs_skills INNER JOIN
        programs ON programs_skills.program_id=programs.id
-       WHERE programs.publication_status IN ( 'upcoming', 'published') AND programs_skills.account_id = #{tenant.id}
+       WHERE programs.publication_status IN ( 'upcoming', 'published') AND programs_skills.account_id = #{tenant.id} AND programs_skills.visible = 'true'
        GROUP BY skill_id ORDER BY count DESC".squish
     ).to_a.first(limit).map { |record| record['skill_id'] }
   end
