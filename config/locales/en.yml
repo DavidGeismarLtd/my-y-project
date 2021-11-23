@@ -269,6 +269,9 @@ en:
       shop:
         one: Shop
         other: Shops
+      programs_skill:
+        one: Compétence
+        other: Compétences
       skill:
         one: Skill
         other: Skills

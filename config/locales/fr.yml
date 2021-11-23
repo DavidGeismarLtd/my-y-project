@@ -369,6 +369,9 @@ fr:
       courses_program:
         one: Module
         other: Modules
+      programs_skill:
+        one: Compétence
+        other: Compétences
       skill:
         one: Compétence
         other: Compétences
