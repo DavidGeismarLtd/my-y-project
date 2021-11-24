@@ -12,7 +12,7 @@ document.addEventListener("turbolinks:load", () => {
   filterKinds.forEach(filterKind => activateFilters(filterKind))
   const filterPrograms = (filterCache) => {
     let path = `/programs?${queryString.stringify(filterCache, { arrayFormat: 'bracket' })}`
-    window.history.pushState('filterPrograms', 'Programs', path);
+    window.history.pushState({ turbolinks: {} }, 'Programs', path);
     fetch(
       path,
       { headers: {"X-Requested-With": "XMLHttpRequest" } }
