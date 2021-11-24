@@ -1,15 +1,6 @@
 const queryString = require('query-string');
 document.addEventListener("turbolinks:load", () => {
   const filterCache = queryString.parse(location.search, { arrayFormat: 'bracket' });
-  const activateFilters = (filterKind) => {
-    if (filterCache[`${filterKind}_ids`]) {
-      filterCache[`${filterKind}_ids`].forEach(filterId => {
-        document.getElementById(`${filterKind}-${filterId}`).classList.add('active')
-      })
-    }
-  }
-  const filterKinds = ['skill', 'language']
-  filterKinds.forEach(filterKind => activateFilters(filterKind))
   const filterPrograms = (filterCache) => {
     let path = `/programs?${queryString.stringify(filterCache, { arrayFormat: 'bracket' })}`
     window.history.pushState({ turbolinks: {} }, 'Programs', path);
