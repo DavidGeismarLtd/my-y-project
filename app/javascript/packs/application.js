@@ -25,11 +25,12 @@ import { initDropdown } from './dropdown';
 require('./linkTargetBlankInRichText');
 require('./filterPrograms');
 
-document.addEventListener("turbolinks:load", function(event) {
+document.addEventListener("turbolinks:load", function (event) {
   history.scrollRestoration = 'manual'
   // editable images
   new ContentEditable('image').init();
   // editable content
   new ContentEditable('text').init();
   initDropdown();
+  initCategoriesDropdown()
 });

@@ -2,9 +2,10 @@ class ProgramsController < ApplicationController
   skip_before_action :authenticate_user!, only: %i[show index filter_programs]
   before_action :set_ticket, only: [:show]
   before_action :set_programs, only: %i[index]
-  # protect_from_forgery except: %i[search filter_programs]
 
   def index
+    @featured_language = Language.find(params[:language_id]) if params[:language_id]
+    @featured_skill = Skill.find(params[:skill_id]) if params[:skill_id]
     editables_config = {
       value: Page.find_by_name('catalogue').editable_fields
     }

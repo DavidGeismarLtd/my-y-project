@@ -4,11 +4,18 @@
       <div id="open-mobile-menu" class="lg:hidden cursor-pointer">
         <svg width="18" height="15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 13.5h16M1 1.5h16H1zm0 6h16H1z" stroke="#454545" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
-      <%= link_to root_path do %>
-        <div class="w-24 lg:w-32" id='logo-header'>
-          <%= logo %>
-        </div>
-      <% end %>
+      <div class="flex items-center">
+        <%= link_to root_path do %>
+          <div class="w-24 lg:w-32" id='logo-header'>
+            <%= logo %>
+          </div>
+        <% end %>
+        <%= render(
+            'shared/header_menu',
+            languages: Program.published_available_languages_cached(current_tenant),
+            skills: Skill.most_used_in_published_programs(10, current_tenant)
+          ) %>
+      </div>
       <% if (params[:skill]) || (params[:action] == 'show' && %w[programs carts].include?(params[:controller])) %>
         <%= link_to I18n.t('menu.all_programs'), programs_path, class: 'uppercase hidden md:block' %>
       <% end %>
