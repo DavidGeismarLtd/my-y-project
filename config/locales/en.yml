@@ -325,6 +325,9 @@ en:
     attributes:
        <<: *commons
   menu:
+    categories:
+      title: Categories
+      view_more: View more
     contact_us: Contact
     all_programs: All Courses
     skills: Catégories
