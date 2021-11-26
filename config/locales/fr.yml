@@ -311,10 +311,9 @@ fr:
   activerecord:
     errors:
       models:
+        file_size_to_big: L'image est trop volumineuse, veuillez en choisir une autres
         programs_skill:
           too_many_visible_skills: Vous ne pouvez avoir que 2 compétence visible par programme
-        author:
-          avatar_file_size_to_big: L'image est trop volumineuse, veuillez en choisir une autres
         shop:
           prevent_update_currency_after_first_transaction: Vous ne pouvez pas changer la devise de la boutique
           single_shop_per_account: Vous ne pouvez avoir qu'une boutique par compte

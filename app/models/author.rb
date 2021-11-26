@@ -32,7 +32,7 @@ class Author < ApplicationRecord
   validates_length_of :headline, maximum: 30, allow_blank: true
   validates :avatar, attached: true, content_type: %i[png jpg jpeg], size: {
     less_than: 1.megabytes,
-    message: I18n.t('activerecord.errors.models.author.avatar_file_size_to_big')
+    message: I18n.t('activerecord.errors.models.file_size_to_big')
   }
   scope :az_sorted, -> { order(:last_name) }
   scope :featured, -> { where(featured: true) }

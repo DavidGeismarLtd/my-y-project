@@ -79,6 +79,10 @@ class Program < ApplicationRecord
   has_one_attached :image_cover
   has_one_attached :og_image
   belongs_to :author, optional: true
+  validates :image_cover, attached: true, content_type: %i[png jpg jpeg], size: {
+    less_than: 1.megabytes,
+    message: I18n.t('activerecord.errors.models.file_size_to_big')
+  }
   with_options(on: %i[published upcoming]) do |published|
     published.validates :duration_in_hours, presence: true
     published.validates_length_of :headline, minimum: 5, maximum: 200, allow_blank: false
