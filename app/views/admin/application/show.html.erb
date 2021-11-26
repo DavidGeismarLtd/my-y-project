@@ -46,6 +46,7 @@ as well as a link to its edit page.
                   after_action_redirect: send("admin_#{resource_klass.to_s.underscore}_path", page.resource),
                   klass.to_s.underscore.to_sym => {
                     key: attribute.name,
+                    locale: available_language.code,
                     translatable: {
                       value: page.resource.to_global_id.to_s
                     }

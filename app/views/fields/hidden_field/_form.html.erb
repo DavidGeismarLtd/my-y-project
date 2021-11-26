@@ -9,4 +9,4 @@ This partial renders a hidden field.
   A wrapper around the attribute pulled from the database.
 %>
 
-<%= f.hidden_field field.attribute %>
+<%= f.hidden_field field.attribute, value: params[field.resource.class.to_s.underscore][field.attribute] %>

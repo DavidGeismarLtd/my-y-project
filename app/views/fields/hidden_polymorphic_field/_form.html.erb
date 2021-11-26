@@ -17,5 +17,5 @@ This partial renders an input element for polymorphic relationships.
 
 <%= f.fields_for field.attribute do |pf| %>
   <%= pf.hidden_field(:type, value: "Administrate::Field::Polymorphic") %>
-  <%= pf.hidden_field(:value, value: params[field.resource.class.to_s.underscore][:value]) %>
+  <%= pf.hidden_field(:value, value: params[field.resource.class.to_s.underscore][field.attribute][:value]) %>
 <% end %>

@@ -60,6 +60,7 @@ and renders all form fields for a resource's editable attributes.
               translation,
               after_action_redirect: send("edit_admin_#{resource_klass.to_s.underscore}_path", page.resource),
               klass.to_s.underscore.to_sym => {
+                locale: available_language.code,
                 key: attribute.to_s,
                 translatable: {
                   value: page.resource.to_global_id.to_s
