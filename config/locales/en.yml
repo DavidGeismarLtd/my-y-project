@@ -89,6 +89,7 @@ en:
       font_css_rule: Css rule (font-family)
       font_href: Typo link
     global_config:
+      maintenance_mode: Maintenance Mode
       program_index_seo_title: SEO Title catalogue page (index)
       program_index_meta_description: Meta description catalogue page (index)
       program_index_og_title: OG title catalogue page(index)
@@ -411,6 +412,11 @@ en:
   callback_form_submission:
     success: Your message was successfully sent, we will come back to you shortly
   views:
+    maintenances:
+      show:
+        title: '%{account_name} is under maintenance !'
+        message: Sorry for the inconvenience but we're performing some maintenance at the moment. We'll be back online shortly!
+        team: '%{account_name} team.'
     invoices:
       show:
         subtotal: Total (HT)

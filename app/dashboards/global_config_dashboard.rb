@@ -15,6 +15,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     learning_sso_secret: Field::String,
     lms_base_url: Field::String,
     account_owner: Field::String,
+    maintenance_mode: Field::Boolean,
     account_name: Field::String,
     account_subdomain: Field::String,
     google_analytics_measurement_id: Field::String,
@@ -35,6 +36,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     account_owner
     account_name
     account_subdomain
+    maintenance_mode
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
@@ -44,6 +46,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     account_owner
     account_name
     account_subdomain
+    maintenance_mode
     google_analytics_measurement_id
     google_analytics_account_id
     program_index_seo_title
@@ -60,6 +63,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     learning_company_id
     lms_base_url
     learning_sso_secret
+    maintenance_mode
     google_analytics_measurement_id
     google_analytics_account_id
     program_index_seo_title

@@ -75,6 +75,7 @@ Rails.application.routes.draw do
   )
   resources :callback_form_submissions, only: [:create]
   get '/sso', to: 'single_sign_on#create', as: :sso
+  get 'tenant/maintenance', to: 'maintenances#show', as: :under_maintenance
   resources :users, only: [:destroy]
   get '/profile', to: 'users#show', as: :profile
   resources :editable_fields, only: [:update]

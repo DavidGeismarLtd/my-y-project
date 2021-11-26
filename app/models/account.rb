@@ -5,7 +5,7 @@
 # Table name: accounts
 #
 #  id                                    :bigint           not null, primary key
-#  domain                                :string           default("lvh.me")
+#  domain                                :string           default("yunoo.io")
 #  email                                 :string
 #  name                                  :string
 #  status                                :string           default("created")
@@ -63,7 +63,7 @@ class Account < ApplicationRecord
   delegate :lms_client, :google_analytics_account_id, :google_analytics_measurement_id, :stripe_account,
            to: :global_config
   has_one :billing_detail, dependent: :destroy
-  delegate :lms_client, :google_analytics_account_id, :google_analytics_measurement_id, :stripe_account,
+  delegate :lms_client, :google_analytics_account_id, :google_analytics_measurement_id, :stripe_account, :maintenance_mode,
            to: :global_config
 
   PLANS.each do |plan|

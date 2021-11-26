@@ -8,6 +8,7 @@ class ApplicationController < ActionController::Base
   include ShopIdentification
   include DomainIdentification
   include LocaleHandler
+  before_action :check_admin_mode
   before_action :set_global_editables
   before_action :store_user_location!, if: :storable_location?
   before_action :masquerade!
@@ -57,5 +58,13 @@ class ApplicationController < ActionController::Base
     @global_editables = EditableFieldsCollection.new(
       value: global_editables
     )
+  end
+
+  protected
+
+  def check_admin_mode
+    if !%w[sessions maintenances].include?(controller_name) && !current_user&.admin? && current_tenant.maintenance_mode
+      redirect_to under_maintenance_path
+    end
   end
 end

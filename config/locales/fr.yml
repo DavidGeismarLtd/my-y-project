@@ -143,6 +143,7 @@ fr:
       font_css_rule: Valeur règle css (font-family)
       font_href: Lien typo
     global_config:
+      maintenance_mode: Mode maintenance
       program_index_seo_title: Titre SEO page catalogue (index)
       program_index_meta_description: Meta description page catalogue (index)
       program_index_og_title: OG title page catalogue (index)
@@ -509,6 +510,11 @@ fr:
   callback_form_submission:
     success: 'Votre message a bien été envoyé à notre équipe, nous reviendrons vers vous rapidement'
   views:
+    maintenances:
+      show:
+        title: '%{account_name} est en cours de maintenance !'
+        message: Nous sommes désolé du désagrément. Nous serons de retour en ligne très prochainement.
+        team: "L'équipe %{account_name}"
     invoices:
       show:
         subtotal: Total (HT)
