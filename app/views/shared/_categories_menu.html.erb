@@ -1,6 +1,6 @@
 <div class="ml-4 relative hidden lg:block">
   <div class="cursor-pointer rounded-lg bg-white text-gray-900 inline-flex items-center py-2 px-5 hover:bg-primary hover:text-color-primary" id="categories">
-    Catégories
+    <%= I18n.t('menu.categories.title') %>
     <i class="fas fa-chevron-down ml-2"></i>
   </div>
   <div class="bg-white pt-4 pb-3 border-t border-gray-700 hidden absolute rounded-lg overflow-hidden shadow-lg ring-1 ring-gray-500" id="categories-toggle">
@@ -20,7 +20,7 @@
        </div>
      <% end %>
      <div class="text-base font-medium text-white">
-       <%= link_to 'view more', skills_path, class: "block px-3 py-2 rounded-md text-base font-medium text-black hover:bg-primary hover:text-color-primary"  %>
+       <%= link_to I18n.t('menu.categories.view_more'), skills_path, class: "block px-3 py-2 rounded-md text-base font-medium text-black hover:bg-primary hover:text-color-primary"  %>
      </div>
    </div>
   </div>
