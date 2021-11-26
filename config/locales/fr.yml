@@ -311,7 +311,7 @@ fr:
   activerecord:
     errors:
       models:
-        file_size_to_big: L'image est trop volumineuse, veuillez en choisir une autres
+        file_size_to_big: L'image est trop volumineuse, veuillez en choisir une autre plus petite (max 1MB)
         programs_skill:
           too_many_visible_skills: Vous ne pouvez avoir que 2 compétence visible par programme
         shop:

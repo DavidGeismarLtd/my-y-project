@@ -245,7 +245,7 @@ en:
   activerecord:
     errors:
       models:
-        file_size_to_big: The file you are trying to upload is too big
+        file_size_to_big: The file you are trying to upload is too big. Please choose a smaller one (Max 1MB)
         programs_skill:
           too_many_visible_skills: You can only have two visible skill per program
         shop:
