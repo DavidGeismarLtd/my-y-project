@@ -625,7 +625,8 @@ fr:
       upcoming_tag: À venir
       index:
         filter_by_language: 'Filtrer par langues :'
-        featured_category: 'Formations en %{category}'
+        featured_category: 'Formations %{category}'
+        featured_language: 'Formations en'
         admin:
           no_programs:
             subtitle: Rendez-vous dans votre
