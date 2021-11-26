@@ -11,7 +11,7 @@
           </div>
         <% end %>
         <%= render(
-            'shared/header_menu',
+            'shared/categories_menu',
             languages: Program.published_available_languages_cached(current_tenant),
             skills: Skill.most_used_in_published_programs(10, current_tenant)
           ) %>
@@ -45,7 +45,7 @@
           <%= link_to cart_path, class: 'mx-6' do %>
             <div class='cart relative'>
               <%= count_cart_items_tag %>
-              <i class="fas fa-shopping-cart text-lg text-gray-800 hover:text-indigo-700"></i>
+              <i class="fas fa-shopping-cart text-lg hover:bg-primary-as-text"></i>
             </div>
           <% end %>
           <% if current_user.present? %>

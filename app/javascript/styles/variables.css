@@ -28,6 +28,26 @@
   background: var(--btn-primary-background-color);
 }
 
+.hover\:bg-primary:hover {
+  background: var(--btn-primary-background-color);
+}
+
+.hover\:text-color-primary:hover {
+  color: var(--btn-primary-text-color);
+}
+
+.hover\:text-color-primary:hover > i{
+  color: var(--btn-primary-text-color);
+}
+
+.hover\:bg-primary-as-text:hover {
+  color: var(--btn-primary-background-color);
+}
+
+.bg-primary-as-text {
+  color: var(--btn-primary-background-color);
+}
+
 .text-color-primary {
   color: var(--btn-primary-text-color);
 }
