@@ -1,0 +1,53 @@
+
+<% resource_klass = page.resource.class %>
+<% languages_count = current_tenant.available_languages.count %>
+
+<% if resource_klass&.translatable_attributes.try(:[], attribute.name.to_sym) && languages_count > 1 %>
+  <% klass = "Mobility#{resource_klass.translatable_attributes[attribute.name.to_sym].to_s.classify}Translation".constantize %>
+  <% translations = klass.where(translatable: page.resource, key: attribute.name) %>
+  <% current_tenant.available_languages.each do |available_language| %>
+    <% translation = klass.find_by(translatable: page.resource, key: attribute.name, locale: available_language.code) %>
+    <% if translation %>
+      <% method = 'edit' %>
+      <% path = send("edit_admin_#{klass.to_s.underscore}_path",
+            translation,
+            after_action_redirect: send("edit_admin_#{resource_klass.to_s.underscore}_path", page.resource),
+            klass.to_s.underscore.to_sym => {
+              key: attribute.name,
+              locale: available_language.code,
+              translatable: {
+                value: page.resource.to_global_id.to_s
+              }
+            })
+          %>
+      <% translation_value = translation.value %>
+    <% else %>
+      <% method = 'create' %>
+      <% path = send(
+          "new_admin_#{klass.to_s.underscore}_path",
+            after_action_redirect: send("edit_admin_#{resource_klass.to_s.underscore}_path", page.resource),
+            klass.to_s.underscore.to_sym => {
+              key: attribute.name,
+              locale: available_language.code,
+              translatable: {
+                value: page.resource.to_global_id.to_s
+              }
+            })
+      %>
+      <% translation_value = nil%>
+    <% end %>
+    <dt class="attribute-label" id="<%= attribute.name %>">
+      <%= t(
+        "helpers.label.#{resource_name}.#{attribute.name}",
+        default: page.resource.class.human_attribute_name(attribute.name),
+      ) %> <%= available_language.code %>
+    </dt>
+    <dd class="attribute-data attribute-data--<%=attribute.name%>">
+      <%= translation_value %> <%= link_to I18n.t("admin.mobility_translations.#{method}"), path%>
+    </dd>
+  <% end %>
+<% else %>
+  <div class="field-unit field-unit--<%= attribute.html_class %> field-unit--<%= requireness(attribute) %>">
+    <%= render_field attribute, f: f %>
+  </div>
+<% end %>
