@@ -696,7 +696,7 @@ fr:
       errors:
         invalid_email: Merci d'indiquer un email valide
     mobility_translations:
-      create: Créer cette traduction
+      new: Créer cette traduction
       edit: Editer cette traduction
     programs:
       session_subscription_mode:

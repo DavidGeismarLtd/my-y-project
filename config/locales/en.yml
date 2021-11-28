@@ -597,7 +597,7 @@ en:
       errors:
         invalid_email: This is not a valid email
     mobility_translations:
-      create: Create this translation
+      new: Create this translation
       edit: Edit this translation
     programs:
       session_subscription_mode:

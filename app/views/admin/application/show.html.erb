@@ -33,7 +33,9 @@ as well as a link to its edit page.
 <section class="main-content__body">
   <dl>
     <% page.attributes.each do |attribute| %>
-      <%= render 'attribute_with_translations', attribute: attribute, page: page %>
+      <% resource_klass = page.resource.class %>
+      <% languages_count = current_tenant.available_languages.count %>
+      <%= render 'attribute_with_translations', page: page, attribute: attribute, resource_klass: resource_klass, f: nil %>
     <% end %>
   </dl>
 </section>

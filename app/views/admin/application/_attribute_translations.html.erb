@@ -1,0 +1,28 @@
+<% translation_klass = translation_klass(resource_klass, attribute)%>
+<% current_tenant.available_languages.each do |available_language| %>
+  <% translation = translation_klass.find_by(translatable: page.resource, key: attribute.name, locale: available_language.code) %>
+  <% translation_config = translation_config(
+    translation,
+    translation_path(
+      translation,
+      translation_klass,
+      translation_path_params(
+        '',
+        resource_klass,
+        page,
+        translation_klass,
+        attribute,
+        available_language
+      )
+    )
+  ) %>
+  <dt class="attribute-label" id="<%= attribute.name %>">
+    <%= t(
+      "helpers.label.#{resource_name}.#{attribute.name}",
+      default: page.resource.class.human_attribute_name(attribute.name),
+    ) %> <%= available_language.code %>
+  </dt>
+  <dd class="attribute-data attribute-data--<%=attribute.html_class%>">
+    <%= translation_config[:value] %> <%= link_to I18n.t("admin.mobility_translations.#{translation_config[:method]}"), translation_config[:path]%>
+  </dd>
+<% end %>

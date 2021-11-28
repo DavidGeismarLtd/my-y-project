@@ -17,6 +17,7 @@ module Admin
     include AdminRedirectionSupport
 
     helper 'admin/navigation'
+    helper 'admin/translation'
     helper :masquerades_url
 
     def scoped_resource
