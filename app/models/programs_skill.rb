@@ -32,7 +32,7 @@ class ProgramsSkill < ApplicationRecord
   scope :visible, -> { where(visible: true) }
 
   def max_visible_skills_per_programs
-    if visible && program.visible_skills.count >= 2
+    if visible && program.visible_program_skills.count >= 2
       errors.add(
         :too_many_visible_skills,
         I18n.t(

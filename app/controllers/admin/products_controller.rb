@@ -17,7 +17,7 @@ module Admin
     # end
 
     def scoped_resource
-      resource_class.for_sale
+      resource_class.includes(:account).for_sale
     end
 
     # The result of this lookup will be available as `requested_resource`

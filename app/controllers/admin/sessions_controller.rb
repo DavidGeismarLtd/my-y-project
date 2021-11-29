@@ -44,6 +44,7 @@ module Admin
 
     def filtered_sessions(search_term)
       Session
+        .includes(:program)
         .future_end_date
         .joins(:program)
         .where(
@@ -57,6 +58,7 @@ module Admin
 
     def scoped_resource
       resource_class
+        .includes([:program])
         .future_end_date
         .order(:program_id)
         .order("lms_data ->'startDate'")

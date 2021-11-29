@@ -102,8 +102,8 @@ class Program < ApplicationRecord
   scope :visible, -> { where(publication_status: %w[published upcoming]) }
   scope :with_product, -> { joins(:products) }
 
-  def visible_skills
-    programs_skills.where(visible: true)
+  def visible_program_skills
+    programs_skills.visible.includes([:skill])
   end
 
   def limit_arguments
