@@ -19,14 +19,14 @@ class Language < ApplicationRecord
   has_many :global_configs_languages
   has_many :global_configs, through: :global_configs_languages
   ASSOCIATED_COUNTRIES = {
-    'fr' => 'FR',
-    'en' => 'GB',
-    'de' => 'DE',
-    'es' => 'ES',
-    'it' => 'IT',
-    'ru' => 'RU',
-    'pt' => 'PT',
-    'nl' => 'NL'
+    'fr' => 'fr',
+    'en' => 'gb',
+    'de' => 'de',
+    'es' => 'es',
+    'it' => 'it',
+    'ru' => 'ru',
+    'pt' => 'pt',
+    'nl' => 'nl'
   }
   has_many :programs, through: :languages_programs
   validates :code, presence: true, uniqueness: true
