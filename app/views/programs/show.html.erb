@@ -96,7 +96,9 @@
       <div class="flex flex-wrap mb-8">
         <div class="bullets w-full pb-8 lg:pb-0">
           <h3 class="heading3 mb-6"><%= I18n.t('views.programs.show.goals') %></h3>
-          <%= sanitize @program.goals %>
+          <div class="prose">
+            <%= sanitize @program.goals %>
+          </div>
         </div>
       </div>
     </div>

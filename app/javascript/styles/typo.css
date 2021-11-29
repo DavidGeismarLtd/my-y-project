@@ -30,6 +30,10 @@
   max-width: 65ch;
 }
 
+.prose a {
+  @apply underline font-bold;
+}
+
 .bullets > ul {
   list-style: none
 }
