@@ -1,4 +1,5 @@
 class StripeSessionsCreator
+  include StripeSupport
   include Rails.application.routes.url_helpers
   def initialize(user, cart, shop, checkout_type)
     Stripe.api_key = stripe_platform_secret_key(user.account)
@@ -16,7 +17,11 @@ class StripeSessionsCreator
 
   def perform
     Stripe::Checkout::Session.create({
-                                       customer_email: @options[:user_email],
+                                       customer: find_or_create_stripe_customer,
+                                       customer_update: {
+                                         name: 'auto',
+                                         address: 'auto'
+                                       },
                                        billing_address_collection: 'required',
                                        payment_method_types: ['card'],
                                        line_items: @formatted_items,
@@ -39,6 +44,11 @@ class StripeSessionsCreator
   end
 
   private
+
+  def find_or_create_stripe_customer
+    find_or_create_service = StripeFindOrCreateCustomerService.new(@user)
+    find_or_create_service.perform
+  end
 
   def build_cart_item(item)
     {
@@ -122,10 +132,5 @@ class StripeSessionsCreator
   def image_cover_url(cart_item)
     program = cart_item[:product].item
     program.image_cover.attached? ? program.image_cover.service_url : Program::DEFAULT_IMG_COVER
-  end
-
-  def stripe_platform_secret_key(account)
-    env_var = account.stripe_payment_mode_test? ? 'STRIPE_PLATFORM_TEST_SECRET_KEY' : 'STRIPE_PLATFORM_SECRET_KEY'
-    ENV.fetch(env_var)
   end
 end
