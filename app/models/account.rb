@@ -78,6 +78,10 @@ class Account < ApplicationRecord
     account_owner.email
   end
 
+  def default_language
+    shops.first.locale
+  end
+
   def default_shop
     shops.where(default: true).first
   end

@@ -47,7 +47,7 @@ module TranslatableSupport
   end
 
   def missing_translations_for(attribute)
-    ActsAsTenant.current_tenant.available_langagues_codes - translations_for(attribute).map(&:locale)
+    available_locales_codes - translations_for(attribute).map(&:locale)
   end
 
   def translations
@@ -66,5 +66,9 @@ module TranslatableSupport
                         locale: available_locales_codes
                       )
     self
+  end
+
+  def available_locales_codes
+    ActsAsTenant.current_tenant.available_langagues_codes
   end
 end
