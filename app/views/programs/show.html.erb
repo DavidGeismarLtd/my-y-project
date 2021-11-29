@@ -92,11 +92,11 @@
     <!-- description du parcours ---->
     <div class="w-full lg:w-2/3 pr-4 order-3">
       <h2 class="heading3 mb-8"><%= I18n.t('views.programs.show.description') %></h2>
-      <div class="mb-8 max-w-prose prose"><%= sanitize @program.description %></div>
+      <div class="mb-8 max-w-prose prose richtext"><%= sanitize @program.description %></div>
       <div class="flex flex-wrap mb-8">
         <div class="bullets w-full pb-8 lg:pb-0">
           <h3 class="heading3 mb-6"><%= I18n.t('views.programs.show.goals') %></h3>
-          <div class="prose">
+          <div class="prose richtext">
             <%= sanitize @program.goals %>
           </div>
         </div>

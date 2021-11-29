@@ -21,7 +21,8 @@ import 'medium-editor/dist/css/medium-editor.min.css';
 import 'flag-icon-css/css/flag-icons.min.css'
 import * as editor from './mediumEditor';
 import ContentEditable from './contentEditable';
-import { initDropdown } from './dropdown'
+import { initDropdown } from './dropdown';
+require('./linkTargetBlankInRichText');
 
 document.addEventListener("turbolinks:load", function(event) {
   history.scrollRestoration = 'manual'

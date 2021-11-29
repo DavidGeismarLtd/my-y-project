@@ -32,8 +32,12 @@
 
 .prose a {
   @apply underline font-bold;
+  color: #0000EE;
 }
 
+.prose a:visited {
+  color: #551A8B;
+}
 .bullets > ul {
   list-style: none
 }
