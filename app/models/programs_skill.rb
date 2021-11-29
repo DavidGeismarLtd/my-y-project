@@ -29,6 +29,7 @@ class ProgramsSkill < ApplicationRecord
   belongs_to :program
   validates :skill_id, uniqueness: { scope: :program_id }
   validate :max_visible_skills_per_programs
+  scope :visible, -> { where(visible: true) }
 
   def max_visible_skills_per_programs
     if visible && program.visible_skills.count >= 2

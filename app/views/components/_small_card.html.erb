@@ -18,10 +18,8 @@
         </div>
         <div class='flex'>
           <% ceil = program.session_subscription_mode_selectable? ? 1 : 2 %>
-          <% program.programs_skills.limit(ceil).each do |program_skill| %>
-            <% if program_skill.visible %>
+          <% program.programs_skills.visible.limit(ceil).each do |program_skill| %>
               <%= render partial: 'shared/tag', locals: { skill: program_skill.skill, klasses: 'active-tag text-sm whitespace-no-wrap' } %>
-            <% end %>
           <% end %>
         </div>
       </div>
