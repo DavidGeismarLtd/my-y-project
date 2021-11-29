@@ -18,6 +18,7 @@ module Admin
 
     helper 'admin/navigation'
     helper 'admin/translation'
+    helper 'admin/mobility_translation'
     helper :masquerades_url
 
     def scoped_resource

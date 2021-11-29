@@ -15,8 +15,7 @@ and renders all form fields for a resource's editable attributes.
 %>
 
 <% if params[:mobility_string_translation] %>
-  <% translatable_title = GlobalID::Locator.locate(params[:mobility_string_translation][:translatable][:value]).present_for_translation %>
-  <h1>Traduction pour <%= translatable_title %> - <%= params[:mobility_string_translation][:key] %> in <%= params[:mobility_string_translation][:locale] %></h1>
+  <h1><%= admin_mobility_title(:mobility_string_translation) %></h1>
 <% end %>
 
 <%= form_for([namespace, page.resource], html: { class: "form" }) do |f| %>
