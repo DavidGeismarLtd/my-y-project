@@ -56,10 +56,8 @@
     </div>
 
     <div class='flex mt-6'>
-      <% program.programs_skills.limit(4).each do |program_skill| %>
-        <% if program_skill.visible %>
+      <% program.programs_skills.visible.each do |program_skill| %>
           <%= render partial: 'shared/tag', locals: { skill: program_skill.skill, klasses: 'active-tag text-sm' } %>
-        <% end %>
       <% end %>
     </div>
 

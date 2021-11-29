@@ -30,8 +30,8 @@
         <% end %>
       </div>
       <div class='flex mb-8'>
-        <% @program.skills.limit(2).each do |skill| %>
-          <%= render partial: 'shared/tag', locals: { skill: skill, klasses: 'active-tag text-sm' } %>
+        <% @program.programs_skills.visible.each do |program_skill| %>
+          <%= render partial: 'shared/tag', locals: { skill: program_skill.skill, klasses: 'active-tag text-sm' } %>
         <% end %>
       </div>
       <h1 class="heading1 mt-1 mb-8"><%= @program.yunoo_title.strip %></h1>
