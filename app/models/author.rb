@@ -24,11 +24,6 @@
 #  fk_rails_...  (account_id => accounts.id)
 #
 class Author < ApplicationRecord
-  extend Mobility
-  TRANSLATABLE_ATTRIBUTES = {
-    bio: :text,
-    headline: :string
-  }
   translates :bio, type: :text
   translates :headline, type: :string
   acts_as_tenant(:account)
@@ -43,10 +38,6 @@ class Author < ApplicationRecord
   }
   scope :az_sorted, -> { order(:last_name) }
   scope :featured, -> { where(featured: true) }
-
-  def self.translatable_attributes
-    TRANSLATABLE_ATTRIBUTES
-  end
 
   def present_for_translation
     "Author - #{full_name} - #{email}"

@@ -47,6 +47,8 @@ class Program < ApplicationRecord
   extend FriendlyId
   include CacheSupport
   include MoneyRails::ActionViewExtension
+  include TranslatableSupport
+
   DEFAULT_IMG_COVER = 'https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg'
   PUBLICATION_STATUS_ORDER = %i[published draft upcoming]
   friendly_id :yunoo_title, use: :scoped, scope: :account_id

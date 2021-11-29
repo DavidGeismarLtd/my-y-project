@@ -24,6 +24,7 @@
 class Skill < ApplicationRecord
   extend FriendlyId
   include Lms::Skill
+  translates :yunoo_name, type: :string
   acts_as_tenant(:account)
   attr_accessor :skip_yunoo_name_validation
 

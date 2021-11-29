@@ -14,7 +14,7 @@ module MonkeyPatchMobility
       original_translates(*keys, options)
     end
 
-    def tr_infos
+    def translation_infos
       @translation_config || []
     end
 

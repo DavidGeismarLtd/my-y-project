@@ -1,4 +1,4 @@
-<% if resource_klass.has_translatable_attribute(attribute) && current_tenant.available_languages.count > 1 %>
+<% if resource_klass.has_translatable_attribute?(attribute.name.to_sym) && current_tenant.available_languages.count > 1 %>
   <%= render(
       'attribute_translations',
       attribute: attribute,

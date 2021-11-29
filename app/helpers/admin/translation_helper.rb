@@ -2,10 +2,6 @@
 
 module Admin
   module TranslationHelper
-    def translation_klass(resource_klass, attribute)
-      "Mobility#{resource_klass.translatable_attributes[attribute.name.to_sym].to_s.classify}Translation".constantize
-    end
-
     def translation_path(translation, translation_klass, params)
       send(
         translation_path_helper(

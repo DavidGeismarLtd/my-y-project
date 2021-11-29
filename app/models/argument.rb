@@ -21,17 +21,12 @@
 #
 class Argument < ApplicationRecord
   acts_as_tenant(:account)
-  extend Mobility
-
   ICONS = {
     clock: 'clock',
     chat: 'chat',
     check: 'check',
     bookmark: 'bookmark'
   }.freeze
-  TRANSLATABLE_ATTRIBUTES = {
-    description: :string
-  }
   belongs_to :account
   has_and_belongs_to_many :programs
   validates :description, presence: true
@@ -43,9 +38,5 @@ class Argument < ApplicationRecord
 
   def present_for_translation
     "Argument - #{icon}"
-  end
-
-  def self.translatable_attributes
-    TRANSLATABLE_ATTRIBUTES
   end
 end
