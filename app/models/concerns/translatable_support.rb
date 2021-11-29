@@ -22,7 +22,11 @@ module TranslatableSupport
 
     def mobility_class_for(attribute_name)
       attr_type = translatable_attribute_type(attribute_name.to_sym)
-      MOBILITY_CLASSES[attr_type]
+      klass = MOBILITY_CLASSES[attr_type]
+
+      return klass if klass
+
+      raise "Cannot match Translation class for  #{self} #{attribute_name}"
     end
 
     def string_translation_keys
