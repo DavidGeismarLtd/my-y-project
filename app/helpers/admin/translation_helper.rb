@@ -2,41 +2,27 @@
 
 module Admin
   module TranslationHelper
-    def translation_path(translation, translation_klass, params)
-      send(
-        translation_path_helper(
-          translation_path_method(translation),
-          translation_klass
-        ),
-        *[translation, params].compact
-      )
-    end
-
-    def translation_config(translation, path)
+    def admin_translation_path_params(resource, attribute, language)
       {
-        method: translation_path_method(translation),
-        path: path,
-        value: translation&.value
+        after_action_redirect: request.original_fullpath,
+        admin_translation_param_key(attribute) => admin_translation_params(attribute, language, resource)
       }
     end
 
-    def translation_path_method(translation)
-      translation ? 'edit' : 'new'
+    def admin_translation_param_key(attribute)
+      resource_class
+        .mobility_class_for(attribute)
+        .to_s
+        .underscore
+        .to_sym
     end
 
-    def translation_path_helper(prefix_method, translation_klass)
-      "#{prefix_method}_admin_#{translation_klass.to_s.underscore}_path"
-    end
-
-    def translation_path_params(prefix_method, resource_klass, page, klass, attribute, available_language)
+    def admin_translation_params(attribute, language, resource)
       {
-        after_action_redirect: send("#{prefix_method}admin_#{resource_klass.to_s.underscore}_path", page.resource),
-        klass.to_s.underscore.to_sym => {
-          key: attribute.name,
-          locale: available_language.code,
-          translatable: {
-            value: page.resource.to_global_id.to_s
-          }
+        key: attribute,
+        locale: language,
+        translatable: {
+          value: resource.to_global_id.to_s
         }
       }
     end

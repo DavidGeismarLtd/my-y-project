@@ -1,9 +1,8 @@
-<% if resource_klass.has_translatable_attribute?(attribute.name.to_sym) && current_tenant.available_languages.count > 1 %>
+<% if resource_class.has_translatable_attribute?(attribute.name.to_sym) && current_tenant.available_languages.count > 1 %>
   <%= render(
       'attribute_translations',
       attribute: attribute,
-      page: page,
-      resource_klass: page.resource.class
+      resource: page.resource
     ) %>
 <% elsif f %>
   <div class="field-unit field-unit--<%= attribute.html_class %> field-unit--<%= requireness(attribute) %>">

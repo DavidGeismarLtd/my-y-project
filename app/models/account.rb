@@ -65,10 +65,8 @@ class Account < ApplicationRecord
            to: :global_config
   has_one :billing_detail, dependent: :destroy
   delegate :lms_client, :google_analytics_account_id, :google_analytics_measurement_id,
-           :stripe_account, :maintenance_mode, :maintenance_message, :languages,
+           :stripe_account, :maintenance_mode, :maintenance_message, :languages,  :available_langagues_codes,
            to: :global_config
-
-  alias available_languages languages
 
   PLANS.each do |plan|
     define_method("is_#{plan}?") do

@@ -24,10 +24,47 @@ module TranslatableSupport
       attr_type = translatable_attribute_type(attribute_name.to_sym)
       MOBILITY_CLASSES[attr_type]
     end
+
+    def string_translation_keys
+      string_trs = translation_infos.select do |tr_config|
+        tr_config[:type] == :string
+      end
+      string_trs.map { |string_tr| string_tr[:key] }
+    end
+
+    def text_translation_keys
+      text_trs = translation_infos.select do |tr_config|
+        tr_config[:type] == :text
+      end
+      text_trs.map { |text_tr| text_tr[:key] }
+    end
   end
 
-  # def with_translations
-  #   self.class.translatable_attributes.each do |attribute|
-  #   end
-  # end
+  def translations_for(attribute)
+    @translations.select do |translation|
+      translation.key == attribute
+    end
+  end
+
+  def missing_translations_for(attribute)
+    ActsAsTenant.current_tenant.available_langagues_codes - translations_for(attribute).map(&:locale)
+  end
+
+  def translations
+    @translations || []
+  end
+
+  def with_cached_translations
+    @translations ||= MobilityTextTranslation.where(
+      translatable: self,
+      key: self.class.text_translation_keys.map(&:to_s),
+      locale: available_locales_codes
+    ) +
+                      MobilityStringTranslation.where(
+                        translatable: self,
+                        key: self.class.string_translation_keys.map(&:to_s),
+                        locale: available_locales_codes
+                      )
+    self
+  end
 end

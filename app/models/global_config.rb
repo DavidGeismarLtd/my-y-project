@@ -44,11 +44,17 @@ class GlobalConfig < ApplicationRecord
   delegate :active_plan, to: :account
   has_one_attached :program_index_og_image
 
+  alias available_languages languages
+
   def lms_client
     @client ||= Learning360::Client.new do |learning_client|
       learning_client.api_key = learning_api_key
       learning_client.company_id = learning_company_id
     end.init!
+  end
+
+  def available_langagues_codes
+    available_languages.pluck(:code)
   end
 
   def present_active_plan
