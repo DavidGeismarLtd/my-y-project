@@ -23,7 +23,7 @@ class Skill < ApplicationRecord
   has_many :programs_skills, dependent: :destroy
   include Lms::Skill
   store_accessor :lms_data, :_id, :name, :author, :isMain
-  validates_uniqueness_of :yunoo_name
+  validates_uniqueness_of :yunoo_name, scope: :account_id
   validates_length_of :yunoo_name, maximum: 14, allow_blank: true
   scope :most_used_in_published_programs, lambda { |limit, tenant|
                                             where(
