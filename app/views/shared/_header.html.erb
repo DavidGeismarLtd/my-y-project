@@ -65,11 +65,12 @@
             <%= link_to I18n.t('menu.login'), new_user_session_path, class: 'rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary' %>
           <% end %>
 
-
           <%= link_to I18n.t('menu.contact_us'), contact_path, class: 'rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary' %>
-          <div class="ml-2">
-            <%= render 'shared/lang_switch' %>
-          </div>
+          <% if current_tenant.available_languages.count > 1 %>
+            <div class="ml-2">
+              <%= render 'shared/lang_switch' %>
+            </div>
+          <% end %>
         </div>
       </div>
     </div>
