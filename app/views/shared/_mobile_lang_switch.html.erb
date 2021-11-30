@@ -1,12 +1,10 @@
-<div class="flex flex-col items-center w-full">
+<div class="flex flex-col items-center justify-center w-full">
   <a  class='mobile-menu-link font-bold text-white w-full' id='mobile-choose-lang-btn'>Langues</a>
   <div id="mobile-lang-switch-dropdown" class="bg-white p-1 invisible mt-4 w-full">
     <% current_tenant.global_config.languages.each do |language| %>
-      <div class='text-center'>
-        <%= link_to switch_locale_path(language.id) do %>
-          <span class="flag-icon flag-icon-<%= language.associated_country_code.downcase %>"></span>
-        <% end %>
-      </div>
+      <%= link_to switch_locale_path(language), class: "block w-full active:bg-primary text-center" do %>
+        <span class="w-full block flag-icon flag-icon-<%= language.associated_country_code.downcase %>"></span>
+      <% end %>
     <% end %>
   </div>
 </div>
