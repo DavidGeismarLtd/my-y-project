@@ -1,14 +1,31 @@
 const queryString = require('query-string');
 document.addEventListener("turbolinks:load", () => {
+  const programList = document.getElementById('program-list')
   const filterCache = queryString.parse(location.search, { arrayFormat: 'bracket' });
+  const body = document.body;
   const filterPrograms = (filterCache) => {
+    body.style.height = '100vh';
+    body.style.overflowY = 'hidden';
+    body.insertAdjacentHTML(
+      'afterbegin',
+      '<div class="fixed bottom-0 right-0 left-0 top-0 bg-black opacity-75" style="z-index: 100;" id="body-filter"></div>'
+    );
+    programList.insertAdjacentHTML(
+      'afterbegin',
+      '<div class="flex items-center justify-center w-full absolute" style="z-index: 150;"><i class="fas fa-spinner fa-spin text-4xl text-white font-bold"></i></div>'
+    )
     let path = `/programs?${queryString.stringify(filterCache, { arrayFormat: 'bracket' })}`
     window.history.pushState({ turbolinks: {} }, 'Programs', path);
     fetch(
       path,
       { headers: {"X-Requested-With": "XMLHttpRequest" } }
     ).then(response => response.text())
-     .then(data => document.getElementById('program-list').innerHTML = data)
+     .then(data => {
+       programList.innerHTML = data
+       document.getElementById('body-filter').remove()
+       body.style.height = '';
+       body.style.overflowY = '';
+     })
   }
 
   const filters = document.getElementsByClassName('filter')
