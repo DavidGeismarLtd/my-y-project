@@ -71,7 +71,7 @@ module Lms
         firstName: first_name,
         lastName: last_name,
         sendCredentials: 'true',
-        lang: account.default_language || 'fr'
+        lang: account.default_locale || 'fr'
       }
 
       return base unless sessions

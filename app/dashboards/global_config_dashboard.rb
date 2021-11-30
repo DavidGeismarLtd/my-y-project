@@ -17,6 +17,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     account_owner: Field::String,
     maintenance_mode: Field::Boolean,
     account_name: Field::String,
+    default_locale: Field::Select.with_options(collection: %w[fr en]),
     account_subdomain: Field::String,
     maintenance_message: Field::Trix,
     backoffice_language: Field::Select.with_options(collection: %w[fr en]),
@@ -57,6 +58,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     program_index_meta_description
     program_index_og_title
     program_index_og_description
+    default_locale
     backoffice_language
   ].freeze
 
@@ -76,6 +78,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     program_index_meta_description
     program_index_og_title
     program_index_og_description
+    default_locale
     backoffice_language
   ].freeze
 
@@ -96,6 +99,6 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   #
 
   def display_resource(_resource)
-    'Configuration globale'
+    I18n.t('activerecord.models.global_config')
   end
 end

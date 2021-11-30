@@ -28,7 +28,7 @@ class ApplicationController < ActionController::Base
     session[current_tenant.name] = {} unless session[current_tenant.name]
 
     session[current_tenant.name]['selected_language'] =
-      Language.find(params[:language_id]).code || current_tenant.default_language
+      Language.find(params[:language_id]).code || current_tenant.default_locale
     redirect_back(fallback_location: root_path)
   end
 

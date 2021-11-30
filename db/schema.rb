@@ -457,8 +457,6 @@ ActiveRecord::Schema.define(version: 2021_12_07_155753) do
     t.integer "current_month_revenue", default: 0
     t.integer "total_revenue", default: 0
     t.jsonb "payment_config", default: {"fixed_fee"=>0.0, "first_tier_percentage"=>7.5, "third_tier_percentage"=>3.5, "second_tier_percentage"=>5.0, "low_monthly_revenue_limit"=>100000, "high_monthly_revenue_limit"=>1000000}, null: false
-    t.string "locale"
-    t.boolean "default", default: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.integer "total_application_fee_amount", default: 0
