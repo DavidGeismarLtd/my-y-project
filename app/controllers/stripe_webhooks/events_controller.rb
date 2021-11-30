@@ -53,7 +53,7 @@ module StripeWebhooks
           checkout_session.payment_intent,
           { stripe_account: user.account.stripe_account['id'] }
         )
-        shop = user.account.shops.first
+        shop = user.account.shop
         pt = PaymentTransaction.create!(
           account: user.account,
           user: user,

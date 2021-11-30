@@ -12,7 +12,7 @@ class CreateStringTranslations < ActiveRecord::Migration[6.1]
     add_index :mobility_string_translations, [:translatable_id, :translatable_type, :key], name: :index_mobility_string_translations_on_translatable_attribute
     add_index :mobility_string_translations, [:translatable_type, :key, :value, :locale], name: :index_mobility_string_translations_on_query_keys
     Account.find_each do |account|
-      lang = account.shops.first.locale
+      lang = account.shop.locale
       account.programs.each do |program|
         %w[headline yunoo_title].each do |attr|
           sanitized = sanitize_sql_array(['insert into mobility_string_translations (created_at, updated_at, locale, key, value, translatable_type, translatable_id) values (?, ?, ?, ?, ?, ?, ?)', Time.now, Time.now, lang, attr, program.read_attribute(attr), 'Program', program.id])

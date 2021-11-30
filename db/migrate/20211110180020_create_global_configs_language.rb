@@ -7,7 +7,7 @@ class CreateGlobalConfigsLanguage < ActiveRecord::Migration[6.0]
     end
 
     GlobalConfig.find_each do |gc|
-      lang = gc.account.shops.first.locale
+      lang = gc.account.shop.locale
       GlobalConfigsLanguage.create(
         language: Language.find_by_code(lang),
         global_config: gc

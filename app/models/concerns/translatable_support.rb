@@ -15,7 +15,7 @@ module TranslatableSupport
     def fallback_config
       config = {}
       available_locales_codes.each do |code|
-        config[code.to_sym] = ActsAsTenant.current_tenant.shops.first.locale.to_sym
+        config[code.to_sym] = ActsAsTenant.current_tenant.shop.locale.to_sym
       end
       config
     end

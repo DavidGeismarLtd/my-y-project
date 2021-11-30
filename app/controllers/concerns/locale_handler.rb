@@ -19,7 +19,7 @@ module LocaleHandler
   end
 
   def default_language
-    current_tenant.shops.first.locale
+    current_tenant.shop.locale
   end
 
   def selected_language

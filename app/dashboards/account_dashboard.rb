@@ -17,7 +17,7 @@ class AccountDashboard < Administrate::BaseDashboard
     status: Field::String,
     stripe_payment_mode: Field::String,
     stripe_account_mode: Field::String,
-    shops: Field::HasMany
+    shop: Field::HasOne
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -43,7 +43,7 @@ class AccountDashboard < Administrate::BaseDashboard
     status
     stripe_payment_mode
     stripe_account_mode
-    shops
+    shop
   ].freeze
 
   # on the model's form (`new` and `edit`) pages.

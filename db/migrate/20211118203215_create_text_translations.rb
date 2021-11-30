@@ -11,7 +11,7 @@ class CreateTextTranslations < ActiveRecord::Migration[6.1]
     add_index :mobility_text_translations, [:translatable_id, :translatable_type, :locale, :key], unique: true, name: :index_mobility_text_translations_on_keys
     add_index :mobility_text_translations, [:translatable_id, :translatable_type, :key], name: :index_mobility_text_translations_on_translatable_attribute
     Account.find_each do |account|
-      lang = account.shops.first.locale
+      lang = account.shop.locale
      # editable fields
       account.editable_fields.each do |editable_field|
         sanitized = sanitize_sql_array(['insert into mobility_text_translations (created_at, updated_at, locale, key, value, translatable_type, translatable_id) values (?, ?, ?, ?, ?, ?, ?)', Time.now, Time.now, lang, 'value', editable_field.read_attribute('value'), 'EditableField', editable_field.id])

@@ -44,7 +44,7 @@ class Account < ApplicationRecord
   has_one :global_config, dependent: :destroy
   has_one :app_style, dependent: :destroy
   has_many :programs, dependent: :destroy
-  has_many :shops, dependent: :destroy
+  has_one :shop, dependent: :destroy
   has_many :authors, dependent: :destroy
   has_many :skills, dependent: :destroy
   has_many :arguments, dependent: :destroy
@@ -79,11 +79,11 @@ class Account < ApplicationRecord
   end
 
   def default_language
-    shops.first.locale
+    shop.locale
   end
 
   def default_shop
-    shops.where(default: true).first
+    shop
   end
 
   def full_domain_with_protocol
