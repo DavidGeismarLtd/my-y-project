@@ -15,11 +15,7 @@ module LocaleHandler
   end
 
   def current_locale
-    selected_language || default_language
-  end
-
-  def default_language
-    current_tenant.default_language
+    selected_language || current_tenant.default_language
   end
 
   def selected_language

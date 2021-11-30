@@ -204,6 +204,7 @@ ActiveRecord::Schema.define(version: 2021_12_07_155753) do
     t.boolean "maintenance_mode", default: false
     t.text "maintenance_message"
     t.string "backoffice_language"
+    t.string "default_locale", default: "fr"
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
@@ -404,7 +405,6 @@ ActiveRecord::Schema.define(version: 2021_12_07_155753) do
     t.jsonb "default_lms_image", default: "{}", null: false
     t.string "lms_title"
     t.string "header_video"
-    t.integer "duration_in_minutes", default: 0
     t.text "meta_description"
     t.string "seo_title"
     t.string "og_title"
