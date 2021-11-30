@@ -11,6 +11,19 @@ module TranslatableSupport
       string: MobilityStringTranslation,
       text: MobilityTextTranslation
     }
+
+    def fallback_config
+      config = {}
+      available_locales_codes.each do |code|
+        config[code.to_sym] = ActsAsTenant.current_tenant.shops.first.locale.to_sym
+      end
+      config
+    end
+
+    def available_locales_codes
+      ActsAsTenant.current_tenant.available_langagues_codes
+    end
+
     def has_translatable_attribute?(attribute)
       translation_infos.map { |tr_config| tr_config[:key] }.include?(attribute.to_sym)
     end
@@ -51,7 +64,7 @@ module TranslatableSupport
   end
 
   def missing_translations_for(attribute)
-    available_locales_codes - translations_for(attribute).map(&:locale)
+    self.class.available_locales_codes - translations_for(attribute).map(&:locale)
   end
 
   def translations
@@ -62,17 +75,13 @@ module TranslatableSupport
     @translations ||= MobilityTextTranslation.where(
       translatable: self,
       key: self.class.text_translation_keys.map(&:to_s),
-      locale: available_locales_codes
+      locale: self.class.available_locales_codes
     ) +
                       MobilityStringTranslation.where(
                         translatable: self,
                         key: self.class.string_translation_keys.map(&:to_s),
-                        locale: available_locales_codes
+                        locale: self.class.available_locales_codes
                       )
     self
-  end
-
-  def available_locales_codes
-    ActsAsTenant.current_tenant.available_langagues_codes
   end
 end

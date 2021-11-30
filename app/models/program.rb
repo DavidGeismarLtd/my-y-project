@@ -115,13 +115,14 @@ class Program < ApplicationRecord
   validates :publication_status, inclusion: { in: publication_statuses.keys }
   validates_with EmbeddedVideoValidator
   validate :limit_arguments
-  translates :headline, :description, :goals, :yunoo_title, type: :text
-
   validates :image_cover, content_type: %i[png jpg jpeg], size: {
     less_than: 1.megabytes,
     message: I18n.t('activerecord.errors.models.file_size_to_big')
   }
 
+  translates :description, :goals, type: :text, fallbacks: fallback_config
+  translates :headline, :yunoo_title, type: :string, fallbacks: fallback_config
+  
   with_options(on: %i[published upcoming]) do |published|
     published.validates :duration_in_hours, presence: true
     published.validates_length_of :headline, minimum: 5, maximum: 200, allow_blank: false

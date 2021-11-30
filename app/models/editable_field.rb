@@ -23,7 +23,7 @@
 #
 class EditableField < ApplicationRecord
   acts_as_tenant(:account)
-  translates :value, type: :text
+  translates :value, type: :text, fallbacks: fallback_config
   belongs_to :page
   belongs_to :account
   has_one_attached :image

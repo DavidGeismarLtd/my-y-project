@@ -32,7 +32,7 @@ class Argument < ApplicationRecord
   validates :description, presence: true
   validates :icon, presence: true
   validates :icon, inclusion: { in: ICONS.stringify_keys.keys }
-  translates :description, type: :string
+  translates :description, type: :string, fallbacks: fallback_config
 
   enum icon: ICONS
 
