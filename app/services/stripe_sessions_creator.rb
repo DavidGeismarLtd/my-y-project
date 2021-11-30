@@ -28,7 +28,7 @@ class StripeSessionsCreator
                                        mode: 'payment',
                                        success_url: success_url,
                                        cancel_url: cancel_url,
-                                       locale: @shop.locale,
+                                       locale: @account.default_language,
                                        submit_type: 'pay',
                                        metadata: @options[:metadata],
                                        tax_id_collection: {

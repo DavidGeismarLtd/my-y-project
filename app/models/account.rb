@@ -61,11 +61,9 @@ class Account < ApplicationRecord
   has_many :users, dependent: :destroy
   has_many :customers, dependent: :destroy
   delegate :app_logo, to: :app_style
-  delegate :lms_client, :google_analytics_account_id, :google_analytics_measurement_id, :stripe_account,
-           to: :global_config
   has_one :billing_detail, dependent: :destroy
   delegate :lms_client, :google_analytics_account_id, :google_analytics_measurement_id,
-           :stripe_account, :maintenance_mode, :maintenance_message, :languages,  :available_langagues_codes,
+           :stripe_account, :maintenance_mode, :maintenance_message, :languages,  :available_langagues_codes, :default_language,
            to: :global_config
 
   PLANS.each do |plan|
@@ -78,22 +76,14 @@ class Account < ApplicationRecord
     account_owner.email
   end
 
-  def default_language
-    shop.locale
-  end
-
-  def default_shop
-    shop
-  end
-
-  def full_domain_with_protocol
+   def full_domain_with_protocol
     "https://#{subdomain}.#{domain}"
   end
 
   def full_domain
     "#{subdomain}.#{domain}"
   end
-
+  
   def email_recipient
     users.where(type: 'Manager', email_recipient: true).first
   end

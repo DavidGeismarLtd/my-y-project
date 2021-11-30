@@ -27,7 +27,7 @@ class OrderFulfillment
     user = Customer.find(checkout_session.metadata[:user_id])
     sessions = Session.find(checkout_session.metadata[:session_ids].split(','))
     shop = Shop.find(checkout_session.metadata[:shop_id])
-    I18n.locale = shop.locale
+    I18n.locale = user.account.default_language
     if user.account.billing_detail.send_invoice_after_checkout
       InvoiceCreationJob.perform_later(
         checkout_session.to_json,
