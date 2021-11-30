@@ -23,6 +23,6 @@ module LocaleHandler
   end
 
   def selected_language
-    session.try(:[], current_tenant.name).try(:selected_language)
+    session.try(:[], current_tenant.name).try(:[], 'selected_language')
   end
 end
