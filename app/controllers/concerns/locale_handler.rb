@@ -15,16 +15,14 @@ module LocaleHandler
   end
 
   def current_locale
-    session[:locale] || extract_locale_from_accept_language_header
+    selected_language || default_language
   end
 
-  def extract_locale_from_accept_language_header
-    accept_language = request.env['HTTP_ACCEPT_LANGUAGE']
-    return unless accept_language
+  def default_language
+    current_tenant.shops.first.locale
+  end
 
-    accept_language = accept_language.scan(/^[a-z]{2}/).first
-    return accept_language if %w[fr en].include?(accept_language)
-
-    'fr'
+  def selected_language
+    session.try(:[], current_tenant.name).try(:selected_language)
   end
 end
