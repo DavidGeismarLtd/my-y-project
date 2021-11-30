@@ -39,10 +39,6 @@ class Author < ApplicationRecord
   scope :az_sorted, -> { order(:last_name) }
   scope :featured, -> { where(featured: true) }
 
-  def present_for_translation
-    "Author - #{full_name} - #{email}"
-  end
-
   def full_name
     "#{first_name} #{last_name}"
   end

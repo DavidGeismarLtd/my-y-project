@@ -63,7 +63,7 @@ class Account < ApplicationRecord
   delegate :app_logo, to: :app_style
   has_one :billing_detail, dependent: :destroy
   delegate :lms_client, :google_analytics_account_id, :google_analytics_measurement_id,
-           :stripe_account, :maintenance_mode, :maintenance_message, :languages,  :available_langagues_codes, :default_locale,
+           :stripe_account, :maintenance_mode, :maintenance_message, :languages,  :available_langagues_codes, :default_locale, :backoffice_language,
            to: :global_config
 
   PLANS.each do |plan|

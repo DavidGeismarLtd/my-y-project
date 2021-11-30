@@ -44,8 +44,7 @@ and renders all form fields for a resource's editable attributes.
         </ul>
       </div>
     <% end %>
-    <% resource_klass = page.resource.class %>
-    <%= render 'attribute_with_translations', page: page, attribute: attribute, resource_klass: resource_klass, f: f %>
+    <%= render 'attribute_with_translations', page: page, attribute: attribute, f: f %>
   <% end -%>
 
   <div class="form-actions">

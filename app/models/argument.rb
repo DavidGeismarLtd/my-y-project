@@ -35,8 +35,4 @@ class Argument < ApplicationRecord
   translates :description, type: :string, fallbacks: fallback_config
 
   enum icon: ICONS
-
-  def present_for_translation
-    "Argument - #{icon}"
-  end
 end

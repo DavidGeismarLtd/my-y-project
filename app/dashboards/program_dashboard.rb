@@ -89,7 +89,6 @@ class ProgramDashboard < Administrate::BaseDashboard
     lms_title
     languages
     present_publication_status
-    languages
     image_cover
     headline
     description
@@ -114,6 +113,9 @@ class ProgramDashboard < Administrate::BaseDashboard
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
     yunoo_title
+    headline
+    description
+    goals
     seo_title
     meta_description
     og_title

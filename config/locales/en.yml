@@ -91,6 +91,7 @@ en:
     global_config:
       maintenance_message: Maintenance message
       maintenance_mode: Maintenance Mode
+      backoffice_language: Backoffice language
       default_locale: Default language
       program_index_seo_title: SEO Title catalogue page (index)
       program_index_meta_description: Meta description catalogue page (index)

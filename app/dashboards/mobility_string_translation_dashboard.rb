@@ -62,6 +62,8 @@ class MobilityStringTranslationDashboard < Administrate::BaseDashboard
   # across all pages of the admin dashboard.
   #
   def display_resource(resource)
-    "#{resource.translatable.present_for_translation} - #{resource.locale.upcase} - #{resource.key} "
+    resource
+      .translatable
+      .present_for_translation(resource.key, resource.locale)
   end
 end

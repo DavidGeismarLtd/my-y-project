@@ -71,6 +71,16 @@ module TranslatableSupport
     @translations || []
   end
 
+  def present_for_translation(attribute, _locale)
+    Mobility.with_locale ActsAsTenant.current_tenant.backoffice_language do
+      <<-PRESENT_FOR_TRANSLATION
+        #{I18n.t("activerecord.models.#{self.class.to_s.underscore}.one")}
+        - #{I18n.t("activerecord.attributes.#{self.class.to_s.underscore}.#{attribute}")} :
+        #{send(attribute)}"
+      PRESENT_FOR_TRANSLATION
+    end
+  end
+
   def with_cached_translations
     @translations ||= MobilityTextTranslation.where(
       translatable: self,

@@ -17,10 +17,10 @@
       </ul>
     </div>
   <% end %>
-<% page.attributes.each do |attribute| -%>
-  <% languages_count = current_tenant.available_languages.count %>
-  <%= render 'attribute_with_translations', page: page, attribute: attribute, f: f %>
-  <%= hidden_field_tag :after_action_redirect, params[:after_action_redirect] %>
+  <% page.attributes.each do |attribute| -%>
+    <%= render 'attribute_with_translations', page: page, attribute: attribute, f: f %>
+    <%= hidden_field_tag :after_action_redirect, params[:after_action_redirect] %>
+  <% end %>
   <div class="form-actions">
     <%= f.submit %>
   </div>

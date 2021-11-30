@@ -145,7 +145,8 @@ fr:
     global_config:
       maintenance_message: Message de maintenance
       maintenance_mode: Mode maintenance
-      default_locale: Langue par défaut
+      backoffice_language: Langue du Backoffice
+      default_locale: Langue du site par défaut
       program_index_seo_title: Titre SEO page catalogue (index)
       program_index_meta_description: Meta description page catalogue (index)
       program_index_og_title: OG title page catalogue (index)
@@ -297,6 +298,7 @@ fr:
       position: Position
     courses_program:
       visible: Afficher
+      program: Parcours
       program_id: Parcours
       course_id: Module
       yunoo_title: Titre Yunoo
