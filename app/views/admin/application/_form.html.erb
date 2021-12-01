@@ -24,7 +24,6 @@
       <div class="field-unit field-unit--<%= attribute.html_class %> field-unit--<%= requireness(attribute) %>">
         <%= render_field attribute, f: f %>
       </div>
-        <%= hidden_field_tag :after_action_redirect, params[:after_action_redirect] %>
       <% end %>
       <div class="form-actions">
         <%= f.submit %>
