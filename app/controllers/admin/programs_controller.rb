@@ -4,21 +4,23 @@ module Admin
   # admin program controller
   class ProgramsController < Admin::ApplicationController
     def update
-      requested_resource.assign_attributes(resource_params)
-      if requested_resource.save(
-        context: resource_params['publication_status'].to_sym
-      )
-        redirect_to(
-          [namespace, requested_resource],
-          notice: translate_with_resource('update.success')
+      Mobility.with_locale @translation_locale do
+        requested_resource.assign_attributes(resource_params)
+        if requested_resource.save(
+          context: resource_params['publication_status'].to_sym
         )
-      else
-        render :edit, locals: {
-          page: Administrate::Page::Form.new(
-            dashboard,
-            requested_resource
+          redirect_to(
+            [namespace, requested_resource],
+            notice: translate_with_resource('update.success')
           )
-        }
+        else
+          render :edit, locals: {
+            page: Administrate::Page::Form.new(
+              dashboard,
+              requested_resource
+            )
+          }
+        end
       end
     end
 

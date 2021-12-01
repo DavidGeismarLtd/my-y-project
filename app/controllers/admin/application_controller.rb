@@ -17,12 +17,22 @@ module Admin
     include AdminRedirectionSupport
 
     helper 'admin/navigation'
-    helper 'admin/translation'
-    helper 'admin/mobility_translation'
     helper :masquerades_url
 
     def scoped_resource
       resource_class.includes([:account])
+    end
+    
+    def update
+      Mobility.with_locale @translation_locale do
+        super
+      end
+    end
+
+    protected
+
+    def set_translation_locale
+      @translation_locale = params[:translation_locale]&.to_sym || current_tenant.default_locale.to_sym
     end
   end
 end

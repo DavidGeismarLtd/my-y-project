@@ -203,7 +203,7 @@ ActiveRecord::Schema.define(version: 2021_12_07_155753) do
     t.text "program_index_og_description"
     t.boolean "maintenance_mode", default: false
     t.text "maintenance_message"
-    t.string "backoffice_language"
+    t.string "backoffice_language", default: "fr"
     t.string "default_locale", default: "fr"
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin

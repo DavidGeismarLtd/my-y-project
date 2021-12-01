@@ -1,0 +1,18 @@
+<% if current_tenant.available_languages.count > 1 && resource_class.translation_infos.present? %>
+<div class="field-unit field-unit--select field-unit--optional">
+  <div class="field-unit__label">
+    <label>Choisir la Langue de traduction</label>
+  </div>
+  <div class="field-unit__field">
+    <%= form_with(url: request.original_fullpath, method: :get, local: true, id: 'set-resource-translation-version-form') do |f| %>
+      <%= f.select :translation_locale, current_tenant.available_languages.pluck(:code), selected: params[:translation_locale] || current_tenant.default_locale  %>
+    <% end %>
+  </div>
+</div>
+<% end %>
+
+<script type="text/javascript">
+  document.getElementById('translation_locale').addEventListener('change', () => {
+    document.getElementById('set-resource-translation-version-form').submit()
+  })
+</script>

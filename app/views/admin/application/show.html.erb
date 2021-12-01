@@ -15,26 +15,35 @@ as well as a link to its edit page.
 
 [1]: http://www.rubydoc.info/gems/administrate/Administrate/Page/Show
 %>
+<% Mobility.with_locale(@translation_locale) do %>
+  <% content_for(:title) { t("administrate.actions.show_resource", name: page.page_title) } %>
+  <header class="main-content__header" role="banner">
+    <h1 class="main-content__page-title">
+      <%= content_for(:title) %>
+    </h1>
 
-<% content_for(:title) { t("administrate.actions.show_resource", name: page.page_title) } %>
-<header class="main-content__header" role="banner">
-  <h1 class="main-content__page-title">
-    <%= content_for(:title) %>
-  </h1>
+    <div>
+      <%= link_to(
+        t("administrate.actions.edit_resource", name: page.page_title),
+        [:edit, namespace, page.resource],
+        class: "button",
+      ) if valid_action?(:edit) && show_action?(:edit, page.resource) %>
+    </div>
+  </header>
+  <section class="main-content__body">
+    <%= render 'select_translation_locale' %>
+    <dl>
+      <% page.attributes.each do |attribute| %>
+        <dt class="attribute-label" id="<%= attribute.name %>">
+        <%= t(
+          "helpers.label.#{resource_name}.#{attribute.name}",
+          default: page.resource.class.human_attribute_name(attribute.name),
+        ) %>
+        </dt>
 
-  <div>
-    <%= link_to(
-      t("administrate.actions.edit_resource", name: page.page_title),
-      [:edit, namespace, page.resource],
-      class: "button",
-    ) if valid_action?(:edit) && show_action?(:edit, page.resource) %>
-  </div>
-</header>
-<section class="main-content__body">
-  <dl>
-    <% page.attributes.each do |attribute| %>
-      <% languages_count = current_tenant.available_languages.count %>
-      <%= render 'attribute_with_translations', page: page, attribute: attribute, f: nil %>
-    <% end %>
-  </dl>
-</section>
+        <dd class="attribute-data attribute-data--<%=attribute.html_class%>"
+            ><%= render_field attribute, page: page %></dd>
+      <% end %>
+    </dl>
+  </section>
+<% end %>

@@ -4,12 +4,12 @@ module MonkeyPatchMobility
     extend ClassMethods
     class << self
       alias_method :original_translates, :translates
-      alias_method :translates, :translates_with_garbage
+      alias_method :translates, :translates_with_infos
     end
   end
 
   module ClassMethods
-    def translates_with_garbage(*keys, options)
+    def translates_with_infos(*keys, options)
       store_translation_infos(*keys, options)
       original_translates(*keys, options)
     end
