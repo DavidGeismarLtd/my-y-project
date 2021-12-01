@@ -1,9 +1,7 @@
 module TranslatableSupport
   extend ActiveSupport::Concern
-
   included do
     extend Mobility
-    include MonkeyPatchMobility
   end
 
   class_methods do
