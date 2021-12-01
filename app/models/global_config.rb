@@ -9,6 +9,7 @@
 #  learning_company_id_ciphertext  :text
 #  learning_sso_secret_ciphertext  :text
 #  lms_base_url                    :string
+#  maintenance_message             :text
 #  maintenance_mode                :boolean          default(FALSE)
 #  program_index_meta_description  :text
 #  program_index_og_description    :text

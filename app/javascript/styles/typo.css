@@ -30,6 +30,9 @@
   max-width: 65ch;
 }
 
+.text-color-gradient-bg .prose a {
+  color: var(--text-color-on-gradient);
+}
 .prose a {
   @apply underline font-bold;
   color: #0000EE;
