@@ -5,10 +5,17 @@
 #  id         :bigint           not null, primary key
 #  code       :string
 #  name       :string
+#  slug       :string
 #  created_at :datetime         not null
 #  updated_at :datetime         not null
 #
+# Indexes
+#
+#  index_languages_on_code  (code) UNIQUE
+#  index_languages_on_slug  (slug) UNIQUE
+#
 class Language < ApplicationRecord
+  extend FriendlyId
   ASSOCIATED_COUNTRIES = {
     'fr' => 'FR',
     'en' => 'GB',
@@ -22,6 +29,7 @@ class Language < ApplicationRecord
   has_many :programs, through: :languages_programs
   validates :code, presence: true, uniqueness: true
   validates :name, presence: true, uniqueness: true
+  friendly_id :code, use: :slugged
   scope(:in_published_programs, ->(tenant) { where(id: language_in_published_program_ids(tenant)) })
 
   def self.language_in_published_program_ids(tenant)

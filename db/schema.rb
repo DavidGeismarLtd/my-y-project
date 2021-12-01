@@ -202,6 +202,17 @@ ActiveRecord::Schema.define(version: 2021_12_01_133631) do
     t.index ["feature_key", "key", "value"], name: "index_flipper_gates_on_feature_key_and_key_and_value", unique: true
   end
 
+  create_table "friendly_id_slugs", force: :cascade do |t|
+    t.string "slug", null: false
+    t.integer "sluggable_id", null: false
+    t.string "sluggable_type", limit: 50
+    t.string "scope"
+    t.datetime "created_at"
+    t.index ["slug", "sluggable_type", "scope"], name: "index_friendly_id_slugs_on_slug_and_sluggable_type_and_scope", unique: true
+    t.index ["slug", "sluggable_type"], name: "index_friendly_id_slugs_on_slug_and_sluggable_type"
+    t.index ["sluggable_type", "sluggable_id"], name: "index_friendly_id_slugs_on_sluggable_type_and_sluggable_id"
+  end
+
   create_table "global_configs", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.jsonb "stripe_account", default: "{}", null: false
@@ -295,6 +306,9 @@ ActiveRecord::Schema.define(version: 2021_12_01_133631) do
     t.string "name"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.string "slug"
+    t.index ["code"], name: "index_languages_on_code", unique: true
+    t.index ["slug"], name: "index_languages_on_slug", unique: true
   end
 
   create_table "languages_programs", force: :cascade do |t|
@@ -445,8 +459,11 @@ ActiveRecord::Schema.define(version: 2021_12_01_133631) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.string "yunoo_name"
+    t.string "slug"
     t.index ["account_id"], name: "index_skills_on_account_id"
     t.index ["lms_data"], name: "index_skills_on_lms_data", using: :gin
+    t.index ["slug", "account_id"], name: "index_skills_on_slug_and_account_id", unique: true
+    t.index ["yunoo_name", "account_id"], name: "index_skills_on_yunoo_name_and_account_id", unique: true
   end
 
   create_table "stripe_events", force: :cascade do |t|
