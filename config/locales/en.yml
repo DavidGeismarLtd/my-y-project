@@ -89,6 +89,7 @@ en:
       font_css_rule: Css rule (font-family)
       font_href: Typo link
     global_config:
+      maintenance_message: Maintenance message
       maintenance_mode: Maintenance Mode
       program_index_seo_title: SEO Title catalogue page (index)
       program_index_meta_description: Meta description catalogue page (index)

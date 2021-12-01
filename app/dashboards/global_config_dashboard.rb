@@ -18,6 +18,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     maintenance_mode: Field::Boolean,
     account_name: Field::String,
     account_subdomain: Field::String,
+    maintenance_message: Field::Trix,
     google_analytics_measurement_id: Field::String,
     google_analytics_account_id: Field::String,
     program_index_seo_title: Field::String,
@@ -47,6 +48,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     account_name
     account_subdomain
     maintenance_mode
+    maintenance_message
     google_analytics_measurement_id
     google_analytics_account_id
     program_index_seo_title
@@ -64,6 +66,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     lms_base_url
     learning_sso_secret
     maintenance_mode
+    maintenance_message
     google_analytics_measurement_id
     google_analytics_account_id
     program_index_seo_title
