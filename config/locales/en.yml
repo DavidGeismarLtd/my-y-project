@@ -149,16 +149,6 @@ en:
       startDate: Start date
       endDate: End date
       argument_ids: Arguments
-    mobility_text_translation:
-      value: Translation
-      key: Field to translate
-      translatable: Translatable entity
-      locale: Language
-    mobility_string_translation:
-      value: Translation
-      key: Field to translate
-      translatable: Translatable entity
-      locale: Language
     program:
       og_title: OG title
       og_description: OG Description

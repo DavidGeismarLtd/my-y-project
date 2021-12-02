@@ -203,16 +203,6 @@ fr:
         two_to_ten: 'De 2 à 11'
         eleven_to_one_hundred: 'De 11 à 100'
         more_than_one_hundred: 'Plus de 100'
-    mobility_text_translation:
-      value: Traduction
-      key: Champ à traduire
-      translatable: Entité traductible
-      locale: Langue
-    mobility_string_translation:
-      value: Traduction
-      key: Champ à traduire
-      translatable: Entité traductible
-      locale: Langue
     session:
       program: Parcours
       hasUserLimit: Limite d'apprenants
