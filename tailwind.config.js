@@ -39,6 +39,7 @@ module.exports = {
       },
       spacing: {
         18: '4.5rem',
+        500: '500px',
         80: '20rem',
         100: '25rem',
       },
