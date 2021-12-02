@@ -36,7 +36,7 @@ module Admin
     # this will be used to set the records shown on the `index` action.
     #
     def scoped_resource
-      Program.order_by_publication_status
+      Program.includes(%i[account image_cover_attachment]).order_by_publication_status
     end
 
     # Override `resource_params` if you want to transform the submitted

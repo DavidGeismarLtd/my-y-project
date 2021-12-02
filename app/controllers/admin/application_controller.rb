@@ -17,5 +17,9 @@ module Admin
 
     helper 'admin/navigation'
     helper :masquerades_url
+
+    def scoped_resource
+      resource_class.includes([:account])
+    end
   end
 end
