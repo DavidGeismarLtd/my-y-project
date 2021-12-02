@@ -241,4 +241,17 @@ Add custom valid callback url for different providers (facebook, google)
 
 ### creating a new demo<sub>account</sub>
 
+#### creating the account with the subdomain and the account owner email
 heroku run bundle exec rake accounts:create_account\["shop","davidgeismar+shop@yunoo.io"\] -a e-commerce-360-multitenant
+
+#### adding the redirect uri for facebook and google
+
+##### Google
+
+- go to https://console.cloud.google.com/apis/credentials?pli=1&authuser=1&project=yunoo-320312
+- click edit in OAuth 2.0 Client IDs section Yunoo prod project
+- In Authorized redirect URIs add https://subdomain.yunoo.io/auth/google_oauth2/callback
+
+##### Facebook
+- go to https://developers.facebook.com/apps/541923246948480/fb-login/settings/
+- In Valid OAuth Redirect URIs add https://subdomain.yunoo.io/auth/facebook/callback
