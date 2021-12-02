@@ -1,27 +1,38 @@
 <div class="ml-4 relative hidden lg:block">
-  <div class="cursor-pointer rounded-lg bg-white text-gray-900 inline-flex items-center py-2 px-5 hover:bg-primary hover:text-color-primary" id="categories">
+  <div class="cursor-pointer rounded-lg text-gray-900 inline-flex items-center py-2 px-5 hover:bg-primary hover:text-color-primary" id="categories">
     <%= I18n.t('menu.categories.title') %>
     <i class="fas fa-chevron-down ml-2"></i>
   </div>
-  <div class="bg-white pt-4 pb-3 border-t border-gray-700 hidden absolute rounded-lg overflow-hidden shadow-lg ring-1 ring-gray-500" id="categories-toggle">
-    <div class="mt-3 px-2 space-y-1 sm:px-3 w-64">
-      <% languages.each do |language| %>
-        <div class="text-base font-medium text-white">
-          <%= link_to language_programs_path(language), class: "block px-3 py-2 rounded-md text-base font-medium text-black hover:bg-primary hover:text-color-primary"  do %>
-            Formations en <span class="ml-2 flag-icon flag-icon-<%= language.associated_country_code.downcase %>"></span>
+  <div class="z-40 bg-white py-4 px-2 hidden absolute top-14 rounded-b-md shadow-lg ring-gray-300 ring-1 ring-opacity-5" id="categories-toggle">
+    <% if languages.any? %>
+      <div class="mt-3 sm:px-3">
+        <h3 class='px-3 mb-2'>Browse by language</h3>
+        <div class="grid md:grid-cols-3 py-2">
+          <% languages.each do |language| %>
+            <div class="text-base font-medium text-white">
+              <%= link_to language_programs_path(language), class: "block px-3 py-2 rounded-md text-base font-medium text-black hover:bg-gray-200"  do %>
+                Formations en <span class="ml-2 flag-icon flag-icon-<%= language.associated_country_code.downcase %>"></span>
+              <% end %>
+            </div>
           <% end %>
         </div>
-      <% end %>
-    </div>
-   <div class="mt-3 px-2 space-y-1 sm:px-3 w-64">
-     <% skills.each do |skill| %>
-       <div class="text-base font-medium text-white">
-         <%= link_to skill.name, skill_programs_path(skill), class: "block px-3 py-2 rounded-md text-base font-medium text-black hover:bg-primary hover:text-color-primary"  %>
-       </div>
-     <% end %>
-     <div class="text-base font-medium text-white">
-       <%= link_to I18n.t('menu.categories.view_more'), skills_path, class: "block px-3 py-2 rounded-md text-base font-medium text-black hover:bg-primary hover:text-color-primary"  %>
-     </div>
-   </div>
+      </div>
+    <% end %>
+    <% if skills.any? %>
+      <div class="mt-3 sm:px-3">
+        <h3 class='px-3 mb-2'>Browse by skill</h3>
+        <div class="grid md:grid-cols-3 py-2">
+          <% skills.each do |skill| %>
+            <div class="text-base font-medium text-white">
+              <%= link_to skill.name, skill_programs_path(skill), class: "block px-3 py-2 rounded-md text-base font-medium text-black hover:bg-gray-200"  %>
+            </div>
+          <% end %>
+        </div>
+        <div class="text-base font-medium text-white flex items-center hover:bg-gray-200 rounded-md">
+          <%= link_to I18n.t('menu.categories.view_more'), skills_path, class: "block px-3 py-2 text-base font-medium text-black"  %>
+          <i class="fas fa-arrow-right"></i>
+        </div>
+      </div>
+    <% end %>
   </div>
 </div>

@@ -1,4 +1,4 @@
-<div id="<%= partial_id %>" class="bg-white py=3 hidden absolute rounded-lg overflow-hidden shadow-lg ring-1 ring-gray-500">
+<div id="<%= partial_id %>" class="z-40 bg-white py-4 px-2 hidden absolute top-14 rounded-b-md shadow-lg ring-gray-300 ring-1 ring-opacity-5">
   <div class='my-3 px-2 space-y-1 sm:px-3'>
     <% items.each do |item| %>
       <%= link_to item[:name], item[:path], class: "block px-3 py-2 rounded-md text-base font-medium text-black hover:text-color-primary hover:bg-primary", method: item[:method].present? ? item[:method] : :get %>
