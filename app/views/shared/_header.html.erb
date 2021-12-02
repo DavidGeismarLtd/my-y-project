@@ -1,4 +1,4 @@
-<div id="header" class="flex items-center w-full pt-8 pb-3 shadow-xl h-12 lg:h-24 bg-white">
+<div id="header" class="flex items-center w-full md:pt-8 md:pb-3 py-8 shadow-xl h-12 lg:h-24 bg-white">
   <div id="header-container" class="boxed w-full relative">
     <div class="flex items-center justify-between">
       <div id="open-mobile-menu" class="lg:hidden cursor-pointer">
@@ -42,7 +42,7 @@
             <% end %>
         <% end %>
         <div id="header-navigation" class="flex justify-around items-center">
-          <%= link_to cart_path, class: 'mx-6' do %>
+          <%= link_to cart_path, class: 'mx-6 py-2' do %>
             <div class='cart relative'>
               <%= count_cart_items_tag %>
               <i class="fas fa-shopping-cart text-lg hover:bg-primary-as-text"></i>
@@ -50,7 +50,7 @@
           <% end %>
           <% if current_user.present? %>
             <div class="dropdown relative header-link" data-target-id="account-items">
-              <i class="fas fa-user text-lg hover:bg-primary-as-text cursor-pointer"></i>
+              <i class="fas fa-user text-lg hover:bg-primary-as-text cursor-pointer py-2"></i>
               <%= render partial: 'shared/dropdown', locals: { partial_id: "account-items", items: account_items } %>
             </div>
           <% else %>
