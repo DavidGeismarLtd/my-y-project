@@ -49,8 +49,8 @@
             </div>
           <% end %>
           <% if current_user.present? %>
-            <div class="dropdown relative header-link" data-target-id="account-items">
-              <i class="fas fa-user text-lg hover:bg-primary-as-text cursor-pointer py-2"></i>
+            <div class="relative header-link">
+              <i class="fas fa-user text-lg hover:bg-primary-as-text cursor-pointer py-2 dropdown" data-target-id="account-items"></i>
               <%= render partial: 'shared/dropdown', locals: { partial_id: "account-items", items: account_items } %>
             </div>
           <% else %>
