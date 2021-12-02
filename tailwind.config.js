@@ -44,6 +44,13 @@ module.exports = {
         xxs: '15rem',
         '280': '280px',
       },
+    },
+    screens: {
+      xs: '320px',
+      sm: '375px',
+      md: '768px',
+      lg: '1024px',
+      xl: '1280px',
     }
   }
 }
