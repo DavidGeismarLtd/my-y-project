@@ -706,9 +706,9 @@ module.exports = {
   plugins: [],
   purge:    {
     content: ['./app/views/**/*.html.erb'],
-    opitons: {
-      whitelist: ['bg-red-500', 'col-span-1', 'col-span-2', 'col-span-3']
-    }
+    safelist: [
+      'opacity-75'
+   ]
   },
   experimental: {
     applyComplexClasses: true,
