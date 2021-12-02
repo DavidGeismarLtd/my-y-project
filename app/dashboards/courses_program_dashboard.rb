@@ -25,10 +25,8 @@ class CoursesProgramDashboard < Administrate::BaseDashboard
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
     yunoo_title
-    program
     visible
     position
-    preview_video_url
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES

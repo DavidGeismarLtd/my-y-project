@@ -1,4 +1,4 @@
-<% if current_tenant.available_languages.count > 1 && resource_class.mobility_attributes.present? %>
+<% if current_tenant.available_languages.count > 1 && resource_class.respond_to?(:mobility_attributes) %>
 <div class="field-unit field-unit--select field-unit--optional">
   <div class="field-unit__label">
     <label>Choisir la Langue de traduction</label>

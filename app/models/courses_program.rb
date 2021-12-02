@@ -25,6 +25,7 @@
 #  fk_rails_...  (program_id => programs.id)
 #
 class CoursesProgram < ApplicationRecord
+  default_scope { order(position: :asc) }
   translates :preview_video_url, :yunoo_title, type: :string, fallbacks: fallback_config
   acts_as_tenant(:account)
   belongs_to :account
