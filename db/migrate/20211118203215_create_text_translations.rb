@@ -19,7 +19,7 @@ class CreateTextTranslations < ActiveRecord::Migration[6.1]
       end
 
       account.programs.each do |program|
-       %w[goals description].each do |attr|
+       %w[goals description meta_description og_description].each do |attr|
          sanitized = sanitize_sql_array(['insert into mobility_text_translations (created_at, updated_at, locale, key, value, translatable_type, translatable_id) values (?, ?, ?, ?, ?, ?, ?)', Time.now, Time.now, lang, attr, program.read_attribute(attr), 'Program', program.id])
          ActiveRecord::Base.connection.execute(sanitized)
        end
