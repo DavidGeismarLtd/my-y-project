@@ -38,7 +38,9 @@ module.exports = {
         default: '0.25rem',
       },
       spacing: {
-        100: '25rem'
+        18: '4.5rem',
+        80: '20rem',
+        100: '25rem',
       },
       maxWidth: {
         xxs: '15rem',
