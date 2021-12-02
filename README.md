@@ -259,8 +259,17 @@ rake accounts:add_languages\["es it","prestashop"\]
 - go to https://developers.facebook.com/apps/541923246948480/fb-login/settings/
 - In Valid OAuth Redirect URIs add https://subdomain.yunoo.io/auth/facebook/callback
 
-#### generating Sitemaps
+### Generating Sitemaps
 Using ```rake sitemap:refresh``` will notify Google and Bing to let them know that a new sitemap is available.
 To generate new sitemaps without notifying search engines, use ```rake sitemap:refresh:no_ping```
 
-<!-- invoquer -->
+### All translation fields
+
+Argument - description
+Author - Bio + headline
+CoursesProgram - preview_video_url, yunoo_title
+EditableField - value
+Program  - description, goals, headline, yunoo_title
+Skill - yunoo_name
+
+All those fields can have translations if the transaction doesnt exist for a specific language, they fallback on the website default locale (GlobalConfigs).
