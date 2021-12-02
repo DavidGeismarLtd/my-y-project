@@ -129,7 +129,6 @@ ActiveRecord::Schema.define(version: 2021_12_07_155753) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.string "email", default: "pedagogie@ecommerce-premium.com"
-    t.boolean "featured", default: false
     t.bigint "account_id", null: false
     t.index ["account_id"], name: "index_authors_on_account_id"
   end
@@ -393,7 +392,6 @@ ActiveRecord::Schema.define(version: 2021_12_07_155753) do
     t.integer "duration_in_hours", default: 0
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.boolean "featured"
     t.jsonb "lms_data", default: "{}", null: false
     t.bigint "author_id"
     t.text "goals"

@@ -9,7 +9,6 @@
 #  description               :text
 #  duration_in_hours         :integer          default(0)
 #  duration_in_minutes       :integer          default(0)
-#  featured                  :boolean
 #  goals                     :text
 #  header_video              :string
 #  headline                  :string
@@ -135,6 +134,7 @@ class Program < ApplicationRecord
   with_options(on: %i[import draft published upcoming]) do |at_import|
     at_import.validates :yunoo_title, :author, presence: true
   end
+  store_accessor :lms_data, :name, :elements
 
   def active_product
     @active_product ||= products.last

@@ -7,7 +7,6 @@
 #  id         :bigint           not null, primary key
 #  bio        :text
 #  email      :string           default("pedagogie@ecommerce-premium.com")
-#  featured   :boolean          default(FALSE)
 #  first_name :string
 #  headline   :string
 #  last_name  :string
@@ -37,8 +36,6 @@ class Author < ApplicationRecord
     message: I18n.t('activerecord.errors.models.file_size_to_big')
   }
   scope :az_sorted, -> { order(:last_name) }
-  scope :featured, -> { where(featured: true) }
-
   def full_name
     "#{first_name} #{last_name}"
   end
