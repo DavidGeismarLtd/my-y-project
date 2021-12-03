@@ -8,6 +8,7 @@ class ApplicationController < ActionController::Base
   include ShopIdentification
   include DomainIdentification
   include LocaleHandler
+  include RedirectHelper
   before_action :check_admin_mode
   before_action :set_global_editables
   before_action :store_user_location!, if: :storable_location?
@@ -29,7 +30,9 @@ class ApplicationController < ActionController::Base
 
     session[current_tenant.name]['selected_language'] =
       Language.find(params[:language_id]).code || current_tenant.default_locale
-    redirect_back(fallback_location: root_path)
+    redirect_to referrer_url_with_selected_locale(
+      session[current_tenant.name]['selected_language']
+    )
   end
 
   def store_user_location!(params = nil)

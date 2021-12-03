@@ -15,7 +15,11 @@ module LocaleHandler
   end
 
   def current_locale
-    selected_language || current_tenant.default_locale
+    url_locale || selected_language || current_tenant.default_locale
+  end
+
+  def url_locale
+    params[:url_locale] if params[:url_locale]&.match(/fr|en/)
   end
 
   def selected_language

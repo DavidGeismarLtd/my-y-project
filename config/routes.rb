@@ -59,11 +59,6 @@ Rails.application.routes.draw do
   namespace :stripe_webhooks do
     resources :events, only: [:create]
   end
-
-  resources :stripe_sessions, only: [:create]
-  resources :invoices, only: [:index, :show]
-
-  root to: 'programs#index'
   devise_for(
     :users,
     path: '',
@@ -74,7 +69,10 @@ Rails.application.routes.draw do
       masquerades: 'devise_users/masquerades'
     }
   )
-  resources :callback_form_submissions, only: [:create]
+  match '/add_to_cart', to: 'carts#add',  via: %i[get post], as: :add_to_cart
+  match '/remove_from_cart', to: 'carts#remove', via: %i[get post], as: :remove_from_cart
+  get '/cart', to: 'carts#show', as: :cart
+  get 'tenant/maintenance', to: 'maintenances#show', as: :under_maintenance
   get '/switch_locale/:language_id', to: 'application#switch_locale', as: :switch_locale
   get '/sso', to: 'single_sign_on#create', as: :sso
   get 'tenant/maintenance', to: 'maintenances#show', as: :under_maintenance
@@ -91,13 +89,21 @@ Rails.application.routes.draw do
   resources :tickets, only: :create
   match '/cart-checkout', to: 'cart_checkouts#create', via: %i[get post], as: :cart_checkouts
   match '/direct-checkout', to: 'direct_checkouts#create', via: %i[get post], as: :direct_checkouts
-  get '/thank-you', to: 'static_pages#thank_you', as: 'thank_you'
   get '/stripe_account_links/generate', to: 'stripe_account_links#generate_link', as: :generate_stripe_account_link
-  get '/terms', to: 'static_pages#terms', as: 'terms'
+  resources :users, only: [:destroy]
+  resources :tickets, only: :create
+  resources :callback_form_submissions, only: [:create]
+  resources :stripe_sessions, only: [:create]
 
-  match '/add_to_cart', to: 'carts#add',  via: %i[get post], as: :add_to_cart
-  match '/remove_from_cart', to: 'carts#remove', via: %i[get post], as: :remove_from_cart
-  get '/cart', to: 'carts#show', as: :cart
   get '/sitemap.xml', to: 'sitemaps#show'
   get '/robots.txt', to: 'robots#show'
+  scope "(:url_locale)", :locale => /fr|en/ do
+    resources :invoices, only: [:index, :show]
+
+    root to: 'programs#index'
+    get '/profile', to: 'users#show', as: :profile
+    resources :programs, only: %i[index show]
+    get '/thank-you', to: 'static_pages#thank_you', as: 'thank_you'
+    get '/terms', to: 'static_pages#terms', as: 'terms'
+  end
 end
