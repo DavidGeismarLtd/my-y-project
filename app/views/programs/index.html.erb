@@ -3,6 +3,13 @@
 <% og_title current_tenant.global_config.program_index_og_title %>
 <% og_description current_tenant.global_config.program_index_og_description %>
 <% og_image current_tenant.global_config.program_index_og_image.service_url %>
+<% content_for :alternate_links do %>
+  <% if current_tenant.available_languages.count > 1 %>
+    <% current_tenant.available_langagues_codes.each do |lang_code| %>
+      <link rel="alternate" hreflang="<%= lang_code %>" href="<%= programs_url(url_locale: lang_code) %>" />
+    <% end %>
+  <% end %>
+<% end %>
 <!-- Static sidebar for desktop -->
 <div class="lg:grid lg:grid-cols-6">
   <% if filters_present? %>
