@@ -16,7 +16,7 @@ class ProgramsController < ApplicationController
   end
 
   def show
-    @program = Program.visible
+    @program = Program.friendly.visible
                       .includes([
                                   { image_cover_attachment: :blob },
                                   { author: { avatar_attachment: :blob } },

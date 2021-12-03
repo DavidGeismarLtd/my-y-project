@@ -18,7 +18,8 @@ class FilterProgramsService
     end
     if @params[:language_ids].present?
       language_ids = Language.where(slug: @params[:language_ids]).pluck(:id)
-      filtered_programs = filtered_programs.joins(:languages_programs).where('language_id IN (?)', language_ids)
+      filtered_programs = filtered_programs.joins(:languages_programs).where('languages_programs.language_id IN (?)',
+                                                                             language_ids)
     end
     filtered_programs = filtered_programs.decorate.uniq
   end
