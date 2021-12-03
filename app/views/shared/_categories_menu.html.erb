@@ -24,13 +24,9 @@
         <div class="grid md:grid-cols-3 py-2">
           <% skills.each do |skill| %>
             <div class="text-base font-medium text-white">
-              <%= link_to skill.name, skill_programs_path(skill), class: "block px-3 py-2 rounded-md text-base font-medium text-black hover:bg-gray-200"  %>
+              <%= link_to skill.yunoo_name, skill_programs_path(skill), class: "block px-3 py-2 rounded-md text-base font-medium text-black hover:bg-gray-200"  %>
             </div>
           <% end %>
-        </div>
-        <div class="text-base font-medium text-white flex items-center hover:bg-gray-200 rounded-md">
-          <%= link_to I18n.t('menu.categories.view_more'), skills_path, class: "block px-3 py-2 text-base font-medium text-black"  %>
-          <i class="fas fa-arrow-right"></i>
         </div>
       </div>
     <% end %>
