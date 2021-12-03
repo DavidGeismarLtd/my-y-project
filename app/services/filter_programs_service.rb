@@ -8,7 +8,6 @@ class FilterProgramsService
                                                    { image_cover_attachment: :blob },
                                                    { author: { avatar_attachment: :blob } },
                                                    :image_cover_attachment,
-                                                   :sessions,
                                                    :languages_programs,
                                                    :languages,
                                                    :author

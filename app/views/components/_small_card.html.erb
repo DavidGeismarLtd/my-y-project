@@ -12,16 +12,11 @@
 
     <!--CATEGORY-->
     <div class="p-6 sm:p-8">
-      <div class="flex justify-between">
-        <div class="tag accent-tag mx-1 mb-3">
-          <%= program.program_price_format %>
-        </div>
-        <div class='flex'>
-          <% ceil = program.session_subscription_mode_selectable? ? 1 : 2 %>
-          <% program.visible_program_skills.limit(ceil).each do |program_skill| %>
-              <%= render partial: 'shared/tag', locals: { skill: program_skill.skill, klasses: 'active-tag text-sm whitespace-no-wrap' } %>
-          <% end %>
-        </div>
+      <div class="flex">
+        <% ceil = program.session_subscription_mode_selectable? ? 2 : 3 %>
+        <% program.visible_program_skills.limit(ceil).each_with_index do |program_skill, index| %>
+            <%= render partial: 'shared/tag', locals: { skill: program_skill.skill, klasses: 'px-2 mb-1 active-tag text-xsm whitespace-no-wrap', index: index } %>
+        <% end %>
       </div>
 
 
