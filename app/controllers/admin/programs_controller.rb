@@ -3,6 +3,7 @@
 module Admin
   # admin program controller
   class ProgramsController < Admin::ApplicationController
+    before_action :setup_redirection, only: [:show]
     def update
       Mobility.with_locale @translation_locale do
         requested_resource.assign_attributes(resource_params)
@@ -81,6 +82,10 @@ module Admin
         'admin.programs.image_cover_purge.success'
       )
       redirect_back(fallback_location: requested_resource)
+    end
+
+    def setup_redirection
+      params[:after_action_redirect] = admin_program_path(id: params[:id])
     end
   end
 end
