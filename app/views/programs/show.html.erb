@@ -5,6 +5,7 @@
 <% og_image @program.og_image_with_default %>
 <% og_type 'article' %>
 <% content_for :alternate_links do %>
+  <link rel="canonical" href="<%= program_url(@program) %>"/>
   <% if current_tenant.available_languages.count > 1 %>
     <% current_tenant.available_langagues_codes.each do |lang_code| %>
       <link rel="alternate" hreflang="<%= lang_code %>" href="<%= program_url(@program, url_locale: lang_code) %>" />
