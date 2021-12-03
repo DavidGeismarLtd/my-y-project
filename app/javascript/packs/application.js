@@ -23,6 +23,7 @@ import * as editor from './mediumEditor';
 import ContentEditable from './contentEditable';
 import { initDropdown } from './dropdown';
 require('./linkTargetBlankInRichText');
+require('./filterPrograms');
 
 document.addEventListener("turbolinks:load", function(event) {
   history.scrollRestoration = 'manual'
