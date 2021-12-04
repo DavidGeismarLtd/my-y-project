@@ -19,7 +19,13 @@ document.addEventListener("turbolinks:load", function() {
   const skillstoggleMobileMenu = document.getElementById("skills-mobile-menu-toggle");
   if (skillsMobileMenu) {
     skillstoggleMobileMenu.addEventListener("click", () => {
-      skillsMobileMenu.classList.toggle('hidden');
+      skillstoggleMobileMenu.classList.toggle("active");
+      if(skillstoggleMobileMenu.classList.contains("active")) {
+        skillsMobileMenu.style.maxHeight = skillsMobileMenu.scrollHeight + "px";
+      }
+      else {
+        skillsMobileMenu.style.maxHeight = 0;
+      }
     })
   }
 });

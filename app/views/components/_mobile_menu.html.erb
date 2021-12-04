@@ -1,9 +1,9 @@
-<div id="mobile-menu" class="overflow-hidden h-0 flex flex-col text-black justify-between text-lg px-2 transition-all duration-400 ease-in-out">
+<div id="mobile-menu" class="bg-white h-0 flex flex-col text-black justify-between text-lg px-2 transition-all duration-500 ease-out">
   <div class="h-12 border-gray-200 border-b flex items-center justify-between cursor-pointer" id='skills-mobile-menu-toggle'>
     <%= link_to I18n.t('menu.skills').capitalize, programs_path, class: 'text-md'%>
     <i class="fas fa-angle-down text-md"></i>
   </div>
-  <div class="flex flex-col text-black hidden" id='skills-mobile-menu'>
+  <div class="flex flex-col text-black max-h-0 overflow-hidden transition-all duration-200 ease-out" id='skills-mobile-menu'>
     <% Skill.find_each do |skill| %>
       <div class="cursor-pointer border-gray-200 border-b px-6 py-2 uppercase flex items-center">
         <%= link_to skill.yunoo_name, '#', class: 'text-sm hover:font-bold'%>
@@ -12,13 +12,13 @@
   </div>
   <% if current_user&.customer? %>
     <% if current_user&.registrations.any? %>
-    <div class="border-gray-200 border-b flex items-center justify-between">
-      <%= link_to I18n.t('menu.pedagogical_space').capitalize, pedagogical_space_path, class: "mobile-menu-link font-bold", target: '_blank' %>
+    <div class="h-12 border-gray-200 border-b flex items-center justify-between">
+      <%= link_to I18n.t('menu.pedagogical_space').capitalize, pedagogical_space_path, target: '_blank' %>
     </div>
     <% end %>
   <% end %>
-  <%= link_to I18n.t('menu.contact_us').capitalize, contact_path, class: 'text-md border-gray-200 border-b h-12 flex items-center justify-between' %>
+  <%= link_to I18n.t('menu.contact_us').capitalize, contact_path, class: 'text-md h-12 border-gray-200 border-b flex items-center justify-between' %>
   <% account_items.each_with_index do |item, index| %>
-    <%= link_to item[:name].capitalize, item[:path], method: item[:method] || :get, class: "text-md h-12 border-gray-200 #{index == account_items.size - 1  ? '' : 'border-b'} flex items-center justify-between" %>
+    <%= link_to item[:name].capitalize, item[:path], method: item[:method] || :get, class: "h-12 text-md border-gray-200 #{index == account_items.size - 1  ? '' : 'border-b'} flex items-center justify-between" %>
   <% end %>
 </div>
