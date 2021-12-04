@@ -1,8 +1,9 @@
 <% @skills.each do |skill| %>
   <% if skill.yunoo_name.present? %>
     <!-- This example requires Tailwind CSS v2.0+ -->
-    <span id='skill-<%= skill.slug %>' data-value='<%= skill.name %>' data-param='skill' data-id='<%= skill.slug %>' class="<%= filter_active_klass(skill, params[:skill_ids]) %> cursor-pointer filter ml-2 inline-flex rounded-full items-center py-1 px-3 font-medium btn-primary bg-white text-black mb-2">
+    <div id='skill-<%= skill.slug %>' data-value='<%= skill.name %>' data-param='skill' data-id='<%= skill.slug %>' class="<%= filter_active_klass(skill, params[:skill_ids]) %> cursor-pointer text-center filter rounded-full py-1 px-3 font-medium btn-primary bg-white text-black mb-2">
       <%= skill.yunoo_name %>
-    </span>
+    </div>
+
   <% end %>
 <% end %>

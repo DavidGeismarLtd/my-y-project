@@ -4,35 +4,58 @@
 <% og_description current_tenant.global_config.program_index_og_description %>
 <% og_image current_tenant.global_config.program_index_og_image.service_url %>
 <!-- Static sidebar for desktop -->
-<section id='hero-programs' class="transition-all duration-700 ease-in-out -mb-24 pb-32 pt-16 overflow-hidden relative mb-3">
-  <div class="boxed z-30 relative flex flex-col md:flex-row">
-    <div class="w-full lg:w-1/2">
-      <% if @featured_skill %>
-        <h1 class="heading1 text-color-gradient-bg mt-0 mb-4">
-          <%= I18n.t(
-                'views.programs.index.featured_category',
-                category: @featured_skill.yunoo_name) %>
-        </h1>
-      <% elsif @featured_language %>
-        <h1 class="heading1 text-color-gradient-bg mt-0 mb-4">
-          <%= I18n.t('views.programs.index.featured_language') %>
-          <span class="flag-icon flag-icon-<%= @featured_language.associated_country_code.downcase %>"></span>
-        </h1>
-      <% else %>
-        <h1 id='hero-title' class="heading1 text-color-gradient-bg mt-0 mb-4 capitalize" <%= data_editables @editables['title']  %>><%= sanitize @editables['title'].value %></h1>
-        <h2 id='hero-subtitle' class="subtitle-body-large  text-color-gradient-bg mb-6" <%= data_editables @editables['subtitle']  %>><%= sanitize @editables['subtitle'].value %></h2>
-        <%= render 'filters' %>
-        <div>
-          <div class="text-color-gradient-bg" <%= data_editables @editables['description']  %>>
-            <%= sanitize @editables['description'].value %>
-          </div>
+<div class="lg:grid lg:grid-cols-6">
+  <div class="hidden lg:col-span-1 lg:flex lg:flex-col lg:px-12 lg:py-8 lg:shadow-lg">
+    <div class="sticky top-0">
+      <div class="border-b border-gray-200 text-center">
+        <h4 class='text-md font-bold pb-2'>Filter by themes</h4>
+      </div>
+      <div class="max-h-3/4 overflow-y-auto mt-2">
+        <div class="flex flex-col">
+          <%= render 'skill_filters' %>
         </div>
-      <% end %>
+      </div>
+      <div class="border-b border-gray-200 text-center">
+        <h4 class='text-md font-bold pb-2'>Filter by Languages</h4>
+      </div>
+      <div class="max-h-1/2 overflow-y-auto mt-2"">
+        <div class="flex flex-col mt-4">
+          <%= render 'language_filters' %>
+        </div>
+      </div>
     </div>
   </div>
-  <div class="absolute top-0 left-0 right-0 bottom-0 bg-cover bg-center bg-nor-repeat z-20 bg-fabric"></div>
-  <div class="absolute top-0 left-0 right-0 bottom-0 bg-gradient-to-b from-gradient-start to-gradient-end z-0"></div>
-</section>
-<div id="program-list" class='transition-all duration-300 ease-in-out'>
-  <%= render partial: 'programs/collection', locals: { programs: @programs } %>
+  <div class="lg:col-span-5 relative" id='hero-programs'>
+    <section id='hero-programs' class="transition-all duration-700 ease-in-out -mb-24 pb-32 pt-16 overflow-hidden relative mb-3">
+      <div class="boxed z-30 relative flex flex-col md:flex-row">
+        <div class="w-full lg:w-1/2">
+          <% if @featured_skill %>
+            <h1 class="heading1 text-color-gradient-bg mt-0 mb-4">
+              <%= I18n.t(
+                    'views.programs.index.featured_category',
+                    category: @featured_skill.yunoo_name) %>
+            </h1>
+          <% elsif @featured_language %>
+              <h1 class="heading1 text-color-gradient-bg mt-0 mb-4">
+                <%= I18n.t('views.programs.index.featured_language') %>
+                <span class="flag-icon flag-icon-<%= @featured_language.associated_country_code.downcase %>"></span>
+              </h1>
+          <% else %>
+            <h1 id='hero-title' class="heading1 text-color-gradient-bg mt-0 mb-4 capitalize" <%= data_editables @editables['title']  %>><%= sanitize @editables['title'].value %></h1>
+            <h2 id='hero-subtitle' class="subtitle-body-large  text-color-gradient-bg mb-6" <%= data_editables @editables['subtitle']  %>><%= sanitize @editables['subtitle'].value %></h2>
+            <div>
+              <div class="text-color-gradient-bg" <%= data_editables @editables['description']  %>>
+                <%= sanitize @editables['description'].value %>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      </div>
+      <div class="absolute top-0 left-0 right-0 bottom-0 bg-cover bg-center bg-nor-repeat z-20 bg-fabric"></div>
+      <div class="absolute top-0 left-0 right-0 bottom-0 bg-gradient-to-b from-gradient-start to-gradient-end z-0"></div>
+    </section>
+    <div id="program-list" class='transition-all duration-300 ease-in-out'>
+      <%= render partial: 'programs/collection', locals: { programs: @programs } %>
+    </div>
+  </div>
 </div>

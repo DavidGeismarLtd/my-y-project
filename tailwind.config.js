@@ -20,6 +20,11 @@ module.exports = {
           start: '#0575E6',
         }
       },
+      maxHeight: {
+        '1/2': '50%',
+        '1/4': '25%',
+        '3/4': '75%',
+      },
       fontSize: {
         xs: '0.625rem',
         xsm: '0.780rem',
