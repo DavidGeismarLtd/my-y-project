@@ -34,6 +34,9 @@
 #  fk_rails_...  (account_id => accounts.id)
 #
 class GlobalConfig < ApplicationRecord
+  include TranslatableSupport
+  translates :program_index_meta_description, :program_index_og_description, type: :text
+  translates :program_index_og_title, :program_index_seo_title, type: :string
   acts_as_tenant(:account)
   encrypts :learning_company_id
   encrypts :learning_api_key
@@ -54,7 +57,7 @@ class GlobalConfig < ApplicationRecord
     end.init!
   end
 
-  def available_langagues_codes
+  def available_languages_codes
     available_languages.pluck(:code)
   end
 

@@ -7,7 +7,7 @@ class ProgramsController < ApplicationController
     @featured_language = Language.friendly.find(params[:language_id]) if params[:language_id]
     @featured_skill = Skill.friendly.find(params[:skill_id]) if params[:skill_id]
     editables_config = {
-      value: Page.find_by_name('catalogue').editable_fields
+      value: Page.find_by_name('catalogue').editable_fields.includes([:text_translations])
     }
     @editables = EditableFieldsCollection.new(editables_config)
     respond_to do |format|
@@ -20,7 +20,8 @@ class ProgramsController < ApplicationController
     @program = Program.friendly.visible
                       .includes([
                                   { image_cover_attachment: :blob },
-                                  { author: { avatar_attachment: :blob } },
+                                  { author: [{ avatar_attachment: :blob }, :string_translations] },
+                                  { arguments: :string_translations },
                                   :sessions,
                                   :products,
                                   :author,

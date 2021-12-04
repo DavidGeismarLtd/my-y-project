@@ -59,6 +59,7 @@ class ApplicationController < ActionController::Base
 
     global_editables = Page.find_by(name: 'all')
                            .editable_fields
+                           .includes([:text_translations])
                            .where
                            .not(
                              kind: %w[

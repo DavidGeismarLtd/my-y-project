@@ -14,7 +14,7 @@ module TranslatableSupport
     end
 
     def available_locales_codes
-      ActsAsTenant.current_tenant&.available_langagues_codes || []
+      ActsAsTenant.current_tenant&.available_languages_codes || []
     end
   end
 end
