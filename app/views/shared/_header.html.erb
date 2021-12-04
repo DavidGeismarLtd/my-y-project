@@ -29,6 +29,9 @@
           </div>
         <% end %>
       </div>
+      <div id="toggle-mobile-menu" class="lg:hidden cursor-pointer">
+        <i class="fas fa-bars text-md"></i>
+      </div>
       <div class="hidden lg:flex justify-around items-center">
         <% if current_user&.admin?%>
           <%= link_to I18n.t('menu.admin_space'), admin_root_path, class: "btn btn-primary  btn-sm max-w-xxs" %>

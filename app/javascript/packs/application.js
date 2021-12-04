@@ -24,6 +24,7 @@ import ContentEditable from './contentEditable';
 require('./linkTargetBlankInRichText');
 require('./filterPrograms');
 require('./dropdown');
+require('./mobileMenu');
 
 document.addEventListener("turbolinks:load", function (event) {
   history.scrollRestoration = 'manual'

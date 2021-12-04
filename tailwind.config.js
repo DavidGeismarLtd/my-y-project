@@ -1,6 +1,9 @@
 module.exports = {
   theme: {
     extend: {
+      transitionProperty: {
+        'height': 'height'
+      },
       colors: {
         facebookBlue: '#0473E6',
         googleRed: '#E94334',
