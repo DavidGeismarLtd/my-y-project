@@ -11,7 +11,7 @@ class SkillDashboard < Administrate::BaseDashboard
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
     id: Field::Number,
-    yunoo_name: Field::String,
+    yunoo_name: StringTranslatableField,
     image: Field::ActiveStorage
   }.freeze
 

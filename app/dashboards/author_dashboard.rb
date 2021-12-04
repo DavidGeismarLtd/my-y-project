@@ -14,8 +14,8 @@ class AuthorDashboard < Administrate::BaseDashboard
     first_name: Field::String,
     last_name: Field::String,
     email: Field::String,
-    headline: Field::String,
-    bio: Field::Trix,
+    headline: StringTranslatableField,
+    bio: TrixTranslatableField,
     avatar: Field::ActiveStorage
   }.freeze
 

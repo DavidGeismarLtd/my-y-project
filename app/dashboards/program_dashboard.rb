@@ -14,7 +14,13 @@ class ProgramDashboard < Administrate::BaseDashboard
         [:image_cover_admin_program, { attachment_id: attachment.id }]
       end
     ),
-    meta_description: Field::Text,
+    meta_description: TextTranslatableField,
+    headline: StringTranslatableField,
+    description: TrixTranslatableField,
+    goals: TrixTranslatableField,
+    og_title: StringTranslatableField,
+    og_description: TextTranslatableField,
+    seo_title: StringTranslatableField,
     author: Field::BelongsTo,
     products: Field::HasMany,
     courses_programs: Field::HasMany,
@@ -36,16 +42,10 @@ class ProgramDashboard < Administrate::BaseDashboard
     program_recommandation: Field::BelongsTo.with_options(
       scope: -> { Program.publication_status_published }
     ),
-    featured: Field::Boolean,
-    headline: Field::String,
-    description: Field::Trix,
-    goals: Field::Trix,
     duration_in_hours: Field::Number,
     duration_in_minutes: Field::Number,
     created_at: Field::DateTime,
     updated_at: Field::DateTime,
-    og_title: Field::String,
-    og_description: Field::Text,
     present_session_subscription_mode: Field::String.with_options(
       searchable: false
     ),

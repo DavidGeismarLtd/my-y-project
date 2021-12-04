@@ -675,6 +675,8 @@ fr:
       submit: Envoyer
       optional: Optionel
   admin:
+    select_version_language: Sélectionner la langue de traduction
+    translatable_field: Champ traductible
     logout: Se déconnecter
     import_cta: Import 360
     boolean:

@@ -11,7 +11,7 @@ class ArgumentDashboard < Administrate::BaseDashboard
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
     id: Field::Number,
-    description: Field::String,
+    description: StringTranslatableField,
     icon: Field::Select.with_options(collection: Argument::ICONS)
   }.freeze
 

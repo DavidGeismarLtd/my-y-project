@@ -60,7 +60,10 @@ module Admin
     # this will be used to set the records shown on the `index` action.
     #
     def scoped_resource
-      super.includes([:session])
+      super.includes([
+                       :session,
+                       { session: { program: :string_translations } }
+                     ])
     end
 
     # Override `resource_params` if you want to transform the submitted

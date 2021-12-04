@@ -39,7 +39,12 @@ module Admin
     # this will be used to set the records shown on the `index` action.
     #
     def scoped_resource
-      Program.includes(%i[account image_cover_attachment]).order_by_publication_status
+      Program.includes([
+                         { image_cover_attachment: :blob },
+                         :account,
+                         :image_cover_attachment,
+                         :string_translations
+                       ]).order_by_publication_status
     end
 
     # Override `resource_params` if you want to transform the submitted

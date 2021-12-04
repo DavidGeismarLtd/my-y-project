@@ -20,6 +20,13 @@ module Admin
       %w[new destroy].exclude?(name.to_s) && super
     end
 
+    def scoped_resource
+      resource_class.includes(%i[
+                                account
+                                string_translations
+                              ])
+    end
+
     # The result of this lookup will be available as `requested_resource`
 
     # Override this if you have certain roles that require a subset

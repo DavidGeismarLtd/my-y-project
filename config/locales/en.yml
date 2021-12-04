@@ -575,6 +575,8 @@ en:
       submit: Submit
       optional: Optional
   admin:
+    select_version_language: Select version language
+    translatable_field: Translatable field
     logout: Logout
     import_cta: Import 360
     boolean:

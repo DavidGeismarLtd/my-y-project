@@ -39,7 +39,8 @@ as well as a link to its edit page.
           "helpers.label.#{resource_name}.#{attribute.name}",
           default: page.resource.class.human_attribute_name(attribute.name),
         ) %>
-        </dt>
+      </dt>
+
 
         <dd class="attribute-data attribute-data--<%=attribute.html_class%>"
             ><%= render_field attribute, page: page %></dd>

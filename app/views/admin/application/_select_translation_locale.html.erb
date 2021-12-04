@@ -1,7 +1,7 @@
 <% if current_tenant.available_languages.count > 1 && resource_class.respond_to?(:mobility_attributes) %>
 <div class="field-unit field-unit--select field-unit--optional">
   <div class="field-unit__label">
-    <label>Choisir la Langue de traduction</label>
+    <label><%= I18n.t('admin.select_version_language') %></label>
   </div>
   <div class="field-unit__field">
     <%= form_with(url: request.original_fullpath, method: :get, local: true, id: 'set-resource-translation-version-form') do |f| %>
