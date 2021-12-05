@@ -19,6 +19,7 @@ document.addEventListener("turbolinks:load", () => {
       { headers: {"X-Requested-With": "XMLHttpRequest" } }
     ).then(response => response.text())
      .then(data => {
+       window.scrollTo(0,0);
        programList.innerHTML = data
        document.getElementById('body-filter').remove()
      })

@@ -5,26 +5,7 @@
 <% og_image current_tenant.global_config.program_index_og_image.service_url %>
 <!-- Static sidebar for desktop -->
 <div class="lg:grid lg:grid-cols-6">
-  <div class="hidden lg:col-span-1 lg:flex lg:flex-col lg:px-12 lg:py-8 lg:shadow-lg">
-    <div class="sticky top-0">
-      <div class="border-b border-gray-200 text-center">
-        <h4 class='text-md font-bold pb-2'>Filter by themes</h4>
-      </div>
-      <div class="max-h-3/4 overflow-y-auto mt-2">
-        <div class="flex flex-col">
-          <%= render 'skill_filters' %>
-        </div>
-      </div>
-      <div class="border-b border-gray-200 text-center">
-        <h4 class='text-md font-bold pb-2'>Filter by Languages</h4>
-      </div>
-      <div class="max-h-1/2 overflow-y-auto mt-2"">
-        <div class="flex flex-col mt-4">
-          <%= render 'language_filters' %>
-        </div>
-      </div>
-    </div>
-  </div>
+  <%= render 'filters_side_bar', skills: @skills, languages: @languages %>
   <div class="lg:col-span-5 relative" id='hero-programs'>
     <section id='hero-programs' class="transition-all duration-700 ease-in-out -mb-24 pb-32 pt-16 overflow-hidden relative mb-3">
       <div class="boxed z-30 relative flex flex-col md:flex-row">

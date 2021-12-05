@@ -1,7 +1,7 @@
 class ProgramsController < ApplicationController
   skip_before_action :authenticate_user!, only: %i[show index filter_programs]
   before_action :set_ticket, only: [:show]
-  before_action :set_programs, only: %i[index]
+  before_action :set_skills, :set_languages, :set_programs, only: %i[index]
 
   def index
     @featured_language = Language.friendly.find(params[:language_id]) if params[:language_id]
@@ -30,6 +30,16 @@ class ProgramsController < ApplicationController
   end
 
   private
+
+  def languages; end
+
+  def set_skills
+    @skills = Skill.joins(:programs_skills).uniq
+  end
+
+  def set_languages
+    @languages = Program.published_available_languages_cached(current_tenant)
+  end
 
   def set_programs
     @programs = FilterProgramsService.new(params).perform
