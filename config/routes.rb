@@ -1,8 +1,7 @@
 Rails.application.routes.draw do
   # redirects to marketing website if root_subdomai
-  get '/privacy-policy', to: 'static_pages#privacy_policy'
   get '/terms-and-conditions', to: 'static_pages#platform_terms'
-  get '/contact', to: 'static_pages#contact', as: :contact
+
 
   constraints(Constraint::IsYunooPlatform.new) do
     require 'sidekiq/web'
@@ -105,6 +104,8 @@ Rails.application.routes.draw do
     get '/profile', to: 'users#show', as: :profile
     resources :programs, only: %i[index show]
     get '/thank-you', to: 'static_pages#thank_you', as: 'thank_you'
+    get '/contact', to: 'static_pages#contact', as: :contact
     get '/terms', to: 'static_pages#terms', as: 'terms'
+    get '/privacy-policy', to: 'static_pages#privacy_policy'
   end
 end
