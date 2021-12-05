@@ -22,11 +22,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     maintenance_message: Field::Trix,
     backoffice_language: Field::Select.with_options(collection: %w[fr en]),
     google_analytics_measurement_id: Field::String,
-    google_analytics_account_id: Field::String,
-    program_index_seo_title: StringTranslatableField,
-    program_index_meta_description: TextTranslatableField,
-    program_index_og_title: StringTranslatableField,
-    program_index_og_description: TextTranslatableField
+    google_analytics_account_id: Field::String
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -54,10 +50,6 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     maintenance_message
     google_analytics_measurement_id
     google_analytics_account_id
-    program_index_seo_title
-    program_index_meta_description
-    program_index_og_title
-    program_index_og_description
     default_locale
     backoffice_language
   ].freeze
@@ -74,10 +66,6 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     maintenance_message
     google_analytics_measurement_id
     google_analytics_account_id
-    program_index_seo_title
-    program_index_meta_description
-    program_index_og_title
-    program_index_og_description
     default_locale
     backoffice_language
   ].freeze

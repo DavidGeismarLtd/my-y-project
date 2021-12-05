@@ -1,8 +1,8 @@
-<% title current_tenant.global_config.program_index_seo_title %>
-<% description current_tenant.global_config.program_index_meta_description %>
-<% og_title current_tenant.global_config.program_index_og_title %>
-<% og_description current_tenant.global_config.program_index_og_description %>
-<% og_image current_tenant.global_config.program_index_og_image.service_url %>
+<% title @page.seo_title %>
+<% description @page.meta_description %>
+<% og_title @page.og_title %>
+<% og_description @page.og_description %>
+
 <% content_for :alternate_links do %>
   <link rel="canonical" href="<%= programs_url %>"/>
 

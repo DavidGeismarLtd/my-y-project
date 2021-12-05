@@ -19,6 +19,9 @@
 #  index_pages_on_account_id  (account_id)
 #
 class Page < ApplicationRecord
+  include TranslatableSupport
+  translates :meta_description, :og_description, type: :text, fallbacks: fallback_config
+  translates :og_title, :seo_title, type: :string, fallbacks: fallback_config
   acts_as_tenant(:account)
   has_many :editable_fields, dependent: :destroy
   belongs_to :account

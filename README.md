@@ -245,7 +245,7 @@ Add custom valid callback url for different providers (facebook, google)
 heroku run bundle exec rake accounts:create_account\["shop","davidgeismar+shop@yunoo.io"\] -a e-commerce-360-multitenant
 
 ### adding languages to an account
-rake accounts:add_languages\["fr it","ecocert"\]
+rake accounts:add_languages\["en it","demo"\]
 When you add language you need to restart the server to have proper fallback config for translatable models
 ```heroku restart -a app_name```
 

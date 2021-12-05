@@ -1,7 +1,7 @@
 class ProgramsController < ApplicationController
   skip_before_action :authenticate_user!, only: %i[show index filter_programs]
   before_action :set_ticket, only: [:show]
-  before_action :set_programs, only: %i[index]
+  before_action :set_page, :set_programs, only: %i[index]
 
   def index
     @featured_language = Language.friendly.find(params[:language_id]) if params[:language_id]
@@ -53,6 +53,10 @@ class ProgramsController < ApplicationController
   end
 
   private
+
+  def set_page
+    @page = Page.find_by_name('catalogue')
+  end
 
   def set_programs
     @programs = FilterProgramsService.new(params).perform
