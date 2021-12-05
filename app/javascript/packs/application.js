@@ -21,6 +21,8 @@ import 'medium-editor/dist/css/medium-editor.min.css';
 import 'flag-icon-css/css/flag-icons.min.css'
 import * as editor from './mediumEditor';
 import ContentEditable from './contentEditable';
+import { initDropdown } from './dropdown';
+require('./accordion.js')
 require('./linkTargetBlankInRichText');
 require('./filterPrograms');
 require('./dropdown');
