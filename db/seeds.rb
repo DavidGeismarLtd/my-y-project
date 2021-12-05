@@ -10,6 +10,24 @@ unless Rails.env.production?
   AppOption.destroy_all
 
 
+  data = {
+    "fr":    "French",
+    "en":    "English",
+    "de":    "German",
+    "es":    "Spanish",
+    "it":    "Italian",
+    "ru":    "Russian",
+    "pt":    "Portuguese",
+    "nl": "Dutch",
+  }
+
+  data.each do |key, value|
+    Language.create(
+      code: key,
+      name: value
+    )
+  end
+
   price = 100
   accounts = Rails.env.preview? ? %w[premium] : %w[basic premium]
 
@@ -208,4 +226,11 @@ unless Rails.env.production?
   main_account.save
 
   main_account.create_page_and_fields
+  
+  ActsAsTenant.without_tenant do
+    ProgramsSkill.find_each do |ps|
+      ps.visible = true
+      ps.save
+    end
+  end
 end

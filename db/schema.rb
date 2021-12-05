@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_12_01_133631) do
+ActiveRecord::Schema.define(version: 2021_12_03_182531) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -295,6 +295,9 @@ ActiveRecord::Schema.define(version: 2021_12_01_133631) do
     t.string "name"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.string "slug"
+    t.index ["code"], name: "index_languages_on_code", unique: true
+    t.index ["slug"], name: "index_languages_on_slug", unique: true
   end
 
   create_table "languages_programs", force: :cascade do |t|
@@ -386,10 +389,12 @@ ActiveRecord::Schema.define(version: 2021_12_01_133631) do
     t.string "og_title"
     t.text "og_description"
     t.integer "duration_in_minutes", default: 0
+    t.string "slug"
     t.index ["account_id"], name: "index_programs_on_account_id"
     t.index ["author_id"], name: "index_programs_on_author_id"
     t.index ["lms_data"], name: "index_programs_on_lms_data", using: :gin
     t.index ["program_recommandation_id"], name: "index_programs_on_program_recommandation_id"
+    t.index ["slug", "account_id"], name: "index_programs_on_slug_and_account_id", unique: true
   end
 
   create_table "programs_skills", force: :cascade do |t|
@@ -445,8 +450,11 @@ ActiveRecord::Schema.define(version: 2021_12_01_133631) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.string "yunoo_name"
+    t.string "slug"
     t.index ["account_id"], name: "index_skills_on_account_id"
     t.index ["lms_data"], name: "index_skills_on_lms_data", using: :gin
+    t.index ["slug", "account_id"], name: "index_skills_on_slug_and_account_id", unique: true
+    t.index ["yunoo_name", "account_id"], name: "index_skills_on_yunoo_name_and_account_id", unique: true
   end
 
   create_table "stripe_events", force: :cascade do |t|

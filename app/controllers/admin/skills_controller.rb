@@ -12,9 +12,9 @@ module Admin
     # This will be used to set the resource for the `show`, `edit`, and `update`
     # actions.
     #
-    # def find_resource(param)
-    #   Foo.find_by!(slug: param)
-    # end
+    def find_resource(param)
+      Skill.find_by!(slug: param)
+    end
 
     def valid_action?(name, resource = resource_class)
       %w[new destroy].exclude?(name.to_s) && super

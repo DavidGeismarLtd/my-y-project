@@ -21,6 +21,7 @@
 #  publication_status        :string           default("draft")
 #  seo_title                 :string
 #  session_subscription_mode :string           default("sliding")
+#  slug                      :string
 #  upcoming_date             :date
 #  yunoo_title               :string
 #  created_at                :datetime         not null
@@ -35,6 +36,7 @@
 #  index_programs_on_author_id                  (author_id)
 #  index_programs_on_lms_data                   (lms_data) USING gin
 #  index_programs_on_program_recommandation_id  (program_recommandation_id)
+#  index_programs_on_slug_and_account_id        (slug,account_id) UNIQUE
 #
 # Foreign Keys
 #
@@ -42,11 +44,12 @@
 #  fk_rails_...  (author_id => authors.id)
 #
 class Program < ApplicationRecord
+  extend FriendlyId
   include CacheSupport
   include MoneyRails::ActionViewExtension
-
   DEFAULT_IMG_COVER = 'https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg'
   PUBLICATION_STATUS_ORDER = %i[published draft upcoming]
+  friendly_id :yunoo_title, use: :scoped, scope: :account_id
   scope :order_by_publication_status, lambda {
                                         order(Arel.sql(PUBLICATION_STATUS_ORDER.map do |publication_status|
                                                          "publication_status='#{publication_status}' DESC"
