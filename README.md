@@ -246,6 +246,8 @@ heroku run bundle exec rake accounts:create_account\["shop","davidgeismar+shop@y
 
 ### adding languages to an account
 rake accounts:add_languages\["fr it","ecocert"\]
+When you add language you need to restart the server to have proper fallback config for translatable models
+```heroku restart -a app_name```
 
 #### adding the redirect uri for facebook and google
 
