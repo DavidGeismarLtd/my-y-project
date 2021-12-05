@@ -15,6 +15,10 @@ namespace :editables do
           page = Page.find_or_create_by(name: page_name, account: account) do |current_page|
             current_page.description = page_config['description']
             current_page.kind = page_config['kind']
+            current_page.meta_description = page_config['meta_description']
+            current_page.og_description = page_config['og_description']
+            current_page.seo_title = page_config['seo_title']
+            current_page.og_title = page_config['og_title']
           end
           page_config['fields'].each do |field_name, field_config|
             EditableField.create(
@@ -26,45 +30,6 @@ namespace :editables do
             )
           end
         end
-      end
-    end
-
-    task destroy_old_pages_and_fields: :environment do
-      %w[
-        home
-        our_mission
-        expertise
-        contact
-        pedagogical_method
-        financing
-        legal_notice
-        house_rules
-        confidentiality
-      ].each do |old_page_name|
-        Page.where(
-          name: old_page_name
-        ).destroy_all
-      end
-    end
-
-    task rename_and_update_value_fields: :environment do
-      our_mission_id = Page.find_by_name('our_mission').id
-      home_id = Page.find_by_name('home').id
-      (1..4).each do |num|
-        # our mission values
-        value_title = EditableField.where(label: "value_#{num}_title", page_id: our_mission_id).first
-        value_title.label = "value_#{num - 1}_title"
-        value_title.save(validate: false)
-        value_description = EditableField.where(label: "value_#{num}_description", page_id: our_mission_id).first
-        value_description.label = "value_#{num - 1}_description"
-        value_description.save(validate: false)
-        # home page values
-        value_title = EditableField.where(label: "value_#{num}_title", page_id: home_id).first
-        value_title.label = "value_#{num - 1}_title"
-        value_title.save(validate: false)
-        value_description = EditableField.where(label: "value_#{num}_description", page_id: home_id).first
-        value_description.label = "value_#{num - 1}_description"
-        value_description.save(validate: false)
       end
     end
   end

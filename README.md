@@ -116,8 +116,11 @@
 ## pull back prod db
 
     heroku pg:pull postgresql-corrugated-04858 postgres://postgres:password@localhost/ecommmerce_saas_multitenant_development -a e-commerce-360-multitenant
-
     rake after_production_db_pull:update_accounts_subdomain
+    rake db:migrate
+    rake editables:migrations:add_fields_or_pages
+
+    All those tasks can be accomplished with sh ./bin/setup_prod_for_local.sh
 <a id="org73747d8"></a>
 
 ## pull back staging db
