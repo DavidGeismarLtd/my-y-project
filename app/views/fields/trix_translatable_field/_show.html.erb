@@ -15,5 +15,4 @@ By default, the attribute is rendered as text with whitespace preserved.
 [1]: http://www.rubydoc.info/gems/administrate/Administrate/Field/String
 %>
 
-<span style='color: red;'>(<%= I18n.t('admin.translatable_field') %>)</span>
 <%= sanitize(field.to_s, attributes: %w(style)) %>
