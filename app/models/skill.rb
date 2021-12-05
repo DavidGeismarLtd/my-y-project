@@ -29,7 +29,7 @@ class Skill < ApplicationRecord
   store_accessor :lms_data, :_id, :name, :author, :isMain
   validates_length_of :yunoo_name, maximum: 14, allow_blank: true
   validates :yunoo_name, uniqueness: { scope: :account_id }
-  friendly_id :yunoo_name, use: :slugged
+  friendly_id :yunoo_name, use: :scoped, scope: :account_id
 
   scope :most_used_in_published_programs, lambda { |limit, tenant|
                                             where(
