@@ -97,7 +97,7 @@ Rails.application.routes.draw do
 
   get '/sitemap.xml', to: 'sitemaps#show'
   get '/robots.txt', to: 'robots#show'
-  scope "(:url_locale)", :locale => /fr|en/ do
+  scope "(:url_locale)", locale: /#{Language::SUPPORTED.join('|')}/ do
     resources :invoices, only: [:index, :show]
 
     root to: 'programs#index'

@@ -18,6 +18,7 @@ class Language < ApplicationRecord
   extend FriendlyId
   has_many :global_configs_languages
   has_many :global_configs, through: :global_configs_languages
+  SUPPORTED = %w[fr en de es it ru pt nl]
   ASSOCIATED_COUNTRIES = {
     'fr' => 'fr',
     'en' => 'gb',
