@@ -196,10 +196,6 @@ ActiveRecord::Schema.define(version: 2021_12_07_155753) do
     t.string "lms_base_url"
     t.string "google_analytics_measurement_id"
     t.string "google_analytics_account_id"
-    t.string "program_index_seo_title"
-    t.text "program_index_meta_description"
-    t.string "program_index_og_title"
-    t.text "program_index_og_description"
     t.boolean "maintenance_mode", default: false
     t.text "maintenance_message"
     t.string "backoffice_language", default: "fr"
@@ -334,6 +330,10 @@ ActiveRecord::Schema.define(version: 2021_12_07_155753) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.bigint "account_id"
+    t.text "meta_description"
+    t.text "og_description"
+    t.text "seo_title"
+    t.text "og_title"
     t.index ["account_id"], name: "index_pages_on_account_id"
   end
 

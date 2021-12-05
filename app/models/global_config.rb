@@ -13,10 +13,6 @@
 #  lms_base_url                    :string
 #  maintenance_message             :text
 #  maintenance_mode                :boolean          default(FALSE)
-#  program_index_meta_description  :text
-#  program_index_og_description    :text
-#  program_index_og_title          :string
-#  program_index_seo_title         :string
 #  stripe_account                  :jsonb            not null
 #  stripe_account_link             :jsonb            not null
 #  account_id                      :bigint           not null

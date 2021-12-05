@@ -1,0 +1,1 @@
+bundle exec rake db:drop && bundle exec heroku pg:pull postgresql-corrugated-04858 postgres://postgres:password@localhost/ecommmerce_saas_multitenant_development -a e-commerce-360-multitenant && bundle exec rake db:migrate && bundle exec rake after_production_db_pull:update_accounts_subdomain

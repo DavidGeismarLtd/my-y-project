@@ -46,6 +46,7 @@ Rails.application.routes.draw do
     resources :managers
     resources :customers
     resources :registrations
+    resources :pages
     resources :global_configs
     resources :app_styles
     resources :users
