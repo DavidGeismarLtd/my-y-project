@@ -30,7 +30,8 @@ class ApplicationController < ActionController::Base
 
     session[current_tenant.name]['selected_language'] =
       Language.find(params[:language_id]).code || current_tenant.default_locale
-    redirect_to referrer_url_with_selected_locale(
+    redirect_to url_with_selected_locale(
+      request.referer,
       session[current_tenant.name]['selected_language']
     )
   end

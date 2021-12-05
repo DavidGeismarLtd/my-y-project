@@ -19,7 +19,18 @@ module LocaleHandler
   end
 
   def url_locale
-    params[:url_locale] if params[:url_locale]&.match(/fr|en/)
+    return unless params[:url_locale].present?
+
+    return params[:url_locale] if params[:url_locale]&.match(/#{accepted_locales.join('|')}/)
+
+    redirect_to url_with_selected_locale(
+      request.url,
+      current_tenant.default_locale
+    ) and return
+  end
+
+  def accepted_locales
+    @accepted_locales ||= current_tenant.available_languages_codes
   end
 
   def selected_language
