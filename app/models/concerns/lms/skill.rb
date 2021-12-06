@@ -33,7 +33,7 @@ module Lms
           # we only update yunoo_name on create
           return create!(
             attributes.merge(
-              yunoo_name: attributes[:lms_data].name[0..13]
+              yunoo_name: attributes[:lms_data].name
             )
           )
         end
