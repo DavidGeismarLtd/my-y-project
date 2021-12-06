@@ -4,8 +4,8 @@ class ProgramsController < ApplicationController
   before_action :set_programs, only: %i[index]
 
   def index
-    @featured_language = Language.find(params[:language_id]) if params[:language_id]
-    @featured_skill = Skill.find(params[:skill_id]) if params[:skill_id]
+    @featured_language = Language.friendly.find(params[:language_id]) if params[:language_id]
+    @featured_skill = Skill.friendly.find(params[:skill_id]) if params[:skill_id]
     editables_config = {
       value: Page.find_by_name('catalogue').editable_fields
     }
