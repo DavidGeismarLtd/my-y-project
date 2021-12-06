@@ -64,7 +64,12 @@ class ApplicationController < ActionController::Base
   protected
 
   def set_skills
-    @skills = Skill.joins(:programs_skills).where('programs_skills.visible = true').uniq
+    @skills = Skill
+              .joins(programs_skills: :program)
+              .where(
+                programs_skills: { visible: true },
+                programs: { publication_status: 'published' }
+              ).uniq
   end
 
   def set_languages
