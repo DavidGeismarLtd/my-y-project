@@ -1,28 +1,30 @@
-<div class="w-full lg:w-1/2 mx-auto p-16">
-  <section class="flex flex-col items-center justify-center p-8">
-    <h1 class="heading1 text-center"><%= I18n.t('views.thank_you.title') %></h1>
-    <h2 class="subtitle-body-large pb-8 text-center"><%= I18n.t('views.thank_you.subtitle') %></h2>
-     <% if current_user.present? && current_user.registrations.any? %>
-        <%= link_to(
-              I18n.t('views.thank_you.cta'),
-              pedagogical_space_path,
-              class: "btn btn-primary px-4 text-sm btn-sm max-w-xxs",
-              target: '_blank'
-          )%>
-      <% end %>
-  </section>
+<div class="w-full lg:w-1/2 mx-auto">
+  <section class="flex flex-col items-center justify-center">
+    <h1 class="heading1 text-center mb-6"><%= I18n.t('views.thank_you.title') %></h1>
+    <h2 class="subtitle-body-large pb-8 px-8 text-center"><%= I18n.t('views.thank_you.subtitle') %></h2>
 
-  <section class="p-8 flex flex-wrap">
-    <div class="w-full lg:w-1/2">
-      <h3 class="text-center heading3 mb-6"><%= I18n.t('views.thank_you.important_informations') %></h3>
-      <div class="text-center">
-        <%= I18n.t('views.thank_you.about_training', account_name: current_tenant.name.capitalize) %>
+    <div class="flex items-center bg-yellow-100 p-8 mb-8">
+      <i class="fas fa-exclamation-triangle text-xl pt-8 text-red-800"></i>
+      <div class="text-center px-8 py-4">
+        <h3 class="heading3 mb-6 text-red-800"><%= I18n.t('views.thank_you.important_informations') %></h3>
+        <div class='text-red-800'>
+          <%= I18n.t('views.thank_you.about_training', account_name: current_tenant.name.capitalize) %>
+        </div>
       </div>
     </div>
 
-    <div class="pl-0 lg:pl-4 w-full lg:w-1/2">
-      <h3 class="text-center heading3 mb-6 pt-8 lg:pt-0"><%= I18n.t('views.thank_you.support') %></h3>
-      <div class="text-center"><%= I18n.t('views.thank_you.support_details') %></div>
-    </div>
+    <% if current_user.present? && current_user.registrations.any? %>
+      <%= link_to(
+            I18n.t('views.thank_you.cta'),
+            pedagogical_space_path,
+            class: "btn btn-primary px-4",
+            target: '_blank'
+        )%>
+    <% end %>
+  </section>
+
+  <section class="text-center p-8">
+    <h3 class="text-center heading3 mb-6"><%= I18n.t('views.thank_you.support') %></h3>
+    <div class="text-center"><%= I18n.t('views.thank_you.support_details') %></div>
   </section>
 </div>
