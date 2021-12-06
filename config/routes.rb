@@ -69,24 +69,13 @@ Rails.application.routes.draw do
       masquerades: 'devise_users/masquerades'
     }
   )
+  resources :editable_fields, only: [:update]
   match '/add_to_cart', to: 'carts#add',  via: %i[get post], as: :add_to_cart
   match '/remove_from_cart', to: 'carts#remove', via: %i[get post], as: :remove_from_cart
   get '/cart', to: 'carts#show', as: :cart
   get 'tenant/maintenance', to: 'maintenances#show', as: :under_maintenance
   get '/switch_locale/:language_id', to: 'application#switch_locale', as: :switch_locale
   get '/sso', to: 'single_sign_on#create', as: :sso
-  get 'tenant/maintenance', to: 'maintenances#show', as: :under_maintenance
-  resources :users, only: [:destroy]
-  get '/profile', to: 'users#show', as: :profile
-  resources :editable_fields, only: [:update]
-  resources :programs, only: %i[index show]
-  resources :languages, only: :index do
-    resources :programs, only: :index
-  end
-  resources :skills, only: :index do
-    resources :programs, only: :index
-  end
-  resources :tickets, only: :create
   match '/cart-checkout', to: 'cart_checkouts#create', via: %i[get post], as: :cart_checkouts
   match '/direct-checkout', to: 'direct_checkouts#create', via: %i[get post], as: :direct_checkouts
   get '/stripe_account_links/generate', to: 'stripe_account_links#generate_link', as: :generate_stripe_account_link
@@ -98,6 +87,12 @@ Rails.application.routes.draw do
   get '/sitemap.xml', to: 'sitemaps#show'
   get '/robots.txt', to: 'robots#show'
   scope "(:url_locale)", locale: /#{Language::SUPPORTED.join('|')}/ do
+    resources :languages, only: :index do
+      resources :programs, only: :index
+    end
+    resources :skills, only: :index do
+      resources :programs, only: :index
+    end
     resources :invoices, only: [:index, :show]
 
     root to: 'programs#index'
