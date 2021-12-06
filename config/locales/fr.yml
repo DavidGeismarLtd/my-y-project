@@ -401,6 +401,7 @@ fr:
        <<: *commons
   menu:
     categories:
+      courses_in: Formations en
       browse_languages: Langues
       browse_skills: Compétences
       title: Catégories

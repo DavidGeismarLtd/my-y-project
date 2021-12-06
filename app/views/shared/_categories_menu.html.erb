@@ -11,7 +11,7 @@
           <% languages.each do |language| %>
             <div class="text-base font-medium text-white">
               <%= link_to language_programs_path(language), class: "block px-3 py-2 rounded-md text-base font-medium text-black hover:bg-gray-200"  do %>
-                Formations en <span class="ml-2 flag-icon flag-icon-<%= language.associated_country_code.downcase %>"></span>
+                <%= I18n.t('menu.categories.courses_in') %> <span class="ml-2 flag-icon flag-icon-<%= language.associated_country_code.downcase %>"></span>
               <% end %>
             </div>
           <% end %>

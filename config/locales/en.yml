@@ -326,6 +326,7 @@ en:
        <<: *commons
   menu:
     categories:
+      courses_in: Courses in
       browse_languages: Languages
       browse_skills: Skills
       title: Categories
