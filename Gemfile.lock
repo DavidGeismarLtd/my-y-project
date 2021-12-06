@@ -217,15 +217,6 @@ GEM
     faraday-rack (1.0.0)
     fastimage (2.2.5)
     ffi (1.15.4)
-    flipper (0.22.2)
-    flipper-active_record (0.22.2)
-      activerecord (>= 4.2, < 7)
-      flipper (~> 0.22.2)
-    flipper-ui (0.22.2)
-      erubi (>= 1.0.0, < 2.0.0)
-      flipper (~> 0.22.2)
-      rack (>= 1.4, < 3)
-      rack-protection (>= 1.5.3, < 2.2.0)
     friendly_id (5.4.2)
       activerecord (>= 4.0.0)
     globalid (0.5.2)
@@ -555,8 +546,6 @@ DEPENDENCIES
   factory_bot
   faker!
   fastimage
-  flipper-active_record
-  flipper-ui
   friendly_id (~> 5.4.0)
   gocardless_pro
   httparty

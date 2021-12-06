@@ -35,10 +35,6 @@ gem 'draper'
 
 gem 'sidekiq'
 
-gem 'flipper-active_record'
-
-gem 'flipper-ui'
-
 gem 'learning_360', git: 'git://github.com/DavidGeismarLtd/learning_360.git', branch: 'master'
 
 gem 'jwt'
