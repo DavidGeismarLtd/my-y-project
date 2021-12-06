@@ -12,8 +12,8 @@
         <% end %>
         <%= render(
             'shared/categories_menu',
-            languages: Program.published_available_languages_cached(current_tenant),
-            skills: Skill.most_used_in_published_programs(10, current_tenant)
+            languages: @languages,
+            skills: @skills
           ) %>
       </div>
       <% if (params[:skill]) || (params[:action] == 'show' && %w[programs carts].include?(params[:controller])) %>
