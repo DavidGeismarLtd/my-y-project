@@ -20,7 +20,7 @@
 #  og_title                  :string
 #  publication_status        :string           default("draft")
 #  seo_title                 :string
-#  session_subscription_mode :string           default("sliding")
+#  session_subscription_mode :string           default("unique")
 #  slug                      :string
 #  upcoming_date             :date
 #  yunoo_title               :string
