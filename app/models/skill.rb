@@ -4,6 +4,7 @@
 #
 #  id         :bigint           not null, primary key
 #  lms_data   :jsonb            not null
+#  slug       :string
 #  yunoo_name :string
 #  created_at :datetime         not null
 #  updated_at :datetime         not null
@@ -11,21 +12,25 @@
 #
 # Indexes
 #
-#  index_skills_on_account_id  (account_id)
-#  index_skills_on_lms_data    (lms_data) USING gin
+#  index_skills_on_account_id                 (account_id)
+#  index_skills_on_lms_data                   (lms_data) USING gin
+#  index_skills_on_slug_and_account_id        (slug,account_id) UNIQUE
+#  index_skills_on_yunoo_name_and_account_id  (yunoo_name,account_id) UNIQUE
 #
 # Foreign Keys
 #
 #  fk_rails_...  (account_id => accounts.id)
 #
 class Skill < ApplicationRecord
+  extend FriendlyId
+  include Lms::Skill
   acts_as_tenant(:account)
   has_many :programs_skills, dependent: :destroy
-  include Lms::Skill
-  store_accessor :lms_data, :_id, :name, :author, :isMain
-  validates_uniqueness_of :yunoo_name, scope: :account_id
-  validates_length_of :yunoo_name, maximum: 14, allow_blank: true
   has_one_attached :image
+  store_accessor :lms_data, :_id, :name, :author, :isMain
+  validates_length_of :yunoo_name, maximum: 14, allow_blank: true
+  validates :yunoo_name, uniqueness: { scope: :account_id }
+  friendly_id :yunoo_name, use: :scoped, scope: :account_id
   scope :most_used_in_published_programs, lambda { |limit, tenant|
                                             where(
                                               id: most_used_in_published_programs_ids(limit, tenant)

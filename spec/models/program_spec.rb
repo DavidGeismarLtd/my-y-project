@@ -21,6 +21,7 @@
 #  publication_status        :string           default("draft")
 #  seo_title                 :string
 #  session_subscription_mode :string           default("sliding")
+#  slug                      :string
 #  upcoming_date             :date
 #  yunoo_title               :string
 #  created_at                :datetime         not null
@@ -35,6 +36,7 @@
 #  index_programs_on_author_id                  (author_id)
 #  index_programs_on_lms_data                   (lms_data) USING gin
 #  index_programs_on_program_recommandation_id  (program_recommandation_id)
+#  index_programs_on_slug_and_account_id        (slug,account_id) UNIQUE
 #
 # Foreign Keys
 #

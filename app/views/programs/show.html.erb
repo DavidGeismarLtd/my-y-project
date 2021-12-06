@@ -29,9 +29,9 @@
           <%= render 'header_image' %>
         <% end %>
       </div>
-      <div class='flex mb-8'>
-        <% @program.programs_skills.visible.each do |program_skill| %>
-          <%= render partial: 'shared/tag', locals: { skill: program_skill.skill, klasses: 'active-tag text-sm' } %>
+      <div class='flex mb-4'>
+        <% @program.programs_skills.includes([:skill]).visible.each_with_index do |program_skill, index| %>
+          <%= render partial: 'shared/tag', locals: { skill: program_skill.skill, klasses: 'px-3 active-tag text-sm', index: index  } %>
         <% end %>
       </div>
       <h1 class="heading1 mt-1 mb-8"><%= @program.yunoo_title.strip %></h1>
