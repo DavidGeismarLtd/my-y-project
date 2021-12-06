@@ -10,11 +10,13 @@
             <%= logo %>
           </div>
         <% end %>
-        <%= render(
-            'shared/categories_menu',
-            languages: @languages,
-            skills: @skills
-          ) %>
+        <% if @languages.count > 1 && @skills.present? %>
+          <%= render(
+              'shared/categories_menu',
+              languages: @languages,
+              skills: @skills
+            ) %>
+        <% end %>
       </div>
       <% if (params[:skill]) || (params[:action] == 'show' && %w[programs carts].include?(params[:controller])) %>
         <%= link_to I18n.t('menu.all_programs'), programs_path, class: 'uppercase hidden md:block' %>
