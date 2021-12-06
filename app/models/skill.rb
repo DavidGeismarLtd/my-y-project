@@ -25,6 +25,7 @@ class Skill < ApplicationRecord
   store_accessor :lms_data, :_id, :name, :author, :isMain
   validates_uniqueness_of :yunoo_name, scope: :account_id
   validates_length_of :yunoo_name, maximum: 14, allow_blank: true
+  has_one_attached :image
   scope :most_used_in_published_programs, lambda { |limit, tenant|
                                             where(
                                               id: most_used_in_published_programs_ids(limit, tenant)

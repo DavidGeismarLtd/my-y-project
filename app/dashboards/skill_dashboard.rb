@@ -11,7 +11,8 @@ class SkillDashboard < Administrate::BaseDashboard
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
     id: Field::Number,
-    yunoo_name: Field::String
+    yunoo_name: Field::String,
+    image: Field::ActiveStorage
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -27,6 +28,7 @@ class SkillDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
     yunoo_name
+    image
   ].freeze
 
   # FORM_ATTRIBUTES
@@ -34,6 +36,7 @@ class SkillDashboard < Administrate::BaseDashboard
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
     yunoo_name
+    image
   ].freeze
 
   # COLLECTION_FILTERS
