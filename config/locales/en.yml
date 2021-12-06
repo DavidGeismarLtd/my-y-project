@@ -325,6 +325,11 @@ en:
     attributes:
        <<: *commons
   menu:
+    categories:
+      browse_languages: Languages
+      browse_skills: Skills
+      title: Categories
+      view_more: View more
     contact_us: Contact
     all_programs: All Courses
     skills: Catégories
@@ -524,6 +529,7 @@ en:
       index:
         filter_by_language: 'Filter by language :'
         featured_category: '%{category} courses'
+        featured_language: 'Courses in'
         admin:
           no_programs:
             subtitle: Please navigate to your

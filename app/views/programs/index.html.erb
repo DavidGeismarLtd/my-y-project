@@ -13,6 +13,11 @@
                 'views.programs.index.featured_category',
                 category: @featured_skill.yunoo_name) %>
         </h1>
+      <% elsif @featured_language %>
+        <h1 class="heading1 text-color-gradient-bg mt-0 mb-4">
+          <%= I18n.t('views.programs.index.featured_language') %>
+          <span class="flag-icon flag-icon-<%= @featured_language.associated_country_code.downcase %>"></span>
+        </h1>
       <% else %>
         <h1 id='hero-title' class="heading1 text-color-gradient-bg mt-0 mb-4 capitalize" <%= data_editables @editables['title']  %>><%= sanitize @editables['title'].value %></h1>
         <h2 id='hero-subtitle' class="subtitle-body-large  text-color-gradient-bg mb-6" <%= data_editables @editables['subtitle']  %>><%= sanitize @editables['subtitle'].value %></h2>

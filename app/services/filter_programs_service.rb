@@ -16,6 +16,9 @@ class FilterProgramsService
       skill_ids = Skill.where(slug: @params[:skill_ids]).pluck(:id)
       filtered_programs = filtered_programs.joins(:programs_skills).where('skill_id IN (?)', skill_ids)
     end
+    if @params[:language_id]
+      filtered_programs = filtered_programs.joins(:languages_programs).where('languages_programs.language_id': @params[:language_id])
+    end
     if @params[:language_ids].present?
       language_ids = Language.where(slug: @params[:language_ids]).pluck(:id)
       filtered_programs = filtered_programs.joins(:languages_programs).where('languages_programs.language_id IN (?)',

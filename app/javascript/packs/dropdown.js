@@ -1,18 +1,15 @@
-const initDropdown = () => {
-  const dropdownTriggers = document.getElementsByClassName('dropdown')
-  const watchDropdown = (trigger) => {
-    const target = document.getElementById(trigger.dataset.targetId)
-    trigger.addEventListener('mouseenter', () => {
-      target.classList.remove('hidden')
-    });
-    trigger.addEventListener('mouseleave', () => {
+const toggleDropdown = (event) => {
+  const dropDownMenus = document.getElementsByClassName('dropdown-menu');
+  const dropDownTarget = event.target.closest('.dropdown');
 
-      target.classList.add('hidden')
-    });
+  if (dropDownTarget) {
+    const dropDownMenu = document.getElementById(dropDownTarget.dataset.targetId)
+    dropDownMenu.classList.toggle('hidden')
+  } else {
+    for (let menu of dropDownMenus) {
+      menu.classList.add('hidden');
+    }
   }
-  Array.from(dropdownTriggers).forEach((trigger) => {
-    watchDropdown(trigger)
-  })
 }
 
-export { initDropdown };
+document.addEventListener('click', toggleDropdown);

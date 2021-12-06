@@ -13,6 +13,8 @@ class ApplicationController < ActionController::Base
   before_action :store_user_location!, if: :storable_location?
   before_action :masquerade!
   before_action :authenticate_user!
+  # unless admin !
+  before_action :set_skills, :set_languages
   helper :masquerades_url
 
   def after_sign_in_path_for(resource)
@@ -61,6 +63,14 @@ class ApplicationController < ActionController::Base
   end
 
   protected
+
+  def set_skills
+    @skills = Skill.joins(:programs_skills).uniq
+  end
+
+  def set_languages
+    @languages = Program.published_available_languages_cached(current_tenant)
+  end
 
   def check_admin_mode
     if !%w[sessions maintenances].include?(controller_name) && !current_user&.admin? && current_tenant.maintenance_mode

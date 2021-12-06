@@ -80,6 +80,12 @@ Rails.application.routes.draw do
   get '/profile', to: 'users#show', as: :profile
   resources :editable_fields, only: [:update]
   resources :programs, only: %i[index show]
+  resources :languages, only: :index do
+    resources :programs, only: :index
+  end
+  resources :skills, only: :index do
+    resources :programs, only: :index
+  end
   resources :tickets, only: :create
   match '/cart-checkout', to: 'cart_checkouts#create', via: %i[get post], as: :cart_checkouts
   match '/direct-checkout', to: 'direct_checkouts#create', via: %i[get post], as: :direct_checkouts

@@ -400,6 +400,11 @@ fr:
     attributes:
        <<: *commons
   menu:
+    categories:
+      browse_languages: Langues
+      browse_skills: Compétences
+      title: Catégories
+      view_more: Toutes les catégories
     contact_us: Nous contacter
     all_programs: Toutes les Formations
     skills: Catégories
@@ -622,7 +627,8 @@ fr:
       upcoming_tag: À venir
       index:
         filter_by_language: 'Filtrer par langues :'
-        featured_category: 'Formations en %{category}'
+        featured_category: 'Formations %{category}'
+        featured_language: 'Formations en'
         admin:
           no_programs:
             subtitle: Rendez-vous dans votre

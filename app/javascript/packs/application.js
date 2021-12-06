@@ -21,11 +21,11 @@ import 'medium-editor/dist/css/medium-editor.min.css';
 import 'flag-icon-css/css/flag-icons.min.css'
 import * as editor from './mediumEditor';
 import ContentEditable from './contentEditable';
-import { initDropdown } from './dropdown';
 require('./linkTargetBlankInRichText');
 require('./filterPrograms');
+require('./dropdown');
 
-document.addEventListener("turbolinks:load", function(event) {
+document.addEventListener("turbolinks:load", function (event) {
   history.scrollRestoration = 'manual'
   // editable images
   new ContentEditable('image').init();
