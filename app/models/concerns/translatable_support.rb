@@ -7,14 +7,10 @@ module TranslatableSupport
   class_methods do
     def fallback_config
       config = {}
-      available_locales_codes.each do |code|
+      Language::SUPPORTED.each do |code|
         config[code.to_sym] = ActsAsTenant.current_tenant.default_locale.to_sym
       end
       config
-    end
-
-    def available_locales_codes
-      ActsAsTenant.current_tenant&.available_languages_codes || []
     end
   end
 end
