@@ -401,8 +401,8 @@ fr:
        <<: *commons
   menu:
     categories:
-      browse_languages: Chercher par langue
-      browse_skills: Chercher par compétence
+      browse_languages: Langues
+      browse_skills: Compétences
       title: Catégories
       view_more: Toutes les catégories
     contact_us: Nous contacter

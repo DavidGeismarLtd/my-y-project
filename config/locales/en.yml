@@ -326,6 +326,8 @@ en:
        <<: *commons
   menu:
     categories:
+      browse_languages: Languages
+      browse_skills: Skills
       title: Categories
       view_more: View more
     contact_us: Contact
