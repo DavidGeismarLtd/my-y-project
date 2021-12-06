@@ -6,7 +6,7 @@
   <div class="z-40 bg-white py-4 px-2 hidden absolute top-14 rounded-b-md shadow-lg ring-gray-300 ring-1 ring-opacity-5 dropdown-menu" id="categories-items">
     <% if languages.any? %>
       <div class="mt-3 sm:px-3">
-        <h3 class='px-3 mb-2'><%= I18n.t('menu.categories.browse_languages') %></h3>
+        <h3 class='px-3 mb-2 uppercase border-b border-gray-200'><%= I18n.t('menu.categories.browse_languages') %></h3>
         <div class="grid md:grid-cols-3 py-2">
           <% languages.each do |language| %>
             <div class="text-base font-medium text-white">
@@ -20,7 +20,7 @@
     <% end %>
     <% if skills.any? %>
       <div class="mt-3 sm:px-3">
-        <h3 class='px-3 mb-2'><%= I18n.t('menu.categories.browse_skills') %></h3>
+        <h3 class='px-3 mb-2 uppercase border-b border-gray-200'><%= I18n.t('menu.categories.browse_skills') %></h3>
         <div class="grid md:grid-cols-3 py-2">
           <% skills.each do |skill| %>
             <div class="text-base font-medium text-white">
