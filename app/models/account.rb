@@ -81,6 +81,14 @@ class Account < ApplicationRecord
     shops.where(default: true).first
   end
 
+  def full_domain_with_protocol
+    "https://#{subdomain}.#{domain}"
+  end
+
+  def full_domain
+    "#{subdomain}.#{domain}"
+  end
+
   def email_recipient
     users.where(type: 'Manager', email_recipient: true).first
   end
