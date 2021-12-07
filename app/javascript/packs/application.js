@@ -31,5 +31,4 @@ document.addEventListener("turbolinks:load", function (event) {
   new ContentEditable('image').init();
   // editable content
   new ContentEditable('text').init();
-  initDropdown();
 });
