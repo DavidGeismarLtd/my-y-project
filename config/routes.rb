@@ -96,4 +96,5 @@ Rails.application.routes.draw do
   match '/add_to_cart', to: 'carts#add',  via: %i[get post], as: :add_to_cart
   match '/remove_from_cart', to: 'carts#remove', via: %i[get post], as: :remove_from_cart
   get '/cart', to: 'carts#show', as: :cart
+  get '/sitemap.xml', to: 'sitemaps#show'
 end
