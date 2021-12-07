@@ -1,5 +1,5 @@
 class ManagerValidator < ActiveModel::Validator
-  MAX_PER_ACCOUNT = 2
+  MAX_PER_ACCOUNT = 4
   MAX_PER_ACCOUNT_TEST = 10
   def validate(record)
     if Manager.count > max_admins_per_account
