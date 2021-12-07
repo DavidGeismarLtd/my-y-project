@@ -26,13 +26,9 @@ class ApplicationController < ActionController::Base
   end
 
   def switch_locale
-    session[current_tenant.name] = {} unless session[current_tenant.name]
-
-    session[current_tenant.name]['selected_language'] =
-      Language.find(params[:language_id]).code || current_tenant.default_locale
     redirect_to url_with_selected_locale(
-      request.referer,
-      session[current_tenant.name]['selected_language']
+      params[:current_url],
+      Language.find(params[:language_id]).code || current_tenant.default_locale
     )
   end
 

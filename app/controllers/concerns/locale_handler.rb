@@ -2,7 +2,10 @@
 module LocaleHandler
   extend ActiveSupport::Concern
   included do
-    around_action :set_locale
+    before_action(except: :switch_locale) do
+      redirect_to_referer_with_default_locale unless url_locale
+    end
+    around_action(:set_locale, except: :switch_locale)
   end
 
   protected
@@ -15,14 +18,14 @@ module LocaleHandler
   end
 
   def current_locale
-    url_locale || selected_language || current_tenant.default_locale
+    url_locale || current_tenant.default_locale
   end
 
   def url_locale
-    return unless params[:url_locale].present?
+    params[:url_locale] if params[:url_locale]&.match(/#{accepted_locales.join('|')}/)
+  end
 
-    return params[:url_locale] if params[:url_locale]&.match(/#{accepted_locales.join('|')}/)
-
+  def redirect_to_referer_with_default_locale
     redirect_to url_with_selected_locale(
       request.url,
       current_tenant.default_locale
@@ -31,9 +34,5 @@ module LocaleHandler
 
   def accepted_locales
     @accepted_locales ||= current_tenant.available_languages_codes
-  end
-
-  def selected_language
-    session.try(:[], current_tenant.name).try(:[], 'selected_language')
   end
 end

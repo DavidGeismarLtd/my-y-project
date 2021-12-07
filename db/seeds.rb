@@ -31,15 +31,10 @@ unless Rails.env.production?
 
   price = 100
   accounts = Rails.env.preview? ? %w[premium] : %w[basic premium]
-  fr_language = Language.create(
-    code: 'fr',
-    name: 'french'
-  )
+  # create class_method for fr and en
+  fr_language = Language.find_by_code('fr')
 
-  en_language = Language.create(
-    code: 'en',
-    name: 'english'
-  )
+  en_language = Language.find_by_code('en')
   accounts.each do |account_name|
     plan = Plan.create!(
       price: price,
@@ -97,9 +92,7 @@ unless Rails.env.production?
 
     Shop.create(
       account_id: account.id,
-      locale: ['fr', 'en'].sample,
       currency: 'EUR',
-      default: true,
     )
     PlansSubscription.create!(
       account_id: account.id,
@@ -244,9 +237,7 @@ unless Rails.env.production?
 
   Shop.create(
     account_id: main_account.id,
-    locale: 'fr',
     currency: 'EUR',
-    default: true,
   )
 
   super_admin.skip_confirmation!

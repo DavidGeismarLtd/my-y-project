@@ -24,8 +24,6 @@ class Shop < ApplicationRecord
   acts_as_tenant(:account)
   belongs_to :account
   has_many :payment_transactions, dependent: :destroy
-
-  validates :locale, uniqueness: { scope: :account_id }
   validates :currency, presence: true
   validate :prevent_update_currency_after_first_transaction, on: :update
   # Check how to do that

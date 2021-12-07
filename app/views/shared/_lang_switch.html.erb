@@ -7,7 +7,7 @@
   </div>
   <div id="header-lang-switch-dropdown" class="bg-white hidden absolute p-1" style='right: 8px;'>
     <% current_tenant.global_config.languages.reject { |language| language.code == I18n.locale.to_s }.each do |language| %>
-      <%= link_to switch_locale_path(language.id) do %>
+      <%= link_to switch_locale_path(language.id, current_url: request.url) do %>
         <span class="flag-icon flag-icon-<%= language.associated_country_code.downcase %>"></span>
       <% end %>
     <% end %>
