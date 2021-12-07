@@ -1,0 +1,19 @@
+# frozen_string_literal: true
+
+# TODO: add logs
+namespace :sitemaps do
+  desc 'Generate Sitemaps'
+  task generate: :environment do
+    Rake::Task["sitemap:refresh:no_ping"].execute
+    Account.find_each do |account|
+      sitemap_path = Rails.root.join('public', 'sitemaps', account.full_domain, 'sitemap.xml').to_s
+      Cloudinary::Uploader.upload(
+        sitemap_path,
+        folder: "sitemaps/",
+        public_id: "#{account.full_domain}_sitemap",
+        overwrite: true,
+        resource_type: "raw"
+       )
+    end
+  end
+end

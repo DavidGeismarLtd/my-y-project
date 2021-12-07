@@ -24,7 +24,7 @@ Account.find_each do |account|
     #
     # Add all programs:
     account.programs.publication_status_published.find_each do |program|
-      add program_path(program), lastmod: program.updated_at, changefreq: 'daily'
+      add program_path(program), lastmod: program.updated_at, changefreq: 'daily', priority: 1
     end
   end
 end
