@@ -1,7 +1,7 @@
 Account.find_each do |account|
   SitemapGenerator::Sitemap.default_host = account.full_domain_with_protocol
   SitemapGenerator::Sitemap.sitemaps_path = "sitemaps/#{account.full_domain}"
-  SitemapGenerator::Sitemap.create(compress: false) do
+  SitemapGenerator::Sitemap.create do
     # Put links creation logic here.
     #
     # The root path '/' and sitemap index file are added automatically for you.
