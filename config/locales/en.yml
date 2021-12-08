@@ -325,6 +325,7 @@ en:
     attributes:
        <<: *commons
   menu:
+    languages: Languages
     categories:
       courses_in: Courses in
       browse_languages: Languages

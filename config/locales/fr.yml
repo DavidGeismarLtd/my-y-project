@@ -408,6 +408,7 @@ fr:
       view_more: Toutes les catégories
     contact_us: Nous contacter
     all_programs: Toutes les Formations
+    languages: Langues
     skills: Catégories
     admin_space: Espace Admin
     trainings: formations
@@ -628,6 +629,7 @@ fr:
       upcoming_tag: À venir
       index:
         filter_by_language: 'Filtrer par langues :'
+        filter_by_skill: 'Filtrer par compétences :'
         featured_category: 'Formations %{category}'
         featured_language: 'Formations en'
         admin:

@@ -23,6 +23,9 @@ module.exports = {
           start: '#0575E6',
         }
       },
+      minHeight: {
+        50: '50rem',
+      },
       maxHeight: {
         '1/2': '50%',
         '1/4': '25%',

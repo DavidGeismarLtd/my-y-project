@@ -1,25 +1,28 @@
 <div id="header" class="flex items-center w-full py-8 shadow-xl h-12 lg:h-24 bg-white">
-  <div id="header-container" class="px-16 lg:px-24 w-full relative">
-    <div class="flex items-center justify-between">
+  <div id="header-container" class="px-4 md:px-16 lg:px-24 w-full relative">
+    <div class="flex items-center justify-between ">
       <div class="flex items-center">
         <%= link_to root_path do %>
-          <div class="w-24 lg:w-32" id='logo-header'>
-            <%= logo %>
+          <div id='logo-header'>
+            <%= logo(raw_transformation: 'h_66', class: 'hidden lg:block') %>
+            <%= logo(raw_transformation: 'h_46', class: 'lg:hidden') %>
           </div>
         <% end %>
         <% if @languages.count > 1 && @skills.present? %>
-          <%= render(
-              'shared/categories_menu',
-              languages: @languages,
-              skills: @skills
-            ) %>
+          <div class="lg:ml-12 lg:relative hidden lg:block">
+            <%= render(
+                'shared/categories_menu',
+                languages: @languages,
+                skills: @skills
+              ) %>
+          </div>
         <% end %>
       </div>
-      <% if (params[:skill]) || (params[:action] == 'show' && %w[programs carts].include?(params[:controller])) %>
+      <% if (@featured_skill || @featured_language) %>
         <%= link_to I18n.t('menu.all_programs'), programs_path, class: 'uppercase hidden md:block' %>
       <% end %>
-      <div class='lg:hidden'>
-        <%= link_to cart_path, class: 'mx-6' do %>
+      <div class='lg:hidden flex items-center'>
+        <%= link_to cart_path do %>
           <div class='cart relative'>
             <%= count_cart_items_tag %>
             <i class="fas fa-shopping-cart text-lg hover:bg-primary-as-text"></i>
@@ -27,7 +30,7 @@
         <% end %>
       </div>
       <div id="toggle-mobile-menu" class="lg:hidden cursor-pointer">
-        <i class="fas fa-bars text-md"></i>
+        <i class="fas fa-bars text-lg"></i>
       </div>
       <div class="hidden lg:flex justify-around items-center">
         <% if current_user&.admin?%>
@@ -56,15 +59,11 @@
               <%= render partial: 'shared/dropdown', locals: { partial_id: "account-items", items: account_items } %>
             </div>
           <% else %>
-            <%= link_to I18n.t('menu.login'), new_user_session_path, class: 'mr-4' %>
+            <%= link_to I18n.t('menu.login'), new_user_session_path, class: 'rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary' %>
           <% end %>
 
 
-          <%= link_to contact_path do %>
-            <div class='rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary'>
-              <%= I18n.t('menu.contact_us') %>
-            </div>
-          <% end %>
+          <%= link_to I18n.t('menu.contact_us'), contact_path, class: 'rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary' %>
         </div>
       </div>
     </div>
