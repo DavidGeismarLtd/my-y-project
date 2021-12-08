@@ -48,6 +48,7 @@ gem 'administrate-field-jsonb'
 gem 'wicked_pdf'
 
 gem 'wkhtmltopdf-binary'
+gem 'sitemap_generator'
 
 # Use Active Storage variant
 # gem 'image_processing', '~> 1.2'

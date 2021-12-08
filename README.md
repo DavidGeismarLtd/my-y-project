@@ -255,3 +255,9 @@ heroku run bundle exec rake accounts:create_account\["shop","davidgeismar+shop@y
 ##### Facebook
 - go to https://developers.facebook.com/apps/541923246948480/fb-login/settings/
 - In Valid OAuth Redirect URIs add https://subdomain.yunoo.io/auth/facebook/callback
+
+#### generating Sitemaps
+Using ```rake sitemap:refresh``` will notify Google and Bing to let them know that a new sitemap is available.
+To generate new sitemaps without notifying search engines, use ```rake sitemap:refresh:no_ping```
+
+<!-- invoquer -->

@@ -8,6 +8,7 @@
 #  domain                                :string           default("lvh.me")
 #  email                                 :string
 #  name                                  :string
+#  sitemap_url                           :string
 #  status                                :string           default("created")
 #  stripe_account_mode                   :string           default("live")
 #  stripe_payment_mode                   :string           default("test")
@@ -79,6 +80,14 @@ class Account < ApplicationRecord
 
   def default_shop
     shops.where(default: true).first
+  end
+
+  def full_domain_with_protocol
+    "https://#{subdomain}.#{domain}"
+  end
+
+  def full_domain
+    "#{subdomain}.#{domain}"
   end
 
   def email_recipient
