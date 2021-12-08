@@ -5,9 +5,10 @@ document.addEventListener("turbolinks:load", () => {
   const body = document.body;
   const heroPrograms = document.getElementById('hero-programs')
   const filterPrograms = (filterCache) => {
+    heroPrograms.classList.add('h-screen', 'overflow-hidden')
     heroPrograms.insertAdjacentHTML(
       'afterbegin',
-      `<div class="absolute bottom-0 right-0 left-0 top-0 bg-black opacity-75 flex items-center justify-center" style="z-index: 100;" id="body-filter">\
+      `<div class="absolute h-screen bottom-0 right-0 left-0 top-0 bg-black opacity-75 flex items-center justify-center" style="z-index: 100;" id="body-filter">\
         <i class="fas fa-spinner fa-spin text-4xl text-white font-bold" style="z-index: 150;"></i>\
       </div>\
       `
@@ -21,6 +22,7 @@ document.addEventListener("turbolinks:load", () => {
      .then(data => {
        window.scrollTo(0,0);
        programList.innerHTML = data
+       heroPrograms.classList.remove('h-screen', 'overflow-hidden')
        document.getElementById('body-filter').remove()
      })
   }

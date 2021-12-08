@@ -21,16 +21,18 @@
       <% if (@featured_skill || @featured_language) %>
         <%= link_to I18n.t('menu.all_programs'), programs_path, class: 'uppercase hidden md:block' %>
       <% end %>
-      <div class='lg:hidden flex items-center'>
-        <%= link_to cart_path do %>
-          <div class='cart relative'>
-            <%= count_cart_items_tag %>
-            <i class="fas fa-shopping-cart text-lg hover:bg-primary-as-text"></i>
-          </div>
-        <% end %>
-      </div>
-      <div id="toggle-mobile-menu" class="lg:hidden cursor-pointer">
-        <i class="fas fa-bars text-lg"></i>
+      <div class="lg:hidden flex items-center">
+        <div class='mr-6'>
+          <%= link_to cart_path do %>
+            <div class='cart relative'>
+              <%= count_cart_items_tag %>
+              <i class="fas fa-shopping-cart text-lg hover:bg-primary-as-text"></i>
+            </div>
+          <% end %>
+        </div>
+        <div id="toggle-mobile-menu" class="lg:hidden cursor-pointer">
+          <i class="fas fa-bars text-lg"></i>
+        </div>
       </div>
       <div class="hidden lg:flex justify-around items-center">
         <% if current_user&.admin?%>
