@@ -4,7 +4,7 @@
 namespace :sitemaps do
   desc 'Generate Sitemaps'
   task generate: :environment do
-    Rake::Task["sitemap:refresh:no_ping"].execute
+    Rake::Task[ENV['GENERATE_SITEMAPS_COMMAND']].execute
     Account.find_each do |account|
       sitemap_path = Rails.root.join('public', 'sitemaps', account.full_domain, 'sitemap.xml').to_s
       cloudinary_response = Cloudinary::Uploader.upload(
