@@ -90,6 +90,9 @@ Rails.application.configure do
   # Do not dump schema after migrations.
   config.active_record.dump_schema_after_migration = false
 
+  config.middleware.use CustomDomainCookie, '.yunoo.io'
+
+
   config.action_mailer.default_url_options = { host: 'http://app.yunoo.io/' }
 
   config.session_store :cookie_store, domain: '.yunoo.io'

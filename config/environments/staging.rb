@@ -92,6 +92,8 @@ Rails.application.configure do
 
   config.action_mailer.default_url_options = { host: 'http://app.yunoo-staging.com/' }
 
+  config.middleware.use CustomDomainCookie, '.yunoo-staging.com'
+
   config.session_store :cookie_store, key: 'yunoo_staging', :domain => '.yunoo-staging.com'
   # Inserts middleware to perform automatic connection switching.
   # The `database_selector` hash is used to pass options to the DatabaseSelector
