@@ -38,7 +38,7 @@
       <div class="absolute top-0 left-0 right-0 bottom-0 bg-gradient-to-b from-gradient-start to-gradient-end z-0"></div>
     </section>
     <div id="program-list" class='transition-all duration-300 ease-in-out'>
-      <%= render partial: 'programs/collection', locals: { programs: @programs } %>
+      <%= render 'programs/collection', programs: @programs %>
     </div>
   </div>
 </div>

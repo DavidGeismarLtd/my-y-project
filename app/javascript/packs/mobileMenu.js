@@ -6,8 +6,7 @@ document.addEventListener("turbolinks:load", function() {
   if (mobileMenu) {
     toggleMobileMenu.addEventListener("click", () => {
       if (mobileMenu.classList.contains('max-h-0')) {
-        mobileMenu.classList.remove('overflow-hidden')
-        mobileMenu.classList.remove('max-h-0');
+        mobileMenu.classList.remove('overflow-hidden', 'max-h-0')
         mobileMenu.style.maxHeight = mobileMenu.scrollHeight + "px";
       } else {
         mobileMenu.classList.add('overflow-hidden')

@@ -50,7 +50,7 @@
     </div>
 
     <div class='flex mt-6'>
-      <% program.programs_skills.includes([:skill]).visible.each_with_index do |program_skill, index| %>
+      <% program.visible_program_skills.each_with_index do |program_skill, index| %>
           <%= render partial: 'shared/tag', locals: { index: index, skill: program_skill.skill, klasses: 'px-3 active-tag text-sm' } %>
       <% end %>
     </div>

@@ -1,5 +1,5 @@
 module AppStylesHelper
-  def logo(options = {})
+  def logo(options = { raw_transformation: 'h_96' })
     if app_styles&.app_logo&.attached?
       cl_image_tag(app_styles.app_logo.key, options)
     else

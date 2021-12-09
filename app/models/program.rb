@@ -106,7 +106,7 @@ class Program < ApplicationRecord
   scope :with_product, -> { joins(:products) }
 
   def visible_program_skills
-    programs_skills.visible.includes([:skill])
+    @visible_program_skills ||= programs_skills.visible.includes([:skill])
   end
 
   def limit_arguments
