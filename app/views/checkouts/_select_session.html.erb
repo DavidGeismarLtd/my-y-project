@@ -9,8 +9,6 @@
         ), class: 'text-md sm:text-base text-center', id: 'session-select' %>
       </div>
       <div class="session-prices">
-
-
         <% program.sessions_with_future_end_date_with_products.each do |session| %>
           <div class='hidden session-price w-full text-center' id="product-<%= session.products.last.id %>-session-<%= session.id %>">
             <div><%= I18n.t('views.programs.show.select_session.price') %> : <span class='text-brand-500 text-md'><%= format_session_price(session.products.last.price) %></span></div>

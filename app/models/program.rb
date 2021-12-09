@@ -89,7 +89,7 @@ class Program < ApplicationRecord
   has_many :session_with_earliest_future_end_date, lambda {
                                                      future_end_date.order("lms_data ->'endDate' ASC".arel_sql)
                                                    }, class_name: 'Session'
-  has_many :future_end_date_session_min_price, -> { with_products_by_price_asc }, class_name: 'Session'
+  has_many :future_end_date_session_min_price, -> { future_end_date.with_products_by_price_asc }, class_name: 'Session'
   has_many :sessions_with_future_end_date, lambda {
                                              future_end_date.includes(:program, { arguments_sessions: :arguments })
                                            }, class_name: 'Session'
@@ -297,7 +297,7 @@ class Program < ApplicationRecord
 
   def starting_price
     min_price_session = future_end_date_session_min_price.first
-    min_price_session.present? ? min_price_session : price
+    min_price_session.present? ? min_price_session.products.last.price : price
   end
 
   def present_publication_status
