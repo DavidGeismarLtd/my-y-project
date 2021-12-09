@@ -18,7 +18,7 @@ class FilterProgramsService
 
     if @params[:skill_ids].present?
       skill_ids = Skill.where(slug: @params[:skill_ids]).pluck(:id)
-      filtered_programs = filtered_programs.joins(:programs_skills).where('skill_id IN (?)', skill_ids)
+      filtered_programs = filtered_programs.joins(:visible_programs_skills).where('skill_id IN (?)', skill_ids)
     end
 
     if @params[:language_id]
@@ -28,7 +28,7 @@ class FilterProgramsService
 
     if @params[:skill_id]
       skill_id = Skill.friendly.find(@params[:skill_id]).id
-      filtered_programs = filtered_programs.joins(:programs_skills).where('programs_skills.skill_id': skill_id)
+      filtered_programs = filtered_programs.joins(:visible_programs_skills).where('programs_skills.skill_id': skill_id)
     end
 
     if @params[:language_ids].present?
