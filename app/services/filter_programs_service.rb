@@ -4,14 +4,18 @@ class FilterProgramsService
   end
 
   def perform
-    filtered_programs = Program.visible.includes([
-                                                   { image_cover_attachment: :blob },
-                                                   { author: { avatar_attachment: :blob } },
-                                                   :image_cover_attachment,
-                                                   :languages_programs,
-                                                   :languages,
-                                                   :author
-                                                 ])
+    filtered_programs = Program
+                        .visible
+                        .includes([
+                                    { image_cover_attachment: :blob },
+                                    { author: { avatar_attachment: :blob } },
+                                    :image_cover_attachment,
+                                    :visible_programs_skills,
+                                    :languages_programs,
+                                    :languages,
+                                    :author
+                                  ])
+
     if @params[:skill_ids].present?
       skill_ids = Skill.where(slug: @params[:skill_ids]).pluck(:id)
       filtered_programs = filtered_programs.joins(:programs_skills).where('skill_id IN (?)', skill_ids)

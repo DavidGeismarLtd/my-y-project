@@ -14,8 +14,8 @@
     <div class="p-6 sm:p-8">
       <div class="flex">
         <% ceil = program.session_subscription_mode_selectable? ? 2 : 3 %>
-        <% program.visible_program_skills.limit(ceil).each_with_index do |program_skill, index| %>
-            <%= render partial: 'shared/tag', locals: { skill: program_skill.skill, klasses: 'px-2 mb-1 active-tag text-xsm whitespace-no-wrap', index: index } %>
+        <% program.visible_programs_skills.first(ceil).each_with_index do |program_skill, index| %>
+           <%= render partial: 'shared/tag', locals: { skill: program_skill.skill, klasses: 'px-2 mb-1 active-tag text-xsm whitespace-no-wrap', index: index } %>
         <% end %>
       </div>
 

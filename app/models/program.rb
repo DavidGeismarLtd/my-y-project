@@ -67,6 +67,7 @@ class Program < ApplicationRecord
   has_many :courses_programs, dependent: :destroy
   has_many :courses, through: :courses_programs
   has_many :programs_skills, dependent: :destroy
+  has_many :visible_programs_skills, -> { visible }, class_name: 'ProgramsSkill'
   has_many :skills, through: :programs_skills
   has_many :languages_programs, dependent: :destroy
   has_many :languages, through: :languages_programs
@@ -104,10 +105,6 @@ class Program < ApplicationRecord
   }
   scope :visible, -> { where(publication_status: %w[published upcoming]) }
   scope :with_product, -> { joins(:products) }
-
-  def visible_program_skills
-    @visible_program_skills ||= programs_skills.visible.includes([:skill])
-  end
 
   def limit_arguments
     if arguments.count > 4
