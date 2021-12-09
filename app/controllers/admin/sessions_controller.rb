@@ -61,7 +61,7 @@ module Admin
         .includes([:program])
         .future_end_date
         .order(:program_id)
-        .order("lms_data ->'startDate'")
+        .order("lms_data ->'startDate'".arel_sql)
     end
 
     def valid_action?(name, resource = resource_class)

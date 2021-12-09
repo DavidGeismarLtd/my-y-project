@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_12_03_182531) do
+ActiveRecord::Schema.define(version: 2021_12_07_155753) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -22,11 +22,12 @@ ActiveRecord::Schema.define(version: 2021_12_03_182531) do
     t.string "subdomain"
     t.integer "account_owner_id"
     t.string "email"
-    t.string "domain", default: "lvh.me"
+    t.string "domain", default: "yunoo.io"
     t.string "status", default: "created"
     t.string "stripe_payment_mode", default: "test"
     t.string "stripe_account_mode", default: "live"
     t.string "yunoo_google_analytics_measurement_id"
+    t.string "sitemap_url"
     t.index ["account_owner_id"], name: "index_accounts_on_account_owner_id"
     t.index ["subdomain", "domain"], name: "index_accounts_on_subdomain_and_domain", unique: true
   end
@@ -127,7 +128,7 @@ ActiveRecord::Schema.define(version: 2021_12_03_182531) do
     t.text "bio"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.string "email", default: "pedagogie@yunoo.com"
+    t.string "email", default: "pedagogie@ecommerce-premium.com"
     t.boolean "featured", default: false
     t.bigint "account_id", null: false
     t.index ["account_id"], name: "index_authors_on_account_id"
@@ -184,22 +185,6 @@ ActiveRecord::Schema.define(version: 2021_12_03_182531) do
     t.bigint "account_id", null: false
     t.index ["account_id"], name: "index_editable_fields_on_account_id"
     t.index ["page_id"], name: "index_editable_fields_on_page_id"
-  end
-
-  create_table "flipper_features", force: :cascade do |t|
-    t.string "key", null: false
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-    t.index ["key"], name: "index_flipper_features_on_key", unique: true
-  end
-
-  create_table "flipper_gates", force: :cascade do |t|
-    t.string "feature_key", null: false
-    t.string "key", null: false
-    t.string "value"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-    t.index ["feature_key", "key", "value"], name: "index_flipper_gates_on_feature_key_and_key_and_value", unique: true
   end
 
   create_table "global_configs", force: :cascade do |t|
@@ -378,7 +363,7 @@ ActiveRecord::Schema.define(version: 2021_12_03_182531) do
     t.text "goals"
     t.string "publication_status", default: "draft"
     t.date "upcoming_date"
-    t.string "session_subscription_mode", default: "sliding"
+    t.string "session_subscription_mode", default: "unique"
     t.integer "program_recommandation_id"
     t.bigint "account_id", null: false
     t.jsonb "default_lms_image", default: "{}", null: false

@@ -59,6 +59,14 @@ class Program < ApplicationRecord
   acts_as_tenant(:account)
   belongs_to :account
   include Lms::Program
+  store_accessor :lms_data, :name, :elements
+
+  has_and_belongs_to_many :arguments
+  has_one_attached :image_cover
+  has_one_attached :og_image
+  belongs_to :program_recommandation, foreign_key: :program_recommandation_id, class_name: 'Program', optional: true
+  belongs_to :author, optional: true
+
   has_many :products, as: :item, dependent: :destroy
   has_many :group_items, as: :item, dependent: :destroy
   has_many :tickets, dependent: :nullify
@@ -71,22 +79,44 @@ class Program < ApplicationRecord
   has_many :skills, through: :programs_skills
   has_many :languages_programs, dependent: :destroy
   has_many :languages, through: :languages_programs
-  belongs_to :program_recommandation, foreign_key: :program_recommandation_id, class_name: 'Program', optional: true
+
+  has_many :sessions_with_future_start_date, lambda {
+                                               future_start_date.includes([:program, { arguments_sessions: :arguments }])
+                                             }, class_name: 'Session'
+  has_many :session_with_earliest_future_start_date, lambda {
+                                                       future_start_date.order("lms_data ->'startDate' ASC".arel_sql)
+                                                     }, class_name: 'Session'
+  has_many :session_with_earliest_future_end_date, lambda {
+                                                     future_end_date.order("lms_data ->'endDate' ASC".arel_sql)
+                                                   }, class_name: 'Session'
+  has_many :future_end_date_session_min_price, -> { future_end_date.with_products_by_price_asc }, class_name: 'Session'
+  has_many :sessions_with_future_end_date, lambda {
+                                             future_end_date.includes(:program, { arguments_sessions: :arguments })
+                                           }, class_name: 'Session'
+  has_many :sessions_with_future_end_date_with_products, -> { future_end_date_with_products }, class_name: 'Session'
+  has_many :sessions_with_future_end_date_without_products, lambda {
+                                                              future_end_date_without_products
+                                                            }, class_name: 'Session'
+
+  scope :featured, lambda {
+    visible.where(featured: true)
+  }
+  scope :visible, -> { where(publication_status: %w[published upcoming]) }
+  scope :with_product, -> { joins(:products) }
+
   enum publication_status: { published: 'published', upcoming: 'upcoming', draft: 'draft' },
        _prefix: :publication_status
   enum session_subscription_mode: { sliding: 'sliding', unique: 'unique', selectable: 'selectable' },
        _prefix: :session_subscription_mode
+
   validates :publication_status, inclusion: { in: publication_statuses.keys }
   validates_with EmbeddedVideoValidator
   validate :limit_arguments
-  has_and_belongs_to_many :arguments
-  has_one_attached :image_cover
-  has_one_attached :og_image
-  belongs_to :author, optional: true
   validates :image_cover, content_type: %i[png jpg jpeg], size: {
     less_than: 1.megabytes,
     message: I18n.t('activerecord.errors.models.file_size_to_big')
   }
+
   with_options(on: %i[published upcoming]) do |published|
     published.validates :duration_in_hours, presence: true
     published.validates_length_of :headline, minimum: 5, maximum: 200, allow_blank: false
@@ -99,12 +129,10 @@ class Program < ApplicationRecord
   with_options(on: %i[import draft published upcoming]) do |at_import|
     at_import.validates :yunoo_title, :author, presence: true
   end
-  store_accessor :lms_data, :name, :elements
-  scope :featured, lambda {
-    visible.where(featured: true)
-  }
-  scope :visible, -> { where(publication_status: %w[published upcoming]) }
-  scope :with_product, -> { joins(:products) }
+
+  def active_product
+    @active_product ||= products.last
+  end
 
   def limit_arguments
     if arguments.count > 4
@@ -129,14 +157,6 @@ class Program < ApplicationRecord
     elsif duration_in_minutes == 1
       'minute'
     end
-  end
-
-  def future_sessions
-    sessions.future_end_date
-  end
-
-  def active_product
-    products&.last
   end
 
   # SEO defaults chosen based on https://www.thoughtshift.co.uk/pimp-my-serp-are-open-graph-og-tags-more-important-than-meta-data/
@@ -206,6 +226,20 @@ class Program < ApplicationRecord
       direct_or_future_sessions_product?
   end
 
+  def session_subscription_auto_with_no_product?
+    active_product.nil? && session_subscription_mode_auto?
+  end
+
+  def show_price?
+    case session_subscription_mode.to_sym
+    when :sliding, :unique
+      products.last.present?
+    when :selectable
+      (products.last.present? && open_for_registrations_session.present?) ||
+        future_sessions_with_product?
+    end
+  end
+
   def direct_or_future_sessions_product?
     case session_subscription_mode.to_sym
     when :sliding, :unique
@@ -217,7 +251,7 @@ class Program < ApplicationRecord
   end
 
   def direct_product_with_open_session?
-    active_product.present? &&
+    products.last.present? &&
       open_for_registrations_session.present?
   end
 
@@ -232,48 +266,25 @@ class Program < ApplicationRecord
   end
 
   def open_for_registrations_session
-    case session_subscription_mode.to_sym
-    when :sliding
-      sessions
-        .future_start_date
-        .min_by(&:startDate)
-    when :unique
-      sessions
-        .future_end_date
-        .min_by(&:startDate)
-    when :selectable
-      sessions
-        .future_end_date
-        .includes(%i[arguments_sessions arguments])
-        .min_by(&:startDate)
-    end
+    @open_for_registrations_session ||=
+      case session_subscription_mode.to_sym
+      when :sliding
+        session_with_earliest_future_start_date&.first
+      when :unique, :selectable
+        session_with_earliest_future_end_date&.first
+      end
   end
 
   def open_for_registrations_sessions
-    case session_subscription_mode.to_sym
-    when :sliding
-      sessions
-        .future_start_date
-        .min_by(&:startDate)
-        .to_a
-    when :unique
-      sessions
-        .future_end_date
-        .min_by(&:startDate)
-        .to_a
-    when :selectable
-      # if program has active product
-      # by default session take the product of the program
-      if active_product
-        sessions
-          .future_end_date
-      else
-        # if it doesnt only select session with active_product
-        sessions
-          .future_end_date
-          .select(&:active_product)
+    @open_for_registrations_sessions ||=
+      case session_subscription_mode.to_sym
+      when :sliding
+        session_with_earliest_future_start_date.to_a
+      when :unique
+        session_with_earliest_future_end_date.to_a
+      when :selectable
+        sessions_with_future_end_date.includes(:products)
       end
-    end
   end
 
   def price
@@ -285,17 +296,18 @@ class Program < ApplicationRecord
   end
 
   def future_sessions_with_product?
-    case session_subscription_mode.to_sym
-    when :sliding
-      sessions.future_start_date.joins(:products).present?
-    when :unique, :selectable
-      sessions.future_end_date.joins(:products).present?
-    end
+    @future_sessions_with_product ||=
+      case session_subscription_mode.to_sym
+      when :sliding
+        sessions_with_future_start_date.joins(:products).present?
+      when :unique, :selectable
+        sessions_with_future_end_date.joins(:products).present?
+      end
   end
 
   def starting_price
-    min_price_session = lowest_price_sessions
-    min_price_session.present? ? min_price_session : price
+    min_price_session = future_end_date_session_min_price.first
+    min_price_session.present? ? min_price_session.products.last.price : price
   end
 
   def present_publication_status
@@ -332,12 +344,5 @@ class Program < ApplicationRecord
         I18n.t "activerecord.attributes.program.session_subscription_modes.#{k}"
       end
     end
-  end
-
-  # remove free
-  def lowest_price_sessions
-    sessions.map do |session|
-      session&.active_product&.price
-    end.compact.min
   end
 end

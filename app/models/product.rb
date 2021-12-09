@@ -22,6 +22,7 @@ class Product < ApplicationRecord
   acts_as_tenant(:account)
   belongs_to :account
   belongs_to :item, polymorphic: true
+  has_many :future_sessions, -> { future_end_date }, class_name: 'Session'
   scope :for_sale, -> { where(deprecated: false) }
 
   def deprecate_predecessors

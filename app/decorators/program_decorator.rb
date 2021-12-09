@@ -55,7 +55,7 @@ class ProgramDecorator < Draper::Decorator
   end
 
   def program_price_format
-    return 'NA' if (active_product.nil? && session_subscription_mode_auto?) || starting_price.is_a?(String)
+    return 'NA' unless show_price?
 
     if session_subscription_mode_selectable?
       return "#{I18n.t('views.programs.price.starting_from')} #{humanized_money_with_symbol(starting_price)}"
@@ -64,10 +64,10 @@ class ProgramDecorator < Draper::Decorator
     humanized_money_with_symbol price
   end
 
-  def program_cta(klasses, html_id, cart_session)
+  def program_cta(klasses, html_id, current_cart_has_product)
     return program_upcoming_cta if upcoming?
 
-    return program_session_selectable_cta(cart_session, klasses) if selectable?
+    return program_session_selectable_cta(current_cart_has_product, klasses) if selectable?
 
     program_buy_cta(klasses, html_id)
   end
@@ -133,10 +133,9 @@ class ProgramDecorator < Draper::Decorator
     end
   end
 
-  def program_session_selectable_cta(cart_session, klasses = nil)
+  def program_session_selectable_cta(current_cart_has_product, klasses = nil)
     # checking if one of the session was added to the cart already
-    product_id = cart_session ? (cart_session&.pluck('product_id') & sessions.map { |s| s.active_product.id.to_s }).first : nil
-    if product_id
+    if current_cart_has_product
       h.link_to(
         I18n.t('ctas.cart.access'),
         h.cart_path,

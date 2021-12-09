@@ -63,6 +63,10 @@ class ApplicationController < ActionController::Base
 
   protected
 
+  def set_currency
+    ActsAsTenant.current_tenant&.shops&.first&.currency
+  end
+
   def set_skills
     @skills = Skill
               .joins(programs_skills: :program)

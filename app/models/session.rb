@@ -36,8 +36,14 @@ class Session < ApplicationRecord
   scope :future_end_date, -> { where('(sessions.lms_data::jsonb->> ?) > ?', 'endDate', Time.now) }
   scope :passed, -> { where('(sessions.lms_data::jsonb->> ?) < ?', 'startDate', Time.now) }
   scope :unlimited_user, -> { where('sessions.lms_data @> ?', '{"hasUserLimit": false}') }
+  scope :with_product, -> { includes(:arguments).joins(:products) }
   scope :open_for_new_registrations, -> { future_start_date }
-  scope :with_product, -> { joins(:products) }
+  scope :with_products, -> { joins(:products) }
+  scope :with_products_by_price_asc, -> { with_products.order('products.price_cents ASC') }
+  scope :without_products, -> { includes(:arguments).where.missing(:products) }
+  scope :future_end_date_with_products, -> { future_end_date.with_products }
+  scope :future_end_date_with_products_price_asc, -> { future_end_date.with_products_by_price_asc }
+  scope :future_end_date_without_products, -> { future_end_date.without_products }
   delegate :image_cover, to: :program
   def yunoo_title
     "Session - #{Date.parse(startDate).strftime('%d/%m/%Y')} - #{Date.parse(endDate).strftime('%d/%m/%Y')} - #{program.yunoo_title}"
