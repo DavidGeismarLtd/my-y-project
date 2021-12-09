@@ -22,6 +22,7 @@ class ProgramsController < ApplicationController
                                   { image_cover_attachment: :blob },
                                   { author: { avatar_attachment: :blob } },
                                   :sessions,
+                                  :products,
                                   :author,
                                   :arguments,
                                   :languages
