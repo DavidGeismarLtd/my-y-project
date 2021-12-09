@@ -1,12 +1,12 @@
 module SessionsHelper
-  def sessions_select(sessions)
-    sessions.map do |session|
+  def sessions_select(program)
+    program.open_for_registrations_sessions.map do |session|
       [
         present_session_date_range(
           session.lms_data['startDate'],
           session.lms_data['endDate']
         ),
-        "product-#{session.active_product&.id}-session-#{session.id}"
+        "product-#{session.products.last&.id || program.id}-session-#{session.id}"
       ]
     end
   end

@@ -27,6 +27,7 @@ class ProgramsController < ApplicationController
                                   :arguments,
                                   :languages
                                 ]).find(params[:id]).decorate
+    @visible_program_skills = @program.visible_program_skills
     @recommendation = @program.program_recommandation&.decorate
   end
 

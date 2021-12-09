@@ -30,7 +30,7 @@
         <% end %>
       </div>
       <div class='flex mb-4'>
-        <% @program.programs_skills.includes([:skill]).visible.each_with_index do |program_skill, index| %>
+        <% @visible_program_skills.each_with_index do |program_skill, index| %>
           <%= render partial: 'shared/tag', locals: { skill: program_skill.skill, klasses: 'px-3 active-tag text-sm', index: index  } %>
         <% end %>
       </div>
@@ -163,7 +163,7 @@
   <%= render partial: 'components/select_session_modal',
     locals: {
       # array of sessions
-      sessions: @program.open_for_registrations_sessions
+      program: @program
     } %>
 <% end %>
 

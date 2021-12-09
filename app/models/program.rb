@@ -131,12 +131,24 @@ class Program < ApplicationRecord
     end
   end
 
-  def future_sessions
-    sessions.future_end_date
+  def sessions_with_future_start_date
+    @sessions_with_future_start_date ||= sessions.future_start_date
+  end
+
+  def sessions_with_earliest_future_start_date
+    @sessions_with_earliest_future_start_date ||= sessions_with_future_start_date.min_by(&:startDate)
+  end
+
+  def sessions_with_earliest_future_end_date
+    @sessions_with_earliest_future_end_date ||= sessions_with_future_end_date.min_by(&:startDate)
+  end
+
+  def sessions_with_future_end_date
+    @sessions_with_future_end_date ||= sessions.future_end_date
   end
 
   def active_product
-    products&.last
+    @active_product ||= products&.last
   end
 
   # SEO defaults chosen based on https://www.thoughtshift.co.uk/pimp-my-serp-are-open-graph-og-tags-more-important-than-meta-data/
@@ -206,6 +218,10 @@ class Program < ApplicationRecord
       direct_or_future_sessions_product?
   end
 
+  def session_subscription_auto_with_no_product?
+    active_product.nil? && session_subscription_mode_auto?
+  end
+
   def direct_or_future_sessions_product?
     case session_subscription_mode.to_sym
     when :sliding, :unique
@@ -232,48 +248,29 @@ class Program < ApplicationRecord
   end
 
   def open_for_registrations_session
-    case session_subscription_mode.to_sym
-    when :sliding
-      sessions
-        .future_start_date
-        .min_by(&:startDate)
-    when :unique
-      sessions
-        .future_end_date
-        .min_by(&:startDate)
-    when :selectable
-      sessions
-        .future_end_date
-        .includes(%i[arguments_sessions arguments])
-        .min_by(&:startDate)
-    end
+    @open_for_registrations_session ||=
+      case session_subscription_mode.to_sym
+      when :sliding
+        sessions_with_earliest_future_start_date
+      when :unique
+        sessions_with_earliest_future_end_date
+      when :selectable
+        sessions_with_future_end_date
+      .min_by(&:startDate)
+      end
   end
 
   def open_for_registrations_sessions
-    case session_subscription_mode.to_sym
-    when :sliding
-      sessions
-        .future_start_date
-        .min_by(&:startDate)
-        .to_a
-    when :unique
-      sessions
-        .future_end_date
-        .min_by(&:startDate)
-        .to_a
-    when :selectable
-      # if program has active product
-      # by default session take the product of the program
-      if active_product
-        sessions
-          .future_end_date
-      else
-        # if it doesnt only select session with active_product
-        sessions
-          .future_end_date
-          .select(&:active_product)
+    @open_for_registrations_sessions ||=
+      case session_subscription_mode.to_sym
+      when :sliding
+        sessions_with_earliest_future_start_date.to_a
+      when :unique
+        sessions_with_earliest_future_end_date
+      .to_a
+      when :selectable
+        sessions_with_future_end_date.includes(:products)
       end
-    end
   end
 
   def price
@@ -285,12 +282,13 @@ class Program < ApplicationRecord
   end
 
   def future_sessions_with_product?
-    case session_subscription_mode.to_sym
-    when :sliding
-      sessions.future_start_date.joins(:products).present?
-    when :unique, :selectable
-      sessions.future_end_date.joins(:products).present?
-    end
+    @future_sessions_with_product ||=
+      case session_subscription_mode.to_sym
+      when :sliding
+        sessions_with_future_start_date.joins(:products).present?
+      when :unique, :selectable
+        sessions_with_future_end_date.joins(:products).present?
+      end
   end
 
   def starting_price
@@ -334,10 +332,15 @@ class Program < ApplicationRecord
     end
   end
 
+  def products_for_future_sessions
+    @products_for_future_sessions ||= Product.where(
+      item_type: 'Session',
+      item_id: sessions_with_future_end_date.pluck(:id)
+    )
+  end
+
   # remove free
   def lowest_price_sessions
-    sessions.map do |session|
-      session&.active_product&.price
-    end.compact.min
+    products_for_future_sessions.min_by(:price)
   end
 end

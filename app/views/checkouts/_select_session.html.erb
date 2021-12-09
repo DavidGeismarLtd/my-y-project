@@ -5,11 +5,11 @@
       </div>
       <div class="">
         <%= select_tag "checkout[product_id]", options_for_select(
-          sessions_select(sessions)
+          sessions_select(program)
         ), class: 'text-md sm:text-base text-center', id: 'session-select' %>
       </div>
       <div class="session-prices">
-        <% sessions.each do |session| %>
+        <% program.open_for_registrations_sessions.each do |session| %>
           <div class='hidden session-price w-full text-center' id="product-<%= session.active_product&.id %>-session-<%= session.id %>">
             <div><%= I18n.t('views.programs.show.select_session.price') %> : <span class='text-brand-500 text-md'><%=  session_price(session) %></span></div>
             <div class="mt-4  flex flex-col items-center">
