@@ -12,9 +12,9 @@
   </div>
   <div>
     <%= @program.program_cta(
-    'm-4',
-    'buy-cta-mobile',
-    session["cart_#{current_tenant.id}"]
+      'm-4',
+      'buy-cta-mobile',
+      @current_cart_has_product
     ) %>
   </div>
 </div>
@@ -30,7 +30,7 @@
         <% end %>
       </div>
       <div class='flex mb-4'>
-        <% @visible_program_skills.each_with_index do |program_skill, index| %>
+        <% @program.visible_program_skills.each_with_index do |program_skill, index| %>
           <%= render partial: 'shared/tag', locals: { skill: program_skill.skill, klasses: 'px-3 active-tag text-sm', index: index  } %>
         <% end %>
       </div>
@@ -74,14 +74,14 @@
                 <%= argument.description %>
               </div>
             </div>
-        <% end %>
+          <% end %>
         </div>
         <div class="z-10 relative">
           <div class='mb-4'>
             <%= @program.cart_cta(session["cart_#{current_tenant.id}"]) %>
           </div>
           <div>
-            <%= @program.program_cta('inline-block mb-4', 'buy-cta-desktop', session["cart_#{current_tenant.id}"]) %>
+            <%= @program.program_cta('inline-block mb-4', 'buy-cta-desktop', @current_cart_has_product) %>
           </div>
           <a href='#' data-target-id="program-callback-modal" class="open-modal text-color-gradient-bg inline-block w-full text-center text-lg"><%= I18n.t('views.programs.show.callback_cta') %></a>
         </div>

@@ -25,9 +25,29 @@ class ProgramsController < ApplicationController
                                   :products,
                                   :author,
                                   :arguments,
-                                  :languages
-                                ]).find(params[:id]).decorate
-    @visible_program_skills = @program.visible_program_skills
+                                  :languages,
+                                  :products,
+                                  :session_with_earliest_future_start_date,
+                                  :session_with_earliest_future_end_date,
+                                  :sessions_with_future_end_date_with_products,
+                                  :sessions_with_future_end_date_without_products,
+                                  :future_end_date_session_min_price
+                                ]).find(params[:id])
+
+    @program = @program.decorate
+    @is_present_in_cart = false
+    products_from_future_sessions_ids = Product.where(
+      item_type: 'Session',
+      item_id: @program.sessions_with_future_end_date_with_products.pluck(:id)
+    ).pluck(:id)
+
+    product_from_program_id = Product.find_by(
+      item_type: 'Program',
+      item_id: @program.id
+    ).id
+
+    product_ids_in_cart = session["cart_#{current_tenant.id}"].pluck('product_id')
+    @current_cart_has_product = (product_ids_in_cart & (products_from_future_sessions_ids + [product_from_program_id.to_s]).uniq.compact).count.positive?
     @recommendation = @program.program_recommandation&.decorate
   end
 

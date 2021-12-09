@@ -1,12 +1,21 @@
 module SessionsHelper
   def sessions_select(program)
-    program.open_for_registrations_sessions.map do |session|
+    program.sessions_with_future_end_date_with_products.map do |session|
       [
         present_session_date_range(
           session.lms_data['startDate'],
           session.lms_data['endDate']
         ),
-        "product-#{session.products.last&.id || program.id}-session-#{session.id}"
+        "product-#{session.products.last.id}-session-#{session.id}"
+      ]
+    end
+    program.sessions_with_future_end_date_without_products.map do |session|
+      [
+        present_session_date_range(
+          session.lms_data['startDate'],
+          session.lms_data['endDate']
+        ),
+        "product-#{program.products.last.id}-session-#{session.id}"
       ]
     end
   end
@@ -23,9 +32,9 @@ module SessionsHelper
   end
 
   # can a product be free ???
-  def session_price(session)
-    return session.price if session.price == 'NA'
+  def format_session_price(price)
+    return price if price == 'NA'
 
-    humanized_money_with_symbol session.price
+    humanized_money_with_symbol price
   end
 end

@@ -47,6 +47,7 @@ class CartsController < ApplicationController
       # TODO: change how this works :( should be completely rethought to handle default program price
       params[:checkout]['product_id'] = product_id
       params[:checkout]['session_id'] = session_id
+      binding.pry
     end
     params[:checkout].permit(%i[product_id session_id]).to_h.symbolize_keys
   end
