@@ -1,0 +1,20 @@
+<div class="hidden lg:col-span-1 lg:flex lg:flex-col lg:px-12 lg:py-8 lg:shadow-lg">
+  <div class="sticky top-0">
+    <div class="border-b border-gray-200 text-center">
+      <h4 class='text-md font-bold pb-2'><%= I18n.t('views.programs.index.filter_by_skill') %></h4>
+    </div>
+    <div class="max-h-96 overflow-y-auto mt-2">
+      <div class="flex flex-col">
+        <%= render 'skill_filters', skills: skills %>
+      </div>
+    </div>
+    <div class="border-b border-gray-200 text-center">
+      <h4 class='text-md font-bold pb-2'><%= I18n.t('views.programs.index.filter_by_language') %></h4>
+    </div>
+    <div class="max-h-64 overflow-y-auto mt-2"">
+      <div class="flex flex-col">
+        <%= render 'language_filters', languages: languages %>
+      </div>
+    </div>
+  </div>
+</div>

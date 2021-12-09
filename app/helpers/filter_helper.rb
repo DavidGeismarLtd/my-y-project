@@ -4,4 +4,8 @@ module FilterHelper
 
     filter_ids.include?(filter.slug) ? 'active' : ''
   end
+
+  def filters_present?
+    @skills.present? || @languages.count > 1
+  end
 end

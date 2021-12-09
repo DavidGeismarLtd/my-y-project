@@ -1,6 +1,9 @@
 module.exports = {
   theme: {
     extend: {
+      transitionProperty: {
+        'height': 'height'
+      },
       colors: {
         facebookBlue: '#0473E6',
         googleRed: '#E94334',
@@ -20,9 +23,18 @@ module.exports = {
           start: '#0575E6',
         }
       },
+      minHeight: {
+        50: '50rem',
+      },
+      maxHeight: {
+        '1/2': '50%',
+        '1/4': '25%',
+        '3/4': '75%',
+      },
       fontSize: {
         xs: '0.625rem',
         xsm: '0.780rem',
+        mdsm: '1.15rem',
         md: '1.3rem',
         lg: '1.5rem',
         xl: '2rem',

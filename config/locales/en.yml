@@ -325,6 +325,7 @@ en:
     attributes:
        <<: *commons
   menu:
+    languages: Languages
     categories:
       courses_in: Courses in
       browse_languages: Languages
@@ -528,7 +529,8 @@ en:
       next_session_tag: 'Next session : '
       upcoming_tag: Coming soon
       index:
-        filter_by_language: 'Filter by language :'
+        filter_by_language: Filter by language
+        filter_by_skill: Filter by skill
         featured_category: '%{category} courses'
         featured_language: 'Courses in'
         admin:

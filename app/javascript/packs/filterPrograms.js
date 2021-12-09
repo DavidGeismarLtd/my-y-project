@@ -3,17 +3,16 @@ document.addEventListener("turbolinks:load", () => {
   const programList = document.getElementById('program-list')
   const filterCache = queryString.parse(location.search, { arrayFormat: 'bracket' });
   const body = document.body;
+  const heroPrograms = document.getElementById('hero-programs')
   const filterPrograms = (filterCache) => {
-    body.style.height = '100vh';
-    body.style.overflowY = 'hidden';
-    body.insertAdjacentHTML(
+    heroPrograms.classList.add('h-screen', 'overflow-hidden')
+    heroPrograms.insertAdjacentHTML(
       'afterbegin',
-      '<div class="fixed bottom-0 right-0 left-0 top-0 bg-black opacity-75" style="z-index: 100;" id="body-filter"></div>'
+      `<div class="absolute h-screen bottom-0 right-0 left-0 top-0 bg-black opacity-75 flex items-center justify-center" style="z-index: 100;" id="body-filter">\
+        <i class="fas fa-spinner fa-spin text-4xl text-white font-bold" style="z-index: 150;"></i>\
+      </div>\
+      `
     );
-    programList.insertAdjacentHTML(
-      'afterbegin',
-      '<div class="flex items-center justify-center w-full absolute" style="z-index: 150;"><i class="fas fa-spinner fa-spin text-4xl text-white font-bold"></i></div>'
-    )
     let path = `/programs?${queryString.stringify(filterCache, { arrayFormat: 'bracket' })}`
     window.history.pushState({ turbolinks: {} }, 'Programs', path);
     fetch(
@@ -21,10 +20,10 @@ document.addEventListener("turbolinks:load", () => {
       { headers: {"X-Requested-With": "XMLHttpRequest" } }
     ).then(response => response.text())
      .then(data => {
+       window.scrollTo(0,0);
        programList.innerHTML = data
+       heroPrograms.classList.remove('h-screen', 'overflow-hidden')
        document.getElementById('body-filter').remove()
-       body.style.height = '';
-       body.style.overflowY = '';
      })
   }
 

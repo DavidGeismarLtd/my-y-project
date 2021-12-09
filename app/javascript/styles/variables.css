@@ -36,9 +36,18 @@
   color: var(--btn-primary-text-color);
 }
 
+.active\:bg-primary:active {
+  background: var(--btn-primary-background-color);
+}
+
+.active\:text-color-primary:active {
+  color: var(--btn-primary-text-color);
+}
+
 .hover\:text-color-primary:hover > i{
   color: var(--btn-primary-text-color);
 }
+
 
 .hover\:bg-primary-as-text:hover {
   color: var(--btn-primary-background-color);

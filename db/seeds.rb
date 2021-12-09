@@ -226,7 +226,7 @@ unless Rails.env.production?
   main_account.save
 
   main_account.create_page_and_fields
-  
+
   ActsAsTenant.without_tenant do
     ProgramsSkill.find_each do |ps|
       ps.visible = true

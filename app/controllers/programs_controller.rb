@@ -12,7 +12,7 @@ class ProgramsController < ApplicationController
     @editables = EditableFieldsCollection.new(editables_config)
     respond_to do |format|
       format.js { render partial: 'programs/collection', locals: { programs: @programs } }
-      format.html { render 'index' }
+      format.html
     end
   end
 
