@@ -18,7 +18,7 @@
           </div>
         <% end %>
       </div>
-      <% if (@featured_skill || @featured_language) %>
+      <% unless ['/', '/programs'].include?(request.path) %>
         <%= link_to I18n.t('menu.all_programs'), programs_path, class: 'uppercase hidden md:block' %>
       <% end %>
       <div class="lg:hidden flex items-center">

@@ -55,7 +55,7 @@ class ProgramDecorator < Draper::Decorator
   end
 
   def program_price_format
-    return 'NA' unless direct_or_future_sessions_product?
+    return 'NA' unless show_price?
 
     if session_subscription_mode_selectable?
       return "#{I18n.t('views.programs.price.starting_from')} #{humanized_money_with_symbol(starting_price)}"
