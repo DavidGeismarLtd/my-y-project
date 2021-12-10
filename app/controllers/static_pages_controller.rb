@@ -51,7 +51,6 @@ class StaticPagesController < ApplicationController
   end
 
   def text_editable_fields
-    binding.pry
     @page
       .editable_fields
       .where.not(kind: %w[background_image image])
