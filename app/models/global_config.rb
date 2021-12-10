@@ -11,7 +11,6 @@
 #  learning_company_id_ciphertext  :text
 #  learning_sso_secret_ciphertext  :text
 #  lms_base_url                    :string
-#  maintenance_message             :text
 #  maintenance_mode                :boolean          default(FALSE)
 #  stripe_account                  :jsonb            not null
 #  stripe_account_link             :jsonb            not null
