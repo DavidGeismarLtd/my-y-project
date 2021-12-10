@@ -30,17 +30,17 @@ module Lms
       end
     end
 
-    def find_or_create_on_360(sessions = nil)
+    def find_or_create_on_360(user_locale, sessions = nil)
       find_on_360
     rescue Learning360::ApiResponseError => e
       raise e unless e.message == 'user_not_found'
 
-      create_on_360(sessions)
+      create_on_360(user_locale, sessions)
     end
 
-    def create_on_360(sessions = nil)
+    def create_on_360(user_locale = 'fr', sessions = nil)
       response = lms_client.create_or_invite_user(
-        create_or_invite_user_params(sessions)
+        create_or_invite_user_params(user_locale, sessions)
       )
       update(
         learning_360_creation_status: response&.status,
@@ -49,12 +49,13 @@ module Lms
     rescue Learning360::ApiResponseError => e
       raise e unless e.message == 'unavailableEmails'
 
-      create_on_360_with_alias(sessions)
+      create_on_360_with_alias(user_locale, sessions)
     end
 
-    def create_on_360_with_alias(sessions = nil)
+    def create_on_360_with_alias(user_locale = nil, sessions = nil)
       response = lms_client.create_or_invite_user(
         create_or_invite_user_params(
+          user_locale,
           sessions
         ).merge!(mail: lms_email_alias)
       )
@@ -65,13 +66,13 @@ module Lms
       )
     end
 
-    def create_or_invite_user_params(sessions = nil)
+    def create_or_invite_user_params(user_locale = nil, sessions = nil)
       base = {
         mail: lms_email,
         firstName: first_name,
         lastName: last_name,
         sendCredentials: 'true',
-        lang: account.default_locale || 'fr'
+        lang: user_locale || account.default_locale || 'fr'
       }
 
       return base unless sessions

@@ -13,7 +13,10 @@ module Admin
       authorize_resource(resource)
 
       if resource.save
-        resource.user.find_or_create_on_360(resource.session) unless resource.user.learning_360_id
+        unless resource.user.learning_360_id
+          resource.user.find_or_create_on_360(resource.account.default_locale,
+                                              resource.session)
+        end
         resource.add_user_to_session
         resource.add_user_to_group
         redirect_to(

@@ -5,7 +5,7 @@
 # Table name: accounts
 #
 #  id                                    :bigint           not null, primary key
-#  domain                                :string           default("lvh.me")
+#  domain                                :string           default("yunoo.io")
 #  email                                 :string
 #  name                                  :string
 #  sitemap_url                           :string
@@ -77,14 +77,14 @@ class Account < ApplicationRecord
     account_owner.email
   end
 
-   def full_domain_with_protocol
+  def full_domain_with_protocol
     "https://#{subdomain}.#{domain}"
   end
 
   def full_domain
     "#{subdomain}.#{domain}"
   end
-  
+
   def email_recipient
     users.where(type: 'Manager', email_recipient: true).first
   end

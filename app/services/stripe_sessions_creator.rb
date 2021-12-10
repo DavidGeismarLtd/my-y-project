@@ -72,6 +72,7 @@ class StripeSessionsCreator
         end,
       host: app_host,
       metadata: {
+        user_locale: I18n.locale,
         shop_id: @shop.id,
         user_id: user.id,
         product_ids: cart_items.map do |item|

@@ -41,7 +41,8 @@ class OrderFulfillment
     if user.learning_360_id
       user.add_to_groups_on_360(sessions)
     else
-      user.find_or_create_on_360(sessions)
+      user_locale = checkout_session.metadata[:user_locale]
+      user.find_or_create_on_360(user_locale, sessions)
     end
     create_registrations(sessions, user)
   end
