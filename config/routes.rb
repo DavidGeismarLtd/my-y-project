@@ -73,7 +73,6 @@ Rails.application.routes.draw do
   match '/add_to_cart', to: 'carts#add',  via: %i[get post], as: :add_to_cart
   match '/remove_from_cart', to: 'carts#remove', via: %i[get post], as: :remove_from_cart
   get '/cart', to: 'carts#show', as: :cart
-  get 'tenant/maintenance', to: 'maintenances#show', as: :under_maintenance
   get '/switch_locale/:language_id', to: 'application#switch_locale', as: :switch_locale
   get '/sso', to: 'single_sign_on#create', as: :sso
   match '/cart-checkout', to: 'cart_checkouts#create', via: %i[get post], as: :cart_checkouts
@@ -98,9 +97,11 @@ Rails.application.routes.draw do
     root to: 'programs#index'
     get '/profile', to: 'users#show', as: :profile
     resources :programs, only: %i[index show]
-    get '/thank-you', to: 'static_pages#thank_you', as: 'thank_you'
+    get '/thank-you', to: 'static_pages#thank_you', as: :thank_you
     get '/contact', to: 'static_pages#contact', as: :contact
-    get '/terms', to: 'static_pages#terms', as: 'terms'
+    get '/terms', to: 'static_pages#terms', as: :terms
+    get '/maintenance', to: 'static_pages#maintenance', as: :maintenance
     get '/privacy-policy', to: 'static_pages#privacy_policy'
+
   end
 end

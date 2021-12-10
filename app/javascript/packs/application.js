@@ -26,7 +26,7 @@ require('./filterPrograms');
 require('./dropdown');
 require('./mobileMenu');
 require('./langSwitch');
-require('./mobile-menu')
+require('./mobileMenu')
 
 document.addEventListener("turbolinks:load", function (event) {
   history.scrollRestoration = 'manual'

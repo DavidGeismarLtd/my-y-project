@@ -169,3 +169,16 @@ pages:
       phone_number:
         kind: text
         value: +1 (555) 123-4567
+  maintenance:
+    description: Maintenance page
+    meta_description: Maintence contact
+    seo_title: Maintence contact
+    og_title: Maintence contact
+    og_description: Maintence contact
+    fields:
+      description:
+        kind: text
+        value: We are under maintenance, please come back later
+      title:
+        kind: text
+        value: We are under maintenance, please come back later

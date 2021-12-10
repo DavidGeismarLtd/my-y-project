@@ -2,9 +2,11 @@
 
 class StaticPagesController < ApplicationController
   layout 'platform', only: :platform_terms
+  layout 'maintenance', only: :maintenance
   STANDARD_EDITABLE_PAGES = %i[
     privacy_policy
     terms
+    maintenance
   ].freeze
 
   skip_before_action :authenticate_user!
@@ -49,6 +51,7 @@ class StaticPagesController < ApplicationController
   end
 
   def text_editable_fields
+    binding.pry
     @page
       .editable_fields
       .where.not(kind: %w[background_image image])
