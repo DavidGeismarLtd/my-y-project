@@ -33,7 +33,9 @@ class ProgramDashboard < Administrate::BaseDashboard
     open_for_registrations_session_presenter: Field::String.with_options(
       searchable: false
     ),
-    program_recommandation: Field::BelongsTo,
+    program_recommandation: Field::BelongsTo.with_options(
+      scope: -> { Program.publication_status_published }
+    ),
     featured: Field::Boolean,
     headline: Field::String,
     description: Field::Trix,
