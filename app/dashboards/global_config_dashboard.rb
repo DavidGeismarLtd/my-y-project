@@ -19,7 +19,6 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     account_name: Field::String,
     default_locale: Field::Select.with_options(collection: %w[fr en]),
     account_subdomain: Field::String,
-    maintenance_message: Field::Trix,
     backoffice_language: Field::Select.with_options(collection: %w[fr en]),
     google_analytics_measurement_id: Field::String,
     google_analytics_account_id: Field::String
@@ -47,7 +46,6 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     account_name
     account_subdomain
     maintenance_mode
-    maintenance_message
     google_analytics_measurement_id
     google_analytics_account_id
     default_locale
@@ -63,7 +61,6 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     lms_base_url
     learning_sso_secret
     maintenance_mode
-    maintenance_message
     google_analytics_measurement_id
     google_analytics_account_id
     default_locale
