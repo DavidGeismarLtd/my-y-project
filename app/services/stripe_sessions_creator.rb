@@ -91,12 +91,13 @@ class StripeSessionsCreator
       .routes
       .url_helpers
       .thank_you_url(
+        locale: I18n.locale,
         host: @options[:host]
       )
   end
 
   def cancel_url
-    return cart_url(host: @options[:host]) if @checkout_type == :cart
+    return cart_url(locale: I18n.locale, host: @options[:host]) if @checkout_type == :cart
 
     program = Product.find(@options[:metadata][:product_ids]).item
     program_url(
