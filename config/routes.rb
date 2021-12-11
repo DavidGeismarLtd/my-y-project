@@ -62,9 +62,8 @@ Rails.application.routes.draw do
   devise_for(
     :users,
     path: '',
+    only: :omniauth_callbacks,
     controllers: {
-      registrations: 'devise_users/registrations',
-      sessions: 'devise_users/sessions',
       omniauth_callbacks: 'devise_users/omniauth_callbacks',
       masquerades: 'devise_users/masquerades'
     }
@@ -86,6 +85,16 @@ Rails.application.routes.draw do
   get '/sitemap.xml', to: 'sitemaps#show'
   get '/robots.txt', to: 'robots#show'
   scope "(:locale)", locale: /#{Language::SUPPORTED.join('|')}/ do
+
+    devise_for(
+      :users,
+      path: '',
+      skip: :omniauth_callbacks,
+      controllers: {
+        registrations: 'devise_users/registrations',
+        sessions: 'devise_users/sessions',
+      }
+    )
     resources :languages, only: :index do
       resources :programs, only: :index
     end
