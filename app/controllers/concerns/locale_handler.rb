@@ -2,9 +2,6 @@
 module LocaleHandler
   extend ActiveSupport::Concern
   included do
-    before_action(except: :switch_locale) do
-      redirect_to_referer_with_default_locale unless url_locale
-    end
     before_action(:set_locale, except: :switch_locale)
   end
 
@@ -16,14 +13,12 @@ module LocaleHandler
   protected
 
   def set_locale
+    redirect_to_referer_with_default_locale unless url_locale
     I18n.locale = current_locale
   end
 
   def current_locale
-    url_locale ||
-      extract_locale_from_accept_language_header ||
-      current_tenant.default_locale ||
-      I18n.default_locale
+    url_locale || default_locale
   end
 
   def url_locale
@@ -33,8 +28,14 @@ module LocaleHandler
   def redirect_to_referer_with_default_locale
     redirect_to url_with_selected_locale(
       request.url,
-      current_tenant.default_locale
+      default_locale
     ) and return
+  end
+
+  def default_locale
+    extract_locale_from_accept_language_header ||
+      current_tenant.default_locale ||
+      I18n.default_locale
   end
 
   def extract_locale_from_accept_language_header

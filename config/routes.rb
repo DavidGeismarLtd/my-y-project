@@ -74,8 +74,6 @@ Rails.application.routes.draw do
   get '/cart', to: 'carts#show', as: :cart
   get '/switch_locale/:locale', to: 'application#switch_locale', as: :switch_locale
   get '/sso', to: 'single_sign_on#create', as: :sso
-  match '/cart-checkout', to: 'cart_checkouts#create', via: %i[get post], as: :cart_checkouts
-  match '/direct-checkout', to: 'direct_checkouts#create', via: %i[get post], as: :direct_checkouts
   get '/stripe_account_links/generate', to: 'stripe_account_links#generate_link', as: :generate_stripe_account_link
   resources :users, only: [:destroy]
   resources :tickets, only: :create
@@ -85,7 +83,8 @@ Rails.application.routes.draw do
   get '/sitemap.xml', to: 'sitemaps#show'
   get '/robots.txt', to: 'robots#show'
   scope "(:locale)", locale: /#{Language::SUPPORTED.join('|')}/ do
-
+    match '/cart-checkout', to: 'cart_checkouts#create', via: %i[get post], as: :cart_checkouts
+    match '/direct-checkout', to: 'direct_checkouts#create', via: %i[get post], as: :direct_checkouts
     devise_for(
       :users,
       path: '',

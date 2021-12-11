@@ -99,7 +99,11 @@ class StripeSessionsCreator
     return cart_url(host: @options[:host]) if @checkout_type == :cart
 
     program = Product.find(@options[:metadata][:product_ids]).item
-    program_url(program.id, host: @options[:host])
+    program_url(
+      program.id,
+      locale: I18n.locale,
+      host: @options[:host]
+    )
   end
 
   def total_amount

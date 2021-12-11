@@ -8,7 +8,7 @@ module StripeWebhooks
     class EventAlreadyProcessedError < StandardError; end
     skip_before_action :verify_authenticity_token
     skip_before_action :authenticate_user!
-
+    skip_before_action :set_locale
     def create
       if JSON.parse(payload)['type'] == 'checkout.session.completed'
         # necessary cause webhook is posting on main_app which is scoped to tenant
