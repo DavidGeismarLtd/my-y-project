@@ -12,8 +12,6 @@ namespace :accounts do
         global_config: gc
       )
     end
-    languages.each do |language|
-    end
   end
   task create_main_account: :environment do
     Account.create!(
