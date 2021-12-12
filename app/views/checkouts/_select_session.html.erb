@@ -1,20 +1,19 @@
-<div class="mb-6 md:w-500 bg-white p-8">
+<div class="mb-6 md:w-500 bg-white">
     <%= form_tag(direct_checkouts_path, class: 'flex flex-col justify-around items-center h-full') do %>
-      <div class="text-lg mb-4">
+      <div class="text-lg mb-4 bg-gray-200 w-full uppercase text-center p-4">
         <%= label_tag I18n.t("views.programs.show.select_session.label") %>
       </div>
       <div class="">
         <%= select_tag "checkout[product_id]", options_for_select(
           sessions_select(program)
-        ), class: 'text-md sm:text-base text-center', id: 'session-select' %>
+        ), class: 'text-base md:text-md text-center', id: 'session-select' %>
       </div>
-      <div class="session-prices">
+      <div class="session-prices mt-4">
         <% program.sessions_with_future_end_date_with_products.each do |session| %>
-          <div class='hidden session-price w-full text-center' id="product-<%= session.products.last.id %>-session-<%= session.id %>">
+          <div class='hidden session-price w-full' id="product-<%= session.products.last.id %>-session-<%= session.id %>">
             <div><%= I18n.t('views.programs.show.select_session.price') %> : <span class='text-brand-500 text-md'><%= format_session_price(session.products.last.price) %></span></div>
-            <div class="mt-4  flex flex-col items-center">
+            <div class="mt-4  flex flex-col">
               <% if session.arguments.present? %>
-                <h3 class='text-md'><%= I18n.t('views.programs.show.select_session.advantages') %> </h3>
                 <% session.arguments.each do |argument| %>
                   <div class="flex mb-4 mt-2">
                     <div class="mr-4">
@@ -33,9 +32,8 @@
         <% program.sessions_with_future_end_date_without_products.each do |session| %>
           <div class='hidden session-price w-full text-center' id="product-<%= program.products.last.id %>-session-<%= session.id %>">
             <div><%= I18n.t('views.programs.show.select_session.price') %> : <span class='text-brand-500 text-md'><%= format_session_price(program.products.last.price) %></span></div>
-            <div class="mt-4  flex flex-col items-center">
+            <div class="mt-4  flex flex-col">
               <% if session.arguments.present? %>
-                <h3 class='text-md'><%= I18n.t('views.programs.show.select_session.advantages') %> </h3>
                 <% session.arguments.each do |argument| %>
                   <div class="flex mb-4 mt-2">
                     <div class="mr-4">
@@ -51,7 +49,7 @@
           </div>
         <% end %>
       </div>
-      <div class="">
+      <div class="mb-4">
         <%= submit_tag(
               I18n.t('ctas.cart.add'),
               class: 'btn btn-secondary mb-2 w-full add-to-cart-selectable-session',
@@ -61,7 +59,7 @@
             ) %>
         <%= submit_tag(
               I18n.t('views.programs.show.select_session.buy_now_cta'),
-              class: 'btn btn-primary',
+              class: 'btn btn-primary w-full',
               id: 'select-session-submit-buy-now'
             ) %>
       </div>
