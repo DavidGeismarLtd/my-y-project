@@ -38,6 +38,7 @@ module Lms
           )
         end
 
+        skill.skip_yunoo_name_validation = true
         skill.update!(attributes)
         skill
       end

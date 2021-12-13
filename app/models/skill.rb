@@ -25,10 +25,12 @@ class Skill < ApplicationRecord
   extend FriendlyId
   include Lms::Skill
   acts_as_tenant(:account)
+  attr_accessor :skip_yunoo_name_validation
+
   has_many :programs_skills, dependent: :destroy
   has_one_attached :image
   store_accessor :lms_data, :_id, :name, :author, :isMain
-  validates_length_of :yunoo_name, maximum: 14, allow_blank: true, on: :update
+  validates_length_of :yunoo_name, maximum: 14, allow_blank: true, on: :update, unless: :skip_yunoo_name_validation
   validates :yunoo_name, uniqueness: { scope: :account_id }
   friendly_id :yunoo_name, use: :scoped, scope: :account_id
   scope :most_used_in_published_programs, lambda { |limit, tenant|
