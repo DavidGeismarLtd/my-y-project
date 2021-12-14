@@ -407,6 +407,7 @@ fr:
     attributes:
        <<: *commons
   menu:
+    site_languages: Langue du site
     categories:
       courses_in: Formations en
       browse_languages: Langues

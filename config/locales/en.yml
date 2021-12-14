@@ -331,6 +331,7 @@ en:
     attributes:
        <<: *commons
   menu:
+    site_languages: Website language
     languages: Languages
     categories:
       courses_in: Courses in
