@@ -3,7 +3,8 @@ class SingleSignOnController < ApplicationController
 
   def create
     redirect_to SingleSignOn::RedirectService.redirect_url(
-      current_user
+      current_user,
+      params[:lms_session_id]
     )
   end
 end

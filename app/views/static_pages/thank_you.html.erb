@@ -16,7 +16,9 @@
     <% if current_user.present? && current_user.registrations.any? %>
       <%= link_to(
             I18n.t('views.thank_you.cta'),
-            pedagogical_space_path,
+            pedagogical_space_path(
+              lms_session_id: current_user.registrations.last.session._id
+            ),
             class: "btn btn-primary px-4",
             target: '_blank'
         )%>
