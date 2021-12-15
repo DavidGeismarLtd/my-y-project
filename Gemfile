@@ -76,6 +76,7 @@ gem 'lockbox'
 gem 'active_storage_validations'
 gem 'countries'
 gem 'friendly_id', '~> 5.4.0'
+gem 'sidekiq-failures'
 
 group :development, :test do
   # Call 'byebug' anywhere in the code to stop execution and get a debugger console
