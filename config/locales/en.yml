@@ -105,6 +105,7 @@ en:
       learning_company_id: Organisation Id 360Learning
       learning_sso_secret: Secret SSO
     invoice:
+      user: Customer
       pdf_record: PDF
       number: Number
     billing_detail:

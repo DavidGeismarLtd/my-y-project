@@ -162,6 +162,7 @@ fr:
       description: Description
       icon: Icone
     invoice:
+      user: Client
       pdf_record: PDF
       number: Numéro de facture
     billing_detail:
