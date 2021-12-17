@@ -29,9 +29,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     languages: Field::HasMany,
     id: Field::Number,
     sessions_with_future_end_date: Field::HasMany.with_options(sort_by: :id, class_name: 'Session'),
-    yunoo_title: Field::String.with_options({
-                                              yunoo_title: true
-                                            }),
+    yunoo_title: StringTranslatableField,
     seo_title: Field::String,
     lms_title: Field::String.with_options({
                                             searchable: true
