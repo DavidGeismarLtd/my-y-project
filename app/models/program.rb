@@ -46,7 +46,6 @@ class Program < ApplicationRecord
   extend FriendlyId
   include CacheSupport
   include MoneyRails::ActionViewExtension
-  include TranslatableSupport
 
   DEFAULT_IMG_COVER = 'https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg'
   PUBLICATION_STATUS_ORDER = %i[published draft upcoming]
@@ -121,7 +120,7 @@ class Program < ApplicationRecord
 
   translates :description, :goals, type: :text, fallbacks: fallback_config
   translates :headline, :yunoo_title, type: :string, fallbacks: fallback_config
-  
+
   with_options(on: %i[published upcoming]) do |published|
     published.validates :duration_in_hours, presence: true
     published.validates_length_of :headline, minimum: 5, maximum: 200, allow_blank: false
