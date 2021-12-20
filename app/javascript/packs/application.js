@@ -25,6 +25,8 @@ require('./linkTargetBlankInRichText');
 require('./filterPrograms');
 require('./dropdown');
 require('./mobileMenu');
+require('./langSwitch');
+require('./mobileMenu')
 
 document.addEventListener("turbolinks:load", function (event) {
   history.scrollRestoration = 'manual'

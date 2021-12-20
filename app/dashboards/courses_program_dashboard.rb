@@ -11,7 +11,7 @@ class CoursesProgramDashboard < Administrate::BaseDashboard
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
     id: Field::Number,
-    yunoo_title: Field::String,
+    yunoo_title: StringTranslatableField,
     visible: Field::Boolean,
     program: Field::BelongsTo,
     position: Field::Number,
@@ -25,10 +25,8 @@ class CoursesProgramDashboard < Administrate::BaseDashboard
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
     yunoo_title
-    program
     visible
     position
-    preview_video_url
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES

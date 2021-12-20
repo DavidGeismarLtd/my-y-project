@@ -4,6 +4,14 @@
 <% og_description @program.og_description_with_default %>
 <% og_image @program.og_image_with_default %>
 <% og_type 'article' %>
+<% content_for :alternate_links do %>
+  <link rel="canonical" href="<%= program_url(@program) %>"/>
+  <% if current_tenant.available_languages.count > 1 %>
+    <% current_tenant.available_languages_codes.each do |lang_code| %>
+      <link rel="alternate" hreflang="<%= lang_code %>" href="<%= program_url(@program, url_locale: lang_code) %>" />
+    <% end %>
+  <% end %>
+<% end %>
 
 <!-- bandeau only mobile -->
 <div class="callback-modal-background-color h-24 w-full bottom-0 flex justify-around items-center lg:hidden fixed z-50 show-on-scroll transition-opacity duration-500 ease-in" id="buy-me-mobile">
@@ -34,8 +42,8 @@
           <%= render partial: 'shared/tag', locals: { skill: program_skill.skill, klasses: 'px-3 active-tag text-sm', index: index  } %>
         <% end %>
       </div>
-      <h1 class="heading1 mt-1 mb-8"><%= @program.yunoo_title.strip %></h1>
-      <h2 class="subtitle-body-large mb-8"><%= @program.headline.strip %></h2>
+      <h1 class="heading1 mt-1 mb-8"><%= @program.yunoo_title&.strip %></h1>
+      <h2 class="subtitle-body-large mb-8"><%= @program.headline&.strip %></h2>
     </div>
     <!-- Arguments et prix de la formation ---->
     <div class="w-full lg:w-1/3 order-2">
@@ -127,7 +135,7 @@
       <h2 class="heading2"><%= I18n.t('views.programs.show.course_modules') %> <%= I18n.t('views.programs.show.program_duration', hours: @program.duration_in_hours) %></h2>
       <div class="mb-8">
         <div class="uppercase tracking-wide text-gray-700 font-bold text-sm"><%= @program.yunoo_title %></div>
-        <% @program.courses_programs&.order(:position).each do |course_program| %>
+        <% @program.courses_programs.includes([:string_translations])&.order(:position).each do |course_program| %>
           <% if course_program.visible %>
             <%= render 'course_program', course_program: course_program %>
           <% end %>

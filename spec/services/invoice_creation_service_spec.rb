@@ -90,7 +90,7 @@ RSpec.describe InvoiceCreationService do
       create(
         :payment_transaction,
         account: account,
-        shop: account.shops.first,
+        shop: account.shop,
         user: user
       )
     end
@@ -172,7 +172,7 @@ RSpec.describe InvoiceCreationService do
       allow(Stripe::Customer).to receive(:retrieve).and_return(stripe_customer)
       InvoiceCreationService.new(
         checkout_session,
-        account.shops.first.id,
+        account.shop.id,
         user.id,
         account.global_config.stripe_account['id'],
         payment_transaction.id

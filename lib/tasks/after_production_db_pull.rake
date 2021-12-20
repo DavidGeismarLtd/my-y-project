@@ -7,6 +7,7 @@ namespace :after_production_db_pull do
       gc = account.global_config
       gc.maintenance_mode = false
       gc.save!
+      account.subdomain = account.name.gsub(' ', '').underscore
       account.domain = 'lvh.me'
       account.save!
     end

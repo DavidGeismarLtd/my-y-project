@@ -145,6 +145,8 @@ fr:
     global_config:
       maintenance_message: Message de maintenance
       maintenance_mode: Mode maintenance
+      backoffice_language: Langue du Backoffice
+      default_locale: Langue du site par défaut
       program_index_seo_title: Titre SEO page catalogue (index)
       program_index_meta_description: Meta description page catalogue (index)
       program_index_og_title: OG title page catalogue (index)
@@ -228,7 +230,6 @@ fr:
       session_subscription_mode: Mode d'inscription à la session
       upcoming_date: Date (à venir)
       argument_ids: Arguments
-      featured: À l'affiche
       publication_status: Status
       author: Auteur Principal
       category: Catégorie
@@ -287,6 +288,7 @@ fr:
       position: Position
     courses_program:
       visible: Afficher
+      program: Parcours
       program_id: Parcours
       course_id: Module
       yunoo_title: Titre Yunoo
@@ -301,7 +303,6 @@ fr:
       first_name: Prénom
       last_name: Nom de Famille
       headline: Accroche
-      featured: A l'affiche
       skills: Spécialités
     group_item:
       item_id: Session Ou Parcours
@@ -365,6 +366,12 @@ fr:
         one: Styles
         other: Styles
       global_config: Configuration globale
+      mobility_text_translation:
+        one: Traduction
+        other: Traductions
+      mobility_string_translation:
+        one: Traduction
+        other: Traductions
       argument:
         one: Argument
         other: Arguments
@@ -401,6 +408,7 @@ fr:
     attributes:
        <<: *commons
   menu:
+    site_languages: Langue du site
     categories:
       courses_in: Formations en
       browse_languages: Langues
@@ -669,6 +677,8 @@ fr:
       submit: Envoyer
       optional: Optionel
   admin:
+    select_version_language: Sélectionner la langue de traduction
+    translatable_field: Champ traductible
     logout: Se déconnecter
     import_cta: Import 360
     boolean:
@@ -680,6 +690,11 @@ fr:
     users:
       errors:
         invalid_email: Merci d'indiquer un email valide
+    mobility_translations:
+      title_form: Traduction pour
+      title_form_in: en
+      new: Créer cette traduction
+      edit: Editer cette traduction
     programs:
       session_subscription_mode:
         explanations:

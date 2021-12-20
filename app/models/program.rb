@@ -9,7 +9,6 @@
 #  description               :text
 #  duration_in_hours         :integer          default(0)
 #  duration_in_minutes       :integer          default(0)
-#  featured                  :boolean
 #  goals                     :text
 #  header_video              :string
 #  headline                  :string
@@ -47,6 +46,8 @@ class Program < ApplicationRecord
   extend FriendlyId
   include CacheSupport
   include MoneyRails::ActionViewExtension
+  include TranslatableSupport
+
   DEFAULT_IMG_COVER = 'https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg'
   PUBLICATION_STATUS_ORDER = %i[published draft upcoming]
   friendly_id :yunoo_title, use: :scoped, scope: :account_id
@@ -68,6 +69,8 @@ class Program < ApplicationRecord
   belongs_to :author, optional: true
 
   has_many :products, as: :item, dependent: :destroy
+  has_many :languages_programs
+  has_many :languages, through: :languages_programs
   has_many :group_items, as: :item, dependent: :destroy
   has_many :tickets, dependent: :nullify
   has_many :sessions, dependent: :destroy
@@ -108,7 +111,6 @@ class Program < ApplicationRecord
        _prefix: :publication_status
   enum session_subscription_mode: { sliding: 'sliding', unique: 'unique', selectable: 'selectable' },
        _prefix: :session_subscription_mode
-
   validates :publication_status, inclusion: { in: publication_statuses.keys }
   validates_with EmbeddedVideoValidator
   validate :limit_arguments
@@ -117,6 +119,9 @@ class Program < ApplicationRecord
     message: I18n.t('activerecord.errors.models.file_size_to_big')
   }
 
+  translates :description, :goals, type: :text, fallbacks: fallback_config
+  translates :headline, :yunoo_title, type: :string, fallbacks: fallback_config
+  
   with_options(on: %i[published upcoming]) do |published|
     published.validates :duration_in_hours, presence: true
     published.validates_length_of :headline, minimum: 5, maximum: 200, allow_blank: false
@@ -129,6 +134,7 @@ class Program < ApplicationRecord
   with_options(on: %i[import draft published upcoming]) do |at_import|
     at_import.validates :yunoo_title, :author, presence: true
   end
+  store_accessor :lms_data, :name, :elements
 
   def active_product
     @active_product ||= products.last
@@ -295,6 +301,10 @@ class Program < ApplicationRecord
     active_product&.price_cents || 'NA'
   end
 
+  def short_yunoo_title
+    yunoo_title[0..69] if yunoo_title
+  end
+
   def future_sessions_with_product?
     @future_sessions_with_product ||=
       case session_subscription_mode.to_sym
@@ -328,6 +338,12 @@ class Program < ApplicationRecord
     else
       'NA'
     end
+  end
+
+  def self.available_languages
+    Language.find(
+      LanguagesProgram.pluck(:language_id).uniq
+    )
   end
 
   def self.present_publication_status_select

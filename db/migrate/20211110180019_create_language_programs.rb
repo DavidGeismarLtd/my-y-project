@@ -1,4 +1,4 @@
-class CreateLanguagesPrograms < ActiveRecord::Migration[6.0]
+class CreateLanguagePrograms < ActiveRecord::Migration[6.0]
   def change
     create_table :languages_programs do |t|
       t.references :language, null: false, foreign_key: true

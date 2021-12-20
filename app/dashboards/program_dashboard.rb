@@ -14,7 +14,13 @@ class ProgramDashboard < Administrate::BaseDashboard
         [:image_cover_admin_program, { attachment_id: attachment.id }]
       end
     ),
-    meta_description: Field::Text,
+    meta_description: TextTranslatableField,
+    headline: StringTranslatableField,
+    description: TrixTranslatableField,
+    goals: TrixTranslatableField,
+    og_title: StringTranslatableField,
+    og_description: TextTranslatableField,
+    seo_title: StringTranslatableField,
     author: Field::BelongsTo,
     products: Field::HasMany,
     courses_programs: Field::HasMany,
@@ -23,9 +29,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     languages: Field::HasMany,
     id: Field::Number,
     sessions_with_future_end_date: Field::HasMany.with_options(sort_by: :id, class_name: 'Session'),
-    yunoo_title: Field::String.with_options({
-                                              yunoo_title: true
-                                            }),
+    yunoo_title: StringTranslatableField,
     seo_title: Field::String,
     lms_title: Field::String.with_options({
                                             searchable: true
@@ -36,16 +40,10 @@ class ProgramDashboard < Administrate::BaseDashboard
     program_recommandation: Field::BelongsTo.with_options(
       scope: -> { Program.publication_status_published }
     ),
-    featured: Field::Boolean,
-    headline: Field::String,
-    description: Field::Trix,
-    goals: Field::Trix,
     duration_in_hours: Field::Number,
     duration_in_minutes: Field::Number,
     created_at: Field::DateTime,
     updated_at: Field::DateTime,
-    og_title: Field::String,
-    og_description: Field::Text,
     present_session_subscription_mode: Field::String.with_options(
       searchable: false
     ),
@@ -113,6 +111,9 @@ class ProgramDashboard < Administrate::BaseDashboard
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
     yunoo_title
+    headline
+    description
+    goals
     seo_title
     meta_description
     og_title
@@ -120,9 +121,6 @@ class ProgramDashboard < Administrate::BaseDashboard
     publication_status
     languages
     image_cover
-    headline
-    description
-    goals
     argument_ids
     duration_in_hours
     duration_in_minutes
@@ -148,6 +146,6 @@ class ProgramDashboard < Administrate::BaseDashboard
   # across all pages of the admin dashboard.
   #
   def display_resource(program)
-    program.yunoo_title
+    program.lms_title
   end
 end

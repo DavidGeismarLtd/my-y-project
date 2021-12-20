@@ -17,14 +17,11 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     account_owner: Field::String,
     maintenance_mode: Field::Boolean,
     account_name: Field::String,
+    default_locale: Field::Select.with_options(collection: %w[fr en]),
     account_subdomain: Field::String,
-    maintenance_message: Field::Trix,
+    backoffice_language: Field::Select.with_options(collection: %w[fr en]),
     google_analytics_measurement_id: Field::String,
-    google_analytics_account_id: Field::String,
-    program_index_seo_title: Field::String,
-    program_index_meta_description: Field::Text,
-    program_index_og_title: Field::String,
-    program_index_og_description: Field::Text
+    google_analytics_account_id: Field::String
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -38,6 +35,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     account_name
     account_subdomain
     maintenance_mode
+    backoffice_language
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
@@ -48,13 +46,10 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     account_name
     account_subdomain
     maintenance_mode
-    maintenance_message
     google_analytics_measurement_id
     google_analytics_account_id
-    program_index_seo_title
-    program_index_meta_description
-    program_index_og_title
-    program_index_og_description
+    default_locale
+    backoffice_language
   ].freeze
 
   # FORM_ATTRIBUTES
@@ -66,13 +61,10 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     lms_base_url
     learning_sso_secret
     maintenance_mode
-    maintenance_message
     google_analytics_measurement_id
     google_analytics_account_id
-    program_index_seo_title
-    program_index_meta_description
-    program_index_og_title
-    program_index_og_description
+    default_locale
+    backoffice_language
   ].freeze
 
   # COLLECTION_FILTERS
@@ -92,6 +84,6 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   #
 
   def display_resource(_resource)
-    'Configuration globale'
+    I18n.t('activerecord.models.global_config')
   end
 end

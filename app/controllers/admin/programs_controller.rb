@@ -3,22 +3,25 @@
 module Admin
   # admin program controller
   class ProgramsController < Admin::ApplicationController
+    before_action :setup_redirection, only: [:show]
     def update
-      requested_resource.assign_attributes(resource_params)
-      if requested_resource.save(
-        context: resource_params['publication_status'].to_sym
-      )
-        redirect_to(
-          [namespace, requested_resource],
-          notice: translate_with_resource('update.success')
+      Mobility.with_locale @translation_locale do
+        requested_resource.assign_attributes(resource_params)
+        if requested_resource.save(
+          context: resource_params['publication_status'].to_sym
         )
-      else
-        render :edit, locals: {
-          page: Administrate::Page::Form.new(
-            dashboard,
-            requested_resource
+          redirect_to(
+            [namespace, requested_resource],
+            notice: translate_with_resource('update.success')
           )
-        }
+        else
+          render :edit, locals: {
+            page: Administrate::Page::Form.new(
+              dashboard,
+              requested_resource
+            )
+          }
+        end
       end
     end
 
@@ -36,7 +39,12 @@ module Admin
     # this will be used to set the records shown on the `index` action.
     #
     def scoped_resource
-      Program.includes(%i[account image_cover_attachment]).order_by_publication_status
+      Program.includes([
+                         { image_cover_attachment: :blob },
+                         :account,
+                         :image_cover_attachment,
+                         :string_translations
+                       ]).order_by_publication_status
     end
 
     # Override `resource_params` if you want to transform the submitted
@@ -79,6 +87,10 @@ module Admin
         'admin.programs.image_cover_purge.success'
       )
       redirect_back(fallback_location: requested_resource)
+    end
+
+    def setup_redirection
+      params[:after_action_redirect] = admin_program_path(id: params[:id])
     end
   end
 end

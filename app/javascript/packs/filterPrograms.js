@@ -13,7 +13,7 @@ document.addEventListener("turbolinks:load", () => {
       </div>\
       `
     );
-    let path = `/programs?${queryString.stringify(filterCache, { arrayFormat: 'bracket' })}`
+    let path = `?${queryString.stringify(filterCache, { arrayFormat: 'bracket' })}`
     window.history.pushState({ turbolinks: {} }, 'Programs', path);
     fetch(
       path,

@@ -1,0 +1,7 @@
+<div class="field-unit__label">
+  <%= f.label field.attribute %>
+  <span style='color: red;'><%= I18n.t('admin.translatable_field') %></span>
+</div>
+<div class="field-unit__field">
+  <%= f.trix_editor field.attribute %>
+</div>

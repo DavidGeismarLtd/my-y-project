@@ -24,6 +24,14 @@
   color: var(--text-color-on-gradient);
 }
 
+.focus\:bg-primary:focus {
+  background: var(--btn-primary-background-color);
+}
+
+.active\:bg-primary:active {
+  background: var(--btn-primary-background-color);
+}
+
 .bg-primary {
   background: var(--btn-primary-background-color);
 }

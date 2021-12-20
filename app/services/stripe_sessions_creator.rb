@@ -28,7 +28,7 @@ class StripeSessionsCreator
                                        mode: 'payment',
                                        success_url: success_url,
                                        cancel_url: cancel_url,
-                                       locale: @shop.locale,
+                                       locale: I18n.locale.to_s,
                                        submit_type: 'pay',
                                        metadata: @options[:metadata],
                                        tax_id_collection: {
@@ -72,6 +72,7 @@ class StripeSessionsCreator
         end,
       host: app_host,
       metadata: {
+        user_locale: I18n.locale,
         shop_id: @shop.id,
         user_id: user.id,
         product_ids: cart_items.map do |item|
@@ -90,15 +91,20 @@ class StripeSessionsCreator
       .routes
       .url_helpers
       .thank_you_url(
+        locale: I18n.locale,
         host: @options[:host]
       )
   end
 
   def cancel_url
-    return cart_url(host: @options[:host]) if @checkout_type == :cart
+    return cart_url(locale: I18n.locale, host: @options[:host]) if @checkout_type == :cart
 
     program = Product.find(@options[:metadata][:product_ids]).item
-    program_url(program.id, host: @options[:host])
+    program_url(
+      program.id,
+      locale: I18n.locale,
+      host: @options[:host]
+    )
   end
 
   def total_amount

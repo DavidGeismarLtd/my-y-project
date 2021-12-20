@@ -2,19 +2,26 @@
 #
 # Table name: pages
 #
-#  id          :bigint           not null, primary key
-#  description :text
-#  kind        :string
-#  name        :string
-#  created_at  :datetime         not null
-#  updated_at  :datetime         not null
-#  account_id  :bigint
+#  id               :bigint           not null, primary key
+#  description      :text
+#  kind             :string
+#  meta_description :text
+#  name             :string
+#  og_description   :text
+#  og_title         :text
+#  seo_title        :text
+#  created_at       :datetime         not null
+#  updated_at       :datetime         not null
+#  account_id       :bigint
 #
 # Indexes
 #
 #  index_pages_on_account_id  (account_id)
 #
 class Page < ApplicationRecord
+  include TranslatableSupport
+  translates :meta_description, :og_description, type: :text, fallbacks: fallback_config
+  translates :og_title, :seo_title, type: :string, fallbacks: fallback_config
   acts_as_tenant(:account)
   has_many :editable_fields, dependent: :destroy
   belongs_to :account

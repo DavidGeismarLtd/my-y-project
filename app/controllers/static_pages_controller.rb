@@ -2,13 +2,15 @@
 
 class StaticPagesController < ApplicationController
   layout 'platform', only: :platform_terms
+  layout 'maintenance', only: :maintenance
   STANDARD_EDITABLE_PAGES = %i[
     privacy_policy
     terms
+    maintenance
   ].freeze
 
   skip_before_action :authenticate_user!
-  before_action :set_editable_fields, only: STANDARD_EDITABLE_PAGES + %i[thank_you contact]
+  before_action :set_page, :set_editable_fields, only: STANDARD_EDITABLE_PAGES + %i[thank_you contact]
   include Cart
 
   STANDARD_EDITABLE_PAGES.each do |page_name|
@@ -40,20 +42,24 @@ class StaticPagesController < ApplicationController
 
   private
 
+  def set_page
+    @page = Page.find_by(name: params[:action])
+  end
+
   def set_editable_fields
     @editable_fields = text_editable_fields + image_editable_fields
   end
 
   def text_editable_fields
-    Page.find_by(name: params[:action])
-        .editable_fields
-        .where.not(kind: %w[background_image image])
+    @page
+      .editable_fields
+      .where.not(kind: %w[background_image image])
   end
 
   def image_editable_fields
-    Page.find_by(name: params[:action])
-        .editable_fields
-        .where(kind: %w[background_image image])
-        .includes([{ image_attachment: :blob }])
+    @page
+      .editable_fields
+      .where(kind: %w[background_image image])
+      .includes([{ image_attachment: :blob }])
   end
 end

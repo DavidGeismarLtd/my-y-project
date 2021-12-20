@@ -5,16 +5,13 @@
 # Table name: global_configs
 #
 #  id                              :bigint           not null, primary key
+#  backoffice_language             :string           default("fr")
+#  default_locale                  :string           default("fr")
 #  learning_api_key_ciphertext     :text
 #  learning_company_id_ciphertext  :text
 #  learning_sso_secret_ciphertext  :text
 #  lms_base_url                    :string
-#  maintenance_message             :text
 #  maintenance_mode                :boolean          default(FALSE)
-#  program_index_meta_description  :text
-#  program_index_og_description    :text
-#  program_index_og_title          :string
-#  program_index_seo_title         :string
 #  stripe_account                  :jsonb            not null
 #  stripe_account_link             :jsonb            not null
 #  account_id                      :bigint           not null
@@ -37,15 +34,22 @@ class GlobalConfig < ApplicationRecord
   encrypts :learning_api_key
   encrypts :learning_sso_secret
   validates_format_of :lms_base_url, with: %r{.*/\z}, allow_blank: true
+  has_many :global_configs_languages, dependent: :destroy
+  has_many :languages, through: :global_configs_languages
   belongs_to :account
   delegate :active_plan, to: :account
-  has_one_attached :program_index_og_image
+
+  alias available_languages languages
 
   def lms_client
     @client ||= Learning360::Client.new do |learning_client|
       learning_client.api_key = learning_api_key
       learning_client.company_id = learning_company_id
     end.init!
+  end
+
+  def available_languages_codes
+    available_languages.pluck(:code)
   end
 
   def present_active_plan

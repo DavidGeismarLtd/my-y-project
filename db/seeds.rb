@@ -8,6 +8,7 @@ unless Rails.env.production?
   User.destroy_all
   Plan.destroy_all
   AppOption.destroy_all
+  Language.destroy_all
 
 
   data = {
@@ -30,7 +31,10 @@ unless Rails.env.production?
 
   price = 100
   accounts = Rails.env.preview? ? %w[premium] : %w[basic premium]
+  # create class_method for fr and en
+  fr_language = Language.find_by_code('fr')
 
+  en_language = Language.find_by_code('en')
   accounts.each do |account_name|
     plan = Plan.create!(
       price: price,
@@ -63,7 +67,7 @@ unless Rails.env.production?
     account.account_owner = account_owner
     account.save
     ActsAsTenant.current_tenant = account
-    GlobalConfig.create!(
+    gc = GlobalConfig.new(
       stripe_account: {
         "id": ENV['STRIPE_STAGING_CONNECTED_ACCOUNT_ID']
       },
@@ -74,6 +78,13 @@ unless Rails.env.production?
       learning_sso_secret: ENV['SSO_SECRET'],
       lms_base_url: ENV['LMS_BASE_URL']
     )
+    gc.save!
+    gc.global_configs_languages.create!(
+      language_id: fr_language.id
+    )
+    gc.global_configs_languages.create!(
+      language_id: en_language.id
+    )
     AppStyle.create!(
       account_id: account.id
     )
@@ -81,9 +92,7 @@ unless Rails.env.production?
 
     Shop.create(
       account_id: account.id,
-      locale: ['fr', 'en'].sample,
       currency: 'EUR',
-      default: true,
     )
     PlansSubscription.create!(
       account_id: account.id,
@@ -195,8 +204,24 @@ unless Rails.env.production?
      name: 'main_app'
   )
 
-  main_account.create_global_config
+  main_account.create_global_config(
+    stripe_account: {
+      "id": ENV['STRIPE_STAGING_CONNECTED_ACCOUNT_ID']
+    },
+    # stripe_account_link: account_link,
+    account_id: main_account.id,
+    learning_company_id: ENV['LEARNING_COMPANY_ID'],
+    learning_api_key: ENV['LEARNING_API_KEY'],
+    learning_sso_secret: ENV['SSO_SECRET'],
+    lms_base_url: ENV['LMS_BASE_URL']
+  )
 
+  main_account.global_config.global_configs_languages.create!(
+    language_id: fr_language.id
+  )
+  main_account.global_config.global_configs_languages.create!(
+    language_id: en_language.id
+  )
   ActsAsTenant.current_tenant = main_account
 
   super_admin = AccountOwner.new(
@@ -212,9 +237,7 @@ unless Rails.env.production?
 
   Shop.create(
     account_id: main_account.id,
-    locale: 'fr',
     currency: 'EUR',
-    default: true,
   )
 
   super_admin.skip_confirmation!

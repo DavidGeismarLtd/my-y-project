@@ -8,11 +8,12 @@ class ApplicationController < ActionController::Base
   include ShopIdentification
   include DomainIdentification
   include LocaleHandler
+  include RedirectHelper
   before_action :check_admin_mode
   before_action :set_global_editables
   before_action :store_user_location!, if: :storable_location?
   before_action :masquerade!
-  before_action :authenticate_user!
+  before_action :authenticate_user!, except: :switch_locale
   before_action :set_skills, :set_languages
   helper :masquerades_url
 
@@ -22,6 +23,13 @@ class ApplicationController < ActionController::Base
     else
       super
     end
+  end
+
+  def switch_locale
+    redirect_to url_with_selected_locale(
+      params[:current_url],
+      params[:locale] || current_tenant.default_locale
+    )
   end
 
   def store_user_location!(params = nil)
@@ -48,6 +56,7 @@ class ApplicationController < ActionController::Base
 
     global_editables = Page.find_by(name: 'all')
                            .editable_fields
+                           .includes([:text_translations])
                            .where
                            .not(
                              kind: %w[

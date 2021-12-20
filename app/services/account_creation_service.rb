@@ -36,7 +36,7 @@ class AccountCreationService
     )
     @account.create_app_style!
     @account.create_billing_detail!
-    @account.shops.create!(
+    @account.create_shop!(
       currency: 'EUR',
       locale: 'fr'
     )

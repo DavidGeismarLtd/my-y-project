@@ -34,6 +34,7 @@
           <i class="fas fa-bars text-lg"></i>
         </div>
       </div>
+      <!-- only desktop -->
       <div class="hidden lg:flex justify-around items-center">
         <% if current_user&.admin?%>
           <%= link_to I18n.t('menu.admin_space'), admin_root_path, class: "btn btn-primary  btn-sm max-w-xxs" %>
@@ -64,8 +65,12 @@
             <%= link_to I18n.t('menu.login'), new_user_session_path, class: 'rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary' %>
           <% end %>
 
-
           <%= link_to I18n.t('menu.contact_us'), contact_path, class: 'rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary' %>
+          <% if current_tenant.available_languages.count > 1 %>
+            <div class="ml-2">
+              <%= render 'shared/lang_switch' %>
+            </div>
+          <% end %>
         </div>
       </div>
     </div>

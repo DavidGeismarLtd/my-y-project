@@ -1,55 +1,42 @@
-<%#
-# Form Partial
+<% Mobility.with_locale(@translation_locale)  do %>
+  <%= render 'select_translation_locale' %>
+  <%= form_for([namespace, page.resource], html: { class: "form" }) do |f| %>
+    <%= hidden_field_tag :translation_locale, @translation_locale %>
+    <% if page.resource.errors.any? %>
+      <div id="error_explanation">
+        <h2>
+          <%= t(
+            "administrate.form.errors",
+            pluralized_errors: pluralize(page.resource.errors.count, t("administrate.form.error")),
+            resource_name: display_resource_name(page.resource_name, singular: true)
+          ) %>
+        </h2>
 
-This partial is rendered on a resource's `new` and `edit` pages,
-and renders all form fields for a resource's editable attributes.
-
-## Local variables:
-
-- `page`:
-  An instance of [Administrate::Page::Form][1].
-  Contains helper methods to display a form,
-  and knows which attributes should be displayed in the resource's form.
-
-[1]: http://www.rubydoc.info/gems/administrate/Administrate/Page/Form
-%>
-
-<%= form_for([namespace, page.resource], html: { class: "form" }) do |f| %>
-  <% if page.resource.errors.any? %>
-    <div id="error_explanation">
-      <h2>
-        <%= t(
-          "administrate.form.errors",
-          pluralized_errors: pluralize(page.resource.errors.count, t("administrate.form.error")),
-          resource_name: display_resource_name(page.resource_name, singular: true)
-        ) %>
-      </h2>
-
-      <ul>
-        <% page.resource.errors.full_messages.each do |message| %>
-          <li class="flash-error"><%= message %></li>
-        <% end %>
-      </ul>
-    </div>
-  <% end %>
-
-  <% page.attributes.each do |attribute| -%>
-    <% if attribute.attribute == :session_subscription_mode %>
-      <div class="field-unit" style='color: red;'>
-        <strong><%= I18n.t('admin.programs.session_subscription_mode.explanations.title') %></strong>
         <ul>
-          <li><%= raw I18n.t('admin.programs.session_subscription_mode.explanations.sliding') %></li>
-          <li><%= raw I18n.t('admin.programs.session_subscription_mode.explanations.unique') %></li>
-          <li><%= raw I18n.t('admin.programs.session_subscription_mode.explanations.selectable') %></li>
+          <% page.resource.errors.full_messages.each do |message| %>
+            <li class="flash-error"><%= message %></li>
+          <% end %>
         </ul>
       </div>
     <% end %>
-    <div class="field-unit field-unit--<%= attribute.html_class %> field-unit--<%= requireness(attribute) %>">
-      <%= render_field attribute, f: f %>
-    </div>
-  <% end -%>
+    <% page.attributes.each do |attribute| -%>
+      <% if attribute.attribute == :session_subscription_mode %>
+        <div class="field-unit" style='color: red;'>
+          <strong><%= I18n.t('admin.programs.session_subscription_mode.explanations.title') %></strong>
+          <ul>
+            <li><%= raw I18n.t('admin.programs.session_subscription_mode.explanations.sliding') %></li>
+            <li><%= raw I18n.t('admin.programs.session_subscription_mode.explanations.unique') %></li>
+            <li><%= raw I18n.t('admin.programs.session_subscription_mode.explanations.selectable') %></li>
+          </ul>
+        </div>
+      <% end %>
+      <div class="field-unit field-unit--<%= attribute.html_class %> field-unit--<%= requireness(attribute) %>">
+        <%= render_field attribute, f: f %>
+      </div>
+    <% end -%>
 
-  <div class="form-actions">
-    <%= f.submit %>
-  </div>
+    <div class="form-actions">
+      <%= f.submit %>
+    </div>
+  <% end %>
 <% end %>

@@ -1,8 +1,7 @@
 Rails.application.routes.draw do
   # redirects to marketing website if root_subdomai
-  get '/privacy-policy', to: 'static_pages#privacy_policy'
   get '/terms-and-conditions', to: 'static_pages#platform_terms'
-  get '/contact', to: 'static_pages#contact', as: :contact
+
 
   constraints(Constraint::IsYunooPlatform.new) do
     require 'sidekiq/web'
@@ -31,6 +30,7 @@ Rails.application.routes.draw do
       post '/import_360', on: :collection, action: :import_360
       delete :image_cover, on: :member, action: :destroy_image_cover
     end
+    resources :languages, except: :index
     resources :sessions, except: :index
     resources :languages, except: :index
     resources :shops
@@ -45,6 +45,7 @@ Rails.application.routes.draw do
     resources :managers
     resources :customers
     resources :registrations
+    resources :pages
     resources :global_configs
     resources :app_styles
     resources :users
@@ -58,44 +59,57 @@ Rails.application.routes.draw do
   namespace :stripe_webhooks do
     resources :events, only: [:create]
   end
-
-  resources :stripe_sessions, only: [:create]
-  resources :invoices, only: [:index, :show]
-
-  root to: 'programs#index'
   devise_for(
     :users,
     path: '',
+    only: :omniauth_callbacks,
     controllers: {
-      registrations: 'devise_users/registrations',
-      sessions: 'devise_users/sessions',
       omniauth_callbacks: 'devise_users/omniauth_callbacks',
       masquerades: 'devise_users/masquerades'
     }
   )
-  resources :callback_form_submissions, only: [:create]
-  get '/sso', to: 'single_sign_on#create', as: :sso
-  get 'tenant/maintenance', to: 'maintenances#show', as: :under_maintenance
-  resources :users, only: [:destroy]
-  get '/profile', to: 'users#show', as: :profile
   resources :editable_fields, only: [:update]
-  resources :programs, only: %i[index show]
-  resources :languages, only: :index do
-    resources :programs, only: :index
-  end
-  resources :skills, only: :index do
-    resources :programs, only: :index
-  end
-  resources :tickets, only: :create
-  match '/cart-checkout', to: 'cart_checkouts#create', via: %i[get post], as: :cart_checkouts
-  match '/direct-checkout', to: 'direct_checkouts#create', via: %i[get post], as: :direct_checkouts
-  get '/thank-you', to: 'static_pages#thank_you', as: 'thank_you'
-  get '/stripe_account_links/generate', to: 'stripe_account_links#generate_link', as: :generate_stripe_account_link
-  get '/terms', to: 'static_pages#terms', as: 'terms'
-
   match '/add_to_cart', to: 'carts#add',  via: %i[get post], as: :add_to_cart
   match '/remove_from_cart', to: 'carts#remove', via: %i[get post], as: :remove_from_cart
-  get '/cart', to: 'carts#show', as: :cart
+  get '/switch_locale/:locale', to: 'application#switch_locale', as: :switch_locale
+  get '/sso', to: 'single_sign_on#create', as: :sso
+  get '/stripe_account_links/generate', to: 'stripe_account_links#generate_link', as: :generate_stripe_account_link
+  resources :users, only: [:destroy]
+  resources :tickets, only: :create
+  resources :callback_form_submissions, only: [:create]
+  resources :stripe_sessions, only: [:create]
+
   get '/sitemap.xml', to: 'sitemaps#show'
   get '/robots.txt', to: 'robots#show'
+  scope "(:locale)", locale: /#{Language::SUPPORTED.join('|')}/ do
+    get '/cart', to: 'carts#show', as: :cart
+    match '/cart-checkout', to: 'cart_checkouts#create', via: %i[get post], as: :cart_checkouts
+    match '/direct-checkout', to: 'direct_checkouts#create', via: %i[get post], as: :direct_checkouts
+    devise_for(
+      :users,
+      path: '',
+      skip: :omniauth_callbacks,
+      controllers: {
+        registrations: 'devise_users/registrations',
+        sessions: 'devise_users/sessions',
+      }
+    )
+    resources :languages, only: :index do
+      resources :programs, only: :index
+    end
+    resources :skills, only: :index do
+      resources :programs, only: :index
+    end
+    resources :invoices, only: [:index, :show]
+
+    root to: 'programs#index'
+    get '/profile', to: 'users#show', as: :profile
+    resources :programs, only: %i[index show]
+    get '/thank-you', to: 'static_pages#thank_you', as: :thank_you
+    get '/contact', to: 'static_pages#contact', as: :contact
+    get '/terms', to: 'static_pages#terms', as: :terms
+    get '/maintenance', to: 'static_pages#maintenance', as: :maintenance
+    get '/privacy-policy', to: 'static_pages#privacy_policy'
+
+  end
 end

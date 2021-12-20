@@ -116,8 +116,11 @@
 ## pull back prod db
 
     heroku pg:pull postgresql-corrugated-04858 postgres://postgres:password@localhost/ecommmerce_saas_multitenant_development -a e-commerce-360-multitenant
-
     rake after_production_db_pull:update_accounts_subdomain
+    rake db:migrate
+    rake editables:migrations:add_fields_or_pages
+
+    All those tasks can be accomplished with sh ./bin/setup_prod_for_local.sh
 <a id="org73747d8"></a>
 
 ## pull back staging db
@@ -244,6 +247,11 @@ Add custom valid callback url for different providers (facebook, google)
 #### creating the account with the subdomain and the account owner email
 heroku run bundle exec rake accounts:create_account\["shop","davidgeismar+shop@yunoo.io"\] -a e-commerce-360-multitenant
 
+### adding languages to an account
+rake accounts:add_languages\["en it","demo"\]
+When you add language you need to restart the server to have proper fallback config for translatable models
+```heroku restart -a app_name```
+
 #### adding the redirect uri for facebook and google
 
 ##### Google
@@ -256,8 +264,17 @@ heroku run bundle exec rake accounts:create_account\["shop","davidgeismar+shop@y
 - go to https://developers.facebook.com/apps/541923246948480/fb-login/settings/
 - In Valid OAuth Redirect URIs add https://subdomain.yunoo.io/auth/facebook/callback
 
-#### generating Sitemaps
+### Generating Sitemaps
 Using ```rake sitemap:refresh``` will notify Google and Bing to let them know that a new sitemap is available.
 To generate new sitemaps without notifying search engines, use ```rake sitemap:refresh:no_ping```
 
-<!-- invoquer -->
+### All translation fields
+
+Argument - description
+Author - Bio + headline
+CoursesProgram - preview_video_url, yunoo_title
+EditableField - value
+Program  - description, goals, headline, yunoo_title
+Skill - yunoo_name
+
+All those fields can have translations if the transaction doesnt exist for a specific language, they fallback on the website default locale (GlobalConfigs).

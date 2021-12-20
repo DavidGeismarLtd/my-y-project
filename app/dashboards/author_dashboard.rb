@@ -14,12 +14,9 @@ class AuthorDashboard < Administrate::BaseDashboard
     first_name: Field::String,
     last_name: Field::String,
     email: Field::String,
-    featured: Field::Boolean,
-    avatar: Field::ActiveStorage,
-    headline: Field::String,
-    bio: Field::Trix,
-    created_at: Field::DateTime,
-    updated_at: Field::DateTime
+    headline: StringTranslatableField,
+    bio: TrixTranslatableField,
+    avatar: Field::ActiveStorage
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -43,8 +40,6 @@ class AuthorDashboard < Administrate::BaseDashboard
     email
     headline
     bio
-    created_at
-    updated_at
   ].freeze
 
   # FORM_ATTRIBUTES

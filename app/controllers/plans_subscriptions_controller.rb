@@ -72,7 +72,7 @@ class PlansSubscriptionsController < ApplicationController
       stripe_account_link: stripe_account_link
     )
     @account.create_app_style!
-    @account.shops.create!(
+    @account.create_shop!(
       currency: 'EUR',
       locale: 'fr'
     )

@@ -14,6 +14,9 @@
       <% end %>
     <% end %>
   </div>
+  <% if current_tenant.available_languages.count > 1 %>
+    <%= render 'shared/mobile_lang_switch' %>
+  <% end %>
   <%= link_to I18n.t('menu.contact_us').capitalize, contact_path, class: 'text-mdsm h-12 border-gray-200 border-b flex items-center justify-between active:bg-primary active:text-color-primary' %>
   <% if current_user&.customer? %>
     <% if current_user&.registrations.any? %>

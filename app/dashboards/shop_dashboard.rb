@@ -15,7 +15,6 @@ class ShopDashboard < Administrate::BaseDashboard
     currency: Field::Select.with_options(collection: %w[EUR USD]),
     account: Field::BelongsTo,
     current_month_revenue: Field::Number,
-    locale: Field::Select.with_options(collection: %w[fr en]),
     total_revenue: Field::Number,
     total_application_fee_amount: Field::Number,
     payment_config: Field::JSONB
@@ -28,7 +27,6 @@ class ShopDashboard < Administrate::BaseDashboard
   COLLECTION_ATTRIBUTES = %i[
     account
     currency
-    locale
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
@@ -36,7 +34,6 @@ class ShopDashboard < Administrate::BaseDashboard
   SHOW_PAGE_ATTRIBUTES = %i[
     account
     currency
-    locale
     current_month_revenue
     total_revenue
     payment_config
@@ -47,7 +44,6 @@ class ShopDashboard < Administrate::BaseDashboard
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
     currency
-    locale
     payment_config
   ].freeze
   # COLLECTION_FILTERS
