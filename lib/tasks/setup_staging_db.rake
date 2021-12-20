@@ -56,7 +56,11 @@ namespace :staging_server do
       gc.maintenance_mode = false
       gc.stripe_account = staging_stripe_account
       gc.save!
-      account.domain = 'yunoo-staging.com'
+
+      if account.domain == 'yunoo.io'
+        account.domain = 'yunoo-staging.com'
+      end
+
       account.stripe_payment_mode = 'test'
       account.stripe_account_mode = 'test'
       account.save!
