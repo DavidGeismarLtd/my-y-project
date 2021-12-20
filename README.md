@@ -127,7 +127,10 @@
 
     heroku pg:pull postgresql-spherical-20492 postgres://postgres:password@localhost/ecommmerce_saas_multitenant_development -a e-commerce-360-staging
 
+## copy prod db in staging db
 
+  heroku pg:copy e-commerce-360-multitenant::DATABASE DATABASE -a e-commerce-360-staging
+  heroku run rake staging_server:setup_accounts -a e-commerce-360-staging
 <a id="orgda75bf0"></a>
 
 # MANAGING PIPELINES
