@@ -68,7 +68,6 @@ Rails.application.routes.draw do
       masquerades: 'devise_users/masquerades'
     }
   )
-  resources :editable_fields, only: [:update]
   match '/add_to_cart', to: 'carts#add',  via: %i[get post], as: :add_to_cart
   match '/remove_from_cart', to: 'carts#remove', via: %i[get post], as: :remove_from_cart
   get '/switch_locale/:locale', to: 'application#switch_locale', as: :switch_locale
@@ -82,6 +81,7 @@ Rails.application.routes.draw do
   get '/sitemap.xml', to: 'sitemaps#show'
   get '/robots.txt', to: 'robots#show'
   scope "(:locale)", locale: /#{Language::SUPPORTED.join('|')}/ do
+    resources :editable_fields, only: [:update]
     get '/cart', to: 'carts#show', as: :cart
     match '/cart-checkout', to: 'cart_checkouts#create', via: %i[get post], as: :cart_checkouts
     match '/direct-checkout', to: 'direct_checkouts#create', via: %i[get post], as: :direct_checkouts

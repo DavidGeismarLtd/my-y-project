@@ -118,8 +118,12 @@ class Program < ApplicationRecord
     message: I18n.t('activerecord.errors.models.file_size_to_big')
   }
 
-  translates :description, :goals, type: :text, fallbacks: fallback_config
-  translates :headline, :yunoo_title, type: :string, fallbacks: fallback_config
+  translates :description, :goals, type: :text, fallback_proc: proc {
+                                                                 ActsAsTenant.current_tenant.default_locale.to_sym
+                                                               }
+  translates :headline, :yunoo_title, type: :string, fallback_proc: proc {
+                                                                      ActsAsTenant.current_tenant.default_locale.to_sym
+                                                                    }
 
   with_options(on: %i[published upcoming]) do |published|
     published.validates :duration_in_hours, presence: true
