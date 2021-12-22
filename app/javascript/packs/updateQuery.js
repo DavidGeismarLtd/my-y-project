@@ -2,6 +2,7 @@ import axios from 'axios'
 class UpdateQuery {
   constructor(element, format='json'){
     const { editablemodel, editableroute, editableparam } = element.dataset;
+    this.locale = window.location.pathname.split('/')[1];
     this.format = format;
     this.model = editablemodel ;
     this.route = editableroute;
@@ -10,7 +11,7 @@ class UpdateQuery {
   }
 
   init(){
-    axios.patch(`${this.route}.${this.format}`, {
+    axios.patch(`${this.locale}/${this.route}.${this.format}`, {
       [this.model]: {
         [this.param]: this.content,
       }
