@@ -20,8 +20,12 @@
 #
 class Page < ApplicationRecord
   include TranslatableSupport
-  translates :meta_description, :og_description, type: :text, fallbacks: fallback_config
-  translates :og_title, :seo_title, type: :string, fallbacks: fallback_config
+  translates :meta_description, :og_description, type: :text, fallback_proc: proc {
+                                                                               ActsAsTenant.current_tenant.default_locale.to_sym
+                                                                             }
+  translates :og_title, :seo_title, type: :string, fallback_proc: proc {
+                                                                    ActsAsTenant.current_tenant.default_locale.to_sym
+                                                                  }
   acts_as_tenant(:account)
   has_many :editable_fields, dependent: :destroy
   belongs_to :account

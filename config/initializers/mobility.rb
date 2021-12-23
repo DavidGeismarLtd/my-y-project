@@ -1,3 +1,5 @@
+require Rails.root.join('lib', 'mobility_dynamic_fallbacks')
+
 Mobility.configure do
   # PLUGINS
   plugins do
@@ -104,6 +106,7 @@ Mobility.configure do
     # Or define specific defaults by uncommenting line below
     # locale_accessors [:en, :ja]
 
+    fallback_proc
     # Attribute Methods
     #
     # Adds translated attributes to +attributes+ hash, and defines methods

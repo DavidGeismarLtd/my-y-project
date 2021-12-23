@@ -13,7 +13,7 @@ module LocaleHandler
   protected
 
   def set_locale
-    redirect_to_referer_with_default_locale unless url_locale
+    redirect_to_referer_with_default_locale if !url_locale && request.get?
     I18n.locale = current_locale
   end
 
