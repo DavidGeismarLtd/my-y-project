@@ -39,7 +39,7 @@ module LocaleHandler
   end
 
   def extract_locale_from_accept_language_header
-    http_accept_language = request.env['HTTP_ACCEPT_LANGUAGE'].scan(/^[a-z]{2}/).first
+    http_accept_language = request.env['HTTP_ACCEPT_LANGUAGE']&.scan(/^[a-z]{2}/)&.first
     http_accept_language if current_tenant.available_languages.include? http_accept_language
   end
 
