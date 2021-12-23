@@ -1,6 +1,8 @@
 <div class="field-unit__label">
   <%= f.label field.attribute %>
-  <span style='color: red;'><%= I18n.t('admin.translatable_field') %></span>
+  <% if ActsAsTenant.current_tenant.available_languages.count > 1 %>
+    <span style='color: red;'><%= I18n.t('admin.translatable_field') %></span>
+  <% end %>
 </div>
 <div class="field-unit__field">
   <%= f.trix_editor field.attribute %>
