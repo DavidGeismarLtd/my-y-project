@@ -84,4 +84,3 @@ production:
   <<: *default
   database: ecommmerce_saas_multitenant_production
   username: ecommmerce_saas_multitenant
-  password: <%= ENV['ESSENTIAL_PLAN_DATABASE_PASSWORD'] %>
