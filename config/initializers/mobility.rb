@@ -1,5 +1,3 @@
-require Rails.root.join('lib', 'mobility_dynamic_fallbacks')
-
 Mobility.configure do
   # PLUGINS
   plugins do
