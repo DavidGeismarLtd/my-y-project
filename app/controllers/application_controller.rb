@@ -6,8 +6,8 @@ class ApplicationController < ActionController::Base
   include Pundit
   include TenantSetter
   include ShopIdentification
-  include DomainIdentification
   include LocaleHandler
+  include DomainIdentification
   include RedirectHelper
   before_action :check_admin_mode
   before_action :set_global_editables

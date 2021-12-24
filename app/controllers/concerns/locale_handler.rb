@@ -7,14 +7,18 @@ module LocaleHandler
 
   # all links created with link_to and url_for (on which link_to is based) are automatically expanded by the parameter
   def default_url_options
-    { locale: I18n.locale }
+    { locale: is_multilingual_account? ? I18n.locale : nil }
   end
 
   protected
 
   def set_locale
-    redirect_to_referer_with_default_locale if !url_locale && request.get?
+    redirect_to_referer_with_default_locale if !url_locale && request.get? && is_multilingual_account?
     I18n.locale = current_locale
+  end
+
+  def is_multilingual_account?
+    current_tenant.available_languages.count > 1
   end
 
   def current_locale
