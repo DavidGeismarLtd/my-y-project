@@ -83,7 +83,7 @@ class Program < ApplicationRecord
   has_many :languages, through: :languages_programs
 
   has_many :sessions_with_future_start_date, lambda {
-                                               future_start_date.includes([:program, { arguments_sessions: :arguments }])
+                                               future_start_date.includes(%i[program arguments])
                                              }, class_name: 'Session'
   has_many :session_with_earliest_future_start_date, lambda {
                                                        future_start_date.order("lms_data ->'startDate' ASC".arel_sql)
@@ -93,7 +93,7 @@ class Program < ApplicationRecord
                                                    }, class_name: 'Session'
   has_many :future_end_date_session_min_price, -> { future_end_date.with_products_by_price_asc }, class_name: 'Session'
   has_many :sessions_with_future_end_date, lambda {
-                                             future_end_date.includes(:program, { arguments_sessions: :arguments })
+                                             future_end_date.includes(%i[program arguments])
                                            }, class_name: 'Session'
   has_many :sessions_with_future_end_date_with_products, -> { future_end_date_with_products }, class_name: 'Session'
   has_many :sessions_with_future_end_date_without_products, lambda {
