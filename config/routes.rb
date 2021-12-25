@@ -77,11 +77,10 @@ Rails.application.routes.draw do
   resources :tickets, only: :create
   resources :callback_form_submissions, only: [:create]
   resources :stripe_sessions, only: [:create]
-
+  resources :editable_fields, only: [:update]
   get '/sitemap.xml', to: 'sitemaps#show'
   get '/robots.txt', to: 'robots#show'
   scope "(:locale)", locale: /#{Language::SUPPORTED.join('|')}/ do
-    resources :editable_fields, only: [:update]
     get '/cart', to: 'carts#show', as: :cart
     match '/cart-checkout', to: 'cart_checkouts#create', via: %i[get post], as: :cart_checkouts
     match '/direct-checkout', to: 'direct_checkouts#create', via: %i[get post], as: :direct_checkouts

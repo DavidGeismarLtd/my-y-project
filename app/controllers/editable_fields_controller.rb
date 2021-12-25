@@ -5,13 +5,15 @@ class EditableFieldsController < ApplicationController
 
   def update
     respond_to do |format|
-      @field = EditableField.find(params[:id])
-      authorize @field
-      if @field.update(editable_fields_params)
-        if @field.image?
-          format.js
-        else
-          format.json { render json: {}, status: 200 }
+      Mobility.with_locale(params[:locale]) do
+        @field = EditableField.find(params[:id])
+        authorize @field
+        if @field.update(editable_fields_params)
+          if @field.image?
+            format.js
+          else
+            format.json { render json: {}, status: 200 }
+          end
         end
       end
     end

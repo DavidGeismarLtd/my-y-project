@@ -11,7 +11,8 @@ class UpdateQuery {
   }
 
   init(){
-    axios.patch(`${this.locale}/${this.route}.${this.format}`, {
+    axios.patch(`${this.route}.${this.format}`, {
+      locale: document.body.dataset.locale,
       [this.model]: {
         [this.param]: this.content,
       }
