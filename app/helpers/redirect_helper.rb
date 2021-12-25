@@ -7,6 +7,6 @@ module RedirectHelper
     path_infos.merge!(language_ids: params[:language_ids]) if params[:language_ids]
     url_for(path_infos)
   rescue ActionController::UrlGenerationError
-    root_path(url_locale: locale)
+    root_path(locale: locale)
   end
 end

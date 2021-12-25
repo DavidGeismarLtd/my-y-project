@@ -8,7 +8,7 @@
   <link rel="canonical" href="<%= program_url(@program) %>"/>
   <% if current_tenant.available_languages.count > 1 %>
     <% current_tenant.available_languages_codes.each do |lang_code| %>
-      <link rel="alternate" hreflang="<%= lang_code %>" href="<%= program_url(@program, url_locale: lang_code) %>" />
+      <link rel="alternate" hreflang="<%= lang_code %>" href="<%= program_url(@program, locale: lang_code) %>" />
     <% end %>
   <% end %>
 <% end %>
