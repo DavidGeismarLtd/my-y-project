@@ -9,6 +9,16 @@ namespace :after_production_db_pull do
       gc.save!
       account.subdomain = account.name.gsub(' ', '').underscore
       account.domain = 'lvh.me'
+      unless User.find_by(email: 'davidgeismar@yunoo.io', account_id: account.id)
+        manager = Manager.new(
+          email: 'davidgeismar@yunoo.io',
+          password: 'password',
+          password_confirmation: 'password',
+          account_id: account.id
+        )
+        manager.skip_confirmation!
+        manager.save(validate: false)
+      end
       account.save!
     end
   end
