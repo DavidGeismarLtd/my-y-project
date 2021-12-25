@@ -64,4 +64,7 @@ class PageDashboard < Administrate::BaseDashboard
   # Overwrite this method to customize how authors are displayed
   # across all pages of the admin dashboard.
   #
+  def display_resource(resource)
+    "Page #{resource.name} - #{resource.description}"
+  end
 end
