@@ -18,6 +18,8 @@ module LocaleHandler
   end
 
   def is_multilingual_account?
+    return false unless current_tenant
+
     current_tenant.available_languages.count > 1
   end
 
