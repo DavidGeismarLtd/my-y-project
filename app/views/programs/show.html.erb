@@ -28,7 +28,8 @@
 </div>
 <div class="boxed mt-12">
   <div class="lg:grid grid-cols-3 gap-4">
-    <div class="program-content col-span-2">
+    <!-- program content -->
+    <div class="col-span-2">
       <div class="w-full">
         <div class="rounded-lg overflow-hidden mb-8 pb-red-500 pb-64 relative">
           <% if @program.header_video.present? %>
@@ -109,8 +110,8 @@
       </div>
 
     </div>
-    <div class="program-cta relative">
-      <!-- Arguments et prix de la formation ---->
+    <!-- Arguments et prix de la formation ---->
+    <div class="relative">
       <div class="w-full lg:sticky top-2 mb-5">
         <div class="relative bg-gradient-to-b from-gradient-start to-gradient-end rounded-lg p-8 mb-8">
           <div class="absolute top-0 left-0 right-0 bottom-0 bg-cover bg-center bg-nor-repeat z-0 bg-fabric"></div>
