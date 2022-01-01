@@ -1,5 +1,5 @@
 module ProgramSupport
-  module ProductSupport
+  module SeoSupport
     extend ActiveSupport::Concern
 
     # SEO defaults chosen based on https://www.thoughtshift.co.uk/pimp-my-serp-are-open-graph-og-tags-more-important-than-meta-data/
