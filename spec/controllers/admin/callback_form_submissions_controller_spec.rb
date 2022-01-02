@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe CallbackFormSubmissionsController, type: :controller, vcr: { record: :new_episodes } do
+RSpec.describe Admin::CallbackFormSubmissionsController, type: :controller, vcr: { record: :new_episodes } do
   describe '#create' do
     let(:account) do
       create(
