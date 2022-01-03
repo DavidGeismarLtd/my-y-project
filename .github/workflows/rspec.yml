@@ -28,6 +28,7 @@ jobs:
       POSTGRES_USER: postgres
       AWS_ACCESS_KEY_ID: test_access_key_id
       AWS_SECRET_ACCESS_KEY: test_secret_access_key
+      STRIPE_PLATFORM_TEST_SECRET_KEY: test_key
     steps:
       - name: Checkout code
         uses: actions/checkout@v2
