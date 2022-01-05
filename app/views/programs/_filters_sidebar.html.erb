@@ -2,7 +2,7 @@
   <div class="sticky top-0">
     <% if skills.present? %>
       <div class="border-b border-gray-200 text-center">
-        <h4 class='text-md font-bold pb-2'><%= I18n.t('views.programs.index.filter_by_skill') %></h4>
+        <div class='text-md font-bold pb-2'><%= I18n.t('views.programs.index.filter_by_skill') %></div>
       </div>
       <div class="max-h-96 overflow-y-auto mt-2">
         <div class="flex flex-col">
@@ -12,7 +12,7 @@
     <% end %>
     <% if languages.count > 1 %>
       <div class="border-b border-gray-200 text-center">
-        <h4 class='text-md font-bold pb-2'><%= I18n.t('views.programs.index.filter_by_language') %></h4>
+        <div class='text-md font-bold pb-2'><%= I18n.t('views.programs.index.filter_by_language') %></div>
       </div>
       <div class="max-h-64 overflow-y-auto mt-2"">
         <div class="flex flex-col">

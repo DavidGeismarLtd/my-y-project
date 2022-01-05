@@ -23,9 +23,9 @@
   <div class="w-2/3 ml-10 h-full">
     <!-- Title -->
     <div class="mb-4">
-      <h3 class="font-extrabold text-md trunc trunc-2">
+      <h2 class="font-extrabold text-md trunc trunc-2">
         <%= link_to program.yunoo_title, program_path(program) %>
-      </h3>
+      </h2>
       <div class="mb-4 text-md">
         <% if program.languages.present? %>
           <%= render 'shared/available_languages', program: program %>
