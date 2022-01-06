@@ -191,6 +191,9 @@ GEM
       activesupport (>= 5.0)
       request_store (>= 1.0)
       ruby2_keywords
+    easy_translate (0.5.1)
+      thread
+      thread_safe
     enumerize (2.4.0)
       activesupport (>= 3.2)
     erubi (1.10.0)
@@ -476,6 +479,8 @@ GEM
       sprockets (>= 3.0.0)
     stripe (5.40.0)
     thor (1.1.0)
+    thread (0.2.2)
+    thread_safe (0.3.6)
     tilt (2.0.10)
     timecop (0.9.4)
     trix-rails (2.3.0)
@@ -549,6 +554,7 @@ DEPENDENCIES
   devise_masquerade
   dotenv-rails
   draper
+  easy_translate
   enumerize
   factory_bot
   faker!
