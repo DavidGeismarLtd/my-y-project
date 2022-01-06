@@ -138,6 +138,10 @@ en:
       program: Program
       learners_count: How many people do you wish to train?
       themes_of_interest: Topics of interest
+      statuses:
+        to_do: To do
+        doing: Doing
+        done: Done
       learners_counts:
         one: '1'
         two_to_ten: Between 2 and 10
