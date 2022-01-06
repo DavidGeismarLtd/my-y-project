@@ -775,7 +775,7 @@ es:
       unconfirmed_email: Nos estamos comunicando con usted para informarle que su
         correo electrónico fue cambiado %{unconfirmed_email}.
       confirmed_email: Nos comunicamos con usted para informarle que se modificó su
-        correo electrónico: %{email}
+      correo electrónico: '%{email}'
     password_change:
       confirm: Este correo es para confirmar que se cambió su contraseña
     invitation_instructions:
@@ -808,7 +808,7 @@ es:
       how_to_change_password_html: "<p></p>"
   contact_form_submission:
     success: Su mensaje fue enviado con éxito, le responderemos a la brevedad.
-    error: Tu mensaje no se pudo enviar por el siguiente motivo: %{error_message}
+    error: 'Tu mensaje no se pudo enviar por el siguiente motivo: %{error_message}'
   callback_form_submission:
     success: Su mensaje fue enviado con éxito, le responderemos a la brevedad.
   views:
@@ -940,7 +940,7 @@ es:
             subtitle: Aún no tenemos ningún curso disponible
             message: Vuelve pronto para descubrir nuestros cursos ...
       show:
-        program_duration: "( %{horas} h. %{minutos} min. total)"
+        program_duration: "( %{hours} h. %{minutes} min. total)"
         indicative_price: El precio puede variar según la sesión.
         select_session:
           label: Por favor elija una sesión
