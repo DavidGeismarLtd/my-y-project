@@ -18,6 +18,8 @@ gem 'turbolinks', '~> 5'
 # Build JSON APIs with ease. Read more: https://github.com/rails/jbuilder
 gem 'jbuilder', '~> 2.7'
 
+gem 'rails-i18n', '~> 7.0.0'
+
 gem 'redis'
 
 gem 'mobility', '~> 1.2.5'
