@@ -252,8 +252,10 @@ heroku run bundle exec rake accounts:create_account\["shop","davidgeismar+shop@y
 
 ### adding languages to an account
 rake accounts:add_languages\["fr","demo"\]
-When you add language you need to restart the server to have proper fallback config for translatable models
-```heroku restart -a app_name```
+
+### Generating a new yml file in a new locale
+bundle exec rake translations:create_translation_file\["pl"\]
+where pl is the target language
 
 #### adding the redirect uri for facebook and google
 
