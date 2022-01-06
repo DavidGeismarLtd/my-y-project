@@ -369,23 +369,6 @@ en:
   funnels:
     errors:
       buy_as_admin: "Admin can't buy courses"
-  about_pages:
-    - our_mission:
-      name: our mission
-      path: /our-mission
-    - expertise:
-      name: expertise
-      path: /expertise
-    - pedagogical_method:
-      name: pedagogical method
-      path: /methodology
-  help_pages:
-    - faq:
-      name: FAQ
-      path: /faq
-    - contact:
-      name: Contact
-      path: /contact
   path:
     programs: courses
   mailers:

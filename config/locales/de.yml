@@ -1,0 +1,1033 @@
+---
+de:
+  languages:
+    available_in: Verfügbar in
+  stripe_account_created:
+    success: Ihr Stripe-Konto wurde erfolgreich mit Yunoo verbunden!
+  embedded_videos:
+    wrong_format: Nicht unterstütztes Format. Unterstützte Anbieter sind Youtube oder
+      vimeo
+    youtube:
+      wrong_format: Falsches Format, bitte folgen Sie https://www.youtube.com/embed/
+    vimeo:
+      wrong_format: Falsches Format, bitte folgen Sie https://player.vimeo.com/
+  user:
+    delete:
+      cta: Lösche deinen Account
+      success: Ihr Konto wurde gelöscht. Wir bedauern, dass Sie gehen
+  popup:
+    confirm: Bist du sicher ?
+  user_not_authorized: Sie sind nicht berechtigt, auf diese Ressource zuzugreifen
+  administrate:
+    actions:
+      destroy: Löschen
+      show_resource: Zurück zu %{name}
+    navigation:
+      back_to_app: Zurück zum Katalog
+  register:
+    errors:
+      select_plan: Bitte wählen Sie einen Plan
+      stripe_creation: Ein Fehler ist aufgetreten und Ihr Stripe-Konto konnte nicht
+        erstellt werden. Bitte wenden Sie sich an den Kundensupport
+  devise:
+    registration:
+      terms_of_use: Nutzungsbedingungen
+      and: und unser
+      accept_terms: Mit der Anmeldung stimmst du unseren
+    omniauth_callbacks:
+      user:
+        success: Sie haben sich erfolgreich angemeldet
+    failure:
+      administrator:
+        already_authenticated_as_user: Sie sind bereits als Benutzer angemeldet, bitte
+          melden Sie sich zuerst ab
+        already_authenticated: Du bist bereits authentifiziert
+        not_found_in_database: Dieses Konto stimmt nicht mit unseren Aufzeichnungen
+          überein
+        unauthenticated: Sie müssen sich anmelden oder registrieren, bevor Sie fortfahren.
+        unconfirmed: Sie müssen Ihre E-Mail-Adresse bestätigen, bevor Sie fortfahren
+          können.
+        locked: Sie haben sich erfolgreich angemeldet. Wir konnten Sie jedoch nicht
+          anmelden, da Ihr Konto gesperrt ist.
+        invalid: Ungültiges %{authentication_keys} oder Passwort.
+        invalid_token: Falsches Authentifizierungstoken.
+        timeout: Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an, um
+          fortzufahren.
+        inactive: Sie haben sich erfolgreich angemeldet. Wir konnten Sie jedoch nicht
+          anmelden, da Ihr Konto noch nicht aktiviert ist.
+      user:
+        already_authenticated_as_admin: Du bist bereits als Admin eingeloggt, bitte
+          abmelden
+        already_authenticated: Sie sind bereits angemeldet.
+        not_found_in_database: Ungültiges %{authentication_keys} oder Passwort.
+    sessions:
+      user:
+        signed_out: Erfolgreich Abgemeldet.
+        signed_in: Erfolgreich angemeldet.
+      administrator:
+        signed_in: Erfolgreich angemeldet.
+        signed_out: Erfolgreich Abgemeldet.
+    passwords:
+      edit:
+        change_your_password: Bitte ändern Sie Ihr Passwort
+        change_my_password: Bitte ändern Sie Ihr Passwort
+    mailer:
+      confirmation_instructions:
+        subject: "%{account_name} - Bestätigungsanweisungen"
+      invitation_instructions:
+        account_owner:
+          subject: Ihr Abonnement für Yunoo ist jetzt aktiv! %{account_name} ist bereitgestellt
+            und wird ausgeführt.
+        user:
+          subject: Sie sind eingeladen, %{account_name} beizutreten, um einem Kurs
+            zu folgen
+        administrator:
+          subject: Du wurdest eingeladen, %{account_name} als Administrator beizutreten
+  common:
+    app_style:
+      tag_background_color: Hintergrundfarbe der Tags (Preisschild)
+      tag_text_color: Textfarbe der Tags (Preisschild)
+      callback_modal_background: Hintergrundfarbe Kontaktmodal
+      base_text_color: Basistextfarbe
+      text_color_on_gradient: Textfarbe auf dem Hintergrund mit Farbverlauf (Homepage,
+        Ziele auf der Trainingsseite)
+      btn_primary_background_color: Hintergrundfarbe der primären Schaltflächen (Weitere
+        Informationen, Jetzt kaufen)
+      btn_primary_text_color: Textfarbe der primären Schaltflächen (Weitere Informationen,
+        Jetzt kaufen)
+      btn_secondary_background_color: Sekundäre Schaltflächen mit Hintergrundfarbe
+        (In den Warenkorb)
+      btn_secondary_text_color: Sekundäre Schaltflächen in der Textfarbe (In den Warenkorb)
+      btn_tertiary_background_color: Tertiäre Schaltflächen mit Hintergrundfarbe (Zugriff
+        auf den Warenkorb)
+      btn_tertiary_text_color: Sekundäre Schaltflächen in der Textfarbe (Zugriff auf
+        den Warenkorb)
+      background_gradient_start: Startfarbverlauf (Startseite, Ziele auf Trainingsseite)
+      background_gradient_end: Ende des Farbverlaufs (Startseite, Ziele auf der Trainingsseite)
+      font_css_rule: CSS-Regel (Schriftfamilie)
+      font_href: Tippfehler-Link
+    global_config:
+      maintenance_message: Wartungsmeldung
+      maintenance_mode: Wartungsmodus
+      backoffice_language: Backoffice-Sprache
+      default_locale: Standardsprache
+      program_index_seo_title: SEO Title Katalogseite (Index)
+      program_index_meta_description: Katalogseite der Meta-Beschreibung (Index)
+      program_index_og_title: OG-Titelkatalogseite (Index)
+      program_index_og_description: OG-Beschreibung Katalogseite (Index)
+      account_name: Kontobezeichnung
+      account_subdomain: Konto-Subdomain
+      account_owner: Kontoinhaber
+      locale: Sprache
+      lms_base_url: LMS-Basis-URL
+      present_active_plan: Planen
+      learning_api_key: API-Schlüssel 360Learning
+      learning_company_id: Organisations-ID 360Learning
+      learning_sso_secret: Geheimes SSO
+    invoice:
+      user: Kunde
+      pdf_record: PDF
+      number: Nummer
+    billing_detail:
+      next_invoice_number: Nächste Rechnungsnummer
+      invoice_prefix: Rechnungspräfix
+      current_increment: Startpunktinkrementierung
+      email: Email
+      send_invoice_after_checkout: Rechnung automatisch senden
+      company_name: Name der Firma
+      line_1_address: Adresszeile 1
+      line_2_address: Adresszeile 2
+      city: Stadt
+      country: Land
+      postal_code: Postleitzahl
+    argument:
+      description: Beschreibung
+      icon: Symbol
+    ticket:
+      sent_at: Schicken Sie es
+      status: Status
+      email: Email
+      first_name: Vorname
+      last_name: Nachname
+      message: Nachricht
+      company_name: Name der Firma
+      phone_number: Telefon
+      user: Klient
+      program: Programm
+      learners_count: Wie viele Personen möchten Sie trainieren?
+      themes_of_interest: Themen von Interesse
+      statuses:
+        to_do: Machen
+        doing: Tun
+        done: Fertig
+      learners_counts:
+        one: '1'
+        two_to_ten: Zwischen 2 und 10
+        eleven_to_one_hundred: Zwischen 11 und 100
+        more_than_one_hundred: Mehr als 100
+    session:
+      program: Programm
+      hasUserLimit: Hat Benutzerlimit
+      userLimit: Benutzerlimit
+      startDate: Startdatum
+      endDate: Endtermin
+      argument_ids: Argumente
+    program:
+      og_title: UND Titel
+      og_description: UND Beschreibung
+      meta_description: Meta-Beschreibung
+      languages: Sprachen
+      programs_skills: Fähigkeiten
+      future_sessions: Zukünftige Sitzungen
+      header_video: Video des Headers
+      default_lms_image: Standardbild von LMS
+      lms_title: LMS-Titel
+      courses_programs: Kurse
+      image_cover: Bildabdeckung
+      present_session_subscription_mode: Registrierungsmodus
+      program_recommandation: Programmempfehlung
+      program_recommandation_id: Empfehlung
+      session_subscription_mode: Registrierungsmodus
+      upcoming_date: Kommendes Datum
+      argument_ids: Argumente
+      publication_status: Status
+      author: Autor
+      category: Kategorie
+      goals: Ziele
+      yunoo_title: Yunoo-Titel
+      headline: Überschrift
+      description: Beschreibung
+      duration_in_hours: Dauer (in Stunden)
+      created_at: Hergestellt in
+      updated_at: Aktualisiert am
+      author_id: Autor
+      present_publication_status: Status
+      present_active_product: Preis
+      no_available_open_session: Es gibt keine Sitzung, die dem ausgewählten Modus
+        entspricht
+      open_for_registrations_session_presenter: Kunden werden der folgenden Sitzung
+        hinzugefügt
+      session_subscription_modes:
+        sliding: Gleiten
+        unique: Einzigartig
+        selectable: Wählbar
+      publication_statuses:
+        published: Veröffentlicht
+        draft: Entwurf
+        upcoming: Bevorstehende
+    shop:
+      currency: Währung
+      locale: Sprache
+      current_month_revenue: Umsatz im aktuellen Monat
+      total_revenue: Gesamtumsatz
+      total_application_fee_amount: Anmeldegebühr
+    administrator:
+      email: Email
+      password: Passwort
+      email_recipient: E-Mail-Benachrichtigungsempfänger
+      password_confirmation: Passwort Bestätigung
+      accepted_legal_notice_at: Impressum
+      first_name: Vorname
+      last_name: Nachname
+    user:
+      email: Email
+      password: Passwort
+      password_confirmation: Passwort Bestätigung
+      accepted_legal_notice_at: Impressum
+      first_name: Vorname
+      last_name: Nachname
+    registration:
+      program_presenter: Programm
+      user_id: Klient
+      user: Klient
+      session_id: Sitzung
+      session_start_date: Startdatum der Sitzung
+      session_end_date: Enddatum der Sitzung
+    faq_item:
+      answer: Antworten
+      question: Frage
+      position: Position
+    courses_program:
+      visible: Show
+      program_id: Programm
+      course_id: Kurs
+      yunoo_title: Yunoo-Titel
+      preview_video_url: Videovorschau (in die URL eingebettetes YouTube)
+    product:
+      price: Preis (in Einheiten)
+      deprecated: Veraltet
+      price_currency: Währung
+      price_in_euros: Preis
+    author:
+      avatar: Benutzerbild
+      first_name: Vorname
+      last_name: Nachname
+      headline: Überschrift
+    group_item:
+      present_group_name: Gruppenname
+      item: Programm- oder Sitzungsname
+  helpers:
+    label:
+      app_style:
+        tag_background_color: Hintergrundfarbe der Tags (Preisschild)
+        tag_text_color: Textfarbe der Tags (Preisschild)
+        callback_modal_background: Hintergrundfarbe Kontaktmodal
+        base_text_color: Basistextfarbe
+        text_color_on_gradient: Textfarbe auf dem Hintergrund mit Farbverlauf (Homepage,
+          Ziele auf der Trainingsseite)
+        btn_primary_background_color: Hintergrundfarbe der primären Schaltflächen
+          (Weitere Informationen, Jetzt kaufen)
+        btn_primary_text_color: Textfarbe der primären Schaltflächen (Weitere Informationen,
+          Jetzt kaufen)
+        btn_secondary_background_color: Sekundäre Schaltflächen mit Hintergrundfarbe
+          (In den Warenkorb)
+        btn_secondary_text_color: Sekundäre Schaltflächen in der Textfarbe (In den
+          Warenkorb)
+        btn_tertiary_background_color: Tertiäre Schaltflächen mit Hintergrundfarbe
+          (Zugriff auf den Warenkorb)
+        btn_tertiary_text_color: Sekundäre Schaltflächen in der Textfarbe (Zugriff
+          auf den Warenkorb)
+        background_gradient_start: Startfarbverlauf (Startseite, Ziele auf Trainingsseite)
+        background_gradient_end: Ende des Farbverlaufs (Startseite, Ziele auf der
+          Trainingsseite)
+        font_css_rule: CSS-Regel (Schriftfamilie)
+        font_href: Tippfehler-Link
+      global_config:
+        maintenance_message: Wartungsmeldung
+        maintenance_mode: Wartungsmodus
+        backoffice_language: Backoffice-Sprache
+        default_locale: Standardsprache
+        program_index_seo_title: SEO Title Katalogseite (Index)
+        program_index_meta_description: Katalogseite der Meta-Beschreibung (Index)
+        program_index_og_title: OG-Titelkatalogseite (Index)
+        program_index_og_description: OG-Beschreibung Katalogseite (Index)
+        account_name: Kontobezeichnung
+        account_subdomain: Konto-Subdomain
+        account_owner: Kontoinhaber
+        locale: Sprache
+        lms_base_url: LMS-Basis-URL
+        present_active_plan: Planen
+        learning_api_key: API-Schlüssel 360Learning
+        learning_company_id: Organisations-ID 360Learning
+        learning_sso_secret: Geheimes SSO
+      invoice:
+        user: Kunde
+        pdf_record: PDF
+        number: Nummer
+      billing_detail:
+        next_invoice_number: Nächste Rechnungsnummer
+        invoice_prefix: Rechnungspräfix
+        current_increment: Startpunktinkrementierung
+        email: Email
+        send_invoice_after_checkout: Rechnung automatisch senden
+        company_name: Name der Firma
+        line_1_address: Adresszeile 1
+        line_2_address: Adresszeile 2
+        city: Stadt
+        country: Land
+        postal_code: Postleitzahl
+      argument:
+        description: Beschreibung
+        icon: Symbol
+      ticket:
+        sent_at: Schicken Sie es
+        status: Status
+        email: Email
+        first_name: Vorname
+        last_name: Nachname
+        message: Nachricht
+        company_name: Name der Firma
+        phone_number: Telefon
+        user: Klient
+        program: Programm
+        learners_count: Wie viele Personen möchten Sie trainieren?
+        themes_of_interest: Themen von Interesse
+        statuses:
+          to_do: Machen
+          doing: Tun
+          done: Fertig
+        learners_counts:
+          one: '1'
+          two_to_ten: Zwischen 2 und 10
+          eleven_to_one_hundred: Zwischen 11 und 100
+          more_than_one_hundred: Mehr als 100
+      session:
+        program: Programm
+        hasUserLimit: Hat Benutzerlimit
+        userLimit: Benutzerlimit
+        startDate: Startdatum
+        endDate: Endtermin
+        argument_ids: Argumente
+      program:
+        og_title: UND Titel
+        og_description: UND Beschreibung
+        meta_description: Meta-Beschreibung
+        languages: Sprachen
+        programs_skills: Fähigkeiten
+        future_sessions: Zukünftige Sitzungen
+        header_video: Video des Headers
+        default_lms_image: Standardbild von LMS
+        lms_title: LMS-Titel
+        courses_programs: Kurse
+        image_cover: Bildabdeckung
+        present_session_subscription_mode: Registrierungsmodus
+        program_recommandation: Programmempfehlung
+        program_recommandation_id: Empfehlung
+        session_subscription_mode: Registrierungsmodus
+        upcoming_date: Kommendes Datum
+        argument_ids: Argumente
+        publication_status: Status
+        author: Autor
+        category: Kategorie
+        goals: Ziele
+        yunoo_title: Yunoo-Titel
+        headline: Überschrift
+        description: Beschreibung
+        duration_in_hours: Dauer (in Stunden)
+        created_at: Hergestellt in
+        updated_at: Aktualisiert am
+        author_id: Autor
+        present_publication_status: Status
+        present_active_product: Preis
+        no_available_open_session: Es gibt keine Sitzung, die dem ausgewählten Modus
+          entspricht
+        open_for_registrations_session_presenter: Kunden werden der folgenden Sitzung
+          hinzugefügt
+        session_subscription_modes:
+          sliding: Gleiten
+          unique: Einzigartig
+          selectable: Wählbar
+        publication_statuses:
+          published: Veröffentlicht
+          draft: Entwurf
+          upcoming: Bevorstehende
+      shop:
+        currency: Währung
+        locale: Sprache
+        current_month_revenue: Umsatz im aktuellen Monat
+        total_revenue: Gesamtumsatz
+        total_application_fee_amount: Anmeldegebühr
+      administrator:
+        email: Email
+        password: Passwort
+        email_recipient: E-Mail-Benachrichtigungsempfänger
+        password_confirmation: Passwort Bestätigung
+        accepted_legal_notice_at: Impressum
+        first_name: Vorname
+        last_name: Nachname
+      user:
+        email: Email
+        password: Passwort
+        password_confirmation: Passwort Bestätigung
+        accepted_legal_notice_at: Impressum
+        first_name: Vorname
+        last_name: Nachname
+      registration:
+        program_presenter: Programm
+        user_id: Klient
+        user: Klient
+        session_id: Sitzung
+        session_start_date: Startdatum der Sitzung
+        session_end_date: Enddatum der Sitzung
+      faq_item:
+        answer: Antworten
+        question: Frage
+        position: Position
+      courses_program:
+        visible: Show
+        program_id: Programm
+        course_id: Kurs
+        yunoo_title: Yunoo-Titel
+        preview_video_url: Videovorschau (in die URL eingebettetes YouTube)
+      product:
+        price: Preis (in Einheiten)
+        deprecated: Veraltet
+        price_currency: Währung
+        price_in_euros: Preis
+      author:
+        avatar: Benutzerbild
+        first_name: Vorname
+        last_name: Nachname
+        headline: Überschrift
+      group_item:
+        present_group_name: Gruppenname
+        item: Programm- oder Sitzungsname
+  activerecord:
+    errors:
+      models:
+        file_size_to_big: Die Datei, die Sie hochladen möchten, ist zu groß. Bitte
+          wählen Sie ein kleineres (Max 1MB)
+        programs_skill:
+          too_many_visible_skills: Sie können nur zwei sichtbare Fähigkeiten pro Programm
+            haben
+        shop:
+          prevent_update_currency_after_first_transaction: Sie können die Shop-Währung
+            nicht ändern
+          single_shop_per_account: Sie können nur einen Shop pro Konto haben
+        administrator:
+          already_email_recipient: Sie haben bereits einen E-Mail-Empfänger definiert
+          max_reached: Sie können nicht mehr als 3 Administratoren haben
+          attributes:
+            email:
+              not_found: Email wurde nicht gefunden
+        user:
+          attributes:
+            email:
+              not_found: Email wurde nicht gefunden
+    models:
+      billing_detail:
+        one: Rechnungsdetails
+        other: Rechnungsdetails
+      shop:
+        one: Einkaufen
+        other: Geschäfte
+      programs_skill:
+        one: Fähigkeit
+        other: Fähigkeiten
+      skill:
+        one: Fähigkeit
+        other: Fähigkeiten
+      group:
+        one: Gruppe
+        other: Gruppen
+      group_item:
+        one: Gruppenautomatisierung
+        other: Gruppenautomatisierungen
+      manager:
+        one: Administrator
+        other: Admins
+      user:
+        one: Kunde
+        other: Kunden
+      program:
+        one: Programm
+        other: Programme
+      app_style:
+        one: Designeinstellungen
+        other: Designeinstellungen
+      global_config: Allgemeine Konfiguration
+      argument:
+        one: Verkaufsargument
+        other: Verkaufsstellen
+      courses_program:
+        one: Kurs
+        other: Kurse
+      invoice:
+        one: Rechnung
+        other: Rechnungen
+      product:
+        one: Produkt
+        other: Produkte
+      author:
+        one: Moderator
+        other: Moderatoren
+      faq_item:
+        one: FAQ
+        other: FAQ
+      registration:
+        one: Anmeldung
+        other: Anmeldungen
+      ticket:
+        one: Anfrage
+        other: Anfragen
+      mobility_text_translation:
+        one: Übersetzung
+        other: Übersetzungen
+      mobility_string_translation:
+        one: Übersetzung
+        other: Übersetzungen
+    attributes:
+      app_style:
+        tag_background_color: Hintergrundfarbe der Tags (Preisschild)
+        tag_text_color: Textfarbe der Tags (Preisschild)
+        callback_modal_background: Hintergrundfarbe Kontaktmodal
+        base_text_color: Basistextfarbe
+        text_color_on_gradient: Textfarbe auf dem Hintergrund mit Farbverlauf (Homepage,
+          Ziele auf der Trainingsseite)
+        btn_primary_background_color: Hintergrundfarbe der primären Schaltflächen
+          (Weitere Informationen, Jetzt kaufen)
+        btn_primary_text_color: Textfarbe der primären Schaltflächen (Weitere Informationen,
+          Jetzt kaufen)
+        btn_secondary_background_color: Sekundäre Schaltflächen mit Hintergrundfarbe
+          (In den Warenkorb)
+        btn_secondary_text_color: Sekundäre Schaltflächen in der Textfarbe (In den
+          Warenkorb)
+        btn_tertiary_background_color: Tertiäre Schaltflächen mit Hintergrundfarbe
+          (Zugriff auf den Warenkorb)
+        btn_tertiary_text_color: Sekundäre Schaltflächen in der Textfarbe (Zugriff
+          auf den Warenkorb)
+        background_gradient_start: Startfarbverlauf (Startseite, Ziele auf Trainingsseite)
+        background_gradient_end: Ende des Farbverlaufs (Startseite, Ziele auf der
+          Trainingsseite)
+        font_css_rule: CSS-Regel (Schriftfamilie)
+        font_href: Tippfehler-Link
+      global_config:
+        maintenance_message: Wartungsmeldung
+        maintenance_mode: Wartungsmodus
+        backoffice_language: Backoffice-Sprache
+        default_locale: Standardsprache
+        program_index_seo_title: SEO Title Katalogseite (Index)
+        program_index_meta_description: Katalogseite der Meta-Beschreibung (Index)
+        program_index_og_title: OG-Titelkatalogseite (Index)
+        program_index_og_description: OG-Beschreibung Katalogseite (Index)
+        account_name: Kontobezeichnung
+        account_subdomain: Konto-Subdomain
+        account_owner: Kontoinhaber
+        locale: Sprache
+        lms_base_url: LMS-Basis-URL
+        present_active_plan: Planen
+        learning_api_key: API-Schlüssel 360Learning
+        learning_company_id: Organisations-ID 360Learning
+        learning_sso_secret: Geheimes SSO
+      invoice:
+        user: Kunde
+        pdf_record: PDF
+        number: Nummer
+      billing_detail:
+        next_invoice_number: Nächste Rechnungsnummer
+        invoice_prefix: Rechnungspräfix
+        current_increment: Startpunktinkrement
+        email: Email
+        send_invoice_after_checkout: Rechnung automatisch senden
+        company_name: Name der Firma
+        line_1_address: Adresszeile 1
+        line_2_address: Adresszeile 2
+        city: Stadt
+        country: Land
+        postal_code: Postleitzahl
+      argument:
+        description: Beschreibung
+        icon: Symbol
+      ticket:
+        sent_at: Schicken Sie es
+        status: Status
+        email: Email
+        first_name: Vorname
+        last_name: Nachname
+        message: Nachricht
+        company_name: Name der Firma
+        phone_number: Telefon
+        user: Klient
+        program: Programm
+        learners_count: Wie viele Personen möchten Sie trainieren?
+        themes_of_interest: Themen von Interesse
+        statuses:
+          to_do: Machen
+          doing: Tun
+          done: Fertig
+        learners_counts:
+          one: '1'
+          two_to_ten: Zwischen 2 und 10
+          eleven_to_one_hundred: Zwischen 11 und 100
+          more_than_one_hundred: Mehr als 100
+      session:
+        program: Programm
+        hasUserLimit: Hat Benutzerlimit
+        userLimit: Benutzerlimit
+        startDate: Startdatum
+        endDate: Endtermin
+        argument_ids: Argumente
+      program:
+        og_title: UND Titel
+        og_description: UND Beschreibung
+        meta_description: Meta-Beschreibung
+        languages: Sprachen
+        programs_skills: Fähigkeiten
+        future_sessions: Zukünftige Sitzungen
+        header_video: Video des Headers
+        default_lms_image: Standardbild von LMS
+        lms_title: LMS-Titel
+        courses_programs: Kurse
+        image_cover: Bildabdeckung
+        present_session_subscription_mode: Registrierungsmodus
+        program_recommandation: Programmempfehlung
+        program_recommandation_id: Empfehlung
+        session_subscription_mode: Registrierungsmodus
+        upcoming_date: Kommendes Datum
+        argument_ids: Argumente
+        publication_status: Status
+        author: Autor
+        category: Kategorie
+        goals: Ziele
+        yunoo_title: Yunoo-Titel
+        headline: Überschrift
+        description: Beschreibung
+        duration_in_hours: Dauer (in Stunden)
+        created_at: Hergestellt in
+        updated_at: Aktualisiert am
+        author_id: Autor
+        present_publication_status: Status
+        present_active_product: Preis
+        no_available_open_session: Es gibt keine Sitzung, die dem ausgewählten Modus
+          entspricht
+        open_for_registrations_session_presenter: Kunden werden der folgenden Sitzung
+          hinzugefügt
+        session_subscription_modes:
+          sliding: Gleiten
+          unique: Einzigartig
+          selectable: Wählbar
+        publication_statuses:
+          published: Veröffentlicht
+          draft: Entwurf
+          upcoming: Bevorstehende
+      shop:
+        currency: Währung
+        locale: Sprache
+        current_month_revenue: Umsatz im aktuellen Monat
+        total_revenue: Gesamtumsatz
+        total_application_fee_amount: Anmeldegebühr
+      administrator:
+        email: Email
+        password: Passwort
+        email_recipient: E-Mail-Benachrichtigungsempfänger
+        password_confirmation: Passwort Bestätigung
+        accepted_legal_notice_at: Impressum
+        first_name: Vorname
+        last_name: Nachname
+      user:
+        email: Email
+        password: Passwort
+        password_confirmation: Passwort Bestätigung
+        accepted_legal_notice_at: Impressum
+        first_name: Vorname
+        last_name: Nachname
+      registration:
+        program_presenter: Programm
+        user_id: Klient
+        user: Klient
+        session_id: Sitzung
+        session_start_date: Startdatum der Sitzung
+        session_end_date: Enddatum der Sitzung
+      faq_item:
+        answer: Antworten
+        question: Frage
+        position: Position
+      courses_program:
+        visible: Show
+        program_id: Programm
+        course_id: Kurs
+        yunoo_title: Yunoo-Titel
+        preview_video_url: Videovorschau (in die URL eingebettetes YouTube)
+      product:
+        price: Preis (in Einheiten)
+        deprecated: Veraltet
+        price_currency: Währung
+        price_in_euros: Preis
+      author:
+        avatar: Benutzerbild
+        first_name: Vorname
+        last_name: Nachname
+        headline: Überschrift
+      group_item:
+        present_group_name: Gruppenname
+        item: Programm- oder Sitzungsname
+  menu:
+    site_languages: Website-Sprache
+    languages: Sprachen
+    categories:
+      courses_in: Kurse in
+      browse_languages: Sprachen
+      browse_skills: Fähigkeiten
+      title: Kategorien
+      view_more: Mehr sehen
+    contact_us: Kontakt
+    all_programs: Alle Kurse
+    skills: Kategorien
+    admin_space: Einstellungen
+    trainings: Kurse
+    profile: Profil
+    logout: Ausloggen
+    login: Anmeldung
+    mission: Unsere Vision
+    contact: Kontakt
+    home: Heim
+    pedagogical_space: Meine Ausbildungen
+    about: Etwa
+    help: Hilfe
+  program_card:
+    cta_text: Finde mehr heraus
+    duration_unit:
+      hours: Std
+      hour: Stunde
+      minute: Minute
+      minutes: Protokoll
+      short_minutes: Mindest
+  funnels:
+    errors:
+      buy_as_admin: Administrator kann keine Kurse kaufen
+  path:
+    programs: Kurse
+  mailers:
+    link: Verknüpfung
+    team_with_name: Team @%{account_name}.
+    team: Team
+    hello: Hallo %{identifier},
+    thank_you: Danke schön
+    order_fulfillment:
+      confirm:
+        content_html: "<p>Ihre Zahlung war erfolgreich. Wir danken Ihnen für Ihr Vertrauen
+          in Ihre Ausbildung.</p><p> Sie haben Zugang zu unserer Schulungsplattform
+          erhalten, falls dies nicht der Fall ist, kontaktieren Sie uns bitte unter:
+          %{invoice_email}</p><p> Hier finden Sie eine Zusammenfassung Ihrer Bestellung
+          und Ihre Rechnung im Anhang:</p>"
+    unlock_instructions:
+      unlock: Mein Konto entsperren
+      locked_reason: Dein Account wurde nach zu vielen Verbindungsversuchen gesperrt
+      click_to_unlock: Bitte klicken, um Ihr Konto zu entsperren
+    email_changed:
+      unconfirmed_email: Wir kontaktieren Sie, um Ihnen mitzuteilen, dass Ihre E-Mail-Adresse
+        geändert wurde %{unconfirmed_email}.
+      confirmed_email: 'Wir kontaktieren Sie, um Ihnen mitzuteilen, dass Ihre E-Mail-Adresse
+        geändert wurde: %{email}'
+    password_change:
+      confirm: Diese E-Mail soll bestätigen, dass Ihr Passwort geändert wurde
+    invitation_instructions:
+      confirm_yunoo_account_html: "<p>Ihr Yunoo-Konto wurde erfolgreich erstellt.
+        Bitte nehmen Sie diese Einladung %{accept_invitation_link} an, um Yunoo zu
+        nutzen.</p>"
+      accept_invitation: Die Einladung annehmen
+      accept_invitation_v2: die Einladung annehmen
+      account_owner:
+        confirm_stripe: Um mit dem Online-Verkauf von Kursen zu beginnen, müssen Sie
+          Ihr Stripe-Konto erstellen, indem Sie auf diesen Link klicken
+      administrator:
+        content_html: "<p>Sie wurden eingeladen, %{account_name} als Administrator
+          beizutreten.</p><p> Als Administrator können Sie:</p><ul><li> Website-Inhalte
+          bearbeiten</li><li> Kurse von 360 . importieren</li><li> Produkt und Preise
+          bearbeiten</li><li> Und vieles mehr !</li></ul><p> Um Ihr Konto zu verwenden,
+          nehmen Sie bitte diese Einladung %{accept_invitation_link} an.</p>"
+        congrats_html: "<p>Herzlichen Glückwunsch zu Ihrem Abonnement von Yunoo.</p><p>
+          Ihre Website ist unter der folgenden URL erreichbar: %{site_url}</p>"
+      user:
+        content_html: "<p>Sie werden eingeladen, ein Konto auf %{account_name} zu
+          erstellen, um auf Ihren Kurs zuzugreifen.</p>"
+    confirmation_instructions:
+      main_content_html: "<p>Sie haben erfolgreich ein Konto auf %{account_name} erstellt.</p><p>
+        Bitte klicken Sie auf den folgenden Link, um Ihr Konto zu bestätigen.</p>"
+      confirm_account: Konto bestätigen
+    reset_password_instructions:
+      change_password: Kennwort ändern
+      click_to_change_password_html: "<p>Diese E-Mail wurde aufgrund einer Aufforderung
+        zum Ändern von Passwörtern gesendet.</p><p> Klicken Sie auf den folgenden
+        Link, um Ihr Passwort zu ändern</p>"
+      how_to_change_password_html: "<p></p>"
+  contact_form_submission:
+    success: Ihre Nachricht wurde erfolgreich versendet, wir werden uns in Kürze bei
+      Ihnen melden
+    error: 'Ihre Nachricht konnte aus folgendem Grund nicht gesendet werden: %{error_message}'
+  callback_form_submission:
+    success: Ihre Nachricht wurde erfolgreich versendet, wir werden uns in Kürze bei
+      Ihnen melden
+  views:
+    maintenances:
+      show:
+        title: "%{account_name} wird gewartet!"
+        message: Entschuldigen Sie die Unannehmlichkeiten, aber wir führen derzeit
+          einige Wartungsarbeiten durch. Wir sind in Kürze wieder online!
+        team: "%{account_name}-Team."
+    invoices:
+      show:
+        subtotal: Gesamt (HT)
+        title: Rechnung
+        created_at: Erstellt am
+        tax_number: Umsatzsteuer-Identifikationsnummer
+        payment_method:
+          label: Zahlungsmethode
+          card: Karte
+        header:
+          item: Artikel
+          quantity: Menge
+          subtotal: Höhe
+          tax: Steuern
+          total: Gesamt
+    privacy_policy: Datenschutz-Bestimmungen
+    thank_you:
+      title: Danke schön
+      subtitle: Ihre Zahlung war erfolgreich und Sie können bald mit Ihrem Kurs beginnen!
+      cta: Zugang zum Kurs
+      important_informations: Wichtig
+      about_training: Sie verfolgen Ihren Kurs auf unserer Partnerplattform 360Learning.
+        Sie können sich mit 360Learning verbinden, indem Sie Ihren Benutzernamen und
+        Ihr Passwort verwenden, die Ihnen per E-Mail zugesandt wurden, oder direkt
+        durch Klicken auf die Schaltfläche "Pädagogischer Bereich" in Ihrem Navigationsbereich.
+      support: Unterstützung
+      support_details: Bei Problemen mit Ihrem Kurs können Sie uns über die auf unserer
+        Website verfügbare Support-E-Mail kontaktieren.
+    cart:
+      show:
+        total: Gesamt
+        title: Ihr Warenkorb
+        checkout: Kasse
+        by_author: Durch
+        remove: Entfernen
+        empty_cart: Ihr Warenkorb ist leer. Kaufen Sie weiter, um einen Kurs zu finden!
+        continue_sales: Weiter einkaufen
+    header:
+      search_input:
+        placeholder: Kurse suchen
+    devise:
+      omniauth:
+        google_auth: Weiter mit Google
+        facebook_auth: Weiter mit Facebook
+      passwords:
+        new:
+          title: Passwort vergessen
+          change_password: Ändern Sie Ihr Passwort
+        edit:
+          confirm_password: Bestätige neues Passwort
+          change_password: Kennwort ändern
+      confirmations:
+        new:
+          title: Bestätigungsanweisungen senden
+          cta: Anweisungen senden
+      invitations:
+        edit:
+          first_name: Vorname
+          last_name: Nachname
+          password: Passwort
+          password_confirmation: Passwort Bestätigung
+      registrations:
+        new:
+          title: Ein Konto erstellen
+          first_name: Vorname
+          last_name: Nachname
+          email: Email
+          password: Passwort
+          password_confirmation: Passwort Bestätigung
+          create_account: Erstelle meinen Account
+      sessions:
+        new:
+          title: Anmelden
+          connect: Anmeldung
+          remember_me: Behalte mich in Erinnerung
+          email: Email
+          password: Passwort
+      shared:
+        links:
+          already_client: Schon Kunde?
+          not_client_yet: Noch kein Kunde?
+          create_account: Benutzerkonto erstellen
+          forgot_password: Passwort vergessen
+          not_received_confirmation_email: Keine Bestätigungs-E-Mail erhalten?
+          login: Anmeldung
+    sessions:
+      from: Von
+      to: zu
+    terms_and_conditions: Geschäftsbedingungen
+    callback_modal:
+      title: Kontakt Formular
+      subtitle: Wir werden uns so schnell wie möglich bei Ihnen melden.
+      form:
+        first_name: Vorname
+        last_name: Name
+        phone_number: Telefon
+        email: Email
+        message: Nachricht
+        submit: Bestätigen Sie
+    programs:
+      date:
+        starting_from: Starten der
+      price:
+        starting_from: Von
+      next_session_tag: 'Nächste Sitzung:'
+      upcoming_tag: Kommt bald
+      index:
+        filter_by_language: Nach Sprache filtern
+        filter_by_skill: Nach Fähigkeiten filtern
+        featured_category: "%{category} Kurse"
+        featured_language: Kurse in
+        admin:
+          no_programs:
+            subtitle: Bitte navigieren Sie zu Ihrem
+            title: Du hast noch keinen Kurs veröffentlicht
+            message: Sie können das Design Ihrer Website anpassen und alle Ihre Kurse
+              aus 360Learning importieren.
+        customer:
+          no_programs:
+            subtitle: Wir haben noch keine Kurse im Angebot
+            message: Kommen Sie bald wieder, um unsere Kurse zu entdecken...
+      show:
+        program_duration: "(%{hours} h. %{minutes} min. insgesamt)"
+        indicative_price: Der Preis kann je nach Sitzung variieren
+        select_session:
+          label: Bitte wählen Sie eine Sitzung
+          price: Preis
+          advantages: Sonderangebote
+          add_to_cart: In den Warenkorb legen
+          buy_now_cta: Kaufe jetzt
+        buy_now_cta: Kaufe jetzt
+        recommandation: Ein weiterer Kurs, den Sie vielleicht interessant finden könnten
+        session_selectable_cta: OFFENE SITZUNGEN
+        callback_cta: Anfragedetails
+        description: In wenigen Worten
+        goals: Ziele
+        course_modules: Kursmodule
+        trainer: Trainer
+    users:
+      show:
+        invoices: Rechnungen
+        cta_text: Zugriff
+        heading: Ihre Kurse
+        download_invoice: Rechnung herunterladen N* %{invoice_number} ausgestellt
+          am %{invoice_date}
+    contact:
+      submit: einreichen
+      optional: Optional
+  admin:
+    select_version_language: Versionssprache auswählen
+    translatable_field: Übersetzbares Feld
+    logout: Ausloggen
+    import_cta: 360 . importieren
+    boolean:
+      false: Falsch
+      true: Wahr
+    administrators:
+      errors:
+        invalid_email: Dies ist keine gültige E-Mail
+    users:
+      errors:
+        invalid_email: Dies ist keine gültige E-Mail
+    mobility_translations:
+      title_form: Übersetzung für
+      title_form_in: in
+      new: Diese Übersetzung erstellen
+      edit: Diese Übersetzung bearbeiten
+    programs:
+      session_subscription_mode:
+        explanations:
+          title: Yunoo ermöglicht es Ihnen, verschiedene Registrierungsmodi zu konfigurieren
+          sliding: "<strong>Schieben</strong> : Der Kunde wird automatisch mit dem
+            <strong>frühesten zukünftigen Startdatum zur Sitzung hinzugefügt</strong>"
+          unique: "<strong>Einzigartig</strong> : Sie haben nur eine einzige lange
+            Sitzung für das Programm. Der Benutzer wird automatisch der Sitzung mit
+            <strong>dem frühesten zurückliegenden oder zukünftigen Anfangsdatum</strong>
+            hinzugefügt, die ein <strong>zukünftiges Enddatum hat</strong> ."
+          selectable: "<strong>Wählbar</strong> : Der Benutzer kann die Sitzungen
+            auswählen, die für ihn am besten funktionieren. Die für Benutzer verfügbare
+            Sitzung hat zwangsläufig ein <strong>zukünftiges Enddatum</strong>"
+      image_cover_purge:
+        success: Bildcover erfolgreich gelöscht
+      import:
+        errors:
+          no_creds: Bitte geben Sie Ihre 360-API-Anmeldeinformationen in der Registerkarte
+            Globale Konfiguration ein
+        wait: Importieren derzeit von 360, bitte laden Sie die Seite in ein paar Sekunden
+          neu
+  ctas:
+    cart:
+      add: In den Warenkorb legen
+      remove: Aus dem Warenkorb entfernen
+      access: Zum Einkaufskorb gehen
+  cookie_banner:
+    accept: Akzeptieren
+    choose: Wählen
+    no_thanks: Nein Danke
+    accept_general: Diese Seite verwendet Cookies, die Sie durch Anklicken dieser
+      Schaltfläche akzeptieren können
+    authorizing: Sie können wählen, was Sie autorisieren
+    required: Nur notwendige Cookies
+    performance: Leistungs-Cookies
+    featured: Feature-Cookies
+    personnalization: Personalisierung von Cookies
+    advertizing: Werbe-Cookies
+    save: Speichern
