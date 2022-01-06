@@ -4,19 +4,15 @@ module ProgramHelper
   end
 
   def program_duration_unit_hours(program)
-    if program.duration_in_hours > 1
-      'hours'
-    elsif program.duration_in_hours == 1
-      'hour'
-    end
+    return 'hours' if program.duration_in_hours > 1
+
+    return 'hour' if program.duration_in_hours == 1
   end
 
   def program_duration_unit_minutes(program)
-    if program.duration_in_minutes > 1
-      'minutes'
-    elsif program.duration_in_minutes == 1
-      'minute'
-    end
+    return 'minutes' if program.duration_in_minutes > 1
+
+    return 'minute' if program.duration_in_minutes == 1
   end
 
   def program_short_yunoo_title(program)
