@@ -54,7 +54,7 @@ class Skill < ApplicationRecord
       "SELECT programs_skills.skill_id,
        count(*) FROM programs_skills INNER JOIN
        programs ON programs_skills.program_id=programs.id
-       WHERE programs.publication_status IN ( 'upcoming', 'published') AND programs_skills.account_id = #{tenant.id} AND programs_skills.visible = 'true'
+       WHERE programs.publication_status IN ( 'published') AND programs_skills.account_id = #{tenant.id} AND programs_skills.visible = 'true'
        GROUP BY skill_id ORDER BY count DESC".squish
     ).to_a.map { |record| record['skill_id'] }
   end
@@ -64,7 +64,7 @@ class Skill < ApplicationRecord
       "SELECT programs_skills.skill_id,
        count(*) FROM programs_skills INNER JOIN
        programs ON programs_skills.program_id=programs.id
-       WHERE programs.publication_status IN ( 'upcoming', 'published') AND programs_skills.account_id = #{tenant.id} AND programs_skills.visible = 'true'
+       WHERE programs.publication_status IN ( 'published') AND programs_skills.account_id = #{tenant.id} AND programs_skills.visible = 'true'
        GROUP BY skill_id ORDER BY count DESC".squish
     ).to_a.first(limit).map { |record| record['skill_id'] }
   end

@@ -5,8 +5,7 @@ module ProgramSupport
     # or it is published but has no products associated directly
     # or via a future sessions
     def upcoming?
-      publication_status_upcoming? ||
-        published_with_no_direct_product_or_future_sessions_with_product
+      published_with_no_direct_product_or_future_sessions_with_product
     end
 
     def selectable?

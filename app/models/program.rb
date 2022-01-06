@@ -44,7 +44,7 @@
 #
 class Program < ApplicationRecord
   DEFAULT_IMG_COVER = 'https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg'
-  PUBLICATION_STATUS_ORDER = %i[published draft upcoming]
+  PUBLICATION_STATUS_ORDER = %i[published draft]
 
   extend FriendlyId
 
@@ -98,13 +98,13 @@ class Program < ApplicationRecord
   has_many :sessions_with_future_end_date, lambda {
                                              future_end_date.includes(%i[program arguments])
                                            }, class_name: 'Session'
-  scope :visible, -> { where(publication_status: %w[published upcoming]) }
+  scope :visible, -> { where(publication_status: %w[published]) }
   scope :order_by_publication_status, lambda {
                                         order(Arel.sql(PUBLICATION_STATUS_ORDER.map do |publication_status|
                                                          "publication_status='#{publication_status}' DESC"
                                                        end.join(', ')))
                                       }
-  enum publication_status: { published: 'published', upcoming: 'upcoming', draft: 'draft' },
+  enum publication_status: { published: 'published', draft: 'draft' },
        _prefix: :publication_status
   enum session_subscription_mode: { sliding: 'sliding', unique: 'unique', selectable: 'selectable' },
        _prefix: :session_subscription_mode
@@ -123,16 +123,16 @@ class Program < ApplicationRecord
                                                                       ActsAsTenant.current_tenant.default_locale.to_sym
                                                                     }
 
-  with_options(on: %i[published upcoming]) do |published|
+  with_options(on: %i[published]) do |published|
     published.validates :duration_in_hours, presence: true
     published.validates_length_of :headline, minimum: 5, maximum: 200, allow_blank: false
     published.validates_length_of :description, minimum: 5, maximum: 900, allow_blank: false
   end
-  with_options(on: %i[published draft upcoming]) do |draft|
+  with_options(on: %i[published draft]) do |draft|
     draft.validates_length_of :yunoo_title, maximum: 100
     draft.validates_length_of :headline, maximum: 255
   end
-  with_options(on: %i[import draft published upcoming]) do |at_import|
+  with_options(on: %i[import draft published]) do |at_import|
     at_import.validates :yunoo_title, :author, presence: true
   end
 
