@@ -98,15 +98,6 @@ class Account < ApplicationRecord
     current.save if PlansSubscription.create!(plan_id: new_plan.id, account_id: id, status: 'active')
   end
 
-  def has_active_site?
-    app_options_subscriptions
-      .active
-      .joins(:app_option)
-      .where(
-        app_options: { name: 'website' }
-      ).present?
-  end
-
   def base_account?
     name == Account::MAIN_APP_NAME
   end
