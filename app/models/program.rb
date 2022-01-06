@@ -65,7 +65,8 @@ class Program < ApplicationRecord
 
   has_one_attached :image_cover
   has_one_attached :og_image
-
+  has_and_belongs_to_many :program_recommendations, foreign_key: :program_recommendation_id, class_name: 'Program',
+                                                    optional: true
   belongs_to :program_recommandation, foreign_key: :program_recommandation_id, class_name: 'Program', optional: true
   belongs_to :author, optional: true
   belongs_to :account
