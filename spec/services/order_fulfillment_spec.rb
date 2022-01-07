@@ -4,7 +4,7 @@ RSpec.describe OrderFulfillment do
   describe '.perform' do
     let(:checkout_session) { create(:checkout_session) }
     let(:stripe_event) { create(:stripe_event) }
-    let(:payment_transaction {create(:payment_transaction) }
+    let(:payment_transaction) { create(:payment_transaction) }
 
     context 'Automatic invoicing is not activated' do
       it 'should not call InvoiceCreationJob' do
