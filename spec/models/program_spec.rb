@@ -68,7 +68,7 @@ RSpec.describe Program, type: :model do
           account: account,
           lms_data: {
             '_id' => '123',
-            'startDate' => '2021-12-31T16:08:37.470Z'
+            'startDate' => '2122-12-31T16:08:37.470Z'
           }
         )
         create(
@@ -77,7 +77,7 @@ RSpec.describe Program, type: :model do
           account: account,
           lms_data: {
             '_id' => '234',
-            'startDate' => '2021-12-27T16:08:37.470Z'
+            'startDate' => '2122-12-27T16:08:37.470Z'
           }
         )
         open_session = program_with_sessions.open_for_registrations_session

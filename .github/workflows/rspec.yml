@@ -1,0 +1,59 @@
+name: CI RSpec Tests
+
+on: [push]
+
+jobs:
+  build:
+    name: CI
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:11.6
+        ports:
+          - 5432:5432
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: password
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      app-dir: ./
+      RAILS_ENV: test
+      POSTGRES_HOST: localhost
+      POSTGRES_PORT: 5432
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_USER: postgres
+      AWS_ACCESS_KEY_ID: test_access_key_id
+      AWS_SECRET_ACCESS_KEY: test_secret_access_key
+      STRIPE_PLATFORM_TEST_SECRET_KEY: test_key
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+      - name: Run database commands
+        run: echo $DATABASE_HOST
+      - uses: ruby/setup-ruby@v1
+      - name: Set up Node
+        uses: actions/setup-node@v2
+        with:
+          node-version: '14'
+      - name: Setup yarn
+        run: npm install -g yarn
+      - name: Install PostgreSQL
+        run: sudo apt-get -yqq install libpq-dev
+      - name: Run bundle install
+        working-directory: ${{env.app-dir}}
+        run: |
+          gem install bundler
+          bundle install --jobs 4 --retry 3
+          yarn install
+      - name: Webpacker compile
+        run: bundle exec rails webpacker:compile
+      - name: Setup Database
+        working-directory: ${{env.app-dir}}
+        run: bin/rails db:create db:schema:load
+      - name: Build and test with rspec
+        working-directory: ${{env.app-dir}}
+        run: bundle exec rspec spec
