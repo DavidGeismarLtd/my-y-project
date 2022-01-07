@@ -4,6 +4,8 @@
 #
 #  id         :bigint           not null, primary key
 #  closed_at  :datetime
+#  created_at :datetime
+#  updated_at :datetime
 #  account_id :bigint           not null
 #  session_id :bigint           not null
 #  user_id    :bigint           not null
