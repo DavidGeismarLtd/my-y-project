@@ -1,6 +1,5 @@
 module Admin
   class ProductsController < Admin::ApplicationController
-    include StripeSupport
     # Overwrite any of the RESTful controller actions to implement custom behavior
     # For example, you may want to send an email after a foo is updated.
     #
@@ -17,32 +16,21 @@ module Admin
     #   Foo.find_by!(slug: param)
     # end
 
-    def create
-      Stripe.api_key = stripe_platform_secret_key(account.stripe_account_mode)
-      resource = resource_class.new(resource_params)
-      authorize_resource(resource)
-
-      if resource.save
-        product = Stripe::Product.create({
-                                           name: resource.item.yunoo_title,
-                                           description: resource.item.description,
-                                           url: resource.item.is_a?(Program) ? program_url(resource.item) : program_url(resource.item.program)
-                                         })
-        Stripe::Price.create({
-                               unit_amount: resource.price_cents,
-                               currency: current_tenant.active_shop.currency,
-                               product: product.id
-                             })
-        redirect_to(
-          [namespace, resource],
-          notice: translate_with_resource('create.success')
-        )
-      else
-        render :new, locals: {
-          page: Administrate::Page::Form.new(dashboard, resource)
-        }, status: :unprocessable_entity
-      end
-    end
+    # def create
+    #   resource = resource_class.new(resource_params)
+    #   authorize_resource(resource)
+    #
+    #   if resource.save
+    #     redirect_to(
+    #       [namespace, resource],
+    #       notice: translate_with_resource('create.success')
+    #     )
+    #   else
+    #     render :new, locals: {
+    #       page: Administrate::Page::Form.new(dashboard, resource)
+    #     }, status: :unprocessable_entity
+    #   end
+    # end
 
     def scoped_resource
       resource_class.includes(:account).for_sale

@@ -251,7 +251,7 @@ Add custom valid callback url for different providers (facebook, google)
 heroku run bundle exec rake accounts:create_account\["shop","davidgeismar+shop@yunoo.io"\] -a e-commerce-360-multitenant
 
 ### adding languages to an account
-rake accounts:add_languages\["fr es it pl","prestashop"\]
+rake accounts:add_languages\["fr it es pl","prestashop"\]
 
 ### Generating a new yml file in a new locale
 bundle exec rake translations:create_translation_file\["pl"\]
