@@ -102,6 +102,7 @@ pl:
       font_css_rule: Reguła CSS (rodzina czcionek)
       font_href: Link do literówki
     global_config:
+      send_customer_confirmation_email: Wyślij e-mail z potwierdzeniem do klienta
       maintenance_message: Komunikat konserwacyjny
       maintenance_mode: tryb konserwacji
       backoffice_language: Język zaplecza

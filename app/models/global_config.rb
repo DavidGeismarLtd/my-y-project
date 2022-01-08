@@ -4,19 +4,20 @@
 #
 # Table name: global_configs
 #
-#  id                              :bigint           not null, primary key
-#  backoffice_language             :string           default("fr")
-#  default_locale                  :string           default("fr")
-#  learning_api_key_ciphertext     :text
-#  learning_company_id_ciphertext  :text
-#  learning_sso_secret_ciphertext  :text
-#  lms_base_url                    :string
-#  maintenance_mode                :boolean          default(FALSE)
-#  stripe_account                  :jsonb            not null
-#  stripe_account_link             :jsonb            not null
-#  account_id                      :bigint           not null
-#  google_analytics_account_id     :string
-#  google_analytics_measurement_id :string
+#  id                               :bigint           not null, primary key
+#  backoffice_language              :string           default("fr")
+#  default_locale                   :string           default("fr")
+#  learning_api_key_ciphertext      :text
+#  learning_company_id_ciphertext   :text
+#  learning_sso_secret_ciphertext   :text
+#  lms_base_url                     :string
+#  maintenance_mode                 :boolean          default(FALSE)
+#  send_customer_confirmation_email :boolean          default(TRUE)
+#  stripe_account                   :jsonb            not null
+#  stripe_account_link              :jsonb            not null
+#  account_id                       :bigint           not null
+#  google_analytics_account_id      :string
+#  google_analytics_measurement_id  :string
 #
 # Indexes
 #
