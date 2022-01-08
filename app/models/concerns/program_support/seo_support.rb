@@ -39,7 +39,7 @@ module ProgramSupport
 
       return "#{default_lms_image['url']}&w=1200&h=630" if default_lms_image['url'].present?
 
-      DEFAULT_IMG_COVER
+      Program::DEFAULT_IMG_COVER
     end
   end
 end
