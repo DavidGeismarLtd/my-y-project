@@ -16,6 +16,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     lms_base_url: Field::String,
     account_owner: Field::String,
     maintenance_mode: Field::Boolean,
+    send_customer_confirmation_email: Field::Boolean,
     account_name: Field::String,
     default_locale: Field::Select.with_options(collection: %w[fr en]),
     account_subdomain: Field::String,
@@ -36,6 +37,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     account_subdomain
     maintenance_mode
     backoffice_language
+    send_customer_confirmation_email
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
@@ -50,6 +52,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     google_analytics_account_id
     default_locale
     backoffice_language
+    send_customer_confirmation_email
   ].freeze
 
   # FORM_ATTRIBUTES
@@ -65,6 +68,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     google_analytics_account_id
     default_locale
     backoffice_language
+    send_customer_confirmation_email
   ].freeze
 
   # COLLECTION_FILTERS

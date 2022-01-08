@@ -46,6 +46,7 @@
 #  index_users_on_reset_password_token               (reset_password_token) UNIQUE
 #
 class User < ApplicationRecord
+  after_create :skip_confirmation!, if: -> { !account.global_config.send_customer_confirmation_email }
   acts_as_tenant(:account)
   devise(
     :invitable, :database_authenticatable, :registerable,

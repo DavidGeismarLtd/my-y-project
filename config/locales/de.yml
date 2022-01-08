@@ -107,6 +107,7 @@ de:
       font_css_rule: CSS-Regel (Schriftfamilie)
       font_href: Tippfehler-Link
     global_config:
+      send_customer_confirmation_email: Kundenbestätigungs-E-Mail senden
       maintenance_message: Wartungsmeldung
       maintenance_mode: Wartungsmodus
       backoffice_language: Backoffice-Sprache

@@ -143,6 +143,7 @@ fr:
       font_css_rule: Valeur règle css (font-family)
       font_href: Lien typo
     global_config:
+      send_customer_confirmation_email: Email de confirmation du compte client
       maintenance_message: Message de maintenance
       maintenance_mode: Mode maintenance
       backoffice_language: Langue du Backoffice

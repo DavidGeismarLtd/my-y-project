@@ -103,6 +103,7 @@ it:
       font_css_rule: Regola CSS (famiglia di caratteri)
       font_href: Collegamento di errore di battitura
     global_config:
+      send_customer_confirmation_email: Invia email di conferma cliente
       maintenance_message: Messaggio di manutenzione
       maintenance_mode: Modalità di manutenzione
       backoffice_language: Lingua del backoffice

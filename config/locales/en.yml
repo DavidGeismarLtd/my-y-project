@@ -89,6 +89,7 @@ en:
       font_css_rule: Css rule (font-family)
       font_href: Typo link
     global_config:
+      send_customer_confirmation_email: Send customer confirmation email
       maintenance_message: Maintenance message
       maintenance_mode: Maintenance Mode
       backoffice_language: Backoffice language
