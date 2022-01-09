@@ -77,10 +77,12 @@ module Lms
 
       return base unless sessions
 
+      # sessions can be associated to groups
       group_items = sessions_group_items(sessions)
 
       return base if group_items.blank?
 
+      # when we create the user we automatically add it to the groups linked to the sessions he selected
       base.merge!(
         groups: group_items_params(group_items)
       )
