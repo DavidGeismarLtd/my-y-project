@@ -173,6 +173,7 @@ pl:
       og_description: ORAZ Opis
       meta_description: Meta opis
       languages: Języki
+      recommended_courses: Polecane kursy
       programs_skills: Umiejętności
       future_sessions: Przyszłe sesje
       header_video: Wideo nagłówka
@@ -181,8 +182,6 @@ pl:
       courses_programs: Kursy
       image_cover: Okładka obrazu
       present_session_subscription_mode: Tryb rejestracji
-      program_recommandation: Rekomendacja programu
-      program_recommandation_id: Rekomendacje
       session_subscription_mode: Tryb rejestracji
       upcoming_date: Nadchodząca data
       argument_ids: Argumenty
@@ -364,8 +363,6 @@ pl:
         courses_programs: Kursy
         image_cover: Okładka obrazu
         present_session_subscription_mode: Tryb rejestracji
-        program_recommandation: Rekomendacja programu
-        program_recommandation_id: Rekomendacje
         session_subscription_mode: Tryb rejestracji
         upcoming_date: Nadchodząca data
         argument_ids: Argumenty
@@ -630,8 +627,6 @@ pl:
         courses_programs: Kursy
         image_cover: Okładka obrazu
         present_session_subscription_mode: Tryb rejestracji
-        program_recommandation: Rekomendacja programu
-        program_recommandation_id: Rekomendacje
         session_subscription_mode: Tryb rejestracji
         upcoming_date: Nadchodząca data
         argument_ids: Argumenty
@@ -943,6 +938,7 @@ pl:
           buy_now_cta: Kup Teraz
         buy_now_cta: Kup Teraz
         recommandation: Kolejny kurs, który może Cię zainteresować
+        recommendations: Szkolenia, które mogą Cię zainteresować
         session_selectable_cta: SESJE OTWARTE
         callback_cta: Poproś o szczegóły
         description: W kilku słowach

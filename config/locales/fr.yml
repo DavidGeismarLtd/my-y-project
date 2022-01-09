@@ -213,6 +213,7 @@ fr:
       endDate: Date de fin
       argument_ids: Arguments
     program:
+      recommended_programs: Parcours Suggérés
       og_title: OG title
       og_description: OG Description
       meta_description: Description Meta
@@ -226,8 +227,6 @@ fr:
       courses_programs: Modules
       image_cover: Image de couverture
       present_session_subscription_mode: Mode d'inscription à la session
-      program_recommandation: Recommandation
-      program_recommandation_id: Recommandation
       session_subscription_mode: Mode d'inscription à la session
       upcoming_date: Date (à venir)
       argument_ids: Arguments
@@ -660,7 +659,8 @@ fr:
           advantages: Les avantages
           add_to_cart: Ajouter au panier
           buy_now_cta: Acheter dès maintenant
-        recommandation: Une formation qui pourrait aussi vous intéresser
+        recommendation: Une formation qui pourrait aussi vous intéresser
+        recommendations: Des formations qui pourraient vous intéresser
         buy_now_cta: Acheter dès maintenant
         session_selectable_cta: VOIR LES SESSIONS
         callback_cta: Se faire rappeler

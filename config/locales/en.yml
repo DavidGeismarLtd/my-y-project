@@ -156,6 +156,7 @@ en:
       endDate: End date
       argument_ids: Arguments
     program:
+      recommended_programs: Recommended programs
       og_title: OG title
       og_description: OG Description
       meta_description: Meta Description
@@ -168,8 +169,6 @@ en:
       courses_programs: Courses
       image_cover: Image Cover
       present_session_subscription_mode: Registration mode
-      program_recommandation: Program recommandation
-      program_recommandation_id: Recommandation
       session_subscription_mode: Registration mode
       upcoming_date: Upcoming date
       argument_ids: Arguments
@@ -548,7 +547,8 @@ en:
           add_to_cart: Add to cart
           buy_now_cta: Buy now
         buy_now_cta: Buy now
-        recommandation: Another course that you might find interesting
+        recommendation: Another course that you might find interesting
+        recommendations: Other courses that you might find interesting
         session_selectable_cta: OPEN SESSIONS
         callback_cta: Request details
         description: In a few words
