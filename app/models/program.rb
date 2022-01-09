@@ -27,15 +27,13 @@
 #  updated_at                :datetime         not null
 #  account_id                :bigint           not null
 #  author_id                 :bigint
-#  program_recommandation_id :integer
 #
 # Indexes
 #
-#  index_programs_on_account_id                 (account_id)
-#  index_programs_on_author_id                  (author_id)
-#  index_programs_on_lms_data                   (lms_data) USING gin
-#  index_programs_on_program_recommandation_id  (program_recommandation_id)
-#  index_programs_on_slug_and_account_id        (slug,account_id) UNIQUE
+#  index_programs_on_account_id           (account_id)
+#  index_programs_on_author_id            (author_id)
+#  index_programs_on_lms_data             (lms_data) USING gin
+#  index_programs_on_slug_and_account_id  (slug,account_id) UNIQUE
 #
 # Foreign Keys
 #
@@ -65,12 +63,12 @@ class Program < ApplicationRecord
 
   has_one_attached :image_cover
   has_one_attached :og_image
-  has_and_belongs_to_many :program_recommendations, foreign_key: :program_recommendation_id, class_name: 'Program',
-                                                    optional: true
-  belongs_to :program_recommandation, foreign_key: :program_recommandation_id, class_name: 'Program', optional: true
   belongs_to :author, optional: true
   belongs_to :account
 
+  # handles many to many recommandations
+  has_many :recommendable_programs_recommended_programs, foreign_key: :recommendable_program_id
+  has_many :recommended_programs, through: :recommendable_programs_recommended_programs
   has_many :products, as: :item, dependent: :destroy
   has_many :languages_programs
   has_many :languages, through: :languages_programs

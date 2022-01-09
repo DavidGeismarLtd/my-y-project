@@ -1,14 +1,14 @@
 class AddManyProgramRecommandations < ActiveRecord::Migration[6.1]
   def change
-    create_table :programs_program_recommandations do |t|
-      t.references :program, null: false, foreign_key: true
-      t.integer :program_recommendation_id, null: false, foreign_key: true
+    create_table :recommendable_programs_recommended_programs do |t|
+      t.integer :recommendable_program_id, null: false, foreign_key: true
+      t.integer :recommended_program_id, null: false, foreign_key: true
       t.timestamps
     end
+    add_index :recommendable_programs_recommended_programs, [:recommendable_program_id, :recommended_program_id], unique: true, name: 'recommendable_recommended_programs'
     Program.find_each do |program|
-      binding.pry
-      program.program_recommendations << program.program_recommandation if program.program_recommandation
-      program.save!
+      program.recommended_programs << Program.find(program.program_recommandation_id)  if Program.find_by(id: program.program_recommandation_id)
+      program.save(validate: false)
     end
   end
 end

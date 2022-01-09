@@ -6,10 +6,16 @@ module Admin
     before_action :setup_redirection, only: [:show]
     def update
       Mobility.with_locale @translation_locale do
-        requested_resource.assign_attributes(resource_params)
+        # we need to use this hack because
+        # bug in rails assign_attributes creates associations before saving !
+        # https://github.com/rails/rails/issues/17368
+        # when we save afterward we get a validation error for recommended_programs...
+        recommended_program_ids_params = { recommended_program_ids: resource_params['recommended_program_ids'] }
+        requested_resource.assign_attributes(resource_params.except(:recommended_program_ids))
         if requested_resource.save(
           context: resource_params['publication_status'].to_sym
-        )
+        ) && requested_resource.update(recommended_program_ids_params)
+
           redirect_to(
             [namespace, requested_resource],
             notice: translate_with_resource('update.success')
