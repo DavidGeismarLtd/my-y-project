@@ -38,19 +38,17 @@
     <div class="">
       <%= f.label :learners_count, required: false, class: "block text-sm font-medium text-gray-900" %>
       <div class="mt-1">
-        <% Ticket.learners_counts.keys.each do |learners_count_status| %>
-          <%= f.radio_button :learners_count, learners_count_status %>
-          <%= f.label I18n.t("activerecord.attributes.ticket.learners_counts.#{learners_count_status}"), class: 'mr-2' %>
-        <% end %>
+        <% select_values = Ticket.learners_counts.keys.map { |key| [I18n.t("activerecord.attributes.ticket.learners_counts.#{key}"), key]} %>
+        <%= f.select :learners_count, select_values, {}, {class: "py-3 px-4 block w-full shadow-sm text-gray-900 focus:ring-indigo-500 focus:border-indigo-500 border-gray-300 border-solid border-2 rounded-md" } %>
       </div>
     </div>
     <div class="sm:col-span-2">
       <div class="flex justify-between">
         <%= f.label :message, required: true, class: "block text-sm font-medium text-gray-900" %>
-        <span id="message-max" class="text-sm text-gray-500">Max. 500 characters</span>
+        <span id="message-max" class="text-sm text-gray-500"><%= I18n.t("views.contact.max_chars", max: 500) %></span>
       </div>
       <div class="mt-1">
-        <%= f.text_area :message, required: true, class: "py-3 px-4 block w-full shadow-sm text-gray-900 focus:ring-indigo-500 focus:border-indigo-500 border border-gray-300 border-solid border-2 rounded-md"%>
+        <%= f.text_area :message, rows: 7, required: true, class: "py-3 px-4 block w-full shadow-sm text-gray-900 focus:ring-indigo-500 focus:border-indigo-500 border border-gray-300 border-solid border-2 rounded-md"%>
       </div>
     </div>
     <div class="sm:col-span-2 sm:flex sm:justify-end">
