@@ -49,6 +49,7 @@ gem 'lockbox'
 gem 'active_storage_validations'
 gem 'countries'
 gem 'friendly_id', '~> 5.4.0'
+gem 'friendly_id-mobility'
 gem 'sidekiq-failures'
 
 group :development, :test do
