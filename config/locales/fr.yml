@@ -676,7 +676,8 @@ fr:
         download_invoice: Télécharger la facture N° %{invoice_number} du %{invoice_date}
     contact:
       submit: Envoyer
-      optional: Optionel
+      optional: Optionnel
+      max_chars: Max. %{max} caractères
   admin:
     select_version_language: Sélectionner la langue de traduction
     translatable_field: Champ traductible
