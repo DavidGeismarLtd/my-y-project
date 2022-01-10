@@ -75,7 +75,6 @@ Rails.application.routes.draw do
   get '/stripe_account_links/generate', to: 'stripe_account_links#generate_link', as: :generate_stripe_account_link
   resources :users, only: [:destroy]
   resources :tickets, only: :create
-  resources :callback_form_submissions, only: [:create]
   resources :stripe_sessions, only: [:create]
   resources :editable_fields, only: [:update]
   get '/sitemap.xml', to: 'sitemaps#show'
