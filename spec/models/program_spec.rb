@@ -220,4 +220,26 @@ RSpec.describe Program, type: :model do
       end
     end
   end
+
+  describe 'translatable slugs' do
+    context 'with french and english slugs' do
+      let(:program) { create(:program) }
+
+      it 'works', focus: true do
+        program.yunoo_title_en = 'English name'
+        program.yunoo_title_fr = 'French name'
+        program.save!
+
+        I18n.with_locale(:en) do
+          expect(program.yunoo_title).to eq('English name')
+        end
+
+        I18n.with_locale(:fr) do
+          expect(program.yunoo_title).to eq('French name')
+        end
+
+        expect(program.slug).to_not be_nil
+      end
+    end
+  end
 end
