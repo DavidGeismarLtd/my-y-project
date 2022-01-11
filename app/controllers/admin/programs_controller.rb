@@ -6,6 +6,7 @@ module Admin
     before_action :setup_redirection, only: [:show]
     def update
       Mobility.with_locale @translation_locale do
+        # FIXME: assign_attributes creating many to many relation
         # we need to use this hack because
         # bug in rails assign_attributes creates associations before saving !
         # https://github.com/rails/rails/issues/17368
