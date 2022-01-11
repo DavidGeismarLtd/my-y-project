@@ -14,152 +14,25 @@
 <% end %>
 
 <!-- bandeau only mobile -->
-<div class="callback-modal-background-color h-24 w-full bottom-0 flex justify-around items-center lg:hidden fixed z-50 show-on-scroll transition-opacity duration-500 ease-in" id="buy-me-mobile">
-  <div class="text-gray-200 text-lg px-4">
-    <%= @program.program_price_format %>
-  </div>
-  <div>
-    <%= @program.program_cta(
-      'm-4',
-      'buy-cta-mobile',
-      @current_cart_has_product
-    ) %>
-  </div>
-</div>
+<%= render 'mobile_cta_banner', program: @program, cart_has_product: @current_cart_has_product %>
+
 <div class="boxed mt-12">
-  <div class="flex lg:flex-row flex-wrap">
-    <!-- En tête ---->
-    <div class="w-full lg:w-2/3 pr-4 order-1">
-      <div class="rounded-lg overflow-hidden mb-8 pb-red-500 pb-64 relative">
-        <% if @program.header_video.present? %>
-          <%= render 'header_video' %>
-        <% else %>
-          <%= render 'header_image' %>
-        <% end %>
-      </div>
-      <div class='flex mb-4'>
-        <% @program.visible_programs_skills.each_with_index do |program_skill, index| %>
-          <%= render partial: 'shared/tag', locals: { skill: program_skill.skill, klasses: 'px-3 active-tag text-sm', index: index  } %>
-        <% end %>
-      </div>
-      <h1 class="heading1 mt-1 mb-8"><%= @program.yunoo_title&.strip %></h1>
-      <h2 class="subtitle-body-large mb-8"><%= @program.headline&.strip %></h2>
+  <div class="lg:grid grid-cols-3 gap-4">
+    <!-- Contenu de la formation ---->
+    <div class="col-span-2">
+      <%= render 'header', program: @program %>
+      <%= render 'cta_card', program: @program, cart_has_product: @current_cart_has_product, klasses: 'lg:hidden' %>
+      <%= render 'description', program: @program %>
+      <%= render 'trainer_description', program: @program %>
+      <%= render 'course_content', program: @program %>
+      <%= render 'recommendation', recommendation: @recommendation if @recommendation.present? %>
     </div>
     <!-- Arguments et prix de la formation ---->
-    <div class="w-full lg:w-1/3 order-2">
-      <div class="relative bg-gradient-to-b from-gradient-start to-gradient-end rounded-lg p-8 mb-8">
-        <div class="absolute top-0 left-0 right-0 bottom-0 bg-cover bg-center bg-nor-repeat z-0 bg-fabric"></div>
-        <div class="mb-4">
-          <% if @program.languages.present? %>
-            <span class='mr-2 text-white text-md'>
-              <%= I18n.t('languages.available_in') %>
-              <%= render 'shared/available_languages', program: @program %>
-            </span>
-          <% end %>
-        </div>
-        <%= @program.program_next_session_tag %>
-        <div class="text-color-gradient-bg subtitle-body-large text-4xl font-light mb-10 z-10">
-          <% if @program.session_subscription_mode_selectable? %>
-            <div class='text-color-gradient-bg'>
-              <%= @program.program_price_format %> <span class='text-md absolute'>*</span>
-            </div>
-            <div class='text-sm text-color-gradient-bg'>
-              <span>*</span> <%= I18n.t('views.programs.show.indicative_price') %>
-            </div>
-          <% else %>
-            <div class='text-color-gradient-bg'>
-              <%= @program.program_price_format %>
-            </div>
-          <% end %>
-        </div>
-        <div class='z-10 relative mb-10'>
-          <% @program.arguments.each do |argument| %>
-            <div class="flex mb-4">
-              <div class="mr-4">
-                <%= svg_icon(argument.icon, [], 26, 26, "none", app_styles.text_color_on_gradient) %>
-              </div>
-              <div class="text-color-gradient-bg">
-                <%= argument.description %>
-              </div>
-            </div>
-          <% end %>
-        </div>
-        <div class="z-10 relative">
-          <div class='mb-4'>
-            <%= @program.cart_cta(session["cart_#{current_tenant.id}"]) %>
-          </div>
-          <div>
-            <%= @program.program_cta('inline-block mb-4', 'buy-cta-desktop', @current_cart_has_product) %>
-          </div>
-          <a href='#' data-target-id="program-callback-modal" class="open-modal text-color-gradient-bg inline-block w-full text-center text-lg"><%= I18n.t('views.programs.show.callback_cta') %></a>
-        </div>
-      </div>
-    </div>
-
-
-    <!-- description du parcours ---->
-    <div class="w-full lg:w-2/3 pr-4 order-3">
-      <h2 class="heading3 mb-8"><%= I18n.t('views.programs.show.description') %></h2>
-      <div class="mb-8 max-w-prose prose richtext"><%= sanitize @program.description %></div>
-      <div class="flex flex-wrap mb-8">
-        <div class="bullets w-full pb-8 lg:pb-0">
-          <h3 class="heading3 mb-6"><%= I18n.t('views.programs.show.goals') %></h3>
-          <div class="prose richtext">
-            <%= sanitize @program.goals %>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- description du formateur ---->
-    <div class="w-full lg:w-1/3 order-4">
-      <div class="lg:ml-4">
-        <h2 class="heading2"><%= I18n.t('views.programs.show.trainer') %></h2>
-        <div class="flex mb-8 items-center">
-          <div class="overflow-hidden rounded-full flex-shrink-0">
-            <%= avatar(@program.author, "h-24 w-24") %>
-          </div>
-          <div class="pl-4">
-            <div class="font-bold"><%= @program.author&.full_name %></div>
-            <div><%= @program.author&.headline %></div>
-          </div>
-        </div>
-        <div class="mb-8">
-          <%= sanitize @program.author.bio %>
-        </div>
-      </div>
-    </div>
-
-    <!-- Course content ---->
-    <div class="w-full lg:w-2/3 pr-4 order-4">
-      <h2 class="heading2"><%= I18n.t('views.programs.show.course_modules') %> <%= I18n.t('views.programs.show.program_duration', hours: @program.duration_in_hours, minutes: @program.duration_in_minutes) if display_program_duration(@program) %></h2>
-      <div class="mb-8">
-        <div class="uppercase tracking-wide text-gray-700 font-bold text-sm"><%= @program.yunoo_title %></div>
-        <% @program.courses_programs.includes([:string_translations])&.order(:position).each do |course_program| %>
-          <% if course_program.visible %>
-            <%= render 'course_program', course_program: course_program %>
-          <% end %>
-        <% end %>
-      </div>
-    </div>
-    <!-- Recommandation ---->
-    <div class="w-full lg:w-1/3 order-6">
-      <div class="lg:ml-4">
-        <% if @recommendation %>
-          <h3 class="heading3 mb-6"><%= I18n.t('views.programs.show.recommandation') %></h3>
-          <%= render partial: 'components/small_card',
-            locals: {
-              program: @recommendation,
-              cta_text: I18n.t('program_card.cta_text'),
-              cta_path: program_path(@recommendation),
-              cta_target: nil
-            }
-          %>
-        <% end %>
-      </div>
-    </div>
+    <%= render 'cta_card', program: @program, cart_has_product: @current_cart_has_product, klasses: 'sm:hidden lg:block' %>
   </div>
 </div>
+
+
 <%= render partial: 'components/callback_modal',
   locals: {
     ticket: @ticket,
