@@ -21,13 +21,14 @@
     <!-- Contenu de la formation ---->
     <div class="col-span-2">
       <%= render 'header', program: @program %>
+      <%= render 'cta_card', program: @program, cart_has_product: @current_cart_has_product, klasses: 'lg:hidden' %>
       <%= render 'description', program: @program %>
       <%= render 'trainer_description', program: @program %>
       <%= render 'course_content', program: @program %>
       <%= render 'recommendation', recommendation: @recommendation if @recommendation.present? %>
     </div>
     <!-- Arguments et prix de la formation ---->
-    <%= render 'cta_card', program: @program, cart_has_product: @current_cart_has_product %>
+    <%= render 'cta_card', program: @program, cart_has_product: @current_cart_has_product, klasses: 'sm:hidden lg:block' %>
   </div>
 </div>
 
