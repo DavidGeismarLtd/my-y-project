@@ -1,0 +1,9 @@
+<% content_for :alternate_links do %>
+  <link rel="canonical" href="<%= url_proc.call(account.default_locale) %>"/>
+  <% if account.available_languages.count > 1 %>
+    <link rel="alternate" hreflang="x-default" href="<%= url_proc.call(account.default_locale) %>">
+    <% account.available_languages_codes.each do |lang_code| %>
+      <link rel="alternate" hreflang="<%= lang_code %>" href="<%= url_proc.call(lang_code) %>" />
+    <% end %>
+  <% end %>
+<% end %>

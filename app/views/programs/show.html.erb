@@ -4,14 +4,12 @@
 <% og_description @program.og_description_with_default %>
 <% og_image @program.og_image_with_default %>
 <% og_type 'article' %>
-<% content_for :alternate_links do %>
-  <link rel="canonical" href="<%= program_url(@program) %>"/>
-  <% if current_tenant.available_languages.count > 1 %>
-    <% current_tenant.available_languages_codes.each do |lang_code| %>
-      <link rel="alternate" hreflang="<%= lang_code %>" href="<%= program_url(@program, locale: lang_code) %>" />
-    <% end %>
-  <% end %>
-<% end %>
+<%= render(
+    'shared/alternate_links',
+    account: current_tenant,
+    url_proc: -> (locale) { program_url(@program, locale: locale) }
+  )
+%>
 
 <!-- bandeau only mobile -->
 <%= render 'mobile_cta_banner', program: @program, cart_has_product: @current_cart_has_product %>
