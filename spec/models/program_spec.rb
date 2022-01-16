@@ -252,6 +252,7 @@ RSpec.describe Program, type: :model do
         program.yunoo_title_en = 'English name'
         program.yunoo_title_fr = 'French name'
         program.save!
+        program.reload
 
         I18n.with_locale(:en) do
           expect(program.yunoo_title).to eq('English name')
@@ -262,6 +263,14 @@ RSpec.describe Program, type: :model do
         end
 
         expect(program.slug).to_not be_nil
+
+        I18n.with_locale(:en) do
+          expect(program.slug).to match('english')
+        end
+
+        I18n.with_locale(:fr) do
+          expect(program.slug).to match('french')
+        end
       end
     end
   end
