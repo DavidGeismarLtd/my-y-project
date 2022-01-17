@@ -21,12 +21,21 @@
       <%= render 'header', program: @program %>
       <%= render 'cta_card', program: @program, cart_has_product: @current_cart_has_product, klasses: 'block lg:hidden' %>
       <%= render 'description', program: @program %>
-      <%= render 'trainer_description', program: @program %>
-      <%= render 'course_content', program: @program %>
-      <%= render 'recommendation', recommendation: @recommendation if @recommendation.present? %>
     </div>
-    <!-- Arguments et prix de la formation ---->
-    <%= render 'cta_card', program: @program, cart_has_product: @current_cart_has_product, klasses: 'hidden lg:block' %>
+    <div class="col-span-1">
+        <!-- Arguments et prix de la formation ---->
+      <%= render 'cta_card', program: @program, cart_has_product: @current_cart_has_product, klasses: 'hidden lg:block lg:sticky' %>
+      <%= render 'trainer_description', program: @program %>
+    </div>
+
+    <div class="w-full lg:col-span-3 lg:grid lg:grid-cols-3">
+      <div class="lg:col-span-2">
+        <%= render 'course_content', program: @program %>
+      </div>
+      <div class="lg:col-span-1">
+        <%= render 'recommendations', recommendations: @recommendations if @recommendations.present? %>
+      </div>
+    </div>
   </div>
 </div>
 

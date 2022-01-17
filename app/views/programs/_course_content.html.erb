@@ -1,5 +1,5 @@
 <div class="w-full">
-  <h2 class="heading2"><%= I18n.t('views.programs.show.course_modules') %> <%= I18n.t('views.programs.show.program_duration', hours: program.duration_in_hours, minutes: program.duration_in_minutes) if display_program_duration(program) %></h2>
+  <h2 class="heading2 lg:max-w-3/4"><%= I18n.t('views.programs.show.course_modules') %> <%= I18n.t('views.programs.show.program_duration', hours: program.duration_in_hours, minutes: program.duration_in_minutes) if display_program_duration(program) %></h2>
   <div class="mb-8">
     <div class="uppercase tracking-wide text-gray-700 font-bold text-sm"><%= program.yunoo_title %></div>
     <% program.courses_programs.includes([:string_translations])&.order(:position).each do |course_program| %>
