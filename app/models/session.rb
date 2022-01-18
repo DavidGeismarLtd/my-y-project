@@ -79,4 +79,17 @@ class Session < ApplicationRecord
     session_users = current_tenant.lms_client.retrieve_program_session_users(_id)
     session_users.count > userLimit
   end
+
+  # upon creation of user on 360 we can directly add him to the groups he's supposed to be part of
+  def group_items_params(group_items)
+    hash = {}
+    count = 0
+    group_items.uniq.compact.each do |group_item|
+      unless hash.values.include?(group_item.group._id)
+        count += 1
+        hash[count.to_s] = group_item.group._id
+      end
+    end
+    hash
+  end
 end
