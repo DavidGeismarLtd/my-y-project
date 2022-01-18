@@ -74,6 +74,7 @@ class Program < ApplicationRecord
   has_many :languages_programs
   has_many :languages, through: :languages_programs
   has_many :group_items, as: :item, dependent: :destroy
+  has_many :groups, through: :group_items
   has_many :tickets, dependent: :nullify
   has_many :sessions, dependent: :destroy
   has_many :registrations, through: :sessions

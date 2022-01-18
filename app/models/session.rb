@@ -29,6 +29,7 @@ class Session < ApplicationRecord
   belongs_to :account
   has_many :products, dependent: :destroy, as: :item
   has_many :group_items, as: :item, dependent: :destroy
+  has_many :groups, through: :group_items
   has_and_belongs_to_many :arguments
   has_many :registrations, dependent: :destroy
   store_accessor :lms_data, :_id, :startDate, :endDate, :hasUserLimit, :userLimit
@@ -60,6 +61,10 @@ class Session < ApplicationRecord
 
   def open_for_new_registrations?
     future_end_date? && (unlimited_user? || !full?) && active_product
+  end
+
+  def all_group_automations
+    (groups + program.groups).uniq
   end
 
   def future_end_date?
