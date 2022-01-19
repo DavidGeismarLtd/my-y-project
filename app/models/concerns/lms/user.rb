@@ -17,14 +17,14 @@ module Lms
     end
 
     def add_to_groups_on_360(groups = [])
-      if groups.present?
-        groups.each do |group|
-          lms_client.add_user_to_group(
-            group._id,
-            lms_email,
-            {}
-          )
-        end
+      return if groups.blank?
+
+      groups.each do |group|
+        lms_client.add_user_to_group(
+          group._id,
+          lms_email,
+          {}
+        )
       end
     end
 
@@ -70,27 +70,17 @@ module Lms
         firstName: first_name,
         lastName: last_name,
         sendCredentials: 'true',
-        lang: user_locale || account.default_locale || 'fr'
+        lang: user_locale || account.default_locale || 'fr',
+        groups: group_items_params(groups)
       }
-
-      return base unless groups.present?
-
-      base.merge!(
-        groups: group_items_params(group_items)
-      )
     end
 
     # upon creation of user on 360 we can directly add him to the groups he's supposed to be part of
     def group_items_params(groups)
-      hash = {}
-      count = 0
-      groups.each do |group|
-        unless hash.values.include?(group._id)
-          count += 1
-          hash[count.to_s] = group._id
-        end
+      groups.each_with_object({}).with_index do |(group, hash), index|
+        index += 1
+        hash[index.to_s] = group._id
       end
-      hash
     end
   end
 end

@@ -53,9 +53,9 @@ class OrderFulfillment
   def find_all_group_automations(sessions)
     groups = []
     sessions.each do |session|
-      groups += session.all_group_automations
+      groups << session.all_group_automations
     end
-    groups.uniq
+    groups.flatten.uniq
   end
 
   def create_registrations(sessions, user)
