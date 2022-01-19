@@ -24,11 +24,8 @@
       <%= favicon_link_tag 'favicon.svg' %>
     <% end %>
     <%= stylesheet_pack_tag 'application' %>
-    <%= stylesheet_pack_tag 'swiper' %>
-
     <%= javascript_pack_tag 'application', 'data-turbolinks-track': 'reload' %>
     <%= javascript_pack_tag 'flash', 'data-turbolinks-track': 'reload' %>
-    <%= javascript_pack_tag 'swiper', 'data-turbolinks-track': 'reload' %>
     <% if current_tenant.google_analytics_account_id.present? && current_tenant.google_analytics_measurement_id.present? %>
       <!-- Global site tag (gtag.js) - Google Analytics for customer -->
       <script async src="https://www.googletagmanager.com/gtag/js?id=<%= current_tenant.google_analytics_account_id %>"></script>
