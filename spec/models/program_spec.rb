@@ -22,7 +22,6 @@
 #  session_subscription_mode :string           default("unique")
 #  slug                      :string
 #  upcoming_date             :date
-#  yunoo_title               :string
 #  created_at                :datetime         not null
 #  updated_at                :datetime         not null
 #  account_id                :bigint           not null
@@ -217,6 +216,30 @@ RSpec.describe Program, type: :model do
       end
       it 'associates the author with the program' do
         expect(Program.first.author.email).to eq 'test_author@gmail.com'
+      end
+    end
+  end
+
+  describe '#yunoo_title' do
+    context 'the title is translatable' do
+      let(:program) do
+        create(:program).tap do |program|
+          program.yunoo_title_en = 'English name'
+          program.yunoo_title_fr = 'French name'
+          program.save!
+        end
+      end
+
+      it 'returns the title in english with english locale' do
+        I18n.with_locale(:en) do
+          expect(program.yunoo_title).to eq('English name')
+        end
+      end
+
+      it 'returns the title in english with english locale' do
+        I18n.with_locale(:fr) do
+          expect(program.yunoo_title).to eq('French name')
+        end
       end
     end
   end
