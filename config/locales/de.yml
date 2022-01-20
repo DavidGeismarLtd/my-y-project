@@ -186,8 +186,6 @@ de:
       courses_programs: Kurse
       image_cover: Bildabdeckung
       present_session_subscription_mode: Registrierungsmodus
-      program_recommandation: Programmempfehlung
-      program_recommandation_id: Empfehlung
       session_subscription_mode: Registrierungsmodus
       upcoming_date: Kommendes Datum
       argument_ids: Argumente
@@ -372,8 +370,6 @@ de:
         courses_programs: Kurse
         image_cover: Bildabdeckung
         present_session_subscription_mode: Registrierungsmodus
-        program_recommandation: Programmempfehlung
-        program_recommandation_id: Empfehlung
         session_subscription_mode: Registrierungsmodus
         upcoming_date: Kommendes Datum
         argument_ids: Argumente
@@ -632,6 +628,7 @@ de:
         og_title: UND Titel
         og_description: UND Beschreibung
         meta_description: Meta-Beschreibung
+        recommended_programs: Empfohlene Kurse
         languages: Sprachen
         programs_skills: Fähigkeiten
         future_sessions: Zukünftige Sitzungen
@@ -641,8 +638,6 @@ de:
         courses_programs: Kurse
         image_cover: Bildabdeckung
         present_session_subscription_mode: Registrierungsmodus
-        program_recommandation: Programmempfehlung
-        program_recommandation_id: Empfehlung
         session_subscription_mode: Registrierungsmodus
         upcoming_date: Kommendes Datum
         argument_ids: Argumente
@@ -957,7 +952,8 @@ de:
           add_to_cart: In den Warenkorb legen
           buy_now_cta: Kaufe jetzt
         buy_now_cta: Kaufe jetzt
-        recommandation: Ein weiterer Kurs, den Sie vielleicht interessant finden könnten
+        recommendation: Ein weiterer Kurs, den Sie vielleicht interessant finden könnten
+        recommendations: Schulungen, die Sie interessieren könnten
         session_selectable_cta: OFFENE SITZUNGEN
         callback_cta: Anfragedetails
         description: In wenigen Worten

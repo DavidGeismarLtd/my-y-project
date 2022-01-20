@@ -49,7 +49,7 @@ class ProgramsController < ApplicationController
 
     product_ids_in_cart = session["cart_#{current_tenant.id}"]&.pluck('product_id') || []
     @current_cart_has_product = (product_ids_in_cart & (products_from_future_sessions_ids + [product_from_program_id.to_s]).uniq.compact).count.positive?
-    @recommendation = @program.program_recommandation&.decorate
+    @recommendations = @program.recommended_programs.decorate
   end
 
   private

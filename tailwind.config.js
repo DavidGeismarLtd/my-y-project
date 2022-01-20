@@ -58,6 +58,7 @@ module.exports = {
       },
       maxWidth: {
         xxs: '15rem',
+        '3/4': '75%',
         '280': '280px',
       },
     },

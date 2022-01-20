@@ -178,12 +178,11 @@ it:
       future_sessions: Sessioni future
       header_video: Video dell'intestazione
       default_lms_image: Immagine predefinita da LMS
+      recommended_courses: Corsi consigliati
       lms_title: Titolo LMS
       courses_programs: Corsi
       image_cover: Immagine di copertina
       present_session_subscription_mode: Modalità di registrazione
-      program_recommandation: Raccomandazione del programma
-      program_recommandation_id: Raccomandazione
       session_subscription_mode: Modalità di registrazione
       upcoming_date: Prossima data
       argument_ids: argomenti
@@ -367,8 +366,6 @@ it:
         courses_programs: Corsi
         image_cover: Immagine di copertina
         present_session_subscription_mode: Modalità di registrazione
-        program_recommandation: Raccomandazione del programma
-        program_recommandation_id: Raccomandazione
         session_subscription_mode: Modalità di registrazione
         upcoming_date: Prossima data
         argument_ids: argomenti
@@ -634,8 +631,6 @@ it:
         courses_programs: Corsi
         image_cover: Immagine di copertina
         present_session_subscription_mode: Modalità di registrazione
-        program_recommandation: Raccomandazione del programma
-        program_recommandation_id: Raccomandazione
         session_subscription_mode: Modalità di registrazione
         upcoming_date: Prossima data
         argument_ids: argomenti
@@ -950,7 +945,8 @@ it:
           add_to_cart: Aggiungi al carrello
           buy_now_cta: Acquista ora
         buy_now_cta: Acquista ora
-        recommandation: Un altro corso che potresti trovare interessante
+        recommendation: Un altro corso che potresti trovare interessante
+        recommendations: Corsi di formazione che potrebbero interessarti
         session_selectable_cta: SESSIONI APERTE
         callback_cta: Richiedi dettagli
         description: In poche parole

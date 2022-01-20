@@ -28,6 +28,7 @@ require('./mobileMenu');
 require('./langSwitch');
 require('./mobileMenu');
 require('./flash');
+require('./swiper');
 
 document.addEventListener("turbolinks:load", function (event) {
   history.scrollRestoration = 'manual'
