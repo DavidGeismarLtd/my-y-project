@@ -19,7 +19,7 @@ unless Rails.env.production?
     "it":    "Italian",
     "ru":    "Russian",
     "pt":    "Portuguese",
-    "nl": "Dutch",
+    "nl":    "Dutch",
   }
 
   data.each do |key, value|
@@ -76,7 +76,9 @@ unless Rails.env.production?
       learning_company_id: ENV['LEARNING_COMPANY_ID'],
       learning_api_key: ENV['LEARNING_API_KEY'],
       learning_sso_secret: ENV['SSO_SECRET'],
-      lms_base_url: ENV['LMS_BASE_URL']
+      lms_base_url: ENV['LMS_BASE_URL'],
+      backoffice_language: 'en',
+      default_locale: 'en'
     )
     gc.save!
     gc.global_configs_languages.create!(
@@ -144,7 +146,7 @@ unless Rails.env.production?
   end
 
 
-  4.times do
+  3.times do
     Argument.create(
       description: Faker::Company.bs,
       icon: %w[clock chat check bookmark].sample
@@ -155,16 +157,17 @@ unless Rails.env.production?
   Account.find_each do |account|
     ActsAsTenant.current_tenant = account
     account.programs.each do |program|
-      program.update(
+      program.update!(
         session_subscription_mode: %w[sliding unique selectable].sample,
-        publication_status: %w[published].sample,
+        publication_status: 'published',
         upcoming_date: [nil, nil, Date.parse('12/12/2023')].sample,
         headline: 'random',
         duration_in_hours: 15,
-        argument_ids: Argument.all.pluck(:id)
+        argument_ids: Argument.all.pluck(:id),
+        recommended_program_ids: Program.first(3).pluck(:id)
       )
 
-      Ticket.create(
+      Ticket.create!(
         first_name: Faker::Name.first_name,
         last_name: Faker::Name.last_name,
         email: Faker::Internet.email,
@@ -172,24 +175,24 @@ unless Rails.env.production?
         program_id: program.id
       )
 
-      GroupItem.create(
+      GroupItem.create!(
         group: Group.order('RANDOM()').first,
         item_type: 'Program',
         item_id: program.id
       )
 
-      Product.create(
+      Product.create!(
         item: program,
         price: [100, 250.5, 300].sample
       )
     end
 
     account.sessions.limit(3).each do |session|
-      Product.create(
+      Product.create!(
         item: session,
         price: [100, 250.5, 300].sample
       )
-      GroupItem.create(
+      GroupItem.create!(
         group: Group.order('RANDOM()').first,
         item_type: 'Session',
         item_id: session.id
@@ -235,7 +238,7 @@ unless Rails.env.production?
     account_id: main_account.id
   )
 
-  Shop.create(
+  Shop.create!(
     account_id: main_account.id,
     currency: 'EUR',
   )
@@ -246,14 +249,14 @@ unless Rails.env.production?
 
   main_account.account_owner = super_admin
 
-  main_account.save
+  main_account.save!
 
   main_account.create_page_and_fields
 
-  ActsAsTenant.without_tenant do
-    ProgramsSkill.find_each do |ps|
-      ps.visible = true
-      ps.save
-    end
-  end
+  # ActsAsTenant.without_tenant do
+  #   ProgramsSkill.find_each do |ps|
+  #     ps.visible = true
+  #     ps.save!
+  #   end
+  # end
 end
