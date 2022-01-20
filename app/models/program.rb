@@ -80,27 +80,27 @@ class Program < ApplicationRecord
   has_many :languages, through: :languages_programs
 
   has_many :sessions_with_future_start_date, lambda {
-                                               future_start_date.includes(%i[program arguments])
-                                             }, class_name: 'Session'
+    future_start_date.includes(%i[program arguments])
+  }, class_name: 'Session'
   has_many :session_with_earliest_future_start_date, lambda {
-                                                       future_start_date.order("lms_data ->'startDate' ASC".arel_sql)
-                                                     }, class_name: 'Session'
+    future_start_date.order("lms_data ->'startDate' ASC".arel_sql)
+  }, class_name: 'Session'
   has_many :session_with_earliest_future_end_date, lambda {
-                                                     future_end_date.order("lms_data ->'endDate' ASC".arel_sql)
-                                                   }, class_name: 'Session'
+    future_end_date.order("lms_data ->'endDate' ASC".arel_sql)
+  }, class_name: 'Session'
   has_many :future_end_date_session_min_price, -> { future_end_date.with_products_by_price_asc }, class_name: 'Session'
   has_many :sessions_with_future_end_date, lambda {
-                                             future_end_date.includes(%i[program arguments])
-                                           }, class_name: 'Session'
+    future_end_date.includes(%i[program arguments])
+  }, class_name: 'Session'
   scope :visible, -> { where(publication_status: %w[published]) }
   scope :ordered_by_language, lambda { |lang|
                                 joins(languages_programs: :language).order(Arel.sql("languages.code = '#{lang}' DESC"))
                               }
   scope :order_by_publication_status, lambda {
-                                        order(Arel.sql(PUBLICATION_STATUS_ORDER.map do |publication_status|
-                                                         "publication_status='#{publication_status}' DESC"
-                                                       end.join(', ')))
-                                      }
+    order(Arel.sql(PUBLICATION_STATUS_ORDER.map do |publication_status|
+                     "publication_status='#{publication_status}' DESC"
+                   end.join(', ')))
+  }
   enum publication_status: { published: 'published', draft: 'draft' },
        _prefix: :publication_status
   enum session_subscription_mode: { sliding: 'sliding', unique: 'unique', selectable: 'selectable' },
@@ -114,11 +114,11 @@ class Program < ApplicationRecord
   }
 
   translates :description, :goals, type: :text, fallback_proc: proc {
-                                                                 ActsAsTenant.current_tenant.default_locale.to_sym
-                                                               }
+    ActsAsTenant.current_tenant.default_locale.to_sym
+  }
   translates :headline, :slug, :yunoo_title, type: :string, fallback_proc: proc {
-                                                                             ActsAsTenant.current_tenant.default_locale.to_sym
-                                                                           }
+    ActsAsTenant.current_tenant.default_locale.to_sym
+  }
   extend FriendlyId
   friendly_id :yunoo_title, use: %i[scoped mobility], scope: :account_id
 
@@ -156,5 +156,11 @@ class Program < ApplicationRecord
     end
 
     data
+  end
+
+  private
+
+  def should_generate_new_friendly_id?
+    changed.any? { |attr| attr.match(/yunoo_title/) }
   end
 end

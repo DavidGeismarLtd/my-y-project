@@ -243,11 +243,11 @@ RSpec.describe Program, type: :model do
   end
 
   describe 'translatable slugs' do
-    context 'with french and english slugs' do
-      let(:program) do
-        create(:program, yunoo_title_en: 'English name', yunoo_title_fr: 'French name')
-      end
+    let(:program) do
+      create(:program, yunoo_title_en: 'English name', yunoo_title_fr: 'French name')
+    end
 
+    describe 'slug generation on creation' do
       it 'works', wip: true do
         I18n.with_locale(:en) do
           expect(program.yunoo_title).to eq('English name')
@@ -263,6 +263,21 @@ RSpec.describe Program, type: :model do
 
         I18n.with_locale(:fr) do
           expect(program.slug).to match('french-name')
+        end
+      end
+    end
+
+    describe 'slug re-generation' do
+      it 'should regenerate the slug when the title is updated' do
+        I18n.with_locale(:en) do
+          expect(program.slug).to eq('english-name')
+          program.update!(yunoo_title_en: 'New english name')
+
+          expect(program.slug).to eq('new-english-name')
+        end
+
+        I18n.with_locale(:fr) do
+          expect(program.slug).to eq('french-name')
         end
       end
     end
