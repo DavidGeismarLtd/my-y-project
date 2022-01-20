@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_01_11_085307) do
+ActiveRecord::Schema.define(version: 2022_01_18_132527) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -397,7 +397,6 @@ ActiveRecord::Schema.define(version: 2022_01_11_085307) do
     t.string "publication_status", default: "draft"
     t.date "upcoming_date"
     t.string "session_subscription_mode", default: "unique"
-    t.integer "program_recommandation_id"
     t.bigint "account_id", null: false
     t.jsonb "default_lms_image", default: "{}", null: false
     t.string "lms_title"
@@ -411,7 +410,6 @@ ActiveRecord::Schema.define(version: 2022_01_11_085307) do
     t.index ["account_id"], name: "index_programs_on_account_id"
     t.index ["author_id"], name: "index_programs_on_author_id"
     t.index ["lms_data"], name: "index_programs_on_lms_data", using: :gin
-    t.index ["program_recommandation_id"], name: "index_programs_on_program_recommandation_id"
     t.index ["slug", "account_id"], name: "index_programs_on_slug_and_account_id", unique: true
   end
 
@@ -425,6 +423,14 @@ ActiveRecord::Schema.define(version: 2022_01_11_085307) do
     t.index ["account_id"], name: "index_programs_skills_on_account_id"
     t.index ["program_id"], name: "index_programs_skills_on_program_id"
     t.index ["skill_id"], name: "index_programs_skills_on_skill_id"
+  end
+
+  create_table "recommendable_programs_recommended_programs", force: :cascade do |t|
+    t.integer "recommendable_program_id", null: false
+    t.integer "recommended_program_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["recommendable_program_id", "recommended_program_id"], name: "recommendable_recommended_programs", unique: true
   end
 
   create_table "registrations", force: :cascade do |t|
@@ -484,6 +490,11 @@ ActiveRecord::Schema.define(version: 2022_01_11_085307) do
     t.jsonb "data", default: "{}", null: false
     t.index ["account_id"], name: "index_stripe_events_on_account_id"
     t.index ["data"], name: "index_stripe_events_on_data", using: :gin
+  end
+
+  create_table "test_models", force: :cascade do |t|
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
   end
 
   create_table "tickets", force: :cascade do |t|
