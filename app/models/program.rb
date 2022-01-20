@@ -41,8 +41,6 @@ class Program < ApplicationRecord
   DEFAULT_IMG_COVER = 'https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg'
   PUBLICATION_STATUS_ORDER = %i[published draft]
 
-  extend FriendlyId
-
   include CacheSupport
   include MoneyRails::ActionViewExtension
   include ProgramSupport::ProductSupport
@@ -52,7 +50,6 @@ class Program < ApplicationRecord
   include ProgramSupport::ProgramStatusSupport
   include Lms::Program
 
-  friendly_id :yunoo_title, use: :scoped, scope: :account_id
   acts_as_tenant(:account)
   store_accessor :lms_data, :name, :elements
 
@@ -115,9 +112,11 @@ class Program < ApplicationRecord
   translates :description, :goals, type: :text, fallback_proc: proc {
                                                                  ActsAsTenant.current_tenant.default_locale.to_sym
                                                                }
-  translates :headline, :yunoo_title, type: :string, fallback_proc: proc {
-                                                                      ActsAsTenant.current_tenant.default_locale.to_sym
-                                                                    }
+  translates :headline, :slug, :yunoo_title, type: :string, fallback_proc: proc {
+                                                                             ActsAsTenant.current_tenant.default_locale.to_sym
+                                                                           }
+  extend FriendlyId
+  friendly_id :yunoo_title, use: %i[scoped mobility], scope: :account_id
 
   with_options(on: %i[published]) do |published|
     published.validates :duration_in_hours, presence: true
