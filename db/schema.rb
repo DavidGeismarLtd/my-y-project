@@ -338,6 +338,28 @@ ActiveRecord::Schema.define(version: 2022_01_28_223551) do
     t.index ["account_id"], name: "index_pages_on_account_id"
   end
 
+  create_table "payment_links", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "name"
+    t.text "description"
+    t.string "locale", default: "fr"
+    t.string "cancel_url"
+    t.string "success_url"
+    t.string "email"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["account_id"], name: "index_payment_links_on_account_id"
+  end
+
+  create_table "payment_links_products", force: :cascade do |t|
+    t.bigint "payment_link_id", null: false
+    t.bigint "product_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["payment_link_id"], name: "index_payment_links_products_on_payment_link_id"
+    t.index ["product_id"], name: "index_payment_links_products_on_product_id"
+  end
+
   create_table "payment_transactions", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.bigint "shop_id", null: false
@@ -579,6 +601,9 @@ ActiveRecord::Schema.define(version: 2022_01_28_223551) do
   add_foreign_key "invoices", "users"
   add_foreign_key "languages_programs", "languages"
   add_foreign_key "languages_programs", "programs"
+  add_foreign_key "payment_links", "accounts"
+  add_foreign_key "payment_links_products", "payment_links"
+  add_foreign_key "payment_links_products", "products"
   add_foreign_key "payment_transactions", "accounts"
   add_foreign_key "payment_transactions", "shops"
   add_foreign_key "plans_subscriptions", "accounts"

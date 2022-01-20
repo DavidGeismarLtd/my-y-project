@@ -53,6 +53,7 @@ Rails.application.routes.draw do
     resources :shops
     resources :invoices
     resources :billing_details
+    resources :payment_links
     root to: 'customers#index'
   end
 
@@ -73,6 +74,7 @@ Rails.application.routes.draw do
   get '/switch_locale/:locale', to: 'application#switch_locale', as: :switch_locale
   get '/sso', to: 'single_sign_on#create', as: :sso
   get '/stripe_account_links/generate', to: 'stripe_account_links#generate_link', as: :generate_stripe_account_link
+  get '/payment_link/checkout/:id', to: 'payment_links#checkout', as: :payment_link_checkout
   resources :users, only: [:destroy]
   resources :tickets, only: :create
   resources :stripe_sessions, only: [:create]

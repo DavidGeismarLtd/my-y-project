@@ -1,0 +1,40 @@
+# == Schema Information
+#
+# Table name: payment_links
+#
+#  id          :bigint           not null, primary key
+#  cancel_url  :string
+#  description :text
+#  email       :string
+#  locale      :string           default("fr")
+#  name        :string
+#  success_url :string
+#  created_at  :datetime         not null
+#  updated_at  :datetime         not null
+#  account_id  :bigint           not null
+#
+# Indexes
+#
+#  index_payment_links_on_account_id  (account_id)
+#
+# Foreign Keys
+#
+#  fk_rails_...  (account_id => accounts.id)
+#
+class PaymentLink < ApplicationRecord
+  acts_as_tenant(:account)
+  validates :name, :description, presence: true
+
+  belongs_to :account
+  has_many :payment_links_products
+  has_many :products, through: :payment_links_products
+
+  def payment_link_url
+    Rails.application.routes.url_helpers.payment_link_checkout_url(
+      self,
+      host: account.domain,
+      domain: account.domain,
+      subdomain: account.subdomain
+    )
+  end
+end

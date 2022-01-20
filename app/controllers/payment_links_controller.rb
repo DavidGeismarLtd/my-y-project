@@ -1,35 +1,41 @@
 class PaymentLinksController < ApplicationController
   skip_before_action :authenticate_user!
-
-  def create
-    # pass a list of product_ids
-    # if pass a predefined email we prefill with email
-    # pass success or cancel_url
-    # locale
-    # metadata (session_id)
+  before_action :set_payment_link
+  def checkout
+    cart = build_cart
+    @stripe_session = StripeSessionsCreator.new(
+      user: nil,
+      account: ActsAsTenant.current_tenant,
+      cart: cart,
+      shop: current_shop,
+      checkout_type: :cart
+    ).perform
     render 'checkouts/checkout'
   end
 
-  private
+  protected
 
-  def prevent_administrator_checkout
-    flash[:notice] = I18n.t('funnels.errors.buy_as_admin')
-    program = Product.find(
-      checkout_params.first[:product_id]
-    ).item
-    redirect_to program_path(program.id)
+  def build_cart
+    cart = []
+    @payment_link.products.each do |product|
+      cart.push({
+                  product_id: product.id,
+                  session_id: product.associated_session.id
+                })
+    end
+    cart
   end
 
-  def checkout_params
-    return [] unless params[:checkout].present?
+  def product_associated_session(product)
+    session = product.associated_session
 
-    if params[:checkout]['product_id'].starts_with?('product')
-      session_id = params[:checkout]['product_id'].split('-').last
-      product_id = params[:checkout]['product_id'].split('-')[1]
-      # TODO: change how this works :( should be completely rethought to handle default program price
-      params[:checkout]['product_id'] = product_id
-      params[:checkout]['session_id'] = session_id
-    end
-    [params[:checkout].permit(%i[product_id session_id]).to_h.symbolize_keys]
+    raise NoSessionErrror if session.nil?
+  rescue NoSessionErrror
+    flash[:error] = 'This is not a valid payment link, please contact the administrator'
+    redirect_to cancel_url
+  end
+
+  def set_payment_link
+    @payment_link = PaymentLink.find(params[:id])
   end
 end

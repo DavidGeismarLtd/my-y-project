@@ -37,26 +37,9 @@ class Product < ApplicationRecord
       )
   end
 
-  def add_to_cart_gtm_params
-    {
-      'event': 'addToCart',
-      'ecommerce': {
-        'currencyCode': account.shop.currency,
-        'add': {
-          'products': [gtm_params]
-        }
-      }
-    }.to_json
-  end
+  def associated_session
+    return item if item.is_a?(Session)
 
-  def gtm_params
-    {
-      'name': item.yunoo_title,
-      'id': id,
-      'price': price.to_i,
-      'brand': account.name,
-      'category': item.skills.first.yunoo_name,
-      'quantity': 1
-    }
+    return item.open_for_registrations_session if item.is_a?(Program) && item.session_subscription_mode_unique?
   end
 end

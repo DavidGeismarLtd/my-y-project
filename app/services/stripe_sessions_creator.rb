@@ -1,8 +1,9 @@
 class StripeSessionsCreator
   include StripeSupport
   include Rails.application.routes.url_helpers
-  def initialize(user, cart, shop, checkout_type)
-    Stripe.api_key = stripe_platform_secret_key(user.account)
+  def initialize(user:, account:, cart:, shop:, checkout_type:)
+    @account = account
+    Stripe.api_key = stripe_platform_secret_key(account)
     @checkout_type = checkout_type
     @user = user
     @shop = shop
@@ -11,40 +12,55 @@ class StripeSessionsCreator
     @account = user.account
     @tax_rate_ids = Stripe::TaxRate.list(
       { active: true },
-      { stripe_account: user.account.stripe_account['id'] }
+      { stripe_account: account.stripe_account['id'] }
     )['data'].map { |tax_rate| tax_rate['id'] }
     @formatted_items = format_for_stripe(@options[:line_items])
   end
 
   def perform
-    Stripe::Checkout::Session.create({
-                                       customer: find_or_create_stripe_customer,
-                                       customer_update: {
-                                         name: 'auto',
-                                         address: 'auto'
-                                       },
-                                       billing_address_collection: 'required',
-                                       payment_method_types: ['card'],
-                                       line_items: @formatted_items,
-                                       mode: 'payment',
-                                       success_url: success_url,
-                                       cancel_url: cancel_url,
-                                       locale: I18n.locale.to_s,
-                                       submit_type: 'pay',
-                                       metadata: @options[:metadata],
-                                       tax_id_collection: {
-                                         enabled: true
-                                       },
-                                       payment_intent_data: {
-                                         application_fee_amount: ApplicationFeeCalculator.call(
-                                           @shop,
-                                           total_amount
-                                         )
-                                       }
-                                     }, { stripe_account: @account.stripe_account['id'] })
+    Stripe::Checkout::Session.create(
+      stripe_checkout_session_params.merge(stripe_customer_params),
+      { stripe_account: @account.stripe_account['id'] }
+    )
   end
 
   private
+
+  def stripe_checkout_session_params
+    {
+      billing_address_collection: 'required',
+      payment_method_types: ['card'],
+      line_items: @formatted_items,
+      mode: 'payment',
+      success_url: success_url,
+      cancel_url: cancel_url,
+      locale: I18n.locale.to_s,
+      submit_type: 'pay',
+      metadata: @options[:metadata],
+      tax_id_collection: {
+        enabled: true
+      },
+      payment_intent_data: {
+        application_fee_amount: ApplicationFeeCalculator.call(
+          @shop,
+          total_amount
+        )
+      }
+    }
+  end
+
+  def stripe_customer_params
+    if @user
+      return {
+        customer: find_or_create_stripe_customer,
+        customer_update: {
+          name: 'auto',
+          address: 'auto'
+        }
+      }
+    end
+    {}
+  end
 
   def find_or_create_stripe_customer
     find_or_create_service = StripeFindOrCreateCustomerService.new(@user)
@@ -60,7 +76,7 @@ class StripeSessionsCreator
 
   def build_options(user, cart_items)
     {
-      user_email: user.email,
+      user_email: user&.email,
       currency: @shop.currency,
       line_items:
         cart_items.map do |cart_item|
@@ -75,7 +91,7 @@ class StripeSessionsCreator
       metadata: {
         user_locale: I18n.locale,
         shop_id: @shop.id,
-        user_id: user.id,
+        user_id: user&.id,
         product_ids: cart_items.map do |item|
           item[:product].id
         end.join(', '),
@@ -137,7 +153,7 @@ class StripeSessionsCreator
 
   def app_host
     port = Rails.env.development? ? ':3000' : nil
-    "#{@user.account.subdomain}.#{@user.account.domain}#{port}"
+    "#{@account.subdomain}.#{@account.domain}#{port}"
   end
 
   def image_cover_url(cart_item)
