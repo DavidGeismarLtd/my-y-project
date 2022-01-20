@@ -7,12 +7,14 @@ Swiper.use([Navigation])
 Swiper.use([Pagination]);
 document.addEventListener("turbolinks:load", function(event) {
   const swiper = new Swiper('.swiper', {
-    // If we need pagination
-    // pagination: {
-    //   el: '.swiper-pagination',
-    // },
     slidesPerView: 1,
-
+    watchOverflow: true,
+    breakpoints: {
+      768: {
+        slidesPerView: 2,
+        spaceBetween: 30
+      },
+    },
     // Navigation arrows
     navigation: {
       nextEl: '.swiper-button-next',
