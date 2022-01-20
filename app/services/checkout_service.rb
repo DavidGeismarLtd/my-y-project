@@ -17,10 +17,11 @@ class CheckoutService
 
   def stripe_session
     StripeSessionsCreator.new(
-      @customer,
-      @session["#{@checkout_type}_#{@account.id}"].map(&:symbolize_keys),
-      @shop,
-      @checkout_type
+      user: @customer,
+      account: @customer.account,
+      cart: @session["#{@checkout_type}_#{@account.id}"].map(&:symbolize_keys),
+      shop: @shop,
+      checkout_type: @checkout_type
     ).perform
   end
 end

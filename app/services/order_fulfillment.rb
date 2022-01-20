@@ -24,7 +24,7 @@ class OrderFulfillment
   attr_accessor :checkout_session, :stripe_event, :payment_transaction
 
   def perform
-    user = Customer.find(checkout_session.metadata[:user_id])
+    user = find_or_create_customer
     sessions = Session.find(checkout_session.metadata[:session_ids].split(','))
     shop = Shop.find(checkout_session.metadata[:shop_id])
     user_locale = checkout_session.metadata[:user_locale]
@@ -56,6 +56,10 @@ class OrderFulfillment
       groups << session.all_group_automations
     end
     groups.flatten.uniq
+  end
+
+  def find_or_create_customer
+    return Customer.find(checkout_session.metadata[:user_id]) if checkout_session.metadata[:user_id]
   end
 
   def create_registrations(sessions, user)

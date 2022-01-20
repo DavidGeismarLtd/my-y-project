@@ -2,8 +2,8 @@ class StripeSessionsCreator
   include StripeSupport
   include Rails.application.routes.url_helpers
   def initialize(user:, account:, cart:, shop:, checkout_type:)
-    @account = account
     Stripe.api_key = stripe_platform_secret_key(account)
+    @account = account
     @checkout_type = checkout_type
     @user = user
     @shop = shop
@@ -134,6 +134,13 @@ class StripeSessionsCreator
     end
   end
 
+  def dynamic_tax_rates
+    Stripe::TaxRate.list(
+      { active: true },
+      { stripe_account: @account.stripe_account['id'] }
+    )['data'].map { |tax_rate| tax_rate['id'] }
+  end
+
   def format_for_stripe(line_items)
     line_items.map do |line_item|
       {
@@ -145,7 +152,7 @@ class StripeSessionsCreator
           },
           unit_amount: line_item[:amount]
         },
-        dynamic_tax_rates: @tax_rate_ids,
+        dynamic_tax_rates: dynamic_tax_rates,
         quantity: line_item[:quantity]
       }
     end
