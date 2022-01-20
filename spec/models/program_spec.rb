@@ -248,7 +248,7 @@ RSpec.describe Program, type: :model do
     context 'with french and english slugs' do
       let(:program) { create(:program) }
 
-      it 'works', focus: true do
+      it 'works', wip: true do
         program.yunoo_title_en = 'English name'
         program.yunoo_title_fr = 'French name'
         program.save!
@@ -262,14 +262,12 @@ RSpec.describe Program, type: :model do
           expect(program.yunoo_title).to eq('French name')
         end
 
-        expect(program.slug).to_not be_nil
-
         I18n.with_locale(:en) do
-          expect(program.slug).to match('english')
+          expect(program.slug).to match('english-name')
         end
 
         I18n.with_locale(:fr) do
-          expect(program.slug).to match('french')
+          expect(program.slug).to match('french-name')
         end
       end
     end
