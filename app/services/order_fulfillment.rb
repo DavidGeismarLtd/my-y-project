@@ -60,6 +60,11 @@ class OrderFulfillment
 
   def find_or_create_customer
     return Customer.find(checkout_session.metadata[:user_id]) if checkout_session.metadata[:user_id]
+
+    c = Customer.new(
+      email: checkout_session[:email]
+    )
+    c.save!(validate: false)
   end
 
   def create_registrations(sessions, user)

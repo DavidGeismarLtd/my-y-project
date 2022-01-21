@@ -24,6 +24,7 @@
 class PaymentLink < ApplicationRecord
   acts_as_tenant(:account)
   validates :name, :description, presence: true
+  validates :products, presence: true
 
   belongs_to :account
   has_many :payment_links_products

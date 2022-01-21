@@ -54,6 +54,7 @@ Rails.application.routes.draw do
     resources :invoices
     resources :billing_details
     resources :payment_links
+    resources :payment_links_products, only: [:show]
     root to: 'customers#index'
   end
 

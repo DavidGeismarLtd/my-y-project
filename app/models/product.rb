@@ -22,8 +22,22 @@ class Product < ApplicationRecord
   acts_as_tenant(:account)
   belongs_to :account
   belongs_to :item, polymorphic: true
-  has_many :future_sessions, -> { future_end_date }, class_name: 'Session'
+  has_one :self_ref, class_name: 'Product', foreign_key: :id
+  has_one :program, through: :self_ref, source: :item, source_type: 'Program'
+  has_one :session, through: :self_ref, source: :item, source_type: 'Session'
+
+  scope :with_session, -> { where(item_type: 'Session') }
+  scope :with_session_future, lambda {
+                                joins(:session).with_session.where('(sessions.lms_data::jsonb->> ?) > ?', 'endDate', Time.now)
+                              }
+  scope :with_program, -> { where(item_type: 'Program') }
+  scope :with_session_subscription_mode_unique_program_and_future_end_date_sessions, lambda {
+                                                                                       joins(program: :sessions).where('(sessions.lms_data::jsonb->> ?) > ?', 'endDate', Time.now).where('program.session_subscription_mode' => 'unique')
+                                                                                     }
   scope :for_sale, -> { where(deprecated: false) }
+  scope :with_session_future_or_unique_program_with_future_sessions, lambda {
+                                                                       with_session_future + with_session_subscription_mode_unique_program_and_future_end_date_sessions
+                                                                     }
 
   def deprecate_predecessors
     Product

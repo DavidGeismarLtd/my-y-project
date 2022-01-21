@@ -14,6 +14,7 @@ class CreatePaymentLinks < ActiveRecord::Migration[6.1]
     end
 
     create_table :payment_links_products do |t|
+      t.references :account, null: false, foreign_key: true
       t.references :payment_link, null: false, foreign_key: true
       t.references :product, null: false, foreign_key: true
       t.timestamps
