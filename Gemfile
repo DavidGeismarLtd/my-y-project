@@ -51,6 +51,8 @@ gem 'friendly_id', '~> 5.4.0'
 gem 'friendly_id-mobility'
 gem 'sidekiq-failures'
 
+gem 'devise-guests'
+
 group :development, :test do
   gem 'database_cleaner-active_record'
   gem 'dotenv-rails'

@@ -34,7 +34,7 @@
     <% end %>
     <%= stylesheet_pack_tag 'application' %>
     <%= javascript_pack_tag 'application', 'data-turbolinks-track': 'reload' %>
-
+    <script src="https://js.stripe.com/v3/"></script>
     <% if Rails.env.production? %>
       <script type="text/javascript">
           (function(c,l,a,r,i,t,y){

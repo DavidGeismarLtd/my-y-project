@@ -44,5 +44,9 @@
       <% end %>
     </div>
 
+    <% if params[:checkout_process] %>
+      <%= link_to 'Continue As guest', direct_checkouts_path(continue_as_guest: true, checkout: params[:checkout].to_unsafe_h ) %>
+    <% end %>
+
   <%= render "devise/shared/links" %>
 </div>

@@ -1,10 +1,11 @@
 class PaymentLinksController < ApplicationController
+  before_action :current_or_guest_user
   skip_before_action :authenticate_user!
   before_action :set_payment_link
   def checkout
     cart = build_cart
     @stripe_session = StripeSessionsCreator.new(
-      user: nil,
+      user: current_or_guest_user,
       account: ActsAsTenant.current_tenant,
       cart: cart,
       shop: current_shop,

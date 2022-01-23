@@ -32,7 +32,7 @@ class Product < ApplicationRecord
                               }
   scope :with_program, -> { where(item_type: 'Program') }
   scope :with_session_subscription_mode_unique_program_and_future_end_date_sessions, lambda {
-                                                                                       joins(program: :sessions).where('(sessions.lms_data::jsonb->> ?) > ?', 'endDate', Time.now).where('program.session_subscription_mode' => 'unique')
+                                                                                       joins(program: :sessions).where('(sessions.lms_data::jsonb->> ?) > ?', 'endDate', Time.now).where('program.session_subscription_mode' => %w[unique sliding])
                                                                                      }
   scope :for_sale, -> { where(deprecated: false) }
   scope :with_session_future_or_unique_program_with_future_sessions, lambda {

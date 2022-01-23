@@ -10,6 +10,7 @@
 #  email_recipient              :boolean          default(FALSE)
 #  encrypted_password           :string           default(""), not null
 #  first_name                   :string
+#  guest                        :boolean          default(FALSE)
 #  invitation_accepted_at       :datetime
 #  invitation_created_at        :datetime
 #  invitation_limit             :integer

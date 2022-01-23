@@ -570,6 +570,7 @@ ActiveRecord::Schema.define(version: 2022_01_28_223551) do
     t.string "uid"
     t.string "type", default: "Customer"
     t.boolean "email_recipient", default: false
+    t.boolean "guest", default: false
     t.index ["account_id"], name: "index_users_on_account_id"
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["email", "account_id"], name: "index_users_on_email_and_account_id", unique: true

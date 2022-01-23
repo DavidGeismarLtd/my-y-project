@@ -35,7 +35,8 @@ class PaymentLink < ApplicationRecord
       self,
       host: account.domain,
       domain: account.domain,
-      subdomain: account.subdomain
+      subdomain: account.subdomain,
+      port: Rails.env.development? ? 3000 : nil
     )
   end
 end

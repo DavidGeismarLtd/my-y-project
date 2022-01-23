@@ -50,7 +50,7 @@ class StripeSessionsCreator
   end
 
   def stripe_customer_params
-    if @user
+    unless @user.guest
       return {
         customer: find_or_create_stripe_customer,
         customer_update: {
@@ -76,7 +76,6 @@ class StripeSessionsCreator
 
   def build_options(user, cart_items)
     {
-      user_email: user&.email,
       currency: @shop.currency,
       line_items:
         cart_items.map do |cart_item|
@@ -92,6 +91,7 @@ class StripeSessionsCreator
         user_locale: I18n.locale,
         shop_id: @shop.id,
         user_id: user&.id,
+        account_id: @account.id,
         product_ids: cart_items.map do |item|
           item[:product].id
         end.join(', '),
