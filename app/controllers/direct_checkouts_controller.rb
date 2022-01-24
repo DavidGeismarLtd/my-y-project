@@ -3,12 +3,12 @@ class DirectCheckoutsController < ApplicationController
   before_action :set_checkout, only: :create
 
   def create
-    prevent_administrator_checkout and return if current_user&.admin?
+    authorize :checkout, :create?
 
     case @checkout.current_step
     when :sign_up
       store_user_location!(checkout: checkout_params.first)
-      redirect_to new_user_registration_path(checkout_process: true, checkout: checkout_params.first) and return
+      redirect_to new_user_registration_path(checkout_type: 'direct', checkout: checkout_params.first) and return
     when :ready_to_checkout
       session["direct_buy_#{current_tenant.id}"] = checkout_params.to_a
       @stripe_session = @checkout.stripe_session
@@ -26,14 +26,6 @@ class DirectCheckoutsController < ApplicationController
       shop: current_shop,
       session: session
     )
-  end
-
-  def prevent_administrator_checkout
-    flash[:notice] = I18n.t('funnels.errors.buy_as_admin')
-    program = Product.find(
-      checkout_params.first[:product_id]
-    ).item
-    redirect_to program_path(program.id)
   end
 
   def checkout_params
