@@ -1,5 +1,4 @@
 class PaymentLinksController < ApplicationController
-  before_action :current_or_guest_user
   skip_before_action :authenticate_user!
   before_action :set_payment_link
   def checkout

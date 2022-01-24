@@ -117,12 +117,13 @@ module StripeWebhooks
       c = Customer.find(@checkout_session.metadata[:user_id])
       if c.guest
         c.assign_attributes(
-          email: @checkout_session[:customer_details][:email],
           lms_email: @checkout_session[:customer_details][:email]
         )
         c.save(validate: false)
       end
       c
     end
+
+    def find_by_email_or_id; end
   end
 end

@@ -1,10 +1,11 @@
 class SingleSignOnController < ApplicationController
-  before_action :authenticate_user!
-
+  skip_before_action :authenticate_user!, raise: false
   def create
-    redirect_to SingleSignOn::RedirectService.redirect_url(
-      current_user,
-      params[:lms_session_id]
-    )
+    if current_or_guest_user.lms_email
+      redirect_to SingleSignOn::RedirectService.redirect_url(
+        current_or_guest_user,
+        params[:lms_session_id]
+      )
+    end
   end
 end
