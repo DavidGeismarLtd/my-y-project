@@ -248,7 +248,7 @@ Add custom valid callback url for different providers (facebook, google)
 ### creating a new demo<sub>account</sub>
 
 #### creating the account with the subdomain and the account owner email
-heroku run bundle exec rake accounts:create_account\["shop","davidgeismar+shop@yunoo.io"\] -a e-commerce-360-multitenant
+heroku run bundle exec rake accounts:create_account\["mel","davidgeismar+mel@yunoo.io"\] -a yunoo-staging
 
 ### adding languages to an account
 rake accounts:add_languages\["fr it es pl","prestashop"\]
