@@ -10,7 +10,6 @@ class ApplicationController < ActionController::Base
   include DomainIdentification
   include RedirectHelper
 
-  before_action :current_or_guest_user
   before_action :check_admin_mode
   before_action :set_global_editables
   before_action :store_user_location!, if: :storable_location?

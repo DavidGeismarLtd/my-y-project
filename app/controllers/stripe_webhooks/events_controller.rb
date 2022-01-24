@@ -8,7 +8,6 @@ module StripeWebhooks
     class EventAlreadyProcessedError < StandardError; end
     skip_before_action :verify_authenticity_token, raise: false
     skip_before_action :authenticate_user!, raise: false
-    skip_before_action :current_or_guest_user, raise: false
     skip_before_action :set_locale, raise: false
     def create
       if JSON.parse(payload)['type'] == 'checkout.session.completed'

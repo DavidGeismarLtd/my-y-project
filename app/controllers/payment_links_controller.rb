@@ -1,5 +1,5 @@
 class PaymentLinksController < ApplicationController
-  skip_before_action :authenticate_user!
+  skip_before_action :authenticate_user!, raise: false
   before_action :set_payment_link
   def checkout
     cart = build_cart
