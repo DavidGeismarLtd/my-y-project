@@ -116,14 +116,17 @@ module StripeWebhooks
     def handle_customer
       c = Customer.find(@checkout_session.metadata[:user_id])
       if c.guest
-        c.assign_attributes(
-          lms_email: @checkout_session[:customer_details][:email]
-        )
-        c.save(validate: false)
+        preexisting_user = Customer.find_by_email(@checkout_session[:customer_details][:email])
+        if preexisting_user
+          c = preexisting_user
+        else
+          c.assign_attributes(
+            lms_email: @checkout_session[:customer_details][:email]
+          )
+          c.save(validate: false)
+        end
       end
       c
     end
-
-    def find_by_email_or_id; end
   end
 end

@@ -10,7 +10,7 @@ class ApplicationController < ActionController::Base
   include DomainIdentification
   include RedirectHelper
   before_action do
-    current_or_guest_user unless instance_of?(StripeWebhooks::EventsController)
+    current_or_guest_user
   end
   before_action :check_admin_mode
   before_action :set_global_editables
@@ -74,6 +74,15 @@ class ApplicationController < ActionController::Base
   end
 
   protected
+
+  def transfer_guest_to_user
+    current_user.lms_email = guest_user.lms_email if guest_user.lms_email
+    guest_user.registrations.update_all(user_id: current_user.id)
+    guest_user.tickets.update_all(user_id: current_user.id)
+    guest_user.payment_transactions.update_all(user_id: current_user.id)
+    guest_user.invoices.update_all(user_id: current_user.id)
+    current_user.save!
+  end
 
   def set_currency
     ActsAsTenant.current_tenant&.shops&.first&.currency
