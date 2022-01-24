@@ -9,9 +9,8 @@ class ApplicationController < ActionController::Base
   include LocaleHandler
   include DomainIdentification
   include RedirectHelper
-  before_action do
-    current_or_guest_user
-  end
+
+  before_action :current_or_guest_user
   before_action :check_admin_mode
   before_action :set_global_editables
   before_action :store_user_location!, if: :storable_location?
