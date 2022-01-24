@@ -557,10 +557,18 @@ en:
         trainer: Trainer
     users:
       show:
-        invoices: Invoices
+        no_registrations: You haven't purchased any courses.
         cta_text: 'Access'
-        heading: Your courses
-        download_invoice: Download invoice N* %{invoice_number} emitted on %{invoice_date}
+        heading: Profil
+        courses: Your courses
+        download: Download
+        full_name: Full name
+        email: Email
+        subtitle: Personal details, invoices and courses
+        invoices: Invoices
+        download_invoice: Invoice N* %{invoice_number} emitted on %{invoice_date}
+        access_catalog: Access our courses' catalog
+        no_invoices: You don't have any invoices.
     contact:
       submit: Submit
       optional: Optional

@@ -670,10 +670,18 @@ fr:
         trainer: Le formateur
     users:
       show:
+        no_registrations: Vous n'avez pas encore accès à des formations.
         cta_text: 'Accéder'
-        heading: Vos parcours
+        heading: Profil
+        courses: Vos formations
+        download: Télécharger
+        full_name: Nom et Prénom
+        email: Email
+        subtitle: Vos informations personnelles, factures et formations
         invoices: Vos factures
-        download_invoice: Télécharger la facture N° %{invoice_number} du %{invoice_date}
+        download_invoice: Facture N° %{invoice_number} du %{invoice_date}
+        access_catalog: Accéder au catalogue de formations
+        no_invoices: Vous n'avez pas de factures pour le moment.
     contact:
       submit: Envoyer
       optional: Optionel
