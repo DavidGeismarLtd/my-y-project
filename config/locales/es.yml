@@ -955,10 +955,18 @@ es:
         trainer: Entrenador
     users:
       show:
-        invoices: Facturas
+        no_registrations: Todavía no tienes acceso a la formación.
         cta_text: Acceso
-        heading: Tus cursos
+        heading: Perfil
+        courses: tu entrenamiento
+        download: Descargar
+        full_name: Apellido y Nombre
+        email: Correo electrónico
+        subtitle: Tu información personal, facturas y formación
+        invoices: Facturas
         download_invoice: Descargar la factura N * %{invoice_number} emitida el %{invoice_date}
+        access_catalog: Accede al catálogo de formación
+        no_invoices: No tienes facturas en este momento.
     contact:
       submit: Entregar
       optional: Opcional

@@ -962,11 +962,19 @@ de:
         trainer: Trainer
     users:
       show:
-        invoices: Rechnungen
+        no_registrations: Sie haben noch keinen Zugang zum Training.
         cta_text: Zugriff
-        heading: Ihre Kurse
+        heading: Profil
+        courses: Ihre Ausbildung
+        download: Herunterladen
+        full_name: Nachname und Vorname
+        email: email
+        subtitle: Ihre persönlichen Daten, Rechnungen und Schulungen
+        invoices: Rechnungen
         download_invoice: Rechnung herunterladen N* %{invoice_number} ausgestellt
           am %{invoice_date}
+        access_catalog: Greifen Sie auf den Schulungskatalog zu
+        no_invoices: Sie haben im Moment keine Rechnungen.
     contact:
       submit: einreichen
       optional: Optional

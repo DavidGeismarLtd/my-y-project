@@ -947,10 +947,18 @@ pl:
         trainer: Trener
     users:
       show:
-        invoices: Faktury
+        no_registrations: Nie masz jeszcze dostępu do szkoleń.
         cta_text: Dostęp
-        heading: Twoje kursy
+        heading: Profil
+        courses: Twój trening
+        download: Pobrać
+        full_name: Nazwisko i imię
+        email: E-mail
+        subtitle: Twoje dane osobowe, faktury i szkolenia
+        invoices: Faktury
         download_invoice: Pobierz fakturę N* %{invoice_number} wyemitowaną dnia %{invoice_date}
+        access_catalog: Uzyskaj dostęp do katalogu szkoleń
+        no_invoices: W tej chwili nie masz faktur.
     contact:
       submit: Składać
       optional: Opcjonalny
