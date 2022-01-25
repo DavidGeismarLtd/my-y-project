@@ -8,15 +8,15 @@
             <%= logo(raw_transformation: 'h_46', class: 'lg:hidden') %>
           </div>
         <% end %>
-        <% if @languages.count > 1 || @skills.present? %>
-          <div class="lg:ml-12 lg:relative hidden lg:block">
-            <%= render(
+        <%# if @languages.count > 1 || @skills.present? %>
+          <!-- <div class="lg:ml-12 lg:relative hidden lg:block"> -->
+            <%# render(
                 'shared/categories_menu',
                 languages: @languages,
                 skills: @skills
               ) %>
-          </div>
-        <% end %>
+          <!-- </div> -->
+        <%# end %>
       </div>
       <% unless ['/', '/programs'].include?(request.path) %>
         <%= link_to I18n.t('menu.all_programs'), programs_path, class: 'uppercase hidden md:block' %>
