@@ -24,7 +24,6 @@ describe 'programs/show.html.erb' do
       :program,
       program
     )
-    assign(:callback_form_submission, CallbackFormSubmission.new)
     render
   end
   context 'program published and has a product and in session mode sliding' do
@@ -35,7 +34,7 @@ describe 'programs/show.html.erb' do
   end
 
   context 'program published, has a product and in session mode selectable' do
-    let(:session_subscription_mode) { 'selectable'}
+    let(:session_subscription_mode) { 'selectable' }
     it 'renders the session selectable cta' do
       expect(rendered).to have_css('#select-session-modal', count: 1)
     end
@@ -51,7 +50,7 @@ describe 'programs/show.html.erb' do
         account: account
       ).decorate
     end
-    let(:session_subscription_mode) { 'sliding'}
+    let(:session_subscription_mode) { 'sliding' }
     it 'doesnt render the program_buy_cta' do
       expect(rendered).to match(/NA/)
     end
@@ -74,7 +73,7 @@ describe 'programs/show.html.erb' do
         account: account
       ).decorate
     end
-    let(:session_subscription_mode) { 'sliding'}
+    let(:session_subscription_mode) { 'sliding' }
     context 'program has no upcoming date' do
       it 'should show the upcoming tag' do
         expect(rendered).to have_css('.upcoming-tag')

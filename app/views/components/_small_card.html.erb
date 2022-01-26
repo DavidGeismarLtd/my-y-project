@@ -1,4 +1,4 @@
-<%= link_to program_path(program) do %>
+<%= link_to cta_path, target: cta_target do %>
   <div class="small-card">
     <!--IMAGE-->
 
@@ -45,8 +45,8 @@
       <!-- Duration and CTA -->
       <div class="flex justify-between items-center">
         <%= render 'components/duration', program: program if display_program_duration(program) %>
-        <div>
-          <%= link_to cta_text, cta_path, class: "btn btn-primary", target: cta_target %>
+        <div class= "btn btn-primary">
+          <%= cta_text %>
         </div>
       </div>
     </div>

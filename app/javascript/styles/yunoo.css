@@ -25,7 +25,6 @@
 @import "./components/dropdown.css";
 @import "tailwindcss/utilities";
 
-@import './header';
 @import './mobile-menu';
 @import './filters.css';
 
@@ -91,4 +90,18 @@ input[type=file][data-direct-upload-url][disabled] {
 
 .show-on-scroll {
   opacity: 0;
+}
+
+.swiper-slide .small-card {
+  margin: auto;
+}
+
+@media only screen and (max-width: 768px) {
+  .swiper-button-prev.swiper-button-prev--recommendations {
+    left: -21px !important;
+  }
+
+  .swiper-button-next.swiper-button-next--recommendations {
+    right: -21px !important;
+  }
 }

@@ -1,0 +1,26 @@
+<% if registrations.present? %>
+<div class="relative">
+  <div class="swiper overflow-hidden">
+    <div class="swiper-wrapper">
+      <% registrations.each do |registration| %>
+        <div class="swiper-slide">
+          <%= render partial: 'components/small_card',
+            locals: {
+              program: registration.program.decorate,
+              cta_text: I18n.t('views.users.show.cta_text'),
+              cta_path:  registration.session.lms_access_url,
+              cta_target: '_blank'
+            }
+          %>
+        </div>
+      <% end %>
+    </div>
+    <% if registrations.count > 1 %>
+      <div class="swiper-button-prev"></div>
+      <div class="swiper-button-next"></div>
+    <% end %>
+  </div>
+</div>
+<% else %>
+  <p> <%= I18n.t('views.users.show.no_registrations') %> <strong class='bg-primary-as-text'> -> <%= link_to I18n.t('views.users.show.access_catalog'), programs_path %></strong> </p>
+<% end %>

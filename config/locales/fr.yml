@@ -1,4 +1,7 @@
 fr:
+  errors:
+    messages:
+      not_saved: Nous n'avons pas pu enregistrer votre compte
   languages:
     available_in: Disponible en
   stripe_account_created:
@@ -213,6 +216,7 @@ fr:
       endDate: Date de fin
       argument_ids: Arguments
     program:
+      recommended_programs: Parcours Suggérés
       og_title: OG title
       og_description: OG Description
       meta_description: Description Meta
@@ -226,8 +230,6 @@ fr:
       courses_programs: Modules
       image_cover: Image de couverture
       present_session_subscription_mode: Mode d'inscription à la session
-      program_recommandation: Recommandation
-      program_recommandation_id: Recommandation
       session_subscription_mode: Mode d'inscription à la session
       upcoming_date: Date (à venir)
       argument_ids: Arguments
@@ -426,6 +428,7 @@ fr:
     profile: mon profil
     logout: Se déconnecter
     login: Se connecter
+    sign_up: Créer un compte
     mission: notre mission
     contact: contact
     home: accueil
@@ -660,7 +663,8 @@ fr:
           advantages: Les avantages
           add_to_cart: Ajouter au panier
           buy_now_cta: Acheter dès maintenant
-        recommandation: Une formation qui pourrait aussi vous intéresser
+        recommendation: Une formation qui pourrait aussi vous intéresser
+        recommendations: Des formations qui pourraient vous intéresser
         buy_now_cta: Acheter dès maintenant
         session_selectable_cta: VOIR LES SESSIONS
         callback_cta: Se faire rappeler
@@ -670,10 +674,18 @@ fr:
         trainer: Le formateur
     users:
       show:
+        no_registrations: Vous n'avez pas encore accès à des formations.
         cta_text: 'Accéder'
-        heading: Vos parcours
+        heading: Profil
+        courses: Vos formations
+        download: Télécharger
+        full_name: Nom et Prénom
+        email: Email
+        subtitle: Vos informations personnelles, factures et formations
         invoices: Vos factures
-        download_invoice: Télécharger la facture N° %{invoice_number} du %{invoice_date}
+        download_invoice: Facture N° %{invoice_number} du %{invoice_date}
+        access_catalog: Accéder au catalogue de formations
+        no_invoices: Vous n'avez pas de factures pour le moment.
     contact:
       submit: Envoyer
       optional: Optionel

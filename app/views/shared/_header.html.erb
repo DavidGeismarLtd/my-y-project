@@ -8,19 +8,17 @@
             <%= logo(raw_transformation: 'h_46', class: 'lg:hidden') %>
           </div>
         <% end %>
-        <% if @languages.count > 1 || @skills.present? %>
-          <div class="lg:ml-12 lg:relative hidden lg:block">
-            <%= render(
+        <%= link_to I18n.t('menu.contact_us'), contact_path, class: 'ml-4 rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary' %>
+        <%# if @languages.count > 1 || @skills.present? %>
+          <!-- <div class="lg:ml-12 lg:relative hidden lg:block"> -->
+            <%# render(
                 'shared/categories_menu',
                 languages: @languages,
                 skills: @skills
               ) %>
-          </div>
-        <% end %>
+          <!-- </div> -->
+        <%# end %>
       </div>
-      <% unless ['/', '/programs'].include?(request.path) %>
-        <%= link_to I18n.t('menu.all_programs'), programs_path, class: 'uppercase hidden md:block' %>
-      <% end %>
       <div class="lg:hidden flex items-center">
         <div class='mr-6'>
           <%= link_to cart_path do %>
@@ -50,25 +48,24 @@
             <% end %>
         <% end %>
         <div id="header-navigation" class="flex justify-around items-center">
-          <%= link_to cart_path, class: 'mx-6 py-2' do %>
-            <div class='cart relative'>
-              <%= count_cart_items_tag %>
-              <i class="fas fa-shopping-cart text-lg hover:bg-primary-as-text"></i>
+          <% if current_tenant.available_languages.count > 1 %>
+            <div class="ml-4">
+              <%= render 'shared/lang_switch' %>
             </div>
           <% end %>
           <% if current_user.present? %>
-            <div class="relative header-link">
+            <div class="ml-4 relative">
               <i class="fas fa-user text-lg hover:bg-primary-as-text cursor-pointer py-2 dropdown" data-target-id="account-items"></i>
               <%= render partial: 'shared/dropdown', locals: { partial_id: "account-items", items: account_items } %>
             </div>
           <% else %>
-            <%= link_to I18n.t('menu.login'), new_user_session_path, class: 'rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary' %>
+            <%= link_to I18n.t('menu.sign_up'), new_user_registration_path, class: 'rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary ml-4' %>
           <% end %>
 
-          <%= link_to I18n.t('menu.contact_us'), contact_path, class: 'rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary' %>
-          <% if current_tenant.available_languages.count > 1 %>
-            <div class="ml-2">
-              <%= render 'shared/lang_switch' %>
+          <%= link_to cart_path, class: 'ml-4' do %>
+            <div class='cart relative'>
+              <%= count_cart_items_tag %>
+              <i class="fas fa-shopping-cart text-lg hover:bg-primary-as-text"></i>
             </div>
           <% end %>
         </div>

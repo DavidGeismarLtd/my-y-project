@@ -1,5 +1,8 @@
 ---
 es:
+  errors:
+    messages:
+      not_saved: No pudimos registrar su cuenta
   languages:
     available_in: Disponible en
   stripe_account_created:
@@ -178,13 +181,12 @@ es:
       programs_skills: Habilidades
       future_sessions: Sesiones futuras
       header_video: Video de la cabecera
+      recommended_programs: Cursos recomendados
       default_lms_image: Imagen predeterminada de LMS
       lms_title: Título de LMS
       courses_programs: Cursos
       image_cover: Portada de imagen
       present_session_subscription_mode: Modo de registro
-      program_recommandation: Recomendación del programa
-      program_recommandation_id: Recomendación
       session_subscription_mode: Modo de registro
       upcoming_date: Próxima fecha
       argument_ids: Argumentos
@@ -370,8 +372,6 @@ es:
         courses_programs: Cursos
         image_cover: Portada de imagen
         present_session_subscription_mode: Modo de registro
-        program_recommandation: Recomendación del programa
-        program_recommandation_id: Recomendación
         session_subscription_mode: Modo de registro
         upcoming_date: Próxima fecha
         argument_ids: Argumentos
@@ -639,8 +639,6 @@ es:
         courses_programs: Cursos
         image_cover: Portada de imagen
         present_session_subscription_mode: Modo de registro
-        program_recommandation: Recomendación del programa
-        program_recommandation_id: Recomendación
         session_subscription_mode: Modo de registro
         upcoming_date: Próxima fecha
         argument_ids: Argumentos
@@ -950,7 +948,8 @@ es:
           add_to_cart: Añadir a la cesta
           buy_now_cta: Compra ahora
         buy_now_cta: Compra ahora
-        recommandation: Otro curso que te puede resultar interesante
+        recommendation: Otro curso que te puede resultar interesante
+        recommendations: Cursos de formación que te pueden interesar
         session_selectable_cta: SESIONES ABIERTAS
         callback_cta: Pedir detalles
         description: En pocas palabras
@@ -959,10 +958,18 @@ es:
         trainer: Entrenador
     users:
       show:
-        invoices: Facturas
+        no_registrations: Todavía no tienes acceso a la formación.
         cta_text: Acceso
-        heading: Tus cursos
+        heading: Perfil
+        courses: tu entrenamiento
+        download: Descargar
+        full_name: Apellido y Nombre
+        email: Correo electrónico
+        subtitle: Tu información personal, facturas y formación
+        invoices: Facturas
         download_invoice: Descargar la factura N * %{invoice_number} emitida el %{invoice_date}
+        access_catalog: Accede al catálogo de formación
+        no_invoices: No tienes facturas en este momento.
     contact:
       submit: Entregar
       optional: Opcional

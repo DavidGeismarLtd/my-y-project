@@ -37,8 +37,7 @@ class AccountCreationService
     @account.create_app_style!
     @account.create_billing_detail!
     @account.create_shop!(
-      currency: 'EUR',
-      locale: 'fr'
+      currency: 'EUR'
     )
     @account.create_page_and_fields
     @account.account_owner.invite!

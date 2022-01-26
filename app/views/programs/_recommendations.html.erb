@@ -1,0 +1,27 @@
+<!-- Recommandations ---->
+<div class="relative">
+  <div class="overflow-hidden">
+    <% trans_key = recommendations.count > 1 ? 'recommendations' : 'recommendation' %>
+    <h3 class="heading3 mb-6"><%= I18n.t("views.programs.show.#{trans_key}") %></h3>
+    <div class="swiper">
+      <div class="swiper-wrapper">
+        <% recommendations.each do |recommendation| %>
+          <div class="swiper-slide">
+            <%= render partial: 'components/small_card',
+              locals: {
+                program: recommendation,
+                cta_text: I18n.t('program_card.cta_text'),
+                cta_path: program_path(recommendation),
+                cta_target: nil
+              }
+            %>
+          </div>
+        <% end %>
+      </div>
+      <% if recommendations.count > 1 %>
+        <div class="swiper-button-prev swiper-button-prev--recommendations pt-5"></div>
+        <div class="swiper-button-next swiper-button-next--recommendations pt-5"></div>
+      <% end %>
+    </div>
+  </div>
+</div>

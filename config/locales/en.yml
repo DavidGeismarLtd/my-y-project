@@ -1,4 +1,7 @@
 en:
+  errors:
+    messages:
+      not_saved: We were unable to register your account
   languages:
     available_in: Available in
   stripe_account_created:
@@ -156,6 +159,7 @@ en:
       endDate: End date
       argument_ids: Arguments
     program:
+      recommended_programs: Recommended programs
       og_title: OG title
       og_description: OG Description
       meta_description: Meta Description
@@ -168,8 +172,6 @@ en:
       courses_programs: Courses
       image_cover: Image Cover
       present_session_subscription_mode: Registration mode
-      program_recommandation: Program recommandation
-      program_recommandation_id: Recommandation
       session_subscription_mode: Registration mode
       upcoming_date: Upcoming date
       argument_ids: Arguments
@@ -353,6 +355,7 @@ en:
     profile: Profile
     logout: logout
     login: Login
+    sign_up: Sign up
     mission: Our vision
     contact: Contact
     home: Home
@@ -548,7 +551,8 @@ en:
           add_to_cart: Add to cart
           buy_now_cta: Buy now
         buy_now_cta: Buy now
-        recommandation: Another course that you might find interesting
+        recommendation: Another course that you might find interesting
+        recommendations: Other courses that you might find interesting
         session_selectable_cta: OPEN SESSIONS
         callback_cta: Request details
         description: In a few words
@@ -557,10 +561,18 @@ en:
         trainer: Trainer
     users:
       show:
-        invoices: Invoices
+        no_registrations: You haven't purchased any courses.
         cta_text: 'Access'
-        heading: Your courses
-        download_invoice: Download invoice N* %{invoice_number} emitted on %{invoice_date}
+        heading: Profil
+        courses: Your courses
+        download: Download
+        full_name: Full name
+        email: Email
+        subtitle: Personal details, invoices and courses
+        invoices: Invoices
+        download_invoice: Invoice N* %{invoice_number} emitted on %{invoice_date}
+        access_catalog: Access our courses' catalog
+        no_invoices: You don't have any invoices.
     contact:
       submit: Submit
       optional: Optional

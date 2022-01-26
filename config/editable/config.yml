@@ -9,27 +9,6 @@ pages:
       footer_catch_phrase:
         kind: text
         value: Solutions e-learning pour accompagner votre développement professionnel
-      footer_title_1:
-        kind: text
-        value: En savoir plus
-      footer_title_2:
-        kind: text
-        value: Contacts
-      footer_main_category_1_link_1:
-        kind: text
-        value: Lorem
-      footer_main_category_1_link_2:
-        kind: text
-        value: Lorem
-      footer_main_category_1_link_3:
-        kind: text
-        value: Lorem
-      footer_main_category_2_link_1:
-        kind: text
-        value: Lorem
-      footer_main_category_2_link_2:
-        kind: text
-        value: Lorem
   catalogue:
     description: La page d'index de toutes vos formations
     meta_description: Le catalogue de toutes nos formations

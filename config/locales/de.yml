@@ -1,5 +1,8 @@
 ---
 de:
+  errors:
+    messages:
+      not_saved: Wir konnten Ihr Konto nicht registrieren
   languages:
     available_in: Verfügbar in
   stripe_account_created:
@@ -186,8 +189,6 @@ de:
       courses_programs: Kurse
       image_cover: Bildabdeckung
       present_session_subscription_mode: Registrierungsmodus
-      program_recommandation: Programmempfehlung
-      program_recommandation_id: Empfehlung
       session_subscription_mode: Registrierungsmodus
       upcoming_date: Kommendes Datum
       argument_ids: Argumente
@@ -372,8 +373,6 @@ de:
         courses_programs: Kurse
         image_cover: Bildabdeckung
         present_session_subscription_mode: Registrierungsmodus
-        program_recommandation: Programmempfehlung
-        program_recommandation_id: Empfehlung
         session_subscription_mode: Registrierungsmodus
         upcoming_date: Kommendes Datum
         argument_ids: Argumente
@@ -632,6 +631,7 @@ de:
         og_title: UND Titel
         og_description: UND Beschreibung
         meta_description: Meta-Beschreibung
+        recommended_programs: Empfohlene Kurse
         languages: Sprachen
         programs_skills: Fähigkeiten
         future_sessions: Zukünftige Sitzungen
@@ -641,8 +641,6 @@ de:
         courses_programs: Kurse
         image_cover: Bildabdeckung
         present_session_subscription_mode: Registrierungsmodus
-        program_recommandation: Programmempfehlung
-        program_recommandation_id: Empfehlung
         session_subscription_mode: Registrierungsmodus
         upcoming_date: Kommendes Datum
         argument_ids: Argumente
@@ -957,7 +955,8 @@ de:
           add_to_cart: In den Warenkorb legen
           buy_now_cta: Kaufe jetzt
         buy_now_cta: Kaufe jetzt
-        recommandation: Ein weiterer Kurs, den Sie vielleicht interessant finden könnten
+        recommendation: Ein weiterer Kurs, den Sie vielleicht interessant finden könnten
+        recommendations: Schulungen, die Sie interessieren könnten
         session_selectable_cta: OFFENE SITZUNGEN
         callback_cta: Anfragedetails
         description: In wenigen Worten
@@ -966,11 +965,19 @@ de:
         trainer: Trainer
     users:
       show:
-        invoices: Rechnungen
+        no_registrations: Sie haben noch keinen Zugang zum Training.
         cta_text: Zugriff
-        heading: Ihre Kurse
+        heading: Profil
+        courses: Ihre Ausbildung
+        download: Herunterladen
+        full_name: Nachname und Vorname
+        email: email
+        subtitle: Ihre persönlichen Daten, Rechnungen und Schulungen
+        invoices: Rechnungen
         download_invoice: Rechnung herunterladen N* %{invoice_number} ausgestellt
           am %{invoice_date}
+        access_catalog: Greifen Sie auf den Schulungskatalog zu
+        no_invoices: Sie haben im Moment keine Rechnungen.
     contact:
       submit: einreichen
       optional: Optional

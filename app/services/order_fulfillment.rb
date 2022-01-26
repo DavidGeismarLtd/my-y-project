@@ -66,6 +66,8 @@ class OrderFulfillment
         user: user,
         session: session
       )
+      # user should also be added to group if he already had an account on 360Learning
+      # and was not added to the group upon creation
     end
   end
 end

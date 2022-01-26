@@ -37,7 +37,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     open_for_registrations_session_presenter: Field::String.with_options(
       searchable: false
     ),
-    program_recommandation: Field::BelongsTo.with_options(
+    recommended_programs: Field::HasMany.with_options(
       scope: -> { Program.publication_status_published }
     ),
     duration_in_hours: Field::Number,
@@ -99,7 +99,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     updated_at
     present_session_subscription_mode
     open_for_registrations_session_presenter
-    program_recommandation
+    recommended_programs
     present_active_product
     courses_programs
     programs_skills
@@ -126,7 +126,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     duration_in_minutes
     author
     session_subscription_mode
-    program_recommandation
+    recommended_programs
     header_video
   ].freeze
 
