@@ -973,6 +973,7 @@ it:
     contact:
       submit: Invia
       optional: Opzionale
+      max_chars: Mass. %{max} caratteri
   admin:
     select_version_language: Seleziona la lingua della versione
     translatable_field: Campo traducibile

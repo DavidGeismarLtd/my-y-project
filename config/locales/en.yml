@@ -576,6 +576,7 @@ en:
     contact:
       submit: Submit
       optional: Optional
+      max_chars: Max. %{max} characters
   admin:
     select_version_language: Select version language
     translatable_field: Translatable field

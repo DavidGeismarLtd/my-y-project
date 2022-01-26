@@ -965,6 +965,7 @@ pl:
     contact:
       submit: Składać
       optional: Opcjonalny
+      max_chars: Maks. %{max} znaków
   admin:
     select_version_language: Wybierz język wersji
     translatable_field: Pole do tłumaczenia
