@@ -15,7 +15,7 @@ module Admin
       if resource.save
         unless resource.user.learning_360_id
           resource.user.find_or_create_on_360(resource.account.default_locale,
-                                              resource.session)
+                                              resource.session.all_group_automations)
         end
         resource.add_user_to_session
         resource.add_user_to_group
