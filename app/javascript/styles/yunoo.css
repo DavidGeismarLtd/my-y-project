@@ -25,7 +25,6 @@
 @import "./components/dropdown.css";
 @import "tailwindcss/utilities";
 
-@import './header';
 @import './mobile-menu';
 @import './filters.css';
 
