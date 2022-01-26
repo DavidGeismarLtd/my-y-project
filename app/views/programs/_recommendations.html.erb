@@ -1,6 +1,6 @@
 <!-- Recommandations ---->
-<div class="relative mb-5">
-  <div class="lg:ml-4 overflow-hidden">
+<div class="relative">
+  <div class="overflow-hidden">
     <% trans_key = recommendations.count > 1 ? 'recommendations' : 'recommendation' %>
     <h3 class="heading3 mb-6"><%= I18n.t("views.programs.show.#{trans_key}") %></h3>
     <div class="swiper">
