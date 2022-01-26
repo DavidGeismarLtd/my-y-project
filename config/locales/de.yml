@@ -1,5 +1,8 @@
 ---
 de:
+  errors:
+    messages:
+      not_saved: Wir konnten Ihr Konto nicht registrieren
   languages:
     available_in: Verfügbar in
   stripe_account_created:

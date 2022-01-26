@@ -1,4 +1,7 @@
 fr:
+  errors:
+    messages:
+      not_saved: Nous n'avons pas pu enregistrer votre compte
   languages:
     available_in: Disponible en
   stripe_account_created:

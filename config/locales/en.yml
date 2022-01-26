@@ -1,4 +1,7 @@
 en:
+  errors:
+    messages:
+      not_saved: We were unable to register your account
   languages:
     available_in: Available in
   stripe_account_created:
