@@ -60,35 +60,4 @@ describe 'programs/show.html.erb' do
       end
     end
   end
-
-  context 'program is upcoming status' do
-    let(:program) do
-      create(
-        :program,
-        :upcoming,
-        :with_product,
-        :with_future_start_date_sessions,
-        upcoming_date: Date.new(1989, 12, 12),
-        session_subscription_mode: session_subscription_mode,
-        account: account
-      ).decorate
-    end
-    let(:session_subscription_mode) { 'sliding' }
-    context 'program has no upcoming date' do
-      it 'should show the upcoming tag' do
-        expect(rendered).to have_css('.upcoming-tag')
-      end
-    end
-    context 'program has an upcoming date' do
-      it 'should show the upcoming date' do
-        expect(rendered).to have_selector('.upcoming-tag', text: l(Date.new(1989, 12, 12), format: '%d. %b %Y'))
-      end
-    end
-    context 'program has a session in the future' do
-      it 'should show the session start date'
-    end
-  end
-
-  context 'program with courses_program' do
-  end
 end
