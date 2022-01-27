@@ -25,7 +25,7 @@
 require 'rails_helper'
 
 RSpec.describe Shop, type: :model do
-  let!(:account) do
+  let(:account) do
     create(
       :account,
       :with_active_premium_plan,
@@ -49,20 +49,20 @@ RSpec.describe Shop, type: :model do
     end
     context 'with transactions in the current month' do
       it 'sums transactions' do
-        build(
+        create(
           :payment_transaction,
           amount: 150,
           created_at: Date.today,
-          account_id: account.id,
+          account: account,
           shop: shop
-        ).save!
-        build(
+        )
+        create(
           :payment_transaction,
           amount: 170,
           created_at: Date.today.beginning_of_month,
           account: account,
           shop: shop
-        ).save!
+        )
         expect(shop.current_month_summed_transactions).to eq(320)
       end
     end

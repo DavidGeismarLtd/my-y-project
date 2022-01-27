@@ -2,7 +2,6 @@ FactoryBot.define do
   factory :global_config do
     association :account
     lms_base_url { 'https://ecommerce-premium.360learning.com/' }
-    default_locale { 'en' }
     stripe_account do
       {
         'id' => 'acct_1IaKGiH5kQnfrFrG',
