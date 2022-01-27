@@ -36,6 +36,6 @@ class FilterProgramsService
       filtered_programs = filtered_programs.joins(:languages_programs).where('languages_programs.language_id IN (?)',
                                                                              language_ids)
     end
-    filtered_programs = filtered_programs.decorate.uniq
+    filtered_programs = filtered_programs.ordered_by_language(I18n.locale).decorate.uniq
   end
 end
