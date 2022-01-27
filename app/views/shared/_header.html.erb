@@ -8,7 +8,7 @@
             <%= logo(raw_transformation: 'h_46', class: 'lg:hidden') %>
           </div>
         <% end %>
-        <%= link_to I18n.t('menu.contact_us'), contact_path, class: 'ml-4 rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary' %>
+        <%= link_to I18n.t('menu.contact_us'), contact_path, class: 'hidden lg:block ml-4 rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary' %>
         <%# if @languages.count > 1 || @skills.present? %>
           <!-- <div class="lg:ml-12 lg:relative hidden lg:block"> -->
             <%# render(
