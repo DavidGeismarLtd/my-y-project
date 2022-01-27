@@ -6,7 +6,7 @@
     <div class="swiper">
       <div class="swiper-wrapper">
         <% recommendations.each do |recommendation| %>
-          <div class="swiper-slide">
+          <div class="swiper-slide mb-4">
             <%= render partial: 'components/small_card',
               locals: {
                 program: recommendation,

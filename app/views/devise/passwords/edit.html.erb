@@ -1,5 +1,5 @@
 <div class="mx-auto w-full lg:w-500 p-8">
-  <div class="text-bold text-lg py-8 border-black border-b-2 text-center">Changer votre mot de passe</div>
+  <div class="text-bold text-2xl py-8 border-black border-b-2 text-center">Changer votre mot de passe</div>
   <div class="pb-8">
     <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :put }) do |f| %>
       <%= render "devise/shared/error_messages", resource: resource %>

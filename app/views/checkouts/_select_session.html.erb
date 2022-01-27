@@ -1,17 +1,17 @@
 <div class="mb-6 md:w-500 bg-white">
     <%= form_tag(direct_checkouts_path, class: 'flex flex-col justify-around items-center h-full') do %>
-      <div class="text-lg mb-4 bg-gray-200 w-full uppercase text-center p-4">
+      <div class="text-2xl mb-4 bg-gray-200 w-full uppercase text-center p-4">
         <%= label_tag I18n.t("views.programs.show.select_session.label") %>
       </div>
       <div class="">
         <%= select_tag "checkout[product_id]", options_for_select(
           sessions_select(program)
-        ), class: 'text-base md:text-md text-center', id: 'session-select' %>
+        ), class: 'text-base md:text-3xl text-center', id: 'session-select' %>
       </div>
       <div class="session-prices mt-4">
         <% program.sessions_with_future_end_date_with_products.each do |session| %>
           <div class='hidden session-price w-full' id="product-<%= session.products.last.id %>-session-<%= session.id %>">
-            <div><%= I18n.t('views.programs.show.select_session.price') %> : <span class='text-brand-500 text-md'><%= format_session_price(session.products.last.price) %></span></div>
+            <div><%= I18n.t('views.programs.show.select_session.price') %> : <span class='text-brand-500 text-3xl'><%= format_session_price(session.products.last.price) %></span></div>
             <div class="mt-4  flex flex-col">
               <% if session.arguments.present? %>
                 <% session.arguments.each do |argument| %>
@@ -31,7 +31,7 @@
 
         <% program.sessions_with_future_end_date_without_products.each do |session| %>
           <div class='hidden session-price w-full text-center' id="product-<%= program.products.last.id %>-session-<%= session.id %>">
-            <div><%= I18n.t('views.programs.show.select_session.price') %> : <span class='text-brand-500 text-md'><%= format_session_price(program.products.last.price) %></span></div>
+            <div><%= I18n.t('views.programs.show.select_session.price') %> : <span class='text-brand-500 text-3xl'><%= format_session_price(program.products.last.price) %></span></div>
             <div class="mt-4  flex flex-col">
               <% if session.arguments.present? %>
                 <% session.arguments.each do |argument| %>

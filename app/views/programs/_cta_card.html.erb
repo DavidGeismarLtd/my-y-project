@@ -4,17 +4,17 @@
       <div class="absolute top-0 left-0 right-0 bottom-0 bg-cover bg-center bg-nor-repeat z-0 bg-fabric"></div>
       <div class="mb-4">
         <% if program.languages.present? %>
-          <span class='mr-2 text-white text-md'>
+          <span class='mr-2 text-white text-xl'>
             <%= I18n.t('languages.available_in') %>
             <%= render 'shared/available_languages', program: program %>
           </span>
         <% end %>
       </div>
       <%= program.program_next_session_tag %>
-      <div class="text-color-gradient-bg subtitle-body-large text-4xl font-light mb-10 z-10">
+      <div class="text-color-gradient-bg subtitle-body-large text-6xl font-light mb-10 z-10">
         <% if program.session_subscription_mode_selectable? %>
           <div class='text-color-gradient-bg'>
-            <%= program.program_price_format %> <span class='text-md absolute'>*</span>
+            <%= program.program_price_format %> <span class='text-3xl absolute'>*</span>
           </div>
           <div class='text-sm text-color-gradient-bg'>
             <span>*</span> <%= I18n.t('views.programs.show.indicative_price') %>
@@ -44,7 +44,7 @@
         <div>
           <%= program.program_cta('inline-block mb-4', 'buy-cta-desktop', cart_has_product) %>
         </div>
-        <a href='#' data-target-id="program-callback-modal" class="open-modal text-color-gradient-bg inline-block w-full text-center text-lg"><%= I18n.t('views.programs.show.callback_cta') %></a>
+        <a href='#' data-target-id="program-callback-modal" class="open-modal text-color-gradient-bg inline-block w-full text-center text-2xl"><%= I18n.t('views.programs.show.callback_cta') %></a>
       </div>
     </div>
   </div>

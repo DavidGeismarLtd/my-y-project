@@ -39,20 +39,20 @@
               </defs>
             </svg>
           </div>
-          <h3 class="text-lg font-medium text-color-primary" <%= data_editables @editables['page_title_1']  %>><%= sanitize @editables['page_title_1'].value %></h3>
+          <h3 class="text-2xl font-medium text-color-primary" <%= data_editables @editables['page_title_1']  %>><%= sanitize @editables['page_title_1'].value %></h3>
           <div class="mt-6 text-base text-color-primary max-w-3xl" <%= data_editables @editables['page_description_1'] %>>
             <%= sanitize @editables['page_description_1'].value %></div>
           <dl class="mt-8 space-y-6">
             <dt><span class="sr-only">Phone number</span></dt>
             <dd class="flex text-base text-color-primary flex items-center">
               <!-- Heroicon name: outline/phone -->
-              <i class="fas fa-phone text-color-primary text-md"></i>
+              <i class="fas fa-phone text-color-primary text-3xl"></i>
               <div class="ml-3 text-color-primary" <%= data_editables @editables['phone_number'] %>><%= sanitize @editables['phone_number'].value %></div>
             </dd>
             <dt><span class="sr-only text-color-primary">Email</span></dt>
             <dd class="flex text-base text-color-primary flex items-center">
               <!-- Heroicon name: outline/mail -->
-              <i class="fas fa-envelope-square text-md text-color-primary"></i>
+              <i class="fas fa-envelope-square text-3xl text-color-primary"></i>
               <div class="ml-3 text-color-primary" <%= data_editables @editables['email'] %>><%= sanitize @editables['email'].value %></div>
             </dd>
           </dl>
@@ -60,7 +60,7 @@
 
         <!-- Contact form -->
         <div class="py-10 px-6 sm:px-10 lg:col-span-2 xl:p-12">
-          <h3 class="text-lg font-medium text-gray-900"<%= data_editables @editables['page_title_2'] %>><%= sanitize @editables['page_title_2'].value %></h3>
+          <h3 class="text-2xl font-medium text-gray-900"<%= data_editables @editables['page_title_2'] %>><%= sanitize @editables['page_title_2'].value %></h3>
           <%= render 'shared/contact_form', ticket: @contact_form %>
         </div>
       </div>

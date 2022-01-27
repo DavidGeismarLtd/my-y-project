@@ -12,7 +12,7 @@
   	<% if @products_sessions.present? %>
       <div class="flex flex-col w-full md:w-2/6 pt-10 md:order-2 md:pl-6">
         <div>
-          <div class='text-lg'><%= I18n.t('views.cart.show.total') %><span class="font-semibold ml-2 text-2xl"><%= cart_total %></span></div>
+          <div class='text-2xl'><%= I18n.t('views.cart.show.total') %><span class="font-semibold ml-2 text-2xl"><%= cart_total %></span></div>
         </div>
         <%= link_to(
               I18n.t('views.cart.show.checkout'),
@@ -34,7 +34,7 @@
   						<div class="flex flex-col justify-between w-full pb-4">
   							<div class="flex flex-col md:flex-row justify-between w-full pb-2 space-x-2">
     								<div class="space-y-1">
-    									<div class="text-md md:text-lg font-semibold leading-snug"><%= product_session[:session].program.yunoo_title %></div>
+    									<div class="text-3xl md:text-2xl font-semibold leading-snug"><%= product_session[:session].program.yunoo_title %></div>
                       <% if product_session[:session].program.author.full_name.present? %>
       									<p class="text-sm">
       										<%= I18n.t('views.cart.show.by_author') %> <%= product_session[:session].program.author.full_name %>
@@ -42,7 +42,7 @@
                       <% end %>
     								</div>
   								<div class="text-left md:text-right">
-  									<p class="text-lg font-semibold">
+  									<p class="text-2xl font-semibold">
   										<%= humanized_money_with_symbol(product_session[:product].price) %>
   									</p>
   								</div>

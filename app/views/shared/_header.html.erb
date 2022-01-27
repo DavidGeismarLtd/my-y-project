@@ -24,12 +24,12 @@
           <%= link_to cart_path do %>
             <div class='cart relative'>
               <%= count_cart_items_tag %>
-              <i class="fas fa-shopping-cart text-lg hover:bg-primary-as-text"></i>
+              <i class="fas fa-shopping-cart text-2xl hover:bg-primary-as-text"></i>
             </div>
           <% end %>
         </div>
         <div id="toggle-mobile-menu" class="lg:hidden cursor-pointer">
-          <i class="fas fa-bars text-lg"></i>
+          <i class="fas fa-bars text-2xl"></i>
         </div>
       </div>
       <!-- only desktop -->
@@ -55,7 +55,7 @@
           <% end %>
           <% if current_user.present? %>
             <div class="ml-4 relative">
-              <i class="fas fa-user text-lg hover:bg-primary-as-text cursor-pointer py-2 dropdown" data-target-id="account-items"></i>
+              <i class="fas fa-user text-2xl hover:bg-primary-as-text cursor-pointer py-2 dropdown" data-target-id="account-items"></i>
               <%= render partial: 'shared/dropdown', locals: { partial_id: "account-items", items: account_items } %>
             </div>
           <% else %>
@@ -65,7 +65,7 @@
           <%= link_to cart_path, class: 'ml-4' do %>
             <div class='cart relative'>
               <%= count_cart_items_tag %>
-              <i class="fas fa-shopping-cart text-lg hover:bg-primary-as-text"></i>
+              <i class="fas fa-shopping-cart text-2xl hover:bg-primary-as-text"></i>
             </div>
           <% end %>
         </div>

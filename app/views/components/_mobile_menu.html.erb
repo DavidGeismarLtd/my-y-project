@@ -1,5 +1,5 @@
-<div id="mobile-menu" class="px-4 lg:hidden bg-white max-h-0 overflow-hidden flex flex-col text-black justify-between text-lg px-2 transition-all duration-500 ease-out">
-  <div data-submenu-target='skills-mobile-menu' class="mobile-submenu-header text-mdsm h-12 border-gray-200 border-t border-b flex items-center justify-between cursor-pointer accordion-header" id='skills-mobile-menu-toggle'>
+<div id="mobile-menu" class="px-4 lg:hidden bg-white max-h-0 overflow-hidden flex flex-col text-black justify-between text-2xl px-2 transition-all duration-500 ease-out">
+  <div data-submenu-target='skills-mobile-menu' class="mobile-submenu-header text-3xlsm h-12 border-gray-200 border-t border-b flex items-center justify-between cursor-pointer accordion-header" id='skills-mobile-menu-toggle'>
     <%= I18n.t('menu.trainings').capitalize %>
   </div>
   <div class="mobile-submenu flex flex-col text-black max-h-0 overflow-hidden transition-all duration-500 ease-out" id='skills-mobile-menu'>
@@ -17,15 +17,15 @@
   <% if current_tenant.available_languages.count > 1 %>
     <%= render 'shared/mobile_lang_switch' %>
   <% end %>
-  <%= link_to I18n.t('menu.contact_us').capitalize, contact_path, class: 'text-mdsm h-12 border-gray-200 border-b flex items-center justify-between active:bg-primary active:text-color-primary' %>
+  <%= link_to I18n.t('menu.contact_us').capitalize, contact_path, class: 'text-3xlsm h-12 border-gray-200 border-b flex items-center justify-between active:bg-primary active:text-color-primary' %>
   <% if current_user&.customer? %>
     <% if current_user&.registrations.any? %>
-      <%= link_to I18n.t('menu.pedagogical_space').capitalize, pedagogical_space_path, class: "text-mdsm h-12 border-gray-200 border-b flex items-center justify-between active:bg-primary active:text-color-primary", target: '_blank' %>
+      <%= link_to I18n.t('menu.pedagogical_space').capitalize, pedagogical_space_path, class: "text-3xlsm h-12 border-gray-200 border-b flex items-center justify-between active:bg-primary active:text-color-primary", target: '_blank' %>
     <% end %>
   <% elsif current_user&.admin? %>
-    <%= link_to I18n.t('menu.admin_space').capitalize, admin_root_path, class: "text-mdsm h-12 border-gray-200 border-b flex items-center justify-between active:bg-primary active:text-color-primary", target: '_blank' %>
+    <%= link_to I18n.t('menu.admin_space').capitalize, admin_root_path, class: "text-3xlsm h-12 border-gray-200 border-b flex items-center justify-between active:bg-primary active:text-color-primary", target: '_blank' %>
   <% end %>
   <% account_items.each_with_index do |item, index| %>
-    <%= link_to item[:name].capitalize, item[:path], method: item[:method] || :get, class: "h-12 text-mdsm border-gray-200 #{index == account_items.size - 1  ? '' : 'border-b'} flex items-center justify-between active:bg-primary active:text-color-primary" %>
+    <%= link_to item[:name].capitalize, item[:path], method: item[:method] || :get, class: "h-12 text-3xlsm border-gray-200 #{index == account_items.size - 1  ? '' : 'border-b'} flex items-center justify-between active:bg-primary active:text-color-primary" %>
   <% end %>
 </div>
