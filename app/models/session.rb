@@ -29,6 +29,7 @@ class Session < ApplicationRecord
   belongs_to :account
   has_many :products, dependent: :destroy, as: :item
   has_many :group_items, as: :item, dependent: :destroy
+  has_many :groups, through: :group_items
   has_and_belongs_to_many :arguments
   has_many :registrations, dependent: :destroy
   store_accessor :lms_data, :_id, :startDate, :endDate, :hasUserLimit, :userLimit
@@ -62,6 +63,10 @@ class Session < ApplicationRecord
     future_end_date? && (unlimited_user? || !full?) && active_product
   end
 
+  def all_group_automations
+    (groups + program.groups).uniq
+  end
+
   def future_end_date?
     Date.today < Date.parse(endDate)
   end
@@ -73,5 +78,18 @@ class Session < ApplicationRecord
   def full?
     session_users = current_tenant.lms_client.retrieve_program_session_users(_id)
     session_users.count > userLimit
+  end
+
+  # upon creation of user on 360 we can directly add him to the groups he's supposed to be part of
+  def group_items_params(group_items)
+    hash = {}
+    count = 0
+    group_items.uniq.compact.each do |group_item|
+      unless hash.values.include?(group_item.group._id)
+        count += 1
+        hash[count.to_s] = group_item.group._id
+      end
+    end
+    hash
   end
 end

@@ -688,7 +688,8 @@ fr:
         no_invoices: Vous n'avez pas de factures pour le moment.
     contact:
       submit: Envoyer
-      optional: Optionel
+      optional: Optionnel
+      max_chars: Max. %{max} caractères
   admin:
     select_version_language: Sélectionner la langue de traduction
     translatable_field: Champ traductible

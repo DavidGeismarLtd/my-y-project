@@ -974,6 +974,7 @@ es:
     contact:
       submit: Entregar
       optional: Opcional
+      max_chars: Máx. %{max} caracteres
   admin:
     select_version_language: Seleccione el idioma de la versión
     translatable_field: Campo traducible

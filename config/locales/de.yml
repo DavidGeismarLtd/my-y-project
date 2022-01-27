@@ -982,6 +982,7 @@ de:
     contact:
       submit: einreichen
       optional: Optional
+      max_chars: Max. %{max} Zeichen
   admin:
     select_version_language: Versionssprache auswählen
     translatable_field: Übersetzbares Feld
