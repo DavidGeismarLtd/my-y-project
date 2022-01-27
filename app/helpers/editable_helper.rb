@@ -13,6 +13,9 @@ module EditableHelper
     Program::DEFAULT_IMG_COVER
   end
 
+  def html_to_text(html_nodes)
+    Nokogiri::HTML(html_nodes).text
+  end
   # def cloudinary_path(field, image_method = :image)
   #   return cl_image_path(field.send(image_method).key) if field.send(image_method).attached?
   #   "https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg"

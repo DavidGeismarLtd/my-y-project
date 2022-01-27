@@ -1,7 +1,7 @@
 <div>
   <% if program.duration_in_hours > 0 && program.duration_in_minutes > 0 %>
-    <span class='font-bold text-md'><%= program.duration_in_hours %></span> <span class="small text-gray-900"><%= I18n.t("program_card.duration_unit.#{program_duration_unit_hours(program)}") %></span><br>
-    <span class='font-bold text-md'><%= program.duration_in_minutes %></span> <span class="small text-gray-900"><%= I18n.t("program_card.duration_unit.short_minutes") %></span>
+    <span class='font-bold text-3xl'><%= program.duration_in_hours %></span> <span class="small text-gray-900"><%= I18n.t("program_card.duration_unit.#{program_duration_unit_hours(program)}") %></span><br>
+    <span class='font-bold text-3xl'><%= program.duration_in_minutes %></span> <span class="small text-gray-900"><%= I18n.t("program_card.duration_unit.short_minutes") %></span>
   <% elsif program.duration_in_hours > 0 %>
     <div class="subtitle-body-large font-bold">
       <%= program.duration_in_hours %>

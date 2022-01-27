@@ -11,6 +11,6 @@
       <%= render partial: 'shared/tag', locals: { skill: program_skill.skill, klasses: 'px-3 active-tag text-sm', index: index  } %>
     <% end %>
   </div>
-  <h1 class="heading1 mt-1 mb-8"><%= program.yunoo_title&.strip %></h1>
-  <h2 class="subtitle-body-large mb-8"><%= program.headline&.strip %></h2>
+  <h1 class="text-3xl md:text-4xl font-bold mt-1 mb-4 md:mb-8"><%= program.yunoo_title&.strip %></h1>
+  <h2 class="font-light text-lg md:text-xl mb-4 md:mb-8"><%= program.headline&.strip %></h2>
 </div>

@@ -3,9 +3,9 @@
 }
 
 .upcoming-tag {
-  @apply text-lg mb-4 font-bold inline-block rounded-default px-2 my-1
+  @apply text-2xl mb-4 font-bold inline-block rounded-default px-2 my-1
 }
 
 .large-tag {
-  @apply text-lg mb-4 font-bold inline-block rounded-default px-2 my-1
+  @apply text-2xl mb-4 font-bold inline-block rounded-default px-2 my-1
 }

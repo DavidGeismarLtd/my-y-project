@@ -9,7 +9,7 @@ document.addEventListener("turbolinks:load", () => {
     heroPrograms.insertAdjacentHTML(
       'afterbegin',
       `<div class="absolute h-screen bottom-0 right-0 left-0 top-0 bg-black opacity-75 flex items-center justify-center" style="z-index: 100;" id="body-filter">\
-        <i class="fas fa-spinner fa-spin text-4xl text-white font-bold" style="z-index: 150;"></i>\
+        <i class="fas fa-spinner fa-spin text-6xl text-white font-bold" style="z-index: 150;"></i>\
       </div>\
       `
     );

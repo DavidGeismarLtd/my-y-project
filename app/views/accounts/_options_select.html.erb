@@ -5,7 +5,7 @@
   <% AppOption.find_each do |app_option| %>
     <div class="flex flex-col justify-center  items-center hover:bg-brand-500 cursor-pointer relative option">
       <%= check_box_tag(:app_option, app_option.id, nil, class: 'absolute z-10 w-full h-full option-checkbox opacity-0 cursor-pointer') %>
-      <i class="fas fa-cloud text-4xl"></i>
+      <i class="fas fa-cloud text-6xl"></i>
       <span><%= app_option.name %></span>
     </div>
   <% end %>
