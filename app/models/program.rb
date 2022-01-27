@@ -114,10 +114,10 @@ class Program < ApplicationRecord
   }
 
   translates :description, :goals, type: :text, fallback_proc: proc {
-    ActsAsTenant.current_tenant.default_locale.to_sym
+    ActsAsTenant.current_tenant&.default_locale&.to_sym
   }
   translates :headline, :slug, :yunoo_title, type: :string, fallback_proc: proc {
-    ActsAsTenant.current_tenant.default_locale.to_sym
+    ActsAsTenant.current_tenant&.default_locale&.to_sym
   }
   extend FriendlyId
   friendly_id :yunoo_title, use: %i[scoped mobility], scope: :account_id
@@ -161,6 +161,13 @@ class Program < ApplicationRecord
   private
 
   def should_generate_new_friendly_id?
+    any_blank_slugs = account.languages.any? do |locale|
+      Mobility.with_locale locale.code do
+        slug.blank?
+      end
+    end
+    return true if any_blank_slugs
+
     changed.any? { |attr| attr.match(/yunoo_title/) }
   end
 end

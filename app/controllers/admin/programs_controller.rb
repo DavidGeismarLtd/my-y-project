@@ -37,7 +37,9 @@ module Admin
     # actions.
     #
     def find_resource(param)
-      Program.find_by!(slug: param)
+      Mobility.with_locale I18n.locale do
+        Program.friendly.find(param)
+      end
     end
 
     # The result of this lookup will be available as `requested_resource`
