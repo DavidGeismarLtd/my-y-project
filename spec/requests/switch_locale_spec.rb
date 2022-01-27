@@ -15,33 +15,53 @@ RSpec.describe 'switch locale logic', type: :request do
     )
   end
   let!(:program) do
-    create(:program, :published, yunoo_title_en: 'English name', yunoo_title_fr: 'French name')
+    create(
+      :program,
+      :published,
+      yunoo_title_en: 'English name',
+      yunoo_title_fr: 'French name',
+      description_fr: 'French description',
+      # NOTE: French description is present by default. So, why doesn't it fallback?
+      description_en: 'English description'
+    )
+  end
+
+  let(:current_url) do
+    I18n.with_locale(previous_locale) do
+      CGI.escape "http://app.lvh.me:3000/#{previous_locale}/programs/#{program.slug}"
+    end
+  end
+
+  let(:path) do
+    "http://app.lvh.me:3000/switch_locale/#{locale}?current_url=#{current_url}"
   end
 
   before do
     create_page('all', account)
   end
 
-  let(:current_url) do
-    I18n.with_locale(:en) do
-      URI.escape "http://app.lvh.me:3000/en/programs/#{program.slug}"
+  before { get path }
+
+  context 'switching from :en -> :fr' do
+    let(:previous_locale) { :en }
+    let(:locale) { :fr }
+    it 'redirects to correct path' do
+      expect(response.status).to eq(302)
+      follow_redirect!
+
+      expect(request.path).to include('fr/programs/french-name')
     end
   end
 
-  let(:path) do
-    "http://app.lvh.me:3000/switch_locale/fr?current_url=#{current_url}"
-  end
+  context 'switching from :fr -> :en' do
+    let(:previous_locale) { :fr }
+    let(:locale) { :en }
 
-  before do
-    get path
-  end
+    it 'redirects to correct path' do
+      expect(response.status).to eq(302)
+      follow_redirect!
 
-  it 'returns' do
-    expect(response.status).to eq(302)
-    follow_redirect!
-
-    I18n.with_locale(:fr) do
-      expect(request.path).to include("/programs/#{program.slug}")
+      expect(request.path).to include('en/programs/english-name')
     end
   end
 end
