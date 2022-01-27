@@ -1,6 +1,29 @@
 require 'rails_helper'
 require 'spec_helper'
+
 describe 'programs/show.html.erb' do
+  let!(:global_config) do
+    create(
+      :global_config,
+      default_locale: :en,
+      account: account
+    )
+  end
+
+  let(:account) do
+    create(
+      :account,
+      :with_active_premium_plan,
+      :with_shop,
+      global_config: global_config,
+      subdomain: 'app'
+    )
+  end
+
+  before do
+    allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
+  end
+
   let(:program) do
     create(
       :program,
@@ -23,6 +46,10 @@ describe 'programs/show.html.erb' do
     assign(
       :program,
       program
+    )
+    assign(
+      :ticket,
+      Ticket.new
     )
     render
   end
