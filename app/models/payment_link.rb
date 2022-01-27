@@ -25,10 +25,20 @@ class PaymentLink < ApplicationRecord
   acts_as_tenant(:account)
   validates :name, :description, presence: true
   validates :products, presence: true
+  validate :products_title_are_defined_in_default_locale
 
   belongs_to :account
   has_many :payment_links_products
   has_many :products, through: :payment_links_products
+
+  def products_title_are_defined_in_default_locale
+    unless products.map { |product| product.item.send("yunoo_title_#{account.default_locale}") }.all?
+      errors.add(
+        :products,
+        :define_products_title_at_least_in_default_lang
+      )
+    end
+  end
 
   def payment_link_url
     Rails.application.routes.url_helpers.payment_link_checkout_url(
