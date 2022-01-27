@@ -5,14 +5,14 @@ module RedirectHelper
 
     # NOTE: Only an early implementation
     if path_infos[:controller] == 'programs' && path_infos[:action] == 'show'
-      program = I18n.with_locale(path_infos[:locale]) do
-        # TODO: We only need to load the slug here, don't need the full model
-        Program.friendly.find(path_infos[:id])
-      end
-
-      I18n.with_locale(locale) do
-        path_infos.merge!(id: program.slug)
-      end
+      path_infos
+        .merge!(
+          id: translate_program_slug(
+            program_id: path_infos[:id],
+            from: path_infos[:locale],
+            to: locale
+          )
+        )
     end
 
     path_infos.merge!(locale: locale) if locale
@@ -21,5 +21,18 @@ module RedirectHelper
     url_for(path_infos)
   rescue ActionController::UrlGenerationError
     root_path(locale: locale)
+  end
+
+  private
+
+  def translate_program_slug(program_id:, from:, to:)
+    program = I18n.with_locale(from) do
+      # TODO: We only need to load the slug here, don't need the full model
+      Program.friendly.find(program_id)
+    end
+
+    I18n.with_locale(to) do
+      program.slug
+    end
   end
 end
