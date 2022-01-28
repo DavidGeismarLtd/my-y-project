@@ -6,7 +6,6 @@ class CreatePaymentLinks < ActiveRecord::Migration[6.1]
       t.references :account, null: false, foreign_key: true
       t.string :name
       t.text :description
-      t.string :locale, default: 'fr'
       t.string :cancel_url
       t.string :success_url
       t.string :email

@@ -12,9 +12,10 @@ class PaymentLinkDashboard < Administrate::BaseDashboard
   ATTRIBUTE_TYPES = {
     name: Field::String,
     description: Field::Text,
-    locale: Field::Select.with_options(collection: Language::SUPPORTED),
     cancel_url: Field::String,
+    cancel_url_with_default: Field::String,
     success_url: Field::String,
+    success_url_with_default: Field::String,
     payment_link_url: Field::String,
     products: Field::HasMany.with_options(scope: lambda {
                                                    Product.with_session_future_or_unique_program_with_future_sessions
@@ -31,9 +32,8 @@ class PaymentLinkDashboard < Administrate::BaseDashboard
     name
     description
     payment_link_url
-    locale
-    cancel_url
-    success_url
+    cancel_url_with_default
+    success_url_with_default
     payment_links_products
   ].freeze
 
@@ -43,9 +43,8 @@ class PaymentLinkDashboard < Administrate::BaseDashboard
     name
     description
     payment_link_url
-    locale
-    cancel_url
-    success_url
+    cancel_url_with_default
+    success_url_with_default
     payment_links_products
   ].freeze
 
@@ -55,7 +54,6 @@ class PaymentLinkDashboard < Administrate::BaseDashboard
   FORM_ATTRIBUTES = %i[
     name
     description
-    locale
     cancel_url
     success_url
     products

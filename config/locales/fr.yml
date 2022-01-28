@@ -130,10 +130,13 @@ fr:
         signed_up_but_unconfirmed: Un email de confirmation vous a été envoyé, merci de confirmer votre compte pour pouvoir vous connectez
   common: &commons
     payment_link:
+      payment_link_url: lien de paiement
       name: Nom
       description: Description
       locale: Langue
       cancel_url: Url de retour (en cas d'annulation)
+      success_url: Url de succès (redirection après paiement)
+      cancel_url_with_default: Url de retour (en cas d'annulation)
       success_url: Url de succès (redirection après paiement)
       products: Produits associés
     app_style:
