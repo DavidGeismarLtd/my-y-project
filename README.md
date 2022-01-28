@@ -115,7 +115,7 @@
 
 ## pull back prod db
 
-    heroku pg:pull postgresql-corrugated-04858 postgres://postgres:password@localhost/ecommmerce_saas_multitenant_development -a e-commerce-360-multitenant
+    heroku pg:pull postgresql-corrugated-04858 postgres://postgres:password@localhost/ecommmerce_saas_multitenant_development -a yunoo-b2c-prod
     rake after_production_db_pull:update_accounts_subdomain
     rake db:migrate
     rake editables:migrations:add_fields_or_pages

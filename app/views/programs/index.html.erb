@@ -31,7 +31,7 @@
           <% else %>
             <h1 id='hero-title' class="text-4xl lg:text-6xl font-bold my-12 leading-none text-color-gradient-bg mt-0 mb-4 capitalize" <%= data_editables @editables['title']  %>><%= sanitize @editables['title'].value %></h1>
             <h2 id='hero-subtitle' class="font-light text-lg md:text-2xl text-color-gradient-bg" <%= data_editables @editables['subtitle']  %>><%= sanitize @editables['subtitle'].value %></h2>
-            <% if html_to_text(@editables['description'].value).present? %>>
+            <% if html_to_text(@editables['description'].value).present? %>
               <div>
                 <div class="text-color-gradient-bg" <%= data_editables @editables['description']  %>>
                   <%= sanitize @editables['description'].value %>
