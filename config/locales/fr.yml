@@ -245,7 +245,6 @@ fr:
       created_at: Date de création
       updated_at: Date d'édition
       author_id: Formateur
-      present_publication_status: Status
       present_active_product: Prix
       session_subscription_modes:
         sliding: Glissante

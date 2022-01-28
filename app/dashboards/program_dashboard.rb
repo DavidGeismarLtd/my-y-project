@@ -47,9 +47,6 @@ class ProgramDashboard < Administrate::BaseDashboard
     present_session_subscription_mode: Field::String.with_options(
       searchable: false
     ),
-    present_publication_status: Field::String.with_options(
-      searchable: false
-    ),
     publication_status: ImprovedSelectField.with_options(
       collection: Program.present_publication_status_select
     ),
@@ -70,7 +67,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     image_cover
     yunoo_title
     author
-    present_publication_status
+    publication_status
     present_session_subscription_mode
     present_active_product
   ].freeze
@@ -86,7 +83,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     header_video
     lms_title
     languages
-    present_publication_status
+    publication_status
     image_cover
     headline
     description

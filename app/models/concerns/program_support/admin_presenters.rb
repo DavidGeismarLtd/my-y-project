@@ -20,12 +20,6 @@ module ProgramSupport
       end
     end
 
-    def present_publication_status
-      I18n.t(
-        "activerecord.attributes.program.publication_statuses.#{publication_status}"
-      )
-    end
-
     def present_session_subscription_mode
       I18n.t(
         "activerecord.attributes.program.session_subscription_modes.#{session_subscription_mode}"

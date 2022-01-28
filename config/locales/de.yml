@@ -202,8 +202,7 @@ de:
       duration_in_hours: Dauer (in Stunden)
       created_at: Hergestellt in
       updated_at: Aktualisiert am
-      author_id: Autor
-      present_publication_status: Status
+      author_id: Auto
       present_active_product: Preis
       no_available_open_session: Es gibt keine Sitzung, die dem ausgewählten Modus
         entspricht
@@ -387,7 +386,6 @@ de:
         created_at: Hergestellt in
         updated_at: Aktualisiert am
         author_id: Autor
-        present_publication_status: Status
         present_active_product: Preis
         no_available_open_session: Es gibt keine Sitzung, die dem ausgewählten Modus
           entspricht
@@ -655,7 +653,6 @@ de:
         created_at: Hergestellt in
         updated_at: Aktualisiert am
         author_id: Autor
-        present_publication_status: Status
         present_active_product: Preis
         no_available_open_session: Es gibt keine Sitzung, die dem ausgewählten Modus
           entspricht

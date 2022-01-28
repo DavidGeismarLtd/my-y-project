@@ -200,7 +200,6 @@ it:
       created_at: Creato a
       updated_at: Aggiornato a
       author_id: Autore
-      present_publication_status: Stato
       present_active_product: Prezzo
       no_available_open_session: Non ci sono sessioni che corrispondono alla modalità
         selezionata
@@ -648,7 +647,6 @@ it:
         created_at: Creato a
         updated_at: Aggiornato a
         author_id: Autore
-        present_publication_status: Stato
         present_active_product: Prezzo
         no_available_open_session: Non ci sono sessioni che corrispondono alla modalità
           selezionata
