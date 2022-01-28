@@ -17,6 +17,7 @@
 #  updated_at                            :datetime         not null
 #  account_owner_id                      :integer
 #  yunoo_google_analytics_measurement_id :string
+#  yunoo_google_tag_manager_container_id :string
 #
 # Indexes
 #

@@ -28,6 +28,7 @@ ActiveRecord::Schema.define(version: 2022_01_09_014835) do
     t.string "stripe_account_mode", default: "live"
     t.string "yunoo_google_analytics_measurement_id"
     t.string "sitemap_url"
+    t.string "yunoo_google_tag_manager_container_id"
     t.index ["account_owner_id"], name: "index_accounts_on_account_owner_id"
     t.index ["subdomain", "domain"], name: "index_accounts_on_subdomain_and_domain", unique: true
   end
