@@ -10,7 +10,7 @@ class PaymentLinksController < ApplicationController
       shop: current_shop,
       checkout_type: :cart
     ).perform
-    render 'checkouts/checkout'
+    render 'checkouts/checkout', layout: 'payment_links_layout'
   end
 
   protected
