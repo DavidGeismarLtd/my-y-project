@@ -33,9 +33,12 @@ require('./buyMeOnScrollProgram')
 
 global.sendToGTM = function sendToGTM(params){
   if (process.env.RAILS_ENV == "production") {
+    console.log(params)
+    console.log(datalayer)
     window.dataLayer = window.dataLayer || [];
     dataLayer.push({ ecommerce: null });
     datalayer.push(JSON.parse(params))
+    console.log(datalayer)
   }
 }
 
