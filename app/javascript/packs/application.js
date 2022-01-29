@@ -32,6 +32,7 @@ require('./swiper');
 require('./buyMeOnScrollProgram')
 
 global.sendToGTM = function sendToGTM(params){
+  console.log(process.env.RAILS_ENV)
   if (process.env.RAILS_ENV == "production") {
     console.log(params)
     console.log(datalayer)
