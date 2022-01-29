@@ -11,7 +11,9 @@
           @resource,
           subdomain: @resource.account.subdomain,
           confirmation_token: @token,
-          host: @resource.account.domain
+          domain: @resource.account.domain,
+          port: Rails.env.development? ? 3000 : nil,
+          locale: I18n.locale
         ),
         class: 'btn btn-primary ') %></p>
 
