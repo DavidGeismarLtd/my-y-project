@@ -105,7 +105,8 @@ class ProgramDecorator < Draper::Decorator
               session_id: open_for_registrations_session.id
             }
           ),
-          class: 'btn btn-secondary add-to-cart'
+          class: 'btn btn-secondary add-to-cart',
+          onclick: "sendToGTM('#{active_product.add_to_cart_gtm_params}')"
         )
       end
     end

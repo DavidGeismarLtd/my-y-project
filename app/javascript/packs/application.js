@@ -29,6 +29,15 @@ require('./langSwitch');
 require('./mobileMenu');
 require('./flash');
 require('./swiper');
+require('./buyMeOnScrollProgram')
+
+global.sendToGTM = function sendToGTM(params){
+  if (process.env.RAILS_ENV == "production") {
+    window.dataLayer = window.dataLayer || [];
+    dataLayer.push({ ecommerce: null });
+    datalayer.push(JSON.parse(params))
+  }
+}
 
 document.addEventListener("turbolinks:load", function (event) {
   history.scrollRestoration = 'manual'

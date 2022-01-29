@@ -11,10 +11,10 @@
         <% end %>
       </div>
       <%= program.program_next_session_tag %>
-      <div class="text-color-gradient-bg subtitle-body-large text-6xl font-light mb-10 z-10">
+      <div class="text-color-gradient-bg subtitle-body-large text-4xl font-light mb-10 z-10 mt-4">
         <% if program.session_subscription_mode_selectable? %>
-          <div class='text-color-gradient-bg'>
-            <%= program.program_price_format %> <span class='text-3xl absolute'>*</span>
+          <div class='text-color-gradient-bg mb-4'>
+            <%= program.program_price_format %> <span class='text-xl absolute'>*</span>
           </div>
           <div class='text-sm text-color-gradient-bg'>
             <span>*</span> <%= I18n.t('views.programs.show.indicative_price') %>
