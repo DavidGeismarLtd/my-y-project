@@ -42,8 +42,10 @@
           event: 'purchase',
           ecommerce: {
             purchase: {
+              currency: 'EUR',
               actionField: {
                 id: '<%= params[:transaction_id]  %>',
+                revenue: 50,
               },
               products: [{
                 name: '<%= params[:product_title] %>',

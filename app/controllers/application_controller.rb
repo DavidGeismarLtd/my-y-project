@@ -25,6 +25,10 @@ class ApplicationController < ActionController::Base
     end
   end
 
+  def after_sign_up_path_for(resource)
+    super + '?sign_up=success'
+  end
+
   def switch_locale
     redirect_to url_with_selected_locale(
       params[:current_url],

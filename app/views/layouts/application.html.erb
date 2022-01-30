@@ -88,4 +88,31 @@
       <%= render 'shared/footer' %>
     </div>
   </body>
+
+  <% content_for :head %>
+    <% if (Rails.env.staging? || Rails.env.production?)&& current_user&.customer? && params[:sign_in] == 'success' %>
+      <script>
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+         'event': 'sign_in'
+        });
+      </script>
+    <% end %>
+    <% if (Rails.env.staging? || Rails.env.production?) && current_user&.customer? && params[:sign_up] == 'success' %>
+      <script>
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+         'event': 'sign_up'
+        });
+      </script>
+    <% end %>
+    <% if (Rails.env.staging? || Rails.env.production?) && current_user&.customer? && params[:callback_form_submission] == 'success' %>
+      <script>
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+         'event': 'form_submitted'
+        });
+      </script>
+    <% end %>
+  <% end %>
 </html>
