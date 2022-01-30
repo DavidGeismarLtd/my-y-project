@@ -44,6 +44,30 @@
           })(window, document, "clarity", "script", "a9bppbss8e");
       </script>
     <% end %>
+    <% if (Rails.env.staging? || Rails.env.production?) && current_user&.customer? && params[:sign_in] == 'success' %>
+      <script>
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+         'event': 'sign_in'
+        });
+      </script>
+    <% end %>
+    <% if (Rails.env.staging? || Rails.env.production?) && current_user&.customer? && params[:sign_up] == 'success' %>
+      <script>
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+         'event': 'sign_up'
+        });
+      </script>
+    <% end %>
+    <% if (Rails.env.staging? || Rails.env.production?) && params[:callback_form_submission] == 'success' %>
+        <script>
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({
+           'event': 'form_submitted'
+          });
+        </script>
+    <% end %>
     <%= yield :head %>
     <script src="https://kit.fontawesome.com/d42c90e7ee.js" crossorigin="anonymous"></script>
   </head>
@@ -88,31 +112,4 @@
       <%= render 'shared/footer' %>
     </div>
   </body>
-
-  <% content_for :head do %>
-    <% if (Rails.env.staging? || Rails.env.production?) && current_user&.customer? && params[:sign_in] == 'success' %>
-      <script>
-        window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({
-         'event': 'sign_in'
-        });
-      </script>
-    <% end %>
-    <% if (Rails.env.staging? || Rails.env.production?) && current_user&.customer? && params[:sign_up] == 'success' %>
-      <script>
-        window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({
-         'event': 'sign_up'
-        });
-      </script>
-    <% end %>
-    <% if (Rails.env.staging? || Rails.env.production?) && params[:callback_form_submission] == 'success' %>
-      <script>
-        window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({
-         'event': 'form_submitted'
-        });
-      </script>
-    <% end %>
-  <% end %>
 </html>
