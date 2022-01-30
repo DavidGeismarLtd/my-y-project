@@ -106,7 +106,7 @@
         });
       </script>
     <% end %>
-    <% if (Rails.env.staging? || Rails.env.production?) && current_user&.customer? && params[:callback_form_submission] == 'success' %>
+    <% if (Rails.env.staging? || Rails.env.production?) && params[:callback_form_submission] == 'success' %>
       <script>
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({
