@@ -25,10 +25,6 @@ class ApplicationController < ActionController::Base
     end
   end
 
-  def after_sign_up_path_for(resource)
-    super + '?sign_up=success'
-  end
-
   def switch_locale
     redirect_to url_with_selected_locale(
       params[:current_url],
@@ -97,5 +93,12 @@ class ApplicationController < ActionController::Base
     if !%w[sessions maintenances].include?(controller_name) && !current_user&.admin? && current_tenant.maintenance_mode
       redirect_to under_maintenance_path
     end
+  end
+
+  def redirect_to_back(options = {})
+    uri = URI(request.referer)
+    new_query_ar = URI.decode_www_form(uri.query || '') << [options.first[0], options.first[1]]
+    uri.query = URI.encode_www_form(new_query_ar)
+    redirect_to uri.to_s
   end
 end
