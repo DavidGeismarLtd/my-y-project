@@ -32,7 +32,7 @@
   </section>
 </div>
 
-<% if Rails.env.production? && !current_user&.admin  %>
+<% if Rails.env.production? && !current_user&.admin?  %>
   <%= content_for :head do %>
     <script>
       document.addEventListener("DOMContentLoaded", function(event) {
