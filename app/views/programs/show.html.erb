@@ -61,11 +61,11 @@
         dataLayer.push({
           event: 'view_item',
           ecommerce: {
-            value: <%= @program.active_product.price.to_i %>,
+            value: <%= @program&.active_product&.price&.to_i %>,
             currency: '<%= @program.account.shop.currency %>',
             items: [{
               item_name: '<%= @program.yunoo_title %>',
-              price: <%= @program.price.to_i  %>,
+              price: <%= @program&.active_product&.price&.to_i %>,
               item_category: '<%= @program.skills.first.yunoo_name %>',
               quantity: 1
             }]
