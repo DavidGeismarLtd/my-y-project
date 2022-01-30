@@ -13,7 +13,7 @@ module Admin
     include ShopIdentification
     include DomainIdentification
     include Administrate::Punditize
-    include AdminLocaleHandler
+    include LocaleHandler
     include AdminRedirectionSupport
     before_action :set_translation_locale, only: %i[show edit update]
     helper 'admin/navigation'
@@ -23,7 +23,7 @@ module Admin
     def scoped_resource
       resource_class.includes([:account])
     end
-    
+
     def update
       Mobility.with_locale @translation_locale do
         super

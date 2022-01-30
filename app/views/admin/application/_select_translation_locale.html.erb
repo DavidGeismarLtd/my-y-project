@@ -4,9 +4,9 @@
     <label><%= I18n.t('admin.select_version_language') %></label>
   </div>
   <div class="field-unit__field">
-    <%= form_with(url: request.original_fullpath, method: :get, local: true, id: 'set-resource-translation-version-form') do |f| %>
-      <%= f.hidden_field :after_action_redirect, value: params[:after_action_redirect] %>
-      <%= f.select :translation_locale, current_tenant.available_languages.pluck(:code), selected: params[:translation_locale] || current_tenant.default_locale  %>
+    <%= form_with(url: change_after_action_redirect_with_locale(request.original_fullpath, params[:translation_locale]), method: :get, local: true, id: 'set-resource-translation-version-form') do |f| %>
+      <%= f.hidden_field :after_action_redirect, value: path_with_translation_locale(params[:after_action_redirect], params[:translation_locale]) %>
+      <%= f.select :translation_locale, current_tenant.available_languages.pluck(:code), selected: params[:translation_locale] %>
     <% end %>
   </div>
 </div>

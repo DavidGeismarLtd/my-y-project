@@ -3,6 +3,7 @@
 module Admin
   # Admin controller for user
   class PagesController < Admin::ApplicationController
+    before_action :setup_redirection, only: [:show]
     # Overwrite any of the RESTful controller actions to implement custom behavior
     # For example, you may want to send an email after a foo is updated.
 
@@ -73,5 +74,8 @@ module Admin
 
     # See https://administrate-prototype.herokuapp.com/customizing_controller_actions
     # for more information
+    def setup_redirection
+      params[:after_action_redirect] = admin_page_path(id: params[:id], translation_locale: params[:translation_locale])
+    end
   end
 end
