@@ -32,7 +32,7 @@
   </section>
 </div>
 
-<% if Rails.env.production? && !current_user&.admin?  %>
+<% if Rails.env.production? && !current_user&.admin? && current_tenant.yunoo_google_tag_manager_container_id.present? %>
   <%= content_for :head do %>
     <script>
       document.addEventListener("DOMContentLoaded", function(event) {

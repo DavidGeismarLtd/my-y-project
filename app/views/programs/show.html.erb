@@ -48,7 +48,7 @@
 <% end %>
 
 <% content_for :head do %>
-  <% if Rails.env.production? && !current_user&.admin? %>
+  <% if Rails.env.production? && !current_user&.admin? && current_tenant.yunoo_google_tag_manager_container_id.present? %>
     <script>
       document.addEventListener("DOMContentLoaded", function(event) {
         dataLayer = dataLayer || [];
