@@ -48,7 +48,7 @@
 <% end %>
 
 <% content_for :head do %>
-  <% if Rails.env.production? && !current_user&.admin %>
+  <% if Rails.env.production? && !current_user&.admin? %>
     <script>
       document.addEventListener("DOMContentLoaded", function(event) {
         dataLayer = dataLayer || [];
