@@ -48,27 +48,27 @@
 <% end %>
 
 <% content_for :head do %>
-  <% if (Rails.env.production?) && !current_user&.admin %>
-     <script>
-        document.addEventListener("DOMContentLoaded", function(event) {
-          dataLayer = dataLayer || [];
-          dataLayer.push({ ecommerce: null });
-          dataLayer.push({
-            event: 'view_item',
-            ecommerce: {
-              value: <%= @program.active_product.price.to_i %>,
-              currency: <%= @program.account.shop.currency %>,
-              items: [{
-                item_name: <%= @program.yunoo_title %>,
-                price: <%= @program.price.to_i  %>,
-                item_category: '<%= @program.skills.first.yunoo_name %>',
-                quantity: 1
-              }]
-            }
-          });
+  <% if Rails.env.production? && !current_user&.admin %>
+    <script>
+      document.addEventListener("DOMContentLoaded", function(event) {
+        dataLayer = dataLayer || [];
+        dataLayer.push({ ecommerce: null });
+        dataLayer.push({
+          event: 'view_item',
+          ecommerce: {
+            value: <%= @program.active_product.price.to_i %>,
+            currency: '<%= @program.account.shop.currency %>',
+            items: [{
+              item_name: '<%= @program.yunoo_title %>',
+              price: <%= @program.price.to_i  %>,
+              item_category: '<%= @program.skills.first.yunoo_name %>',
+              quantity: 1
+            }]
+          }
         });
-      </script>
-    <% end %>
+      });
+    </script>
+  <% end %>
   <script src="https://js.stripe.com/v3/"></script>
   <%= javascript_pack_tag('stripe', 'data-turbolinks-track': 'reload' ) %>
 <% end %>
