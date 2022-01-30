@@ -6,7 +6,8 @@ class StripeSessionsCreator
     @checkout_type = checkout_type
     @user = user
     @shop = shop
-    @options = build_options(user, cart.map { |item| build_cart_item(item) })
+    @cart_items = cart.map { |item| build_cart_item(item) }
+    @options = build_options(user, @cart_items)
     @account = user.account
     @tax_rate_ids = Stripe::TaxRate.list(
       { active: true },
@@ -92,7 +93,11 @@ class StripeSessionsCreator
       .url_helpers
       .thank_you_url(
         locale: I18n.locale,
-        host: @options[:host]
+        host: @options[:host],
+        product_title: @cart_items.first[:product].item.yunoo_title,
+        product_category: @cart_items.first[:product].item.skills.first.name,
+        product_price: @cart_items.first[:product].price.to_i,
+        transaction_id: Time.now.to_i
       )
   end
 

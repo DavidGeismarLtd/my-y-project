@@ -31,3 +31,30 @@
     <div class="text-center"><%= I18n.t('views.thank_you.support_details') %></div>
   </section>
 </div>
+
+<% if Rails.env.production? && !current_user&.admin  %>
+  <%= content_for :head do %>
+    <script>
+      document.addEventListener("DOMContentLoaded", function(event) {
+        dataLayer = dataLayer || [];
+        dataLayer.push({ ecommerce: null });
+        dataLayer.push({
+          event: 'purchase',
+          ecommerce: {
+            purchase: {
+              actionField: {
+                id: '<%= params[:transaction_id]  %>',
+              },
+              products: [{
+                name: '<%= params[:product_title] %>',
+                price: '<%= params[:product_price]  %>',
+                category: <%= params[:product_category]  %>',
+                quantity: 1
+              }]
+            }
+          }
+        })
+      });
+    </script>
+  <% end %>
+<% end %>

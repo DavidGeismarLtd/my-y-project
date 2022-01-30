@@ -45,7 +45,7 @@ class Session < ApplicationRecord
   scope :future_end_date_with_products, -> { future_end_date.with_products }
   scope :future_end_date_with_products_price_asc, -> { future_end_date.with_products_by_price_asc }
   scope :future_end_date_without_products, -> { future_end_date.without_products }
-  delegate :image_cover, :description, to: :program
+  delegate :image_cover, :description, :skills, to: :program
   def yunoo_title
     "Session - #{Date.parse(startDate).strftime('%d/%m/%Y')} - #{Date.parse(endDate).strftime('%d/%m/%Y')} - #{program.yunoo_title}"
   end
