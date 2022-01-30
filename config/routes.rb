@@ -25,6 +25,37 @@ Rails.application.routes.draw do
     get 'subscriptions/success', to: 'plans_subscriptions#success_redirect'
   end
 
+  namespace :admin do
+    resources :programs do
+      post '/import_360', on: :collection, action: :import_360
+      delete :image_cover, on: :member, action: :destroy_image_cover
+    end
+    resources :languages, except: :index
+    resources :sessions, except: :index
+    resources :languages, except: :index
+    resources :shops
+    resources :courses_programs, except: :index
+    resources :group_items
+    resources :products
+    resources :authors
+    resources :arguments
+    resources :skills
+    resources :programs_skills, only: [:show, :edit, :update]
+    resources :tickets
+    resources :managers
+    resources :customers
+    resources :registrations
+    resources :pages
+    resources :global_configs
+    resources :app_styles
+    resources :users
+    resources :accounts
+    resources :shops
+    resources :invoices
+    resources :billing_details
+    root to: 'customers#index'
+  end
+
   namespace :stripe_webhooks do
     resources :events, only: [:create]
   end
@@ -49,36 +80,6 @@ Rails.application.routes.draw do
   get '/sitemap.xml', to: 'sitemaps#show'
   get '/robots.txt', to: 'robots#show'
   scope "(:locale)", locale: /#{Language::SUPPORTED.join('|')}/ do
-  namespace :admin do
-      resources :programs do
-        post '/import_360', on: :collection, action: :import_360
-        delete :image_cover, on: :member, action: :destroy_image_cover
-      end
-      resources :languages, except: :index
-      resources :sessions, except: :index
-      resources :languages, except: :index
-      resources :shops
-      resources :courses_programs, except: :index
-      resources :group_items
-      resources :products
-      resources :authors
-      resources :arguments
-      resources :skills
-      resources :programs_skills, only: [:show, :edit, :update]
-      resources :tickets
-      resources :managers
-      resources :customers
-      resources :registrations
-      resources :pages
-      resources :global_configs
-      resources :app_styles
-      resources :users
-      resources :accounts
-      resources :shops
-      resources :invoices
-      resources :billing_details
-      root to: 'customers#index'
-    end
     get '/cart', to: 'carts#show', as: :cart
     match '/cart-checkout', to: 'cart_checkouts#create', via: %i[get post], as: :cart_checkouts
     match '/direct-checkout', to: 'direct_checkouts#create', via: %i[get post], as: :direct_checkouts

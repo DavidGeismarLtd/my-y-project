@@ -23,7 +23,7 @@ module Admin::DashboardUrlOverridesHelper
           controller: resource_name.to_s.pluralize,
           action: action,
           id: resource.id,
-          translation_locale: I18n.locale
+          translation_locale: current_tenant.default_locale
         )
         AUTO_INJECTED_PARAMS.each do |key|
           options[key] = params[key] if params[key]
