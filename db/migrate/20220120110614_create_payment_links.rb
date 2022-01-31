@@ -8,7 +8,6 @@ class CreatePaymentLinks < ActiveRecord::Migration[6.1]
       t.text :description
       t.string :cancel_url
       t.string :success_url
-      t.string :email
       t.timestamps
     end
 
