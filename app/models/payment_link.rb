@@ -26,8 +26,8 @@ class PaymentLink < ApplicationRecord
   validates :name, :description, presence: true
   validates :products, presence: true
   validate :products_title_are_defined_in_default_locale
-  validates :cancel_url, format: URI::DEFAULT_PARSER.make_regexp(%w[http https])
-  validates :success_url, format: URI::DEFAULT_PARSER.make_regexp(%w[http https])
+  validates :cancel_url, format: URI::DEFAULT_PARSER.make_regexp(%w[http https]), allow_blank: true
+  validates :success_url, format: URI::DEFAULT_PARSER.make_regexp(%w[http https]), allow_blank: true
   belongs_to :account
   has_many :payment_links_products
   has_many :products, through: :payment_links_products

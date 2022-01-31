@@ -1,7 +1,7 @@
 class StripeSessionsCreator
   include StripeSupport
   include Rails.application.routes.url_helpers
-  def initialize(user:, account:, cart:, shop:, checkout_type:)
+  def initialize(user:, account:, cart:, shop:, checkout_type:, cancel_url:, success_url:)
     Stripe.api_key = stripe_platform_secret_key(account)
     @account = account
     @checkout_type = checkout_type
@@ -15,6 +15,8 @@ class StripeSessionsCreator
       { stripe_account: account.stripe_account['id'] }
     )['data'].map { |tax_rate| tax_rate['id'] }
     @formatted_items = format_for_stripe(@options[:line_items])
+    @cancel_url = cancel_url
+    @success_url = success_url
   end
 
   def perform
@@ -32,8 +34,8 @@ class StripeSessionsCreator
       payment_method_types: ['card'],
       line_items: @formatted_items,
       mode: 'payment',
-      success_url: success_url,
-      cancel_url: cancel_url,
+      success_url: success_url_with_default,
+      cancel_url: cancel_url_with_default,
       locale: I18n.locale.to_s,
       submit_type: 'pay',
       metadata: @options[:metadata],
@@ -102,7 +104,9 @@ class StripeSessionsCreator
     }
   end
 
-  def success_url
+  def success_url_with_default
+    return @success_url if @success_url.present?
+
     Rails
       .application
       .routes
@@ -117,7 +121,9 @@ class StripeSessionsCreator
       )
   end
 
-  def cancel_url
+  def cancel_url_with_default
+    return @cancel_url if @cancel_url.present?
+
     return cart_url(locale: I18n.locale, host: @options[:host]) if @checkout_type == :cart
 
     program = Product.find(@options[:metadata][:product_ids]).item
