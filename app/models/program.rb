@@ -168,12 +168,7 @@ class Program < ApplicationRecord
   private
 
   def should_generate_new_friendly_id?
-    any_blank_slugs = account.languages.any? do |locale|
-      Mobility.with_locale locale.code do
-        slug.blank?
-      end
-    end
-    return true if any_blank_slugs
+    return true if slug.blank?
 
     changed.any? { |attr| attr.match(/yunoo_title/) }
   end

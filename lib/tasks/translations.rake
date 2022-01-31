@@ -8,23 +8,10 @@ namespace :translations do
       account.programs.each do |program|
         account.languages.each do |language|
           Mobility.with_locale language.code do
-            program.update(yunoo_title: program.yunoo_title)
+            program.save(validate: false)
           end
         end
       end
     end
   end
-
-  desc 'migrate arguments'
-  task migrate_arguments: :environment do
-    Account.find_each do |account|
-      account.arguments.each do |argument|
-        Mobility.with_locale account.default_locale do
-          argument.description = argument.description
-          argument.save(validate: false)
-        end
-      end
-    end
-  end
-
 end
