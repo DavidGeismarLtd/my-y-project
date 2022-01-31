@@ -36,8 +36,8 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     account_name
     account_subdomain
     maintenance_mode
+    default_locale
     backoffice_language
-    send_customer_confirmation_email
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
