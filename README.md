@@ -125,7 +125,7 @@
 
 ## pull back staging db
 
-    heroku pg:pull postgresql-spherical-20492 postgres://postgres:password@localhost/ecommmerce_saas_multitenant_development -a e-commerce-360-staging
+    heroku pg:pull postgresql-cubed-78730 postgres://postgres:password@localhost/ecommmerce_saas_multitenant_development -a yunoo-b2c-staging
 
 ## copy prod db in staging db
 

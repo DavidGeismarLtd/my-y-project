@@ -7,7 +7,7 @@
   </div>
   <div id="header-lang-switch-dropdown" class="bg-white hidden absolute flex flex-col bg-gray-100 w-full py-1" style='z-index: 100;'>
     <% current_tenant.global_config.languages.reject { |language| language.code == I18n.locale.to_s }.each do |language| %>
-      <%= link_to(switch_locale_path(locale: language.code, current_url: request.url), class: 'hover:bg-primary w-full') do %>
+      <%= link_to(switch_locale_path(locale: language.code, current_path: request.path), class: 'hover:bg-primary w-full') do %>
         <span class="flag-icon flag-icon-<%= language.associated_country_code.downcase %> ml-1"></span>
       <% end %>
     <% end %>

@@ -1,6 +1,5 @@
 module RedirectHelper
-  def url_with_selected_locale(url, locale)
-    path = URI(url).path
+  def url_with_selected_locale(path, locale)
     path_infos = Rails.application.routes.recognize_path(path)
 
     # NOTE: Only an early implementation

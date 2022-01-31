@@ -27,7 +27,7 @@ class ApplicationController < ActionController::Base
 
   def switch_locale
     redirect_to url_with_selected_locale(
-      params[:current_url],
+      params[:current_path],
       params[:locale] || current_tenant.default_locale
     )
   end
