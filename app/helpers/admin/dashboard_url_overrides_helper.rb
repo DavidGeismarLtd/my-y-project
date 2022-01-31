@@ -6,6 +6,7 @@ module Admin::DashboardUrlOverridesHelper
     author
     page
     argument
+    programs_skill
   ].each do |resource_name|
     {
       edit: 'edit_',
