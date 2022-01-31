@@ -25,7 +25,6 @@
         <%= render_field attribute, f: f %>
       </div>
       <% end %>
-      <%= hidden_field_tag :after_action_redirect, path_with_translation_locale(params[:after_action_redirect], params[:translation_locale]) %>
       <div class="form-actions">
         <%= f.submit %>
       </div>

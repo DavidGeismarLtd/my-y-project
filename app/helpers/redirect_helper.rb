@@ -11,7 +11,7 @@ module RedirectHelper
       end
 
       I18n.with_locale(locale) do
-        path_infos.merge!(id: program.slug)
+        path_infos.merge!(id: program.slug || program.id)
       end
     end
 

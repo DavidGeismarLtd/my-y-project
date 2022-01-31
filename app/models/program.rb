@@ -116,9 +116,12 @@ class Program < ApplicationRecord
   translates :description, :goals, type: :text, fallback_proc: proc {
     ActsAsTenant.current_tenant&.default_locale&.to_sym
   }
-  translates :headline, :slug, :yunoo_title, type: :string, fallback_proc: proc {
+  translates :headline, :yunoo_title, type: :string, fallback_proc: proc {
     ActsAsTenant.current_tenant&.default_locale&.to_sym
   }
+
+  # no fallback_proc
+  translates :slug, type: :string
   extend FriendlyId
   friendly_id :yunoo_title_with_id, use: %i[scoped mobility], scope: :account_id
 

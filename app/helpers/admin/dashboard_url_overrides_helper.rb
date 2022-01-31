@@ -1,10 +1,11 @@
 module Admin::DashboardUrlOverridesHelper
-  AUTO_INJECTED_PARAMS = %i[after_action_redirect translation_locale].freeze
+  AUTO_INJECTED_PARAMS = %i[after_action_redirect].freeze
   %i[
     courses_program
     program
     author
     page
+    argument
   ].each do |resource_name|
     {
       edit: 'edit_',
@@ -14,7 +15,10 @@ module Admin::DashboardUrlOverridesHelper
         send(
           "#{preffix}admin_#{resource_name}_url",
           resource,
-          opts.merge(only_path: true)
+          opts.merge(
+            only_path: true,
+            translation_locale: params[:translation_locale] || current_tenant.default_locale
+          )
         )
       end
 
@@ -23,7 +27,7 @@ module Admin::DashboardUrlOverridesHelper
           controller: resource_name.to_s.pluralize,
           action: action,
           id: resource.id,
-          translation_locale: current_tenant.default_locale
+          translation_locale: params[:translation_locale] || current_tenant.default_locale
         )
         AUTO_INJECTED_PARAMS.each do |key|
           options[key] = params[key] if params[key]

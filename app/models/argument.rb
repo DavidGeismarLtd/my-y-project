@@ -32,7 +32,7 @@ class Argument < ApplicationRecord
   validates :description, presence: true
   validates :icon, presence: true
   validates :icon, inclusion: { in: ICONS.stringify_keys.keys }
-  translates :description, type: :string, fallback_proc: proc { ActsAsTenant.current_tenant.default_locale.to_sym }
+  translates :description, type: :string, fallback_proc: proc { ActsAsTenant&.current_tenant&.default_locale&.to_sym }
 
   enum icon: ICONS
 end
