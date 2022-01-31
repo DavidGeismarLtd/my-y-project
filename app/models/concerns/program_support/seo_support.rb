@@ -7,11 +7,15 @@ module ProgramSupport
     def seo_title_with_default
       return seo_title if seo_title.present?
 
+      return unless yunoo_title
+
       yunoo_title[0..SEO_TITLE_RECOMMENDED_CHAR_LIMIT]
     end
 
     def meta_description_with_default
       return meta_description if meta_description.present?
+
+      return unless description
 
       ActionView::Base.full_sanitizer.sanitize(description)[0..155]
     end
@@ -19,11 +23,15 @@ module ProgramSupport
     def og_title_with_default
       return og_title if og_title.present?
 
+      return unless yunoo_title
+
       yunoo_title[0..95]
     end
 
     def og_description_with_default
       return og_description if og_description.present?
+
+      return unless description
 
       ActionView::Base.full_sanitizer.sanitize(description)[0..200]
     end
