@@ -17,7 +17,6 @@ module Admin
     include AdminRedirectionSupport
     before_action :set_translation_locale, only: %i[show edit update]
     helper 'admin/navigation'
-    helper 'admin/switch_translation_version'
     helper :masquerades_url
 
     def scoped_resource
