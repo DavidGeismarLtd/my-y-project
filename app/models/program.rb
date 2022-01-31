@@ -123,7 +123,7 @@ class Program < ApplicationRecord
   # no fallback_proc
   translates :slug, type: :string
   extend FriendlyId
-  friendly_id :yunoo_title_with_id, use: %i[scoped mobility], scope: :account_id
+  friendly_id :yunoo_title, use: %i[scoped mobility], scope: :account_id
 
   with_options(on: %i[published]) do |published|
     published.validates :duration_in_hours, presence: true
@@ -161,15 +161,16 @@ class Program < ApplicationRecord
     data
   end
 
-  def yunoo_title_with_id
-    "#{yunoo_title} #{id}"
-  end
+  # def yunoo_title_with_id
+  #   binding.pry
+  #   "#{yunoo_title} #{id}"
+  # end
 
   private
 
   def should_generate_new_friendly_id?
     return true if slug.blank?
 
-    changed.any? { |attr| attr.match(/yunoo_title/) }
+    yunoo_title_changed? || super
   end
 end
