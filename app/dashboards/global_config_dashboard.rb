@@ -66,7 +66,6 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     maintenance_mode
     google_analytics_measurement_id
     google_analytics_account_id
-    default_locale
     backoffice_language
     send_customer_confirmation_email
   ].freeze
