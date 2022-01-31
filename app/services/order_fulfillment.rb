@@ -38,10 +38,10 @@ class OrderFulfillment
     end
     # if user is not first_time buyer
     groups = find_all_group_automations(sessions)
-    if user.learning_360_id
-      user.add_to_groups_on_360(groups)
+    if @user.learning_360_id
+      @user.add_to_groups_on_360(groups)
     else
-      user.find_or_create_on_360(user_locale, groups)
+      @user.find_or_create_on_360(user_locale, groups)
     end
     create_registrations(sessions)
   end
@@ -65,7 +65,7 @@ class OrderFulfillment
     c.save!(validate: false)
   end
 
-  def create_registrations(sessions, user)
+  def create_registrations(sessions)
     now = Time.current
     sessions.each do |session|
       Registration.create_with_360(
