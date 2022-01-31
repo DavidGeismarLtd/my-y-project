@@ -1,7 +1,6 @@
 class CheckoutService
-  attr_accessor :customer, :checkout_type, :session
-
-  def initialize(customer:, checkout_type:, shop:, session:)
+  def initialize(continue_as_guest:, customer:, checkout_type:, shop:, session:)
+    @continue_as_guest = continue_as_guest
     @customer = customer
     @checkout_type = checkout_type
     @shop = shop
@@ -10,17 +9,24 @@ class CheckoutService
   end
 
   def current_step
-    return :sign_up if customer.nil?
+    return :sign_up if sign_up_step?
 
     :ready_to_checkout
   end
 
   def stripe_session
     StripeSessionsCreator.new(
-      @customer,
-      @session["#{@checkout_type}_#{@account.id}"].map(&:symbolize_keys),
-      @shop,
-      @checkout_type
+      user: @customer,
+      account: @customer.account,
+      cart: @session["#{@checkout_type}_#{@account.id}"].map(&:symbolize_keys),
+      shop: @shop,
+      checkout_type: @checkout_type
     ).perform
+  end
+
+  private
+
+  def sign_up_step?
+    (@customer.nil? || @customer.guest?) && !@continue_as_guest
   end
 end

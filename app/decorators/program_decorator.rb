@@ -122,13 +122,7 @@ class ProgramDecorator < Draper::Decorator
           }
         ),
         id: html_id,
-        class: "btn btn-primary w-full  #{klasses}",
-        data: {
-          'program-id': id,
-          'session-id': open_for_registrations_session.id
-        },
-        remote: h.ready_to_checkout?,
-        method: :post
+        class: "btn btn-primary w-full  #{klasses}"
       )
     end
   end

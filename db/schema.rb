@@ -22,7 +22,7 @@ ActiveRecord::Schema.define(version: 2022_01_28_223551) do
     t.string "subdomain"
     t.integer "account_owner_id"
     t.string "email"
-    t.string "domain", default: "yunoo.io"
+    t.string "domain", default: "lvh.me"
     t.string "status", default: "created"
     t.string "stripe_payment_mode", default: "test"
     t.string "stripe_account_mode", default: "live"
@@ -129,7 +129,7 @@ ActiveRecord::Schema.define(version: 2022_01_28_223551) do
     t.text "bio"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.string "email", default: "pedagogie@ecommerce-premium.com"
+    t.string "email", default: "pedagogie@yunoo.com"
     t.bigint "account_id", null: false
     t.index ["account_id"], name: "index_authors_on_account_id"
   end
@@ -197,8 +197,8 @@ ActiveRecord::Schema.define(version: 2022_01_28_223551) do
     t.string "lms_base_url"
     t.string "google_analytics_measurement_id"
     t.string "google_analytics_account_id"
-    t.boolean "maintenance_mode", default: false
     t.string "backoffice_language", default: "fr"
+    t.boolean "maintenance_mode", default: false
     t.string "default_locale", default: "fr"
     t.boolean "send_customer_confirmation_email", default: true
     t.index ["account_id"], name: "index_global_configs_on_account_id"
@@ -338,6 +338,30 @@ ActiveRecord::Schema.define(version: 2022_01_28_223551) do
     t.index ["account_id"], name: "index_pages_on_account_id"
   end
 
+  create_table "payment_links", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "name"
+    t.text "description"
+    t.string "locale", default: "fr"
+    t.string "cancel_url"
+    t.string "success_url"
+    t.string "email"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["account_id"], name: "index_payment_links_on_account_id"
+  end
+
+  create_table "payment_links_products", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "payment_link_id", null: false
+    t.bigint "product_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["account_id"], name: "index_payment_links_products_on_account_id"
+    t.index ["payment_link_id"], name: "index_payment_links_products_on_payment_link_id"
+    t.index ["product_id"], name: "index_payment_links_products_on_product_id"
+  end
+
   create_table "payment_transactions", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.bigint "shop_id", null: false
@@ -402,11 +426,11 @@ ActiveRecord::Schema.define(version: 2022_01_28_223551) do
     t.jsonb "default_lms_image", default: "{}", null: false
     t.string "lms_title"
     t.string "header_video"
+    t.integer "duration_in_minutes", default: 0
     t.text "meta_description"
     t.string "seo_title"
     t.string "og_title"
     t.text "og_description"
-    t.integer "duration_in_minutes", default: 0
     t.index ["account_id"], name: "index_programs_on_account_id"
     t.index ["author_id"], name: "index_programs_on_author_id"
     t.index ["lms_data"], name: "index_programs_on_lms_data", using: :gin
@@ -546,6 +570,7 @@ ActiveRecord::Schema.define(version: 2022_01_28_223551) do
     t.string "uid"
     t.string "type", default: "Customer"
     t.boolean "email_recipient", default: false
+    t.boolean "guest", default: false
     t.index ["account_id"], name: "index_users_on_account_id"
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["email", "account_id"], name: "index_users_on_email_and_account_id", unique: true
@@ -579,6 +604,10 @@ ActiveRecord::Schema.define(version: 2022_01_28_223551) do
   add_foreign_key "invoices", "users"
   add_foreign_key "languages_programs", "languages"
   add_foreign_key "languages_programs", "programs"
+  add_foreign_key "payment_links", "accounts"
+  add_foreign_key "payment_links_products", "accounts"
+  add_foreign_key "payment_links_products", "payment_links"
+  add_foreign_key "payment_links_products", "products"
   add_foreign_key "payment_transactions", "accounts"
   add_foreign_key "payment_transactions", "shops"
   add_foreign_key "plans_subscriptions", "accounts"

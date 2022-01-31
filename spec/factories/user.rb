@@ -5,8 +5,13 @@ FactoryBot.define do
     last_name { Faker::Name.last_name }
     password { '123456' }
     password_confirmation { '123456' }
+    guest { false }
     trait :with_registrations do
       registrations { build_list :registration, 3 }
+    end
+
+    trait :is_guest do
+      guest { true }
     end
   end
 end

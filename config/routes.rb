@@ -53,6 +53,8 @@ Rails.application.routes.draw do
     resources :shops
     resources :invoices
     resources :billing_details
+    resources :payment_links
+    resources :payment_links_products, only: [:show]
     root to: 'customers#index'
   end
 
@@ -79,6 +81,7 @@ Rails.application.routes.draw do
   resources :editable_fields, only: [:update]
   get '/sitemap.xml', to: 'sitemaps#show'
   get '/robots.txt', to: 'robots#show'
+  get '/payment_link/checkout/:id', to: 'payment_links#checkout', as: :payment_link_checkout
   scope "(:locale)", locale: /#{Language::SUPPORTED.join('|')}/ do
     get '/cart', to: 'carts#show', as: :cart
     match '/cart-checkout', to: 'cart_checkouts#create', via: %i[get post], as: :cart_checkouts

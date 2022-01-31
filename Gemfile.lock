@@ -170,6 +170,8 @@ GEM
     datetime_picker_rails (0.0.7)
       momentjs-rails (>= 2.8.1)
     debug_inspector (1.1.0)
+    devise-guests (0.8.1)
+      devise
     devise_invitable (2.0.5)
       actionmailer (>= 5.0)
       devise (>= 4.6)
@@ -556,6 +558,7 @@ DEPENDENCIES
   countries
   database_cleaner-active_record
   devise!
+  devise-guests
   devise_invitable (~> 2.0.0)
   devise_masquerade
   dotenv-rails

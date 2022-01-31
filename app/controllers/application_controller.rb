@@ -9,6 +9,7 @@ class ApplicationController < ActionController::Base
   include LocaleHandler
   include DomainIdentification
   include RedirectHelper
+
   before_action :check_admin_mode
   before_action :set_global_editables
   before_action :store_user_location!, if: :storable_location?
@@ -71,6 +72,15 @@ class ApplicationController < ActionController::Base
   end
 
   protected
+
+  def transfer_guest_to_user
+    current_user.lms_email = guest_user.lms_email if guest_user.lms_email
+    guest_user.registrations.update_all(user_id: current_user.id)
+    guest_user.tickets.update_all(user_id: current_user.id)
+    guest_user.payment_transactions.update_all(user_id: current_user.id)
+    guest_user.invoices.update_all(user_id: current_user.id)
+    current_user.save!
+  end
 
   def set_currency
     ActsAsTenant.current_tenant&.shops&.first&.currency

@@ -6,9 +6,9 @@ module StripeWebhooks
     class UnexpectedEventTypeError < StandardError; end
 
     class EventAlreadyProcessedError < StandardError; end
-    skip_before_action :verify_authenticity_token
-    skip_before_action :authenticate_user!
-    skip_before_action :set_locale
+    skip_before_action :verify_authenticity_token, raise: false
+    skip_before_action :authenticate_user!, raise: false
+    skip_before_action :set_locale, raise: false
     def create
       if JSON.parse(payload)['type'] == 'checkout.session.completed'
         # necessary cause webhook is posting on main_app which is scoped to tenant
@@ -47,10 +47,10 @@ module StripeWebhooks
       case event.type
       when 'checkout.session.completed'
         Rails.logger.info 'Checkout Session was completed successfully!'
-        checkout_session = event.data.object
-        user = User.find(checkout_session.metadata[:user_id])
+        @checkout_session = event.data.object
+        user = handle_customer
         payment_intent = Stripe::PaymentIntent.retrieve(
-          checkout_session.payment_intent,
+          @checkout_session.payment_intent,
           { stripe_account: user.account.stripe_account['id'] }
         )
         shop = user.account.shop
@@ -61,13 +61,14 @@ module StripeWebhooks
           amount: payment_intent.amount,
           application_fee_amount: payment_intent.application_fee_amount,
           stripe_payment_intent: payment_intent,
-          stripe_checkout_session: checkout_session
+          stripe_checkout_session: @checkout_session
         )
-        update_shop(shop, checkout_session.amount_total, payment_intent.application_fee_amount)
+        update_shop(shop, @checkout_session.amount_total, payment_intent.application_fee_amount)
         OrderFulfillment.perform(
-          checkout_session,
-          stripe_event,
-          pt
+          checkout_session: @checkout_session,
+          stripe_event: stripe_event,
+          payment_transaction: pt,
+          user: user
         )
         Rails.logger.info 'Order success'
       else
@@ -97,8 +98,8 @@ module StripeWebhooks
     end
 
     def stripe_webhook_secret(payload)
-      user_id = JSON.parse(payload)['data']['object']['metadata']['user_id']
-      account = User.find(user_id).account
+      account_id = JSON.parse(payload)['data']['object']['metadata']['account_id']
+      account = Account.find(account_id)
       webhook_env_var = account.stripe_account_mode_live? ? 'STRIPE_WEBHOOK_LIVE_SECRET' : 'STRIPE_WEBHOOK_TEST_SECRET'
       ENV.fetch(webhook_env_var)
     end
@@ -109,6 +110,22 @@ module StripeWebhooks
 
     def sig_header
       @sig_header ||= request.env['HTTP_STRIPE_SIGNATURE']
+    end
+
+    def handle_customer
+      c = Customer.find(@checkout_session.metadata[:user_id])
+      if c.guest
+        preexisting_user = Customer.find_by_email(@checkout_session[:customer_details][:email])
+        if preexisting_user
+          c = preexisting_user
+        else
+          c.assign_attributes(
+            lms_email: @checkout_session[:customer_details][:email]
+          )
+          c.save(validate: false)
+        end
+      end
+      c
     end
   end
 end

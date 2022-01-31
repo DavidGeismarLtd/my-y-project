@@ -9,7 +9,7 @@
         <%= I18n.t('views.devise.omniauth.google_auth') %>
       <% end %>
       <%= button_to user_facebook_omniauth_authorize_path, class: 'btn text-white bg-facebookBlue mb-6 w-full' do %>
-        <i class="fab fa-facebook text-white mr-2 text-3xl"></i> <%= I18n.t('views.devise.omniauth.facebook_auth') %>
+        <i class="fab fa-facebook text-white mr-2 text-xl"></i> <%= I18n.t('views.devise.omniauth.facebook_auth') %>
       <% end %>
     <% end %>
     <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
@@ -19,5 +19,10 @@
       <%= f.submit I18n.t("views.devise.sessions.new.connect"), class: "actions btn btn-primary inline-block w-full" %>
     <% end %>
   </div>
+  <hr class='registration-separator'>
+  <% if params[:checkout_type]%>
+    <%= link_to 'Continue As guest', guest_checkout_path, class: 'btn btn-tertiary mt-8' %>
+  <% end %>
   <%= render "devise/shared/links" %>
+
 </div>
