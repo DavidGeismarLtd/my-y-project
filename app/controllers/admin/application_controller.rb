@@ -23,7 +23,7 @@ module Admin
     def scoped_resource
       resource_class.includes([:account])
     end
-    
+
     def update
       Mobility.with_locale @translation_locale do
         super

@@ -37,7 +37,9 @@ module Admin
     # actions.
     #
     def find_resource(param)
-      Program.find_by!(slug: param)
+      Mobility.with_locale params[:translation_locale] do
+        Program.friendly.find(param)
+      end
     end
 
     # The result of this lookup will be available as `requested_resource`
@@ -97,7 +99,8 @@ module Admin
     end
 
     def setup_redirection
-      params[:after_action_redirect] = admin_program_path(id: params[:id])
+      params[:after_action_redirect] =
+        admin_program_path(id: params[:id], translation_locale: params[:translation_locale])
     end
   end
 end

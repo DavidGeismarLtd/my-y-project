@@ -5,8 +5,7 @@
   </div>
   <div class="field-unit__field">
     <%= form_with(url: request.original_fullpath, method: :get, local: true, id: 'set-resource-translation-version-form') do |f| %>
-      <%= f.hidden_field :after_action_redirect, value: params[:after_action_redirect] %>
-      <%= f.select :translation_locale, current_tenant.available_languages.pluck(:code), selected: params[:translation_locale] || current_tenant.default_locale  %>
+      <%= f.select :translation_locale, current_tenant.available_languages.pluck(:code), selected: params[:translation_locale] %>
     <% end %>
   </div>
 </div>
@@ -14,6 +13,18 @@
 
 <script type="text/javascript">
   document.getElementById('translation_locale').addEventListener('change', () => {
-    document.getElementById('set-resource-translation-version-form').submit()
+    let selectedLocale = event.target.value
+    let url = new URL(event.target.form.action)
+    var search_params = url.searchParams;
+    const urlParams = new URLSearchParams(url.search);
+    if (urlParams.get('after_action_redirect')) {
+      let newAfterActionRedirectUrl = urlParams.get('after_action_redirect').replace(/(translation_locale=).*/,'$1' + selectedLocale)
+      search_params.set('after_action_redirect', newAfterActionRedirectUrl)
+    }
+
+    search_params.set('translation_locale', selectedLocale)
+    url.search = search_params.toString();
+    var new_url = url.toString();
+    window.location = new_url
   })
 </script>

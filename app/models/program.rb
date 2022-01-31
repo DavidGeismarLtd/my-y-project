@@ -20,9 +20,7 @@
 #  publication_status        :string           default("draft")
 #  seo_title                 :string
 #  session_subscription_mode :string           default("unique")
-#  slug                      :string
 #  upcoming_date             :date
-#  yunoo_title               :string
 #  created_at                :datetime         not null
 #  updated_at                :datetime         not null
 #  account_id                :bigint           not null
@@ -30,10 +28,9 @@
 #
 # Indexes
 #
-#  index_programs_on_account_id           (account_id)
-#  index_programs_on_author_id            (author_id)
-#  index_programs_on_lms_data             (lms_data) USING gin
-#  index_programs_on_slug_and_account_id  (slug,account_id) UNIQUE
+#  index_programs_on_account_id  (account_id)
+#  index_programs_on_author_id   (author_id)
+#  index_programs_on_lms_data    (lms_data) USING gin
 #
 # Foreign Keys
 #
@@ -44,8 +41,6 @@ class Program < ApplicationRecord
   DEFAULT_IMG_COVER = 'https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg'
   PUBLICATION_STATUS_ORDER = %i[published draft]
 
-  extend FriendlyId
-
   include CacheSupport
   include MoneyRails::ActionViewExtension
   include ProgramSupport::ProductSupport
@@ -55,7 +50,6 @@ class Program < ApplicationRecord
   include ProgramSupport::ProgramStatusSupport
   include Lms::Program
 
-  friendly_id :yunoo_title, use: :scoped, scope: :account_id
   acts_as_tenant(:account)
   store_accessor :lms_data, :name, :elements
 
@@ -86,27 +80,27 @@ class Program < ApplicationRecord
   has_many :languages, through: :languages_programs
 
   has_many :sessions_with_future_start_date, lambda {
-                                               future_start_date.includes(%i[program arguments])
-                                             }, class_name: 'Session'
+    future_start_date.includes(%i[program arguments])
+  }, class_name: 'Session'
   has_many :session_with_earliest_future_start_date, lambda {
-                                                       future_start_date.order("lms_data ->'startDate' ASC".arel_sql)
-                                                     }, class_name: 'Session'
+    future_start_date.order("lms_data ->'startDate' ASC".arel_sql)
+  }, class_name: 'Session'
   has_many :session_with_earliest_future_end_date, lambda {
-                                                     future_end_date.order("lms_data ->'endDate' ASC".arel_sql)
-                                                   }, class_name: 'Session'
+    future_end_date.order("lms_data ->'endDate' ASC".arel_sql)
+  }, class_name: 'Session'
   has_many :future_end_date_session_min_price, -> { future_end_date.with_products_by_price_asc }, class_name: 'Session'
   has_many :sessions_with_future_end_date, lambda {
-                                             future_end_date.includes(%i[program arguments])
-                                           }, class_name: 'Session'
+    future_end_date.includes(%i[program arguments])
+  }, class_name: 'Session'
   scope :visible, -> { where(publication_status: %w[published]) }
   scope :ordered_by_language, lambda { |lang|
                                 joins(languages_programs: :language).order(Arel.sql("languages.code = '#{lang}' DESC"))
                               }
   scope :order_by_publication_status, lambda {
-                                        order(Arel.sql(PUBLICATION_STATUS_ORDER.map do |publication_status|
-                                                         "publication_status='#{publication_status}' DESC"
-                                                       end.join(', ')))
-                                      }
+    order(Arel.sql(PUBLICATION_STATUS_ORDER.map do |publication_status|
+                     "publication_status='#{publication_status}' DESC"
+                   end.join(', ')))
+  }
   enum publication_status: { published: 'published', draft: 'draft' },
        _prefix: :publication_status
   enum session_subscription_mode: { sliding: 'sliding', unique: 'unique', selectable: 'selectable' },
@@ -120,11 +114,16 @@ class Program < ApplicationRecord
   }
 
   translates :description, :goals, type: :text, fallback_proc: proc {
-                                                                 ActsAsTenant.current_tenant.default_locale.to_sym
-                                                               }
+    ActsAsTenant.current_tenant&.default_locale&.to_sym
+  }
   translates :headline, :yunoo_title, type: :string, fallback_proc: proc {
-                                                                      ActsAsTenant.current_tenant.default_locale.to_sym
-                                                                    }
+    ActsAsTenant.current_tenant&.default_locale&.to_sym
+  }
+
+  # no fallback_proc
+  translates :slug, type: :string
+  extend FriendlyId
+  friendly_id :yunoo_title_with_id, use: %i[scoped mobility], scope: :account_id
 
   with_options(on: %i[published]) do |published|
     published.validates :duration_in_hours, presence: true
@@ -160,5 +159,17 @@ class Program < ApplicationRecord
     end
 
     data
+  end
+
+  def yunoo_title_with_id
+    "#{yunoo_title} #{id}"
+  end
+
+  private
+
+  def should_generate_new_friendly_id?
+    return true if slug.blank?
+
+    changed.any? { |attr| attr.match(/yunoo_title/) }
   end
 end

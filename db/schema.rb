@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_01_09_014835) do
+ActiveRecord::Schema.define(version: 2022_01_28_223551) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -387,7 +387,6 @@ ActiveRecord::Schema.define(version: 2022_01_09_014835) do
   end
 
   create_table "programs", force: :cascade do |t|
-    t.string "yunoo_title"
     t.string "headline"
     t.text "description"
     t.integer "duration_in_hours", default: 0
@@ -408,11 +407,9 @@ ActiveRecord::Schema.define(version: 2022_01_09_014835) do
     t.string "og_title"
     t.text "og_description"
     t.integer "duration_in_minutes", default: 0
-    t.string "slug"
     t.index ["account_id"], name: "index_programs_on_account_id"
     t.index ["author_id"], name: "index_programs_on_author_id"
     t.index ["lms_data"], name: "index_programs_on_lms_data", using: :gin
-    t.index ["slug", "account_id"], name: "index_programs_on_slug_and_account_id", unique: true
   end
 
   create_table "programs_skills", force: :cascade do |t|
@@ -492,6 +489,11 @@ ActiveRecord::Schema.define(version: 2022_01_09_014835) do
     t.jsonb "data", default: "{}", null: false
     t.index ["account_id"], name: "index_stripe_events_on_account_id"
     t.index ["data"], name: "index_stripe_events_on_data", using: :gin
+  end
+
+  create_table "test_models", force: :cascade do |t|
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
   end
 
   create_table "tickets", force: :cascade do |t|

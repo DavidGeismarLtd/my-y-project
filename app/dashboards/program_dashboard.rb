@@ -21,7 +21,11 @@ class ProgramDashboard < Administrate::BaseDashboard
     og_title: StringTranslatableField,
     og_description: TextTranslatableField,
     seo_title: StringTranslatableField,
-    author: Field::BelongsTo,
+    author: Field::BelongsTo.with_options(
+      class_name: 'Author',
+      searchable: true,
+      searchable_field: :email
+    ),
     products: Field::HasMany,
     courses_programs: Field::HasMany,
     header_video: Field::String,
@@ -29,7 +33,9 @@ class ProgramDashboard < Administrate::BaseDashboard
     languages: Field::HasMany,
     id: Field::Number,
     sessions_with_future_end_date: Field::HasMany.with_options(sort_by: :id, class_name: 'Session'),
-    yunoo_title: StringTranslatableField,
+    yunoo_title: StringTranslatableField.with_options({
+                                                        searchable: false
+                                                      }),
     seo_title: Field::String,
     lms_title: Field::String.with_options({
                                             searchable: true
