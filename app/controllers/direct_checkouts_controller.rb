@@ -21,7 +21,7 @@ class DirectCheckoutsController < ApplicationController
   def set_checkout
     @checkout = CheckoutService.new(
       continue_as_guest: params[:continue_as_guest],
-      customer: current_or_guest_user,
+      customer: current_user || guest_user,
       checkout_type: :direct_buy,
       shop: current_shop,
       session: session
