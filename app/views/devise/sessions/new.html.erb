@@ -1,8 +1,7 @@
 <% title 'Connexion' %>
 <div class="mx-auto w-full lg:w-500 p-8">
   <div class='text-bold text-2xl py-8 border-black border-b-2 text-center'><%= I18n.t("views.devise.sessions.new.title", account_name: current_tenant&.name) %></div>
-
-  <div class="pb-8 mt-8">
+  <div class="mt-8">
     <% unless request.path.include?("admin") %>
       <%= button_to user_google_oauth2_omniauth_authorize_path, class: 'btn text-white bg-googleRed mb-6 w-full' do %>
         <i class="fab fa-google text-white mr-2"></i>
@@ -13,10 +12,10 @@
       <% end %>
     <% end %>
     <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+      <%= render "devise/shared/error_messages", resource: resource %>
       <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "field form-field border-gray-300 tracking-wide px-5 py-3", placeholder: I18n.t('views.devise.sessions.new.email'), required: true %>
       <%= f.password_field :password, autocomplete: "current-password", class: "field form-field border-gray-300 tracking-wide px-5 py-3", placeholder: I18n.t('views.devise.sessions.new.password'), required: true %>
-
-      <%= f.submit I18n.t("views.devise.sessions.new.connect"), class: "actions btn btn-primary inline-block w-full" %>
+      <%= f.submit I18n.t("views.devise.sessions.new.connect"), class: "actions btn btn-primary inline-block mb-8 w-full" %>
     <% end %>
   </div>
   <hr class='registration-separator'>
