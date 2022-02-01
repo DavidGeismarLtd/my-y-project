@@ -74,6 +74,8 @@ class ApplicationController < ActionController::Base
   protected
 
   def transfer_guest_to_user
+    return if current_user.admin?
+
     current_user.lms_email = guest_user.lms_email if guest_user.lms_email
     guest_user.registrations.update_all(user_id: current_user.id)
     guest_user.tickets.update_all(user_id: current_user.id)
