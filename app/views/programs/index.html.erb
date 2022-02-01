@@ -16,7 +16,7 @@
   <div class="<%= filters_present? ? 'lg:col-span-5' : 'lg:col-span-6' %> relative" id='hero-programs'>
     <section id='hero-programs' class="transition-all duration-700 ease-in-out -mb-24 pb-32 pt-16 overflow-hidden relative mb-3">
       <div class="boxed z-30 relative flex flex-col md:flex-row">
-        <div class="w-full lg:w-1/2">
+        <div class="w-full lg:w-3/4">
           <% if @featured_skill %>
             <h1 class="heading1 text-color-gradient-bg mt-0 mb-4">
               <%= I18n.t(
@@ -29,8 +29,8 @@
                 <span class="flag-icon flag-icon-<%= @featured_language.associated_country_code.downcase %>"></span>
               </h1>
           <% else %>
-            <h1 id='hero-title' class="text-4xl lg:text-6xl font-bold my-12 leading-none text-color-gradient-bg mt-0 mb-4 capitalize" <%= data_editables @editables['title']  %>><%= sanitize @editables['title'].value %></h1>
-            <p class="font-light text-lg md:text-2xl text-color-gradient-bg" <%= data_editables @editables['subtitle']  %>><%= sanitize @editables['subtitle'].value %></p>
+            <h1 id='hero-title' class="text-4xl lg:text-5xl font-bold my-12 leading-none text-color-gradient-bg mt-0 mb-4 capitalize" <%= data_editables @editables['title']  %>><%= sanitize @editables['title'].value %></h1>
+            <p class="font-light text-lg md:text-xl text-color-gradient-bg" <%= data_editables @editables['subtitle']  %>><%= sanitize @editables['subtitle'].value %></p>
           <% end %>
         </div>
       </div>
