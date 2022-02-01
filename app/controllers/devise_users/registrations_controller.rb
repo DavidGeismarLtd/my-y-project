@@ -2,6 +2,7 @@
 
 class DeviseUsers::RegistrationsController < Devise::RegistrationsController
   before_action :configure_sign_up_params, only: [:create]
+  after_action :current_or_guest_user, only: :create
   # before_action :configure_account_update_params, only: [:update]
 
   # GET /resource/sign_up
