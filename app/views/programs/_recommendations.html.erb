@@ -4,7 +4,7 @@
     <% trans_key = recommendations.count > 1 ? 'recommendations' : 'recommendation' %>
     <h3 class="heading3 mb-6"><%= I18n.t("views.programs.show.#{trans_key}") %></h3>
     <div class="swiper">
-      <div class="swiper-wrapper">
+      <div class="swiper-wrapper p-1">
         <% recommendations.each do |recommendation| %>
           <div class="swiper-slide mb-4">
             <%= render partial: 'components/small_card',

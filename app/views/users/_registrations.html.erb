@@ -1,7 +1,7 @@
 <% if registrations.present? %>
 <div class="relative">
   <div class="swiper overflow-hidden">
-    <div class="swiper-wrapper">
+    <div class="swiper-wrapper p-1">
       <% registrations.each do |registration| %>
         <div class="swiper-slide">
           <%= render partial: 'components/small_card',
