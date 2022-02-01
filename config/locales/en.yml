@@ -82,6 +82,7 @@ en:
       cancel_url: Url de retour (en cas d'annulation)
       success_url: Url de succès (redirection après paiement)
       products: Produits associés
+      payment_links_products: Produits associés
     app_style:
       tag_background_color: Tags background color (price tag)
       tag_text_color: Tags text color (price tag)
