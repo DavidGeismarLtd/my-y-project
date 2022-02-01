@@ -4,6 +4,24 @@ module ProgramHelper
     program.duration_in_hours.positive? || program.duration_in_minutes.positive?
   end
 
+  def program_duration_presenter(program)
+    "#{program_duration_hours_presenter(program)} #{program_duration_unit_minutes_presenter(program)}"
+  end
+
+  def program_duration_hours_presenter(program)
+    if program.duration_in_hours&.positive?
+      I18n.t('views.programs.show.program_duration.hours',
+             hours: program.duration_in_hours)
+    end
+  end
+
+  def program_duration_unit_minutes_presenter(program)
+    if program.duration_in_minutes&.positive?
+      I18n.t('views.programs.show.program_duration.minutes',
+             minutes: program.duration_in_minutes)
+    end
+  end
+
   def program_duration_unit_hours(program)
     return 'hours' if program.duration_in_hours > 1
 

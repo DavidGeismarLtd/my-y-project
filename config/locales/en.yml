@@ -551,7 +551,9 @@ en:
             subtitle: We don't have any courses available yet
             message: Come back soon to discover our courses...
       show:
-        program_duration: (%{hours} h. %{minutes} min. total)
+        program_duration:
+          hours: '%{hours} h.'
+          minutes: '%{minutes} min'
         indicative_price: Price can vary depending on the session
         select_session:
           label: Please choose a session

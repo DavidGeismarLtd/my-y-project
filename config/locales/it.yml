@@ -947,7 +947,9 @@ it:
             subtitle: Non abbiamo ancora nessun corso disponibile
             message: Torna presto a scoprire i nostri corsi...
       show:
-        program_duration: "(%{hours} h. %{minutes} min. totale)"
+        program_duration:
+          hours: '%{hours} h.'
+          minutes: '%{minutes} min'
         indicative_price: Il prezzo può variare a seconda della sessione
         select_session:
           label: Per favore scegli una sessione

@@ -953,7 +953,9 @@ de:
             subtitle: Wir haben noch keine Kurse im Angebot
             message: Kommen Sie bald wieder, um unsere Kurse zu entdecken...
       show:
-        program_duration: "(%{hours} h. %{minutes} min. insgesamt)"
+        program_duration:
+          hours: '%{hours} h.'
+          minutes: '%{minutes} min'
         indicative_price: Der Preis kann je nach Sitzung variieren
         select_session:
           label: Bitte wählen Sie eine Sitzung

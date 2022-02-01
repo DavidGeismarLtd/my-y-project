@@ -666,7 +666,9 @@ fr:
             subtitle: Il n'y a pas encore de formations disponibles
             message: Revenez nous voir plus tard pour découvrir les formations proposées.
       show:
-        program_duration: (%{hours} h. %{minutes} min. total)
+        program_duration:
+          hours: '%{hours} h.'
+          minutes: '%{minutes} min'
         indicative_price: Ce prix est indicatif et peut varier en fonction des différentes sessions proposées
         select_session:
           label: Veuillez selectionner une session

@@ -939,7 +939,9 @@ pl:
             subtitle: Nie mamy jeszcze żadnych dostępnych kursów
             message: Wróć wkrótce, aby odkryć nasze kursy...
       show:
-        program_duration: "(%{hours} godz. %{minutes} min. łącznie)"
+        program_duration:
+          hours: '%{hours} h.'
+          minutes: '%{minutes} min'
         indicative_price: Cena może się różnić w zależności od sesji
         select_session:
           label: Proszę wybrać sesję

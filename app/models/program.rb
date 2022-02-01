@@ -127,7 +127,8 @@ class Program < ApplicationRecord
   friendly_id :yunoo_title_with_id, use: %i[scoped mobility], scope: :account_id
 
   with_options(on: %i[published]) do |published|
-    published.validates :duration_in_hours, presence: true
+    published.validates_numericality_of :duration_in_hours, greater_than_or_equal_to: 0
+    published.validates_numericality_of :duration_in_minutes, greater_than_or_equal_to: 0, less_than_or_equal_to: 60
     published.validates_length_of :headline, minimum: 5, maximum: 200, allow_blank: false
     published.validates_length_of :description, minimum: 5, maximum: 900, allow_blank: false
   end
