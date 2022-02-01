@@ -19,8 +19,7 @@ class PaymentLinkDashboard < Administrate::BaseDashboard
     payment_link_url: Field::String,
     products: Field::HasMany.with_options(scope: lambda {
                                                    Product.with_session_future_or_unique_program_with_future_sessions
-                                                 }),
-    payment_links_products: Field::HasMany
+                                                 })
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -34,7 +33,7 @@ class PaymentLinkDashboard < Administrate::BaseDashboard
     payment_link_url
     cancel_url_with_default
     success_url_with_default
-    payment_links_products
+    products
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
@@ -45,7 +44,7 @@ class PaymentLinkDashboard < Administrate::BaseDashboard
     payment_link_url
     cancel_url_with_default
     success_url_with_default
-    payment_links_products
+    products
   ].freeze
 
   # FORM_ATTRIBUTES
