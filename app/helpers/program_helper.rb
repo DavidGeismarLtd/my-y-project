@@ -41,6 +41,6 @@ module ProgramHelper
   def program_short_yunoo_description(program)
     return program.short_description if program.short_description
 
-    Nokogiri::HTML(program.description).text[0..120] if program.description
+    Nokogiri::HTML(program.description).text[0..110] if program.description
   end
 end

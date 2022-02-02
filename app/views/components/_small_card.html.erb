@@ -24,7 +24,7 @@
       <div class="flex h-8 justify-between">
         <div class='flex'>
           <% program.visible_programs_skills.each_with_index do |program_skill, index| %>
-             <%= render partial: 'shared/tag', locals: { skill: program_skill.skill, klasses: 'px-2 mb-1 active-tag text-xs whitespace-no-wrap', index: index } %>
+             <%= render partial: 'shared/tag', locals: { skill: program_skill.skill, klasses: 'xxs:px-1 px-2 mb-1 active-tag text-xs whitespace-no-wrap', index: index } %>
           <% end %>
         </div>
         <%= render 'components/duration', program: program if display_program_duration(program) %>
@@ -34,19 +34,19 @@
 
       <!--TITLE-->
       <div class="flex flex-col h-12">
-        <h2 class="text-lg leading-tight font-bold trunc trunc-2">
+        <h2 class="text-md leading-tight sm:text-lg sm:leading-tight font-bold trunc trunc-2">
           <%= program_short_yunoo_title(program) %>
         </h2>
       </div>
       <!-- description -->
-      <div class="h-16 text-sm my-1">
+      <div class="md:h-16 text-xs sm:text-sm my-1 trunc trunc-3">
         <%= program_short_yunoo_description(program) %>
       </div>
 
       <!-- Duration and CTA -->
-      <div class="flex justify-between items-center">
+      <div class="mt-2 flex justify-between items-center">
         <%= render 'components/author', program: program %>
-        <div class= "btn btn-primary p-2">
+        <div class= "btn btn-primary p-1 xs:p-2">
           <%= program.program_price_format %>
         </div>
       </div>
