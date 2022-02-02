@@ -164,7 +164,8 @@ unless Rails.env.production?
         headline: 'random',
         duration_in_hours: 15,
         argument_ids: Argument.all.pluck(:id),
-        recommended_program_ids: Program.first(3).pluck(:id)
+        recommended_program_ids: Program.first(3).pluck(:id),
+        languages: [Language.first]
       )
 
       Ticket.create!(
