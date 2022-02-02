@@ -167,6 +167,8 @@ en:
       endDate: End date
       argument_ids: Arguments
     program:
+      best_seller_tag: Best seller tag
+      short_description: Short description (Max 120 c)
       recommended_programs: Recommended programs
       og_title: OG title
       og_description: OG Description
@@ -428,6 +430,8 @@ en:
   callback_form_submission:
     success: Your message was successfully sent, we will come back to you shortly
   views:
+    small_card:
+      best_seller_tag: Best seller
     maintenances:
       show:
         title: '%{account_name} is under maintenance !'

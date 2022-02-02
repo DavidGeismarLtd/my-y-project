@@ -5,6 +5,7 @@
 # Table name: programs
 #
 #  id                        :bigint           not null, primary key
+#  best_seller_tag           :boolean
 #  default_lms_image         :jsonb            not null
 #  description               :text
 #  duration_in_hours         :integer          default(0)
@@ -20,6 +21,7 @@
 #  publication_status        :string           default("draft")
 #  seo_title                 :string
 #  session_subscription_mode :string           default("unique")
+#  short_description         :string
 #  upcoming_date             :date
 #  created_at                :datetime         not null
 #  updated_at                :datetime         not null
@@ -130,6 +132,7 @@ class Program < ApplicationRecord
     published.validates_numericality_of :duration_in_hours, greater_than_or_equal_to: 0
     published.validates_numericality_of :duration_in_minutes, greater_than_or_equal_to: 0, less_than_or_equal_to: 60
     published.validates_length_of :headline, minimum: 5, maximum: 200, allow_blank: false
+    published.validates_length_of :short_description, minimum: 5, maximum: 120, allow_blank: false
     published.validates_length_of :description, minimum: 5, maximum: 900, allow_blank: false
   end
   with_options(on: %i[published draft]) do |draft|

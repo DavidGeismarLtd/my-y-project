@@ -1,24 +1,22 @@
-<div>
+<div class='text-sm'>
   <% if program.duration_in_hours && program.duration_in_minutes %>
     <% if program.duration_in_hours > 0 && program.duration_in_minutes > 0 %>
-      <span class='font-bold text-3xl'><%= program.duration_in_hours %></span> <span class="small text-gray-900"><%= I18n.t("program_card.duration_unit.#{program_duration_unit_hours(program)}") %></span><br>
-      <span class='font-bold text-3xl'><%= program.duration_in_minutes %></span> <span class="small text-gray-900"><%= I18n.t("program_card.duration_unit.short_minutes") %></span>
+      <span class='text-gray-400'><%= program.duration_in_hours %> <%= I18n.t("program_card.duration_unit.#{program_duration_unit_hours(program)}") %></span><br>
+      <span class='text-gray-400'><%= program.duration_in_minutes %> <%= I18n.t("program_card.duration_unit.short_minutes") %></span>
     <% elsif program.duration_in_hours > 0 %>
-      <div class="subtitle-body-large font-bold">
+      <span class="text-gray-400">
         <%= program.duration_in_hours %>
-      </div>
+      </span>
     <% elsif program.duration_in_minutes > 0 %>
-      <div class="subtitle-body-large font-bold">
+      <span class="text-gray-400">
         <%= program.duration_in_minutes %>
-      </div>
+      </span>
     <% end %>
     <% unless program.duration_in_hours > 0 && program.duration_in_minutes > 0 %>
-      <div class="small text-gray-900">
-        <span>
+        <span class='text-gray-400'>
           <% unit = program.duration_in_hours.zero? ? program_duration_unit_minutes(program) : program_duration_unit_hours(program) %>
           <%= I18n.t("program_card.duration_unit.#{unit}") %>
         </span>
-      </div>
     <% end %>
   <% end %>
 </div>

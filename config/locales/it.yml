@@ -180,6 +180,8 @@ it:
       endDate: Data di fine
       argument_ids: argomenti
     program:
+      best_seller_tag: Best seller tag
+      short_description: Short description (Max 120 c)
       og_title: AND titolo
       og_description: AND Descrizione
       meta_description: Meta Description
@@ -817,6 +819,8 @@ it:
   callback_form_submission:
     success: Il tuo messaggio è stato inviato con successo, ti ricontatteremo a breve
   views:
+    small_card:
+      best_seller_tag: Best seller
     maintenances:
       show:
         title: "%{account_name} è in manutenzione!"

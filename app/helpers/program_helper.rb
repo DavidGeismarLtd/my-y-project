@@ -37,4 +37,10 @@ module ProgramHelper
   def program_short_yunoo_title(program)
     program.yunoo_title[0..SMALL_CARD_TITLE_CHAR_LIMIT] if program.yunoo_title
   end
+
+  def program_short_yunoo_description(program)
+    return program.short_description if program.short_description
+
+    Nokogiri::HTML(program.description).text[0..120] if program.description
+  end
 end

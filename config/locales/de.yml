@@ -184,6 +184,8 @@ de:
       endDate: Endtermin
       argument_ids: Argumente
     program:
+      best_seller_tag: Best seller tag
+      short_description: Short description (Max 120 c)
       og_title: UND Titel
       og_description: UND Beschreibung
       meta_description: Meta-Beschreibung
@@ -825,6 +827,8 @@ de:
     success: Ihre Nachricht wurde erfolgreich versendet, wir werden uns in Kürze bei
       Ihnen melden
   views:
+    small_card:
+      best_seller_tag: Best seller
     maintenances:
       show:
         title: "%{account_name} wird gewartet!"

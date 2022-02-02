@@ -17,6 +17,8 @@ class ProgramDashboard < Administrate::BaseDashboard
     meta_description: TextTranslatableField,
     headline: StringTranslatableField,
     description: TrixTranslatableField,
+    short_description: StringTranslatableField,
+    best_seller_tag: Field::Boolean,
     goals: TrixTranslatableField,
     og_title: StringTranslatableField,
     og_description: TextTranslatableField,
@@ -93,7 +95,9 @@ class ProgramDashboard < Administrate::BaseDashboard
     image_cover
     headline
     description
+    short_description
     goals
+    best_seller_tag
     argument_ids
     duration_in_hours
     duration_in_minutes
@@ -116,7 +120,9 @@ class ProgramDashboard < Administrate::BaseDashboard
     yunoo_title
     headline
     description
+    short_description
     goals
+    best_seller_tag
     seo_title
     meta_description
     og_title

@@ -5,6 +5,7 @@
 # Table name: programs
 #
 #  id                        :bigint           not null, primary key
+#  best_seller_tag           :boolean
 #  default_lms_image         :jsonb            not null
 #  description               :text
 #  duration_in_hours         :integer          default(0)
@@ -20,6 +21,7 @@
 #  publication_status        :string           default("draft")
 #  seo_title                 :string
 #  session_subscription_mode :string           default("unique")
+#  short_description         :string
 #  upcoming_date             :date
 #  created_at                :datetime         not null
 #  updated_at                :datetime         not null

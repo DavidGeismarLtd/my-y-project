@@ -431,6 +431,8 @@ ActiveRecord::Schema.define(version: 2022_01_28_223551) do
     t.string "seo_title"
     t.string "og_title"
     t.text "og_description"
+    t.string "short_description"
+    t.boolean "best_seller_tag"
     t.index ["account_id"], name: "index_programs_on_account_id"
     t.index ["author_id"], name: "index_programs_on_author_id"
     t.index ["lms_data"], name: "index_programs_on_lms_data", using: :gin

@@ -226,6 +226,8 @@ fr:
       endDate: Date de fin
       argument_ids: Arguments
     program:
+      best_seller_tag: Tag Meilleure vente
+      short_description: Courte description (Max 120 c)
       recommended_programs: Parcours Suggérés
       og_title: OG title
       og_description: OG Description
@@ -542,6 +544,8 @@ fr:
   callback_form_submission:
     success: 'Votre message a bien été envoyé à notre équipe, nous reviendrons vers vous rapidement'
   views:
+    small_card:
+      best_seller_tag: Meilleures ventes
     maintenances:
       show:
         title: '%{account_name} est en cours de maintenance !'

@@ -179,6 +179,8 @@ pl:
       endDate: Data zakonczenia
       argument_ids: Argumenty
     program:
+      best_seller_tag: Best seller tag
+      short_description: Short description (Max 120 c)
       og_title: ORAZ tytuł
       og_description: ORAZ Opis
       meta_description: Meta opis
@@ -810,6 +812,8 @@ pl:
   callback_form_submission:
     success: Twoja wiadomość została pomyślnie wysłana, wkrótce do Ciebie wrócimy
   views:
+    small_card:
+      best_seller_tag: Best seller
     maintenances:
       show:
         title: "%{account_name} jest w trakcie konserwacji!"
