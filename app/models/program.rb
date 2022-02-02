@@ -136,7 +136,7 @@ class Program < ApplicationRecord
     published.validates_length_of :description, minimum: 5, maximum: 900, allow_blank: false
   end
   with_options(on: %i[published draft]) do |draft|
-    draft.validates_length_of :yunoo_title, maximum: 100
+    draft.validates_length_of :yunoo_title, maximum: 56
     draft.validates_length_of :headline, maximum: 255
   end
   with_options(on: %i[import draft published]) do |at_import|
