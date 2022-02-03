@@ -2,7 +2,7 @@
 <p><%= I18n.t('mailers.hello', identifier: @resource.email) %></p>
 <%= raw I18n.t(
     'mailers.confirmation_instructions.main_content_html',
-    account_name: @resource.account.name.capitalize
+    account_name: @resource.account.human_name
   ) %>
 
 <p><%= link_to(

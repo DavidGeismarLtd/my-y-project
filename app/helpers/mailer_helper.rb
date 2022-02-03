@@ -7,17 +7,13 @@ module MailerHelper
           else
             CLOUDINARY_LOGO_URL
           end
-    unless resource.is_a?(Ticket)
-      url = CLOUDINARY_LOGO_URL if resource.account_owner?
-    end
+    url = CLOUDINARY_LOGO_URL if !resource.is_a?(Ticket) && resource.account_owner?
     image_tag(url, height: '50px')
   end
 
   def signature(resource)
-    account_name = resource.account.name.capitalize if resource.account
-    unless resource.is_a?(Ticket)
-      account_name = 'Yunoo' if resource.account_owner?
-    end
+    account_name = resource.account.human_name if resource.account
+    account_name = 'Yunoo' if !resource.is_a?(Ticket) && resource.account_owner?
     content_tag :div do
       content_tag(:p,
                   I18n.t(

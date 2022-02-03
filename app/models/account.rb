@@ -7,6 +7,7 @@
 #  id                                    :bigint           not null, primary key
 #  domain                                :string           default("lvh.me")
 #  email                                 :string
+#  human_name                            :string
 #  name                                  :string
 #  sitemap_url                           :string
 #  status                                :string           default("created")

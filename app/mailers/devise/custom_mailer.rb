@@ -12,7 +12,7 @@ module Devise
       when 'confirmation_instructions'
         I18n.t(
           'devise.mailer.confirmation_instructions.subject',
-          account_name: resource.account.name.capitalize
+          account_name: resource.account.human_name
         )
       end
     end
@@ -27,7 +27,7 @@ module Devise
                   end
       I18n.t(
         "devise.mailer.invitation_instructions.#{user_type}.subject",
-        account_name: resource.account.name.capitalize
+        account_name: resource.account.human_name
       )
     end
   end

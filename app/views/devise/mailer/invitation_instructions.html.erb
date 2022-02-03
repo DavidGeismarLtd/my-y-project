@@ -7,7 +7,7 @@
 <% if @resource.customer? %>
   <%= raw I18n.t(
         'mailers.invitation_instructions.user.content_html',
-        account_name: @resource.account.name.capitalize
+        account_name: @resource.account.human_name
       ) %>
   <p><%= link_to(
           I18n.t("mailers.invitation_instructions.accept_invitation"),
@@ -53,7 +53,7 @@
 
   <%= raw I18n.t(
       'mailers.invitation_instructions.administrator.content_html',
-      account_name: @resource.account.name.capitalize,
+      account_name: @resource.account.human_name,
       accept_invitation_link: link_to(
             I18n.t(
               "mailers.invitation_instructions.accept_invitation"
