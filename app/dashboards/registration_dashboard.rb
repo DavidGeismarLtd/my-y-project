@@ -18,7 +18,8 @@ class RegistrationDashboard < Administrate::BaseDashboard
     session: Field::BelongsTo,
     id: Field::Number,
     session_start_date: Field::DateTime,
-    session_end_date: Field::DateTime
+    session_end_date: Field::DateTime,
+    created_at: Field::DateTime
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -31,6 +32,7 @@ class RegistrationDashboard < Administrate::BaseDashboard
     program_presenter
     session_start_date
     session_end_date
+    created_at
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
@@ -40,6 +42,7 @@ class RegistrationDashboard < Administrate::BaseDashboard
     program_presenter
     session_start_date
     session_end_date
+    created_at
   ].freeze
 
   # FORM_ATTRIBUTES

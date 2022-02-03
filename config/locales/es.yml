@@ -251,6 +251,7 @@ es:
       session_id: Sesión
       session_start_date: Fecha de inicio de la sesión
       session_end_date: Fecha de finalización de la sesión
+      created_at: Date
     faq_item:
       answer: Respuesta
       question: Pregunta

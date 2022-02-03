@@ -296,6 +296,7 @@ fr:
       session_id: Session
       session_start_date: Début de session
       session_end_date: Fin de session
+      created_at: Date
     faq_item:
       answer: Réponse
       question: Question

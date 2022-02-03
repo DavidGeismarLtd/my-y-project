@@ -436,6 +436,7 @@ de:
         session_id: Sitzung
         session_start_date: Startdatum der Sitzung
         session_end_date: Enddatum der Sitzung
+        created_at: Date
       faq_item:
         answer: Antworten
         question: Frage

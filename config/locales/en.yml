@@ -235,6 +235,7 @@ en:
       session_id: Session
       session_start_date: Session start date
       session_end_date: Session end date
+      created_at: Date
     faq_item:
       answer: Answer
       question: Question

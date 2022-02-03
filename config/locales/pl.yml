@@ -248,6 +248,7 @@ pl:
       session_id: Sesja
       session_start_date: Data rozpoczęcia sesji
       session_end_date: Data zakończenia sesji
+      created_at: Data
     faq_item:
       answer: Odpowiedź
       question: Pytanie

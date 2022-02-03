@@ -1,4 +1,5 @@
 class InvoiceCreationService
+  include StripeSupport
   attr_reader :checkout_session, :shop, :stripe_connected_account_id, :user
 
   def initialize(checkout_session, shop_id, user_id, stripe_connected_account_id, payment_transaction_id)
@@ -83,10 +84,5 @@ class InvoiceCreationService
       currency: line_item.currency,
       quantity: line_item.quantity
     )
-  end
-
-  def stripe_platform_secret_key(account)
-    env_var = account.stripe_account_mode_test? ? 'STRIPE_PLATFORM_TEST_SECRET_KEY' : 'STRIPE_PLATFORM_SECRET_KEY'
-    ENV.fetch(env_var)
   end
 end

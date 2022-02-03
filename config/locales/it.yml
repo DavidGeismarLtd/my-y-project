@@ -250,6 +250,7 @@ it:
       session_id: Sessione
       session_start_date: Data di inizio della sessione
       session_end_date: Data di fine della sessione
+      created_at: Data
     faq_item:
       answer: Risposta
       question: Domanda
