@@ -576,7 +576,7 @@ fr:
       about_training: Le suivi de votre formation se déroule sur l'application de notre partenaire 360Learning. Vous pouvez vous connectez à cet espace, soit directement en utilisant l'identifiant et le mot de passe qui vous ont été transmis par email.
         Soit via votre compte %{account_name} en cliquant sur le bouton "Mon espace pédagogique" dans votre barred de navigation.
       support: Support
-      support_details: En cas de problème avec votre formation, vous pouvez nous contacter via l'addresse de support, disponible sur notre site internet.
+      support_details: En cas de problème avec votre formation, vous pouvez nous contacter via notre <a href=%{contact_page_path}>page de contact<a/>.
     cart:
       show:
         total: Total

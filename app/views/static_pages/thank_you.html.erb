@@ -27,7 +27,9 @@
 
   <section class="text-center p-8">
     <h3 class="text-center heading3 mb-6"><%= I18n.t('views.thank_you.support') %></h3>
-    <div class="text-center"><%= I18n.t('views.thank_you.support_details') %></div>
+    <div class="text-center support-details">
+      <%= raw I18n.t('views.thank_you.support_details', contact_page_path: contact_path) %>
+    </div>
   </section>
 </div>
 

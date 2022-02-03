@@ -861,8 +861,7 @@ de:
         Ihr Passwort verwenden, die Ihnen per E-Mail zugesandt wurden, oder direkt
         durch Klicken auf die Schaltfläche "Pädagogischer Bereich" in Ihrem Navigationsbereich.
       support: Unterstützung
-      support_details: Bei Problemen mit Ihrem Kurs können Sie uns über die auf unserer
-        Website verfügbare Support-E-Mail kontaktieren.
+      support_details: Wenn Sie Probleme mit Ihrem Training haben, können Sie uns über unsere <a href=%{contact_page_path}>Kontaktseite<a/> kontaktieren.
     cart:
       show:
         total: Gesamt

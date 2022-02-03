@@ -854,8 +854,7 @@ it:
         inviati via email, oppure direttamente cliccando sul pulsante "Spazio pedagogico"
         sul tuo pannello di navigazione.
       support: Supporto
-      support_details: In caso di problemi con il tuo corso, puoi contattarci all'e-mail
-        di supporto disponibile sul nostro sito web.
+      support_details: In caso di problemi con la tua formazione, puoi contattarci tramite la nostra <a href=%{contact_page_path}>pagina dei contatti<a/>.
     cart:
       show:
         total: Totale

@@ -49,7 +49,9 @@ li {
  @apply py-2;
 }
 
-
+.support-details > a {
+  @apply font-bold hover:underline;
+}
 .direct-upload {
   display: inline-block;
   position: relative;

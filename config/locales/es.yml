@@ -854,8 +854,7 @@ es:
         que le enviaron por correo electrónico, o directamente haciendo clic en el
         botón "Espacio pedagógico" en su panel de navegación.
       support: Apoyo
-      support_details: Si hay algún problema con su curso, puede contactarnos en el
-        correo electrónico de soporte disponible en nuestro sitio web.
+      support_details: Si tiene algún problema con su capacitación, puede comunicarse con nosotros a través de nuestra <a href=%{contact_page_path}>página de contacto<a/>.
     cart:
       show:
         total: Total
