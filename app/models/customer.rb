@@ -45,7 +45,8 @@
 #  index_users_on_reset_password_token               (reset_password_token) UNIQUE
 #
 class Customer < User
-  after_create :skip_confirmation!, if: -> { !account.global_config.send_customer_confirmation_email }
+  after_create :skip_confirmation!
+  # , if: -> { !account.global_config.send_customer_confirmation_email }
   include Lms::User
   has_many :tickets, dependent: :nullify, foreign_key: 'user_id'
   has_many :payment_transactions, dependent: :nullify, foreign_key: 'user_id'
