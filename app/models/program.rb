@@ -96,7 +96,7 @@ class Program < ApplicationRecord
   }, class_name: 'Session'
   scope :visible, -> { where(publication_status: %w[published]) }
   scope :ordered_by_language, lambda { |lang|
-                                joins(languages_programs: :language).order(Arel.sql("languages.code = '#{lang}' DESC"))
+                                left_outer_joins(languages_programs: :language).order(Arel.sql("languages.code = '#{lang}' DESC"))
                               }
   scope :order_by_publication_status, lambda {
     order(Arel.sql(PUBLICATION_STATUS_ORDER.map do |publication_status|
