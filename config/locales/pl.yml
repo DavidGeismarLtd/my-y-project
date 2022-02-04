@@ -761,6 +761,8 @@ pl:
     team: Zespół
     hello: Cześć %{identifier},
     thank_you: Dziękuję Ci
+    invoice:
+      subject: Twoja faktura za szkolenie z %{account_name}
     order_fulfillment:
       confirm:
         content_html: "<p>Twoja płatność się powiodła. Dziękujemy za zaufanie nam

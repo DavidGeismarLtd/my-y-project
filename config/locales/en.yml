@@ -393,6 +393,8 @@ en:
     team: Team
     hello: "Hi %{identifier},"
     thank_you: Thank you
+    invoice:
+      subject: Your invoice for your training with %{account_name}
     order_fulfillment:
       confirm:
         content_html: "<p>Your payment was successfull. We thank you for trusting us in your training.</p>

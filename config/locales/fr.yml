@@ -485,6 +485,8 @@ fr:
     team: L’équipe
     hello: "Bonjour %{identifier},"
     thank_you: Merci et à très vite,
+    invoice:
+      subject: Votre facture pour votre formation avec %{account_name}
     order_fulfillment:
       confirm:
         content_html: "<p>Nous avons bien reçu votre paiement et vous remercions pour votre confiance.</p>

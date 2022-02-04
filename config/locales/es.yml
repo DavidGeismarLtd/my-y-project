@@ -770,6 +770,8 @@ es:
     team: Equipo
     hello: 'Hola %{identifier}:'
     thank_you: Gracias
+    invoice:
+      subject: La tua fattura per la tua formazione con %{account_name}
     order_fulfillment:
       confirm:
         content_html: "<p>Su pago fue exitoso. Te agradecemos por confiar en nosotros
