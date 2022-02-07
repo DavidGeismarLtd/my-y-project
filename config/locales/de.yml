@@ -848,6 +848,7 @@ de:
           label: Zahlungsmethode
           card: Karte
         header:
+          discount: Rabatt
           item: Artikel
           quantity: Menge
           subtotal: Höhe

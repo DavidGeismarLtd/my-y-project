@@ -31,7 +31,7 @@ class StripeSessionsCreator
   def stripe_checkout_session_params
     {
       billing_address_collection: 'required',
-      payment_method_types: ['card'],
+      payment_method_types: %w[card sepa_debit],
       line_items: @formatted_items,
       mode: 'payment',
       success_url: success_url_with_default,
@@ -39,6 +39,7 @@ class StripeSessionsCreator
       locale: I18n.locale.to_s,
       submit_type: 'pay',
       metadata: @options[:metadata],
+      allow_promotion_codes: true,
       tax_id_collection: {
         enabled: true
       },

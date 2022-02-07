@@ -565,6 +565,7 @@ fr:
           label: Méthode de paiement
           card: Carte
         header:
+          discount: Remise
           item: Désignation
           quantity: Quantité
           subtotal: Montant (HT)

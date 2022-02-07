@@ -5,8 +5,6 @@
 #  id          :bigint           not null, primary key
 #  cancel_url  :string
 #  description :text
-#  email       :string
-#  locale      :string           default("fr")
 #  name        :string
 #  success_url :string
 #  created_at  :datetime         not null

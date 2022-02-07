@@ -3,6 +3,7 @@
 # Table name: invoices
 #
 #  id                     :bigint           not null, primary key
+#  amount_discount_cents  :integer
 #  amount_subtotal_cents  :integer
 #  amount_tax_cents       :integer
 #  amount_total_cents     :integer
@@ -52,7 +53,7 @@ class Invoice < ApplicationRecord
   belongs_to :account
   belongs_to :user
   belongs_to :payment_transaction
-  monetize :amount_subtotal_cents, :amount_total_cents, :amount_tax_cents
+  monetize :amount_subtotal_cents, :amount_total_cents, :amount_tax_cents, :amount_discount_cents
 
   def to_address
     "#{to_line_1} #{to_line_2} #{to_postal_code} #{to_city}"

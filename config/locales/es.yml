@@ -841,6 +841,7 @@ es:
           label: Método de pago
           card: Tarjeta
         header:
+          discount: descuento
           item: Articulo
           quantity: Cantidad
           subtotal: Monto

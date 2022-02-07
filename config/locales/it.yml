@@ -840,6 +840,7 @@ it:
           label: Metodo di pagamento
           card: Carta
         header:
+          discount: sconto
           item: Elemento
           quantity: Quantità
           subtotal: Quantità

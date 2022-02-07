@@ -450,6 +450,7 @@ en:
           label: Payment Method
           card: Card
         header:
+          discount: Discount
           item: Item
           quantity: Quantity
           subtotal: Amount

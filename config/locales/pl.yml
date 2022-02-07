@@ -833,6 +833,7 @@ pl:
           label: Metoda płatności
           card: Karta
         header:
+          discount: zniżka
           item: Przedmiot
           quantity: Ilość
           subtotal: Kwota

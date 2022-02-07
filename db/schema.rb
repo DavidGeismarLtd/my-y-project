@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_01_28_223551) do
+ActiveRecord::Schema.define(version: 2022_02_07_071843) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -278,6 +278,7 @@ ActiveRecord::Schema.define(version: 2022_01_28_223551) do
     t.datetime "updated_at", precision: 6, null: false
     t.string "number"
     t.string "from_company_number"
+    t.integer "amount_discount_cents"
     t.index ["account_id"], name: "index_invoices_on_account_id"
     t.index ["payment_transaction_id"], name: "index_invoices_on_payment_transaction_id"
     t.index ["user_id"], name: "index_invoices_on_user_id"
@@ -343,10 +344,8 @@ ActiveRecord::Schema.define(version: 2022_01_28_223551) do
     t.bigint "account_id", null: false
     t.string "name"
     t.text "description"
-    t.string "locale", default: "fr"
     t.string "cancel_url"
     t.string "success_url"
-    t.string "email"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.index ["account_id"], name: "index_payment_links_on_account_id"

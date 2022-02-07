@@ -175,11 +175,13 @@
     <table class="table">
       <tbody>
       <tr>
-      <tr>
         <th><%= I18n.t('views.invoices.show.header.subtotal') %></th>
         <td class="text-center"><%= humanized_money_with_symbol(invoice.amount_subtotal) %></td>
       </tr>
-
+      <tr>
+        <th><%= I18n.t('views.invoices.show.header.discount') %></th>
+        <td class="text-center"><%= humanized_money_with_symbol(invoice.amount_discount) %></td>
+      </tr>
       <tr>
         <th><%= I18n.t('views.invoices.show.header.tax') %></th>
         <td class="text-center"><%= humanized_money_with_symbol(invoice.amount_tax) %></td>

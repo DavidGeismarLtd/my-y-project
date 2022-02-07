@@ -51,6 +51,7 @@ class InvoiceCreationService
       amount_subtotal_cents: @checkout_session['amount_subtotal'],
       amount_total_cents: @checkout_session['amount_total'],
       amount_tax_cents: @checkout_session['total_details']['amount_tax'],
+      amount_discount_cents: @checkout_session['total_details']['amount_discount'],
       currency: @checkout_session['currency']
     )
     @invoice.save!
