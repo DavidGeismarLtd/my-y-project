@@ -5,14 +5,15 @@ const autolist = new AutoList();
 // get all elements that are editable if we have an admin cookie
 // add at the top right side a save button
 document.addEventListener("turbolinks:load", function(event) {
-  new MediumEditor('*[data-editablekind="text"]', {
+  const editor = new MediumEditor('*[data-editablekind="text"]', {
       extensions: {
         'autolist': autolist
       },
       toolbar: {
-          /* These are the default options for the toolbar,
-             if nothing is passed this is what is used */
-          allowMultiParagraphSelection: true,
+          disableReturn: false,
+          disableDoubleReturn: true,
+          disableExtraSpaces: true,
+          allowMultiParagraphSelection: false,
           buttons: ['bold', 'italic', 'underline', 'anchor', 'unorderedlist'],
           diffLeft: 0,
           diffTop: -10,
@@ -27,4 +28,10 @@ document.addEventListener("turbolinks:load", function(event) {
           updateOnEmptySelection: false
       }
   });
+  editor.subscribe("editableKeydownEnter", (event, element) => {
+     event.preventDefault()
+     event.stopPropagation()
+     MediumEditor.selection.getSelectionStart(editor.options.ownerDocument)
+     MediumEditor.util.insertHTMLCommand(editor.options.ownerDocument, "<br><br>")
+   })
 })
