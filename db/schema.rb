@@ -202,6 +202,7 @@ ActiveRecord::Schema.define(version: 2022_02_07_071843) do
     t.boolean "maintenance_mode", default: false
     t.string "default_locale", default: "fr"
     t.boolean "send_customer_confirmation_email", default: true
+    t.boolean "guest_checkout", default: false
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
