@@ -114,6 +114,7 @@ module StripeWebhooks
 
     def handle_customer
       c = Customer.find(@checkout_session.metadata[:user_id])
+
       return c unless c.guest
 
       # the email is associated to an existing user

@@ -7,6 +7,7 @@
 #  id                               :bigint           not null, primary key
 #  backoffice_language              :string           default("fr")
 #  default_locale                   :string           default("fr")
+#  guest_checkout                   :boolean          default(FALSE)
 #  learning_api_key_ciphertext      :text
 #  learning_company_id_ciphertext   :text
 #  learning_sso_secret_ciphertext   :text

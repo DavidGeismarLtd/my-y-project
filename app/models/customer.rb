@@ -51,6 +51,8 @@ class Customer < User
   has_many :payment_transactions, dependent: :nullify, foreign_key: 'user_id'
   has_many :invoices, dependent: :destroy, foreign_key: 'user_id'
 
+  validates :lms_email, uniqueness: { scope: :account_id }
+
   def lms_email_alias
     alias_key = "##{account.name.gsub(/[^0-9A-Za-z]/, '')&.downcase}"
     email_parts = email.split('@')
