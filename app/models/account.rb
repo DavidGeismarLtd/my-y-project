@@ -68,7 +68,7 @@ class Account < ApplicationRecord
   delegate :lms_client, :google_analytics_account_id, :google_analytics_measurement_id,
            :stripe_account, :maintenance_mode, :maintenance_message, :languages,
            :available_languages_codes, :default_locale, :backoffice_language, :available_languages,
-           to: :global_config
+           :guest_checkout, to: :global_config
 
   PLANS.each do |plan|
     define_method("is_#{plan}?") do
