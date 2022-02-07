@@ -114,17 +114,27 @@ module StripeWebhooks
 
     def handle_customer
       c = Customer.find(@checkout_session.metadata[:user_id])
-      if c.guest
-        preexisting_user = Customer.find_by_email(@checkout_session[:customer_details][:email])
-        if preexisting_user
-          c = preexisting_user
-        else
-          c.assign_attributes(
-            lms_email: @checkout_session[:customer_details][:email]
-          )
-          c.save(validate: false)
-        end
-      end
+      return c unless c.guest
+
+      # the email is associated to an existing user
+      # we should return this user !
+      # if the guest user uses maliciously the email of a preexisting user
+      # the registrations are not created on his account anyway !
+      # however SSO wont work here
+      preexisting_user = Customer.find_by_email(@checkout_session[:customer_details][:email])
+      return preexisting_user if preexisting_user
+
+      # the guest has already bought a training using this browser (he has an lms_email)
+      # we dont want to update his lms_email
+      # the problem if two different person use the same browser to buy trainings
+      # only the first will be created on 360Learning
+      # + if you use someone else email on stripe
+      return c if c.lms_email
+
+      c.assign_attributes(
+        lms_email: @checkout_session[:customer_details][:email]
+      )
+      c.save(validate: false)
       c
     end
   end

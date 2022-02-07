@@ -18,9 +18,11 @@
       <%= f.submit I18n.t("views.devise.sessions.new.connect"), class: "actions btn btn-primary inline-block mb-8 w-full" %>
     <% end %>
   </div>
-  <hr class='registration-separator'>
-  <% if params[:checkout_type]%>
-    <%= link_to 'Continue As guest', guest_checkout_path, class: 'btn btn-tertiary mt-8' %>
+  <% if current_tenant.guest_checkout %>
+    <hr class='registration-separator'>
+    <% if params[:checkout_type]%>
+      <%= link_to 'Continue As guest', guest_checkout_path, class: 'btn btn-tertiary mt-8' %>
+    <% end %>
   <% end %>
   <%= render "devise/shared/links" %>
 
