@@ -466,7 +466,9 @@ ActiveRecord::Schema.define(version: 2022_02_07_071843) do
     t.bigint "account_id", null: false
     t.datetime "created_at"
     t.datetime "updated_at"
+    t.bigint "payment_transaction_id"
     t.index ["account_id"], name: "index_registrations_on_account_id"
+    t.index ["payment_transaction_id"], name: "index_registrations_on_payment_transaction_id"
     t.index ["session_id"], name: "index_registrations_on_session_id"
     t.index ["user_id"], name: "index_registrations_on_user_id"
   end

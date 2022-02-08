@@ -289,6 +289,13 @@ fr:
       last_name: Nom de famille
     skill:
       yunoo_name: Titre yunoo
+    payment_transaction:
+      user: Client
+      registrations: Inscriptions
+      total_amount_with_tax: Total TTC
+      total_amount_without_tax: Total HT
+      total_amount_tax: Montant taxes
+      total_amount_discount: Total Remise
     registration:
       program_presenter: Parcours
       user_id: Client
@@ -420,6 +427,9 @@ fr:
         one: FAQ
         other: FAQs
       registration:
+        one: Inscription
+        other: Inscriptions
+      payment_transaction:
         one: Achat
         other: Achats
     attributes:

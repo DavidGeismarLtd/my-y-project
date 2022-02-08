@@ -241,6 +241,13 @@ pl:
       accepted_legal_notice_at: Nota prawna
       first_name: Imię
       last_name: Nazwisko
+    payment_transaction:
+      user: Klient
+      registrations: Rejestracje
+      total_amount_with_tax: Całkowita cena
+      total_amount_without_tax: Razem bez podatków
+      total_amount_tax: Wysokość podatku
+      total_amount_discount: Całkowity rabat
     registration:
       program_presenter: Program
       user_id: Klient

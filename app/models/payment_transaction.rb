@@ -30,4 +30,21 @@ class PaymentTransaction < ApplicationRecord
   belongs_to :shop
   belongs_to :user
   has_one :invoice, dependent: :destroy
+  has_many :registrations, dependent: :nullify
+
+  def total_amount_with_tax
+    ActionController::Base.helpers.humanized_money_with_symbol(stripe_checkout_session['amount_total'].to_i / 100)
+  end
+
+  def total_amount_without_tax
+    ActionController::Base.helpers.humanized_money_with_symbol(stripe_checkout_session['amount_subtotal'].to_i / 100)
+  end
+
+  def total_amount_tax
+    ActionController::Base.helpers.humanized_money_with_symbol(stripe_checkout_session['total_details']['amount_tax'].to_i / 100)
+  end
+
+  def total_amount_discount
+    ActionController::Base.helpers.humanized_money_with_symbol(stripe_checkout_session['total_details']['amount_discount'].to_i / 100)
+  end
 end

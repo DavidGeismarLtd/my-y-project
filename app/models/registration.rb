@@ -2,19 +2,21 @@
 #
 # Table name: registrations
 #
-#  id         :bigint           not null, primary key
-#  closed_at  :datetime
-#  created_at :datetime
-#  updated_at :datetime
-#  account_id :bigint           not null
-#  session_id :bigint           not null
-#  user_id    :bigint           not null
+#  id                     :bigint           not null, primary key
+#  closed_at              :datetime
+#  created_at             :datetime
+#  updated_at             :datetime
+#  account_id             :bigint           not null
+#  payment_transaction_id :bigint
+#  session_id             :bigint           not null
+#  user_id                :bigint           not null
 #
 # Indexes
 #
-#  index_registrations_on_account_id  (account_id)
-#  index_registrations_on_session_id  (session_id)
-#  index_registrations_on_user_id     (user_id)
+#  index_registrations_on_account_id              (account_id)
+#  index_registrations_on_payment_transaction_id  (payment_transaction_id)
+#  index_registrations_on_session_id              (session_id)
+#  index_registrations_on_user_id                 (user_id)
 #
 # Foreign Keys
 #
@@ -27,6 +29,7 @@ class Registration < ApplicationRecord
   belongs_to :user
   belongs_to :session
   belongs_to :account
+  belongs_to :payment_transaction
   delegate :program, to: :session, allow_nil: true
   validates :user, presence: true
   validates :session, presence: true

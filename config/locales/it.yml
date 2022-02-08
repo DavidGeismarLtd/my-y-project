@@ -243,6 +243,13 @@ it:
       accepted_legal_notice_at: Avviso legale
       first_name: Nome di battesimo
       last_name: Cognome
+    payment_transaction:
+      user: Cliente
+      registrations: Iscrizioni
+      total_amount_with_tax: Prezzo totale
+      total_amount_without_tax: Totale senza tasse
+      total_amount_tax: Ammontare della tassa
+      total_amount_discount: Sconto totale
     registration:
       program_presenter: Programma
       user_id: Cliente
