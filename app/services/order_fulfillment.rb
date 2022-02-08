@@ -29,9 +29,6 @@ class OrderFulfillment
     I18n.locale = user_locale
     if @user.account.billing_detail.send_invoice_after_checkout
       InvoiceCreationJob.perform_later(
-        @checkout_session.to_json,
-        shop.id,
-        @user.id,
         @user.account.stripe_account['id'],
         @payment_transaction.id
       )
@@ -62,7 +59,8 @@ class OrderFulfillment
       Registration.create_with_360(
         account: @user.account,
         user: @user,
-        session: session
+        session: session,
+        payment_transaction: @payment_transaction
       )
       # user should also be added to group if he already had an account on 360Learning
       # and was not added to the group upon creation

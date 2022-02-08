@@ -171,9 +171,6 @@ RSpec.describe InvoiceCreationService do
       allow(Stripe::Checkout::Session).to receive(:list_line_items).and_return(line_items)
       allow(Stripe::Customer).to receive(:retrieve).and_return(stripe_customer)
       InvoiceCreationService.new(
-        checkout_session,
-        account.shop.id,
-        user.id,
         account.global_config.stripe_account['id'],
         payment_transaction.id
       )

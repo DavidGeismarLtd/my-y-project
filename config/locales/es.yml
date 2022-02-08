@@ -244,6 +244,13 @@ es:
       accepted_legal_notice_at: Aviso Legal
       first_name: Nombre de pila
       last_name: Apellido
+    payment_transaction:
+      user: Cliente
+      registrations: registros
+      total_amount_with_tax: Precio total
+      total_amount_without_tax: totales sin impuestos
+      total_amount_tax: Importe del impuesto
+      total_amount_discount: Descuento total
     registration:
       program_presenter: Programa
       user_id: Cliente

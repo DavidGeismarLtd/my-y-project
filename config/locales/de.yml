@@ -246,6 +246,13 @@ de:
       accepted_legal_notice_at: Impressum
       first_name: Vorname
       last_name: Nachname
+    payment_transaction:
+      user: Kunde
+      registrations: Anmeldungen
+      total_amount_with_tax: Gesamtpreis
+      total_amount_without_tax: Gesamt ohne Steuern
+      total_amount_tax: Steuerbetrag
+      total_amount_discount: Totaler Rabatt
     registration:
       program_presenter: Programm
       user_id: Klient

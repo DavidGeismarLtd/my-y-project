@@ -2,13 +2,13 @@ class InvoiceCreationService
   include StripeSupport
   attr_reader :checkout_session, :shop, :stripe_connected_account_id, :user
 
-  def initialize(checkout_session, shop_id, user_id, stripe_connected_account_id, payment_transaction_id)
-    @checkout_session = JSON.parse(checkout_session)
-    @user = User.find(user_id)
-    @account = @user.account
-    @shop = Shop.find(shop_id)
-    @stripe_connected_account_id = stripe_connected_account_id
+  def initialize(stripe_connected_account_id, payment_transaction_id)
     @payment_transaction = PaymentTransaction.find(payment_transaction_id)
+    @checkout_session = @payment_transaction.stripe_checkout_session
+    @user = @payment_transaction.user
+    @account = @payment_transaction.account
+    @shop = @payment_transaction.shop
+    @stripe_connected_account_id = stripe_connected_account_id
     Stripe.api_key = stripe_platform_secret_key(@account)
     @stripe_customer = Stripe::Customer.retrieve(
       @checkout_session['customer'],

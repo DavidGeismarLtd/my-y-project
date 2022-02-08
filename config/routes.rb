@@ -44,7 +44,8 @@ Rails.application.routes.draw do
     resources :tickets
     resources :managers
     resources :customers
-    resources :registrations
+    resources :registrations, except: [:index, :edit, :update]
+    resources :payment_transactions
     resources :pages
     resources :global_configs
     resources :app_styles
