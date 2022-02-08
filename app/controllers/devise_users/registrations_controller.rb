@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 class DeviseUsers::RegistrationsController < Devise::RegistrationsController
+  include TrackingHelper
   before_action :configure_sign_up_params, only: [:create]
   after_action :current_or_guest_user, only: :create
   # before_action :configure_account_update_params, only: [:update]
@@ -61,7 +62,7 @@ class DeviseUsers::RegistrationsController < Devise::RegistrationsController
 
   # The path used after sign up.
   def after_sign_up_path_for(_resource)
-    super
+    url_with_param(super, 'sign_up', 'success')
   end
 
   # The path used after sign up for inactive accounts.

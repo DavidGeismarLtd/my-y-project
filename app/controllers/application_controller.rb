@@ -2,6 +2,7 @@
 
 # application controller
 class ApplicationController < ActionController::Base
+  include TrackingHelper
   include PunditRescue
   include Pundit
   include TenantSetter
@@ -22,7 +23,7 @@ class ApplicationController < ActionController::Base
     if resource.manager? || resource.account_owner?
       stored_location_for(resource) || '/admin'
     else
-      super
+      url_with_param(super, 'sign_in', 'success')
     end
   end
 
