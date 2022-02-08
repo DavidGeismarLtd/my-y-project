@@ -248,6 +248,7 @@ pl:
       total_amount_without_tax: Razem bez podatków
       total_amount_tax: Wysokość podatku
       total_amount_discount: Całkowity rabat
+      created_at: Data
     registration:
       program_presenter: Program
       user_id: Klient

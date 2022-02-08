@@ -253,6 +253,7 @@ de:
       total_amount_without_tax: Gesamt ohne Steuern
       total_amount_tax: Steuerbetrag
       total_amount_discount: Totaler Rabatt
+      created_at: Date
     registration:
       program_presenter: Programm
       user_id: Klient

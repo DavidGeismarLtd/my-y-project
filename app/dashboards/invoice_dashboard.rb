@@ -23,7 +23,6 @@ class InvoiceDashboard < Administrate::BaseDashboard
   COLLECTION_ATTRIBUTES = %i[
     number
     pdf_record
-    user
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
@@ -31,7 +30,6 @@ class InvoiceDashboard < Administrate::BaseDashboard
   SHOW_PAGE_ATTRIBUTES = %i[
     number
     pdf_record
-    user
   ].freeze
 
   # COLLECTION_FILTERS

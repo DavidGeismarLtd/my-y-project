@@ -250,6 +250,7 @@ it:
       total_amount_without_tax: Totale senza tasse
       total_amount_tax: Ammontare della tassa
       total_amount_discount: Sconto totale
+      created_at: Data
     registration:
       program_presenter: Programma
       user_id: Cliente

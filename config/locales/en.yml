@@ -235,6 +235,7 @@ en:
       total_amount_without_tax: Total without taxes
       total_amount_tax: Tax amount
       total_amount_discount: Total Discount
+      created_at: Date
     registration:
       program_presenter: Program
       user_id: Client

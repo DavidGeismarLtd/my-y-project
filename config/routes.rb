@@ -52,7 +52,7 @@ Rails.application.routes.draw do
     resources :users
     resources :accounts
     resources :shops
-    resources :invoices
+    resources :invoices, except: [:index, :edit, :update, :destroy]
     resources :billing_details
     resources :payment_links
     resources :payment_links_products, only: [:show]

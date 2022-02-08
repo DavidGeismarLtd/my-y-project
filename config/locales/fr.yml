@@ -296,6 +296,7 @@ fr:
       total_amount_without_tax: Total HT
       total_amount_tax: Montant taxes
       total_amount_discount: Total Remise
+      created_at: Date
     registration:
       program_presenter: Parcours
       user_id: Client

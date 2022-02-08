@@ -19,6 +19,7 @@ class PaymentTransactionDashboard < Administrate::BaseDashboard
     total_amount_without_tax: Field::String,
     total_amount_tax: Field::String,
     total_amount_discount: Field::String,
+    invoice: Field::HasOne,
     created_at: Field::DateTime
   }.freeze
 
@@ -29,7 +30,6 @@ class PaymentTransactionDashboard < Administrate::BaseDashboard
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
     user
-    registrations
     total_amount_with_tax
     total_amount_without_tax
     total_amount_tax
@@ -41,6 +41,7 @@ class PaymentTransactionDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
     user
+    invoice
     registrations
     total_amount_with_tax
     total_amount_without_tax
