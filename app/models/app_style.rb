@@ -34,9 +34,9 @@ class AppStyle < ApplicationRecord
   include AppStyleConfig
   acts_as_tenant(:account)
   belongs_to :account
-  has_one_attached :app_logo
-  has_one_attached :app_logo_footer
-  has_one_attached :app_favicon
+  has_one_attached :app_logo, dependent: :detach
+  has_one_attached :app_logo_footer, dependent: :detach
+  has_one_attached :app_favicon, dependent: :detach
   validate :correct_app_logo_mime_type
   validate :check_record, on: :create # please not that validate in this case is singular
 

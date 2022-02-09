@@ -27,7 +27,7 @@ class Author < ApplicationRecord
   translates :headline, type: :string, fallback_proc: proc { ActsAsTenant.current_tenant.default_locale.to_sym }
   acts_as_tenant(:account)
   belongs_to :account
-  has_one_attached :avatar
+  has_one_attached :avatar, dependent: :detach
   has_many :programs, dependent: :nullify
   validates :first_name, :last_name, :bio, :email, presence: true
   validates_length_of :headline, maximum: 30, allow_blank: true

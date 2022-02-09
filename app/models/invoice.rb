@@ -47,7 +47,7 @@
 #  fk_rails_...  (user_id => users.id)
 #
 class Invoice < ApplicationRecord
-  has_one_attached :pdf_record
+  has_one_attached :pdf_record, dependent: :detach
   has_many :invoice_items, dependent: :destroy
   acts_as_tenant(:account)
   belongs_to :account

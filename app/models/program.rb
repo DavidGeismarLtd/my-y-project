@@ -57,8 +57,8 @@ class Program < ApplicationRecord
 
   has_and_belongs_to_many :arguments
 
-  has_one_attached :image_cover
-  has_one_attached :og_image
+  has_one_attached :image_cover, dependent: :detach
+  has_one_attached :og_image, dependent: :detach
   belongs_to :author, optional: true
   belongs_to :account
 
