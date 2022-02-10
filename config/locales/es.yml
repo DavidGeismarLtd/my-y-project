@@ -1,5 +1,8 @@
 ---
 es:
+  checkout:
+    errors:
+      stripe: Ha ocurrido un error, inténtalo de nuevo en unos momentos
   errors:
     messages:
       not_saved: No pudimos registrar su cuenta

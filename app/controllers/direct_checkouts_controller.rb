@@ -1,6 +1,5 @@
 class DirectCheckoutsController < ApplicationController
-  skip_before_action :authenticate_user!
-  before_action :set_checkout, only: :create
+  include CheckoutSupport
 
   def create
     authorize :checkout, :create?
@@ -15,7 +14,7 @@ class DirectCheckoutsController < ApplicationController
         @stripe_session = @checkout.stripe_session
       rescue Stripe::APIError => e
         Sentry.capture_exception(e)
-        flash[:error] = 'Une erreur est survenue, veuillez réessayer dans quelques instants'
+        flash[:error] = I18n.t('checkout.errors.stripe')
         redirect_to on_error_path and return
       end
     end
@@ -23,16 +22,6 @@ class DirectCheckoutsController < ApplicationController
   end
 
   private
-
-  def set_checkout
-    @checkout = CheckoutService.new(
-      continue_as_guest: params[:continue_as_guest],
-      customer: current_user || guest_user,
-      checkout_type: :direct_buy,
-      shop: current_shop,
-      session: session
-    )
-  end
 
   def checkout_params
     return [] unless params[:checkout].present?
@@ -45,14 +34,5 @@ class DirectCheckoutsController < ApplicationController
       params[:checkout]['session_id'] = session_id
     end
     [params[:checkout].permit(%i[product_id session_id]).to_h.symbolize_keys]
-  end
-
-  def on_error_path
-    return programs_path unless params[:checkout]['session_id']
-
-    session = Session.find(params[:checkout]['session_id'])
-    return program_path(session.program) if session
-
-    programs_path
   end
 end

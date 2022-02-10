@@ -1,5 +1,8 @@
 ---
 it:
+  checkout:
+    errors:
+      stripe: Si è verificato un errore, riprova tra qualche istante
   errors:
     messages:
       not_saved: Non siamo riusciti a registrare il tuo account

@@ -1,4 +1,7 @@
 en:
+  checkout:
+    errors:
+      stripe: 'An error has occurred, please try again in a few moments'
   errors:
     messages:
       not_saved: We were unable to register your account

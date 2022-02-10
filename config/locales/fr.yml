@@ -1,4 +1,7 @@
 fr:
+  checkout:
+    errors:
+      stripe: 'Une erreur est survenue, veuillez réessayer dans quelques instants'
   errors:
     messages:
       not_saved: Nous n'avons pas pu enregistrer votre compte

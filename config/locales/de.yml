@@ -1,5 +1,8 @@
 ---
 de:
+  checkout:
+    errors:
+      stripe: Ein Fehler ist aufgetreten, bitte versuchen Sie es in einigen Augenblicken erneut
   errors:
     messages:
       not_saved: Wir konnten Ihr Konto nicht registrieren

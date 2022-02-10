@@ -1,5 +1,8 @@
 ---
 pl:
+  checkout:
+    errors:
+      stripe: Wystąpił błąd, spróbuj ponownie za chwilę
   errors:
     messages:
       not_saved: Nie mogliśmy zarejestrować Twojego konta
