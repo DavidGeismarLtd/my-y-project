@@ -11,7 +11,13 @@ class DirectCheckoutsController < ApplicationController
       redirect_to new_user_registration_path(checkout_type: 'direct', checkout: checkout_params.first) and return
     when :ready_to_checkout
       session["direct_buy_#{current_tenant.id}"] = checkout_params.to_a
-      @stripe_session = @checkout.stripe_session
+      begin
+        @stripe_session = @checkout.stripe_session
+      rescue Stripe::APIError => e
+        Sentry.capture_exception(e)
+        flash[:error] = 'Une erreur est survenue, veuillez réessayer dans quelques instants'
+        redirect_to on_error_path and return
+      end
     end
     render 'checkouts/checkout'
   end
@@ -39,5 +45,14 @@ class DirectCheckoutsController < ApplicationController
       params[:checkout]['session_id'] = session_id
     end
     [params[:checkout].permit(%i[product_id session_id]).to_h.symbolize_keys]
+  end
+
+  def on_error_path
+    return programs_path unless params[:checkout]['session_id']
+
+    session = Session.find(params[:checkout]['session_id'])
+    return program_path(session.program) if session
+
+    programs_path
   end
 end

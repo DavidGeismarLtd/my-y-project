@@ -15,6 +15,7 @@ class CheckoutService
   end
 
   def stripe_session
+    raise Stripe::APIError
     StripeSessionsCreator.new(
       user: @customer,
       account: @customer.account,
