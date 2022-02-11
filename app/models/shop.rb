@@ -38,6 +38,14 @@ class Shop < ApplicationRecord
     end
   end
 
+  def update_revenue(amount_received, application_fee_amount)
+    update(
+      total_revenue: total_revenue + amount_received,
+      current_month_revenue: current_month_summed_transactions,
+      total_application_fee_amount: total_application_fee_amount + application_fee_amount
+    )
+  end
+
   def current_month_summed_transactions
     now = Time.now
 

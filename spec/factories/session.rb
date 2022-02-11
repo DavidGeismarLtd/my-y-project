@@ -3,6 +3,17 @@ FactoryBot.define do
     association :program
     association :account
 
+    trait :with_group_item do
+      after(:create) do |session|
+        create(
+          :group_item,
+          account: session.accout,
+          item_type: 'Session',
+          item_id: session.id
+        )
+      end
+    end
+
     trait :with_future_start_date_and_end_date do
       lms_data do
         {

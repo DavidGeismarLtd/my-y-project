@@ -44,7 +44,7 @@ class Registration < ApplicationRecord
   end
 
   def self.create_with_360(args)
-    create(args).tap do |registration|
+    create!(args).tap do |registration|
       registration.add_user_to_session
     end
   end

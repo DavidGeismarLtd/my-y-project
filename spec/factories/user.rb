@@ -13,5 +13,9 @@ FactoryBot.define do
     trait :is_guest do
       guest { true }
     end
+
+    trait :customer do
+      type { 'Customer' }
+    end
   end
 end
