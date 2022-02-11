@@ -49,7 +49,9 @@
       <div class="mt-1">
         <%= f.text_area :message, rows: 7, required: true, class: "py-3 px-4 block w-full shadow-sm text-gray-900 focus:ring-indigo-500 focus:border-indigo-500 border border-gray-300 border-solid border-2 rounded-md"%>
       </div>
+      <div class='w-full text-black text-xs p-1'><%= raw I18n.t('views.callback_modal.form.info', privacy_policy_url: privacy_policy_url, account_name: current_tenant.human_name) %></div>
     </div>
+
     <div class="sm:col-span-2 sm:flex sm:justify-end">
       <%= f.submit I18n.t("views.contact.submit"), class: 'mt-2 cursor-pointer w-full inline-flex items-center justify-center px-6 py-3 border border-transparent rounded-md shadow-sm text-base font-medium btn-primary focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:w-auto' %>
     </div>

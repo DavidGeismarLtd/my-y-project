@@ -543,7 +543,7 @@ en:
       title: Contact form
       subtitle: We will come back to you as soon as possible.
       form:
-        info: By submitting this form, you agree that your data will be used by %{account_name} to contact you and offer you our training offers.<br/> <a href=%{privacy_policy_url}>Learn more about management of your data and your rights.</a>
+        info: By submitting this form, you agree that your data may be used by %{account_name} to contact you and offer you our training offers.<br/> <a class='font-bold' href=%{privacy_policy_url}>Learn more about management of your data and your rights.</a>
         first_name: First name
         last_name: Name
         phone_number: Phone

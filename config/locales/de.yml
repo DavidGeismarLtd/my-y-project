@@ -943,7 +943,7 @@ de:
       title: Kontakt Formular
       subtitle: Wir werden uns so schnell wie möglich bei Ihnen melden.
       form:
-        info: Durch das Absenden dieses Formulars erklären Sie sich damit einverstanden, dass Ihre Daten von %{account_name} verwendet werden, um Sie zu kontaktieren und Ihnen unsere Schulungsangebote anzubieten.<br/> <a href=%{privacy_policy_url}>Erfahren Sie mehr über die Verwaltung Ihrer Daten und Ihre Rechte.</a>
+        info: Durch das Absenden dieses Formulars erklären Sie sich damit einverstanden, dass Ihre Daten von %{account_name} verwendet werden, um Sie zu kontaktieren und Ihnen unsere Schulungsangebote anzubieten.<br/> <a class='font-bold' href=%{privacy_policy_url}>Erfahren Sie mehr über die Verwaltung Ihrer Daten und Ihre Rechte.</a>
         first_name: Vorname
         last_name: Name
         phone_number: Telefon
