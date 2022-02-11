@@ -10,6 +10,7 @@ document.addEventListener("turbolinks:load", () => {
     const modal = document.getElementById(targetId)
     body.style.height = '100vh';
     body.style.overflowY = 'hidden';
+    body.classList.add('active-modal');
     modal.classList.remove('hidden');
   }
   Array.from(modalOpenElements).forEach(function(element) {
@@ -21,6 +22,7 @@ document.addEventListener("turbolinks:load", () => {
     body.style.top = '';
     body.style.height = '';
     body.style.overflowY = '';
+    body.classList.remove('active-modal');
     element.closest('.modal').classList.add('hidden');
   }
   const modalCloseElements = document.getElementsByClassName('close-modal')
