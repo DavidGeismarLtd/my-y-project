@@ -1,18 +1,20 @@
-<%= render layout: 'shared/modal', locals: { modal_id: "program-callback-modal", modal_layout_klasses: 'callback-modal-background-color  text-white' } do %>
-  <div class="h-full mx-auto flex flex-col justify-around max-w-md">
-     <div>
-        <h2 class="heading3 mb-6 text-white"><%= I18n.t('views.callback_modal.title') %></h2>
-        <p class='mb-12 text-white'><%= I18n.t('views.callback_modal.subtitle') %></p>
-        <%= form_with local: true, model: ticket, class: "mb-12 text-center text-gray-900" do |f| %>
-          <%= f.text_field :last_name, placeholder: I18n.t('views.callback_modal.form.last_name'), required: true, class: "form-field" %>
-          <%= f.text_field :first_name, placeholder: I18n.t('views.callback_modal.form.first_name'), required: true, class: "form-field" %>
-          <%= f.text_field :email, placeholder: I18n.t('views.callback_modal.form.email'), required: true, class: "form-field" %>
-          <%= f.text_field :phone_number, placeholder: I18n.t('views.callback_modal.form.phone_number'), class: "form-field" %>
-          <%= f.text_area :message, placeholder: I18n.t('views.callback_modal.form.message'), required: true, class: "form-field mb-8", style: 'color: black;' %>
-          <%= f.hidden_field :program_id, value: program_id ,class: "form-field mb-8" %>
-          <%= f.submit I18n.t('views.callback_modal.form.submit'), class: 'btn btn-primary' %>
-        <% end %>
-      </div>
+<%= render layout: 'shared/modal', locals: { modal_id: "program-callback-modal", modal_layout_klasses: 'text-white bg-opacity-75 bg-black' } do %>
+  <div class="w-full md:mx-auto flex flex-col max-w-md callback-modal-background-color p-8 md:p-12 rounded-md relative">
+    <div class= "absolute cursor-pointer close-modal top-0 right-0 p-1">
+      <i class="fas fa-times text-2xl text-white"></i>
+    </div>
+    <h2 class="heading3 mb-2 text-white"><%= I18n.t('views.callback_modal.title') %></h2>
+    <p class='mb-4 text-white'><%= I18n.t('views.callback_modal.subtitle') %></p>
+    <%= form_with local: true, model: ticket, class: "mb-4 text-center text-gray-900" do |f| %>
+      <%= f.text_field :last_name, placeholder: I18n.t('views.callback_modal.form.last_name'), required: true, class: "form-field" %>
+      <%= f.text_field :first_name, placeholder: I18n.t('views.callback_modal.form.first_name'), required: true, class: "form-field" %>
+      <%= f.text_field :email, placeholder: I18n.t('views.callback_modal.form.email'), required: true, class: "form-field" %>
+      <%= f.text_field :phone_number, placeholder: I18n.t('views.callback_modal.form.phone_number'), class: "form-field" %>
+      <%= f.text_area :message, placeholder: I18n.t('views.callback_modal.form.message'), required: true, class: "form-field mb-4", style: 'color: black;' %>
+      <%= f.hidden_field :program_id, value: program_id %>
+      <%= f.submit I18n.t('views.callback_modal.form.submit'), class: 'btn btn-primary' %>
+    <% end %>
+    <span class='text-white text-xs'><%= raw I18n.t('views.callback_modal.form.info', privacy_policy_url: privacy_policy_url, account_name: current_tenant.human_name) %></span>
   </div>
 <% end %>
 

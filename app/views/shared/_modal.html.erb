@@ -1,8 +1,7 @@
-<div id="<%= modal_id %>" class="modal hidden top-0 left-0 bottom-0 right-0 z-50 fixed p-8 pt-20 <%= modal_layout_klasses %>">
-  <div style="right: 2rem;" class= "absolute cursor-pointer close-modal">
-    <%= svg_icon('cross', 'h-6 w-8 lg:h-12 lg:w-12 text-gray-700 stroke-current') %>
+<div id="<%= modal_id %>" class="modal hidden top-0 left-0 bottom-0 right-0 z-50 fixed md:p-8 md:pt-20 <%= modal_layout_klasses %>">
+  <div class="h-full flex items-center justify-center">
+    <%= yield %>
   </div>
-  <%= yield %>
 </div>
 <% content_for :head do %>
   <%= javascript_pack_tag('modal', 'data-turbolinks-track': 'reload') %>

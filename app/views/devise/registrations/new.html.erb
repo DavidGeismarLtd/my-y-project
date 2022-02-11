@@ -21,11 +21,11 @@
         <%= link_to 'Continue As guest', guest_checkout_path, class: 'btn btn-tertiary mt-8' %>
       <% end %>
    <% end %>
-    <!-- <div class='text-sm text-center mt-2'> -->
-      <%# I18n.t("devise.registration.accept_terms") %>
-      <%# link_to I18n.t("devise.registration.terms_of_use"), terms_path, class: 'font-bold' %>
-      <%# I18n.t("devise.registration.and") %>
-      <%# link_to I18n.t("views.privacy_policy"), privacy_policy_path, class: 'font-bold' %>
-    <!-- </div> -->
+    <div class='text-sm text-center'>
+      <%= I18n.t("devise.registration.accept_terms") %>
+      <%= link_to I18n.t("devise.registration.terms_of_use"), terms_path, class: 'font-bold' %>
+      <%= I18n.t("devise.registration.and") %>
+      <%= link_to I18n.t("views.privacy_policy"), privacy_policy_path, class: 'font-bold' %>
+    </div>
     <%= render "devise/shared/links" %>
 </div>

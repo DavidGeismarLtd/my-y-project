@@ -21,7 +21,7 @@ document.addEventListener("turbolinks:load", () => {
     body.style.top = '';
     body.style.height = '';
     body.style.overflowY = '';
-    element.parentElement.classList.add('hidden');
+    element.closest('.modal').classList.add('hidden');
   }
   const modalCloseElements = document.getElementsByClassName('close-modal')
   // document.addEventListener("keyup", (event) => {

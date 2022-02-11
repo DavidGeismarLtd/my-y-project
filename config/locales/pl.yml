@@ -929,7 +929,7 @@ pl:
       title: Formularz kontaktowy
       subtitle: Wrócimy do Ciebie tak szybko, jak to możliwe.
       form:
-        first_name: Imię
+        info: Przesyłając ten formularz, zgadzasz się, że Twoje dane będą wykorzystywane przez %{account_name} do kontaktowania się z Tobą i oferowania Ci naszych ofert szkoleniowych.<br/> <a href=%{privacy_policy_url}>Dowiedz się więcej o zarządzaniu Twoimi danymi i Twoimi prawa.</a>
         last_name: Nazwa
         phone_number: Telefon
         email: E-mail

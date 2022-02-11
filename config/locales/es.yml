@@ -936,6 +936,7 @@ es:
       title: Formulario de contacto
       subtitle: Nos pondremos en contacto contigo lo antes posible.
       form:
+        info: Al enviar este formulario, acepta que %{account_name} utilizará sus datos para contactarlo y ofrecerle nuestras ofertas de capacitación.<br/> <a href=%{privacy_policy_url}>Obtenga más información sobre la administración de sus datos y su derechos.</a>
         first_name: Nombre de pila
         last_name: Nombre
         phone_number: Teléfono
