@@ -770,7 +770,7 @@ fr:
     authorizing: 'Vous autorisez:'
     required: Les cookies strictement necessaire (requis)
     performance: Les cookies de mesure de performance
-    featured: Les cookies de fonctionnalités
+    features: Les cookies de fonctionnalités
     personnalization: Les cookies de personnalisation
     advertizing: Les cookies de publicitaire
     save: Enregistrer
