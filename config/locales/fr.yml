@@ -674,8 +674,8 @@ fr:
       next_session_tag: Prochaine session le
       upcoming_tag: À venir
       index:
-        filter_by_language: 'Filtrer par langues :'
-        filter_by_skill: 'Filtrer par compétences :'
+        filter_by_language: 'Filtrer par langues'
+        filter_by_skill: 'Filtrer par compétences'
         featured_category: 'Formations %{category}'
         featured_language: 'Formations en'
         admin:
