@@ -120,6 +120,7 @@ de:
       font_css_rule: CSS-Regel (Schriftfamilie)
       font_href: Tippfehler-Link
     global_config:
+      google_tag_manager_container_id: GTM container id
       send_customer_confirmation_email: Kundenbestätigungs-E-Mail senden
       maintenance_message: Wartungsmeldung
       maintenance_mode: Wartungsmodus

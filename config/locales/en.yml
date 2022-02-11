@@ -103,6 +103,7 @@ en:
       font_css_rule: Css rule (font-family)
       font_href: Typo link
     global_config:
+      google_tag_manager_container_id: GTM container id
       send_customer_confirmation_email: Send customer confirmation email
       maintenance_message: Maintenance message
       maintenance_mode: Maintenance Mode

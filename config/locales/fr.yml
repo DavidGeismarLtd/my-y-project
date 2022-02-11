@@ -159,6 +159,7 @@ fr:
       font_css_rule: Valeur règle css (font-family)
       font_href: Lien typo
     global_config:
+      google_tag_manager_container_id: GTM container id
       send_customer_confirmation_email: Email de confirmation du compte client
       maintenance_message: Message de maintenance
       maintenance_mode: Mode maintenance
