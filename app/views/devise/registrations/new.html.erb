@@ -12,7 +12,7 @@
         <%= render "devise/shared/error_messages", resource: resource %>
           <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "field form-field border-gray-300 tracking-wide px-5 py-3", placeholder: I18n.t('views.devise.registrations.new.email')  %>
           <%= f.password_field :password, autocomplete: "new-password", class: "field form-field border-gray-300 tracking-wide px-5 py-3", placeholder: I18n.t('views.devise.registrations.new.password')   %>
-          <%= f.submit  I18n.t('views.devise.registrations.new.create_account'), class: "actions btn btn-primary  inline-block mb-8 w-full" %>
+          <%= f.submit  I18n.t('views.devise.registrations.new.create_account'), class: "actions btn btn-primary  inline-block w-full #{current_tenant.guest_checkout ? 'mb-8' : 'mb-2'}"  %>
       <% end %>
    </div>
    <% if current_tenant.guest_checkout %>
