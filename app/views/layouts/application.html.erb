@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="fr" class='h-full'>
   <head>
-    <% if current_tenant.yunoo_google_tag_manager_container_id.present? %>
+    <%
+    <% if current_tenant.yunoo_google_tag_manager_container_id.present? && performance_cookies_accepted??%>
       <!-- Google Tag Manager -->
       <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
         new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -10,6 +11,18 @@
       })(window,document,'script','dataLayer',"<%= current_tenant.yunoo_google_tag_manager_container_id %>");</script>
       <!-- End Google Tag Manager -->
     <% end %>
+
+    <% if current_tenant.google_tag_manager_container_id.present? && performance_cookies_accepted? %>
+      <!-- Google Tag Manager -->
+      <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer',"<%= current_tenant.google_tag_manager_container_id %>");</script>
+      <!-- End Google Tag Manager -->
+    <% end %>
+
+
     <meta charset="UTF-8">
     <title><%= yield(:title).present? ?  yield(:title) : default_title %></title>
     <meta name="description" content="<%= yield(:description).present? ?  yield(:description) : default_description %>"/>

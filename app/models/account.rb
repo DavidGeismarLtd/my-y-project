@@ -5,7 +5,7 @@
 # Table name: accounts
 #
 #  id                                    :bigint           not null, primary key
-#  domain                                :string           default("lvh.me")
+#  domain                                :string           default("yunoo.io")
 #  email                                 :string
 #  human_name                            :string
 #  name                                  :string
@@ -65,8 +65,7 @@ class Account < ApplicationRecord
   has_many :managers, dependent: :destroy
   delegate :app_logo, to: :app_style
   has_one :billing_detail, dependent: :destroy
-  delegate :lms_client, :google_analytics_account_id, :google_analytics_measurement_id,
-           :stripe_account, :maintenance_mode, :maintenance_message, :languages,
+  delegate :lms_client, :stripe_account, :maintenance_mode, :maintenance_message, :languages,
            :available_languages_codes, :default_locale, :backoffice_language, :available_languages,
            :guest_checkout, to: :global_config
 

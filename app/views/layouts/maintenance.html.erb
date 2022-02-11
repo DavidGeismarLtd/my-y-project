@@ -21,26 +21,6 @@
     <%= javascript_pack_tag 'application', 'data-turbolinks-track': 'reload' %>
     <%= javascript_pack_tag 'flash', 'data-turbolinks-track': 'reload' %>
     <%= javascript_pack_tag 'swiper', 'data-turbolinks-track': 'reload' %>
-    <% if current_tenant.google_analytics_account_id.present? && current_tenant.google_analytics_measurement_id.present? %>
-      <!-- Global site tag (gtag.js) - Google Analytics for customer -->
-      <script async src="https://www.googletagmanager.com/gtag/js?id=<%= current_tenant.google_analytics_account_id %>"></script>
-      <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', '<%= current_tenant.google_analytics_measurement_id %>' );
-      </script>
-    <% end %>
-    <% if current_tenant.yunoo_google_analytics_measurement_id.present? %>
-      <!-- Global site tag (gtag.js) - Google Analytics for yunoo -->
-      <script async src="https://www.googletagmanager.com/gtag/js?id=<%= current_tenant.yunoo_google_analytics_measurement_id %>"></script>
-      <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', '<%= current_tenant.yunoo_google_analytics_measurement_id %>' );
-      </script>
-    <% end %>
     <%= yield :head %>
     <script src="https://kit.fontawesome.com/d42c90e7ee.js" crossorigin="anonymous"></script>
   </head>

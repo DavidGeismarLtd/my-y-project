@@ -17,8 +17,7 @@
 #  stripe_account                   :jsonb            not null
 #  stripe_account_link              :jsonb            not null
 #  account_id                       :bigint           not null
-#  google_analytics_account_id      :string
-#  google_analytics_measurement_id  :string
+#  google_tag_manager_container_id  :string
 #
 # Indexes
 #
