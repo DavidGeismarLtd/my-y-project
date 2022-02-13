@@ -9,9 +9,8 @@
 
 # TODO: should be completely rethought to handle product session and default product
 class OrderFulfillment
-  def initialize(checkout_session:, stripe_event:, payment_transaction:, user:)
+  def initialize(checkout_session:, payment_transaction:, user:)
     @checkout_session = checkout_session
-    @stripe_event = stripe_event
     @payment_transaction = payment_transaction
     @user = user
   end

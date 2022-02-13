@@ -11,13 +11,15 @@
 #  updated_at              :datetime         not null
 #  account_id              :bigint           not null
 #  shop_id                 :bigint           not null
+#  stripe_event_id         :bigint
 #  user_id                 :bigint
 #
 # Indexes
 #
-#  index_payment_transactions_on_account_id  (account_id)
-#  index_payment_transactions_on_shop_id     (shop_id)
-#  index_payment_transactions_on_user_id     (user_id)
+#  index_payment_transactions_on_account_id       (account_id)
+#  index_payment_transactions_on_shop_id          (shop_id)
+#  index_payment_transactions_on_stripe_event_id  (stripe_event_id) UNIQUE
+#  index_payment_transactions_on_user_id          (user_id)
 #
 # Foreign Keys
 #
@@ -29,6 +31,7 @@ class PaymentTransaction < ApplicationRecord
   belongs_to :account
   belongs_to :shop
   belongs_to :user
+  belongs_to :stripe_event
   has_one :invoice, dependent: :destroy
   has_many :registrations, dependent: :nullify
 

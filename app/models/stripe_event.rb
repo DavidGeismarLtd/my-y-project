@@ -22,4 +22,6 @@
 class StripeEvent < ApplicationRecord
   acts_as_tenant(:account)
   belongs_to :account
+  validates :stripe_event_id, uniqueness: true
+  has_one :payment_transaction
 end

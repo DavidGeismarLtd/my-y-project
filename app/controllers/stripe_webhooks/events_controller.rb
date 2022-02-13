@@ -39,8 +39,9 @@ module StripeWebhooks
       )
       raise EventAlreadyProcessedError, "event_id: #{event['id']}" if stripe_event.present?
 
-      stripe_event = StripeEvent.create(
-        stripe_event_id: event['id'],
+      stripe_event = StripeEvent.create!(
+        account_id: event.data.object.metadata.account_id,
+        stripe_event_id: event.id,
         data: event
       )
 
@@ -59,6 +60,7 @@ module StripeWebhooks
           user: user,
           shop: shop,
           amount: payment_intent.amount,
+          stripe_event: stripe_event,
           application_fee_amount: payment_intent.application_fee_amount,
           stripe_payment_intent: payment_intent,
           stripe_checkout_session: @checkout_session
@@ -66,7 +68,6 @@ module StripeWebhooks
         update_shop(shop, @checkout_session.amount_total, payment_intent.application_fee_amount)
         OrderFulfillment.perform(
           checkout_session: @checkout_session,
-          stripe_event: stripe_event,
           payment_transaction: pt,
           user: user
         )

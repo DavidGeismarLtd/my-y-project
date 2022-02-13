@@ -16,6 +16,7 @@
 #  index_registrations_on_account_id              (account_id)
 #  index_registrations_on_payment_transaction_id  (payment_transaction_id)
 #  index_registrations_on_session_id              (session_id)
+#  index_registrations_on_session_id_and_user_id  (session_id,user_id) UNIQUE
 #  index_registrations_on_user_id                 (user_id)
 #
 # Foreign Keys
