@@ -37,7 +37,7 @@
 # Indexes
 #
 #  index_invoices_on_account_id              (account_id)
-#  index_invoices_on_payment_transaction_id  (payment_transaction_id)
+#  index_invoices_on_payment_transaction_id  (payment_transaction_id) UNIQUE
 #  index_invoices_on_user_id                 (user_id)
 #
 # Foreign Keys
