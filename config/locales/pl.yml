@@ -858,10 +858,8 @@ pl:
         !
       cta: Kurs dostępu
       important_informations: Ważny
-      about_training: Będziesz śledzić swój kurs na naszej partnerskiej platformie
-        360Learning. Możesz połączyć się z 360Learning za pomocą loginu i hasła, które
-        otrzymałeś e-mailem, lub bezpośrednio, klikając przycisk "Przestrzeń pedagogiczna"
-        w panelu nawigacyjnym.
+      about_training: Będziesz śledzić swój kurs na naszej platformie e-learningowej. Możesz połączyć się ze swoją przestrzenią e-learningową za pomocą loginu i hasła, które otrzymałeś e-mailem, lub
+         bezpośrednio, klikając przycisk „Przestrzeń pedagogiczna” w panelu nawigacyjnym.
       support: Wsparcie
       support_details: Jeśli masz jakiekolwiek problemy ze swoim szkoleniem, możesz skontaktować się z nami za pośrednictwem naszej <a href=%{contact_page_path}>strony kontaktowej<a/>.
     cart:

@@ -872,10 +872,8 @@ de:
       subtitle: Ihre Zahlung war erfolgreich und Sie können bald mit Ihrem Kurs beginnen!
       cta: Zugang zum Kurs
       important_informations: Wichtig
-      about_training: Sie verfolgen Ihren Kurs auf unserer Partnerplattform 360Learning.
-        Sie können sich mit 360Learning verbinden, indem Sie Ihren Benutzernamen und
-        Ihr Passwort verwenden, die Ihnen per E-Mail zugesandt wurden, oder direkt
-        durch Klicken auf die Schaltfläche "Pädagogischer Bereich" in Ihrem Navigationsbereich.
+      about_training: Sie verfolgen Ihren Kurs auf unserer E-Learning-Plattform. Sie können sich mit Ihrem Login und Passwort, das Ihnen per E-Mail zugesandt wurde, mit Ihrem E-Learning-Bereich verbinden, oder
+         direkt durch Klicken auf die Schaltfläche "Pädagogischer Raum" in Ihrem Navigationsbereich.
       support: Unterstützung
       support_details: Wenn Sie Probleme mit Ihrem Training haben, können Sie uns über unsere <a href=%{contact_page_path}>Kontaktseite<a/> kontaktieren.
     cart:

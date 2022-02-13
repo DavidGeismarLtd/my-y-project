@@ -865,10 +865,8 @@ es:
       subtitle: "¡Tu pago fue exitoso y podrás comenzar tu curso pronto!"
       cta: Curso de acceso
       important_informations: Importante
-      about_training: Seguirás tu curso en nuestra plataforma de socios 360Learning.
-        Puede conectarse a 360Learning utilizando su nombre de usuario y contraseña
-        que le enviaron por correo electrónico, o directamente haciendo clic en el
-        botón "Espacio pedagógico" en su panel de navegación.
+      about_training: Seguirás tu curso en nuestra plataforma de e-learning. Puede conectarse a su espacio de aprendizaje electrónico utilizando el nombre de usuario y la contraseña que se le enviaron por correo electrónico, o
+         directamente haciendo clic en el botón "Espacio pedagógico" en su panel de navegación.
       support: Apoyo
       support_details: Si tiene algún problema con su capacitación, puede comunicarse con nosotros a través de nuestra <a href=%{contact_page_path}>página de contacto<a/>.
     cart:

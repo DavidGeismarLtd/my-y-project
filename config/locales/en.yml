@@ -474,7 +474,7 @@ en:
       subtitle: Your payment was successfull and you will be able to start your course soon !
       cta: Access course
       important_informations: Important
-      about_training: You will follow your course on our partner platform 360Learning. You can connect to 360Learning by using your login and password that were sent to you by email, or
+      about_training: You will follow your course on our e-learning platform. You can connect to your e-learning space by using your login and password that were sent to you by email, or
         directly by clicking on the button "Pedagogical space" on your navigation panel.
       support: Support
       support_details: If you have any issues with your training, you can contact us via our <a href=%{contact_page_path}>contact page<a/>.

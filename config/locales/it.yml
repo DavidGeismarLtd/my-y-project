@@ -865,10 +865,8 @@ it:
         tuo corso!
       cta: Accesso al corso
       important_informations: Importante
-      about_training: Seguirai il tuo corso sulla nostra piattaforma partner 360Learning.
-        Puoi connetterti a 360Learning utilizzando login e password che ti sono stati
-        inviati via email, oppure direttamente cliccando sul pulsante "Spazio pedagogico"
-        sul tuo pannello di navigazione.
+      about_training: Seguirai il tuo corso sulla nostra piattaforma e-learning. Puoi connetterti al tuo spazio e-learning utilizzando il login e la password che ti sono stati inviati via e-mail, oppure
+         direttamente cliccando sul pulsante "Spazio pedagogico" del tuo pannello di navigazione.
       support: Supporto
       support_details: In caso di problemi con la tua formazione, puoi contattarci tramite la nostra <a href=%{contact_page_path}>pagina dei contatti<a/>.
     cart:
