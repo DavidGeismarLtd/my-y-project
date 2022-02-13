@@ -13,7 +13,7 @@
     <%= link_to I18n.t('views.devise.shared.links.forgot_password'), new_password_path(resource_name), class: "link" %><br />
   <% end %>
 
-  <%- if devise_mapping.confirmable? && controller_name != 'confirmations' %>
+  <%- if devise_mapping.confirmable? && controller_name != 'confirmations' && current_tenant.send_customer_confirmation_email %>
     <%= link_to I18n.t('views.devise.shared.links.not_received_confirmation_email'), new_confirmation_path(resource_name) %><br />
   <% end %>
 
