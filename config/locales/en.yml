@@ -585,6 +585,7 @@ en:
         buy_now_cta: Buy now
         recommendation: Another course that you might find interesting
         recommendations: Other courses that you might find interesting
+        access_course: Access course
         session_selectable_cta: OPEN SESSIONS
         callback_cta: Request details
         description: In a few words

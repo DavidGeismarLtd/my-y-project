@@ -30,7 +30,7 @@ class Registration < ApplicationRecord
   belongs_to :session
   belongs_to :account
   belongs_to :payment_transaction
-  delegate :program, to: :session, allow_nil: true
+  has_one :program, through: :session
   validates :user, presence: true
   validates :session, presence: true
 

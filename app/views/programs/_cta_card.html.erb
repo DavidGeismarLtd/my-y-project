@@ -38,12 +38,22 @@
         <% end %>
       </div>
       <div class="z-10 relative">
-        <div class='mb-4'>
-          <%= program.cart_cta(session["cart_#{current_tenant.id}"]) %>
-        </div>
-        <div>
-          <%= program.program_cta('inline-block mb-4', 'buy-cta-desktop', cart_has_product) %>
-        </div>
+        <% if current_user&.is_registered_in_program(program) %>
+          <div class='mb-4'>
+            <%= link_to(
+                I18n.t("views.programs.show.access_course"),
+                current_user&.registration_for_program(program)&.session&.lms_access_url,
+                class: 'btn btn-primary', target: '_blank'
+              ) %>
+          </div>
+        <% else %>
+          <div class='mb-4'>
+            <%= program.cart_cta(session["cart_#{current_tenant.id}"]) %>
+          </div>
+          <div>
+            <%= program.program_cta('inline-block mb-4', 'buy-cta-desktop', cart_has_product) %>
+          </div>
+        <% end %>
         <a href='#' data-target-id="program-callback-modal" class="open-modal text-color-gradient-bg inline-block w-full text-center text-2xl"><%= I18n.t('views.programs.show.callback_cta') %></a>
       </div>
     </div>
