@@ -22,13 +22,14 @@ jobs:
     env:
       app-dir: ./
       RAILS_ENV: test
-      POSTGRES_HOST: localhost
-      POSTGRES_PORT: 5432
-      POSTGRES_PASSWORD: postgres
-      POSTGRES_USER: postgres
+      CLOUDINARY_URL: cloudinary://test_url
+      DB_PORT: 5432
+      DB_PASSWORD: password
       AWS_ACCESS_KEY_ID: test_access_key_id
       AWS_SECRET_ACCESS_KEY: test_secret_access_key
       STRIPE_PLATFORM_TEST_SECRET_KEY: test_key
+      SECRET_KEY_BASE: secret_key_base
+      LOCKBOX_MASTER_KEY: 847f8756bad420dbeb1fc17f114d3615d0a073c0be564593ae04f3c9bcee0778
     steps:
       - name: Checkout code
         uses: actions/checkout@v2

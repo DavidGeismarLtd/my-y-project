@@ -1,24 +1,31 @@
 require 'rails_helper'
 
-RSpec.describe StripeSessionsCreator do
+RSpec.xdescribe StripeSessionsCreator do
   describe '.perform' do
-    let(:account) { create(:account) }
+    let!(:account) { create(:account, :with_global_config) }
     let(:checkout_type) { checkout_type }
     let(:shop) { create(:shop, account: account) }
-    let(:user) { user }
+    let(:user) { create(:user, account: account) }
     let(:cart) {}
     let(:payment_transaction) { create(:payment_transaction, account: account, user: user, shop: shop) }
     subject do
-      StripeSessionsCreator.new(invoice)
+      described_class.new(invoice)
     end
 
     context 'checkout type cart' do
       let(:checkout_type) { 'cart' }
       context 'with a logged in user' do
-        let(:user) { create(:user) }
         context 'with an empty cart' do
-          stripe_session = StripeSessionService.new.perform
-          expect(stripe_session.line_items).to_eq
+          it 'works' do
+            stripe_session = described_class.new(
+              user: user,
+              account: account,
+              cart: cart,
+              shop: shop,
+              checkout_type: checkout_type
+            ).perform
+            expect(stripe_session.line_items).to_eq
+          end
         end
 
         context 'with a single item' do

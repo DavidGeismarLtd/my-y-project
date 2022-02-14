@@ -76,7 +76,7 @@ RSpec.describe InvoiceCreationService do
         'payment_method_options' => {},
         'billing_address_collection' => nil,
         'shipping_address_collection' => nil
-      }.to_json
+      }
     end
 
     let(:user) do
@@ -91,7 +91,8 @@ RSpec.describe InvoiceCreationService do
         :payment_transaction,
         account: account,
         shop: account.shop,
-        user: user
+        user: user,
+        stripe_checkout_session: checkout_session
       )
     end
 

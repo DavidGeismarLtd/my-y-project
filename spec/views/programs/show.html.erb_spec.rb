@@ -1,5 +1,6 @@
 require 'rails_helper'
 require 'spec_helper'
+
 describe 'programs/show.html.erb' do
   let(:program) do
     create(
@@ -14,12 +15,18 @@ describe 'programs/show.html.erb' do
   let(:account) do
     create(
       :account,
+      :with_global_config,
       :with_active_premium_plan,
       :with_shop,
       subdomain: 'test-0'
     )
   end
   before do
+    ActsAsTenant.current_tenant = account
+    assign(
+      :ticket,
+      Ticket.new
+    )
     assign(
       :program,
       program
@@ -58,34 +65,6 @@ describe 'programs/show.html.erb' do
       it 'renders the next session tag' do
         expect(rendered).to have_css('.next-session')
       end
-    end
-  end
-
-  context 'program is upcoming status' do
-    let(:program) do
-      create(
-        :program,
-        :upcoming,
-        :with_product,
-        :with_future_start_date_sessions,
-        upcoming_date: Date.new(1989, 12, 12),
-        session_subscription_mode: session_subscription_mode,
-        account: account
-      ).decorate
-    end
-    let(:session_subscription_mode) { 'sliding' }
-    context 'program has no upcoming date' do
-      it 'should show the upcoming tag' do
-        expect(rendered).to have_css('.upcoming-tag')
-      end
-    end
-    context 'program has an upcoming date' do
-      it 'should show the upcoming date' do
-        expect(rendered).to have_selector('.upcoming-tag', text: l(Date.new(1989, 12, 12), format: '%d. %b %Y'))
-      end
-    end
-    context 'program has a session in the future' do
-      it 'should show the session start date'
     end
   end
 

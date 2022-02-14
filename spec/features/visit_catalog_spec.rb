@@ -22,6 +22,8 @@ RSpec.describe 'Visit catalog', type: :feature do
   end
 
   before do
+    ActsAsTenant.current_tenant = account
+
     create_page('all', account)
     create_page('catalogue', account)
     ENV['PLATFORM_SUBDOMAINS'] = 'app, www'
@@ -54,21 +56,6 @@ RSpec.describe 'Visit catalog', type: :feature do
       )
       visit '/programs'
       expect(page).to have_css('.small-card', count: 0)
-    end
-  end
-
-  context 'with upcoming programs with product' do
-    it 'displays 0 programs' do
-      create_list(
-        :program,
-        5,
-        :upcoming,
-        :with_product,
-        account: account,
-        author: author
-      )
-      visit '/programs'
-      expect(page).to have_css('.small-card', count: 5)
     end
   end
 

@@ -1,7 +1,10 @@
 # frozen_string_literal: true
 
 require 'rails_helper'
+
 describe Sync360Service do
+  before { ActsAsTenant.current_tenant = account }
+
   let(:account) do
     create(
       :account,
@@ -11,8 +14,78 @@ describe Sync360Service do
       subdomain: 'test-program'
     )
   end
-  def setup_lms_calls_mocks(account)
-    allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
+
+  context 'resources dont exist' do
+    before do
+      setup_lms_calls_mocks(account)
+      described_class.call(account.id)
+    end
+
+    it 'creates the programs' do
+      expect(Program.first.lms_data['_id']).to eq '5f58f89755fcd368997fbcf9'
+    end
+
+    it 'creates an author' do
+      expect(Author.first.email).to eq 'test_author@gmail.com'
+    end
+
+    it 'creates the groups' do
+      expect(Group.first.lms_data['_id']).to eq '5f760c123b0aa8974e155335'
+    end
+
+    it 'associates the group with the right Program' do
+      pending 'not sure this logic is still implemented'
+      group_program = Group.first.program
+      expect(group_program.lms_data['_id']).to eq '5f58f89755fcd368997fbcf9'
+    end
+  end
+
+  context 'resources exist already' do
+    let(:group) do
+      create(
+        :group,
+        account: account,
+        lms_data: {
+          _id: '5f760c123b0aa8974e155335',
+          name: 'Les auteurs yunoo avant update'
+        }
+      )
+    end
+
+    let(:program) do
+      create(
+        :program,
+        account: account,
+        lms_data: {
+          _id: '5f58f89755fcd368997fbcf9',
+          name: 'La Parodontologie avant update'
+        }
+      )
+    end
+
+    before do
+      program.groups << group
+      setup_lms_calls_mocks(account)
+      described_class.call(account.id)
+
+      program.reload
+      group.reload
+    end
+
+    it 'updates the program lms_data' do
+      expect(program.lms_data['name']).to eq "Parodontologie\n"
+    end
+
+    it 'updates the program group association' do
+      expect(program.groups.first.lms_data['_id']).to eq '5f760c123b0aa8974e155335'
+    end
+
+    it 'updates the group' do
+      expect(group.lms_data['name']).to eq 'Les auteurs  de yunoo'
+    end
+  end
+
+  def setup_lms_calls_mocks(_account)
     allow_any_instance_of(Learning360::Client).to receive(:program_templates)
       .and_return(
         [
@@ -21,16 +94,22 @@ describe Sync360Service do
             name: "Parodontologie\n",
             description: 'Un cours de parodonto',
             author: 'test_author@gmail.com',
-            skills: %w[6047c9e69020ba729781ff77 6047c9e23b18f72fa3a71222 6047c9748dc7dd38d09799f7],
+            skills: %w[6047c9e69020ba729781ff77 6047c9e23b18f72fa3a71222
+                       6047c9748dc7dd38d09799f7],
             elements: [
               { 'type' => 'email', 'subject' => 'Email introductif' },
-              { 'type' => 'classroom', 'title' => 'Une classe sur le trading' },
-              { 'type' => 'assessment', 'title' => 'Les actions binaires' },
-              { '_id' => '604541c85bbec2473a962eeb', 'type' => 'course', 'title' => "Convertir une variable d'un type à un autre" },
+              { 'type' => 'classroom',
+                'title' => 'Une classe sur le trading' },
+              { 'type' => 'assessment',
+                'title' => 'Les actions binaires' },
+              { '_id' => '604541c85bbec2473a962eeb', 'type' => 'course',
+                'title' => "Convertir une variable d'un type à un autre" },
               { 'type' => 'classroom', 'title' => 'hello' },
-              { '_id' => '604d26cadb61e238f542f2fa', 'type' => 'course', 'title' => 'How to SSH using Linux or Mac' },
+              { '_id' => '604d26cadb61e238f542f2fa', 'type' => 'course',
+                'title' => 'How to SSH using Linux or Mac' },
               { 'type' => 'certificationPDF', 'title' => 'hee' },
-              { '_id' => '604541eb0ff9d8387b28828c', 'type' => 'course', 'title' => 'Le système bancaire et les crypto monnaies' }
+              { '_id' => '604541eb0ff9d8387b28828c', 'type' => 'course',
+                'title' => 'Le système bancaire et les crypto monnaies' }
             ]
           )
         ]
@@ -118,63 +197,5 @@ describe Sync360Service do
           )
         ]
       )
-  end
-  context 'resources dont exist' do
-    before do
-      setup_lms_calls_mocks(account)
-      described_class.call
-    end
-    it 'creates the programs' do
-      expect(Program.first.lms_data['_id']).to eq '5f58f89755fcd368997fbcf9'
-    end
-
-    it 'creates an author' do
-      expect(Author.first.email).to eq 'test_author@gmail.com'
-    end
-
-    it 'creates the groups' do
-      expect(Group.first.lms_data['_id']).to eq '5f760c123b0aa8974e155335'
-    end
-
-    it 'associates the group with the right Program' do
-      pending 'not sure this logic is still implemented'
-      group_program = Group.first.program
-      expect(group_program.lms_data['_id']).to eq '5f58f89755fcd368997fbcf9'
-    end
-  end
-
-  context 'resources exist already' do
-    before do
-      create(
-        :group,
-        account: account,
-        lms_data: {
-          _id: '5f760c123b0aa8974e155335',
-          name: 'Les auteurs yunoo avant update'
-        }
-      )
-      create(
-        :program,
-        :with_group,
-        account: account,
-        lms_data: {
-          _id: '5f58f89755fcd368997fbcf9',
-          name: 'La Parodontologie avant update'
-        }
-      )
-      setup_lms_calls_mocks
-      described_class.call
-    end
-    it 'updates the program lms_data' do
-      expect(Program.first.lms_data['name']).to eq "Parodontologie\n"
-    end
-
-    it 'updates the program group association' do
-      expect(Program.first.group.lms_data['_id']).to eq '5f760c123b0aa8974e155335'
-    end
-
-    it 'updates the group' do
-      expect(Group.first.lms_data['name']).to eq 'Les auteurs  de yunoo'
-    end
   end
 end

@@ -39,8 +39,10 @@ class Shop < ApplicationRecord
   end
 
   def current_month_summed_transactions
+    now = Time.now
+
     payment_transactions.where(
-      created_at: DateTime.now.beginning_of_month..Time.now
+      created_at: now.beginning_of_month..now.end_of_day
     ).pluck(:amount).sum || 0
   end
 end

@@ -250,7 +250,7 @@ RSpec.describe Program, type: :model do
     end
 
     describe 'slug generation on creation' do
-      it 'works', wip: true do
+      it 'generates slug on creation' do
         I18n.with_locale(:en) do
           expect(program.yunoo_title).to eq('English name')
         end
@@ -260,11 +260,12 @@ RSpec.describe Program, type: :model do
         end
 
         I18n.with_locale(:en) do
-          expect(program.slug).to match('english-name')
+          expect(program.slug).to eq('english-name')
         end
 
         I18n.with_locale(:fr) do
-          expect(program.slug).to match('french-name')
+          program.save!
+          expect(program.slug).to eq('french-name-1')
         end
       end
     end
@@ -275,11 +276,12 @@ RSpec.describe Program, type: :model do
           expect(program.slug).to eq('english-name')
           program.update!(yunoo_title_en: 'New english name')
 
-          expect(program.slug).to eq('new-english-name')
+          expect(program.slug).to eq('new-english-name-1')
         end
 
         I18n.with_locale(:fr) do
-          expect(program.slug).to eq('french-name')
+          program.save!
+          expect(program.slug).to eq('french-name-1')
         end
       end
     end

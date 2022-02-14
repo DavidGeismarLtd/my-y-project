@@ -1,7 +1,9 @@
 # frozen_string_literal: true
 
 require 'rails_helper'
+
 describe SingleSignOn::RedirectService do
+  let(:global_config) { account.global_config }
   let(:account) do
     create(
       :account,
@@ -12,9 +14,20 @@ describe SingleSignOn::RedirectService do
     )
   end
   let(:resource) { build(:user, account: account) }
-  it 'returns a redirect url with a jwt token and the company id' do
-    expect(
-      described_class.redirect_url(resource)
-    ).to start_with "#{ENV['LMS_BASE_URL']}discover?company=#{ENV['LEARNING_COMPANY_ID']}&jwt="
+
+  subject do
+    described_class.redirect_url(resource)
+  end
+
+  it 'returns a redirect url ' do
+    expect(subject).to start_with(global_config.lms_base_url)
+  end
+
+  it 'with a jwt token' do
+    expect(subject).to match(/&jwt=/)
+  end
+
+  it 'should include company id' do
+    expect(subject).to match(global_config.learning_company_id)
   end
 end
