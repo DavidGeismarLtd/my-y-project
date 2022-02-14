@@ -1,4 +1,4 @@
-<% if programs.count >= 5 %>
+<% if programs.present?%>
   <div class="min-h-24 boxed grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
     <% programs.each do |program| %>
       <div class="z-20">
@@ -6,25 +6,6 @@
       </div>
     <% end %>
   </div>
-<% elsif programs.blank? %>
-  <%= render 'no_programs_available' %>
 <% else %>
-  <div class="min-h-24 boxed grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-4 min">
-    <% programs.each do |program| %>
-      <div class="block md:hidden z-20">
-        <%= render partial: 'components/small_card', locals: { program: program, cta_text: I18n.t('program_card.cta_text'), cta_path: program_path(program), cta_target: nil } %>
-      </div>
-      <div class="hidden md:block z-20">
-        <%= render partial: 'components/big_card',
-            locals: {
-              program: program,
-              cta_text: I18n.t('program_card.cta_text'),
-              cta_path: program_path(program),
-              price: true,
-              target: nil
-            }
-        %>
-      </div>
-    <% end %>
-  </div>
+  <%= render 'no_programs_available' %>
 <% end %>
