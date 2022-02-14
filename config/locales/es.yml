@@ -999,7 +999,7 @@ es:
         access_catalog: Accede al catálogo de formación
         no_invoices: No tienes facturas en este momento.
     contact:
-      submit: Entregar
+      submit: Enviar
       optional: Opcional
       max_chars: Máx. %{max} caracteres
   admin:
