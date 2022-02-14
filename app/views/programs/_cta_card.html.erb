@@ -38,7 +38,7 @@
         <% end %>
       </div>
       <div class="z-10 relative">
-        <% if current_user&.is_registered_in_program(program) %>
+        <% if current_user&.customer? && current_user&.is_registered_in_program(program) %>
           <div class='mb-4'>
             <%= link_to(
                 I18n.t("views.programs.show.access_course"),
