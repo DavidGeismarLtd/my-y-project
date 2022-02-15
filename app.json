@@ -1,21 +1,49 @@
 {
   "environments": {
     "review": {
-      "addons": ["heroku-postgresql:hobby-dev"],
+      "env": {
+        "POSTGRESQL_VERSION": "13",
+        "REDIS_VERSION": "4"
+      },
+      "addons": [
+        {
+          "plan": "heroku-postgresql:hobby-dev",
+          "options": {
+            "version": "13"
+          }
+        },
+        {
+          "plan": "heroku-redis:hobby-dev",
+          "options": {
+            "version": "4"
+          }
+        }
+      ],
       "scripts": {
         "postdeploy": "bundle exec rake db:schema:load db:seed"
       }
     },
     "test": {
       "env": {
+        "POSTGRESQL_VERSION": "13",
+        "REDIS_VERSION": "4",
         "WD_CHROME_PATH": "/app/.apt/usr/bin/google-chrome-stable"
       },
       "buildpacks": [
-        { "url": "heroku/ruby" },
-        { "url": "heroku/chromedriver"},
-        { "url": "https://github.com/heroku/heroku-buildpack-google-chrome" }
+        {
+          "url": "heroku/ruby"
+        },
+        {
+          "url": "heroku/chromedriver"
+        },
+        {
+          "url": "https://github.com/heroku/heroku-buildpack-google-chrome"
+        }
       ],
-      "addons": ["heroku-postgresql:in-dyno"],
+      "addons": [
+        "heroku-postgresql:in-dyno",
+        "heroku-redis:in-dyno"
+      ],
       "scripts": {
         "test-setup": "bin/rails assets:precompile"
       }
