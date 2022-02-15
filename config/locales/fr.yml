@@ -30,7 +30,7 @@ fr:
     registration:
       terms_of_use: Conditions générales
       and: et notre
-      accept_terms: En vous inscrivant, vous accepter nos
+      accept_terms: En vous inscrivant, vous acceptez nos
     omniauth_callbacks:
       user:
         success: Vous vous êtes connecté avec succès
