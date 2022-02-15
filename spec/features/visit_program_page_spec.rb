@@ -3,6 +3,7 @@
 require 'rails_helper'
 
 RSpec.describe 'Visit program page', type: :feature do
+  before { ActsAsTenant.current_tenant = account }
   let(:account) do
     create(
       :account,
@@ -77,48 +78,9 @@ RSpec.describe 'Visit program page', type: :feature do
     it 'returns a 404' do
       expect do
         visit "/programs/#{@program.id}"
+
+        expect(page).to have_content("Couldn't find program")
       end.to raise_error(ActiveRecord::RecordNotFound)
-    end
-  end
-
-  context 'when I visit an upcoming program with no upcoming date' do
-    before(:each) do
-      create_page('all', account)
-      create(:page, name: 'program')
-      @program = create(
-        :program,
-        :upcoming,
-        :with_future_start_date_sessions,
-        :with_product,
-        author: author,
-        account: account
-      )
-      visit "/programs/#{@program.id}"
-    end
-
-    it 'has a upcoming text' do
-      expect(page).to have_content I18n.t('views.programs.upcoming_tag').upcase
-    end
-  end
-
-  context 'when I visit an upcoming program with an upcoming date' do
-    before(:each) do
-      create_page('all', account)
-      create(:page, name: 'program')
-      @program = create(
-        :program,
-        :upcoming,
-        :with_future_start_date_sessions,
-        :with_product,
-        upcoming_date: '12/12/2023',
-        author: author,
-        account: account
-      )
-      visit "/programs/#{@program.id}"
-    end
-
-    it 'has a À venir text' do
-      expect(page).to have_content 'À partir du 12. déc. 2023'
     end
   end
 

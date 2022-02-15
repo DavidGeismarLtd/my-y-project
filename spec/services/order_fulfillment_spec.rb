@@ -1,7 +1,7 @@
 require 'rails_helper'
 
 RSpec.describe OrderFulfillment do
-  describe '.perform' do
+  xdescribe '.perform' do
     let(:checkout_session) { create(:checkout_session) }
     let(:stripe_event) { create(:stripe_event) }
     let(:payment_transaction) { create(:payment_transaction) }
@@ -13,6 +13,7 @@ RSpec.describe OrderFulfillment do
         # expect(invoice.pdf_record.attached?).to eq(true)
       end
     end
+
     context 'Automatic invoicing is activated' do
       it 'should call InvoiceCreationJob' do
         # let(:billing_detail) activate automatic sending

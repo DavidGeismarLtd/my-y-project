@@ -22,12 +22,6 @@ FactoryBot.define do
       publication_status { 'upcoming' }
     end
 
-    trait :with_group do |_program|
-      group do
-        create(:group, lms_data: {})
-      end
-    end
-
     trait :sliding do
       session_subscription_mode { 'sliding' }
     end

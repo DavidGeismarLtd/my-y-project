@@ -4,6 +4,7 @@ FactoryBot.define do
     association :account
     association :payment_transaction
     amount_subtotal_cents { 1000 }
+    amount_discount_cents { 0 }
     amount_tax_cents { 100 }
     amount_total_cents { 1100 }
     currency { 'eur' }
