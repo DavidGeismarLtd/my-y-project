@@ -13,7 +13,7 @@
       <!-- End Yunoo Google Tag Manager -->
     <% end %>
 
-    <% if current_tenant.google_tag_manager_container_id.present? && performance_cookies_accepted? %>
+    <% if current_tenant.google_tag_manager_container_id.present? %>
       <!-- Merchant Google Tag Manager -->
       <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
         new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
