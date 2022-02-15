@@ -1,0 +1,5 @@
+{
+    "linter-rubocop": {
+    "command": "bundle exec rubocop"
+    }
+}
