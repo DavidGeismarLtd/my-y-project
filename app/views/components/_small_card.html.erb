@@ -1,19 +1,15 @@
 <%= link_to cta_path, target: cta_target do %>
   <div class="small-card">
     <!--IMAGE-->
-    <div class="bg-cover bg-center h-36 relative"
-        style="background-image: url(
-          <%= program.image_cover_url_with_fallbacks(
-             height: 192, crop: 'scale', quality: 'auto')
-           %> )">
+    <div class="bg-cover bg-center h-36 relative" style="background-image: url(<%= program.image_cover_url_with_fallbacks(height: 192, crop: 'scale', quality: 'auto')%>)">
        <% if program.languages.present? %>
          <span class='mr-6 text-xl mt-0 absolute bottom-0 right-0 mb-2'>
            <%= render 'shared/available_languages', program: program %>
          </span>
        <% end %>
        <% if program.best_seller_tag %>
-          <span class="absolute bottom-0 left-0 ml-6 mb-2 rounded text-xs p-2 font-bold bg-gray-100 text-black">
-            <%= I18n.t('views.small_card.best_seller_tag') %>
+         <span class="absolute bottom-0 left-0 ml-6 mb-2 rounded text-xs p-2 font-bold bg-gray-100 text-black">
+           <%= I18n.t('views.small_card.best_seller_tag') %>
          </span>
         <% end %>
     </div>

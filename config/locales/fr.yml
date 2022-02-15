@@ -639,7 +639,7 @@ fr:
           create_account: "Créer mon compte"
       sessions:
         new:
-          title: Connecter vous à votre compte %{account_name} !
+          title: Connexion
           connect: Se connecter
           remember_me: Se souvenir de moi
           email: Email
