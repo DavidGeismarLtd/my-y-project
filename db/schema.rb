@@ -196,13 +196,12 @@ ActiveRecord::Schema.define(version: 2022_02_13_220250) do
     t.text "learning_company_id_ciphertext"
     t.text "learning_sso_secret_ciphertext"
     t.string "lms_base_url"
-    t.string "google_analytics_measurement_id"
-    t.string "google_analytics_account_id"
     t.string "backoffice_language", default: "fr"
     t.boolean "maintenance_mode", default: false
     t.string "default_locale", default: "fr"
     t.boolean "send_customer_confirmation_email", default: true
     t.boolean "guest_checkout", default: false
+    t.string "google_tag_manager_container_id"
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
@@ -281,7 +280,7 @@ ActiveRecord::Schema.define(version: 2022_02_13_220250) do
     t.string "from_company_number"
     t.integer "amount_discount_cents"
     t.index ["account_id"], name: "index_invoices_on_account_id"
-    t.index ["payment_transaction_id"], name: "index_invoices_on_payment_transaction_id"
+    t.index ["payment_transaction_id"], name: "index_invoices_on_payment_transaction_id", unique: true
     t.index ["user_id"], name: "index_invoices_on_user_id"
   end
 
@@ -373,8 +372,10 @@ ActiveRecord::Schema.define(version: 2022_02_13_220250) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.bigint "user_id"
+    t.bigint "stripe_event_id"
     t.index ["account_id"], name: "index_payment_transactions_on_account_id"
     t.index ["shop_id"], name: "index_payment_transactions_on_shop_id"
+    t.index ["stripe_event_id"], name: "index_payment_transactions_on_stripe_event_id", unique: true
     t.index ["user_id"], name: "index_payment_transactions_on_user_id"
   end
 
@@ -469,6 +470,7 @@ ActiveRecord::Schema.define(version: 2022_02_13_220250) do
     t.bigint "payment_transaction_id"
     t.index ["account_id"], name: "index_registrations_on_account_id"
     t.index ["payment_transaction_id"], name: "index_registrations_on_payment_transaction_id"
+    t.index ["session_id", "user_id"], name: "index_registrations_on_session_id_and_user_id", unique: true
     t.index ["session_id"], name: "index_registrations_on_session_id"
     t.index ["user_id"], name: "index_registrations_on_user_id"
   end
