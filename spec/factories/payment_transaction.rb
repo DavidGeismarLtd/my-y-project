@@ -3,7 +3,7 @@ FactoryBot.define do
     association :user
     association :shop
     association :account
-    stripe_event
+    association :stripe_event
     amount { 100_000 }
     # stripe payment in
   end

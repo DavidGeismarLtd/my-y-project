@@ -2,12 +2,13 @@ FactoryBot.define do
   factory :session do
     association :program
     association :account
+    lms_data { { '_id' => 'randomId' } }
 
     trait :with_group_item do
       after(:create) do |session|
         create(
           :group_item,
-          account: session.accout,
+          account: session.account,
           item_type: 'Session',
           item_id: session.id
         )
