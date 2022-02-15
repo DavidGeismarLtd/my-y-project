@@ -86,12 +86,20 @@ RSpec.describe InvoiceCreationService do
       )
     end
 
+    let(:stripe_event) do
+      create(
+        :stripe_event,
+        account: account
+      )
+    end
+
     let(:payment_transaction) do
       create(
         :payment_transaction,
         account: account,
         shop: account.shop,
         user: user,
+        stripe_event: stripe_event,
         stripe_checkout_session: checkout_session
       )
     end

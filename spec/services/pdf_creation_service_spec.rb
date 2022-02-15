@@ -5,7 +5,15 @@ RSpec.describe PdfCreationService do
     let(:account) { create(:account, :with_global_config) }
     let(:shop) { create(:shop, account: account) }
     let(:user) { create(:user, account: account) }
-    let(:payment_transaction) { create(:payment_transaction, account: account, user: user, shop: shop) }
+    let(:stripe_event) do
+      create(
+        :stripe_event,
+        account: account
+      )
+    end
+    let(:payment_transaction) do
+      create(:payment_transaction, stripe_event: stripe_event, account: account, user: user, shop: shop)
+    end
     let(:invoice) do
       create(
         :invoice,

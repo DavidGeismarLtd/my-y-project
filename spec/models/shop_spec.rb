@@ -41,6 +41,20 @@ RSpec.describe Shop, type: :model do
     )
   end
 
+  let(:stripe_event_1) do
+    create(
+      :stripe_event,
+      account: account
+    )
+  end
+
+  let(:stripe_event_2) do
+    create(
+      :stripe_event,
+      account: account
+    )
+  end
+
   describe 'current_month_summed_transactions' do
     context 'with no transactions in the current month' do
       it 'sums transactions' do
@@ -54,7 +68,9 @@ RSpec.describe Shop, type: :model do
         build(
           :payment_transaction,
           amount: 150,
-          created_at: Date.today, account: account,
+          created_at: Date.today,
+          stripe_event: stripe_event_1,
+          account: account,
           shop: shop
         ).save!
       end
@@ -62,6 +78,7 @@ RSpec.describe Shop, type: :model do
       let!(:transaction2) do
         build(
           :payment_transaction,
+          stripe_event: stripe_event_2,
           amount: 170,
           created_at: Date.today.beginning_of_month,
           account: account,
