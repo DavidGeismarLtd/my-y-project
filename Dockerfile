@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM ruby:2.7.3-alpine3.13
+FROM ruby:2.7.5-alpine3.15
 RUN apk add --no-cache --update-cache \
     git \
     bash \
