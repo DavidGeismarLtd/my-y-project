@@ -41,5 +41,8 @@
     "hooks": {
       "pre-commit": "lint-staged"
     }
+  },
+  "engines": {
+    "node": "16.x"
   }
 }

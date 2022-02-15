@@ -1,10 +1,10 @@
 # syntax=docker/dockerfile:1
 FROM ruby:2.7.3-alpine3.13
-RUN apk add --update-cache \
+RUN apk add --no-cache --update-cache \
     git \
     bash \
-    nodejs=14.18.1-r0 \
-    nodejs-npm=14.18.1-r0 \
+    nodejs \
+    nodejs-npm \
     build-base \
     postgresql-client \
     postgresql-dev \
