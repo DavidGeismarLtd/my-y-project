@@ -39,7 +39,14 @@
 
 - Fill `.env.local`
 - `docker-compose up`
-- `docker-compose exec rails db:create db:migrate`
+- `docker-compose exec web bin/rails db:prepare db:seed`
+
+## Add local test hosts
+
+```
+echo "# Yunoo" | sudo tee -a /etc/hosts
+echo "127.0.0.1	app.lvh.me" | sudo tee -a /etc/hosts
+```
 
 ## NodeJS & Yarn
 
