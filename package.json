@@ -41,5 +41,9 @@
     "hooks": {
       "pre-commit": "lint-staged"
     }
+  },
+  "engines": {
+    "node": ">=14 <18",
+    "yarn": "1.x"
   }
 }

@@ -35,6 +35,12 @@
 
 <a id="org463100b"></a>
 
+## Docker
+
+- Fill `.env.local`
+- `docker-compose up`
+- `docker-compose exec rails db:create db:migrate`
+
 ## NodeJS & Yarn
 
 

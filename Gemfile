@@ -1,6 +1,6 @@
 source 'https://rubygems.org'
 
-ruby '2.7.3'
+ruby '~> 2.7.3'
 
 gem 'rails', '6.1.4.1'
 gem 'pg', '>= 0.18', '< 2.0'
@@ -19,7 +19,7 @@ gem 'enumerize'
 gem 'httparty'
 gem 'draper'
 gem 'sidekiq'
-gem 'learning_360', git: 'git://github.com/DavidGeismarLtd/learning_360.git', branch: 'master'
+gem 'learning_360', git: 'https://github.com/DavidGeismarLtd/learning_360.git', branch: 'master'
 gem 'jwt'
 gem 'sentry-rails'
 gem 'fastimage'

@@ -5,7 +5,7 @@
 # Table name: accounts
 #
 #  id                                    :bigint           not null, primary key
-#  domain                                :string           default("yunoo.io")
+#  domain                                :string           default("lvh.me")
 #  email                                 :string
 #  human_name                            :string
 #  name                                  :string
