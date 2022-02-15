@@ -22,6 +22,7 @@ RSpec.describe LmsRegistrationService do
 
     context 'user already has a 360 learning account' do
       let(:customer) { create(:user, :customer, learning_360_id: 'test') }
+
       context 'with no group automations' do
         let(:sessions) { create(:session, 2) }
         it 'should find the existing user on 360Learning' do
@@ -37,6 +38,7 @@ RSpec.describe LmsRegistrationService do
         customer.should_receive(:add_to_groups_on_360).with([first_group, second_group])
       end
     end
+
     context 'User doesnt have a 360Learning account' do
       let(:customer) { create(:user, :customer, learning_360_id: nil) }
       context 'with no group automations' do
