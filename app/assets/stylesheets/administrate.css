@@ -8,6 +8,10 @@
     max-height: 300px;
 }
 
+.field-unit--active-storage img {
+  max-height: 300px;
+}
+
 .field--boolean-false {
   padding: 0.5em;
   background: red;
