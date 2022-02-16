@@ -5,25 +5,20 @@
         <% product_id = session.products.present? ? session.products.last.id : program.active_product.id %>
         <div class="relative medium-bg-primary rounded-md mb-4 cursor-pointer w-full session-container cursor-pointer">
           <%= radio_button_tag "checkout[product_id]", "product-#{product_id}-session-#{session.id}", false, class: 'session-selectable absolute w-full h-full opacity-0 cursor-pointer' %>
-          <div class="flex flex-row items-center p-8">
-            <div class="">
-              <div class="text-xl font-bold mb-2">
+          <div class="flex flex-row items-center p-4">
+            <div>
+              <div class="text-lg md:text-xl font-bold mb-2">
                 <%= present_session_date_range(session.lms_data['startDate'], session.lms_data['endDate']) %>
               </div>
               <% if session.arguments.present? %>
-                <div class="flex flex-row justify-between">
-                  <div class="inline">
-
-                    <div class="grid grid-cols-2 gap-1">
-                      <% session.arguments.each do |argument| %>
-                        <div class='inline'><i class="fas fa-check mr-1"></i><% argument.description %></div>
-                      <% end %>
-                    </div>
-                  </div>
+                <div class="flex flex-row flex-wrap">
+                  <% session.arguments.each do |argument| %>
+                    <div class='w-1/2'><i class="fas fa-check mr-1"></i><%= argument.description %></div>
+                  <% end %>
                 </div>
               <% end %>
             </div>
-            <div class="text-2xl ml-8 font-bold">
+            <div class="text-lg md:text-xl ml-8 font-bold text-center">
               <%= humanized_money_with_symbol(session.price) %>
             </div>
           </div>
