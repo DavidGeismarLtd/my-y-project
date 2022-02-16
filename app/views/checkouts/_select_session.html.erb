@@ -1,70 +1,35 @@
 <div class="bg-white p-8">
   <%= form_tag(direct_checkouts_path) do %>
-    <div class="">
-      <%= select_tag "checkout[product_id]", options_for_select(
-        sessions_select(program)
-      ), class: 'text-base md:text-xl text-center hidden', id: 'session-select' %>
-    </div>
     <div class="overflow-scroll" style='max-height: 400px;'>
-      <% 4.times do |session| %>
-        <div class="flex flex-col bg-blue-100 p-8 rounded-md mb-4 cursor-pointer session-selectable">
-          <div class="text-xl font-bold mb-2">
-            Lundi 28 sept 2021 - jeudi 25 mai 2022
-          </div>
-          <div class="flex flex-row justify-between">
-            <div class="inline">
-              <span>Full Onspanne Course</span>
-              <span>Detailed course reporting available</span>
+      <% program.sessions_with_future_end_date.each do |session| %>
+        <% product_id = session.products.present? ? session.products.last.id : program.active_product.id %>
+        <div class="relative medium-bg-primary rounded-md mb-4 cursor-pointer w-full session-container cursor-pointer">
+          <%= radio_button_tag "checkout[product_id]", "product-#{product_id}-session-#{session.id}", false, class: 'session-selectable absolute w-full h-full opacity-0 cursor-pointer' %>
+          <div class="flex flex-row items-center p-8">
+            <div class="">
+              <div class="text-xl font-bold mb-2">
+                <%= present_session_date_range(session.lms_data['startDate'], session.lms_data['endDate']) %>
+              </div>
+              <% if session.arguments.present? %>
+                <div class="flex flex-row justify-between">
+                  <div class="inline">
+
+                    <div class="grid grid-cols-2 gap-1">
+                      <% session.arguments.each do |argument| %>
+                        <div class='inline'><i class="fas fa-check mr-1"></i><% argument.description %></div>
+                      <% end %>
+                    </div>
+                  </div>
+                </div>
+              <% end %>
             </div>
             <div class="text-2xl ml-8 font-bold">
-              30€
+              <%= humanized_money_with_symbol(session.price) %>
             </div>
           </div>
         </div>
       <% end %>
     </div>
-
-    <!-- <div class="session-prices mt-4">
-      <% program.sessions_with_future_end_date_with_products.each do |session| %>
-        <div class='hidden session-price w-full' id="product-<%= session.products.last.id %>-session-<%= session.id %>">
-          <div><%= I18n.t('views.programs.show.select_session.price') %> : <span class='text-brand-500 text-xl md:text-2xl'><%= format_session_price(session.products.last.price) %></span></div>
-          <div class="mt-4  flex flex-col">
-            <% if session.arguments.present? %>
-              <% session.arguments.each do |argument| %>
-                <div class="flex mb-4 mt-2">
-                  <div class="mr-4">
-                    <%= svg_icon(argument.icon, [], 26, 26, "none", "black") %>
-                  </div>
-                  <div>
-                    <%= argument.description %>
-                  </div>
-                </div>
-              <% end %>
-            <% end %>
-          </div>
-        </div>
-      <% end %>
-
-      <% program.sessions_with_future_end_date_without_products.each do |session| %>
-        <div class='hidden session-price w-full text-center' id="product-<%= program.products.last.id %>-session-<%= session.id %>">
-          <div><%= I18n.t('views.programs.show.select_session.price') %> : <span class='text-brand-500 text-xl md:text-2xl'><%= format_session_price(program.products.last.price) %></span></div>
-          <div class="mt-4  flex flex-col">
-            <% if session.arguments.present? %>
-              <% session.arguments.each do |argument| %>
-                <div class="flex mb-4 mt-2">
-                  <div class="mr-4">
-                    <%= svg_icon(argument.icon, [], 26, 26, "none", "black") %>
-                  </div>
-                  <div>
-                    <%= argument.description %>
-                  </div>
-                </div>
-              <% end %>
-            <% end %>
-          </div>
-        </div>
-      <% end %>
-    </div> -->
   <div class="mb-4">
     <%= submit_tag(
           I18n.t('ctas.cart.add'),

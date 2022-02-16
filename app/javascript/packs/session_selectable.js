@@ -1,9 +1,22 @@
 document.addEventListener("turbolinks:load", () => {
   const sessionSelectables = document.getElementsByClassName('session-selectable')
+  const sessionContainers = document.getElementsByClassName('session-container')
 
+  const resetSessions = () => {
+    Array.from(sessionContainers).forEach(function(sessionContainer){
+      if (!sessionContainer.classList.contains('medium-bg-primary')){
+        sessionContainer.classList.add('medium-bg-primary')
+      }
+      if (sessionContainer.classList.contains('bg-primary')){
+        sessionContainer.classList.remove('bg-primary', 'text-color-primary')
+      }
+    })
+  }
   Array.from(sessionSelectables).forEach(function(element) {
-    element.addEventListener("click", () => {
-      element.classList.add("bg-blue-500");
+    element.addEventListener("change", () => {
+      resetSessions()
+      element.closest('.session-container').classList.remove("medium-bg-primary");
+      element.closest('.session-container').classList.add("bg-primary", 'text-color-primary');
     })
   });
 });
