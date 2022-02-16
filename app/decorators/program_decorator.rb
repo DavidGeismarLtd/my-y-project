@@ -58,7 +58,9 @@ class ProgramDecorator < Draper::Decorator
     return 'NA' unless show_price?
 
     if session_subscription_mode_selectable?
-      return "#{I18n.t('views.programs.price.starting_from')} #{humanized_money_with_symbol(starting_price)}"
+      return humanized_money_with_symbol(starting_price) if starting_price == max_price
+
+      return "#{humanized_money_with_symbol(starting_price)} - #{humanized_money_with_symbol(max_price)}"
     end
 
     humanized_money_with_symbol price

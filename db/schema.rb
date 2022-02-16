@@ -13,6 +13,7 @@
 ActiveRecord::Schema.define(version: 2022_02_13_220250) do
 
   # These are extensions that must be enabled in order to support this database
+  enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
 
   create_table "accounts", force: :cascade do |t|
@@ -22,7 +23,7 @@ ActiveRecord::Schema.define(version: 2022_02_13_220250) do
     t.string "subdomain"
     t.integer "account_owner_id"
     t.string "email"
-    t.string "domain", default: "lvh.me"
+    t.string "domain", default: "yunoo.io"
     t.string "status", default: "created"
     t.string "stripe_payment_mode", default: "test"
     t.string "stripe_account_mode", default: "live"
@@ -130,7 +131,7 @@ ActiveRecord::Schema.define(version: 2022_02_13_220250) do
     t.text "bio"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.string "email", default: "pedagogie@yunoo.com"
+    t.string "email", default: "pedagogie@ecommerce-premium.com"
     t.bigint "account_id", null: false
     t.index ["account_id"], name: "index_authors_on_account_id"
   end
@@ -196,8 +197,8 @@ ActiveRecord::Schema.define(version: 2022_02_13_220250) do
     t.text "learning_company_id_ciphertext"
     t.text "learning_sso_secret_ciphertext"
     t.string "lms_base_url"
-    t.string "backoffice_language", default: "fr"
     t.boolean "maintenance_mode", default: false
+    t.string "backoffice_language", default: "fr"
     t.string "default_locale", default: "fr"
     t.boolean "send_customer_confirmation_email", default: true
     t.boolean "guest_checkout", default: false
@@ -428,11 +429,11 @@ ActiveRecord::Schema.define(version: 2022_02_13_220250) do
     t.jsonb "default_lms_image", default: "{}", null: false
     t.string "lms_title"
     t.string "header_video"
-    t.integer "duration_in_minutes", default: 0
     t.text "meta_description"
     t.string "seo_title"
     t.string "og_title"
     t.text "og_description"
+    t.integer "duration_in_minutes", default: 0
     t.string "short_description"
     t.boolean "best_seller_tag"
     t.index ["account_id"], name: "index_programs_on_account_id"

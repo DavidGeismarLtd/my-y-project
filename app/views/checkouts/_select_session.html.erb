@@ -1,11 +1,30 @@
-<div class="bg-white">
-  <%= form_tag(direct_checkouts_path, class: 'flex flex-col justify-around items-center h-full') do %>
-    <div class="mt-2">
+<div class="bg-white p-8">
+  <%= form_tag(direct_checkouts_path) do %>
+    <div class="">
       <%= select_tag "checkout[product_id]", options_for_select(
         sessions_select(program)
-      ), class: 'text-base md:text-xl text-center', id: 'session-select' %>
+      ), class: 'text-base md:text-xl text-center hidden', id: 'session-select' %>
     </div>
-    <div class="session-prices mt-4">
+    <div class="overflow-scroll" style='max-height: 400px;'>
+      <% 4.times do |session| %>
+        <div class="flex flex-col bg-blue-100 p-8 rounded-md mb-4 cursor-pointer session-selectable">
+          <div class="text-xl font-bold mb-2">
+            Lundi 28 sept 2021 - jeudi 25 mai 2022
+          </div>
+          <div class="flex flex-row justify-between">
+            <div class="inline">
+              <span>Full Onspanne Course</span>
+              <span>Detailed course reporting available</span>
+            </div>
+            <div class="text-2xl ml-8 font-bold">
+              30€
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+    <!-- <div class="session-prices mt-4">
       <% program.sessions_with_future_end_date_with_products.each do |session| %>
         <div class='hidden session-price w-full' id="product-<%= session.products.last.id %>-session-<%= session.id %>">
           <div><%= I18n.t('views.programs.show.select_session.price') %> : <span class='text-brand-500 text-xl md:text-2xl'><%= format_session_price(session.products.last.price) %></span></div>
@@ -45,7 +64,7 @@
           </div>
         </div>
       <% end %>
-    </div>
+    </div> -->
   <div class="mb-4">
     <%= submit_tag(
           I18n.t('ctas.cart.add'),
