@@ -33,7 +33,7 @@ class StaticPagesController < ApplicationController
   def thank_you
     if params[:checkout_session_id]
       pt = PaymentTransaction.where("stripe_checkout_session ->> 'id' = '#{params[:checkout_session_id]}'")&.first
-      @products_for_gtm = pt ? pt.build_products_for_gtm : {}
+      @products_for_gtm = pt ? pt.build_products_for_gtm : []
     end
     @editables =
       EditableFieldsCollection.new(
