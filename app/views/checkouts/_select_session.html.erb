@@ -1,6 +1,6 @@
 <div class="bg-white">
   <%= form_tag(direct_checkouts_path, class: 'flex flex-col justify-around items-center h-full') do %>
-    <div class="">
+    <div class="mt-2">
       <%= select_tag "checkout[product_id]", options_for_select(
         sessions_select(program)
       ), class: 'text-base md:text-xl text-center', id: 'session-select' %>
