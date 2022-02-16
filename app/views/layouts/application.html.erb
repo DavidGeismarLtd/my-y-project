@@ -49,21 +49,21 @@
     <%= stylesheet_pack_tag 'application' %>
     <%= javascript_pack_tag 'application', 'data-turbolinks-track': 'reload' %>
     <script src="https://js.stripe.com/v3/"></script>
-    <% if (Rails.env.staging? || Rails.env.production?) && current_user&.customer? && params[:sign_in] == 'success' %>
+    <% if should_render_datalayer_js && params[:sign_in] == 'success' %>
       <script>
         window.dataLayer.push({
          'event': 'sign_in'
         });
       </script>
     <% end %>
-    <% if (Rails.env.staging? || Rails.env.production?) && current_user&.customer? && params[:sign_up] == 'success' %>
+    <% if should_render_datalayer_js && params[:sign_up] == 'success' %>
       <script>
         window.dataLayer.push({
          'event': 'sign_up'
         });
       </script>
     <% end %>
-    <% if (Rails.env.staging? || Rails.env.production?) && params[:callback_form_submission] == 'success' %>
+    <% if should_render_datalayer_js && params[:callback_form_submission] == 'success' %>
         <script>
           window.dataLayer.push({
            'event': 'form_submitted'

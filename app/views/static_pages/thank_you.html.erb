@@ -33,7 +33,7 @@
   </section>
 </div>
 
-<% if (Rails.env.staging? || Rails.env.production?) && !current_user&.admin? && current_tenant.yunoo_google_tag_manager_container_id.present? %>
+<% if should_render_datalayer_js %>
   <%= content_for :head do %>
     <script>
       document.addEventListener("DOMContentLoaded", function(event) {
@@ -45,14 +45,9 @@
             purchase: {
               currency: 'EUR',
               actionField: {
-                id: '<%= params[:transaction_id]  %>'
+                id: '<%= params[:checkout_session_id]  %>'
               },
-              products: [{
-                name: '<%= params[:product_title] %>',
-                price: '<%= params[:product_price]  %>',
-                category: '<%= params[:product_category] %>',
-                quantity: 1
-              }]
+              products: <%= @products_for_gtm.to_json.html_safe %>
             }
           }
         })
