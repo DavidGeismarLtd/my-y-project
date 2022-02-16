@@ -21,6 +21,7 @@ import 'medium-editor/dist/css/medium-editor.min.css';
 import 'flag-icon-css/css/flag-icons.min.css'
 import * as editor from './mediumEditor';
 import ContentEditable from './contentEditable';
+import './session_selectable';
 require('./linkTargetBlankInRichText');
 require('./filterPrograms');
 require('./dropdown');

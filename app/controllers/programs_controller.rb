@@ -32,7 +32,7 @@ class ProgramsController < ApplicationController
                                   :session_with_earliest_future_end_date,
                                   :sessions_with_future_end_date_with_products,
                                   :sessions_with_future_end_date_without_products,
-                                  :future_end_date_session_min_price
+                                  :future_end_date_session_ordered_by_price_asc
                                 ]).find(params[:id])
 
     @program = @program.decorate

@@ -40,6 +40,7 @@ class Session < ApplicationRecord
   scope :with_product, -> { includes(:arguments).joins(:products) }
   scope :open_for_new_registrations, -> { future_start_date }
   scope :with_products, -> { joins(:products) }
+  scope :order_by_start_date_asc, -> { order("lms_data->>'startDate' ASC ") }
   scope :with_products_by_price_asc, -> { with_products.order('products.price_cents ASC') }
   scope :without_products, -> { includes(:arguments).where.missing(:products) }
   scope :future_end_date_with_products, -> { future_end_date.with_products }
