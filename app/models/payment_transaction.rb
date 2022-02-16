@@ -50,4 +50,17 @@ class PaymentTransaction < ApplicationRecord
   def total_amount_discount
     ActionController::Base.helpers.humanized_money_with_symbol(stripe_checkout_session['total_details']['amount_discount'].to_i / 100)
   end
+
+  def build_products_for_gtm
+    products = []
+    Product.where(
+      id: stripe_checkout_session['metadata']['product_ids'].split(',')
+    ).each do |product|
+      products.push({
+                      product_title: product.item.yunoo_title,
+                      product_price: product.price_cents
+                    })
+    end
+    products
+  end
 end

@@ -114,12 +114,8 @@ class StripeSessionsCreator
       .url_helpers
       .thank_you_url(
         locale: I18n.locale,
-        host: @options[:host],
-        product_title: @cart_items.first[:product].item.yunoo_title,
-        product_category: @cart_items.first[:product].item.skills.first.name,
-        product_price: @cart_items.first[:product].price.to_i,
-        transaction_id: Time.now.to_i
-      )
+        host: @options[:host]
+      ) + '?checkout_session_id={CHECKOUT_SESSION_ID}'
   end
 
   def cancel_url_with_default
