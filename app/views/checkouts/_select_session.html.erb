@@ -1,10 +1,12 @@
 <div class="bg-white p-8">
+  <% sessions = program.sessions_with_future_end_date.order_by_start_date_asc %>
   <%= form_tag(direct_checkouts_path) do %>
+    <%= hidden_field_tag "checkout[session_id]", sessions.first.id %>
     <div class="overflow-scroll" style='max-height: 400px;'>
-      <% program.sessions_with_future_end_date.order_by_start_date_asc.each_with_index do |session, index| %>
+      <% sessions.each_with_index do |session, index| %>
         <% product_id = session.products.present? ? session.products.last.id : program.active_product.id %>
         <div class="<%= index.zero? ? 'bg-primary text-color-primary' : 'medium-bg-primary' %> relative rounded-md mb-4 cursor-pointer w-full session-container cursor-pointer">
-          <%= radio_button_tag "checkout[product_id]", "product-#{product_id}-session-#{session.id}", index.zero?, class: 'session-selectable absolute w-full h-full opacity-0 cursor-pointer' %>
+          <%= radio_button_tag "checkout[product_id]", product_id, index.zero?, class: 'session-selectable absolute w-full h-full opacity-0 cursor-pointer', data: { session_id: session.id } %>
           <div class="flex flex-row items-center p-4">
             <div>
               <div class="text-lg md:text-xl font-bold mb-2">

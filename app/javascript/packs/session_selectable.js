@@ -1,7 +1,7 @@
 document.addEventListener("turbolinks:load", () => {
   const sessionSelectables = document.getElementsByClassName('session-selectable')
   const sessionContainers = document.getElementsByClassName('session-container')
-
+  const hiddenFieldSession = document.getElementById('checkout_session_id')
   const resetSessions = () => {
     Array.from(sessionContainers).forEach(function(sessionContainer){
       if (!sessionContainer.classList.contains('medium-bg-primary')){
@@ -12,11 +12,14 @@ document.addEventListener("turbolinks:load", () => {
       }
     })
   }
-  Array.from(sessionSelectables).forEach(function(element) {
-    element.addEventListener("change", () => {
-      resetSessions()
-      element.closest('.session-container').classList.remove("medium-bg-primary");
-      element.closest('.session-container').classList.add("bg-primary", 'text-color-primary');
-    })
-  });
+  if (sessionSelectables) {
+    Array.from(sessionSelectables).forEach(function(element) {
+      element.addEventListener("change", () => {
+        hiddenFieldSession.value = element.dataset.sessionId
+        resetSessions()
+        element.closest('.session-container').classList.remove("medium-bg-primary");
+        element.closest('.session-container').classList.add("bg-primary", 'text-color-primary');
+      })
+    });
+  }
 });
