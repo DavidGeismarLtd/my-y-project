@@ -146,7 +146,7 @@ class Program < ApplicationRecord
   end
 
   def active_product
-    @active_product ||= products.last
+    @active_product ||= products.for_sale.last
   end
 
   def limit_arguments

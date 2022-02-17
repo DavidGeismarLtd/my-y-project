@@ -24,7 +24,7 @@ module ProgramSupport
 
     def starting_price
       min_price_session = future_end_date_session_ordered_by_price_asc.first
-      min_price_session.present? ? min_price_session.products.last.price : price
+      min_price_session.present? ? min_price_session.products.for_sale.last.price : price
     end
   end
 end
