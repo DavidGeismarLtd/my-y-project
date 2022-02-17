@@ -37,10 +37,10 @@ class Session < ApplicationRecord
   scope :future_end_date, -> { where('(sessions.lms_data::jsonb->> ?) > ?', 'endDate', Time.now) }
   scope :passed, -> { where('(sessions.lms_data::jsonb->> ?) < ?', 'startDate', Time.now) }
   scope :unlimited_user, -> { where('sessions.lms_data @> ?', '{"hasUserLimit": false}') }
+  scope :order_by_start_date_asc, -> { order(Arel.sql("lms_data->>'startDate'").asc) }
   scope :with_product, -> { includes(:arguments).joins(:products) }
   scope :open_for_new_registrations, -> { future_start_date }
   scope :with_products, -> { joins(:products) }
-  scope :order_by_start_date_asc, -> { order("lms_data->>'startDate' ASC ") }
   scope :with_products_by_price_asc, -> { with_products.order('products.price_cents ASC') }
   scope :without_products, -> { includes(:arguments).where.missing(:products) }
   scope :future_end_date_with_products, -> { future_end_date.with_products }

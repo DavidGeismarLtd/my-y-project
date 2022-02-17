@@ -1,7 +1,7 @@
 <div class="bg-white p-8">
   <%= form_tag(direct_checkouts_path) do %>
     <div class="overflow-scroll" style='max-height: 400px;'>
-      <% program.sessions_with_future_end_date.each_with_index do |session, index| %>
+      <% program.sessions_with_future_end_date.order_by_start_date_asc.each_with_index do |session, index| %>
         <% product_id = session.products.present? ? session.products.last.id : program.active_product.id %>
         <div class="<%= index.zero? ? 'bg-primary text-color-primary' : 'medium-bg-primary' %> relative rounded-md mb-4 cursor-pointer w-full session-container cursor-pointer">
           <%= radio_button_tag "checkout[product_id]", "product-#{product_id}-session-#{session.id}", index.zero?, class: 'session-selectable absolute w-full h-full opacity-0 cursor-pointer' %>
