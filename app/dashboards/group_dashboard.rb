@@ -11,6 +11,10 @@ class GroupDashboard < Administrate::BaseDashboard
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
     name: Field::String,
+    description: Field::Text,
+    yunoo_title: Field::String,
+    goals: Field::String,
+    headline: Field::String,
     created_at: Field::DateTime,
     updated_at: Field::DateTime
   }.freeze

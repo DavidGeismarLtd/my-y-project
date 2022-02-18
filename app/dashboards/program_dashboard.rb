@@ -59,7 +59,9 @@ class ProgramDashboard < Administrate::BaseDashboard
     argument_ids: MultipleSelectField.with_options(
       searchable: false,
       display: :description
-    )
+    ),
+    group_items: Field::HasMany,
+    groups: Field::HasMany
   }.freeze
 
   COLLECTION_ATTRIBUTES = %i[
@@ -106,6 +108,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     programs_skills
     only_show_in_available_languages
     sessions_with_future_end_date
+    group_items
   ].freeze
 
   # FORM_ATTRIBUTES
@@ -134,6 +137,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     recommended_programs
     only_show_in_available_languages
     header_video
+    groups
   ].freeze
 
   # COLLECTION_FILTERS

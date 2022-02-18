@@ -1,0 +1,11 @@
+<div class="">
+  <%= link_to(
+      I18n.t('views.programs.show.buy_now_cta'),
+      h.direct_checkouts_path(
+        checkout: {
+          product_id: @group.active_product.id,
+          group_id: @group.id
+        }
+      ) %>
+
+</div>

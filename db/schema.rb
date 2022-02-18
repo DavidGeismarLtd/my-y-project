@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_03_01_083100) do
+ActiveRecord::Schema.define(version: 2022_02_18_222015) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -187,6 +187,12 @@ ActiveRecord::Schema.define(version: 2022_03_01_083100) do
     t.index ["page_id"], name: "index_editable_fields_on_page_id"
   end
 
+  create_table "faq_items", force: :cascade do |t|
+    t.string "question"
+    t.text "answer"
+    t.integer "position"
+  end
+
   create_table "global_configs", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.jsonb "stripe_account", default: "{}", null: false
@@ -235,6 +241,13 @@ ActiveRecord::Schema.define(version: 2022_03_01_083100) do
     t.datetime "updated_at", precision: 6, null: false
     t.index ["account_id"], name: "index_groups_on_account_id"
     t.index ["lms_data"], name: "index_groups_on_lms_data", using: :gin
+  end
+
+  create_table "groups_subscription_models", force: :cascade do |t|
+    t.bigint "group_id", null: false
+    t.bigint "subscription_model_id", null: false
+    t.index ["group_id"], name: "index_groups_subscription_models_on_group_id"
+    t.index ["subscription_model_id"], name: "index_groups_subscription_models_on_subscription_model_id"
   end
 
   create_table "invoice_items", force: :cascade do |t|
@@ -338,6 +351,9 @@ ActiveRecord::Schema.define(version: 2022_03_01_083100) do
     t.text "og_description"
     t.text "seo_title"
     t.text "og_title"
+    t.string "path"
+    t.boolean "link_in_footer", default: false
+    t.boolean "link_in_header", default: false
     t.index ["account_id"], name: "index_pages_on_account_id"
   end
 
@@ -410,6 +426,8 @@ ActiveRecord::Schema.define(version: 2022_03_01_083100) do
     t.boolean "free", default: false
     t.bigint "account_id"
     t.integer "price_cents", default: 0, null: false
+    t.integer "user_deactivation_period"
+    t.integer "user_deactivation_period_in_days"
     t.index ["account_id"], name: "index_products_on_account_id"
   end
 
@@ -518,6 +536,23 @@ ActiveRecord::Schema.define(version: 2022_03_01_083100) do
     t.index ["data"], name: "index_stripe_events_on_data", using: :gin
   end
 
+  create_table "subscription_models", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "time_period_unit"
+    t.integer "time_period_amount"
+    t.string "yunoo_title"
+    t.index ["account_id"], name: "index_subscription_models_on_account_id"
+  end
+
+  create_table "subscriptions", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "user_id", null: false
+    t.bigint "subscription_model_id", null: false
+    t.index ["account_id"], name: "index_subscriptions_on_account_id"
+    t.index ["subscription_model_id"], name: "index_subscriptions_on_subscription_model_id"
+    t.index ["user_id"], name: "index_subscriptions_on_user_id"
+  end
+
   create_table "test_models", force: :cascade do |t|
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
@@ -601,6 +636,8 @@ ActiveRecord::Schema.define(version: 2022_03_01_083100) do
   add_foreign_key "group_items", "accounts"
   add_foreign_key "group_items", "groups"
   add_foreign_key "groups", "accounts"
+  add_foreign_key "groups_subscription_models", "groups"
+  add_foreign_key "groups_subscription_models", "subscription_models"
   add_foreign_key "invoice_items", "invoices"
   add_foreign_key "invoices", "accounts"
   add_foreign_key "invoices", "payment_transactions"
@@ -628,6 +665,10 @@ ActiveRecord::Schema.define(version: 2022_03_01_083100) do
   add_foreign_key "shops", "accounts"
   add_foreign_key "skills", "accounts"
   add_foreign_key "stripe_events", "accounts"
+  add_foreign_key "subscription_models", "accounts"
+  add_foreign_key "subscriptions", "accounts"
+  add_foreign_key "subscriptions", "subscription_models"
+  add_foreign_key "subscriptions", "users"
   add_foreign_key "tickets", "programs"
   add_foreign_key "tickets", "users"
 end

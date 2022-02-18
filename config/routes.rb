@@ -35,7 +35,7 @@ Rails.application.routes.draw do
     resources :languages, except: :index
     resources :shops
     resources :courses_programs, except: :index
-    resources :group_items
+    resources :group_items, except: :index
     resources :products
     resources :authors
     resources :arguments
@@ -54,6 +54,7 @@ Rails.application.routes.draw do
     resources :shops
     resources :invoices, except: [:index, :edit, :update, :destroy]
     resources :billing_details
+    resource :groups
     # resources :payment_links
     # resources :payment_links_products, only: [:show]
     root to: 'customers#index'

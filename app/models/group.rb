@@ -22,4 +22,11 @@ class Group < ApplicationRecord
   belongs_to :account
   include Lms::Group
   store_accessor :lms_data, :name, :_id, :parent, :public
+
+  translates :description, :goals, type: :text, fallback_proc: proc {
+    ActsAsTenant.current_tenant&.default_locale&.to_sym
+  }
+  translates :headline, :yunoo_title, type: :string, fallback_proc: proc {
+    ActsAsTenant.current_tenant&.default_locale&.to_sym
+  }
 end

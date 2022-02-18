@@ -13,7 +13,7 @@ class ProductDashboard < Administrate::BaseDashboard
   ATTRIBUTE_TYPES = {
     # cannot be made searchable ...
     item: Field::Polymorphic.with_options(
-      classes: [Program, Session],
+      classes: [Program, Session, Group],
       order: "lms_data->'name' ASC".arel_sql,
       scope: { session: -> { Session.includes([:program]).future_end_date } }
     ),
@@ -22,6 +22,7 @@ class ProductDashboard < Administrate::BaseDashboard
       searchable: false
     ),
     deprecated: Field::Boolean,
+    user_deactivation_period_in_days: Field::Number,
     created_at: Field::DateTime,
     updated_at: Field::DateTime
   }.freeze
@@ -34,6 +35,7 @@ class ProductDashboard < Administrate::BaseDashboard
   COLLECTION_ATTRIBUTES = %i[
     item
     price
+    user_deactivation_period_in_days
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
@@ -41,6 +43,7 @@ class ProductDashboard < Administrate::BaseDashboard
   SHOW_PAGE_ATTRIBUTES = %i[
     item
     price
+    user_deactivation_period_in_days
   ].freeze
 
   # FORM_ATTRIBUTES
@@ -49,6 +52,7 @@ class ProductDashboard < Administrate::BaseDashboard
   FORM_ATTRIBUTES = %i[
     item
     price
+    user_deactivation_period_in_days
   ].freeze
 
   # COLLECTION_FILTERS

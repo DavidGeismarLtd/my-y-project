@@ -2,15 +2,17 @@
 #
 # Table name: products
 #
-#  id          :bigint           not null, primary key
-#  deprecated  :boolean          default(FALSE)
-#  free        :boolean          default(FALSE)
-#  item_type   :string
-#  price_cents :integer          default(0), not null
-#  created_at  :datetime         not null
-#  updated_at  :datetime         not null
-#  account_id  :bigint
-#  item_id     :integer
+#  id                               :bigint           not null, primary key
+#  deprecated                       :boolean          default(FALSE)
+#  free                             :boolean          default(FALSE)
+#  item_type                        :string
+#  price_cents                      :integer          default(0), not null
+#  user_deactivation_period         :integer
+#  user_deactivation_period_in_days :integer
+#  created_at                       :datetime         not null
+#  updated_at                       :datetime         not null
+#  account_id                       :bigint
+#  item_id                          :integer
 #
 # Indexes
 #

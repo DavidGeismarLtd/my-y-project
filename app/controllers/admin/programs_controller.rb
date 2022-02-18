@@ -11,11 +11,14 @@ module Admin
         # bug in rails assign_attributes creates associations before saving !
         # https://github.com/rails/rails/issues/17368
         # when we save afterward we get a validation error for recommended_programs...
-        recommended_program_ids_params = { recommended_program_ids: resource_params['recommended_program_ids'] }
-        requested_resource.assign_attributes(resource_params.except(:recommended_program_ids))
-        if requested_resource.save(
+        recommended_program_group_ids_params = {
+          recommended_program_ids: resource_params['recommended_program_ids'],
+          group_ids: resource_params['group_ids']
+        }
+        requested_resource.assign_attributes(resource_params.except(:recommended_program_ids, :group_ids))
+        if requested_resource.save!(
           context: resource_params['publication_status'].to_sym
-        ) && requested_resource.update(recommended_program_ids_params)
+        ) && requested_resource.update(recommended_program_group_ids_params)
 
           redirect_to(
             [namespace, requested_resource],

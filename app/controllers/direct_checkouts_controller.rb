@@ -36,6 +36,6 @@ class DirectCheckoutsController < ApplicationController
   def checkout_params
     return [] unless params[:checkout].present?
 
-    [params[:checkout].permit(%i[product_id session_id]).to_h.symbolize_keys]
+    [params[:checkout].permit(%i[product_id session_id group_id]).to_h.symbolize_keys]
   end
 end
