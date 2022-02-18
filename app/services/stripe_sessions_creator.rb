@@ -107,7 +107,6 @@ class StripeSessionsCreator
     @stripe_line_items ||= cart_items.map { |item| build_stripe_item(item[:product]) }
   end
 
-  def build_stripe_item(product)
     {
       price: product.stripe_price_id,
       dynamic_tax_rates: dynamic_tax_rates,
