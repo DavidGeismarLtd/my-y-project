@@ -7,14 +7,9 @@ class StripeSessionsCreator
     @checkout_type = checkout_type
     @user = user
     @shop = shop
-    @cart_items = cart.map { |item| build_cart_item(item) }
-    @options = build_options(user, @cart_items)
+    @cart = cart
+    @options = build_options
     @account = user.account
-    @tax_rate_ids = Stripe::TaxRate.list(
-      { active: true },
-      { stripe_account: account.stripe_account['id'] }
-    )['data'].map { |tax_rate| tax_rate['id'] }
-    @formatted_items = format_for_stripe(@options[:line_items])
     @cancel_url = cancel_url
     @success_url = success_url
   end
@@ -31,8 +26,8 @@ class StripeSessionsCreator
   def stripe_checkout_session_params
     {
       billing_address_collection: 'required',
-      payment_method_types: %w[card],
-      line_items: @formatted_items,
+      payment_method_types: %w[card sepa_debit],
+      line_items: stripe_line_items,
       mode: 'payment',
       success_url: success_url_with_default,
       cancel_url: cancel_url_with_default,
@@ -70,39 +65,84 @@ class StripeSessionsCreator
     find_or_create_service.perform
   end
 
-  def build_cart_item(item)
+  def stripe_line_items
+    @stripe_line_items ||= format_for_stripe(@options[:line_items])
+  end
+
+  def build_options
     {
-      product: Product.find(item[:product_id]),
-      session: Session.find(item[:session_id])
+      currency: @shop.currency,
+      line_items: cart_items.map { |cart_item| build_line_item(cart_item) },
+      host: app_host,
+      metadata: build_stripe_metadata
     }
   end
 
-  def build_options(user, cart_items)
+  def build_stripe_metadata
     {
-      currency: @shop.currency,
-      line_items:
-        cart_items.map do |cart_item|
-          {
-            product_name: cart_item[:session].program.yunoo_title,
-            product_image_url: image_cover_url(cart_item),
-            amount: cart_item[:product].price_cents,
-            quantity: 1
-          }
-        end,
-      host: app_host,
-      metadata: {
-        user_locale: I18n.locale,
-        shop_id: @shop.id,
-        user_id: user&.id,
-        account_id: @account.id,
-        product_ids: cart_items.map do |item|
-          item[:product].id
-        end.join(', '),
-        session_ids: cart_items.map do |item|
-          item[:session].id
-        end.join(', ')
-      }
+      user_locale: I18n.locale,
+      shop_id: @shop.id,
+      user_id: @user.id,
+      account_id: @account.id,
+      product_ids: product_ids,
+      group_ids: group_ids,
+      session_ids: session_ids
     }
+  end
+
+  def product_ids
+    cart_items.map do |item|
+      item[:product].id
+    end.join(', ')
+  end
+
+  def group_ids
+    cart_items.map do |item|
+      item[:group]&.id
+    end.join(', ')
+  end
+
+  def session_ids
+    cart_items.map do |item|
+      item[:session]&.id
+    end.join(', ')
+  end
+
+  def build_line_items
+    cart_items.map { |cart_item| build_line_item(cart_item) }
+  end
+
+  def cart_items
+    @cart_items ||= @cart.map { |item| build_cart_item(item) }
+  end
+
+  def build_cart_item(item)
+    base = {
+      product: Product.find(item[:product_id])
+    }
+    var = if item[:session_id]
+            { session: Session.find(item[:session_id]) }
+          elsif item[:group_id]
+            { group: Group.find(item[:group_id]) }
+          end
+    base.merge(var)
+  end
+
+  def build_line_item(cart_item)
+    {
+      product_name: product_name(cart_item),
+      product_image_url: image_cover_url(cart_item),
+      amount: cart_item[:product].price_cents,
+      quantity: 1
+    }
+  end
+
+  def product_name(cart_item)
+    if cart_item[:session]
+      cart_item[:session].program.yunoo_title
+    elsif cart_item[:group]
+      cart_item[:group].yunoo_title
+    end
   end
 
   def success_url_with_default
@@ -132,8 +172,8 @@ class StripeSessionsCreator
   end
 
   def total_amount
-    @formatted_items.reduce(0) do |total, item|
-      total + (item[:price_data][:unit_amount] * item[:quantity])
+    stripe_line_items.reduce(0) do |total, item|
+      total + item[:price_data][:unit_amount] * item[:quantity]
     end
   end
 
@@ -167,7 +207,7 @@ class StripeSessionsCreator
   end
 
   def image_cover_url(cart_item)
-    program = cart_item[:product].item
-    program.image_cover.attached? ? program.image_cover.service_url : Program::DEFAULT_IMG_COVER
+    item = cart_item[:product].item
+    item.image_cover.attached? ? item.image_cover.service_url : Program::DEFAULT_IMG_COVER
   end
 end
