@@ -20,12 +20,31 @@ class GroupDashboard < Administrate::BaseDashboard
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
     name
+    meta_description
+    headline
+    description
+    short_description
+    goals
+    og_title
+    og_description
+    seo_title
+    yunoo_title
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
     name
+    meta_description
+    headline
+    description
+    short_description
+    goals
+    og_title
+    og_description
+    seo_title
+    yunoo_title
+    argument_ids
   ].freeze
 
   # FORM_ATTRIBUTES

@@ -244,13 +244,6 @@ ActiveRecord::Schema.define(version: 2022_04_05_113327) do
     t.index ["lms_data"], name: "index_groups_on_lms_data", using: :gin
   end
 
-  create_table "groups_subscription_models", force: :cascade do |t|
-    t.bigint "group_id", null: false
-    t.bigint "subscription_model_id", null: false
-    t.index ["group_id"], name: "index_groups_subscription_models_on_group_id"
-    t.index ["subscription_model_id"], name: "index_groups_subscription_models_on_subscription_model_id"
-  end
-
   create_table "invoice_items", force: :cascade do |t|
     t.string "description"
     t.integer "amount_subtotal_cents"
@@ -374,9 +367,6 @@ ActiveRecord::Schema.define(version: 2022_04_05_113327) do
     t.text "og_description"
     t.text "seo_title"
     t.text "og_title"
-    t.string "path"
-    t.boolean "link_in_footer", default: false
-    t.boolean "link_in_header", default: false
     t.index ["account_id"], name: "index_pages_on_account_id"
   end
 
