@@ -7,7 +7,6 @@
 #  free                             :boolean          default(FALSE)
 #  item_type                        :string
 #  price_cents                      :integer          default(0), not null
-#  user_deactivation_period         :integer
 #  user_deactivation_period_in_days :integer
 #  created_at                       :datetime         not null
 #  updated_at                       :datetime         not null
@@ -27,12 +26,14 @@ class Product < ApplicationRecord
   has_one :self_ref, class_name: 'Product', foreign_key: :id
   has_one :program, through: :self_ref, source: :item, source_type: 'Program'
   has_one :session, through: :self_ref, source: :item, source_type: 'Session'
+  has_one :group, through: :self_ref, source: :item, source_type: 'Group'
 
   scope :with_session, -> { where(item_type: 'Session') }
+  scope :with_group, -> { where(item_type: 'Session') }
+  scope :with_program, -> { where(item_type: 'Program') }
   scope :with_session_future, lambda {
                                 joins(:session).with_session.where('(sessions.lms_data::jsonb->> ?) > ?', 'endDate', Time.now)
                               }
-  scope :with_program, -> { where(item_type: 'Program') }
   scope :with_session_subscription_mode_unique_program_and_future_end_date_sessions, lambda {
                                                                                        joins(program: :sessions).where('(sessions.lms_data::jsonb->> ?) > ?', 'endDate', Time.now).where('program.session_subscription_mode' => %w[unique])
                                                                                      }

@@ -44,17 +44,13 @@ class Program < ApplicationRecord
   include ProgramSupport::AdminPresenters
   include ProgramSupport::SessionSupport
   include ProgramSupport::ProgramStatusSupport
+  include MarketLearningItemSupport
   include Lms::Program
 
   default_scope { order(order: :asc) }
 
   acts_as_tenant(:account)
   store_accessor :lms_data, :name, :elements
-
-  has_and_belongs_to_many :arguments
-
-  has_one_attached :image_cover, dependent: :detach
-  has_one_attached :og_image, dependent: :detach
   belongs_to :author, optional: true
   belongs_to :account
 
@@ -106,25 +102,6 @@ class Program < ApplicationRecord
   enum session_subscription_mode: { unique: 'unique', selectable: 'selectable' },
        _prefix: :session_subscription_mode
   validates :publication_status, inclusion: { in: publication_statuses.keys }
-  validates_with EmbeddedVideoValidator
-  validate :limit_arguments
-  validates :image_cover, content_type: %i[png jpg jpeg], size: {
-    less_than: 1.megabytes,
-    message: I18n.t('activerecord.errors.models.file_size_to_big')
-  }
-
-  translates :description, :goals, type: :text, fallback_proc: proc {
-    ActsAsTenant.current_tenant&.default_locale&.to_sym
-  }
-  translates :headline, :yunoo_title, :short_description, type: :string, fallback_proc: proc {
-    ActsAsTenant.current_tenant&.default_locale&.to_sym
-  }
-
-  # no fallback_proc
-  translates :slug, type: :string
-  extend FriendlyId
-
-  friendly_id :yunoo_title_with_id, use: %i[scoped mobility], scope: :account_id
 
   with_options(on: %i[published]) do |published|
     published.validates_numericality_of :duration_in_hours, greater_than_or_equal_to: 0
@@ -145,15 +122,6 @@ class Program < ApplicationRecord
     @active_product ||= products.for_sale.last
   end
 
-  def limit_arguments
-    if arguments.count > 3
-      errors.add(
-        :max_arguments_limit,
-        'Vous ne pouvez pas avoir plus de 3 arguments de vente'
-      )
-    end
-  end
-
   def self.published_available_languages_cached(tenant)
     data = Rails.cache.fetch(default_cache_key) if tenant
     if data.blank?
@@ -172,13 +140,5 @@ class Program < ApplicationRecord
     visible_programs_skills.map do |program_skill|
       program_skill.skill.yunoo_name
     end.join(', ')
-  end
-
-  private
-
-  def should_generate_new_friendly_id?
-    return true if slug.blank?
-
-    yunoo_title_changed? || super
   end
 end

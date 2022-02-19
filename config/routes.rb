@@ -52,6 +52,7 @@ Rails.application.routes.draw do
     resources :users
     resources :accounts
     resources :shops
+    resources :groups
     resources :invoices, except: [:index, :edit, :update, :destroy]
     resources :billing_details
     resource :groups

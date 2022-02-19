@@ -30,23 +30,37 @@ class OrderFulfillment
       )
     end
 
-    LmsRegistrationJob.perform_later(
-      @user.id,
-      session_ids,
-      @payment_transaction.id,
-      user_locale
-    )
+    LmsUserCreationService.new(
+      user_id: @user.id,
+      session_ids: session_ids,
+      group_ids: group_ids,
+      user_locale: @user_locale
+    ).perform
+
+    HandleProductsService.new(
+      product_ids: product_ids,
+      user_id: @user.id,
+      payment_transaction_id: @payment_transaction.id
+    ).perform
   end
 
-  def session_ids
-    metadata['session_ids']
+  def group_ids
+    stripe_metadata['group_ids']
+  end
+
+  def product_ids
+    stripe_metadata['product_ids']
   end
 
   def user_locale
-    metadata['user_locale']
+    stripe_metadata['user_locale']
   end
 
-  def metadata
-    @metadata ||= @payment_transaction.stripe_checkout_session['metadata']
+  def session_ids
+    stripe_metadata['session_ids']
+  end
+
+  def stripe_metadata
+    @stripe_metadata ||= @payment_transaction.stripe_checkout_session['metadata']
   end
 end

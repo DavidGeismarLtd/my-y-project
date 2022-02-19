@@ -327,6 +327,7 @@ fr:
       yunoo_title: Titre Yunoo
       preview_video_url: Preview vidéo (URL embed youtube ou vimeo)
     product:
+      user_deactivation_period_in_days: Désactivation de l'utilisateur après n jours
       price: Prix (en unité)
       deprecated: Obsolète
       price_cents: Prix

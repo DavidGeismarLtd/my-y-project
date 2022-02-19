@@ -20,13 +20,14 @@
 class Group < ApplicationRecord
   acts_as_tenant(:account)
   belongs_to :account
+  has_many :products, as: :item, dependent: :destroy
+  has_many :registrations, dependent: :destroy, as: :item
   include Lms::Group
+  include ProgramSupport::SeoSupport
+  include MarketLearningItemSupport
   store_accessor :lms_data, :name, :_id, :parent, :public
 
-  translates :description, :goals, type: :text, fallback_proc: proc {
-    ActsAsTenant.current_tenant&.default_locale&.to_sym
-  }
-  translates :headline, :yunoo_title, type: :string, fallback_proc: proc {
-    ActsAsTenant.current_tenant&.default_locale&.to_sym
-  }
+  def active_product
+    @active_product ||= products.for_sale.last
+  end
 end

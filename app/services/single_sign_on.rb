@@ -3,13 +3,16 @@
 module SingleSignOn
   # generates the sso redirect url
   class RedirectService
-    def self.redirect_url(user, lms_session_id = nil)
-      new(user, lms_session_id).url
+    def self.redirect_url(user, lms_learning_item_global_id = nil)
+      new(user, lms_learning_item_global_id).url
     end
 
     def url
-      if lms_session_id
-        "#{lms_base_url}session/#{lms_session_id}/home?&company=#{lms_company_id}&jwt=#{token}"
+      case lms_learning_item.class.to_s
+      when 'Session'
+        "#{lms_base_url}session/#{lms_learning_item._id}/home?&company=#{lms_company_id}&jwt=#{token}"
+      when 'Group'
+        "#{lms_base_url}group/#{lms_learning_item._id}?&company=#{lms_company_id}&jwt=#{token}"
       else
         "#{lms_base_url}search/learningItems?&learningitem=programSessions&learningitem=paths&sortOrder=mostRecent&company=#{lms_company_id}&jwt=#{token}"
       end
@@ -17,11 +20,11 @@ module SingleSignOn
 
     private
 
-    attr_accessor :user, :lms_session_id
+    attr_accessor :user, :lms_learning_item
 
-    def initialize(user, lms_session_id = nil)
+    def initialize(user, lms_learning_item_global_id = nil)
       self.user = user
-      self.lms_session_id = lms_session_id
+      self.lms_learning_item = GlobalID::Locator.locate lms_learning_item_global_id
     end
 
     def lms_base_url

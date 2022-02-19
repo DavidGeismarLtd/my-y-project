@@ -17,6 +17,7 @@ class ProductDashboard < Administrate::BaseDashboard
       order: "lms_data->'name' ASC".arel_sql,
       scope: { session: -> { Session.includes([:program]).future_end_date } }
     ),
+    item_type: Field::String,
     id: Field::Number,
     price: PriceField.with_options(
       searchable: false
@@ -34,6 +35,7 @@ class ProductDashboard < Administrate::BaseDashboard
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
     item
+    item_type
     price
     user_deactivation_period_in_days
   ].freeze
@@ -42,6 +44,7 @@ class ProductDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
     item
+    item_type
     price
     user_deactivation_period_in_days
   ].freeze

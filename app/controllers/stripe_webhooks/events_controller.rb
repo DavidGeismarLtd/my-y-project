@@ -119,7 +119,8 @@ module StripeWebhooks
         amount: stripe_payment_intent.amount,
         application_fee_amount: stripe_payment_intent.application_fee_amount,
         stripe_payment_intent: stripe_payment_intent,
-        stripe_checkout_session: checkout_session
+        stripe_checkout_session: checkout_session,
+        stripe_event: @stripe_event
       )
     end
 

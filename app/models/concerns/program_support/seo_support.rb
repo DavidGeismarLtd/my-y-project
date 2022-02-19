@@ -3,10 +3,16 @@ module ProgramSupport
     extend ActiveSupport::Concern
     SEO_TITLE_RECOMMENDED_CHAR_LIMIT = 60
     included do
-      translates :og_description, :meta_description, type: :text, fallback_proc: proc {
+      # no fallback_proc
+      translates :slug, type: :string
+      extend FriendlyId
+
+      friendly_id :yunoo_title_with_id, use: %i[scoped mobility], scope: :account_id
+
+      translates :meta_description, :og_description, type: :text, fallback_proc: proc {
         ActsAsTenant.current_tenant&.default_locale&.to_sym
       }
-      translates :seo_title, :og_title, type: :string, fallback_proc: proc {
+      translates :seo_title, :og_title, :og_image, type: :string, fallback_proc: proc {
         ActsAsTenant.current_tenant&.default_locale&.to_sym
       }
     end
@@ -55,6 +61,16 @@ module ProgramSupport
       return "#{default_lms_image['url']}&w=1200&h=630" if default_lms_image['url'].present?
 
       Program::DEFAULT_IMG_COVER
+    end
+
+    def yunoo_title_with_id
+      "#{yunoo_title} #{id}"
+    end
+
+    def should_generate_new_friendly_id?
+      return true if slug.blank?
+
+      yunoo_title_changed? || super
     end
   end
 end
