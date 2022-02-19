@@ -5,13 +5,10 @@
 #  id               :bigint           not null, primary key
 #  description      :text
 #  kind             :string
-#  link_in_footer   :boolean          default(FALSE)
-#  link_in_header   :boolean          default(FALSE)
 #  meta_description :text
 #  name             :string
 #  og_description   :text
 #  og_title         :text
-#  path             :string
 #  seo_title        :text
 #  created_at       :datetime         not null
 #  updated_at       :datetime         not null
