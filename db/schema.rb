@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_02_20_120053) do
+ActiveRecord::Schema.define(version: 2022_02_20_123357) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -127,8 +127,6 @@ ActiveRecord::Schema.define(version: 2022_02_20_120053) do
   create_table "authors", force: :cascade do |t|
     t.string "first_name"
     t.string "last_name"
-    t.string "headline"
-    t.text "bio"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.string "email", default: "pedagogie@ecommerce-premium.com"
@@ -414,14 +412,12 @@ ActiveRecord::Schema.define(version: 2022_02_20_120053) do
   end
 
   create_table "programs", force: :cascade do |t|
-    t.string "headline"
     t.text "description"
     t.integer "duration_in_hours", default: 0
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.jsonb "lms_data", default: "{}", null: false
     t.bigint "author_id"
-    t.text "goals"
     t.string "publication_status", default: "draft"
     t.date "upcoming_date"
     t.string "session_subscription_mode", default: "unique"
@@ -429,12 +425,7 @@ ActiveRecord::Schema.define(version: 2022_02_20_120053) do
     t.jsonb "default_lms_image", default: "{}", null: false
     t.string "lms_title"
     t.string "header_video"
-    t.text "meta_description"
-    t.string "seo_title"
-    t.string "og_title"
-    t.text "og_description"
     t.integer "duration_in_minutes", default: 0
-    t.string "short_description"
     t.boolean "best_seller_tag"
     t.index ["account_id"], name: "index_programs_on_account_id"
     t.index ["author_id"], name: "index_programs_on_author_id"

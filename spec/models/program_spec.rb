@@ -10,18 +10,11 @@
 #  description               :text
 #  duration_in_hours         :integer          default(0)
 #  duration_in_minutes       :integer          default(0)
-#  goals                     :text
 #  header_video              :string
-#  headline                  :string
 #  lms_data                  :jsonb            not null
 #  lms_title                 :string
-#  meta_description          :text
-#  og_description            :text
-#  og_title                  :string
 #  publication_status        :string           default("draft")
-#  seo_title                 :string
 #  session_subscription_mode :string           default("unique")
-#  short_description         :string
 #  upcoming_date             :date
 #  created_at                :datetime         not null
 #  updated_at                :datetime         not null
