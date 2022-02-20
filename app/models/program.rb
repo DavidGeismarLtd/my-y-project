@@ -120,7 +120,7 @@ class Program < ApplicationRecord
   translates :description, :goals, type: :text, fallback_proc: proc {
     ActsAsTenant.current_tenant&.default_locale&.to_sym
   }
-  translates :headline, :yunoo_title, type: :string, fallback_proc: proc {
+  translates :headline, :yunoo_title, :short_description, type: :string, fallback_proc: proc {
     ActsAsTenant.current_tenant&.default_locale&.to_sym
   }
 

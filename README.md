@@ -142,8 +142,11 @@ echo "127.0.0.1	app.lvh.me" | sudo tee -a /etc/hosts
 
 ## copy prod db in staging db
 
-  heroku pg:copy e-commerce-360-multitenant::DATABASE DATABASE -a e-commerce-360-staging
-  heroku run rake staging_server:setup_accounts -a e-commerce-360-staging
+  heroku pg:copy yunoo-b2c-prod::DATABASE DATABASE -a yunoo-b2c-staging
+  heroku run rake staging_server:setup_accounts -a yunoo-b2c-staging
+  heroku pg:copy sushi::ORANGE GREEN --app sushi-staging
+  This would copy data from the ORANGE database of the sushi app to the GREEN database in sushi-staging.
+  This could be used to copy production data into a staging app for testing purposes.
 <a id="orgda75bf0"></a>
 
 # MANAGING PIPELINES

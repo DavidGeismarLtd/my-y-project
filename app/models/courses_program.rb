@@ -27,7 +27,7 @@
 class CoursesProgram < ApplicationRecord
   default_scope { order(position: :asc) }
   translates :preview_video_url, :yunoo_title, type: :string, fallback_proc: proc {
-                                                                               ActsAsTenant.current_tenant.default_locale.to_sym
+                                                                               ActsAsTenant&.current_tenant&.default_locale&.to_sym
                                                                              }
   acts_as_tenant(:account)
   belongs_to :account
