@@ -13,6 +13,7 @@
 #  header_video              :string
 #  lms_data                  :jsonb            not null
 #  lms_title                 :string
+#  only_show_in_available_languages :boolean          default(FALSE)
 #  order                     :integer
 #  publication_status        :string           default("draft")
 #  session_subscription_mode :string           default("unique")

@@ -4,17 +4,9 @@ class FilterProgramsService
   end
 
   def perform
-    filtered_programs = Program
-                        .visible
-                        .includes([
-                                    { image_cover_attachment: :blob },
-                                    { author: { avatar_attachment: :blob } },
-                                    :image_cover_attachment,
-                                    :visible_programs_skills,
-                                    :languages_programs,
-                                    :languages,
-                                    :author
-                                  ])
+    filtered_programs = visible_programs
+
+    filtered_programs = filtered_programs.where.not(id: unavailable_program_ids_for_current_locale)
 
     if @params[:skill_ids].present?
       skill_ids = Skill.where(slug: @params[:skill_ids]).pluck(:id)
@@ -37,5 +29,29 @@ class FilterProgramsService
                                                                              language_ids)
     end
     filtered_programs = filtered_programs.ordered_by_language(I18n.locale).decorate.uniq
+  end
+
+  def visible_programs
+    @visible_programs  ||= Program
+                           .visible
+                           .includes([
+                                       { image_cover_attachment: :blob },
+                                       { author: { avatar_attachment: :blob } },
+                                       :image_cover_attachment,
+                                       :visible_programs_skills,
+                                       :languages_programs,
+                                       :languages,
+                                       :author
+                                     ])
+  end
+
+  def unavailable_program_ids_for_current_locale
+    current_website_language = Language.find_by_code(I18n.locale)
+    if current_website_language
+      Program.visible.joins(:languages_programs)
+             .where.not('languages_programs.language_id IN (?)', current_website_language.id)
+             .where(only_show_in_available_languages: true)
+             .pluck(:id)
+    end
   end
 end

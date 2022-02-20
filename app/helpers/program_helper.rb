@@ -39,7 +39,7 @@ module ProgramHelper
   end
 
   def program_short_yunoo_description(program)
-    return program.short_description if program.short_description
+    # return program.short_description if program.short_description
 
     program.headline
   end

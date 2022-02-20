@@ -67,7 +67,9 @@ class Account < ApplicationRecord
   has_one :billing_detail, dependent: :destroy
   delegate :lms_client, :stripe_account, :maintenance_mode, :maintenance_message, :languages,
            :available_languages_codes, :default_locale, :backoffice_language, :available_languages,
-           :guest_checkout, :google_tag_manager_container_id, :send_customer_confirmation_email, to: :global_config
+           :guest_checkout, :google_tag_manager_container_id, :send_customer_confirmation_email,
+           :active_languages_filter, :active_skills_filter,
+           to: :global_config
 
   PLANS.each do |plan|
     define_method("is_#{plan}?") do

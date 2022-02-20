@@ -34,6 +34,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     programs_skills: Field::HasMany,
     languages: Field::HasMany,
     order: Field::Number,
+    only_show_in_available_languages: Field::Boolean,
     id: Field::Number,
     sessions_with_future_end_date: Field::HasMany.with_options(sort_by: :id, class_name: 'Session'),
     yunoo_title: StringTranslatableField.with_options(searchable: false),
@@ -68,6 +69,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     author
     publication_status
     present_session_subscription_mode
+    only_show_in_available_languages
     present_active_product
   ].freeze
 
@@ -102,6 +104,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     present_active_product
     courses_programs
     programs_skills
+    only_show_in_available_languages
     sessions_with_future_end_date
   ].freeze
 
@@ -129,6 +132,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     author
     session_subscription_mode
     recommended_programs
+    only_show_in_available_languages
     header_video
   ].freeze
 
