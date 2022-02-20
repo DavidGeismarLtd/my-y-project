@@ -2,7 +2,14 @@ module ProgramSupport
   module SeoSupport
     extend ActiveSupport::Concern
     SEO_TITLE_RECOMMENDED_CHAR_LIMIT = 60
-
+    included do
+      translates :og_description, :meta_description, type: :text, fallback_proc: proc {
+        ActsAsTenant.current_tenant&.default_locale&.to_sym
+      }
+      translates :seo_title, :og_title, type: :string, fallback_proc: proc {
+        ActsAsTenant.current_tenant&.default_locale&.to_sym
+      }
+    end
     # SEO defaults chosen based on https://www.thoughtshift.co.uk/pimp-my-serp-are-open-graph-og-tags-more-important-than-meta-data/
     def seo_title_with_default
       return seo_title if seo_title.present?

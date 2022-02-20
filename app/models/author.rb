@@ -23,8 +23,8 @@
 #  fk_rails_...  (account_id => accounts.id)
 #
 class Author < ApplicationRecord
-  translates :bio, type: :text, fallback_proc: proc { ActsAsTenant.current_tenant.default_locale.to_sym }
-  translates :headline, type: :string, fallback_proc: proc { ActsAsTenant.current_tenant.default_locale.to_sym }
+  translates :bio, type: :text, fallback_proc: proc { ActsAsTenant.current_tenant&.default_locale&.to_sym }
+  translates :headline, type: :string, fallback_proc: proc { ActsAsTenant&.current_tenant.default_locale&.to_sym }
   acts_as_tenant(:account)
   belongs_to :account
   has_one_attached :avatar, dependent: :detach
