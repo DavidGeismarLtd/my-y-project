@@ -118,7 +118,7 @@ module Admin
           'mobility_string_translations.key': 'yunoo_title'
         )
         .where(
-          ['mobility_string_translations.value LIKE ?', "%#{search_term}%"]
+          ['mobility_string_translations.value ILIKE ?', "%#{search_term}%"]
         )
     end
 
