@@ -13,17 +13,19 @@ class DirectCheckoutsController < ApplicationController
       begin
         @stripe_session = @checkout.stripe_session
       rescue Stripe::APIError => e
-        flash[:error] = I18n.t('checkout.errors.stripe')
+        flash[:error] = I18n.t('checkout.errors.stripe.api_error')
       rescue Stripe::InvalidRequestError => e
         binding.pry
-        if e.message.include?('a similar object exists in test mode, but a live mode key was used to make this request.')
-          flash[:error] = I18n.t('checkout.errors.stripe_invalid_test_user')
+        if e.message.include?('was a test account created with a testmode key, and therefore can only be used with testmode keys.')
+          flash[:error] = I18n.t('checkout.errors.stripe.live_key_for_test_account_mismatch')
+        elsif e.message.include?('a similar object exists in test mode, but a live mode key was used to make this request.')
+          flash[:error] = I18n.t('checkout.errors.live_key_for_test_user_mismatch')
         else
-          flash[:error] = I18n.t('checkout.errors.stripe_invalid_request')
+          flash[:error] = I18n.t('checkout.errors.stripe.invalid_request')
         end
-        # ensure
-        #   Sentry.capture_exception(e)
-        #   redirect_to on_error_path and return
+      ensure
+        Sentry.capture_exception(e)
+        redirect_to on_error_path and return
       end
     end
     render 'checkouts/checkout'
