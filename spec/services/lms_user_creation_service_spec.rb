@@ -1,64 +1,168 @@
 require 'rails_helper'
 
-RSpec.describe HandleProductsService do
+RSpec.describe LmsUserCreationService do
   describe '.perform' do
     let(:account) { create(:account, :with_global_config) }
     let(:shop) { create(:shop, account: account) }
-    let(:customer) { customer }
-    let(:sessions) { create_list(:session, 2) }
-    let(:session_ids) { sessions.map(&:id).join(',') }
-    let(:stripe_event) { create(:stripe_event, account: account) }
-    let(:payment_transaction) do
-      create(:payment_transaction, account: account, stripe_event: stripe_event, user: customer, shop: shop)
-    end
+    let(:customer) { create(:user, :customer, learning_360_id: learning_360_id, account: account) }
     let(:user_locale) { :en }
-    let(:program) { create(:program, account: account) }
+    let(:author) { create(:author, account: account) }
+    let(:program) { create(:program, account: account, author: author) }
 
     subject do
-      HandleProductsService.new(
+      LmsUserCreationService.new(
         user_id: customer.id,
         session_ids: session_ids,
-        payment_transaction_id: payment_transaction.id,
+        group_ids: group_ids,
         user_locale: user_locale
       )
     end
+    before do
+      allow(account.lms_client).to receive(:get_user).and_return(nil)
+    end
 
     context 'user already exists on 360Learning' do
+      let(:learning_360_id) { '123' }
       context 'with sessions ids with group automations associated' do
+        let(:group_1) { create(:group, account: account) }
+        let(:session_1) { create(:session, account: account) }
+        let(:group_item_1) { create(:group_item, account: account, group: group_1, item: session_1, account: account) }
+        let(:group_2) { create(:group, account: account) }
+        let(:session_2) { create(:session, account: account) }
+        let(:group_item_2) { create(:group_item, account: account, group: group_2, item: session_2, account: account) }
+        let(:session_ids) { [session_1.id, session_2.id] }
         it 'should call  add_to_groups_on_360 with groups' do
-          user.should_receive(:add_to_groups_on_360).with([group_one, group_two])
+          customer.should_receive(:add_to_groups_on_360).with([group_1, group_2])
+          subject.perform
+        end
+      end
+
+      context 'with sessions ids with group automations associated and group_ids' do
+        let(:group_1) { create(:group, account: account) }
+        let(:session_1) { create(:session, account: account) }
+        let(:group_item_1) { create(:group_item, account: account, group: group_1, item: session_1, account: account) }
+        let(:group_2) { create(:group, account: account) }
+        let(:session_2) { create(:session, account: account) }
+        let(:group_item_2) { create(:group_item, account: account, group: group_2, item: session_2, account: account) }
+        let(:session_ids) { [session_1.id, session_2.id] }
+        let(:group_3) { create(:group, account: account) }
+        let(:group_ids) { [group_3.id] }
+        it 'should call add_to_groups_on_360 with groups from sessions and extra group' do
+          customer.should_receive(:add_to_groups_on_360).with([group_1, group_2, group_3])
+          subject.perform
         end
       end
 
       context 'with no session ids' do
+        let(:session_ids) { [] }
         it 'shouldnt call anything' do
-          user.should_not_receive(:add_to_groups_on_360).with([])
+          customer.should_not_receive(:add_to_groups_on_360).with([])
+          subject.perform
         end
       end
 
-      context 'with no session ids with no group automations' do
+      context 'with session ids with no group automations' do
+        let(:session_1) { create(:session, account: account) }
+        let(:session_2) { create(:session, account: account) }
+        let(:session_ids) { [session_1.id, session_2.id] }
         it 'shouldnt call anything' do
-          user.should_not_receive(:add_to_groups_on_360).with([])
+          customer.should_not_receive(:add_to_groups_on_360).with([])
+          subject.perform
+        end
+      end
+
+      context 'with session ids with no group automations but with group_id' do
+        let(:session_1) { create(:session, account: account) }
+        let(:session_2) { create(:session, account: account) }
+        let(:session_ids) { [session_1.id, session_2.id] }
+        let(:group_3) { create(:group, account: account) }
+        let(:group_ids) { [group_3.id] }
+        it 'shouldnt call anything' do
+          customer.should_receive(:add_to_groups_on_360).with([group_3])
+          subject.perform
+        end
+      end
+
+      context 'with no session ids but with group_id' do
+        let(:session_ids) { [] }
+        let(:group_3) { create(:group, account: account) }
+        let(:group_ids) { [group_3.id] }
+        it 'shouldnt call anything' do
+          customer.should_receive(:add_to_groups_on_360).with([group_3])
+          subject.perform
         end
       end
     end
 
     context 'user doesnt exist on 360Learning' do
+      let(:learning_360_id) { nil }
       context 'with sessions ids with group automations associated' do
+        let(:group_1) { create(:group, account: account) }
+        let(:session_1) { create(:session, account: account) }
+        let(:group_item_1) { create(:group_item, account: account, group: group_1, item: session_1, account: account) }
+        let(:group_2) { create(:group, account: account) }
+        let(:session_2) { create(:session, account: account) }
+        let(:group_item_2) { create(:group_item, account: account, group: group_2, item: session_2, account: account) }
+        let(:session_ids) { [session_1.id, session_2.id] }
         it 'should call find_or_create_on_360 with the associated groups' do
-          user.should_receive(:find_or_create_on_360).with(user_locale, [group_one, group_two])
+          customer.should_receive(:find_or_create_on_360).with(user_locale, [group_1, group_2])
+          subject.perform
+        end
+      end
+
+      context 'with sessions ids with group automations associated and group_ids' do
+        let(:group_1) { create(:group, account: account) }
+        let(:session_1) { create(:session, account: account) }
+        let(:group_item_1) { create(:group_item, account: account, group: group_1, item: session_1, account: account) }
+        let(:group_2) { create(:group, account: account) }
+        let(:session_2) { create(:session, account: account) }
+        let(:group_item_2) { create(:group_item, account: account, group: group_2, item: session_2, account: account) }
+        let(:session_ids) { [session_1.id, session_2.id] }
+        let(:group_3) { create(:group, account: account) }
+        let(:group_ids) { [group_3.id] }
+        it 'should call add_to_groups_on_360 with groups from sessions and extra group' do
+          customer.should_receive(:find_or_create_on_360).with([group_1, group_2, group_3])
+          subject.perform
         end
       end
 
       context 'with no session ids' do
+        let(:session_ids) { [] }
         it 'should call find_or_create_on_360 with no associated groups' do
-          user.should_receive(:find_or_create_on_360).with(user_locale, [])
+          customer.should_receive(:find_or_create_on_360).with(user_locale, [])
+          subject.perform
         end
       end
 
-      context 'with no session ids with no group automations' do
+      context 'with session ids with no group automations' do
+        let(:session_1) { create(:session, account: account) }
+        let(:session_2) { create(:session, account: account) }
+        let(:session_ids) { [session_1.id, session_2.id] }
         it 'should call find_or_create_on_360 with no associated groups' do
-          user.should_receive(:find_or_create_on_360).with(user_locale, [])
+          customer.should_receive(:find_or_create_on_360).with(user_locale, [])
+          subject.perform
+        end
+      end
+
+      context 'with session ids with no group automations but with group_id' do
+        let(:session_1) { create(:session, account: account) }
+        let(:session_2) { create(:session, account: account) }
+        let(:session_ids) { [session_1.id, session_2.id] }
+        let(:group_3) { create(:group, account: account) }
+        let(:group_ids) { [group_3.id] }
+        it 'shouldnt call anything' do
+          customer.should_receive(:find_or_create_on_360).with([group_3])
+          subject.perform
+        end
+      end
+
+      context 'with no session ids but with group_id' do
+        let(:session_ids) { [] }
+        let(:group_3) { create(:group, account: account) }
+        let(:group_ids) { [group_3.id] }
+        it 'shouldnt call anything' do
+          customer.should_receive(:find_or_create_on_360).with([group_3])
+          subject.perform
         end
       end
     end

@@ -5,26 +5,30 @@ RSpec.describe HandleProductsService do
     let(:account) { create(:account, :with_global_config) }
     let(:shop) { create(:shop, account: account) }
     let(:customer) { customer }
-    let(:sessions) { create_list(:session, 2) }
-    let(:session_ids) { sessions.map(&:id).join(',') }
+    let(:program) { create(:program) }
+    let(:session) { create(:session) }
+    let(:group) { create(:group) }
+    let(:products) { create_list(:product, 2) }
+    let(:product_ids) { sessions.map(&:id).join(',') }
     let(:stripe_event) { create(:stripe_event, account: account) }
     let(:payment_transaction) do
       create(:payment_transaction, account: account, stripe_event: stripe_event, user: customer, shop: shop)
     end
-    let(:user_locale) { :en }
-    let(:program) { create(:program, account: account) }
 
     subject do
       HandleProductsService.new(
         user_id: customer.id,
-        session_ids: session_ids,
-        payment_transaction_id: payment_transaction.id,
-        user_locale: user_locale
+        product_ids: product_ids,
+        payment_transaction_id: payment_transaction.id
       )
     end
 
     context 'with one product' do
-      expect(LmsItemRegistrationService).to receive(:new).with.once
+      expect(LmsItemRegistrationService).to receive(:new).with(
+        user_id: customer.id,
+        item_global_id: program.to_global_id,
+        payment_transaction: payment_transaction.id
+      ).once
     end
     context 'with two products' do
       expect(LmsItemRegistrationService).to receive(:new).with.twice
