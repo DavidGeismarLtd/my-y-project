@@ -14,29 +14,15 @@ class ProgramDashboard < Administrate::BaseDashboard
         [:image_cover_admin_program, { attachment_id: attachment.id }]
       end
     ),
-    meta_description: TextTranslatableField.with_options({
-                                                           searchable: false
-                                                         }),
-    headline: StringTranslatableField.with_options({
-                                                     searchable: false
-                                                   }),
-    description: TrixTranslatableField.with_options({
-                                                      searchable: false
-                                                    }),
-    short_description: StringTranslatableField.with_options({
-                                                              searchable: false
-                                                            }),
+    meta_description: TextTranslatableField.with_options(searchable: false),
+    headline: StringTranslatableField.with_options(searchable: false),
+    description: TrixTranslatableField.with_options(searchable: false),
+    short_description: StringTranslatableField.with_options(searchable: false),
     best_seller_tag: Field::Boolean,
     goals: TrixTranslatableField,
-    og_title: StringTranslatableField.with_options({
-                                                     searchable: false
-                                                   }),
-    og_description: TextTranslatableField.with_options({
-                                                         searchable: false
-                                                       }),
-    seo_title: StringTranslatableField.with_options({
-                                                      searchable: false
-                                                    }),
+    og_title: StringTranslatableField.with_options(searchable: false),
+    og_description: TextTranslatableField.with_options(searchable: false),
+    seo_title: StringTranslatableField.with_options(searchable: false),
     author: Field::BelongsTo.with_options(
       class_name: 'Author',
       searchable: true,
@@ -49,15 +35,9 @@ class ProgramDashboard < Administrate::BaseDashboard
     languages: Field::HasMany,
     id: Field::Number,
     sessions_with_future_end_date: Field::HasMany.with_options(sort_by: :id, class_name: 'Session'),
-    yunoo_title: StringTranslatableField.with_options({
-                                                        searchable: false
-                                                      }),
-    lms_title: Field::String.with_options({
-                                            searchable: true
-                                          }),
-    open_for_registrations_session_presenter: Field::String.with_options(
-      searchable: false
-    ),
+    yunoo_title: StringTranslatableField.with_options(searchable: false),
+    lms_title: Field::String.with_options(searchable: false),
+    open_for_registrations_session_presenter: Field::String.with_options(searchable: false),
     recommended_programs: Field::HasMany.with_options(
       scope: -> { Program.publication_status_published }
     ),
@@ -65,9 +45,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     duration_in_minutes: Field::Number,
     created_at: Field::DateTime,
     updated_at: Field::DateTime,
-    present_session_subscription_mode: Field::String.with_options(
-      searchable: false
-    ),
+    present_session_subscription_mode: Field::String.with_options(searchable: false),
     publication_status: ImprovedSelectField.with_options(
       collection: Program.present_publication_status_select
     ),
@@ -75,9 +53,7 @@ class ProgramDashboard < Administrate::BaseDashboard
       collection: Program.present_session_subscription_modes_select
     ),
     upcoming_date: Field::Date,
-    present_active_product: Field::String.with_options(
-      searchable: false
-    ),
+    present_active_product: Field::String.with_options(searchable: false),
     argument_ids: MultipleSelectField.with_options(
       searchable: false,
       display: :description
