@@ -3,6 +3,8 @@ es:
   checkout:
     errors:
       stripe: Ha ocurrido un error, inténtalo de nuevo en unos momentos
+      stripe_invalid_request: Se ha producido un error. Por favor contacte al administrador del sitio
+      stripe_invalid_test_user: Está utilizando un usuario de prueba, pero esta cuenta ya está activa.
   errors:
     messages:
       not_saved: No pudimos registrar su cuenta

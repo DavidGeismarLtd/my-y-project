@@ -2,6 +2,8 @@ fr:
   checkout:
     errors:
       stripe: 'Une erreur est survenue, veuillez réessayer dans quelques instants'
+      stripe_invalid_request: Une erreur est survenue. Merci de contacter l'administrateur du site
+      stripe_invalid_test_user: Vous utilisez un utilisateur de test mais ce compte est désormais live.
   errors:
     messages:
       not_saved: Nous n'avons pas pu enregistrer votre compte
