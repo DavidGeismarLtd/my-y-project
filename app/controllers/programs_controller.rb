@@ -17,19 +17,6 @@ class ProgramsController < ApplicationController
   end
 
   def show
-    binding.pry
-    resources = Program
-                .joins(
-                  :mobility_text_translations,
-                  :mobility_string_translations
-                )
-                .where(
-                  'mobility_text_translations.key': params[:search],
-                  'mobility_text_translation.translatable_type': 'Program'
-                ).or(
-                  'mobility_string_translations.key': params[:search],
-                  'mobility_string_translation.translatable_type': 'Program'
-                )
     @program = Program.friendly.visible
                       .includes([
                                   { image_cover_attachment: :blob },
