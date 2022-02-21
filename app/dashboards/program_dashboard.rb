@@ -144,6 +144,6 @@ class ProgramDashboard < Administrate::BaseDashboard
   # across all pages of the admin dashboard.
   #
   def display_resource(program)
-    program.lms_title
+    program.lms_title[0..100]
   end
 end
