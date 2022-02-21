@@ -47,7 +47,48 @@ module Admin
     # Override this if you have certain roles that require a subset
     # this will be used to set the records shown on the `index` action.
     #
+
+    def index
+      authorize_resource(resource_class)
+      search_term = params[:search].to_s.strip
+
+      resources = scoped_resource
+                  .joins(
+                    :string_translations
+                  ).where(
+                    'mobility_string_translations.translatable_type': 'Program',
+                    'mobility_string_translations.translatable_type': 'yunoo_title'
+                  )
+                  .where(
+                    ['mobility_string_translations.value LIKE ?', '%BIO%']
+                  )
+
+      # resources = params[:search] ? build_request : scoped_resource
+
+      # .or(
+      #   scoped_resource.where(
+      #     'mobility_string_translations.key': params[:search],
+      #     'mobility_string_translation.translatable_type': 'Program'
+      #   )
+      # )
+      # Administrate::Search.new(scoped_resource,
+      #                                      dashboard_class,
+      #                                      search_term).run
+      resources = apply_collection_includes(resources)
+      resources = order.apply(resources)
+      resources = resources.page(params[:_page]).per(records_per_page)
+      page = Administrate::Page::Collection.new(dashboard, order: order)
+
+      render locals: {
+        resources: resources,
+        search_term: search_term,
+        page: page,
+        show_search_bar: show_search_bar?
+      }
+    end
+
     def scoped_resource
+      # Program.all
       Program.includes([
                          { image_cover_attachment: :blob },
                          :account,
