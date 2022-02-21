@@ -14,15 +14,29 @@ class ProgramDashboard < Administrate::BaseDashboard
         [:image_cover_admin_program, { attachment_id: attachment.id }]
       end
     ),
-    meta_description: TextTranslatableField,
-    headline: StringTranslatableField,
-    description: TrixTranslatableField,
-    short_description: StringTranslatableField,
+    meta_description: TextTranslatableField.with_options({
+                                                           searchable: false
+                                                         }),
+    headline: StringTranslatableField.with_options({
+                                                     searchable: false
+                                                   }),
+    description: TrixTranslatableField.with_options({
+                                                      searchable: false
+                                                    }),
+    short_description: StringTranslatableField.with_options({
+                                                              searchable: false
+                                                            }),
     best_seller_tag: Field::Boolean,
     goals: TrixTranslatableField,
-    og_title: StringTranslatableField,
-    og_description: TextTranslatableField,
-    seo_title: StringTranslatableField,
+    og_title: StringTranslatableField.with_options({
+                                                     searchable: false
+                                                   }),
+    og_description: TextTranslatableField.with_options({
+                                                         searchable: false
+                                                       }),
+    seo_title: StringTranslatableField.with_options({
+                                                      searchable: false
+                                                    }),
     author: Field::BelongsTo.with_options(
       class_name: 'Author',
       searchable: true,
@@ -38,7 +52,6 @@ class ProgramDashboard < Administrate::BaseDashboard
     yunoo_title: StringTranslatableField.with_options({
                                                         searchable: false
                                                       }),
-    seo_title: Field::String,
     lms_title: Field::String.with_options({
                                             searchable: true
                                           }),
