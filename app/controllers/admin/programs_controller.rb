@@ -51,29 +51,11 @@ module Admin
     def index
       authorize_resource(resource_class)
       search_term = params[:search].to_s.strip
-
-      resources = scoped_resource
-                  .joins(
-                    :string_translations
-                  ).where(
-                    'mobility_string_translations.translatable_type': 'Program',
-                    'mobility_string_translations.translatable_type': 'yunoo_title'
-                  )
-                  .where(
-                    ['mobility_string_translations.value LIKE ?', '%BIO%']
-                  )
-
-      # resources = params[:search] ? build_request : scoped_resource
-
-      # .or(
-      #   scoped_resource.where(
-      #     'mobility_string_translations.key': params[:search],
-      #     'mobility_string_translation.translatable_type': 'Program'
-      #   )
-      # )
-      # Administrate::Search.new(scoped_resource,
-      #                                      dashboard_class,
-      #                                      search_term).run
+      resources = if search_term.present?
+                    scoped_resource_on_search_term(search_term)
+                  else
+                    scoped_resource
+                  end
       resources = apply_collection_includes(resources)
       resources = order.apply(resources)
       resources = resources.page(params[:_page]).per(records_per_page)
@@ -125,6 +107,19 @@ module Admin
         flash[:alert] = I18n.t('admin.programs.import.wait')
       end
       redirect_to admin_programs_path
+    end
+
+    def scoped_resource_on_search_term(search_term)
+      scoped_resource
+        .joins(
+          :string_translations
+        ).where(
+          'mobility_string_translations.translatable_type': 'Program',
+          'mobility_string_translations.key': 'yunoo_title'
+        )
+        .where(
+          ['mobility_string_translations.value LIKE ?', "%#{search_term}%"]
+        )
     end
 
     # See https://administrate-prototype.herokuapp.com/customizing_controller_actions
