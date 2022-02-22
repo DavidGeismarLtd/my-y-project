@@ -2,9 +2,10 @@
 de:
   checkout:
     errors:
-      stripe: Ein Fehler ist aufgetreten, bitte versuchen Sie es in einigen Augenblicken erneut
-      stripe_invalid_request: Ein Fehler ist aufgetreten. Bitte wenden Sie sich an den Site-Administrator
-      stripe_invalid_test_user: Sie verwenden einen Testbenutzer, aber dieses Konto ist jetzt aktiv.
+      stripe:
+        api_error: Ein Fehler ist aufgetreten, bitte versuchen Sie es in einigen Augenblicken erneut
+        invalid_request: Ein Fehler ist aufgetreten. Bitte wenden Sie sich an den Site-Administrator
+        live_key_for_test_user_mismatch: Sie verwenden einen Testbenutzer, aber dieses Konto ist jetzt aktiv.
   errors:
     messages:
       not_saved: Wir konnten Ihr Konto nicht registrieren

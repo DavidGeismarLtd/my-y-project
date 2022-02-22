@@ -2,9 +2,10 @@
 pl:
   checkout:
     errors:
-      stripe: Wystąpił błąd, spróbuj ponownie za chwilę
-      stripe_invalid_request: Wystąpił błąd. Proszę skontaktować się z administratorem serwisu
-      stripe_invalid_test_user: Używasz użytkownika testowego, ale to konto jest już aktywne.
+      stripe:
+        api_error: Wystąpił błąd, spróbuj ponownie za chwilę
+        invalid_request:: Wystąpił błąd. Proszę skontaktować się z administratorem serwisu
+        live_key_for_test_user_mismatch: Używasz użytkownika testowego, ale to konto jest już aktywne.
   errors:
     messages:
       not_saved: Nie mogliśmy zarejestrować Twojego konta

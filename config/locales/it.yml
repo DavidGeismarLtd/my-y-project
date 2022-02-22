@@ -2,9 +2,10 @@
 it:
   checkout:
     errors:
-      stripe: Si è verificato un errore, riprova tra qualche istante
-      stripe_invalid_request: C'è stato un errore. Si prega di contattare l'amministratore del sito
-      stripe_invalid_test_user: Stai utilizzando un utente di prova ma questo account è ora attivo.
+      stripe:
+        api_error: Si è verificato un errore, riprova tra qualche istante
+        invalid_request: C'è stato un errore. Si prega di contattare l'amministratore del sito
+        live_key_for_test_user_mismatch: Stai utilizzando un utente di prova ma questo account è ora attivo.
   errors:
     messages:
       not_saved: Non siamo riusciti a registrare il tuo account
