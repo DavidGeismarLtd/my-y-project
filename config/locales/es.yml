@@ -4,7 +4,7 @@ es:
     errors:
       stripe:
         api_error: Ha ocurrido un error, inténtalo de nuevo en unos momentos
-        invalid_request: 'Se ha producido un error. Por favor contacte al administrador del sitio : %{error}'
+        invalid_request: "Se ha producido un error. Por favor contacte al administrador del sitio : %{error}"
         live_key_for_test_user_mismatch: Está utilizando un usuario de prueba, pero esta cuenta ya está activa.
   errors:
     messages:
