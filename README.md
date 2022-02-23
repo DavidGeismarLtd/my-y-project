@@ -301,6 +301,10 @@ Skill - yunoo_name
 All those fields can have translations if the transaction doesnt exist for a specific language, they fallback on the website default locale (GlobalConfigs).
 
 
+### Reset test user stripe id
+
+When Account goes live, reset test user stripe id.
+
 ### ONBOARDING VIDEOS
 
 ## Publish a Program in session mode unique
