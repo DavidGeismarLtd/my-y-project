@@ -225,7 +225,6 @@ de:
       open_for_registrations_session_presenter: Kunden werden der folgenden Sitzung
         hinzugefügt
       session_subscription_modes:
-        sliding: Gleiten
         unique: Einzigartig
         selectable: Wählbar
       publication_statuses:
@@ -416,7 +415,6 @@ de:
         open_for_registrations_session_presenter: Kunden werden der folgenden Sitzung
           hinzugefügt
         session_subscription_modes:
-          sliding: Gleiten
           unique: Einzigartig
           selectable: Wählbar
         publication_statuses:
@@ -686,7 +684,6 @@ de:
         open_for_registrations_session_presenter: Kunden werden der folgenden Sitzung
           hinzugefügt
         session_subscription_modes:
-          sliding: Gleiten
           unique: Einzigartig
           selectable: Wählbar
         publication_statuses:
@@ -1036,8 +1033,6 @@ de:
       session_subscription_mode:
         explanations:
           title: Yunoo ermöglicht es Ihnen, verschiedene Registrierungsmodi zu konfigurieren
-          sliding: "<strong>Schieben</strong> : Der Kunde wird automatisch mit dem
-            <strong>frühesten zukünftigen Startdatum zur Sitzung hinzugefügt</strong>"
           unique: "<strong>Einzigartig</strong> : Sie haben nur eine einzige lange
             Sitzung für das Programm. Der Benutzer wird automatisch der Sitzung mit
             <strong>dem frühesten zurückliegenden oder zukünftigen Anfangsdatum</strong>

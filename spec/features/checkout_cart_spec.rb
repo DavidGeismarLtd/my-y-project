@@ -40,17 +40,6 @@ RSpec.describe 'Buy a Program', type: :feature, vcr: { record: :new_episodes } d
       author: author
     )
   end
-  let(:sliding_program) do
-    create(
-      :program,
-      :published,
-      :with_product,
-      :with_future_start_date_sessions,
-      session_subscription_mode: 'sliding',
-      account: account,
-      author: author
-    )
-  end
 
   let(:selectable_program) do
     create(
@@ -73,13 +62,6 @@ RSpec.describe 'Buy a Program', type: :feature, vcr: { record: :new_episodes } d
 
   it 'adds to cart a unique program' do
     visit program_path(id: unique_program.id)
-    find('.add-to-cart').click
-    tag = find(:css, '#cart-items-count')
-    expect(tag).to have_text('1', wait: 3)
-  end
-
-  it 'adds to cart a sliding program' do
-    visit program_path(id: sliding_program.id)
     find('.add-to-cart').click
     tag = find(:css, '#cart-items-count')
     expect(tag).to have_text('1', wait: 3)

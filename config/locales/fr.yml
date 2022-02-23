@@ -266,7 +266,6 @@ fr:
       author_id: Formateur
       present_active_product: Prix
       session_subscription_modes:
-        sliding: Glissante
         unique: Session Unique
         selectable: Selectionnable
       publication_statuses:
@@ -753,7 +752,6 @@ fr:
       session_subscription_mode:
         explanations:
           title: Vous pouvez configurer différent modes d'inscription à la session
-          sliding: '<strong>Glissant</strong> : le client est automatiquement ajouté à la session ayant la  <strong>"date de début" la plus proche dans le futur.</strong>'
           unique: '<strong>Unique </strong> : Une unique session longue associée au parcours. Le client est automatiquement ajouté à la session <strong>avec la date de début la plus tot - passée ou future -</strong> ayant <strong>une date de fin dans le futur</strong>.'
           selectable: '<strong>Selectionnable </strong> : Le client sélectionne la session qui lui convient le mieux. Les sessions selectionnables auront forcément une <strong>date de fin dans le futur</strong>'
       image_cover_purge:

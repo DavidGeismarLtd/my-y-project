@@ -50,33 +50,6 @@ RSpec.describe Program, type: :model do
   end
 
   describe '#open_for_registrations_session' do
-    context 'when session_subscription_mode sliding' do
-      let(:program_with_sessions) { create(:program, :sliding, account: account) }
-      let(:start_date) {}
-      it 'returns the session with the min start date in the future' do
-        create(
-          :session,
-          program: program_with_sessions,
-          account: account,
-          lms_data: {
-            '_id' => '123',
-            'startDate' => 1.month.ago.iso8601
-          }
-        )
-        create(
-          :session,
-          program: program_with_sessions,
-          account: account,
-          lms_data: {
-            '_id' => '234',
-            'startDate' => 1.month.from_now.iso8601
-          }
-        )
-        open_session = program_with_sessions.open_for_registrations_session
-        expect(open_session._id).to eq '234'
-      end
-    end
-
     context 'when session_subscription_mode unique' do
       it 'returns the min start date in the past as long as the end_date is in the future' do
         program_with_sessions = create(:program, :unique, account: account)

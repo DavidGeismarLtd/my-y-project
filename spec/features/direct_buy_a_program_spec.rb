@@ -50,20 +50,6 @@ RSpec.describe 'Direct Buy a program', type: :feature, vcr: { record: :new_episo
     # allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
   end
 
-  # context 'sliding program' do
-  #   let(:session_subscription_mode) { 'sliding' }
-  #   context 'When the user is not signed up' do
-  #     context 'on product page' do
-  #       it 'asks the user to sign up and opens the stripe checkout' do
-  #         allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
-  #         visit program_path(id: program.id)
-  #         find('#buy-cta-desktop').click
-  #         fill_signup
-  #         fill_stripe_checkout
-  #       end
-  #     end
-  #   end
-
   #   context 'When the user is signed in' do
   #     let(:user) { create(:user, account: account) }
   #     context 'on product page' do
