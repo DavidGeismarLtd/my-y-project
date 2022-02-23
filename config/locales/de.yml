@@ -4,7 +4,7 @@ de:
     errors:
       stripe:
         api_error: Ein Fehler ist aufgetreten, bitte versuchen Sie es in einigen Augenblicken erneut
-        invalid_request: Ein Fehler ist aufgetreten. Bitte wenden Sie sich an den Site-Administrator
+        invalid_request: 'Ein Fehler ist aufgetreten. Bitte wenden Sie sich an den Site-Administrator: %{error}'
         live_key_for_test_user_mismatch: Sie verwenden einen Testbenutzer, aber dieses Konto ist jetzt aktiv.
   errors:
     messages:

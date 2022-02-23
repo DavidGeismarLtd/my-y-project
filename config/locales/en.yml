@@ -3,7 +3,7 @@ en:
     errors:
       stripe:
         api_error: 'An error has occurred, please try again in a few moments'
-        invalid_request: 'An error has occured, please contact the site administrator'
+        invalid_request: 'An error has occured, please contact the site administrator : %{error}'
         live_key_for_test_user_mismatch: You are using a test user but this account is now live.
   errors:
     messages:

@@ -4,7 +4,7 @@ it:
     errors:
       stripe:
         api_error: Si è verificato un errore, riprova tra qualche istante
-        invalid_request: C'è stato un errore. Si prega di contattare l'amministratore del sito
+        invalid_request: 'C'è stato un errore. Si prega di contattare l'amministratore del sito: %{error}'
         live_key_for_test_user_mismatch: Stai utilizzando un utente di prova ma questo account è ora attivo.
   errors:
     messages:

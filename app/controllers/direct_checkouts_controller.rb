@@ -22,7 +22,7 @@ class DirectCheckoutsController < ApplicationController
         elsif e.message.include?('a similar object exists in test mode, but a live mode key was used to make this request.')
           flash[:error] = I18n.t('checkout.errors.stripe.live_key_for_test_user_mismatch')
         else
-          flash[:error] = I18n.t('checkout.errors.stripe.invalid_request')
+          flash[:error] = I18n.t('checkout.errors.stripe.invalid_request', error: e.message)
         end
         Sentry.capture_exception(e)
         redirect_to on_error_path and return

@@ -3,7 +3,7 @@ fr:
     errors:
       stripe:
         api_error: 'Une erreur est survenue, veuillez réessayer dans quelques instants'
-        invalid_request: Une erreur est survenue. Merci de contacter l'administrateur du site
+        invalid_request: 'Une erreur est survenue. Merci de contacter l'administrateur du site : %{error}'
         live_key_for_test_user_mismatch: Vous utilisez un utilisateur de test mais ce compte est désormais live.
   errors:
     messages:
