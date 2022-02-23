@@ -300,6 +300,18 @@ Skill - yunoo_name
 
 All those fields can have translations if the transaction doesnt exist for a specific language, they fallback on the website default locale (GlobalConfigs).
 
+
 ### Reset test user stripe id
 
 When Account goes live, reset test user stripe id.
+
+### ONBOARDING VIDEOS
+
+## Publish a Program in session mode unique
+https://www.loom.com/share/5e680cab636649b2b57490181736d03c
+
+## Publish a Program with session selectable mode
+https://www.loom.com/share/616ce4297e374debb08a072da125e9fc
+
+### Customer journeys (buy now, select session, add_to_cart)
+https://www.loom.com/share/a60f663621b847faa792fe31875b9ad2
