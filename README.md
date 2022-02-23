@@ -299,3 +299,12 @@ Program  - description, goals, headline, yunoo_title
 Skill - yunoo_name
 
 All those fields can have translations if the transaction doesnt exist for a specific language, they fallback on the website default locale (GlobalConfigs).
+
+
+### ONBOARDING VIDEOS
+
+## Publish a Program in session mode unique
+https://www.loom.com/share/5e680cab636649b2b57490181736d03c
+
+## Publish a Program with session selectable mode
+https://www.loom.com/share/616ce4297e374debb08a072da125e9fc
