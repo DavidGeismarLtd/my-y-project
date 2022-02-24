@@ -48,6 +48,8 @@ class DeviseUsers::RegistrationsController < Devise::RegistrationsController
     devise_parameter_sanitizer.permit(
       :sign_up,
       keys: %i[
+        first_name
+        last_name
         password
         email
         lms_email
