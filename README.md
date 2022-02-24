@@ -181,8 +181,7 @@ echo "127.0.0.1	app.lvh.me" | sudo tee -a /etc/hosts
 -   this last command will give you a signing secret (put it in your env var)
 -   vcard test data = Code 4242 4242 4242 4242
 
-## Stripe Testing
-Accounts in staging stay the same as in production, only everything is in test mode
+
 <a id="orgdb7bd1e"></a>
 
 # OTHER
