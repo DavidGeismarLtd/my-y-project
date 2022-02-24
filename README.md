@@ -184,6 +184,13 @@ echo "127.0.0.1	app.lvh.me" | sudo tee -a /etc/hosts
 
 <a id="orgdb7bd1e"></a>
 
+## STRIPE
+
+ALL account are created as LIVE ACCOUNT except
+- 360Learning connected standard stripe account for production demo platform which is a test account and is connected to the YUNOO stripe platform account
+- Connected-account-staging which is a test connected standard account connected to YUNOO-STAGING platform stripe account
+- All Yunoo accounts on staging are connected to stripe platform account YUNOO-STAGING and they all are linked to the stripe connected account Connected-account-staging
+
 # OTHER
 
 
