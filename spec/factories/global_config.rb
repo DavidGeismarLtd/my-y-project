@@ -1,5 +1,6 @@
 FactoryBot.define do
   factory :global_config do
+    backoffice_language { 'en' }
     association :account
     learning_company_id { 'company_id' }
     lms_base_url { 'https://ecommerce-premium.360learning.com/' }

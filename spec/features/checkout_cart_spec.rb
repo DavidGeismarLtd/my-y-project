@@ -101,14 +101,4 @@ RSpec.describe 'Buy a Program', type: :feature, vcr: { record: :new_episodes } d
     fill_in('Confirmation du mot de passe', with: 'spaceXrocks')
     click_button 'Créer mon compte'
   end
-
-  def fill_stripe_checkout
-    sleep 5
-    expect(page).to have_content('Payer par carte')
-    fill_in('cardNumber', with: '4242424242424242')
-    fill_in('cardExpiry', with: '1234')
-    fill_in('cardCvc', with: '456')
-    fill_in('billingName', with: 'Elon Musk')
-    click_button
-  end
 end
