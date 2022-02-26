@@ -457,7 +457,6 @@ ActiveRecord::Schema.define(version: 2022_04_05_113327) do
     t.datetime "updated_at", precision: 6, null: false
     t.jsonb "lms_data", default: "{}", null: false
     t.bigint "author_id"
-    t.string "publication_status", default: "draft"
     t.date "upcoming_date"
     t.string "session_subscription_mode", default: "unique"
     t.bigint "account_id", null: false
