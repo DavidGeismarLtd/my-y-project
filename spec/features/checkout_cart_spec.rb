@@ -92,13 +92,4 @@ RSpec.describe 'Buy a Program', type: :feature, vcr: { record: :new_episodes } d
     tag = find(:css, '#cart-items-count')
     expect(tag).to have_text('1', wait: 3)
   end
-
-  def fill_signup
-    fill_in('Prénom', with: 'Elon')
-    fill_in('Nom', with: 'Musk')
-    fill_in('Email', with: 'elon@tesla.com')
-    fill_in('Mot de passe (plus de 6 caractères)', with: 'spaceXrocks')
-    fill_in('Confirmation du mot de passe', with: 'spaceXrocks')
-    click_button 'Créer mon compte'
-  end
 end
