@@ -6,7 +6,7 @@ RSpec.feature 'login functionality' do
       :account,
       :with_app_style,
       :with_active_premium_plan,
-      :with_global_config,
+      :with_global_config_en,
       :with_shop,
       subdomain: 'test-program'
     )
@@ -22,7 +22,7 @@ RSpec.feature 'login functionality' do
     ENV['PLATFORM_SUBDOMAINS'] = 'app, www'
   end
 
-  scenario 'customer signs up', wip: true do
+  scenario 'customer signs up' do
     visit new_user_session_path(locale: :en)
 
     fill_in 'Email', with: user.email
@@ -30,6 +30,6 @@ RSpec.feature 'login functionality' do
     click_button 'Login'
 
     expect(current_path).to eq('/')
-    # expect(page).to have_content(/mon profil/)
+    expect(page).to have_content('Signed in successfully.')
   end
 end

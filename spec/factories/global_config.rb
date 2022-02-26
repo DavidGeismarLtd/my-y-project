@@ -1,6 +1,5 @@
 FactoryBot.define do
   factory :global_config do
-    backoffice_language { 'en' }
     association :account
     learning_company_id { 'company_id' }
     lms_base_url { 'https://ecommerce-premium.360learning.com/' }
@@ -121,5 +120,10 @@ FactoryBot.define do
       }
     end
     stripe_account_link { 'premium' }
+
+    trait :en do
+      default_locale { 'en' }
+      backoffice_language { 'en' }
+    end
   end
 end
