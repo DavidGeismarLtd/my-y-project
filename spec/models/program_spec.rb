@@ -14,6 +14,7 @@
 #  lms_data                  :jsonb            not null
 #  lms_title                 :string
 #  publication_status        :string           default("draft")
+#  order                     :integer
 #  session_subscription_mode :string           default("unique")
 #  upcoming_date             :date
 #  created_at                :datetime         not null
