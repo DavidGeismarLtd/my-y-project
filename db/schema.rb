@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_02_19_120503) do
+ActiveRecord::Schema.define(version: 2022_02_26_123825) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -418,6 +418,7 @@ ActiveRecord::Schema.define(version: 2022_02_19_120503) do
     t.bigint "account_id"
     t.integer "price_cents", default: 0, null: false
     t.integer "user_deactivation_period_in_days"
+    t.string "publication_status", default: "draft"
     t.index ["account_id"], name: "index_products_on_account_id"
   end
 
@@ -428,7 +429,6 @@ ActiveRecord::Schema.define(version: 2022_02_19_120503) do
     t.datetime "updated_at", precision: 6, null: false
     t.jsonb "lms_data", default: "{}", null: false
     t.bigint "author_id"
-    t.string "publication_status", default: "draft"
     t.date "upcoming_date"
     t.string "session_subscription_mode", default: "unique"
     t.bigint "account_id", null: false

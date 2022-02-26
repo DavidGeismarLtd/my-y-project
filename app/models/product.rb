@@ -18,6 +18,7 @@
 #  index_products_on_account_id  (account_id)
 #
 class Product < ApplicationRecord
+  include PublishableSupport
   after_create :deprecate_predecessors
   monetize :price_cents
   acts_as_tenant(:account)

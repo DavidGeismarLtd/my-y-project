@@ -1,0 +1,14 @@
+module PublishableSupport
+  PUBLICATION_STATUS_ORDER = %i[published draft]
+  included do
+    enum publication_status: { published: 'published', draft: 'draft' },
+         _prefix: :publication_status
+    validates :publication_status, inclusion: { in: publication_statuses.keys }
+    scope :visible, -> { where(publication_status: %w[published]) }
+    scope :order_by_publication_status, lambda {
+      order(Arel.sql(PUBLICATION_STATUS_ORDER.map do |publication_status|
+                       "publication_status='#{publication_status}' DESC"
+                     end.join(', ')))
+    }
+  end
+end

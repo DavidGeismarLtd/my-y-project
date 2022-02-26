@@ -35,8 +35,6 @@
 #
 class Program < ApplicationRecord
   DEFAULT_IMG_COVER = 'https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg'
-  PUBLICATION_STATUS_ORDER = %i[published draft]
-
   include CacheSupport
   include MoneyRails::ActionViewExtension
   include ProgramSupport::ProductSupport
@@ -88,20 +86,11 @@ class Program < ApplicationRecord
   has_many :sessions_with_future_end_date, lambda {
     future_end_date.includes(%i[program arguments])
   }, class_name: 'Session'
-  scope :visible, -> { where(publication_status: %w[published]) }
   scope :ordered_by_language, lambda { |lang|
                                 left_outer_joins(languages_programs: :language).order(Arel.sql("languages.code = '#{lang}' DESC"))
                               }
-  scope :order_by_publication_status, lambda {
-    order(Arel.sql(PUBLICATION_STATUS_ORDER.map do |publication_status|
-                     "publication_status='#{publication_status}' DESC"
-                   end.join(', ')))
-  }
-  enum publication_status: { published: 'published', draft: 'draft' },
-       _prefix: :publication_status
-  enum session_subscription_mode: { unique: 'unique', selectable: 'selectable' },
+  enum session_subscription_mode: { sliding: 'sliding', unique: 'unique', selectable: 'selectable' },
        _prefix: :session_subscription_mode
-  validates :publication_status, inclusion: { in: publication_statuses.keys }
 
   with_options(on: %i[published]) do |published|
     published.validates_numericality_of :duration_in_hours, greater_than_or_equal_to: 0

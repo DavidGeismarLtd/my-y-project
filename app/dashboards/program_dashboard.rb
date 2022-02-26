@@ -48,9 +48,6 @@ class ProgramDashboard < Administrate::BaseDashboard
     created_at: Field::DateTime,
     updated_at: Field::DateTime,
     present_session_subscription_mode: Field::String.with_options(searchable: false),
-    publication_status: ImprovedSelectField.with_options(
-      collection: Program.present_publication_status_select
-    ),
     session_subscription_mode: ImprovedSelectField.with_options(
       collection: Program.present_session_subscription_modes_select
     ),
@@ -69,7 +66,6 @@ class ProgramDashboard < Administrate::BaseDashboard
     image_cover
     yunoo_title
     author
-    publication_status
     present_session_subscription_mode
     only_show_in_available_languages
     present_active_product
@@ -87,7 +83,6 @@ class ProgramDashboard < Administrate::BaseDashboard
     header_video
     lms_title
     languages
-    publication_status
     image_cover
     headline
     description
@@ -126,7 +121,6 @@ class ProgramDashboard < Administrate::BaseDashboard
     meta_description
     og_title
     og_description
-    publication_status
     languages
     image_cover
     argument_ids

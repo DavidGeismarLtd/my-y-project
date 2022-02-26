@@ -18,9 +18,11 @@ class ProductDashboard < Administrate::BaseDashboard
       scope: { session: -> { Session.includes([:program]).future_end_date } }
     ),
     item_type: Field::String,
-    id: Field::Number,
     price: PriceField.with_options(
       searchable: false
+    ),
+    publication_status: ImprovedSelectField.with_options(
+      collection: Product.present_publication_status_select
     ),
     deprecated: Field::Boolean,
     user_deactivation_period_in_days: Field::Number,
@@ -37,6 +39,7 @@ class ProductDashboard < Administrate::BaseDashboard
     item
     item_type
     price
+    publication_status
     user_deactivation_period_in_days
   ].freeze
 
@@ -46,6 +49,7 @@ class ProductDashboard < Administrate::BaseDashboard
     item
     item_type
     price
+    publication_status
     user_deactivation_period_in_days
   ].freeze
 
@@ -55,6 +59,7 @@ class ProductDashboard < Administrate::BaseDashboard
   FORM_ATTRIBUTES = %i[
     item
     price
+    publication_status
     user_deactivation_period_in_days
   ].freeze
 
