@@ -7,6 +7,7 @@
 #  free                             :boolean          default(FALSE)
 #  item_type                        :string
 #  price_cents                      :integer          default(0), not null
+#  publication_status               :string           default("draft")
 #  user_deactivation_period_in_days :integer
 #  created_at                       :datetime         not null
 #  updated_at                       :datetime         not null
