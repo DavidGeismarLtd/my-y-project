@@ -21,7 +21,7 @@ RSpec.feature 'sign up functionality' do
     ENV['PLATFORM_SUBDOMAINS'] = 'app, www'
   end
 
-  scenario 'customer signs up', wip: true do
+  scenario 'customer signs up' do
     visit new_user_registration_path
 
     fill_in 'First name', with: 'John'

@@ -11,8 +11,6 @@ RSpec.feature 'login functionality' do
       subdomain: 'test-program'
     )
   end
-  let(:user) { create(:user, account: account, password: 'password123', password_confirmation: 'password123') }
-
   before do
     create_page('all', account)
     create_page('catalogue', account)
@@ -22,14 +20,43 @@ RSpec.feature 'login functionality' do
     ENV['PLATFORM_SUBDOMAINS'] = 'app, www'
   end
 
-  scenario 'customer signs up' do
-    visit new_user_session_path(locale: :en)
+  describe 'customer logging in' do
+    let(:user) { create(:user, account: account, password: 'password123', password_confirmation: 'password123') }
 
-    fill_in 'Email', with: user.email
-    fill_in 'Password', with: 'password123'
-    click_button 'Login'
+    scenario 'customer signs up' do
+      visit new_user_session_path
 
-    expect(current_path).to eq('/')
-    expect(page).to have_content('Signed in successfully.')
+      fill_in 'Email', with: user.email
+      fill_in 'Password', with: 'password123'
+      click_button 'Login'
+
+      expect(current_path).to eq('/')
+      expect(page).to have_content('Signed in successfully.')
+    end
+  end
+
+  describe 'admin loggin in', wip: true do
+    let(:admin) do
+      admin = Manager.new(
+        email: "admin@#{account.subdomain}.com",
+        password: 'password',
+        password_confirmation: 'password',
+        account_id: account.id
+      )
+      admin.skip_confirmation!
+      admin.save
+      admin
+    end
+
+    scenario 'admin logs in' do
+      visit new_user_session_path
+
+      fill_in 'Email', with: admin.email
+      fill_in 'Password', with: 'password'
+      click_button 'Login'
+
+      expect(current_path).to eq('/admin')
+      expect(page).to have_content('Signed in successfully.')
+    end
   end
 end
