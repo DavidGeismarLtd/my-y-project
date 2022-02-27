@@ -127,4 +127,14 @@ class Product < ApplicationRecord
 
     return session.program.name if session
   end
+
+  def self.published_available_languages_cached(tenant)
+    data = Rails.cache.fetch(default_cache_key) if tenant
+    if data.blank?
+      data = Language.in_published_products(tenant)
+      Rails.cache.write(default_cache_key, data) if tenant
+    end
+
+    data
+  end
 end
