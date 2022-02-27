@@ -35,7 +35,6 @@
 #
 class Program < ApplicationRecord
   DEFAULT_IMG_COVER = 'https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg'
-  include CacheSupport
   include MoneyRails::ActionViewExtension
   include ProgramSupport::ProductSupport
   include ProgramSupport::SeoSupport
@@ -56,8 +55,6 @@ class Program < ApplicationRecord
   has_many :recommendable_programs_recommended_programs, foreign_key: :recommendable_program_id
   has_many :recommended_programs, through: :recommendable_programs_recommended_programs
   has_many :products, as: :item, dependent: :destroy
-  has_many :languages_programs
-  has_many :languages, through: :languages_programs
   has_many :group_items, as: :item, dependent: :destroy
   has_many :groups, through: :group_items
   has_many :tickets, dependent: :nullify
@@ -68,8 +65,6 @@ class Program < ApplicationRecord
   has_many :programs_skills, dependent: :destroy
   has_many :visible_programs_skills, -> { visible }, class_name: 'ProgramsSkill'
   has_many :skills, through: :programs_skills
-  has_many :languages_programs, dependent: :destroy
-  has_many :languages, through: :languages_programs
 
   has_many :sessions_with_future_start_date, lambda {
     future_start_date.includes(%i[program arguments])
@@ -86,9 +81,6 @@ class Program < ApplicationRecord
   has_many :sessions_with_future_end_date, lambda {
     future_end_date.includes(%i[program arguments])
   }, class_name: 'Session'
-  scope :ordered_by_language, lambda { |lang|
-                                left_outer_joins(languages_programs: :language).order(Arel.sql("languages.code = '#{lang}' DESC"))
-                              }
   enum session_subscription_mode: { sliding: 'sliding', unique: 'unique', selectable: 'selectable' },
        _prefix: :session_subscription_mode
 
@@ -109,20 +101,6 @@ class Program < ApplicationRecord
 
   def active_product
     @active_product ||= products.for_sale.last
-  end
-
-  def self.published_available_languages_cached(tenant)
-    data = Rails.cache.fetch(default_cache_key) if tenant
-    if data.blank?
-      data = Language.in_published_programs(tenant)
-      Rails.cache.write(default_cache_key, data) if tenant
-    end
-
-    data
-  end
-
-  def yunoo_title_with_id
-    "#{yunoo_title} #{id}"
   end
 
   def categories_for_gtm

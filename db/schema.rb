@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_02_26_123825) do
+ActiveRecord::Schema.define(version: 2022_02_27_190326) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -300,6 +300,13 @@ ActiveRecord::Schema.define(version: 2022_02_26_123825) do
     t.string "slug"
     t.index ["code"], name: "index_languages_on_code", unique: true
     t.index ["slug"], name: "index_languages_on_slug", unique: true
+  end
+
+  create_table "languages_products", force: :cascade do |t|
+    t.bigint "language_id", null: false
+    t.bigint "product_id", null: false
+    t.index ["language_id"], name: "index_languages_products_on_language_id"
+    t.index ["product_id"], name: "index_languages_products_on_product_id"
   end
 
   create_table "languages_programs", force: :cascade do |t|
@@ -632,6 +639,8 @@ ActiveRecord::Schema.define(version: 2022_02_26_123825) do
   add_foreign_key "invoices", "accounts"
   add_foreign_key "invoices", "payment_transactions"
   add_foreign_key "invoices", "users"
+  add_foreign_key "languages_products", "languages"
+  add_foreign_key "languages_products", "products"
   add_foreign_key "languages_programs", "languages"
   add_foreign_key "languages_programs", "programs"
   add_foreign_key "payment_links", "accounts"

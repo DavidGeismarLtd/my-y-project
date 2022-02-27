@@ -100,7 +100,7 @@ class ApplicationController < ActionController::Base
   end
 
   def set_languages
-    @languages = Program.published_available_languages_cached(current_tenant)
+    @languages = Product.published_available_languages_cached(current_tenant)
   end
 
   def check_admin_mode

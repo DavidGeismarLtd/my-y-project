@@ -19,6 +19,7 @@
 #  index_products_on_account_id  (account_id)
 #
 class Product < ApplicationRecord
+  include CacheSupport
   include PublishableSupport
   after_create :deprecate_predecessors
   monetize :price_cents
@@ -29,6 +30,8 @@ class Product < ApplicationRecord
   has_one :program, through: :self_ref, source: :item, source_type: 'Program'
   has_one :session, through: :self_ref, source: :item, source_type: 'Session'
   has_one :group, through: :self_ref, source: :item, source_type: 'Group'
+  has_many :languages_products
+  has_many :languages, through: :languages_products
 
   scope :with_session, -> { where(item_type: 'Session') }
   scope :with_group, -> { where(item_type: 'Session') }
@@ -43,6 +46,9 @@ class Product < ApplicationRecord
   scope :with_session_future_or_unique_program_with_future_sessions, lambda {
                                                                        with_session_future + with_session_subscription_mode_unique_program_and_future_end_date_sessions
                                                                      }
+  scope :ordered_by_language, lambda { |lang|
+                                left_outer_joins(languages_products: :language).order(Arel.sql("languages.code = '#{lang}' DESC"))
+                              }
 
   def deprecate_predecessors
     Product
@@ -64,5 +70,15 @@ class Product < ApplicationRecord
     return item if item.is_a?(Session)
 
     return item.open_for_registrations_session if item.is_a?(Program) && item.session_subscription_mode_unique?
+  end
+
+  def self.published_available_languages_cached(tenant)
+    data = Rails.cache.fetch(default_cache_key) if tenant
+    if data.blank?
+      data = Language.in_published_products(tenant)
+      Rails.cache.write(default_cache_key, data) if tenant
+    end
+
+    data
   end
 end
