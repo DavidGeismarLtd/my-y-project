@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_02_27_190326) do
+ActiveRecord::Schema.define(version: 2022_02_27_193958) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -461,6 +461,14 @@ ActiveRecord::Schema.define(version: 2022_02_27_190326) do
     t.index ["account_id"], name: "index_programs_skills_on_account_id"
     t.index ["program_id"], name: "index_programs_skills_on_program_id"
     t.index ["skill_id"], name: "index_programs_skills_on_skill_id"
+  end
+
+  create_table "recommendable_products_recommended_products", force: :cascade do |t|
+    t.integer "recommendable_product_id", null: false
+    t.integer "recommended_product_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["recommendable_product_id", "recommended_product_id"], name: "recommendable_recommended_products", unique: true
   end
 
   create_table "recommendable_programs_recommended_programs", force: :cascade do |t|
