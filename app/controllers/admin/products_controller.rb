@@ -31,6 +31,19 @@ module Admin
       end
     end
 
+    def scoped_resource_on_search_term(search_term)
+      scoped_resource
+        .joins(
+          :string_translations
+        ).where(
+          'mobility_string_translations.translatable_type': 'Product',
+          'mobility_string_translations.key': 'yunoo_title'
+        )
+        .where(
+          ['mobility_string_translations.value ILIKE ?', "%#{search_term}%"]
+        )
+    end
+
     def show_search_bar?
       false
     end
@@ -53,19 +66,6 @@ module Admin
           }, status: :unprocessable_entity
         end
       end
-    end
-
-    def scoped_resource_on_search_term(search_term)
-      scoped_resource
-        .joins(
-          :string_translations
-        ).where(
-          'mobility_string_translations.translatable_type': 'Program',
-          'mobility_string_translations.key': 'yunoo_title'
-        )
-        .where(
-          ['mobility_string_translations.value ILIKE ?', "%#{search_term}%"]
-        )
     end
 
     def scoped_resource
