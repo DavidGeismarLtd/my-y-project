@@ -11,14 +11,11 @@ module Admin
         # bug in rails assign_attributes creates associations before saving !
         # https://github.com/rails/rails/issues/17368
         # when we save afterward we get a validation error for recommended_programs...
-        recommended_program_group_ids_params = {
-          recommended_program_ids: resource_params['recommended_program_ids'],
+        group_ids_params = {
           group_ids: resource_params['group_ids']
         }
-        requested_resource.assign_attributes(resource_params.except(:recommended_program_ids, :group_ids))
-        if requested_resource.save!(
-          context: resource_params['publication_status'].to_sym
-        ) && requested_resource.update(recommended_program_group_ids_params)
+        requested_resource.assign_attributes(resource_params.except(:group_ids))
+        if requested_resource.save! && requested_resource.update(group_ids_params)
 
           redirect_to(
             [namespace, requested_resource],
@@ -32,16 +29,6 @@ module Admin
             )
           }
         end
-      end
-    end
-
-    # Override this method to specify custom lookup behavior.
-    # This will be used to set the resource for the `show`, `edit`, and `update`
-    # actions.
-    #
-    def find_resource(param)
-      Mobility.with_locale params[:translation_locale] do
-        Program.friendly.find(param)
       end
     end
 
@@ -70,16 +57,6 @@ module Admin
         page: page,
         show_search_bar: show_search_bar?
       }
-    end
-
-    def scoped_resource
-      # Program.all
-      Program.includes([
-                         { image_cover_attachment: :blob },
-                         :account,
-                         :image_cover_attachment,
-                         :string_translations
-                       ]).order_by_publication_status
     end
 
     # Override `resource_params` if you want to transform the submitted
@@ -123,18 +100,6 @@ module Admin
         .where(
           ['mobility_string_translations.value ILIKE ?', "%#{search_term}%"]
         )
-    end
-
-    # See https://administrate-prototype.herokuapp.com/customizing_controller_actions
-    # for more information
-
-    def destroy_image_cover
-      image_cover = requested_resource.image_cover
-      image_cover.purge
-      flash[:success] = I18n.t(
-        'admin.programs.image_cover_purge.success'
-      )
-      redirect_back(fallback_location: requested_resource)
     end
 
     def setup_redirection

@@ -3,6 +3,7 @@ module Admin::DashboardUrlOverridesHelper
   %i[
     courses_program
     program
+    product
     author
     page
     argument

@@ -3,14 +3,6 @@ module ProgramSupport
     extend ActiveSupport::Concern
 
     class_methods do
-      def present_publication_status_select
-        Program.publication_statuses.map do |k, _v|
-          Translator.new(k) do |k|
-            I18n.t "activerecord.attributes.program.publication_statuses.#{k}"
-          end
-        end
-      end
-
       def present_session_subscription_modes_select
         Program.session_subscription_modes.map do |k, _v|
           Translator.new(k) do |k|
