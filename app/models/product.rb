@@ -137,4 +137,10 @@ class Product < ApplicationRecord
 
     data
   end
+
+  # Override again the to_param method to provide conditional support for friendly id
+  def to_param
+    # the expression (id && id.to_s) is the original active record implementation
+    ::FriendlyId::Disabler.disabled? ? (id && id.to_s) : super
+  end
 end
