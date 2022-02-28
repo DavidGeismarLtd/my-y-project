@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_02_27_193958) do
+ActiveRecord::Schema.define(version: 2022_02_28_123351) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -416,8 +416,8 @@ ActiveRecord::Schema.define(version: 2022_02_27_193958) do
   end
 
   create_table "products", force: :cascade do |t|
-    t.string "item_type"
-    t.integer "item_id"
+    t.string "learning_item_type"
+    t.integer "learning_item_id"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.boolean "deprecated", default: false
@@ -436,6 +436,7 @@ ActiveRecord::Schema.define(version: 2022_02_27_193958) do
     t.datetime "updated_at", precision: 6, null: false
     t.jsonb "lms_data", default: "{}", null: false
     t.bigint "author_id"
+    t.string "publication_status", default: "draft"
     t.date "upcoming_date"
     t.string "session_subscription_mode", default: "unique"
     t.bigint "account_id", null: false
