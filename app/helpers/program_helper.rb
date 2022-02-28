@@ -33,14 +33,4 @@ module ProgramHelper
 
     return 'minute' if program.duration_in_minutes == 1
   end
-
-  def program_short_yunoo_title(program)
-    program.yunoo_title[0..SMALL_CARD_TITLE_CHAR_LIMIT] if program.yunoo_title
-  end
-
-  def program_short_yunoo_description(program)
-    return program.short_description if program.short_description
-
-    program.headline
-  end
 end
