@@ -18,7 +18,7 @@ module PublishableSupport
     def present_publication_status_select
       publication_statuses.map do |k, _v|
         Translator.new(k) do |k|
-          I18n.t "activerecord.attributes.program.publication_statuses.#{k}"
+          I18n.t "activerecord.attributes.product.publication_statuses.#{k}"
         end
       end
     end

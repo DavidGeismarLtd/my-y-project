@@ -272,10 +272,6 @@ fr:
       session_subscription_modes:
         unique: Session Unique
         selectable: Selectionnable
-      publication_statuses:
-        published: Publié
-        draft: Brouillon
-        upcoming: À venir
     shop:
       currency: Devise
       locale: Langue
@@ -332,6 +328,10 @@ fr:
       deprecated: Obsolète
       price_cents: Prix
       price_currency: Devise
+      publication_statuses:
+        published: Publié
+        draft: Brouillon
+        upcoming: À venir
     author:
       avatar: avatar
       first_name: Prénom

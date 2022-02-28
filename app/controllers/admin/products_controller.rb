@@ -31,6 +31,26 @@ module Admin
       end
     end
 
+    def create
+      Mobility.with_locale @translation_locale do
+        recommended_product_params = {
+          recommended_product_ids: resource_params['recommended_product_ids']
+        }
+        resource = resource_class.new(resource_params.except(:recommended_product_ids))
+        authorize_resource(resource)
+        if resource.save && resource.update(recommended_product_params)
+          redirect_to(
+            [namespace, resource],
+            notice: translate_with_resource('create.success')
+          )
+        else
+          render :new, locals: {
+            page: Administrate::Page::Form.new(dashboard, resource)
+          }, status: :unprocessable_entity
+        end
+      end
+    end
+
     def scoped_resource_on_search_term(search_term)
       scoped_resource
         .joins(

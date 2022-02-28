@@ -213,10 +213,6 @@ en:
       session_subscription_modes:
         unique: Unique
         selectable: Selectable
-      publication_statuses:
-        published: Published
-        draft: Draft
-        upcoming: Upcoming
     shop:
       currency: Currency
       locale: Language
@@ -269,6 +265,10 @@ en:
       deprecated: Deprecated
       price_currency: Currency
       price_in_euros: Price
+      publication_statuses:
+        published: Published
+        draft: Draft
+        upcoming: Upcoming
     author:
       avatar: Avatar
       first_name: First name
