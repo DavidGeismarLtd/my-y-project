@@ -409,7 +409,7 @@ pl:
         open_for_registrations_session_presenter: Klienci zostaną dodani do następnej
           sesji
         session_subscription_modes:
-            unique: Jedyny w swoim rodzaju
+          unique: Jedyny w swoim rodzaju
           selectable: Do wyboru
         publication_statuses:
           published: Opublikowany
@@ -673,7 +673,7 @@ pl:
         open_for_registrations_session_presenter: Klienci zostaną dodani do następnej
           sesji
         session_subscription_modes:
-            unique: Jedyny w swoim rodzaju
+          unique: Jedyny w swoim rodzaju
           selectable: Do wyboru
         publication_statuses:
           published: Opublikowany

@@ -221,7 +221,7 @@ it:
         selezionata
       open_for_registrations_session_presenter: I clienti verranno aggiunti alla sessione
         successiva
-      session_subscription_modes
+      session_subscription_modes:
         unique: Unico
         selectable: Selezionabile
       publication_statuses:
