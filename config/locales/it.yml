@@ -222,7 +222,6 @@ it:
       open_for_registrations_session_presenter: I clienti verranno aggiunti alla sessione
         successiva
       session_subscription_modes:
-        sliding: Scorrevole
         unique: Unico
         selectable: Selezionabile
       publication_statuses:
@@ -414,7 +413,6 @@ it:
         open_for_registrations_session_presenter: I clienti verranno aggiunti alla
           sessione successiva
         session_subscription_modes:
-          sliding: Scorrevole
           unique: Unico
           selectable: Selezionabile
         publication_statuses:
@@ -680,7 +678,6 @@ it:
         open_for_registrations_session_presenter: I clienti verranno aggiunti alla
           sessione successiva
         session_subscription_modes:
-          sliding: Scorrevole
           unique: Unico
           selectable: Selezionabile
         publication_statuses:
@@ -1029,8 +1026,6 @@ it:
       session_subscription_mode:
         explanations:
           title: Yunoo ti consente di configurare diverse modalità di registrazione
-          sliding: "<strong>Scorrevole</strong> : il cliente verrà automaticamente
-            aggiunto alla sessione con la <strong>prima data di inizio futura</strong>"
           unique: "<strong>Unico</strong> : hai solo una sessione lunga per il programma.
             L'utente viene aggiunto automaticamente alla sessione con <strong>la prima
             data di inizio passata o futura</strong> e che ha una <strong>data di

@@ -223,7 +223,6 @@ es:
       open_for_registrations_session_presenter: Los clientes se agregarán a la siguiente
         sesión
       session_subscription_modes:
-        sliding: Corredizo
         unique: Único
         selectable: Seleccionable
       publication_statuses:
@@ -416,7 +415,6 @@ es:
         open_for_registrations_session_presenter: Los clientes se agregarán a la siguiente
           sesión
         session_subscription_modes:
-          sliding: Corredizo
           unique: Único
           selectable: Seleccionable
         publication_statuses:
@@ -684,7 +682,6 @@ es:
         open_for_registrations_session_presenter: Los clientes se agregarán a la siguiente
           sesión
         session_subscription_modes:
-          sliding: Corredizo
           unique: Único
           selectable: Seleccionable
         publication_statuses:
@@ -1028,8 +1025,6 @@ es:
       session_subscription_mode:
         explanations:
           title: Yunoo le permite configurar diferentes modos de registro
-          sliding: "<strong>Deslizante</strong> : el cliente se agregará automáticamente
-            a la sesión con la <strong>fecha de inicio futura más temprana</strong>"
           unique: "<strong>Único</strong> : solo tiene una única sesión larga para
             el programa. El usuario se agrega automáticamente a la sesión con <strong>la
             fecha de inicio más temprana (pasada o futura)</strong> y que tiene una

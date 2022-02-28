@@ -164,7 +164,7 @@ class ProgramDecorator < Draper::Decorator
 
   def show_price?
     case session_subscription_mode.to_sym
-    when :sliding, :unique
+    when :unique
       products.last.present?
     when :selectable
       (products.last.present? && open_for_registrations_session.present?) ||

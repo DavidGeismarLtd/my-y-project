@@ -220,7 +220,6 @@ pl:
       open_for_registrations_session_presenter: Klienci zostaną dodani do następnej
         sesji
       session_subscription_modes:
-        sliding: Przesuwny
         unique: Jedyny w swoim rodzaju
         selectable: Do wyboru
       publication_statuses:
@@ -410,7 +409,6 @@ pl:
         open_for_registrations_session_presenter: Klienci zostaną dodani do następnej
           sesji
         session_subscription_modes:
-          sliding: Przesuwny
           unique: Jedyny w swoim rodzaju
           selectable: Do wyboru
         publication_statuses:
@@ -675,7 +673,6 @@ pl:
         open_for_registrations_session_presenter: Klienci zostaną dodani do następnej
           sesji
         session_subscription_modes:
-          sliding: Przesuwny
           unique: Jedyny w swoim rodzaju
           selectable: Do wyboru
         publication_statuses:
@@ -1020,8 +1017,6 @@ pl:
       session_subscription_mode:
         explanations:
           title: Yunoo umożliwia konfigurowanie różnych trybów rejestracji
-          sliding: "<strong>Przesuwne</strong> : Klient zostanie automatycznie dodany
-            do sesji z <strong>najwcześniejszą datą rozpoczęcia w przyszłości</strong>"
           unique: "<strong>Unikalny</strong> : masz tylko jedną długą sesję programu.
             Użytkownik jest automatycznie dodawany do sesji z <strong>najwcześniejszą
             lub przyszłą datą rozpoczęcia</strong> i ma <strong>przyszłą datę zakończenia</strong>

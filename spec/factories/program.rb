@@ -5,7 +5,7 @@ FactoryBot.define do
     sequence(:yunoo_title) { |n| "Formation #{n}" }
     author { create :author, account: account }
     association :account
-    session_subscription_mode { 'sliding' }
+    session_subscription_mode { 'unique' }
     headline { Faker::Company.bs }
     description { Faker::Company.bs }
     duration_in_hours { (5..50).to_a.sample }
@@ -20,10 +20,6 @@ FactoryBot.define do
 
     trait :upcoming do
       publication_status { 'upcoming' }
-    end
-
-    trait :sliding do
-      session_subscription_mode { 'sliding' }
     end
 
     trait :unique do

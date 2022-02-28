@@ -158,7 +158,7 @@ unless Rails.env.production?
     ActsAsTenant.current_tenant = account
     account.programs.each do |program|
       program.update!(
-        session_subscription_mode: %w[sliding unique selectable].sample,
+        session_subscription_mode: %w[unique selectable].sample,
         publication_status: 'published',
         upcoming_date: [nil, nil, Date.parse('12/12/2023')].sample,
         headline: 'random',

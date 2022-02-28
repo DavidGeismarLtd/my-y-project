@@ -100,7 +100,7 @@ class Program < ApplicationRecord
   }
   enum publication_status: { published: 'published', draft: 'draft' },
        _prefix: :publication_status
-  enum session_subscription_mode: { sliding: 'sliding', unique: 'unique', selectable: 'selectable' },
+  enum session_subscription_mode: { unique: 'unique', selectable: 'selectable' },
        _prefix: :session_subscription_mode
   validates :publication_status, inclusion: { in: publication_statuses.keys }
   validates_with EmbeddedVideoValidator

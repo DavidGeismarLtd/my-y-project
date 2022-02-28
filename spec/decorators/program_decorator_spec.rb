@@ -76,63 +76,6 @@ describe ProgramDecorator do
           end
         end
       end
-      context 'sliding' do
-        context 'with no product' do
-          context 'with no product' do
-            let(:program) { create(:program, :published, :sliding, account: account) }
-            it 'should return the upcoming cta' do
-              subject = ProgramDecorator.new(program)
-              cta = subject.program_cta('test-class', 'test-id', {})
-              expect(cta).to have_text(I18n.t('views.programs.upcoming_tag'))
-            end
-          end
-        end
-        context 'with direct product' do
-          context 'with session with_passed_start_date_and_future_end_date' do
-            let(:program) { create(:program, :published, :sliding, account: account) }
-            let!(:session) do
-              create(:session, :with_passed_start_date_and_future_end_date, program: program, account: account)
-            end
-            let!(:product) { create(:product, item: program, account: account) }
-            it 'should return the upcoming cta' do
-              subject = ProgramDecorator.new(program)
-              cta = subject.program_cta('test-class', 'test-id', {})
-              expect(cta).to have_text(I18n.t('views.programs.upcoming_tag'))
-            end
-          end
-          context 'with session with_future_start_date_and_future_end_date' do
-            let(:program) { create(:program, :published, :sliding, account: account) }
-            let!(:session) do
-              create(:session, :with_future_start_date_and_end_date, program: program, account: account)
-            end
-            let!(:product) { create(:product, item: program, account: account) }
-            let(:subject) { ProgramDecorator.new(program) }
-            let(:cta) { subject.program_cta('test-class', 'test-id', {}) }
-
-            describe 'should return the buy cta' do
-              it 'should have the buy cta text' do
-                expect(cta).to have_text(I18n.t('views.programs.show.buy_now_cta'))
-              end
-
-              it 'should have ther right attributes'
-            end
-          end
-        end
-        context 'with product on associated session' do
-          context 'with session with_future_start_date_and_future_end_date' do
-            let(:program) { create(:program, :published, :sliding, account: account) }
-            let!(:session) do
-              create(:session, :with_future_start_date_and_end_date, program: program, account: account)
-            end
-            let!(:product) { create(:product, item: session, account: account) }
-            it 'should return the upcoming cta' do
-              subject = ProgramDecorator.new(program)
-              cta = subject.program_cta('test-class', 'test-id', {})
-              expect(cta).to have_text(I18n.t('views.programs.upcoming_tag'))
-            end
-          end
-        end
-      end
 
       context 'unique' do
         context 'with no product' do

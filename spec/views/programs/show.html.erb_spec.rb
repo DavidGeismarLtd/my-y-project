@@ -33,12 +33,6 @@ describe 'programs/show.html.erb' do
     )
     render
   end
-  context 'program published and has a product and in session mode sliding' do
-    let(:session_subscription_mode) { 'sliding' }
-    it 'renders the program_buy_cta' do
-      expect(rendered).to have_css('#buy-cta-mobile', count: 1)
-    end
-  end
 
   context 'program published, has a product and in session mode selectable' do
     let(:session_subscription_mode) { 'selectable' }
