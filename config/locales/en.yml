@@ -563,6 +563,42 @@ en:
         email: Email
         message: Message
         submit: Confirm
+    products:
+      show:
+        program_duration:
+          hours: '%{hours} h.'
+          minutes: '%{minutes} min'
+        indicative_price: Price can vary depending on the session
+        select_session:
+          label: Please choose a session
+          price: Price
+          advantages: Specials
+          add_to_cart: Add to cart
+          buy_now_cta: Buy now
+        buy_now_cta: Buy now
+        recommendation: Another course that you might find interesting
+        recommendations: Other courses that you might find interesting
+        access_course: Access course
+        session_selectable_cta: OPEN SESSIONS
+        callback_cta: Request details
+        description: In a few words
+        goals: Goals
+        course_modules: Course modules
+        trainer: Trainer
+      index:
+        filter_by_language: Filter by language
+        filter_by_skill: Filter by skill
+        featured_category: '%{category} courses'
+        featured_language: 'Courses in'
+        admin:
+          no_programs:
+            subtitle: Please navigate to your
+            title: You haven't published a course yet
+            message: You'll be able to customize the design of your website and import all your courses from 360Learning.
+        customer:
+          no_programs:
+            subtitle: We don't have any courses available yet
+            message: Come back soon to discover our courses...
     programs:
       date:
         starting_from: Starting the

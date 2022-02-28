@@ -1,0 +1,16 @@
+<div class="w-full">
+  <div class="rounded-lg overflow-hidden mb-8 pb-red-500 pb-64 relative">
+    <% if product.header_video.present? %>
+      <%= render 'header_video', product: product %>
+    <% else %>
+      <%= render 'header_image', product: product %>
+    <% end %>
+  </div>
+  <div class='flex mb-4'>
+    <% product.program.visible_programs_skills.each_with_index do |program_skill, index| %>
+      <%= render partial: 'shared/tag', locals: { skill: program_skill.skill, klasses: 'px-3 active-tag text-sm', index: index  } %>
+    <% end %>
+  </div>
+  <h1 class="text-3xl md:text-4xl font-bold mt-1 mb-4 md:mb-8"><%= product.yunoo_title&.strip %></h1>
+  <h2 class="font-light text-lg md:text-xl mb-4 md:mb-8"><%= product.headline&.strip %></h2>
+</div>

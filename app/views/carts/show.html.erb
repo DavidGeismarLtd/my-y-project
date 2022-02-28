@@ -29,14 +29,14 @@
 				<div class="flex flex-col py-6 sm:flex-row sm:justify-between shadow-cart">
 					<div class="flex w-full space-x-2 sm:space-x-4 md:p-10">
 						<%= image_tag(
-							product_session[:session].program.decorate.image_cover_url_with_fallbacks(
+							product_session[:session].active_product.decorate.image_cover_url_with_fallbacks(
 								quality: 'auto',
 								crop: 'scale'
 							), class: "flex-shrink-0 object-cover w-20 h-20 border-transparent rounded outline-none") %>
 						<div class="flex flex-col justify-between w-full pb-4">
 							<div class="flex flex-col md:flex-row justify-between w-full pb-2 md:space-x-2">
   								<div class="space-y-1">
-  									<div class="text-xl md:text-2xl font-semibold leading-snug"><%= product_session[:session].program.yunoo_title %></div>
+  									<div class="text-xl md:text-2xl font-semibold leading-snug"><%= product_session[:session].active_product.yunoo_title %></div>
                     <% if product_session[:session].program.author.full_name.present? %>
     									<p class="text-sm">
     										<%= I18n.t('views.cart.show.by_author') %> <%= product_session[:session].program.author.full_name %>

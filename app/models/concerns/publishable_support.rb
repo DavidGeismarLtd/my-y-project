@@ -1,4 +1,6 @@
 module PublishableSupport
+  extend ActiveSupport::Concern
+
   PUBLICATION_STATUS_ORDER = %i[published draft]
   included do
     enum publication_status: { published: 'published', draft: 'draft' },
@@ -10,5 +12,15 @@ module PublishableSupport
                        "publication_status='#{publication_status}' DESC"
                      end.join(', ')))
     }
+  end
+
+  class_methods do
+    def present_publication_status_select
+      publication_statuses.map do |k, _v|
+        Translator.new(k) do |k|
+          I18n.t "activerecord.attributes.program.publication_statuses.#{k}"
+        end
+      end
+    end
   end
 end

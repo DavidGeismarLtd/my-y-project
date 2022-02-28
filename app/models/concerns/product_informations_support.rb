@@ -1,4 +1,4 @@
-module MarketLearningItemSupport
+module ProductInformationsSupport
   extend ActiveSupport::Concern
   included do
     has_one_attached :image_cover, dependent: :detach
@@ -15,7 +15,7 @@ module MarketLearningItemSupport
     translates :description, :goals, type: :text, fallback_proc: proc {
       ActsAsTenant.current_tenant&.default_locale&.to_sym
     }
-    translates :headline, :yunoo_title, :short_description, type: :string, fallback_proc: proc {
+    translates :header_video, :headline, :yunoo_title, :short_description, type: :string, fallback_proc: proc {
       ActsAsTenant.current_tenant&.default_locale&.to_sym
     }
   end

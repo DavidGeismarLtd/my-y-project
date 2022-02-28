@@ -5,7 +5,7 @@
 <%= render(
     'shared/alternate_links',
     account: current_tenant,
-    url_proc: -> (locale) { programs_url(locale: locale) }
+    url_proc: -> (locale) { products_url(locale: locale) }
   )
 %>
 <!-- Static sidebar for desktop -->
@@ -16,7 +16,7 @@
   <div class="<%= filters_present? ? 'lg:col-span-5' : 'lg:col-span-6' %> relative" id='hero-programs'>
     <%= render 'hero' %>
     <div id="program-list" class='transition-all duration-300 ease-in-out'>
-      <%= render 'programs/collection', programs: @programs %>
+      <%= render 'products/collection', products: @products %>
     </div>
   </div>
 </div>

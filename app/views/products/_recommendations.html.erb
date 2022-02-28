@@ -9,9 +9,9 @@
           <div class="swiper-slide mb-4">
             <%= render partial: 'components/small_card',
               locals: {
-                program: recommendation,
+                product: recommendation,
                 cta_text: I18n.t('program_card.cta_text'),
-                cta_path: program_path(recommendation),
+                cta_path: product_path(recommendation),
                 cta_target: nil
               }
             %>

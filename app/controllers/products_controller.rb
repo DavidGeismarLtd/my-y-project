@@ -20,39 +20,44 @@ class ProductsController < ApplicationController
     @product = Product.friendly.visible
                       .includes([
                                   { image_cover_attachment: :blob },
-                                  { author: [{ avatar_attachment: :blob }, :string_translations] },
+                                  { program: :author },
+                                  { program: { author: [{ avatar_attachment: :blob }, :string_translations] } },
                                   { arguments: :string_translations },
-                                  :sessions,
-                                  :products,
-                                  :author,
+                                  { program: :sessions },
                                   :arguments,
                                   :languages,
-                                  :products,
-                                  :session_with_earliest_future_start_date,
-                                  :session_with_earliest_future_end_date,
-                                  :sessions_with_future_end_date_with_products,
-                                  :sessions_with_future_end_date_without_products,
-                                  :future_end_date_session_ordered_by_price_asc
+                                  { program: :session_with_earliest_future_start_date },
+                                  { program: :session_with_earliest_future_end_date },
+                                  { program: :sessions_with_future_end_date_with_products },
+                                  { program: :sessions_with_future_end_date_without_products },
+                                  { program: :future_end_date_session_ordered_by_price_asc }
                                 ]).find(params[:id])
 
     @product = @product.decorate
-    @is_present_in_cart = false
-    products_from_future_sessions_ids = Product.where(
-      item_type: 'Session',
-      item_id: @product.sessions_with_future_end_date_with_products.pluck(:id)
-    ).pluck(:id)
-
-    product_from_product_id = Product.find_by(
-      item_type: 'Product',
-      item_id: @product.id
-    )&.id
-
-    product_ids_in_cart = session["cart_#{current_tenant.id}"]&.pluck('product_id') || []
-    @current_cart_has_product = (product_ids_in_cart & (products_from_future_sessions_ids + [product_from_product_id.to_s]).uniq.compact).count.positive?
+    @current_cart_has_product = current_cart_has_product?
     @recommendations = @product.recommended_products.decorate
   end
 
   private
+
+  def product_ids_in_cart
+    session["cart_#{current_tenant.id}"]&.pluck('product_id') || []
+  end
+
+  def products_from_future_sessions_ids
+    return [] unless @product.program
+
+    @product
+      .program
+      .sessions_with_future_end_date_with_products
+      .pluck(:id)
+  end
+
+  def current_cart_has_product?
+    (product_ids_in_cart & (products_from_future_sessions_ids +
+      [@product.id.to_s]).uniq.compact
+    ).count.positive?
+  end
 
   def set_page
     @page = Page.find_by_name('catalogue')

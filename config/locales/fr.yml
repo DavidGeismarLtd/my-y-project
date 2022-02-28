@@ -681,6 +681,28 @@ fr:
         email: Email
         message: Message
         submit: Envoyer
+    products:
+      show:
+        program_duration:
+          hours: '%{hours} h.'
+          minutes: '%{minutes} min'
+        indicative_price: Ce prix est indicatif et peut varier en fonction des différentes sessions proposées
+        select_session:
+          label: Veuillez selectionner une session
+          price: Prix
+          advantages: Les avantages
+          add_to_cart: Ajouter au panier
+          buy_now_cta: Acheter dès maintenant
+        recommendation: Une formation qui pourrait aussi vous intéresser
+        recommendations: Des formations qui pourraient vous intéresser
+        access_course: Accéder au cours
+        buy_now_cta: Acheter dès maintenant
+        session_selectable_cta: VOIR LES SESSIONS
+        callback_cta: Se faire rappeler
+        description: Description
+        goals: Objectifs
+        course_modules: Contenu de la formation
+        trainer: Le formateur
     programs:
       date:
         starting_from: À partir du

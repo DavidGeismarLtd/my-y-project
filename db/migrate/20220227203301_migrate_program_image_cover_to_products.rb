@@ -1,0 +1,26 @@
+class MigrateProgramImageCoverToProducts < ActiveRecord::Migration[6.1]
+  def up
+    ActiveStorage::Attachment.where(record_type: 'Program').each do |active_storage_attachment|
+      program = Program.find(active_storage_attachment.record_id)
+      product = program.active_product
+      if product
+        active_storage_attachment.update(
+          record_type: 'Product',
+          record_id: product.id
+        )
+      end
+    end
+  end
+
+  def down
+    ActiveStorage::Attachment.where(record_type: 'Product').each do |active_storage_attachment|
+      product = Product.find(active_storage_attachment.record_id)
+      if product
+        active_storage_attachment.update(
+          record_type: 'Program',
+          record_id: product.program.id
+        )
+      end
+    end
+  end
+end

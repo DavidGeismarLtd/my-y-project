@@ -45,6 +45,7 @@ class Account < ApplicationRecord
   store_accessor :payment_config, :first_tier_percentage, :second_tier_percentage, :third_tier_percentage, :fixed_fee
   has_one :global_config, dependent: :destroy
   has_one :app_style, dependent: :destroy
+  has_many :products, dependent: :destroy
   has_many :programs, dependent: :destroy
   has_one :shop, dependent: :destroy
   has_many :authors, dependent: :destroy
