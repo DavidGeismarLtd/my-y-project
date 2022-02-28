@@ -1,5 +1,4 @@
 module ProgramHelper
-  SMALL_CARD_TITLE_CHAR_LIMIT = 69
   def display_program_duration(program)
     program.duration_in_hours.positive? || program.duration_in_minutes.positive?
   end
