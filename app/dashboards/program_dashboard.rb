@@ -61,7 +61,6 @@ class ProgramDashboard < Administrate::BaseDashboard
     duration_in_minutes
     author
     session_subscription_mode
-    recommended_programs
     groups
   ].freeze
 
