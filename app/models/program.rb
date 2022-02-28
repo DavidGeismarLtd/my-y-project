@@ -34,14 +34,10 @@
 #  fk_rails_...  (author_id => authors.id)
 #
 class Program < ApplicationRecord
-  DEFAULT_IMG_COVER = 'https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg'
-  include MoneyRails::ActionViewExtension
   include ProgramSupport::ProductSupport
-  include ProgramSupport::SeoSupport
   include ProgramSupport::AdminPresenters
   include ProgramSupport::SessionSupport
   include ProgramSupport::ProgramStatusSupport
-  include MarketLearningItemSupport
   include Lms::Program
 
   default_scope { order(order: :asc) }
@@ -50,11 +46,7 @@ class Program < ApplicationRecord
   store_accessor :lms_data, :name, :elements
   belongs_to :author, optional: true
   belongs_to :account
-
-  # handles many to many recommandations
-  has_many :recommendable_programs_recommended_programs, foreign_key: :recommendable_program_id
-  has_many :recommended_programs, through: :recommendable_programs_recommended_programs
-  has_many :products, as: :item, dependent: :destroy
+  has_many :products, as: :learning_item, dependent: :destroy
   has_many :group_items, as: :item, dependent: :destroy
   has_many :groups, through: :group_items
   has_many :tickets, dependent: :nullify
@@ -87,13 +79,9 @@ class Program < ApplicationRecord
   with_options(on: %i[published]) do |published|
     published.validates_numericality_of :duration_in_hours, greater_than_or_equal_to: 0
     published.validates_numericality_of :duration_in_minutes, greater_than_or_equal_to: 0, less_than_or_equal_to: 60
-    published.validates_length_of :headline, minimum: 5, maximum: 200, allow_blank: false
-    published.validates_length_of :short_description, minimum: 5, maximum: 120, allow_blank: false
-    published.validates_length_of :description, minimum: 5, maximum: 900, allow_blank: false
   end
   with_options(on: %i[published draft]) do |draft|
     draft.validates_length_of :yunoo_title, maximum: 56
-    draft.validates_length_of :headline, maximum: 255
   end
   with_options(on: %i[import draft published]) do |at_import|
     at_import.validates :yunoo_title, :author, presence: true

@@ -23,8 +23,6 @@ class Group < ApplicationRecord
   has_many :products, as: :item, dependent: :destroy
   has_many :registrations, dependent: :destroy, as: :item
   include Lms::Group
-  include ProgramSupport::SeoSupport
-  include MarketLearningItemSupport
   store_accessor :lms_data, :name, :_id, :parent, :public
 
   def active_product
