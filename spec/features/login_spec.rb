@@ -21,7 +21,14 @@ RSpec.feature 'login functionality' do
   end
 
   describe 'customer logging in' do
-    let(:user) { create(:user, account: account, password: 'password123', password_confirmation: 'password123') }
+    let(:user) do
+      create(
+        :user,
+        account: account,
+        password: 'password123',
+        password_confirmation: 'password123'
+      )
+    end
 
     scenario 'customer signs up' do
       visit new_user_session_path
@@ -31,31 +38,6 @@ RSpec.feature 'login functionality' do
       click_button 'Login'
 
       expect(current_path).to eq('/')
-      expect(page).to have_content('Signed in successfully.')
-    end
-  end
-
-  describe 'admin loggin in', wip: true do
-    let(:admin) do
-      admin = Manager.new(
-        email: "admin@#{account.subdomain}.com",
-        password: 'password',
-        password_confirmation: 'password',
-        account_id: account.id
-      )
-      admin.skip_confirmation!
-      admin.save
-      admin
-    end
-
-    scenario 'admin logs in' do
-      visit new_user_session_path
-
-      fill_in 'Email', with: admin.email
-      fill_in 'Password', with: 'password'
-      click_button 'Login'
-
-      expect(current_path).to eq('/admin')
       expect(page).to have_content('Signed in successfully.')
     end
   end
