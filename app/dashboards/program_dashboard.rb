@@ -33,6 +33,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     header_video: Field::String,
     programs_skills: Field::HasMany,
     languages: Field::HasMany,
+    order: Field::Number,
     id: Field::Number,
     sessions_with_future_end_date: Field::HasMany.with_options(sort_by: :id, class_name: 'Session'),
     yunoo_title: StringTranslatableField.with_options(searchable: false),
@@ -61,6 +62,7 @@ class ProgramDashboard < Administrate::BaseDashboard
   }.freeze
 
   COLLECTION_ATTRIBUTES = %i[
+    order
     image_cover
     yunoo_title
     author
@@ -75,6 +77,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     yunoo_title
     seo_title
     og_title
+    order
     meta_description
     og_description
     header_video
@@ -107,6 +110,7 @@ class ProgramDashboard < Administrate::BaseDashboard
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
     yunoo_title
+    order
     headline
     description
     short_description
