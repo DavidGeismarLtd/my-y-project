@@ -8,8 +8,6 @@ class StripeSessionsCreator
     @user = user
     @shop = shop
     @cart = cart
-    @options = build_options
-    @account = user.account
     @cancel_url = cancel_url
     @success_url = success_url
   end
@@ -24,20 +22,39 @@ class StripeSessionsCreator
   private
 
   def stripe_checkout_session_params
+    return base_stripe_params.merge(subscription_params) if stripe_checkout_mode == 'subscription'
+
+    base_stripe_params.merge(payment_params) if stripe_checkout_mode == 'payment'
+  end
+
+  def base_stripe_params
     {
       billing_address_collection: 'required',
       payment_method_types: %w[card sepa_debit],
       line_items: stripe_line_items,
-      mode: 'payment',
+      mode: stripe_checkout_mode,
       success_url: success_url_with_default,
       cancel_url: cancel_url_with_default,
       locale: I18n.locale.to_s,
-      submit_type: 'pay',
-      metadata: @options[:metadata],
+      metadata: stripe_metadata,
       allow_promotion_codes: true,
       tax_id_collection: {
         enabled: true
-      },
+      }
+    }
+  end
+
+  def subscription_params
+    {
+      subscription_data: {
+        application_fee_percent: 3.5
+      }
+    }
+  end
+
+  def payment_params
+    {
+      submit_type: 'pay',
       payment_intent_data: {
         application_fee_amount: ApplicationFeeCalculator.call(
           @shop,
@@ -45,6 +62,11 @@ class StripeSessionsCreator
         )
       }
     }
+  end
+
+  def stripe_checkout_mode
+    product_modes = products.pluck(:stripe_checkout_mode)
+    @stripe_checkout_mode ||= product_modes.include?('subscription') ? 'subscription' : 'payment'
   end
 
   def stripe_customer_params
@@ -65,49 +87,6 @@ class StripeSessionsCreator
     find_or_create_service.perform
   end
 
-  def stripe_line_items
-    @stripe_line_items ||= format_for_stripe(@options[:line_items])
-  end
-
-  def build_options
-    {
-      currency: @shop.currency,
-      line_items: cart_items.map { |cart_item| build_line_item(cart_item[:product].decorate) },
-      host: app_host,
-      metadata: build_stripe_metadata
-    }
-  end
-
-  def build_stripe_metadata
-    {
-      user_locale: I18n.locale,
-      shop_id: @shop.id,
-      user_id: @user.id,
-      account_id: @account.id,
-      product_ids: product_ids,
-      group_ids: group_ids,
-      session_ids: session_ids
-    }
-  end
-
-  def product_ids
-    cart_items.map do |item|
-      item[:product].id
-    end.join(', ')
-  end
-
-  def group_ids
-    cart_items.map do |item|
-      item[:group]&.id
-    end.join(', ')
-  end
-
-  def session_ids
-    cart_items.map do |item|
-      item[:session]&.id
-    end.join(', ')
-  end
-
   def cart_items
     @cart_items ||= @cart.map { |item| build_cart_item(item) }
   end
@@ -124,13 +103,76 @@ class StripeSessionsCreator
     base.merge(var)
   end
 
-  def build_line_item(product)
+  def stripe_line_items
+    @stripe_line_items ||= cart_items.map { |item| build_stripe_item(item[:product]) }
+  end
+
+  def build_stripe_item(product)
     {
-      product_name: product.yunoo_title,
-      product_image_url: product.image_cover_url_with_fallbacks,
-      amount: product.price_cents,
+      price_data: price_data(product.decorate),
+      dynamic_tax_rates: dynamic_tax_rates,
       quantity: 1
     }
+  end
+
+  def price_data(product)
+    return base_price_data(product) if product.stripe_checkout_mode_payment?
+
+    base_price_data(product).merge(recurring_price_data(product)) if product.stripe_checkout_mode_subscription?
+  end
+
+  def base_price_data(product)
+    {
+      currency: @shop.currency,
+      product_data: {
+        name: product.yunoo_title_with_default,
+        images: product.image_cover_url_with_fallbacks.present? ? [product.image_cover_url_with_fallbacks] : []
+      },
+      unit_amount: product.price_cents
+    }
+  end
+
+  def recurring_price_data(product)
+    {
+      recurring: {
+        interval: product.price_recurring_interval,
+        interval_count: product.price_recurring_interval_count
+      }
+    }
+  end
+
+  def stripe_metadata
+    @stripe_metadata ||= {
+      user_locale: I18n.locale,
+      shop_id: @shop.id,
+      user_id: @user.id,
+      account_id: @account.id,
+      product_ids: product_ids,
+      group_ids: group_ids,
+      session_ids: session_ids
+    }
+  end
+
+  def products
+    @products ||= Product.where(id: product_ids)
+  end
+
+  def product_ids
+    @product_ids ||= cart_items.map do |item|
+      item[:product].id
+    end.join(', ')
+  end
+
+  def group_ids
+    @group_ids ||= cart_items.map do |item|
+      item[:group]&.id
+    end.join(', ')
+  end
+
+  def session_ids
+    @session_ids ||= cart_items.map do |item|
+      item[:session]&.id
+    end.join(', ')
   end
 
   def success_url_with_default
@@ -142,20 +184,19 @@ class StripeSessionsCreator
       .url_helpers
       .thank_you_url(
         locale: I18n.locale,
-        host: @options[:host]
+        host: @account.app_host
       ) + '?checkout_session_id={CHECKOUT_SESSION_ID}'
   end
 
   def cancel_url_with_default
     return @cancel_url if @cancel_url.present?
 
-    return cart_url(locale: I18n.locale, host: @options[:host]) if @checkout_type == :cart
+    return cart_url(locale: I18n.locale, host: @account.app_host) if @checkout_type == :cart
 
-    product = Product.find(@options[:metadata][:product_ids])
     product_url(
-      product,
+      products.first,
       locale: I18n.locale,
-      host: @options[:host]
+      host: @account.app_host
     )
   end
 
@@ -171,31 +212,4 @@ class StripeSessionsCreator
       { stripe_account: @account.stripe_account['id'] }
     )['data'].map { |tax_rate| tax_rate['id'] }
   end
-
-  def format_for_stripe(line_items)
-    line_items.map do |line_item|
-      {
-        price_data: {
-          currency: @options[:currency],
-          product_data: {
-            name: line_item[:product_name],
-            images: line_item[:product_image_url].present? ? [line_item[:product_image_url]] : []
-          },
-          unit_amount: line_item[:amount]
-        },
-        dynamic_tax_rates: dynamic_tax_rates,
-        quantity: line_item[:quantity]
-      }
-    end
-  end
-
-  def app_host
-    port = Rails.env.development? ? ':3000' : nil
-    "#{@account.subdomain}.#{@account.domain}#{port}"
-  end
-
-  # def image_cover_url(cart_item)
-  #   product = cart_item[:product]
-  #   product.image_cover.attached? ? product.image_cover.service_url : Program::DEFAULT_IMG_COVER
-  # end
 end

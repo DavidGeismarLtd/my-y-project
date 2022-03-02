@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_03_01_174059) do
+ActiveRecord::Schema.define(version: 2022_03_02_073859) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -441,6 +441,10 @@ ActiveRecord::Schema.define(version: 2022_03_01_174059) do
     t.integer "price_cents", default: 0, null: false
     t.integer "user_deactivation_period_in_days"
     t.string "publication_status", default: "draft"
+    t.string "stripe_pricing"
+    t.string "stripe_checkout_mode", default: "payment"
+    t.string "price_recurring_interval"
+    t.integer "price_recurring_interval_count"
     t.index ["account_id"], name: "index_products_on_account_id"
   end
 

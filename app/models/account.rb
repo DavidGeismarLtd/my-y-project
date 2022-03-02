@@ -90,6 +90,14 @@ class Account < ApplicationRecord
     "#{subdomain}.#{domain}"
   end
 
+  def app_host
+    "#{full_domain}#{app_port}"
+  end
+
+  def app_port
+    Rails.env.development? ? ':3000' : nil
+  end
+
   def email_recipient
     users.where(type: 'Manager', email_recipient: true).first
   end

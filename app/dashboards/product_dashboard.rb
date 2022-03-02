@@ -28,6 +28,9 @@ class ProductDashboard < Administrate::BaseDashboard
     recommended_products: Field::HasMany.with_options(
       scope: -> { Product.publication_status_published }
     ),
+    stripe_checkout_mode: ImprovedSelectField.with_options(
+      collection: Product.present_stripe_checkout_modes_select
+    ),
     meta_description: TextTranslatableField.with_options(searchable: false),
     headline: StringTranslatableField.with_options(searchable: false),
     description: TrixTranslatableField.with_options(searchable: false),
@@ -42,6 +45,10 @@ class ProductDashboard < Administrate::BaseDashboard
     yunoo_title: StringTranslatableField.with_options(searchable: false),
     publication_status: ImprovedSelectField.with_options(
       collection: Product.present_publication_status_select
+    ),
+    price_recurring_interval_count: Field::Number,
+    price_recurring_interval: ImprovedSelectField.with_options(
+      collection: Product.present_price_recurring_interval
     ),
     deprecated: Field::Boolean,
     user_deactivation_period_in_days: Field::Number,
@@ -58,6 +65,7 @@ class ProductDashboard < Administrate::BaseDashboard
     yunoo_title
     learning_item
     learning_item_type
+    stripe_checkout_mode
     price
     publication_status
     user_deactivation_period_in_days
@@ -81,6 +89,9 @@ class ProductDashboard < Administrate::BaseDashboard
     argument_ids
     learning_item
     learning_item_type
+    stripe_checkout_mode
+    price_recurring_interval_count
+    price_recurring_interval
     price
     publication_status
     user_deactivation_period_in_days
@@ -104,7 +115,10 @@ class ProductDashboard < Administrate::BaseDashboard
     recommended_products
     argument_ids
     learning_item
+    stripe_checkout_mode
     price
+    price_recurring_interval_count
+    price_recurring_interval
     publication_status
     user_deactivation_period_in_days
   ].freeze

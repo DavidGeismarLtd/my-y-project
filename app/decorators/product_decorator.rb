@@ -42,9 +42,15 @@ class ProductDecorator < Draper::Decorator
   end
 
   def price_format
+    return price_format_for_subscription if stripe_checkout_mode_subscription?
+
     return humanized_money_with_symbol(price) unless program&.session_subscription_mode_selectable?
 
     session_selectable_price_range
+  end
+
+  def price_format_for_subscription
+    "#{humanized_money_with_symbol(price)} per #{price_recurring_interval}"
   end
 
   def session_selectable_price_range

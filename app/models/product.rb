@@ -7,7 +7,11 @@
 #  free                             :boolean          default(FALSE)
 #  learning_item_type               :string
 #  price_cents                      :integer          default(0), not null
+#  price_recurring_interval         :string
+#  price_recurring_interval_count   :integer
 #  publication_status               :string           default("draft")
+#  stripe_checkout_mode             :string           default("payment")
+#  stripe_pricing                   :string
 #  user_deactivation_period_in_days :integer
 #  created_at                       :datetime         not null
 #  updated_at                       :datetime         not null
@@ -36,6 +40,12 @@ class Product < ApplicationRecord
   # handles many to many recommandations
   has_many :recommendable_products_recommended_products, foreign_key: :recommendable_product_id
   has_many :recommended_products, through: :recommendable_products_recommended_products
+
+  enum stripe_checkout_mode: { payment: 'payment', subscription: 'subscription' },
+       _prefix: :stripe_checkout_mode
+
+  enum price_recurring_interval: { day: 'day', week: 'week', month: 'month', year: 'year' },
+       _prefix: :price_recurring_interval
 
   scope :with_session, -> { where(item_type: 'Session') }
   scope :with_group, -> { where(item_type: 'Session') }
@@ -76,6 +86,22 @@ class Product < ApplicationRecord
     data
   end
 
+  def self.present_stripe_checkout_modes_select
+    stripe_checkout_modes.map do |k, _v|
+      Translator.new(k) do |k|
+        I18n.t "activerecord.attributes.product.stripe_checkout_modes.#{k}"
+      end
+    end
+  end
+
+  def self.present_price_recurring_interval
+    price_recurring_intervals.map do |k, _v|
+      Translator.new(k) do |k|
+        I18n.t "activerecord.attributes.product.price_recurring_intervals.#{k}"
+      end
+    end
+  end
+
   # registration should only be associated to a session or a group
   # but product can also be associated to Program
   def learning_item_for_registration
@@ -88,5 +114,13 @@ class Product < ApplicationRecord
   def to_param
     # the expression (id && id.to_s) is the original active record implementation
     ::FriendlyId::Disabler.disabled? ? (id && id.to_s) : super
+  end
+
+  def yunoo_title_with_default
+    return yunoo_title if yunoo_title.present?
+
+    return name if program || group
+
+    return session.program.name if session
   end
 end
