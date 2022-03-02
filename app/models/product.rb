@@ -138,6 +138,14 @@ class Product < ApplicationRecord
     data
   end
 
+  # registration should only be associated to a session or a group
+  # but product can also be associated to Program
+  def learning_item_for_registration
+    return learning_item unless program
+
+    program.open_for_registrations_session
+  end
+
   # Override again the to_param method to provide conditional support for friendly id
   def to_param
     # the expression (id && id.to_s) is the original active record implementation

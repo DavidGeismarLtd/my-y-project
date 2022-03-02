@@ -6,6 +6,7 @@ class HandleProductsService
   end
 
   def perform
+    binding.pry
     @products.each do |product|
       LmsItemRegistrationService.perform(
         user_id: @user.id,
