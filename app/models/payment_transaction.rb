@@ -57,7 +57,7 @@ class PaymentTransaction < ApplicationRecord
       id: stripe_checkout_session['metadata']['product_ids'].split(',')
     ).each do |product|
       products.push({
-                      product_title: product.item.yunoo_title,
+                      product_title: product.yunoo_title,
                       product_price: product.price_cents
                     })
     end

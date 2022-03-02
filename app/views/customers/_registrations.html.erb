@@ -6,9 +6,9 @@
         <div class="swiper-slide">
           <%= render partial: 'components/small_card',
             locals: {
-              program: registration.program.decorate,
+              product: registration.product.decorate,
               cta_text: I18n.t('views.users.show.cta_text'),
-              cta_path:  registration.session.lms_access_url,
+              cta_path:  registration.learning_item.lms_access_url,
               cta_target: '_blank'
             }
           %>

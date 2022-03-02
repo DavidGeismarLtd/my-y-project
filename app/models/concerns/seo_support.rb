@@ -59,7 +59,7 @@ module SeoSupport
 
     return "#{learning_item.default_lms_image['url']}&w=1200&h=630" if learning_item.default_lms_image['url'].present?
 
-    Program::DEFAULT_IMG_COVER
+    Product::DEFAULT_IMG_COVER
   end
 
   def yunoo_title_with_id

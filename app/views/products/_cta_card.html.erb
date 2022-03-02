@@ -11,7 +11,7 @@
         <% end %>
       </div>
       <div class="text-color-gradient-bg subtitle-body-large text-4xl font-light mb-10 z-10 mt-4">
-        <% if product.program.session_subscription_mode_selectable? %>
+        <% if product.program&.session_subscription_mode_selectable? %>
           <div class='text-color-gradient-bg mb-4'>
             <%= product.price_format %> <span class='text-xl absolute'>*</span>
           </div>
@@ -37,7 +37,7 @@
         <% end %>
       </div>
       <div class="z-10 relative">
-        <% if current_user&.customer? && current_user&.is_registered_in_product(product) %>
+        <% if current_user&.customer? && current_user&.is_registered_in_learning_item(product) %>
           <div class='mb-4'>
             <%= link_to(
                 I18n.t("views.products.show.access_course"),

@@ -1,8 +1,8 @@
 class LmsUserCreationService
   def initialize(user_id:, session_ids:, group_ids:, user_locale:)
     @user = User.find(user_id)
-    @sessions = Session.where(id: session_ids)
-    @groups_from_product = Group.where(id: group_ids)
+    @sessions = Session.where(id: session_ids.split(','))
+    @groups_from_product = Group.where(id: group_ids.split(','))
     @groups = (find_all_group_automations + @groups_from_product).flatten.uniq
   end
 

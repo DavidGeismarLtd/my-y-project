@@ -11,7 +11,7 @@ class FilterProductsService
                                     { program: {
                                       author: { avatar_attachment: :blob }
                                     } },
-                                    { program: :visible_programs_skills },
+                                    { program: :learning_items_skills },
                                     { program: :author },
                                     :image_cover_attachment,
                                     :languages_products,
@@ -20,7 +20,7 @@ class FilterProductsService
 
     if @params[:skill_ids].present?
       skill_ids = Skill.where(slug: @params[:skill_ids]).pluck(:id)
-      filtered_products = filtered_products.joins(program: :visible_programs_skills).where('skill_id IN (?)', skill_ids)
+      filtered_products = filtered_products.joins(program: :learning_items_skills).where('skill_id IN (?)', skill_ids)
     end
 
     if @params[:language_id]
@@ -30,7 +30,7 @@ class FilterProductsService
 
     if @params[:skill_id]
       skill_id = Skill.friendly.find(@params[:skill_id]).id
-      filtered_products = filtered_products.joins(program: :visible_programs_skills).where('products_skills.skill_id': skill_id)
+      filtered_products = filtered_products.joins(program: :learning_items_skills).where('products_skills.skill_id': skill_id)
     end
 
     if @params[:language_ids].present?

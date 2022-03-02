@@ -54,9 +54,9 @@ class ProductDecorator < Draper::Decorator
   end
 
   def cta(klasses, html_id, current_cart_has_product)
-    return program_upcoming_cta if program.upcoming?
+    return program_upcoming_cta if program&.upcoming?
 
-    return program_session_selectable_cta(current_cart_has_product, klasses) if program.selectable?
+    return program_session_selectable_cta(current_cart_has_product, klasses) if program&.selectable?
 
     buy_cta(klasses, html_id)
   end
@@ -68,7 +68,7 @@ class ProductDecorator < Draper::Decorator
   end
 
   def cart_cta(cart_session)
-    return if program.upcoming? || program.selectable?
+    return if program&.upcoming? || program&.selectable?
 
     return go_to_cart_cta if cart_session&.pluck('product_id')&.include?(id.to_s)
 
@@ -80,10 +80,7 @@ class ProductDecorator < Draper::Decorator
       h.link_to(
         I18n.t('ctas.cart.add'),
         h.add_to_cart_path(
-          checkout: {
-            product_id: id,
-            session_id: program.open_for_registrations_session.id
-          }
+          checkout: checkout_params
         ),
         class: 'btn btn-secondary add-to-cart'
       )
@@ -95,15 +92,27 @@ class ProductDecorator < Draper::Decorator
       h.link_to(
         I18n.t('views.programs.show.buy_now_cta'),
         h.direct_checkouts_path(
-          checkout: {
-            product_id: id,
-            session_id: program.open_for_registrations_session.id
-          }
+          checkout: checkout_params
         ),
         id: html_id,
         class: "btn btn-primary w-full  #{klasses}"
       )
     end
+  end
+
+  def checkout_params
+    base_params = { product_id: id }
+    return base_params.merge(program_params) if program
+
+    base_params.merge(group_params) if group
+  end
+
+  def program_params
+    { session_id: program.open_for_registrations_session.id }
+  end
+
+  def group_params
+    { group_id: group.id }
   end
 
   def go_to_cart_cta

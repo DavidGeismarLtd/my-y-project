@@ -5,7 +5,7 @@
   <div class="absolute top-0 left-0 right-0 bottom-0 bg-gradient-to-b from-gradient-start to-gradient-end z-0"></div>
 </section>
 <div class="md:container md:mx-auto items-center relative min-h-24 flex flex-col md:flex-row w-full p-6 space-y-4 sm:p-10">
-	<% if @products_sessions.present? %>
+	<% if @products.present? %>
     <div class="flex flex-col w-full md:w-2/6 pt-10 md:order-2 md:pl-6">
       <div>
         <div class='text-2xl'><%= I18n.t('views.cart.show.total') %><span class="font-semibold ml-2 text-2xl"><%= cart_total %></span></div>
@@ -25,27 +25,27 @@
 
     </div>
 		<div class="flex flex-col divide-y bg-white w-full md:w-4/6">
-			<% @products_sessions.each do |product_session| %>
+			<% @products.each do |product| %>
 				<div class="flex flex-col py-6 sm:flex-row sm:justify-between shadow-cart">
 					<div class="flex w-full space-x-2 sm:space-x-4 md:p-10">
 						<%= image_tag(
-							product_session[:session].active_product.decorate.image_cover_url_with_fallbacks(
+							product.decorate.image_cover_url_with_fallbacks(
 								quality: 'auto',
 								crop: 'scale'
 							), class: "flex-shrink-0 object-cover w-20 h-20 border-transparent rounded outline-none") %>
 						<div class="flex flex-col justify-between w-full pb-4">
 							<div class="flex flex-col md:flex-row justify-between w-full pb-2 md:space-x-2">
   								<div class="space-y-1">
-  									<div class="text-xl md:text-2xl font-semibold leading-snug"><%= product_session[:session].active_product.yunoo_title %></div>
-                    <% if product_session[:session].program.author.full_name.present? %>
+  									<div class="text-xl md:text-2xl font-semibold leading-snug"><%= product.yunoo_title %></div>
+                    <% if product.learning_item.author&.full_name.present? %>
     									<p class="text-sm">
-    										<%= I18n.t('views.cart.show.by_author') %> <%= product_session[:session].program.author.full_name %>
+    										<%= I18n.t('views.cart.show.by_author') %> <%= product.learning_item.author.full_name %>
     									</p>
                     <% end %>
   								</div>
 								<div class="text-left md:text-right">
 									<p class="text-xl md:text-2xl font-semibold">
-										<%= humanized_money_with_symbol(product_session[:product].price) %>
+										<%= humanized_money_with_symbol(product.price) %>
 									</p>
 								</div>
 							</div>
@@ -61,8 +61,8 @@
 									<%= link_to(
 				           		  I18n.t('views.cart.show.remove'),
 						          	remove_from_cart_path(
-						             product_id: product_session[:product].id,
-						           	)
+						             product_id: product.id,
+						           	),
 					         ) %>
 								</button>
 								<button class="flex items-center px-2 py-1 space-x-1">

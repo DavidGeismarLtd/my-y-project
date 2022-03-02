@@ -4,19 +4,19 @@
 # user is created on 360Learning
 # user is added to sessions and groups and 360Learning
 class LmsItemRegistrationService
-  def initialize(user_id:, item_global_id:, payment_transaction_id:)
+  def initialize(user_id:, learning_item_global_id:, product_id:, payment_transaction_id:)
     @user = User.find(user_id)
     @payment_transaction = PaymentTransaction.find(payment_transaction_id)
-    @item = GlobalID::Locator.locate item_global_id
+    @product = Product.find(product_id)
+    @learning_item = GlobalID::Locator.locate learning_item_global_id
   end
 
   def perform
-    @item = @item.open_for_registrations_session if @item.is_a?(Program)
-
     Registration.create_with_360(
       account: @user.account,
       user: @user,
-      learning_item: @item,
+      learning_item: @learning_item,
+      product: @product,
       payment_transaction: @payment_transaction
     )
   end

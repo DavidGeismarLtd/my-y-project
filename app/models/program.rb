@@ -14,6 +14,7 @@
 #  lms_data                  :jsonb            not null
 #  only_show_in_available_languages :boolean          default(FALSE)
 #  lms_title                 :string
+#  order                     :integer
 #  publication_status        :string           default("draft")
 #  session_subscription_mode :string           default("unique")
 #  upcoming_date             :date
@@ -39,6 +40,7 @@ class Program < ApplicationRecord
   include ProgramSupport::SessionSupport
   include ProgramSupport::ProgramStatusSupport
   include Lms::Program
+  include SkillsSupport
 
   default_scope { order(order: :asc) }
 
@@ -54,9 +56,6 @@ class Program < ApplicationRecord
   has_many :registrations, through: :sessions
   has_many :courses_programs, dependent: :destroy
   has_many :courses, through: :courses_programs
-  has_many :programs_skills, dependent: :destroy
-  has_many :visible_programs_skills, -> { visible }, class_name: 'ProgramsSkill'
-  has_many :skills, through: :programs_skills
 
   has_many :sessions_with_future_start_date, lambda {
     future_start_date.includes(%i[program arguments])
@@ -76,16 +75,9 @@ class Program < ApplicationRecord
   enum session_subscription_mode: { sliding: 'sliding', unique: 'unique', selectable: 'selectable' },
        _prefix: :session_subscription_mode
 
-  with_options(on: %i[published]) do |published|
-    published.validates_numericality_of :duration_in_hours, greater_than_or_equal_to: 0
-    published.validates_numericality_of :duration_in_minutes, greater_than_or_equal_to: 0, less_than_or_equal_to: 60
-  end
-  with_options(on: %i[published draft]) do |draft|
-    draft.validates_length_of :yunoo_title, maximum: 56
-  end
-  with_options(on: %i[import draft published]) do |at_import|
-    at_import.validates :yunoo_title, :author, presence: true
-  end
+  validates_numericality_of :duration_in_hours, greater_than_or_equal_to: 0, allow_blank: true
+  validates_numericality_of :duration_in_minutes, greater_than_or_equal_to: 0, less_than_or_equal_to: 60,
+                                                  alow_blank: true
 
   def active_product
     @active_product ||= products.for_sale.last

@@ -72,7 +72,7 @@ class StripeSessionsCreator
   def build_options
     {
       currency: @shop.currency,
-      line_items: cart_items.map { |cart_item| build_line_item(cart_item) },
+      line_items: cart_items.map { |cart_item| build_line_item(cart_item[:product].decorate) },
       host: app_host,
       metadata: build_stripe_metadata
     }
@@ -108,10 +108,6 @@ class StripeSessionsCreator
     end.join(', ')
   end
 
-  def build_line_items
-    cart_items.map { |cart_item| build_line_item(cart_item) }
-  end
-
   def cart_items
     @cart_items ||= @cart.map { |item| build_cart_item(item) }
   end
@@ -128,21 +124,13 @@ class StripeSessionsCreator
     base.merge(var)
   end
 
-  def build_line_item(cart_item)
+  def build_line_item(product)
     {
-      product_name: product_name(cart_item),
-      product_image_url: image_cover_url(cart_item),
-      amount: cart_item[:product].price_cents,
+      product_name: product.yunoo_title,
+      product_image_url: product.image_cover_url_with_fallbacks,
+      amount: product.price_cents,
       quantity: 1
     }
-  end
-
-  def product_name(cart_item)
-    if cart_item[:session]
-      cart_item[:session].program.yunoo_title
-    elsif cart_item[:group]
-      cart_item[:group].yunoo_title
-    end
   end
 
   def success_url_with_default
@@ -163,9 +151,9 @@ class StripeSessionsCreator
 
     return cart_url(locale: I18n.locale, host: @options[:host]) if @checkout_type == :cart
 
-    program = Product.find(@options[:metadata][:product_ids]).item
-    program_url(
-      program.id,
+    product = Product.find(@options[:metadata][:product_ids])
+    product_url(
+      product,
       locale: I18n.locale,
       host: @options[:host]
     )
@@ -206,8 +194,8 @@ class StripeSessionsCreator
     "#{@account.subdomain}.#{@account.domain}#{port}"
   end
 
-  def image_cover_url(cart_item)
-    item = cart_item[:product].item
-    item.image_cover.attached? ? item.image_cover.service_url : Program::DEFAULT_IMG_COVER
-  end
+  # def image_cover_url(cart_item)
+  #   product = cart_item[:product]
+  #   product.image_cover.attached? ? product.image_cover.service_url : Program::DEFAULT_IMG_COVER
+  # end
 end

@@ -1,15 +1,17 @@
 class HandleProductsService
   def initialize(product_ids:, user_id:, payment_transaction_id:)
     @user = User.find(user_id)
-    @products = Product.where(id: product_ids)
+    @products = Product.where(id: product_ids.split(','))
     @payment_transaction_id = payment_transaction_id
   end
 
   def perform
+    binding.pry
     @products.each do |product|
       LmsItemRegistrationService.new(
         user_id: @user.id,
-        item_global_id: product.item.to_global_id,
+        learning_item_global_id: product.learning_item_for_registration.to_global_id,
+        product_id: product.id,
         payment_transaction_id: @payment_transaction_id
       ).perform
 

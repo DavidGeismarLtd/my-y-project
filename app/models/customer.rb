@@ -51,10 +51,16 @@ class Customer < User
   has_many :payment_transactions, dependent: :nullify, foreign_key: 'user_id'
   has_many :invoices, dependent: :destroy, foreign_key: 'user_id'
   has_many :programs, through: :registrations
+  has_many :groups, through: :registrations
 
   # validates :lms_email, uniqueness: { scope: :account_id }
-  def is_registered_in_program(program)
-    programs.pluck(:id).include?(program.id)
+  def is_registered_in_learning_item(product)
+    learning_item = product.learning_item
+    if learning_item.is_a?(Program)
+      programs.pluck(:id).include?(learning_item.id)
+    elsif learning_item.is_a?(Group)
+      groups.pluck(:id).include?(learning_item.id)
+    end
   end
 
   def registration_for_program(program)

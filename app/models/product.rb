@@ -23,18 +23,16 @@ class Product < ApplicationRecord
   monetize :price_cents
   acts_as_tenant(:account)
   belongs_to :account
-  belongs_to :learning_item, polymorphic: true
   include MoneyRails::ActionViewExtension
   include CacheSupport
   include PublishableSupport
   include ProductInformationsSupport
   include SeoSupport
-  has_one :self_ref, class_name: 'Product', foreign_key: :id
-  has_one :program, through: :self_ref, source: :learning_item, source_type: 'Program'
-  has_one :session, through: :self_ref, source: :learning_item, source_type: 'Session'
-  has_one :group, through: :self_ref, source: :learning_item, source_type: 'Group'
+  include Learnable
+  has_many :registrations, dependent: :nullify
   has_many :languages_products
   has_many :languages, through: :languages_products
+  has_one :program_through_session, through: :session, class_name: 'Program'
   # handles many to many recommandations
   has_many :recommendable_products_recommended_products, foreign_key: :recommendable_product_id
   has_many :recommended_products, through: :recommendable_products_recommended_products
@@ -76,6 +74,14 @@ class Product < ApplicationRecord
     end
 
     data
+  end
+
+  # registration should only be associated to a session or a group
+  # but product can also be associated to Program
+  def learning_item_for_registration
+    return learning_item unless program
+
+    program.open_for_registrations_session
   end
 
   # Override again the to_param method to provide conditional support for friendly id

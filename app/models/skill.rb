@@ -28,7 +28,7 @@ class Skill < ApplicationRecord
   acts_as_tenant(:account)
   attr_accessor :skip_yunoo_name_validation
 
-  has_many :programs_skills, dependent: :destroy
+  has_many :learning_items_skills, dependent: :destroy
   has_one_attached :image, dependent: :detach
   store_accessor :lms_data, :_id, :name, :author, :isMain
   validates_length_of :yunoo_name, maximum: 14, allow_blank: true, on: :update, unless: :skip_yunoo_name_validation

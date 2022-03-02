@@ -10,6 +10,7 @@
 #  account_id             :bigint           not null
 #  learning_item_id       :bigint
 #  payment_transaction_id :bigint
+#  product_id             :bigint
 #  user_id                :bigint           not null
 #
 # Indexes
@@ -17,6 +18,7 @@
 #  index_registrations_on_account_id              (account_id)
 #  index_registrations_on_learning_item           (learning_item_type,learning_item_id)
 #  index_registrations_on_payment_transaction_id  (payment_transaction_id)
+#  index_registrations_on_product_id              (product_id)
 #  index_registrations_on_user_id                 (user_id)
 #
 # Foreign Keys
@@ -25,16 +27,12 @@
 #  fk_rails_...  (user_id => users.id)
 #
 class Registration < ApplicationRecord
+  include Learnable
   acts_as_tenant(:account)
   belongs_to :user
-  belongs_to :learning_item, polymorphic: true
-  # belongs_to :session, optional: true
+  belongs_to :product
   belongs_to :account
   belongs_to :payment_transaction
-  has_one :program, through: :session
-  has_one :self_ref, class_name: 'Registration', foreign_key: :id
-  has_one :session, through: :self_ref, source: :learning_item, source_type: 'Session'
-  has_one :group, through: :self_ref, source: :learning_item, source_type: 'Group'
 
   def session_start_date
     session&.startDate

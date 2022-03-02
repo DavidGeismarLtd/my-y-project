@@ -7,7 +7,7 @@
     <% end %>
   </div>
   <div class='flex mb-4'>
-    <% product.program.visible_programs_skills.each_with_index do |program_skill, index| %>
+    <% product.learning_item.learning_items_skills.visible.each_with_index do |program_skill, index| %>
       <%= render partial: 'shared/tag', locals: { skill: program_skill.skill, klasses: 'px-3 active-tag text-sm', index: index  } %>
     <% end %>
   </div>

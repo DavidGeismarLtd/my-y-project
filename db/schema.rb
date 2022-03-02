@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_02_28_123351) do
+ActiveRecord::Schema.define(version: 2022_03_01_174059) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -316,6 +316,21 @@ ActiveRecord::Schema.define(version: 2022_02_28_123351) do
     t.index ["program_id"], name: "index_languages_programs_on_program_id"
   end
 
+  create_table "learning_items_skills", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "program_id", null: false
+    t.bigint "skill_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.boolean "visible", default: false
+    t.string "learning_item_type"
+    t.bigint "learning_item_id"
+    t.index ["account_id"], name: "index_learning_items_skills_on_account_id"
+    t.index ["learning_item_type", "learning_item_id"], name: "index_programs_skills_on_learning_item"
+    t.index ["program_id"], name: "index_learning_items_skills_on_program_id"
+    t.index ["skill_id"], name: "index_learning_items_skills_on_skill_id"
+  end
+
   create_table "mobility_string_translations", force: :cascade do |t|
     t.string "locale", null: false
     t.string "key", null: false
@@ -452,18 +467,6 @@ ActiveRecord::Schema.define(version: 2022_02_28_123351) do
     t.index ["lms_data"], name: "index_programs_on_lms_data", using: :gin
   end
 
-  create_table "programs_skills", force: :cascade do |t|
-    t.bigint "account_id", null: false
-    t.bigint "program_id", null: false
-    t.bigint "skill_id", null: false
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-    t.boolean "visible", default: false
-    t.index ["account_id"], name: "index_programs_skills_on_account_id"
-    t.index ["program_id"], name: "index_programs_skills_on_program_id"
-    t.index ["skill_id"], name: "index_programs_skills_on_skill_id"
-  end
-
   create_table "recommendable_products_recommended_products", force: :cascade do |t|
     t.integer "recommendable_product_id", null: false
     t.integer "recommended_product_id", null: false
@@ -489,9 +492,11 @@ ActiveRecord::Schema.define(version: 2022_02_28_123351) do
     t.bigint "payment_transaction_id"
     t.string "learning_item_type"
     t.bigint "learning_item_id"
+    t.bigint "product_id"
     t.index ["account_id"], name: "index_registrations_on_account_id"
     t.index ["learning_item_type", "learning_item_id"], name: "index_registrations_on_learning_item"
     t.index ["payment_transaction_id"], name: "index_registrations_on_payment_transaction_id"
+    t.index ["product_id"], name: "index_registrations_on_product_id"
     t.index ["user_id"], name: "index_registrations_on_user_id"
   end
 
@@ -652,6 +657,9 @@ ActiveRecord::Schema.define(version: 2022_02_28_123351) do
   add_foreign_key "languages_products", "products"
   add_foreign_key "languages_programs", "languages"
   add_foreign_key "languages_programs", "programs"
+  add_foreign_key "learning_items_skills", "accounts"
+  add_foreign_key "learning_items_skills", "programs"
+  add_foreign_key "learning_items_skills", "skills"
   add_foreign_key "payment_links", "accounts"
   add_foreign_key "payment_links_products", "accounts"
   add_foreign_key "payment_links_products", "payment_links"
@@ -662,9 +670,6 @@ ActiveRecord::Schema.define(version: 2022_02_28_123351) do
   add_foreign_key "plans_subscriptions", "plans"
   add_foreign_key "programs", "accounts"
   add_foreign_key "programs", "authors"
-  add_foreign_key "programs_skills", "accounts"
-  add_foreign_key "programs_skills", "programs"
-  add_foreign_key "programs_skills", "skills"
   add_foreign_key "registrations", "accounts"
   add_foreign_key "registrations", "users"
   add_foreign_key "sessions", "accounts"
