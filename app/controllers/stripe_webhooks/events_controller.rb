@@ -21,6 +21,7 @@ module StripeWebhooks
           if current_event.type == 'checkout.session.completed'
             Rails.logger.info 'Checkout Session was completed successfully!'
             @user = handle_customer
+            # TO DO REACTIVATE
             # current_shop.update_revenue(
             #   checkout_session.amount_total,
             #   payment_transaction_application_fee_amount

@@ -348,7 +348,6 @@ ActiveRecord::Schema.define(version: 2022_04_05_113327) do
     t.index ["translatable_id", "translatable_type", "key"], name: "index_mobility_text_translations_on_translatable_attribute"
     t.index ["translatable_id", "translatable_type", "locale", "key"], name: "index_mobility_text_translations_on_keys", unique: true
   end
-
   create_table "pages", force: :cascade do |t|
     t.string "name"
     t.text "description"

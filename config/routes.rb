@@ -85,6 +85,7 @@ Rails.application.routes.draw do
   get '/sitemap.xml', to: 'sitemaps#show'
   get '/robots.txt', to: 'robots#show'
   get '/payment_link/checkout/:id', to: 'payment_links#checkout', as: :payment_link_checkout
+  resources :customer_portal_sessions, only: [:create]
   scope "(:locale)", locale: /#{Language::SUPPORTED.join('|')}/ do
     get '/cart', to: 'carts#show', as: :cart
     match '/cart-checkout', to: 'cart_checkouts#create', via: %i[get post], as: :cart_checkouts
