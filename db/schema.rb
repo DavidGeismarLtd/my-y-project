@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_03_02_073859) do
+ActiveRecord::Schema.define(version: 2022_03_03_123254) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -395,7 +395,7 @@ ActiveRecord::Schema.define(version: 2022_03_02_073859) do
   create_table "payment_transactions", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.bigint "shop_id", null: false
-    t.jsonb "stripe_payment_intent", default: "{}", null: false
+    t.jsonb "stripe_payment_intent", default: "{}"
     t.jsonb "stripe_checkout_session", default: "{}", null: false
     t.integer "application_fee_amount"
     t.integer "amount"

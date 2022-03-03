@@ -6,7 +6,7 @@
 #  amount                  :integer
 #  application_fee_amount  :integer
 #  stripe_checkout_session :jsonb            not null
-#  stripe_payment_intent   :jsonb            not null
+#  stripe_payment_intent   :jsonb
 #  created_at              :datetime         not null
 #  updated_at              :datetime         not null
 #  account_id              :bigint           not null

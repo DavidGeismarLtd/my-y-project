@@ -20,11 +20,10 @@ module StripeWebhooks
           if current_event.type == 'checkout.session.completed'
             Rails.logger.info 'Checkout Session was completed successfully!'
             @user = handle_customer
-            Stripe.api_key = stripe_platform_secret_key(@user.account)
-            current_shop.update_revenue(
-              checkout_session.amount_total,
-              stripe_payment_intent.application_fee_amount
-            )
+            # current_shop.update_revenue(
+            #   checkout_session.amount_total,
+            #   payment_transaction_application_fee_amount
+            # )
             OrderFulfillment.perform(
               payment_transaction: payment_transaction,
               user: @user
@@ -105,10 +104,12 @@ module StripeWebhooks
     end
 
     def stripe_payment_intent
-      @stripe_payment_intent ||= Stripe::PaymentIntent.retrieve(
-        checkout_session.payment_intent,
-        { stripe_account: @user.account.stripe_account['id'] }
-      )
+      if checkout_session.payment_intent
+        @stripe_payment_intent ||= Stripe::PaymentIntent.retrieve(
+          checkout_session.payment_intent,
+          { stripe_account: @user.account.stripe_account['id'] }
+        )
+      end
     end
 
     def payment_transaction
@@ -116,12 +117,24 @@ module StripeWebhooks
         account: @user.account,
         user: @user,
         shop: current_shop,
-        amount: stripe_payment_intent.amount,
-        application_fee_amount: stripe_payment_intent.application_fee_amount,
+        amount: payment_transaction_amount_total,
+        application_fee_amount: payment_transaction_application_fee_amount,
         stripe_payment_intent: stripe_payment_intent,
         stripe_checkout_session: checkout_session,
         stripe_event: @stripe_event
       )
+    end
+
+    def payment_transaction_amount_total
+      return stripe_payment_intent.amount if checkout_session.payment_intent
+
+      checkout_session.amount_total
+    end
+
+    def payment_transaction_application_fee_amount
+      return stripe_payment_intent.application_fee_amount if checkout_session.payment_intent
+
+      0
     end
 
     def handle_customer
