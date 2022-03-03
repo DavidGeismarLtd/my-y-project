@@ -18,7 +18,7 @@ class Language < ApplicationRecord
   extend FriendlyId
   has_many :global_configs_languages
   has_many :global_configs, through: :global_configs_languages
-  SUPPORTED = %w[fr en de es it ru pt nl pl]
+  SUPPORTED = %w[fr en de es it ru pt nl pl ch ja ko tr zh-CN]
   ASSOCIATED_COUNTRIES = {
     'fr' => 'fr',
     'en' => 'gb',
@@ -28,7 +28,12 @@ class Language < ApplicationRecord
     'ru' => 'ru',
     'pt' => 'pt',
     'nl' => 'nl',
-    'pl' => 'pl'
+    'pl' => 'pl',
+    'ja' => 'jp',
+    'ko' => 'kr',
+    'tr' => 'tr',
+    'zh-CN' => 'cn'
+
   }
   has_many :programs, through: :languages_programs
   validates :code, presence: true, uniqueness: true

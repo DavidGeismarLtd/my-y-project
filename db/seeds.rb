@@ -20,6 +20,10 @@ unless Rails.env.production?
     "ru":    "Russian",
     "pt":    "Portuguese",
     "nl":    "Dutch",
+    "ja":    "Japanese",
+    "ko":    "Korean",
+    "tr": "Turkish",
+    "zh-CN": "Chinese",
   }
 
   data.each do |key, value|
