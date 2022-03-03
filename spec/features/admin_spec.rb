@@ -44,60 +44,19 @@ RSpec.feature 'admin functionality' do
     scenario 'admin logs in' do
       admin_can_login
       admin_visits_programs_page
-      admin_visits_programs_page
-
-      click_on 'Group Automations'
-      expect(page).to have_content('Group Automations')
-      expect(page).to have_content(program.lms_title)
-
-      click_on 'Products'
-
-      expect(page).to have_content('Products')
-      # NOTE: Why doesn't this work?
-      # expect(page).to have_content(products.first.item.yunoo_title)
-      expect(page).to have_content(program.lms_title)
-
-      click_on 'Facilitators'
-      expect(page).to have_content('Facilitators')
-      # TODO: Add spec for author here?
-
-      click_on 'Selling points'
-      expect(page).to have_content('Selling points')
-
-      click_on 'Skills'
-      expect(page).to have_content('Skills')
-
-      click_on 'Requests'
-      expect(page).to have_content('Requests')
-
-      click_on 'Admins'
-      expect(page).to have_content('Admins')
-      expect(page).to have_content(admin.email)
-
-      click_on 'Customers'
-      expect(page).to have_content('Customers')
-
-      click_on 'Payment Transactions'
-      expect(page).to have_content('Payment Transactions')
-
-      click_on 'Pages'
-      expect(page).to have_content('Pages')
-      expect(page).to have_content('catalogue')
-      expect(page).to have_content(catalogue['catalogue']['description'])
-
-      click_on 'General Configuration'
-      expect(page).to have_content('General Configuration')
-      expect(page).to have_content(account_owner.email)
-      # expect(page).to have_content(account.email)
-      expect(page).to have_content(account.subdomain)
-
-      click_on 'Design settings'
-      expect(page).to have_content('Design settings')
-      expect(page).to have_content('App Logo')
-      expect(page).to have_content('Base Text Color')
-
-      click_on 'Billing Details'
-      expect(page).to have_content('Billing Details')
+      admin_visits_group_automation
+      admin_visits_products_page
+      admin_visits_facilitators_page
+      admin_visits_selling_points_page
+      admin_visits_skills_page
+      admin_visits_requests_page
+      admin_visits_admin_page
+      admin_visits_customers_page
+      admin_visits_payment_transactions_page
+      admin_visits_pages_page
+      admin_visits_general_configuration_page
+      admin_visits_design_settings_page
+      admin_visits_billing_page
     end
 
     def admin_can_login
@@ -121,6 +80,85 @@ RSpec.feature 'admin functionality' do
       expect(page).to have_content('Shops')
       expect(page).to have_content('Currency')
       expect(page).to have_content(shop.currency)
+    end
+
+    def admin_visits_group_automation
+      click_on 'Group Automations'
+      expect(page).to have_content('Group Automations')
+      expect(page).to have_content(program.lms_title)
+    end
+
+    def admin_visits_products_page
+      click_on 'Products'
+
+      expect(page).to have_content('Products')
+      # NOTE: Why doesn't this work?
+      # expect(page).to have_content(products.first.item.yunoo_title)
+      expect(page).to have_content(program.lms_title)
+    end
+
+    def admin_visits_facilitators_page
+      click_on 'Facilitators'
+      expect(page).to have_content('Facilitators')
+      # TODO: Add spec for author here?
+    end
+
+    def admin_visits_selling_points_page
+      click_on 'Selling points'
+      expect(page).to have_content('Selling points')
+    end
+
+    def admin_visits_skills_page
+      click_on 'Skills'
+      expect(page).to have_content('Skills')
+    end
+
+    def admin_visits_requests_page
+      click_on 'Requests'
+      expect(page).to have_content('Requests')
+    end
+
+    def admin_visits_admin_page
+      click_on 'Admins'
+      expect(page).to have_content('Admins')
+      expect(page).to have_content(admin.email)
+    end
+
+    def admin_visits_payment_transactions_page
+      click_on 'Payment Transactions'
+      expect(page).to have_content('Payment Transactions')
+    end
+
+    def admin_visits_customers_page
+      click_on 'Customers'
+      expect(page).to have_content('Customers')
+    end
+
+    def admin_visits_pages_page
+      click_on 'Pages'
+      expect(page).to have_content('Pages')
+      expect(page).to have_content('catalogue')
+      expect(page).to have_content(catalogue['catalogue']['description'])
+    end
+
+    def admin_visits_general_configuration_page
+      click_on 'General Configuration'
+      expect(page).to have_content('General Configuration')
+      expect(page).to have_content(account_owner.email)
+      # expect(page).to have_content(account.email)
+      expect(page).to have_content(account.subdomain)
+    end
+
+    def admin_visits_design_settings_page
+      click_on 'Design settings'
+      expect(page).to have_content('Design settings')
+      expect(page).to have_content('App Logo')
+      expect(page).to have_content('Base Text Color')
+    end
+
+    def admin_visits_billing_page
+      click_on 'Billing Details'
+      expect(page).to have_content('Billing Details')
     end
   end
 end
