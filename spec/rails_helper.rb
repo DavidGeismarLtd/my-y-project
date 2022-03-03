@@ -10,27 +10,6 @@ require 'rspec/rails'
 Dir[Rails.root.join('spec', 'support', '**', '*.rb')]
   .sort
   .each { |f| require f }
-require 'capybara/rails'
-
-Capybara.default_max_wait_time = 5
-
-Capybara.register_driver :selenium_chrome_headless do |app|
-  Capybara::Selenium::Driver.load_selenium
-  browser_options = ::Selenium::WebDriver::Chrome::Options.new.tap do |opts|
-    opts.args << '--headless'
-    opts.args << '--window-size=1280,800'
-    opts.args << '--disable-gpu' if Gem.win_platform?
-    opts.args << '--disable-site-isolation-trials'
-  end
-  Capybara::Selenium::Driver.new(app, browser: :chrome, options: browser_options)
-end
-
-Capybara.default_driver = :selenium_chrome_headless
-
-Capybara.configure do |config|
-  config.always_include_port = true
-end
-
 begin
   ActiveRecord::Migration.maintain_test_schema!
 rescue ActiveRecord::PendingMigrationError => e
