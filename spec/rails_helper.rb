@@ -1,5 +1,4 @@
 require 'spec_helper'
-require 'webdrivers'
 require 'devise'
 
 ENV['RAILS_ENV'] ||= 'test'
