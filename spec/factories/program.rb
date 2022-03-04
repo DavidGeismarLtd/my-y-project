@@ -2,8 +2,7 @@
 
 FactoryBot.define do
   factory :program do
-    sequence(:yunoo_title) { |n| "Formation #{n}" }
-    author { create :author, account: account }
+    association :author
     association :account
     session_subscription_mode { 'unique' }
     headline { Faker::Company.bs }
@@ -51,7 +50,7 @@ FactoryBot.define do
       after(:create) do |program|
         create(
           :product,
-          item: program,
+          learning_item: program,
           account: program.account
         )
       end
