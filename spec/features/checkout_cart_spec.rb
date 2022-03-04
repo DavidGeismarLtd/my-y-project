@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe 'buy a Program', type: :feature do
+RSpec.describe 'buy a Program', type: :feature, js: true do
   let(:account) do
     create(
       :account,
@@ -65,17 +65,22 @@ RSpec.describe 'buy a Program', type: :feature do
   end
 
   before do
+    I18n.locale = :en
     create_page('all', account)
     ENV['PLATFORM_SUBDOMAINS'] = 'app, www'
     Capybara.app_host = 'http://test-program.lvh.me'
     allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
   end
 
-  it 'adds to cart a unique program' do
+  it 'adds to cart a unique program', wip: true do
     visit program_path(id: unique_program.id)
     find('.add-to-cart').click
     tag = find(:css, '#cart-items-count')
     expect(tag).to have_text('1', wait: 3)
+    find('#cart-items-count').click
+    click_on 'Payer'
+
+    expect(current_path).to eq('/sign_up')
   end
 
   it 'adds to cart a sliding program' do
