@@ -1,16 +1,17 @@
 class LmsUserCreationService
-  def initialize(user_id:, session_ids:, group_ids:, user_locale:)
+  def initialize(user_id:, session_ids:, group_ids:, locale:)
     @user = User.find(user_id)
     @sessions = Session.where(id: session_ids.split(','))
     @groups_from_product = Group.where(id: group_ids.split(','))
     @groups = (find_all_group_automations + @groups_from_product).flatten.uniq
+    @locale = locale
   end
 
   def perform
     # if user is not first_time buyer
     return @user.add_to_groups_on_360(@groups) if @user.learning_360_id && @groups.present?
 
-    @user.find_or_create_on_360(@user_locale, @groups)
+    @user.find_or_create_on_360(@locale, @groups)
   end
 
   private

@@ -5,7 +5,7 @@ RSpec.describe LmsUserCreationService do
     let(:account) { create(:account, :with_global_config) }
     let(:shop) { create(:shop, account: account) }
     let(:customer) { create(:user, :customer, learning_360_id: learning_360_id, account: account) }
-    let(:user_locale) { :en }
+    let(:locale) { :en }
     let(:author) { create(:author, account: account) }
     let(:program) { create(:program, account: account, author: author) }
 
@@ -14,11 +14,11 @@ RSpec.describe LmsUserCreationService do
         user_id: customer.id,
         session_ids: session_ids,
         group_ids: group_ids,
-        user_locale: user_locale
+        locale: locale
       )
     end
     before do
-      allow(customer).to receive(:find_or_create_on_360).and_return(nil)
+      allow_any_instance_of(Customer).to receive(:find_or_create_on_360).and_return(nil)
     end
 
     context 'user already exists on 360Learning' do
@@ -33,7 +33,7 @@ RSpec.describe LmsUserCreationService do
         let(:session_ids) { [session_1.id, session_2.id] }
         let(:group_ids) { [] }
         it 'should call  add_to_groups_on_360 with groups' do
-          customer.should_receive(:add_to_groups_on_360)
+          expect_any_instance_of(Customer).to receive(:add_to_groups_on_360)
           # .with([group_1, group_2])
           subject.perform
         end
@@ -50,13 +50,14 @@ RSpec.describe LmsUserCreationService do
         let(:group_3) { create(:group, account: account) }
         let(:group_ids) { [group_3.id] }
         it 'should call add_to_groups_on_360 with groups from sessions and extra group' do
-          customer.should_receive(:add_to_groups_on_360).with([group_1, group_2, group_3])
+          expect_any_instance_of(Customer).to receive(:add_to_groups_on_360).with([group_1, group_2, group_3])
           subject.perform
         end
       end
 
       context 'with no session ids' do
         let(:session_ids) { [] }
+        let(:group_ids) { [] }
         it 'shouldnt call anything' do
           customer.should_not_receive(:add_to_groups_on_360).with([])
           subject.perform
@@ -81,7 +82,7 @@ RSpec.describe LmsUserCreationService do
         let(:group_3) { create(:group, account: account) }
         let(:group_ids) { [group_3.id] }
         it 'shouldnt call anything' do
-          customer.should_receive(:add_to_groups_on_360).with([group_3])
+          expect_any_instance_of(Customer).to receive(:add_to_groups_on_360).with([group_3])
           subject.perform
         end
       end
@@ -91,7 +92,7 @@ RSpec.describe LmsUserCreationService do
         let(:group_3) { create(:group, account: account) }
         let(:group_ids) { [group_3.id] }
         it 'shouldnt call anything' do
-          customer.should_receive(:add_to_groups_on_360).with([group_3])
+          expect_any_instance_of(Customer).to receive(:add_to_groups_on_360).with([group_3])
           subject.perform
         end
       end
@@ -109,7 +110,7 @@ RSpec.describe LmsUserCreationService do
         let(:session_ids) { [session_1.id, session_2.id] }
         let(:group_ids) { [] }
         it 'should call find_or_create_on_360 with the associated groups' do
-          customer.should_receive(:find_or_create_on_360).with(user_locale, [group_1, group_2])
+          expect_any_instance_of(Customer).to receive(:find_or_create_on_360).with(locale, [group_1, group_2])
           subject.perform
         end
       end
@@ -125,15 +126,16 @@ RSpec.describe LmsUserCreationService do
         let(:group_3) { create(:group, account: account) }
         let(:group_ids) { [group_3.id] }
         it 'should call add_to_groups_on_360 with groups from sessions and extra group' do
-          customer.should_receive(:find_or_create_on_360).with([group_1, group_2, group_3])
+          expect_any_instance_of(Customer).to receive(:find_or_create_on_360).with(locale, [group_1, group_2, group_3])
           subject.perform
         end
       end
 
       context 'with no session ids' do
         let(:session_ids) { [] }
+        let(:group_ids) { [] }
         it 'should call find_or_create_on_360 with no associated groups' do
-          customer.should_receive(:find_or_create_on_360).with(user_locale, [])
+          expect_any_instance_of(Customer).to receive(:find_or_create_on_360).with(locale, [])
           subject.perform
         end
       end
@@ -144,7 +146,7 @@ RSpec.describe LmsUserCreationService do
         let(:session_ids) { [session_1.id, session_2.id] }
         let(:group_ids) { [] }
         it 'should call find_or_create_on_360 with no associated groups' do
-          customer.should_receive(:find_or_create_on_360).with(user_locale, [])
+          expect_any_instance_of(Customer).to receive(:find_or_create_on_360).with(locale, [])
           subject.perform
         end
       end
@@ -156,7 +158,7 @@ RSpec.describe LmsUserCreationService do
         let(:group_3) { create(:group, account: account) }
         let(:group_ids) { [group_3.id] }
         it 'shouldnt call anything' do
-          customer.should_receive(:find_or_create_on_360).with([group_3])
+          expect_any_instance_of(Customer).to receive(:find_or_create_on_360).with(locale, [group_3])
           subject.perform
         end
       end
@@ -166,7 +168,7 @@ RSpec.describe LmsUserCreationService do
         let(:group_3) { create(:group, account: account) }
         let(:group_ids) { [group_3.id] }
         it 'shouldnt call anything' do
-          customer.should_receive(:find_or_create_on_360).with([group_3])
+          expect_any_instance_of(Customer).to receive(:find_or_create_on_360).with(locale, [group_3])
           subject.perform
         end
       end
