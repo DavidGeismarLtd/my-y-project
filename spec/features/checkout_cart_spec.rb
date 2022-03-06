@@ -65,7 +65,6 @@ RSpec.describe 'buy a Program', type: :feature, js: true do
   end
 
   before do
-    I18n.locale = :en
     create_page('all', account)
     ENV['PLATFORM_SUBDOMAINS'] = 'app, www'
     Capybara.app_host = 'http://test-program.lvh.me'
