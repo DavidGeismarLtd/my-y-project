@@ -1,12 +1,12 @@
 class StripeSessionsCreator
   include StripeSupport
   include Rails.application.routes.url_helpers
-  def initialize(user:, account:, cart:, shop:, checkout_type:, cancel_url: nil, success_url: nil)
+  def initialize(user:, cart:, checkout_type:, cancel_url: nil, success_url: nil)
     Stripe.api_key = stripe_platform_secret_key(account)
-    @account = account
-    @checkout_type = checkout_type
     @user = user
-    @shop = shop
+    @account = @user.account
+    @checkout_type = checkout_type
+    @shop = @account.shop
     @cart = cart
     @cancel_url = cancel_url
     @success_url = success_url

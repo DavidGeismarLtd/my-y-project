@@ -20,25 +20,4 @@ class LmsItemRegistrationService
       payment_transaction: @payment_transaction
     )
   end
-
-  private
-
-  def find_all_group_automations
-    groups = []
-    @sessions.each do |session|
-      groups << session.all_group_automations
-    end
-    groups.flatten.uniq
-  end
-
-  def create_registrations
-    @sessions.each do |session|
-      Registration.create_with_360(
-        account: @user.account,
-        user: @user,
-        session: session,
-        payment_transaction: @payment_transaction
-      )
-    end
-  end
 end

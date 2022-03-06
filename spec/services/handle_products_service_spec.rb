@@ -4,12 +4,13 @@ RSpec.describe HandleProductsService do
   describe '.perform' do
     let(:account) { create(:account, :with_global_config) }
     let(:shop) { create(:shop, account: account) }
-    let(:customer) { customer }
-    let(:program) { create(:program) }
-    let(:session) { create(:session) }
-    let(:group) { create(:group) }
-    let(:products) { create_list(:product, 2) }
-    let(:product_ids) { sessions.map(&:id).join(',') }
+    let(:customer) { create(:user, learning_360_id: 'random_360_id', account: account) }
+    let(:author) { create(:author, account: account)}
+    let(:program) { create(:program, :unique, account: account, author: author) }
+    let!(:open_session_for_program) { create(:session, :with_future_start_date_and_end_date, program: program, account: account)}
+    let(:session) { create(:session, program: program, account: account) }
+    let(:group) { create(:group, account: account) }
+    let(:product_ids) { product_ids }
     let(:stripe_event) { create(:stripe_event, account: account) }
     let(:payment_transaction) do
       create(:payment_transaction, account: account, stripe_event: stripe_event, user: customer, shop: shop)
@@ -22,30 +23,75 @@ RSpec.describe HandleProductsService do
         payment_transaction_id: payment_transaction.id
       )
     end
+    before do
+      allow_any_instance_of(Learning360::Client).to receive(:update_user).and_return(nil)
+    end
 
     context 'with one product' do
-      expect(LmsItemRegistrationService).to receive(:new).with(
-        user_id: customer.id,
-        item_global_id: program.to_global_id,
-        payment_transaction: payment_transaction.id
-      ).once
+      let(:product) { create(:product, learning_item: program, account: account)}
+      let(:product_ids) { [product.id] }
+      it 'calls item registration service once' do
+        expect_any_instance_of(LmsItemRegistrationService).to receive(:perform).once
+        subject.perform
+      end
     end
     context 'with two products' do
-      expect(LmsItemRegistrationService).to receive(:new).with.twice
+      let(:product_1) { create(:product, learning_item: program, account: account)}
+      let(:product_2) { create(:product, learning_item: program, account: account)}
+      let(:product_ids) { [product_1.id, product_2.id] }
+      it 'calls item registration service twice' do
+        expect_any_instance_of(LmsItemRegistrationService).to receive(:perform).once
+        subject.perform
+      end
     end
-
-    context 'with one product associated to a group' do
-      expect(LmsItemRegistrationService).to receive(:new).with(item_global_id: 'group/')
-    end
-    context 'with one product associated to a program' do
-      expect(LmsItemRegistrationService).to receive(:new).with(item_global_id: 'program/')
-    end
-    context 'with one product associated to a session' do
-      expect(LmsItemRegistrationService).to receive(:new).with(item_global_id: 'session/')
-    end
-
-    context 'with a product with a deactivation user date' do
-      expect(user.account.lms_client).to_receive(:update_user).with('random_360_id', { toDeactivateAt: '2022:12:19' })
-    end
+    #
+    # context 'with one product associated to a group' do
+    #   let(:product_group) { create(:product, learning_item: group, account: account)}
+    #   let(:product_ids) { [product_group.id] }
+    #   it 'calls item registration service with the right group item_global_id' do
+    #     # expect(LmsItemRegistrationService).to receive(:new).with({
+    #     #   learning_item_global_id: group.to_global_id,
+    #     #   user_id: customer.id,
+    #     #   product_id: product_group.id,
+    #     #   payment_transaction_id: payment_transaction.id
+    #     # })
+    #     subject.perform
+    #   end
+    # end
+    # context 'with one product associated to a program' do
+    #   let(:product_program) { create(:product, learning_item: program, account: account)}
+    #   let(:product_ids) { [product_program.id] }
+    #   it 'calls item registration service with the right session item_global_id' do
+    #     # expect(LmsItemRegistrationService).to receive(:new).with({
+    #     #   learning_item_global_id: open_session_for_program.to_global_id,
+    #     #   user_id: customer.id,
+    #     #   product_id: product_program.id,
+    #     #   payment_transaction_id: payment_transaction.id
+    #     # })
+    #     subject.perform
+    #   end
+    # end
+    # context 'with one product associated to a session' do
+    #   let(:product_session) { create(:product, learning_item: session, account: account)}
+    #   let(:product_ids) { [product_session.id] }
+    #   it 'calls item registration service with the right session item_global_id' do
+    #     # expect(LmsItemRegistrationService).to receive(:new).with({
+    #     #   learning_item_global_id: session.to_global_id,
+    #     #   user_id: customer.id,
+    #     #   product_id: product_session.id,
+    #     #   payment_transaction_id: payment_transaction.id
+    #     # })
+    #     subject.perform
+    #   end
+    # end
+    #
+    # context 'with a product with a deactivation user date' do
+    #   let(:product) { create(:product, learning_item: program, account: account)}
+    #   let(:product_ids) { [product.id] }
+    #   it 'calls update user with the right deactivation date' do
+    #     expect_any_instance_of(Learning360::Client).to receive(:update_user).with('random_360_id', { toDeactivateAt: (Date.today + 30.days).strftime('%Y-%m-%d') })
+    #     subject.perform
+    #   end
+    # end
   end
 end
