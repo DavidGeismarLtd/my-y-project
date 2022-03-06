@@ -42,6 +42,7 @@ en:
       accept_terms: By signing up, you agree to our
     omniauth_callbacks:
       user:
+        failure: We could not authenticate you, please create an account
         success: You successfully logged in
     failure:
       administrator:

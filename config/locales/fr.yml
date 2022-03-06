@@ -36,6 +36,7 @@ fr:
       accept_terms: En vous inscrivant, vous acceptez nos
     omniauth_callbacks:
       user:
+        failure: Nous n'avons pas pu vous authentifier, merci de créer un compte
         success: Vous vous êtes connecté avec succès
     failure:
       administrator:

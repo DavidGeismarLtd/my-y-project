@@ -44,6 +44,7 @@ it:
       accept_terms: Iscrivendoti, accetti il nostro
     omniauth_callbacks:
       user:
+        failure: Non è stato possibile autenticarti, crea un account
         success: Hai effettuato l'accesso con successo
     failure:
       administrator:

@@ -44,6 +44,7 @@ pl:
       accept_terms: Rejestrując się, zgadzasz się na nasze
     omniauth_callbacks:
       user:
+        failure: Nie możemy Cię uwierzytelnić, utwórz konto
         success: Pomyślnie się zalogowałeś
     failure:
       administrator:

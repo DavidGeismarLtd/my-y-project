@@ -44,6 +44,7 @@ es:
       accept_terms: Al registrarse, acepta nuestras
     omniauth_callbacks:
       user:
+        failure: Nie możemy Cię uwierzytelnić, utwórz konto
         success: Has iniciado sesión con éxito
     failure:
       administrator:

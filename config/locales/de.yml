@@ -45,6 +45,7 @@ de:
       accept_terms: Mit der Anmeldung stimmst du unseren
     omniauth_callbacks:
       user:
+        failure: Wir konnten Sie nicht authentifizieren, bitte erstellen Sie ein Konto
         success: Sie haben sich erfolgreich angemeldet
     failure:
       administrator:
