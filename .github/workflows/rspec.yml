@@ -54,7 +54,7 @@ jobs:
         run: bundle exec rails webpacker:compile
       - name: Setup Database
         working-directory: ${{env.app-dir}}
-        run: bin/rails db:test:prepare
+        run: bin/rails db:test:prepare db:migrate
       - name: Build and test with rspec
         working-directory: ${{env.app-dir}}
-        run: bundle exec rspec spec
+        run: bundle exec rspec
