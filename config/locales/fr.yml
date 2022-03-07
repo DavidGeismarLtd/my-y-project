@@ -36,7 +36,7 @@ fr:
       accept_terms: En vous inscrivant, vous acceptez nos
     omniauth_callbacks:
       user:
-        failure: Nous n'avons pas pu vous authentifier, merci de créer un compte
+        failure: "Impossible de vous authentifier à partir de %{kind} car \"%{reason}\"."
         success: Vous vous êtes connecté avec succès
     failure:
       administrator:
