@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe 'Buy a Program', type: :feature, vcr: { record: :new_episodes } do
+RSpec.describe 'buy a Program', type: :feature, js: true do
   let(:account) do
     create(
       :account,
@@ -60,11 +60,15 @@ RSpec.describe 'Buy a Program', type: :feature, vcr: { record: :new_episodes } d
     allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
   end
 
-  it 'adds to cart a unique program' do
+  it 'adds to cart a unique program', wip: true do
     visit program_path(id: unique_program.id)
     find('.add-to-cart').click
     tag = find(:css, '#cart-items-count')
     expect(tag).to have_text('1', wait: 3)
+    find('#cart-items-count').click
+    click_on 'Payer'
+
+    expect(current_path).to eq('/sign_up')
   end
 
   it 'adds to cart a selectable program' do
@@ -73,24 +77,5 @@ RSpec.describe 'Buy a Program', type: :feature, vcr: { record: :new_episodes } d
     find('.add-to-cart-selectable-session').click
     tag = find(:css, '#cart-items-count')
     expect(tag).to have_text('1', wait: 3)
-  end
-
-  def fill_signup
-    fill_in('Prénom', with: 'Elon')
-    fill_in('Nom', with: 'Musk')
-    fill_in('Email', with: 'elon@tesla.com')
-    fill_in('Mot de passe (plus de 6 caractères)', with: 'spaceXrocks')
-    fill_in('Confirmation du mot de passe', with: 'spaceXrocks')
-    click_button 'Créer mon compte'
-  end
-
-  def fill_stripe_checkout
-    sleep 5
-    expect(page).to have_content('Payer par carte')
-    fill_in('cardNumber', with: '4242424242424242')
-    fill_in('cardExpiry', with: '1234')
-    fill_in('cardCvc', with: '456')
-    fill_in('billingName', with: 'Elon Musk')
-    click_button
   end
 end

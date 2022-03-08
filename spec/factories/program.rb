@@ -9,6 +9,7 @@ FactoryBot.define do
     headline { Faker::Company.bs }
     description { Faker::Company.bs }
     duration_in_hours { (5..50).to_a.sample }
+    lms_title { 'Super cool LMS title' }
 
     trait :published do
       publication_status { 'published' }

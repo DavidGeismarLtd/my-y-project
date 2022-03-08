@@ -33,8 +33,8 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v2
-      - name: Run database commands
-        run: echo $DATABASE_HOST
+      - name: Setup chromedriver
+        uses: nanasess/setup-chromedriver@v1.0.1
       - uses: ruby/setup-ruby@v1
       - name: Set up Node
         uses: actions/setup-node@v2
@@ -54,7 +54,7 @@ jobs:
         run: bundle exec rails webpacker:compile
       - name: Setup Database
         working-directory: ${{env.app-dir}}
-        run: bin/rails db:test:prepare
+        run: bin/rails db:test:prepare db:migrate
       - name: Build and test with rspec
         working-directory: ${{env.app-dir}}
-        run: bundle exec rspec spec
+        run: bundle exec rspec

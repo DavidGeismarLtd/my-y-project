@@ -120,5 +120,10 @@ FactoryBot.define do
       }
     end
     stripe_account_link { 'premium' }
+
+    trait :en do
+      default_locale { 'en' }
+      backoffice_language { 'en' }
+    end
   end
 end
