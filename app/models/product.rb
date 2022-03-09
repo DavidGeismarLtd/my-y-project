@@ -25,6 +25,7 @@
 #  index_products_on_account_id  (account_id)
 #
 class Product < ApplicationRecord
+  after_save :create_or_update_stripe_product
   DEFAULT_IMG_COVER = 'https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg'
   monetize :price_cents
   acts_as_tenant(:account)
@@ -150,5 +151,37 @@ class Product < ApplicationRecord
   def to_param
     # the expression (id && id.to_s) is the original active record implementation
     ::FriendlyId::Disabler.disabled? ? (id && id.to_s) : super
+  end
+
+  def create_or_update_stripe_product
+    if stripe_id
+      Stripe::Product.update(
+        stripe_id,
+        stripe_product_params,
+        { stripe_account: account.stripe_account['id'] }
+      )
+    else
+      Stripe::Product.create(
+        stripe_product_params,
+        { stripe_account: account.stripe_account['id'] }
+      )
+    end
+  end
+
+  def stripe_product_params
+    Mobility.with_locale account.default_locale do
+      {
+        name: yunoo_title,
+        description: short_description,
+        images: [decorate.image_cover_url_with_fallbacks],
+        url: Rails.application.routes.url_helpers.product_url(
+          self,
+          host: account.domain,
+          domain: account.domain,
+          subdomain: account.subdomain,
+          port: Rails.env.development? ? 3000 : nil
+        )
+      }
+    end
   end
 end
