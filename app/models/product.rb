@@ -165,7 +165,7 @@ class Product < ApplicationRecord
     else
       create_stripe_product
     end
-    create_stripe_price if stripe_price_id.nil? ||  any_price_attributes_changed?
+    create_stripe_price if stripe_price_id.nil? || any_price_attributes_changed?
   end
 
   def any_price_attributes_changed?
