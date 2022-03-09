@@ -234,28 +234,4 @@ class Product < ApplicationRecord
       }
     end
   end
-
-  def self.published_available_languages_cached(tenant)
-    data = Rails.cache.fetch(default_cache_key) if tenant
-    if data.blank?
-      data = Language.in_published_products(tenant)
-      Rails.cache.write(default_cache_key, data) if tenant
-    end
-
-    data
-  end
-
-  # registration should only be associated to a session or a group
-  # but product can also be associated to Program
-  def learning_item_for_registration
-    return learning_item unless program
-
-    program.open_for_registrations_session
-  end
-
-  # Override again the to_param method to provide conditional support for friendly id
-  def to_param
-    # the expression (id && id.to_s) is the original active record implementation
-    ::FriendlyId::Disabler.disabled? ? (id && id.to_s) : super
-  end
 end
