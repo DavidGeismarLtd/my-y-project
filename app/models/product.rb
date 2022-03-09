@@ -19,6 +19,8 @@
 #  updated_at                       :datetime         not null
 #  account_id                       :bigint
 #  learning_item_id                 :integer
+#  stripe_price_id                  :string
+#  stripe_product_id                :string
 #
 # Indexes
 #
@@ -154,18 +156,61 @@ class Product < ApplicationRecord
   end
 
   def create_or_update_stripe_product
-    if stripe_id
-      Stripe::Product.update(
-        stripe_id,
-        stripe_product_params,
-        { stripe_account: account.stripe_account['id'] }
-      )
+    if stripe_product_id
+      update_stripe_product
     else
-      Stripe::Product.create(
-        stripe_product_params,
-        { stripe_account: account.stripe_account['id'] }
-      )
+      create_stripe_product
     end
+    create_stripe_price if any_price_attributes_changed?
+  end
+
+  def any_price_attributes_changed?
+    saved_change_to_price_cents? ||
+      saved_change_to_price_recurring_interval? ||
+      saved_change_to_price_recurring_interval_count? ||
+      saved_change_to_stripe_checkout_mode?
+  end
+
+  def create_stripe_product
+    stripe_product = Stripe::Product.create(
+      stripe_product_params,
+      { stripe_account: account.stripe_account['id'] }
+    )
+    update_column('stripe_product_id', stripe_product.id)
+  end
+
+  def create_stripe_price
+    stripe_price = Stripe::Price.create(
+      stripe_price_params,
+      { stripe_account: account.stripe_account['id'] }
+    )
+    update_column('stripe_price_id', stripe_price.id)
+  end
+
+  def update_stripe_product
+    Stripe::Product.update(
+      stripe_product_id,
+      stripe_product_params,
+      { stripe_account: account.stripe_account['id'] }
+    )
+  end
+
+  def stripe_price_params
+    return base_stripe_price_params unless stripe_checkout_mode_subscription?
+
+    base_stripe_price_params.merge(subscription_stripe_price_params)
+  end
+
+  def base_stripe_price_params
+    {
+      unit_amount: price_cents,
+      currency: account.shop.currency,
+      product: stripe_product_id
+    }
+  end
+
+  def subscription_stripe_price_params
+    { recurring: { interval: price_recurring_interval } }
   end
 
   def stripe_product_params
@@ -176,6 +221,7 @@ class Product < ApplicationRecord
         images: [decorate.image_cover_url_with_fallbacks],
         url: Rails.application.routes.url_helpers.product_url(
           self,
+          locale: account.default_locale,
           host: account.domain,
           domain: account.domain,
           subdomain: account.subdomain,

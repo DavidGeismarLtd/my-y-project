@@ -441,6 +441,8 @@ ActiveRecord::Schema.define(version: 2022_04_05_113327) do
     t.integer "price_recurring_interval_count"
     t.integer "order"
     t.boolean "only_show_in_available_languages", default: false
+    t.string "stripe_product_id"
+    t.string "stripe_price_id"
     t.index ["account_id"], name: "index_products_on_account_id"
   end
 

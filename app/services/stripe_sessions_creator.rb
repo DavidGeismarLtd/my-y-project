@@ -109,35 +109,9 @@ class StripeSessionsCreator
 
   def build_stripe_item(product)
     {
-      price_data: price_data(product.decorate),
+      price: product.stripe_price_id,
       dynamic_tax_rates: dynamic_tax_rates,
       quantity: 1
-    }
-  end
-
-  def price_data(product)
-    return base_price_data(product) if product.stripe_checkout_mode_payment?
-
-    base_price_data(product).merge(recurring_price_data(product)) if product.stripe_checkout_mode_subscription?
-  end
-
-  def base_price_data(product)
-    {
-      currency: @shop.currency,
-      product_data: {
-        name: product.yunoo_title_with_default,
-        images: product.image_cover_url_with_fallbacks.present? ? [product.image_cover_url_with_fallbacks] : []
-      },
-      unit_amount: product.price_cents
-    }
-  end
-
-  def recurring_price_data(product)
-    {
-      recurring: {
-        interval: product.price_recurring_interval,
-        interval_count: product.price_recurring_interval_count
-      }
     }
   end
 
@@ -201,8 +175,8 @@ class StripeSessionsCreator
   end
 
   def total_amount
-    stripe_line_items.reduce(0) do |total, item|
-      total + (item[:price_data][:unit_amount] * item[:quantity])
+    cart_items.reduce(0) do |total, item|
+      total + (item[:product].price_cents * 1)
     end
   end
 
