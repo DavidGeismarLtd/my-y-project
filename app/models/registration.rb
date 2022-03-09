@@ -82,13 +82,6 @@ class Registration < ApplicationRecord
     )
   end
 
-  def remove_user_from_session
-    RemoveUserFrom360LearningSessionService.call(
-      program: program,
-      user: user
-    )
-  end
-
   private
 
   def lms_client

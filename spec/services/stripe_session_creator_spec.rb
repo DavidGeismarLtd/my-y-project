@@ -14,35 +14,34 @@ RSpec.xdescribe StripeSessionsCreator do
 
     context 'checkout type cart' do
       let(:checkout_type) { 'cart' }
-      context 'with a logged in user' do
-        context 'with an empty cart' do
-          it 'works' do
-            stripe_session = described_class.new(
-              user: user,
-              account: account,
-              cart: cart,
-              shop: shop,
-              checkout_type: checkout_type
-            ).perform
-            expect(stripe_session.line_items).to_eq
-          end
-        end
-
-        context 'with a single item' do
-        end
+      context 'with a single group product' do
+      end
+      context 'with a single program product' do
+      end
+      context 'with a single session product' do
+      end
+      context 'with a program, session, group, product' do
       end
 
-      context 'with a guest user' do
-        let(:user) { create(:user, guest: true) }
+      context 'with a one time payment product' do
+      end
+      context 'with a subscription mode product' do
+      end
+
+      context 'with both one time payment product and subscripton mode product' do
       end
     end
     context 'checkout type direct' do
-      let(:checkout_type) { 'direct' }
-      context 'with a user' do
-        let(:user) { create(:user) }
+      let(:checkout_type) { 'direct_payment' }
+      context 'with a single group product' do
       end
-      context 'with a guest user' do
-        let(:user) { create(:user, guest: true) }
+      context 'with a single program product' do
+      end
+      context 'with a single session product' do
+      end
+      context 'with a one time payment product' do
+      end
+      context 'with a subscription mode product' do
       end
     end
   end
