@@ -107,22 +107,6 @@
             }
           })
         });
-        let checkoutCtas = document.querySelectorAll('.begin-cart-checkout')
-        checkoutCtas.forEach(buyCta => {
-          buyCta.addEventListener('click', (event) => {
-            event.preventDefault;
-            targetUrl = event.target.href;
-            window.dataLayer = window.dataLayer || [];
-            window.dataLayer.push({
-              event: 'begin_checkout',
-              items: <%= @items_for_gtm.to_json.html_safe %>,
-              eventCallback: function() {
-                window.location = targetUrl
-              },
-              eventTimeout: 2000
-            });
-          })
-        })
       </script>
   <% end %>
 <% end %>
