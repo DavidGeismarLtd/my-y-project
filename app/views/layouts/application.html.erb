@@ -49,27 +49,7 @@
     <%= stylesheet_pack_tag 'application' %>
     <%= javascript_pack_tag 'application', 'data-turbolinks-track': 'reload' %>
     <script src="https://js.stripe.com/v3/"></script>
-    <% if should_render_datalayer_js && params[:sign_in] == 'success' %>
-      <script>
-        window.dataLayer.push({
-         'event': 'sign_in'
-        });
-      </script>
-    <% end %>
-    <% if should_render_datalayer_js && params[:sign_up] == 'success' %>
-      <script>
-        window.dataLayer.push({
-         'event': 'sign_up'
-        });
-      </script>
-    <% end %>
-    <% if should_render_datalayer_js && params[:callback_form_submission] == 'success' %>
-        <script>
-          window.dataLayer.push({
-           'event': 'form_submitted'
-          });
-        </script>
-    <% end %>
+    <%= render 'layouts/datalayer_events' %>
     <%= yield :head %>
     <script src="https://kit.fontawesome.com/d42c90e7ee.js" crossorigin="anonymous"></script>
   </head>

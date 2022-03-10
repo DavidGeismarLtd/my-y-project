@@ -21,10 +21,20 @@ class CartsController < ApplicationController
     session["cart_#{current_tenant.id}"].delete_if do |item|
       item['product_id'] == params[:product_id]
     end
+    product = Product.find(params[:product_id])
     @items_count = cart.count
-    respond_to do |format|
-      format.html { redirect_back fallback_location: '/' }
-    end
+    flash[:success] = I18n.t(
+      'view.cart.show.alert.removed_successfully',
+      item_name: product.item.yunoo_title
+    )
+    redirect_to cart_path(
+      removed_from_cart: 'success',
+      item_id: product.id,
+      item_name: product.item.yunoo_title,
+      currency: current_tenant.shop.currency,
+      price: product.price_cents,
+      quantity: 1
+    )
   end
 
   def show
