@@ -10,9 +10,19 @@ class CartsController < ApplicationController
         session_id: checkout_params[:session_id]
       )
     end
+    product = Product.find(checkout_params[:product_id])
     @items_count = cart.count
     respond_to do |format|
-      format.html { redirect_back(fallback_location: '/') }
+      format.html do
+        redirect_to_back(
+          add_to_cart: 'success',
+          item_id: product.id,
+          item_name: product.item.yunoo_title,
+          currency: current_tenant.shop.currency,
+          price: product.price_cents,
+          quantity: 1
+        )
+      end
     end
   end
 

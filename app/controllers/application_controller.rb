@@ -119,8 +119,15 @@ class ApplicationController < ActionController::Base
 
   def redirect_to_back(options = {})
     uri = URI(request.referer)
-    new_query_ar = URI.decode_www_form(uri.query || '') << [options.first[0], options.first[1]]
-    uri.query = URI.encode_www_form(new_query_ar)
+    uri.query = URI.encode_www_form(query_arr(options))
     redirect_to uri.to_s
+  end
+
+  def query_arr(options = {})
+    arr = []
+    options.each do |key, val|
+      arr << [key, val]
+    end
+    arr
   end
 end

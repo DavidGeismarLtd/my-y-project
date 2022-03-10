@@ -33,4 +33,16 @@
         });
       </script>
   <% end %>
+  <% if params[:add_to_cart] == 'success' %>
+      <script>
+        window.dataLayer.push({
+         'event': 'add_to_cart',
+         'item_id': '<%= params[:item_id] %>',
+         'item_name': '<%= params[:item_name] %>',
+         'currency': '<%= params[:currency] %>',
+         'price': '<%= params[:price] %>',
+         'quantity': 1
+        });
+      </script>
+  <% end %>
 <% end %>
