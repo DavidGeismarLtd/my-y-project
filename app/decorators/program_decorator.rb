@@ -124,7 +124,7 @@ class ProgramDecorator < Draper::Decorator
           }
         ),
         id: html_id,
-        class: "btn btn-primary w-full  #{klasses}"
+        class: "buy-cta btn btn-primary w-full #{klasses}"
       )
     end
   end
