@@ -1,0 +1,22 @@
+document.addEventListener("turbolinks:load", () => {
+  var railsEnv = document.body.getAttribute('env')
+  if (railsEnv == 'production' || (railsEnv == 'staging' &&  window.location.host.split('.')[0] == 'demo'))
+  document.querySelectorAll("[datalayer_js_event='click']").forEach(datalayerElement => {
+    datalayerElement.addEventListener('click', (event) => {
+      let datalayerParams = JSON.parse(datalayerElement.getAttribute('datalayer_params'))
+      let baseParams = {
+        eventCallback: function() {
+          window.location = targetUrl
+        },
+        eventTimeout: 2000
+      }
+      targetUrl = event.target.href;
+       window.dataLayer = window.dataLayer || [];
+       debugger
+       window.dataLayer.push({
+         ...datalayerParams,
+         ...baseParams
+       });
+    })
+  })
+})

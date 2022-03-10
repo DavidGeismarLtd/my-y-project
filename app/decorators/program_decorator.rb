@@ -107,7 +107,17 @@ class ProgramDecorator < Draper::Decorator
               session_id: open_for_registrations_session.id
             }
           ),
-          class: 'btn btn-secondary add-to-cart'
+          class: 'btn btn-secondary add-to-cart',
+          datalayer_event: 'click',
+          datalayer_params: {
+            event: 'add_to_cart',
+            item_id: id,
+            item_name: yunoo_title,
+            currency: account.shop.currency,
+            price: active_product.price_cents,
+            quantity: 1,
+            user_id: h.current_user&.id
+          }.to_json
         )
       end
     end
@@ -123,6 +133,17 @@ class ProgramDecorator < Draper::Decorator
             session_id: open_for_registrations_session.id
           }
         ),
+        datalayer_event: 'click',
+        event: 'begin_checkout',
+        datalayer_params: {
+          items: [
+            {
+              currency: account.shop.currency,
+              item_name: yunoo_title,
+              price: active_product.price_cents
+            }
+          ]
+        }.to_json,
         id: html_id,
         class: "buy-cta btn btn-primary w-full #{klasses}"
       )

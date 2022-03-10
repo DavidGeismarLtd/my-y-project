@@ -2,46 +2,24 @@
   <% if params[:sign_in] == 'success' %>
     <script>
       window.dataLayer.push({
-       'event': 'sign_in'
+       'event': 'sign_in',
+       'user_id': '<%= current_user.id %>'
       });
     </script>
   <% end %>
   <% if params[:sign_up] == 'success' %>
     <script>
       window.dataLayer.push({
-       'event': 'sign_up'
+       'event': 'sign_up',
+        'user_id': '<%= current_user.id %>'
       });
     </script>
   <% end %>
   <% if params[:callback_form_submission] == 'success' %>
       <script>
         window.dataLayer.push({
-         'event': 'form_submitted'
-        });
-      </script>
-  <% end %>
-
-  <% if params[:removed_from_cart] == 'success' %>
-      <script>
-        window.dataLayer.push({
-         'event': 'remove_from_cart',
-         'item_id': '<%= params[:item_id] %>',
-         'item_name': '<%= params[:item_name] %>',
-         'currency': '<%= params[:currency] %>',
-         'price': '<%= params[:price] %>',
-         'quantity': 1
-        });
-      </script>
-  <% end %>
-  <% if params[:add_to_cart] == 'success' %>
-      <script>
-        window.dataLayer.push({
-         'event': 'add_to_cart',
-         'item_id': '<%= params[:item_id] %>',
-         'item_name': '<%= params[:item_name] %>',
-         'currency': '<%= params[:currency] %>',
-         'price': '<%= params[:price] %>',
-         'quantity': 1
+         'event': 'form_submitted',
+         'user_id': '<%= current_user.id %>'
         });
       </script>
   <% end %>
