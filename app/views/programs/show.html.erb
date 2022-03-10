@@ -75,18 +75,18 @@
             targetUrl = event.target.href;
             window.dataLayer = window.dataLayer || [];
             window.dataLayer.push({
-              'event' : 'begin_checkout',
-              'items': [
+              event: 'begin_checkout',
+              items: [
                 {
                   currency: '<%= current_tenant.shop.currency %>',
                   item_name: '<%= @program.yunoo_title %>',
                   price: '<%= @program.active_product.price_cents %>'
                 }
               ],
-              'eventCallback' : function() {
+              eventCallback: function() {
                 window.location = targetUrl
               },
-              'eventTimeout' : 2000
+              eventTimeout: 2000
             });
           })
         })
