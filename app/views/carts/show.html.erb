@@ -76,4 +76,21 @@
 <% content_for :head do %>
   <script src="https://js.stripe.com/v3/"></script>
   <%= javascript_pack_tag('stripe', 'data-turbolinks-track': 'reload' ) %>
+
+  <% if should_render_datalayer_js %>
+      <script>
+        document.addEventListener("DOMContentLoaded", function(event) {
+          dataLayer = dataLayer || [];
+          dataLayer.push({ ecommerce: null });
+          dataLayer.push({
+            event: 'view_cart',
+            ecommerce: {
+              currency: "<%= current_tenant.shop.currency %>",
+              value: "<%= @total_cart %>",
+              items: <%= @items_for_gtm.to_json.html_safe %>
+            }
+          })
+        });
+      </script>
+  <% end %>
 <% end %>
