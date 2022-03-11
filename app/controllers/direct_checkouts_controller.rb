@@ -9,6 +9,10 @@ class DirectCheckoutsController < ApplicationController
       store_user_location!(checkout: checkout_params.first)
       redirect_to new_user_registration_path(checkout_type: 'direct', checkout: checkout_params.first) and return
     when :ready_to_checkout
+      if current_product.free
+        handle_free_product
+        redirect_to thank_you_path and return
+      end
       session["direct_buy_#{current_tenant.id}"] = checkout_params.to_a
       begin
         @stripe_session = @checkout.stripe_session
@@ -32,6 +36,29 @@ class DirectCheckoutsController < ApplicationController
   end
 
   private
+
+  def current_product
+    @current_product ||= Product.find(checkout_params.first[:product_id])
+  end
+
+  def current_session
+    @current_session ||= Session.find(checkout_params.first[:session_id])
+  end
+
+  def current_group
+    @current_group ||= Group.find(checkout_params.first[:group_id])
+  end
+
+  def handle_free_product
+    LmsRegistrationService.new(
+      user_id: current_user,
+      session_ids: [current_session.id],
+      group_ids: [current_group.id],
+      user_locale: I18n.locale,
+      product_ids: [current_product.id],
+      payment_transaction_id: nil
+    ).perform
+  end
 
   def checkout_params
     return [] unless params[:checkout].present?

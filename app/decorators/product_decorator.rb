@@ -100,6 +100,7 @@ class ProductDecorator < Draper::Decorator
   end
 
   def buy_cta(klasses, html_id)
+    cta_text = program.active_product.free ? "s'inscrire" : I18n.t('views.programs.show.buy_now_cta')
     h.content_tag :div do
       h.link_to(
         buy_cta_text,

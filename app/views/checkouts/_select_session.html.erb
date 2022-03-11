@@ -28,15 +28,18 @@
       <% end %>
     </div>
   <div class="mb-4">
+    <% unless program.product.free %>
+      <%= submit_tag(
+            I18n.t('ctas.cart.add'),
+            class: 'btn btn-secondary mb-2 w-full add-to-cart-selectable-session',
+            id: 'select-session-submit-add-cart',
+            formaction: add_to_cart_path,
+            method: :get
+          ) %>
+    <% end %>
+    <% cta_text =  program.product.free ? "s'inscrire" : I18n.t('views.programs.show.select_session.buy_now_cta') %>
     <%= submit_tag(
-          I18n.t('ctas.cart.add'),
-          class: 'btn btn-secondary mb-2 w-full add-to-cart-selectable-session',
-          id: 'select-session-submit-add-cart',
-          formaction: add_to_cart_path,
-          method: :get
-        ) %>
-    <%= submit_tag(
-          I18n.t('views.programs.show.select_session.buy_now_cta'),
+          cta_text,
           class: 'btn btn-primary w-full',
           id: 'select-session-submit-buy-now'
         ) %>

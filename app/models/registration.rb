@@ -41,7 +41,7 @@ class Registration < ApplicationRecord
   belongs_to :user
   belongs_to :product
   belongs_to :account
-  belongs_to :payment_transaction
+  belongs_to :payment_transaction, optional: true
 
   belongs_to :stripe_revokation_event, foreign_key: :stripe_revokation_event_id, class_name: 'StripeEvent',
                                        optional: true

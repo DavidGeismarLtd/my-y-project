@@ -21,9 +21,14 @@
            <%= render 'shared/available_languages', product: product %>
          </span>
        <% end %>
+       <% if product.free %>
+         <span class="absolute bottom-0 left-0 ml-6 mb-2 rounded text-xs p-2 font-bold bg-gray-100 text-black">
+           Gratuit
+         </span>
+      <% end %>
        <%# if product.best_seller_tag %>
          <!-- <span class="absolute bottom-0 left-0 ml-6 mb-2 rounded text-xs p-2 font-bold bg-gray-100 text-black">
-           <%= I18n.t('views.small_card.best_seller_tag') %>
+           <%# I18n.t('views.small_card.best_seller_tag') %>
          </span> -->
         <%# end %>
     </div>

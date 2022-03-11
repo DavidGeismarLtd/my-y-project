@@ -33,7 +33,6 @@ class OrderFulfillment < ApplicationService
 
     HandleProductsService.call(
       product_ids: product_ids,
-      user_id: @user.id,
       payment_transaction_id: @payment_transaction.id
     )
   end
