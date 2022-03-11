@@ -17,6 +17,8 @@ class ProductDashboard < Administrate::BaseDashboard
       order: "lms_data->'name' ASC".arel_sql,
       scope: { session: -> { Session.includes([:program]).future_end_date } }
     ),
+    stripe_product_id: Field::String,
+    stripe_price_id: Field::String,
     learning_item_type: Field::String,
     price: PriceField.with_options(
       searchable: false
@@ -73,6 +75,8 @@ class ProductDashboard < Administrate::BaseDashboard
     publication_status
     user_deactivation_period_in_days
     only_show_in_available_languages
+    stripe_product_id
+    stripe_price_id
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
