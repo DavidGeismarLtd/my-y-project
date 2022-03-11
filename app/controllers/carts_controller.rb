@@ -11,19 +11,10 @@ class CartsController < ApplicationController
       )
     end
     product = Product.find(checkout_params[:product_id])
+    set_datalayer(product)
     @items_count = cart.count
-    respond_to do |format|
-      format.html do
-        redirect_to_back(
-          add_to_cart: 'success',
-          item_id: product.id,
-          item_name: product.item.yunoo_title,
-          currency: current_tenant.shop.currency,
-          price: product.price_cents,
-          quantity: 1
-        )
-      end
-    end
+
+    redirect_back(fallback_location: root_path)
   end
 
   def remove
@@ -70,6 +61,20 @@ class CartsController < ApplicationController
   end
 
   private
+
+  def set_datalayer(product)
+    session[:datalayer_actions].push(
+      {
+        event: 'add_to_cart',
+        item_id: product.id,
+        item_name: product.item.yunoo_title,
+        currency: product.account.shop.currency,
+        price: product.price_cents,
+        quantity: 1,
+        user_id: current_user&.id
+      }
+    )
+  end
 
   def checkout_params
     return [] unless params[:checkout].present?
