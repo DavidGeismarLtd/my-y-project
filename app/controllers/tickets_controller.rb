@@ -1,6 +1,6 @@
 class TicketsController < ApplicationController
+  include DatalayerSupport
   skip_before_action :authenticate_user!, only: %i[create]
-  after_action :set_datalayer, only: :create
 
   def create
     @ticket = current_user&.customer? ? current_user.tickets.new(ticket_params) : Ticket.new(ticket_params)
@@ -15,11 +15,10 @@ class TicketsController < ApplicationController
 
   private
 
-  def set_datalayer
-    @datalayer.push({
-                      event: 'form_submitted',
-                      user_id: current_user.id
-                    })
+  def datalayer_params
+    {
+      event: 'form_submitted'
+    }
   end
 
   def ticket_params

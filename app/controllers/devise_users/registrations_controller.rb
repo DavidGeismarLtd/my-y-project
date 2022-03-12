@@ -2,8 +2,8 @@
 
 class DeviseUsers::RegistrationsController < Devise::RegistrationsController
   include TrackingHelper
+  include DatalayerSupport
   before_action :configure_sign_up_params, only: [:create]
-  after_action :set_datalayer, only: :create
   after_action :current_or_guest_user, only: :create
   # before_action :configure_account_update_params, only: [:update]
 
@@ -68,11 +68,8 @@ class DeviseUsers::RegistrationsController < Devise::RegistrationsController
     url_with_param(super, 'sign_up', 'success')
   end
 
-  def set_datalayer
-    @datalayer.push({
-                      event: 'sign_up',
-                      user_id: current_user.id
-                    })
+  def datalayer_params
+    { event: 'sign_up' }
   end
 
   # The path used after sign up for inactive accounts.

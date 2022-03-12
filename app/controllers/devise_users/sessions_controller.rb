@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 class DeviseUsers::SessionsController < Devise::SessionsController
+  include DatalayerSupport
   after_action :current_or_guest_user, only: :create
   after_action :set_datalayer, only: :create
 
@@ -9,10 +10,7 @@ class DeviseUsers::SessionsController < Devise::SessionsController
     super
   end
 
-  def set_datalayer
-    @datalayer.push({
-                      event: 'sign_in',
-                      user_id: current_user.id
-                    })
+  def datalayer_params
+    { event: 'sign_in' }
   end
 end
