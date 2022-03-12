@@ -2,6 +2,7 @@
 
 class DeviseUsers::SessionsController < Devise::SessionsController
   include DatalayerSupport
+  after_action :set_datalayer, only: :create
   after_action :current_or_guest_user, only: :create
   after_action :set_datalayer, only: :create
 

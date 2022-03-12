@@ -1,9 +1,6 @@
 # when using it, you should define a specific method `detect_locale`
 module DatalayerSupport
   extend ActiveSupport::Concern
-  included do
-    after_action :set_datalayer, only: :create
-  end
 
   protected
 

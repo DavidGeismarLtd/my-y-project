@@ -1,5 +1,6 @@
 class TicketsController < ApplicationController
   include DatalayerSupport
+  after_action :set_datalayer, only: :create
   skip_before_action :authenticate_user!, only: %i[create]
 
   def create
