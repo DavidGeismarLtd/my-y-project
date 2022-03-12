@@ -15,6 +15,7 @@
 #  lms_title                 :string
 #  only_show_in_available_languages :boolean          default(FALSE)
 #  order                     :integer
+#  publication_status        :string           default("draft")
 #  session_subscription_mode :string           default("unique")
 #  upcoming_date             :date
 #  created_at                :datetime         not null
@@ -147,16 +148,6 @@ RSpec.describe Program, type: :model do
       end
     end
 
-    context('without existing program') do
-      let(:existing_program) do
-        nil
-      end
-      let(:existing_author) { nil }
-      it 'creates the program' do
-        expect(Program.first.yunoo_title).to eq "Parodontologie\n"
-      end
-    end
-
     context('without an existing author') do
       let(:existing_program) do
         nil
@@ -188,51 +179,64 @@ RSpec.describe Program, type: :model do
   end
 
   describe '#yunoo_title' do
+    let(:author) do
+      create(:author)
+    end
+    let(:program) do
+      create(:program, account: account, author: author)
+    end
     context 'the title is translatable' do
-      let(:program) do
-        create(:program).tap do |program|
-          program.yunoo_title_en = 'English name'
-          program.yunoo_title_fr = 'French name'
-          program.save!
+      let(:product) do
+        create(:product, learning_item: program, account: account).tap do |product|
+          product.yunoo_title_en = 'English name'
+          product.yunoo_title_fr = 'French name'
+          product.save!
         end
       end
 
       it 'returns the title in english with english locale' do
         I18n.with_locale(:en) do
-          expect(program.yunoo_title).to eq('English name')
+          expect(product.yunoo_title).to eq('English name')
         end
       end
 
       it 'returns the title in english with english locale' do
         I18n.with_locale(:fr) do
-          expect(program.yunoo_title).to eq('French name')
+          expect(product.yunoo_title).to eq('French name')
         end
       end
     end
   end
 
   describe 'translatable slugs' do
+    let(:author) do
+      create(:author)
+    end
     let(:program) do
-      create(:program, yunoo_title_en: 'English name', yunoo_title_fr: 'French name')
+      create(:program, account: account, author: author)
+    end
+    let(:product) do
+      create(:product, learning_item: program, account: account, yunoo_title_en: 'English name',
+                       yunoo_title_fr: 'French name')
     end
 
     describe 'slug generation on creation' do
       it 'generates slug on creation' do
         I18n.with_locale(:en) do
-          expect(program.yunoo_title).to eq('English name')
+          expect(product.yunoo_title).to eq('English name')
         end
 
         I18n.with_locale(:fr) do
-          expect(program.yunoo_title).to eq('French name')
+          expect(product.yunoo_title).to eq('French name')
         end
 
         I18n.with_locale(:en) do
-          expect(program.slug).to eq('english-name')
+          expect(product.slug).to eq('english-name')
         end
 
         I18n.with_locale(:fr) do
-          program.save!
-          expect(program.slug).to eq('french-name-1')
+          product.save!
+          expect(product.slug).to eq('french-name-1')
         end
       end
     end
@@ -240,15 +244,15 @@ RSpec.describe Program, type: :model do
     describe 'slug re-generation' do
       it 'should regenerate the slug when the title is updated' do
         I18n.with_locale(:en) do
-          expect(program.slug).to eq('english-name')
-          program.update!(yunoo_title_en: 'New english name')
+          expect(product.slug).to eq('english-name')
+          product.update!(yunoo_title_en: 'New english name')
 
-          expect(program.slug).to eq('new-english-name-1')
+          expect(product.slug).to eq('new-english-name-1')
         end
 
         I18n.with_locale(:fr) do
-          program.save!
-          expect(program.slug).to eq('french-name-1')
+          product.save!
+          expect(product.slug).to eq('french-name-1')
         end
       end
     end

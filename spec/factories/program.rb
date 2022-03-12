@@ -5,8 +5,6 @@ FactoryBot.define do
     association :author
     association :account
     session_subscription_mode { 'unique' }
-    headline { Faker::Company.bs }
-    description { Faker::Company.bs }
     duration_in_hours { (5..50).to_a.sample }
     lms_title { 'Super cool LMS title' }
 
@@ -53,12 +51,6 @@ FactoryBot.define do
           learning_item: program,
           account: program.account
         )
-      end
-    end
-
-    trait :with_author do
-      after(:create) do |program|
-        create(:author, account: program.account)
       end
     end
 

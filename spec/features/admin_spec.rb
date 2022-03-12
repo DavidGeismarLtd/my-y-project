@@ -36,7 +36,7 @@ RSpec.feature 'admin functionality' do
     let!(:program) { create(:program, :with_product, account: account) }
     let!(:products) { program.products }
     let!(:group) { create(:group, account: account) }
-    let!(:group_item) { create(:group_item, group: group, item: program) }
+    let!(:group_item) { create(:group_item, account: account, group: group, item: program) }
     let(:admin) do
       create(:manager, email: "admin@#{account.subdomain}.com")
     end

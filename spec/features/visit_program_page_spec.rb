@@ -16,86 +16,102 @@ RSpec.describe 'Visit program page', type: :feature do
   end
 
   let(:author) do
-    create(
-      :author,
-      account: account
-    )
+    create(:author, account: account)
   end
 
-  context 'when I visit a published program with a product with upcoming sessions' do
+  context 'when I visit a published prodyct with a program with upcoming sessions' do
+    let(:program) do
+      create(
+        :program,
+        :with_future_start_date_sessions,
+        account: account,
+        author: author
+      )
+    end
     before(:each) do
       create_page('all', account)
-      create(:page, name: 'program', account: account)
-      @program = create(
-        :program,
+      create(:page, name: 'product', account: account)
+      @product = create(
+        :product,
         :published,
-        :with_future_start_date_sessions,
-        :with_product,
-        author: author,
+        learning_item: program,
         account: account
       )
       ENV['PLATFORM_SUBDOMAINS'] = 'app, www'
-      Capybara.app_host = 'http://test-program.lvh.me'
-      visit "/programs/#{@program.id}"
+      Capybara.app_host = 'http://test-product.lvh.me'
+      visit "/products/#{@product.id}"
     end
 
-    it 'displays the program price' do
-      expect(page).to have_content humanized_money_with_symbol(@program.price)
+    it 'displays the product price' do
+      expect(page).to have_content humanized_money_with_symbol(@product.price)
     end
 
     it 'displays the program description' do
-      expect(page).to have_content @program.description
+      expect(page).to have_content @product.learning_item.description
     end
 
-    it 'displays the author of the program' do
-      expect(page).to have_content @program.author.full_name
-      expect(page).to have_content @program.author.bio
+    it 'displays the author of the product.learning_item' do
+      expect(page).to have_content @product.learning_item.author.full_name
+      expect(page).to have_content @product.learning_item.author.bio
     end
 
     it 'has a buy CTA' do
       expect(page).to have_css('a.btn', text: I18n.t('views.programs.show.buy_now_cta').upcase)
     end
 
-    it 'has a callback by expert CTA' do
+    it 'has a callback form CTA' do
       expect(page).to have_content(I18n.t('views.programs.show.callback_cta'))
     end
   end
 
-  context 'when I visit a draft program' do
+  context 'when I visit a draft product' do
+    let(:program) do
+      create(
+        :program,
+        account: account,
+        author: author
+      )
+    end
     before(:each) do
       create_page('all', account)
-      create(:page, name: 'program')
-      @program = create(
-        :program,
+      create(:page, name: 'product')
+      @product = create(
+        :product,
         :draft,
-        :with_future_start_date_sessions,
-        :with_product,
-        author: author,
+        learning_item: program,
         account: account
       )
     end
 
     it 'returns a 404' do
       expect do
-        visit "/programs/#{@program.id}"
+        visit "/products/#{@product.id}"
 
         expect(page).to have_content("Couldn't find program")
       end.to raise_error(ActiveRecord::RecordNotFound)
     end
   end
 
-  context 'when I visit a program with no upcoming sessions' do
-    before(:each) do
-      create_page('all', account)
-      create(:page, name: 'program')
-      @program = create(
+  context 'when I visit a product with a program no upcoming sessions' do
+    let(:program) do
+      create(
         :program,
-        :published,
-        :with_product,
+        :selectable,
+        :with_future_start_date_sessions,
         account: account,
         author: author
       )
-      visit "/programs/#{@program.id}"
+    end
+    before(:each) do
+      create_page('all', account)
+      create(:page, name: 'product')
+      @product = create(
+        :product,
+        :published,
+        learning_item: program,
+        account: account
+      )
+      visit "/products/#{@product.id}"
     end
 
     it 'has a upcoming tag' do

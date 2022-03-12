@@ -9,7 +9,7 @@
 #  updated_at         :datetime         not null
 #  account_id         :bigint           not null
 #  learning_item_id   :bigint
-#  program_id         :bigint           not null
+#  program_id         :bigint
 #  skill_id           :bigint           not null
 #
 # Indexes

@@ -52,34 +52,31 @@ RSpec.describe 'Visit catalog', type: :feature do
     create_page('all', account)
     create_page('catalogue', account)
     ENV['PLATFORM_SUBDOMAINS'] = 'app, www'
-    Capybara.app_host = 'http://test-program.lvh.me'
+    Capybara.app_host = 'http://test-product.lvh.me'
   end
 
-  context 'with published programs with no product' do
+  context 'with published products' do
     it 'displays 0 programs' do
       create_list(
-        :program,
+        :product,
         5,
         :published,
-        account: account,
-        author: author
+        account: account
       )
-      visit '/programs'
+      visit '/products'
       expect(page).to have_css('.small-card', count: 5)
     end
   end
 
-  context 'with draft programs with product' do
+  context 'with draft products' do
     it 'displays 0 programs' do
       create_list(
-        :program,
+        :product,
         5,
         :draft,
-        :with_product,
-        account: account,
-        author: author
+        account: account
       )
-      visit '/programs'
+      visit '/products'
       expect(page).to have_css('.small-card', count: 0)
     end
   end
