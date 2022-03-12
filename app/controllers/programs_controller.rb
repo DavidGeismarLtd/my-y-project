@@ -56,12 +56,15 @@ class ProgramsController < ApplicationController
 
   private
 
+  def datalayer_event
+    'view_item'
+  end
+
   def datalayer_params
     {
-      event: 'view_item',
       ecommerce: {
         value: @program&.active_product&.price&.to_i,
-        currency: '<%= @program.account.shop.currency %>',
+        currency: @program.account.shop.currency,
         items: [{
           item_name: @program.yunoo_title,
           price: @program&.active_product&.price&.to_i,
