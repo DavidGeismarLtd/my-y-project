@@ -6,7 +6,9 @@ module DatalayerSupport
 
   def set_datalayer
     session[:datalayer_actions].push(
-      datalayer_params.merge(datalayer_user_params)
+      datalayer_params
+        .merge({ event: datalayer_event })
+        .merge(datalayer_user_params)
     )
   end
 
@@ -14,6 +16,10 @@ module DatalayerSupport
     return {} unless current_user
 
     { user_id: current_user.id }
+  end
+
+  def datalayer_event
+    ''
   end
 
   # to implement in individual classes

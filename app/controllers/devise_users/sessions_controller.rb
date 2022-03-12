@@ -11,7 +11,7 @@ class DeviseUsers::SessionsController < Devise::SessionsController
     super
   end
 
-  def datalayer_params
-    { event: 'sign_in' }
+  def datalayer_event
+    'sign_in'
   end
 end

@@ -16,10 +16,8 @@ class TicketsController < ApplicationController
 
   private
 
-  def datalayer_params
-    {
-      event: 'form_submitted'
-    }
+  def datalayer_event
+    'form_submitted'
   end
 
   def ticket_params

@@ -69,8 +69,8 @@ class DeviseUsers::RegistrationsController < Devise::RegistrationsController
     url_with_param(super, 'sign_up', 'success')
   end
 
-  def datalayer_params
-    { event: 'sign_up' }
+  def datalayer_event
+    'sign_up'
   end
 
   # The path used after sign up for inactive accounts.

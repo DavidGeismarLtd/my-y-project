@@ -1,5 +1,7 @@
 class CartsController < ApplicationController
+  include DatalayerSupport
   include Cart
+  after_action :set_datalayer, only: %i[add remove]
   skip_before_action :authenticate_user!
   skip_before_action :verify_authenticity_token, only: :add
 
@@ -11,7 +13,6 @@ class CartsController < ApplicationController
       )
     end
     product = Product.find(checkout_params[:product_id])
-    set_datalayer(product)
     @items_count = cart.count
 
     redirect_back(fallback_location: root_path)
@@ -28,14 +29,7 @@ class CartsController < ApplicationController
       'view.cart.show.alert.removed_successfully',
       item_name: product.item.yunoo_title
     )
-    redirect_to cart_path(
-      removed_from_cart: 'success',
-      item_id: product.id,
-      item_name: product.item.yunoo_title,
-      currency: current_tenant.shop.currency,
-      price: product.price_cents,
-      quantity: 1
-    )
+    redirect_to cart_path
   end
 
   def show
@@ -45,11 +39,51 @@ class CartsController < ApplicationController
         session: Session.find(item[:session_id])
       }
     end
-    @total_cart = @products_sessions.reduce(0) do |total, product_session|
+    # add item categories later
+  end
+
+  private
+
+  def datalayer_event
+    return 'view_cart' if action_name == 'show'
+
+    "#{action_name}_to_cart"
+  end
+
+  def datalayer_params
+    return view_cart_params if action_name == 'show'
+
+    add_remove_from_cart_params
+  end
+
+  def view_cart_params
+    {
+      ecommerce: {
+        currency: current_tenant.shop.currency,
+        value: @cart_total,
+        items: items_for_gtm
+      }
+    }
+  end
+
+  def add_remove_from_cart_params
+    {
+      item_id: current_product.id,
+      item_name: current_product.item.yunoo_title,
+      currency: current_product.account.shop.currency,
+      price: current_product.price_cents,
+      quantity: 1
+    }
+  end
+
+  def cart_total
+    @total_cart ||= @products_sessions.reduce(0) do |total, product_session|
       total + product_session[:product].price_cents
     end
-    # add item categories later
-    @items_for_gtm = @products_sessions.map do |product_session|
+  end
+
+  def items_for_gtm
+    @items_for_gtm ||= @products_sessions.map do |product_session|
       {
         item_id: product_session[:product].id,
         item_name: product_session[:product].item.yunoo_title,
@@ -60,20 +94,8 @@ class CartsController < ApplicationController
     end
   end
 
-  private
-
-  def set_datalayer(product)
-    session[:datalayer_actions].push(
-      {
-        event: 'add_to_cart',
-        item_id: product.id,
-        item_name: product.item.yunoo_title,
-        currency: product.account.shop.currency,
-        price: product.price_cents,
-        quantity: 1,
-        user_id: current_user&.id
-      }
-    )
+  def current_product
+    @current_product ||= Product.find(params[:product_id])
   end
 
   def checkout_params
