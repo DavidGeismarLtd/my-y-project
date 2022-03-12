@@ -50,6 +50,16 @@ RSpec.describe 'buy a Product', type: :feature, js: true do
     )
   end
 
+  let(:unique_product) do
+    create(
+      :product,
+      :published,
+      account: account,
+      learning_item_id: unique_program.id,
+      learning_item_type: 'Program'
+    )
+  end
+
   let(:selectable_program) do
     create(
       :program,

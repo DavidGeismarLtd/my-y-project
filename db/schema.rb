@@ -188,12 +188,6 @@ ActiveRecord::Schema.define(version: 2022_04_05_113327) do
     t.index ["page_id"], name: "index_editable_fields_on_page_id"
   end
 
-  create_table "faq_items", force: :cascade do |t|
-    t.string "question"
-    t.text "answer"
-    t.integer "position"
-  end
-
   create_table "global_configs", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.jsonb "stripe_account", default: "{}", null: false
@@ -552,23 +546,6 @@ ActiveRecord::Schema.define(version: 2022_04_05_113327) do
     t.index ["data"], name: "index_stripe_events_on_data", using: :gin
   end
 
-  create_table "subscription_models", force: :cascade do |t|
-    t.bigint "account_id", null: false
-    t.string "time_period_unit"
-    t.integer "time_period_amount"
-    t.string "yunoo_title"
-    t.index ["account_id"], name: "index_subscription_models_on_account_id"
-  end
-
-  create_table "subscriptions", force: :cascade do |t|
-    t.bigint "account_id", null: false
-    t.bigint "user_id", null: false
-    t.bigint "subscription_model_id", null: false
-    t.index ["account_id"], name: "index_subscriptions_on_account_id"
-    t.index ["subscription_model_id"], name: "index_subscriptions_on_subscription_model_id"
-    t.index ["user_id"], name: "index_subscriptions_on_user_id"
-  end
-
   create_table "test_models", force: :cascade do |t|
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
@@ -652,8 +629,6 @@ ActiveRecord::Schema.define(version: 2022_04_05_113327) do
   add_foreign_key "group_items", "accounts"
   add_foreign_key "group_items", "groups"
   add_foreign_key "groups", "accounts"
-  add_foreign_key "groups_subscription_models", "groups"
-  add_foreign_key "groups_subscription_models", "subscription_models"
   add_foreign_key "invoice_items", "invoices"
   add_foreign_key "invoices", "accounts"
   add_foreign_key "invoices", "payment_transactions"
@@ -682,10 +657,6 @@ ActiveRecord::Schema.define(version: 2022_04_05_113327) do
   add_foreign_key "shops", "accounts"
   add_foreign_key "skills", "accounts"
   add_foreign_key "stripe_events", "accounts"
-  add_foreign_key "subscription_models", "accounts"
-  add_foreign_key "subscriptions", "accounts"
-  add_foreign_key "subscriptions", "subscription_models"
-  add_foreign_key "subscriptions", "users"
   add_foreign_key "tickets", "programs"
   add_foreign_key "tickets", "users"
 end
