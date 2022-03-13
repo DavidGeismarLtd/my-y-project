@@ -18,11 +18,13 @@ module DatalayerSupport
   protected
 
   def set_datalayer
-    session[:datalayer_actions].push(
-      datalayer_payload
-        .merge({ event: current_datalayer_event })
-        .merge(datalayer_user_params)
-    )
+    session[:datalayer_actions].push(datalayer_actions_payload)
+  end
+
+  def datalayer_actions_payload
+    datalayer_payload
+      .merge({ event: current_datalayer_event })
+      .merge(datalayer_user_params)
   end
 
   def datalayer_user_params
