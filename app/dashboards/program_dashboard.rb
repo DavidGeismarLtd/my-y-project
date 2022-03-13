@@ -34,7 +34,6 @@ class ProgramDashboard < Administrate::BaseDashboard
   }.freeze
 
   COLLECTION_ATTRIBUTES = %i[
-    image_cover
     author
     present_session_subscription_mode
     only_show_in_available_languages

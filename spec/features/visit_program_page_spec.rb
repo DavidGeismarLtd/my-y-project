@@ -11,12 +11,8 @@ RSpec.describe 'Visit program page', type: :feature do
       :with_global_config,
       :with_app_style,
       :with_shop,
-      subdomain: 'test-program'
+      subdomain: 'test-product'
     )
-  end
-
-  let(:author) do
-    create(:author, account: account)
   end
 
   context 'when I visit a published prodyct with a program with upcoming sessions' do
@@ -24,8 +20,7 @@ RSpec.describe 'Visit program page', type: :feature do
       create(
         :program,
         :with_future_start_date_sessions,
-        account: account,
-        author: author
+        account: account
       )
     end
     before(:each) do
@@ -68,8 +63,7 @@ RSpec.describe 'Visit program page', type: :feature do
     let(:program) do
       create(
         :program,
-        account: account,
-        author: author
+        account: account
       )
     end
     before(:each) do
@@ -92,14 +86,12 @@ RSpec.describe 'Visit program page', type: :feature do
     end
   end
 
-  context 'when I visit a product with a program no upcoming sessions' do
+  context 'when I visit a product with a program with no upcoming sessions' do
     let(:program) do
       create(
         :program,
         :selectable,
-        :with_future_start_date_sessions,
-        account: account,
-        author: author
+        account: account
       )
     end
     before(:each) do

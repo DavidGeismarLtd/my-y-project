@@ -8,7 +8,7 @@ RSpec.describe 'Direct Buy a program', type: :feature do
       :with_active_premium_plan,
       :with_global_config,
       :with_shop,
-      subdomain: 'test-program'
+      subdomain: 'test-product'
     )
   end
 
@@ -25,12 +25,6 @@ RSpec.describe 'Direct Buy a program', type: :feature do
       account: account
     )
   end
-  let(:author) do
-    create(
-      :author,
-      account: account
-    )
-  end
   let(:program) do
     create(
       :program,
@@ -38,15 +32,14 @@ RSpec.describe 'Direct Buy a program', type: :feature do
       :with_product,
       :with_future_start_date_sessions,
       session_subscription_mode: session_subscription_mode,
-      account: account,
-      author: author
+      account: account
     )
   end
 
   before do
     create_page('all', account)
     ENV['PLATFORM_SUBDOMAINS'] = 'app, www'
-    Capybara.app_host = 'http://test-program.lvh.me'
+    Capybara.app_host = 'http://test-product.lvh.me'
     # allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
   end
 

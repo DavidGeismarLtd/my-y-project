@@ -7,7 +7,7 @@ RSpec.describe 'buy a Product', type: :feature, js: true do
       :with_active_premium_plan,
       :with_global_config,
       :with_shop,
-      subdomain: 'test-program'
+      subdomain: 'test-product'
     )
   end
   let!(:product_page) do
@@ -23,22 +23,14 @@ RSpec.describe 'buy a Product', type: :feature, js: true do
       account: account
     )
   end
-  let(:author) do
-    create(
-      :author,
-      account: account
-    )
-  end
   let(:unique_program) do
     create(
       :program,
       :with_future_start_date_sessions,
       session_subscription_mode: 'unique',
-      account: account,
-      author: author
+      account: account
     )
   end
-
   let(:unique_product) do
     create(
       :product,
@@ -54,8 +46,7 @@ RSpec.describe 'buy a Product', type: :feature, js: true do
       :program,
       :with_future_start_date_sessions,
       session_subscription_mode: 'selectable',
-      account: account,
-      author: author
+      account: account
     )
   end
 
@@ -78,7 +69,7 @@ RSpec.describe 'buy a Product', type: :feature, js: true do
   end
 
   it 'adds to cart product with program in unique mode', wip: true do
-    visit product_path(unique_product, locale: locale)
+    visit product_path(unique_product.id, locale: locale)
     find('.add-to-cart').click
     tag = find(:css, '#cart-items-count')
     expect(tag).to have_text('1', wait: 3)
@@ -89,7 +80,7 @@ RSpec.describe 'buy a Product', type: :feature, js: true do
   end
 
   it 'adds to cart a product with program in selectable mode' do
-    visit product_path(selectable_product, locale: locale)
+    visit product_path(selectable_product.id, locale: locale)
     find('button[data-target-id="select-session-modal"]').click
     find('.add-to-cart-selectable-session').click
     tag = find(:css, '#cart-items-count')

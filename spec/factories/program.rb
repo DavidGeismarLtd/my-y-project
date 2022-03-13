@@ -2,8 +2,10 @@
 
 FactoryBot.define do
   factory :program do
-    association :author
-    association :account
+    transient do
+      account nil
+    end
+    author { FactoryBot.build(:author, account: account) }
     session_subscription_mode { 'unique' }
     duration_in_hours { (5..50).to_a.sample }
     lms_title { 'Super cool LMS title' }

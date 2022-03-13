@@ -9,7 +9,7 @@ RSpec.describe 'Visit catalog', type: :feature do
       :with_active_premium_plan,
       :with_app_style,
       :with_shop,
-      subdomain: 'test-program'
+      subdomain: 'test-product'
     )
   end
 
@@ -56,7 +56,7 @@ RSpec.describe 'Visit catalog', type: :feature do
   end
 
   context 'with published products' do
-    it 'displays 0 programs' do
+    it 'displays 5 programs' do
       create_list(
         :product,
         5,
