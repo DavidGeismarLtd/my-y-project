@@ -55,6 +55,7 @@ class ProgramsController < ApplicationController
 
   private
 
+  # TODO: @David Move this to DatalayerSupport
   def datalayer_params
     {
       value: @program&.active_product&.price&.to_i,
