@@ -11,6 +11,10 @@ class LmsItemRegistrationService
     @learning_item = GlobalID::Locator.locate learning_item_global_id
   end
 
+  def self.perform(**args)
+    new(**args).perform
+  end
+
   def perform
     Registration.create_with_360(
       account: @user.account,

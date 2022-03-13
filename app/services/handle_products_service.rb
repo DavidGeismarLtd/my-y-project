@@ -7,12 +7,12 @@ class HandleProductsService
 
   def perform
     @products.each do |product|
-      LmsItemRegistrationService.new(
+      LmsItemRegistrationService.perform(
         user_id: @user.id,
         learning_item_global_id: product.learning_item_for_registration.to_global_id,
         product_id: product.id,
         payment_transaction_id: @payment_transaction_id
-      ).perform
+      )
 
       next unless product.user_deactivation_period_in_days
 
