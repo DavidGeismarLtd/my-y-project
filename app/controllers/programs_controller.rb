@@ -35,7 +35,7 @@ class ProgramsController < ApplicationController
                                   :sessions_with_future_end_date_without_products,
                                   :future_end_date_session_ordered_by_price_asc
                                 ]).find(params[:id])
-
+    @product = @program.active_product
     @program = @program.decorate
     @is_present_in_cart = false
     products_from_future_sessions_ids = Product.where(
@@ -57,16 +57,14 @@ class ProgramsController < ApplicationController
 
   def datalayer_params
     {
-      ecommerce: {
-        value: @program&.active_product&.price&.to_i,
-        currency: @program.account.shop.currency,
-        items: [{
-          item_name: @program.yunoo_title,
-          price: @program&.active_product&.price&.to_i,
-          item_category: @program&.skills&.join(', '),
-          quantity: 1
-        }]
-      }
+      value: @program&.active_product&.price&.to_i,
+      currency: @program.account.shop.currency,
+      items: [{
+        item_name: @program.yunoo_title,
+        price: @program&.active_product&.price&.to_i,
+        item_category: @program&.skills&.join(', '),
+        quantity: 1
+      }]
     }
   end
 

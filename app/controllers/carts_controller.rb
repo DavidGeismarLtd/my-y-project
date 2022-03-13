@@ -45,50 +45,6 @@ class CartsController < ApplicationController
 
   private
 
-  def datalayer_params
-    return view_cart_params if action_name == 'show'
-
-    add_remove_from_cart_params
-  end
-
-  def view_cart_params
-    {
-      ecommerce: {
-        currency: current_tenant.shop.currency,
-        value: cart_total,
-        items: items_for_gtm
-      }
-    }
-  end
-
-  def add_remove_from_cart_params
-    {
-      item_id: @product.id,
-      item_name: @product.item.yunoo_title,
-      currency: @product.account.shop.currency,
-      price: @product.price_cents,
-      quantity: 1
-    }
-  end
-
-  def cart_total
-    @total_cart ||= @products_sessions.reduce(0) do |total, product_session|
-      total + product_session[:product].price_cents
-    end
-  end
-
-  def items_for_gtm
-    @items_for_gtm ||= @products_sessions.map do |product_session|
-      {
-        item_id: product_session[:product].id,
-        item_name: product_session[:product].item.yunoo_title,
-        currency: current_tenant.shop.currency,
-        price: product_session[:product].price_cents,
-        quantity: 1
-      }
-    end
-  end
-
   def set_product
     @product = Product.find(params[:product_id] || checkout_params[:product_id])
   end

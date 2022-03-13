@@ -1,24 +1,46 @@
 # when using it, you should define a specific method `detect_locale`
 module DatalayerSupport
+  include Cart
   include GtmDatalayerHelper
   extend ActiveSupport::Concern
   DATALAYER_EVENTS_REF = {
     programs: {
-      show: 'view_item'
+      show: {
+        event: 'view_item',
+        payload: :item
+      }
     },
     registrations: {
-      create: 'sign_up'
+      create: {
+        event: 'sign_up',
+        payload: nil
+      }
     },
     sessions: {
-      create: 'sign_in'
+      create: {
+        event: 'sign_in',
+        payload: nil
+      }
     },
     carts: {
-      show: 'view_cart',
-      add: 'add_to_cart',
-      remove: 'remove_from_cart'
+      show: {
+        event: 'view_cart',
+        payload: :cart
+      },
+      add: {
+        event: 'add_to_cart',
+        payload: :item
+      },
+      remove: {
+        event: 'remove_from_cart',
+        payload: :item
+      }
     },
     tickets: {
-      create: 'form_submitted'
+      create: {
+        event: 'form_submitted',
+        payload: nil
+      }
     }
   }
 
@@ -36,8 +58,8 @@ module DatalayerSupport
 
   def set_datalayer
     session[:datalayer_actions].push(
-      datalayer_params
-        .merge({ event: datalayer_event })
+      datalayer_payload
+        .merge({ event: current_datalayer_event })
         .merge(datalayer_user_params)
     )
   end
@@ -48,12 +70,41 @@ module DatalayerSupport
     { user_id: current_user.id }
   end
 
-  def datalayer_event
-    DATALAYER_EVENTS_REF[controller_name.to_sym][action_name]
+  def current_datalayer_event
+    DATALAYER_EVENTS_REF[controller_name.to_sym][action_name.to_sym][:event]
+  end
+
+  def current_datalayer_payload
+    DATALAYER_EVENTS_REF[controller_name.to_sym][action_name.to_sym][:payload]
   end
 
   # to implement in individual classes
-  def datalayer_params
-    {}
+  def datalayer_payload
+    case current_datalayer_payload
+    when nil
+      {}
+    when :item
+      item_payload
+    when :cart
+      cart_payload
+    end
+  end
+
+  def item_payload
+    {
+      item_id: @product.id,
+      item_name: @product.item.yunoo_title,
+      currency: @product.account.shop.currency,
+      price: @product.price_cents,
+      quantity: 1
+    }
+  end
+
+  def cart_payload
+    {
+      currency: current_tenant.shop.currency,
+      value: cart_total,
+      items: cart_items_for_gtm
+    }
   end
 end

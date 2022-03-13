@@ -10,11 +10,34 @@ module Cart
     session["cart_#{current_tenant.id}"] = []
   end
 
-  def cart_items
-    @cart_items = cart.map(&method(:build_cart_item))
+  def cart_total
+    @cart_total ||= loaded_cart_items.reduce(0) do |total, item|
+      total + item[:product].price_cents
+    end
+  end
+
+  def cart_items_for_gtm
+    @cart_items_for_gtm ||= loaded_cart_items.map do |item|
+      {
+        item_id: item[:product].id,
+        item_name: item[:product].item.yunoo_title,
+        currency: current_tenant.shop.currency,
+        price: item[:product].price_cents,
+        quantity: 1
+      }
+    end
   end
 
   def cart_includes_product(product_id)
     cart.pluck(:product_id).include?(product_id)
+  end
+
+  def loaded_cart_items
+    @loaded_cart_items ||= cart.map do |item|
+      {
+        product: Product.find(item[:product_id]),
+        session: Session.find(item[:session_id])
+      }
+    end
   end
 end
