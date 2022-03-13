@@ -880,6 +880,9 @@ it:
         empty_cart: Il tuo carrello è vuoto. Continua a fare acquisti per trovare
           un corso!
         continue_sales: Fare shopping
+        alert:
+          added_successfully: '%{item_name} è stato aggiunto con successo al carrello'
+          removed_successfully: '%{item_name} rimosso con successo dal carrello'
     header:
       search_input:
         placeholder: Cerca corsi

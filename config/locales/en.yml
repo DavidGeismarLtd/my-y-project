@@ -490,6 +490,9 @@ en:
         remove: Remove
         empty_cart: Your cart is empty. Keep shopping to find a course!
         continue_sales: Keep shopping
+        alert:
+          added_successfully: '%{item_name} successfully added to basket'
+          removed_successfully: '%{item_name} successfully removed from basket'
     header:
       search_input:
         placeholder: Search for courses

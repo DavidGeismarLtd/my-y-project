@@ -1,5 +1,6 @@
 # when using it, you should define a specific method `detect_locale`
 module DatalayerSupport
+  include GtmDatalayerHelper
   extend ActiveSupport::Concern
   DATALAYER_EVENTS_REF = {
     programs: {
@@ -22,7 +23,7 @@ module DatalayerSupport
   }
 
   included do
-    after_action :set_datalayer, only: hooks_for_controller
+    after_action :set_datalayer, only: hooks_for_controller, if: :should_render_datalayer_js
   end
 
   class_methods do

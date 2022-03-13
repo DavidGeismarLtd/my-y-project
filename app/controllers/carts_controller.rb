@@ -1,6 +1,7 @@
 class CartsController < ApplicationController
   include DatalayerSupport
   include Cart
+  before_action :set_product, only: %i[add remove]
   skip_before_action :authenticate_user!
   skip_before_action :verify_authenticity_token, only: :add
 
@@ -11,9 +12,11 @@ class CartsController < ApplicationController
         session_id: checkout_params[:session_id]
       )
     end
-    product = Product.find(checkout_params[:product_id])
     @items_count = cart.count
-
+    flash[:success] = I18n.t(
+      'views.cart.show.alert.added_successfully',
+      item_name: @product.item.yunoo_title
+    )
     redirect_back(fallback_location: root_path)
   end
 
@@ -22,11 +25,10 @@ class CartsController < ApplicationController
     session["cart_#{current_tenant.id}"].delete_if do |item|
       item['product_id'] == params[:product_id]
     end
-    product = Product.find(params[:product_id])
     @items_count = cart.count
     flash[:success] = I18n.t(
-      'view.cart.show.alert.removed_successfully',
-      item_name: product.item.yunoo_title
+      'views.cart.show.alert.removed_successfully',
+      item_name: @product.item.yunoo_title
     )
     redirect_to cart_path
   end
@@ -53,7 +55,7 @@ class CartsController < ApplicationController
     {
       ecommerce: {
         currency: current_tenant.shop.currency,
-        value: @cart_total,
+        value: cart_total,
         items: items_for_gtm
       }
     }
@@ -61,10 +63,10 @@ class CartsController < ApplicationController
 
   def add_remove_from_cart_params
     {
-      item_id: current_product.id,
-      item_name: current_product.item.yunoo_title,
-      currency: current_product.account.shop.currency,
-      price: current_product.price_cents,
+      item_id: @product.id,
+      item_name: @product.item.yunoo_title,
+      currency: @product.account.shop.currency,
+      price: @product.price_cents,
       quantity: 1
     }
   end
@@ -87,8 +89,8 @@ class CartsController < ApplicationController
     end
   end
 
-  def current_product
-    @current_product ||= Product.find(params[:product_id])
+  def set_product
+    @product = Product.find(params[:product_id] || checkout_params[:product_id])
   end
 
   def checkout_params

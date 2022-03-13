@@ -872,6 +872,9 @@ pl:
         remove: Usunąć
         empty_cart: Twój koszyk jest pusty. Kontynuuj zakupy, aby znaleźć kurs!
         continue_sales: Kontynuuj zakupy
+        alert:
+          added_successfully: '%{item_name} pomyślnie dodano do koszyka'
+          removed_successfully: '%{item_name} został pomyślnie usunięty z koszyka'
     header:
       search_input:
         placeholder: Szukaj kursów

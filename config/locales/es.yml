@@ -879,6 +879,9 @@ es:
         remove: Eliminar
         empty_cart: Tu carrito esta vacío. ¡Sigue comprando para encontrar un curso!
         continue_sales: Seguir comprando
+        alert:
+          added_successfully: '%{item_name} agregado correctamente al carrito'
+          removed_successfully: '%{item_name} se eliminó correctamente del carrito'
     header:
       search_input:
         placeholder: Buscar cursos
