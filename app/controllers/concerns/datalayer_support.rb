@@ -3,6 +3,7 @@ module DatalayerSupport
   include Cart
   include GtmDatalayerHelper
   extend ActiveSupport::Concern
+  DATALAYER_EVENTS_REF = Rails.application.config.datalayer_config
 
   included do
     after_action :set_datalayer, only: hooks_for_controller, if: :should_render_datalayer_js
@@ -10,7 +11,7 @@ module DatalayerSupport
 
   class_methods do
     def hooks_for_controller
-      Rails.config.datalayer_config[controller_name.to_sym].keys
+      DATALAYER_EVENTS_REF[controller_name.to_sym].keys
     end
   end
 
@@ -31,15 +32,11 @@ module DatalayerSupport
   end
 
   def current_datalayer_event
-    Rails
-      .config.datalayer_config
-      [controller_name.to_sym]
-      [action_name.to_sym]
-      [:event]
+    DATALAYER_EVENTS_REF[controller_name.to_sym][action_name.to_sym][:event]
   end
 
   def current_datalayer_payload
-    Rails.config.datalayer_config[controller_name.to_sym][action_name.to_sym][:payload]
+    DATALAYER_EVENTS_REF[controller_name.to_sym][action_name.to_sym][:payload]
   end
 
   # to implement in individual classes
