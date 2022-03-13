@@ -1,6 +1,5 @@
 class TicketsController < ApplicationController
   include DatalayerSupport
-  after_action :set_datalayer, only: :create
   skip_before_action :authenticate_user!, only: %i[create]
 
   def create
@@ -15,10 +14,6 @@ class TicketsController < ApplicationController
   end
 
   private
-
-  def datalayer_event
-    'form_submitted'
-  end
 
   def ticket_params
     params.require(:ticket)

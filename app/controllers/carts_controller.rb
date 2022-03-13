@@ -1,7 +1,6 @@
 class CartsController < ApplicationController
   include DatalayerSupport
   include Cart
-  after_action :set_datalayer, only: %i[add remove]
   skip_before_action :authenticate_user!
   skip_before_action :verify_authenticity_token, only: :add
 
@@ -43,12 +42,6 @@ class CartsController < ApplicationController
   end
 
   private
-
-  def datalayer_event
-    return 'view_cart' if action_name == 'show'
-
-    "#{action_name}_to_cart"
-  end
 
   def datalayer_params
     return view_cart_params if action_name == 'show'

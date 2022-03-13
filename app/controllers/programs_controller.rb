@@ -1,6 +1,5 @@
 class ProgramsController < ApplicationController
   include DatalayerSupport
-  after_action :set_datalayer, only: :show
   skip_before_action :authenticate_user!, only: %i[show index filter_programs]
   before_action :set_ticket, only: [:show]
   before_action :set_page, :set_programs, only: %i[index]
@@ -55,10 +54,6 @@ class ProgramsController < ApplicationController
   end
 
   private
-
-  def datalayer_event
-    'view_item'
-  end
 
   def datalayer_params
     {
