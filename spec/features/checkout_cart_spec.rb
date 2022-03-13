@@ -40,7 +40,6 @@ RSpec.describe 'buy a Product', type: :feature, js: true do
       learning_item_type: 'Program'
     )
   end
-
   let(:unique_product) do
     create(
       :product,
