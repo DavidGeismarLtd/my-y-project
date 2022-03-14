@@ -54,13 +54,15 @@ module DatalayerSupport
   end
 
   def item_payload
-    {
+    [{
       item_id: @product.id,
       item_name: @product.item.yunoo_title,
       currency: @product.account.shop.currency,
       price: @product.price_cents,
+      index: 0,
+      item_category: @product.item.skills.join(', '),
       quantity: 1
-    }
+    }]
   end
 
   def cart_payload
