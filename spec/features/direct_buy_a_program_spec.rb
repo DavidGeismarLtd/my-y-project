@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe 'Direct Buy a program', type: :feature do
+RSpec.describe 'Direct Buy a program', type: :feature, js: true do
   before { ActsAsTenant.current_tenant = account }
   let(:account) do
     create(
@@ -40,6 +40,95 @@ RSpec.describe 'Direct Buy a program', type: :feature do
     )
   end
 
+  let(:stripe_event) do
+    {
+      id: 'evt_1KcnpcKKjaxwtHS62hN7OOJp',
+      object: 'event',
+      account: 'acct_1IsyEcKKjaxwtHS6',
+      api_version: '2020-08-27',
+      created: 1_647_164_120,
+      data: {
+        object: {
+          id: 'cs_test_b1J5LX6N8Kw4LjzcbHLz1AP3jbhqFJwhOgBdAMSFlsH9kgUNTktCEiPc8d',
+          object: 'checkout.session',
+          after_expiration: nil,
+          allow_promotion_codes: true,
+          amount_subtotal: 1000,
+          amount_total: 1300,
+          automatic_tax: {
+            enabled: false,
+            status: nil
+          },
+          billing_address_collection: 'required',
+          cancel_url: 'http://demo.lvh.me:3000/en/cart',
+          client_reference_id: nil,
+          consent: nil,
+          consent_collection: nil,
+          currency: 'eur',
+          customer: 'cus_LJQe1MxZlUGAkK',
+          customer_creation: nil,
+          customer_details: {
+            email: 'dageismar+testlmsresp@gmail.com',
+            phone: nil,
+            tax_exempt: 'none',
+            tax_ids: []
+          },
+          customer_email: nil,
+          expires_at: 1_647_250_505,
+          livemode: false,
+          locale: 'en',
+          metadata: {
+            user_locale: 'en',
+            shop_id: account.shop.id,
+            user_id: customer.id,
+            account_id: account.id,
+            product_ids: product.id,
+            session_ids: session_ids
+          },
+          mode: 'payment',
+          payment_intent: 'pi_3KcnpOKKjaxwtHS61iX8IuQF',
+          payment_link: nil,
+          payment_method_options: {
+          },
+          payment_method_types: %w[
+            card
+            sepa_debit
+          ],
+          payment_status: 'paid',
+          phone_number_collection: {
+            enabled: false
+          },
+          recovered_from: nil,
+          setup_intent: nil,
+          shipping: nil,
+          shipping_address_collection: nil,
+          shipping_options: [],
+          shipping_rate: nil,
+          status: 'complete',
+          submit_type: 'pay',
+          subscription: nil,
+          success_url: 'http://demo.lvh.me:3000/en/thank-you?checkout_session_id={CHECKOUT_SESSION_ID}',
+          tax_id_collection: {
+            enabled: true
+          },
+          total_details: {
+            amount_discount: 0,
+            amount_shipping: 0,
+            amount_tax: 300
+          },
+          url: nil
+        }
+      },
+      livemode: false,
+      pending_webhooks: 1,
+      request: {
+        id: nil,
+        idempotency_key: nil
+      },
+      type: 'checkout.session.completed'
+    }
+  end
+
   before do
     create_page('all', account)
     ENV['PLATFORM_SUBDOMAINS'] = 'app, www'
@@ -52,31 +141,30 @@ RSpec.describe 'Direct Buy a program', type: :feature do
     let(:stripe_product_id) { 'prod_LIeVTT4atvw4xN' }
     let(:stripe_checkout_mode) { 'payment' }
     let(:learning_item) { create(:program, :with_future_start_date_sessions, account: account) }
+    let(:session_ids) { nil }
     context 'When the signed in user is buying a product' do
       before do
         sign_in customer
         visit product_path(subdomain: 'test-product', id: product.id)
         find('#buy-cta-desktop').click
-        fill_stripe_checkout
       end
 
-      it 'ends up on the thank you page' do
-        expect(current_url).to route_to('static_pages#thank_you')
+      it 'ends up on the stripe checkout page' do
+        expect(current_url).to match('checkout')
       end
 
-      it 'has the button access course' do
-        path = pedagogical_space_path(
-          lms_learning_item_global_id: product.learning_item.to_global_id.to_s
-        )
-        binding.pry
-        expect(page).to have_css("a[href='#{path}']")
-      end
+      it 'simulates the redirection' do
+        allow_any_instance_of(StripeWebhooks::EventsController).to receive(:verify_signature).and_return(nil)
+        VCR.turned_off do
+          response = HTTParty.post(
+            "#{Capybara.app_host}/stripe_webhooks/events",
+            data: stripe_event
+          )
+        end
 
-      it 'Backend created a registration for this user' do
-        binding.pry
-        expect(
-          Registration.where(product_id: product.id, user_id: customer.id).exist?
-        ).to eq(true)
+        # post on events EventsController with payload
+        # redirects to thank_you page
+        # redirect_to
       end
     end
   end
@@ -243,8 +331,8 @@ RSpec.describe 'Direct Buy a program', type: :feature do
     fill_in('cardExpiry', with: '1234')
     fill_in('cardCvc', with: '456')
     fill_in('billingName', with: 'Elon Musk')
-    fill_in('billingAddressLine1', with: '73 Faulkner House')
-    fill_in('billingLocality', with: 'London')
+    fill_in('billingAddressLine1', with: '1 downing street')
+    fill_in('City', with: 'London')
     fill_in('billingPostalCode', with: 'W69LH')
     click_button 'Pay'
   end

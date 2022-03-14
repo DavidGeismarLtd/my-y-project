@@ -11,6 +11,7 @@ module StripeWebhooks
     skip_before_action :authenticate_user!, raise: false
     skip_before_action :set_locale, raise: false
     def create
+      binding.pry
       if JSON.parse(payload)['type'] == 'checkout.session.completed'
         # necessary cause webhook is posting on main_app which is scoped to tenant
         ActsAsTenant.without_tenant do
