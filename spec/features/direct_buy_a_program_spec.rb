@@ -32,6 +32,7 @@ RSpec.describe 'Direct Buy a program', type: :feature do
     create(
       :product,
       :published,
+      stripe_pricing: stripe_pricing,
       stripe_checkout_mode: stripe_checkout_mode,
       learning_item: learning_item,
       account: account
@@ -46,6 +47,7 @@ RSpec.describe 'Direct Buy a program', type: :feature do
   end
 
   context 'one time payment product' do
+    let(:stripe_pricing) { 'price_1Kc3CxKKjaxwtHS6XdvoUA6I' }
     let(:stripe_checkout_mode) { 'payment' }
     let(:learning_item) { create(:program, :with_future_start_date_sessions, account: account) }
     context 'When the signed in user is buying a product' do
