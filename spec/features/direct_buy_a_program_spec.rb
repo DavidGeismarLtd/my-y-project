@@ -32,7 +32,8 @@ RSpec.describe 'Direct Buy a program', type: :feature do
     create(
       :product,
       :published,
-      stripe_pricing: stripe_pricing,
+      stripe_price_id: stripe_price_id,
+      stripe_product_id: stripe_product_id,
       stripe_checkout_mode: stripe_checkout_mode,
       learning_item: learning_item,
       account: account
@@ -47,7 +48,8 @@ RSpec.describe 'Direct Buy a program', type: :feature do
   end
 
   context 'one time payment product' do
-    let(:stripe_pricing) { 'price_1Kc3CxKKjaxwtHS6XdvoUA6I' }
+    let(:stripe_price_id) { 'price_1Kc3CxKKjaxwtHS6XdvoUA6I' }
+    let(:stripe_product_id) { 'prod_LIeVTT4atvw4xN' }
     let(:stripe_checkout_mode) { 'payment' }
     let(:learning_item) { create(:program, :with_future_start_date_sessions, account: account) }
     context 'When the signed in user is buying a product' do
@@ -57,6 +59,7 @@ RSpec.describe 'Direct Buy a program', type: :feature do
         find('#buy-cta-desktop').click
         fill_stripe_checkout
       end
+
       it 'ends up on the thank you page' do
         expect(current_url).to route_to('static_pages#thank_you')
       end
@@ -65,10 +68,12 @@ RSpec.describe 'Direct Buy a program', type: :feature do
         path = pedagogical_space_path(
           lms_learning_item_global_id: product.learning_item.to_global_id.to_s
         )
+        binding.pry
         expect(page).to have_css("a[href='#{path}']")
       end
 
       it 'Backend created a registration for this user' do
+        binding.pry
         expect(
           Registration.where(product_id: product.id, user_id: customer.id).exist?
         ).to eq(true)
@@ -234,11 +239,13 @@ RSpec.describe 'Direct Buy a program', type: :feature do
 
   def fill_stripe_checkout
     sleep 5
-    page.save_screenshot('screen.png', full: true)
     fill_in('cardNumber', with: '4242424242424242')
     fill_in('cardExpiry', with: '1234')
     fill_in('cardCvc', with: '456')
     fill_in('billingName', with: 'Elon Musk')
-    click_button
+    fill_in('billingAddressLine1', with: '73 Faulkner House')
+    fill_in('billingLocality', with: 'London')
+    fill_in('billingPostalCode', with: 'W69LH')
+    click_button 'Pay'
   end
 end
