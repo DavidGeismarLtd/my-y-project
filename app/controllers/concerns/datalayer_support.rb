@@ -2,7 +2,9 @@
 module DatalayerSupport
   include Cart
   include GtmDatalayerHelper
+
   extend ActiveSupport::Concern
+
   DATALAYER_EVENTS_REF = Rails.application.config.datalayer_config
 
   included do
@@ -33,12 +35,16 @@ module DatalayerSupport
     { user_id: current_user.id }
   end
 
+  def current_datalayer_config
+    DATALAYER_EVENTS_REF[controller_name.to_sym][action_name.to_sym]
+  end
+
   def current_datalayer_event
-    DATALAYER_EVENTS_REF[controller_name.to_sym][action_name.to_sym][:event]
+    current_datalayer_config[:event]
   end
 
   def current_datalayer_payload
-    DATALAYER_EVENTS_REF[controller_name.to_sym][action_name.to_sym][:payload]
+    current_datalayer_config[:payload]
   end
 
   # to implement in individual classes
