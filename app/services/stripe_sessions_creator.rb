@@ -2,7 +2,7 @@ class StripeSessionsCreator
   include StripeSupport
   include Rails.application.routes.url_helpers
   def initialize(user:, cart:, checkout_type:, cancel_url: nil, success_url: nil)
-    Stripe.api_key = stripe_platform_secret_key(account)
+    Stripe.api_key = stripe_platform_secret_key(user.account)
     @user = user
     @account = @user.account
     @checkout_type = checkout_type
@@ -202,7 +202,7 @@ class StripeSessionsCreator
 
   def total_amount
     stripe_line_items.reduce(0) do |total, item|
-      total + item[:price_data][:unit_amount] * item[:quantity]
+      total + (item[:price_data][:unit_amount] * item[:quantity])
     end
   end
 

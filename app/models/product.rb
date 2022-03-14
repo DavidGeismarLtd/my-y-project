@@ -119,7 +119,7 @@ class Product < ApplicationRecord
   def yunoo_title_with_default
     return yunoo_title if yunoo_title.present?
 
-    return name if program || group
+    return learning_item.name if program || group
 
     return session.program.name if session
   end

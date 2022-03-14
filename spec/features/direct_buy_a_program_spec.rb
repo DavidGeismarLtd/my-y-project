@@ -48,14 +48,28 @@ RSpec.describe 'Direct Buy a program', type: :feature do
   context 'one time payment product' do
     let(:stripe_checkout_mode) { 'payment' }
     let(:learning_item) { create(:program, :with_future_start_date_sessions, account: account) }
-    context 'When the user is signed in' do
-      it 'does not ask for sign up' do
+    context 'When the signed in user is buying a product' do
+      before do
         sign_in customer
-        find('#accept-all-cookies').click
         visit product_path(subdomain: 'test-product', id: product.id)
         find('#buy-cta-desktop').click
         fill_stripe_checkout
-        binding.pry
+      end
+      it 'ends up on the thank you page' do
+        expect(current_url).to route_to('static_pages#thank_you')
+      end
+
+      it 'has the button access course' do
+        path = pedagogical_space_path(
+          lms_learning_item_global_id: product.learning_item.to_global_id.to_s
+        )
+        expect(page).to have_css("a[href='#{path}']")
+      end
+
+      it 'Backend created a registration for this user' do
+        expect(
+          Registration.where(product_id: product.id, user_id: customer.id).exist?
+        ).to eq(true)
       end
     end
   end
@@ -218,7 +232,7 @@ RSpec.describe 'Direct Buy a program', type: :feature do
 
   def fill_stripe_checkout
     sleep 5
-    expect(page).to have_content('Payer par carte')
+    page.save_screenshot('screen.png', full: true)
     fill_in('cardNumber', with: '4242424242424242')
     fill_in('cardExpiry', with: '1234')
     fill_in('cardCvc', with: '456')

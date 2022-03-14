@@ -1,7 +1,8 @@
 FactoryBot.define do
   factory :account do
     name { Faker::Company.bs }
-    stripe_account_mode { 'test' }
+    stripe_payment_mode { 'test' }
+    stripe_account_mode { 'live' }
     subdomain { 'random' }
     domain { 'lvh.me' }
     email { Faker::Internet.email }
