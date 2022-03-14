@@ -11,32 +11,28 @@ module StripeWebhooks
     skip_before_action :authenticate_user!, raise: false
     skip_before_action :set_locale, raise: false
     def create
-      binding.pry
-      if JSON.parse(payload)['type'] == 'checkout.session.completed'
-        # necessary cause webhook is posting on main_app which is scoped to tenant
-        ActsAsTenant.without_tenant do
-          verify_signature(request) # Ensures that this is the Stripe Webhook that emited this event
-          # only handle checkout.session.completed
-          find_or_create_stripe_event
-          if current_event.type == 'checkout.session.completed'
-            Rails.logger.info 'Checkout Session was completed successfully!'
-            @user = handle_customer
-            # TO DO REACTIVATE
-            # current_shop.update_revenue(
-            #   checkout_session.amount_total,
-            #   payment_transaction_application_fee_amount
-            # )
-            OrderFulfillment.perform(
-              payment_transaction: payment_transaction,
-              user: @user
-            )
-            Rails.logger.info 'Order success'
-          else
-            raise UnexpectedEventTypeError
-          end
-
-          @stripe_event.update(processed_at: Time.current)
+      verify_signature(request) # Ensures that this is the Stripe Webhook that emited this event
+      find_or_create_stripe_event
+      # necessary cause webhook is posting on main_app which is scoped to tenant
+      ActsAsTenant.without_tenant do
+        # only handle checkout.session.completed
+        case current_event.type
+        when 'checkout.session.completed'
+          Rails.logger.info 'Checkout Session was completed successfully!'
+          @user = handle_customer
+          # TO DO REACTIVATE
+          # current_shop.update_revenue(
+          #   checkout_session.amount_total,
+          #   payment_transaction_application_fee_amount
+          # )
+          OrderFulfillment.perform(
+            payment_transaction: payment_transaction,
+            user: @user
+          )
+          Rails.logger.info 'Order success'
         end
+
+        @stripe_event.update(processed_at: Time.current)
       end
 
       render status: 200, json: {}

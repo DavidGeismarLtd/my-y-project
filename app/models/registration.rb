@@ -65,6 +65,20 @@ class Registration < ApplicationRecord
     )
   end
 
+  def remove_user_from_group
+    lms_client.remove_user_from_group(
+      group._id,
+      ERB::Util.url_encode(user.email)
+    )
+  end
+
+  def remove_user_from_session
+    lms_client.remove_user_from_session(
+      session._id,
+      ERB::Util.url_encode(user.email)
+    )
+  end
+
   def add_user_to_group
     group_item = GroupItem.find_by(
       item_type: 'Session',
@@ -80,6 +94,15 @@ class Registration < ApplicationRecord
       group_item.group._id,
       ERB::Util.url_encode(user.email)
     )
+  end
+
+  def mark_as_canceled!
+    case learning_item_type
+    when 'Group'
+      remove_user_from_group
+    when 'Session'
+      remove_user_from_session
+    end
   end
 
   private
