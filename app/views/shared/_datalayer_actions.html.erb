@@ -1,0 +1,9 @@
+<% if should_render_datalayer_js %>
+  <script type="text/javascript">
+    document.addEventListener("turbolinks:load", () => {
+      const datalayerActions = JSON.parse('<%= session[:datalayer_actions].to_json.html_safe %>');
+      window.dataLayer.push(datalayerActions);
+    })
+    <% session[:datalayer_actions] = [] %>
+  </script>
+<% end %>

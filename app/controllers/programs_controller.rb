@@ -1,4 +1,5 @@
 class ProgramsController < ApplicationController
+  include DatalayerSupport
   skip_before_action :authenticate_user!, only: %i[show index filter_programs]
   before_action :set_ticket, only: [:show]
   before_action :set_page, :set_programs, only: %i[index]
@@ -34,7 +35,7 @@ class ProgramsController < ApplicationController
                                   :sessions_with_future_end_date_without_products,
                                   :future_end_date_session_ordered_by_price_asc
                                 ]).find(params[:id])
-
+    @product = @program.active_product
     @program = @program.decorate
     @is_present_in_cart = false
     products_from_future_sessions_ids = Product.where(
@@ -53,6 +54,20 @@ class ProgramsController < ApplicationController
   end
 
   private
+
+  # TODO: @David Move this to DatalayerSupport
+  def datalayer_params
+    {
+      value: @program&.active_product&.price&.to_i,
+      currency: @program.account.shop.currency,
+      items: [{
+        item_name: @program.yunoo_title,
+        price: @program&.active_product&.price&.to_i,
+        item_category: @program&.skills&.join(', '),
+        quantity: 1
+      }]
+    }
+  end
 
   def set_page
     @page = Page.find_by_name('catalogue')

@@ -12,6 +12,7 @@ class ApplicationController < ActionController::Base
   include RedirectHelper
 
   before_action :check_admin_mode
+  before_action :set_datalayer_actions
   before_action :set_global_editables
   before_action :store_user_location!, if: :storable_location?
   before_action :masquerade!
@@ -129,5 +130,9 @@ class ApplicationController < ActionController::Base
       arr << [key, val]
     end
     arr
+  end
+
+  def set_datalayer_actions
+    session[:datalayer_actions] ||= []
   end
 end

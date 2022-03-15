@@ -607,6 +607,9 @@ fr:
         remove: Enlever
         empty_cart: Votre panier est vide. Continuez vos achats et trouvez un cours !
         continue_sales: Continuer vos achats
+        alert:
+          added_successfully: '%{item_name} a bien été ajoutté au panier'
+          removed_successfully: '%{item_name} a bien été enlevé du panier'
     header:
       search_input:
         placeholder: Rechercher des formations

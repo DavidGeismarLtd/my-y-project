@@ -51,6 +51,12 @@ class Product < ApplicationRecord
       )
   end
 
+  def categories_for_gtm
+    item.visible_programs_skills.map do |program_skill|
+      program_skill.skill.yunoo_name
+    end.join(', ')
+  end
+
   def associated_session
     return item if item.is_a?(Session)
 

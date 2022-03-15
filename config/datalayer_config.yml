@@ -1,0 +1,26 @@
+programs:
+  show:
+    event: 'view_item'
+    payload: :item
+registrations:
+  create:
+    event: 'sign_up'
+    payload: null
+sessions:
+  create:
+    event: 'sign_in'
+    payload: null
+carts:
+  show:
+    event: 'view_cart'
+    payload: :cart
+  add:
+    event: 'add_to_cart'
+    payload: :item
+  remove:
+    event: 'remove_from_cart'
+    payload: :item
+tickets:
+  create:
+    event: 'form_submitted'
+    payload: null

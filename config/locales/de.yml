@@ -886,6 +886,9 @@ de:
         remove: Entfernen
         empty_cart: Ihr Warenkorb ist leer. Kaufen Sie weiter, um einen Kurs zu finden!
         continue_sales: Weiter einkaufen
+        alert:
+          added_successfully: '%{item_name} erfolgreich zum Warenkorb hinzugefügt'
+          removed_successfully: '%{item_name} wurde erfolgreich aus dem Warenkorb entfernt'
     header:
       search_input:
         placeholder: Kurse suchen
