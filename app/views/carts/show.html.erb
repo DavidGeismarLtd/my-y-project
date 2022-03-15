@@ -18,7 +18,7 @@
             datalayer_js_event: 'click',
             datalayer_params: {
               event: 'begin_checkout',
-              items: @items_for_gtm.to_json.html_safe,
+              items: cart_items_for_gtm,
               user_id: current_user&.id
             }.to_json
         )%>
