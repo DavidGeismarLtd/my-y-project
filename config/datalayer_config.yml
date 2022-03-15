@@ -5,11 +5,11 @@ programs:
 registrations:
   create:
     event: 'sign_up'
-    payload: nil
+    payload: null
 sessions:
   create:
     event: 'sign_in'
-    payload: nil
+    payload: null
 carts:
   show:
     event: 'view_cart'
@@ -23,4 +23,4 @@ carts:
 tickets:
   create:
     event: 'form_submitted'
-    payload: nil
+    payload: null
