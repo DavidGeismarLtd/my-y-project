@@ -124,8 +124,8 @@ class ProgramDecorator < Draper::Decorator
           }
         ),
         datalayer_js_event: 'click',
-        event: 'begin_checkout',
         datalayer_params: {
+          event: 'begin_checkout',
           items: [
             {
               currency: account.shop.currency,
