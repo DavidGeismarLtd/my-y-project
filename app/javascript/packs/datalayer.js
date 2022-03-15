@@ -12,6 +12,10 @@ document.addEventListener("turbolinks:load", () => {
       }
       targetUrl = event.target.href;
        window.dataLayer = window.dataLayer || [];
+        console.log({
+           ...datalayerParams,
+           ...baseParams
+         })
        window.dataLayer.push({
          ...datalayerParams,
          ...baseParams
