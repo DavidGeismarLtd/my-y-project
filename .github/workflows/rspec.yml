@@ -31,25 +31,20 @@ jobs:
       SECRET_KEY_BASE: secret_key_base
       LOCKBOX_MASTER_KEY: 847f8756bad420dbeb1fc17f114d3615d0a073c0be564593ae04f3c9bcee0778
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v2
-      - name: Setup chromedriver
-        uses: nanasess/setup-chromedriver@v1.0.1
-      - uses: ruby/setup-ruby@v1
-      - name: Set up Node
-        uses: actions/setup-node@v2
-        with:
-          node-version: '14'
-      - name: Setup yarn
-        run: npm install -g yarn
       - name: Install PostgreSQL
         run: sudo apt-get -yqq install libpq-dev
-      - name: Run bundle install
-        working-directory: ${{env.app-dir}}
-        run: |
-          gem install bundler
-          bundle install --jobs 4 --retry 3
-          yarn install
+      - name: Setup chromedriver
+        uses: nanasess/setup-chromedriver@v1.0.1
+      - name: Checkout code
+        uses: actions/checkout@v2
+      - uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+      - uses: actions/setup-node@v2
+        with:
+          node-version: '14'
+          cache: 'yarn'
+      - run: yarn install
       - name: Webpacker compile
         run: bundle exec rails webpacker:compile
       - name: Setup Database
