@@ -5,20 +5,17 @@ document.addEventListener("turbolinks:load", () => {
     datalayerElement.addEventListener('click', (event) => {
       console.log(datalayerElement.getAttribute('datalayer_params'))
       let datalayerParams = JSON.parse(datalayerElement.getAttribute('datalayer_params'))
-      console(datalayerParams)
+      console('datalayerParams', datalayerParams)
       let baseParams = {
         eventCallback: function() {
           window.location = targetUrl
         },
         eventTimeout: 2000
       }
+      console.log('target', event.target)
       targetUrl = event.target.href;
+      console.log('targetUrl', event.target)
        window.dataLayer = window.dataLayer || [];
-        console.log({
-           ...datalayerParams,
-           ...baseParams
-         })
-
        console.log('datalayer front end event :',{
          ...datalayerParams,
          ...baseParams
