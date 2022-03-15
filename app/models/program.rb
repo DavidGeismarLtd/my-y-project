@@ -168,6 +168,12 @@ class Program < ApplicationRecord
     "#{yunoo_title} #{id}"
   end
 
+  def categories_for_gtm
+    visible_programs_skills.map do |program_skill|
+      program_skill.skill.yunoo_name
+    end.join(', ')
+  end
+
   private
 
   def should_generate_new_friendly_id?
