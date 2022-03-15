@@ -25,7 +25,7 @@ class ApplicationController < ActionController::Base
     if resource.manager? || resource.account_owner?
       stored_location_for(resource) || '/admin'
     else
-      url_with_param(super, 'sign_in', 'success')
+      super
     end
   end
 
