@@ -12,6 +12,7 @@ document.addEventListener("turbolinks:load", () => {
       }
       targetUrl = event.target.href;
        window.dataLayer = window.dataLayer || [];
+          alert('pushing to datalayer frontend event')
         console.log({
            ...datalayerParams,
            ...baseParams
