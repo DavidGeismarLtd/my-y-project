@@ -140,9 +140,23 @@ RSpec.describe DatalayerSupport, type: :controller do
       before { controller.instance_variable_set(:@product, product) }
 
       context 'show action' do
+        before do
+          allow(controller).to receive(:cart_items_for_gtm).and_return(
+            [{
+              index: 0,
+              item_id: product.id,
+              item_name: 'new program',
+              currency: 'EUR',
+              item_category: 'informatique, java',
+              price: 2000,
+              quantity: 1
+            }]
+          )
+        end
         let(:action_name) { 'show' }
 
         it 'returns the correct payload' do
+          pending
           expect(
             controller.send(:datalayer_actions_payload)
           ).to eq({
