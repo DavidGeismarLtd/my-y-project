@@ -123,7 +123,7 @@ class ProgramDecorator < Draper::Decorator
             session_id: open_for_registrations_session.id
           }
         ),
-        datalayer_event: 'click',
+        datalayer_js_event: 'click',
         event: 'begin_checkout',
         datalayer_params: {
           items: [

@@ -3,6 +3,7 @@ document.addEventListener("turbolinks:load", () => {
   if (railsEnv == 'production' || (railsEnv == 'staging' &&  window.location.host.split('.')[0] == 'demo'))
   document.querySelectorAll("[datalayer_js_event='click']").forEach(datalayerElement => {
     datalayerElement.addEventListener('click', (event) => {
+      console.log(datalayerElement.getAttribute('datalayer_params'))
       let datalayerParams = JSON.parse(datalayerElement.getAttribute('datalayer_params'))
       let baseParams = {
         eventCallback: function() {

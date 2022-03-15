@@ -1,7 +1,7 @@
 <%= link_to(
     cta_path,
     target: cta_target,
-    datalayer_event: 'click',
+    datalayer_js_event: 'click',
     datalayer_params: {
       event: 'select_item',
       item_category: program.skills.map { |skill| skill.name }.join(', '),
