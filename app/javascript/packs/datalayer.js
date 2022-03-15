@@ -5,7 +5,7 @@ document.addEventListener("turbolinks:load", () => {
     datalayerElement.addEventListener('click', (event) => {
       console.log(datalayerElement.getAttribute('datalayer_params'))
       let datalayerParams = JSON.parse(datalayerElement.getAttribute('datalayer_params'))
-      console('datalayerParams', datalayerParams)
+      console.log('datalayerParams', datalayerParams)
       let baseParams = {
         eventCallback: function() {
           window.location = targetUrl
