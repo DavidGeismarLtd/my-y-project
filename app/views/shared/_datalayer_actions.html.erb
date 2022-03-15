@@ -1,9 +1,12 @@
 <script type="text/javascript">
   document.addEventListener("turbolinks:load", () => {
     const datalayerActions = JSON.parse('<%= session[:datalayer_actions].to_json.html_safe %>');
-    console.log(datalayerActions)
-    alert('pushing to datalayer backend event')
-    window.dataLayer = datalayerActions;
+    window.dataLayer = window.dataLayer || [];
+    datalayerActions.forEach(datalayerAction => {
+      console.log('pushing to datalayer BE event :', datalayerAction)
+      window.dataLayer.push(datalayerAction);
+    })
+
   })
   <% session[:datalayer_actions] = [] %>
 </script>
