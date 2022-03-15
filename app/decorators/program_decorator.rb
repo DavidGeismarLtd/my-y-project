@@ -131,7 +131,7 @@ class ProgramDecorator < Draper::Decorator
               currency: account.shop.currency,
               item_name: yunoo_title,
               price: active_product.price_cents,
-              item_category: skills.visible.map(&:name).join(', ')
+              item_category: active_product.categories_for_gtm
             }
           ]
         }.to_json,
