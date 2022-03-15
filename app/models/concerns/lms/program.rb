@@ -10,7 +10,7 @@ module Lms
 
     def default_image_config
       dimensions = default_image_dimensions
-      return unless dimensions
+      return {} unless dimensions
 
       {
         url: default_image_url,
