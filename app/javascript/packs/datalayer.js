@@ -1,6 +1,6 @@
 document.addEventListener("turbolinks:load", () => {
   var railsEnv = document.body.dataset.env
-  if (railsEnv == 'production' || (railsEnv == 'staging' &&  window.location.host.split('.')[0] == 'demo'))
+  // if (railsEnv == 'production' || (railsEnv == 'staging' &&  window.location.host.split('.')[0] == 'demo'))
   document.querySelectorAll("[datalayer_js_event='click']").forEach(datalayerElement => {
     datalayerElement.addEventListener('click', (event) => {
       console.log(datalayerElement.getAttribute('datalayer_params'))
@@ -12,6 +12,7 @@ document.addEventListener("turbolinks:load", () => {
         },
         eventTimeout: 2000
       }
+      console.log(event, event)
       console.log('target', event.target)
       targetUrl = event.target.href;
       console.log('targetUrl', event.target)
@@ -24,6 +25,6 @@ document.addEventListener("turbolinks:load", () => {
          ...datalayerParams,
          ...baseParams
        });
-    })
+    // })
   })
 })
