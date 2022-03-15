@@ -10,7 +10,7 @@ class TicketsController < ApplicationController
     else
       flash[:error] = @ticket.errors.full_messages.join('</br>')
     end
-    redirect_to_back(callback_form_submission: 'success')
+    redirect_back(fallback_location: root_path)
   end
 
   private
