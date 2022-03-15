@@ -34,7 +34,7 @@ class OrderFulfillment
       user_id: @user.id,
       session_ids: session_ids,
       group_ids: group_ids,
-      user_locale: @user_locale
+      locale: @user_locale
     ).perform
 
     HandleProductsService.new(

@@ -11,10 +11,11 @@ module StripeWebhooks
     skip_before_action :authenticate_user!, raise: false
     skip_before_action :set_locale, raise: false
     def create
-      verify_signature(request) # Ensures that this is the Stripe Webhook that emited this event
-      find_or_create_stripe_event
+      # Ensures that this is the Stripe Webhook that emited this event
       # necessary cause webhook is posting on main_app which is scoped to tenant
       ActsAsTenant.without_tenant do
+        verify_signature(request)
+        find_or_create_stripe_event
         # only handle checkout.session.completed
         case current_event.type
         when 'checkout.session.completed'
@@ -30,6 +31,20 @@ module StripeWebhooks
             user: @user
           )
           Rails.logger.info 'Order success'
+
+        when 'customer.subscription.deleted'
+          # what about the registration ? should it be deleted ?
+          # what if the user resubscribes later (repays)
+          # two options
+          # 1 - delete the registration (data about the canceled registration is still on stripe)
+
+          if payload_object['object'] == 'subscription' && payload_object['cancel_at']
+            r = Registration.find_by(
+              stripe_subscription_id: payload_object['id']
+            )
+            r.revoke_access!
+            # store cancel_at -> end of the billing period
+          end
         end
 
         @stripe_event.update(processed_at: Time.current)
@@ -64,7 +79,7 @@ module StripeWebhooks
       raise EventAlreadyProcessedError, "event_id: #{current_event['id']}" if @stripe_event.present?
 
       @stripe_event = StripeEvent.create!(
-        account_id: current_event.data.object.metadata.account_id,
+        account: event_account,
         stripe_event_id: current_event.id,
         data: current_event
       )
@@ -83,12 +98,21 @@ module StripeWebhooks
     end
 
     def stripe_webhook_secret(payload)
-      account_id = JSON.parse(payload)['data']['object']['metadata']['account_id']
-      account = Account.find(account_id)
-      webhook_env_var = account.stripe_account_mode_live? ? 'STRIPE_WEBHOOK_LIVE_SECRET' : 'STRIPE_WEBHOOK_TEST_SECRET'
+      webhook_env_var = event_account.stripe_account_mode_live? ? 'STRIPE_WEBHOOK_LIVE_SECRET' : 'STRIPE_WEBHOOK_TEST_SECRET'
       ENV.fetch(webhook_env_var)
     end
 
+    def event_account
+      @event_account ||= customer.account
+    end
+
+    def customer
+      @customer ||= Customer.find_by(stripe_id: payload_object['customer'])
+    end
+
+    def payload_object
+      @payload_object ||= JSON.parse(payload)['data']['object']
+    end
     def payload
       @payload ||= request.body.read
     end

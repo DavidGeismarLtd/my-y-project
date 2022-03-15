@@ -11,6 +11,7 @@
 #  learning_item_id       :bigint
 #  payment_transaction_id :bigint
 #  product_id             :bigint
+#  stripe_subscription_id :string
 #  user_id                :bigint           not null
 #
 # Indexes
@@ -26,6 +27,8 @@
 #  fk_rails_...  (account_id => accounts.id)
 #  fk_rails_...  (user_id => users.id)
 #
+# registration is just info about access to a 360Learning resource
+
 class Registration < ApplicationRecord
   include Learnable
   acts_as_tenant(:account)
@@ -33,6 +36,11 @@ class Registration < ApplicationRecord
   belongs_to :product
   belongs_to :account
   belongs_to :payment_transaction
+  enum access_status: { granted: 'granted', revoked: 'revoked' },
+       _prefix: :access_status
+  validates_uniqueness_of :learning_item_id, scope: %i[learning_item_type user_id]
+  validates_uniqueness_of :learning_item_id, scope: %i[learning_item_type access_status user_id], if :access_status_granted?
+
 
   def session_start_date
     session&.startDate
@@ -42,10 +50,12 @@ class Registration < ApplicationRecord
     session&.endDate
   end
 
-  def self.create_with_360(args)
-    create!(args).tap do |registration|
-      registration.add_user_to_session if registration.session
-    end
+  def grant_access
+    add_user_to_learning_item
+    update(
+      access_status: 'granted',
+      granted_at: DateTime.now
+    )
   end
 
   def program_presenter
@@ -65,6 +75,40 @@ class Registration < ApplicationRecord
     )
   end
 
+  def add_user_to_group
+    lms_client.add_user_to_session(
+      group._id,
+      ERB::Util.url_encode(user.lms_email)
+    )
+  end
+
+  def revoke_access!
+    remove_from_learning_item
+    update(
+      access_status: 'revoked',
+      revoked_at: Datetime.now
+    )
+  end
+
+
+  def add_user_to_learning_item
+    case learning_item_type
+    when 'Group'
+      add_user_to_group
+    when 'Session'
+      add_user_to_session
+    end
+  end
+
+  def remove_from_learning_item
+    case learning_item_type
+    when 'Group'
+      remove_user_from_group
+    when 'Session'
+      remove_user_from_session
+    end
+  end
+
   def remove_user_from_group
     lms_client.remove_user_from_group(
       group._id,
@@ -77,32 +121,6 @@ class Registration < ApplicationRecord
       session._id,
       ERB::Util.url_encode(user.email)
     )
-  end
-
-  def add_user_to_group
-    group_item = GroupItem.find_by(
-      item_type: 'Session',
-      item_id: session.id
-    ) || GroupItem.find_by(
-      item_type: 'Program',
-      item_id: session.program.id
-    )
-
-    return unless group_item
-
-    lms_client.add_user_to_group(
-      group_item.group._id,
-      ERB::Util.url_encode(user.email)
-    )
-  end
-
-  def mark_as_canceled!
-    case learning_item_type
-    when 'Group'
-      remove_user_from_group
-    when 'Session'
-      remove_user_from_session
-    end
   end
 
   private

@@ -16,12 +16,28 @@ class LmsItemRegistrationService
   end
 
   def perform
-    Registration.create_with_360(
+    Registration.create!(
+      registration_params
+    ).tap do |registration|
+      registration.grant_access
+    end
+  end
+
+  def registration_params
+    return base_registration_params unless @payment_transaction.stripe_checkout_session['subscription']
+
+    base_registration_params.merge(
+      stripe_subscription_id: @payment_transaction.stripe_checkout_session['subscription']
+    )
+  end
+
+  def base_registration_params
+    {
       account: @user.account,
       user: @user,
       learning_item: @learning_item,
       product: @product,
-      payment_transaction: @payment_transaction
-    )
+      payment_transaction: @payment_transaction,
+    }
   end
 end

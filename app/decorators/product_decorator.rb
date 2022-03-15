@@ -74,7 +74,7 @@ class ProductDecorator < Draper::Decorator
   end
 
   def cart_cta(cart_session)
-    return if program&.upcoming? || program&.selectable?
+    return if program&.upcoming? || program&.selectable? || stripe_checkout_mode_subscription?
 
     return go_to_cart_cta if cart_session&.pluck('product_id')&.include?(id.to_s)
 
@@ -93,10 +93,16 @@ class ProductDecorator < Draper::Decorator
     end
   end
 
+  def buy_cta_text
+    return I18n.t('views.products.show.subscribe_cta') if stripe_checkout_mode_subscription?
+
+    I18n.t('views.products.show.buy_now_cta')
+  end
+
   def buy_cta(klasses, html_id)
     h.content_tag :div do
       h.link_to(
-        I18n.t('views.programs.show.buy_now_cta'),
+        buy_cta_text,
         h.direct_checkouts_path(
           checkout: checkout_params
         ),
