@@ -8,19 +8,13 @@
 # - 360 learning user registration
 
 # TODO: should be completely rethought to handle product session and default product
-class OrderFulfillment
+class OrderFulfillment < ApplicationService
   def initialize(payment_transaction:, user:)
     @payment_transaction = payment_transaction
     @user = user
   end
 
-  class << self
-    def perform(*args)
-      new(*args).perform
-    end
-  end
-
-  def perform
+  def call
     I18n.locale = user_locale
 
     if @user.account.billing_detail.send_invoice_after_checkout

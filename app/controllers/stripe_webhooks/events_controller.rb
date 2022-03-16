@@ -26,7 +26,7 @@ module StripeWebhooks
           #   checkout_session.amount_total,
           #   payment_transaction_application_fee_amount
           # )
-          OrderFulfillment.perform(
+          OrderFulfillment.call(
             payment_transaction: payment_transaction,
             user: @user
           )
@@ -34,18 +34,9 @@ module StripeWebhooks
 
         when 'customer.subscription.deleted'
           find_or_create_stripe_event
-          # what about the registration ? should it be deleted ?
-          # what if the user resubscribes later (repays)
-          # two options
-          # 1 - delete the registration (data about the canceled registration is still on stripe)
           if payload_object['object'] == 'subscription' && payload_object['canceled_at']
-            r = Registration.find_by(
-              stripe_subscription_id: payload_object['id']
-            )
-            r.revoke_access!
-
-            r.update(
-              stripe_cancellation_event: payload_object
+            RevokeRegistrationJob.perform(
+              payload_object['id']
             )
           end
         end
