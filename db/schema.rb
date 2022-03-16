@@ -493,7 +493,12 @@ ActiveRecord::Schema.define(version: 2022_04_05_113327) do
     t.bigint "learning_item_id"
     t.bigint "product_id"
     t.string "stripe_subscription_id"
+    t.datetime "granted_at"
+    t.datetime "revoked_at"
+    t.string "access_status"
+    t.jsonb "stripe_cancellation_event", default: "{}"
     t.index ["account_id"], name: "index_registrations_on_account_id"
+    t.index ["learning_item_type", "learning_item_id", "user_id"], name: "index_registrations_on_user_and_learning_item", unique: true
     t.index ["learning_item_type", "learning_item_id"], name: "index_registrations_on_learning_item"
     t.index ["payment_transaction_id"], name: "index_registrations_on_payment_transaction_id"
     t.index ["product_id"], name: "index_registrations_on_product_id"

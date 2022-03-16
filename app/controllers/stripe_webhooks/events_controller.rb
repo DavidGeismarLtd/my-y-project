@@ -15,10 +15,10 @@ module StripeWebhooks
       # necessary cause webhook is posting on main_app which is scoped to tenant
       ActsAsTenant.without_tenant do
         verify_signature(request)
-        find_or_create_stripe_event
         # only handle checkout.session.completed
         case current_event.type
         when 'checkout.session.completed'
+          find_or_create_stripe_event
           Rails.logger.info 'Checkout Session was completed successfully!'
           @user = handle_customer
           # TO DO REACTIVATE
@@ -33,21 +33,24 @@ module StripeWebhooks
           Rails.logger.info 'Order success'
 
         when 'customer.subscription.deleted'
+          find_or_create_stripe_event
           # what about the registration ? should it be deleted ?
           # what if the user resubscribes later (repays)
           # two options
           # 1 - delete the registration (data about the canceled registration is still on stripe)
-
-          if payload_object['object'] == 'subscription' && payload_object['cancel_at']
+          if payload_object['object'] == 'subscription' && payload_object['canceled_at']
             r = Registration.find_by(
               stripe_subscription_id: payload_object['id']
             )
             r.revoke_access!
-            # store cancel_at -> end of the billing period
+
+            r.update(
+              stripe_cancellation_event: payload_object
+            )
           end
         end
 
-        @stripe_event.update(processed_at: Time.current)
+        @stripe_event.update(processed_at: Time.current) if @stripe_event
       end
 
       render status: 200, json: {}
@@ -97,7 +100,7 @@ module StripeWebhooks
       )
     end
 
-    def stripe_webhook_secret(payload)
+    def stripe_webhook_secret(_payload)
       webhook_env_var = event_account.stripe_account_mode_live? ? 'STRIPE_WEBHOOK_LIVE_SECRET' : 'STRIPE_WEBHOOK_TEST_SECRET'
       ENV.fetch(webhook_env_var)
     end
@@ -113,6 +116,7 @@ module StripeWebhooks
     def payload_object
       @payload_object ||= JSON.parse(payload)['data']['object']
     end
+
     def payload
       @payload ||= request.body.read
     end

@@ -2,17 +2,21 @@
 #
 # Table name: registrations
 #
-#  id                     :bigint           not null, primary key
-#  closed_at              :datetime
-#  learning_item_type     :string
-#  created_at             :datetime
-#  updated_at             :datetime
-#  account_id             :bigint           not null
-#  learning_item_id       :bigint
-#  payment_transaction_id :bigint
-#  product_id             :bigint
-#  stripe_subscription_id :string
-#  user_id                :bigint           not null
+#  id                        :bigint           not null, primary key
+#  access_status             :string
+#  closed_at                 :datetime
+#  granted_at                :datetime
+#  learning_item_type        :string
+#  revoked_at                :datetime
+#  stripe_cancellation_event :jsonb
+#  created_at                :datetime
+#  updated_at                :datetime
+#  account_id                :bigint           not null
+#  learning_item_id          :bigint
+#  payment_transaction_id    :bigint
+#  product_id                :bigint
+#  stripe_subscription_id    :string
+#  user_id                   :bigint           not null
 #
 # Indexes
 #
@@ -20,6 +24,7 @@
 #  index_registrations_on_learning_item           (learning_item_type,learning_item_id)
 #  index_registrations_on_payment_transaction_id  (payment_transaction_id)
 #  index_registrations_on_product_id              (product_id)
+#  index_registrations_on_user_and_learning_item  (learning_item_type,learning_item_id,user_id) UNIQUE
 #  index_registrations_on_user_id                 (user_id)
 #
 # Foreign Keys
@@ -27,7 +32,6 @@
 #  fk_rails_...  (account_id => accounts.id)
 #  fk_rails_...  (user_id => users.id)
 #
-# registration is just info about access to a 360Learning resource
 
 class Registration < ApplicationRecord
   include Learnable
@@ -36,12 +40,12 @@ class Registration < ApplicationRecord
   belongs_to :product
   belongs_to :account
   belongs_to :payment_transaction
-  enum access_status: { granted: 'granted', revoked: 'revoked' },
-       _prefix: :access_status
+  enum access_status: { granted: 'granted', revoked: 'revoked' }, _prefix: :access_status
   validates_uniqueness_of :learning_item_id, scope: %i[learning_item_type user_id]
-  validates_uniqueness_of :learning_item_id, scope: %i[learning_item_type access_status user_id], if :access_status_granted?
-
-
+  validates :learning_item_id, uniqueness: {
+    scope: %i[learning_item_type access_status user_id],
+    conditions: -> { access_status_granted }
+  }
   def session_start_date
     session&.startDate
   end
@@ -60,10 +64,6 @@ class Registration < ApplicationRecord
 
   def program_presenter
     program&.yunoo_title
-  end
-
-  def mark_as_closed!
-    update(closed_at: Time.current)
   end
 
   # TODO: store the result of this call in db for debug
@@ -86,10 +86,9 @@ class Registration < ApplicationRecord
     remove_from_learning_item
     update(
       access_status: 'revoked',
-      revoked_at: Datetime.now
+      revoked_at: Time.now
     )
   end
-
 
   def add_user_to_learning_item
     case learning_item_type
