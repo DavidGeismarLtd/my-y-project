@@ -13,7 +13,6 @@
 ActiveRecord::Schema.define(version: 2022_04_05_113327) do
 
   # These are extensions that must be enabled in order to support this database
-  enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
 
   create_table "accounts", force: :cascade do |t|
@@ -23,7 +22,7 @@ ActiveRecord::Schema.define(version: 2022_04_05_113327) do
     t.string "subdomain"
     t.integer "account_owner_id"
     t.string "email"
-    t.string "domain", default: "yunoo.io"
+    t.string "domain", default: "lvh.me"
     t.string "status", default: "created"
     t.string "stripe_payment_mode", default: "test"
     t.string "stripe_account_mode", default: "live"
@@ -130,7 +129,7 @@ ActiveRecord::Schema.define(version: 2022_04_05_113327) do
     t.string "last_name"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.string "email", default: "pedagogie@ecommerce-premium.com"
+    t.string "email", default: "pedagogie@yunoo.com"
     t.bigint "account_id", null: false
     t.index ["account_id"], name: "index_authors_on_account_id"
   end
@@ -196,8 +195,8 @@ ActiveRecord::Schema.define(version: 2022_04_05_113327) do
     t.text "learning_company_id_ciphertext"
     t.text "learning_sso_secret_ciphertext"
     t.string "lms_base_url"
-    t.boolean "maintenance_mode", default: false
     t.string "backoffice_language", default: "fr"
+    t.boolean "maintenance_mode", default: false
     t.string "default_locale", default: "fr"
     t.boolean "send_customer_confirmation_email", default: true
     t.boolean "guest_checkout", default: false
@@ -496,12 +495,13 @@ ActiveRecord::Schema.define(version: 2022_04_05_113327) do
     t.datetime "granted_at"
     t.datetime "revoked_at"
     t.string "access_status"
-    t.jsonb "stripe_cancellation_event", default: "{}"
+    t.bigint "stripe_revokation_event_id"
     t.index ["account_id"], name: "index_registrations_on_account_id"
     t.index ["learning_item_type", "learning_item_id", "user_id"], name: "index_registrations_on_user_and_learning_item", unique: true
     t.index ["learning_item_type", "learning_item_id"], name: "index_registrations_on_learning_item"
     t.index ["payment_transaction_id"], name: "index_registrations_on_payment_transaction_id"
     t.index ["product_id"], name: "index_registrations_on_product_id"
+    t.index ["stripe_revokation_event_id"], name: "index_registrations_on_stripe_revokation_event_id"
     t.index ["user_id"], name: "index_registrations_on_user_id"
   end
 
@@ -657,6 +657,7 @@ ActiveRecord::Schema.define(version: 2022_04_05_113327) do
   add_foreign_key "programs", "accounts"
   add_foreign_key "programs", "authors"
   add_foreign_key "registrations", "accounts"
+  add_foreign_key "registrations", "stripe_events", column: "stripe_revokation_event_id"
   add_foreign_key "registrations", "users"
   add_foreign_key "sessions", "accounts"
   add_foreign_key "sessions", "programs"

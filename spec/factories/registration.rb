@@ -1,7 +1,6 @@
 FactoryBot.define do
   factory :registration do
     association :user
-    association :session
     trait :open do
       after(:build) do |registration|
         registration.session = create(

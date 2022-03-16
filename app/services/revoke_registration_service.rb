@@ -1,15 +1,16 @@
 class RevokeRegistrationService < ApplicationService
-  def initialize(_stripe_subscription_id)
+  def initialize(stripe_subscription_id, stripe_event_id)
     @registration = Registration.find_by(
-      stripe_subscription_id: payload_object['id']
+      stripe_subscription_id: stripe_subscription_id
     )
+    @stripe_event = StripeEvent.find(stripe_event_id)
   end
 
   def call
     @registration.revoke_access!
 
     @registration.update(
-      stripe_cancellation_event: payload_object
+      stripe_revokation_event_id: @stripe_event.id
     )
   end
 end

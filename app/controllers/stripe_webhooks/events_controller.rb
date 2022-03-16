@@ -36,7 +36,8 @@ module StripeWebhooks
           find_or_create_stripe_event
           if payload_object['object'] == 'subscription' && payload_object['canceled_at']
             RevokeRegistrationJob.perform(
-              payload_object['id']
+              payload_object['id'],
+              @stripe_event.id
             )
           end
         end

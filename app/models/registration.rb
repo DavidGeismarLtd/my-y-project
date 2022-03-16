@@ -2,34 +2,36 @@
 #
 # Table name: registrations
 #
-#  id                        :bigint           not null, primary key
-#  access_status             :string
-#  closed_at                 :datetime
-#  granted_at                :datetime
-#  learning_item_type        :string
-#  revoked_at                :datetime
-#  stripe_cancellation_event :jsonb
-#  created_at                :datetime
-#  updated_at                :datetime
-#  account_id                :bigint           not null
-#  learning_item_id          :bigint
-#  payment_transaction_id    :bigint
-#  product_id                :bigint
-#  stripe_subscription_id    :string
-#  user_id                   :bigint           not null
+#  id                         :bigint           not null, primary key
+#  access_status              :string
+#  closed_at                  :datetime
+#  granted_at                 :datetime
+#  learning_item_type         :string
+#  revoked_at                 :datetime
+#  created_at                 :datetime
+#  updated_at                 :datetime
+#  account_id                 :bigint           not null
+#  learning_item_id           :bigint
+#  payment_transaction_id     :bigint
+#  product_id                 :bigint
+#  stripe_revokation_event_id :bigint
+#  stripe_subscription_id     :string
+#  user_id                    :bigint           not null
 #
 # Indexes
 #
-#  index_registrations_on_account_id              (account_id)
-#  index_registrations_on_learning_item           (learning_item_type,learning_item_id)
-#  index_registrations_on_payment_transaction_id  (payment_transaction_id)
-#  index_registrations_on_product_id              (product_id)
-#  index_registrations_on_user_and_learning_item  (learning_item_type,learning_item_id,user_id) UNIQUE
-#  index_registrations_on_user_id                 (user_id)
+#  index_registrations_on_account_id                  (account_id)
+#  index_registrations_on_learning_item               (learning_item_type,learning_item_id)
+#  index_registrations_on_payment_transaction_id      (payment_transaction_id)
+#  index_registrations_on_product_id                  (product_id)
+#  index_registrations_on_stripe_revokation_event_id  (stripe_revokation_event_id)
+#  index_registrations_on_user_and_learning_item      (learning_item_type,learning_item_id,user_id) UNIQUE
+#  index_registrations_on_user_id                     (user_id)
 #
 # Foreign Keys
 #
 #  fk_rails_...  (account_id => accounts.id)
+#  fk_rails_...  (stripe_revokation_event_id => stripe_events.id)
 #  fk_rails_...  (user_id => users.id)
 #
 
@@ -40,6 +42,8 @@ class Registration < ApplicationRecord
   belongs_to :product
   belongs_to :account
   belongs_to :payment_transaction
+  belongs_to :stripe_revokation_event, foreign_key: :stripe_revokation_event_id, class_name: 'StripeEvent',
+                                       optional: true
   enum access_status: { granted: 'granted', revoked: 'revoked' }, _prefix: :access_status
   validates_uniqueness_of :learning_item_id, scope: %i[learning_item_type user_id]
   validates :learning_item_id, uniqueness: {
