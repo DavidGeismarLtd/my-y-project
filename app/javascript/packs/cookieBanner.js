@@ -19,18 +19,20 @@ document.addEventListener("turbolinks:load", function() {
     fadeOutEffect(cookieBanner)
   }
 
-  document.getElementById('no-cookie').addEventListener('click', function(){
-    setCookiePrefAndCloseBanner('necessary')
-  })
-  document.getElementById('cookie-know-more-btn').addEventListener('click', function() {
-    document.getElementById('base-cookie').classList.add('hidden');
-    document.getElementById('know-more-cookie').classList.remove("hidden");
-  })
-  document.getElementById('set-custom-cookies').addEventListener('click', function() {
-    let selections = Array.from(document.querySelectorAll("#custom-select-cookies input[type=checkbox]:checked")).map(e => e.value)
-    setCookiePrefAndCloseBanner(selections)
-  })
-  document.getElementById('accept-all-cookies').addEventListener('click', function() {
+  if (cookieBanner) {
+    document.getElementById('no-cookie').addEventListener('click', function(){
+      setCookiePrefAndCloseBanner('necessary')
+    })
+    document.getElementById('cookie-know-more-btn').addEventListener('click', function() {
+      document.getElementById('base-cookie').classList.add('hidden');
+      document.getElementById('know-more-cookie').classList.remove("hidden");
+    })
+    document.getElementById('set-custom-cookies').addEventListener('click', function() {
+      let selections = Array.from(document.querySelectorAll("#custom-select-cookies input[type=checkbox]:checked")).map(e => e.value)
+      setCookiePrefAndCloseBanner(selections)
+    })
+    document.getElementById('accept-all-cookies').addEventListener('click', function() {
     setCookiePrefAndCloseBanner('all')
   });
+  } 
 })
