@@ -47,11 +47,11 @@
       <%= favicon_link_tag 'favicon.svg' %>
     <% end %>
     <%= stylesheet_pack_tag 'application' %>
-    <%= javascript_pack_tag 'application', 'data-turbolinks-track': 'reload' %>
+    <%= javascript_pack_tag 'application' %>
     <script src="https://js.stripe.com/v3/"></script>
     <%= yield :head %>
     <script src="https://kit.fontawesome.com/d42c90e7ee.js" crossorigin="anonymous"></script>
-    <%= render 'shared/datalayer_actions' if should_render_datalayer_js %>
+    <%= render 'shared/datalayer_actions' %>
   </head>
 
   <body class='h-full' data-locale="<%= I18n.locale %>" data-env="<%= Rails.env %>">

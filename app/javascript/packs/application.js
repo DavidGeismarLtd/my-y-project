@@ -30,8 +30,10 @@ require('./langSwitch');
 require('./mobileMenu');
 require('./flash');
 require('./swiper');
-require('./buyMeOnScrollProgram')
-require('./datalayer')
+require('./buyMeOnScrollProgram');
+require('./datalayer');
+require('./modal');
+require('./cookieBanner')
 
 // global.sendToGTM = function sendToGTM(params){
 //   console.log(process.env.RAILS_ENV)

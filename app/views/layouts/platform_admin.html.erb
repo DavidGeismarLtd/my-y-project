@@ -1,10 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
   <head>
-    <!-- Google Tag Manager -->
-    <% if Rails.env.production? %>
-      <%= javascript_pack_tag 'google_tag_manager', 'data-turbolinks-track': 'reload' %>
-    <% end %>
 
     <meta charset="UTF-8">
     <title><%= yield(:title).present? ?  yield(:title) : default_title %></title>
@@ -15,8 +11,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;300;400;500;700;800;900&display=swap" rel="stylesheet">
 
     <%= stylesheet_pack_tag 'application' %>
-    <%= javascript_pack_tag 'application', 'data-turbolinks-track': 'reload' %>
-    <%= javascript_pack_tag 'flash', 'data-turbolinks-track': 'reload' %>
+    <%= javascript_pack_tag 'application'%>
+    <%= javascript_pack_tag 'flash'%>
     <%= yield :head %>
     <script src="https://kit.fontawesome.com/d42c90e7ee.js" crossorigin="anonymous"></script>
   </head>
