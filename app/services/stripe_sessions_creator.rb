@@ -31,7 +31,7 @@ class StripeSessionsCreator
   def stripe_checkout_session_params
     {
       billing_address_collection: 'required',
-      payment_method_types: %w[card sepa_debit],
+      payment_method_types: %w[card],
       line_items: @formatted_items,
       mode: 'payment',
       success_url: success_url_with_default,
@@ -133,7 +133,7 @@ class StripeSessionsCreator
 
   def total_amount
     @formatted_items.reduce(0) do |total, item|
-      total + item[:price_data][:unit_amount] * item[:quantity]
+      total + (item[:price_data][:unit_amount] * item[:quantity])
     end
   end
 
