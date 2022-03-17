@@ -2,9 +2,7 @@ require 'rails_helper'
 
 RSpec.describe RevokeRegistrationService do
   describe '.call' do
-    let(:account) { create(:account) }
-    let(:shop) { create(:shop, account: account) }
-    let!(:global_config) { create(:global_config, account: account) }
+    let(:account) { create(:account, :with_global_config, :with_shop) }
     let(:stripe_event) { create(:stripe_event, account: account) }
     let(:stripe_cancel_event) do
       create(
@@ -21,7 +19,7 @@ RSpec.describe RevokeRegistrationService do
       create(:user, account: account)
     end
     let(:payment_transaction) do
-      create(:payment_transaction, account: account, user: user, shop: shop, stripe_event: stripe_event)
+      create(:payment_transaction, account: account, user: user, shop: account.shop, stripe_event: stripe_event)
     end
     let(:registration) do
       create(
