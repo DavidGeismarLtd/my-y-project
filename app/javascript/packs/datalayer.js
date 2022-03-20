@@ -6,8 +6,7 @@ const isStagingDemoAccount = () => window.location.host.split('.')[0] == 'demo' 
 // this handles datalayer front end event
 // if this is a page reload we dont want to trigger
 document.addEventListener("turbolinks:load", () => {
-  // var railsEnv = document.body.dataset.env
-  // if ((isProductionEnv() || isStagingDemoAccount()) && !isPageReload()){
+  if ((isProductionEnv() || isStagingDemoAccount()) && !isPageReload()){
     document.querySelectorAll("[datalayer_js_event='click']").forEach(datalayerElement => {
       datalayerElement.addEventListener('click', (event) => {
         let datalayerParams = JSON.parse(datalayerElement.getAttribute('datalayer_params'))
@@ -35,5 +34,5 @@ document.addEventListener("turbolinks:load", () => {
          });
       })
     })
-  // }
+  }
 })
