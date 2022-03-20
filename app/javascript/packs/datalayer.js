@@ -14,6 +14,7 @@ document.addEventListener("turbolinks:load", () => {
         targetUrl = event.target.href || event.target.closest('a').href;
         let baseParams = {
           eventCallback: function() {
+            console.log('in eventCallback')
             if (Turbolinks.supported) {
               return Turbolinks.visit(targetUrl)
             } else {
