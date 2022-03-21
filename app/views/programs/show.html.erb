@@ -47,6 +47,22 @@
     } %>
 <% end %>
 
+<%= render(
+  'shared/datalayer_script',
+   action: {
+      event: 'view_item',
+      items: [{
+        item_id: product.id,
+        item_name: product.item.yunoo_title,
+        currency: product.account.shop.currency,
+        price: product.price_cents,
+        index: 0,
+        item_category: product.categories_for_gtm,
+        quantity: 1
+      }]
+    }
+) %>
+
 <%= content_for :head do %>
   <script src="https://js.stripe.com/v3/"></script>
   <%= javascript_pack_tag('stripe') %>

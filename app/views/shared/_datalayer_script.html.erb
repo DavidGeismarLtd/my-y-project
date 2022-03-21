@@ -1,0 +1,7 @@
+<script type="text/javascript">
+  document.addEventListener("turbolinks:load", () => {
+    const datalayerAction = JSON.parse('<%= action.to_json.html_safe %>');
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(datalayerAction);
+  })
+</script>

@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class DeviseUsers::SessionsController < Devise::SessionsController
-  include DatalayerSupport
+  # include DatalayerSupport
   after_action :current_or_guest_user, only: :create
 
   def new
