@@ -2,7 +2,6 @@
 
 # application controller
 class ApplicationController < ActionController::Base
-  include TrackingHelper
   include PunditRescue
   include Pundit
   include TenantSetter

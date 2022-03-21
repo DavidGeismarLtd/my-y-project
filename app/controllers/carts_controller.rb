@@ -1,5 +1,5 @@
 class CartsController < ApplicationController
-  include DatalayerSupport
+  # include DatalayerSupport
   include Cart
   helper_method :cart_items_for_gtm
   before_action :set_product, only: %i[add remove]
