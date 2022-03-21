@@ -1,7 +1,7 @@
 class ProgramsController < ApplicationController
-  # include DatalayerSupport
+  include DatalayerSupport
+  helper_method :product, :program
   skip_before_action :authenticate_user!, only: %i[show index filter_programs]
-  before_action :set_ticket, only: [:show]
   before_action :set_page, :set_programs, only: %i[index]
 
   def index
@@ -18,34 +18,14 @@ class ProgramsController < ApplicationController
   end
 
   def show
-    @program = Program.friendly.visible
-                      .includes([
-                                  { image_cover_attachment: :blob },
-                                  { author: [{ avatar_attachment: :blob }, :string_translations] },
-                                  { arguments: :string_translations },
-                                  :sessions,
-                                  :products,
-                                  :author,
-                                  :arguments,
-                                  :languages,
-                                  :products,
-                                  :session_with_earliest_future_start_date,
-                                  :session_with_earliest_future_end_date,
-                                  :sessions_with_future_end_date_with_products,
-                                  :sessions_with_future_end_date_without_products,
-                                  :future_end_date_session_ordered_by_price_asc
-                                ]).find(params[:id])
-    @product = @program.active_product
-    @program = @program.decorate
-    @is_present_in_cart = false
     products_from_future_sessions_ids = Product.where(
       item_type: 'Session',
-      item_id: @program.sessions_with_future_end_date_with_products.pluck(:id)
+      item_id: program.sessions_with_future_end_date_with_products.pluck(:id)
     ).pluck(:id)
 
     product_from_program_id = Product.find_by(
       item_type: 'Program',
-      item_id: @program.id
+      item_id: program.id
     )&.id
 
     product_ids_in_cart = session["cart_#{current_tenant.id}"]&.pluck('product_id') || []
@@ -55,18 +35,28 @@ class ProgramsController < ApplicationController
 
   private
 
-  # TODO: @David Move this to DatalayerSupport
-  def datalayer_params
-    {
-      value: @program&.active_product&.price&.to_i,
-      currency: @program.account.shop.currency,
-      items: [{
-        item_name: @program.yunoo_title,
-        price: @program&.active_product&.price&.to_i,
-        item_category: @program&.skills&.join(', '),
-        quantity: 1
-      }]
-    }
+  def program
+    @program ||= Program.friendly.visible
+                        .includes([
+                                    { image_cover_attachment: :blob },
+                                    { author: [{ avatar_attachment: :blob }, :string_translations] },
+                                    { arguments: :string_translations },
+                                    :sessions,
+                                    :products,
+                                    :author,
+                                    :arguments,
+                                    :languages,
+                                    :products,
+                                    :session_with_earliest_future_start_date,
+                                    :session_with_earliest_future_end_date,
+                                    :sessions_with_future_end_date_with_products,
+                                    :sessions_with_future_end_date_without_products,
+                                    :future_end_date_session_ordered_by_price_asc
+                                  ]).find(params[:id]).decorate
+  end
+
+  def product
+    @product ||= program.active_product
   end
 
   def set_page
@@ -75,9 +65,5 @@ class ProgramsController < ApplicationController
 
   def set_programs
     @programs = FilterProgramsService.new(params).perform
-  end
-
-  def set_ticket
-    @ticket = Ticket.new
   end
 end

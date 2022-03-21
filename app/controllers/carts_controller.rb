@@ -1,8 +1,7 @@
 class CartsController < ApplicationController
-  # include DatalayerSupport
+  include DatalayerSupport
   include Cart
   helper_method :cart_items_for_gtm
-  before_action :set_product, only: %i[add remove]
   skip_before_action :authenticate_user!
   skip_before_action :verify_authenticity_token, only: :add
 
@@ -16,7 +15,7 @@ class CartsController < ApplicationController
     @items_count = cart.count
     flash[:success] = I18n.t(
       'views.cart.show.alert.added_successfully',
-      item_name: @product.item.yunoo_title
+      item_name: product.item.yunoo_title
     )
     redirect_back(fallback_location: root_path)
   end
@@ -29,7 +28,7 @@ class CartsController < ApplicationController
     @items_count = cart.count
     flash[:success] = I18n.t(
       'views.cart.show.alert.removed_successfully',
-      item_name: @product.item.yunoo_title
+      item_name: product.item.yunoo_title
     )
     redirect_to cart_path
   end
@@ -46,8 +45,8 @@ class CartsController < ApplicationController
 
   private
 
-  def set_product
-    @product = Product.find(params[:product_id] || checkout_params[:product_id])
+  def product
+    @product ||= Product.find(params[:product_id] || checkout_params[:product_id])
   end
 
   def checkout_params

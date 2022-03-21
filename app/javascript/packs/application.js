@@ -34,6 +34,7 @@ require('./buyMeOnScrollProgram');
 require('./datalayer');
 require('./modal');
 require('./cookieBanner')
+require('./referrer')
 
 // global.sendToGTM = function sendToGTM(params){
 //   console.log(process.env.RAILS_ENV)

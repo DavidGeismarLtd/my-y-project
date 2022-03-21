@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class DeviseUsers::RegistrationsController < Devise::RegistrationsController
-  # include DatalayerSupport
+  include DatalayerSupport
   before_action :configure_sign_up_params, only: [:create]
   after_action :current_or_guest_user, only: :create
   # before_action :configure_account_update_params, only: [:update]

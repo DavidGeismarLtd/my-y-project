@@ -4,8 +4,10 @@
     const datalayerActions = JSON.parse('<%= session[:datalayer_actions].to_json.html_safe %>');
     window.dataLayer = window.dataLayer || [];
     datalayerActions.forEach(datalayerAction => {
-      console.log('pushing to datalayer BE event :', datalayerAction)
-      window.dataLayer.push(datalayerAction);
+      if (window['referrer'] != window.location.href || !datalayerAction.event.match(/view/)) {
+        console.log('pushing to datalayer BE event :', datalayerAction)
+        window.dataLayer.push(datalayerAction);
+      }
     })
   })
   <% session[:datalayer_actions] = [] %>

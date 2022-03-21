@@ -8,7 +8,7 @@ module DatalayerSupport
   DATALAYER_EVENTS_REF = Rails.application.config.datalayer_config
 
   included do
-    after_action :set_datalayer, only: hooks_for_controller, if: :should_render_datalayer_js
+    before_action :set_datalayer, only: hooks_for_controller, if: :should_render_datalayer_js
   end
 
   class_methods do
@@ -60,14 +60,16 @@ module DatalayerSupport
   end
 
   def item_payload
+    return {} unless product
+
     {
       items: [{
-        item_id: @product.id,
-        item_name: @product.item.yunoo_title,
-        currency: @product.account.shop.currency,
-        price: @product.price_cents,
+        item_id: product.id,
+        item_name: product.item.yunoo_title,
+        currency: product.account.shop.currency,
+        price: product.price_cents,
         index: 0,
-        item_category: @product.categories_for_gtm,
+        item_category: product.categories_for_gtm,
         quantity: 1
       }]
     }

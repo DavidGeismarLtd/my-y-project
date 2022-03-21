@@ -1,49 +1,49 @@
-<% title @program.seo_title_with_default %>
-<% description @program.meta_description_with_default %>
-<% og_title @program.og_title_with_default %>
-<% og_description @program.og_description_with_default %>
-<% og_image @program.og_image_with_default %>
+<% title program.seo_title_with_default %>
+<% description program.meta_description_with_default %>
+<% og_title program.og_title_with_default %>
+<% og_description program.og_description_with_default %>
+<% og_image program.og_image_with_default %>
 <% og_type 'article' %>
 <%= render(
     'shared/alternate_links',
     account: current_tenant,
-    url_proc: -> (locale) { program_url(@program, locale: locale) }
+    url_proc: -> (locale) { program_url(program, locale: locale) }
   )
 %>
 
 <!-- bandeau only mobile -->
-<%= render 'mobile_cta_banner', program: @program, cart_has_product: @current_cart_has_product %>
+<%= render 'mobile_cta_banner', program: program, cart_has_product: @current_cart_has_product %>
 
 <div class="boxed mt-12">
   <div class="lg:grid grid-cols-3 gap-4">
    <!-- Contenu de la formation ---->
    <div class="col-span-2">
-     <%= render 'header', program: @program %>
-     <%= render 'cta_card', program: @program, cart_has_product: @current_cart_has_product, klasses: 'block lg:hidden' %>
-     <%= render 'description', program: @program %>
-     <%= render 'goals', program: @program %>
-     <%= render 'trainer_description', program: @program %>
-     <%= render 'course_content', program: @program %>
+     <%= render 'header', program: program %>
+     <%= render 'cta_card', program: program, cart_has_product: @current_cart_has_product, klasses: 'block lg:hidden' %>
+     <%= render 'description', program: program %>
+     <%= render 'goals', program: program %>
+     <%= render 'trainer_description', program: program %>
+     <%= render 'course_content', program: program %>
      <%= render 'recommendations', recommendations: @recommendations if @recommendations.present? %>
    </div>
    <!-- Arguments et prix de la formation ---->
-   <%= render 'cta_card', program: @program, cart_has_product: @current_cart_has_product, klasses: 'hidden lg:block' %>
+   <%= render 'cta_card', program: program, cart_has_product: @current_cart_has_product, klasses: 'hidden lg:block' %>
  </div>
 </div>
 
 
 <%= render partial: 'components/callback_modal',
   locals: {
-    ticket: @ticket,
-    program_id: @program.id
+    ticket: Ticket.new,
+    program_id: program.id
   }
 %>
 <%= render partial: 'components/video_preview_modal' %>
-<% if @program.selectable? %>
+<% if program.selectable? %>
   <%= render partial: 'components/select_session_modal',
     locals: {
       # array of sessions
-      program: @program
+      program: program
     } %>
 <% end %>
 
