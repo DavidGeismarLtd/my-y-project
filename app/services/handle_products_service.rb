@@ -1,12 +1,11 @@
-class HandleProductsService
+class HandleProductsService < ApplicationService
   def initialize(product_ids:, user_id:, payment_transaction_id:)
     @user = User.find(user_id)
     @products = Product.where(id: product_ids.split(','))
     @payment_transaction_id = payment_transaction_id
   end
 
-  def perform
-    binding.pry
+  def call
     @products.each do |product|
       LmsItemRegistrationService.perform(
         user_id: @user.id,

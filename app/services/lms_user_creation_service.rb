@@ -1,4 +1,4 @@
-class LmsUserCreationService
+class LmsUserCreationService < ApplicationService
   def initialize(user_id:, session_ids:, group_ids:, locale:)
     @user = User.find(user_id)
     @sessions = Session.where(id: session_ids.split(','))
@@ -7,7 +7,7 @@ class LmsUserCreationService
     @locale = locale
   end
 
-  def perform
+  def call
     # if user is not first_time buyer
     return @user.add_to_groups_on_360(@groups) if @user.learning_360_id && @groups.present?
 

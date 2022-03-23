@@ -24,18 +24,18 @@ class OrderFulfillment < ApplicationService
       )
     end
 
-    LmsUserCreationService.new(
+    LmsUserCreationService.call(
       user_id: @user.id,
       session_ids: session_ids,
       group_ids: group_ids,
-      locale: @user_locale
-    ).perform
+      locale: user_locale
+    )
 
-    HandleProductsService.new(
+    HandleProductsService.call(
       product_ids: product_ids,
       user_id: @user.id,
       payment_transaction_id: @payment_transaction.id
-    ).perform
+    )
   end
 
   def group_ids
