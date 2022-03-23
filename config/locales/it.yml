@@ -490,7 +490,8 @@ it:
               not_found: E-mail non trovata
         customer:
           attributes:
-            email_already_confirmed: La tua email è già stata confermata, puoi accedere.
+            email:
+              already_confirmed: La tua email è già stata confermata, puoi accedere.
         user:
           attributes:
             email:

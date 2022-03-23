@@ -498,7 +498,8 @@ de:
               not_found: Email wurde nicht gefunden
         customer:
           attributes:
-            email_already_confirmed: Ihre E-Mail wurde bereits bestätigt, Sie können sich anmelden.
+            email:
+              already_confirmed: Ihre E-Mail wurde bereits bestätigt, Sie können sich anmelden.
         payment_link:
           define_products_title_at_least_in_default_lang: "Merci de définir le titre de vous produits dans votre langue par défaut"
     models:

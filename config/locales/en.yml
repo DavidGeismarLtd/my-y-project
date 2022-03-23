@@ -294,7 +294,8 @@ en:
               not_found: Email not found
         customer:
           attributes:
-            email_already_confirmed: Your email has already been confirmed, you can log in.
+            email:
+              already_confirmed: Your email has already been confirmed, you can log in.
         user:
           attributes:
             email:
