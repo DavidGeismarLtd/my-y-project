@@ -489,6 +489,9 @@ pl:
           attributes:
             email:
               not_found: Email nie znaleziony
+        customer:
+          attributes:
+            email_already_confirmed: Twój email został już potwierdzony, możesz się zalogować.
         payment_link:
           define_products_title_at_least_in_default_lang: "Merci de définir le titre de vous produits dans votre langue par défaut"
     models:

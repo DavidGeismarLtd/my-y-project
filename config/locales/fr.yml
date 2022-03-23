@@ -357,6 +357,9 @@ fr:
           attributes:
             email:
               not_found: Email n'existe pas
+        customer:
+          attributes:
+            email_already_confirmed: Votre email est déjà été confirmé, vous pouvez vous connectez
         user:
           attributes:
             email:
