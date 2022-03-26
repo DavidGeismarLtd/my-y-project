@@ -618,6 +618,8 @@ en:
         access_catalog: Access our courses' catalog
         no_invoices: You don't have any invoices.
     customers:
+      update:
+        success: Personal Infos successfully updated
       edit:
         title: Personal informations
         form:

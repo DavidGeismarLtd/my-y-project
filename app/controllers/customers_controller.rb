@@ -18,7 +18,7 @@ class CustomersController < ApplicationController
     current_user.lms_email = current_user.email if current_user.email_changed? && current_user.registrations.blank?
 
     if current_user.save
-      flash[:success] = 'Infos successfully updated'
+      flash[:success] = I18n.t('views.customers.update.success')
       redirect_to profile_path
     else
       render :edit

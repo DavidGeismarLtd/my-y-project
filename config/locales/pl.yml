@@ -1000,6 +1000,8 @@ pl:
         access_catalog: Uzyskaj dostęp do katalogu szkoleń
         no_invoices: W tej chwili nie masz faktur.
     customers:
+      update:
+        success: Informacje osobiste zostały pomyślnie zaktualizowane
       edit:
         title: informacje osobiste
         form:

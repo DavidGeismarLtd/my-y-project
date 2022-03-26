@@ -1007,6 +1007,8 @@ es:
         access_catalog: Accede al catálogo de formación
         no_invoices: No tienes facturas en este momento.
     customers:
+      update:
+        success: Información personal actualizada con éxito
       edit:
         title: Informacion personal
         form:

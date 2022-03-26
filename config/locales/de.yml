@@ -1016,6 +1016,8 @@ de:
         access_catalog: Greifen Sie auf den Schulungskatalog zu
         no_invoices: Sie haben im Moment keine Rechnungen.
     customers:
+      update:
+        success: Persönliche Infos erfolgreich aktualisiert
       edit:
         title: Persönliche Angaben
         form:

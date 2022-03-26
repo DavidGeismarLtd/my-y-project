@@ -720,6 +720,8 @@ fr:
         course_modules: Contenu de la formation
         trainer: Le formateur
     customers:
+      update:
+        success: Informations personnelles ont été mises à jour
       edit:
         title: Informations Personnelles
         form:
