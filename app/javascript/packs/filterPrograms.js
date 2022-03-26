@@ -1,5 +1,5 @@
 const queryString = require('query-string');
-document.addEventListener("turbolinks:load", () => {
+document.addEventListener("DOMContentLoaded", () => {
   const programList = document.getElementById('program-list')
   const filterCache = queryString.parse(location.search, { arrayFormat: 'bracket' });
   const body = document.body;
@@ -14,7 +14,7 @@ document.addEventListener("turbolinks:load", () => {
       `
     );
     let path = `?${queryString.stringify(filterCache, { arrayFormat: 'bracket' })}`
-    window.history.pushState({ turbolinks: {} }, 'Programs', path);
+    window.history.pushState({}, '', path);
     fetch(
       path,
       { headers: {"X-Requested-With": "XMLHttpRequest" } }

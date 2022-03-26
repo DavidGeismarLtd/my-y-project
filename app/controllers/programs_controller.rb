@@ -1,5 +1,5 @@
 class ProgramsController < ApplicationController
-  # include DatalayerSupport
+  include DatalayerSupport
   helper_method :product, :program
   skip_before_action :authenticate_user!, only: %i[show index filter_programs]
   before_action :set_page, :set_programs, only: %i[index]

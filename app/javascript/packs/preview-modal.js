@@ -1,4 +1,4 @@
-document.addEventListener("turbolinks:load", () => {
+document.addEventListener("DOMContentLoaded", () => {
   const videoIframe = document.getElementById('video-preview-iframe')
 
   const elements = document.getElementsByClassName("video-preview-modal-open")

@@ -11,7 +11,7 @@ function setCookiePreferences(cookiePref) {
   document.cookie = `_yunoo-cookie-preferences=${cookiePref};${expires};path=/;`
 }
 
-document.addEventListener("turbolinks:load", function() {
+document.addEventListener("DOMContentLoaded", function() {
   const cookieBanner = document.getElementById('cookie-banner')
 
   function setCookiePrefAndCloseBanner(cookiePref) {

@@ -1,4 +1,4 @@
-document.addEventListener("turbolinks:load", () => {
+document.addEventListener("DOMContentLoaded", () => {
   const sessionSelectables = document.getElementsByClassName('session-selectable')
   const sessionContainers = document.getElementsByClassName('session-container')
   const hiddenFieldSession = document.getElementById('checkout_session_id')

@@ -1,5 +1,5 @@
 class CartsController < ApplicationController
-  # include DatalayerSupport
+  include DatalayerSupport
   include Cart
   helper_method :cart_items_for_gtm
   skip_before_action :authenticate_user!
