@@ -1,6 +1,6 @@
 <% content_for :head do %>
   <script>
-    document.addEventListener("turbolinks:load", () => {
+    document.addEventListener("DOMContentLoaded", () => {
       Stripe(
         "<%= stripe_public_key %>",
         {

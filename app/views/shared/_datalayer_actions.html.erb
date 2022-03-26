@@ -1,10 +1,10 @@
 <!-- THIS HANDLE DATALAYER ACTIONS THAT ARE LINKED TO THE SUCCESS OF A SERVER EVENT -->
 <script type="text/javascript">
-  document.addEventListener("turbolinks:load", () => {
+  document.addEventListener("DOMContentLoaded", () => {
     const datalayerActions = JSON.parse('<%= session[:datalayer_actions].to_json.html_safe %>');
     window.dataLayer = window.dataLayer || [];
     datalayerActions.forEach(datalayerAction => {
-      if (window['referrer'] != window.location.href || !datalayerAction.event.match(/view/)) {
+      if (document.referrer != window.location.href || !datalayerAction.event.match(/view/)) {
         console.log('pushing to datalayer BE event :', datalayerAction)
         window.dataLayer.push(datalayerAction);
       }
