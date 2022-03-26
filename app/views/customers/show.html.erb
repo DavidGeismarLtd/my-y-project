@@ -5,6 +5,7 @@
     <div class="px-4 py-5 sm:px-6">
       <h3 class="text-2xl leading-6 font-medium text-gray-900">
         <%= I18n.t('views.users.show.heading') %>
+        <%= link_to 'edit', edit_customer_path(current_user) %>
       </h3>
       <p class="mt-1 max-w-2xl text-sm text-gray-500">
         <%= I18n.t('views.users.show.subtitle') %>
