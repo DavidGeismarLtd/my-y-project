@@ -1,4 +1,4 @@
-document.addEventListener("turbolinks:load", function() {
+document.addEventListener("DOMContentLoaded", function() {
   const mobileMenu = document.getElementById("mobile-menu");
   const mobileSubMenus = document.getElementsByClassName('mobile-submenu')
   const mobileSubMenusHeader = document.getElementsByClassName('mobile-submenu-header')

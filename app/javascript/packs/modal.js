@@ -1,4 +1,4 @@
-document.addEventListener("turbolinks:load", () => {
+document.addEventListener("DOMContentLoaded", () => {
   const body = document.body;
   // get elements with class modal-open
   // those elements must implement data-target-id

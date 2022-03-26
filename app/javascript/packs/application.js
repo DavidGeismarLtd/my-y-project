@@ -4,7 +4,6 @@
 // that code so it'll be compiled.
 
 require("@rails/ujs").start()
-require("turbolinks").start()
 require("@rails/activestorage").start()
 require("channels")
 
@@ -34,21 +33,8 @@ require('./buyMeOnScrollProgram');
 require('./datalayer');
 require('./modal');
 require('./cookieBanner')
-require('./referrer')
 
-// global.sendToGTM = function sendToGTM(params){
-//   console.log(process.env.RAILS_ENV)
-//   if (process.env.RAILS_ENV == "production") {
-//     console.log(params)
-//     console.log(datalayer)
-//     window.dataLayer = window.dataLayer || [];
-//     dataLayer.push({ ecommerce: null });
-//     datalayer.push(JSON.parse(params))
-//     console.log(datalayer)
-//   }
-// }
-
-document.addEventListener("turbolinks:load", function (event) {
+document.addEventListener("DOMContentLoaded", function (event) {
   history.scrollRestoration = 'manual'
   // editable images
   new ContentEditable('image').init();

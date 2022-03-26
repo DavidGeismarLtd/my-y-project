@@ -1,4 +1,4 @@
-document.addEventListener("turbolinks:load", () => {
+document.addEventListener("DOMContentLoaded", () => {
   const planRadios = document.getElementsByClassName("plan-radio");
   const plans = document.getElementsByClassName("plan");
 

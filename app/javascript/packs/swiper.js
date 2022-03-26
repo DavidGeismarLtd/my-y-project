@@ -5,7 +5,7 @@ import Swiper, { Pagination, Navigation } from 'swiper';
 // import Swiper and modules styles
 Swiper.use([Navigation])
 Swiper.use([Pagination]);
-document.addEventListener("turbolinks:load", function(event) {
+document.addEventListener("DOMContentLoaded", function(event) {
   const swiper = new Swiper('.swiper', {
     slidesPerView: 1,
     watchOverflow: true,

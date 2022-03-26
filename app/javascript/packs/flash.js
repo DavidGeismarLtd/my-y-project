@@ -1,4 +1,4 @@
-document.addEventListener("turbolinks:load", (event) => {
+document.addEventListener("DOMContentLoaded", (event) => {
   let flash = document.getElementById("flash")
   let removeFlash = () => {
     flash.classList.add('hidden');

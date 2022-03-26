@@ -4,7 +4,7 @@ import AutoList from 'medium-editor-autolist';
 const autolist = new AutoList();
 // get all elements that are editable if we have an admin cookie
 // add at the top right side a save button
-document.addEventListener("turbolinks:load", function(event) {
+document.addEventListener("DOMContentLoaded", function(event) {
   const editor = new MediumEditor('*[data-editablekind="text"]', {
       extensions: {
         'autolist': autolist

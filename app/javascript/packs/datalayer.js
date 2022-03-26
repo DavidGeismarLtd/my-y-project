@@ -5,7 +5,7 @@ const isStagingDemoAccount = () => window.location.host.split('.')[0] == 'demo' 
 
 // this handles datalayer front end event
 // if this is a page reload we dont want to trigger
-document.addEventListener("turbolinks:load", () => {
+document.addEventListener("DOMContentLoaded", () => {
   if ((isProductionEnv() || isStagingDemoAccount()) && !isPageReload()){
     document.querySelectorAll("[datalayer_js_event='click']").forEach(datalayerElement => {
       datalayerElement.addEventListener('click', (event) => {
