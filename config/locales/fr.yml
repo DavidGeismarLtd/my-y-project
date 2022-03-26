@@ -722,7 +722,6 @@ fr:
     customers:
       edit:
         title: Informations Personnelles
-        edit: Modifier
         form:
           info: En soumettant ce formulaire, vous acceptez que vos données soient utilisées par %{account_name} pour afin de vous contacter et de vous proposer nos offres de formation.<br/> <a class='font-bold' href=%{privacy_policy_url}>En savoir plus sur la gestion de vos données et vos droits.</a>
           first_name: Prénom
@@ -733,6 +732,7 @@ fr:
           submit: Sauvegarder
     users:
       show:
+        edit: Modifier
         no_registrations: Vous n'avez pas encore accès à des formations.
         cta_text: 'Accéder'
         heading: Profil
