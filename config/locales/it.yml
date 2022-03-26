@@ -1009,6 +1009,7 @@ it:
         no_invoices: Non hai fatture al momento.
     customers:
       edit:
+        edit: modificare
         title: Informazioni personali
         form:
           info: By submitting this form, you agree that your data may be used by %{account_name} to contact you and offer you our training offers.<br/> <a class='font-bold' href=%{privacy_policy_url}>Learn more about management of your data and your rights.</a>

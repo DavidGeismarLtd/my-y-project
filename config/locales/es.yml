@@ -1008,6 +1008,7 @@ es:
     customers:
       edit:
         title: Informacion personal
+        edit: editar
         form:
           info: Al enviar este formulario, acepta que %{account_name} utilizará sus datos para contactarlo y ofrecerle nuestras ofertas de capacitación.<br/> <a class='font-bold' href=%{privacy_policy_url}>Obtenga más información sobre la administración de sus datos y su derechos.</a>
           first_name: Nombre de pila
