@@ -149,11 +149,48 @@ RSpec.describe 'Direct Buy a program', type: :feature, js: true do
         find('#buy-cta-desktop').click
       end
 
-      it 'ends up on the stripe checkout page' do
+      it 'ends up on the stripe checkout page for the one time payment product' do
         expect(current_url).to match('checkout')
+        expect(page).to have_content('Connexion')
       end
 
       it 'simulates the redirection' do
+        pending
+        allow_any_instance_of(StripeWebhooks::EventsController).to receive(:verify_signature).and_return(nil)
+        VCR.turned_off do
+          response = HTTParty.post(
+            "#{Capybara.app_host}/stripe_webhooks/events",
+            data: stripe_event
+          )
+        end
+
+        # post on events EventsController with payload
+        # redirects to thank_you page
+        # redirect_to
+      end
+    end
+  end
+
+  context 'subscription product' do
+    let(:stripe_price_id) { 'price_1Kc3CxKKjaxwtHS6XdvoUA6I' }
+    let(:stripe_product_id) { 'prod_LIeVTT4atvw4xN' }
+    let(:stripe_checkout_mode) { 'payment' }
+    let(:learning_item) { create(:program, :with_future_start_date_sessions, account: account) }
+    let(:session_ids) { nil }
+    context 'When the signed in user is buying a product' do
+      before do
+        sign_in customer
+        visit product_path(subdomain: 'test-product', id: product.id)
+        find('#buy-cta-desktop').click
+      end
+
+      it 'ends up on the stripe checkout page for the one time payment product' do
+        expect(current_url).to match('checkout')
+        expect(page).to have_content('Connexion')
+      end
+
+      it 'simulates the redirection' do
+        pending
         allow_any_instance_of(StripeWebhooks::EventsController).to receive(:verify_signature).and_return(nil)
         VCR.turned_off do
           response = HTTParty.post(
