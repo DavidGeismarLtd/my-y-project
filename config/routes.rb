@@ -76,7 +76,7 @@ Rails.application.routes.draw do
   get '/switch_locale/:locale', to: 'application#switch_locale', as: :switch_locale
   get '/sso', to: 'single_sign_on#create', as: :sso
   get '/stripe_account_links/generate', to: 'stripe_account_links#generate_link', as: :generate_stripe_account_link
-  resources :users, only: [:destroy]
+  resources :customers, only: [:destroy, :edit, :update]
   resources :tickets, only: :create
   resources :stripe_sessions, only: [:create]
   resources :editable_fields, only: [:update]
@@ -105,7 +105,7 @@ Rails.application.routes.draw do
     resources :invoices, only: [:index, :show]
 
     root to: 'programs#index'
-    get '/profile', to: 'users#show', as: :profile
+    get '/profile', to: 'customers#show', as: :profile
     resources :programs, only: %i[index show]
     get '/thank-you', to: 'static_pages#thank_you', as: :thank_you
     get '/contact', to: 'static_pages#contact', as: :contact

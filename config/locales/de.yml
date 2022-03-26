@@ -1001,6 +1001,7 @@ de:
         trainer: Trainer
     users:
       show:
+        edit: bearbeiten
         no_registrations: Sie haben noch keinen Zugang zum Training.
         cta_text: Zugriff
         heading: Profil
@@ -1014,6 +1015,19 @@ de:
           am %{invoice_date}
         access_catalog: Greifen Sie auf den Schulungskatalog zu
         no_invoices: Sie haben im Moment keine Rechnungen.
+    customers:
+      update:
+        success: Persönliche Infos erfolgreich aktualisiert
+      edit:
+        title: Persönliche Angaben
+        form:
+          info: Durch das Absenden dieses Formulars erklären Sie sich damit einverstanden, dass Ihre Daten von %{account_name} verwendet werden, um Sie zu kontaktieren und Ihnen unsere Schulungsangebote anzubieten.<br/> <a class='font-bold' href=%{privacy_policy_url}>Erfahren Sie mehr über die Verwaltung Ihrer Daten und Ihre Rechte.</a>
+          first_name: Vorname
+          last_name: Name
+          phone_number: Telefon
+          email: Email
+          message: Nachricht
+          submit: Bestätigen Sie
     contact:
       submit: einreichen
       optional: Optional
