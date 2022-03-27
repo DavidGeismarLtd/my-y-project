@@ -1,4 +1,4 @@
-<div class='text-sm'>
+<div class='text-sm hidden xs:block'>
   <% if program.duration_in_hours && program.duration_in_minutes %>
     <% if program.duration_in_hours > 0 && program.duration_in_minutes > 0 %>
       <span class='text-gray-400'><%= program.duration_in_hours %> <%= I18n.t("program_card.duration_unit.#{program_duration_unit_hours(program)}") %></span>

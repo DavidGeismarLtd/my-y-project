@@ -478,7 +478,7 @@ fr:
       hour: heure
       minute: minute
       minutes: minutes
-      short_minutes: min
+      short_minutes: min.
   funnels:
     errors:
       buy_as_admin: "Vous ne pouvez pas acheter de formation en tant qu'administrateur"
