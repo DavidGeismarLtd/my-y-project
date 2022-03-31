@@ -36,9 +36,9 @@
 <% if should_render_datalayer_js %>
   <%= content_for :head do %>
     <script>
+      <%# TODO adapt this to GA4 nomenclature %>
       document.addEventListener("DOMContentLoaded", function(event) {
         dataLayer = dataLayer || [];
-        dataLayer.push({ ecommerce: null });
         dataLayer.push({
           event: 'purchase',
           ecommerce: {

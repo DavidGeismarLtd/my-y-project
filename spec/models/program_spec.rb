@@ -4,24 +4,24 @@
 #
 # Table name: programs
 #
-#  id                        :bigint           not null, primary key
-#  best_seller_tag           :boolean
-#  default_lms_image         :jsonb            not null
-#  description               :text
-#  duration_in_hours         :integer          default(0)
-#  duration_in_minutes       :integer          default(0)
-#  header_video              :string
-#  lms_data                  :jsonb            not null
-#  lms_title                 :string
+#  id                               :bigint           not null, primary key
+#  best_seller_tag                  :boolean
+#  default_lms_image                :jsonb            not null
+#  description                      :text
+#  duration_in_hours                :integer          default(0)
+#  duration_in_minutes              :integer          default(0)
+#  header_video                     :string
+#  lms_data                         :jsonb            not null
+#  lms_title                        :string
 #  only_show_in_available_languages :boolean          default(FALSE)
-#  order                     :integer
-#  publication_status        :string           default("draft")
-#  session_subscription_mode :string           default("unique")
-#  upcoming_date             :date
-#  created_at                :datetime         not null
-#  updated_at                :datetime         not null
-#  account_id                :bigint           not null
-#  author_id                 :bigint
+#  order                            :integer
+#  publication_status               :string           default("draft")
+#  session_subscription_mode        :string           default("unique")
+#  upcoming_date                    :date
+#  created_at                       :datetime         not null
+#  updated_at                       :datetime         not null
+#  account_id                       :bigint           not null
+#  author_id                        :bigint
 #
 # Indexes
 #
@@ -118,7 +118,7 @@ RSpec.describe Program, type: :model do
           'author' => 'test_author@gmail.com',
           'skills' => ['ruby'],
           'elements' => [{
-            '_id': '12378'
+            _id: '12378'
           }]
         }
       )
