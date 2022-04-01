@@ -234,6 +234,7 @@ fr:
       endDate: Date de fin
       argument_ids: Arguments
     program:
+      only_show_in_available_languages: Visible seulement dans les languages disponibles
       best_seller_tag: Tag Meilleure vente
       short_description: Courte description (Max 120 c)
       recommended_programs: Parcours Suggérés

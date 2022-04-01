@@ -192,6 +192,7 @@ de:
       endDate: Endtermin
       argument_ids: Argumente
     program:
+      only_show_in_available_languages: Nur in verfügbaren Sprachen sichtbar
       best_seller_tag: Best seller tag
       short_description: Short description (Max 120 c)
       og_title: UND Titel
