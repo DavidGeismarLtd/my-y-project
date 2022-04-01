@@ -38,9 +38,9 @@ module StripeWebhooks
       stripe_event = StripeEvent.find_by(
         stripe_event_id: event['id']
       )
-      raise EventAlreadyProcessedError, "event_id: #{event['id']}" if stripe_event.present?
+      # raise EventAlreadyProcessedError, "event_id: #{event['id']}" if stripe_event.present?
 
-      stripe_event = StripeEvent.create!(
+      stripe_event ||= StripeEvent.create!(
         account_id: event.data.object.metadata.account_id,
         stripe_event_id: event.id,
         data: event
