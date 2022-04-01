@@ -15,10 +15,10 @@ class PaymentTransactionDashboard < Administrate::BaseDashboard
       searchable_fields: ['email']
     ),
     registrations: Field::HasMany,
-    total_amount_with_tax: Field::String,
-    total_amount_without_tax: Field::String,
-    total_amount_tax: Field::String,
-    total_amount_discount: Field::String,
+    total_amount_with_tax: Field::String.with_options(searchable: false),
+    total_amount_without_tax: Field::String.with_options(searchable: false),
+    total_amount_tax: Field::String.with_options(searchable: false),
+    total_amount_discount: Field::String.with_options(searchable: false),
     invoice: Field::HasOne,
     created_at: Field::DateTime
   }.freeze
