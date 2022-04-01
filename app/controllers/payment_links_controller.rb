@@ -13,7 +13,7 @@ class PaymentLinksController < ApplicationController
       cancel_url: @payment_link.cancel_url,
       success_url: @payment_link.success_url
     ).perform
-    render 'checkouts/checkout', layout: 'payment_links_layout'
+    redirect_to(@stripe_session.url, allow_other_host: true) and return
   end
 
   protected

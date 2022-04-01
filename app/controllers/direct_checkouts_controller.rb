@@ -12,6 +12,7 @@ class DirectCheckoutsController < ApplicationController
       session["direct_buy_#{current_tenant.id}"] = checkout_params.to_a
       begin
         @stripe_session = @checkout.stripe_session
+        redirect_to(@stripe_session.url, allow_other_host: true) and return
       rescue Stripe::APIError => e
         flash[:error] = I18n.t('checkout.errors.stripe.api_error')
         Sentry.capture_exception(e)
@@ -28,7 +29,6 @@ class DirectCheckoutsController < ApplicationController
         redirect_to on_error_path and return
       end
     end
-    render 'checkouts/checkout'
   end
 
   private

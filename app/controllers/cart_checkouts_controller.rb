@@ -10,6 +10,7 @@ class CartCheckoutsController < ApplicationController
     when :ready_to_checkout
       begin
         @stripe_session = @checkout.stripe_session
+        redirect_to(@stripe_session.url, allow_other_host: true) and return
       rescue Stripe::APIError => e
         flash[:error] = I18n.t('checkout.errors.stripe.api_error')
         Sentry.capture_exception(e)

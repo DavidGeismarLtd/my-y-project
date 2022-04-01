@@ -2,8 +2,6 @@
 <html lang="<%= I18n.locale %>" class='h-full'>
   <head>
     <meta charset="UTF-8">
-    <script src="https://js.stripe.com/v3/"></script>
-    <%= javascript_pack_tag 'paymentLinkApp' %>
     <% if Rails.env.production? %>
       <script type="text/javascript">
           (function(c,l,a,r,i,t,y){
