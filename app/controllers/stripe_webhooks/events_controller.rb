@@ -3,6 +3,7 @@
 module StripeWebhooks
   # controller receiving stripe events from webhook
   class EventsController < ApplicationController
+    include StripeSupport
     class UnexpectedEventTypeError < StandardError; end
 
     class EventAlreadyProcessedError < StandardError; end
@@ -50,6 +51,7 @@ module StripeWebhooks
         Rails.logger.info 'Checkout Session was completed successfully!'
         @checkout_session = event.data.object
         user = handle_customer
+        Stripe.api_key = stripe_platform_secret_key(user.account)
         payment_intent = Stripe::PaymentIntent.retrieve(
           @checkout_session.payment_intent,
           { stripe_account: user.account.stripe_account['id'] }
