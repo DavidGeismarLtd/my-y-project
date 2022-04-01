@@ -107,6 +107,8 @@ en:
       font_css_rule: Css rule (font-family)
       font_href: Typo link
     global_config:
+      active_languages_filter: Visible language filters
+      active_skills_filter: Visible skills filters
       google_tag_manager_container_id: GTM container id
       send_customer_confirmation_email: Send customer confirmation email
       maintenance_message: Maintenance message

@@ -120,6 +120,8 @@ it:
       font_css_rule: Regola CSS (famiglia di caratteri)
       font_href: Collegamento di errore di battitura
     global_config:
+      active_languages_filter: Filtri lingua visibili
+      active_skills_filter: Filtri delle abilità visibili
       google_tag_manager_container_id: GTM container id
       send_customer_confirmation_email: Invia email di conferma cliente
       maintenance_message: Messaggio di manutenzione
