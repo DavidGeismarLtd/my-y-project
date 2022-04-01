@@ -175,6 +175,7 @@ en:
       endDate: End date
       argument_ids: Arguments
     program:
+      only_show_in_available_languages: Only visible in available languages
       best_seller_tag: Best seller tag
       short_description: Short description (Max 120 c)
       recommended_programs: Recommended programs

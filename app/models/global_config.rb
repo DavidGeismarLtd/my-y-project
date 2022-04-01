@@ -5,6 +5,8 @@
 # Table name: global_configs
 #
 #  id                               :bigint           not null, primary key
+#  active_languages_filter          :boolean          default(TRUE)
+#  active_skills_filter             :boolean          default(TRUE)
 #  backoffice_language              :string           default("fr")
 #  default_locale                   :string           default("fr")
 #  guest_checkout                   :boolean          default(FALSE)

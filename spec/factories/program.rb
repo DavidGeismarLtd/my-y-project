@@ -15,6 +15,10 @@ FactoryBot.define do
       publication_status { 'published' }
     end
 
+    trait :only_show_in_available_languages do
+      only_show_in_available_languages { true }
+    end
+
     trait :draft do
       publication_status { 'draft' }
     end

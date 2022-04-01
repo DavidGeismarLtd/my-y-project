@@ -7,10 +7,35 @@ RSpec.describe 'Visit catalog', type: :feature do
     create(
       :account,
       :with_active_premium_plan,
-      :with_global_config,
       :with_app_style,
       :with_shop,
       subdomain: 'test-program'
+    )
+  end
+
+  let(:global_config) do
+    create(
+      :global_config,
+      account: account
+    )
+  end
+
+  let(:french) { create(:language, code: 'fr') }
+  let(:english) { create(:language, code: 'en') }
+
+  let!(:global_configs_languages_fr) do
+    create(
+      :global_configs_language,
+      global_config: global_config,
+      language: french
+    )
+  end
+
+  let!(:global_configs_languages_en) do
+    create(
+      :global_configs_language,
+      global_config: global_config,
+      language: english
     )
   end
 
@@ -59,23 +84,85 @@ RSpec.describe 'Visit catalog', type: :feature do
     end
   end
 
-  context 'with published programs each with a product' do
-    it 'displays 5 programs' do
-      create_list(
-        :program,
-        5,
-        :published,
-        :with_product,
-        account: account,
-        author: author
-      )
-      visit '/programs'
-      expect(page).to have_css('.small-card', count: 5)
-      expect(page).to have_content('Formation 1')
-      expect(page).to have_content('Formation 2')
-      expect(page).to have_content('Formation 3')
-      expect(page).to have_content('Formation 4')
-      expect(page).to have_content('Formation 5')
+  context 'with 5 published programs each with a product' do
+    context 'when 5 programs show in all locales' do
+      it 'displays 5 programs' do
+        create_list(
+          :program,
+          5,
+          :published,
+          :with_product,
+          account: account,
+          author: author
+        )
+        visit '/programs'
+        expect(page).to have_css('.small-card', count: 5)
+        expect(page).to have_content('Formation 1')
+        expect(page).to have_content('Formation 2')
+        expect(page).to have_content('Formation 3')
+        expect(page).to have_content('Formation 4')
+        expect(page).to have_content('Formation 5')
+      end
+    end
+
+    context 'when 1 program is not available in the current locale and has only_show_in_available_languages' do
+      let(:program_visible_in_fr) do
+        create(
+          :program,
+          :published,
+          :with_product,
+          :only_show_in_available_languages,
+          account: account,
+          author: author
+        )
+      end
+      it 'displays 4 programs' do
+        create_list(
+          :program,
+          4,
+          :published,
+          :with_product,
+          account: account,
+          author: author
+        )
+        create(
+          :languages_program,
+          program: program_visible_in_fr,
+          language: french
+        )
+        visit 'en/programs'
+        expect(page).to have_css('.small-card', count: 4)
+      end
+    end
+
+    context 'when 1 program set as visible in the current locale and has only_show_in_available_languages' do
+      let(:program_visible_in_fr) do
+        create(
+          :program,
+          :published,
+          :with_product,
+          :only_show_in_available_languages,
+          account: account,
+          author: author
+        )
+      end
+      it 'displays 4 programs' do
+        create_list(
+          :program,
+          4,
+          :published,
+          :with_product,
+          account: account,
+          author: author
+        )
+        create(
+          :languages_program,
+          program: program_visible_in_fr,
+          language: french
+        )
+        visit 'fr/programs'
+        expect(page).to have_css('.small-card', count: 5)
+      end
     end
   end
   # end

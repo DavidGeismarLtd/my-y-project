@@ -201,6 +201,8 @@ ActiveRecord::Schema.define(version: 2022_03_01_083100) do
     t.boolean "send_customer_confirmation_email", default: true
     t.boolean "guest_checkout", default: false
     t.string "google_tag_manager_container_id"
+    t.boolean "active_languages_filter", default: true
+    t.boolean "active_skills_filter", default: true
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
@@ -428,6 +430,7 @@ ActiveRecord::Schema.define(version: 2022_03_01_083100) do
     t.integer "duration_in_minutes", default: 0
     t.boolean "best_seller_tag"
     t.integer "order"
+    t.boolean "only_show_in_available_languages", default: false
     t.index ["account_id"], name: "index_programs_on_account_id"
     t.index ["author_id"], name: "index_programs_on_author_id"
     t.index ["lms_data"], name: "index_programs_on_lms_data", using: :gin
