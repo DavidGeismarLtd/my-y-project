@@ -1,5 +1,7 @@
 class CustomersController < ApplicationController
-  def show; end
+  def show
+    @accessible_registrations = current_user.registrations.access_status_granted
+  end
 
   def destroy
     customer = User.find(params[:id])

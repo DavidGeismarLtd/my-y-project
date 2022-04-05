@@ -328,6 +328,14 @@ fr:
       deprecated: Obsolète
       price_cents: Prix
       price_currency: Devise
+      price_recurring_intervals:
+        day: Jour
+        week: Semaine
+        month: Mois
+        year: Annuel
+      stripe_checkout_modes:
+        payment: À la carte
+        subscription: Abonnement
       publication_statuses:
         published: Publié
         draft: Brouillon
@@ -573,6 +581,11 @@ fr:
   callback_form_submission:
     success: 'Votre message a bien été envoyé à notre équipe, nous reviendrons vers vous rapidement'
   views:
+    price_recurring_interval:
+      short:
+        day: jo.
+        week: sem.
+        month: mo.
     small_card:
       best_seller_tag: Meilleures ventes
     maintenances:

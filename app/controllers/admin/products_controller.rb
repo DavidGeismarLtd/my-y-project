@@ -31,6 +31,10 @@ module Admin
       end
     end
 
+    def show_search_bar?
+      false
+    end
+
     def create
       Mobility.with_locale @translation_locale do
         recommended_product_params = {

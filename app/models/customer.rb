@@ -63,8 +63,10 @@ class Customer < User
     end
   end
 
-  def registration_for_program(program)
-    registrations.joins(:session).where(session: { program_id: program.id }).first
+  def registration_for_product(product)
+    registrations.where(
+      product_id: product.id
+    ).first
   end
 
   def lms_email_alias

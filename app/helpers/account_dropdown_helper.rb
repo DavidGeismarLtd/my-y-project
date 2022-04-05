@@ -3,8 +3,8 @@ module AccountDropdownHelper
     items = []
     if current_user.present?
       if current_user.customer?
-        items << { name: I18n.t('menu.profile'), path: customer_portal_sessions_path,
-                   method: :post }
+        items << { name: I18n.t('menu.profile'), path: profile_path,
+                   method: :get }
       end
       items << { name: I18n.t('menu.logout'), path: destroy_user_session_path, method: :delete }
     else

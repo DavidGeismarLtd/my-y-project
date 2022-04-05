@@ -108,7 +108,7 @@ Rails.application.routes.draw do
     resources :invoices, only: [:index, :show]
 
     root to: 'products#index'
-    get '/profile', to: 'users#show', as: :profile
+    get '/profile', to: 'customers#show', as: :profile
     resources :groups, only: %i[index show]
     resources :products, only: %i[index show]
     get '/thank-you', to: 'static_pages#thank_you', as: :thank_you

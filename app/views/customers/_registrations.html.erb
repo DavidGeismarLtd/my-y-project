@@ -8,7 +8,9 @@
             locals: {
               product: registration.product.decorate,
               cta_text: I18n.t('views.users.show.cta_text'),
-              cta_path:  registration.learning_item.lms_access_url,
+              cta_path: pedagogical_space_path(
+                lms_learning_item_global_id: registration.learning_item.to_global_id.to_s
+              ),
               cta_target: '_blank'
             }
           %>

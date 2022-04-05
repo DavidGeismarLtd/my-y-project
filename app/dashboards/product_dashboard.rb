@@ -73,10 +73,6 @@ class ProductDashboard < Administrate::BaseDashboard
     stripe_checkout_mode
     price
     publication_status
-    user_deactivation_period_in_days
-    only_show_in_available_languages
-    stripe_product_id
-    stripe_price_id
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES

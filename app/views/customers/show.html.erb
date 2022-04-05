@@ -33,7 +33,16 @@
           <dt class="text-sm font-medium text-gray-500">
             <%= I18n.t('views.users.show.invoices') %>
           </dt>
+          <%# TODO reactivate %>
           <%# render 'invoices', invoices: current_user.invoices %>
+        </div>
+        <div class="bg-white px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+          <dt class="text-sm font-medium text-gray-500">
+            <%= I18n.t('views.users.show.subscriptions') %>
+          </dt>
+          <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
+            <%= link_to '-> Gérer vos abonnements et les factures liées', customer_portal_sessions_path, method: :post, class: 'text-bold bg-primary-as-text' %>
+          </dd>
         </div>
         <div class="bg-white px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
           <dt class="text-sm font-medium text-gray-500">

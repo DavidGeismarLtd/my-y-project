@@ -41,7 +41,7 @@ class Product < ApplicationRecord
   include SeoSupport
   include Learnable
   has_many :registrations, dependent: :nullify
-  has_many :languages_products
+  has_many :languages_products, dependent: :destroy
   has_many :languages, through: :languages_products
   has_one :program_through_session, through: :session, class_name: 'Program'
   # handles many to many recommandations

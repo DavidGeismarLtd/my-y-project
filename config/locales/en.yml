@@ -265,6 +265,14 @@ en:
       deprecated: Deprecated
       price_currency: Currency
       price_in_euros: Price
+      price_recurring_intervals:
+        day: Dayly
+        week: Weekly
+        month: Monthly
+        year: Yearly
+      stripe_checkout_modes:
+        payment: One time payment
+        subscription: Subscription
       publication_statuses:
         published: Published
         draft: Draft
@@ -455,6 +463,11 @@ en:
   callback_form_submission:
     success: Your message was successfully sent, we will come back to you shortly
   views:
+    price_recurring_interval:
+      short:
+        day: da.
+        week: we.
+        month: mo.
     small_card:
       best_seller_tag: Best seller
     maintenances:

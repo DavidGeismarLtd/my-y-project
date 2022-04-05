@@ -50,7 +50,7 @@ class ProductDecorator < Draper::Decorator
   end
 
   def price_format_for_subscription
-    "#{humanized_money_with_symbol(price)} per #{price_recurring_interval}"
+    "#{humanized_money_with_symbol(price)} / #{I18n.t("views.price_recurring_interval.short.#{price_recurring_interval}")}"
   end
 
   def session_selectable_price_range

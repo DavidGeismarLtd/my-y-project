@@ -4,9 +4,6 @@ module SeoSupport
   included do
     # no fallback_proc
     translates :slug, type: :string
-    extend FriendlyId
-
-    friendly_id :yunoo_title_with_id, use: %i[scoped mobility], scope: :account_id
 
     translates :meta_description, :og_description, type: :text, fallback_proc: proc {
       ActsAsTenant.current_tenant&.default_locale&.to_sym
@@ -14,6 +11,10 @@ module SeoSupport
     translates :seo_title, :og_title, :og_image, type: :string, fallback_proc: proc {
       ActsAsTenant.current_tenant&.default_locale&.to_sym
     }
+
+    extend FriendlyId
+
+    friendly_id :yunoo_title_with_id, use: %i[scoped mobility], scope: :account_id
   end
   # SEO defaults chosen based on https://www.thoughtshift.co.uk/pimp-my-serp-are-open-graph-og-tags-more-important-than-meta-data/
   def seo_title_with_default

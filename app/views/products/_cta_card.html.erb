@@ -41,7 +41,9 @@
           <div class='mb-4'>
             <%= link_to(
                 I18n.t("views.products.show.access_course"),
-                current_user&.registration_for_product(product)&.session&.lms_access_url,
+                pedagogical_space_path(
+                  lms_learning_item_global_id: current_user&.registration_for_product(product)&.to_global_id.to_s
+                ),
                 class: 'btn btn-primary', target: '_blank'
               ) %>
           </div>

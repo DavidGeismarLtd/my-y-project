@@ -278,6 +278,9 @@ pl:
       yunoo_title: Tytuł Yunoo
       preview_video_url: Podgląd wideo (wbudowany adres URL youtube)
     product:
+      stripe_checkout_modes:
+        payment: À la carte
+        subscription: Abonnement
       price: Cena (w jednostkach)
       deprecated: Przestarzałe
       price_currency: Waluta
@@ -835,6 +838,11 @@ pl:
   callback_form_submission:
     success: Twoja wiadomość została pomyślnie wysłana, wkrótce do Ciebie wrócimy
   views:
+    price_recurring_interval:
+      short:
+        day: dz.
+        week: tyd.
+        month: mie.
     small_card:
       best_seller_tag: Best seller
     maintenances:
