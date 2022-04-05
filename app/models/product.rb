@@ -27,7 +27,7 @@
 #  index_products_on_account_id  (account_id)
 #
 class Product < ApplicationRecord
-  after_save :create_or_update_stripe_product
+  after_save :create_or_update_stripe_product, if: :should_touch_stripe_product?
   DEFAULT_IMG_COVER = 'https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg'
   monetize :price_cents
   acts_as_tenant(:account)
@@ -77,6 +77,10 @@ class Product < ApplicationRecord
     if learning_item.is_a?(Program) && learning_item.session_subscription_mode_unique?
       learning_item.open_for_registrations_session
     end
+  end
+
+  def should_touch_stripe_product?
+    Rails.env.production? || account.subdomain == 'demo'
   end
 
   def categories_for_gtm
@@ -161,7 +165,7 @@ class Product < ApplicationRecord
     else
       create_stripe_product
     end
-    create_stripe_price if any_price_attributes_changed?
+    create_stripe_price if stripe_price_id.nil? ||  any_price_attributes_changed?
   end
 
   def any_price_attributes_changed?

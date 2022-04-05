@@ -13,6 +13,7 @@
 ActiveRecord::Schema.define(version: 2022_04_05_113327) do
 
   # These are extensions that must be enabled in order to support this database
+  enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
 
   create_table "accounts", force: :cascade do |t|
@@ -22,7 +23,7 @@ ActiveRecord::Schema.define(version: 2022_04_05_113327) do
     t.string "subdomain"
     t.integer "account_owner_id"
     t.string "email"
-    t.string "domain", default: "lvh.me"
+    t.string "domain", default: "yunoo.io"
     t.string "status", default: "created"
     t.string "stripe_payment_mode", default: "test"
     t.string "stripe_account_mode", default: "live"
@@ -129,7 +130,7 @@ ActiveRecord::Schema.define(version: 2022_04_05_113327) do
     t.string "last_name"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.string "email", default: "pedagogie@yunoo.com"
+    t.string "email", default: "pedagogie@ecommerce-premium.com"
     t.bigint "account_id", null: false
     t.index ["account_id"], name: "index_authors_on_account_id"
   end
@@ -195,8 +196,8 @@ ActiveRecord::Schema.define(version: 2022_04_05_113327) do
     t.text "learning_company_id_ciphertext"
     t.text "learning_sso_secret_ciphertext"
     t.string "lms_base_url"
-    t.string "backoffice_language", default: "fr"
     t.boolean "maintenance_mode", default: false
+    t.string "backoffice_language", default: "fr"
     t.string "default_locale", default: "fr"
     t.boolean "send_customer_confirmation_email", default: true
     t.boolean "guest_checkout", default: false
@@ -438,10 +439,10 @@ ActiveRecord::Schema.define(version: 2022_04_05_113327) do
     t.string "stripe_checkout_mode", default: "payment"
     t.string "price_recurring_interval"
     t.integer "price_recurring_interval_count"
-    t.integer "order"
-    t.boolean "only_show_in_available_languages", default: false
     t.string "stripe_product_id"
     t.string "stripe_price_id"
+    t.integer "order"
+    t.boolean "only_show_in_available_languages", default: false
     t.index ["account_id"], name: "index_products_on_account_id"
   end
 
@@ -452,6 +453,7 @@ ActiveRecord::Schema.define(version: 2022_04_05_113327) do
     t.datetime "updated_at", precision: 6, null: false
     t.jsonb "lms_data", default: "{}", null: false
     t.bigint "author_id"
+    t.string "publication_status", default: "draft"
     t.date "upcoming_date"
     t.string "session_subscription_mode", default: "unique"
     t.bigint "account_id", null: false
