@@ -51,6 +51,7 @@ class ProductDashboard < Administrate::BaseDashboard
       collection: Product.present_price_recurring_interval
     ),
     deprecated: Field::Boolean,
+    order: Field::Number,
     user_deactivation_period_in_days: Field::Number,
     created_at: Field::DateTime,
     updated_at: Field::DateTime
@@ -63,6 +64,7 @@ class ProductDashboard < Administrate::BaseDashboard
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
     yunoo_title
+    order
     learning_item
     learning_item_type
     stripe_checkout_mode
@@ -74,6 +76,7 @@ class ProductDashboard < Administrate::BaseDashboard
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
+    order
     yunoo_title
     headline
     description

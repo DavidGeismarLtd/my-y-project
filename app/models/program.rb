@@ -4,24 +4,23 @@
 #
 # Table name: programs
 #
-#  id                        :bigint           not null, primary key
-#  best_seller_tag           :boolean
-#  default_lms_image         :jsonb            not null
-#  description               :text
-#  duration_in_hours         :integer          default(0)
-#  duration_in_minutes       :integer          default(0)
-#  header_video              :string
-#  lms_data                  :jsonb            not null
+#  id                               :bigint           not null, primary key
+#  best_seller_tag                  :boolean
+#  default_lms_image                :jsonb            not null
+#  description                      :text
+#  duration_in_hours                :integer          default(0)
+#  duration_in_minutes              :integer          default(0)
+#  header_video                     :string
+#  lms_data                         :jsonb            not null
+#  lms_title                        :string
 #  only_show_in_available_languages :boolean          default(FALSE)
-#  lms_title                 :string
-#  order                     :integer
-#  publication_status        :string           default("draft")
-#  session_subscription_mode :string           default("unique")
-#  upcoming_date             :date
-#  created_at                :datetime         not null
-#  updated_at                :datetime         not null
-#  account_id                :bigint           not null
-#  author_id                 :bigint
+#  publication_status               :string           default("draft")
+#  session_subscription_mode        :string           default("unique")
+#  upcoming_date                    :date
+#  created_at                       :datetime         not null
+#  updated_at                       :datetime         not null
+#  account_id                       :bigint           not null
+#  author_id                        :bigint
 #
 # Indexes
 #
@@ -41,8 +40,6 @@ class Program < ApplicationRecord
   include ProgramSupport::ProgramStatusSupport
   include Lms::Program
   include SkillsSupport
-
-  default_scope { order(order: :asc) }
 
   acts_as_tenant(:account)
   store_accessor :lms_data, :name, :elements

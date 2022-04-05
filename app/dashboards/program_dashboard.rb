@@ -16,7 +16,6 @@ class ProgramDashboard < Administrate::BaseDashboard
     products: Field::HasMany,
     courses_programs: Field::HasMany,
     programs_skills: Field::HasMany,
-    order: Field::Number,
     only_show_in_available_languages: Field::Boolean,
     sessions_with_future_end_date: Field::HasMany.with_options(sort_by: :id, class_name: 'Session'),
     lms_title: Field::String.with_options(searchable: false),
