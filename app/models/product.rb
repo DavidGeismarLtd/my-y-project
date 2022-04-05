@@ -6,6 +6,7 @@
 #  deprecated                       :boolean          default(FALSE)
 #  free                             :boolean          default(FALSE)
 #  learning_item_type               :string
+#  only_show_in_available_languages :boolean          default(FALSE)
 #  order                            :integer
 #  price_cents                      :integer          default(0), not null
 #  price_recurring_interval         :string
@@ -27,7 +28,8 @@ class Product < ApplicationRecord
   DEFAULT_IMG_COVER = 'https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg'
   monetize :price_cents
   acts_as_tenant(:account)
-  default_scope { order(order: :asc) }
+  # TODO: reactivate after migration pass
+  # default_scope { order(order: :asc) }
   belongs_to :account
   include MoneyRails::ActionViewExtension
   include CacheSupport
