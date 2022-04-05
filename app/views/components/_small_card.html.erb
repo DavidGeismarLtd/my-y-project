@@ -4,11 +4,11 @@
     datalayer_js_event: 'click',
     datalayer_params: {
       event: 'select_item',
-      item_category: program.skills.map { |skill| skill.name }.join(', '),
-      item_id: program.id,
-      item_name: program.yunoo_title,
+      # item_category: product.skills.map { |skill| skill.name }.join(', '),
+      item_id: product.id,
+      item_name: product.yunoo_title,
       currency: current_tenant.shop.currency,
-      price: program.active_product&.price_cents,
+      price: product&.price_cents,
       quantity: 1,
       user_id: current_user&.id
     }.to_json

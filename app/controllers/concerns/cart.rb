@@ -20,7 +20,7 @@ module Cart
     @cart_items_for_gtm ||= loaded_cart_items.map do |item|
       {
         item_id: item[:product].id,
-        item_name: item[:product].item.yunoo_title,
+        item_name: item[:product].yunoo_title,
         currency: current_tenant.shop.currency,
         price: item[:product].price_cents,
         quantity: 1

@@ -14,7 +14,7 @@ class CartsController < ApplicationController
     @items_count = cart.count
     flash[:success] = I18n.t(
       'views.cart.show.alert.added_successfully',
-      item_name: product.item.yunoo_title
+      item_name: product.yunoo_title
     )
     redirect_back(fallback_location: root_path)
   end
@@ -27,7 +27,7 @@ class CartsController < ApplicationController
     @items_count = cart.count
     flash[:success] = I18n.t(
       'views.cart.show.alert.removed_successfully',
-      item_name: product.item.yunoo_title
+      item_name: product.yunoo_title
     )
     redirect_to cart_path
   end
