@@ -4,19 +4,8 @@ class FilterProductsService
   end
 
   def perform
-    filtered_products = Product
-                        .visible
-                        .includes([
-                                    { image_cover_attachment: :blob },
-                                    { program: {
-                                      author: { avatar_attachment: :blob }
-                                    } },
-                                    { program: :learning_items_skills },
-                                    { program: :author },
-                                    :image_cover_attachment,
-                                    :languages_products,
-                                    :languages
-                                  ])
+    filtered_products = visible_products
+    filtered_products = filtered_products.where.not(id: unavailable_product_ids_for_current_locale)
 
     if @params[:skill_ids].present?
       skill_ids = Skill.where(slug: @params[:skill_ids]).pluck(:id)
@@ -39,5 +28,31 @@ class FilterProductsService
                                                                              language_ids)
     end
     filtered_products = filtered_products.ordered_by_language(I18n.locale).decorate.uniq
+  end
+
+  def visible_products
+    @visible_products ||= Product
+                          .visible
+                          .includes([
+                                      { image_cover_attachment: :blob },
+                                      { program: {
+                                        author: { avatar_attachment: :blob }
+                                      } },
+                                      { program: :learning_items_skills },
+                                      { program: :author },
+                                      :image_cover_attachment,
+                                      :languages_products,
+                                      :languages
+                                    ])
+  end
+
+  def unavailable_product_ids_for_current_locale
+    current_website_language = Language.find_by_code(I18n.locale)
+    if current_website_language
+      Product.visible.joins(:languages_products)
+             .where.not('languages_products.language_id IN (?)', current_website_language.id)
+             .where(only_show_in_available_languages: true)
+             .pluck(:id)
+    end
   end
 end

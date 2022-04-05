@@ -16,7 +16,6 @@ class ProgramDashboard < Administrate::BaseDashboard
     products: Field::HasMany,
     courses_programs: Field::HasMany,
     programs_skills: Field::HasMany,
-    only_show_in_available_languages: Field::Boolean,
     sessions_with_future_end_date: Field::HasMany.with_options(sort_by: :id, class_name: 'Session'),
     lms_title: Field::String.with_options(searchable: false),
     open_for_registrations_session_presenter: Field::String.with_options(searchable: false),
@@ -35,7 +34,6 @@ class ProgramDashboard < Administrate::BaseDashboard
   COLLECTION_ATTRIBUTES = %i[
     author
     present_session_subscription_mode
-    only_show_in_available_languages
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
@@ -51,7 +49,6 @@ class ProgramDashboard < Administrate::BaseDashboard
     open_for_registrations_session_presenter
     courses_programs
     programs_skills
-    only_show_in_available_languages
     sessions_with_future_end_date
     group_items
   ].freeze
@@ -65,7 +62,6 @@ class ProgramDashboard < Administrate::BaseDashboard
     author
     session_subscription_mode
     recommended_programs
-    only_show_in_available_languages
     groups
   ].freeze
 

@@ -31,6 +31,7 @@ class ProductDashboard < Administrate::BaseDashboard
     stripe_checkout_mode: ImprovedSelectField.with_options(
       collection: Product.present_stripe_checkout_modes_select
     ),
+    only_show_in_available_languages: Field::Boolean,
     meta_description: TextTranslatableField.with_options(searchable: false),
     headline: StringTranslatableField.with_options(searchable: false),
     description: TrixTranslatableField.with_options(searchable: false),
@@ -71,6 +72,7 @@ class ProductDashboard < Administrate::BaseDashboard
     price
     publication_status
     user_deactivation_period_in_days
+    only_show_in_available_languages
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
@@ -98,6 +100,7 @@ class ProductDashboard < Administrate::BaseDashboard
     price
     publication_status
     user_deactivation_period_in_days
+    only_show_in_available_languages
   ].freeze
 
   # FORM_ATTRIBUTES
@@ -124,6 +127,8 @@ class ProductDashboard < Administrate::BaseDashboard
     price_recurring_interval
     publication_status
     user_deactivation_period_in_days
+    order
+    only_show_in_available_languages
   ].freeze
 
   # COLLECTION_FILTERS
