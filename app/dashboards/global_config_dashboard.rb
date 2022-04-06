@@ -23,7 +23,8 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     backoffice_language: Field::Select.with_options(collection: %w[fr en]),
     google_tag_manager_container_id: Field::String,
     active_languages_filter: Field::Boolean,
-    active_skills_filter: Field::Boolean
+    active_skills_filter: Field::Boolean,
+    active_checkout_types_filter: Field::Boolean
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -39,8 +40,6 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     maintenance_mode
     default_locale
     backoffice_language
-    active_languages_filter
-    active_skills_filter
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
@@ -57,6 +56,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     send_customer_confirmation_email
     active_languages_filter
     active_skills_filter
+    active_checkout_types_filter
   ].freeze
 
   # FORM_ATTRIBUTES
@@ -73,6 +73,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     send_customer_confirmation_email
     active_languages_filter
     active_skills_filter
+    active_checkout_types_filter
   ].freeze
 
   # COLLECTION_FILTERS
