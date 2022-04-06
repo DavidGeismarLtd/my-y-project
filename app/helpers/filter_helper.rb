@@ -2,7 +2,11 @@ module FilterHelper
   def filter_active_klass(filter, filter_ids)
     return '' unless filter_ids.present?
 
-    filter_ids.include?(filter.slug) ? 'active' : ''
+    if filter.respond_to?(:slug)
+      filter_ids.include?(filter.slug) ? 'active' : ''
+    else
+      filter_ids.include?(filter) ? 'active' : ''
+    end
   end
 
   def filters_present?
