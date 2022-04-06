@@ -1050,6 +1050,8 @@ it:
         trainer: Allenatore
     users:
       show:
+        handle_subscriptions: '-> Gestisci i tuoi abbonamenti e relative fatture'
+        subscriptions: I tuoi abbonamenti
         edit: modificare
         no_registrations: Non hai ancora accesso alla formazione.
         cta_text: Accesso

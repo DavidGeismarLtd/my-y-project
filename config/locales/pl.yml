@@ -1041,6 +1041,8 @@ pl:
         trainer: Trener
     users:
       show:
+        handle_subscriptions: '-> Zarządzaj swoimi subskrypcjami i powiązanymi fakturami'
+        subscriptions: Twoje subskrypcje
         edit: edytować
         no_registrations: Nie masz jeszcze dostępu do szkoleń.
         cta_text: Dostęp

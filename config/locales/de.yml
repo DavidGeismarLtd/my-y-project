@@ -1056,6 +1056,8 @@ de:
         trainer: Trainer
     users:
       show:
+        handle_subscriptions: '-> Verwalten Sie Ihre Abonnements und zugehörigen Rechnungen'
+        subscriptions: Ihre Abonnements
         edit: bearbeiten
         no_registrations: Sie haben noch keinen Zugang zum Training.
         cta_text: Zugriff

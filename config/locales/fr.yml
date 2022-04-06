@@ -791,6 +791,8 @@ fr:
           submit: Sauvegarder
     users:
       show:
+        handle_subscriptions: '-> Gérer vos abonnements et les factures liées'
+        subscriptions: Vos abonnements
         edit: Modifier
         no_registrations: Vous n'avez pas encore accès à des formations.
         cta_text: 'Accéder'

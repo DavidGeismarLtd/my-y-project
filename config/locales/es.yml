@@ -1050,6 +1050,8 @@ es:
         trainer: Entrenador
     users:
       show:
+        handle_subscriptions: '-> Administre sus suscripciones y facturas relacionadas'
+        subscriptions: tus suscripciones
         edit: editar
         no_registrations: Todavía no tienes acceso a la formación.
         cta_text: Acceso
