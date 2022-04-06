@@ -6,7 +6,7 @@
 class LmsItemRegistrationService
   def initialize(user_id:, learning_item_global_id:, product_id:, payment_transaction_id:)
     @user = User.find(user_id)
-    @payment_transaction = PaymentTransaction.find(payment_transaction_id)
+    @payment_transaction = PaymentTransaction.find_by(id: payment_transaction_id)
     @product = Product.find(product_id)
     @learning_item = GlobalID::Locator.locate learning_item_global_id
   end
@@ -24,7 +24,9 @@ class LmsItemRegistrationService
   end
 
   def registration_params
-    return base_registration_params unless @payment_transaction.stripe_checkout_session['subscription']
+    unless @payment_transaction && @payment_transaction.stripe_checkout_session['subscription']
+      return base_registration_params
+    end
 
     base_registration_params.merge(
       stripe_subscription_id: @payment_transaction.stripe_checkout_session['subscription']
@@ -37,7 +39,7 @@ class LmsItemRegistrationService
       user: @user,
       learning_item: @learning_item,
       product: @product,
-      payment_transaction: @payment_transaction,
+      payment_transaction: @payment_transaction
     }
   end
 end

@@ -1,19 +1,20 @@
 class HandleProductsService < ApplicationService
-  def initialize(product_ids:, user_id:, payment_transaction_id:)
+  # products {learning_item_global_id, product_id}
+  def initialize(products:, user_id:, payment_transaction_id:)
     @user = User.find(user_id)
-    @products = Product.where(id: product_ids.split(','))
+    @products = products
     @payment_transaction_id = payment_transaction_id
   end
 
   def call
-    @products.each do |product|
+    @products.each do |product_learning_item|
       LmsItemRegistrationService.perform(
         user_id: @user.id,
-        learning_item_global_id: product.learning_item_for_registration.to_global_id,
-        product_id: product.id,
+        learning_item_global_id: product_learning_item[:learning_item_global_id],
+        product_id: product_learning_item[:product_id],
         payment_transaction_id: @payment_transaction_id
       )
-
+      product = Product.find(product_learning_item[:product_id])
       next unless product.user_deactivation_period_in_days
 
       @user.account.lms_client.update_user(
@@ -24,6 +25,9 @@ class HandleProductsService < ApplicationService
   end
 
   private
+
+  # def accessible_learning_item
+  # end
 
   def deactivation_date(product)
     (Date.today + product.user_deactivation_period_in_days.days).strftime('%Y-%m-%d')

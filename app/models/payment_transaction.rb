@@ -53,8 +53,9 @@ class PaymentTransaction < ApplicationRecord
 
   def build_products_for_gtm
     products = []
+    product_ids = JSON.parse(stripe_checkout_session['metadata']['products']).pluck(:product_id)
     Product.where(
-      id: stripe_checkout_session['metadata']['product_ids'].split(',')
+      id: product_ids
     ).each do |product|
       products.push({
                       product_title: product.yunoo_title,

@@ -1,31 +1,26 @@
-class LmsRegistrationService
+class LmsRegistrationService < ApplicationService
   def initialize(
     user_id:,
-    session_ids:,
-    group_ids:,
-    product_ids:,
-    user_locale:,
+    products:,
+    locale:,
     payment_transaction_id:
   )
     @user_id = user_id
-    @session_ids = session_ids
-    @product_ids = product_ids
-    @user_locale = user_locale
+    @products = products
+    @locale = locale
     @payment_transaction_id = payment_transaction_id
   end
 
-  def perform
-    LmsUserCreationService.new(
+  def call
+    LmsUserCreationService.call(
       user_id: @user_id,
-      session_ids: @session_ids,
-      group_ids: @group_ids,
-      user_locale: @user_locale
-    ).perform
-
-    HandleProductsService.new(
-      product_ids: @product_ids,
+      products: @products,
+      locale: @locale
+    )
+    HandleProductsService.call(
       user_id: @user_id,
+      products: @products,
       payment_transaction_id: @payment_transaction_id
-    ).perform
+    )
   end
 end

@@ -23,34 +23,22 @@ class OrderFulfillment < ApplicationService
         @payment_transaction.id
       )
     end
-
-    LmsUserCreationService.call(
+    LmsRegistrationService.call(
       user_id: @user.id,
-      session_ids: session_ids,
-      group_ids: group_ids,
-      locale: user_locale
-    )
-
-    HandleProductsService.call(
-      product_ids: product_ids,
+      products: products,
+      locale: user_locale,
       payment_transaction_id: @payment_transaction.id
     )
   end
 
-  def group_ids
-    stripe_metadata['group_ids']
-  end
+  private
 
-  def product_ids
-    stripe_metadata['product_ids']
+  def products
+    @products ||= JSON.parse(stripe_metadata['products']).map(&:with_indifferent_access)
   end
 
   def user_locale
     stripe_metadata['user_locale']
-  end
-
-  def session_ids
-    stripe_metadata['session_ids']
   end
 
   def stripe_metadata

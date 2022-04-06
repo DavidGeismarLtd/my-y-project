@@ -92,21 +92,17 @@ class StripeSessionsCreator
   end
 
   def build_cart_item(item)
-    base = {
-      product: Product.find(item[:product_id])
+    {
+      product: Product.find(item[:product_id]),
+      learning_item: GlobalID::Locator.locate(id: item[:learning_item_global_id])
     }
-    var = if item[:session_id]
-            { session: Session.find(item[:session_id]) }
-          elsif item[:group_id]
-            { group: Group.find(item[:group_id]) }
-          end
-    base.merge(var)
   end
 
   def stripe_line_items
     @stripe_line_items ||= cart_items.map { |item| build_stripe_item(item[:product]) }
   end
 
+  def build_stripe_item(product)
     {
       price: product.stripe_price_id,
       dynamic_tax_rates: dynamic_tax_rates,
@@ -119,10 +115,8 @@ class StripeSessionsCreator
       user_locale: I18n.locale,
       shop_id: @shop.id,
       user_id: @user.id,
-      account_id: @account.id,
-      product_ids: product_ids,
-      group_ids: group_ids,
-      session_ids: session_ids
+      products: @cart.to_json,
+      account_id: @account.id
     }
   end
 
@@ -131,21 +125,7 @@ class StripeSessionsCreator
   end
 
   def product_ids
-    @product_ids ||= cart_items.map do |item|
-      item[:product].id
-    end.join(', ')
-  end
-
-  def group_ids
-    @group_ids ||= cart_items.map do |item|
-      item[:group]&.id
-    end.join(', ')
-  end
-
-  def session_ids
-    @session_ids ||= cart_items.map do |item|
-      item[:session]&.id
-    end.join(', ')
+    @product_ids ||= @cart.pluck(:product_id)
   end
 
   def success_url_with_default

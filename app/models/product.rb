@@ -4,7 +4,6 @@
 #
 #  id                               :bigint           not null, primary key
 #  deprecated                       :boolean          default(FALSE)
-#  free                             :boolean          default(FALSE)
 #  learning_item_type               :string
 #  only_show_in_available_languages :boolean          default(FALSE)
 #  order                            :integer
@@ -48,7 +47,7 @@ class Product < ApplicationRecord
   has_many :recommendable_products_recommended_products, foreign_key: :recommendable_product_id
   has_many :recommended_products, through: :recommendable_products_recommended_products
 
-  enum stripe_checkout_mode: { payment: 'payment', subscription: 'subscription' },
+  enum stripe_checkout_mode: { payment: 'payment', subscription: 'subscription', free: 'free' },
        _prefix: :stripe_checkout_mode
 
   enum price_recurring_interval: { day: 'day', week: 'week', month: 'month', year: 'year' },
@@ -80,6 +79,8 @@ class Product < ApplicationRecord
   end
 
   def should_touch_stripe_product?
+    return false if learning_item_type == 'Session'
+
     Rails.env.production? || account.subdomain == 'demo'
   end
 
@@ -251,6 +252,15 @@ class Product < ApplicationRecord
     return learning_item unless program
 
     program.open_for_registrations_session
+  end
+
+  def learning_item_global_id
+    case learning_item_type
+    when 'Program'
+      program.open_for_registrations_session.to_global_id
+    when 'Group'
+      group.to_global_id
+    end
   end
 
   # Override again the to_param method to provide conditional support for friendly id

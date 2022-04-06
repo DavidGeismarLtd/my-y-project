@@ -36,7 +36,7 @@ module Cart
     @loaded_cart_items ||= cart.map do |item|
       {
         product: Product.find(item[:product_id]),
-        session: Session.find(item[:session_id])
+        learning_item_global_id: GlobalID::Locator.locate(item[:learning_item_global_id])
       }
     end
   end

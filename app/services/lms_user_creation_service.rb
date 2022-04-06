@@ -1,8 +1,9 @@
 class LmsUserCreationService < ApplicationService
-  def initialize(user_id:, session_ids:, group_ids:, locale:)
+  def initialize(user_id:, products:, locale:)
     @user = User.find(user_id)
-    @sessions = Session.where(id: session_ids.split(','))
-    @groups_from_product = Group.where(id: group_ids.split(','))
+    @products = products
+    @sessions_from_products = sessions_from_products
+    @groups_from_product = groups_from_products
     @groups = (find_all_group_automations + @groups_from_product).flatten.uniq
     @locale = locale
   end
@@ -16,9 +17,24 @@ class LmsUserCreationService < ApplicationService
 
   private
 
+  def learning_items_from_products
+    @learning_items_from_products ||=
+      GlobalID::Locator.locate_many @products.pluck(:learning_item_global_id)
+  end
+
+  def sessions_from_products
+    @sessions_from_products ||=
+      learning_items_from_products.select { |learning_item| learning_item.is_a?(Session) }
+  end
+
+  def groups_from_products
+    @groups_from_products ||=
+      learning_items_from_products.select { |learning_item| learning_item.is_a?(Group) }
+  end
+
   def find_all_group_automations
     groups = []
-    @sessions.each do |session|
+    @sessions_from_products.each do |session|
       groups << session.all_group_automations
     end
     groups.flatten.uniq

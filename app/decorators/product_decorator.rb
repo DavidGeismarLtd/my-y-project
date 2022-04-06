@@ -42,21 +42,15 @@ class ProductDecorator < Draper::Decorator
   end
 
   def price_format
+    return 'Gratuit' if stripe_checkout_mode_free?
+
     return price_format_for_subscription if stripe_checkout_mode_subscription?
 
-    return humanized_money_with_symbol(price) unless program&.session_subscription_mode_selectable?
-
-    session_selectable_price_range
+    humanized_money_with_symbol(price)
   end
 
   def price_format_for_subscription
     "#{humanized_money_with_symbol(price)} / #{I18n.t("views.price_recurring_interval.short.#{price_recurring_interval}")}"
-  end
-
-  def session_selectable_price_range
-    return humanized_money_with_symbol(program.starting_price) if program.starting_price == program.max_price
-
-    "#{humanized_money_with_symbol(program.starting_price)} - #{humanized_money_with_symbol(program.max_price)}"
   end
 
   def cta(klasses, html_id, current_cart_has_product)
@@ -94,13 +88,13 @@ class ProductDecorator < Draper::Decorator
   end
 
   def buy_cta_text
+    return I18n.t('views.products.show.free_subscribe_cta') if stripe_checkout_mode_free?
     return I18n.t('views.products.show.subscribe_cta') if stripe_checkout_mode_subscription?
 
     I18n.t('views.products.show.buy_now_cta')
   end
 
   def buy_cta(klasses, html_id)
-    cta_text = program.active_product.free ? "s'inscrire" : I18n.t('views.programs.show.buy_now_cta')
     h.content_tag :div do
       h.link_to(
         buy_cta_text,
@@ -114,18 +108,10 @@ class ProductDecorator < Draper::Decorator
   end
 
   def checkout_params
-    base_params = { product_id: id }
-    return base_params.merge(program_params) if program
-
-    base_params.merge(group_params) if group
-  end
-
-  def program_params
-    { session_id: program.open_for_registrations_session.id }
-  end
-
-  def group_params
-    { group_id: group.id }
+    {
+      product_id: id,
+      learning_item_global_id: learning_item_global_id
+    }
   end
 
   def go_to_cart_cta
