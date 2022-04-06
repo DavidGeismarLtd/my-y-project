@@ -27,10 +27,7 @@ class ProductsController < ApplicationController
                                   :arguments,
                                   :languages,
                                   { program: :session_with_earliest_future_start_date },
-                                  { program: :session_with_earliest_future_end_date },
-                                  { program: :sessions_with_future_end_date_with_products },
-                                  { program: :sessions_with_future_end_date_without_products },
-                                  { program: :future_end_date_session_ordered_by_price_asc }
+                                  { program: :session_with_earliest_future_end_date }
                                 ]).find(params[:id])
 
     @product = @product.decorate
@@ -44,18 +41,9 @@ class ProductsController < ApplicationController
     session["cart_#{current_tenant.id}"]&.pluck('product_id') || []
   end
 
-  def products_from_future_sessions_ids
-    return [] unless @product.program
-
-    @product
-      .program
-      .sessions_with_future_end_date_with_products
-      .pluck(:id)
-  end
-
   def current_cart_has_product?
-    (product_ids_in_cart & (products_from_future_sessions_ids +
-      [@product.id.to_s]).uniq.compact
+    (product_ids_in_cart &
+      [@product.id.to_s].uniq.compact
     ).count.positive?
   end
 

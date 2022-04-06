@@ -18,28 +18,5 @@ module ProgramSupport
           sessions_with_future_end_date.includes(:products)
         end
     end
-
-    def has_direct_product_or_future_sessions_with_product?
-      case session_subscription_mode.to_sym
-      when :unique
-        has_direct_product_with_open_for_registration_session?
-      when :selectable
-        has_direct_product_with_open_for_registration_session? ||
-          has_future_sessions_with_product?
-      end
-    end
-
-    def has_direct_product_with_open_for_registration_session?
-      products.last.present? &&
-        open_for_registrations_session.present?
-    end
-
-    def has_future_sessions_with_product?
-      @future_sessions_with_product ||=
-        case session_subscription_mode.to_sym
-        when :unique, :selectable
-          sessions_with_future_end_date.joins(:products).present?
-        end
-    end
   end
 end

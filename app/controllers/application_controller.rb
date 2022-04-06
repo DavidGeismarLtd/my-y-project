@@ -92,7 +92,7 @@ class ApplicationController < ActionController::Base
 
   def set_skills
     @skills = Skill
-              .joins(learning_items_skills: { program: :products })
+              .joins(learning_items_skills: { program: :product })
               .where(
                 learning_items_skills: { visible: true },
                 products: { publication_status: 'published' }

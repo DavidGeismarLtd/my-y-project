@@ -13,7 +13,6 @@
 #  header_video              :string
 #  lms_data                  :jsonb            not null
 #  lms_title                 :string
-#  order                     :integer
 #  publication_status        :string           default("draft")
 #  session_subscription_mode :string           default("unique")
 #  upcoming_date             :date
@@ -45,7 +44,7 @@ class Program < ApplicationRecord
   store_accessor :lms_data, :name, :elements
   belongs_to :author, optional: true
   belongs_to :account
-  has_many :products, as: :learning_item, dependent: :destroy
+  has_one :product, as: :learning_item, dependent: :destroy
   has_many :group_items, as: :item, dependent: :destroy
   has_many :groups, through: :group_items
   has_many :tickets, dependent: :nullify
@@ -64,7 +63,7 @@ class Program < ApplicationRecord
     future_end_date.order("lms_data ->'endDate' ASC".arel_sql)
   }, class_name: 'Session'
   has_many :future_end_date_session_ordered_by_price_asc, lambda {
-                                                            future_end_date.with_products_by_price_asc
+                                                            future_end_date.with_product_by_price_asc
                                                           }, class_name: 'Session'
   has_many :sessions_with_future_end_date, lambda {
     future_end_date.includes(%i[program arguments])
