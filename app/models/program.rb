@@ -38,7 +38,6 @@ class Program < ApplicationRecord
   include ProgramSupport::AdminPresenters
   include ProgramSupport::SessionSupport
   include ProgramSupport::ProgramStatusSupport
-  include MarketLearningItemSupport
   include Lms::Program
   include SkillsSupport
 
