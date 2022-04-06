@@ -12,6 +12,10 @@ class FilterProductsService
       filtered_products = filtered_products.joins(program: :learning_items_skills).where('skill_id IN (?)', skill_ids)
     end
 
+    if @params[:stripe_checkout_mode_ids].present?
+      filtered_products = filtered_products.where(stripe_checkout_mode: @params[:stripe_checkout_mode_ids])
+    end
+
     if @params[:language_id]
       language_id = Language.friendly.find(@params[:language_id]).id
       filtered_products = filtered_products.joins(:languages_products).where('languages_products.language_id': language_id)

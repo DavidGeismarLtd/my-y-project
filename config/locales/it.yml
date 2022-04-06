@@ -963,6 +963,11 @@ it:
         message: Messaggio
         submit: Confermare
     products:
+    filters:
+      checkout_types:
+        payment: formazione
+        subscription: Abbonamenti
+        free: formazione gratuita
       date:
         starting_from: A partire dal
       price:

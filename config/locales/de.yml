@@ -969,6 +969,10 @@ de:
         message: Nachricht
         submit: Bestätigen Sie
     products:
+      checkout_types:
+        payment: Klassen
+        subscription: Abonnements
+        free: kostenloser Kurs
       date:
         starting_from: Starten der
       price:
