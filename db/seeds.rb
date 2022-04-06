@@ -144,7 +144,7 @@ unless Rails.env.production?
     account.sessions.each do |session|
       Registration.create(
         user_id: Customer.first.id,
-        session_id: session.id
+        learning_item: session
       )
     end
   end
@@ -180,16 +180,12 @@ unless Rails.env.production?
       )
 
       Product.create!(
-        item: program,
+        learning_item: program,
         price: [100, 250.5, 300].sample
       )
     end
 
     account.sessions.limit(3).each do |session|
-      Product.create!(
-        item: session,
-        price: [100, 250.5, 300].sample
-      )
       GroupItem.create!(
         group: Group.order('RANDOM()').first,
         item_type: 'Session',
