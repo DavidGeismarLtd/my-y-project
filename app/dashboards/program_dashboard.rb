@@ -32,6 +32,7 @@ class ProgramDashboard < Administrate::BaseDashboard
   }.freeze
 
   COLLECTION_ATTRIBUTES = %i[
+    lms_title
     author
     present_session_subscription_mode
   ].freeze
@@ -80,6 +81,6 @@ class ProgramDashboard < Administrate::BaseDashboard
   # across all pages of the admin dashboard.
   #
   def display_resource(program)
-    program.lms_title[0..100]
+    "Program : #{program.lms_title[0..100]}"
   end
 end

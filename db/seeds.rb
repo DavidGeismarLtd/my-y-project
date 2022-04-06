@@ -34,7 +34,7 @@ unless Rails.env.production?
   end
 
   price = 100
-  accounts = Rails.env.preview? ? %w[premium] : %w[basic premium]
+  accounts =  %w[demo]
   # create class_method for fr and en
   fr_language = Language.find_by_code('fr')
 
@@ -163,13 +163,6 @@ unless Rails.env.production?
     account.programs.each do |program|
       program.update!(
         session_subscription_mode: %w[unique selectable].sample,
-        publication_status: 'published',
-        upcoming_date: [nil, nil, Date.parse('12/12/2023')].sample,
-        headline: 'random',
-        duration_in_hours: 15,
-        argument_ids: Argument.all.pluck(:id),
-        recommended_program_ids: Program.first(3).pluck(:id),
-        languages: [Language.first]
       )
 
       Ticket.create!(
@@ -257,11 +250,4 @@ unless Rails.env.production?
   main_account.save!
 
   main_account.create_page_and_fields
-
-  # ActsAsTenant.without_tenant do
-  #   ProgramsSkill.find_each do |ps|
-  #     ps.visible = true
-  #     ps.save!
-  #   end
-  # end
 end

@@ -44,6 +44,7 @@ class FilterProductsService
                                       :languages_products,
                                       :languages
                                     ])
+                          .where.not(learning_item_type: 'Session')
   end
 
   def unavailable_product_ids_for_current_locale

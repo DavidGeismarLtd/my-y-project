@@ -3,7 +3,7 @@
     <% if skills.present? && current_tenant.active_skills_filter%>
       <div class="border-b border-gray-200 text-center">
         <div class='text-xl font-bold pb-2'>
-          <%= I18n.t('views.programs.index.filter_by_skill') %>
+          <%= I18n.t('views.products.index.filter_by_skill') %>
         </div>
       </div>
       <div class="max-h-96 overflow-y-auto mt-2">
@@ -15,7 +15,7 @@
     <% if languages.count.positive? && current_tenant.active_languages_filter %>
       <div class="border-b border-gray-200 text-center">
         <div class='text-xl font-bold pb-2'>
-          <%= I18n.t('views.programs.index.filter_by_language') %>
+          <%= I18n.t('views.products.index.filter_by_language') %>
         </div>
       </div>
       <div class="max-h-64 overflow-y-auto mt-2"">

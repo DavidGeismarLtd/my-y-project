@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_04_05_113327) do
+ActiveRecord::Schema.define(version: 2022_04_06_065025) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -186,12 +186,6 @@ ActiveRecord::Schema.define(version: 2022_04_05_113327) do
     t.bigint "account_id", null: false
     t.index ["account_id"], name: "index_editable_fields_on_account_id"
     t.index ["page_id"], name: "index_editable_fields_on_page_id"
-  end
-
-  create_table "faq_items", force: :cascade do |t|
-    t.string "question"
-    t.text "answer"
-    t.integer "position"
   end
 
   create_table "global_configs", force: :cascade do |t|
@@ -436,7 +430,6 @@ ActiveRecord::Schema.define(version: 2022_04_05_113327) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.boolean "deprecated", default: false
-    t.boolean "free", default: false
     t.bigint "account_id"
     t.integer "price_cents", default: 0, null: false
     t.integer "user_deactivation_period_in_days"
@@ -459,6 +452,7 @@ ActiveRecord::Schema.define(version: 2022_04_05_113327) do
     t.datetime "updated_at", precision: 6, null: false
     t.jsonb "lms_data", default: "{}", null: false
     t.bigint "author_id"
+    t.string "publication_status", default: "draft"
     t.date "upcoming_date"
     t.string "session_subscription_mode", default: "unique"
     t.bigint "account_id", null: false
@@ -642,8 +636,6 @@ ActiveRecord::Schema.define(version: 2022_04_05_113327) do
   add_foreign_key "group_items", "accounts"
   add_foreign_key "group_items", "groups"
   add_foreign_key "groups", "accounts"
-  add_foreign_key "groups_subscription_models", "groups"
-  add_foreign_key "groups_subscription_models", "subscription_models"
   add_foreign_key "invoice_items", "invoices"
   add_foreign_key "invoices", "accounts"
   add_foreign_key "invoices", "payment_transactions"

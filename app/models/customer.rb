@@ -53,16 +53,6 @@ class Customer < User
   has_many :programs, through: :registrations
   has_many :groups, through: :registrations
 
-  # validates :lms_email, uniqueness: { scope: :account_id }
-  def is_registered_in_learning_item(product)
-    learning_item = product.learning_item
-    if learning_item.is_a?(Program)
-      programs.pluck(:id).include?(learning_item.id)
-    elsif learning_item.is_a?(Group)
-      groups.pluck(:id).include?(learning_item.id)
-    end
-  end
-
   def registration_for_product(product)
     registrations.where(
       product_id: product.id
