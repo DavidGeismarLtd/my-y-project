@@ -31,6 +31,11 @@ class StaticPagesController < ApplicationController
   end
 
   def thank_you
+    if params[:free_product_id]
+      product = Product.find(params[:free_product_id])
+      registration = Registration.find_by(product_id: product.id, user_id: current_user.id)
+      @accessible_learning_item = registration.learning_item
+    end
     if params[:checkout_session_id]
       payment_transaction = PaymentTransaction.where("stripe_checkout_session ->> 'id' = '#{params[:checkout_session_id]}'")&.first
       @products_for_gtm = payment_transaction ? payment_transaction.build_products_for_gtm : []
