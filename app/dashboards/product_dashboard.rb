@@ -13,7 +13,7 @@ class ProductDashboard < Administrate::BaseDashboard
   ATTRIBUTE_TYPES = {
     # cannot be made searchable ...
     learning_item: Field::Polymorphic.with_options(
-      classes: [Program, Session, Group],
+      classes: [Program, Group],
       order: "lms_data->'name' ASC".arel_sql,
       scope: { session: -> { Session.includes([:program]).future_end_date } }
     ),
@@ -23,7 +23,6 @@ class ProductDashboard < Administrate::BaseDashboard
     price: PriceField.with_options(
       searchable: false
     ),
-    free: Field::Boolean,
     argument_ids: MultipleSelectField.with_options(
       searchable: false,
       display: :description
@@ -73,7 +72,6 @@ class ProductDashboard < Administrate::BaseDashboard
     learning_item_type
     stripe_checkout_mode
     price
-    free
     publication_status
   ].freeze
 
@@ -82,7 +80,6 @@ class ProductDashboard < Administrate::BaseDashboard
   SHOW_PAGE_ATTRIBUTES = %i[
     order
     yunoo_title
-    free
     headline
     description
     short_description
@@ -111,7 +108,6 @@ class ProductDashboard < Administrate::BaseDashboard
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
     yunoo_title
-    free
     headline
     description
     short_description

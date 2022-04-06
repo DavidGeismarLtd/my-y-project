@@ -11,18 +11,9 @@
         <% end %>
       </div>
       <div class="text-color-gradient-bg subtitle-body-large text-4xl font-light mb-10 z-10 mt-4">
-        <% if product.program&.session_subscription_mode_selectable? %>
-          <div class='text-color-gradient-bg mb-4'>
-            <%= product.price_format %> <span class='text-xl absolute'>*</span>
-          </div>
-          <div class='text-sm text-color-gradient-bg'>
-            <span>*</span> <%= I18n.t('views.products.show.indicative_price') %>
-          </div>
-        <% else %>
-          <div class='text-color-gradient-bg'>
-            <%= product.price_format %>
-          </div>
-        <% end %>
+        <div class='text-color-gradient-bg'>
+          <%= product.price_format %>
+        </div>
       </div>
       <div class='z-10 relative mb-10'>
         <% product.arguments.each do |argument| %>
@@ -37,7 +28,7 @@
         <% end %>
       </div>
       <div class="z-10 relative">
-        <% if current_user&.customer? && current_user&.is_registered_in_learning_item(product) %>
+        <% if current_user&.customer? && current_user&.registration_for_product(product) %>
           <div class='mb-4'>
             <%= link_to(
                 I18n.t("views.products.show.access_course"),
