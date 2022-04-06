@@ -673,10 +673,6 @@ ActiveRecord::Schema.define(version: 2022_04_05_113327) do
   add_foreign_key "shops", "accounts"
   add_foreign_key "skills", "accounts"
   add_foreign_key "stripe_events", "accounts"
-  add_foreign_key "subscription_models", "accounts"
-  add_foreign_key "subscriptions", "accounts"
-  add_foreign_key "subscriptions", "subscription_models"
-  add_foreign_key "subscriptions", "users"
   add_foreign_key "tickets", "programs"
   add_foreign_key "tickets", "users"
 end
