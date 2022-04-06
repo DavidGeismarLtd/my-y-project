@@ -279,6 +279,7 @@ pl:
       preview_video_url: Podgląd wideo (wbudowany adres URL youtube)
     product:
       stripe_checkout_modes:
+        free: gratis!
         payment: À la carte
         subscription: Abonnement
       price: Cena (w jednostkach)
@@ -952,7 +953,9 @@ pl:
         email: E-mail
         message: Wiadomość
         submit: Potwierdzać
-    programs:
+    products:
+      subscribe_cta: Subskrybuj
+      free_subscribe_cta: rejestr
       date:
         starting_from: Rozpoczęcie
       price:
@@ -962,6 +965,47 @@ pl:
       index:
         filter_by_language: Filtruj według języka
         filter_by_skill: Filtruj według umiejętności
+        featured_category: "%{category} kursów"
+        featured_language: Kursy w
+        admin:
+          no_programs:
+            subtitle: Przejdź do swojego
+            title: Nie opublikowałeś jeszcze kursu
+            message: Będziesz mógł dostosować wygląd swojej witryny i zaimportować
+              wszystkie swoje kursy z 360Learning.
+        customer:
+          no_programs:
+            subtitle: Nie mamy jeszcze żadnych dostępnych kursów
+            message: Wróć wkrótce, aby odkryć nasze kursy...
+      show:
+        program_duration:
+          hours: '%{hours} h.'
+          minutes: '%{minutes} min'
+        indicative_price: Cena może się różnić w zależności od sesji
+        select_session:
+          label: Proszę wybrać sesję
+          price: Cena £
+          advantages: Promocje
+          add_to_cart: Dodaj do koszyka
+          buy_now_cta: Kup Teraz
+        buy_now_cta: Kup Teraz
+        access_course: Kurs dostępu
+        recommandation: Kolejny kurs, który może Cię zainteresować
+        recommendations: Szkolenia, które mogą Cię zainteresować
+        session_selectable_cta: SESJE OTWARTE
+        callback_cta: Poproś o szczegóły
+        description: W kilku słowach
+        goals: Cele
+        course_modules: Moduły kursu
+        trainer: Trener
+    programs:
+      date:
+        starting_from: Rozpoczęcie
+      price:
+        starting_from: Z
+      next_session_tag: 'Następna sesja :'
+      upcoming_tag: Wkrótce
+      index:
         featured_category: "%{category} kursów"
         featured_language: Kursy w
         admin:

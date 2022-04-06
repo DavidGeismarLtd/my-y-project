@@ -463,6 +463,7 @@ it:
         preview_video_url: Anteprima video (URL incorporato youtube)
       product:
         stripe_checkout_modes:
+          free: gratuità
           payment: À la carte
           subscription: Abonnement
         price: Prezzo (in unità)
@@ -961,7 +962,7 @@ it:
         email: E-mail
         message: Messaggio
         submit: Confermare
-    programs:
+    products:
       date:
         starting_from: A partire dal
       price:
@@ -971,6 +972,49 @@ it:
       index:
         filter_by_language: Filtra per lingua
         filter_by_skill: Filtra per abilità
+        featured_category: "%{category} corsi"
+        featured_language: Corsi in
+        admin:
+          no_programs:
+            subtitle: Per favore, vai al tuo
+            title: Non hai ancora pubblicato un corso
+            message: Potrai personalizzare il design del tuo sito web e importare
+              tutti i tuoi corsi da 360Learning.
+        customer:
+          no_programs:
+            subtitle: Non abbiamo ancora nessun corso disponibile
+            message: Torna presto a scoprire i nostri corsi...
+      show:
+        program_duration:
+          hours: '%{hours} h.'
+          minutes: '%{minutes} min'
+        indicative_price: Il prezzo può variare a seconda della sessione
+        select_session:
+          label: Per favore scegli una sessione
+          price: Prezzo
+          advantages: Speciali
+          add_to_cart: Aggiungi al carrello
+          buy_now_cta: Acquista ora
+        buy_now_cta: Acquista ora
+        free_subscribe_cta: Registrati
+        subscribe_cta: sottoscrivi
+        access_course: Accedi al corso
+        recommendation: Un altro corso che potresti trovare interessante
+        recommendations: Corsi di formazione che potrebbero interessarti
+        session_selectable_cta: SESSIONI APERTE
+        callback_cta: Richiedi dettagli
+        description: In poche parole
+        goals: Obiettivi
+        course_modules: Moduli del corso
+        trainer: Allenatore
+    programs:
+      date:
+        starting_from: A partire dal
+      price:
+        starting_from: A partire dal
+      next_session_tag: 'Prossima sessione:'
+      upcoming_tag: Prossimamente
+      index:
         featured_category: "%{category} corsi"
         featured_language: Corsi in
         admin:
@@ -1063,7 +1107,7 @@ it:
       title_form_in: in
       new: Crea questa traduzione
       edit: Modifica questa traduzione
-    programs:
+    products:
       session_subscription_mode:
         explanations:
           title: Yunoo ti consente di configurare diverse modalità di registrazione

@@ -328,6 +328,7 @@ fr:
       deprecated: Obsolète
       price_cents: Prix
       price_currency: Devise
+      stripe_checkout_mode: Modèle économique
       price_recurring_intervals:
         day: Jour
         week: Semaine
@@ -336,6 +337,7 @@ fr:
       stripe_checkout_modes:
         payment: À la carte
         subscription: Abonnement
+        free: Gratuit
       publication_statuses:
         published: Publié
         draft: Brouillon
@@ -695,6 +697,20 @@ fr:
         message: Message
         submit: Envoyer
     products:
+      index:
+        filter_by_language: 'Filtrer par langues'
+        filter_by_skill: 'Filtrer par compétences'
+        featured_category: 'Formations %{category}'
+        featured_language: 'Formations en'
+        admin:
+          no_programs:
+            subtitle: Rendez-vous dans votre
+            title: Vous n'avez pas encore de formations publiées
+            message: Vous pourrez y personnaliser le design de votre site internet et y importer vos formations depuis 36OLearning.
+        customer:
+          no_programs:
+            subtitle: Il n'y a pas encore de formations disponibles
+            message: Revenez nous voir plus tard pour découvrir les formations proposées.
       show:
         program_duration:
           hours: '%{hours} h.'
@@ -711,6 +727,7 @@ fr:
         access_course: Accéder au cours
         buy_now_cta: Acheter dès maintenant
         subscribe_cta: S'abonner
+        free_subscribe_cta: S'inscrire
         session_selectable_cta: VOIR LES SESSIONS
         callback_cta: Se faire rappeler
         description: Description

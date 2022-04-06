@@ -270,7 +270,9 @@ en:
         week: Weekly
         month: Monthly
         year: Yearly
+      stripe_checkout_mode: Checkout mode
       stripe_checkout_modes:
+        free: Free
         payment: One time payment
         subscription: Subscription
       publication_statuses:
@@ -590,6 +592,7 @@ en:
           buy_now_cta: Buy now
         buy_now_cta: Buy now
         subscribe_cta: Subscribe
+        free_subscribe_cta: register
         recommendation: Another course that you might find interesting
         recommendations: Other courses that you might find interesting
         access_course: Access course
@@ -621,8 +624,6 @@ en:
       next_session_tag: 'Next session : '
       upcoming_tag: Coming soon
       index:
-        filter_by_language: Filter by language
-        filter_by_skill: Filter by skill
         featured_category: '%{category} courses'
         featured_language: 'Courses in'
         admin:
