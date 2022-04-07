@@ -5,9 +5,18 @@ class CreateLanguageProducts < ActiveRecord::Migration[6.1]
       t.references :product, null: false, foreign_key: true
     end
 
+    # transfers data from language_program to languages_products
+    # seems to me that this table should have a primary key
+    # CHECK method active_product
+    # SHould it be in a separate task ?
+    # TODO Drop table language_programs
     ActiveRecord::Base.connection.execute('select * from languages_programs').each do |language_program|
       program = Program.find(language_program['program_id'])
-      product = program.active_product
+      product = Product.find_by(
+        learning_item_id: program.id,
+        learning_item_type: 'Program',
+        deprecated: false
+      )
       if product
         LanguagesProduct.create(
           product_id: product.id,

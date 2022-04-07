@@ -1,9 +1,17 @@
 class MigrateTranslatableFieldsFromProgramToProducts < ActiveRecord::Migration[6.1]
   include ActiveRecord::Sanitization::ClassMethods
+  # This migration translatable fields from the Program table to the Product tables
+  # it is reversible
+  # how do we test it though ?
+  # check if method active_product is still ok because
+  # we went through Program has_many products to Program has_one product
   def up
     ActiveRecord::Base.transaction do
       Program.find_each do |program|
-        product = program.active_product
+        product = Product.find_by(
+          program_id: program.id,
+          deprecated: false
+        )
         if product
           ActiveRecord::Base.connection.execute(
             sanitize_sql_array([
@@ -31,7 +39,10 @@ class MigrateTranslatableFieldsFromProgramToProducts < ActiveRecord::Migration[6
   def down
     ActiveRecord::Base.transaction do
       program.find_each do |program|
-        product = program.active_product
+        product = Product.find_by(
+          program_id: program.id,
+          deprecated: false
+        )
         if product
           ActiveRecord::Base.connection.execute(
             sanitize_sql_array([

@@ -221,7 +221,6 @@ es:
       created_at: Creado en
       updated_at: Actualizado en
       author_id: Autor
-      present_active_product: Precio
       no_available_open_session: No hay ninguna sesión que coincida con el modo que
         seleccionaste
       open_for_registrations_session_presenter: Los clientes se agregarán a la siguiente
@@ -417,7 +416,6 @@ es:
         created_at: Creado en
         updated_at: Actualizado en
         author_id: Autor
-        present_active_product: Precio
         no_available_open_session: No hay ninguna sesión que coincida con el modo
           que seleccionaste
         open_for_registrations_session_presenter: Los clientes se agregarán a la siguiente
@@ -687,7 +685,6 @@ es:
         created_at: Creado en
         updated_at: Actualizado en
         author_id: Autor
-        present_active_product: Precio
         no_available_open_session: No hay ninguna sesión que coincida con el modo
           que seleccionaste
         open_for_registrations_session_presenter: Los clientes se agregarán a la siguiente

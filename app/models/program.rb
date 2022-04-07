@@ -75,10 +75,6 @@ class Program < ApplicationRecord
   validates_numericality_of :duration_in_minutes, greater_than_or_equal_to: 0, less_than_or_equal_to: 60,
                                                   alow_blank: true
 
-  def active_product
-    @active_product ||= products.for_sale.last
-  end
-
   def categories_for_gtm
     visible_programs_skills.map do |program_skill|
       program_skill.skill.yunoo_name

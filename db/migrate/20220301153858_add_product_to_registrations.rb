@@ -5,7 +5,11 @@ class AddProductToRegistrations < ActiveRecord::Migration[6.1]
     Registration.find_each do |registration|
       session =  Session.find(registration.session_id)
       if session
-        product = session.active_product
+        product = Product.find_by(
+          learning_item_type: 'Product',
+          learning_item_id: session.program.id,
+          deprecated: false
+        )
         if product
           registration.product = product
           registration.save(validate: false)

@@ -2,7 +2,11 @@ class MigrateProgramImageCoverToProducts < ActiveRecord::Migration[6.1]
   def up
     ActiveStorage::Attachment.where(record_type: 'Program').each do |active_storage_attachment|
       program = Program.find(active_storage_attachment.record_id)
-      product = program.active_product
+      product = Product.find_by(
+        learning_item_type: 'Program',
+        learning_item_id: program.id,
+        deprecated: false
+      )
       if product
         active_storage_attachment.update(
           record_type: 'Product',

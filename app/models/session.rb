@@ -46,7 +46,7 @@ class Session < ApplicationRecord
   end
 
   def open_for_new_registrations?
-    future_end_date? && (unlimited_user? || !full?) && active_product
+    future_end_date? && (unlimited_user? || !full?)
   end
 
   def all_group_automations

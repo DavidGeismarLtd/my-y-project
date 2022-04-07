@@ -7,11 +7,11 @@ module ProgramSupport
     end
 
     def price
-      active_product&.price || 'NA'
+      product&.price || 'NA'
     end
 
     def price_cents
-      active_product&.price_cents || 'NA'
+      product&.price_cents || 'NA'
     end
   end
 end

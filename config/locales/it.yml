@@ -220,7 +220,6 @@ it:
       created_at: Creato a
       updated_at: Aggiornato a
       author_id: Autore
-      present_active_product: Prezzo
       no_available_open_session: Non ci sono sessioni che corrispondono alla modalità
         selezionata
       open_for_registrations_session_presenter: I clienti verranno aggiunti alla sessione
@@ -411,7 +410,6 @@ it:
         updated_at: Aggiornato a
         author_id: Autore
         present_publication_status: Stato
-        present_active_product: Prezzo
         no_available_open_session: Non ci sono sessioni che corrispondono alla modalità
           selezionata
         open_for_registrations_session_presenter: I clienti verranno aggiunti alla
@@ -684,7 +682,6 @@ it:
         created_at: Creato a
         updated_at: Aggiornato a
         author_id: Autore
-        present_active_product: Prezzo
         no_available_open_session: Non ci sono sessioni che corrispondono alla modalità
           selezionata
         open_for_registrations_session_presenter: I clienti verranno aggiunti alla

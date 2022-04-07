@@ -27,13 +27,5 @@ module ProgramSupport
        #{I18n.t('views.sessions.to')} \
        #{Date.parse(session.endDate).strftime('%d/%m/%Y')}"
     end
-
-    def present_active_product
-      if active_product
-        humanized_money_with_symbol(active_product.price)
-      else
-        'NA'
-      end
-    end
   end
 end

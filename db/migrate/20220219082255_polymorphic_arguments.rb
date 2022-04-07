@@ -3,7 +3,12 @@ class PolymorphicArguments < ActiveRecord::Migration[6.1]
 
   def change
     add_reference :arguments_programs, :argumentable, polymorphic: true, index: true
-    results = ActiveRecord::Base.connection.execute("select * from arguments_programs ")
+
+    # transfers all the data
+    # this data migration can stay here because it does not reference any model
+    # Is it the best way to update the data though
+    # looping and querying
+    results = ActiveRecord::Base.connection.execute("select * from arguments_programs")
 
     query=<<-SQL.squish
       UPDATE arguments_programs

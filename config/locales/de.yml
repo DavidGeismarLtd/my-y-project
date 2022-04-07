@@ -223,7 +223,6 @@ de:
       created_at: Hergestellt in
       updated_at: Aktualisiert am
       author_id: Auto
-      present_active_product: Preis
       no_available_open_session: Es gibt keine Sitzung, die dem ausgewählten Modus
         entspricht
       open_for_registrations_session_presenter: Kunden werden der folgenden Sitzung
@@ -413,7 +412,6 @@ de:
         created_at: Hergestellt in
         updated_at: Aktualisiert am
         author_id: Autor
-        present_active_product: Preis
         no_available_open_session: Es gibt keine Sitzung, die dem ausgewählten Modus
           entspricht
         open_for_registrations_session_presenter: Kunden werden der folgenden Sitzung
@@ -690,7 +688,6 @@ de:
         created_at: Hergestellt in
         updated_at: Aktualisiert am
         author_id: Autor
-        present_active_product: Preis
         no_available_open_session: Es gibt keine Sitzung, die dem ausgewählten Modus
           entspricht
         open_for_registrations_session_presenter: Kunden werden der folgenden Sitzung

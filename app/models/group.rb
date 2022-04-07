@@ -26,10 +26,6 @@ class Group < ApplicationRecord
   has_many :registrations, dependent: :destroy, as: :item
   store_accessor :lms_data, :name, :_id, :parent, :public
 
-  def active_product
-    @active_product ||= products.for_sale.last
-  end
-
   def duration_in_hours
     0
   end

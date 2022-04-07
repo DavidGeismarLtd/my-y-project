@@ -268,7 +268,6 @@ fr:
       created_at: Date de création
       updated_at: Date d'édition
       author_id: Formateur
-      present_active_product: Prix
       session_subscription_modes:
         unique: Session Unique
         selectable: Selectionnable

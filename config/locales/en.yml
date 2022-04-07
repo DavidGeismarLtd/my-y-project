@@ -207,7 +207,6 @@ en:
       created_at: Created at
       updated_at: Updated at
       author_id: Author
-      present_active_product: Price
       no_available_open_session: There are no session that match the mode you selected
       open_for_registrations_session_presenter: Customers will be added to the following session
       session_subscription_modes:

@@ -219,7 +219,6 @@ pl:
       created_at: Utworzono w
       updated_at: Zaktualizowano w
       author_id: Autor
-      present_active_product: Cena £
       no_available_open_session: Nie ma sesji pasującej do wybranego trybu
       open_for_registrations_session_presenter: Klienci zostaną dodani do następnej
         sesji
@@ -412,7 +411,6 @@ pl:
         updated_at: Zaktualizowano w
         author_id: Autor
         present_publication_status: Status
-        present_active_product: Cena £
         no_available_open_session: Nie ma sesji pasującej do wybranego trybu
         open_for_registrations_session_presenter: Klienci zostaną dodani do następnej
           sesji
@@ -680,7 +678,6 @@ pl:
         created_at: Utworzono w
         updated_at: Zaktualizowano w
         author_id: Autor
-        present_active_product: Cena £
         no_available_open_session: Nie ma sesji pasującej do wybranego trybu
         open_for_registrations_session_presenter: Klienci zostaną dodani do następnej
           sesji
