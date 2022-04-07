@@ -31,7 +31,7 @@ module Lms
         skill = find_by_lms_id(lms_id)
         unless skill
           # we only update yunoo_name on create
-          return create!(
+          return create(
             attributes.merge(
               yunoo_name: attributes[:lms_data].name
             )
