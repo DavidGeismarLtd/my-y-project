@@ -30,6 +30,8 @@ jobs:
       STRIPE_PLATFORM_TEST_SECRET_KEY: test_key
       SECRET_KEY_BASE: secret_key_base
       LOCKBOX_MASTER_KEY: 847f8756bad420dbeb1fc17f114d3615d0a073c0be564593ae04f3c9bcee0778
+      FACEBOOK_APP_ID: keybase
+      FACEBOOK_SECRET: secret
     steps:
       - name: Install PostgreSQL
         run: sudo apt-get -yqq install libpq-dev
