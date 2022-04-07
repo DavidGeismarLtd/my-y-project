@@ -14,6 +14,7 @@
 #  learning_item_id           :bigint
 #  payment_transaction_id     :bigint
 #  product_id                 :bigint
+#  session_id                 :bigint           not null
 #  stripe_revokation_event_id :bigint
 #  stripe_subscription_id     :string
 #  user_id                    :bigint           not null
@@ -24,6 +25,8 @@
 #  index_registrations_on_learning_item               (learning_item_type,learning_item_id)
 #  index_registrations_on_payment_transaction_id      (payment_transaction_id)
 #  index_registrations_on_product_id                  (product_id)
+#  index_registrations_on_session_id                  (session_id)
+#  index_registrations_on_session_id_and_user_id      (session_id,user_id) UNIQUE
 #  index_registrations_on_stripe_revokation_event_id  (stripe_revokation_event_id)
 #  index_registrations_on_user_and_learning_item      (learning_item_type,learning_item_id,user_id) UNIQUE
 #  index_registrations_on_user_id                     (user_id)
@@ -31,6 +34,7 @@
 # Foreign Keys
 #
 #  fk_rails_...  (account_id => accounts.id)
+#  fk_rails_...  (session_id => sessions.id)
 #  fk_rails_...  (stripe_revokation_event_id => stripe_events.id)
 #  fk_rails_...  (user_id => users.id)
 #

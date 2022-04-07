@@ -114,8 +114,10 @@ ActiveRecord::Schema.define(version: 2022_04_06_183920) do
 
   create_table "arguments_argumentables", force: :cascade do |t|
     t.bigint "argument_id", null: false
+    t.bigint "program_id", null: false
     t.string "argumentable_type"
     t.bigint "argumentable_id"
+    t.index ["argument_id", "program_id"], name: "index_arguments_argumentables_on_argument_id_and_program_id"
     t.index ["argumentable_type", "argumentable_id"], name: "index_arguments_programs_on_argumentable"
   end
 
@@ -486,6 +488,7 @@ ActiveRecord::Schema.define(version: 2022_04_06_183920) do
   create_table "registrations", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.datetime "closed_at"
+    t.bigint "session_id", null: false
     t.bigint "account_id", null: false
     t.datetime "created_at"
     t.datetime "updated_at"
@@ -503,6 +506,8 @@ ActiveRecord::Schema.define(version: 2022_04_06_183920) do
     t.index ["learning_item_type", "learning_item_id"], name: "index_registrations_on_learning_item"
     t.index ["payment_transaction_id"], name: "index_registrations_on_payment_transaction_id"
     t.index ["product_id"], name: "index_registrations_on_product_id"
+    t.index ["session_id", "user_id"], name: "index_registrations_on_session_id_and_user_id", unique: true
+    t.index ["session_id"], name: "index_registrations_on_session_id"
     t.index ["stripe_revokation_event_id"], name: "index_registrations_on_stripe_revokation_event_id"
     t.index ["user_id"], name: "index_registrations_on_user_id"
   end
@@ -659,6 +664,7 @@ ActiveRecord::Schema.define(version: 2022_04_06_183920) do
   add_foreign_key "programs", "accounts"
   add_foreign_key "programs", "authors"
   add_foreign_key "registrations", "accounts"
+  add_foreign_key "registrations", "sessions"
   add_foreign_key "registrations", "stripe_events", column: "stripe_revokation_event_id"
   add_foreign_key "registrations", "users"
   add_foreign_key "sessions", "accounts"
