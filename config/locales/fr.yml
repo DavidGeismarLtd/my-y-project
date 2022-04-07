@@ -702,7 +702,7 @@ fr:
           subscription: Abonnements
           free: Cours gratuits
       index:
-        filter_by_checkout_type: Nos formations
+        filter_by_checkout_type: Filtrer par offres
         filter_by_language: 'Filtrer par langues'
         filter_by_skill: 'Filtrer par compétences'
         featured_category: 'Formations %{category}'

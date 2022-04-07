@@ -607,7 +607,7 @@ en:
         course_modules: Course modules
         trainer: Trainer
       index:
-        filter_by_checkout_type: Our trainings
+        filter_by_checkout_type: Filter by offers
         filter_by_language: Filter by language
         filter_by_skill: Filter by skill
         featured_category: '%{category} courses'

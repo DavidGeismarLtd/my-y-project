@@ -969,6 +969,7 @@ es:
       next_session_tag: 'Próxima sesión:'
       upcoming_tag: Próximamente
       index:
+        filter_by_checkout_type: filtrar por ofertas
         filter_by_language: Filtrar por idioma
         filter_by_skill: Filtrar por habilidad
         featured_category: " %{category} cursos"

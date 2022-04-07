@@ -977,6 +977,7 @@ de:
       next_session_tag: 'Nächste Sitzung:'
       upcoming_tag: Kommt bald
       index:
+        filter_by_checkout_type: Nach Angeboten filtern
         filter_by_language: Nach Sprache filtern
         filter_by_skill: Nach Fähigkeiten filtern
         featured_category: "%{category} Kurse"
