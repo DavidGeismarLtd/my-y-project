@@ -31,6 +31,27 @@ module Admin
       end
     end
 
+    def index
+      authorize_resource(resource_class)
+      search_term = params[:search].to_s.strip
+      resources = if search_term.present?
+                    scoped_resource_on_search_term(search_term)
+                  else
+                    scoped_resource
+                  end
+      resources = apply_collection_includes(resources)
+      resources = order.apply(resources)
+      resources = resources.page(params[:_page]).per(records_per_page)
+      page = Administrate::Page::Collection.new(dashboard, order: order)
+
+      render locals: {
+        resources: resources,
+        search_term: search_term,
+        page: page,
+        show_search_bar: show_search_bar?
+      }
+    end
+
     def scoped_resource_on_search_term(search_term)
       scoped_resource
         .joins(
@@ -45,7 +66,7 @@ module Admin
     end
 
     def show_search_bar?
-      false
+      true
     end
 
     def create

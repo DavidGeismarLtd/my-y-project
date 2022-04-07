@@ -89,17 +89,23 @@ module Admin
       redirect_to admin_programs_path
     end
 
+    # TODO: should be searchable on search_term
     def scoped_resource_on_search_term(search_term)
-      scoped_resource
-        .joins(
-          :string_translations
-        ).where(
-          'mobility_string_translations.translatable_type': 'Program',
-          'mobility_string_translations.key': 'yunoo_title'
+      programs = scoped_resource.joins(:author)
+      programs.where(
+        ['authors.email ILIKE ?', "%#{search_term}%"]
+      ).or(
+        programs.where(
+          ['authors.first_name ILIKE ?', "%#{search_term}%"]
         )
-        .where(
-          ['mobility_string_translations.value ILIKE ?', "%#{search_term}%"]
+      ).or(
+        programs.where(
+          ['authors.last_name ILIKE ?', "%#{search_term}%"]
         )
+      ).or(
+        programs.where('lms_data ->> :key ILIKE :value',
+                       key: 'name', value: "%#{search_term}%")
+      )
     end
 
     def setup_redirection
