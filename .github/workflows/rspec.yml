@@ -32,6 +32,8 @@ jobs:
       LOCKBOX_MASTER_KEY: 847f8756bad420dbeb1fc17f114d3615d0a073c0be564593ae04f3c9bcee0778
       FACEBOOK_APP_ID: keybase
       FACEBOOK_SECRET: secret
+      GOOGLE_CLIENT_ID: client_id
+      GOOGLE_CLIENT_SECRET: secret
     steps:
       - name: Install PostgreSQL
         run: sudo apt-get -yqq install libpq-dev
