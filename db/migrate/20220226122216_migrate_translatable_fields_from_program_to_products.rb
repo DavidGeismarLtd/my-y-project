@@ -9,7 +9,8 @@ class MigrateTranslatableFieldsFromProgramToProducts < ActiveRecord::Migration[6
     ActiveRecord::Base.transaction do
       Program.find_each do |program|
         product = Product.find_by(
-          program_id: program.id,
+          learning_item_id: program.id,
+          learning_item_type: 'Program',
           deprecated: false
         )
         if product
