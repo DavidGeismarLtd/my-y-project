@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe ProgramsController do
+RSpec.describe ProductsController do
   before { ActsAsTenant.current_tenant = account }
 
   let!(:account) do
@@ -13,11 +13,19 @@ RSpec.describe ProgramsController do
       subdomain: 'app'
     )
   end
-  let!(:program) do
+
+  let(:program) do
     create(
       :program,
+      account: account
+    )
+  end
+  let!(:product) do
+    create(
+      :product,
       :published,
-      :with_product,
+      learning_item: program,
+      account: account,
       yunoo_title_en: 'English name',
       yunoo_title_fr: 'French name'
     )
@@ -30,11 +38,9 @@ RSpec.describe ProgramsController do
 
   describe 'it renders a program', wip: true do
     it 'renders the programs' do
-      get "http://app.lvh.me:3000/programs/#{program.slug}"
+      get "http://app.lvh.me:3000/products/#{product.slug}"
 
-      expect(response.body).to include(program.yunoo_title)
-
-      expect(response.body).to include('dataLayer.push')
+      expect(response.body).to include(product.yunoo_title)
     end
   end
 end

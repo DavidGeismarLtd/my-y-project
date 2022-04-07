@@ -28,28 +28,41 @@ RSpec.describe LmsRegistrationService do
           customer.should_receive(:add_to_groups_on_360).with([])
         end
       end
+
       context 'with one group automation' do
         let(:sessions) { [create(:session, :with_group_item, 1)] }
-        customer.should_receive(:add_to_groups_on_360).with([first_group])
+        it 'works' do
+          customer.should_receive(:add_to_groups_on_360).with([first_group])
+        end
       end
+
       context 'with two group automations' do
         let(:sessions) { create(:session, :with_group_item, 2) }
-        customer.should_receive(:add_to_groups_on_360).with([first_group, second_group])
+        it 'works' do
+          customer.should_receive(:add_to_groups_on_360).with([first_group, second_group])
+        end
       end
     end
     context 'User doesnt have a 360Learning account' do
       let(:customer) { create(:user, :customer, learning_360_id: nil) }
       context 'with no group automations' do
         let(:sessions) { create(:session, 2) }
-        customer.should_receive(:find_or_create_on_360).with(locale, [])
+        it 'works' do
+          customer.should_receive(:find_or_create_on_360).with(locale, [])
+        end
       end
       context 'with one group automation' do
         let(:sessions) { [create(:session, :with_group_item, 1)] }
-        customer.should_receive(:find_or_create_on_360).with(locale, [first_group])
+        it 'works' do
+          customer.should_receive(:find_or_create_on_360).with(locale, [first_group])
+        end
       end
       context 'with two group automations' do
         let(:sessions) { create(:session, :with_group_item, 2) }
-        customer.should_receive(:find_or_create_on_360).with(locale, [first_group, second_group])
+
+        it 'works' do
+          customer.should_receive(:find_or_create_on_360).with(locale, [first_group, second_group])
+        end
       end
     end
   end
