@@ -68,7 +68,7 @@ class Program < ApplicationRecord
   has_many :sessions_with_future_end_date, lambda {
     future_end_date.includes(%i[program arguments])
   }, class_name: 'Session'
-  enum session_subscription_mode: { sliding: 'sliding', unique: 'unique', selectable: 'selectable' },
+  enum session_subscription_mode: { unique: 'unique', selectable: 'selectable' },
        _prefix: :session_subscription_mode
 
   validates_numericality_of :duration_in_hours, greater_than_or_equal_to: 0, allow_blank: true

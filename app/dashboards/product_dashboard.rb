@@ -107,6 +107,8 @@ class ProductDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
+    learning_item
+    publication_status
     yunoo_title
     headline
     description
@@ -120,12 +122,10 @@ class ProductDashboard < Administrate::BaseDashboard
     header_video
     recommended_products
     argument_ids
-    learning_item
     stripe_checkout_mode
     price
     price_recurring_interval_count
     price_recurring_interval
-    publication_status
     user_deactivation_period_in_days
     order
     only_show_in_available_languages

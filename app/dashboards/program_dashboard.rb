@@ -15,7 +15,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     ),
     products: Field::HasMany,
     courses_programs: Field::HasMany,
-    programs_skills: Field::HasMany,
+    learning_items_skills: Field::HasMany,
     sessions_with_future_end_date: Field::HasMany.with_options(sort_by: :id, class_name: 'Session'),
     lms_title: Field::String.with_options(searchable: false),
     open_for_registrations_session_presenter: Field::String.with_options(searchable: false),
@@ -49,7 +49,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     present_session_subscription_mode
     open_for_registrations_session_presenter
     courses_programs
-    programs_skills
+    learning_items_skills
     sessions_with_future_end_date
     group_items
   ].freeze
