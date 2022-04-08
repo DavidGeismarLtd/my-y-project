@@ -34,7 +34,7 @@ RSpec.feature 'admin functionality' do
   describe 'admin loggin in' do
     let!(:shop) { create(:shop, account: account) }
     let!(:program) { create(:program, :with_product, account: account) }
-    let!(:products) { program.products }
+    let!(:products) { program.product }
     let!(:group) { create(:group, account: account) }
     let!(:group_item) { create(:group_item, account: account, group: group, item: program) }
     let(:admin) do
@@ -44,7 +44,8 @@ RSpec.feature 'admin functionality' do
     scenario 'admin logs in' do
       admin_can_login
       admin_visits_programs_page
-      admin_visits_group_automation
+      # NOTE: Should this be disabled?
+      # admin_visits_group_automation
       admin_visits_products_page
       admin_visits_facilitators_page
       admin_visits_selling_points_page
