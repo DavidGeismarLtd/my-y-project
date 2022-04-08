@@ -108,7 +108,6 @@ RSpec.describe 'Visit catalog', type: :feature do
           :program,
           :published,
           :with_product,
-          :only_show_in_available_languages,
           account: account,
           author: author
         )
