@@ -1,7 +1,7 @@
 FactoryBot.define do
-  factory :programs_skill do
+  factory :learning_items_skill do
     association :account
-    association :program
+    association :learning_item
     association :skill
   end
 end
