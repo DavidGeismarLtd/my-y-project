@@ -85,14 +85,13 @@ RSpec.describe 'Visit catalog', type: :feature do
     context 'when 5 products show in all locales' do
       it 'displays 5 products' do
         create_list(
-          :program,
+          :product,
           5,
           :published,
-          :with_product,
-          account: account,
-          author: author
+          :with_program,
+          account: account
         )
-        visit '/programs'
+        visit '/products'
         expect(page).to have_css('.small-card', count: 5)
         expect(page).to have_content('Formation 1')
         expect(page).to have_content('Formation 2')
@@ -103,60 +102,58 @@ RSpec.describe 'Visit catalog', type: :feature do
     end
 
     context 'when 1 product is not available in the current locale and has only_show_in_available_languages' do
-      let(:program_visible_in_fr) do
+      let(:product_visible_in_fr) do
         create(
-          :program,
+          :product,
           :published,
-          :with_product,
-          account: account,
-          author: author
+          :with_program,
+          only_show_in_available_languages: true,
+          account: account
         )
       end
-      it 'displays 4 programs' do
+      it 'displays 4 products' do
         create_list(
-          :program,
+          :product,
           4,
           :published,
-          :with_product,
-          account: account,
-          author: author
+          :with_program,
+          account: account
         )
         create(
-          :languages_program,
-          program: program_visible_in_fr,
+          :languages_product,
+          product: product_visible_in_fr,
           language: french
         )
-        visit 'en/programs'
+        visit 'en/products'
         expect(page).to have_css('.small-card', count: 4)
       end
     end
 
-    context 'when 1 program set as visible in the current locale and has only_show_in_available_languages' do
-      let(:program_visible_in_fr) do
+    context 'when 1 product set as visible in the current locale and has only_show_in_available_languages' do
+      let(:product_visible_in_fr) do
         create(
-          :program,
+          :product,
           :published,
-          :with_product,
-          :only_show_in_available_languages,
-          account: account,
-          author: author
+          :with_program,
+          only_show_in_available_languages: true,
+          account: account
         )
       end
-      it 'displays 4 programs' do
+
+      it 'displays 5 products' do
         create_list(
-          :program,
+          :product,
           4,
           :published,
-          :with_product,
-          account: account,
-          author: author
+          :with_program,
+          account: account
         )
         create(
-          :languages_program,
-          program: program_visible_in_fr,
+          :languages_product,
+          product: product_visible_in_fr,
           language: french
         )
-        visit 'fr/programs'
+        visit 'fr/products'
         expect(page).to have_css('.small-card', count: 5)
       end
     end

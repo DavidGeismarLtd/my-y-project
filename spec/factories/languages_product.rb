@@ -1,6 +1,6 @@
 FactoryBot.define do
-  factory :languages_program do
+  factory :languages_product do
     association :language
-    association :program
+    association :product
   end
 end
