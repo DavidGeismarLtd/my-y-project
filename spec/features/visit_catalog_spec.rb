@@ -56,7 +56,7 @@ RSpec.describe 'Visit catalog', type: :feature do
   end
 
   context 'with published products' do
-    it 'displays 5 programs' do
+    it 'displays 5 products' do
       create_list(
         :product,
         5,
@@ -69,7 +69,7 @@ RSpec.describe 'Visit catalog', type: :feature do
   end
 
   context 'with draft products' do
-    it 'displays 0 programs' do
+    it 'displays 0 products' do
       create_list(
         :product,
         5,
@@ -81,9 +81,9 @@ RSpec.describe 'Visit catalog', type: :feature do
     end
   end
 
-  context 'with 5 published programs each with a product' do
-    context 'when 5 programs show in all locales' do
-      it 'displays 5 programs' do
+  context 'with 5 published products each with a learning_item' do
+    context 'when 5 products show in all locales' do
+      it 'displays 5 products' do
         create_list(
           :program,
           5,
@@ -102,7 +102,7 @@ RSpec.describe 'Visit catalog', type: :feature do
       end
     end
 
-    context 'when 1 program is not available in the current locale and has only_show_in_available_languages' do
+    context 'when 1 product is not available in the current locale and has only_show_in_available_languages' do
       let(:program_visible_in_fr) do
         create(
           :program,

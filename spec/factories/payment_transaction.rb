@@ -15,7 +15,7 @@ FactoryBot.define do
           'shop_id' => '3',
           'user_id' => '975',
           'account_id' => '28',
-          'product_ids' => '12',
+          'products' => '[]',
           'session_ids' => '10248',
           'group_ids' => '',
           'user_locale' => 'en'
