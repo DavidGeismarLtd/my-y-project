@@ -1,7 +1,7 @@
 require 'rails_helper'
 
 RSpec.describe HandleProductsService do
-  describe '.perform' do
+  describe '.call' do
     let(:account) { create(:account, :with_global_config) }
     let(:shop) { create(:shop, account: account) }
     let(:customer) { create(:user, learning_360_id: 'random_360_id', account: account) }
@@ -12,16 +12,16 @@ RSpec.describe HandleProductsService do
     end
     let(:session) { create(:session, program: program, account: account) }
     let(:group) { create(:group, account: account) }
-    let(:product_ids) { product_ids }
+    # let(:products_learning_items) { products_learning_items }
     let(:stripe_event) { create(:stripe_event, account: account) }
     let(:payment_transaction) do
       create(:payment_transaction, account: account, stripe_event: stripe_event, user: customer, shop: shop)
     end
 
     subject do
-      HandleProductsService.new(
+      HandleProductsService.call(
         user_id: customer.id,
-        product_ids: product_ids,
+        products: products_learning_items,
         payment_transaction_id: payment_transaction.id
       )
     end
@@ -31,75 +31,108 @@ RSpec.describe HandleProductsService do
 
     context 'with one product' do
       let(:product) { create(:product, learning_item: program, account: account) }
-      let(:product_ids) { [product.id] }
+      let(:products_learning_items) do
+        [
+          product_id: product.id,
+          learning_item_global_id: open_session_for_program.to_global_id.to_s
+        ]
+      end
       it 'calls item registration service once' do
         expect(LmsItemRegistrationService).to receive(:perform).once.with(
           user_id: customer.id,
-          learning_item_global_id: anything,
+          learning_item_global_id: open_session_for_program.to_global_id.to_s,
           product_id: product.id,
           payment_transaction_id: payment_transaction.id
         )
-        subject.perform
+        subject
       end
     end
     context 'with two products' do
       let(:product_1) { create(:product, learning_item: program, account: account) }
       let(:product_2) { create(:product, learning_item: program, account: account) }
-      let(:product_ids) { [product_1.id, product_2.id] }
+      let(:products_learning_items) do
+        [{
+          product_id: product_1.id,
+          learning_item_global_id: open_session_for_program.to_global_id.to_s
+        }, {
+          product_id: product_2.id,
+          learning_item_global_id: open_session_for_program.to_global_id.to_s
+        }]
+      end
       it 'calls item registration service twice' do
         expect(LmsItemRegistrationService).to receive(:perform).twice
-        subject.perform
+        subject
       end
     end
 
     context 'with one product associated to a group' do
       let(:product_group) { create(:product, learning_item: group, account: account) }
-      let(:product_ids) { [product_group.id] }
+      let(:products_learning_items) do
+        [{
+          product_id: product_group.id,
+          learning_item_global_id: group.to_global_id.to_s
+        }]
+      end
       it 'calls item registration service with the right group item_global_id' do
         expect(LmsItemRegistrationService).to receive(:perform).with({
-                                                                       learning_item_global_id: anything,
+                                                                       learning_item_global_id: group.to_global_id.to_s,
                                                                        user_id: customer.id,
                                                                        product_id: product_group.id,
                                                                        payment_transaction_id: payment_transaction.id
                                                                      })
-        subject.perform
+        subject
       end
     end
     context 'with one product associated to a program' do
       let(:product_program) { create(:product, learning_item: program, account: account) }
-      let(:product_ids) { [product_program.id] }
+      let(:products_learning_items) do
+        [{
+          product_id: product_program.id,
+          learning_item_global_id: open_session_for_program.to_global_id.to_s
+        }]
+      end
       it 'calls item registration service with the right session item_global_id' do
         expect(LmsItemRegistrationService).to receive(:perform).with({
-                                                                       learning_item_global_id: open_session_for_program.to_global_id,
+                                                                       learning_item_global_id: open_session_for_program.to_global_id.to_s,
                                                                        user_id: customer.id,
                                                                        product_id: product_program.id,
                                                                        payment_transaction_id: payment_transaction.id
                                                                      })
-        subject.perform
+        subject
       end
     end
     context 'with one product associated to a session' do
       let(:product_session) { create(:product, learning_item: session, account: account) }
-      let(:product_ids) { [product_session.id] }
+      let(:products_learning_items) do
+        [{
+          product_id: product_session.id,
+          learning_item_global_id: session.to_global_id.to_s
+        }]
+      end
       it 'calls item registration service with the right session item_global_id' do
         expect(LmsItemRegistrationService).to receive(:perform).with({
-                                                                       learning_item_global_id: session.to_global_id,
+                                                                       learning_item_global_id: session.to_global_id.to_s,
                                                                        user_id: customer.id,
                                                                        product_id: product_session.id,
                                                                        payment_transaction_id: payment_transaction.id
                                                                      })
-        subject.perform
+        subject
       end
     end
 
     context 'with a product with a deactivation user date' do
       let(:product) { create(:product, learning_item: program, account: account) }
-      let(:product_ids) { [product.id] }
+      let(:products_learning_items) do
+        [{
+          product_id: product.id,
+          learning_item_global_id: open_session_for_program.to_global_id.to_s
+        }]
+      end
       it 'calls update user with the right deactivation date' do
         allow(LmsItemRegistrationService).to receive(:perform).and_return(nil)
         expect_any_instance_of(Learning360::Client).to receive(:update_user).with('random_360_id',
                                                                                   { toDeactivateAt: (Date.today + 30.days).strftime('%Y-%m-%d') })
-        subject.perform
+        subject
       end
     end
   end
