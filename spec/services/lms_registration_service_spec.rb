@@ -1,7 +1,7 @@
 require 'rails_helper'
 
 RSpec.describe LmsRegistrationService do
-  describe '.perform' do
+  describe '.call' do
     let(:customer) { customer }
     let(:payment_transaction) { create(:payment_transaction) }
     let(:user_locale) { :en }

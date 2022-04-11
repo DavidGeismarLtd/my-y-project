@@ -3,7 +3,7 @@
 # Post successfull checkout
 # user is created on 360Learning
 # user is added to sessions and groups and 360Learning
-class LmsItemRegistrationService
+class LmsItemRegistrationService < ApplicationService
   def initialize(user_id:, learning_item_global_id:, product_id:, payment_transaction_id:)
     @user = User.find(user_id)
     @payment_transaction = PaymentTransaction.find_by(id: payment_transaction_id)
@@ -11,11 +11,7 @@ class LmsItemRegistrationService
     @learning_item = GlobalID::Locator.locate learning_item_global_id
   end
 
-  def self.perform(**args)
-    new(**args).perform
-  end
-
-  def perform
+  def call
     Registration.create!(
       registration_params
     ).tap do |registration|

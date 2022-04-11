@@ -8,7 +8,7 @@ class HandleProductsService < ApplicationService
 
   def call
     @products.each do |product_learning_item|
-      LmsItemRegistrationService.perform(
+      LmsItemRegistrationService.call(
         user_id: @user.id,
         learning_item_global_id: product_learning_item[:learning_item_global_id],
         product_id: product_learning_item[:product_id],
