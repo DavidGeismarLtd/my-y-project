@@ -52,7 +52,7 @@ class ProductDashboard < Administrate::BaseDashboard
       collection: Product.present_price_recurring_interval
     ),
     order: Field::Number,
-    user_deactivation_period_in_days: Field::Number,
+    # user_deactivation_period_in_days: Field::Number,
     created_at: Field::DateTime,
     updated_at: Field::DateTime
   }.freeze
@@ -95,7 +95,6 @@ class ProductDashboard < Administrate::BaseDashboard
     price_recurring_interval
     price
     publication_status
-    user_deactivation_period_in_days
     only_show_in_available_languages
   ].freeze
 
@@ -108,7 +107,6 @@ class ProductDashboard < Administrate::BaseDashboard
     stripe_checkout_mode
     price
     price_recurring_interval
-    user_deactivation_period_in_days
     yunoo_title
     headline
     description
