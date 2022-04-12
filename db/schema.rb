@@ -440,7 +440,6 @@ ActiveRecord::Schema.define(version: 2022_04_06_183920) do
     t.string "stripe_pricing"
     t.string "stripe_checkout_mode", default: "payment"
     t.string "price_recurring_interval"
-    t.integer "price_recurring_interval_count"
     t.string "stripe_product_id"
     t.string "stripe_price_id"
     t.integer "order"

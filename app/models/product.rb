@@ -9,7 +9,6 @@
 #  order                            :integer
 #  price_cents                      :integer          default(0), not null
 #  price_recurring_interval         :string
-#  price_recurring_interval_count   :integer
 #  publication_status               :string           default("draft")
 #  stripe_checkout_mode             :string           default("payment")
 #  stripe_pricing                   :string
@@ -172,7 +171,6 @@ class Product < ApplicationRecord
   def any_price_attributes_changed?
     saved_change_to_price_cents? ||
       saved_change_to_price_recurring_interval? ||
-      saved_change_to_price_recurring_interval_count? ||
       saved_change_to_stripe_checkout_mode?
   end
 
