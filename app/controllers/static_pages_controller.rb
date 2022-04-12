@@ -10,7 +10,7 @@ class StaticPagesController < ApplicationController
   ].freeze
 
   skip_before_action :authenticate_user!
-  before_action :set_page, :set_editable_fields, only: STANDARD_EDITABLE_PAGES + %i[thank_you contact]
+  before_action :set_page, :set_editable_fields, only: STANDARD_EDITABLE_PAGES + %i[contact]
   include Cart
 
   STANDARD_EDITABLE_PAGES.each do |page_name|
@@ -41,10 +41,6 @@ class StaticPagesController < ApplicationController
       @products_for_gtm = payment_transaction ? payment_transaction.build_products_for_gtm : []
       @accessible_learning_item = payment_transaction.registrations.last.learning_item
     end
-    @editables =
-      EditableFieldsCollection.new(
-        value: @editable_fields
-      )
     empty_cart
   end
 
