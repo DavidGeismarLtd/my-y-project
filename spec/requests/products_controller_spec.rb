@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe ProductsController do
+RSpec.describe ProductsController, type: :request do
   before { ActsAsTenant.current_tenant = account }
 
   let!(:account) do
