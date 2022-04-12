@@ -48,11 +48,9 @@ class ProductDashboard < Administrate::BaseDashboard
     publication_status: ImprovedSelectField.with_options(
       collection: Product.present_publication_status_select
     ),
-    price_recurring_interval_count: Field::Number,
     price_recurring_interval: ImprovedSelectField.with_options(
       collection: Product.present_price_recurring_interval
     ),
-    deprecated: Field::Boolean,
     order: Field::Number,
     user_deactivation_period_in_days: Field::Number,
     created_at: Field::DateTime,
@@ -94,7 +92,6 @@ class ProductDashboard < Administrate::BaseDashboard
     learning_item
     learning_item_type
     stripe_checkout_mode
-    price_recurring_interval_count
     price_recurring_interval
     price
     publication_status
@@ -108,6 +105,10 @@ class ProductDashboard < Administrate::BaseDashboard
   FORM_ATTRIBUTES = %i[
     learning_item
     publication_status
+    stripe_checkout_mode
+    price
+    price_recurring_interval
+    user_deactivation_period_in_days
     yunoo_title
     headline
     description
@@ -121,11 +122,6 @@ class ProductDashboard < Administrate::BaseDashboard
     header_video
     recommended_products
     argument_ids
-    stripe_checkout_mode
-    price
-    price_recurring_interval_count
-    price_recurring_interval
-    user_deactivation_period_in_days
     order
     only_show_in_available_languages
   ].freeze
