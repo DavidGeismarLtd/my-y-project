@@ -849,6 +849,7 @@ es:
         week: sem.
         month: me.
     small_card:
+      free: curso gratis
       best_seller_tag: Best seller
     maintenances:
       show:

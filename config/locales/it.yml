@@ -849,6 +849,7 @@ it:
         week: set.
         month: me.
     small_card:
+      free: gratuità
       best_seller_tag: Best seller
     maintenances:
       show:

@@ -37,7 +37,7 @@ class ProductDashboard < Administrate::BaseDashboard
     headline: StringTranslatableField.with_options(searchable: false),
     description: TrixTranslatableField.with_options(searchable: false),
     short_description: StringTranslatableField.with_options(searchable: false),
-    best_seller_tag: Field::Boolean,
+    # best_seller_tag: Field::Boolean,
     goals: TrixTranslatableField,
     og_title: StringTranslatableField.with_options(searchable: false),
     og_description: TextTranslatableField.with_options(searchable: false),
@@ -66,7 +66,6 @@ class ProductDashboard < Administrate::BaseDashboard
     yunoo_title
     order
     learning_item
-    learning_item_type
     stripe_checkout_mode
     price
     publication_status

@@ -322,7 +322,7 @@ fr:
       yunoo_title: Titre Yunoo
       preview_video_url: Preview vidéo (URL embed youtube ou vimeo)
     product:
-      price_recurring_interval: Intervale de facturation
+      price_recurring_interval: Intervalle de facturation
       yunoo_title: Titre Yunoo
       headline: Accroche
       short_description: Courte description
@@ -602,6 +602,7 @@ fr:
         week: sem.
         month: mo.
     small_card:
+      free: Gratuit
       best_seller_tag: Meilleures ventes
     maintenances:
       show:

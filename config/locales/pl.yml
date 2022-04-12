@@ -842,6 +842,7 @@ pl:
         week: tyd.
         month: mie.
     small_card:
+      free: darmowy kurs
       best_seller_tag: Best seller
     maintenances:
       show:

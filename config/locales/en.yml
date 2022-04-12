@@ -470,6 +470,7 @@ en:
         week: we.
         month: mo.
     small_card:
+      free: Free
       best_seller_tag: Best seller
     maintenances:
       show:
