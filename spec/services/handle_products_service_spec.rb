@@ -38,7 +38,7 @@ RSpec.describe HandleProductsService do
         ]
       end
       it 'calls item registration service once' do
-        expect(LmsItemRegistrationService).to receive(:perform).once.with(
+        expect(LmsItemRegistrationService).to receive(:call).once.with(
           user_id: customer.id,
           learning_item_global_id: open_session_for_program.to_global_id.to_s,
           product_id: product.id,
@@ -60,7 +60,7 @@ RSpec.describe HandleProductsService do
         }]
       end
       it 'calls item registration service twice' do
-        expect(LmsItemRegistrationService).to receive(:perform).twice
+        expect(LmsItemRegistrationService).to receive(:call).twice
         subject
       end
     end
@@ -74,12 +74,12 @@ RSpec.describe HandleProductsService do
         }]
       end
       it 'calls item registration service with the right group item_global_id' do
-        expect(LmsItemRegistrationService).to receive(:perform).with({
-                                                                       learning_item_global_id: group.to_global_id.to_s,
-                                                                       user_id: customer.id,
-                                                                       product_id: product_group.id,
-                                                                       payment_transaction_id: payment_transaction.id
-                                                                     })
+        expect(LmsItemRegistrationService).to receive(:call).with({
+                                                                    learning_item_global_id: group.to_global_id.to_s,
+                                                                    user_id: customer.id,
+                                                                    product_id: product_group.id,
+                                                                    payment_transaction_id: payment_transaction.id
+                                                                  })
         subject
       end
     end
@@ -92,12 +92,12 @@ RSpec.describe HandleProductsService do
         }]
       end
       it 'calls item registration service with the right session item_global_id' do
-        expect(LmsItemRegistrationService).to receive(:perform).with({
-                                                                       learning_item_global_id: open_session_for_program.to_global_id.to_s,
-                                                                       user_id: customer.id,
-                                                                       product_id: product_program.id,
-                                                                       payment_transaction_id: payment_transaction.id
-                                                                     })
+        expect(LmsItemRegistrationService).to receive(:call).with({
+                                                                    learning_item_global_id: open_session_for_program.to_global_id.to_s,
+                                                                    user_id: customer.id,
+                                                                    product_id: product_program.id,
+                                                                    payment_transaction_id: payment_transaction.id
+                                                                  })
         subject
       end
     end
@@ -110,12 +110,12 @@ RSpec.describe HandleProductsService do
         }]
       end
       it 'calls item registration service with the right session item_global_id' do
-        expect(LmsItemRegistrationService).to receive(:perform).with({
-                                                                       learning_item_global_id: session.to_global_id.to_s,
-                                                                       user_id: customer.id,
-                                                                       product_id: product_session.id,
-                                                                       payment_transaction_id: payment_transaction.id
-                                                                     })
+        expect(LmsItemRegistrationService).to receive(:call).with({
+                                                                    learning_item_global_id: session.to_global_id.to_s,
+                                                                    user_id: customer.id,
+                                                                    product_id: product_session.id,
+                                                                    payment_transaction_id: payment_transaction.id
+                                                                  })
         subject
       end
     end
@@ -129,7 +129,7 @@ RSpec.describe HandleProductsService do
         }]
       end
       it 'calls update user with the right deactivation date' do
-        allow(LmsItemRegistrationService).to receive(:perform).and_return(nil)
+        allow(LmsItemRegistrationService).to receive(:call).and_return(nil)
         expect_any_instance_of(Learning360::Client).to receive(:update_user).with('random_360_id',
                                                                                   { toDeactivateAt: (Date.today + 30.days).strftime('%Y-%m-%d') })
         subject

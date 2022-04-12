@@ -36,7 +36,7 @@ RSpec.describe ProductsController do
     create_page('catalogue', account)
   end
 
-  describe 'it renders a program', wip: true do
+  describe 'it renders a product', wip: true do
     it 'renders the programs' do
       get "http://app.lvh.me:3000/products/#{product.slug}"
 
