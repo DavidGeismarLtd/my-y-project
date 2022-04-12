@@ -958,10 +958,11 @@ es:
         message: Mensaje
         submit: Confirmar
     products:
-      checkout_types:
-        payment: Clase
-        subscription: Suscripciones
-        free: curso gratis
+      filters:
+        checkout_types:
+          payment: Clase
+          subscription: Suscripciones
+          free: curso gratis
       date:
         starting_from: Comenzando el
       price:

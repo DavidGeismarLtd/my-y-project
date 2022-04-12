@@ -951,10 +951,11 @@ pl:
         message: Wiadomość
         submit: Potwierdzać
     products:
-      checkout_types:
-        payment: kurs
-        subscription: subskrypcje
-        free: darmowy kurs
+      filters:
+        checkout_types:
+          payment: kurs
+          subscription: subskrypcje
+          free: darmowy kurs
       subscribe_cta: Subskrybuj
       free_subscribe_cta: rejestr
       date:
