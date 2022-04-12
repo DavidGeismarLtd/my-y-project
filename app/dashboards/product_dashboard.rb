@@ -14,8 +14,7 @@ class ProductDashboard < Administrate::BaseDashboard
     # cannot be made searchable ...
     learning_item: Field::Polymorphic.with_options(
       classes: [Program, Group],
-      order: "lms_data->'name' ASC".arel_sql,
-      scope: { session: -> { Session.includes([:program]).future_end_date } }
+      order: "lms_data->'name' ASC".arel_sql
     ),
     stripe_product_id: Field::String,
     stripe_price_id: Field::String,
