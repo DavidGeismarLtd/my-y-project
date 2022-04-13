@@ -61,7 +61,7 @@ RSpec.describe 'Direct Buy a product', type: :feature, js: true do
 
         it 'ends up on the stripe checkout page for the one time payment product' do
           expect(current_url).to match('checkout')
-          expect(page).to have_content('129,35 €')
+          expect(page).to have_content('99,50 €')
           expect(page).to have_content('Marketing: Get started with digital marketing')
         end
       end
@@ -77,7 +77,7 @@ RSpec.describe 'Direct Buy a product', type: :feature, js: true do
 
         it 'ends up on the stripe checkout page for the one time payment product' do
           expect(current_url).to match('checkout')
-          expect(page).to have_content('129,35 €')
+          expect(page).to have_content('99,50 €')
           expect(page).to have_content('Marketing: Get started with digital marketing')
         end
       end
