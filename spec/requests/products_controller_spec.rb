@@ -37,10 +37,19 @@ RSpec.describe ProductsController, type: :request do
   end
 
   describe 'it renders a product', wip: true do
-    it 'renders the programs' do
-      get "http://app.lvh.me:3000/products/#{product.slug}"
+    it 'english slug points in en points to program' do
+      get "http://app.lvh.me:3000/en/products/#{product.slug_en}"
 
       expect(response.body).to include(product.yunoo_title)
+    end
+    it 'french slug points to program' do
+      get "http://app.lvh.me:3000/fr/products/#{product.slug_fr}"
+
+      expect(response.body).to include(product.yunoo_title)
+    end
+    it 'when no slug defined yet id points to program' do
+      get "http://app.lvh.me:3000/it/products/#{product.id}"
+      expect(response.body).to include(product.yunoo_title_fr)
     end
   end
 end

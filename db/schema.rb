@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_04_06_183920) do
+ActiveRecord::Schema.define(version: 2022_04_13_130946) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -487,7 +487,7 @@ ActiveRecord::Schema.define(version: 2022_04_06_183920) do
   create_table "registrations", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.datetime "closed_at"
-    t.bigint "session_id", null: false
+    t.bigint "session_id"
     t.bigint "account_id", null: false
     t.datetime "created_at"
     t.datetime "updated_at"

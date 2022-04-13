@@ -14,7 +14,7 @@
 #  learning_item_id           :bigint
 #  payment_transaction_id     :bigint
 #  product_id                 :bigint
-#  session_id                 :bigint           not null
+#  session_id                 :bigint
 #  stripe_revokation_event_id :bigint
 #  stripe_subscription_id     :string
 #  user_id                    :bigint           not null

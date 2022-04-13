@@ -1,3 +1,29 @@
+# == Schema Information
+#
+# Table name: products
+#
+#  id                               :bigint           not null, primary key
+#  deprecated                       :boolean          default(FALSE)
+#  learning_item_type               :string
+#  only_show_in_available_languages :boolean          default(FALSE)
+#  order                            :integer
+#  price_cents                      :integer          default(0), not null
+#  price_recurring_interval         :string
+#  publication_status               :string           default("draft")
+#  stripe_checkout_mode             :string           default("payment")
+#  stripe_pricing                   :string
+#  user_deactivation_period_in_days :integer
+#  created_at                       :datetime         not null
+#  updated_at                       :datetime         not null
+#  account_id                       :bigint
+#  learning_item_id                 :integer
+#  stripe_price_id                  :string
+#  stripe_product_id                :string
+#
+# Indexes
+#
+#  index_products_on_account_id  (account_id)
+#
 require 'rails_helper'
 
 RSpec.describe Product, type: :model do
@@ -47,7 +73,7 @@ RSpec.describe Product, type: :model do
 
         I18n.with_locale(:fr) do
           product.save!
-          expect(product.slug).to eq('french-name-1')
+          expect(product.slug).to eq('french-name')
         end
       end
     end
@@ -58,12 +84,12 @@ RSpec.describe Product, type: :model do
           expect(product.slug).to eq('english-name')
           product.update!(yunoo_title_en: 'New english name')
 
-          expect(product.slug).to eq('new-english-name-1')
+          expect(product.slug).to eq('new-english-name')
         end
 
         I18n.with_locale(:fr) do
           product.save!
-          expect(product.slug).to eq('french-name-1')
+          expect(product.slug).to eq('french-name')
         end
       end
     end
