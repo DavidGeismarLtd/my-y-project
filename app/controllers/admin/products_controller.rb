@@ -8,6 +8,8 @@ module Admin
         # bug in rails assign_attributes creates associations before saving !
         # https://github.com/rails/rails/issues/17368
         # when we save afterward we get a validation error for recommended_programs...
+        # USE A SINGLE TRANSACTION FOR THIS OPERATION
+        # AND CHECK FOR EXISTENCE OF PRODUCT_IDS
         recommended_product_params = {
           recommended_product_ids: resource_params['recommended_product_ids']
         }

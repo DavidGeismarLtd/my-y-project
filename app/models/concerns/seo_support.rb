@@ -14,7 +14,7 @@ module SeoSupport
 
     extend FriendlyId
 
-    friendly_id :yunoo_title_with_id, use: %i[scoped mobility], scope: :account_id
+    friendly_id :yunoo_title, use: %i[scoped mobility], scope: :account_id
   end
   # SEO defaults chosen based on https://www.thoughtshift.co.uk/pimp-my-serp-are-open-graph-og-tags-more-important-than-meta-data/
   def seo_title_with_default
@@ -63,10 +63,14 @@ module SeoSupport
     Product::DEFAULT_IMG_COVER
   end
 
-  def yunoo_title_with_id
-    "#{yunoo_title} #{id}"
-  end
-
+  # should not generate if new record
+  # Operation to create a new Product
+  # folder operations/models
+  # operations/products/create_operation.rb
+  # class Operations::Products::CreateOperation
+  # def call(input: strong_params,context: {account: account_id} )
+  # return object active model Monade DryStruct -> une Struct avec de la validation success, errors
+  # Struct.new(:success, :errors, :data)
   def should_generate_new_friendly_id?
     return true if slug.blank?
 
