@@ -52,10 +52,8 @@ Rails.application.routes.draw do
     resources :users
     resources :accounts
     resources :shops
-    resources :groups
     resources :invoices, except: [:index, :edit, :update, :destroy]
     resources :billing_details
-    resource :groups
     # resources :payment_links
     # resources :payment_links_products, only: [:show]
     root to: 'customers#index'

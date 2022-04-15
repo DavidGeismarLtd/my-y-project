@@ -64,7 +64,7 @@ module Admin
         )
         .where(
           ['mobility_string_translations.value ILIKE ?', "%#{search_term}%"]
-        )
+        ).distinct
     end
 
     def show_search_bar?

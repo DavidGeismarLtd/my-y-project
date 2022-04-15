@@ -28,7 +28,7 @@
         <% end %>
       </div>
     <div class="mb-4">
-      <% unless product.stripe_checkout_mode_free? %>
+      <% if product.stripe_checkout_mode_payment? %>
         <%= submit_tag(
               I18n.t('ctas.cart.add'),
               class: 'btn btn-secondary mb-2 w-full add-to-cart-selectable-session',

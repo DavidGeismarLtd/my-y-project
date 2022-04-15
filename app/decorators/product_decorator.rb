@@ -42,7 +42,7 @@ class ProductDecorator < Draper::Decorator
   end
 
   def price_format
-    return 'Gratuit' if stripe_checkout_mode_free?
+    return I18n.t('views.products.show.free_subscribe_cta') if stripe_checkout_mode_free?
 
     return price_format_for_subscription if stripe_checkout_mode_subscription?
 
@@ -72,7 +72,7 @@ class ProductDecorator < Draper::Decorator
 
     return go_to_cart_cta if cart_session&.pluck('product_id')&.include?(id.to_s)
 
-    add_to_cart_cta
+    add_to_cart_cta if stripe_checkout_mode_payment?
   end
 
   def add_to_cart_cta

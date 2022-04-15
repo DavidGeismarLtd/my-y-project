@@ -40,8 +40,10 @@
   var productCheckoutMode = checkoutModeSelect.value
   var showCheckoutModesFields = function(selectValue){
     if (selectValue== 'payment') {
+      document.getElementById('product_price').closest('.field-unit').classList.remove('hidden')
       document.getElementById('product_price_recurring_interval').closest('.field-unit').classList.add('hidden')
     } else if (selectValue == 'subscription') {
+      document.getElementById('product_price').closest('.field-unit').classList.remove('hidden')
       document.getElementById('product_price_recurring_interval').closest('.field-unit').classList.remove('hidden')
     } else if (selectValue == 'free') {
       document.getElementById('product_price_recurring_interval').closest('.field-unit').classList.add('hidden')

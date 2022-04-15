@@ -16,3 +16,5 @@ class MigrateArgumentsArgumentable < ActiveRecord::Migration[6.1]
     end
   end
 end
+# almost the same as some argumentable are sessions
+# ArgumentsArgumentable.where(argumentable_type: 'Product').count == ArgumentsArgumentable.count

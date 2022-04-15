@@ -32,3 +32,5 @@ class CreateRecommendedProducts < ActiveRecord::Migration[6.1]
     end
   end
 end
+
+# RecommendableProductsRecommendedProduct.count positive

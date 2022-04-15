@@ -7,11 +7,13 @@ class MigrateProgramPublicationStatuToProducts < ActiveRecord::Migration[6.1]
         learning_item_id: program.id,
         deprecated: false
       )
-      if product
-        product.update_column(
-          'publication_status', 'published'
-        )
-      end
+      product.update_column(
+        'publication_status', 'published'
+      ) if product
     end
   end
 end
+
+# To test
+# should be almost the same minus program that didnt have any product associated
+# Program.where(publication_status: 'published').count == Product.where(publication_status: 'published').count

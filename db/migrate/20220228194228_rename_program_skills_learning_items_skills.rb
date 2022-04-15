@@ -20,3 +20,5 @@ class RenameProgramSkillsLearningItemsSkills < ActiveRecord::Migration[6.1]
     rename_table :programs_skills, :learning_items_skills
   end
 end
+# test
+# LearningItemsSkill.where.not(learning_item_id: nil).count == LearningItemsSkill.count

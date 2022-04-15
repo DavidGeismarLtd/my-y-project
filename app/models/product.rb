@@ -159,13 +159,17 @@ class Product < ApplicationRecord
     ::FriendlyId::Disabler.disabled? ? (id && id.to_s) : super
   end
 
+  def should_create_stripe_price?
+    !stripe_checkout_mode_free? && (stripe_price_id.nil? || any_price_attributes_changed?)
+  end
+
   def create_or_update_stripe_product
     if stripe_product_id
       update_stripe_product
     else
       create_stripe_product
     end
-    create_stripe_price if stripe_price_id.nil? || any_price_attributes_changed?
+    create_stripe_price if should_create_stripe_price?
   end
 
   def any_price_attributes_changed?
@@ -217,7 +221,7 @@ class Product < ApplicationRecord
   end
 
   def stripe_product_params
-    Mobility.with_locale account.default_locale do
+    Mobility.with_locale I18n.locale do
       {
         name: yunoo_title,
         description: short_description,

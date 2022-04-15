@@ -713,9 +713,9 @@ fr:
     products:
       filters:
         checkout_types:
-          payment: Cours
-          subscription: Abonnements
-          free: Cours gratuits
+          payment: À la carte
+          subscription: Abonnement
+          free: Gratuit
       index:
         filter_by_checkout_type: Filtrer par offres
         filter_by_language: 'Filtrer par langues'

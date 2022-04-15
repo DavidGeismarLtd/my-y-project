@@ -72,7 +72,6 @@ module SeoSupport
   # return object active model Monade DryStruct -> une Struct avec de la validation success, errors
   # Struct.new(:success, :errors, :data)
   def should_generate_new_friendly_id?
-    binding.pry
     return true if slug.blank?
 
     yunoo_title_changed? || super

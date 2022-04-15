@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_04_13_130946) do
+ActiveRecord::Schema.define(version: 2022_04_15_160325) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -463,6 +463,8 @@ ActiveRecord::Schema.define(version: 2022_04_13_130946) do
     t.string "header_video"
     t.integer "duration_in_minutes", default: 0
     t.boolean "best_seller_tag"
+    t.integer "order"
+    t.boolean "only_show_in_available_languages", default: false
     t.index ["account_id"], name: "index_programs_on_account_id"
     t.index ["author_id"], name: "index_programs_on_author_id"
     t.index ["lms_data"], name: "index_programs_on_lms_data", using: :gin

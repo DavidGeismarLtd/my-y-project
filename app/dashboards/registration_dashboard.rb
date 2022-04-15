@@ -15,6 +15,7 @@ class RegistrationDashboard < Administrate::BaseDashboard
       searchable_fields: ['email']
     ),
     program_presenter: Field::Text,
+    product: Field::BelongsTo,
     session: Field::BelongsTo,
     id: Field::Number,
     session_start_date: Field::DateTime,
@@ -39,6 +40,7 @@ class RegistrationDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
     user
+    product
     program_presenter
     session_start_date
     session_end_date

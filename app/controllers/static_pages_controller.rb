@@ -10,7 +10,8 @@ class StaticPagesController < ApplicationController
   ].freeze
 
   skip_before_action :authenticate_user!
-  before_action :set_page, :set_editable_fields, only: STANDARD_EDITABLE_PAGES + %i[contact]
+  before_action :set_editable_fields, only: STANDARD_EDITABLE_PAGES + %i[contact]
+  before_action :set_page, only: STANDARD_EDITABLE_PAGES + %i[contact thank_you platform_terms]
   include Cart
 
   STANDARD_EDITABLE_PAGES.each do |page_name|

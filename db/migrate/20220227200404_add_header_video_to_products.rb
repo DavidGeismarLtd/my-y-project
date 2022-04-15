@@ -1,7 +1,5 @@
 class AddHeaderVideoToProducts < ActiveRecord::Migration[6.1]
   def change
-    # THIS SHOULD PROBABLY BE IN A TASK
-    # HOW DO WE TEST IT
     Product.skip_callback(:save, :after, :create_or_update_stripe_product)
     Program.where.not(header_video: nil).find_each do |program|
       product = Product.find_by(

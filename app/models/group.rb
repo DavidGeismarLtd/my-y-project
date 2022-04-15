@@ -22,7 +22,7 @@ class Group < ApplicationRecord
   include Lms::Group
   acts_as_tenant(:account)
   belongs_to :account
-  has_one :product, as: :learning_item, dependent: :destroy
+  has_many :products, as: :learning_item, dependent: :destroy
   has_many :registrations, dependent: :destroy, as: :item
   store_accessor :lms_data, :name, :_id, :parent, :public
 

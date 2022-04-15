@@ -28,3 +28,5 @@ class MigrateProgramImageCoverToProducts < ActiveRecord::Migration[6.1]
     end
   end
 end
+
+# ActiveStorage::Attachment.where(record_type: 'Product').count

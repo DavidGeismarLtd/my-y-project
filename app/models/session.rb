@@ -27,7 +27,7 @@ class Session < ApplicationRecord
   include Lms::Session
   belongs_to :program
   belongs_to :account
-  has_one :product, dependent: :destroy, as: :learning_item
+  has_many :products, dependent: :destroy, as: :learning_item
   has_many :group_items, as: :item, dependent: :destroy
   has_many :groups, through: :group_items
   has_and_belongs_to_many :arguments

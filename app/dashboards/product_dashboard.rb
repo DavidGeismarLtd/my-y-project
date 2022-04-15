@@ -90,6 +90,8 @@ class ProductDashboard < Administrate::BaseDashboard
     argument_ids
     learning_item
     learning_item_type
+    stripe_product_id
+    stripe_price_id
     stripe_checkout_mode
     price_recurring_interval
     price
