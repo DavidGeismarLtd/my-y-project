@@ -68,3 +68,7 @@ class MigrateTranslatableFieldsFromProgramToProducts < ActiveRecord::Migration[6
     end
   end
 end
+
+# MobilityStringTranslation.where(
+#   translatable_type: 'Product',
+# ).count == Product.publication_status_published.count * 7

@@ -16,6 +16,10 @@ class MigrateProgramImageCoverToProducts < ActiveRecord::Migration[6.1]
     end
   end
 
+  # TO CHECK BEFORE MIGRATION
+  # ActiveStorage::Attachment.where(record_type: 'Program').count
+  # should be equal to ActiveStorage::Attachment.where(record_type: 'Product').count after
+
   def down
     ActiveStorage::Attachment.where(record_type: 'Product').each do |active_storage_attachment|
       product = Product.find(active_storage_attachment.record_id)

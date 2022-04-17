@@ -16,3 +16,11 @@ class AddHeaderVideoToProducts < ActiveRecord::Migration[6.1]
     end
   end
 end
+# TO TEST
+# MobilityStringTranslation.where(
+#   key: 'header_video',
+#   translatable_type: 'Program',
+# ).count == MobilityStringTranslation.where(
+#   key: 'header_video',
+#   translatable_type: 'Product',
+# ).count
