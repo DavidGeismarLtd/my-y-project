@@ -27,4 +27,4 @@ class CreateLanguageProducts < ActiveRecord::Migration[6.1]
   end
 end
 
-LanguagesProduct.count == ActiveRecord::Base.connection.execute('select COUNT(*) from languages_programs')
+# LanguagesProduct.count == ActiveRecord::Base.connection.execute('select COUNT(*) from languages_programs')
