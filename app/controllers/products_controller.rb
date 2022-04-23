@@ -1,7 +1,9 @@
 class ProductsController < ApplicationController
+  include DatalayerSupport
+  helper_method :product, :products
   skip_before_action :authenticate_user!, only: %i[show index filter_products]
   before_action :set_ticket, only: [:show]
-  before_action :set_page, :set_products, only: %i[index]
+  before_action :set_page, only: %i[index]
 
   def index
     @featured_language = Language.friendly.find(params[:language_id]) if params[:language_id]
@@ -11,31 +13,32 @@ class ProductsController < ApplicationController
     }
     @editables = EditableFieldsCollection.new(editables_config)
     respond_to do |format|
-      format.js { render partial: 'products/collection', locals: { products: @products } }
+      format.js { render partial: 'products/collection', locals: { products: products } }
       format.html
     end
   end
 
   def show
-    @product = Product.friendly.visible
-                      .includes([
-                                  { image_cover_attachment: :blob },
-                                  { program: :author },
-                                  { program: { author: [{ avatar_attachment: :blob }, :string_translations] } },
-                                  { arguments: :string_translations },
-                                  { program: :sessions },
-                                  :arguments,
-                                  :languages,
-                                  { program: :session_with_earliest_future_start_date },
-                                  { program: :session_with_earliest_future_end_date }
-                                ]).find(params[:id])
-
-    @product = @product.decorate
     @current_cart_has_product = current_cart_has_product?
     @recommendations = @product.recommended_products.decorate
   end
 
   private
+
+  def product
+    @product ||= Product.friendly.visible
+                        .includes([
+                                    { image_cover_attachment: :blob },
+                                    { program: :author },
+                                    { program: { author: [{ avatar_attachment: :blob }, :string_translations] } },
+                                    { arguments: :string_translations },
+                                    { program: :sessions },
+                                    :arguments,
+                                    :languages,
+                                    { program: :session_with_earliest_future_start_date },
+                                    { program: :session_with_earliest_future_end_date }
+                                  ]).find(params[:id]).decorate
+  end
 
   def product_ids_in_cart
     session["cart_#{current_tenant.id}"]&.pluck('product_id') || []
@@ -51,8 +54,8 @@ class ProductsController < ApplicationController
     @page = Page.find_by_name('catalogue')
   end
 
-  def set_products
-    @products = FilterProductsService.new(params).perform
+  def products
+    @products ||= FilterProductsService.new(params).perform
   end
 
   def set_ticket

@@ -84,7 +84,7 @@ class Product < ApplicationRecord
   end
 
   def categories_for_gtm
-    item.categories_for_gtm
+    learning_item.categories_for_gtm
   end
 
   def self.published_available_languages_cached(tenant)
@@ -164,6 +164,8 @@ class Product < ApplicationRecord
   end
 
   def create_or_update_stripe_product
+    return if stripe_checkout_mode_free?
+
     if stripe_product_id
       update_stripe_product
     else
@@ -263,6 +265,30 @@ class Product < ApplicationRecord
     when 'Group'
       group.to_global_id
     end
+  end
+
+  def build_for_gtm
+    {
+      item_id: id,
+      item_name: yunoo_title,
+      currency: account.shop.currency,
+      price: price_cents,
+      item_category: categories_for_gtm,
+      quantity: 1
+    }
+  end
+
+  def build_free_product_for_gtm
+    [
+      {
+        item_id: id,
+        item_name: yunoo_title,
+        currency: account.shop.currency,
+        item_category: categories_for_gtm,
+        price: 0,
+        quantity: 1
+      }
+    ]
   end
 
   # Override again the to_param method to provide conditional support for friendly id

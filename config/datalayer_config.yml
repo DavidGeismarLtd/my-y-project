@@ -1,4 +1,7 @@
-programs:
+products:
+  index:
+    event: 'view_item_list'
+    payload: :items
   show:
     event: 'view_item'
     payload: :item

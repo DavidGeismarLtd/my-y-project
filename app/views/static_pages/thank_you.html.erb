@@ -34,23 +34,16 @@
   </section>
 </div>
 
-<% if should_render_datalayer_js %>
+<% if should_render_datalayer_js && @products_for_gtm.present? %>
   <%= content_for :head do %>
     <script>
-      <%# TODO adapt this to GA4 nomenclature %>
       document.addEventListener("DOMContentLoaded", function(event) {
         dataLayer = dataLayer || [];
         dataLayer.push({
           event: 'purchase',
-          ecommerce: {
-            purchase: {
-              currency: 'EUR',
-              actionField: {
-                id: '<%= params[:checkout_session_id]  %>'
-              },
-              products: <%= @products_for_gtm.to_json.html_safe %>
-            }
-          }
+          transaction_id: '<%= transaction_id_gtm  %>',
+          currency: 'EUR',
+          items: <%= @products_for_gtm.to_json.html_safe %>
         })
       });
     </script>

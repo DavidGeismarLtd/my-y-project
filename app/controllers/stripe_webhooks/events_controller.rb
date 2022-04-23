@@ -18,14 +18,14 @@ module StripeWebhooks
         # only handle checkout.session.completed
         case current_event.type
         when 'checkout.session.completed'
+          @user = handle_customer
           find_or_create_stripe_event
           Rails.logger.info 'Checkout Session was completed successfully!'
-          @user = handle_customer
           # TO DO REACTIVATE
-          # current_shop.update_revenue(
-          #   checkout_session.amount_total,
-          #   payment_transaction_application_fee_amount
-          # )
+          current_shop.update_revenue(
+            checkout_session.amount_total,
+            payment_transaction_application_fee_amount
+          )
           OrderFulfillment.call(
             payment_transaction: payment_transaction,
             user: @user
@@ -63,6 +63,15 @@ module StripeWebhooks
       @current_event ||= event(payload, sig_header)
     end
 
+    def expanded_checkout_session
+      @expanded_checkout_session ||= Stripe::Checkout::Session.retrieve({
+                                                                          id: checkout_session.id,
+                                                                          expand: ['line_items.data.price.product',
+                                                                                   'customer', 'payment_intent']
+                                                                        },
+                                                                        { stripe_account: account.stripe_account['id'] })
+    end
+
     def checkout_session
       @checkout_session ||= current_event.data.object
     end
@@ -74,7 +83,7 @@ module StripeWebhooks
       raise EventAlreadyProcessedError, "event_id: #{current_event['id']}" if @stripe_event.present?
 
       @stripe_event = StripeEvent.create!(
-        account: event_account,
+        account: account,
         stripe_event_id: current_event.id,
         data: current_event
       )
@@ -93,12 +102,12 @@ module StripeWebhooks
     end
 
     def stripe_webhook_secret(_payload)
-      webhook_env_var = event_account.stripe_account_mode_live? ? 'STRIPE_WEBHOOK_LIVE_SECRET' : 'STRIPE_WEBHOOK_TEST_SECRET'
+      webhook_env_var = account.stripe_account_mode_live? ? 'STRIPE_WEBHOOK_LIVE_SECRET' : 'STRIPE_WEBHOOK_TEST_SECRET'
       ENV.fetch(webhook_env_var)
     end
 
-    def event_account
-      @event_account ||= customer.account
+    def account
+      @account ||= customer.account
     end
 
     def customer
@@ -118,27 +127,22 @@ module StripeWebhooks
     end
 
     def current_shop
-      @current_shop ||= @user.account.shop
+      @current_shop ||= account.shop
     end
 
     def stripe_payment_intent
-      if checkout_session.payment_intent
-        @stripe_payment_intent ||= Stripe::PaymentIntent.retrieve(
-          checkout_session.payment_intent,
-          { stripe_account: @user.account.stripe_account['id'] }
-        )
-      end
+      @stripe_payment_intent ||= expanded_checkout_session.payment_intent
     end
 
     def payment_transaction
       @payment_transaction ||= PaymentTransaction.create!(
-        account: @user.account,
+        account: account,
         user: @user,
         shop: current_shop,
         amount: payment_transaction_amount_total,
         application_fee_amount: payment_transaction_application_fee_amount,
         stripe_payment_intent: stripe_payment_intent,
-        stripe_checkout_session: checkout_session,
+        stripe_checkout_session: expanded_checkout_session,
         stripe_event: @stripe_event
       )
     end

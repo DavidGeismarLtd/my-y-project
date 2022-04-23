@@ -33,21 +33,29 @@ class StaticPagesController < ApplicationController
 
   def thank_you
     if params[:free_product_id]
-      product = Product.find(params[:free_product_id])
-      registration = Registration.find_by(product_id: product.id, user_id: current_user.id)
-      @accessible_learning_item = registration.learning_item
+      @free_product = Product.find(params[:free_product_id])
+      @registration = Registration.find_by(product_id: @free_product.id, user_id: current_user.id)
+      @accessible_learning_item = @registration.learning_item
     end
     if params[:checkout_session_id]
-      payment_transaction = PaymentTransaction.where("stripe_checkout_session ->> 'id' = '#{params[:checkout_session_id]}'")&.first
-      @products_for_gtm = payment_transaction ? payment_transaction.build_products_for_gtm : []
-      @accessible_learning_item = payment_transaction.registrations.last.learning_item
+      @payment_transaction = PaymentTransaction.where("stripe_checkout_session ->> 'id' = '#{params[:checkout_session_id]}'")&.first
+      @accessible_learning_item = @payment_transaction.registrations.last.learning_item
     end
+    @products_for_gtm = products_for_gtm
     empty_cart
   end
 
   def platform_terms; end
 
   private
+
+  def products_for_gtm
+    if @payment_transaction
+      @payment_transaction.build_products_for_gtm
+    elsif @free_product
+      @free_product.build_free_product_for_gtm
+    end
+  end
 
   def set_page
     @page = Page.find_by(name: params[:action])

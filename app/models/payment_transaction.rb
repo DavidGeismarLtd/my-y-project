@@ -25,7 +25,7 @@
 #
 #  fk_rails_...  (account_id => accounts.id)
 #  fk_rails_...  (shop_id => shops.id)
-#
+
 class PaymentTransaction < ApplicationRecord
   acts_as_tenant(:account)
   belongs_to :account
@@ -52,16 +52,29 @@ class PaymentTransaction < ApplicationRecord
   end
 
   def build_products_for_gtm
-    products = []
-    product_ids = JSON.parse(stripe_checkout_session['metadata']['products']).pluck(:product_id)
+    products.map do |product|
+      {
+        item_id: product.id,
+        item_name: product.yunoo_title,
+        currency: product.account.shop.currency,
+        item_category: product.categories_for_gtm,
+        price: product.price_cents,
+        quantity: 1
+      }
+    end
+  end
+
+  def products
     Product.where(
       id: product_ids
-    ).each do |product|
-      products.push({
-                      product_title: product.yunoo_title,
-                      product_price: product.price_cents
-                    })
-    end
-    products
+    )
+  end
+
+  def product_ids
+    JSON.parse(stripe_checkout_session['metadata']['products']).pluck('product_id')
+  end
+
+  def line_items
+    stripe_checkout_session.line_items.data
   end
 end

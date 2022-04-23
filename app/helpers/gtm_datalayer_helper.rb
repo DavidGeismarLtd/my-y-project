@@ -19,4 +19,10 @@ module GtmDatalayerHelper
   def is_staging_demo_account?
     Rails.env.staging? && current_tenant.subdomain == 'demo'
   end
+
+  def transaction_id_gtm
+    return params[:checkout_session_id] if params[:checkout_session_id]
+
+    "free-#{@registration.id}" if @free_product
+  end
 end

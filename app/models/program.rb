@@ -78,7 +78,7 @@ class Program < ApplicationRecord
                                                   alow_blank: true
 
   def categories_for_gtm
-    visible_programs_skills.map do |program_skill|
+    visible_learning_items_skills.map do |program_skill|
       program_skill.skill.yunoo_name
     end.join(', ')
   end
