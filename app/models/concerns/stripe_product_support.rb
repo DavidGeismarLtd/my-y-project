@@ -87,20 +87,18 @@ module StripeProductSupport
   end
 
   def stripe_product_params
-    Mobility.with_locale I18n.locale do
-      {
-        name: stripe_product_name,
-        description: stripe_product_description,
-        images: [decorate.image_cover_url_with_fallbacks],
-        url: Rails.application.routes.url_helpers.product_url(
-          self,
-          locale: account.default_locale,
-          host: account.domain,
-          domain: account.domain,
-          subdomain: account.subdomain,
-          port: Rails.env.development? ? 3000 : nil
-        )
-      }
-    end
+    {
+      name: stripe_product_name,
+      description: stripe_product_description,
+      images: [decorate.image_cover_url_with_fallbacks],
+      url: Rails.application.routes.url_helpers.product_url(
+        self,
+        locale: account.default_locale,
+        host: account.domain,
+        domain: account.domain,
+        subdomain: account.subdomain,
+        port: Rails.env.development? ? 3000 : nil
+      )
+    }
   end
 end
