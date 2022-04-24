@@ -11,7 +11,8 @@
 #  price_recurring_interval         :string
 #  publication_status               :string           default("draft")
 #  stripe_checkout_mode             :string           default("payment")
-#  stripe_pricing                   :string
+#  stripe_product_description       :string
+#  stripe_product_name              :string
 #  user_deactivation_period_in_days :integer
 #  created_at                       :datetime         not null
 #  updated_at                       :datetime         not null

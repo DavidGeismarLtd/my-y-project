@@ -11,7 +11,8 @@
 #  price_recurring_interval         :string
 #  publication_status               :string           default("draft")
 #  stripe_checkout_mode             :string           default("payment")
-#  stripe_pricing                   :string
+#  stripe_product_description       :string
+#  stripe_product_name              :string
 #  user_deactivation_period_in_days :integer
 #  created_at                       :datetime         not null
 #  updated_at                       :datetime         not null
@@ -25,7 +26,6 @@
 #  index_products_on_account_id  (account_id)
 #
 class Product < ApplicationRecord
-  after_save :create_or_update_stripe_product, if: :should_touch_stripe_product?
   DEFAULT_IMG_COVER = 'https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg'
   monetize :price_cents
   acts_as_tenant(:account)
@@ -38,6 +38,7 @@ class Product < ApplicationRecord
   include ProductInformationsSupport
   include SeoSupport
   include Learnable
+  include StripeProductSupport
   has_many :registrations, dependent: :nullify
   has_many :languages_products, dependent: :destroy
   has_many :languages, through: :languages_products
@@ -75,12 +76,6 @@ class Product < ApplicationRecord
     if learning_item.is_a?(Program) && learning_item.session_subscription_mode_unique?
       learning_item.open_for_registrations_session
     end
-  end
-
-  def should_touch_stripe_product?
-    return false if learning_item_type == 'Session'
-
-    Rails.env.production? || account.subdomain == 'demo'
   end
 
   def categories_for_gtm
@@ -157,87 +152,6 @@ class Product < ApplicationRecord
   def to_param
     # the expression (id && id.to_s) is the original active record implementation
     ::FriendlyId::Disabler.disabled? ? (id && id.to_s) : super
-  end
-
-  def should_create_stripe_price?
-    !stripe_checkout_mode_free? && (stripe_price_id.nil? || any_price_attributes_changed?)
-  end
-
-  def create_or_update_stripe_product
-    return if stripe_checkout_mode_free?
-
-    if stripe_product_id
-      update_stripe_product
-    else
-      create_stripe_product
-    end
-    create_stripe_price if should_create_stripe_price?
-  end
-
-  def any_price_attributes_changed?
-    saved_change_to_price_cents? ||
-      saved_change_to_price_recurring_interval? ||
-      saved_change_to_stripe_checkout_mode?
-  end
-
-  def create_stripe_product
-    stripe_product = Stripe::Product.create(
-      stripe_product_params,
-      { stripe_account: account.stripe_account['id'] }
-    )
-    update_column('stripe_product_id', stripe_product.id)
-  end
-
-  def create_stripe_price
-    stripe_price = Stripe::Price.create(
-      stripe_price_params,
-      { stripe_account: account.stripe_account['id'] }
-    )
-    update_column('stripe_price_id', stripe_price.id)
-  end
-
-  def update_stripe_product
-    Stripe::Product.update(
-      stripe_product_id,
-      stripe_product_params,
-      { stripe_account: account.stripe_account['id'] }
-    )
-  end
-
-  def stripe_price_params
-    return base_stripe_price_params unless stripe_checkout_mode_subscription?
-
-    base_stripe_price_params.merge(subscription_stripe_price_params)
-  end
-
-  def base_stripe_price_params
-    {
-      unit_amount: price_cents,
-      currency: account.shop.currency,
-      product: stripe_product_id
-    }
-  end
-
-  def subscription_stripe_price_params
-    { recurring: { interval: price_recurring_interval } }
-  end
-
-  def stripe_product_params
-    Mobility.with_locale I18n.locale do
-      {
-        name: yunoo_title,
-        description: short_description,
-        images: [decorate.image_cover_url_with_fallbacks],
-        url: Rails.application.routes.url_helpers.product_url(
-          self,
-          locale: account.default_locale,
-          host: account.domain,
-          domain: account.domain,
-          subdomain: account.subdomain,
-          port: Rails.env.development? ? 3000 : nil
-        )
-      }
-    end
   end
 
   def self.published_available_languages_cached(tenant)

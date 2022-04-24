@@ -10,8 +10,11 @@ FactoryBot.define do
     trait :for_program do
       association :learning_item, factory: :program
     end
-
-    after(:build) { Product.skip_callback(:save, :after, :create_or_update_stripe_product, raise: false) }
+    trait(:without_callbacks) do
+      after(:build) do
+        Product.skip_callback(:save, :after, :sync_stripe_product_price, raise: false)
+      end
+    end
 
     trait :with_program do
       after(:build) do |product|

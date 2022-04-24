@@ -18,6 +18,8 @@ class ProductDashboard < Administrate::BaseDashboard
     ),
     stripe_product_id: Field::String,
     stripe_price_id: Field::String,
+    stripe_product_name: Field::String,
+    stripe_product_description: Field::Text,
     learning_item_type: Field::String,
     price: PriceField.with_options(
       searchable: false
@@ -79,6 +81,8 @@ class ProductDashboard < Administrate::BaseDashboard
     headline
     description
     short_description
+    stripe_product_name
+    stripe_product_description
     goals
     languages
     seo_title
@@ -111,6 +115,8 @@ class ProductDashboard < Administrate::BaseDashboard
     yunoo_title
     headline
     description
+    stripe_product_name
+    stripe_product_description
     short_description
     goals
     languages
