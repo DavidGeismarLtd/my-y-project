@@ -23,7 +23,7 @@ class FilterProductsService
 
     if @params[:skill_id]
       skill_id = Skill.friendly.find(@params[:skill_id]).id
-      filtered_products = filtered_products.joins(program: :learning_items_skills).where('products_skills.skill_id': skill_id)
+      filtered_products = filtered_products.joins(program: :learning_items_skills).where('learning_items_skills.skill_id': skill_id)
     end
 
     if @params[:language_ids].present?

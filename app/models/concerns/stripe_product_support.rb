@@ -7,7 +7,6 @@ module StripeProductSupport
   end
 
   def sync_stripe_product_price
-    binding.pry
     create_or_update_stripe_product if should_touch_stripe_product?
     create_stripe_price if should_create_stripe_price?
   end
@@ -15,7 +14,7 @@ module StripeProductSupport
   def should_touch_stripe_product?
     return false if learning_item_type == 'Session'
 
-    any_stripe_product_attributes_changed? &&
+    (stripe_product_id.nil? || any_stripe_product_attributes_changed?) &&
       (Rails.env.production? || account.subdomain == 'demo')
   end
 

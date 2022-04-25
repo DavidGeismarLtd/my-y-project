@@ -14,7 +14,7 @@ module CheckoutSupport
     product = Product.find(params[:checkout]['product_id'])
     return product_path(product) if product
 
-    programs_path
+    products_path
   end
 
   def set_checkout

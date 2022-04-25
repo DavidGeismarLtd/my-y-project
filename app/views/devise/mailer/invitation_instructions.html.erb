@@ -20,7 +20,7 @@
 <% elsif @resource.account_owner? %>
   <%= raw I18n.t(
         "mailers.invitation_instructions.administrator.congrats_html",
-        site_url: programs_url(
+        site_url: products_url(
           subdomain: @resource.ownable_account.subdomain
         )
       ) %>

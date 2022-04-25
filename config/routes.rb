@@ -32,7 +32,6 @@ Rails.application.routes.draw do
     end
     resources :languages, except: :index
     resources :sessions, except: :index
-    resources :languages, except: :index
     resources :shops
     resources :courses_programs, except: :index
     resources :group_items, except: :index
@@ -98,10 +97,10 @@ Rails.application.routes.draw do
       }
     )
     resources :languages, only: :index do
-      resources :programs, only: :index
+      resources :products, only: :index
     end
     resources :skills, only: :index do
-      resources :programs, only: :index
+      resources :products, only: :index
     end
     resources :invoices, only: [:index, :show]
 

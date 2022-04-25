@@ -17,34 +17,34 @@ Account.find_each do |account|
     if account.available_languages.count > 1
       account.available_languages.each do |language|
         add contact_path(locale: language.code), priority: 1, changefreq: 'weekly'
-        # Add '/programs'
-        add programs_path(locale: language.code), priority: 1, changefreq: 'daily'
+        # Add '/products'
+        add products_path(locale: language.code), priority: 1, changefreq: 'daily'
 
         # add /locale
         add root_path(locale: language.code), priority: 1, changefreq: 'daily'
-        # Add all programs:
-        account.programs.publication_status_published.find_each do |program|
-          add program_path(program, locale: language.code), lastmod: program.updated_at, changefreq: 'daily', priority: 1
+        # Add all products:
+        account.products.publication_status_published.find_each do |product|
+          add product_path(product, locale: language.code), lastmod: product.updated_at, changefreq: 'daily', priority: 1
         end
         # Add all skills
         account.skills.visible(account).find_each do |skill|
-          add skill_programs_path(skill, locale: language.code), lastmod: skill.updated_at, changefreq: 'daily', priority: 1
+          add skill_products_path(skill, locale: language.code), lastmod: skill.updated_at, changefreq: 'daily', priority: 1
         end
       end
     end
     add contact_path(locale: nil), priority: 1, changefreq: 'weekly'
-    # Add '/programs'
-    add programs_path(locale: nil), priority: 1, changefreq: 'daily'
+    # Add '/products'
+    add products_path(locale: nil), priority: 1, changefreq: 'daily'
     # Add /
     add root_path(locale: nil), priority: 1, changefreq: 'daily'
 
-    # Add all programs:
-    account.programs.publication_status_published.find_each do |program|
-      add program_path(program, locale: nil), lastmod: program.updated_at, changefreq: 'daily', priority: 1
+    # Add all products:
+    account.products.publication_status_published.find_each do |product|
+      add product_path(product, locale: nil), lastmod: product.updated_at, changefreq: 'daily', priority: 1
     end
     # Add all skills
     account.skills.visible(account).find_each do |skill|
-      add skill_programs_path(skill, locale: nil), lastmod: skill.updated_at, changefreq: 'daily', priority: 1
+      add skill_products_path(skill, locale: nil), lastmod: skill.updated_at, changefreq: 'daily', priority: 1
     end
   end
 end
