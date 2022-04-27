@@ -78,4 +78,8 @@ class Session < ApplicationRecord
     end
     hash
   end
+
+  def categories_for_gtm
+    ''
+  end
 end

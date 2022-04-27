@@ -41,4 +41,8 @@ class Group < ApplicationRecord
   def default_lms_image
     {}
   end
+
+  def categories_for_gtm
+    ''
+  end
 end
