@@ -20,6 +20,9 @@ module DatalayerSupport
   protected
 
   def set_datalayer
+    # check how/should handle xhr ?
+    return if request.xhr?
+
     session[:datalayer_actions].push(datalayer_actions_payload)
   end
 
