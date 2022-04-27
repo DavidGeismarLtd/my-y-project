@@ -141,7 +141,7 @@ echo "127.0.0.1	app.lvh.me" | sudo tee -a /etc/hosts
     heroku pg:pull postgresql-cubed-78730 postgres://postgres:password@localhost/ecommmerce_saas_multitenant_development -a yunoo-b2c-staging
 
 ## copy prod db in staging db
-
+  sh bin/copy_prod_to_staging_and_setup.sh
   heroku pg:copy yunoo-b2c-prod::DATABASE DATABASE -a yunoo-b2c-staging
   heroku run rake staging_server:setup_accounts -a yunoo-b2c-staging
   heroku pg:copy sushi::ORANGE GREEN --app sushi-staging
