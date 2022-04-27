@@ -1,4 +1,5 @@
 module StripeProductSupport
+  include StripeSupport
   extend ActiveSupport::Concern
   included do
     after_save :sync_stripe_product_price
@@ -7,6 +8,7 @@ module StripeProductSupport
   end
 
   def sync_stripe_product_price
+    Stripe.api_key = stripe_platform_secret_key(account)
     create_or_update_stripe_product if should_touch_stripe_product?
     create_stripe_price if should_create_stripe_price?
   end
