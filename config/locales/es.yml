@@ -221,7 +221,6 @@ es:
       created_at: Creado en
       updated_at: Actualizado en
       author_id: Autor
-      present_active_product: Precio
       no_available_open_session: No hay ninguna sesión que coincida con el modo que
         seleccionaste
       open_for_registrations_session_presenter: Los clientes se agregarán a la siguiente
@@ -281,6 +280,10 @@ es:
       yunoo_title: Título de Yunoo
       preview_video_url: Vista previa de video (URL incrustada de youtube)
     product:
+      stripe_checkout_modes:
+        free: gratis
+        payment: À la carte
+        subscription: Abonnement
       price: Precio (en unidades)
       deprecated: Obsoleto
       price_currency: Divisa
@@ -413,7 +416,6 @@ es:
         created_at: Creado en
         updated_at: Actualizado en
         author_id: Autor
-        present_active_product: Precio
         no_available_open_session: No hay ninguna sesión que coincida con el modo
           que seleccionaste
         open_for_registrations_session_presenter: Los clientes se agregarán a la siguiente
@@ -683,7 +685,6 @@ es:
         created_at: Creado en
         updated_at: Actualizado en
         author_id: Autor
-        present_active_product: Precio
         no_available_open_session: No hay ninguna sesión que coincida con el modo
           que seleccionaste
         open_for_registrations_session_presenter: Los clientes se agregarán a la siguiente
@@ -842,7 +843,13 @@ es:
   callback_form_submission:
     success: Su mensaje fue enviado con éxito, le responderemos a la brevedad.
   views:
+    price_recurring_interval:
+      short:
+        day: día.
+        week: sem.
+        month: me.
     small_card:
+      free: curso gratis
       best_seller_tag: Best seller
     maintenances:
       show:
@@ -951,6 +958,57 @@ es:
         email: Correo electrónico
         message: Mensaje
         submit: Confirmar
+    products:
+      filters:
+        checkout_types:
+          payment: Clase
+          subscription: Suscripciones
+          free: curso gratis
+      date:
+        starting_from: Comenzando el
+      price:
+        starting_from: Desde
+      next_session_tag: 'Próxima sesión:'
+      upcoming_tag: Próximamente
+      index:
+        filter_by_checkout_type: filtrar por ofertas
+        filter_by_language: Filtrar por idioma
+        filter_by_skill: Filtrar por habilidad
+        featured_category: " %{category} cursos"
+        featured_language: Cursos en
+        admin:
+          no_programs:
+            subtitle: Navegue a su
+            title: Aún no has publicado un curso
+            message: Podrás personalizar el diseño de tu sitio web e importar todos
+              tus cursos desde 360Learning.
+        customer:
+          no_programs:
+            subtitle: Aún no tenemos ningún curso disponible
+            message: Vuelve pronto para descubrir nuestros cursos ...
+      show:
+        subscribe_cta: suscribir
+        free_subscribe_cta: Inscribirse
+        program_duration:
+          hours: '%{hours} h.'
+          minutes: '%{minutes} min'
+        indicative_price: El precio puede variar según la sesión.
+        select_session:
+          label: Por favor elija una sesión
+          price: Precio
+          advantages: Especiales
+          add_to_cart: Añadir a la cesta
+          buy_now_cta: Compra ahora
+        buy_now_cta: Compra ahora
+        access_course: Curso de acceso
+        recommendation: Otro curso que te puede resultar interesante
+        recommendations: Cursos de formación que te pueden interesar
+        session_selectable_cta: SESIONES ABIERTAS
+        callback_cta: Pedir detalles
+        description: En pocas palabras
+        goals: Objetivos
+        course_modules: Módulos del curso
+        trainer: Entrenador
     programs:
       date:
         starting_from: Comenzando el
@@ -996,6 +1054,8 @@ es:
         trainer: Entrenador
     users:
       show:
+        handle_subscriptions: '-> Administre sus suscripciones y facturas relacionadas'
+        subscriptions: tus suscripciones
         edit: editar
         no_registrations: Todavía no tienes acceso a la formación.
         cta_text: Acceso

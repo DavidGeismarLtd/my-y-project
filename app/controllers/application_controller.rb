@@ -92,15 +92,15 @@ class ApplicationController < ActionController::Base
 
   def set_skills
     @skills = Skill
-              .joins(programs_skills: :program)
+              .joins(learning_items_skills: { program: :products })
               .where(
-                programs_skills: { visible: true },
-                programs: { publication_status: 'published' }
+                learning_items_skills: { visible: true },
+                products: { publication_status: 'published' }
               ).uniq
   end
 
   def set_languages
-    @languages = Program.published_available_languages_cached(current_tenant)
+    @languages = Product.published_available_languages_cached(current_tenant)
   end
 
   def check_admin_mode

@@ -27,41 +27,26 @@ class Session < ApplicationRecord
   include Lms::Session
   belongs_to :program
   belongs_to :account
-  has_many :products, dependent: :destroy, as: :item
+  has_many :products, dependent: :destroy, as: :learning_item
   has_many :group_items, as: :item, dependent: :destroy
   has_many :groups, through: :group_items
   has_and_belongs_to_many :arguments
-  has_many :registrations, dependent: :destroy
+  has_many :registrations, dependent: :destroy, as: :item
   store_accessor :lms_data, :_id, :startDate, :endDate, :hasUserLimit, :userLimit
   scope :future_start_date, -> { where('(sessions.lms_data::jsonb->> ?) > ?', 'startDate', Time.now) }
   scope :future_end_date, -> { where('(sessions.lms_data::jsonb->> ?) > ?', 'endDate', Time.now) }
   scope :passed, -> { where('(sessions.lms_data::jsonb->> ?) < ?', 'startDate', Time.now) }
   scope :unlimited_user, -> { where('sessions.lms_data @> ?', '{"hasUserLimit": false}') }
   scope :order_by_start_date_asc, -> { order(Arel.sql("lms_data->>'startDate'").asc) }
-  scope :with_product, -> { includes(:arguments).joins(:products) }
+  scope :with_product, -> { includes(:arguments).joins(:product) }
   scope :open_for_new_registrations, -> { future_start_date }
-  scope :with_products, -> { joins(:products) }
-  scope :with_products_by_price_asc, -> { with_products.order('products.price_cents ASC') }
-  scope :without_products, -> { includes(:arguments).where.missing(:products) }
-  scope :future_end_date_with_products, -> { future_end_date.with_products }
-  scope :future_end_date_with_products_price_asc, -> { future_end_date.with_products_by_price_asc }
-  scope :future_end_date_without_products, -> { future_end_date.without_products }
   delegate :image_cover, :description, :skills, to: :program
   def yunoo_title
     "Session - #{Date.parse(startDate).strftime('%d/%m/%Y')} - #{Date.parse(endDate).strftime('%d/%m/%Y')} - #{program.yunoo_title}"
   end
 
-  def price
-    active_product&.price || program.price
-  end
-
-  # session product or program product as default
-  def active_product
-    products&.last || program.active_product
-  end
-
   def open_for_new_registrations?
-    future_end_date? && (unlimited_user? || !full?) && active_product
+    future_end_date? && (unlimited_user? || !full?)
   end
 
   def all_group_automations
@@ -92,5 +77,9 @@ class Session < ApplicationRecord
       end
     end
     hash
+  end
+
+  def categories_for_gtm
+    ''
   end
 end

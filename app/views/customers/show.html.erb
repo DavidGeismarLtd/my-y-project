@@ -33,14 +33,25 @@
           <dt class="text-sm font-medium text-gray-500">
             <%= I18n.t('views.users.show.invoices') %>
           </dt>
-          <%= render 'invoices', invoices: current_user.invoices %>
+          <%# TODO reactivate %>
+          <%# render 'invoices', invoices: current_user.invoices %>
         </div>
+        <% if current_user.registrations.with_subcriptions.present? %>
+          <div class="bg-white px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+            <dt class="text-sm font-medium text-gray-500">
+              <%= I18n.t('views.users.show.subscriptions') %>
+            </dt>
+            <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
+              <%= link_to I18n.t('views.users.show.handle_subscriptions') , customer_portal_sessions_path, method: :post, class: 'text-bold bg-primary-as-text' %>
+            </dd>
+          </div>
+        <% end %>
         <div class="bg-white px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
           <dt class="text-sm font-medium text-gray-500">
             <%= I18n.t('views.users.show.courses') %>
           </dt>
           <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
-            <%= render 'registrations', registrations: current_user.registrations %>
+            <%= render 'registrations', registrations: @accessible_registrations %>
           </dd>
         </div>
       </dl>

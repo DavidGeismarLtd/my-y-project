@@ -8,6 +8,7 @@ module Admin
   # admin application controller
   class ApplicationController < Administrate::ApplicationController
     before_action :authenticate_user!
+    include FriendlyIdDisabler
     include PunditRescue
     include TenantSetter
     include ShopIdentification

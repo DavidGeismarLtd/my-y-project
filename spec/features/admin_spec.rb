@@ -36,7 +36,7 @@ RSpec.feature 'admin functionality' do
     let!(:program) { create(:program, :with_product, account: account) }
     let!(:products) { program.products }
     let!(:group) { create(:group, account: account) }
-    let!(:group_item) { create(:group_item, group: group, item: program) }
+    let!(:group_item) { create(:group_item, account: account, group: group, item: program) }
     let(:admin) do
       create(:manager, email: "admin@#{account.subdomain}.com")
     end
@@ -44,7 +44,8 @@ RSpec.feature 'admin functionality' do
     scenario 'admin logs in' do
       admin_can_login
       admin_visits_programs_page
-      admin_visits_group_automation
+      # NOTE: Should this be disabled?
+      # admin_visits_group_automation
       admin_visits_products_page
       admin_visits_facilitators_page
       admin_visits_selling_points_page

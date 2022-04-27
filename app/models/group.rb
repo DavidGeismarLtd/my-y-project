@@ -18,8 +18,31 @@
 #  fk_rails_...  (account_id => accounts.id)
 #
 class Group < ApplicationRecord
+  include SkillsSupport
+  include Lms::Group
   acts_as_tenant(:account)
   belongs_to :account
-  include Lms::Group
+  has_many :products, as: :learning_item, dependent: :destroy
+  has_many :registrations, dependent: :destroy, as: :item
   store_accessor :lms_data, :name, :_id, :parent, :public
+
+  def duration_in_hours
+    0
+  end
+
+  def duration_in_minutes
+    0
+  end
+
+  def author
+    nil
+  end
+
+  def default_lms_image
+    {}
+  end
+
+  def categories_for_gtm
+    ''
+  end
 end

@@ -141,7 +141,7 @@ echo "127.0.0.1	app.lvh.me" | sudo tee -a /etc/hosts
     heroku pg:pull postgresql-cubed-78730 postgres://postgres:password@localhost/ecommmerce_saas_multitenant_development -a yunoo-b2c-staging
 
 ## copy prod db in staging db
-
+  sh bin/copy_prod_to_staging_and_setup.sh
   heroku pg:copy yunoo-b2c-prod::DATABASE DATABASE -a yunoo-b2c-staging
   heroku run rake staging_server:setup_accounts -a yunoo-b2c-staging
   heroku pg:copy sushi::ORANGE GREEN --app sushi-staging
@@ -271,7 +271,7 @@ Add custom valid callback url for different providers (facebook, google)
 ### creating a new demo<sub>account</sub>
 
 #### creating the account with the subdomain and the account owner email
-heroku run bundle exec rake accounts:create_account\["mel","davidgeismar+mel@yunoo.io"\] -a yunoo-staging
+heroku run bundle exec rake accounts:create_account\["thetribe","davidgeismar+thetriibe@yunoo.io"\] -a yunoo-staging
 
 ### adding languages to an account
 rake accounts:add_languages\["fr it es pl","prestashop"\]
@@ -322,3 +322,15 @@ https://www.loom.com/share/616ce4297e374debb08a072da125e9fc
 
 ### Customer journeys (buy now, select session, add_to_cart)
 https://www.loom.com/share/a60f663621b847faa792fe31875b9ad2
+
+## Backups
+```heroku pg:backups:schedule DATABASE_URL --at '02:00 Europe/Paris' --app yunoo-b2b-prod```
+Scheduling automatic daily backups of postgresql-corrugated-51739 at 02:00 Europe/Paris... done
+
+## Upgrade
+
+heroku maintenance:on -a yunoo-b2b-prod
+heroku pg:copy DATABASE_URL HEROKU_POSTGRESQL_NAVY --app yunoo-b2b-prod
+heroku pg:promote HEROKU_POSTGRESQL_NAVY --app yunoo-b2b-prod
+heroku maintenance:off --app yunoo-b2b-prod
+heroku addons:destroy postgresql-elliptical-05144 --app yunoo-b2b-prod

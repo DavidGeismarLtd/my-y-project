@@ -9,12 +9,12 @@ module CheckoutSupport
   def on_error_path
     return cart_path if params[:controller] == 'cart_checkouts'
 
-    return programs_path unless params[:checkout]['session_id']
+    return products_path unless params[:checkout]['product_id']
 
-    session = Session.find(params[:checkout]['session_id'])
-    return program_path(session.program) if session
+    product = Product.find(params[:checkout]['product_id'])
+    return product_path(product) if product
 
-    programs_path
+    products_path
   end
 
   def set_checkout

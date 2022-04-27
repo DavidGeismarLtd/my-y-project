@@ -66,10 +66,7 @@ class GroupItemDashboard < Administrate::BaseDashboard
   # Overwrite this method to customize how products are displayed
   # across all pages of the admin dashboard.
   #
-  # def display_resource(product)
-  #   # display = "Product ##{product.id} - #{humanized_money_with_symbol(product.price)}"
-  #   #
-  #   # display += " for #{product.item.title}" if product.item.present?
-  #   # display
-  # end
+  def display_resource(group_item)
+    group_item.group.name
+  end
 end

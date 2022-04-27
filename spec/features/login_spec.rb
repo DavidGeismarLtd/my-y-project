@@ -8,7 +8,7 @@ RSpec.feature 'login functionality' do
       :with_active_premium_plan,
       :with_global_config_en,
       :with_shop,
-      subdomain: 'test-program'
+      subdomain: 'test-product'
     )
   end
   before do
@@ -16,7 +16,7 @@ RSpec.feature 'login functionality' do
     create_page('catalogue', account)
     ActsAsTenant.current_tenant = account
 
-    Capybara.app_host = 'http://test-program.lvh.me'
+    Capybara.app_host = 'http://test-product.lvh.me'
     ENV['PLATFORM_SUBDOMAINS'] = 'app, www'
   end
 

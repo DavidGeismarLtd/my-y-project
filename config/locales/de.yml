@@ -223,7 +223,6 @@ de:
       created_at: Hergestellt in
       updated_at: Aktualisiert am
       author_id: Auto
-      present_active_product: Preis
       no_available_open_session: Es gibt keine Sitzung, die dem ausgewählten Modus
         entspricht
       open_for_registrations_session_presenter: Kunden werden der folgenden Sitzung
@@ -413,7 +412,6 @@ de:
         created_at: Hergestellt in
         updated_at: Aktualisiert am
         author_id: Autor
-        present_active_product: Preis
         no_available_open_session: Es gibt keine Sitzung, die dem ausgewählten Modus
           entspricht
         open_for_registrations_session_presenter: Kunden werden der folgenden Sitzung
@@ -465,6 +463,10 @@ de:
         yunoo_title: Yunoo-Titel
         preview_video_url: Videovorschau (in die URL eingebettetes YouTube)
       product:
+        stripe_checkout_modes:
+          free: kostenlos
+          payment: À la carte
+          subscription: Abonnement
         price: Preis (in Einheiten)
         deprecated: Veraltet
         price_currency: Währung
@@ -686,7 +688,6 @@ de:
         created_at: Hergestellt in
         updated_at: Aktualisiert am
         author_id: Autor
-        present_active_product: Preis
         no_available_open_session: Es gibt keine Sitzung, die dem ausgewählten Modus
           entspricht
         open_for_registrations_session_presenter: Kunden werden der folgenden Sitzung
@@ -850,7 +851,13 @@ de:
     success: Ihre Nachricht wurde erfolgreich versendet, wir werden uns in Kürze bei
       Ihnen melden
   views:
+    price_recurring_interval:
+      short:
+        day: Tag.
+        week: wo.
+        month: mo.
     small_card:
+      free: kostenlos
       best_seller_tag: Best seller
     maintenances:
       show:
@@ -959,6 +966,56 @@ de:
         email: Email
         message: Nachricht
         submit: Bestätigen Sie
+    products:
+      checkout_types:
+        payment: Klassen
+        subscription: Abonnements
+        free: kostenloser Kurs
+      date:
+        starting_from: Starten der
+      price:
+        starting_from: Von
+      next_session_tag: 'Nächste Sitzung:'
+      upcoming_tag: Kommt bald
+      index:
+        filter_by_checkout_type: Nach Angeboten filtern
+        filter_by_language: Nach Sprache filtern
+        filter_by_skill: Nach Fähigkeiten filtern
+        featured_category: "%{category} Kurse"
+        featured_language: Kurse in
+        admin:
+          no_programs:
+            subtitle: Bitte navigieren Sie zu Ihrem
+            title: Du hast noch keinen Kurs veröffentlicht
+            message: Sie können das Design Ihrer Website anpassen und alle Ihre Kurse
+              aus 360Learning importieren.
+        customer:
+          no_programs:
+            subtitle: Wir haben noch keine Kurse im Angebot
+            message: Kommen Sie bald wieder, um unsere Kurse zu entdecken...
+      show:
+        subscribe_cta: Abonnieren
+        free_subscribe_cta: Registrieren
+        program_duration:
+          hours: '%{hours} h.'
+          minutes: '%{minutes} min'
+        indicative_price: Der Preis kann je nach Sitzung variieren
+        select_session:
+          label: Bitte wählen Sie eine Sitzung
+          price: Preis
+          advantages: Sonderangebote
+          add_to_cart: In den Warenkorb legen
+          buy_now_cta: Kaufe jetzt
+        buy_now_cta: Kaufe jetzt
+        access_course: Kurs zugreifen
+        recommendation: Ein weiterer Kurs, den Sie vielleicht interessant finden könnten
+        recommendations: Schulungen, die Sie interessieren könnten
+        session_selectable_cta: OFFENE SITZUNGEN
+        callback_cta: Anfragedetails
+        description: In wenigen Worten
+        goals: Ziele
+        course_modules: Kursmodule
+        trainer: Trainer
     programs:
       date:
         starting_from: Starten der
@@ -967,8 +1024,6 @@ de:
       next_session_tag: 'Nächste Sitzung:'
       upcoming_tag: Kommt bald
       index:
-        filter_by_language: Nach Sprache filtern
-        filter_by_skill: Nach Fähigkeiten filtern
         featured_category: "%{category} Kurse"
         featured_language: Kurse in
         admin:
@@ -1004,6 +1059,8 @@ de:
         trainer: Trainer
     users:
       show:
+        handle_subscriptions: '-> Verwalten Sie Ihre Abonnements und zugehörigen Rechnungen'
+        subscriptions: Ihre Abonnements
         edit: bearbeiten
         no_registrations: Sie haben noch keinen Zugang zum Training.
         cta_text: Zugriff

@@ -5,17 +5,12 @@ module ProgramSupport
     # or it is published but has no products associated directly
     # or via a future sessions
     def upcoming?
-      published_with_no_direct_product_or_future_sessions_with_product
+      sessions_with_future_end_date.empty?
     end
 
     def selectable?
-      publication_status_published? &&
-        session_subscription_mode_selectable? &&
-        has_direct_product_or_future_sessions_with_product?
-    end
-
-    def published_with_no_direct_product_or_future_sessions_with_product
-      publication_status_published? && !has_direct_product_or_future_sessions_with_product?
+      session_subscription_mode_selectable? &&
+        sessions_with_future_end_date.present?
     end
   end
 end

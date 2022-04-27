@@ -13,10 +13,23 @@ RSpec.describe 'switch locale logic', type: :request do
       subdomain: 'app'
     )
   end
-  let!(:program) do
+
+  let(:author) do
+    create(:author)
+  end
+  let(:program) do
     create(
       :program,
+      author: author,
+      account: account
+    )
+  end
+  let!(:product) do
+    create(
+      :product,
       :published,
+      learning_item: program,
+      account: account,
       yunoo_title_en: 'English name',
       yunoo_title_fr: 'French name'
     )
@@ -29,9 +42,9 @@ RSpec.describe 'switch locale logic', type: :request do
 
   let(:current_url) do
     I18n.with_locale(:en) do
-      program.save!
+      product.save!
 
-      URI.escape("/en/programs/#{program.slug}")
+      URI.escape("/en/products/#{product.slug}")
     end
   end
 
@@ -48,7 +61,7 @@ RSpec.describe 'switch locale logic', type: :request do
     follow_redirect!
 
     I18n.with_locale(:fr) do
-      expect(request.path).to include("/programs/#{program.slug}")
+      expect(request.path).to include("/products/#{product.slug}")
     end
   end
 end

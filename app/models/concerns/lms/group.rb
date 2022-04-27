@@ -5,6 +5,14 @@ module Lms
   module Group
     extend ActiveSupport::Concern
     include Resource
+    def lms_access_url
+      tenant_lms_base_url = ActsAsTenant.current_tenant.global_config.lms_base_url
+      lms_base_url = 'https://app.360learning.com/'
+      lms_base_url = tenant_lms_base_url if tenant_lms_base_url.present?
+
+      "#{lms_base_url}group/#{_id}/home"
+    end
+
     class_methods do
       def import_from_360(account_id = nil)
         ActsAsTenant.current_tenant = tenant(account_id) if account_id

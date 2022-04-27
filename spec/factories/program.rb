@@ -2,21 +2,16 @@
 
 FactoryBot.define do
   factory :program do
-    sequence(:yunoo_title) { |n| "Formation #{n}" }
-    author { create :author, account: account }
-    association :account
+    transient do
+      account nil
+    end
+    author { FactoryBot.build(:author, account: account) }
     session_subscription_mode { 'unique' }
-    headline { Faker::Company.bs }
-    description { Faker::Company.bs }
     duration_in_hours { (5..50).to_a.sample }
     lms_title { 'Super cool LMS title' }
 
     trait :published do
       publication_status { 'published' }
-    end
-
-    trait :only_show_in_available_languages do
-      only_show_in_available_languages { true }
     end
 
     trait :draft do
@@ -51,15 +46,9 @@ FactoryBot.define do
       after(:create) do |program|
         create(
           :product,
-          item: program,
+          learning_item: program,
           account: program.account
         )
-      end
-    end
-
-    trait :with_author do
-      after(:create) do |program|
-        create(:author, account: program.account)
       end
     end
 

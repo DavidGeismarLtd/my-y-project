@@ -8,61 +8,40 @@
 # - 360 learning user registration
 
 # TODO: should be completely rethought to handle product session and default product
-class OrderFulfillment
-  def initialize(checkout_session:, payment_transaction:, user:)
-    @checkout_session = checkout_session
+class OrderFulfillment < ApplicationService
+  def initialize(payment_transaction:, user:)
     @payment_transaction = payment_transaction
     @user = user
   end
 
-  class << self
-    def perform(*args)
-      new(*args).perform
-    end
-  end
-
-  def perform
-    sessions = Session.find(@checkout_session.metadata[:session_ids].split(','))
-    shop = Shop.find(@checkout_session.metadata[:shop_id])
-    user_locale = @checkout_session.metadata[:user_locale]
+  def call
     I18n.locale = user_locale
+
     if @user.account.billing_detail.send_invoice_after_checkout
       InvoiceCreationJob.perform_later(
         @user.account.stripe_account['id'],
         @payment_transaction.id
       )
     end
-    # if user is not first_time buyer
-    groups = find_all_group_automations(sessions)
-    if @user.learning_360_id
-      @user.add_to_groups_on_360(groups)
-    else
-      @user.find_or_create_on_360(user_locale, groups)
-    end
-    create_registrations(sessions)
+    LmsRegistrationService.call(
+      user_id: @user.id,
+      products: products,
+      locale: user_locale,
+      payment_transaction_id: @payment_transaction.id
+    )
   end
 
   private
 
-  def find_all_group_automations(sessions)
-    groups = []
-    sessions.each do |session|
-      groups << session.all_group_automations
-    end
-    groups.flatten.uniq
+  def products
+    @products ||= JSON.parse(stripe_metadata['products']).map(&:with_indifferent_access)
   end
 
-  def create_registrations(sessions)
-    now = Time.current
-    sessions.each do |session|
-      Registration.create_with_360(
-        account: @user.account,
-        user: @user,
-        session: session,
-        payment_transaction: @payment_transaction
-      )
-      # user should also be added to group if he already had an account on 360Learning
-      # and was not added to the group upon creation
-    end
+  def user_locale
+    stripe_metadata['user_locale']
+  end
+
+  def stripe_metadata
+    @stripe_metadata ||= @payment_transaction.stripe_checkout_session['metadata']
   end
 end

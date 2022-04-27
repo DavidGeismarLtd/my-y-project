@@ -10,9 +10,7 @@ class GroupDashboard < Administrate::BaseDashboard
   # which determines how the attribute is displayed
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
-    name: Field::String,
-    created_at: Field::DateTime,
-    updated_at: Field::DateTime
+    name: Field::String
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -34,8 +32,6 @@ class GroupDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
-    item
-    group
   ].freeze
 
   # COLLECTION_FILTERS
@@ -54,6 +50,6 @@ class GroupDashboard < Administrate::BaseDashboard
   # across all pages of the admin dashboard.
   #
   def display_resource(group)
-    group.name
+    "Group : #{group.name}"
   end
 end

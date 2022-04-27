@@ -52,6 +52,8 @@ module DatalayerSupport
     case current_datalayer_payload
     when nil
       {}
+    when :items
+      items_payload
     when :item
       item_payload
     when :cart
@@ -63,15 +65,15 @@ module DatalayerSupport
     return {} unless product
 
     {
-      items: [{
-        item_id: product.id,
-        item_name: product.item.yunoo_title,
-        currency: product.account.shop.currency,
-        price: product.price_cents,
-        index: 0,
-        item_category: product.categories_for_gtm,
-        quantity: 1
-      }]
+      items: [product.build_for_gtm]
+    }
+  end
+
+  def items_payload
+    return [] unless products
+
+    {
+      items: products.map(&:build_for_gtm)
     }
   end
 

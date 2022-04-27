@@ -24,4 +24,5 @@ class StripeEvent < ApplicationRecord
   belongs_to :account
   validates :stripe_event_id, uniqueness: true
   has_one :payment_transaction
+  has_one :registration
 end

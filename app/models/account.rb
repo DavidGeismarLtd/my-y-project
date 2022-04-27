@@ -45,6 +45,7 @@ class Account < ApplicationRecord
   store_accessor :payment_config, :first_tier_percentage, :second_tier_percentage, :third_tier_percentage, :fixed_fee
   has_one :global_config, dependent: :destroy
   has_one :app_style, dependent: :destroy
+  has_many :products, dependent: :destroy
   has_many :programs, dependent: :destroy
   has_one :shop, dependent: :destroy
   has_many :authors, dependent: :destroy
@@ -68,7 +69,7 @@ class Account < ApplicationRecord
   delegate :lms_client, :stripe_account, :maintenance_mode, :maintenance_message, :languages,
            :available_languages_codes, :default_locale, :backoffice_language, :available_languages,
            :guest_checkout, :google_tag_manager_container_id, :send_customer_confirmation_email,
-           :active_languages_filter, :active_skills_filter,
+           :active_languages_filter, :active_skills_filter, :active_checkout_types_filter,
            to: :global_config
 
   PLANS.each do |plan|
@@ -87,6 +88,14 @@ class Account < ApplicationRecord
 
   def full_domain
     "#{subdomain}.#{domain}"
+  end
+
+  def app_host
+    "#{full_domain}#{app_port}"
+  end
+
+  def app_port
+    Rails.env.development? ? ':3000' : nil
   end
 
   def email_recipient

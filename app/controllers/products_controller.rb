@@ -1,0 +1,65 @@
+class ProductsController < ApplicationController
+  include DatalayerSupport
+  helper_method :product
+  helper_method :products
+  skip_before_action :authenticate_user!, only: %i[show index filter_products]
+  before_action :set_ticket, only: [:show]
+  before_action :set_page, only: %i[index]
+
+  def index
+    @featured_language = Language.friendly.find(params[:language_id]) if params[:language_id]
+    @featured_skill = Skill.friendly.find(params[:skill_id]) if params[:skill_id]
+    editables_config = {
+      value: Page.find_by_name('catalogue').editable_fields.includes([:text_translations])
+    }
+    @editables = EditableFieldsCollection.new(editables_config)
+    respond_to do |format|
+      format.js { render partial: 'products/collection', locals: { products: products } }
+      format.html
+    end
+  end
+
+  def show
+    @current_cart_has_product = current_cart_has_product?
+    @recommendations = product.recommended_products.decorate
+  end
+
+  private
+
+  def product
+    @product ||= Product.friendly.visible
+                        .includes([
+                                    { image_cover_attachment: :blob },
+                                    { program: :author },
+                                    { program: { author: [{ avatar_attachment: :blob }, :string_translations] } },
+                                    { arguments: :string_translations },
+                                    { program: :sessions },
+                                    :arguments,
+                                    :languages,
+                                    { program: :session_with_earliest_future_start_date },
+                                    { program: :session_with_earliest_future_end_date }
+                                  ]).find(params[:id]).decorate
+  end
+
+  def product_ids_in_cart
+    session["cart_#{current_tenant.id}"]&.pluck('product_id') || []
+  end
+
+  def current_cart_has_product?
+    (product_ids_in_cart &
+      [product.id.to_s].uniq.compact
+    ).count.positive?
+  end
+
+  def set_page
+    @page = Page.find_by_name('catalogue')
+  end
+
+  def products
+    @products ||= FilterProductsService.new(params).perform
+  end
+
+  def set_ticket
+    @ticket = Ticket.new
+  end
+end

@@ -207,16 +207,11 @@ en:
       created_at: Created at
       updated_at: Updated at
       author_id: Author
-      present_active_product: Price
       no_available_open_session: There are no session that match the mode you selected
       open_for_registrations_session_presenter: Customers will be added to the following session
       session_subscription_modes:
         unique: Unique
         selectable: Selectable
-      publication_statuses:
-        published: Published
-        draft: Draft
-        upcoming: Upcoming
     shop:
       currency: Currency
       locale: Language
@@ -269,6 +264,20 @@ en:
       deprecated: Deprecated
       price_currency: Currency
       price_in_euros: Price
+      price_recurring_intervals:
+        day: Dayly
+        week: Weekly
+        month: Monthly
+        year: Yearly
+      stripe_checkout_mode: Checkout mode
+      stripe_checkout_modes:
+        free: Free
+        payment: One time payment
+        subscription: Subscription
+      publication_statuses:
+        published: Published
+        draft: Draft
+        upcoming: Upcoming
     author:
       avatar: Avatar
       first_name: First name
@@ -455,7 +464,13 @@ en:
   callback_form_submission:
     success: Your message was successfully sent, we will come back to you shortly
   views:
+    price_recurring_interval:
+      short:
+        day: da.
+        week: we.
+        month: mo.
     small_card:
+      free: Free
       best_seller_tag: Best seller
     maintenances:
       show:
@@ -563,6 +578,50 @@ en:
         email: Email
         message: Message
         submit: Confirm
+    products:
+      filters:
+        checkout_types:
+          payment: Courses
+          subscription: Subscriptions
+          free: Free Courses
+      show:
+        program_duration:
+          hours: '%{hours} h.'
+          minutes: '%{minutes} min'
+        indicative_price: Price can vary depending on the session
+        select_session:
+          label: Please choose a session
+          price: Price
+          advantages: Specials
+          add_to_cart: Add to cart
+          buy_now_cta: Buy now
+        buy_now_cta: Buy now
+        subscribe_cta: Subscribe
+        free_subscribe_cta: register
+        recommendation: Another course that you might find interesting
+        recommendations: Other courses that you might find interesting
+        access_course: Access course
+        session_selectable_cta: OPEN SESSIONS
+        callback_cta: Request details
+        description: In a few words
+        goals: Goals
+        course_modules: Course modules
+        trainer: Trainer
+      index:
+        filter_by_checkout_type: Filter by offers
+        filter_by_language: Filter by language
+        filter_by_skill: Filter by skill
+        featured_category: '%{category} courses'
+        featured_language: 'Courses in'
+        admin:
+          no_programs:
+            subtitle: Please navigate to your
+            title: You haven't published a course yet
+            message: You'll be able to customize the design of your website and import all your courses from 360Learning.
+        customer:
+          no_programs:
+            subtitle: We don't have any courses available yet
+            message: Come back soon to discover our courses...
     programs:
       date:
         starting_from: Starting the
@@ -571,8 +630,6 @@ en:
       next_session_tag: 'Next session : '
       upcoming_tag: Coming soon
       index:
-        filter_by_language: Filter by language
-        filter_by_skill: Filter by skill
         featured_category: '%{category} courses'
         featured_language: 'Courses in'
         admin:
@@ -607,6 +664,8 @@ en:
         trainer: Trainer
     users:
       show:
+        handle_subscriptions: '-> Manage your subscriptions and related invoices'
+        subscriptions: Your subscriptions
         edit: Edit
         no_registrations: You haven't purchased any courses.
         cta_text: 'Access'

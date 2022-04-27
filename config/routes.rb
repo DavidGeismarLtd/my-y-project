@@ -32,15 +32,15 @@ Rails.application.routes.draw do
     end
     resources :languages, except: :index
     resources :sessions, except: :index
-    resources :languages, except: :index
     resources :shops
+    resources :groups, only: :show
     resources :courses_programs, except: :index
-    resources :group_items
+    resources :group_items, except: :index
     resources :products
     resources :authors
     resources :arguments
     resources :skills
-    resources :programs_skills, only: [:show, :edit, :update]
+    resources :learning_items_skills, only: [:show, :edit, :update]
     resources :tickets
     resources :managers
     resources :customers
@@ -83,6 +83,7 @@ Rails.application.routes.draw do
   get '/sitemap.xml', to: 'sitemaps#show'
   get '/robots.txt', to: 'robots#show'
   get '/payment_link/checkout/:id', to: 'payment_links#checkout', as: :payment_link_checkout
+  resources :customer_portal_sessions, only: [:create]
   scope "(:locale)", locale: /#{Language::SUPPORTED.join('|')}/ do
     get '/cart', to: 'carts#show', as: :cart
     match '/cart-checkout', to: 'cart_checkouts#create', via: %i[get post], as: :cart_checkouts
@@ -97,16 +98,17 @@ Rails.application.routes.draw do
       }
     )
     resources :languages, only: :index do
-      resources :programs, only: :index
+      resources :products, only: :index
     end
     resources :skills, only: :index do
-      resources :programs, only: :index
+      resources :products, only: :index
     end
     resources :invoices, only: [:index, :show]
 
-    root to: 'programs#index'
+    root to: 'products#index'
     get '/profile', to: 'customers#show', as: :profile
-    resources :programs, only: %i[index show]
+    resources :groups, only: %i[index show]
+    resources :products, only: %i[index show]
     get '/thank-you', to: 'static_pages#thank_you', as: :thank_you
     get '/contact', to: 'static_pages#contact', as: :contact
     get '/terms', to: 'static_pages#terms', as: :terms

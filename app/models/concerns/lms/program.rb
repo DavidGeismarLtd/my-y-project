@@ -53,9 +53,7 @@ module Lms
 
       def create_from_360(lms_program)
         program = new(
-          yunoo_title: lms_program.name,
           lms_title: lms_program.name,
-          description: sanitize_description(lms_program.description),
           lms_data: lms_program,
           author_id: find_or_create_author(lms_program)&.id
         )
@@ -92,8 +90,8 @@ module Lms
 
       def create_programs_skills(program)
         program.lms_data['skills'].each do |skill_id|
-          ProgramsSkill.create(
-            program: program,
+          LearningItemsSkill.create(
+            learning_item: program,
             skill: ::Skill.find_by_lms_id(skill_id)
           )
         end

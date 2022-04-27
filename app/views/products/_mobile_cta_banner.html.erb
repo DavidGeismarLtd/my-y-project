@@ -1,0 +1,12 @@
+<div class="callback-modal-background-color h-24 w-full bottom-0 flex justify-around items-center lg:hidden fixed z-50 show-on-scroll transition-opacity duration-500 ease-in" id="buy-me-mobile">
+  <div class="text-gray-200 text-2xl px-4">
+    <%= product.price_format %>
+  </div>
+  <div>
+    <%= product.cta(
+      'm-4 text-xs p-2 w-min',
+      'buy-cta-mobile',
+      cart_has_product
+    ) %>
+  </div>
+</div>

@@ -4,12 +4,12 @@
   </div>
   <div class="mobile-submenu flex flex-col text-black max-h-0 overflow-hidden transition-all duration-500 ease-out" id='skills-mobile-menu'>
     <% @skills.each do |skill| %>
-       <%= link_to skill_programs_path(skill), class: 'uppercase text-sm hover:font-bold active:bg-primary active:text-color-primary cursor-pointer border-gray-200 border-b px-6 py-2 uppercase' do %>
+       <%= link_to skill_products_path(skill), class: 'uppercase text-sm hover:font-bold active:bg-primary active:text-color-primary cursor-pointer border-gray-200 border-b px-6 py-2 uppercase' do %>
          <%= I18n.t('menu.categories.courses_in') %> <%= skill.yunoo_name %>
        <% end %>
     <% end %>
     <% @languages.each do |language| %>
-      <%= link_to language_programs_path(language), class: 'uppercase text-sm hover:font-bold active:bg-primary active:text-color-primary cursor-pointer border-gray-200 border-b px-6 py-2 uppercase' do%>
+      <%= link_to language_products_path(language), class: 'uppercase text-sm hover:font-bold active:bg-primary active:text-color-primary cursor-pointer border-gray-200 border-b px-6 py-2 uppercase' do%>
         <%= I18n.t('menu.categories.courses_in') %> <span class="ml-2 flag-icon flag-icon-<%= language.associated_country_code.downcase %>"></span>
       <% end %>
     <% end %>

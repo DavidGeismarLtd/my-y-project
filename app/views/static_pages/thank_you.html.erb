@@ -2,8 +2,9 @@
 <div class="w-full lg:w-1/2 mx-auto">
   <section class="flex flex-col items-center justify-center">
     <h1 class="heading1 text-center mb-6"><%= I18n.t('views.thank_you.title') %></h1>
-    <h2 class="subtitle-body-large pb-8 px-8 text-center"><%= I18n.t('views.thank_you.subtitle') %></h2>
-
+    <% unless params[:free_product_id] %>
+      <h2 class="subtitle-body-large pb-8 px-8 text-center"><%= I18n.t('views.thank_you.subtitle') %></h2>
+    <% end %>
     <div class="flex items-center bg-yellow-100 p-8 mb-8">
       <i class="fas fa-exclamation-triangle text-3xl pt-8 text-red-800"></i>
       <div class="text-center px-8 py-4">
@@ -17,7 +18,7 @@
       <%= link_to(
             I18n.t('views.thank_you.cta'),
             pedagogical_space_path(
-              lms_session_id: current_or_guest_user.registrations.last.session._id
+              lms_learning_item_global_id: @accessible_learning_item.to_global_id.to_s
             ),
             class: "btn btn-primary px-4",
             target: '_blank'
@@ -33,23 +34,16 @@
   </section>
 </div>
 
-<% if should_render_datalayer_js %>
+<% if should_render_datalayer_js && @products_for_gtm.present? %>
   <%= content_for :head do %>
     <script>
-      <%# TODO adapt this to GA4 nomenclature %>
       document.addEventListener("DOMContentLoaded", function(event) {
         dataLayer = dataLayer || [];
         dataLayer.push({
           event: 'purchase',
-          ecommerce: {
-            purchase: {
-              currency: 'EUR',
-              actionField: {
-                id: '<%= params[:checkout_session_id]  %>'
-              },
-              products: <%= @products_for_gtm.to_json.html_safe %>
-            }
-          }
+          transaction_id: '<%= transaction_id_gtm  %>',
+          currency: 'EUR',
+          items: <%= @products_for_gtm.to_json.html_safe %>
         })
       });
     </script>

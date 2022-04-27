@@ -3,9 +3,10 @@ FactoryBot.define do
     association :account
     learning_company_id { 'company_id' }
     lms_base_url { 'https://ecommerce-premium.360learning.com/' }
+    send_customer_confirmation_email { false }
     stripe_account do
       {
-        'id' => 'acct_1IaKGiH5kQnfrFrG',
+        'id' => 'acct_1IsyEcKKjaxwtHS6',
         'type' => 'standard',
         'email' => 'nisofiv877@irahada.com',
         'object' => 'account',

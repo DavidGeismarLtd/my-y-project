@@ -70,6 +70,7 @@ namespace :after_production_db_pull do
         manager.skip_confirmation!
         manager.save(validate: false)
       end
+      account.subdomain = 'app' if account.name == 'main_app'
       account.save!
     end
   end

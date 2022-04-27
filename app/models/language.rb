@@ -39,14 +39,14 @@ class Language < ApplicationRecord
   validates :code, presence: true, uniqueness: true
   validates :name, presence: true, uniqueness: true
   friendly_id :code, use: :slugged
-  scope(:in_published_programs, ->(tenant) { where(id: language_in_published_program_ids(tenant)) })
+  scope(:in_published_products, ->(tenant) { where(id: language_in_published_product_ids(tenant)) })
 
-  def self.language_in_published_program_ids(tenant)
+  def self.language_in_published_product_ids(tenant)
     ActiveRecord::Base.connection.execute(
-      "SELECT languages_programs.language_id,
-       count(*) FROM languages_programs INNER JOIN
-       programs ON languages_programs.program_id=programs.id
-       WHERE programs.publication_status IN ('published') AND programs.account_id = #{tenant.id}
+      "SELECT languages_products.language_id,
+       count(*) FROM languages_products INNER JOIN
+       products ON languages_products.product_id=products.id
+       WHERE products.publication_status IN ('published') AND products.account_id = #{tenant.id}
        GROUP BY language_id ORDER BY count DESC".squish
     ).to_a.map { |record| record['language_id'] }
   end

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_03_01_083100) do
+ActiveRecord::Schema.define(version: 2022_04_24_140321) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -112,10 +112,13 @@ ActiveRecord::Schema.define(version: 2022_03_01_083100) do
     t.index ["account_id"], name: "index_arguments_on_account_id"
   end
 
-  create_table "arguments_programs", id: false, force: :cascade do |t|
+  create_table "arguments_argumentables", force: :cascade do |t|
     t.bigint "argument_id", null: false
     t.bigint "program_id", null: false
-    t.index ["argument_id", "program_id"], name: "index_arguments_programs_on_argument_id_and_program_id"
+    t.string "argumentable_type"
+    t.bigint "argumentable_id"
+    t.index ["argument_id", "program_id"], name: "index_arguments_argumentables_on_argument_id_and_program_id"
+    t.index ["argumentable_type", "argumentable_id"], name: "index_arguments_programs_on_argumentable"
   end
 
   create_table "arguments_sessions", id: false, force: :cascade do |t|
@@ -203,6 +206,7 @@ ActiveRecord::Schema.define(version: 2022_03_01_083100) do
     t.string "google_tag_manager_container_id"
     t.boolean "active_languages_filter", default: true
     t.boolean "active_skills_filter", default: true
+    t.boolean "active_checkout_types_filter", default: true
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
@@ -295,11 +299,33 @@ ActiveRecord::Schema.define(version: 2022_03_01_083100) do
     t.index ["slug"], name: "index_languages_on_slug", unique: true
   end
 
+  create_table "languages_products", force: :cascade do |t|
+    t.bigint "language_id", null: false
+    t.bigint "product_id", null: false
+    t.index ["language_id"], name: "index_languages_products_on_language_id"
+    t.index ["product_id"], name: "index_languages_products_on_product_id"
+  end
+
   create_table "languages_programs", force: :cascade do |t|
     t.bigint "language_id", null: false
     t.bigint "program_id", null: false
     t.index ["language_id"], name: "index_languages_programs_on_language_id"
     t.index ["program_id"], name: "index_languages_programs_on_program_id"
+  end
+
+  create_table "learning_items_skills", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "program_id"
+    t.bigint "skill_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.boolean "visible", default: false
+    t.string "learning_item_type"
+    t.bigint "learning_item_id"
+    t.index ["account_id"], name: "index_learning_items_skills_on_account_id"
+    t.index ["learning_item_type", "learning_item_id"], name: "index_programs_skills_on_learning_item"
+    t.index ["program_id"], name: "index_learning_items_skills_on_program_id"
+    t.index ["skill_id"], name: "index_learning_items_skills_on_skill_id"
   end
 
   create_table "mobility_string_translations", force: :cascade do |t|
@@ -366,7 +392,7 @@ ActiveRecord::Schema.define(version: 2022_03_01_083100) do
   create_table "payment_transactions", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.bigint "shop_id", null: false
-    t.jsonb "stripe_payment_intent", default: "{}", null: false
+    t.jsonb "stripe_payment_intent", default: "{}"
     t.jsonb "stripe_checkout_session", default: "{}", null: false
     t.integer "application_fee_amount"
     t.integer "amount"
@@ -402,14 +428,23 @@ ActiveRecord::Schema.define(version: 2022_03_01_083100) do
   end
 
   create_table "products", force: :cascade do |t|
-    t.string "item_type"
-    t.integer "item_id"
+    t.string "learning_item_type"
+    t.integer "learning_item_id"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.boolean "deprecated", default: false
-    t.boolean "free", default: false
     t.bigint "account_id"
     t.integer "price_cents", default: 0, null: false
+    t.integer "user_deactivation_period_in_days"
+    t.string "publication_status", default: "draft"
+    t.string "stripe_checkout_mode", default: "payment"
+    t.string "price_recurring_interval"
+    t.string "stripe_product_id"
+    t.string "stripe_price_id"
+    t.integer "order"
+    t.boolean "only_show_in_available_languages", default: false
+    t.string "stripe_product_name"
+    t.string "stripe_product_description"
     t.index ["account_id"], name: "index_products_on_account_id"
   end
 
@@ -436,16 +471,12 @@ ActiveRecord::Schema.define(version: 2022_03_01_083100) do
     t.index ["lms_data"], name: "index_programs_on_lms_data", using: :gin
   end
 
-  create_table "programs_skills", force: :cascade do |t|
-    t.bigint "account_id", null: false
-    t.bigint "program_id", null: false
-    t.bigint "skill_id", null: false
+  create_table "recommendable_products_recommended_products", force: :cascade do |t|
+    t.integer "recommendable_product_id", null: false
+    t.integer "recommended_product_id", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.boolean "visible", default: false
-    t.index ["account_id"], name: "index_programs_skills_on_account_id"
-    t.index ["program_id"], name: "index_programs_skills_on_program_id"
-    t.index ["skill_id"], name: "index_programs_skills_on_skill_id"
+    t.index ["recommendable_product_id", "recommended_product_id"], name: "recommendable_recommended_products", unique: true
   end
 
   create_table "recommendable_programs_recommended_programs", force: :cascade do |t|
@@ -459,15 +490,27 @@ ActiveRecord::Schema.define(version: 2022_03_01_083100) do
   create_table "registrations", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.datetime "closed_at"
-    t.bigint "session_id", null: false
+    t.bigint "session_id"
     t.bigint "account_id", null: false
     t.datetime "created_at"
     t.datetime "updated_at"
     t.bigint "payment_transaction_id"
+    t.string "learning_item_type"
+    t.bigint "learning_item_id"
+    t.bigint "product_id"
+    t.string "stripe_subscription_id"
+    t.datetime "granted_at"
+    t.datetime "revoked_at"
+    t.string "access_status"
+    t.bigint "stripe_revokation_event_id"
     t.index ["account_id"], name: "index_registrations_on_account_id"
+    t.index ["learning_item_type", "learning_item_id", "user_id"], name: "index_registrations_on_user_and_learning_item", unique: true
+    t.index ["learning_item_type", "learning_item_id"], name: "index_registrations_on_learning_item"
     t.index ["payment_transaction_id"], name: "index_registrations_on_payment_transaction_id"
+    t.index ["product_id"], name: "index_registrations_on_product_id"
     t.index ["session_id", "user_id"], name: "index_registrations_on_session_id_and_user_id", unique: true
     t.index ["session_id"], name: "index_registrations_on_session_id"
+    t.index ["stripe_revokation_event_id"], name: "index_registrations_on_stripe_revokation_event_id"
     t.index ["user_id"], name: "index_registrations_on_user_id"
   end
 
@@ -605,8 +648,13 @@ ActiveRecord::Schema.define(version: 2022_03_01_083100) do
   add_foreign_key "invoices", "accounts"
   add_foreign_key "invoices", "payment_transactions"
   add_foreign_key "invoices", "users"
+  add_foreign_key "languages_products", "languages"
+  add_foreign_key "languages_products", "products"
   add_foreign_key "languages_programs", "languages"
   add_foreign_key "languages_programs", "programs"
+  add_foreign_key "learning_items_skills", "accounts"
+  add_foreign_key "learning_items_skills", "programs"
+  add_foreign_key "learning_items_skills", "skills"
   add_foreign_key "payment_links", "accounts"
   add_foreign_key "payment_links_products", "accounts"
   add_foreign_key "payment_links_products", "payment_links"
@@ -617,11 +665,9 @@ ActiveRecord::Schema.define(version: 2022_03_01_083100) do
   add_foreign_key "plans_subscriptions", "plans"
   add_foreign_key "programs", "accounts"
   add_foreign_key "programs", "authors"
-  add_foreign_key "programs_skills", "accounts"
-  add_foreign_key "programs_skills", "programs"
-  add_foreign_key "programs_skills", "skills"
   add_foreign_key "registrations", "accounts"
   add_foreign_key "registrations", "sessions"
+  add_foreign_key "registrations", "stripe_events", column: "stripe_revokation_event_id"
   add_foreign_key "registrations", "users"
   add_foreign_key "sessions", "accounts"
   add_foreign_key "sessions", "programs"

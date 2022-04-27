@@ -9,7 +9,7 @@ RSpec.describe 'Visit catalog', type: :feature do
       :with_active_premium_plan,
       :with_app_style,
       :with_shop,
-      subdomain: 'test-program'
+      subdomain: 'test-product'
     )
   end
 
@@ -52,50 +52,46 @@ RSpec.describe 'Visit catalog', type: :feature do
     create_page('all', account)
     create_page('catalogue', account)
     ENV['PLATFORM_SUBDOMAINS'] = 'app, www'
-    Capybara.app_host = 'http://test-program.lvh.me'
+    Capybara.app_host = 'http://test-product.lvh.me'
   end
 
-  context 'with published programs with no product' do
-    it 'displays 0 programs' do
+  context 'with published products' do
+    it 'displays 5 products' do
       create_list(
-        :program,
+        :product,
         5,
         :published,
-        account: account,
-        author: author
+        account: account
       )
-      visit '/programs'
+      visit '/products'
       expect(page).to have_css('.small-card', count: 5)
     end
   end
 
-  context 'with draft programs with product' do
-    it 'displays 0 programs' do
+  context 'with draft products' do
+    it 'displays 0 products' do
       create_list(
-        :program,
+        :product,
         5,
         :draft,
-        :with_product,
-        account: account,
-        author: author
+        account: account
       )
-      visit '/programs'
+      visit '/products'
       expect(page).to have_css('.small-card', count: 0)
     end
   end
 
-  context 'with 5 published programs each with a product' do
-    context 'when 5 programs show in all locales' do
-      it 'displays 5 programs' do
+  context 'with 5 published products each with a learning_item' do
+    context 'when 5 products show in all locales' do
+      it 'displays 5 products' do
         create_list(
-          :program,
+          :product,
           5,
           :published,
-          :with_product,
-          account: account,
-          author: author
+          :with_program,
+          account: account
         )
-        visit '/programs'
+        visit '/products'
         expect(page).to have_css('.small-card', count: 5)
         expect(page).to have_content('Formation 1')
         expect(page).to have_content('Formation 2')
@@ -105,62 +101,59 @@ RSpec.describe 'Visit catalog', type: :feature do
       end
     end
 
-    context 'when 1 program is not available in the current locale and has only_show_in_available_languages' do
-      let(:program_visible_in_fr) do
+    context 'when 1 product is not available in the current locale and has only_show_in_available_languages' do
+      let(:product_visible_in_fr) do
         create(
-          :program,
+          :product,
           :published,
-          :with_product,
-          :only_show_in_available_languages,
-          account: account,
-          author: author
+          :with_program,
+          only_show_in_available_languages: true,
+          account: account
         )
       end
-      it 'displays 4 programs' do
+      it 'displays 4 products' do
         create_list(
-          :program,
+          :product,
           4,
           :published,
-          :with_product,
-          account: account,
-          author: author
+          :with_program,
+          account: account
         )
         create(
-          :languages_program,
-          program: program_visible_in_fr,
+          :languages_product,
+          product: product_visible_in_fr,
           language: french
         )
-        visit 'en/programs'
+        visit 'en/products'
         expect(page).to have_css('.small-card', count: 4)
       end
     end
 
-    context 'when 1 program set as visible in the current locale and has only_show_in_available_languages' do
-      let(:program_visible_in_fr) do
+    context 'when 1 product set as visible in the current locale and has only_show_in_available_languages' do
+      let(:product_visible_in_fr) do
         create(
-          :program,
+          :product,
           :published,
-          :with_product,
-          :only_show_in_available_languages,
-          account: account,
-          author: author
+          :with_program,
+          only_show_in_available_languages: true,
+          account: account
         )
       end
-      it 'displays 4 programs' do
+
+      it 'displays 5 products' do
         create_list(
-          :program,
+          :product,
           4,
           :published,
-          :with_product,
-          account: account,
-          author: author
+          :with_program,
+          account: account
         )
         create(
-          :languages_program,
-          program: program_visible_in_fr,
+          :languages_product,
+          product: product_visible_in_fr,
           language: french
         )
-        visit 'fr/programs'
+        visit 'fr/products'
         expect(page).to have_css('.small-card', count: 5)
       end
     end

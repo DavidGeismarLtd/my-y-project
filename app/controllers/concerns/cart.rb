@@ -20,7 +20,7 @@ module Cart
     @cart_items_for_gtm ||= loaded_cart_items.map do |item|
       {
         item_id: item[:product].id,
-        item_name: item[:product].item.yunoo_title,
+        item_name: item[:product].yunoo_title,
         currency: current_tenant.shop.currency,
         price: item[:product].price_cents,
         quantity: 1
@@ -36,7 +36,7 @@ module Cart
     @loaded_cart_items ||= cart.map do |item|
       {
         product: Product.find(item[:product_id]),
-        session: Session.find(item[:session_id])
+        learning_item_global_id: GlobalID::Locator.locate(item[:learning_item_global_id])
       }
     end
   end

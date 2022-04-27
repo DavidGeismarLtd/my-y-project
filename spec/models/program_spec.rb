@@ -148,16 +148,6 @@ RSpec.describe Program, type: :model do
       end
     end
 
-    context('without existing program') do
-      let(:existing_program) do
-        nil
-      end
-      let(:existing_author) { nil }
-      it 'creates the program' do
-        expect(Program.first.yunoo_title).to eq "Parodontologie\n"
-      end
-    end
-
     context('without an existing author') do
       let(:existing_program) do
         nil
@@ -184,73 +174,6 @@ RSpec.describe Program, type: :model do
       end
       it 'associates the author with the program' do
         expect(Program.first.author.email).to eq 'test_author@gmail.com'
-      end
-    end
-  end
-
-  describe '#yunoo_title' do
-    context 'the title is translatable' do
-      let(:program) do
-        create(:program).tap do |program|
-          program.yunoo_title_en = 'English name'
-          program.yunoo_title_fr = 'French name'
-          program.save!
-        end
-      end
-
-      it 'returns the title in english with english locale' do
-        I18n.with_locale(:en) do
-          expect(program.yunoo_title).to eq('English name')
-        end
-      end
-
-      it 'returns the title in english with english locale' do
-        I18n.with_locale(:fr) do
-          expect(program.yunoo_title).to eq('French name')
-        end
-      end
-    end
-  end
-
-  describe 'translatable slugs' do
-    let(:program) do
-      create(:program, yunoo_title_en: 'English name', yunoo_title_fr: 'French name')
-    end
-
-    describe 'slug generation on creation' do
-      it 'generates slug on creation' do
-        I18n.with_locale(:en) do
-          expect(program.yunoo_title).to eq('English name')
-        end
-
-        I18n.with_locale(:fr) do
-          expect(program.yunoo_title).to eq('French name')
-        end
-
-        I18n.with_locale(:en) do
-          expect(program.slug).to eq('english-name')
-        end
-
-        I18n.with_locale(:fr) do
-          program.save!
-          expect(program.slug).to eq('french-name-1')
-        end
-      end
-    end
-
-    describe 'slug re-generation' do
-      it 'should regenerate the slug when the title is updated' do
-        I18n.with_locale(:en) do
-          expect(program.slug).to eq('english-name')
-          program.update!(yunoo_title_en: 'New english name')
-
-          expect(program.slug).to eq('new-english-name-1')
-        end
-
-        I18n.with_locale(:fr) do
-          program.save!
-          expect(program.slug).to eq('french-name-1')
-        end
       end
     end
   end

@@ -4,7 +4,7 @@ class SingleSignOnController < ApplicationController
     if current_or_guest_user.lms_email
       redirect_to SingleSignOn::RedirectService.redirect_url(
         current_or_guest_user,
-        params[:lms_session_id]
+        params[:lms_learning_item_global_id]
       )
     end
   end

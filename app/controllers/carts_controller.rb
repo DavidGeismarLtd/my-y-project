@@ -8,14 +8,13 @@ class CartsController < ApplicationController
   def add
     unless cart_includes_product(checkout_params[:product_id])
       session["cart_#{current_tenant.id}"].push(
-        product_id: checkout_params[:product_id],
-        session_id: checkout_params[:session_id]
+        checkout_params
       )
     end
     @items_count = cart.count
     flash[:success] = I18n.t(
       'views.cart.show.alert.added_successfully',
-      item_name: product.item.yunoo_title
+      item_name: product.yunoo_title
     )
     redirect_back(fallback_location: root_path)
   end
@@ -28,19 +27,13 @@ class CartsController < ApplicationController
     @items_count = cart.count
     flash[:success] = I18n.t(
       'views.cart.show.alert.removed_successfully',
-      item_name: product.item.yunoo_title
+      item_name: product.yunoo_title
     )
     redirect_to cart_path
   end
 
   def show
-    @products_sessions = cart.map do |item|
-      {
-        product: Product.find(item[:product_id]),
-        session: Session.find(item[:session_id])
-      }
-    end
-    # add item categories later
+    @products = cart.map { |item| Product.find(item[:product_id]) }
   end
 
   private
@@ -52,13 +45,6 @@ class CartsController < ApplicationController
   def checkout_params
     return [] unless params[:checkout].present?
 
-    if params[:checkout]['product_id'].starts_with?('product')
-      session_id = params[:checkout]['product_id'].split('-').last
-      product_id = params[:checkout]['product_id'].split('-')[1]
-      # TODO: change how this works :( should be completely rethought to handle default program price
-      params[:checkout]['product_id'] = product_id
-      params[:checkout]['session_id'] = session_id
-    end
-    params[:checkout].permit(%i[product_id session_id]).to_h.symbolize_keys
+    params[:checkout].permit(%i[product_id learning_item_global_id]).to_h.symbolize_keys
   end
 end

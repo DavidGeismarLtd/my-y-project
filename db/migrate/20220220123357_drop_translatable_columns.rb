@@ -1,5 +1,6 @@
 class DropTranslatableColumns < ActiveRecord::Migration[6.1]
   def change
+    # THIS IS OKAY because all those columns are now in the mobility tables
     remove_column :programs, :headline
     remove_column :programs, :og_description
     remove_column :programs, :og_title

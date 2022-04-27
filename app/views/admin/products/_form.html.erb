@@ -1,0 +1,57 @@
+<%= render 'select_translation_locale' %>
+
+<% Mobility.with_locale(@translation_locale) do %>
+  <%= form_for([namespace, page.resource], html: { class: "form" }) do |f| %>
+    <%= hidden_field_tag :translation_locale, @translation_locale %>
+    <% if page.resource.errors.any? %>
+      <div id="error_explanation">
+        <h2>
+          <%= t(
+            "administrate.form.errors",
+            pluralized_errors: pluralize(page.resource.errors.count, t("administrate.form.error")),
+            resource_name: display_resource_name(page.resource_name, singular: true)
+          ) %>
+        </h2>
+
+        <ul>
+          <% page.resource.errors.full_messages.each do |message| %>
+            <li class="flash-error"><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+    <% page.attributes.each do |attribute| -%>
+      <div class="field-unit field-unit--<%= attribute.html_class %> field-unit--<%= requireness(attribute) %>">
+        <%= render_field attribute, f: f %>
+      </div>
+      <% end %>
+      <div class="form-actions">
+        <%= f.submit %>
+      </div>
+    <% end %>
+<% end %>
+<style media="screen">
+  .hidden {
+    display: none
+  }
+</style>
+<script type="text/javascript">
+  var checkoutModeSelect = document.getElementById('product_stripe_checkout_mode')
+  var productCheckoutMode = checkoutModeSelect.value
+  var showCheckoutModesFields = function(selectValue){
+    if (selectValue== 'payment') {
+      document.getElementById('product_price').closest('.field-unit').classList.remove('hidden')
+      document.getElementById('product_price_recurring_interval').closest('.field-unit').classList.add('hidden')
+    } else if (selectValue == 'subscription') {
+      document.getElementById('product_price').closest('.field-unit').classList.remove('hidden')
+      document.getElementById('product_price_recurring_interval').closest('.field-unit').classList.remove('hidden')
+    } else if (selectValue == 'free') {
+      document.getElementById('product_price_recurring_interval').closest('.field-unit').classList.add('hidden')
+      document.getElementById('product_price').closest('.field-unit').classList.add('hidden')
+    }
+  }
+  showCheckoutModesFields(productCheckoutMode)
+  checkoutModeSelect.addEventListener('change', () => {
+    showCheckoutModesFields(event.target.value)
+  })
+</script>

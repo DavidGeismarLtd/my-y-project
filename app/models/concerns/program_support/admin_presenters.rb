@@ -3,14 +3,6 @@ module ProgramSupport
     extend ActiveSupport::Concern
 
     class_methods do
-      def present_publication_status_select
-        Program.publication_statuses.map do |k, _v|
-          Translator.new(k) do |k|
-            I18n.t "activerecord.attributes.program.publication_statuses.#{k}"
-          end
-        end
-      end
-
       def present_session_subscription_modes_select
         Program.session_subscription_modes.map do |k, _v|
           Translator.new(k) do |k|
@@ -34,14 +26,6 @@ module ProgramSupport
       #{Date.parse(session.startDate).strftime('%d/%m/%Y')} \
        #{I18n.t('views.sessions.to')} \
        #{Date.parse(session.endDate).strftime('%d/%m/%Y')}"
-    end
-
-    def present_active_product
-      if active_product
-        humanized_money_with_symbol(active_product.price)
-      else
-        'NA'
-      end
     end
   end
 end

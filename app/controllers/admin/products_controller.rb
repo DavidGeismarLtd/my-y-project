@@ -1,70 +1,112 @@
 module Admin
   class ProductsController < Admin::ApplicationController
-    # Overwrite any of the RESTful controller actions to implement custom behavior
-    # For example, you may want to send an email after a foo is updated.
-    #
-    # def update
-    #   super
-    #   send_foo_updated_email(requested_resource)
-    # end
+    before_action :setup_redirection, only: [:show]
+    def update
+      Mobility.with_locale @translation_locale do
+        # FIXME: assign_attributes creating many to many relation
+        # we need to use this hack because
+        # bug in rails assign_attributes creates associations before saving !
+        # https://github.com/rails/rails/issues/17368
+        # when we save afterward we get a validation error for recommended_programs...
+        # USE A SINGLE TRANSACTION FOR THIS OPERATION
+        # AND CHECK FOR EXISTENCE OF PRODUCT_IDS
+        recommended_product_params = {
+          recommended_product_ids: resource_params['recommended_product_ids']
+        }
+        requested_resource.assign_attributes(resource_params.except(:recommended_product_ids))
+        if requested_resource.save(
+          context: resource_params['publication_status'].to_sym
+        ) && requested_resource.update(recommended_product_params)
 
-    # Override this method to specify custom lookup behavior.
-    # This will be used to set the resource for the `show`, `edit`, and `update`
-    # actions.
-    #
-    # def find_resource(param)
-    #   Foo.find_by!(slug: param)
-    # end
+          redirect_to(
+            [namespace, requested_resource],
+            notice: translate_with_resource('update.success')
+          )
+        else
+          render :edit, locals: {
+            page: Administrate::Page::Form.new(
+              dashboard,
+              requested_resource
+            )
+          }
+        end
+      end
+    end
 
-    # def create
-    #   resource = resource_class.new(resource_params)
-    #   authorize_resource(resource)
-    #
-    #   if resource.save
-    #     redirect_to(
-    #       [namespace, resource],
-    #       notice: translate_with_resource('create.success')
-    #     )
-    #   else
-    #     render :new, locals: {
-    #       page: Administrate::Page::Form.new(dashboard, resource)
-    #     }, status: :unprocessable_entity
-    #   end
-    # end
+    def index
+      authorize_resource(resource_class)
+      search_term = params[:search].to_s.strip
+      resources = if search_term.present?
+                    scoped_resource_on_search_term(search_term)
+                  else
+                    scoped_resource
+                  end
+      resources = apply_collection_includes(resources)
+      resources = order.apply(resources)
+      resources = resources.page(params[:_page]).per(records_per_page)
+      page = Administrate::Page::Collection.new(dashboard, order: order)
+
+      render locals: {
+        resources: resources,
+        search_term: search_term,
+        page: page,
+        show_search_bar: show_search_bar?
+      }
+    end
+
+    def scoped_resource_on_search_term(search_term)
+      scoped_resource
+        .joins(
+          :string_translations
+        ).where(
+          'mobility_string_translations.translatable_type': 'Product',
+          'mobility_string_translations.key': 'yunoo_title'
+        )
+        .where(
+          ['mobility_string_translations.value ILIKE ?', "%#{search_term}%"]
+        ).distinct
+    end
+
+    def show_search_bar?
+      true
+    end
+
+    def create
+      Mobility.with_locale @translation_locale do
+        recommended_product_params = {
+          recommended_product_ids: resource_params['recommended_product_ids']
+        }
+        resource = resource_class.new(resource_params.except(:recommended_product_ids))
+        authorize_resource(resource)
+        if resource.save && resource.update(recommended_product_params)
+          redirect_to(
+            [namespace, resource],
+            notice: translate_with_resource('create.success')
+          )
+        else
+          render :new, locals: {
+            page: Administrate::Page::Form.new(dashboard, resource)
+          }, status: :unprocessable_entity
+        end
+      end
+    end
 
     def scoped_resource
       resource_class.includes(:account).for_sale
     end
 
-    # The result of this lookup will be available as `requested_resource`
+    def destroy_image_cover
+      image_cover = requested_resource.image_cover
+      image_cover.purge
+      flash[:success] = I18n.t(
+        'admin.programs.image_cover_purge.success'
+      )
+      redirect_back(fallback_location: requested_resource)
+    end
 
-    # Override this if you have certain roles that require a subset
-    # this will be used to set the records shown on the `index` action.
-    #
-    # def scoped_resource
-    #   if current_user.super_admin?
-    #     resource_class
-    #   else
-    #     resource_class.with_less_stuff
-    #   end
-    # end
-
-    # Override `resource_params` if you want to transform the submitted
-    # data before it's persisted. For example, the following would turn all
-    # empty values into nil values. It uses other APIs such as `resource_class`
-    # and `dashboard`:
-    #
-    # def resource_params
-    #   params.require(resource_class.model_name.param_key).
-    #     permit(dashboard.permitted_attributes).
-    #     transform_values { |value| value == "" ? nil : value }
-    # end
-
-    # See https://administrate-prototype.herokuapp.com/customizing_controller_actions
-    # for more information
-
-    # def valid_action?(name, resource = resource_class)
-    #   %w[].exclude?(name.to_s) && super
-    # end
+    def setup_redirection
+      params[:after_action_redirect] =
+        admin_product_path(id: params[:id], translation_locale: params[:translation_locale])
+    end
   end
 end

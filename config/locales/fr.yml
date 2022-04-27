@@ -268,14 +268,9 @@ fr:
       created_at: Date de création
       updated_at: Date d'édition
       author_id: Formateur
-      present_active_product: Prix
       session_subscription_modes:
         unique: Session Unique
         selectable: Selectionnable
-      publication_statuses:
-        published: Publié
-        draft: Brouillon
-        upcoming: À venir
     shop:
       currency: Devise
       locale: Langue
@@ -327,10 +322,39 @@ fr:
       yunoo_title: Titre Yunoo
       preview_video_url: Preview vidéo (URL embed youtube ou vimeo)
     product:
+      price_recurring_interval: Intervalle de facturation
+      yunoo_title: Titre Yunoo
+      headline: Accroche
+      short_description: Courte description
+      goals: Objectifs
+      languages: Langues disponibles
+      header_video: Lien vidéo header (Youtube)
+      recommended_products: Recommendations
+      argument_ids: Arguments
+      order: Ordre d'affichage
+      only_show_in_available_languages: Afficher seulement dans les langues disponibles
+      publication_status: Status de publication
+      learning_item: Objet LMS lié
+      learning_item_type: Type objet LMS
+      user_deactivation_period_in_days: Désactivation de l'utilisateur après n jours
       price: Prix (en unité)
       deprecated: Obsolète
       price_cents: Prix
       price_currency: Devise
+      stripe_checkout_mode: Modèle économique
+      price_recurring_intervals:
+        day: Jour
+        week: Semaine
+        month: Mois
+        year: Annuel
+      stripe_checkout_modes:
+        payment: À la carte
+        subscription: Abonnement
+        free: Gratuit
+      publication_statuses:
+        published: Publié
+        draft: Brouillon
+        upcoming: À venir
     author:
       avatar: avatar
       first_name: Prénom
@@ -572,7 +596,13 @@ fr:
   callback_form_submission:
     success: 'Votre message a bien été envoyé à notre équipe, nous reviendrons vers vous rapidement'
   views:
+    price_recurring_interval:
+      short:
+        day: jo.
+        week: sem.
+        month: mo.
     small_card:
+      free: Gratuit
       best_seller_tag: Meilleures ventes
     maintenances:
       show:
@@ -680,6 +710,50 @@ fr:
         email: Email
         message: Message
         submit: Envoyer
+    products:
+      filters:
+        checkout_types:
+          payment: À la carte
+          subscription: Abonnement
+          free: Gratuit
+      index:
+        filter_by_checkout_type: Filtrer par offres
+        filter_by_language: 'Filtrer par langues'
+        filter_by_skill: 'Filtrer par compétences'
+        featured_category: 'Formations %{category}'
+        featured_language: 'Formations en'
+        admin:
+          no_programs:
+            subtitle: Rendez-vous dans votre
+            title: Vous n'avez pas encore de formations publiées
+            message: Vous pourrez y personnaliser le design de votre site internet et y importer vos formations depuis 36OLearning.
+        customer:
+          no_programs:
+            subtitle: Il n'y a pas encore de formations disponibles
+            message: Revenez nous voir plus tard pour découvrir les formations proposées.
+      show:
+        program_duration:
+          hours: '%{hours} h.'
+          minutes: '%{minutes} min'
+        indicative_price: Ce prix est indicatif et peut varier en fonction des différentes sessions proposées
+        select_session:
+          label: Veuillez selectionner une session
+          price: Prix
+          advantages: Les avantages
+          add_to_cart: Ajouter au panier
+          buy_now_cta: Acheter dès maintenant
+        recommendation: Une formation qui pourrait aussi vous intéresser
+        recommendations: Des formations qui pourraient vous intéresser
+        access_course: Accéder au cours
+        buy_now_cta: Acheter dès maintenant
+        subscribe_cta: S'abonner
+        free_subscribe_cta: S'inscrire
+        session_selectable_cta: VOIR LES SESSIONS
+        callback_cta: Se faire rappeler
+        description: Description
+        goals: Objectifs
+        course_modules: Contenu de la formation
+        trainer: Le formateur
     programs:
       date:
         starting_from: À partir du
@@ -737,6 +811,8 @@ fr:
           submit: Sauvegarder
     users:
       show:
+        handle_subscriptions: '-> Gérer vos abonnements et les factures liées'
+        subscriptions: Vos abonnements
         edit: Modifier
         no_registrations: Vous n'avez pas encore accès à des formations.
         cta_text: 'Accéder'
