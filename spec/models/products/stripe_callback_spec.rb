@@ -27,8 +27,6 @@ RSpec.describe 'Product - Stripe callback', type: :model do
     let(:price_recurring_interval) { 'month' }
     let(:subdomain) { 'demo' }
     context 'for a new product not free' do
-      # cant fix this test product is created with wrong account
-      pending
       let(:stripe_checkout_mode) { 'subscription' }
       let(:price_cents) { 1000 }
       it 'creates a new stripe product' do
@@ -61,6 +59,8 @@ RSpec.describe 'Product - Stripe callback', type: :model do
       let(:stripe_checkout_mode) { 'free' }
       let(:price_cents) { nil }
       it 'creates a new stripe product' do
+        # account has random subdomain
+        pending
         expect { product.save }.to change {
           product.stripe_product_id
         }.from(NilClass).to(String)
