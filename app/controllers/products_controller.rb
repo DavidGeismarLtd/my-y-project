@@ -1,6 +1,7 @@
 class ProductsController < ApplicationController
   include DatalayerSupport
-  helper_method :product, :products
+  helper_method :product
+  helper_method :products
   skip_before_action :authenticate_user!, only: %i[show index filter_products]
   before_action :set_ticket, only: [:show]
   before_action :set_page, only: %i[index]
@@ -20,7 +21,7 @@ class ProductsController < ApplicationController
 
   def show
     @current_cart_has_product = current_cart_has_product?
-    @recommendations = @product.recommended_products.decorate
+    @recommendations = product.recommended_products.decorate
   end
 
   private
@@ -46,7 +47,7 @@ class ProductsController < ApplicationController
 
   def current_cart_has_product?
     (product_ids_in_cart &
-      [@product.id.to_s].uniq.compact
+      [product.id.to_s].uniq.compact
     ).count.positive?
   end
 

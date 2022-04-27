@@ -2,7 +2,7 @@
 
 require 'rails_helper'
 
-RSpec.describe 'Visit program page', type: :feature do
+RSpec.describe 'Visit product page', type: :feature do
   before { ActsAsTenant.current_tenant = account }
   let(:account) do
     create(

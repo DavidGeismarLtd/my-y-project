@@ -34,7 +34,7 @@ RSpec.feature 'admin functionality' do
   describe 'admin loggin in' do
     let!(:shop) { create(:shop, account: account) }
     let!(:program) { create(:program, :with_product, account: account) }
-    let!(:products) { program.product }
+    let!(:products) { program.products }
     let!(:group) { create(:group, account: account) }
     let!(:group_item) { create(:group_item, account: account, group: group, item: program) }
     let(:admin) do

@@ -26,7 +26,6 @@ describe 'products/show.html.erb' do
       account: account
     )
   end
-
   let(:product) do
     create(
       :product,
@@ -43,13 +42,11 @@ describe 'products/show.html.erb' do
       :ticket,
       Ticket.new
     )
-    assign(
-      :product,
-      product.decorate
-    )
+    without_partial_double_verification do
+      allow(view).to receive(:product).and_return(product.decorate)
+    end
     render
   end
-
   context 'One Time payment' do
     let(:stripe_checkout_mode) { 'payment' }
     context 'product published, with a program in session selectable mode' do
