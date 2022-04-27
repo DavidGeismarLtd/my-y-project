@@ -47,7 +47,7 @@ class StripeSessionsCreator
   def subscription_params
     {
       subscription_data: {
-        application_fee_percent: 3.5
+        application_fee_percent: 7.5
       }
     }
   end
