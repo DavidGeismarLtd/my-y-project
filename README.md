@@ -324,7 +324,9 @@ https://www.loom.com/share/616ce4297e374debb08a072da125e9fc
 https://www.loom.com/share/a60f663621b847faa792fe31875b9ad2
 
 ## Backups
-```heroku pg:backups:schedule DATABASE_URL --at '02:00 Europe/Paris' --app yunoo-b2b-prod```
+```heroku pg:backups:schedule DATABASE_URL --at '02:00 Europe/Paris' --app yunoo-b2b-prod
+```
+
 Scheduling automatic daily backups of postgresql-corrugated-51739 at 02:00 Europe/Paris... done
 
 ## Upgrade
@@ -334,3 +336,7 @@ heroku pg:copy DATABASE_URL HEROKU_POSTGRESQL_NAVY --app yunoo-b2b-prod
 heroku pg:promote HEROKU_POSTGRESQL_NAVY --app yunoo-b2b-prod
 heroku maintenance:off --app yunoo-b2b-prod
 heroku addons:destroy postgresql-elliptical-05144 --app yunoo-b2b-prod
+
+## Pushing to staging from terminal using heroku cli
+
+git push staging staging:master
