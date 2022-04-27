@@ -21,7 +21,7 @@ end
 # should be almost the same minus program that didnt have any product associated
 # Program.where(publication_status: 'published').count == Product.where(publication_status: 'published').count
 # 117 vs 113
-# Program.includes(:products).where(products: { item_id: nil }, publication_status: 'published').count == 4
+# Program.includes(:products).where(products: { learning_item_id: nil }, publication_status: 'published').count == 4
 # this is coherent
 # how to test
 # all registrations should have a product
@@ -48,7 +48,7 @@ end
 # TO CHECK BEFORE MIGRATION
 # ActiveStorage::Attachment.where(record_type: 'Program').count
 # should be equal to ActiveStorage::Attachment.where(record_type: 'Product').count after
-# LanguagesProduct.count == ActiveRecord::Base.connection.execute('select COUNT(*) from languages_programs')
+# LanguagesProduct.count == ActiveRecord::Base.connection.execute('select COUNT(*) from languages_programs').first['count']
 # Mobility::ActiveRecord::StringTranslation .where(
 #   translatable_type: 'Product',
 # ).count should be
