@@ -8,7 +8,7 @@ class MigrateStripeProducts < ActiveRecord::Migration[6.1]
         )
         # description should be parsed with nokogiri
         # creates the stripe_product
-        published_product.save
+        published_product.save(validate: false)
       end
     end
   end
