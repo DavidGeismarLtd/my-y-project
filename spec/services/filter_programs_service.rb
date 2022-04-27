@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 require 'rails_helper'
-describe FilterProgramsService do
+describe FilterProductsService do
   let(:account) { create(:account, subdomain: 'my_random_subdomain') }
   let(:skill_one) { create(:skill, account: account) }
   let(:skill_two) { create(:skill, account: account) }
