@@ -50,7 +50,7 @@ class Registration < ApplicationRecord
   belongs_to :stripe_revokation_event, foreign_key: :stripe_revokation_event_id, class_name: 'StripeEvent',
                                        optional: true
   enum access_status: { granted: 'granted', revoked: 'revoked' }, _prefix: :access_status
-  scope :with_subcriptions, -> { where.not(subscription_id: nil) }
+  scope :with_subcriptions, -> { where.not(stripe_subscription_id: nil) }
   validates_uniqueness_of :learning_item_id, scope: %i[learning_item_type user_id]
   validates :learning_item_id, uniqueness: {
     scope: %i[learning_item_type access_status user_id],
