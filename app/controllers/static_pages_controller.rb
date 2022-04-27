@@ -7,28 +7,15 @@ class StaticPagesController < ApplicationController
     privacy_policy
     terms
     maintenance
+    contact
   ].freeze
 
   skip_before_action :authenticate_user!
-  before_action :set_editable_fields, only: STANDARD_EDITABLE_PAGES + %i[contact]
-  before_action :set_page, only: STANDARD_EDITABLE_PAGES + %i[contact thank_you platform_terms]
+  helper_method :page, :editables
   include Cart
 
   STANDARD_EDITABLE_PAGES.each do |page_name|
-    define_method(page_name) do
-      @editables =
-        EditableFieldsCollection.new(
-          value: @editable_fields
-        )
-    end
-  end
-
-  def contact
-    @editables =
-      EditableFieldsCollection.new(
-        value: @editable_fields
-      )
-    @contact_form = Ticket.new
+    define_method(page_name) {}
   end
 
   def thank_you
@@ -49,6 +36,13 @@ class StaticPagesController < ApplicationController
 
   private
 
+  def editables
+    @editables ||=
+      EditableFieldsCollection.new(
+        value: editable_fields
+      )
+  end
+
   def products_for_gtm
     if @payment_transaction
       @payment_transaction.build_products_for_gtm
@@ -57,24 +51,24 @@ class StaticPagesController < ApplicationController
     end
   end
 
-  def set_page
-    @page = Page.find_by(name: params[:action])
+  def page
+    @page ||= Page.find_by(name: params[:action])
   end
 
-  def set_editable_fields
-    @editable_fields = text_editable_fields + image_editable_fields
+  def editable_fields
+    @editable_fields ||= text_editable_fields + image_editable_fields
   end
 
   def text_editable_fields
-    @page
-      .editable_fields
-      .where.not(kind: %w[background_image image])
+    @text_editable_fields ||= page
+                              .editable_fields
+                              .where.not(kind: %w[background_image image])
   end
 
   def image_editable_fields
-    @page
-      .editable_fields
-      .where(kind: %w[background_image image])
-      .includes([{ image_attachment: :blob }])
+    @image_editable_fields ||= page
+                               .editable_fields
+                               .where(kind: %w[background_image image])
+                               .includes([{ image_attachment: :blob }])
   end
 end
