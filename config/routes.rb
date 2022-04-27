@@ -33,6 +33,7 @@ Rails.application.routes.draw do
     resources :languages, except: :index
     resources :sessions, except: :index
     resources :shops
+    resources :groups, only: :show
     resources :courses_programs, except: :index
     resources :group_items, except: :index
     resources :products
