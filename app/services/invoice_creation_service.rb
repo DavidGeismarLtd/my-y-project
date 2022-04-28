@@ -10,10 +10,6 @@ class InvoiceCreationService
     @shop = @payment_transaction.shop
     @stripe_connected_account_id = stripe_connected_account_id
     Stripe.api_key = stripe_platform_secret_key(@account)
-    @stripe_customer = Stripe::Customer.retrieve(
-      @checkout_session['customer'],
-      stripe_connected_account_header
-    )
   end
 
   def perform
@@ -40,19 +36,19 @@ class InvoiceCreationService
       from_country: @account.billing_detail.country,
       from_email: @account.billing_detail.email,
       from_tax_number: @account.billing_detail.tax_number,
-      to_email: @stripe_customer.email,
-      to_full_name: @stripe_customer.name,
-      to_city: @stripe_customer.address.city,
-      to_country: @stripe_customer.address.country,
-      to_line_1: @stripe_customer.address.line1,
-      to_line_2: @stripe_customer.address.line2,
-      to_postal_code: @stripe_customer.address.postal_code,
-      to_tax_number: @checkout_session['customer_details']['tax_ids']&.first.try(:[], 'value'),
-      amount_subtotal_cents: @checkout_session['amount_subtotal'],
-      amount_total_cents: @checkout_session['amount_total'],
-      amount_tax_cents: @checkout_session['total_details']['amount_tax'],
-      amount_discount_cents: @checkout_session['total_details']['amount_discount'],
-      currency: @checkout_session['currency']
+      to_email: stripe_customer['email'],
+      to_full_name: stripe_customer['name'],
+      to_city: stripe_customer['address']['city'],
+      to_country: stripe_customer['address']['country'],
+      to_line_1: stripe_customer['address']['line1'],
+      to_line_2: stripe_customer['address']['line2'],
+      to_postal_code: stripe_customer['address']['postal_code'],
+      to_tax_number: stripe_checkout_session['customer_details']['tax_ids']&.first.try(:[], 'value'),
+      amount_subtotal_cents: stripe_checkout_session['amount_subtotal'],
+      amount_total_cents: stripe_checkout_session['amount_total'],
+      amount_tax_cents: stripe_checkout_session['total_details']['amount_tax'],
+      amount_discount_cents: stripe_checkout_session['total_details']['amount_discount'],
+      currency: stripe_checkout_session['currency']
     )
     @invoice.save!
     @account.billing_detail.update(
@@ -60,12 +56,16 @@ class InvoiceCreationService
     )
   end
 
-  def checkout_line_items
-    Stripe::Checkout::Session.list_line_items(
-      @checkout_session['id'],
-      {},
-      stripe_connected_account_header
-    )
+  def stripe_customer
+    @stripe_customer ||= stripe_checkout_session['customer']
+  end
+
+  def stripe_line_items
+    @stripe_line_items ||= stripe_checkout_session['line_items']['data']
+  end
+
+  def stripe_checkout_session
+    @stripe_checkout_session ||= @payment_transaction.stripe_checkout_session
   end
 
   def stripe_connected_account_header
@@ -73,17 +73,17 @@ class InvoiceCreationService
   end
 
   def create_invoice_items
-    checkout_line_items.each do |line_item|
+    stripe_line_items.each do |line_item|
       create_invoice_item(line_item)
     end
   end
 
   def create_invoice_item(line_item)
     @invoice.invoice_items.create!(
-      amount_subtotal_cents: line_item.amount_subtotal,
-      description: line_item.description,
-      currency: line_item.currency,
-      quantity: line_item.quantity
+      amount_subtotal_cents: line_item['amount_subtotal'],
+      description: line_item['description'],
+      currency: line_item['currency'],
+      quantity: line_item['quantity']
     )
   end
 end
