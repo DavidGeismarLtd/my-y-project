@@ -23,7 +23,7 @@ class Group < ApplicationRecord
   acts_as_tenant(:account)
   belongs_to :account
   has_many :products, as: :learning_item, dependent: :destroy
-  has_many :registrations, dependent: :destroy, as: :item
+  has_many :registrations, as: :learning_item, dependent: :destroy
   store_accessor :lms_data, :name, :_id, :parent, :public
 
   def duration_in_hours

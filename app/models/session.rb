@@ -31,7 +31,7 @@ class Session < ApplicationRecord
   has_many :group_items, as: :item, dependent: :destroy
   has_many :groups, through: :group_items
   has_and_belongs_to_many :arguments
-  has_many :registrations, dependent: :destroy, as: :item
+  has_many :registrations, as: :learning_item, dependent: :destroy
   store_accessor :lms_data, :_id, :startDate, :endDate, :hasUserLimit, :userLimit
   scope :future_start_date, -> { where('(sessions.lms_data::jsonb->> ?) > ?', 'startDate', Time.now) }
   scope :future_end_date, -> { where('(sessions.lms_data::jsonb->> ?) > ?', 'endDate', Time.now) }
@@ -41,8 +41,13 @@ class Session < ApplicationRecord
   scope :with_product, -> { includes(:arguments).joins(:product) }
   scope :open_for_new_registrations, -> { future_start_date }
   delegate :image_cover, :description, :skills, to: :program
+
   def yunoo_title
-    "Session - #{Date.parse(startDate).strftime('%d/%m/%Y')} - #{Date.parse(endDate).strftime('%d/%m/%Y')} - #{program.yunoo_title}"
+    <<~YUNOO_TITLE
+      Session - #{Date.parse(startDate).strftime('%d/%m/%Y')} \
+      - #{Date.parse(endDate).strftime('%d/%m/%Y')} \
+      - #{program.name}
+    YUNOO_TITLE
   end
 
   def open_for_new_registrations?
