@@ -51,10 +51,10 @@ class Skill < ApplicationRecord
 
   def self.visible_ids(tenant)
     ActiveRecord::Base.connection.execute(
-      "SELECT programs_skills.skill_id,
-       count(*) FROM programs_skills INNER JOIN
-       programs ON programs_skills.program_id=programs.id
-       WHERE programs.publication_status IN ( 'published') AND programs_skills.account_id = #{tenant.id} AND programs_skills.visible = 'true'
+      "SELECT learning_items_skills.skill_id,
+       count(*) FROM learning_items_skills INNER JOIN
+       programs ON learning_items_skills.learning_item_id=programs.id AND learning_items_skills.learning_item_type='Program'
+       WHERE programs.publication_status IN ( 'published') AND learning_items_skills.account_id = #{tenant.id} AND learning_items_skills.visible = 'true'
        GROUP BY skill_id ORDER BY count DESC".squish
     ).to_a.map { |record| record['skill_id'] }
   end
