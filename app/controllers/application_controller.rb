@@ -109,13 +109,13 @@ class ApplicationController < ActionController::Base
     end
   end
 
-  def site_smtp
-    if current_tenant.human_name.present?
-      Devise.setup do |config|
-        config.mailer_sender = "#{current_tenant.human_name} <no-reply@yunoo.io>"
-      end
-    end
-  end
+  # def site_smtp
+  #   if current_tenant.human_name.present?
+  #     Devise.setup do |config|
+  #       config.mailer_sender = "#{current_tenant.human_name} <no-reply@yunoo.io>"
+  #     end
+  #   end
+  # end
 
   def query_arr(options = {})
     arr = []
