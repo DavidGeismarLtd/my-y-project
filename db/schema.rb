@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_04_24_140321) do
+ActiveRecord::Schema.define(version: 2022_04_29_070935) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -114,7 +114,7 @@ ActiveRecord::Schema.define(version: 2022_04_24_140321) do
 
   create_table "arguments_argumentables", force: :cascade do |t|
     t.bigint "argument_id", null: false
-    t.bigint "program_id", null: false
+    t.bigint "program_id"
     t.string "argumentable_type"
     t.bigint "argumentable_id"
     t.index ["argument_id", "program_id"], name: "index_arguments_argumentables_on_argument_id_and_program_id"

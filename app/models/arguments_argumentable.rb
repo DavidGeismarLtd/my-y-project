@@ -6,7 +6,7 @@
 #  argumentable_type :string
 #  argument_id       :bigint           not null
 #  argumentable_id   :bigint
-#  program_id        :bigint           not null
+#  program_id        :bigint
 #
 # Indexes
 #
