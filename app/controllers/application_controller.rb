@@ -17,7 +17,7 @@ class ApplicationController < ActionController::Base
   before_action :masquerade!
   before_action :authenticate_user!, except: :switch_locale
   before_action :set_skills, :set_languages
-  before_action :site_smtp
+  # before_action :site_smtp
   helper :masquerades_url
 
   def after_sign_in_path_for(resource)
@@ -109,13 +109,13 @@ class ApplicationController < ActionController::Base
     end
   end
 
-  # def site_smtp
-  #   if current_tenant.human_name.present?
-  #     Devise.setup do |config|
-  #       config.mailer_sender = "#{current_tenant.human_name} <no-reply@yunoo.io>"
-  #     end
-  #   end
-  # end
+  def site_smtp
+    if current_tenant.human_name.present?
+      Devise.setup do |config|
+        config.mailer_sender = "#{current_tenant.human_name} <no-reply@yunoo.io>"
+      end
+    end
+  end
 
   def query_arr(options = {})
     arr = []
