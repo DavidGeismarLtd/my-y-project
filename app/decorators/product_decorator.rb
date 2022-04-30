@@ -42,7 +42,7 @@ class ProductDecorator < Draper::Decorator
   end
 
   def price_format
-    return I18n.t('views.products.show.free_subscribe_cta') if stripe_checkout_mode_free?
+    return I18n.t('views.products.show.price_free') if stripe_checkout_mode_free?
 
     return price_format_for_subscription if stripe_checkout_mode_subscription?
 

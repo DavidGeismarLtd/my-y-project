@@ -748,6 +748,7 @@ fr:
         buy_now_cta: Acheter dès maintenant
         subscribe_cta: S'abonner
         free_subscribe_cta: S'inscrire
+        price_free: Gratuit
         session_selectable_cta: VOIR LES SESSIONS
         callback_cta: Se faire rappeler
         description: Description

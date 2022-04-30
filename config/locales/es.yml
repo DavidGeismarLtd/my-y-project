@@ -989,6 +989,7 @@ es:
       show:
         subscribe_cta: suscribir
         free_subscribe_cta: Inscribirse
+        price_free: Gratis
         program_duration:
           hours: '%{hours} h.'
           minutes: '%{minutes} min'
