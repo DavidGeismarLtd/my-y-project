@@ -22,6 +22,7 @@
   <%= raw I18n.t(
         "mailers.invitation_instructions.administrator.congrats_html",
         site_url: products_url(
+          locale: @resource.account.default_locale,
           host: @resource.account.domain,
           subdomain: @resource.ownable_account.subdomain
         )
@@ -45,6 +46,7 @@
           ),
           accept_invitation_url(
             @resource,
+            locale: @resource.account.default_locale,
             host: @resource.account.domain,
             subdomain: @resource.ownable_account.subdomain,
             invitation_token: @token
@@ -63,6 +65,7 @@
             ),
             accept_invitation_url(
               @resource,
+              locale: @resource.account.default_locale,
               host: @resource.account.domain,
               subdomain: @resource.account.subdomain,
               invitation_token: @token
