@@ -5,6 +5,8 @@ module TenantSetter
     before_action :set_current_tenant_by_subdomain_and_domain
   end
   def set_current_tenant_by_subdomain_and_domain
+    puts("------------------#{request.domain}-----------------------")
+    puts("------------------#{subdomain}-----------------------")
     current_account = Account.includes(:shop).find_by(
       domain: request.domain,
       subdomain: subdomain
