@@ -3,6 +3,7 @@
   document.addEventListener("DOMContentLoaded", () => {
     const datalayerActions = JSON.parse('<%= session[:datalayer_actions].to_json.html_safe %>');
     window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ ecommerce: null }); 
     datalayerActions.forEach(datalayerAction => {
       if (document.referrer != window.location.href || !datalayerAction.event.match(/view/)) {
         console.log('pushing to datalayer BE event :', datalayerAction)

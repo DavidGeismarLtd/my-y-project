@@ -39,11 +39,14 @@
     <script>
       document.addEventListener("DOMContentLoaded", function(event) {
         dataLayer = dataLayer || [];
+        dataLayer.push({ ecommerce: null });
         dataLayer.push({
           event: 'purchase',
           transaction_id: '<%= transaction_id_gtm  %>',
           currency: 'EUR',
-          items: <%= @products_for_gtm.to_json.html_safe %>
+          ecommerce: {
+            items: <%= @products_for_gtm.to_json.html_safe %>
+          }
         })
       });
     </script>

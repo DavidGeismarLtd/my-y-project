@@ -24,6 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         console.log('targetUrl', targetUrl)
          window.dataLayer = window.dataLayer || [];
+         window.dataLayer.push({ ecommerce: null }); 
          console.log('datalayer front end event :',{
            ...datalayerParams,
            ...baseParams

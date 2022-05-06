@@ -56,11 +56,11 @@ module DatalayerSupport
     when nil
       {}
     when :items
-      items_payload
+      { ecommerce: items_payload }
     when :item
-      item_payload
+      { ecommerce: item_payload }
     when :cart
-      cart_payload
+      { ecommerce: cart_payload }
     end
   end
 
