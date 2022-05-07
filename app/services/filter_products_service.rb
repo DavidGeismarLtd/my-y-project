@@ -9,7 +9,9 @@ class FilterProductsService
 
     if @params[:skill_ids].present?
       skill_ids = Skill.where(slug: @params[:skill_ids]).pluck(:id)
-      filtered_products = filtered_products.joins(program: :learning_items_skills).where('skill_id IN (?)', skill_ids)
+      filtered_products = filtered_products.joins(program: :learning_items_skills).where(
+        'learning_items_skills.skill_id IN (?)', skill_ids
+      )
     end
 
     if @params[:stripe_checkout_mode_ids].present?
