@@ -36,11 +36,11 @@
     <div class="px-6 py-4">
       <div class="flex h-8 justify-between">
         <div class='flex'>
-          <% product.learning_item.learning_items_skills.visible.each_with_index do |program_skill, index| %>
-             <%= render partial: 'shared/tag', locals: { skill: program_skill.skill, klasses: 'xxs:px-1 px-2 mb-1 active-tag text-xs whitespace-no-wrap', index: index } %>
+          <% product.skills.each_with_index do |skill, index| %>
+             <%= render partial: 'shared/tag', locals: { skill: skill, klasses: 'xxs:px-1 px-2 mb-1 active-tag text-xs whitespace-no-wrap', index: index } %>
           <% end %>
         </div>
-        <%= render 'components/duration', program: product.learning_item if display_program_duration(product.learning_item) %>
+        <%= render 'components/duration', program: product.program if product.program && display_program_duration(product.program) %>
       </div>
 
 
@@ -58,7 +58,7 @@
 
       <!-- Duration and CTA -->
       <div class="mt-2 flex justify-between items-center">
-        <%= render 'components/author', author: product.learning_item.author %>
+        <%= render 'components/author', author: product.author %>
         <div class= "btn btn-primary p-1 xs:p-2">
           <%= product.price_format %>
         </div>

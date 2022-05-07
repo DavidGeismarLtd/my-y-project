@@ -7,7 +7,7 @@ class ProductDecorator < Draper::Decorator
       h.cl_image_path(image_cover.key, options)
     elsif program && default_lms_image_valid?
       resize_img_params = scale_default_lms_image(options)
-      base_url = learning_item.default_lms_image['url'].to_s
+      base_url = program.default_lms_image['url'].to_s
       base_url += "&w=#{resize_img_params[:width]}" if resize_img_params[:width]
       base_url += "&h=#{resize_img_params[:height]}" if resize_img_params[:height]
       base_url
@@ -17,19 +17,21 @@ class ProductDecorator < Draper::Decorator
   end
 
   def scale_default_lms_image(options)
+    return unless program
+
     return options if options[:height] && options[:width]
 
     if options[:height]
-      factor = options[:height].to_f / learning_item.default_lms_image['height'].to_f
+      factor = options[:height].to_f / program.default_lms_image['height'].to_f
       return {
         height: options[:height],
-        width: learning_item.default_lms_image['width'].to_f * factor
+        width: program.default_lms_image['width'].to_f * factor
       }
     elsif options[:width]
-      factor = options[:width].to_f / learning_item.default_lms_image['width'].to_f
+      factor = options[:width].to_f / program.default_lms_image['width'].to_f
       return {
         width: options[:width],
-        height: learning_item.default_lms_image['height'].to_f * factor
+        height: program.default_lms_image['height'].to_f * factor
       }
     end
     {}

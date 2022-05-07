@@ -43,10 +43,12 @@ class Product < ApplicationRecord
   has_many :languages_products, dependent: :destroy
   has_many :languages, through: :languages_products
   has_one :program_through_session, through: :session, class_name: 'Program'
+  has_one :author, through: :program
   # handles many to many recommandations
+  has_many :learning_items_skills, -> { where(visible: true) }, through: :program
+  has_many :skills, through: :learning_items_skills
   has_many :recommendable_products_recommended_products, foreign_key: :recommendable_product_id
   has_many :recommended_products, through: :recommendable_products_recommended_products
-
   enum stripe_checkout_mode: { payment: 'payment', subscription: 'subscription', free: 'free' },
        _prefix: :stripe_checkout_mode
 

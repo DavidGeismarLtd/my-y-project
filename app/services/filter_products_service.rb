@@ -42,9 +42,10 @@ class FilterProductsService
                                       { program: {
                                         author: { avatar_attachment: :blob }
                                       } },
-                                      { program: :learning_items_skills },
-                                      { program: :author },
+                                      { author: :string_translations },
+                                      { skills: :string_translations },
                                       :image_cover_attachment,
+                                      :string_translations,
                                       :languages_products,
                                       :languages
                                     ])

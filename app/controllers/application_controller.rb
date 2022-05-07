@@ -92,6 +92,7 @@ class ApplicationController < ActionController::Base
 
   def set_skills
     @skills = Skill
+              .includes([:string_translations])
               .joins(learning_items_skills: { program: :products })
               .where(
                 learning_items_skills: { visible: true },
