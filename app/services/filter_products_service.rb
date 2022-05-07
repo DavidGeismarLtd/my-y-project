@@ -51,7 +51,8 @@ class FilterProductsService
                                         author: { avatar_attachment: :blob }
                                       } },
                                       { author: :string_translations },
-                                      { skills: :string_translations },
+                                      { program_skills: :string_translations },
+                                      { group_skills: :string_translations },
                                       :image_cover_attachment,
                                       :string_translations,
                                       :languages_products,

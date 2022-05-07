@@ -58,8 +58,8 @@
 
       <!-- Duration and CTA -->
       <div class="mt-2 flex justify-between items-center">
-        <%= render 'components/author', author: product.author %>
-        <div class= "btn btn-primary p-1 xs:p-2">
+        <%= render 'components/author', author: product.author if product.author %>
+        <div class= "btn btn-primary p-1 xs:p-2 ml-auto">
           <%= product.price_format %>
         </div>
       </div>

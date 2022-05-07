@@ -10,7 +10,9 @@ class GroupDashboard < Administrate::BaseDashboard
   # which determines how the attribute is displayed
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
-    name: Field::String
+    name: Field::String,
+    skills: Field::HasMany,
+    learning_items_skills: Field::HasMany
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -26,12 +28,14 @@ class GroupDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
     name
+    learning_items_skills
   ].freeze
 
   # FORM_ATTRIBUTES
   # an array of attributes that will be displayed
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
+    skills
   ].freeze
 
   # COLLECTION_FILTERS

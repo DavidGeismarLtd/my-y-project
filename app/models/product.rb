@@ -45,8 +45,12 @@ class Product < ApplicationRecord
   has_one :program_through_session, through: :session, class_name: 'Program'
   has_one :author, through: :program
   # handles many to many recommandations
-  has_many :learning_items_skills, -> { where(visible: true) }, through: :program
-  has_many :skills, through: :learning_items_skills
+  has_many :program_learning_items_skills, lambda {
+                                             where(visible: true)
+                                           }, through: :program, source: :learning_items_skills
+  has_many :program_skills, through: :program_learning_items_skills, source: :skill
+  has_many :group_learning_items_skills, -> { where(visible: true) }, through: :group, source: :learning_items_skills
+  has_many :group_skills, through: :group_learning_items_skills, source: :skill
   has_many :recommendable_products_recommended_products, foreign_key: :recommendable_product_id
   has_many :recommended_products, through: :recommendable_products_recommended_products
   enum stripe_checkout_mode: { payment: 'payment', subscription: 'subscription', free: 'free' },
@@ -71,6 +75,12 @@ class Product < ApplicationRecord
   scope :ordered_by_language, lambda { |lang|
                                 left_outer_joins(languages_products: :language).order(Arel.sql("languages.code = '#{lang}' DESC"))
                               }
+
+  def skills
+    return group_skills if learning_item.is_a?(Group)
+
+    return program_skills if learning_item.is_a?(Program)
+  end
 
   def associated_session
     return learning_item if learning_item.is_a?(Session)

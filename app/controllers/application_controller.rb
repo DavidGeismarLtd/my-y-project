@@ -92,12 +92,21 @@ class ApplicationController < ActionController::Base
 
   def set_skills
     @skills = Skill
-              .includes([:string_translations])
-              .joins(learning_items_skills: { program: :products })
+              .preload(
+                :string_translations,
+                learning_items_skills: { learning_item: :products }
+              )
+              # .joins(
+              #   learning_items_skills: { program: :products }
+              # )
+              # .joins(
+              #   learning_items_skills: { group: :products}
+              # )
               .where(
                 learning_items_skills: { visible: true },
                 products: { publication_status: 'published' }
-              ).uniq
+              )
+              .uniq
   end
 
   def set_languages
