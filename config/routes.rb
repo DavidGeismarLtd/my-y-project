@@ -98,6 +98,15 @@ Rails.application.routes.draw do
         sessions: 'devise_users/sessions',
       }
     )
+    devise_for(
+      :business_managers,
+      path: '/business',
+      skip: :omniauth_callbacks,
+      controllers: {
+        registrations: 'devise_business_managers/registrations',
+        sessions: 'devise_business_managers/sessions',
+      }
+    )
     resources :languages, only: :index do
       resources :products, only: :index
     end
