@@ -11,7 +11,9 @@ class FilterProductsService
       skill_ids = Skill.where(slug: @params[:skill_ids]).pluck(:id)
       filtered_products = filtered_products
                           .includes(learning_item: :learning_items_skills)
-                          .joins(:learning_items_skills)
+                          .joins(
+                            'JOIN learning_items_skills ON products.learning_item_id = learning_items_skills.learning_item_id'
+                          )
                           .where(
                             'learning_items_skills.skill_id IN (?)', skill_ids
                           )
@@ -51,7 +53,8 @@ class FilterProductsService
                                         author: { avatar_attachment: :blob }
                                       } },
                                       { author: :string_translations },
-                                      { skills: :string_translations },
+                                      { program_skills: :string_translations },
+                                      { group_skills: :string_translations },
                                       :image_cover_attachment,
                                       :string_translations,
                                       :languages_products,

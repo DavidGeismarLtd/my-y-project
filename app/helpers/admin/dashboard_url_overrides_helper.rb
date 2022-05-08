@@ -8,6 +8,7 @@ module Admin::DashboardUrlOverridesHelper
     page
     argument
     programs_skill
+    learning_items_skills
   ].each do |resource_name|
     {
       edit: 'edit_',

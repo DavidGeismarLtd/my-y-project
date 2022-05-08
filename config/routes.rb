@@ -32,8 +32,7 @@ Rails.application.routes.draw do
     end
     resources :languages, except: :index
     resources :sessions, except: :index
-    resources :shops
-    resources :groups, only: :show
+    resources :groups, except: [:create, :new, :destroy]
     resources :courses_programs, except: :index
     resources :group_items, except: :index
     resources :products
@@ -51,7 +50,6 @@ Rails.application.routes.draw do
     resources :app_styles
     resources :users
     resources :accounts
-    resources :shops
     resources :invoices, except: [:index, :edit, :update, :destroy]
     resources :billing_details
     # resources :payment_links
