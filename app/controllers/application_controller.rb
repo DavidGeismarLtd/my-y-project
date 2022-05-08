@@ -90,18 +90,16 @@ class ApplicationController < ActionController::Base
     ActsAsTenant.current_tenant&.shops&.first&.currency
   end
 
+  # https://stackoverflow.com/questions/25283493/multiple-inner-joins-with-polymorphic-association
   def set_skills
     @skills = Skill
               .preload(
                 :string_translations,
                 learning_items_skills: { learning_item: :products }
               )
-              # .joins(
-              #   learning_items_skills: { program: :products }
-              # )
-              # .joins(
-              #   learning_items_skills: { group: :products}
-              # )
+              .joins(
+                'JOIN learning_items_skills ON learning_items_skills.skill_id = skills.id JOIN products ON products.learning_item_id = learning_items_skills.learning_item_id'
+              )
               .where(
                 learning_items_skills: { visible: true },
                 products: { publication_status: 'published' }
