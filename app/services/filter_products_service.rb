@@ -31,8 +31,10 @@ class FilterProductsService
     if @params[:skill_id]
       skill_id = Skill.friendly.find(@params[:skill_id]).id
       filtered_products = filtered_products
-                          .includes(learning_item: :learning_items_skills)
-                          .joins(:learning_items_skills)
+                          .preload(learning_item: :learning_items_skills)
+                          .joins(
+                            'JOIN learning_items_skills ON products.learning_item_id = learning_items_skills.learning_item_id'
+                          )
                           .where('learning_items_skills.skill_id': skill_id)
     end
 
