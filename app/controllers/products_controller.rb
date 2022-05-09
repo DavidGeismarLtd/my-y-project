@@ -4,13 +4,12 @@ class ProductsController < ApplicationController
   helper_method :products
   skip_before_action :authenticate_user!, only: %i[show index filter_products]
   before_action :set_ticket, only: [:show]
-  before_action :set_page, only: %i[index]
 
   def index
     @featured_language = Language.friendly.find(params[:language_id]) if params[:language_id]
     @featured_skill = Skill.friendly.find(params[:skill_id]) if params[:skill_id]
     editables_config = {
-      value: Page.find_by_name('catalogue').editable_fields.includes([:text_translations])
+      value: editable_fields
     }
     @editables = EditableFieldsCollection.new(editables_config)
     respond_to do |format|
@@ -51,8 +50,12 @@ class ProductsController < ApplicationController
     ).count.positive?
   end
 
-  def set_page
-    @page = Page.find_by_name('catalogue')
+  def page
+    @page ||= Page.includes(editable_fields: :text_translations).find_by_name('catalogue')
+  end
+
+  def editable_fields
+    @editable_fields ||= page.editable_fields
   end
 
   def products

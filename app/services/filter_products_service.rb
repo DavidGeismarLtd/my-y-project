@@ -57,6 +57,7 @@ class FilterProductsService
                                       { author: :string_translations },
                                       { program_skills: :string_translations },
                                       { group_skills: :string_translations },
+                                      :learning_item,
                                       :image_cover_attachment,
                                       :string_translations,
                                       :languages_products,
