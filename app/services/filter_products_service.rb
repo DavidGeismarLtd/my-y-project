@@ -10,7 +10,6 @@ class FilterProductsService
     if @params[:skill_ids].present?
       skill_ids = Skill.where(slug: @params[:skill_ids]).pluck(:id)
       filtered_products = filtered_products
-                          .includes(learning_item: :learning_items_skills)
                           .joins(
                             'JOIN learning_items_skills ON products.learning_item_id = learning_items_skills.learning_item_id'
                           )
@@ -31,11 +30,10 @@ class FilterProductsService
     if @params[:skill_id]
       skill_id = Skill.friendly.find(@params[:skill_id]).id
       filtered_products = filtered_products
-                          .preload(learning_item: :learning_items_skills)
                           .joins(
                             'JOIN learning_items_skills ON products.learning_item_id = learning_items_skills.learning_item_id'
                           )
-                          .where('learning_items_skills.skill_id': skill_id)
+                          .where('learning_items_skills.skill_id = (?)', skill_id)
     end
 
     if @params[:language_ids].present?
