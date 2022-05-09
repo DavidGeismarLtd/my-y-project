@@ -159,6 +159,15 @@ ActiveRecord::Schema.define(version: 2022_08_14_141559) do
     t.index ["account_id"], name: "index_billing_details_on_account_id"
   end
 
+  create_table "business_admins_learning_items", force: :cascade do |t|
+    t.bigint "user_id"
+    t.string "learning_item_type"
+    t.bigint "learning_item_id"
+    t.integer "credit_count"
+    t.index ["user_id", "learning_item_type", "learning_item_id"], name: "index_business_admin_learning_item", unique: true
+    t.index ["user_id"], name: "index_business_admins_learning_items_on_user_id"
+  end
+
   create_table "courses", force: :cascade do |t|
     t.jsonb "lms_data", default: "{}", null: false
     t.datetime "created_at", precision: 6, null: false
@@ -671,6 +680,9 @@ ActiveRecord::Schema.define(version: 2022_08_14_141559) do
     t.string "type", default: "Customer"
     t.boolean "email_recipient", default: false
     t.boolean "guest", default: false
+    t.string "company"
+    t.string "role"
+    t.string "phone"
     t.index ["account_id"], name: "index_users_on_account_id"
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["email", "account_id"], name: "index_users_on_email_and_account_id", unique: true

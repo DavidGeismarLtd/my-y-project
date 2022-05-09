@@ -3,6 +3,7 @@
 # Table name: users
 #
 #  id                           :bigint           not null, primary key
+#  company                      :string
 #  confirmation_sent_at         :datetime
 #  confirmation_token           :string
 #  confirmed_at                 :datetime
@@ -21,10 +22,12 @@
 #  last_name                    :string
 #  learning_360_creation_status :string
 #  lms_email                    :string
+#  phone                        :string
 #  provider                     :string
 #  remember_created_at          :datetime
 #  reset_password_sent_at       :datetime
 #  reset_password_token         :string
+#  role                         :string
 #  type                         :string           default("Customer")
 #  uid                          :string
 #  created_at                   :datetime         not null

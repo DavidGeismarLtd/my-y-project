@@ -9,26 +9,36 @@
 
 # TODO: should be completely rethought to handle product session and default product
 class OrderFulfillment < ApplicationService
+  attr_accessor :payment_transaction, :user
   def initialize(payment_transaction:, user:)
-    @payment_transaction = payment_transaction
-    @user = user
+    self.payment_transaction = payment_transaction
+    self.user = user
   end
 
   def call
     I18n.locale = user_locale
 
-    if @user.account.billing_detail.send_invoice_after_checkout
+    if user.account.billing_detail.send_invoice_after_checkout
       InvoiceCreationJob.perform_later(
-        @user.account.stripe_account['id'],
-        @payment_transaction.id
+        user.account.stripe_account['id'],
+        payment_transaction.id
       )
     end
-    LmsRegistrationService.call(
-      user: @user,
-      products: products,
-      locale: user_locale,
-      payment_transaction: @payment_transaction
-    )
+    if user.business_manager?
+      BusinessManagerLearningItemCreationService.call(
+        user: user,
+        products: products,
+        locale: user_locale,
+        payment_transaction: payment_transaction
+      )
+    else
+      LmsRegistrationService.call(
+        user: user,
+        products: products,
+        locale: user_locale,
+        payment_transaction: payment_transaction
+      )
+    end
   end
 
   private

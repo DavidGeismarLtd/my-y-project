@@ -3,6 +3,7 @@
 # Table name: users
 #
 #  id                           :bigint           not null, primary key
+#  company                      :string
 #  confirmation_sent_at         :datetime
 #  confirmation_token           :string
 #  confirmed_at                 :datetime
@@ -21,10 +22,12 @@
 #  last_name                    :string
 #  learning_360_creation_status :string
 #  lms_email                    :string
+#  phone                        :string
 #  provider                     :string
 #  remember_created_at          :datetime
 #  reset_password_sent_at       :datetime
 #  reset_password_token         :string
+#  role                         :string
 #  type                         :string           default("Customer")
 #  uid                          :string
 #  created_at                   :datetime         not null
@@ -50,6 +53,7 @@ class BusinessManager < User
   # has_many :tickets, dependent: :nullify, foreign_key: 'user_id'
   has_many :payment_transactions, dependent: :nullify, foreign_key: 'user_id'
   has_many :invoices, dependent: :destroy, foreign_key: 'user_id'
+  has_many :business_managers_learning_items, foreign_key: 'user_id'
   # has_many :programs, through: :registrations
   # has_many :groups, through: :registrations
 
