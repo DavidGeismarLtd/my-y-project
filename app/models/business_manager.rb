@@ -55,13 +55,13 @@ class BusinessManager < User
   # has_many :tickets, dependent: :nullify, foreign_key: 'user_id'
   has_many :payment_transactions, dependent: :nullify, foreign_key: 'user_id'
   has_many :invoices, dependent: :destroy, foreign_key: 'user_id'
-  has_many :business_managers_learning_item_credits, foreign_key: 'user_id'
+  has_many :business_credits, foreign_key: 'user_id'
   has_many :collaborators
   has_many :collaborator_registrations, class_name: 'Registration'
 
 
   def valid_credits
-    business_managers_learning_item_credits
+    business_credits
       .where(status: 'valid')
   end
 

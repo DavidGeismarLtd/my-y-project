@@ -25,7 +25,7 @@ class BusinessManagerLearningItemsCreationService < ApplicationService
           updated_at: Time.now
         }
       end
-      BusinessManagersLearningItemCredit.insert_all(credits)
+      BusinessCredit.insert_all(credits)
     end
   end
 end

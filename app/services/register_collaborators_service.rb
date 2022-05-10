@@ -1,6 +1,7 @@
 class RegisterCollaboratorsService < ApplicationService
-  def initialize(collaborator_ids, product_id, learning_item_global_id)
-    @collaborator_ids = collaborator_id
+  def initialize(business_manager_id, collaborator_ids, product_id, learning_item_global_id)
+    @business_manager_id = business_manager_id
+    @collaborator_ids = collaborator_ids
     @product_id = product_id
     @learning_item_global_id = learning_item_global_id
     @product_learning_items = [{
@@ -10,10 +11,10 @@ class RegisterCollaboratorsService < ApplicationService
   end
 
   def call
-    learning_item = GlobalID::Locator.find(@learning_item_global_id)
-    product = Product.find(product_id)
+    @errors = []
     @collaborator_ids.each do |collaborator_id|
-      credit = BusinessManagersLearningItemCredit.find_by(
+
+      credit = BusinessCredit.find_by(
         status: 'valid',
         learning_item_id: learning_item.id,
         learning_item_type: learning_item.class.to_s
@@ -30,10 +31,57 @@ class RegisterCollaboratorsService < ApplicationService
           payment_transaction_id: @payment_transaction_id
         )
       else
-        raise UnsufficientCreditError.new(
-          message: "You don't have credit for #{learning_item.}"
+        collaborator = Collobarator.find(collaborator_id)
+        raise Exceptions::InsufficientCreditErrorForOperation.new(
+          unsufficient_credit_error_message(collaborator)
+          collaborator,
+          learning_item
         )
       end
+    rescue Exceptions::FindOrCreateCollaboratorOn360ServiceError, Exceptions::InsufficientCreditErrorForOperation,
+          Exceptions::RegisterCollaboratorToSessionError => e
+     @errors.push(
+       build_error(e)
+     )
     end
+    RegisterCollaboratorsMailer.with(
+     business_manager: BusinessManager.find(@business_manager_id),
+     account: account,
+     errors: @errors
+   ).recap.deliver
+  end
+
+  def build_error(exception)
+   base_params = {
+     collaborator: exception.collaborator,
+     message: exception.message
+   }
+   return base_params unless exception.respond_to?(:learning_item)
+
+   base_params.merge!(
+     learning_item: exception.learning_item
+   )
+ end
+
+ def account
+   @account ||= business_manager.account
+ end
+
+ def business_manager
+   @business_manager ||= BusinessManager.find(@business_manager_id)
+ end
+
+ def learning_item
+   @learning_item ||= GlobalID::Locator.find(@learning_item_global_id)
+ end
+
+ def product
+   @product ||= Product.find(@product_id)
+ end
+
+  def unsufficient_credit_error_message(collaborator)
+      return "Insufficient credits to register #{collaborator.full_name} to #{product.yunoo_title} (#{session.startDate} - #{session.endDate})" if learning_item.is_a?(Session)
+
+      "Insufficient credits to register #{collaborator.full_name} to #{product.yunoo_title}"
   end
 end

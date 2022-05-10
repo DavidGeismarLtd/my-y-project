@@ -5,11 +5,11 @@
 # user is added to sessions and groups and 360Learning
 class LmsItemRegistrationService < ApplicationService
   class FullyBookedSessionError < StandardError; end
-  attr_accessor :user, :payment_transaction, :product, :learning_item
-
-  def initialize(user:, learning_item_global_id:, product_id:, payment_transaction:)
+  attr_accessor :user, :payment_transaction, :product, :learning_item, :business_credit
+  def initialize(user:, learning_item_global_id:, product_id:, payment_transaction:, business_credit:)
     self.user = user
     self.payment_transaction = payment_transaction
+    self.business_credit = business_credit
     self.product = Product.find(product_id)
     self.learning_item = GlobalID::Locator.locate learning_item_global_id
     super()
@@ -87,6 +87,7 @@ class LmsItemRegistrationService < ApplicationService
       account: user.account,
       user: user,
       learning_item: learning_item_for_registration,
+       business_credit: business_credit
       product: product
     }
   end

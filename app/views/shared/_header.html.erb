@@ -29,7 +29,7 @@
           <%= link_to I18n.t('menu.admin_space'), admin_root_path, class: "btn btn-primary  btn-sm max-w-xxs" %>
         <% end %>
         <% if current_user&.business_manager? %>
-          <% if current_user.business_managers_learning_item_credits.present? %>
+          <% if current_user.business_credits.present? %>
             <%= link_to(
                   I18n.t('menu.business_manager_space'),
                   business_manager_dashboard_path,

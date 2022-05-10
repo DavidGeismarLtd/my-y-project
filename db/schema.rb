@@ -159,7 +159,7 @@ ActiveRecord::Schema.define(version: 2022_08_14_141559) do
     t.index ["account_id"], name: "index_billing_details_on_account_id"
   end
 
-  create_table "business_managers_learning_item_credits", force: :cascade do |t|
+  create_table "business_credits", force: :cascade do |t|
     t.bigint "user_id"
     t.string "learning_item_type"
     t.bigint "learning_item_id"
@@ -168,9 +168,9 @@ ActiveRecord::Schema.define(version: 2022_08_14_141559) do
     t.string "status", default: "valid"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.index ["payment_transaction_id"], name: "credit_payment_transaction"
-    t.index ["product_id"], name: "index_business_managers_learning_item_credits_on_product_id"
-    t.index ["user_id"], name: "index_business_managers_learning_item_credits_on_user_id"
+    t.index ["payment_transaction_id"], name: "index_business_credits_on_payment_transaction_id"
+    t.index ["product_id"], name: "index_business_credits_on_product_id"
+    t.index ["user_id"], name: "index_business_credits_on_user_id"
   end
 
   create_table "courses", force: :cascade do |t|
@@ -709,7 +709,7 @@ ActiveRecord::Schema.define(version: 2022_08_14_141559) do
   add_foreign_key "arguments", "accounts"
   add_foreign_key "authors", "accounts"
   add_foreign_key "billing_details", "accounts"
-  add_foreign_key "business_managers_learning_item_credits", "payment_transactions"
+  add_foreign_key "business_credits", "payment_transactions"
   add_foreign_key "courses_programs", "courses"
   add_foreign_key "courses_programs", "programs"
   add_foreign_key "editable_fields", "accounts"

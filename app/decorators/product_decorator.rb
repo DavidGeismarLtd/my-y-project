@@ -94,9 +94,9 @@ class ProductDecorator < Draper::Decorator
   def business_manager_cta(klasses, html_id)
     h.content_tag :div, class: 'text-center' do
       h.link_to(
-        I18n.t('ctas.cart.add'),
+        'Former vos collaborateurs',
         '#',
-        class: "open-modal btn btn-secondary #{klasses}",
+        class: "open-modal btn btn-secondary w-full #{klasses}",
         data: { target_id: 'select-quantity-modal' },
         id: html_id
       )
