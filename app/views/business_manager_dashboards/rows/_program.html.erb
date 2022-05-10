@@ -1,0 +1,89 @@
+<tr>
+    <td class="whitespace-nowrap px-3 py-4 text-sm font-medium text-gray-900">
+      <div class="min-w-0 flex-1 flex items-center">
+          <div class="flex-shrink-0">
+            <%= image_tag(
+              product.decorate.image_cover_url_with_fallbacks(
+                quality: 'auto',
+                crop: 'scale'
+              ), class: "h-12 w-12 rounded group-hover:opacity-75") %>
+          </div>
+          <div class="min-w-0 flex-1 flex items-center">
+              <div class="min-w-0 flex-1 px-4 md:grid md:grid-cols-1">
+                  <p
+                      class="text-base font-medium text-gray-700 truncate">
+                      <%= product.yunoo_title %></p>
+                  <p
+                      class="mt-1 flex items-center text-sm text-gray-500">
+                      <span
+                          class="truncate"><%= product.short_description %></span>
+                  </p>
+              </div>
+          </div>
+      </div>
+    </td>
+    <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+      <% if product.program %>
+          <p class="mb-1 flex items-center text-sm text-gray-500">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5"
+                    viewBox="0 0 20 20" fill="currentColor">
+                    <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z" />
+                    <path fill-rule="evenodd"
+                        d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z"
+                        clip-rule="evenodd" />
+                </svg>
+                <span class="truncate"><%= product.program.sessions_with_future_end_date.count %> sessions</span>
+          </p>
+        <% end %>
+        <div class="space-x-2 space-y-2">
+            <span
+                class="inline-flex items-center px-2.5 py-0.5 rounded-md text-sm font-medium bg-green-100 text-green-800">
+                <svg class="-ml-0.5 mr-1.5 h-2 w-2 text-green-400"
+                    fill="currentColor" viewBox="0 0 8 8">
+                    <circle cx="4" cy="4" r="3" />
+                </svg>
+                <%= credit_count %> credits left
+            </span>
+        </div>
+    </td>
+    <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+        <div class="flex-shrink-0">
+            <div class="space-x-1 space-y-1">
+              <% product.skills.each do |skill| %>
+                <span
+                    class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium text-gray-800 bg-gray-200">
+                    <%= skill.yunoo_name %>
+                </span>
+              <% end %>
+            </div>
+        </div>
+    </td>
+    <td>
+        <div>
+            <svg class="h-5 w-5 text-gray-400 group-hover:text-gray-700"
+                xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"
+                fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd"
+                    d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                    clip-rule="evenodd"></path>
+            </svg>
+        </div>
+    </td>
+</tr>
+<% if product&.program&.sessions_with_future_end_date %>
+  <tr>
+      <td colspan="4">
+          <!--Open Content-->
+          <div class="relative overflow-y-auto ml-20 h-100">
+              <fieldset class="min-w-full">
+                  <legend class="sr-only">Pricing plans</legend>
+                  <div class="relative bg-white rounded-md -space-y-px">
+                    <% product&.program&.sessions_with_future_end_date.each do |session| %>
+                      <%= render 'business_manager_dashboards/rows/session', session: session, product: product %>
+                    <% end %>
+                  </div>
+              </fieldset>
+          </div>
+      </td>
+  </tr>
+<% end %>

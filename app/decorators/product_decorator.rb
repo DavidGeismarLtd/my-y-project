@@ -58,6 +58,8 @@ class ProductDecorator < Draper::Decorator
   def cta(klasses, html_id, current_cart_has_product)
     return program_upcoming_cta if program&.upcoming?
 
+    return business_manager_cta(klasses, html_id) if h.current_user&.business_manager?
+
     return program_session_selectable_cta(current_cart_has_product, klasses) if program&.selectable?
 
     buy_cta(klasses, html_id)
@@ -85,6 +87,18 @@ class ProductDecorator < Draper::Decorator
           checkout: checkout_params
         ),
         class: 'btn btn-secondary add-to-cart'
+      )
+    end
+  end
+
+  def business_manager_cta(klasses, html_id)
+    h.content_tag :div, class: 'text-center' do
+      h.link_to(
+        I18n.t('ctas.cart.add'),
+        '#',
+        class: "open-modal btn btn-secondary #{klasses}",
+        data: { target_id: 'select-quantity-modal' },
+        id: html_id
       )
     end
   end

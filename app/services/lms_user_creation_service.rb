@@ -1,9 +1,9 @@
 class LmsUserCreationService < ApplicationService
-  attr_accessor :user, :groups, :locale, :products
+  attr_accessor :user, :groups, :locale, :product_learning_items
 
-  def initialize(user:, products:, locale:)
+  def initialize(user:, product_learning_items:, locale:)
     self.user = user
-    self.products = products
+    self.product_learning_items = products
     self.groups = (find_all_group_automations + groups_from_products).flatten.uniq
     self.locale = locale
     super()

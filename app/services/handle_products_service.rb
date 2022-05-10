@@ -1,16 +1,16 @@
 class HandleProductsService < ApplicationService
-  attr_accessor :products, :user, :payment_transaction
+  attr_accessor :product_learning_items, :user, :payment_transaction
 
   # products {learning_item_global_id, product_id}
-  def initialize(products:, user:, payment_transaction:)
+  def initialize(product_learning_items:, user:, payment_transaction:)
     self.user = user
-    self.products = products
+    self.product_learning_items = products
     self.payment_transaction = payment_transaction
     super()
   end
 
   def call
-    products.each do |product_learning_item|
+    product_learning_items.each do |product_learning_item|
       register_user_to_learning_item!(product_learning_item)
 
       product = Product.find(product_learning_item[:product_id])

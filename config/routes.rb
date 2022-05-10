@@ -98,15 +98,6 @@ Rails.application.routes.draw do
         sessions: 'devise_users/sessions',
       }
     )
-    devise_for(
-      :business_managers,
-      path: '/business',
-      skip: :omniauth_callbacks,
-      controllers: {
-        registrations: 'devise_business_managers/registrations',
-        sessions: 'devise_business_managers/sessions',
-      }
-    )
     resources :languages, only: :index do
       resources :products, only: :index
     end
@@ -120,11 +111,13 @@ Rails.application.routes.draw do
     get '/profile', to: 'customers#show', as: :profile
     resources :groups, only: %i[index show]
     resources :products, only: %i[index show]
+    resources :collaborators, only: %i[create]
+    get '/business/dashboard', to: 'business_manager_dashboards#show', as: :business_manager_dashboard
+    post '/register-collaborators', to: 'business_manager_dashboards#register_collaborators', as: :register_collaborators
     get '/thank-you', to: 'static_pages#thank_you', as: :thank_you
     get '/contact', to: 'static_pages#contact', as: :contact
     get '/terms', to: 'static_pages#terms', as: :terms
     get '/maintenance', to: 'static_pages#maintenance', as: :maintenance
     get '/privacy-policy', to: 'static_pages#privacy_policy'
-
   end
 end

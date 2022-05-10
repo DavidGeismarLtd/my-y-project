@@ -27,7 +27,7 @@ class OrderFulfillment < ApplicationService
     if user.business_manager?
       BusinessManagerLearningItemCreationService.call(
         user: user,
-        products: products,
+        products_learning_items: products_learning_items,
         locale: user_locale,
         payment_transaction: payment_transaction
       )
@@ -43,7 +43,7 @@ class OrderFulfillment < ApplicationService
 
   private
 
-  def products
+  def products_learning_items
     @products ||= JSON.parse(stripe_metadata['products']).map(&:with_indifferent_access)
   end
 

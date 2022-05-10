@@ -1,0 +1,102 @@
+<div class="pt-10 pb-10">
+    <div class="px-5 mx-auto container">
+        <%= render 'hero_banner' %>
+        <section class="report-card mt-10">
+          <%= render 'add_collaborators' %>
+        </section>
+        <section class="dash-data mt-10">
+            <div data-controller="tabs" class="col-span-1 bg-white rounded-lg shadow divide-y divide-gray-200">
+                <div class="block">
+                    <div class="border-b border-gray-200 pt-5">
+                        <nav class="relative flex" data-tabs-toggle="#tabContents" role="tablist">
+                            <a href="#1" data-tabs-target="tab" data-action="click->tabs#change"
+                                class="border-transparent text-gray-500 min-w-0 flex-1 overflow-hidden hover:bg-gray-50 focus:z-10 py-4 text-center border-b-2 font-medium text-sm"
+                                role="tab" aria-controls="sessions"> Vos formations </a>
+                        </nav>
+                    </div>
+                </div>
+
+                <div class="flex flex-col mx-auto lg\:px-8 sm:px-6 lg:px-8 gap-1" id="tabContents">
+                    <div data-tabs-target="panel" role="tabpanel" aria-labelledby="sessions-tab" class="w-full p-6">
+
+                        <div class="md:flex sm:items-center">
+                            <div class="sm:flex-auto">
+                                <h3 class="text-lg leading-6 font-medium text-gray-900">Parcours & sessions</h3>
+                            </div>
+                        </div>
+                        <hr class="border-b border-gray-200 block w-full mt-5">
+
+                        <div class="flex flex-col">
+                            <div class="-my-2 -mx-4 overflow-x-auto sm:-mx-6 lg:-mx-8">
+                                <div class="inline-block min-w-full py-2 align-middle md:px-6 lg:px-8">
+                                    <div
+                                        class="relative shadow ring-1 ring-black ring-opacity-5 md:rounded-lg overflow-y-auto h-200">
+
+                                        <table class="min-w-full table-fixed divide-y divide-gray-300 ">
+                                            <tbody class="divide-y divide-gray-200 bg-white">
+                                              <% @product_credit_counts.each do |product, credit_count| %>
+                                                  <%= render "/business_manager_dashboards/rows/#{product.learning_item_type.underscore}", product: product, learning_item: product.learning_item,credit_count: credit_count %>
+                                              <% end %>
+
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div data-tabs-target="panel" role="tabpanel" aria-labelledby="employees-tab"
+                        class="w-full p-6 hidden">
+                        <h3 class="text-lg leading-6 font-medium text-gray-900"> Employees </h3>
+                        <hr class="border-b border-gray-200 block w-full mt-5">
+                        <div class="w-full my-4">
+                            <div class="block text-center p-6">
+                                <h2 class="mt-2 text-dark-900 font-bold text-2xl">You have not yet added a collaborator
+                                </h2>
+                                <p class="mt-1 text-sm text-gray-500 pb-6">
+                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                                </p>
+                                <button type="button" data-action="modal#open"
+                                    class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                                    Add Collaborator
+                                </button>
+                                <button type="button" data-action="modal#open"
+                                    class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                                    Upload csv list
+                                </button>
+                                <div class="block text-center p-6">
+                                    <img class="inline-block mx-auto" src="../src/img/empty_collaborators.svg" alt="">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div data-tabs-target="panel" role="tabpanel" aria-labelledby="training-tab"
+                        class="w-full p-6 hidden">
+                        <h3 class="text-lg leading-6 font-medium text-gray-900"> Training requests </h3>
+                        <hr class="border-b border-gray-200 block w-full mt-5">
+                        <div class="w-full my-4">
+                            <div class="block text-center p-6">
+                                <h2 class="mt-2 text-dark-900 font-bold text-2xl">You don’t have any training request
+                                </h2>
+                                <p class="mt-1 text-sm text-gray-500 pb-6">
+                                    Ipsum onsectetur adipiscing elit.
+                                </p>
+                                <button type="button" data-action="modal#open"
+                                    class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                                    Lorem Ipsum
+                                </button>
+                                <div class="block text-center p-6">
+                                    <img class="inline-block mx-auto" src="../src/img/empty_requests.svg" alt="">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+
+<%= render 'business_manager_dashboards/modals/enroll_collaborators_to_learning_item' %>

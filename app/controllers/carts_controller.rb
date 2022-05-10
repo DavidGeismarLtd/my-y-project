@@ -55,7 +55,12 @@ class CartsController < ApplicationController
   end
 
   def show
-    @products = cart.map { |item| Product.find(item[:product_id]) }
+    @product_quantities = cart.map do |item|
+      OpenStruct.new(
+        product: Product.find(item[:product_id]),
+        quantity: item[:quantity] || 1
+      )
+    end
   end
 
   private
@@ -71,6 +76,6 @@ class CartsController < ApplicationController
   def checkout_params
     return [] unless params[:checkout].present?
 
-    params[:checkout].permit(%i[product_id learning_item_global_id]).to_h.symbolize_keys
+    params[:checkout].permit(%i[product_id learning_item_global_id quantity]).to_h.symbolize_keys
   end
 end

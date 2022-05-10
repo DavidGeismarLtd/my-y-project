@@ -1,3 +1,4 @@
 <%= f.text_field :company, autofocus: true, class: "field form-field border-gray-300 tracking-wide px-5 py-3", placeholder: I18n.t('views.devise.registrations.new.company')  %>
 <%= f.text_field :role, autofocus: true, class: "field form-field border-gray-300 tracking-wide px-5 py-3", placeholder: I18n.t('views.devise.registrations.new.role')  %>
 <%= f.text_field :phone, autofocus: true, class: "field form-field border-gray-300 tracking-wide px-5 py-3", placeholder: I18n.t('views.devise.registrations.new.phone')  %>
+<%= f.hidden_field :type, value: "BusinessManager" %>

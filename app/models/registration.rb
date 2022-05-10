@@ -11,6 +11,7 @@
 #  created_at                 :datetime
 #  updated_at                 :datetime
 #  account_id                 :bigint           not null
+#  business_manager_id        :bigint
 #  learning_item_id           :bigint
 #  payment_transaction_id     :bigint
 #  product_id                 :bigint
@@ -21,6 +22,7 @@
 # Indexes
 #
 #  index_registrations_on_account_id                  (account_id)
+#  index_registrations_on_business_manager_id         (business_manager_id)
 #  index_registrations_on_learning_item               (learning_item_type,learning_item_id)
 #  index_registrations_on_payment_transaction_id      (payment_transaction_id)
 #  index_registrations_on_product_id                  (product_id)
@@ -41,6 +43,7 @@ class Registration < ApplicationRecord
   belongs_to :user
   belongs_to :account
   belongs_to :product, optional: true
+  belongs_to :business_manager, optional: true
   belongs_to :payment_transaction, optional: true
 
   belongs_to :stripe_revokation_event, foreign_key: :stripe_revokation_event_id, class_name: 'StripeEvent',

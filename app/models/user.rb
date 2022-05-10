@@ -35,6 +35,7 @@
 #  created_at                   :datetime         not null
 #  updated_at                   :datetime         not null
 #  account_id                   :bigint
+#  business_manager_id          :bigint
 #  invited_by_id                :bigint
 #  learning_360_id              :string
 #  stripe_id                    :string
@@ -42,6 +43,7 @@
 # Indexes
 #
 #  index_users_on_account_id                         (account_id)
+#  index_users_on_business_manager_id                (business_manager_id)
 #  index_users_on_confirmation_token                 (confirmation_token) UNIQUE
 #  index_users_on_email_and_account_id               (email,account_id) UNIQUE
 #  index_users_on_invitation_token                   (invitation_token) UNIQUE
@@ -50,6 +52,7 @@
 #  index_users_on_reset_password_token               (reset_password_token) UNIQUE
 #
 class User < ApplicationRecord
+  has_one_attached :avatar, dependent: :detach
   acts_as_tenant(:account)
   devise(
     :invitable, :database_authenticatable, :registerable,

@@ -35,6 +35,7 @@ require('./datalayer');
 require('./modal');
 require('./cookieBanner')
 require('./remoteModal')
+require('./enrollCollaboratorModal');
 
 document.addEventListener("DOMContentLoaded", function (event) {
 

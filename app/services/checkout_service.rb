@@ -1,6 +1,6 @@
 class CheckoutService
-  def initialize(customer:, checkout_type:, shop:, session:)
-    @customer = customer
+  def initialize(user:, checkout_type:, shop:, session:)
+    @user = user
     @checkout_type = checkout_type
     @shop = shop
     @account = shop.account
@@ -15,7 +15,7 @@ class CheckoutService
 
   def stripe_session
     StripeSessionsCreator.new(
-      user: @customer,
+      user: @user,
       cart: @session["#{@checkout_type}_#{@account.id}"].map(&:symbolize_keys),
       checkout_type: @checkout_type
     ).perform
@@ -24,6 +24,6 @@ class CheckoutService
   private
 
   def sign_up_step?
-    @customer.nil?
+    @user.nil?
   end
 end
