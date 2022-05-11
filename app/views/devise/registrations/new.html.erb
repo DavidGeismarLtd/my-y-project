@@ -8,7 +8,7 @@
     <% end %>
   </div>
    <div class="mt-8">
-      <% unless resource.is_a?(BusinessManager) %>
+      <% unless params[:account_type] == 'business' %>
         <%= render 'oauth_buttons' %>
       <% end %>
       <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>

@@ -537,7 +537,8 @@ fr:
     profile: mon profil
     logout: Se déconnecter
     login: Se connecter
-    sign_up: Créer un compte
+    sign_up: Créer un compte particulier
+    sign_up_business: Créer un Compte Entreprise
     mission: notre mission
     contact: contact
     home: accueil

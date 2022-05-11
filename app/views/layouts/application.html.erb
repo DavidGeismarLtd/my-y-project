@@ -75,6 +75,11 @@
       <%= render 'layouts/modal_container' %>
       <%= render 'shared/header' %>
       <%= render 'components/mobile_menu' %>
+      <% unless current_user || params[:account_type] == 'business' %>
+        <div class="banner bg-primary text-color-primary text-center py-5">
+          Vous souhaitez former vos équipes. Par ici pour <%= link_to "créer un compte Entreprise", new_user_registration_path(account_type: 'business'), class: 'underline' %>
+        </div>
+      <% end %>
       <% if flash[:success] %>
         <div id="flash" class="bg-green-500 text-gray-200 p-8 w-full"><%= flash[:success] %></div>
       <% end %>
