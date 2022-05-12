@@ -36,6 +36,7 @@
 #  business_manager_id          :bigint
 #  invited_by_id                :bigint
 #  learning_360_id              :string
+#  organization_id              :bigint
 #  stripe_id                    :string
 #
 # Indexes
@@ -47,6 +48,7 @@
 #  index_users_on_invitation_token                   (invitation_token) UNIQUE
 #  index_users_on_invited_by_id                      (invited_by_id)
 #  index_users_on_invited_by_type_and_invited_by_id  (invited_by_type,invited_by_id)
+#  index_users_on_organization_id                    (organization_id)
 #  index_users_on_reset_password_token               (reset_password_token) UNIQUE
 #
 class Customer < User

@@ -36,6 +36,7 @@
 #  business_manager_id          :bigint
 #  invited_by_id                :bigint
 #  learning_360_id              :string
+#  organization_id              :bigint
 #  stripe_id                    :string
 #
 # Indexes
@@ -47,18 +48,16 @@
 #  index_users_on_invitation_token                   (invitation_token) UNIQUE
 #  index_users_on_invited_by_id                      (invited_by_id)
 #  index_users_on_invited_by_type_and_invited_by_id  (invited_by_type,invited_by_id)
+#  index_users_on_organization_id                    (organization_id)
 #  index_users_on_reset_password_token               (reset_password_token) UNIQUE
 #
-class BusinessManager < User
+class OrganizationManager < User
   # after_create :skip_confirmation!, if: -> { !account.global_config&.send_customer_confirmation_email }
   # include Lms::User
   # has_many :tickets, dependent: :nullify, foreign_key: 'user_id'
   has_many :payment_transactions, dependent: :nullify, foreign_key: 'user_id'
   has_many :invoices, dependent: :destroy, foreign_key: 'user_id'
   has_many :business_credits, foreign_key: 'user_id'
-  has_many :collaborators
-  has_many :collaborator_registrations, class_name: 'Registration'
-
 
   def valid_credits
     business_credits
@@ -66,9 +65,9 @@ class BusinessManager < User
   end
 
   def collaborator_registrations_for(learning_item)
-      collaborator_registrations.where(
-        learning_item: learning_item
-      )
+    collaborator_registrations.where(
+      learning_item: learning_item
+    )
   end
   # has_many :programs, through: :registrations
   # has_many :groups, through: :registrations

@@ -77,7 +77,7 @@
       <%= render 'components/mobile_menu' %>
       <% unless current_user || params[:account_type] == 'business' %>
         <div class="banner bg-primary text-color-primary text-center py-5">
-          Vous souhaitez former vos équipes. Par ici pour <%= link_to "créer un compte Entreprise", new_user_registration_path(account_type: 'business'), class: 'underline' %>
+          Vous souhaitez former vos équipes. Par ici pour créer un <%= link_to "compte Entreprise", new_organization_path, class: 'underline' %>
         </div>
       <% end %>
       <% if flash[:success] %>

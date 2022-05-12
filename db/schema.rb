@@ -385,6 +385,33 @@ ActiveRecord::Schema.define(version: 2022_08_14_141559) do
     t.index ["translatable_id", "translatable_type", "locale", "key"], name: "index_mobility_text_translations_on_keys", unique: true
   end
 
+  create_table "organization_credits", force: :cascade do |t|
+    t.bigint "user_id"
+    t.bigint "organization_id"
+    t.string "learning_item_type"
+    t.bigint "learning_item_id"
+    t.bigint "payment_transaction_id"
+    t.bigint "product_id"
+    t.string "status", default: "valid"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["organization_id"], name: "index_organization_credits_on_organization_id"
+    t.index ["payment_transaction_id"], name: "index_organization_credits_on_payment_transaction_id"
+    t.index ["product_id"], name: "index_organization_credits_on_product_id"
+    t.index ["user_id"], name: "index_organization_credits_on_user_id"
+  end
+
+  create_table "organizations", force: :cascade do |t|
+    t.bigint "organization_owner_id"
+    t.string "name"
+    t.integer "learners_count"
+    t.string "phone"
+    t.text "message"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["organization_owner_id"], name: "index_organizations_on_organization_owner_id"
+  end
+
   create_table "pages", force: :cascade do |t|
     t.string "name"
     t.text "description"
@@ -557,10 +584,12 @@ ActiveRecord::Schema.define(version: 2022_08_14_141559) do
     t.string "access_status"
     t.bigint "stripe_revokation_event_id"
     t.bigint "business_manager_id"
+    t.bigint "organization_id"
     t.index ["account_id"], name: "index_registrations_on_account_id"
     t.index ["business_manager_id"], name: "index_registrations_on_business_manager_id"
     t.index ["learning_item_type", "learning_item_id", "user_id"], name: "index_registrations_on_user_and_learning_item", unique: true
     t.index ["learning_item_type", "learning_item_id"], name: "index_registrations_on_learning_item"
+    t.index ["organization_id"], name: "index_registrations_on_organization_id"
     t.index ["payment_transaction_id"], name: "index_registrations_on_payment_transaction_id"
     t.index ["product_id"], name: "index_registrations_on_product_id"
     t.index ["stripe_revokation_event_id"], name: "index_registrations_on_stripe_revokation_event_id"
@@ -691,6 +720,7 @@ ActiveRecord::Schema.define(version: 2022_08_14_141559) do
     t.string "role"
     t.string "phone"
     t.bigint "business_manager_id"
+    t.bigint "organization_id"
     t.index ["account_id"], name: "index_users_on_account_id"
     t.index ["business_manager_id"], name: "index_users_on_business_manager_id"
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
@@ -698,6 +728,7 @@ ActiveRecord::Schema.define(version: 2022_08_14_141559) do
     t.index ["invitation_token"], name: "index_users_on_invitation_token", unique: true
     t.index ["invited_by_id"], name: "index_users_on_invited_by_id"
     t.index ["invited_by_type", "invited_by_id"], name: "index_users_on_invited_by_type_and_invited_by_id"
+    t.index ["organization_id"], name: "index_users_on_organization_id"
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
@@ -732,6 +763,7 @@ ActiveRecord::Schema.define(version: 2022_08_14_141559) do
   add_foreign_key "languages_products", "products"
   add_foreign_key "learning_items_skills", "accounts"
   add_foreign_key "learning_items_skills", "skills"
+  add_foreign_key "organization_credits", "payment_transactions"
   add_foreign_key "payment_links", "accounts"
   add_foreign_key "payment_links_products", "accounts"
   add_foreign_key "payment_links_products", "payment_links"
