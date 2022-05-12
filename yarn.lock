@@ -7572,6 +7572,11 @@ v8-compile-cache@^2.1.1:
   resolved "https://registry.npmjs.org/v8-compile-cache/-/v8-compile-cache-2.3.0.tgz"
   integrity sha512-l8lCEmLcLYZh4nbunNZvQCJc5pv7+RCwa8q/LdUx8u7lsWvPDKmpodJAJNwkAhJC//dFY48KuIEmjtd4RViDrA==
 
+vanilla-lazyload@^17.8.1:
+  version "17.8.1"
+  resolved "https://registry.yarnpkg.com/vanilla-lazyload/-/vanilla-lazyload-17.8.1.tgz#9ef94537b342bc7c7a6bb950f42ba643d8e719bd"
+  integrity sha512-kEpvCrHIPCKP1wKwlj3kJLcjpJNfIustY2jZUJOs9rWR8iajxt+UDUhDT6KBWPoPkEpwWtdqjqOqJpRaVi+nXQ==
+
 vary@~1.1.2:
   version "1.1.2"
   resolved "https://registry.npmjs.org/vary/-/vary-1.1.2.tgz"

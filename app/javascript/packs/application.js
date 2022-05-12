@@ -20,6 +20,7 @@ import 'medium-editor/dist/css/medium-editor.min.css';
 import 'flag-icon-css/css/flag-icons.min.css'
 import * as editor from './mediumEditor';
 import ContentEditable from './contentEditable';
+import LazyLoad from "vanilla-lazyload";
 import './session_selectable';
 require('./linkTargetBlankInRichText');
 require('./filterPrograms');
@@ -35,7 +36,10 @@ require('./modal');
 require('./cookieBanner')
 
 document.addEventListener("DOMContentLoaded", function (event) {
+
   history.scrollRestoration = 'manual'
+  // lazyloading images
+  var lazyLoadInstance = new LazyLoad({});
   // editable images
   new ContentEditable('image').init();
   // editable content
