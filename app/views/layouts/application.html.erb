@@ -49,7 +49,7 @@
     <%= stylesheet_pack_tag 'application' %>
     <%= javascript_pack_tag 'application' %>
     <%= yield :head %>
-    <script src="https://kit.fontawesome.com/d42c90e7ee.js" crossorigin="anonymous"></script>
+    <script src="https://kit.fontawesome.com/d42c90e7ee.js" crossorigin="anonymous" async></script>
     <%= render 'shared/datalayer_actions' if should_render_datalayer_js && session[:datalayer_actions].present? %>
   </head>
 
