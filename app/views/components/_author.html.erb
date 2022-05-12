@@ -1,7 +1,11 @@
 <!-- Author -->
 <div class="flex items-center">
   <div class="overflow-hidden rounded-full h-8 w-8 xs:h-12 xs:w-12 flex-shrink-0">
-    <%= avatar(author) %>
+    <img
+      alt="author image"
+      class="lazy"
+      data-src="<%= avatar_url(author) %>"
+    />
   </div>
   <div class='ml-2 max-w-1/2'>
     <div class="font-bold text-xs xs:text-sm"><%= author&.full_name %></div>
