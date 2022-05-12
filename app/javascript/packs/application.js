@@ -38,8 +38,17 @@ require('./cookieBanner')
 document.addEventListener("DOMContentLoaded", function (event) {
 
   history.scrollRestoration = 'manual'
-  // lazyloading images
-  var lazyLoadInstance = new LazyLoad({});
+  // // lazyloading images
+  // var lazyLoadInstance = new LazyLoad({});
+  // const filters = document.getElementsByClassName('filter')
+  //
+  // Array.from(filters).forEach(filter => {
+  //   filter.addEventListener('click', () => {
+  //     console.log('clickerd')
+  //     console.log(lazyLoadInstance);
+  //     lazyLoadInstance.update(document.querySelectorAll(".lazy"));
+  //   })
+  // })
   // editable images
   new ContentEditable('image').init();
   // editable content
