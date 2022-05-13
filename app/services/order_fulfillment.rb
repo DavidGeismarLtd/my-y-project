@@ -25,9 +25,9 @@ class OrderFulfillment < ApplicationService
       )
     end
 
-    if user.organization_manager?
-      BusinessManagerLearningItemsCreationService.call(
-        business_manager_id: user.id,
+    if @user.organization_manager?
+      OrganizationCreditsCreationService.call(
+        business_manager: user,
         products_learning_items: products_learning_items,
         locale: user_locale,
         payment_transaction: payment_transaction
@@ -35,7 +35,7 @@ class OrderFulfillment < ApplicationService
     else
       LmsRegistrationService.call(
         user: user,
-        products: products,
+        products_learning_items: products_learning_items,
         locale: user_locale,
         payment_transaction: payment_transaction
       )
@@ -45,7 +45,7 @@ class OrderFulfillment < ApplicationService
   private
 
   def products_learning_items
-    @products ||= JSON.parse(stripe_metadata['products']).map(&:with_indifferent_access)
+    @products_learning_items ||= JSON.parse(stripe_metadata['products']).map(&:with_indifferent_access)
   end
 
   def user_locale

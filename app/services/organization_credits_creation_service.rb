@@ -1,11 +1,11 @@
-class BusinessManagerLearningItemsCreationService < ApplicationService
+class OrganizationCreditsCreationService < ApplicationService
   def initialize(
-    business_manager_id:,
+    organization_manager_id:,
     products_learning_items:,
     locale:,
     payment_transaction_id:
   )
-    @business_manager = BusinessManager.find(business_manager_id)
+    @organization_manager = OrganizationManager.find(organization_manager_id)
     @products_learning_items = products_learning_items
     @locale = locale
     @payment_transaction_id = payment_transaction_id
@@ -18,9 +18,10 @@ class BusinessManagerLearningItemsCreationService < ApplicationService
         {
           learning_item_type: learning_item.class.to_s,
           learning_item_id: learning_item.id,
-          user_id: @business_manager.id,
+          user_id: @organization_manager.id,
           product_id: product_learning_item[:product_id],
           payment_transaction_id: @payment_transaction_id,
+          organization_id: @organization_manager.organization.id,
           created_at: Time.now,
           updated_at: Time.now
         }
