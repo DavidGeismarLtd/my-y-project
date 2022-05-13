@@ -22,10 +22,10 @@ class RegisterCollaboratorsToLearningItemService < ApplicationService
         build_error(e)
       )
     end
-    RegisterCollaboratorsMailer.with(
-      organization_manager: User.find(@organization_manager_id),
-      errors: @errors
-    ).recap.deliver
+    # Organizations::RegisterCollaboratorsMailer.with(
+    #   organization_manager: User.find(@organization_manager_id),
+    #   collaborators_with_errors: @errors
+    # ).recap.deliver if @errors.present?
   end
 
   def build_error(exception)

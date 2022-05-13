@@ -5,7 +5,7 @@ class FindGroupAutomationsService < ApplicationService
 
   def call
     groups = []
-    @learning_items.each do |learning_item|
+    learning_items.each do |learning_item|
       case learning_item.class
       when Group
         groups.push(learning_item)

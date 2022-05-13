@@ -16,17 +16,17 @@ class RegisterCollaboratorToLearningItemService < ApplicationService
       learning_item_id: learning_item.id,
       learning_item_type: learning_item.class.to_s
     )
-    if credit
+    if product.stripe_checkout_mode_free? || credit
       LmsUserCreationService.call(
-        user_id: collaborator_id,
-        product_learning_items: @product_learning_item,
+        user_id: @collaborator_id,
+        groups: groups,
         locale: @locale
       )
       HandleProductsService.call(
-        user_id: collaborator_id,
+        user_id: @collaborator_id,
         product_learning_items: @product_learning_item,
         payment_transaction_id: @payment_transaction_id,
-        organization_credit: credit
+        organization_credit_id: product.stripe_checkout_mode_free? ? nil : credit.id
       )
     else
       raise Exceptions::InsufficientCreditErrorForOperation.new(
@@ -38,6 +38,10 @@ class RegisterCollaboratorToLearningItemService < ApplicationService
   end
 
   private
+
+  def groups
+    @groups ||= FindGroupAutomationsService.call(learning_item_global_ids: [@learning_item_global_id])
+  end
 
   def collaborator
     @collaborator ||= Collaborator.find(@collaborator_id)
