@@ -402,13 +402,15 @@ ActiveRecord::Schema.define(version: 2022_08_14_141559) do
   end
 
   create_table "organizations", force: :cascade do |t|
+    t.bigint "account_id"
     t.bigint "organization_owner_id"
     t.string "name"
-    t.integer "learners_count"
+    t.string "learners_count"
     t.string "phone"
     t.text "message"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.index ["account_id"], name: "index_organizations_on_account_id"
     t.index ["organization_owner_id"], name: "index_organizations_on_organization_owner_id"
   end
 

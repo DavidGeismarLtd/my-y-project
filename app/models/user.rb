@@ -54,6 +54,8 @@
 #  index_users_on_reset_password_token               (reset_password_token) UNIQUE
 #
 class User < ApplicationRecord
+  attr_accessor :skip_password_validation  # virtual attribute to skip password validation while saving
+
   has_one_attached :avatar, dependent: :detach
   acts_as_tenant(:account)
   devise(
@@ -110,8 +112,8 @@ class User < ApplicationRecord
     type == 'Customer'
   end
 
-  def business_manager?
-    type == 'BusinessManager'
+  def organization_manager?
+    organization_owner? || type == 'OrganizationManager'
   end
 
   def account_owner?
@@ -120,5 +122,15 @@ class User < ApplicationRecord
 
   def manager?
     type == 'Manager'
+  end
+
+  def organization_owner?
+    type == 'OrganizationOwner'
+  end
+
+  def password_required?
+    return false if skip_password_validation
+
+    super
   end
 end

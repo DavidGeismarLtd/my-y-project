@@ -55,6 +55,7 @@ class OrganizationOwner < User
   # after_create :skip_confirmation!, if: -> { !account.global_config&.send_customer_confirmation_email }
   # include Lms::User
   # has_many :tickets, dependent: :nullify, foreign_key: 'user_id'
+  belongs_to :organization
   has_many :payment_transactions, dependent: :nullify, foreign_key: 'user_id'
   has_many :invoices, dependent: :destroy, foreign_key: 'user_id'
   has_many :business_credits, foreign_key: 'user_id'
@@ -62,12 +63,6 @@ class OrganizationOwner < User
   def valid_credits
     business_credits
       .where(status: 'valid')
-  end
-
-  def collaborator_registrations_for(learning_item)
-    collaborator_registrations.where(
-      learning_item: learning_item
-    )
   end
   # has_many :programs, through: :registrations
   # has_many :groups, through: :registrations

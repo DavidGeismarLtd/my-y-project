@@ -1,9 +1,10 @@
 class CreateOrganizations < ActiveRecord::Migration[6.1]
   def change
     create_table :organizations do |t|
+      t.references :account
       t.references :organization_owner
       t.string :name
-      t.integer :learners_count
+      t.string :learners_count
       t.string :phone
       t.text :message
       t.timestamps
@@ -20,6 +21,5 @@ class CreateOrganizations < ActiveRecord::Migration[6.1]
     end
 
     add_reference :users, :organization, index: true
-    add_reference :registrations, :organization, index: true
   end
 end

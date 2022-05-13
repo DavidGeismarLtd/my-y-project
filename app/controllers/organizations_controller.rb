@@ -6,24 +6,48 @@ class OrganizationsController < ApplicationController
   end
 
   def create
-    @organiation = Organization.new(organization_params)
-    binding.pry
+    @organization = Organization.new(organization_params)
+    if @organization.save!
+      organization_owner = OrganizationOwner.new(
+        organization_owner_params
+      )
+      organization_owner.organization = @organization
+      organization_owner.skip_password_validation = true
+      if organization_owner.valid?
+        organization_owner.invite!
+      else
+        flash[:error] = "Organization owner could not be saved : #{organization_owner.errors.full_messages.join(', ')}"
+        redirect_to new_organization_path and return
+      end
+      flash[:notice] =
+        'Thank you for creating an enterprise account, you just need to check your email to finalize the creation of your account and start buying trainings for your team'
+      redirect_to products_path and return
+    else
+      flash[:error] = "organization could not be saved : #{organization.errors.full_messages.join(', ')}" and return
+    end
   end
 
   def show
+    @organization = Organization.find(params[:id])
+    @collaborator = @organization.collaborators.build
     @valid_credits = current_user.valid_credits
     @product_credit_counts = @valid_credits.group(:product).count
   end
 
   def register_collaborators
-    RegisterCollaboratorsService.call(
-      register_collaborator_params
+    RegisterCollaboratorsToLearningItemService.call(
+      organization_id: params[:organization_id],
+      organization_manager_id: current_user.id,
+      collaborator_ids: register_collaborator_params[:collaborator_ids],
+      product_id: register_collaborator_params[:product_id],
+      learning_item_global_id: register_collaborator_params[:learning_item_global_id],
+      locale: I18n.locale
     )
   end
 
   private
 
-  def organization_params
+  def organization_organization_owner_params
     params
       .require(:organization)
       .permit(
@@ -32,6 +56,14 @@ class OrganizationsController < ApplicationController
         :learners_count,
         organization_owner_attributes: %i[first_name last_name email]
       )
+  end
+
+  def organization_params
+    organization_organization_owner_params.except(:organization_owner_attributes)
+  end
+
+  def organization_owner_params
+    organization_organization_owner_params.extract!(:organization_owner_attributes)[:organization_owner_attributes]
   end
 
   def register_collaborator_params

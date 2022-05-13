@@ -28,7 +28,7 @@
                     </button>
                 </div>
             </div>
-            <%= form_with scope: :register_collaborators, url: register_collaborators_path, local: true  do |form| %>
+            <%= form_with scope: :register_collaborators, url: organization_register_collaborators_path(@organization), local: true  do |form| %>
               <%= form.hidden_field "learning_item_global_id", value: nil %>
               <%= form.hidden_field "product_id", value: nil %>
               <!-- Modal body -->
@@ -58,7 +58,7 @@
                           </div>
                       </div>
 
-                      <%= render 'business_manager_dashboards/modals/collaborators_list', form: form %>
+                      <%= render 'organizations/modals/collaborators_list', form: form %>
                   </div>
               </div>
               <!-- Modal footer -->

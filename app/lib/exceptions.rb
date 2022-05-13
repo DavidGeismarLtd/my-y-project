@@ -19,7 +19,7 @@ module Exceptions
     end
   end
 
-  class FindOrCreateEmployeeOn360ServiceError < StandardError
+  class FindOrCreateCollaboratorOn360ServiceError < StandardError
     attr_accessor :collaborator
 
     def initialize(message = nil, collaborator)

@@ -19,8 +19,8 @@
                 </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-200 bg-white">
-                  <% current_user.collaborators.each do |collaborator| %>
-                    <%= render 'business_manager_dashboards/modals/collaborator_row', collaborator: collaborator, form: form %>
+                  <% @organization.collaborators.each do |collaborator| %>
+                    <%= render 'organizations/modals/collaborator_row', collaborator: collaborator, form: form %>
                   <% end %>
                 </tbody>
             </table>

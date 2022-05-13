@@ -50,7 +50,7 @@
               ) %>
           </div>
         <% else %>
-          <% unless current_user&.business_manager? %>
+          <% unless current_user&.organization_manager? %>
             <div class='mb-4'>
               <%= product.cart_cta(session["cart_#{current_tenant.id}"]) %>
             </div>

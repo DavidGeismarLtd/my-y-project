@@ -1,11 +1,12 @@
 class HandleProductsService < ApplicationService
-  attr_accessor :product_learning_items, :user, :payment_transaction
+  attr_accessor :product_learning_items, :user, :payment_transaction, :organization_credit
 
   # products {learning_item_global_id, product_id}
-  def initialize(product_learning_items:, user:, payment_transaction:)
+  def initialize(product_learning_items:, user:, payment_transaction:, organization_credit:)
     self.user = user
     self.product_learning_items = products
     self.payment_transaction = payment_transaction
+    self.organization_credit = organization_credit
     super()
   end
 

@@ -1,0 +1,42 @@
+class RegisterCollaboratorsToLearningItemService < ApplicationService
+  def initialize(organization_id:, organization_manager_id:, collaborator_ids:, product_id:, learning_item_global_id:, locale: 'fr')
+    @organization_id = organization_id
+    @organization_manager_id = organization_manager_id
+    @collaborator_ids = collaborator_ids
+    @product_id = product_id
+    @learning_item_global_id = learning_item_global_id
+  end
+
+  def call
+    @errors = []
+    @collaborator_ids.each do |collaborator_id|
+      RegisterCollaboratorToLearningItemService.call(
+        organization_id: @organization_id,
+        collaborator_id: collaborator_id,
+        product_id: @product_id,
+        learning_item_global_id: @learning_item_global_id
+      )
+    rescue Exceptions::FindOrCreateCollaboratorOn360ServiceError, Exceptions::InsufficientCreditErrorForOperation,
+           Exceptions::RegisterCollaboratorToLearningItemError => e
+      @errors.push(
+        build_error(e)
+      )
+    end
+    RegisterCollaboratorsMailer.with(
+      organization_manager: User.find(@organization_manager_id),
+      errors: @errors
+    ).recap.deliver
+  end
+
+  def build_error(exception)
+    base_params = {
+      collaborator: exception.collaborator,
+      message: exception.message
+    }
+    return base_params unless exception.respond_to?(:learning_item)
+
+    base_params.merge!(
+      learning_item: exception.learning_item
+    )
+  end
+end

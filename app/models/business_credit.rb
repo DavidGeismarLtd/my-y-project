@@ -22,9 +22,9 @@
 #
 #  fk_rails_...  (payment_transaction_id => payment_transactions.id)
 #
-class BusinessCredit < ApplicationRecord
+class OrganizationCredit < ApplicationRecord
   include Learnable
-  belongs_to :business_manager, foreign_key: :user_id
+  belongs_to :organization
   belongs_to :product
   belongs_to :payment_transaction
 end

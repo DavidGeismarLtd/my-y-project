@@ -1,11 +1,11 @@
 class CollaboratorsController < ApplicationController
   def create
     collaborator = Collaborator.new(collaborator_params)
-    collaborator.business_manager = current_user
+    collaborator.organization_id = params[:organization_id]
     collaborator.password = 'random'
-    if collaborator.save
+    if collaborator.save!
       flash[:success] = 'Collaborator successfully added'
-      redirect_to business_manager_dashboard_path
+      redirect_to organization_path(current_user.organization)
     end
   end
 

@@ -55,7 +55,7 @@ class Collaborator < User
   after_create :skip_confirmation!
   include Lms::User
   belongs_to :organization
-  has_many :registrations
+  has_many :registrations, foreign_key: :user_id
   has_many :programs, through: :registrations
   has_many :groups, through: :registrations
 

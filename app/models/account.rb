@@ -60,6 +60,7 @@ class Account < ApplicationRecord
   has_many :payment_links, dependent: :destroy
   has_many :payment_links_products, dependent: :destroy
   has_many :groups, dependent: :destroy
+  has_many :organizations, dependent: :destroy
   has_many :plans_subscriptions, dependent: :destroy
   has_many :testimonials, dependent: :destroy
   has_many :frequently_asked_questions, dependent: :destroy

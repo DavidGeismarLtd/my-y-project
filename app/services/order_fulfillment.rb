@@ -24,9 +24,10 @@ class OrderFulfillment < ApplicationService
         payment_transaction.id
       )
     end
-    if user.business_manager?
-      BusinessManagerLearningItemCreationService.call(
-        user: user,
+
+    if user.organization_manager?
+      BusinessManagerLearningItemsCreationService.call(
+        business_manager_id: user.id,
         products_learning_items: products_learning_items,
         locale: user_locale,
         payment_transaction: payment_transaction

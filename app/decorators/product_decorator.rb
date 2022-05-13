@@ -58,7 +58,11 @@ class ProductDecorator < Draper::Decorator
   def cta(klasses, html_id, current_cart_has_product)
     return program_upcoming_cta if program&.upcoming?
 
-    return business_manager_cta(klasses, html_id) if h.current_user&.business_manager?
+    if h.current_user&.organization_manager? && stripe_checkout_mode_free?
+      return go_to_organization_dashboard_cta(klasses)
+    end
+
+    return business_manager_cta(klasses, html_id) if h.current_user&.organization_manager?
 
     return program_session_selectable_cta(current_cart_has_product, klasses) if program&.selectable?
 
@@ -87,6 +91,16 @@ class ProductDecorator < Draper::Decorator
           checkout: checkout_params
         ),
         class: 'btn btn-secondary add-to-cart'
+      )
+    end
+  end
+
+  def go_to_organization_dashboard_cta(klasses)
+    h.content_tag :div, class: 'text-center' do
+      h.link_to(
+        'Former vos collaborateurs',
+        h.organization_path(h.current_user.organization),
+        class: "btn btn-secondary w-full #{klasses}"
       )
     end
   end

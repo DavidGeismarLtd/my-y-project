@@ -43,7 +43,7 @@
   }
 %>
 <%= render partial: 'components/video_preview_modal' %>
-<% if current_user&.business_manager? %>
+<% if current_user&.organization_manager? %>
   <%= render partial: 'components/select_quantity_modal',
     locals: {
       product: product,

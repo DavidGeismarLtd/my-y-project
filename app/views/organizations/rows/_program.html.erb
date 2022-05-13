@@ -42,7 +42,11 @@
                     fill="currentColor" viewBox="0 0 8 8">
                     <circle cx="4" cy="4" r="3" />
                 </svg>
-                <%= credit_count %> credits left
+                <% if credit_count %>
+                  <%= credit_count %> credits left
+                <% else %>
+                  Gratuit
+                <% end %>
             </span>
         </div>
     </td>
@@ -58,7 +62,7 @@
             </div>
         </div>
     </td>
-    <td>
+    <td class='cursor-pointer toggle-associated-sessions' data-program-id='<%= product.program.id %>'>
         <div>
             <svg class="h-5 w-5 text-gray-400 group-hover:text-gray-700"
                 xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"
@@ -71,19 +75,33 @@
     </td>
 </tr>
 <% if product&.program&.sessions_with_future_end_date %>
-  <tr>
-      <td colspan="4">
-          <!--Open Content-->
-          <div class="relative overflow-y-auto ml-20 h-100">
-              <fieldset class="min-w-full">
-                  <legend class="sr-only">Pricing plans</legend>
-                  <div class="relative bg-white rounded-md -space-y-px">
-                    <% product&.program&.sessions_with_future_end_date.each do |session| %>
-                      <%= render 'business_manager_dashboards/rows/session', session: session, product: product %>
-                    <% end %>
-                  </div>
-              </fieldset>
+  <tr class='hidden transition transition-all ease-in-out duration-300' id='sessions-for-program-<%= product.program.id %>'>
+    <td colspan="4">
+      <!--Open Content-->
+      <div class="relative overflow-y-auto ml-20 max-h-100">
+        <div class="min-w-full">
+          <div class="relative bg-white rounded-md -space-y-px">
+            <% product&.program&.sessions_with_future_end_date.each do |session| %>
+              <%= render 'organizations/rows/session', session: session, product: product %>
+            <% end %>
           </div>
-      </td>
+        </div>
+      </div>
+    </td>
   </tr>
 <% end %>
+
+<script type="text/javascript">
+  document.addEventListener("DOMContentLoaded", function (event) {
+
+    const toggleAssociatedSessions = document.getElementsByClassName('toggle-associated-sessions')
+
+    Array.from(toggleAssociatedSessions).forEach(toggle => {
+      toggle.addEventListener('click', () => {
+        let sessionsTr = document.getElementById(`sessions-for-program-${toggle.dataset.programId}`)
+
+        sessionsTr.classList.toggle("hidden");
+      })
+    })
+  })
+</script>

@@ -79,7 +79,10 @@ Rails.application.routes.draw do
   get '/stripe_account_links/generate', to: 'stripe_account_links#generate_link', as: :generate_stripe_account_link
   resources :customers, only: [:destroy, :edit, :update]
   resources :tickets, only: :create
-  resources :organizations, only: [:new, :create, :show]
+  resources :organizations, only: [:new, :create, :show] do
+    post '/register-collaborators', to: 'organizations#register_collaborators', as: :register_collaborators
+    resources :collaborators, only: %i[create]
+  end
   resources :stripe_sessions, only: [:create]
   resources :editable_fields, only: [:update]
   get '/sitemap.xml', to: 'sitemaps#show'
@@ -112,9 +115,6 @@ Rails.application.routes.draw do
     get '/profile', to: 'customers#show', as: :profile
     resources :groups, only: %i[index show]
     resources :products, only: %i[index show]
-    resources :collaborators, only: %i[create]
-    get '/business/dashboard', to: 'business_manager_dashboards#show', as: :business_manager_dashboard
-    post '/register-collaborators', to: 'business_manager_dashboards#register_collaborators', as: :register_collaborators
     get '/thank-you', to: 'static_pages#thank_you', as: :thank_you
     get '/contact', to: 'static_pages#contact', as: :contact
     get '/terms', to: 'static_pages#terms', as: :terms

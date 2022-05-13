@@ -615,6 +615,14 @@ fr:
       accept_invitation_v2: d'accepter l'invitation
       account_owner:
         confirm_stripe: "Pour commencer à vendre vos formations en ligne, vous devez finaliser la création de votre compte Stripe en cliquant sur ce "
+      organization_owner:
+        content_html: "<p>Merci pour la création de votre compte entreprise</p>
+          <p>Attention en vous connectant en tant qu'administrateur d'un compte entreprise, vous avez la possibilité de :</p>
+          <ul>
+            <li>Acheter des formations pour vos collaborateurs</li>
+            <li>Administrer vos collaborateurs</li>
+          </ul>
+          <p>Pour finaliser votre inscription, merci %{accept_invitation_link}.</p>"
       administrator:
         content_html: "<p>Vous avez été invité à rejoindre %{account_name} en tant qu'administrateur.</p>
           <p>Attention en vous connectant en tant qu'administrateur, vous avez la possibilité de :</p>
