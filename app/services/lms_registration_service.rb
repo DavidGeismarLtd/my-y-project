@@ -16,13 +16,19 @@ class LmsRegistrationService < ApplicationService
   def call
     LmsUserCreationService.call(
       user: user,
-      products: product_learning_items,
-      locale: locale
+      groups: FindGroupAutomationsService.call(learning_item_global_ids: learning_item_global_ids),
+      locale: @locale
     )
     HandleProductsService.call(
       user: user,
       product_learning_items: product_learning_items,
       payment_transaction: payment_transaction
     )
+  end
+
+  private
+
+  def learning_item_global_ids
+    @product_learning_items.pluck(:learning_item_global_id)
   end
 end
