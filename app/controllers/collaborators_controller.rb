@@ -2,11 +2,14 @@ class CollaboratorsController < ApplicationController
   def create
     collaborator = Collaborator.new(collaborator_params)
     collaborator.organization_id = params[:organization_id]
+    collaborator.lms_email = collaborator_params[:email]
     collaborator.password = 'random'
-    if collaborator.save!
+    if collaborator.save
       flash[:success] = 'Collaborator successfully added'
-      redirect_to organization_path(current_user.organization)
+    else
+      flash[:error] = "Could not save collaborator #{collaborator.errors.full_messages.join(', ')}"
     end
+    redirect_to organization_path(current_user.organization)
   end
 
   private

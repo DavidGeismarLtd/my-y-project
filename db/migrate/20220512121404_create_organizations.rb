@@ -19,7 +19,7 @@ class CreateOrganizations < ActiveRecord::Migration[6.1]
       t.string :status, default: 'valid'
       t.timestamps
     end
-
+    add_reference :registrations, :organization_credit, index: true
     add_reference :users, :organization, index: true
   end
 end

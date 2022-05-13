@@ -58,12 +58,6 @@ class OrganizationOwner < User
   belongs_to :organization
   has_many :payment_transactions, dependent: :nullify, foreign_key: 'user_id'
   has_many :invoices, dependent: :destroy, foreign_key: 'user_id'
-  has_many :business_credits, foreign_key: 'user_id'
-
-  def valid_credits
-    business_credits
-      .where(status: 'valid')
-  end
   # has_many :programs, through: :registrations
   # has_many :groups, through: :registrations
 

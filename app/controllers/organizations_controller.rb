@@ -30,12 +30,12 @@ class OrganizationsController < ApplicationController
   def show
     @organization = Organization.find(params[:id])
     @collaborator = @organization.collaborators.build
-    @valid_credits = current_user.valid_credits
+    @valid_credits = @organization.valid_credits
     @product_credit_counts = @valid_credits.group(:product).count
   end
 
   def register_collaborators
-    RegisterCollaboratorsToLearningItemService.call(
+    Organizations::RegisterCollaboratorsToLearningItemService.call(
       organization_id: params[:organization_id],
       organization_manager_id: current_user.id,
       collaborator_ids: register_collaborator_params[:collaborator_ids],

@@ -35,4 +35,9 @@ class Organization < ApplicationRecord
       learning_item: learning_item
     )
   end
+
+  def valid_credits
+    organization_credits
+      .where(status: 'valid')
+  end
 end
