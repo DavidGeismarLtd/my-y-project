@@ -11,10 +11,8 @@
 #  created_at                 :datetime
 #  updated_at                 :datetime
 #  account_id                 :bigint           not null
-#  business_manager_id        :bigint
 #  learning_item_id           :bigint
 #  organization_credit_id     :bigint
-#  organization_id            :bigint
 #  payment_transaction_id     :bigint
 #  product_id                 :bigint
 #  stripe_revokation_event_id :bigint
@@ -24,10 +22,8 @@
 # Indexes
 #
 #  index_registrations_on_account_id                  (account_id)
-#  index_registrations_on_business_manager_id         (business_manager_id)
 #  index_registrations_on_learning_item               (learning_item_type,learning_item_id)
 #  index_registrations_on_organization_credit_id      (organization_credit_id)
-#  index_registrations_on_organization_id             (organization_id)
 #  index_registrations_on_payment_transaction_id      (payment_transaction_id)
 #  index_registrations_on_product_id                  (product_id)
 #  index_registrations_on_stripe_revokation_event_id  (stripe_revokation_event_id)

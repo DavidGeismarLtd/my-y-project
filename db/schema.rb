@@ -159,20 +159,6 @@ ActiveRecord::Schema.define(version: 2022_08_14_141559) do
     t.index ["account_id"], name: "index_billing_details_on_account_id"
   end
 
-  create_table "business_credits", force: :cascade do |t|
-    t.bigint "user_id"
-    t.string "learning_item_type"
-    t.bigint "learning_item_id"
-    t.bigint "payment_transaction_id"
-    t.bigint "product_id"
-    t.string "status", default: "valid"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-    t.index ["payment_transaction_id"], name: "index_business_credits_on_payment_transaction_id"
-    t.index ["product_id"], name: "index_business_credits_on_product_id"
-    t.index ["user_id"], name: "index_business_credits_on_user_id"
-  end
-
   create_table "courses", force: :cascade do |t|
     t.jsonb "lms_data", default: "{}", null: false
     t.datetime "created_at", precision: 6, null: false
@@ -585,15 +571,11 @@ ActiveRecord::Schema.define(version: 2022_08_14_141559) do
     t.datetime "revoked_at"
     t.string "access_status"
     t.bigint "stripe_revokation_event_id"
-    t.bigint "business_manager_id"
-    t.bigint "organization_id"
     t.bigint "organization_credit_id"
     t.index ["account_id"], name: "index_registrations_on_account_id"
-    t.index ["business_manager_id"], name: "index_registrations_on_business_manager_id"
     t.index ["learning_item_type", "learning_item_id", "user_id"], name: "index_registrations_on_user_and_learning_item", unique: true
     t.index ["learning_item_type", "learning_item_id"], name: "index_registrations_on_learning_item"
     t.index ["organization_credit_id"], name: "index_registrations_on_organization_credit_id"
-    t.index ["organization_id"], name: "index_registrations_on_organization_id"
     t.index ["payment_transaction_id"], name: "index_registrations_on_payment_transaction_id"
     t.index ["product_id"], name: "index_registrations_on_product_id"
     t.index ["stripe_revokation_event_id"], name: "index_registrations_on_stripe_revokation_event_id"
@@ -720,13 +702,8 @@ ActiveRecord::Schema.define(version: 2022_08_14_141559) do
     t.string "type", default: "Customer"
     t.boolean "email_recipient", default: false
     t.boolean "guest", default: false
-    t.string "company"
-    t.string "role"
-    t.string "phone"
-    t.bigint "business_manager_id"
     t.bigint "organization_id"
     t.index ["account_id"], name: "index_users_on_account_id"
-    t.index ["business_manager_id"], name: "index_users_on_business_manager_id"
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["email", "account_id"], name: "index_users_on_email_and_account_id", unique: true
     t.index ["invitation_token"], name: "index_users_on_invitation_token", unique: true
@@ -744,7 +721,6 @@ ActiveRecord::Schema.define(version: 2022_08_14_141559) do
   add_foreign_key "arguments", "accounts"
   add_foreign_key "authors", "accounts"
   add_foreign_key "billing_details", "accounts"
-  add_foreign_key "business_credits", "payment_transactions"
   add_foreign_key "courses_programs", "courses"
   add_foreign_key "courses_programs", "programs"
   add_foreign_key "editable_fields", "accounts"

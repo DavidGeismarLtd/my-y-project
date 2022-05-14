@@ -1,6 +1,6 @@
 # == Schema Information
 #
-# Table name: business_credits
+# Table name: organization_credits
 #
 #  id                     :bigint           not null, primary key
 #  learning_item_type     :string
@@ -8,15 +8,17 @@
 #  created_at             :datetime         not null
 #  updated_at             :datetime         not null
 #  learning_item_id       :bigint
+#  organization_id        :bigint
 #  payment_transaction_id :bigint
 #  product_id             :bigint
 #  user_id                :bigint
 #
 # Indexes
 #
-#  index_business_credits_on_payment_transaction_id  (payment_transaction_id)
-#  index_business_credits_on_product_id              (product_id)
-#  index_business_credits_on_user_id                 (user_id)
+#  index_organization_credits_on_organization_id         (organization_id)
+#  index_organization_credits_on_payment_transaction_id  (payment_transaction_id)
+#  index_organization_credits_on_product_id              (product_id)
+#  index_organization_credits_on_user_id                 (user_id)
 #
 # Foreign Keys
 #

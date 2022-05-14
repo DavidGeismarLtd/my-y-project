@@ -3,7 +3,6 @@
 # Table name: users
 #
 #  id                           :bigint           not null, primary key
-#  company                      :string
 #  confirmation_sent_at         :datetime
 #  confirmation_token           :string
 #  confirmed_at                 :datetime
@@ -22,18 +21,15 @@
 #  last_name                    :string
 #  learning_360_creation_status :string
 #  lms_email                    :string
-#  phone                        :string
 #  provider                     :string
 #  remember_created_at          :datetime
 #  reset_password_sent_at       :datetime
 #  reset_password_token         :string
-#  role                         :string
 #  type                         :string           default("Customer")
 #  uid                          :string
 #  created_at                   :datetime         not null
 #  updated_at                   :datetime         not null
 #  account_id                   :bigint
-#  business_manager_id          :bigint
 #  invited_by_id                :bigint
 #  learning_360_id              :string
 #  organization_id              :bigint
@@ -42,7 +38,6 @@
 # Indexes
 #
 #  index_users_on_account_id                         (account_id)
-#  index_users_on_business_manager_id                (business_manager_id)
 #  index_users_on_confirmation_token                 (confirmation_token) UNIQUE
 #  index_users_on_email_and_account_id               (email,account_id) UNIQUE
 #  index_users_on_invitation_token                   (invitation_token) UNIQUE
