@@ -1,3 +1,5 @@
+import LazyLoad from "vanilla-lazyload";
+
 const queryString = require('query-string');
 document.addEventListener("DOMContentLoaded", () => {
   const programList = document.getElementById('program-list')
@@ -24,6 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
        programList.innerHTML = data
        heroPrograms.classList.remove('h-screen', 'overflow-hidden')
        document.getElementById('body-filter').remove()
+       new LazyLoad({});
      })
   }
 

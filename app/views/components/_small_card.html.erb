@@ -18,7 +18,7 @@
   ) do %>
   <div class="small-card">
     <!--IMAGE-->
-    <div class="bg-cover bg-center h-36 relative lazy" style="background-image: url('<%= product.image_cover_url_with_fallbacks(height: 192, crop: 'scale', quality: 'auto')%>')">
+    <div class="bg-cover bg-center h-36 relative lazy" data-bg="<%= product.image_cover_url_with_fallbacks(height: 192, crop: 'scale', quality: 'auto')%>">
        <% if product.languages.present? %>
          <span class='mr-6 text-xl mt-0 absolute bottom-0 right-0 mb-2'>
            <%= render 'shared/available_languages', product: product %>

@@ -39,7 +39,7 @@ document.addEventListener("DOMContentLoaded", function (event) {
 
   history.scrollRestoration = 'manual'
   // // lazyloading images
-  // var lazyLoadInstance = new LazyLoad({});
+  var lazyLoadInstance = new LazyLoad({});
   // const filters = document.getElementsByClassName('filter')
   //
   // Array.from(filters).forEach(filter => {
