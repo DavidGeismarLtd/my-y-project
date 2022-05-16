@@ -23,6 +23,8 @@ import * as editor from './mediumEditor';
 import ContentEditable from './contentEditable';
 import LazyLoad from "vanilla-lazyload";
 import './session_selectable';
+import Accordion from 'accordion-js';
+import 'accordion-js/dist/accordion.min.css';
 require('./linkTargetBlankInRichText');
 require('./filterProducts');
 require('./dropdown');
