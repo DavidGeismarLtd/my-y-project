@@ -54,3 +54,6 @@ document.addEventListener("DOMContentLoaded", function (event) {
   // editable content
   new ContentEditable('text').init();
 });
+
+// require("trix")
+// require("@rails/actiontext")
