@@ -2,7 +2,7 @@ module AccountDropdownHelper
   def account_items
     items = []
     if current_user.present?
-      if current_user.customer?
+      if current_user.customer? || current_user.organization_manager?
         items << { name: I18n.t('menu.profile'), path: profile_path,
                    method: :get }
       end

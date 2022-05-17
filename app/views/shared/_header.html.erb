@@ -30,7 +30,7 @@
         <% end %>
         <% if current_user&.organization_manager? %>
           <%= link_to(
-                I18n.t('menu.business_manager_space'),
+                I18n.t('menu.organization_space'),
                 organization_path(current_user.organization),
                 class: "btn btn-primary px-4 text-sm btn-sm max-w-xxs",
                 target: '_blank'

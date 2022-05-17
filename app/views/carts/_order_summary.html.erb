@@ -4,7 +4,7 @@
   <dl class="mt-6 space-y-4">
     <div class="border-t border-gray-200 pt-4 flex items-center justify-between">
       <dt class="text-base font-medium text-gray-900"><%= I18n.t('views.cart.show.total') %></dt>
-      <dd class="text-base font-medium text-gray-900"><%= cart_total %></dd>
+      <dd class="text-base font-medium text-gray-900"><%= cart.total %></dd>
     </div>
   </dl>
 
@@ -19,7 +19,7 @@
             event: 'begin_checkout',
             user_id: current_user&.id,
             ecommerce: {
-              items: cart_items_for_gtm,
+              items: cart.items_for_gtm,
             }
           }.to_json
       )%>

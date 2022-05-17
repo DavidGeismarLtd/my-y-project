@@ -1,6 +1,6 @@
 class CartsController < ApplicationController
   include DatalayerSupport
-  include Cart
+  include CartSupport
   helper_method :cart_items_for_gtm
   skip_before_action :authenticate_user!
   skip_before_action :verify_authenticity_token, only: :add
@@ -29,6 +29,13 @@ class CartsController < ApplicationController
     redirect_back(fallback_location: root_path)
   end
 
+  def update
+    # should I update session here or in model
+    @cart = Cart.new(cart_params)
+    binding.pry
+    session["cart_#{current_tenant.id}"] = @cart.to_session
+  end
+
   def add_item_to_session
     session["cart_#{current_tenant.id}"].push(
       checkout_params
@@ -55,15 +62,18 @@ class CartsController < ApplicationController
   end
 
   def show
-    @product_quantities = cart.map do |item|
-      OpenStruct.new(
-        product: Product.find(item[:product_id]),
-        quantity: item[:quantity] || 1
-      )
-    end
+    @cart = Cart.new(session, current_tenant.id).build
   end
 
   private
+
+   def cart_params
+    params
+      .require(:cart)
+      .permit(
+        cart_items_attributes: %i[product_id learning_item_global_id quantity]
+      )
+  end
 
   def learning_item
     @learning_item ||= GlobalID::Locator.locate checkout_params[:learning_item_global_id]

@@ -1,5 +1,6 @@
 class ProductsController < ApplicationController
   include DatalayerSupport
+  include CartSupport
   helper_method :product
   helper_method :products
   skip_before_action :authenticate_user!, only: %i[show index filter_products]
@@ -47,22 +48,8 @@ class ProductsController < ApplicationController
                                   ]).find(params[:id]).decorate
   end
 
-  def product_ids_in_cart
-    session["cart_#{current_tenant.id}"]&.pluck('product_id') || []
-  end
-
-  def current_cart_has_product?
-    (product_ids_in_cart &
-      [product.id.to_s].uniq.compact
-    ).count.positive?
-  end
-
-  def page
-    @page ||= Page.includes(editable_fields: :text_translations).find_by_name('catalogue')
-  end
-
-  def editable_fields
-    @editable_fields ||= page.editable_fields
+  def set_page
+    @page = Page.find_by_name('catalogue')
   end
 
   def products

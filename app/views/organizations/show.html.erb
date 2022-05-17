@@ -34,11 +34,13 @@
 
                                         <table class="min-w-full table-fixed divide-y divide-gray-300 ">
                                             <tbody class="divide-y divide-gray-200 bg-white">
+                                              <!-- free products -->
                                               <% Product.publication_status_published.stripe_checkout_mode_free.each do |product| %>
                                                 <%= render "/organizations/rows/#{product.learning_item_type.underscore}", product: product, learning_item: product.learning_item, credit_count: nil %>
                                               <% end %>
+                                              <%# accessible products %>
                                               <% @product_credit_counts.each do |product, credit_count| %>
-                                                  <%= render "/organizations/rows/#{product.learning_item_type.underscore}", product: product, learning_item: product.learning_item,credit_count: credit_count %>
+                                                  <%= render "/organizations/rows/#{product.learning_item_type.underscore}", product: product, learning_item: product.learning_item, credit_count: credit_count %>
                                               <% end %>
 
                                             </tbody>

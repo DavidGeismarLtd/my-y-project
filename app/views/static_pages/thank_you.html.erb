@@ -10,7 +10,11 @@
       <div class="text-center px-8 py-4">
         <h3 class="heading3 mb-6 text-red-800"><%= I18n.t('views.thank_you.important_informations') %></h3>
         <div class='text-red-800'>
-          <%= I18n.t('views.thank_you.about_training', account_name: current_tenant.name.capitalize) %>
+          <% if current_user.customer? %>
+            <%= I18n.t("views.thank_you.about_training", account_name: current_tenant.name.capitalize) %>
+          <% elsif current_user.organization_manager? %>
+            Vous devez maintenant vous rendre dans votre espace entreprise pour assigner vos collaborateurs au différentes formations que vous avez achetés.
+          <% end %>
         </div>
       </div>
     </div>
@@ -22,6 +26,16 @@
             ),
             class: "btn btn-primary px-4",
             target: '_blank'
+        )%>
+    <% end %>
+
+    <% if current_user.organization_manager? %>
+      <%= link_to(
+            "Espace Entreprise",
+            organization_path(
+              current_user.organization
+            ),
+            class: "btn btn-primary px-4",
         )%>
     <% end %>
   </section>

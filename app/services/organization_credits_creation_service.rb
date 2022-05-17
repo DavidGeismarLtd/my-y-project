@@ -5,7 +5,7 @@ class OrganizationCreditsCreationService < ApplicationService
     locale:,
     payment_transaction_id:
   )
-    @organization_manager = OrganizationManager.find(organization_manager_id)
+    @organization_manager = User.find(organization_manager_id)
     @products_learning_items = products_learning_items
     @locale = locale
     @payment_transaction_id = payment_transaction_id

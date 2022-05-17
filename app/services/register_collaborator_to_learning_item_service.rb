@@ -11,11 +11,7 @@ class RegisterCollaboratorToLearningItemService < ApplicationService
   end
 
   def call
-    credit = OrganizationCredit.find_by(
-      status: 'valid',
-      learning_item_id: learning_item.id,
-      learning_item_type: learning_item.class.to_s
-    )
+    binding.pry
     if product.stripe_checkout_mode_free? || credit
       LmsUserCreationService.call(
         user_id: @collaborator_id,
@@ -38,6 +34,14 @@ class RegisterCollaboratorToLearningItemService < ApplicationService
   end
 
   private
+
+  def credit
+    @credit ||= OrganizationCredit.find_by(
+      status: 'valid',
+      learning_item_id: learning_item.is_a?(Session) ? learning_item.program.id : learning_item.id,
+      learning_item_type: learning_item.is_a?(Session) ? 'Program' : learning_item.class.to_s
+    )
+  end
 
   def groups
     @groups ||= FindGroupAutomationsService.call(learning_item_global_ids: [@learning_item_global_id])

@@ -516,6 +516,7 @@ fr:
     attributes:
        <<: *commons
   menu:
+    organization_space: Espace Entreprise
     site_languages: Langue du site
     categories:
       checkout_mode:

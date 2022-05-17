@@ -25,6 +25,7 @@ import LazyLoad from "vanilla-lazyload";
 import './session_selectable';
 import Accordion from 'accordion-js';
 import 'accordion-js/dist/accordion.min.css';
+import 'controllers'
 require('./linkTargetBlankInRichText');
 require('./filterProducts');
 require('./dropdown');
@@ -38,6 +39,8 @@ require('./modal');
 require('./cookieBanner')
 require('./remoteModal')
 require('./enrollCollaboratorModal');
+require('./organizationDashboard');
+
 
 document.addEventListener("DOMContentLoaded", function (event) {
 

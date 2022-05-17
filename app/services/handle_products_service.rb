@@ -31,7 +31,8 @@ class HandleProductsService < ApplicationService
       user: user,
       learning_item_global_id: product_learning_item[:learning_item_global_id],
       product_id: product_learning_item[:product_id],
-      payment_transaction: payment_transaction
+      payment_transaction: payment_transaction,
+      organization_credit: organization_credit
     )
   end
 

@@ -2,11 +2,10 @@ module OrganizationHelper
   def popover_collaborator_list(session)
     collaborators = @organization.collaborator_registrations_for(session)
     if collaborators.present?
-      names = collaborators.map do |registration|
-        registration.user.full_name
+      collaborators.map do |registration|
+        "<li style='color: white'>#{registration.user.full_name} - #{registration.user.email}</li>"
       end.join(', ')
 
-      "data-tippy-content=#{names}"
     end
   end
 end

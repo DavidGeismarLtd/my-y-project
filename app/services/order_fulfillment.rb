@@ -27,7 +27,7 @@ class OrderFulfillment < ApplicationService
 
     if @user.organization_manager?
       OrganizationCreditsCreationService.call(
-        business_manager: user,
+        organization_manager: user,
         products_learning_items: products_learning_items,
         locale: user_locale,
         payment_transaction: payment_transaction

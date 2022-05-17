@@ -63,14 +63,6 @@ class Registration < ApplicationRecord
     session&.endDate
   end
 
-  def grant_access
-    add_user_to_learning_item
-    update(
-      access_status: 'granted',
-      granted_at: DateTime.now
-    )
-  end
-
   def program_presenter
     program&.yunoo_title
   end

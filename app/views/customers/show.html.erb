@@ -36,7 +36,7 @@
           <%# TODO reactivate %>
           <%= render 'invoices', invoices: current_user.invoices %>
         </div>
-        <% if current_user.registrations.with_subcriptions.present? %>
+        <% if current_user.registrations.with_subcriptions.present? ||  %>
           <div class="bg-white px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
             <dt class="text-sm font-medium text-gray-500">
               <%= I18n.t('views.users.show.subscriptions') %>
@@ -46,14 +46,16 @@
             </dd>
           </div>
         <% end %>
-        <div class="bg-white px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
-          <dt class="text-sm font-medium text-gray-500">
-            <%= I18n.t('views.users.show.courses') %>
-          </dt>
-          <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
-            <%= render 'registrations', registrations: @accessible_registrations %>
-          </dd>
-        </div>
+        <% if current_user.customer? %>
+          <div class="bg-white px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+            <dt class="text-sm font-medium text-gray-500">
+              <%= I18n.t('views.users.show.courses') %>
+            </dt>
+            <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
+              <%= render 'registrations', registrations: @accessible_registrations %>
+            </dd>
+          </div>
+        <% end %>
       </dl>
     </div>
   </div>
