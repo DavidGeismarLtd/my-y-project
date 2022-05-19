@@ -42,10 +42,13 @@
         dataLayer.push({ ecommerce: null });
         dataLayer.push({
           event: 'purchase',
+          value: <%= purchase_value_gtm %>,
+          tax: <%= purchase_tax_gtm %>,
+          currency: '<%= purchase_currency_gtm %>',
+          coupon: '<%= purchase_coupon_gtm %>',
           transaction_id: '<%= transaction_id_gtm  %>',
-          currency: 'EUR',
           ecommerce: {
-            items: <%= @products_for_gtm.to_json.html_safe %>
+            items: <%= products_for_gtm.to_json.html_safe %>
           }
         })
       });

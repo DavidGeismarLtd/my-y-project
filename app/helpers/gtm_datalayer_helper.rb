@@ -20,6 +20,32 @@ module GtmDatalayerHelper
     Rails.env.staging? && current_tenant.subdomain == 'demo'
   end
 
+  def purchase_value_gtm
+    return @payment_transaction.stripe_checkout_session['amount_total'] if @payment_transaction
+
+    0
+  end
+
+  def purchase_tax_gtm
+    return @payment_transaction.stripe_checkout_session['total_details']['amount_tax'] if @payment_transaction
+
+    0
+  end
+
+  def purchase_currency_gtm
+    return @payment_transaction.stripe_checkout_session['currency'] if @payment_transaction
+
+    ''
+  end
+
+  def purchase_coupon_gtm
+    @payment_transaction.stripe_checkout_session['line_items']['data'].map do |line_item|
+      line_item['discounts'].map do |discount|
+        discount['discount']['coupon']['id']
+      end.uniq.join(', ')
+    end.uniq.join(', ')
+  end
+
   def transaction_id_gtm
     return params[:checkout_session_id] if params[:checkout_session_id]
 

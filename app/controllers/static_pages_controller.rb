@@ -11,7 +11,7 @@ class StaticPagesController < ApplicationController
   ].freeze
 
   skip_before_action :authenticate_user!
-  helper_method :page, :editables
+  helper_method :page, :editables, :products_for_gtm
   include Cart
 
   STANDARD_EDITABLE_PAGES.each do |page_name|
@@ -28,7 +28,6 @@ class StaticPagesController < ApplicationController
       @payment_transaction = PaymentTransaction.where("stripe_checkout_session ->> 'id' = '#{params[:checkout_session_id]}'")&.first
       @accessible_learning_item = @payment_transaction&.registrations&.last&.learning_item if @payment_transaction
     end
-    @products_for_gtm = products_for_gtm
     empty_cart
   end
 
@@ -44,11 +43,11 @@ class StaticPagesController < ApplicationController
   end
 
   def products_for_gtm
-    if @payment_transaction
-      @payment_transaction.build_products_for_gtm
-    elsif @free_product
-      @free_product.build_free_product_for_gtm
-    end
+    @products_for_gtm ||= if @payment_transaction
+                            @payment_transaction.build_products_for_gtm
+                          elsif @free_product
+                            @free_product.build_free_product_for_gtm
+                          end
   end
 
   def page

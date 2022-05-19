@@ -67,7 +67,7 @@ module StripeWebhooks
       @expanded_checkout_session ||= Stripe::Checkout::Session.retrieve({
                                                                           id: checkout_session.id,
                                                                           expand: ['line_items.data.price.product',
-                                                                                   'customer', 'payment_intent']
+                                                                                   'customer', 'payment_intent', 'line_items.data.discounts']
                                                                         },
                                                                         { stripe_account: account.stripe_account['id'] })
     end
