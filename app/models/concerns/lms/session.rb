@@ -14,6 +14,12 @@ module Lms
       "#{lms_base_url}session/#{_id}/home"
     end
 
+    def get_from_360
+      account
+        .lms_client
+        .get_session(_id)
+    end
+
     class_methods do
       def import_from_360(account_id = nil)
         ActsAsTenant.current_tenant = tenant(account_id) if account_id

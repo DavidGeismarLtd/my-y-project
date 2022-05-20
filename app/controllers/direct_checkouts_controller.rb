@@ -9,6 +9,15 @@ class DirectCheckoutsController < ApplicationController
       store_user_location!(checkout: checkout_params.first)
       redirect_to new_user_registration_path(checkout_type: 'direct', checkout: checkout_params.first) and return
     when :ready_to_checkout
+      # checks if the session is full
+
+      unless FullSessionValidationService.call(
+        learning_item_global_id: checkout_params.first[:learning_item_global_id]
+      )
+        session = GlobalID::Locator.locate checkout_params.first[:learning_item_global_id]
+        flash[:error] = I18n.t('checkout.errors.full_session', session_details: session.yunoo_title)
+        redirect_to on_error_path and return
+      end
       if current_product.stripe_checkout_mode_free?
         handle_free_product
         redirect_to thank_you_path(free_product_id: current_product.id) and return

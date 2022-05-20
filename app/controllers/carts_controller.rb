@@ -6,16 +6,26 @@ class CartsController < ApplicationController
   skip_before_action :verify_authenticity_token, only: :add
 
   def add
-    unless cart_includes_product(checkout_params[:product_id])
-      session["cart_#{current_tenant.id}"].push(
-        checkout_params
+    if FullSessionValidationService.call(
+      learning_item_global_id: checkout_params[:learning_item_global_id]
+    )
+      unless cart_includes_product(checkout_params[:product_id])
+        session["cart_#{current_tenant.id}"].push(
+          checkout_params
+        )
+      end
+      @items_count = cart.count
+      flash[:success] = I18n.t(
+        'views.cart.show.alert.added_successfully',
+        item_name: product.yunoo_title
+      )
+    else
+      session = GlobalID::Locator.locate checkout_params[:learning_item_global_id]
+      flash[:error] = I18n.t(
+        'checkout.errors.full_session',
+        session_details: session.yunoo_title
       )
     end
-    @items_count = cart.count
-    flash[:success] = I18n.t(
-      'views.cart.show.alert.added_successfully',
-      item_name: product.yunoo_title
-    )
     redirect_back(fallback_location: root_path)
   end
 

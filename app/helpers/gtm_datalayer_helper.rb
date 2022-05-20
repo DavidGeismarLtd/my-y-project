@@ -1,5 +1,6 @@
 module GtmDatalayerHelper
   def should_render_datalayer_js
+    return true
     (Rails.env.production? || is_staging_demo_account?) &&
       (current_tenant.google_tag_manager_container_id.present? ||
 
@@ -7,6 +8,7 @@ module GtmDatalayerHelper
   end
 
   def datalayer_actions_with_user_id
+    return session[:datalayer_actions]
     session[:datalayer_actions].map do |datalayer_action|
       datalayer_action.merge({ user_id: current_user&.id })
     end

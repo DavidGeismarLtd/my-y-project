@@ -1,6 +1,7 @@
 fr:
   checkout:
     errors:
+      full_session: "%{session_details} ne peut plus acceuillir de nouveaux participants. Veuillez choisir une autre session."
       stripe:
         api_error: 'Une erreur est survenue, veuillez réessayer dans quelques instants'
         invalid_request: "Une erreur est survenue. Merci de contacter l'administrateur du site : %{error}"
