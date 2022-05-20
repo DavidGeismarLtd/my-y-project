@@ -12,8 +12,12 @@ module MailerHelper
     image_tag(url, height: '50px')
   end
 
+  def no_reply_email_sender_account(account)
+    "<noreply@#{account.name}.io>"
+  end
+
   def account_mailer_from(account)
-    return "#{account.human_name} #{MAILER_SENDER}" if account.human_name.present?
+    return "#{account.human_name} #{no_reply_email_sender_account(account)}" if account.human_name.present?
 
     MAILER_SENDER
   end
