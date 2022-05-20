@@ -34,7 +34,7 @@
   </section>
 </div>
 
-<% if should_render_datalayer_js && @products_for_gtm.present? %>
+<% if should_render_datalayer_js && @products_for_gtm.present? && current_user %>
   <%= content_for :head do %>
     <script>
       document.addEventListener("DOMContentLoaded", function(event) {
@@ -42,6 +42,7 @@
         dataLayer.push({ ecommerce: null });
         dataLayer.push({
           event: 'purchase',
+          user_id: '<%= current_user.id %>',
           value: <%= purchase_value_gtm %>,
           tax: <%= purchase_tax_gtm %>,
           currency: '<%= purchase_currency_gtm %>',

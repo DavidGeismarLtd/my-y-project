@@ -6,6 +6,12 @@ module GtmDatalayerHelper
         current_tenant.yunoo_google_tag_manager_container_id.present?)
   end
 
+  def datalayer_actions_with_user_id
+    session[:datalayer_actions].map do |datalayer_action|
+      datalayer_action.merge({ user_id: current_user&.id })
+    end
+  end
+
   def should_render_yunoo_gtm_script
     (Rails.env.production? || is_staging_demo_account?) &&
       current_tenant.yunoo_google_tag_manager_container_id.present? &&
@@ -39,11 +45,13 @@ module GtmDatalayerHelper
   end
 
   def purchase_coupon_gtm
-    @payment_transaction.stripe_checkout_session['line_items']['data'].map do |line_item|
-      line_item['discounts'].map do |discount|
-        discount['discount']['coupon']['id']
+    if @payment_transaction
+      @payment_transaction.stripe_checkout_session['line_items']['data'].map do |line_item|
+        line_item['discounts'].map do |discount|
+          discount['discount']['coupon']['id']
+        end.uniq.join(', ')
       end.uniq.join(', ')
-    end.uniq.join(', ')
+    end
   end
 
   def transaction_id_gtm

@@ -29,13 +29,6 @@ module DatalayerSupport
   def datalayer_actions_payload
     datalayer_payload
       .merge({ event: current_datalayer_event })
-      .merge(datalayer_user_params)
-  end
-
-  def datalayer_user_params
-    return {} unless current_user
-
-    { user_id: current_user.id }
   end
 
   def current_datalayer_config
