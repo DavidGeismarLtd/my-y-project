@@ -36,6 +36,10 @@ class FilterProductsService
                           .where('learning_items_skills.skill_id = (?)', skill_id)
     end
 
+    if @params[:checkout_mode]
+      filtered_products = filtered_products.where(stripe_checkout_mode: @params[:checkout_mode])
+    end
+
     if @params[:language_ids].present?
       language_ids = Language.where(slug: @params[:language_ids]).pluck(:id)
       filtered_products = filtered_products.includes(:languages_products).where('languages_products.language_id IN (?)',

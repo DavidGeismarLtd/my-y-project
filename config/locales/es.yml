@@ -751,6 +751,10 @@ es:
     site_languages: Idioma del sitio web
     languages: Idiomas
     categories:
+      checkout_mode:
+        payment: Cursos bajo demanda
+        subscription: ofertas de suscripciones
+        free: cursos gratis
       courses_in: Cursos en
       browse_languages: Idiomas
       browse_skills: Habilidades
@@ -976,6 +980,10 @@ es:
         filter_by_skill: Filtrar por habilidad
         featured_category: " %{category} cursos"
         featured_language: Cursos en
+        featured_checkout_mode:
+          payment: Cursos bajo demanda
+          subscription: ofertas de suscripciones
+          free: cursos gratis
         admin:
           no_programs:
             subtitle: Navegue a su

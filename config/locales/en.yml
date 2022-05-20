@@ -385,6 +385,10 @@ en:
     site_languages: Website language
     languages: Languages
     categories:
+      checkout_mode:
+        payment: Courses on demand
+        subscription: Subscriptions deals
+        free: Free courses
       courses_in: Courses in
       browse_languages: Languages
       browse_skills: Skills
@@ -609,6 +613,10 @@ en:
         course_modules: Course modules
         trainer: Trainer
       index:
+        featured_checkout_mode:
+          payment: Courses on demand
+          subscription: Subscriptions deals
+          free: Free courses
         filter_by_checkout_type: Filter by offers
         filter_by_language: Filter by language
         filter_by_skill: Filter by skill

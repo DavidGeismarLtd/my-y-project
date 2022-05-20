@@ -476,6 +476,10 @@ fr:
   menu:
     site_languages: Langue du site
     categories:
+      checkout_mode:
+        payment: Formations à la carte
+        subscription: Formules abonnements
+        free: Formations gratuites
       courses_in: Formations en
       browse_languages: Langues
       browse_skills: Compétences
@@ -722,6 +726,10 @@ fr:
         filter_by_skill: 'Filtrer par compétences'
         featured_category: 'Formations %{category}'
         featured_language: 'Formations en'
+        featured_checkout_mode:
+          payment: Formations à la carte
+          subscription: Abonnements
+          free: Formations gratuites
         admin:
           no_programs:
             subtitle: Rendez-vous dans votre

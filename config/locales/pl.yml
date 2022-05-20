@@ -743,6 +743,10 @@ pl:
     site_languages: Język strony
     languages: Języki
     categories:
+      checkout_mode:
+        payment: Kursy na żądanie
+        subscription: Oferty subskrypcji
+        free: Darmowe kursy
       courses_in: Kursy w
       browse_languages: Języki
       browse_skills: Umiejętności
@@ -972,6 +976,10 @@ pl:
         filter_by_skill: Filtruj według umiejętności
         featured_category: "%{category} kursów"
         featured_language: Kursy w
+        featured_checkout_mode:
+          payment: Kursy na żądanie
+          subscription: Oferty subskrypcji
+          free: Darmowe kursy
         admin:
           no_programs:
             subtitle: Przejdź do swojego

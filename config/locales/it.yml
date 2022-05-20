@@ -748,6 +748,10 @@ it:
     site_languages: Lingua del sito web
     languages: Le lingue
     categories:
+      checkout_mode:
+        payment: Corsi su richiesta
+        subscription: Offerte di abbonamenti
+        free: Corsi gratuiti
       courses_in: Corsi in
       browse_languages: Le lingue
       browse_skills: Abilità
@@ -973,6 +977,10 @@ it:
       next_session_tag: 'Prossima sessione:'
       upcoming_tag: Prossimamente
       index:
+        featured_checkout_mode:
+          payment: Corsi su richiesta
+          subscription: Offerte di abbonamenti
+          free: Corsi gratuiti
         filter_by_checkout_type: filtra per offerte
         filter_by_language: Filtra per lingua
         filter_by_skill: Filtra per abilità

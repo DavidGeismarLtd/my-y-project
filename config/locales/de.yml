@@ -754,6 +754,10 @@ de:
     site_languages: Website-Sprache
     languages: Sprachen
     categories:
+      checkout_mode:
+        payment: Kurse auf Anfrage
+        subscription: Abo-Angebote
+        free: Kostenlose Kurse
       courses_in: Kurse in
       browse_languages: Sprachen
       browse_skills: Fähigkeiten
@@ -983,6 +987,10 @@ de:
         filter_by_skill: Nach Fähigkeiten filtern
         featured_category: "%{category} Kurse"
         featured_language: Kurse in
+        featured_checkout_mode:
+          payment: Kurse auf Anfrage
+          subscription: Abo-Angebote
+          free: Kostenlose Kurse
         admin:
           no_programs:
             subtitle: Bitte navigieren Sie zu Ihrem
