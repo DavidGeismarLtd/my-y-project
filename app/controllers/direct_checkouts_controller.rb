@@ -11,7 +11,7 @@ class DirectCheckoutsController < ApplicationController
     when :ready_to_checkout
       # checks if the session is full
 
-      unless FullSessionValidationService.call(
+      unless SessionHasAvailableSeatsService.call(
         learning_item_global_id: checkout_params.first[:learning_item_global_id]
       )
         session = GlobalID::Locator.locate checkout_params.first[:learning_item_global_id]

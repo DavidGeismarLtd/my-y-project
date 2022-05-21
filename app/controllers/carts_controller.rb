@@ -6,7 +6,7 @@ class CartsController < ApplicationController
   skip_before_action :verify_authenticity_token, only: :add
 
   def add
-    if FullSessionValidationService.call(
+    if SessionHasAvailableSeatsService.call(
       learning_item_global_id: checkout_params[:learning_item_global_id]
     )
       unless cart_includes_product(checkout_params[:product_id])

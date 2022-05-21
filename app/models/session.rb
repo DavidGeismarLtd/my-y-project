@@ -5,6 +5,7 @@
 # Table name: sessions
 #
 #  id         :bigint           not null, primary key
+#  full       :boolean          default(FALSE)
 #  lms_data   :jsonb            not null
 #  created_at :datetime         not null
 #  updated_at :datetime         not null
@@ -40,6 +41,8 @@ class Session < ApplicationRecord
   scope :unlimited_user, -> { where('sessions.lms_data @> ?', '{"hasUserLimit": false}') }
   scope :order_by_start_date_asc, -> { order(Arel.sql("lms_data->>'startDate'").asc) }
   scope :with_product, -> { includes(:arguments).joins(:product) }
+  scope :available_seats, -> { where(full: false) }
+  scope :full, -> { where(full: true) }
   scope :open_for_new_registrations, -> { future_start_date }
   delegate :image_cover, :description, :skills, to: :program
 

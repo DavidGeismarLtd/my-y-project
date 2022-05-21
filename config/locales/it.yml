@@ -2,6 +2,7 @@
 it:
   checkout:
     errors:
+      full_session: "%{session_details} non può più ospitare nuovi partecipanti. Scegli un'altra sessione."
       stripe:
         api_error: Si è verificato un errore, riprova tra qualche istante
         invalid_request: "C'è stato un errore. Si prega di contattare l'amministratore del sito: %{error}"

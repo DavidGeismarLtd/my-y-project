@@ -533,6 +533,7 @@ ActiveRecord::Schema.define(version: 2022_07_06_124026) do
     t.datetime "updated_at", precision: 6, null: false
     t.bigint "program_id", null: false
     t.bigint "account_id", null: false
+    t.boolean "full", default: false
     t.index ["account_id"], name: "index_sessions_on_account_id"
     t.index ["lms_data"], name: "index_sessions_on_lms_data", using: :gin
     t.index ["program_id"], name: "index_sessions_on_program_id"
