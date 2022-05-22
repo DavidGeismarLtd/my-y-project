@@ -62,7 +62,7 @@
             </div>
         </div>
     </td>
-    <td class='cursor-pointer text-center'>
+    <td class='cursor-pointer text-right pr-4' colspan="2">
         <div>
             <i class="sessions-caret fas fa-angle-right text-2xl text-black transition transition-all ease-in-out duration-300"></i>
         </div>
@@ -75,8 +75,8 @@
       <div class="transition-all ease-out duration-400 relative overflow-y-auto ml-20 max-h-0 sessions-wrapper">
         <div class="min-w-full">
           <div class="relative bg-white rounded-md -space-y-px">
-            <% product&.program&.sessions_with_future_end_date.each do |session| %>
-              <%= render 'organizations/rows/session', session: session, product: product, program: product.program %>
+            <% product&.program&.sessions_with_future_end_date.each do |program_session| %>
+              <%= render 'organizations/rows/session', program_session: program_session, product: product, program: product.program %>
             <% end %>
           </div>
         </div>

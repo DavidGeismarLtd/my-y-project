@@ -11,7 +11,6 @@ class RegisterCollaboratorToLearningItemService < ApplicationService
   end
 
   def call
-    binding.pry
     if product.stripe_checkout_mode_free? || credit
       LmsUserCreationService.call(
         user_id: @collaborator_id,

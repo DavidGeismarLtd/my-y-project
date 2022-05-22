@@ -29,7 +29,6 @@ class OrganizationsController < ApplicationController
 
   def show
     @organization = Organization.find(params[:id])
-    @collaborator = @organization.collaborators.build
     @valid_credits = @organization.valid_credits
     @product_credit_counts = @valid_credits.group(:product).count
   end

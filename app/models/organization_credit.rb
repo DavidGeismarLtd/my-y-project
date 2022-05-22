@@ -3,8 +3,10 @@
 # Table name: organization_credits
 #
 #  id                     :bigint           not null, primary key
+#  granted_at             :datetime
 #  learning_item_type     :string
 #  status                 :string           default("valid")
+#  used_at                :datetime
 #  created_at             :datetime         not null
 #  updated_at             :datetime         not null
 #  learning_item_id       :bigint
