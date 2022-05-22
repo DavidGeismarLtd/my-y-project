@@ -53,6 +53,7 @@ class OrganizationManager < User
   has_many :payment_transactions, dependent: :nullify, foreign_key: 'user_id'
   has_many :invoices, dependent: :destroy, foreign_key: 'user_id'
   has_many :business_credits, foreign_key: 'user_id'
+  has_many :organizations, through: :organizations_users, foreign_key: 'user_id'
 
   def valid_credits
     business_credits

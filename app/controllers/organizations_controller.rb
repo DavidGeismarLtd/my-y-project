@@ -11,10 +11,14 @@ class OrganizationsController < ApplicationController
       organization_owner = OrganizationOwner.new(
         organization_owner_params
       )
-      organization_owner.organization = @organization
       organization_owner.skip_password_validation = true
       if organization_owner.valid?
         organization_owner.invite!
+        @organization.update(
+          organization_owner_id: organization_owner.id
+        )
+        organization_owner.organizations << @organization
+        organization_owner.save
       else
         flash[:error] = "Organization owner could not be saved : #{organization_owner.errors.full_messages.join(', ')}"
         redirect_to new_organization_path and return
@@ -46,6 +50,10 @@ class OrganizationsController < ApplicationController
     flash[:notice] =
       'Your collaborators are currently being sent invitations to join the courses. Check your emails for a recap email'
     redirect_to organization_path(params[:organization_id])
+  end
+
+  def index
+    @organizations = current_user.organizations
   end
 
   private

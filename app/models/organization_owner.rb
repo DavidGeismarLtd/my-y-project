@@ -50,9 +50,10 @@ class OrganizationOwner < User
   # after_create :skip_confirmation!, if: -> { !account.global_config&.send_customer_confirmation_email }
   # include Lms::User
   # has_many :tickets, dependent: :nullify, foreign_key: 'user_id'
-  belongs_to :organization
   has_many :payment_transactions, dependent: :nullify, foreign_key: 'user_id'
   has_many :invoices, dependent: :destroy, foreign_key: 'user_id'
+  has_many :organizations_users, foreign_key: 'user_id'
+  has_many :organizations, through: :organizations_users, foreign_key: 'user_id'
   # has_many :programs, through: :registrations
   # has_many :groups, through: :registrations
 

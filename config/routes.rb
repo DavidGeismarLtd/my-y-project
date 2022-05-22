@@ -79,7 +79,7 @@ Rails.application.routes.draw do
   get '/stripe_account_links/generate', to: 'stripe_account_links#generate_link', as: :generate_stripe_account_link
   resources :customers, only: [:destroy, :edit, :update]
   resources :tickets, only: :create
-  resources :organizations, only: [:new, :create, :show] do
+  resources :organizations, only: [:new, :create, :show, :index] do
     post '/register-collaborators', to: 'organizations#register_collaborators', as: :register_collaborators
     resources :collaborators, only: %i[create]
   end

@@ -31,7 +31,7 @@
         <% if current_user&.organization_manager? %>
           <%= link_to(
                 I18n.t('menu.organization_space'),
-                organization_path(current_user.organization),
+                organization_path_header,
                 class: "btn btn-primary px-4 text-sm btn-sm max-w-xxs",
                 target: '_blank'
             )%>
