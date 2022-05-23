@@ -80,6 +80,7 @@ Rails.application.routes.draw do
   resources :customers, only: [:destroy, :edit, :update]
   resources :tickets, only: :create
   resources :organizations, only: [:new, :create, :show, :index] do
+    post 'add-collaborators', to: 'organizations#upload_collaborators',as: :add_collaborators
     post '/register-collaborators', to: 'organizations#register_collaborators', as: :register_collaborators
     resources :collaborators, only: %i[create]
   end

@@ -65,4 +65,10 @@ class Collaborator < User
     email_parts = email.split('@')
     "#{email_parts[0]}#{alias_key}@#{email_parts[1]}"
   end
+
+  def self.assign_from_row(row)
+    collaborator = Collaborator.where(email: row[:email]).first_or_initialize
+    collaborator.assign_attributes row.to_hash.slice(:first_name, :last_name, :organization_id)
+    collaborator
+  end
 end

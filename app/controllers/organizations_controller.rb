@@ -1,5 +1,7 @@
 class OrganizationsController < ApplicationController
   skip_before_action :authenticate_user!, raise: false
+  before_action :set_organization, only: %i[show upload_collaborators]
+
   def new
     @organization = Organization.new
     @organization.build_organization_owner
@@ -32,7 +34,7 @@ class OrganizationsController < ApplicationController
   end
 
   def show
-    @organization = Organization.find(params[:id])
+    @import_employees = Collaborator::Import.new
     @valid_credits = @organization.valid_credits
     @product_credit_counts = @valid_credits.group(:product).count
   end
@@ -56,7 +58,25 @@ class OrganizationsController < ApplicationController
     @organizations = current_user.organizations
   end
 
+  def upload_collaborators
+    @import_collaborators = Collaborator::Import.new collaborator_import_param.merge!(organization_id: @organization.id)
+    if @import_collaborators.save
+      redirect_to organization_path(@organization),
+                  notice: "Imported #{@import_collaborators.imported_count} collaborators"
+    else
+      redirect_to organization_path(@organization), notice: @import_collaborators.errors.full_messages.join(', ')
+    end
+  end
+
   private
+
+  def set_organization
+    @organization ||= Organization.find(params[:id] || params[:organization_id])
+  end
+
+  def collaborator_import_param
+    params.require(:collaborator_import).permit(:file)
+  end
 
   def organization_organization_owner_params
     params
