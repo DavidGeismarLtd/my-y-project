@@ -1,3 +1,18 @@
+# == Schema Information
+#
+# Table name: organizations_users
+#
+#  id              :bigint           not null, primary key
+#  created_at      :datetime         not null
+#  updated_at      :datetime         not null
+#  organization_id :bigint
+#  user_id         :bigint
+#
+# Indexes
+#
+#  index_organizations_users_on_organization_id  (organization_id)
+#  index_organizations_users_on_user_id          (user_id)
+#
 class OrganizationsUser < ApplicationRecord
   belongs_to :organization
   belongs_to :user

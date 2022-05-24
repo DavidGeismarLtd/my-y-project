@@ -52,8 +52,7 @@ class OrganizationOwner < User
   # has_many :tickets, dependent: :nullify, foreign_key: 'user_id'
   has_many :payment_transactions, dependent: :nullify, foreign_key: 'user_id'
   has_many :invoices, dependent: :destroy, foreign_key: 'user_id'
-  has_many :organizations_users, foreign_key: 'user_id'
-  has_many :organizations, through: :organizations_users, foreign_key: 'user_id'
+  has_one :organization, foreign_key: 'organization_owner_id'
   # has_many :programs, through: :registrations
   # has_many :groups, through: :registrations
 

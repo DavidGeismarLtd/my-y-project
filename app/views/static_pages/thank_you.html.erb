@@ -29,7 +29,7 @@
         )%>
     <% end %>
 
-    <% if current_user.organization_manager? %>
+    <% if current_user.organization_owner? %>
       <%= link_to(
             "Espace Entreprise",
             organization_path(
