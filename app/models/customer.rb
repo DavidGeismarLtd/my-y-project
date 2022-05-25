@@ -20,6 +20,7 @@
 #  invited_by_type              :string
 #  last_name                    :string
 #  learning_360_creation_status :string
+#  lms_data                     :jsonb            not null
 #  lms_email                    :string
 #  provider                     :string
 #  remember_created_at          :datetime

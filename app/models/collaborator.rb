@@ -20,6 +20,7 @@
 #  invited_by_type              :string
 #  last_name                    :string
 #  learning_360_creation_status :string
+#  lms_data                     :jsonb            not null
 #  lms_email                    :string
 #  provider                     :string
 #  remember_created_at          :datetime
@@ -66,9 +67,40 @@ class Collaborator < User
     "#{email_parts[0]}#{alias_key}@#{email_parts[1]}"
   end
 
-  def self.assign_from_row(row)
-    collaborator = Collaborator.where(email: row[:email]).first_or_initialize
-    collaborator.assign_attributes row.to_hash.slice(:first_name, :last_name, :organization_id)
-    collaborator
+  def valid_custom_fields
+    potential_custom_fields = lms_data.except('title', 'role', 'group_id', 'organization', 'password', 'language',
+                                              'automatic_deletion', 'additional_information', 'label')
+
+    potential_custom_fields.map do |key, value|
+      custom_field = CustomField.where("lms_data::jsonb -> 'name' = ?", key).first
+      return { custom_field._id => value } if custom_field
+    end
+    # @valid_custom_fields ||= # search in custom fields to see if it exists
+    # poten
+  end
+
+  def save_with_lms!
+    ActiveRecord::Base.transaction do
+      save!
+      save_on_lms!
+      if lms_data['automatic_deletion']
+        binding.pry
+        account.lms_client.update_user(
+          toDeactivateAt: Date.new(lms_data['automatic_deletion']).strftime('%Y-%m-%d')
+        )
+      end
+
+      if valid_custom_fields.present?
+        valid_custom_fields.each do |custom_field_id, custom_field_value|
+          binding.pry
+          account.lms_client.add_custom_field_value(
+            collection: 'users',
+            target_id: _id,
+            value: custom_field_value,
+            custom_field_id: custom_field_id
+          )
+        end
+      end
+    end
   end
 end

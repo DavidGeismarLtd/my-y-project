@@ -63,12 +63,25 @@
         </div>
     </td>
     <td class='cursor-pointer text-right pr-4' colspan="2">
-        <div>
-            <i class="sessions-caret fas fa-angle-right text-2xl text-black transition transition-all ease-in-out duration-300"></i>
-        </div>
+        <% if product.should_display_session? %>
+          <div>
+              <i class="sessions-caret fas fa-angle-right text-2xl text-black transition transition-all ease-in-out duration-300"></i>
+          </div>
+        <% else %>
+          <button type="button"
+              class="open-modal enroll-collaborator btn-primary py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+              data-target-id='enroll-collaborator-modal'
+              data-product-id="<%= product.id %>"
+              data-learning-item-global-id="<%= product.learning_item_global_id %>"
+              data-product-image-url="<%= product.decorate.image_cover_url_with_fallbacks(quality: 'auto', crop: 'scale') %>"
+              data-product-title="<%= product.yunoo_title %>"
+              >
+              Enroll
+          </button>
+        <%end %>
     </td>
 </tr>
-<% if product&.program&.sessions_with_future_end_date %>
+<% if product.should_display_session? %>
   <tr id='sessions-for-program-<%= product.program.id %>'>
     <td colspan="4">
       <!--Open Content-->

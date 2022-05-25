@@ -1,0 +1,31 @@
+module Lms
+  module CustomField
+    extend ActiveSupport::Concern
+    include Resource
+    class_methods do
+      def import_from_360(account_id = nil)
+        ActsAsTenant.current_tenant = tenant(account_id) if account_id
+
+        ActsAsTenant
+          .current_tenant
+          .lms_client
+          .list_custom_fields
+      end
+
+      def create_or_update_from_360(lms_custom_field)
+        find_by_lms_id_and_upsert(
+          lms_custom_field._id,
+          lms_data: lms_custom_field
+        )
+      end
+
+      def find_by_lms_id_and_upsert(lms_id, attributes = {})
+        custom_field = find_by_lms_id(lms_id)
+        return create!(attributes) unless custom_field
+
+        custom_field.update!(attributes)
+        custom_field
+      end
+    end
+  end
+end

@@ -8,30 +8,32 @@ class Collaborator::Import
   end
 
   def process!
-    # # binding.pry
-    # data = ::Roo::Spreadsheet.open(file.path) # open spreadsheet
-    # headers = data.row(9)
-    # @imported_count = 0
-    # binding.pry
-    # data.each_with_index do |row, idx|
-    #   next if idx == 0 # skip header
-    #
-    #   user_data = [headers, row].transpose.to_h
-    #   employee = Collaborator.assign_from_row(user_data.merge(organization_id: organization_id))
-    #   if employee.save
-    #     @imported_count += 1
-    #   else
-    #     errors.add(:base, "Line #{$.} - #{employee.errors.full_messages.join(',')}")
-    #   end
-    # end
-
     @imported_count = 0
     CSV.foreach(file.path, headers: true, header_converters: :symbol, col_sep: ';') do |row|
-      employee = Collaborator.assign_from_row(row.to_h.merge(organization_id: organization_id))
-      if employee.save
+      row = row.to_h
+      row.delete(nil)
+      begin
+        next if Collaborator.find_by_email(row[:email])
+
+        @collaborator = Collaborator.new(
+          email: row[:email],
+          lms_email: row[:email],
+          password: row[:password] || 'default_collaborator',
+          first_name: row[:first_name],
+          last_name: row[:last_name],
+          organization_id: organization_id
+        )
+        ActiveRecord::Base.transaction do
+          @collaborator.save!
+          @collaborator.find_or_create_on_360(row)
+        end
         @imported_count += 1
-      else
-        errors.add(:base, "Line #{$.} - #{employee.errors.full_messages.join(',')}")
+      rescue Learning360::ApiResponseError => e
+        if e.is_a?(Learning360::ApiResponseError)
+          errors.add(:base, "Line #{$.} - #{e.message}")
+        else
+          errors.add(:base, "Line #{$.} - #{@collaborator.errors.full_messages.join(',')}")
+        end
       end
     end
   end
