@@ -10,5 +10,13 @@ class LmsUserCreationService < ApplicationService
     return user.add_to_groups_on_360(@groups) if user.learning_360_id && groups.present?
 
     user.find_or_create_on_360(locale, groups)
+    @user.find_or_create_on_360(user_attributes)
+  end
+
+  def user_attributes
+    {
+      lang: locale,
+      groups: Group.params_for_lms(groups)
+    }
   end
 end

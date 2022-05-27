@@ -1,9 +1,11 @@
 class Collaborator::Import
+  class ExistingCollabatorError < StandardError; end
   include ActiveModel::Model
   attr_accessor :file, :imported_count, :organization_id
 
   def save
     process!
+    binding.pry
     errors.none?
   end
 
@@ -13,7 +15,7 @@ class Collaborator::Import
       row = row.to_h
       row.delete(nil)
       begin
-        next if Collaborator.find_by_email(row[:email])
+        raise ExistingCollabatorError, row[:email] if Collaborator.find_by_email(row[:email])
 
         @collaborator = Collaborator.new(
           email: row[:email],
@@ -25,16 +27,45 @@ class Collaborator::Import
         )
         ActiveRecord::Base.transaction do
           @collaborator.save!
-          @collaborator.find_or_create_on_360(row)
+          @collaborator.find_or_create_on_360(
+            user_params_on_lms(row)
+          )
         end
         @imported_count += 1
-      rescue Learning360::ApiResponseError => e
-        if e.is_a?(Learning360::ApiResponseError)
-          errors.add(:base, "Line #{$.} - #{e.message}")
-        else
-          errors.add(:base, "Line #{$.} - #{@collaborator.errors.full_messages.join(',')}")
-        end
+      rescue ExistingCollabatorError, Learning360::ApiResponseError => e
+        handle_error(e)
       end
     end
+  end
+
+  def handle_error(error)
+    case error.class.to_s
+    when 'Collaborator::Import::ExistingCollabatorError'
+      binding.pry
+      errors.add(:base, "Line #{$.} - #{error.message}")
+    when 'Learning360::ApiResponseError'
+      errors.add(:base, "Line #{$.} - #{error.message}")
+    when 'ActiveRecord::RecordInvalid'
+      errors.add(:base, "Line #{$.} - #{@collaborator.errors.full_messages.join(',')}")
+    end
+  end
+
+  def user_params_on_lms
+    autorized_row = extract_authorized_params(row)
+
+    return autorized_row unless autorized_row[:group_id].present?
+
+    row.merge!(
+      groups: {
+        '0' => autorized_row[:group_id]
+      }
+    )
+  end
+
+  def extract_authorized_params(row)
+    row.except(
+      :role,
+      :label
+    )
   end
 end
