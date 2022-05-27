@@ -11,7 +11,7 @@ class OrganizationsController < ApplicationController
     @organization = Organization.new(organization_params)
     if @organization.save!
       organization_owner = OrganizationOwner.new(
-        organization_owner_params
+        organization_owner_params.merge(organization_id: @organization.id)
       )
       organization_owner.skip_password_validation = true
       if organization_owner.valid?
@@ -19,7 +19,6 @@ class OrganizationsController < ApplicationController
         @organization.update(
           organization_owner_id: organization_owner.id
         )
-        organization_owner.organizations << @organization
         organization_owner.save
       else
         flash[:error] = "Organization owner could not be saved : #{organization_owner.errors.full_messages.join(', ')}"

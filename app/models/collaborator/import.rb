@@ -41,7 +41,6 @@ class Collaborator::Import
   def handle_error(error)
     case error.class.to_s
     when 'Collaborator::Import::ExistingCollabatorError'
-      binding.pry
       errors.add(:base, "Line #{$.} - #{error.message}")
     when 'Learning360::ApiResponseError'
       errors.add(:base, "Line #{$.} - #{error.message}")
