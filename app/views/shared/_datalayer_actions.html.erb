@@ -1,7 +1,7 @@
 <!-- THIS HANDLE DATALAYER ACTIONS THAT ARE LINKED TO THE SUCCESS OF A SERVER EVENT -->
 <script type="text/javascript">
   document.addEventListener("DOMContentLoaded", () => {
-    const datalayerActions = JSON.parse('<%= datalayer_actions_with_user_id.to_json.html_safe %>');
+    const datalayerActions = JSON.parse('<%= raw escape_javascript(datalayer_actions_with_user_id.to_json) %>');
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ ecommerce: null });
     datalayerActions.forEach(datalayerAction => {
