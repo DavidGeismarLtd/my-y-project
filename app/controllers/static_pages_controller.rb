@@ -19,6 +19,8 @@ class StaticPagesController < ApplicationController
   end
 
   def thank_you
+    return unless current_user
+
     if params[:free_product_id]
       @free_product = Product.find(params[:free_product_id])
       @registration = Registration.find_by(product_id: @free_product.id, user_id: current_user.id)
