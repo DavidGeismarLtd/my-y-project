@@ -409,6 +409,8 @@ ActiveRecord::Schema.define(version: 2022_08_14_141559) do
     t.datetime "updated_at", precision: 6, null: false
     t.datetime "used_at"
     t.datetime "granted_at"
+    t.bigint "account_id"
+    t.index ["account_id"], name: "index_organization_credits_on_account_id"
     t.index ["organization_id"], name: "index_organization_credits_on_organization_id"
     t.index ["payment_transaction_id"], name: "index_organization_credits_on_payment_transaction_id"
     t.index ["product_id"], name: "index_organization_credits_on_product_id"

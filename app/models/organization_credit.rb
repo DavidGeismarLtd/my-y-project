@@ -9,6 +9,7 @@
 #  used_at                :datetime
 #  created_at             :datetime         not null
 #  updated_at             :datetime         not null
+#  account_id             :bigint
 #  learning_item_id       :bigint
 #  organization_id        :bigint
 #  payment_transaction_id :bigint
@@ -17,6 +18,7 @@
 #
 # Indexes
 #
+#  index_organization_credits_on_account_id              (account_id)
 #  index_organization_credits_on_organization_id         (organization_id)
 #  index_organization_credits_on_payment_transaction_id  (payment_transaction_id)
 #  index_organization_credits_on_product_id              (product_id)
@@ -28,6 +30,8 @@
 #
 class OrganizationCredit < ApplicationRecord
   include Learnable
+  acts_as_tenant(:account)
+  belongs_to :account
   belongs_to :organization
   belongs_to :product
   belongs_to :payment_transaction
