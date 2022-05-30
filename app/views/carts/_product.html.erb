@@ -27,13 +27,15 @@
         <label for="quantity-0" class="sr-only">Quantity, Basic Tee</label>
         <%= form.fields_for :cart_items, cart_item do |cart_item_form| %>
           <%= cart_item_form.hidden_field "product_id", value: product.id %>
-          <%= cart_item_form.number_field(
-              "quantity",
-              value: quantity,
-              in: 1...100,
-              class: "max-w-full rounded-md border border-gray-300 py-1.5 text-base leading-5 font-medium text-gray-700 text-left shadow-sm focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm",
-              data: { action: "change->cart#update" }
-            ) %>
+          <% if current_user&.organization_manager? %>
+            <%= cart_item_form.number_field(
+                "quantity",
+                value: quantity,
+                in: 1...100,
+                class: "max-w-full rounded-md border border-gray-300 py-1.5 text-base leading-5 font-medium text-gray-700 text-left shadow-sm focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm",
+                data: { action: "change->cart#update" }
+              ) %>
+          <% end %>
         <% end %>
         <div class="absolute top-0 right-0">
           <%= link_to(

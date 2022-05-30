@@ -26,6 +26,7 @@
 #  remember_created_at          :datetime
 #  reset_password_sent_at       :datetime
 #  reset_password_token         :string
+#  title                        :string
 #  type                         :string           default("Customer")
 #  uid                          :string
 #  created_at                   :datetime         not null
@@ -50,7 +51,7 @@
 class Collaborator < User
   after_create :skip_confirmation!
   include Lms::User
-  belongs_to :organization
+  has_many :organizations, through: :organizations_users, foreign_key: 'user_id'
   has_many :registrations, foreign_key: :user_id
   has_many :programs, through: :registrations
   has_many :groups, through: :registrations
@@ -67,18 +68,6 @@ class Collaborator < User
     "#{email_parts[0]}#{alias_key}@#{email_parts[1]}"
   end
 
-  def valid_custom_fields
-    potential_custom_fields = lms_data.except('title', 'role', 'group_id', 'organization', 'password', 'language',
-                                              'automatic_deletion', 'additional_information', 'label')
-
-    potential_custom_fields.map do |key, value|
-      custom_field = CustomField.where("lms_data::jsonb -> 'name' = ?", key).first
-      return { custom_field._id => value } if custom_field
-    end
-    # @valid_custom_fields ||= # search in custom fields to see if it exists
-    # poten
-  end
-
   def save_with_lms!
     ActiveRecord::Base.transaction do
       save!
@@ -92,10 +81,9 @@ class Collaborator < User
 
       if valid_custom_fields.present?
         valid_custom_fields.each do |custom_field_id, custom_field_value|
-          binding.pry
-          account.lms_client.add_custom_field_value(
+          collaborator.account.lms_client.add_custom_field_value(
             collection: 'users',
-            target_id: _id,
+            target_id: collaborator._id,
             value: custom_field_value,
             custom_field_id: custom_field_id
           )

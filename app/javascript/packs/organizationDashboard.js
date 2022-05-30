@@ -1,12 +1,26 @@
 document.addEventListener("DOMContentLoaded", function (event) {
 
+  // dashboard sessions
   const toggleAssociatedSessions = document.getElementsByClassName('toggle-associated-sessions')
   Array.from(toggleAssociatedSessions).forEach(toggle => {
     toggle.addEventListener('click', () => {
       toggle.querySelectorAll('.sessions-caret')[0].classList.toggle('fa-rotate-90');
-      let sessionsTr = document.getElementById(`sessions-for-program-${toggle.dataset.programId}`)
+      let sessionsTrDashboard = document.getElementById(`sessions-for-program-${toggle.dataset.programId}`)
 
       let sessionsWrapper = sessionsTr.querySelectorAll('.sessions-wrapper')[0]
+      sessionsWrapper.classList.toggle("max-h-0");
+      sessionsWrapper.classList.toggle("max-h-100");
+    })
+  })
+
+  // modal sessions
+  const toggleAssociatedSessionsModal = document.getElementsByClassName('toggle-associated-sessions-modal')
+  Array.from(toggleAssociatedSessionsModal).forEach(toggle => {
+    toggle.addEventListener('click', () => {
+      toggle.querySelectorAll('.sessions-caret')[0].classList.toggle('fa-rotate-90');
+      let sessionsTrModal = document.getElementById(`sessions-for-program-${toggle.dataset.programId}-modal`)
+
+      let sessionsWrapper = sessionsTrModal.querySelectorAll('.sessions-wrapper')[0]
       sessionsWrapper.classList.toggle("max-h-0");
       sessionsWrapper.classList.toggle("max-h-100");
     })

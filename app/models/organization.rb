@@ -22,7 +22,11 @@ class Organization < ApplicationRecord
                                   optional: true
   has_many :organization_managers
   has_many :organization_credits
-  has_many :collaborators
+  has_many :organizations_users
+  has_many :users, through: :organizations_users
+  has_many :collaborators, lambda {
+                             where(type: 'Collaborator')
+                           }, class_name: 'Collaborator', through: :organizations_users, source: :user
   has_many :registrations, through: :collaborators
   accepts_nested_attributes_for :organization_owner
   belongs_to :account

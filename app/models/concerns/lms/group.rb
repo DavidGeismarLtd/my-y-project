@@ -14,7 +14,7 @@ module Lms
 
     class_methods do
       # upon creation of user on 360 we can directly add him to the groups he's supposed to be part of
-      def params_for_lms(groups)
+      def params_for_lms(groups = [])
         groups.each_with_object({}).with_index do |(group, hash), index|
           index += 1
           hash[index.to_s] = group._id

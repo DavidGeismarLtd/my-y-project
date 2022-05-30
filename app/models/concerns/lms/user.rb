@@ -28,6 +28,21 @@ module Lms
       end
     end
 
+    def add_custom_field_on_lms(lms_attributes = {})
+      lms_client.add_custom_field_value(
+        collection: lms_attributes[:collection] || 'users',
+        target_id: lms_attributes[:target_id] || learning_360_id,
+        value: lms_attributes[:value],
+        custom_field_id: lms_attributes[:custom_field_id]
+      )
+    end
+
+    def update_on_lms(lms_attributes = {})
+      lms_client.update_user(
+        lms_attributes
+      )
+    end
+
     def find_or_create_on_360(lms_attributes = {})
       find_on_360
     rescue Learning360::ApiResponseError => e
@@ -38,7 +53,7 @@ module Lms
 
     def create_on_360(lms_attributes = {})
       response = lms_client.create_or_invite_user(
-        create_or_invite_user_params(lms_attributes, groups)
+        create_or_invite_user_params(lms_attributes)
       )
       update(
         lms_email: lms_attributes[:email] || lms_attributes[:lms_email] || lms_email || email,
@@ -54,19 +69,31 @@ module Lms
     end
 
     def create_or_invite_user_params(lms_attributes = {})
-      {
+      base = {
         mail: lms_attributes[:mail] || lms_attributes[:email] || lms_email,
-        password: lms_attributes[:password],
         firstName: lms_attributes[:firstName] || lms_attributes[:first_name] || first_name,
         lastName: lms_attributes[:lastName] || lms_attributes[:last_name] || last_name,
         sendCredentials: lms_attributes[:sendCredentials] || lms_attributes[:send_credentials] || true,
         lang: lms_attributes[:lang] || lms_attributes[:language] || lms_attributes[:locale] || account.default_locale || 'fr',
-        groups: lms_attributes[:groups],
         phone: lms_attributes[:phone],
         job: lms_attributes[:job] || lms_attributes[:title],
         organization: lms_attributes[:organization],
         custom: lms_attributes[:additional_information]
       }
+
+      if lms_attributes[:password].present?
+        base.merge!(
+          password: lms_attributes[:password]
+        )
+      end
+
+      if lms_attributes[:groups].present?
+        base.merge!(
+          groups: lms_attributes[:groups]
+        )
+      end
+
+      base
     end
   end
 end

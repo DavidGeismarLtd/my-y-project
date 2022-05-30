@@ -741,6 +741,7 @@ ActiveRecord::Schema.define(version: 2022_08_14_141559) do
     t.boolean "guest", default: false
     t.bigint "organization_id"
     t.jsonb "lms_data", default: "{}", null: false
+    t.string "title"
     t.index ["account_id"], name: "index_users_on_account_id"
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["email", "account_id"], name: "index_users_on_email_and_account_id", unique: true

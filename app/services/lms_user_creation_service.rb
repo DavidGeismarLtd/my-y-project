@@ -13,6 +13,8 @@ class LmsUserCreationService < ApplicationService
     @user.find_or_create_on_360(user_attributes)
   end
 
+  private
+
   def user_attributes
     {
       lang: locale,

@@ -25,7 +25,8 @@ class OrderFulfillment < ApplicationService
       )
     end
 
-    if @user.organization_manager?
+    # only organization_owner can buy
+    if @user.organization_owner?
       OrganizationCreditsCreationService.call(
         organization_manager: user,
         products_learning_items: products_learning_items,

@@ -1,0 +1,33 @@
+<div data-tabs-target="panel" role="tabpanel" aria-labelledby="sessions-tab" class="w-full p-6">
+
+    <div class="md:flex sm:items-center">
+        <div class="sm:flex-auto">
+            <h3 class="text-lg leading-6 font-medium text-gray-900">Parcours & sessions</h3>
+        </div>
+    </div>
+    <hr class="border-b border-gray-200 block w-full mt-5">
+
+    <div class="flex flex-col">
+        <div class="-my-2 -mx-4 overflow-x-auto sm:-mx-6 lg:-mx-8">
+            <div class="inline-block min-w-full py-2 align-middle md:px-6 lg:px-8">
+                <div
+                    class="relative shadow ring-1 ring-black ring-opacity-5 md:rounded-lg overflow-y-auto h-200">
+
+                    <table class="min-w-full table-fixed divide-y divide-gray-300 ">
+                        <tbody class="divide-y divide-gray-200 bg-white">
+                          <!-- free products -->
+                          <% Product.publication_status_published.stripe_checkout_mode_free.each do |product| %>
+                            <%= render "/organizations/rows/#{product.learning_item_type.underscore}", product: product, learning_item: product.learning_item, credit_count: nil %>
+                          <% end %>
+                          <%# accessible products %>
+                          <% @product_credit_counts.each do |product, credit_count| %>
+                              <%= render "/organizations/rows/#{product.learning_item_type.underscore}", product: product, learning_item: product.learning_item, credit_count: credit_count %>
+                          <% end %>
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

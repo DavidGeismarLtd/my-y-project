@@ -98,7 +98,7 @@ class StripeSessionsCreator
     {
       product: Product.find(item[:product_id]),
       learning_item: GlobalID::Locator.locate(item[:learning_item_global_id]),
-      quantity: item[:quantity]
+      quantity: item[:quantity] || 1
     }
   end
 

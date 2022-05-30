@@ -16,4 +16,13 @@
 class OrganizationsUser < ApplicationRecord
   belongs_to :organization
   belongs_to :user
+
+  def create_with_lms(lms_params)
+    ActiveRecord::Base.transaction do
+      save!
+      user.find_or_create_on_360(
+        lms_params
+      )
+    end
+  end
 end

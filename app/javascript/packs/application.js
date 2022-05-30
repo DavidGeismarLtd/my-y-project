@@ -39,7 +39,9 @@ require('./modal');
 require('./cookieBanner')
 require('./remoteModal')
 require('./enrollCollaboratorModal');
+require('./enrollCollaboratorToLearningItemsModal');
 require('./organizationDashboard');
+
 
 
 document.addEventListener("DOMContentLoaded", function (event) {
