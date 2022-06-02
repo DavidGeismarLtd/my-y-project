@@ -46,6 +46,7 @@
           tax: <%= purchase_tax_gtm %>,
           currency: '<%= purchase_currency_gtm %>',
           coupon: '<%= purchase_coupon_gtm %>',
+          shipping: 0,
           transaction_id: '<%= transaction_id_gtm  %>',
           ecommerce: {
             items: <%= products_for_gtm.to_json.html_safe %>
