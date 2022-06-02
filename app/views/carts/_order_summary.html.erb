@@ -4,7 +4,7 @@
   <dl class="mt-6 space-y-4">
     <div class="border-t border-gray-200 pt-4 flex items-center justify-between">
       <dt class="text-base font-medium text-gray-900" ><%= I18n.t('views.cart.show.total') %></dt>
-      <dd class="text-base font-medium text-gray-900" data-target='cart.total'><%= humanized_money_with_symbol(cart.total) %></dd>
+      <dd class="text-base font-medium text-gray-900" id='cart-total'><%= humanized_money_with_symbol(cart.total) %></dd>
     </div>
   </dl>
 
@@ -25,3 +25,19 @@
       )%>
   </div>
 </section>
+
+<!-- <div class="cart" data-controller='cart'>
+  <div class="cart-item" data-controller='cart-item'>
+    <p class='unit-price'>20</p>
+    <input type="number" name="quantity" value="1">
+    <p class='total-price' data-target='cart-item.totalPrice' data-action="change->cart-item#update change->cart#update" data-target='cart-item.quantity'>20</p>
+  </div>
+  <div class="cart-item" data-controller='cart-item'>
+    <p class='unit-price'>10</p>
+    <input type="number" name="quantity" value="2" data-action="change->cart-item#update" data-target='cart-item.quantity'>
+    <p class='total-price' data-target='cart-item.totalPrice'>20</p>
+  </div>
+  <div class="cart-total">
+    40
+  </div>
+</div> -->

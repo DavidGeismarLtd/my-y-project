@@ -16,16 +16,18 @@ class RegisterCollaboratorsToLearningItemService < ApplicationService
         product_id: @product_id,
         learning_item_global_id: @learning_item_global_id
       )
-    rescue Exceptions::FindOrCreateCollaboratorOn360ServiceError, Exceptions::InsufficientCreditErrorForOperation,
+    rescue ActiveRecord::RecordInvalid, Exceptions::FindOrCreateCollaboratorOn360ServiceError, Exceptions::InsufficientCreditErrorForOperation,
            Exceptions::RegisterLearnerToLearningItemError => e
       @errors.push(
         build_error(e)
       )
     end
-    # Organizations::RegisterCollaboratorsMailer.with(
-    #   organization_manager: User.find(@organization_manager_id),
-    #   collaborators_with_errors: @errors
-    # ).recap.deliver if @errors.present?
+    if @errors.present?
+      Organizations::RegisterCollaboratorsMailer.with(
+        organization_manager: User.find(@organization_manager_id),
+        collaborators_with_errors: @errors
+      ).recap.deliver
+    end
   end
 
   def build_error(exception)

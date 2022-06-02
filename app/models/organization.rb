@@ -18,6 +18,7 @@
 #  index_organizations_on_organization_owner_id  (organization_owner_id)
 #
 class Organization < ApplicationRecord
+  validates_uniqueness_of :name
   belongs_to :organization_owner, foreign_key: :organization_owner_id, class_name: 'OrganizationOwner',
                                   optional: true
   has_many :organization_managers
@@ -29,6 +30,7 @@ class Organization < ApplicationRecord
                              where(type: 'Collaborator')
                            }, class_name: 'Collaborator', through: :organizations_users, source: :user
   has_many :registrations, through: :collaborators
+  has_many :training_budget_transactions
   accepts_nested_attributes_for :organization_owner
   belongs_to :account
   acts_as_tenant(:account)

@@ -159,26 +159,6 @@ ActiveRecord::Schema.define(version: 2022_08_14_141559) do
     t.index ["account_id"], name: "index_billing_details_on_account_id"
   end
 
-  create_table "cart_items", force: :cascade do |t|
-    t.bigint "cart_id"
-    t.bigint "product_id"
-    t.integer "quantity", default: 1
-    t.string "learning_item_type"
-    t.bigint "learning_item_id"
-    t.index ["cart_id"], name: "index_cart_items_on_cart_id"
-    t.index ["learning_item_type", "learning_item_id"], name: "index_cart_items_on_learning_item"
-    t.index ["product_id"], name: "index_cart_items_on_product_id"
-  end
-
-  create_table "carts", force: :cascade do |t|
-    t.bigint "account_id"
-    t.bigint "user_id"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-    t.index ["account_id"], name: "index_carts_on_account_id"
-    t.index ["user_id"], name: "index_carts_on_user_id"
-  end
-
   create_table "courses", force: :cascade do |t|
     t.jsonb "lms_data", default: "{}", null: false
     t.datetime "created_at", precision: 6, null: false
@@ -709,6 +689,17 @@ ActiveRecord::Schema.define(version: 2022_08_14_141559) do
     t.index ["account_id"], name: "index_tickets_on_account_id"
     t.index ["program_id"], name: "index_tickets_on_program_id"
     t.index ["user_id"], name: "index_tickets_on_user_id"
+  end
+
+  create_table "training_budget_transactions", force: :cascade do |t|
+    t.bigint "account_id"
+    t.bigint "organization_id"
+    t.bigint "payment_transaction_id"
+    t.integer "total_cents", default: 0, null: false
+    t.string "total_currency", default: "EUR", null: false
+    t.index ["account_id"], name: "index_training_budget_transactions_on_account_id"
+    t.index ["organization_id"], name: "index_training_budget_transactions_on_organization_id"
+    t.index ["payment_transaction_id"], name: "index_training_budget_transactions_on_payment_transaction_id"
   end
 
   create_table "users", force: :cascade do |t|

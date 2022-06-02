@@ -15,6 +15,7 @@ class OrganizationDashboard < Administrate::BaseDashboard
     organization_owner: Field::BelongsTo,
     organization_collaborators: Field::HasMany,
     organization_credits: Field::HasMany,
+    training_budget_transactions: Field::HasMany,
     collaborators: Field::HasMany
   }.freeze
 
@@ -35,6 +36,7 @@ class OrganizationDashboard < Administrate::BaseDashboard
     organization_owner
     collaborators
     organization_credits
+    training_budget_transactions
   ].freeze
 
   # FORM_ATTRIBUTES

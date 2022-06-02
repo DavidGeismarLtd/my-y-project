@@ -45,6 +45,7 @@ Rails.application.routes.draw do
     resources :learning_items_skills, only: [:show, :edit, :update]
     resources :tickets
     resources :customers
+    resources :training_budget_transactions
     resources :organizations
     resources :collaborators
     resources :organization_credits
