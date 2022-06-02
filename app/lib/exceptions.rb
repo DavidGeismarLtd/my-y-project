@@ -9,7 +9,7 @@ module Exceptions
     end
   end
 
-  class RegisterCollaboratorToLearningItemError < StandardError
+  class RegisterLearnerToLearningItemError < StandardError
     attr_accessor :collaborator, :learning_item
 
     def initialize(message = nil, collaborator, learning_item)

@@ -1,4 +1,4 @@
-<li class="flex py-6 sm:py-10">
+<li data-controller='cart-item' class="flex py-6 sm:py-10">
   <div class="flex-shrink-0">
     <%= image_tag(
       product.decorate.image_cover_url_with_fallbacks(
@@ -20,7 +20,7 @@
             <p class="text-gray-500"><%= I18n.t('views.cart.show.by_author') %> <%= product.learning_item.author.full_name %></p>
           <% end %>
         </div>
-        <p class="mt-1 text-sm font-medium text-gray-900"><%= humanized_money_with_symbol( product.price.to_f * quantity.to_f ) %></p>
+        <p class="mt-1 text-sm font-medium text-gray-900" data-target='cart.itemTotalPrice' data-value='cartItemUnitPrice'><%= humanized_money_with_symbol( product.price.to_f * quantity.to_f ) %></p>
       </div>
 
       <div class="mt-4 sm:mt-0 sm:pr-9">
@@ -33,7 +33,7 @@
                 value: quantity,
                 in: 1...100,
                 class: "max-w-full rounded-md border border-gray-300 py-1.5 text-base leading-5 font-medium text-gray-700 text-left shadow-sm focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm",
-                data: { action: "change->cart#update" }
+                data: { action: "change->cart#update", target:'cart.quantity' }
               ) %>
           <% end %>
         <% end %>

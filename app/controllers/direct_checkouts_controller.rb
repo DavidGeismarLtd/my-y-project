@@ -69,7 +69,7 @@ class DirectCheckoutsController < ApplicationController
     @current_learning_item_id ||= checkout_params.first[:learning_item_global_id]
   end
 
-  def products
+  def product_learning_items
     [{
       product_id: current_product_id,
       learning_item_global_id: current_learning_item_id

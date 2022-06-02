@@ -14,6 +14,10 @@ class LmsItemRegistrationService < ApplicationService
     self.learning_item = GlobalID::Locator.locate learning_item_global_id
     super()
   end
+  # def save
+  #   process!
+  #   errors.none?
+  # end
 
   def call
     ActiveRecord::Base.transaction do
@@ -52,6 +56,12 @@ class LmsItemRegistrationService < ApplicationService
         registration: registration
       )
     end
+    if valid_organization_credit
+        valid_organization_credit.update(
+          status: 'used',
+          used_at: Time.now
+        )
+      end
     registration.add_user_to_learning_item_on_lms
   end
 
@@ -59,6 +69,28 @@ class LmsItemRegistrationService < ApplicationService
     @registration ||= Registration.new(
       registration_params
     )
+  end
+
+  private
+
+  def valid_organization_credit
+    @valid_organization_credit ||= OrganizationCredit.find_by(id: @organization_credit_id)
+  end
+
+  def product
+    @product ||= Product.find(@product_id)
+  end
+
+  def user
+    @user ||= User.find(@user_id)
+  end
+
+  def payment_transaction
+    @payment_transaction ||= PaymentTransaction.find_by(id: @payment_transaction_id)
+  end
+
+  def learning_item
+    @learning_item ||= GlobalID::Locator.locate @learning_item_global_id
   end
 
   def registration_params

@@ -1,17 +1,7 @@
 <%= form_with local: true, model: organization, class: "mt-6 grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:gap-x-8" do |f| %>
 <div>
   <div class="flex justify-between">
-    <%= f.label :phone, required: false, class: "block text-sm font-medium text-gray-900" %>
-    <span id="phone-optional" class="text-sm text-gray-500"><%= I18n.t("views.contact.optional") %></span>
-  </div>
-  <div class="mt-1">
-    <%= f.text_field :phone, required: false, class: "py-3 px-4 block w-full shadow-sm text-gray-900 focus:ring-indigo-500 focus:border-indigo-500 border-gray-300 border-solid border-2 rounded-md" %>
-  </div>
-</div>
-<div>
-  <div class="flex justify-between">
     <%= f.label :name, required: false, class: "block text-sm font-medium text-gray-900" %>
-    <span id="phone-optional" class="text-sm text-gray-500"><%= I18n.t("views.contact.optional") %></span>
   </div>
   <div class="mt-1">
     <%= f.text_field :name, required: false, class: "py-3 px-4 block w-full shadow-sm text-gray-900 focus:ring-indigo-500 focus:border-indigo-500 border-gray-300 border-solid border-2 rounded-md" %>

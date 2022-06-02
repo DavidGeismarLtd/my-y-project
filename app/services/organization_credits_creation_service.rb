@@ -16,6 +16,7 @@ class OrganizationCreditsCreationService < ApplicationService
       learning_item = GlobalID::Locator.locate(product_learning_item[:learning_item_global_id])
       credits = product_learning_item[:quantity].to_i.times.map do |_t|
         {
+          account_id: @organization_manager.account.id,
           learning_item_type: learning_item.class.to_s,
           learning_item_id: learning_item.id,
           user_id: @organization_manager.id,

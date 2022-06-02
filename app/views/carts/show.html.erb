@@ -27,17 +27,16 @@
           method: :patch,
           html: { data: { controller: "cart" } },
           class: "mt-12 lg:grid lg:grid-cols-12 lg:gap-x-12 lg:items-start xl:gap-x-16") do |f| %>
-      <section aria-labelledby="cart-heading" class="lg:col-span-7">
-        <h2 id="cart-heading" class="sr-only">Items in your shopping cart</h2>
-          <ul role="list" class="border-t border-b border-gray-200 divide-y divide-gray-200">
-            <% @cart.cart_items.each do |cart_item| %>
-              <%= render "product", cart_item: cart_item, product: cart_item.product, quantity: cart_item.quantity, form: f %>
-            <% end %>
-          </ul>
-      </section>
-    <% end %>
-
+        <section aria-labelledby="cart-heading" class="lg:col-span-7">
+          <h2 id="cart-heading" class="sr-only">Items in your shopping cart</h2>
+            <ul role="list" class="border-t border-b border-gray-200 divide-y divide-gray-200">
+              <% @cart.cart_items.each do |cart_item| %>
+                <%= render "product", cart_item: cart_item, product: cart_item.product, quantity: cart_item.quantity, form: f %>
+              <% end %>
+            </ul>
+        </section>
       <!-- Order summary -->
       <%= render 'order_summary', cart: @cart %>
+    <% end %>
   </div>
 </div>

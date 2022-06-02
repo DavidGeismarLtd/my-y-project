@@ -1,11 +1,22 @@
 class PartialsController < ApplicationController
-  helper_method :future_sessions_with_available_seats, :product
+  helper_method :future_sessions_with_available_seats, :product, :collaborators, :product, :learning_item, :organization
   # no problem because only post / no get
   skip_before_action :verify_authenticity_token
   skip_before_action :authenticate_user!
   layout false
 
   def sessions_modal; end
+
+  def collaborators
+    @collaborators ||= organization
+                       .collaborators
+                       .without_registrations
+                       .or(
+                         organization
+                           .collaborators
+                           .without_registration_to_learning_item(learning_item)
+                       ).distinct
+  end
 
   private
 
@@ -15,6 +26,14 @@ class PartialsController < ApplicationController
 
   def program
     @program ||= product.program
+  end
+
+  def learning_item
+    @learning_item ||= GlobalID::Locator.locate(params[:learning_item_global_id])
+  end
+
+  def organization
+    @organization ||= Organization.find(params[:organization_id])
   end
 
   def product

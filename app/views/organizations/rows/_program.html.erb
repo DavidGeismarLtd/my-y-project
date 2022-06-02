@@ -69,13 +69,13 @@
           </div>
         <% else %>
           <button type="button"
-              class="open-modal enroll-collaborator btn-primary py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
-              data-target-id='enroll-collaborator-modal'
-              data-product-id="<%= product.id %>"
-              data-learning-item-global-id="<%= product.learning_item_global_id %>"
-              data-product-image-url="<%= product.decorate.image_cover_url_with_fallbacks(quality: 'auto', crop: 'scale') %>"
-              data-product-title="<%= product.yunoo_title %>"
-              >
+            class="enroll-collaborator btn-primary py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+            data-controller='collaborators'
+            data-action='click->collaborators#fetchModalContent'
+            data-product-id="<%= product.id %>"
+            data-organization-id="<%= params[:id] %>"
+            data-learning-item-global-id="<%= learning_item.to_global_id.to_s %>"
+          >
               Enroll
           </button>
         <%end %>

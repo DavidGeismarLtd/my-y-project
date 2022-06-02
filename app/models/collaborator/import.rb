@@ -43,15 +43,17 @@ class Collaborator::Import
                 "#{row[:email]} already present in #{organization.name}"
         end
 
+        @collaborator = Collaborator.find_by(email: @row[:email]) ||
+                        Collaborator.new(collaborator_params)
         # creating collaborator on lms
         # and in organization (extract to service)
+        #
         ActiveRecord::Base.transaction do
-          organization.collaborators << collaborator
-          organization.save!
+          organization.collaborators << @collaborator
           # if collaborator already exists on 360Learning we stop here
-          next if collaborator.learning_360_id
+          next if @collaborator.learning_360_id
 
-          collaborator.create_on_360(
+          @collaborator.find_or_create_on_360(
             user_params_on_lms
           )
         end
@@ -61,28 +63,22 @@ class Collaborator::Import
         create_user_custom_fields_on_lms if valid_custom_fields.present?
 
         @imported_count += 1
-      rescue ActiveRecord::RecordInvalid, ExistingCollabatorError, Learning360::ApiResponseError => e
+      rescue ActiveRecord::RecordNotUnique, ActiveRecord::RecordInvalid, ExistingCollabatorError,
+             Learning360::ApiResponseError => e
         handle_error(e)
       end
     end
   end
 
-  def collaborator
-    return @collaborator if @collaborator
-
-    @collaborator = Collaborator.find_by(email: @row[:email]) ||
-                    Collaborator.new(collaborator_params)
-  end
-
   def update_automatic_deletion_on_lms
-    collaborator.update_on_lms(
+    @collaborator.update_on_lms(
       toDeactivateAt: Date.new(lms_data['automatic_deletion']).strftime('%Y-%m-%d')
     )
   end
 
   def create_user_custom_fields_on_lms
     valid_custom_fields.each do |custom_field_id, custom_field_value|
-      collaborator.add_custom_field_on_lms(
+      @collaborator.add_custom_field_on_lms(
         value: custom_field_value,
         custom_field_id: custom_field_id
       )

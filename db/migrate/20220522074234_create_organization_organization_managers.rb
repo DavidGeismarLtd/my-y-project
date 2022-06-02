@@ -5,5 +5,6 @@ class CreateOrganizationOrganizationManagers < ActiveRecord::Migration[6.1]
       t.references :user
       t.timestamps
     end
+    add_index :organizations_users, [:organization_id, :user_id], unique: true
   end
 end

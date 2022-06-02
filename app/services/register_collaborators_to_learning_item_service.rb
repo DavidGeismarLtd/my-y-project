@@ -17,7 +17,7 @@ class RegisterCollaboratorsToLearningItemService < ApplicationService
         learning_item_global_id: @learning_item_global_id
       )
     rescue Exceptions::FindOrCreateCollaboratorOn360ServiceError, Exceptions::InsufficientCreditErrorForOperation,
-           Exceptions::RegisterCollaboratorToLearningItemError => e
+           Exceptions::RegisterLearnerToLearningItemError => e
       @errors.push(
         build_error(e)
       )

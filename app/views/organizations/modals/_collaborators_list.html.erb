@@ -19,7 +19,7 @@
                 </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-200 bg-white">
-                  <% @organization.collaborators.each do |collaborator| %>
+                  <% collaborators.each do |collaborator| %>
                     <%= render 'organizations/modals/collaborator_row', collaborator: collaborator, form: form %>
                   <% end %>
                 </tbody>

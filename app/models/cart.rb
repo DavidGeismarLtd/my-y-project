@@ -33,8 +33,8 @@ class Cart
 
   def total
     @total ||= cart_items.reduce(0) do |total, item|
-      total + item.product.price_cents
-    end
+      total.to_f + item.product.price_cents.to_f
+    end / 100.to_f
   end
 
   def items_for_gtm

@@ -10,8 +10,9 @@
 #
 # Indexes
 #
-#  index_organizations_users_on_organization_id  (organization_id)
-#  index_organizations_users_on_user_id          (user_id)
+#  index_organizations_users_on_organization_id              (organization_id)
+#  index_organizations_users_on_organization_id_and_user_id  (organization_id,user_id) UNIQUE
+#  index_organizations_users_on_user_id                      (user_id)
 #
 class OrganizationsUser < ApplicationRecord
   belongs_to :organization

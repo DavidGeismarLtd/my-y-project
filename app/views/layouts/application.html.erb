@@ -75,9 +75,9 @@
       <%= render 'layouts/modal_container' %>
       <%= render 'shared/header' %>
       <%= render 'components/mobile_menu' %>
-      <% unless current_user || params[:account_type] == 'business' %>
+      <% if !current_user && %w(products).include?(controller_name) %>
         <div class="banner bg-primary text-color-primary text-center py-5">
-          Vous souhaitez former vos équipes. Par ici pour créer un <%= link_to "compte Entreprise", new_organization_path, class: 'underline' %>
+          <%= I18n.t('banner.training_teams') %> <%= link_to I18n.t('banner.organization_account'), new_organization_path, class: 'underline' %>
         </div>
       <% end %>
       <% if flash[:success] %>

@@ -3,7 +3,7 @@ class LmsRegistrationJob < ApplicationJob
   sidekiq_options retry: false
 
   def perform(user_id, session_ids, payment_transaction_id, user_locale)
-    LmsRegistrationService.new(
+    LmsRegistrationService.call(
       user_id: user_id,
       session_ids: session_ids,
       payment_transaction_id: payment_transaction_id,

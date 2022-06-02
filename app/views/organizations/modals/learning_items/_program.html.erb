@@ -1,4 +1,14 @@
 <tr class='cursor-pointer toggle-associated-sessions-modal' data-program-id='<%= product.program.id %>'>
+  <td class="whitespace-nowrap px-3 py-4">
+    <% if learning_item.session_subscription_mode_unique? %>
+      <input
+          type="radio"
+          value="Startup"
+          class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500"
+          aria-labelledby="pricing-plans-0-label"
+          aria-describedby="pricing-plans-0-description-0 pricing-plans-0-description-1">
+    <% end %>
+  </td>
   <td class="whitespace-nowrap px-3 py-4 text-sm font-medium text-gray-900">
     <div class="min-w-0 flex-1 flex items-center">
         <div class="flex-shrink-0">

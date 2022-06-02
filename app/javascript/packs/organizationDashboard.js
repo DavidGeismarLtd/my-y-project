@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", function (event) {
       toggle.querySelectorAll('.sessions-caret')[0].classList.toggle('fa-rotate-90');
       let sessionsTrDashboard = document.getElementById(`sessions-for-program-${toggle.dataset.programId}`)
 
-      let sessionsWrapper = sessionsTr.querySelectorAll('.sessions-wrapper')[0]
+      let sessionsWrapper = sessionsTrDashboard.querySelectorAll('.sessions-wrapper')[0]
       sessionsWrapper.classList.toggle("max-h-0");
       sessionsWrapper.classList.toggle("max-h-100");
     })

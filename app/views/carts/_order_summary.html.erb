@@ -3,8 +3,8 @@
 
   <dl class="mt-6 space-y-4">
     <div class="border-t border-gray-200 pt-4 flex items-center justify-between">
-      <dt class="text-base font-medium text-gray-900"><%= I18n.t('views.cart.show.total') %></dt>
-      <dd class="text-base font-medium text-gray-900"><%= cart.total %></dd>
+      <dt class="text-base font-medium text-gray-900" ><%= I18n.t('views.cart.show.total') %></dt>
+      <dd class="text-base font-medium text-gray-900" data-target='cart.total'><%= humanized_money_with_symbol(cart.total) %></dd>
     </div>
   </dl>
 

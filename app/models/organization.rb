@@ -24,6 +24,7 @@ class Organization < ApplicationRecord
   has_many :organization_credits
   has_many :organizations_users
   has_many :users, through: :organizations_users
+  has_many :valid_credits, -> { where(status: 'valid') }, class_name: 'OrganizationCredit'
   has_many :collaborators, lambda {
                              where(type: 'Collaborator')
                            }, class_name: 'Collaborator', through: :organizations_users, source: :user
@@ -38,10 +39,5 @@ class Organization < ApplicationRecord
     registrations.where(
       learning_item: learning_item
     )
-  end
-
-  def valid_credits
-    organization_credits
-      .where(status: 'valid')
   end
 end
