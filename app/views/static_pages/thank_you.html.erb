@@ -33,8 +33,7 @@
     </div>
   </section>
 </div>
-
-<% if should_render_datalayer_js && @products_for_gtm.present? && current_user %>
+<% if should_render_datalayer_js && products_for_gtm.present? && current_user %>
   <%= content_for :head do %>
     <script>
       document.addEventListener("DOMContentLoaded", function(event) {
