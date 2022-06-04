@@ -5,6 +5,7 @@ fr:
         api_error: 'Une erreur est survenue, veuillez réessayer dans quelques instants'
         invalid_request: "Une erreur est survenue. Merci de contacter l'administrateur du site : %{error}"
         live_key_for_test_user_mismatch: Vous utilisez un utilisateur de test mais ce compte est désormais live.
+        cart_total_max_amount_exceeded: Vos achats ne peuvent être suppérieur à 10.000€
   errors:
     messages:
       not_saved: Nous n'avons pas pu enregistrer votre compte

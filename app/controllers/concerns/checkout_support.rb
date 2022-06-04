@@ -29,7 +29,7 @@ module CheckoutSupport
   end
 
   def stripe_invalid_request_error_flash(message)
-    Stripe::Exceptions::HandleInvalidRequestErrorMessageService.call(message)
+    Stripe::YunooExceptions::HandleInvalidRequestErrorMessageService.call(message)
   end
 
   def stripe_session

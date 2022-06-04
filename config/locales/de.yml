@@ -6,6 +6,7 @@ de:
         api_error: Ein Fehler ist aufgetreten, bitte versuchen Sie es in einigen Augenblicken erneut
         invalid_request: "Ein Fehler ist aufgetreten. Bitte wenden Sie sich an den Site-Administrator: %{error}"
         live_key_for_test_user_mismatch: Sie verwenden einen Testbenutzer, aber dieses Konto ist jetzt aktiv.
+        cart_total_max_amount_exceeded: Ihre Einkäufe dürfen 10.000 € nicht überschreiten
   errors:
     messages:
       not_saved: Wir konnten Ihr Konto nicht registrieren
