@@ -3,31 +3,12 @@ class CartCheckoutsController < ApplicationController
 
   def create
     authorize :checkout, :create?
-    case @checkout.current_step
+    case checkout.current_step
     when :sign_up
       store_user_location!
-      redirect_to new_user_registration_path(checkout_type: 'cart') and return
+      redirect_to new_user_registration_path(I18n.locale, checkout_type: 'cart') and return
     when :ready_to_checkout
-      begin
-        @stripe_session = @checkout.stripe_session
-        redirect_to(@stripe_session.url, allow_other_host: true) and return
-      rescue Stripe::APIError => e
-        flash[:error] = I18n.t('checkout.errors.stripe.api_error')
-        Sentry.capture_exception(e)
-        redirect_to on_error_path and return
-      rescue Stripe::InvalidRequestError => e
-        if e.message.include?('was a test account created with a testmode key, and therefore can only be used with testmode keys.')
-          flash[:error] = I18n.t('checkout.errors.stripe.live_key_for_test_account_mismatch')
-        elsif e.message.include?('a similar object exists in test mode, but a live mode key was used to make this request.')
-          flash[:error] = I18n.t('checkout.errors.stripe.live_key_for_test_user_mismatch')
-        else
-          flash[:error] = I18n.t('checkout.errors.stripe.invalid_request', error: e.message)
-        end
-        Sentry.capture_exception(e)
-        redirect_to on_error_path and return
-      end
+      redirect_to_stripe_checkout
     end
-
-    render 'checkouts/checkout'
   end
 end

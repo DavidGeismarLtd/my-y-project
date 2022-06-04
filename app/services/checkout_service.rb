@@ -1,6 +1,5 @@
 class CheckoutService
-  def initialize(continue_as_guest:, customer:, checkout_type:, shop:, session:)
-    @continue_as_guest = continue_as_guest
+  def initialize(customer:, checkout_type:, shop:, session:)
     @customer = customer
     @checkout_type = checkout_type
     @shop = shop
@@ -25,6 +24,6 @@ class CheckoutService
   private
 
   def sign_up_step?
-    (@customer.nil? || @customer.guest?) && !@continue_as_guest
+    @customer.nil?
   end
 end

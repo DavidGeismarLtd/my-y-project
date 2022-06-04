@@ -3,24 +3,42 @@ module CheckoutSupport
   included do
     include StripeSupport
     skip_before_action :authenticate_user!
-    before_action :set_checkout, only: :create
   end
 
   def on_error_path
-    return cart_path if params[:controller] == 'cart_checkouts'
+    return cart_path(I18n.locale) if params[:controller] == 'cart_checkouts'
 
-    return products_path unless params[:checkout]['product_id']
+    return products_path(I18n.locale) unless params[:checkout]['product_id']
 
     product = Product.find(params[:checkout]['product_id'])
-    return product_path(product) if product
+    return product_path(I18n.locale, product) if product
 
-    products_path
+    products_path(I18n.locale)
   end
 
-  def set_checkout
+  def redirect_to_stripe_checkout
+    redirect_to(stripe_session.url, allow_other_host: true)
+  rescue Stripe::APIError => e
+    flash[:error] = I18n.t('checkout.errors.stripe.api_error')
+    Sentry.capture_exception(e)
+    redirect_to on_error_path
+  rescue Stripe::InvalidRequestError => e
+    flash[:error] = stripe_invalid_request_error_flash(e.message)
+    Sentry.capture_exception(e)
+    redirect_to on_error_path
+  end
+
+  def stripe_invalid_request_error_flash(message)
+    Stripe::YunooExceptions::HandleInvalidRequestErrorMessageService.call(message)
+  end
+
+  def stripe_session
+    @stripe_session ||= checkout.stripe_session
+  end
+
+  def checkout
     @checkout ||= CheckoutService.new(
-      continue_as_guest: params[:continue_as_guest],
-      customer: current_user || guest_user,
+      customer: current_user,
       checkout_type: checkout_type,
       shop: current_shop,
       session: session

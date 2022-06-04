@@ -6,6 +6,7 @@ es:
         api_error: Ha ocurrido un error, inténtalo de nuevo en unos momentos
         invalid_request: "Se ha producido un error. Por favor contacte al administrador del sitio : %{error}"
         live_key_for_test_user_mismatch: Está utilizando un usuario de prueba, pero esta cuenta ya está activa.
+        cart_total_max_amount_exceeded: Tus compras no pueden superar los 10.000€
   errors:
     messages:
       not_saved: No pudimos registrar su cuenta

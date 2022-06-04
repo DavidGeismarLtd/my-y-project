@@ -5,6 +5,7 @@ en:
         api_error: 'An error has occurred, please try again in a few moments'
         invalid_request: 'An error has occured, please contact the site administrator : %{error}'
         live_key_for_test_user_mismatch: You are using a test user but this account is now live.
+        cart_total_max_amount_exceeded: Your purchases cannot exceed €10,000
   errors:
     messages:
       not_saved: We were unable to register your account
