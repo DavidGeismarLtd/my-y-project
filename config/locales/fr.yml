@@ -678,6 +678,7 @@ fr:
           password_confirmation: Confirmation du mot de passe
       registrations:
         new:
+          title_checkout_started_html: 'Pour finaliser votre achat, veuillez <strong>Créer un compte</strong>'
           title: Créer un compte
           first_name: Prénom
           last_name: Nom

@@ -919,6 +919,7 @@ pl:
           password_confirmation: Potwierdzenie hasła
       registrations:
         new:
+          title_checkout_started_html: Aby sfinalizować zakup, <strong>Utwórz konto</strong>
           title: Utwórz konto
           first_name: Imię
           last_name: Nazwisko

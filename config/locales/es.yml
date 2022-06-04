@@ -926,6 +926,7 @@ es:
           password_confirmation: confirmación de contraseña
       registrations:
         new:
+          title_checkout_started_html: Para completar su compra, <strong>Cree una cuenta</strong>
           title: Crea una cuenta
           first_name: Nombre de pila
           last_name: Apellido

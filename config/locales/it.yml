@@ -928,6 +928,7 @@ it:
           password_confirmation: conferma password
       registrations:
         new:
+          title_checkout_started_html: Per completare l'acquisto, <strong>Crea un account</strong>
           title: Creare un account
           first_name: Nome
           last_name: Cognome

@@ -546,6 +546,7 @@ en:
           password_confirmation: Password confirmation
       registrations:
         new:
+          title_checkout_started_html: To complete your purchase, please <strong>Create an account</strong>
           title: Create an account
           first_name: First name
           last_name: Last name

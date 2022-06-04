@@ -1,6 +1,12 @@
 <% title 'Créer un compte' %>
 <div class="mx-auto w-full lg:w-500 p-8">
-  <div class='text-bold text-2xl py-8 border-black border-b-2 text-center'><%= I18n.t('views.devise.registrations.new.title') %></div>
+  <div class='text-bold text-2xl py-8 border-black border-b-2 text-center'>
+    <% if params[:checkout_type] %>
+      <%= raw I18n.t('views.devise.registrations.new.title_checkout_started_html') %>
+    <% else %>
+      <%= I18n.t('views.devise.registrations.new.title') %>
+    <% end %>
+  </div>
    <div class="mt-8">
       <%= button_to user_google_oauth2_omniauth_authorize_path, class: 'btn text-white bg-googleRed mb-6 w-full' do %>
          <i class="fab fa-google text-white mr-2"></i>   <%= I18n.t('views.devise.omniauth.google_auth') %>
@@ -17,12 +23,6 @@
           <%= f.submit  I18n.t('views.devise.registrations.new.create_account'), class: "actions btn btn-primary  inline-block w-full #{current_tenant.guest_checkout ? 'mb-8' : 'mb-2'}"  %>
       <% end %>
    </div>
-   <% if current_tenant.guest_checkout %>
-      <hr class='registration-separator'>
-      <% if params[:checkout_type]%>
-        <%= link_to 'Continue As guest', guest_checkout_path, class: 'btn btn-tertiary mt-8' %>
-      <% end %>
-   <% end %>
     <div class='text-sm text-center'>
       <%= I18n.t("devise.registration.accept_terms") %>
       <%= link_to I18n.t("devise.registration.terms_of_use"), terms_path, class: 'font-bold' %>
