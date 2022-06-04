@@ -4,16 +4,14 @@
   <dl class="mt-6 space-y-4">
     <div class="border-t border-gray-200 pt-4 flex items-center justify-between">
       <dt class="text-base font-medium text-gray-900" ><%= I18n.t('views.cart.show.total') %></dt>
-      <dd class="text-base font-medium text-gray-900" id='cart-total'><%= humanized_money_with_symbol(cart.total) %></dd>
+      <dd class="text-base font-medium text-gray-900" id='cart-total' data-cart-target='total'><%= humanized_money_with_symbol(cart.total) %></dd>
     </div>
   </dl>
 
   <div class="mt-6">
-    <%= link_to(
+    <%= form.submit(
           I18n.t('views.cart.show.checkout'),
-          cart_checkouts_path,
           class: 'btn btn-primary shadow-sm py-3 px-4 text-base ',
-          method: :post,
           datalayer_js_event: 'click',
           datalayer_params: {
             event: 'begin_checkout',

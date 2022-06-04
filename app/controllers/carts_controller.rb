@@ -62,7 +62,7 @@ class CartsController < ApplicationController
   end
 
   def show
-    @cart = Cart.new(session, current_tenant.id).build
+    @cart = Cart.new(session_cart_params)
   end
 
   private

@@ -31,14 +31,23 @@ class RegisterCollaboratorsToLearningItemService < ApplicationService
   end
 
   def build_error(exception)
-    base_params = {
-      collaborator: exception.collaborator,
-      message: exception.message
-    }
-    return base_params unless exception.respond_to?(:learning_item)
+    if exception.is_a?(ActiveRecord::RecordInvalid)
+      base_params = {
+        collaborator: exception.record.user,
+        message: exception.message,
+        learning_item: exception.record.learning_item
+      }
+    else
+      base_params = {
+        collaborator: exception.collaborator,
+        message: exception.message
+      }
+      return base_params unless exception.respond_to?(:learning_item)
 
-    base_params.merge!(
-      learning_item: exception.learning_item
-    )
+      base_params.merge!(
+        learning_item: exception.learning_item
+      )
+    end
+    base_params
   end
 end

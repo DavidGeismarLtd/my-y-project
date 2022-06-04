@@ -1,17 +1,43 @@
 import { Controller } from '@hotwired/stimulus';
 import Rails from '@rails/ujs';
 export default class extends Controller {
-  static targets = ["totalPrice", "quantity"]
+  static targets = ["totalPrice", "quantity", "element"]
 
   static values = {
-    unitPrice: String,
+    unitPrice: Number,
+    total: Number,
+    currency: String,
   }
 
-  connect() {
-    console.log("hello from StimulusJS")
+  currencyMapping() {
+    return  {
+      'EUR': '€'
+    }
   }
 
+  remove(){
+    this.elementTarget.remove()
+    const event = new CustomEvent('cart-item-removed');
+    window.dispatchEvent(event)
+  }
   update(){
-    this.totalPriceTarget.textContent = parseFloat(this.unitPriceValue) * parseInt(this.quantityTarget.value)
+    this.totalPriceTarget.textContent = this.humanizedTotal();
+    this.totalValue = this.totalCents();
+  }
+
+  humanizedTotal(){
+    return `${this.humanizedCurrency()} ${this.totalUnit()}`
+  }
+
+  humanizedCurrency(){
+    return this.currencyMapping()[this.currencyValue]
+  }
+
+  totalUnit(){
+    return this.totalCents() / 100.0
+  }
+
+  totalCents(){
+    return this.unitPriceValue * this.quantityTarget.value
   }
 }

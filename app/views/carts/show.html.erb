@@ -23,9 +23,10 @@
   <div class="max-w-2xl mx-auto pb-24 px-4 sm:px-6 lg:max-w-7xl lg:px-8">
     <%= form_with(
           model: @cart,
-          url: cart_path,
-          method: :patch,
-          html: { data: { controller: "cart", action: "cartItemChanged->cart#updateTotal" } },
+          url: cart_checkouts_path,
+          local: true,
+          method: :post,
+          html: { data: { controller: "cart", action: "cart-item-removed@window->cart#update", 'cart-currency-value': current_tenant.shop.currency }},
           class: "mt-12 lg:grid lg:grid-cols-12 lg:gap-x-12 lg:items-start xl:gap-x-16") do |f| %>
         <section aria-labelledby="cart-heading" class="lg:col-span-7">
           <h2 id="cart-heading" class="sr-only">Items in your shopping cart</h2>
@@ -36,7 +37,7 @@
             </ul>
         </section>
       <!-- Order summary -->
-      <%= render 'order_summary', cart: @cart %>
+      <%= render 'order_summary', cart: @cart, form: f %>
     <% end %>
   </div>
 </div>

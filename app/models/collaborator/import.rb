@@ -47,7 +47,6 @@ class Collaborator::Import
                         Collaborator.new(collaborator_params)
         # creating collaborator on lms
         # and in organization (extract to service)
-        #
         ActiveRecord::Base.transaction do
           organization.collaborators << @collaborator
           # if collaborator already exists on 360Learning we stop here

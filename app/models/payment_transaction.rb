@@ -55,6 +55,7 @@ class PaymentTransaction < ApplicationRecord
   end
 
   def build_products_for_gtm
+    # pass index + pass discount potentially
     products.map do |product|
       {
         item_id: product.id,
