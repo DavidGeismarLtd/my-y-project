@@ -6,14 +6,14 @@ module CheckoutSupport
   end
 
   def on_error_path
-    return cart_path if params[:controller] == 'cart_checkouts'
+    return cart_path(I18n.locale) if params[:controller] == 'cart_checkouts'
 
-    return products_path unless params[:checkout]['product_id']
+    return products_path(I18n.locale) unless params[:checkout]['product_id']
 
     product = Product.find(params[:checkout]['product_id'])
-    return product_path(product) if product
+    return product_path(I18n.locale, product) if product
 
-    products_path
+    products_path(I18n.locale)
   end
 
   def redirect_to_stripe_checkout
@@ -38,8 +38,7 @@ module CheckoutSupport
 
   def checkout
     @checkout ||= CheckoutService.new(
-      continue_as_guest: params[:continue_as_guest],
-      customer: current_user || guest_user,
+      customer: current_user,
       checkout_type: checkout_type,
       shop: current_shop,
       session: session
