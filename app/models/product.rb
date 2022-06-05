@@ -29,8 +29,7 @@ class Product < ApplicationRecord
   DEFAULT_IMG_COVER = 'https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg'
   monetize :price_cents
   acts_as_tenant(:account)
-  # TODO: reactivate after migration pass
-  # default_scope { order(order: :asc) }
+  default_scope { order(order: :asc) }
   belongs_to :account
   include MoneyRails::ActionViewExtension
   include CacheSupport

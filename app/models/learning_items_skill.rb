@@ -9,20 +9,17 @@
 #  updated_at         :datetime         not null
 #  account_id         :bigint           not null
 #  learning_item_id   :bigint
-#  program_id         :bigint
 #  skill_id           :bigint           not null
 #
 # Indexes
 #
 #  index_learning_items_skills_on_account_id  (account_id)
-#  index_learning_items_skills_on_program_id  (program_id)
 #  index_learning_items_skills_on_skill_id    (skill_id)
 #  index_programs_skills_on_learning_item     (learning_item_type,learning_item_id)
 #
 # Foreign Keys
 #
 #  fk_rails_...  (account_id => accounts.id)
-#  fk_rails_...  (program_id => programs.id)
 #  fk_rails_...  (skill_id => skills.id)
 #
 class LearningItemsSkill < ApplicationRecord

@@ -14,12 +14,11 @@ class RegistrationDashboard < Administrate::BaseDashboard
       searchable: true,
       searchable_fields: ['email']
     ),
-    program_presenter: Field::Text,
     product: Field::BelongsTo,
-    session: Field::BelongsTo,
+    learning_item: Field::Polymorphic.with_options(
+      classes: [Session, Group]
+    ),
     id: Field::Number,
-    session_start_date: Field::DateTime,
-    session_end_date: Field::DateTime,
     created_at: Field::DateTime
   }.freeze
 
@@ -30,9 +29,7 @@ class RegistrationDashboard < Administrate::BaseDashboard
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
     user
-    program_presenter
-    session_start_date
-    session_end_date
+    learning_item
     created_at
   ].freeze
 
@@ -41,9 +38,7 @@ class RegistrationDashboard < Administrate::BaseDashboard
   SHOW_PAGE_ATTRIBUTES = %i[
     user
     product
-    program_presenter
-    session_start_date
-    session_end_date
+    learning_item
     created_at
   ].freeze
 

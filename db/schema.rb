@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_05_17_160614) do
+ActiveRecord::Schema.define(version: 2022_06_05_093504) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -124,17 +124,9 @@ ActiveRecord::Schema.define(version: 2022_05_17_160614) do
 
   create_table "arguments_argumentables", force: :cascade do |t|
     t.bigint "argument_id", null: false
-    t.bigint "program_id"
     t.string "argumentable_type"
     t.bigint "argumentable_id"
-    t.index ["argument_id", "program_id"], name: "index_arguments_argumentables_on_argument_id_and_program_id"
     t.index ["argumentable_type", "argumentable_id"], name: "index_arguments_programs_on_argumentable"
-  end
-
-  create_table "arguments_sessions", id: false, force: :cascade do |t|
-    t.bigint "argument_id", null: false
-    t.bigint "session_id", null: false
-    t.index ["argument_id", "session_id"], name: "index_arguments_sessions_on_argument_id_and_session_id"
   end
 
   create_table "authors", force: :cascade do |t|
@@ -316,16 +308,8 @@ ActiveRecord::Schema.define(version: 2022_05_17_160614) do
     t.index ["product_id"], name: "index_languages_products_on_product_id"
   end
 
-  create_table "languages_programs", force: :cascade do |t|
-    t.bigint "language_id", null: false
-    t.bigint "program_id", null: false
-    t.index ["language_id"], name: "index_languages_programs_on_language_id"
-    t.index ["program_id"], name: "index_languages_programs_on_program_id"
-  end
-
   create_table "learning_items_skills", force: :cascade do |t|
     t.bigint "account_id", null: false
-    t.bigint "program_id"
     t.bigint "skill_id", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
@@ -334,7 +318,6 @@ ActiveRecord::Schema.define(version: 2022_05_17_160614) do
     t.bigint "learning_item_id"
     t.index ["account_id"], name: "index_learning_items_skills_on_account_id"
     t.index ["learning_item_type", "learning_item_id"], name: "index_programs_skills_on_learning_item"
-    t.index ["program_id"], name: "index_learning_items_skills_on_program_id"
     t.index ["skill_id"], name: "index_learning_items_skills_on_skill_id"
   end
 
@@ -489,18 +472,9 @@ ActiveRecord::Schema.define(version: 2022_05_17_160614) do
     t.index ["recommendable_product_id", "recommended_product_id"], name: "recommendable_recommended_products", unique: true
   end
 
-  create_table "recommendable_programs_recommended_programs", force: :cascade do |t|
-    t.integer "recommendable_program_id", null: false
-    t.integer "recommended_program_id", null: false
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-    t.index ["recommendable_program_id", "recommended_program_id"], name: "recommendable_recommended_programs", unique: true
-  end
-
   create_table "registrations", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.datetime "closed_at"
-    t.bigint "session_id"
     t.bigint "account_id", null: false
     t.datetime "created_at"
     t.datetime "updated_at"
@@ -518,8 +492,6 @@ ActiveRecord::Schema.define(version: 2022_05_17_160614) do
     t.index ["learning_item_type", "learning_item_id"], name: "index_registrations_on_learning_item"
     t.index ["payment_transaction_id"], name: "index_registrations_on_payment_transaction_id"
     t.index ["product_id"], name: "index_registrations_on_product_id"
-    t.index ["session_id", "user_id"], name: "index_registrations_on_session_id_and_user_id", unique: true
-    t.index ["session_id"], name: "index_registrations_on_session_id"
     t.index ["stripe_revokation_event_id"], name: "index_registrations_on_stripe_revokation_event_id"
     t.index ["user_id"], name: "index_registrations_on_user_id"
   end
@@ -660,10 +632,7 @@ ActiveRecord::Schema.define(version: 2022_05_17_160614) do
   add_foreign_key "invoices", "users"
   add_foreign_key "languages_products", "languages"
   add_foreign_key "languages_products", "products"
-  add_foreign_key "languages_programs", "languages"
-  add_foreign_key "languages_programs", "programs"
   add_foreign_key "learning_items_skills", "accounts"
-  add_foreign_key "learning_items_skills", "programs"
   add_foreign_key "learning_items_skills", "skills"
   add_foreign_key "payment_links", "accounts"
   add_foreign_key "payment_links_products", "accounts"
@@ -676,7 +645,6 @@ ActiveRecord::Schema.define(version: 2022_05_17_160614) do
   add_foreign_key "programs", "accounts"
   add_foreign_key "programs", "authors"
   add_foreign_key "registrations", "accounts"
-  add_foreign_key "registrations", "sessions"
   add_foreign_key "registrations", "stripe_events", column: "stripe_revokation_event_id"
   add_foreign_key "registrations", "users"
   add_foreign_key "sessions", "accounts"

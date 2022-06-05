@@ -53,7 +53,7 @@ module Admin
     def scoped_resource
       super.includes([
                        :session,
-                       { session: { program: :string_translations } }
+                       { session: :program }
                      ]).order(created_at: :desc)
     end
 
