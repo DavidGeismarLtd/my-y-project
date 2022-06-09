@@ -14,7 +14,7 @@
         </div>
       </div>
     </div>
-    <% if current_or_guest_user.registrations.any? && show_sso_button(current_or_guest_user)%>
+    <% if current_user.registrations.any? && show_sso_button(current_user)%>
       <%= link_to(
             I18n.t('views.thank_you.cta'),
             pedagogical_space_path(

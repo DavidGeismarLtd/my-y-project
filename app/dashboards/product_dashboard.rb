@@ -16,6 +16,7 @@ class ProductDashboard < Administrate::BaseDashboard
       classes: [Program, Group],
       order: "lms_data->'name' ASC".arel_sql
     ),
+    image_cover: Field::ActiveStorage,
     stripe_product_id: Field::String,
     stripe_price_id: Field::String,
     stripe_product_name: Field::String,
@@ -111,6 +112,7 @@ class ProductDashboard < Administrate::BaseDashboard
     stripe_checkout_mode
     price
     price_recurring_interval
+    image_cover
     yunoo_title
     headline
     description

@@ -5,7 +5,7 @@ class PaymentLinksController < ApplicationController
     authorize(@payment_link)
     cart = build_cart
     @stripe_session = StripeSessionsCreator.new(
-      user: current_or_guest_user,
+      user: current_user,
       cart: cart,
       checkout_type: :cart,
       cancel_url: @payment_link.cancel_url,
