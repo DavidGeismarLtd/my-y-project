@@ -912,6 +912,7 @@ es:
           title: Olvidaste tu contraseña
           change_password: cambia tu contraseña
         edit:
+          new_password: Nueva contraseña
           confirm_password: Confirmar nueva contraseña
           change_password: Cambia la contraseña
       confirmations:

@@ -6,7 +6,7 @@
       <%= f.hidden_field :reset_password_token %>
 
       <div class="field">
-        <%= f.label :password, "New password" %><br />
+        <%= f.label :password, I18n.t('views.devise.passwords.edit.new_password') %><br />
         <% if @minimum_password_length %>
           <em>(<%= @minimum_password_length %> caractères minimums)</em><br />
         <% end %>

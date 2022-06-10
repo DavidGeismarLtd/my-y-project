@@ -67,6 +67,7 @@ fr:
         signed_out: "Réussite de la deconnexion."
     passwords:
       edit:
+        new_password: Nouveau mot de passe
         change_your_password: "Changez votre mot de passe"
         change_my_password: "Changer mon mot de passe"
       new:
@@ -668,7 +669,8 @@ fr:
           title: Mot de passe oublié
           change_password: réinitialiser le mot de passe
         edit:
-          confirm_password: "Confirm new password"
+          new_password: Nouveau mot de passe
+          confirm_password: "Confirmer le nouveau mot de passe"
           change_password: "Changer mon mot de passe"
       confirmations:
         new:

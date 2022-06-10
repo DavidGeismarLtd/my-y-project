@@ -920,6 +920,7 @@ de:
           title: Passwort vergessen
           change_password: Ändern Sie Ihr Passwort
         edit:
+          new_password: Neues Passwort
           confirm_password: Bestätige neues Passwort
           change_password: Kennwort ändern
       confirmations:

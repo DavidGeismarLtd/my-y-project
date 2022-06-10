@@ -905,6 +905,7 @@ pl:
           title: Zapomniałeś hasła
           change_password: Zmień swoje hasło
         edit:
+          new_password: Nowe hasło
           confirm_password: Potwierdź nowe hasło
           change_password: Zmień hasło
       confirmations:

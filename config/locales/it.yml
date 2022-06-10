@@ -914,6 +914,7 @@ it:
           title: Hai dimenticato la password
           change_password: Cambia la tua password
         edit:
+          new_password: nuova password
           confirm_password: Conferma la nuova password
           change_password: Cambiare la password
       confirmations:

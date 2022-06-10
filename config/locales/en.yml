@@ -532,6 +532,7 @@ en:
           title: Forgot your password
           change_password: Change your password
         edit:
+          new_password: New password
           confirm_password: "Confirm new password"
           change_password: "Change password"
       confirmations:
