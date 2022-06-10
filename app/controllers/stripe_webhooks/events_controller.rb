@@ -14,11 +14,8 @@ module StripeWebhooks
       # Ensures that this is the Stripe Webhook that emited this event
       # necessary cause webhook is posting on main_app which is scoped to tenant
       ActsAsTenant.without_tenant do
-        verify_signature(request)
-        # only handle checkout.session.completed
         case current_event.type
         when 'checkout.session.completed'
-          @user = handle_customer
           find_or_create_stripe_event
           Rails.logger.info 'Checkout Session was completed successfully!'
           # TO DO REACTIVATE
@@ -28,7 +25,7 @@ module StripeWebhooks
           )
           OrderFulfillment.call(
             payment_transaction: payment_transaction,
-            user: @user
+            user: customer
           )
           Rails.logger.info 'Order success'
 
@@ -60,10 +57,16 @@ module StripeWebhooks
     private
 
     def current_event
-      @current_event ||= event(payload, sig_header)
+      binding.pry
+      @current_event ||= Stripe::Webhook.construct_event(
+        payload,
+        sig_header,
+        ENV.fetch(webhook_env_var)
+      )
     end
 
     def expanded_checkout_session
+      binding.pry
       @expanded_checkout_session ||= Stripe::Checkout::Session.retrieve({
                                                                           id: checkout_session.id,
                                                                           expand: ['line_items.data.price.product',
@@ -73,10 +76,12 @@ module StripeWebhooks
     end
 
     def checkout_session
+      binding.pry
       @checkout_session ||= current_event.data.object
     end
 
     def find_or_create_stripe_event
+      binding.pry
       @stripe_event = StripeEvent.find_by(
         stripe_event_id: current_event['id']
       )
@@ -89,55 +94,46 @@ module StripeWebhooks
       )
     end
 
-    def verify_signature(_request)
-      event(payload, sig_header)
-    end
-
-    def event(payload, sig_header)
-      current_event ||= Stripe::Webhook.construct_event(
-        payload,
-        sig_header,
-        stripe_webhook_secret(payload)
-      )
-    end
-
-    def stripe_webhook_secret(_payload)
-      webhook_env_var = account.stripe_account_mode_live? ? 'STRIPE_WEBHOOK_LIVE_SECRET' : 'STRIPE_WEBHOOK_TEST_SECRET'
-      ENV.fetch(webhook_env_var)
+    def webhook_env_var
+      binding.pry
+      @webhook_env_var ||= account.stripe_account_mode_live? ? 'STRIPE_WEBHOOK_LIVE_SECRET' : 'STRIPE_WEBHOOK_TEST_SECRET'
     end
 
     def account
+      binding.pry
       @account ||= customer.account
     end
 
-    def customer
-      @customer ||= Customer.find_by(stripe_id: payload_object['customer'])
-    end
-
     def payload_object
+      binding.pry
       @payload_object ||= JSON.parse(payload)['data']['object']
     end
 
     def payload
+      binding.pry
       @payload ||= request.body.read
     end
 
     def sig_header
+      binding.pry
       @sig_header ||= request.env['HTTP_STRIPE_SIGNATURE']
     end
 
     def current_shop
+      binding.pry
       @current_shop ||= account.shop
     end
 
     def stripe_payment_intent
+      binding.pry
       @stripe_payment_intent ||= expanded_checkout_session.payment_intent
     end
 
     def payment_transaction
+      binding.pry
       @payment_transaction ||= PaymentTransaction.create!(
         account: account,
-        user: @user,
+        user: customer,
         shop: current_shop,
         amount: payment_transaction_amount_total,
         application_fee_amount: payment_transaction_application_fee_amount,
@@ -159,31 +155,8 @@ module StripeWebhooks
       0
     end
 
-    def handle_customer
-      c = Customer.find(checkout_session.metadata[:user_id])
-
-      return c unless c.guest
-
-      # the email is associated to an existing user
-      # we should return this user !
-      # if the guest user uses maliciously the email of a preexisting user
-      # the registrations are not created on his account anyway !
-      # however SSO wont work here
-      preexisting_user = Customer.find_by_email(checkout_session[:customer_details][:email])
-      return preexisting_user if preexisting_user
-
-      # the guest has already bought a training using this browser (he has an lms_email)
-      # we dont want to update his lms_email
-      # the problem if two different person use the same browser to buy trainings
-      # only the first will be created on 360Learning
-      # + if you use someone else email on stripe
-      return c if c.lms_email
-
-      c.assign_attributes(
-        lms_email: checkout_session[:customer_details][:email]
-      )
-      c.save(validate: false)
-      c
+    def customer
+      @customer ||= Customer.find(payload_object.metadata[:user_id])
     end
   end
 end
