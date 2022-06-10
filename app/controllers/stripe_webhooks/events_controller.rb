@@ -4,29 +4,34 @@ module StripeWebhooks
   # controller receiving stripe events from webhook
   class EventsController < ApplicationController
     include StripeSupport
-    SUPPORTED_EVENTS = %w[checkout.session.completed customer.subscription.deleted]
+    SESSION_COMPLETED_EVENT_TYPE = 'checkout.session.completed'
+    SUBSCRIPTION_DELETED_EVENT_TYPE = 'customer.subscription.deleted'
+    SUPPORTED_EVENTS = [
+      SESSION_COMPLETED_EVENT_TYPE,
+      SUBSCRIPTION_DELETED_EVENT_TYPE
+    ].freeze
     class UnexpectedEventTypeError < StandardError; end
 
     class EventAlreadyProcessedError < StandardError; end
+
     skip_before_action :verify_authenticity_token, raise: false
     skip_before_action :authenticate_user!, raise: false
     skip_before_action :set_locale, raise: false
+
     def create
       return render status: 200, json: {} unless SUPPORTED_EVENTS.include?(payload[:type])
 
-      # Ensures that this is the Stripe Webhook that emited this event
       # necessary cause webhook is posting on main_app which is scoped to tenant
       ActsAsTenant.without_tenant do
+        find_or_create_stripe_event!
         case current_event.type
-        when 'checkout.session.completed'
-          CheckoutSessionCompletedService.call(
-            stripe_event: current_event,
-            stripe_account_id: account.stripe_account_id
+        when SESSION_COMPLETED_EVENT_TYPE
+          Stripe::CheckoutSessionCompletedService.call(
+            checkout_session: current_event.data.object,
+            stripe_event: @stripe_event,
+            account: account
           )
-        when 'customer.subscription.deleted'
-          CustomerSubscriptionDeletedService.call
-
-          find_or_create_stripe_event
+        when SUBSCRIPTION_DELETED_EVENT_TYPE
           if payload_object[:object] == 'subscription' && payload_object[:canceled_at]
             RevokeRegistrationJob.perform_later(
               payload_object[:id],
@@ -35,7 +40,7 @@ module StripeWebhooks
           end
         end
 
-        @stripe_event.update(processed_at: Time.current) if @stripe_event
+        @stripe_event.update(processed_at: Time.current)
       end
 
       render status: 200, json: {}
@@ -52,33 +57,23 @@ module StripeWebhooks
 
     private
 
-    def account
-      @account ||= Account.find(current_event[:metadata][:account_id])
-    end
-
-    def current_event
-      @current_event ||= Stripe::Webhook.construct_event(
-        request.body.read,
-        sig_header,
-        ENV.fetch(webhook_env_var)
+    def find_or_create_stripe_event!
+      @stripe_event ||= Stripe::FindOrCreateEventService.call(
+        webhook_event: current_event,
+        account: account
       )
     end
 
-    def expanded_checkout_session
-      @expanded_checkout_session ||= Stripe::Checkout::Session.retrieve({
-                                                                          id: checkout_session.id,
-                                                                          expand: ['line_items.data.price.product',
-                                                                                   'customer', 'payment_intent', 'line_items.data.discounts']
-                                                                        },
-                                                                        { stripe_account: account.stripe_account['id'] })
+    def account
+      @account ||= Account.find(payload_object[:metadata][:account_id])
     end
 
-    def checkout_session
-      @checkout_session ||= current_event.data.object
-    end
-
-    def webhook_env_var
-      @webhook_env_var ||= account.stripe_account_mode_live? ? 'STRIPE_WEBHOOK_LIVE_SECRET' : 'STRIPE_WEBHOOK_TEST_SECRET'
+    def current_event
+      # Ensures that this is the Stripe Webhook that emited this event
+      @current_event = Stripe::ConstructEventService.call(
+        request: request,
+        account: account
+      )
     end
 
     def payload_object
@@ -87,43 +82,6 @@ module StripeWebhooks
 
     def payload
       @payload ||= JSON.parse(request.body.read).with_indifferent_access
-    end
-
-    def sig_header
-      @sig_header ||= request.env['HTTP_STRIPE_SIGNATURE']
-    end
-
-    def current_shop
-      @current_shop ||= account.shop
-    end
-
-    def stripe_payment_intent
-      @stripe_payment_intent ||= expanded_checkout_session.payment_intent
-    end
-
-    def payment_transaction
-      @payment_transaction ||= PaymentTransaction.create!(
-        account: account,
-        user: customer,
-        shop: current_shop,
-        amount: payment_transaction_amount_total,
-        application_fee_amount: payment_transaction_application_fee_amount,
-        stripe_payment_intent: stripe_payment_intent,
-        stripe_checkout_session: expanded_checkout_session,
-        stripe_event: @stripe_event
-      )
-    end
-
-    def payment_transaction_amount_total
-      return stripe_payment_intent.amount if checkout_session.payment_intent
-
-      checkout_session.amount_total
-    end
-
-    def payment_transaction_application_fee_amount
-      return stripe_payment_intent.application_fee_amount if checkout_session.payment_intent
-
-      0
     end
   end
 end
