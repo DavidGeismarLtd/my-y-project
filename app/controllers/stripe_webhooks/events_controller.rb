@@ -3,7 +3,6 @@
 module StripeWebhooks
   # controller receiving stripe events from webhook
   class EventsController < ApplicationController
-    include StripeSupport
     SESSION_COMPLETED_EVENT_TYPE = 'checkout.session.completed'
     SUBSCRIPTION_DELETED_EVENT_TYPE = 'customer.subscription.deleted'
     SUPPORTED_EVENTS = [
@@ -21,28 +20,7 @@ module StripeWebhooks
     def create
       return render status: 200, json: {} unless SUPPORTED_EVENTS.include?(payload[:type])
 
-      # necessary cause webhook is posting on main_app which is scoped to tenant
-      ActsAsTenant.without_tenant do
-        find_or_create_stripe_event!
-        case current_event.type
-        when SESSION_COMPLETED_EVENT_TYPE
-          Stripe::CheckoutSessionCompletedService.call(
-            checkout_session: current_event.data.object,
-            stripe_event: @stripe_event,
-            account: account
-          )
-        when SUBSCRIPTION_DELETED_EVENT_TYPE
-          if payload_object[:object] == 'subscription' && payload_object[:canceled_at]
-            RevokeRegistrationJob.perform_later(
-              payload_object[:id],
-              @stripe_event.id
-            )
-          end
-        end
-
-        @stripe_event.update(processed_at: Time.current)
-      end
-
+      handle_event!
       render status: 200, json: {}
     rescue JSON::ParserError
       render status: 400, json: { error: 'Invalid payload' } and return
@@ -56,6 +34,38 @@ module StripeWebhooks
     end
 
     private
+
+    def handle_event!
+      # necessary cause webhook is posting on main_app which is scoped to tenant
+      ActsAsTenant.without_tenant do
+        find_or_create_stripe_event!
+        case current_event.type
+        when SESSION_COMPLETED_EVENT_TYPE
+          handle_checkout_session_completed
+        when SUBSCRIPTION_DELETED_EVENT_TYPE
+          handle_subscription_deleted
+        end
+
+        @stripe_event.update(processed_at: Time.current)
+      end
+    end
+
+    def handle_subscription_deleted
+      if payload_object[:object] == 'subscription' && payload_object[:canceled_at]
+        RevokeRegistrationJob.perform_later(
+          payload_object[:id],
+          @stripe_event.id
+        )
+      end
+    end
+
+    def handle_checkout_session_completed
+      Stripe::CheckoutSessionCompletedService.call(
+        checkout_session: current_event.data.object,
+        stripe_event: @stripe_event,
+        account: account
+      )
+    end
 
     def find_or_create_stripe_event!
       @stripe_event ||= Stripe::FindOrCreateEventService.call(
