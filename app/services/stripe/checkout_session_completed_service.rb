@@ -9,7 +9,6 @@ module Stripe
       payment_intent
       line_items.data.discounts
     ].freeze
-    include StripeEventsSupport
     attr_reader :checkout_session, :account, :stripe_event
 
     def initialize(checkout_session:, stripe_event:, account:)
