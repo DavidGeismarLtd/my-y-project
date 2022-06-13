@@ -51,6 +51,6 @@ class Shop < ApplicationRecord
 
     payment_transactions.where(
       created_at: now.beginning_of_month..now.end_of_day
-    ).pluck(:amount).sum || 0
+    ).sum(:amount) || 0
   end
 end
