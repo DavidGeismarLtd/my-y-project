@@ -1,0 +1,90 @@
+  <!-- Modal content -->
+  <div class="relative bg-white rounded-lg shadow dark:bg-gray-700">
+      <!-- Modal header -->
+      <div class="w-full">
+          <div class="flex justify-between items-start p-5 rounded-t">
+              <div class="w-full-0">
+                  <h3
+                      class="text-lg font-semibold text-gray-900 lg:text-2xl dark:text-white">
+                      Enroll collaborator to courses
+                  </h3>
+                  <p
+                      class="text-base leading-relaxed text-gray-500 dark:text-gray-400 mt-1">
+                      Please select course to enroll this collaborator into :
+                  </p>
+              </div>
+              <i class="fas fa-times text-lg close-modal cursor-pointer"></i>
+          </div>
+      </div>
+      <%= form_with scope: :register_collaborator_to_learning_items, url: organization_register_collaborator_to_learning_items_path(@organization), local: true  do |form| %>
+        <%= form.hidden_field "collaborator_id", value: @collaborator.id %>
+        <!-- Modal body -->
+        <div class="px-6">
+            <div class="w-full">
+
+                <div class="bg-gray-100 rounded-lg border-2">
+                    <div class="p-5">
+
+                        <ul role="list" class="-my-4 divide-y divide-gray-200">
+
+                            <li class="md:flex sm:items-center sm:justify-between items-center py-4 space-x-3">
+                                <div class="sm:flex sm:space-x-3 text-left">
+                                    <div class="flex-shrink-0">
+                                      <%= avatar(@collaborator, "h-12 w-12 rounded-full group-hover:opacity-75") %>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <div class="min-w-0 ">
+                                            <p class="text-base font-medium text-gray-700 truncate">
+                                              <%= @collaborator.full_name %>
+                                            </p>
+                                            <p class="flex items-center text-sm text-gray-500">
+                                                <span class="truncate"><%= @collaborator.email %></span>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+
+                    </div>
+                </div>
+
+
+                <div class="md:flex sm:items-center">
+                </div>
+
+
+                <div class="flex flex-col mt-7">
+                    <div class="-my-2 -mx-4 overflow-x-auto sm:-mx-6 lg:-mx-8">
+                        <div
+                            class="inline-block min-w-full py-2 align-middle md:px-6 lg:px-8">
+                            <div
+                                class="relative shadow ring-1 ring-black ring-opacity-5 md:rounded-lg overflow-y-auto h-200">
+
+                                <table class="min-w-full divide-y divide-gray-300 border-t ">
+                                    <tbody class="divide-y divide-gray-200 bg-white">
+                                      <!-- free products -->
+                                      <% Product.publication_status_published.stripe_checkout_mode_free.each do |product| %>
+                                        <%= render "/organizations/modals/learning_items/#{product.learning_item_type.underscore}", product: product, learning_item: product.learning_item, credit_count: nil, form: form, collaborator: @collaborator%>
+                                      <% end %>
+                                      <%# accessible products %>
+                                      <% @product_credit_counts.each do |product, credit_count| %>
+                                          <%= render "/organizations/modals/learning_items/#{product.learning_item_type.underscore}", product: product, learning_item: product.learning_item, credit_count: credit_count, form: form, collaborator: @collaborator%>
+                                      <% end %>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <!-- Modal footer -->
+        <div class="flex flex-row-reverse items-center p-6 space-x-2 rounded-b">
+            <%= form.submit "Register learner", class: "text-white bg-gray-500 hover:bg-gray-700 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center sm:ml-3" %>
+            <button data-action="click->modal#close" type="button"
+                class="close-modal text-gray-500 bg-white hover:bg-gray-100 focus:ring-4 focus:ring-gray-300 rounded-lg border border-gray-200 text-sm font-medium px-5 py-2.5 hover:text-gray-900 focus:z-10 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-500 dark:hover:text-white dark:hover:bg-gray-600 sm:ml-3">Cancel</button>
+        </div>
+      <% end %>
+  </div>

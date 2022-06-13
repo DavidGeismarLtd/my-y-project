@@ -7,6 +7,12 @@ class PartialsController < ApplicationController
 
   def sessions_modal; end
 
+  def enroll_collaborator_to_learning_items_modal
+    @collaborator = Collaborator.find(params[:collaborator_id])
+    @valid_credits = organization.valid_credits
+    @product_credit_counts = @valid_credits.group(:product).count
+  end
+
   def collaborators
     @collaborators ||= organization
                        .collaborators

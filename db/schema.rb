@@ -380,8 +380,6 @@ ActiveRecord::Schema.define(version: 2022_08_14_141559) do
   create_table "organization_credits", force: :cascade do |t|
     t.bigint "user_id"
     t.bigint "organization_id"
-    t.string "learning_item_type"
-    t.bigint "learning_item_id"
     t.bigint "payment_transaction_id"
     t.bigint "product_id"
     t.string "status", default: "valid"
@@ -406,6 +404,7 @@ ActiveRecord::Schema.define(version: 2022_08_14_141559) do
     t.text "message"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.boolean "manage_with_budget", default: false
     t.index ["account_id"], name: "index_organizations_on_account_id"
     t.index ["organization_owner_id"], name: "index_organizations_on_organization_owner_id"
   end

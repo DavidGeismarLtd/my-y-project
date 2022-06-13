@@ -62,6 +62,12 @@ class Collaborator < User
     ).first
   end
 
+  def registered_for_learning_item?(learning_item)
+    registrations.where(
+      learning_item: learning_item
+    ).present?
+  end
+
   def lms_email_alias
     alias_key = "##{account.name.gsub(/[^0-9A-Za-z]/, '')&.downcase}"
     email_parts = email.split('@')
@@ -73,7 +79,6 @@ class Collaborator < User
       save!
       save_on_lms!
       if lms_data['automatic_deletion']
-        binding.pry
         account.lms_client.update_user(
           toDeactivateAt: Date.new(lms_data['automatic_deletion']).strftime('%Y-%m-%d')
         )

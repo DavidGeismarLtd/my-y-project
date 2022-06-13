@@ -1,12 +1,10 @@
 <label class="relative border-t p-4 flex flex-col cursor-pointer md:pl-4 md:pr-6 md:grid md:grid-cols-3 focus:outline-none gap-y-2 hover:bg-gray-100 focus:bg-gray-100">
     <div class="flex items-center text-sm">
-        <input
-            type="radio"
-            name="pricing-plan"
-            value="Startup"
-            class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500"
-            aria-labelledby="pricing-plans-0-label"
-            aria-describedby="pricing-plans-0-description-0 pricing-plans-0-description-1">
+        <%= form.check_box(
+          :learning_item_global_product_ids,
+          { multiple: true, class: "h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500"},
+          "#{program_session.to_global_id}-#{product.id}",
+          nil) %>
         <!-- Checked: "text-indigo-900", Not Checked: "text-gray-900" -->
         <div id="pricing-plans-0-label"
             class="ml-3 font-medium md:ml-6 pl-1">

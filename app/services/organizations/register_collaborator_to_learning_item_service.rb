@@ -1,0 +1,46 @@
+module Organizations
+  class RegisterCollaboratorToLearningItemService < ApplicationService
+    def initialize(organization_id:, collaborator_id:, product_id:, learning_item_global_id:, locale: 'fr')
+      @organization_id = organization_id
+      @collaborator_id = collaborator_id
+      @product_id = product_id
+      @learning_item_global_id = learning_item_global_id
+      @product_learning_item = [{
+        learning_item_global_id: learning_item_global_id,
+        product_id: product_id
+      }]
+    end
+
+    def call
+      LmsUserCreationService.call(
+        user_id: @collaborator_id,
+        groups: groups,
+        locale: @locale
+      )
+      RegisterUserToLearningItemsService.call(
+        user_id: @collaborator_id,
+        product_learning_items: @product_learning_item,
+        payment_transaction_id: @payment_transaction_id,
+        organization_id: @organization_id
+      )
+    end
+
+    private
+
+    def groups
+      @groups ||= FindGroupAutomationsService.call(learning_item_global_ids: [@learning_item_global_id])
+    end
+
+    def collaborator
+      @collaborator ||= Collaborator.find(@collaborator_id)
+    end
+
+    def learning_item
+      @learning_item ||= GlobalID::Locator.locate(@learning_item_global_id)
+    end
+
+    def product
+      @product ||= Product.find(@product_id)
+    end
+  end
+end

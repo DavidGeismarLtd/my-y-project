@@ -42,7 +42,10 @@ require('./enrollCollaboratorModal');
 require('./enrollCollaboratorToLearningItemsModal');
 require('./organizationDashboard');
 
-
+// const fireEvent = (eventName, details) => {
+//   const myEvent = new CustomEvent(eventName, details);
+//   event.target.dispatchEvent(myEvent);
+// }
 
 document.addEventListener("DOMContentLoaded", function (event) {
 

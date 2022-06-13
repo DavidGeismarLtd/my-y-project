@@ -4,13 +4,11 @@
 #
 #  id                     :bigint           not null, primary key
 #  granted_at             :datetime
-#  learning_item_type     :string
 #  status                 :string           default("valid")
 #  used_at                :datetime
 #  created_at             :datetime         not null
 #  updated_at             :datetime         not null
 #  account_id             :bigint
-#  learning_item_id       :bigint
 #  organization_id        :bigint
 #  payment_transaction_id :bigint
 #  product_id             :bigint
@@ -29,7 +27,6 @@
 #  fk_rails_...  (payment_transaction_id => payment_transactions.id)
 #
 class OrganizationCredit < ApplicationRecord
-  include Learnable
   acts_as_tenant(:account)
   belongs_to :account
   belongs_to :organization

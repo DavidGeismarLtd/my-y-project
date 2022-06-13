@@ -25,6 +25,7 @@ const closeModal = (element) => {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+
   // get elements with class modal-open
   // those elements must implement data-target-id
   const modalOpenElements = document.getElementsByClassName('open-modal')

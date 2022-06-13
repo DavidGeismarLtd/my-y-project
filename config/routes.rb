@@ -86,6 +86,7 @@ Rails.application.routes.draw do
   resources :organizations, only: [:new, :create, :show, :index] do
     post 'add-collaborators', to: 'organizations#upload_collaborators',as: :add_collaborators
     post '/register-collaborators', to: 'organizations#register_collaborators', as: :register_collaborators
+    post '/register-collaborator-to-learning-items', to: 'organizations#register_collaborator_to_learning_items', as: :register_collaborator_to_learning_items
     resources :collaborators, only: %i[create]
   end
   resources :stripe_sessions, only: [:create]
@@ -117,6 +118,7 @@ Rails.application.routes.draw do
 
     post 'partials/sessions-modal', to: 'partials#sessions_modal', as: :sessions_modal
     post 'partials/enroll-collaborators-modal', to: 'partials#enroll_collaborators_modal'
+    post 'partials/enroll-collaborator-to-learning-items-modal', to: 'partials#enroll_collaborator_to_learning_items_modal'
     root to: 'products#index'
     get '/profile', to: 'customers#show', as: :profile
     resources :groups, only: %i[index show]

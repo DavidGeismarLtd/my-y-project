@@ -11,9 +11,6 @@
                         class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                         NAME</th>
                     <th scope="col"
-                        class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                        TITLE</th>
-                    <th scope="col"
                         class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
                         Register</th>
                 </tr>
@@ -33,17 +30,13 @@
                               </div>
                           </div>
                       </td>
-                      <td class="px-6 py-4 whitespace-nowrap">
-                          <div class="text-sm text-gray-900"><%= collaborator.title %></div>
-                      </td>
                       <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                          <a href="#" class="text-indigo-600 hover:text-indigo-900 open-modal enroll-collaborator-to-learning-items"
-                            data-target-id='enroll-collaborator-to-learning-item-modal'
-                            data-collaborator-id="<%= collaborator.id %>"
-                            data-collaborator-email="<%= collaborator.email %>"
-                            data-collaborator-full-name="<%= collaborator.full_name %>"
-                            data-collaborator-title="<%= collaborator.title %>"
-                            >
+                          <a href="#" class="text-indigo-600 hover:text-indigo-900 enroll-collaborator-to-learning-items"
+                            data-modal-param-collaborator-id="<%= collaborator.id %>"
+                            data-modal-target-id="enroll-collaborator-to-learning-items-modal"
+                            data-modal-param-organization-id="<%= params[:id] %>"
+                            data-modal-remote-url="/partials/enroll-collaborator-to-learning-items-modal"
+                          >
                             Register
                           </a>
                       </td>

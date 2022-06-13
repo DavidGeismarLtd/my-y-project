@@ -38,8 +38,22 @@ class OrganizationsController < ApplicationController
     @product_credit_counts = @valid_credits.group(:product).count
   end
 
+  def register_collaborator_to_learning_items
+    Organizations::RegisterCollaboratorToLearningItemsService.call(
+      organization_id: params[:organization_id],
+      organization_manager_id: current_user.id,
+      collaborator_id: register_collaborator_to_learning_items_params[:collaborator_id],
+      learning_item_global_product_ids: register_collaborator_to_learning_items_params[:learning_item_global_product_ids],
+      locale: I18n.locale
+    )
+
+    flash[:notice] =
+      'Your collaborators are currently being sent invitations to join the courses. Check your emails for a recap email'
+    redirect_to organization_path(params[:organization_id])
+  end
+
   def register_collaborators
-    RegisterCollaboratorsToLearningItemService.call(
+    Organization::RegisterCollaboratorsToLearningItemService.call(
       organization_id: params[:organization_id],
       organization_manager_id: current_user.id,
       collaborator_ids: register_collaborator_params[:collaborator_ids],
@@ -94,6 +108,15 @@ class OrganizationsController < ApplicationController
 
   def organization_owner_params
     organization_organization_owner_params.extract!(:organization_owner_attributes)[:organization_owner_attributes]
+  end
+
+  def register_collaborator_to_learning_items_params
+    params
+      .require(:register_collaborator_to_learning_items)
+      .permit(
+        :collaborator_id,
+        learning_item_global_product_ids: []
+      )
   end
 
   def register_collaborator_params
