@@ -27,19 +27,19 @@ module GtmDatalayerHelper
   end
 
   def purchase_value_gtm
-    return @payment_transaction.stripe_checkout_session['amount_total'] if @payment_transaction
+    return @payment_transaction.stripe_checkout_session['amount_total'] / 100.0 if @payment_transaction
 
     0
   end
 
   def purchase_tax_gtm
-    return @payment_transaction.stripe_checkout_session['total_details']['amount_tax'] if @payment_transaction
+    return @payment_transaction.stripe_checkout_session['total_details']['amount_tax'] / 100.0 if @payment_transaction
 
     0
   end
 
   def purchase_currency_gtm
-    return @payment_transaction.stripe_checkout_session['currency'] if @payment_transaction
+    return @payment_transaction.stripe_checkout_session['currency'].upcase if @payment_transaction
 
     ''
   end
