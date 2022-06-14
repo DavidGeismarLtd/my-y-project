@@ -1,5 +1,5 @@
 module IndividualLearners
-  class RegisterUserToLearningItemsService < ApplicationService
+  class RegisterCustomerToLearningItemsService < ApplicationService
     # products {learning_item_global_id, product_id}
     def initialize(product_learning_items:, customer_id:, payment_transaction_id:)
       @customer_id = customer_id

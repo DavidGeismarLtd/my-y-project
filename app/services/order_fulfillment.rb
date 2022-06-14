@@ -34,9 +34,9 @@ class OrderFulfillment < ApplicationService
         payment_transaction: payment_transaction
       )
     else
-      LmsRegistrationService.call(
-        user: user,
-        products_learning_items: products_learning_items,
+      IndividualLearners::CreateAndRegisterCustomerToLearningItemsService.call(
+        customer: user,
+        product_learning_items: products_learning_items,
         locale: user_locale,
         payment_transaction: payment_transaction
       )

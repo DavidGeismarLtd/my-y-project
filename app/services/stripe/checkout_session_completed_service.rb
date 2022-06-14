@@ -24,7 +24,7 @@ module Stripe
       )
       OrderFulfillment.call(
         payment_transaction: payment_transaction,
-        user: customer
+        user: user
       )
       Rails.logger.info 'CheckoutSessionCompletedService success'
     end
@@ -57,8 +57,8 @@ module Stripe
       end
     end
 
-    def customer
-      @customer ||= ::Customer.find(checkout_session.metadata[:user_id])
+    def user
+      @user ||= ::User.find(checkout_session.metadata[:user_id])
     end
 
     def expanded_checkout_session

@@ -15,7 +15,7 @@ module Organizations
     def call
       @products_learning_items.each do |product_learning_item|
         credits = product_learning_item[:quantity].to_i.times.map do |_t|
-          organization_credit_params
+          organization_credit_params(product_learning_item[:product_id])
         end
         OrganizationCredit.insert_all(credits)
       end
@@ -23,11 +23,11 @@ module Organizations
 
     private
 
-    def organization_credit_params
+    def organization_credit_params(product_id)
       {
         account_id: organization_manager.account.id,
         user_id: organization_manager.id,
-        product_id: product_learning_item[:product_id],
+        product_id: product_id,
         payment_transaction_id: @payment_transaction_id,
         organization_id: organization_manager.organization.id,
         created_at: Time.now,

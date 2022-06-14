@@ -48,8 +48,12 @@ class ProductsController < ApplicationController
                                   ]).find(params[:id]).decorate
   end
 
-  def set_page
-    @page = Page.find_by_name('catalogue')
+  def page
+    @page ||= Page.includes(editable_fields: :text_translations).find_by_name('catalogue')
+  end
+
+  def editable_fields
+    @editable_fields ||= page.editable_fields
   end
 
   def products

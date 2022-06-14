@@ -14,7 +14,6 @@ class RevokeRegistrationService < ApplicationService
       )
     end
 
-    binding.pry
     if b2b_registrations.present?
       b2b_registrations.each do |b2b_registration|
         b2b_registration.revoke_access!

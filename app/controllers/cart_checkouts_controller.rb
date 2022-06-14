@@ -26,13 +26,27 @@ class CartCheckoutsController < ApplicationController
   end
 
   def cart_params
-    params.require(:cart)
-          .permit(
-            cart_items_attributes: %i[product_id quantity learning_item_global_id]
-          )
+    if params[:cart]
+      params.require(:cart)
+            .permit(
+              cart_items_attributes: %i[product_id quantity learning_item_global_id]
+            )
+    else
+      cart_items_attributes_from_session
+    end
+  end
+
+  def cart_items_attributes_from_session
+    {
+      cart_items_attributes: session["cart_#{current_tenant.id}"]
+    }
   end
 
   def session_cart_params
-    cart_params[:cart_items_attributes].to_h.to_a.map(&:last)
+    if cart_params[:cart_items_attributes].is_a?(ActionController::Parameters)
+      cart_params[:cart_items_attributes].to_h.values
+    else
+      cart_params[:cart_items_attributes].map(&:symbolize_keys)
+    end
   end
 end
