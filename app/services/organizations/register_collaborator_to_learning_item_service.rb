@@ -1,46 +1,57 @@
+# frozen_string_literal: true
+
 module Organizations
   class RegisterCollaboratorToLearningItemService < ApplicationService
-    def initialize(organization_id:, collaborator_id:, product_id:, learning_item_global_id:, locale: 'fr')
-      @organization_id = organization_id
+    def initialize(collaborator_id:, learning_item_global_id:, product_id:, organization_credit_id:)
       @collaborator_id = collaborator_id
-      @product_id = product_id
       @learning_item_global_id = learning_item_global_id
-      @product_learning_item = [{
-        learning_item_global_id: learning_item_global_id,
-        product_id: product_id
-      }]
+      @product_id = product_id
+      @organization_credit_id = organization_credit_id
     end
 
     def call
-      LmsUserCreationService.call(
-        user_id: @collaborator_id,
-        groups: groups,
-        locale: @locale
-      )
-      RegisterUserToLearningItemsService.call(
-        user_id: @collaborator_id,
-        product_learning_items: @product_learning_item,
-        payment_transaction_id: @payment_transaction_id,
-        organization_id: @organization_id
-      )
+      ActiveRecord::Base.transaction do
+        registration = Registration.new(
+          registration_params
+        )
+        registration.access_status = 'granted'
+        registration.granted_at = DateTime.now
+        if registration.save!
+          valid_organization_credit.update!(
+            status: 'used',
+            used_at: Time.now
+          )
+        end
+        registration.add_user_to_learning_item_on_lms
+      end
     end
 
     private
 
-    def groups
-      @groups ||= FindGroupAutomationsService.call(learning_item_global_ids: [@learning_item_global_id])
-    end
-
-    def collaborator
-      @collaborator ||= Collaborator.find(@collaborator_id)
-    end
-
-    def learning_item
-      @learning_item ||= GlobalID::Locator.locate(@learning_item_global_id)
+    def valid_organization_credit
+      @valid_organization_credit ||= OrganizationCredit.find_by(id: @organization_credit_id)
     end
 
     def product
       @product ||= Product.find(@product_id)
+    end
+
+    def collaborator
+      @collaborator ||= User.find(@collaborator_id)
+    end
+
+    def learning_item
+      @learning_item ||= GlobalID::Locator.locate @learning_item_global_id
+    end
+
+    def registration_params
+      {
+        account: collaborator.account,
+        collaborator: collaborator,
+        learning_item: learning_item,
+        product: product,
+        organization_credit: valid_organization_credit
+      }
     end
   end
 end
