@@ -1,10 +1,10 @@
 module Organizations
   class FetchValidCreditService < ApplicationService
-    def initialize(product_id:, organization_id:, learning_item_id:, user_id:)
+    def initialize(product_id:, organization_id:, learning_item_global_id:, collaborator_id:)
       @product_id = product_id
       @organization_id = organization_id
-      @user_id = user_id
-      @learning_item_id = learning_item_id
+      @collaborator_id = collaborator_id
+      @learning_item_global_id = learning_item_global_id
     end
 
     def call
@@ -40,11 +40,11 @@ module Organizations
     end
 
     def collaborator
-      @collaborator ||= Collaborator.find(@user_id)
+      @collaborator ||= Collaborator.find(@collaborator_id)
     end
 
     def learning_item
-      @learning_item ||= GlobalID::Locator.locate(@learning_item_id)
+      @learning_item ||= GlobalID::Locator.locate(@learning_item_global_id)
     end
   end
 end

@@ -53,7 +53,7 @@ class OrganizationsController < ApplicationController
   end
 
   def register_collaborators
-    Organization::RegisterCollaboratorsToLearningItemService.call(
+    Organizations::RegisterCollaboratorsToLearningItemService.call(
       organization_id: params[:organization_id],
       organization_manager_id: current_user.id,
       collaborator_ids: register_collaborator_params[:collaborator_ids],

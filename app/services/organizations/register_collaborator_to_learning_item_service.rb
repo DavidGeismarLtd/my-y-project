@@ -2,11 +2,11 @@
 
 module Organizations
   class RegisterCollaboratorToLearningItemService < ApplicationService
-    def initialize(collaborator_id:, learning_item_global_id:, product_id:, organization_credit_id:)
+    def initialize(collaborator_id:, learning_item_global_id:, product_id:, organization_id:)
       @collaborator_id = collaborator_id
       @learning_item_global_id = learning_item_global_id
       @product_id = product_id
-      @organization_credit_id = organization_credit_id
+      @organization_id = organization_id
     end
 
     def call
@@ -29,7 +29,12 @@ module Organizations
     private
 
     def valid_organization_credit
-      @valid_organization_credit ||= OrganizationCredit.find_by(id: @organization_credit_id)
+      @valid_organization_credit ||= FetchValidCreditService.call(
+        product_id: @product_id,
+        organization_id: @organization_id,
+        collaborator_id: @collaborator_id,
+        learning_item_global_id: @learning_item_global_id
+      )
     end
 
     def product
@@ -47,7 +52,7 @@ module Organizations
     def registration_params
       {
         account: collaborator.account,
-        collaborator: collaborator,
+        user: collaborator,
         learning_item: learning_item,
         product: product,
         organization_credit: valid_organization_credit
