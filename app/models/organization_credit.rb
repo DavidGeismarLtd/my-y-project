@@ -32,4 +32,14 @@ class OrganizationCredit < ApplicationRecord
   belongs_to :organization
   belongs_to :product
   belongs_to :payment_transaction
+  enum status: { valid: 'valid', used: 'used' },
+       _prefix: :session_subscription_mode
+
+  def self.present_statuses_select
+    OrganizationCredit.statuses.map do |k, _v|
+      Translator.new(k) do |k|
+        I18n.t "activerecord.attributes.organization_credit.statuses.#{k}"
+      end
+    end
+  end
 end

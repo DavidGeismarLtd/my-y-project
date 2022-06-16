@@ -14,7 +14,8 @@ class OrganizationDashboard < Administrate::BaseDashboard
     phone: Field::String,
     organization_owner: Field::BelongsTo,
     organization_collaborators: Field::HasMany,
-    organization_credits: Field::HasMany,
+    # organization_credits: HasManyAggregateField.with_options(
+    # ),
     training_budget_transactions: Field::HasMany,
     collaborators: Field::HasMany
   }.freeze

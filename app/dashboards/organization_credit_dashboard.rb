@@ -12,7 +12,10 @@ class OrganizationCreditDashboard < Administrate::BaseDashboard
   ATTRIBUTE_TYPES = {
     id: Field::Number,
     organization: Field::BelongsTo,
-    product: Field::BelongsTo
+    product: Field::BelongsTo,
+    status: ImprovedSelectField.with_options(
+      collection: OrganizationCredit.present_statuses_select
+    )
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -23,6 +26,7 @@ class OrganizationCreditDashboard < Administrate::BaseDashboard
   COLLECTION_ATTRIBUTES = %i[
     organization
     product
+    status
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
@@ -30,6 +34,7 @@ class OrganizationCreditDashboard < Administrate::BaseDashboard
   SHOW_PAGE_ATTRIBUTES = %i[
     organization
     product
+    status
   ].freeze
 
   # FORM_ATTRIBUTES
@@ -38,6 +43,7 @@ class OrganizationCreditDashboard < Administrate::BaseDashboard
   FORM_ATTRIBUTES = %i[
     organization
     product
+    status
   ].freeze
 
   # COLLECTION_FILTERS

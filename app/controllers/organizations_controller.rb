@@ -1,8 +1,10 @@
 class OrganizationsController < ApplicationController
+  after_action :verify_authorized
   skip_before_action :authenticate_user!, raise: false
   before_action :set_organization, only: %i[show upload_collaborators]
 
   def new
+    redirect_to root_path if current_user
     @organization = Organization.new
     @organization.build_organization_owner
   end
@@ -33,6 +35,7 @@ class OrganizationsController < ApplicationController
   end
 
   def show
+    authorize @organization
     @import_employees = Collaborator::Import.new
     @valid_credits = @organization.valid_credits
     @product_credit_counts = @valid_credits.group(:product).count

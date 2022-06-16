@@ -79,16 +79,20 @@
             </div>
         </div>
     </td>
-    <td>
-      <% if product.should_display_session? %>
+    <% if product.should_display_session? %>
+      <td
+        data-controller='expand'
+        data-expand-target-id-value="sessions-for-program-<%= product.program.id %>-modal"
+        data-action="click->expand#expand"
+       >
         <div>
             <i
               data-program-id='<%= product.program.id %>'
-              class="sessions-caret fas fa-angle-right text-2xl text-black transition transition-all ease-in-out duration-300">
+              class="fas fa-angle-right text-2xl text-black transition transition-all ease-in-out duration-300">
             </i>
         </div>
-      <%end %>
-    </td>
+      </td>
+    <%end %>
   </tr>
   <% if product.should_display_session? %>
     <tr id='sessions-for-program-<%= product.program.id %>-modal'>
