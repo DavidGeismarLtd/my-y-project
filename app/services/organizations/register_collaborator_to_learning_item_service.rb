@@ -16,7 +16,7 @@ module Organizations
         )
         registration.access_status = 'granted'
         registration.granted_at = DateTime.now
-        if registration.save!
+        if registration.save! && valid_organization_credit && valid_organization_credit
           valid_organization_credit.update!(
             status: 'used',
             used_at: Time.now
@@ -28,6 +28,8 @@ module Organizations
 
     private
 
+    # if valid_organization_credit is nil
+    # it means the product is free
     def valid_organization_credit
       @valid_organization_credit ||= FetchValidCreditService.call(
         product_id: @product_id,
