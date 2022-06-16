@@ -18,8 +18,9 @@ module Organizations
         locale: @locale
       )
       RegisterCollaboratorToLearningItemService.call(
+        learning_item_global_id: @learning_item_global_id,
+        product_id: @product_id,
         collaborator_id: @collaborator_id,
-        product_learning_items: @product_learning_item,
         organization_id: @organization_id
       )
     end

@@ -30,7 +30,7 @@
               <path
                   d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z" />
           </svg>
-          <span class="cursor-pointer truncate bg-primary-as-text <%= @organization.collaborator_registrations_for(learning_item).present? ? "collbaborators-enrolled" : nil %>"  data-tippy-content='<ul><%= popover_collaborator_list(learning_item) %></ul>'><%= @organization.collaborator_registrations_for(learning_item).count %>
+          <span class="cursor-pointer truncate bg-primary-as-text <%= @organization.collaborator_registrations_for(learning_item).present? ? "collaborators-enrolled" : nil %>"  data-tippy-content='<ul><%= popover_collaborator_list(learning_item) %></ul>'><%= @organization.collaborator_registrations_for(learning_item).count %>
               <%= I18n.t('views.organizations.show.rows.collaborators_enrolled') %></span>
       </div>
     </td>
@@ -65,15 +65,11 @@
     <td class='px-2'>
         <button type="button"
             class="enroll-collaborator btn-primary py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
-            data-product-id="<%= product.id %>"
-            data-organization-id="<%= params[:id] %>"
             data-modal-target-id ="enroll-collaborator-modal"
             data-modal-param-organization-id="<%= params[:id] %>"
             data-modal-remote-url="/partials/enroll-collaborators-modal"
             data-modal-param-product-id="<%= product.id %>"
             data-modal-param-learning-item-global-id="<%= learning_item.to_global_id.to_s %>"
-
-            data-learning-item-global-id="<%= learning_item.to_global_id.to_s %>"
             >
             <%= I18n.t('views.organizations.show.rows.submit') %>
         </button>

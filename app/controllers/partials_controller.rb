@@ -14,6 +14,7 @@ class PartialsController < ApplicationController
   end
 
   def collaborators
+    binding.pry
     @collaborators ||= organization
                        .collaborators
                        .without_registrations
@@ -21,7 +22,7 @@ class PartialsController < ApplicationController
                          organization
                            .collaborators
                            .without_registration_to_learning_item(learning_item)
-                       ).distinct
+                       ).joins(:registrations).distinct
   end
 
   private

@@ -1,0 +1,10 @@
+<p class=" mt-1 text-sm font-medium text-gray-500 truncate">
+  <%= I18n.t('views.sessions.from') %>
+  <span class="text-gray-800" id='enroll-collaborator-modal-session-start-date'>
+    <%= session_formatted_date(session.startDate) %>
+  </span>
+  <%= I18n.t('views.sessions.to') %>
+  <span class="text-gray-800" id='enroll-collaborator-modal-session-end-date'>
+    <%= session_formatted_date(session.endDate) %>
+  </span>
+</p>

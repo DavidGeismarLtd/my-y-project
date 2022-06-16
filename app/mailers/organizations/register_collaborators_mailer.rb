@@ -2,7 +2,7 @@ module Organizations
   class RegisterCollaboratorsMailer < ApplicationMailer
     include MailerHelper
     def recap
-      @collaborators_with_errors = params[:collaborators_with_errors]
+      @errors = params[:errors]
       @organization_manager = params[:organization_manager]
       logger.info 'sending organization recap employees mailer...'
       mail(

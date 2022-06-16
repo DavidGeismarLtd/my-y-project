@@ -47,8 +47,7 @@ class OrganizationsController < ApplicationController
       locale: I18n.locale
     )
 
-    flash[:notice] =
-      'Your collaborators are currently being sent invitations to join the courses. Check your emails for a recap email'
+    flash[:notice] = I18n.t('organizations_controller.register_collaborator_to_learning_items.notice_message')
     redirect_to organization_path(params[:organization_id])
   end
 
@@ -62,8 +61,7 @@ class OrganizationsController < ApplicationController
       locale: I18n.locale
     )
 
-    flash[:notice] =
-      'Your collaborators are currently being sent invitations to join the courses. Check your emails for a recap email'
+    flash[:notice] = I18n.t('organizations_controller.register_collaborators_to_learning_item.notice_message')
     redirect_to organization_path(params[:organization_id])
   end
 

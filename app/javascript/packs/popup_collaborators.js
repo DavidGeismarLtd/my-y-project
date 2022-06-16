@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", function (event) {
-  tippy('.collbaborators-enrolled', {
+  tippy('.collaborators-enrolled', {
     // default
     placement: 'right-start',
     allowHTML: true,

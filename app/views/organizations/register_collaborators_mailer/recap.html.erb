@@ -1,22 +1,24 @@
-<div>
-  <p><%= I18n.t('register_employees_mailer.recap.not_created') %></p>
-  <table style='width: 100%; text-align: center; border: solid 1px black'>
-    <thead>
-      <th><%= I18n.t('register_employees_mailer.recap.not_subscribed_header.member') %></th>
-      <th><%= I18n.t('register_employees_mailer.recap.not_subscribed_header.email') %></th>
-      <th><%= I18n.t('register_employees_mailer.recap.not_subscribed_header.error') %></th>
-    </thead>
-    <tbody>
+<% if @errors.present? %>
+  <div>
+    <p><%= I18n.t('register_collaborators_mailer.recap.not_created') %></p>
+    <table style='width: 100%; text-align: center; border: solid 1px black'>
+      <thead>
+        <th><%= I18n.t('register_collaborators_mailer.recap.not_registered_header.collaborator') %></th>
+        <th><%= I18n.t('register_collaborators_mailer.recap.not_registered_header.learning_item') %></th>
+        <th><%= I18n.t('register_collaborators_mailer.recap.not_registered_header.error') %></th>
+      </thead>
+      <tbody>
 
-      <% @collaborators_with_errors.each do |collaborator| %>
-        <tr>
-          <td><%= collaborator[:collaborator]&.full_name %> - <%= collaborator[:collaborator]&.email %></td>
-          <td><%= collaborator[:learning_item].yunoo_title %></td>
-          <td><%= collaborator[:message]%></td>
-        </tr>
-      <% end %>
-    </tbody>
-  </table>
-</div>
+        <% @errors.each do |error| %>
+          <tr>
+            <td><%= error.collaborator&.full_name %> - <%= error.collaborator&.email %></td>
+            <td><%= error.learning_item.yunoo_title %></td>
+            <td><%= error.message %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>
 
 <%= signature(@organization_manager) %>

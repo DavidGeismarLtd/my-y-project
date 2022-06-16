@@ -50,11 +50,12 @@ class Registration < ApplicationRecord
                                        optional: true
   enum access_status: { granted: 'granted', revoked: 'revoked' }, _prefix: :access_status
   scope :with_subcriptions, -> { where.not(stripe_subscription_id: nil) }
-  validates_uniqueness_of :learning_item_id, scope: %i[learning_item_type user_id]
   validates :learning_item_id, uniqueness: {
     scope: %i[learning_item_type access_status user_id],
-    conditions: -> { access_status_granted }
+    conditions: -> { access_status_granted },
+    message: 'Apprenant déjà inscrit à cette formation'
   }
+
   def session_start_date
     session&.startDate
   end

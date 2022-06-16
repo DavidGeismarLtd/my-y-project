@@ -11,45 +11,27 @@ module Organizations
     def call
       @errors = []
       @collaborator_ids.each do |collaborator_id|
-        RegisterCollaboratorToLearningItemService.call(
+        CreateAndRegisterCollaboratorToLearningItemService.call(
           organization_id: @organization_id,
           collaborator_id: collaborator_id,
           product_id: @product_id,
           learning_item_global_id: @learning_item_global_id
         )
-      rescue ActiveRecord::RecordInvalid, Exceptions::FindOrCreateCollaboratorOn360ServiceError, Exceptions::InsufficientCreditErrorForOperation,
-             Exceptions::RegisterLearnerToLearningItemError => e
-        @errors.push(
-          build_error(e)
-        )
+      rescue RegisterCollaboratorToLearningItemError => e
+        @errors.push(e)
       end
-      if @errors.present?
-        Organizations::RegisterCollaboratorsMailer.with(
-          organization_manager: User.find(@organization_manager_id),
-          collaborators_with_errors: @errors
-        ).recap.deliver
-      end
+      send_recap_email if @errors.present?
     end
 
-    def build_error(exception)
-      if exception.is_a?(ActiveRecord::RecordInvalid)
-        base_params = {
-          collaborator: exception.record.user,
-          message: exception.message,
-          learning_item: exception.record.learning_item
-        }
-      else
-        base_params = {
-          collaborator: exception.collaborator,
-          message: exception.message
-        }
-        return base_params unless exception.respond_to?(:learning_item)
+    def send_recap_email
+      Organizations::RegisterCollaboratorsMailer.with(
+        organization_manager: organization_manager,
+        errors: @errors
+      ).recap.deliver
+    end
 
-        base_params.merge!(
-          learning_item: exception.learning_item
-        )
-      end
-      base_params
+    def organization_manager
+      @organization_manager ||= User.find(@organization_manager_id)
     end
   end
 end

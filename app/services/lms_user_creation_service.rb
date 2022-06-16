@@ -9,8 +9,9 @@ class LmsUserCreationService < ApplicationService
   def call
     return user.add_to_groups_on_360(@groups) if user.learning_360_id && groups.present?
 
-    user.find_or_create_on_360(locale, groups)
-    @user.find_or_create_on_360(user_attributes)
+    return if user.learning_360_id
+
+    user.find_or_create_on_360(user_attributes)
   end
 
   private

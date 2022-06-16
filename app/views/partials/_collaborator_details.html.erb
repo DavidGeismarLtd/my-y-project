@@ -1,0 +1,23 @@
+<div class="bg-gray-100 rounded-lg border-2">
+  <div class="p-5">
+    <div class="-my-4 divide-y divide-gray-200">
+      <div class="md:flex sm:items-center sm:justify-between items-center py-4 space-x-3">
+        <div class="sm:flex sm:space-x-3 text-left">
+          <div class="flex-shrink-0">
+            <%= avatar(collaborator, "h-12 w-12 rounded-full group-hover:opacity-75") %>
+          </div>
+          <div class="min-w-0">
+            <div class="min-w-0 ">
+              <p class="text-base font-medium text-gray-700 truncate">
+                <%= collaborator.full_name %>
+              </p>
+              <p class="flex items-center text-sm text-gray-500">
+                <span class="truncate"><%= collaborator.email %></span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

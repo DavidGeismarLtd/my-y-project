@@ -19,21 +19,13 @@ module Organizations
       return @credit if @credit
 
       raise Exceptions::InsufficientCreditErrorForOperation.new(
-        unsufficient_credit_error_message(collaborator),
+        'unsufficient credit',
         collaborator,
         learning_item
       )
     end
 
     private
-
-    def unsufficient_credit_error_message(collaborator)
-      if learning_item.is_a?(Session)
-        return "Insufficient credits to register #{collaborator.full_name} to #{product.yunoo_title} (#{learning_item.startDate} - #{learning_item.endDate})"
-      end
-
-      "Insufficient credits to register #{collaborator.full_name} to #{product.yunoo_title}"
-    end
 
     def product
       @product ||= Product.find(@product_id)
