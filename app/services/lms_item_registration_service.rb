@@ -21,6 +21,7 @@ class LmsItemRegistrationService < ApplicationService
       registration.save!
       registration.add_user_to_learning_item_on_lms
     end
+    # add rescue here to send email to admin in case of problem
   end
 
   def registration_params
