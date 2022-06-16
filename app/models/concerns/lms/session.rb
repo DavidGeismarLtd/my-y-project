@@ -20,6 +20,25 @@ module Lms
         .get_session(_id)
     end
 
+    def learners_from_lms
+      account
+        .lms_client
+        .retrieve_program_session_users(_id)
+    end
+
+    def fully_booked_from_lms?
+      session_from_lms = get_from_360
+      return false unless session_from_lms.hasUserLimit
+
+      return false unless session_from_lms.userLimit
+
+      learners_from_lms.count > session_from_lms.userLimit
+    end
+
+    def available_seats?
+      !fully_booked_from_lms?
+    end
+
     class_methods do
       def import_from_360(account_id = nil)
         ActsAsTenant.current_tenant = tenant(account_id) if account_id

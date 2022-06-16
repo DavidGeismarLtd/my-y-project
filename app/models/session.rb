@@ -55,7 +55,7 @@ class Session < ApplicationRecord
   end
 
   def open_for_new_registrations?
-    future_end_date? && (unlimited_user? || !full?)
+    future_end_date? && (unlimited_user? || !full)
   end
 
   def all_group_automations
@@ -68,18 +68,6 @@ class Session < ApplicationRecord
 
   def unlimited_user?
     !hasUserLimit
-  end
-
-  def full?
-    session_users = account.lms_client.retrieve_program_session_users(_id)
-    real_time_userLimit = get_from_360.userLimit
-    return false unless real_time_userLimit
-
-    session_users.count > real_time_userLimit
-  end
-
-  def available_seats?
-    !full?
   end
 
   # upon creation of user on 360 we can directly add him to the groups he's supposed to be part of

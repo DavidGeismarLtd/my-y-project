@@ -1,5 +1,5 @@
 <div class="bg-white p-8">
-  <% sessions = program.sessions_with_future_end_date.order_by_start_date_asc %>
+  <% sessions = program.sessions_with_future_end_date.available_seats.order_by_start_date_asc %>
   <% if sessions.present? %>
     <%= form_tag(direct_checkouts_path) do %>
       <%= hidden_field_tag "checkout[learning_item_global_id]", sessions.first.to_global_id.to_s %>

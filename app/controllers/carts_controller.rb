@@ -6,27 +6,39 @@ class CartsController < ApplicationController
   skip_before_action :verify_authenticity_token, only: :add
 
   def add
-    if SessionHasAvailableSeatsService.call(
-      learning_item_global_id: checkout_params[:learning_item_global_id]
-    )
-      unless cart_includes_product(checkout_params[:product_id])
-        session["cart_#{current_tenant.id}"].push(
-          checkout_params
+    if learning_item_has_available_seats
+      if cart_includes_product(checkout_params[:product_id])
+        flash[:error] = I18n.t(
+          'checkout.errors.cart_already_includes_item',
+          session_details: session.yunoo_title
+        )
+      else
+        add_item_to_session
+        flash[:success] = I18n.t(
+          'views.cart.show.alert.added_successfully',
+          item_name: product.yunoo_title
         )
       end
-      @items_count = cart.count
-      flash[:success] = I18n.t(
-        'views.cart.show.alert.added_successfully',
-        item_name: product.yunoo_title
-      )
     else
-      session = GlobalID::Locator.locate checkout_params[:learning_item_global_id]
       flash[:error] = I18n.t(
         'checkout.errors.full_session',
         session_details: session.yunoo_title
       )
     end
+    @items_count = cart.count
     redirect_back(fallback_location: root_path)
+  end
+
+  def add_item_to_session
+    session["cart_#{current_tenant.id}"].push(
+      checkout_params
+    )
+  end
+
+  def learning_item_has_available_seats
+    SessionHasAvailableSeatsService.call(
+      learning_item_global_id: checkout_params[:learning_item_global_id]
+    )
   end
 
   def remove
@@ -47,6 +59,10 @@ class CartsController < ApplicationController
   end
 
   private
+
+  def learning_item
+    @learning_item ||= GlobalID::Locator.locate checkout_params[:learning_item_global_id]
+  end
 
   def product
     @product ||= Product.find(params[:product_id] || checkout_params[:product_id])

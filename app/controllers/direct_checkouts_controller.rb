@@ -10,14 +10,7 @@ class DirectCheckoutsController < ApplicationController
       redirect_to new_user_registration_path(checkout_type: 'direct', checkout: checkout_params.first) and return
     when :ready_to_checkout
       # checks if the session is full
-
-      unless SessionHasAvailableSeatsService.call(
-        learning_item_global_id: checkout_params.first[:learning_item_global_id]
-      )
-        session = GlobalID::Locator.locate checkout_params.first[:learning_item_global_id]
-        flash[:error] = I18n.t('checkout.errors.full_session', session_details: session.yunoo_title)
-        redirect_to on_error_path and return
-      end
+      run_session_checks if current_learning_item.is_a?(Session)
       if current_product.stripe_checkout_mode_free?
         handle_free_product
         redirect_to thank_you_path(free_product_id: current_product.id) and return
@@ -29,14 +22,35 @@ class DirectCheckoutsController < ApplicationController
 
   private
 
+  def run_session_checks
+    return unless session_checkout_has_available_seats
+
+    flash[:error] = I18n.t('checkout.errors.full_session', session_details: current_learning_item.yunoo_title)
+    redirect_to on_error_path and return
+  end
+
+  def session_checkout_has_available_seats
+    SessionHasAvailableSeatsService.call(
+      learning_item_global_id: current_learning_item_id
+    )
+  end
+
   def current_product
-    @current_product ||= Product.find_by(id: checkout_params.first[:product_id])
+    @current_product ||= Product.find_by(id: current_product_id)
+  end
+
+  def current_product_id
+    @current_product_id ||= checkout_params.first[:product_id]
+  end
+
+  def current_learning_item_id
+    @current_learning_item_id ||= checkout_params.first[:learning_item_global_id]
   end
 
   def products
     [{
-      product_id: checkout_params.first[:product_id],
-      learning_item_global_id: checkout_params.first[:learning_item_global_id]
+      product_id: current_product_id,
+      learning_item_global_id: current_learning_item_id
     }]
   end
 
