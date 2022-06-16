@@ -6,8 +6,6 @@ export default class extends Controller {
     currency: String,
   }
 
-
-
   connect() {
     console.log("hello from StimulusJS")
   }

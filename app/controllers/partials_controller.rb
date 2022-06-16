@@ -14,7 +14,6 @@ class PartialsController < ApplicationController
   end
 
   def collaborators
-    binding.pry
     @collaborators ||= organization
                        .collaborators
                        .without_registrations
