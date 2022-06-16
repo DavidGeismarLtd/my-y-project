@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_06_05_093504) do
+ActiveRecord::Schema.define(version: 2022_06_16_213321) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -526,6 +526,7 @@ ActiveRecord::Schema.define(version: 2022_06_05_093504) do
     t.datetime "updated_at", precision: 6, null: false
     t.string "yunoo_name"
     t.string "slug"
+    t.integer "order"
     t.index ["account_id"], name: "index_skills_on_account_id"
     t.index ["lms_data"], name: "index_skills_on_lms_data", using: :gin
     t.index ["slug", "account_id"], name: "index_skills_on_slug_and_account_id", unique: true

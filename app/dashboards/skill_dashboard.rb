@@ -11,7 +11,8 @@ class SkillDashboard < Administrate::BaseDashboard
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
     id: Field::Number,
-    yunoo_name: StringTranslatableField
+    yunoo_name: StringTranslatableField,
+    order: Field::Number
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -21,12 +22,14 @@ class SkillDashboard < Administrate::BaseDashboard
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
     yunoo_name
+    order
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
     yunoo_name
+    order
   ].freeze
 
   # FORM_ATTRIBUTES
@@ -34,6 +37,7 @@ class SkillDashboard < Administrate::BaseDashboard
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
     yunoo_name
+    order
   ].freeze
 
   # COLLECTION_FILTERS

@@ -4,6 +4,7 @@
 #
 #  id         :bigint           not null, primary key
 #  lms_data   :jsonb            not null
+#  order      :integer
 #  slug       :string
 #  yunoo_name :string
 #  created_at :datetime         not null
@@ -28,6 +29,7 @@ class Skill < ApplicationRecord
   acts_as_tenant(:account)
   attr_accessor :skip_yunoo_name_validation
 
+  default_scope { order(order: :asc) }
   has_many :learning_items_skills, dependent: :destroy
   has_one_attached :image, dependent: :detach
   store_accessor :lms_data, :_id, :name, :author, :isMain

@@ -298,6 +298,7 @@ fr:
       first_name: Prénom
       last_name: Nom de famille
     skill:
+      order: Ordre
       yunoo_name: Titre yunoo
     payment_transaction:
       invoice: Facture
