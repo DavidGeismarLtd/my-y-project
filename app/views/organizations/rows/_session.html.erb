@@ -3,14 +3,16 @@
         <div class="ml-3 font-medium">
           <div class="min-w-0 flex-1 md:grid md:grid-cols-1">
             <div>
-                <p class="text-sm font-medium bg-primary-as-text truncate">
-                    <%= I18n.t('views.sessions.from') %> <span
-                        class="text-gray-800">
-                        <%= session_formatted_date(program_session.startDate) %></span>
-                    <%= I18n.t('views.sessions.to') %> <span
-                        class="text-gray-800">
-                        <%= session_formatted_date(program_session.endDate) %></span>
-                </p>
+              <p class="text-sm font-medium bg-primary-as-text truncate">
+                <%= I18n.t('views.sessions.from') %>
+                <span class="text-gray-800">
+                  <%= session_formatted_date(program_session.startDate) %>
+                </span>
+                <%= I18n.t('views.sessions.to') %>
+                <span class="text-gray-800">
+                  <%= session_formatted_date(program_session.endDate) %>
+                </span>
+              </p>
             </div>
           </div>
         </div>
@@ -43,7 +45,7 @@
         <span
           class="truncate bg-primary-as-text <%= @organization.collaborator_registrations_for(program_session).present? ? "collbaborators-enrolled" : nil %>"  data-tippy-content='<ul><%= popover_collaborator_list(program_session) %></ul>'>
           <%= @organization.collaborator_registrations_for(program_session).count %>
-            collaborators enrolled</span>
+            <%= I18n.t('views.organizations.show.rows.collaborators_enrolled') %></span>
     </div>
     <div class="ml-auto py-3.5 pl-3 text-right">
         <button type="button"
@@ -54,19 +56,7 @@
             data-organization-id="<%= params[:id] %>"
             data-learning-item-global-id="<%= program_session.to_global_id.to_s %>"
           >
-            Enroll
+          <%= I18n.t('views.organizations.show.rows.submit') %>
         </button>
     </div>
 </div>
-
-<script type="text/javascript">
-  document.addEventListener("DOMContentLoaded", function (event) {
-    tippy('.collbaborators-enrolled', {
-      // default
-      placement: 'right-start',
-      allowHTML: true,
-      arrow: true,
-      theme: 'light',
-    });
-  })
-</script>

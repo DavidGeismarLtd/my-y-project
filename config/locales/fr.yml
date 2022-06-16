@@ -667,6 +667,54 @@ fr:
   callback_form_submission:
     success: 'Votre message a bien été envoyé à notre équipe, nous reviendrons vers vous rapidement'
   views:
+    organizations:
+      show:
+        hero_banner:
+          title: Apprenez comment utilisez votre pannel d'administration
+          subtitle: Le pannel d'administration vous permet d'assigner vos collaborateurs à des formations
+          welcome: Bienvenue
+          view_tutorial: Découvrir
+        upload_collaborators_list_modal:
+          title: Uploader la liste de vos collaborateurs
+          subtitle: La liste doit respecter le format CSV
+          example_file: Télécharger le fichier d'exemple
+        add_collaborator_modal:
+          title: Ajoutter un collaborateur
+          subtitle: Veuillez renseigner les détails du collborateur
+        tab:
+          collaborators:
+            title: Vos collaborateurs
+            no_collaborator:
+              title: Vous n'avez pas encore ajoutté de collaborateurs
+              subtitle: Veuillez ajoutter des collaborateurs pour continuer
+              add_collaborator: Ajoutter un collaborateur
+              add_collaborators: Ajoutter des collaborateurs (csv)
+            table:
+              header:
+                collaborator: Collaborateur
+                action: Action
+              line:
+                register: Inscrire
+          trainings:
+            title: Vos formations
+        rows:
+          sessions: sessions
+          free_of_charge: Gratuit
+          always_available: Accès libre
+          collaborators_enrolled: Collaborateurs inscrits
+          credits_left: Crédits disponibles
+          submit: Inscrire
+    modal:
+      cancel: Annuler
+      submit: Valider
+      enroll_collaborator_to_learning_items:
+        title: Inscrire un collaborateur à des cours
+        subtitle: Veuillez sélectionner les formations auxquelles vous voulez inscire ce collaborateur
+        submit: Valider
+      enroll_collaborators:
+        title: Inscrire vos collaborateurs à un cours
+        subtitle: Veuillez sélectionner les collaboraeurs que vous souhaitez inscrire à ce cours
+        submit: Valider
     price_recurring_interval:
       short:
         day: jo.

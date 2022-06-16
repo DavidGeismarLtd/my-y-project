@@ -13,7 +13,6 @@ export default class extends Controller {
   }
 
   update(){
-    debugger
     this.totalTarget.textContent = this.humanizedTotal();
   }
 

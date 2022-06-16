@@ -41,6 +41,8 @@ require('./remoteModal')
 require('./enrollCollaboratorModal');
 require('./enrollCollaboratorToLearningItemsModal');
 require('./organizationDashboard');
+require('./remoteModal');
+require('./popup_collaborators');
 
 // const fireEvent = (eventName, details) => {
 //   const myEvent = new CustomEvent(eventName, details);

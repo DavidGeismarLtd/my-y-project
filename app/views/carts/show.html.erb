@@ -21,23 +21,10 @@
     <div class="absolute top-0 left-0 right-0 bottom-0 bg-gradient-to-b from-gradient-start to-gradient-end z-0"></div>
   </section>
   <div class="max-w-2xl mx-auto pb-24 px-4 sm:px-6 lg:max-w-7xl lg:px-8">
-    <%= form_with(
-          model: @cart,
-          url: cart_checkouts_path,
-          local: true,
-          method: :post,
-          html: { data: { controller: "cart", action: "cart-item-removed@window->cart#update", 'cart-currency-value': current_tenant.shop.currency }},
-          class: "mt-12 lg:grid lg:grid-cols-12 lg:gap-x-12 lg:items-start xl:gap-x-16") do |f| %>
-        <section aria-labelledby="cart-heading" class="lg:col-span-7">
-          <h2 id="cart-heading" class="sr-only">Items in your shopping cart</h2>
-            <ul role="list" class="border-t border-b border-gray-200 divide-y divide-gray-200">
-              <% @cart.cart_items.each do |cart_item| %>
-                <%= render "cart_item", cart_item: cart_item, product: cart_item.product, quantity: cart_item.quantity, form: f %>
-              <% end %>
-            </ul>
-        </section>
-      <!-- Order summary -->
-      <%= render 'order_summary', cart: @cart, form: f %>
+    <% if @cart.cart_items.present? %>
+      <%= render 'cart_recap' %>
+    <% else %>
+      <%= render 'empty_cart' %>
     <% end %>
   </div>
 </div>

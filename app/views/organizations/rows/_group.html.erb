@@ -31,7 +31,7 @@
                   d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z" />
           </svg>
           <span class="cursor-pointer truncate bg-primary-as-text <%= @organization.collaborator_registrations_for(learning_item).present? ? "collbaborators-enrolled" : nil %>"  data-tippy-content='<ul><%= popover_collaborator_list(learning_item) %></ul>'><%= @organization.collaborator_registrations_for(learning_item).count %>
-              collaborators enrolled</span>
+              <%= I18n.t('views.organizations.show.rows.collaborators_enrolled') %></span>
       </div>
     </td>
     <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
@@ -42,7 +42,11 @@
                     fill="currentColor" viewBox="0 0 8 8">
                     <circle cx="4" cy="4" r="3" />
                 </svg>
-                <%= credit_count %> credits left
+                <% if credit_count %>
+                  <%= credit_count %> <%= I18n.t('views.organizations.show.rows.credits_left') %>
+                <% else %>
+                  <%= I18n.t('views.organizations.show.rows.free_of_charge') %>
+                <% end %>
             </span>
         </div>
     </td>
@@ -71,7 +75,7 @@
 
             data-learning-item-global-id="<%= learning_item.to_global_id.to_s %>"
             >
-            Enroll
+            <%= I18n.t('views.organizations.show.rows.submit') %>
         </button>
     </td>
 </tr>

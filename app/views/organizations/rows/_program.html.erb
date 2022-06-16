@@ -43,9 +43,9 @@
                     <circle cx="4" cy="4" r="3" />
                 </svg>
                 <% if credit_count %>
-                  <%= credit_count %> credits left
+                  <%= credit_count %> <%= I18n.t('views.organizations.show.rows.credits_left') %>
                 <% else %>
-                  Gratuit
+                  <%= I18n.t('views.organizations.show.rows.free_of_charge') %>
                 <% end %>
             </span>
         </div>
@@ -76,7 +76,7 @@
             data-organization-id="<%= params[:id] %>"
             data-learning-item-global-id="<%= learning_item.to_global_id.to_s %>"
           >
-              Enroll
+            <%= I18n.t('views.organizations.show.rows.submit') %>
           </button>
         <%end %>
     </td>
