@@ -15,7 +15,7 @@ module Admin
           group_ids: resource_params['group_ids']
         }
         requested_resource.assign_attributes(resource_params.except(:group_ids))
-        if requested_resource.save! && requested_resource.update(group_ids_params)
+        if requested_resource.save && requested_resource.update(group_ids_params)
 
           redirect_to(
             [namespace, requested_resource],
