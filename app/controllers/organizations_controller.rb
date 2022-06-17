@@ -4,6 +4,7 @@ class OrganizationsController < ApplicationController
   before_action :set_organization, only: %i[show upload_collaborators]
 
   def new
+    authorize :organization, :new?
     redirect_to root_path if current_user
     @organization = Organization.new
     @organization.build_organization_owner
@@ -11,6 +12,7 @@ class OrganizationsController < ApplicationController
 
   def create
     @organization = Organization.new(organization_params)
+    authorize @organization
     if @organization.save!
       organization_owner = OrganizationOwner.new(
         organization_owner_params.merge(organization_id: @organization.id)
@@ -69,7 +71,7 @@ class OrganizationsController < ApplicationController
   end
 
   def index
-    @organizations = current_user.organizations
+    @organizations = policy_scope(Organization)
   end
 
   def upload_collaborators

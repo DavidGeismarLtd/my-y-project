@@ -608,9 +608,14 @@ fr:
             <p>Pour information, voici l'identifiant Stripe de la transaction %{stripe_checkout_session_id}"
     order_fulfillment:
       confirm:
-        content_html: "<p>Nous avons bien reçu votre paiement et vous remercions pour votre confiance.</p>
-          <p>Vous avez du recevoir vos identifiants pour accéder à notre accadémie en ligne. Si ce n'est pas le cas merci de contacter %{invoice_email} </p>
-          <p>Voici le récapitulatif de vos achats ainsi que votre facture en pièce jointe :</p>"
+        organization_owner:
+          content_html: "<p>Nous avons bien reçu votre paiement et vous remercions pour votre confiance.</p>
+            <p>Vous avez accès à votre espace entreprise, d'où vous pouvez administrer vos apprenants.</p>
+            <p>Voici le récapitulatif de vos achats ainsi que votre facture en pièce jointe :</p>"
+        customer:
+          content_html: "<p>Nous avons bien reçu votre paiement et vous remercions pour votre confiance.</p>
+            <p>Vous avez du recevoir vos identifiants pour accéder à notre accadémie en ligne. Si ce n'est pas le cas merci de contacter %{invoice_email} </p>
+            <p>Voici le récapitulatif de vos achats ainsi que votre facture en pièce jointe :</p>"
     unlock_instructions:
       unlock: 'Unlock my account'
       locked_reason: Votre compte a été bloqué après de trop nombreuses tentatives de connexion
@@ -676,6 +681,10 @@ fr:
   views:
     organizations:
       show:
+        add_collaborator:
+          button: Ajoutter un collaborateur
+        add_collaborators:
+          button: Uploader la liste de vos collaborateurs
         hero_banner:
           title: Apprenez comment utilisez votre pannel d'administration
           subtitle: Le pannel d'administration vous permet d'assigner vos collaborateurs à des formations

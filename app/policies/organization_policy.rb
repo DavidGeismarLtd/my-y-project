@@ -1,7 +1,36 @@
 # frozen_string_literal: true
 
 class OrganizationPolicy < ApplicationPolicy
+  def new?
+    @user.nil?
+  end
+
+  def create?
+    true
+  end
+
   def show?
-    @user.organization_owner? && @user.organization == record
+    @user.admin? || (@user.organization_owner? && @user.organization == record)
+  end
+
+  def index?
+    @user.present?
+  end
+
+  class Scope < OrganizationPolicy
+    attr_reader :user, :scope
+
+    def initialize(user, scope)
+      @user  = user
+      @scope = scope
+    end
+
+    def resolve
+      if @user.organization_owner?
+        @scope.where(user: @user)
+      elsif @user.admin?
+        @scope.all
+      end
+    end
   end
 end

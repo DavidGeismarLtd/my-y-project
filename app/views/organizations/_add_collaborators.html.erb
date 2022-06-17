@@ -17,9 +17,10 @@
         <div class="absolute bottom-0 inset-x-0 bg-gray-50 px-4 py-4 sm:px-6">
             <div class="text-sm">
                 <a href="#" data-target-id='add-collaborator-modal' class="open-modal px-1 font-medium bg-primary-as-text">
-                  Add Collaborator</a>
-                <a href="#" class="open-modal px-1 font-medium bg-primary-as-text" data-target-id='upload-collaborators-list'>Upload
-                    csv list</a>
+                  <%= I18n.t('views.organizations.show.add_collaborator.button') %></a>
+                <a href="#" class="open-modal px-1 font-medium bg-primary-as-text" data-target-id='upload-collaborators-list'>
+                  <%= I18n.t('views.organizations.show.add_collaborators.button') %>
+                </a>
             </div>
         </div>
     </dd>
