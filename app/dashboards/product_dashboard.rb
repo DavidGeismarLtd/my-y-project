@@ -22,9 +22,7 @@ class ProductDashboard < Administrate::BaseDashboard
     stripe_product_name: Field::String,
     stripe_product_description: Field::Text,
     learning_item_type: Field::String,
-    price: PriceField.with_options(
-      searchable: false
-    ),
+    price: Field::Number,
     argument_ids: MultipleSelectField.with_options(
       searchable: false,
       display: :description
