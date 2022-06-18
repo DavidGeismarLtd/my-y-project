@@ -9,7 +9,23 @@ class OrganizationPolicy < ApplicationPolicy
     true
   end
 
+  def index?
+    @user.admin?
+  end
+
+  def register_collaborator_to_learning_items?
+    @user.admin? || (@user.organization_owner? && @user.organization == record)
+  end
+
+  def register_collaborators?
+    @user.admin? || (@user.organization_owner? && @user.organization == record)
+  end
+
   def show?
+    @user.admin? || (@user.organization_owner? && @user.organization == record)
+  end
+
+  def add_budget?
     @user.admin? || (@user.organization_owner? && @user.organization == record)
   end
 

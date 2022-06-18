@@ -1,7 +1,11 @@
 class OrganizationsController < ApplicationController
+  include CheckoutSupport
+  include StripeSupport
   after_action :verify_authorized
   skip_before_action :authenticate_user!, raise: false
-  before_action :set_organization, only: %i[show upload_collaborators]
+  before_action :set_organization,
+                only: %i[register_collaborators register_collaborator_to_learning_items show upload_collaborators
+                         add_budget]
 
   def new
     authorize :organization, :new?
@@ -44,6 +48,7 @@ class OrganizationsController < ApplicationController
   end
 
   def register_collaborator_to_learning_items
+    authorize @organization
     Organizations::RegisterCollaboratorToLearningItemsService.call(
       organization_id: params[:organization_id],
       organization_manager_id: current_user.id,
@@ -57,6 +62,7 @@ class OrganizationsController < ApplicationController
   end
 
   def register_collaborators
+    authorize @organization
     Organizations::RegisterCollaboratorsToLearningItemService.call(
       organization_id: params[:organization_id],
       organization_manager_id: current_user.id,
@@ -71,6 +77,7 @@ class OrganizationsController < ApplicationController
   end
 
   def index
+    authorize :organization, :index?
     @organizations = policy_scope(Organization)
   end
 
@@ -84,7 +91,72 @@ class OrganizationsController < ApplicationController
     end
   end
 
+  def add_budget
+    authorize(@organization)
+    redirect_to_stripe_checkout
+  end
+
   private
+
+  def stripe_session
+    Stripe.api_key = stripe_platform_secret_key(current_tenant)
+    @stripe_session = Stripe::Checkout::Session.create({
+                                                         customer: stripe_customer,
+                                                         customer_update: {
+                                                           name: 'auto',
+                                                           address: 'auto'
+                                                         },
+                                                         billing_address_collection: 'required',
+                                                         payment_method_types: ['card'],
+                                                         line_items: format_items,
+                                                         mode: 'payment',
+                                                         success_url: thank_you_url(host: current_tenant.app_host),
+                                                         cancel_url: organization_url(params[:organization_id],
+                                                                                      host: current_tenant.app_host),
+                                                         locale: current_tenant.default_locale,
+                                                         submit_type: 'pay',
+                                                         payment_intent_data: {
+                                                           application_fee_amount: ApplicationFeeCalculator.call(
+                                                             current_tenant.shop,
+                                                             params[:requested_budget].to_i * 100
+                                                           )
+                                                         },
+                                                         tax_id_collection: {
+                                                           enabled: true
+                                                         },
+                                                         metadata: {
+                                                           user_id: current_user.id,
+                                                           account_id: current_tenant.id,
+                                                           kind: 'budget_addition',
+                                                           organization_id: params[:organization_id],
+                                                           requested_budget: params[:requested_budget].to_i * 100
+                                                         }
+                                                       },
+                                                       { stripe_account: current_tenant.stripe_account['id'] })
+  end
+
+  def stripe_customer
+    StripeFindOrCreateCustomerService.new(current_user).perform
+  end
+
+  def format_items
+    [
+      {
+        price_data: {
+          currency: current_tenant.shop.currency,
+          product_data: {
+            name: I18n.t(
+              'partners.credits_checkout.product_denomination',
+              requested_budget: params[:requested_budget].to_i * 100,
+              account_name: current_tenant.human_name
+            )
+          },
+          unit_amount: params[:requested_budget].to_i * 100
+        },
+        quantity: 1
+      }
+    ]
+  end
 
   def set_organization
     @organization ||= Organization.find(params[:id] || params[:organization_id])

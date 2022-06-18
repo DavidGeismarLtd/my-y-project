@@ -21,7 +21,7 @@ class PartialsController < ApplicationController
                          organization
                            .collaborators
                            .without_registration_to_learning_item(learning_item)
-                       ).joins(:registrations).distinct
+                       ).distinct
   end
 
   private

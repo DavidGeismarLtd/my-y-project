@@ -18,24 +18,16 @@ module Organizations
       @learning_item_global_id = learning_item_global_id
       @product_id = product_id
       @organization_id = organization_id
+      super()
     end
 
     def call
       ActiveRecord::Base.transaction do
-        registration = Registration.new(
-          registration_params
-        )
-        registration.access_status = 'granted'
-        registration.granted_at = DateTime.now
-        if registration.save! && valid_organization_credit
-          valid_organization_credit.update!(
-            status: 'used',
-            used_at: Time.now
-          )
-        end
-        registration.add_user_to_learning_item_on_lms
+        process_registration!
       end
-    rescue ActiveRecord::RecordInvalid, Exceptions::FindOrCreateCollaboratorOn360ServiceError, Exceptions::InsufficientCreditErrorForOperation,
+    rescue ActiveRecord::RecordInvalid,
+           Exceptions::FindOrCreateCollaboratorOn360ServiceError,
+           Exceptions::InsufficientCreditOrBudgetErrorForOperation,
            Exceptions::RegisterLearnerToLearningItemError => e
       raise RegisterCollaboratorToLearningItemError.new(
         e.message,
@@ -47,14 +39,16 @@ module Organizations
 
     private
 
-    # if valid_organization_credit is nil
-    # it means the product is free
-    def valid_organization_credit
-      @valid_organization_credit ||= FetchValidCreditService.call(
-        product_id: @product_id,
-        organization_id: @organization_id,
-        collaborator_id: @collaborator_id,
-        learning_item_global_id: @learning_item_global_id
+    def process_registration!
+      registration.access_status = 'granted'
+      registration.granted_at = DateTime.now
+      registration.save!
+      registration.add_user_to_learning_item_on_lms
+    end
+
+    def registration
+      @registration ||= Registration.new(
+        registration_params
       )
     end
 
@@ -75,9 +69,19 @@ module Organizations
         account: collaborator.account,
         user: collaborator,
         learning_item: learning_item,
-        product: product,
-        organization_credit: valid_organization_credit
-      }
+        product: product
+      }.merge(
+        consideration_for_operation
+      )
+    end
+
+    def consideration_for_operation
+      FetchConsiderationForOperationService.call(
+        product_id: @product_id,
+        organization_id: @organization_id,
+        learning_item_global_id: @learning_item_global_id,
+        collaborator_id: @collaborator_id
+      )
     end
   end
 end

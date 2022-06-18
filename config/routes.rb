@@ -84,6 +84,7 @@ Rails.application.routes.draw do
   resources :customers, only: [:destroy, :edit, :update]
   resources :tickets, only: :create
   resources :organizations, only: [:new, :create, :show, :index] do
+    post 'add-budget', to: 'organizations#add_budget', as: :add_budget
     post 'add-collaborators', to: 'organizations#upload_collaborators',as: :add_collaborators
     post '/register-collaborators', to: 'organizations#register_collaborators', as: :register_collaborators
     post '/register-collaborator-to-learning-items', to: 'organizations#register_collaborator_to_learning_items', as: :register_collaborator_to_learning_items

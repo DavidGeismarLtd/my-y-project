@@ -14,4 +14,12 @@ module OrganizationHelper
 
     end
   end
+
+  def credit_budget_info_on_product(organization, product)
+    return nil if product.stripe_checkout_mode_free?
+
+    valid_credit_for_product_count = organization.valid_credits_for(product).count
+
+    return valid_credit_for_product_count unless valid_credit_for_product_count.zero?
+  end
 end

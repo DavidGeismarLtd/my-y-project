@@ -20,5 +20,6 @@ class TrainingBudgetTransaction < ApplicationRecord
   acts_as_tenant(:account)
   belongs_to :account
   belongs_to :organization
-  belongs_to :payment_transaction
+  belongs_to :payment_transaction, optional: true
+  has_one :registration
 end

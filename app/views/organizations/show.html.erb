@@ -2,7 +2,11 @@
     <div class="px-5 mx-auto container">
         <%= render 'hero_banner' %>
         <section class="report-card mt-10">
-          <%= render 'add_collaborators' %>
+          <div class="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <%= render 'add_collaborators' %>
+            <%= render 'add_budget' %>
+          </div>
+
         </section>
         <section class="dash-data mt-10">
             <div data-controller="tabs" class="col-span-1 bg-white rounded-lg shadow divide-y divide-gray-200">
@@ -29,5 +33,7 @@
 </div>
 
 <%= render 'organizations/modals/enroll_collaborator_to_learning_items' %>
+
+<%= render 'organizations/modals/add_budget' %>
 
 <%= render 'organizations/modals/enroll_collaborators_to_learning_item' %>

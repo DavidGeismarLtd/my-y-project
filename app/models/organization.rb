@@ -54,6 +54,18 @@ class Organization < ApplicationRecord
     )
   end
 
+  def valid_credits_for(product)
+    valid_credits.where(product: product)
+  end
+
+  def training_budget_total_cents
+    training_budget_transactions.sum(:total_cents)
+  end
+
+  def training_budget_total
+    training_budget_total_cents / 100.0
+  end
+
   # def organization_accesses
   #   ActiveRecord::Associations::CollectionProxy.new(
   #     klass: OrganizationAccess,

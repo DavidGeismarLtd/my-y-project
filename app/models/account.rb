@@ -136,6 +136,11 @@ class Account < ApplicationRecord
       is_premium?
   end
 
+  # def stripe_platform_secret_key
+  #   env_var = stripe_payment_mode_test? ? 'STRIPE_PLATFORM_TEST_SECRET_KEY' : 'STRIPE_PLATFORM_SECRET_KEY'
+  #   ENV.fetch(env_var)
+  # end
+
   def active_plan
     plans_subscriptions.active&.first&.plan
   end

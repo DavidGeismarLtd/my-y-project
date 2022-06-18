@@ -1,5 +1,5 @@
 module Exceptions
-  class InsufficientCreditErrorForOperation < StandardError
+  class InsufficientCreditOrBudgetErrorForOperation < StandardError
     attr_accessor :collaborator, :learning_item, :product
 
     def initialize(message = nil, collaborator, learning_item)
