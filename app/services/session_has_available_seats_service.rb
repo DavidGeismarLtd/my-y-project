@@ -6,11 +6,11 @@ class SessionHasAvailableSeatsService < ApplicationService
   def call
     return true unless learning_item.is_a?(Session)
 
-    available_seats = learning_item.available_seats?
+    learning_item.available_seats?
 
-    learning_item.update(full: available_seats)
+    learning_item.update(full: learning_item.fully_booked_on_lms?)
 
-    available_seats
+    !learning_item.reload.full
   end
 
   def learning_item

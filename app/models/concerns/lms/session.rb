@@ -26,7 +26,7 @@ module Lms
         .retrieve_program_session_users(_id)
     end
 
-    def fully_booked_from_lms?
+    def fully_booked_on_lms?
       session_from_lms = get_from_360
       return false unless session_from_lms.hasUserLimit
 
@@ -36,7 +36,7 @@ module Lms
     end
 
     def available_seats?
-      !fully_booked_from_lms?
+      !fully_booked_on_lms?
     end
 
     class_methods do

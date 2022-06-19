@@ -23,10 +23,10 @@ class DirectCheckoutsController < ApplicationController
   private
 
   def run_session_checks
-    unless session_checkout_has_available_seats
-      flash[:error] = I18n.t('checkout.errors.full_session', session_details: current_learning_item.yunoo_title)
-      redirect_to on_error_path and return
-    end
+    return if session_checkout_has_available_seats
+
+    flash[:error] = I18n.t('checkout.errors.full_session', session_details: current_learning_item.yunoo_title)
+    redirect_to on_error_path and return
   end
 
   def session_checkout_has_available_seats

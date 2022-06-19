@@ -6,13 +6,15 @@ class PartialsController < ApplicationController
 
   def sessions_modal
     future_sessions.map do |session|
-      session.update(full: session.fully_booked_from_lms?)
+      session.update(
+        full: session.fully_booked_on_lms?
+      )
     end
   end
 
   def future_sessions_with_available_seats
     @future_sessions_with_available_seats ||= future_sessions.map do |session|
-      session.update(full: session.fully_booked_from_lms?)
+      session.update(full: session.fully_booked_on_lms?)
       session unless session.full
     end.compact
   end

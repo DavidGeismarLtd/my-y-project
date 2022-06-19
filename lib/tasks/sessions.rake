@@ -8,7 +8,7 @@ namespace :sessions do
       if product.program && program.session_subscription_mode_selectable?
         program.sessions_with_future_end_date.each do |session|
           session.update(
-            full: session.fully_booked_from_lms?
+            full: session.fully_booked_on_lms?
           )
         end
       end
