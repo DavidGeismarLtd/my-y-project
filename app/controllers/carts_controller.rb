@@ -10,7 +10,7 @@ class CartsController < ApplicationController
       if cart_includes_product(checkout_params[:product_id])
         flash[:error] = I18n.t(
           'checkout.errors.cart_already_includes_item',
-          session_details: session.yunoo_title
+          session_details: product.yunoo_title
         )
       else
         add_item_to_session
@@ -22,7 +22,7 @@ class CartsController < ApplicationController
     else
       flash[:error] = I18n.t(
         'checkout.errors.full_session',
-        session_details: session.yunoo_title
+        session_details: product.yunoo_title
       )
     end
     @items_count = cart.count

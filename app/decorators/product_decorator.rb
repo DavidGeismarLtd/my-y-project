@@ -130,8 +130,12 @@ class ProductDecorator < Draper::Decorator
 
     h.content_tag(
       :button,
-      class: "open-modal select-session-open btn btn-primary w-full #{klasses}",
-      data: { target_id: 'select-session-modal' }
+      class: "select-session-open btn btn-primary w-full #{klasses}",
+      data: {
+        modal_param_program_id: program.id,
+        modal_remote_url: h.sessions_modal_path,
+        modal_param_product_id: id
+      }
     ) do
       I18n.t('views.programs.show.session_selectable_cta')
     end

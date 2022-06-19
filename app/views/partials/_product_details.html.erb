@@ -1,0 +1,35 @@
+<div class="bg-gray-100 rounded-lg border-0">
+
+  <div class="p-5">
+
+      <ul role="list" class="-my-4 divide-y divide-gray-200">
+          <li
+              class="md:flex sm:items-center sm:justify-between items-center py-4 space-x-3">
+              <div class="sm:flex sm:space-x-3 text-left">
+                  <div class="flex-shrink-0">
+                      <%= image_tag(
+                       product.image_cover_url_with_fallbacks(
+                         height: 256,
+                         quality: 'auto',
+                         crop: 'scale'
+                       ), class: "h-14 w-14 rounded") %>
+                  </div>
+                  <div class="min-w-0">
+                      <div class="min-w-0 ">
+                          <p
+                              class="text-sm font-medium text-black">
+                              <%= product.yunoo_title %></p>
+                          <p
+                              class="flex items-center text-sm text-gray-500">
+                              <span>
+                                <%= product.short_description %>
+                              </span>
+                          </p>
+                      </div>
+                  </div>
+              </div>
+          </li>
+      </ul>
+  </div>
+
+</div>

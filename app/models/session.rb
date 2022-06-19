@@ -5,7 +5,7 @@
 # Table name: sessions
 #
 #  id         :bigint           not null, primary key
-#  full       :boolean          default(FALSE)
+#  full       :boolean          default(TRUE)
 #  lms_data   :jsonb            not null
 #  created_at :datetime         not null
 #  updated_at :datetime         not null
