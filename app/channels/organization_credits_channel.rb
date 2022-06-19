@@ -1,6 +1,6 @@
 class OrganizationCreditsChannel < ApplicationCable::Channel
   def subscribed
-    stream_from "organization_credits:#{params[:organization_id]}"
+    stream_from 'organization_credits_channel'
   end
 
   def unsubscribed

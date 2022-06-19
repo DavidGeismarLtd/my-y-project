@@ -9,6 +9,7 @@
 #  order                            :integer
 #  price_cents                      :integer          default(0), not null
 #  price_recurring_interval         :string
+#  price_without_tax_cents          :integer
 #  publication_status               :string           default("draft")
 #  ranking_percentage               :integer
 #  stripe_checkout_mode             :string           default("payment")
@@ -20,6 +21,7 @@
 #  account_id                       :bigint
 #  learning_item_id                 :integer
 #  stripe_price_id                  :string
+#  stripe_price_without_tax_id      :string
 #  stripe_product_id                :string
 #
 # Indexes

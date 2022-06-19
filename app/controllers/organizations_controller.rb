@@ -47,7 +47,7 @@ class OrganizationsController < ApplicationController
 
   def register_collaborator_to_learning_items
     authorize @organization
-    Organizations::RegisterCollaboratorToLearningItemsService.call(
+    Organizations::RegisterCollaboratorToLearningItemsJob.perform_later(
       organization_id: params[:organization_id],
       organization_manager_id: current_user.id,
       collaborator_id: register_collaborator_to_learning_items_params[:collaborator_id],
