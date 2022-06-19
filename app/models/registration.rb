@@ -74,15 +74,15 @@ class Registration < ApplicationRecord
 
   # TODO: store the result of this call in db for debug
   # {"status"=>"unable to invite user using this email"}
-  def add_user_to_session
+  def add_user_to_session_on_lms
     lms_client.add_user_to_session(
       session._id,
       ERB::Util.url_encode(user.lms_email)
     )
   end
 
-  def add_user_to_group
-    lms_client.add_user_to_session(
+  def add_user_to_group_on_lms
+    lms_client.add_user_to_group(
       group._id,
       ERB::Util.url_encode(user.lms_email)
     )
@@ -96,12 +96,12 @@ class Registration < ApplicationRecord
     )
   end
 
-  def add_user_to_learning_item
+  def add_user_to_learning_item_on_lms
     case learning_item_type
     when 'Group'
-      add_user_to_group
+      add_user_to_group_on_lms
     when 'Session'
-      add_user_to_session
+      add_user_to_session_on_lms
     end
   end
 

@@ -12,10 +12,14 @@ class LmsItemRegistrationService < ApplicationService
   end
 
   def call
-    Registration.create!(
-      registration_params
-    ).tap do |registration|
-      registration.grant_access
+    ActiveRecord::Base.transaction do
+      registration = Registration.new(
+        registration_params
+      )
+      registration.access_status = 'granted'
+      registration.granted_at = DateTime.now
+      registration.save!
+      registration.add_user_to_learning_item_on_lms
     end
   end
 

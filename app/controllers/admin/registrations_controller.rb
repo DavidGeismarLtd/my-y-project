@@ -17,8 +17,8 @@ module Admin
           resource.user.find_or_create_on_360(resource.account.default_locale,
                                               resource.session.all_group_automations)
         end
-        resource.add_user_to_session
-        resource.add_user_to_group
+        resource.add_user_to_session_on_lms
+        resource.add_user_to_group_on_lms
         redirect_to(
           [namespace, resource],
           notice: translate_with_resource('create.success')
