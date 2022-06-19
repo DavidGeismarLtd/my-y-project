@@ -38,10 +38,6 @@ module Lms
     def available_seats?
       !fully_booked_on_lms?
     end
-    demo.sessions.select do |session|
-      session.fully_booked_on_lms?
-    rescue StandardError
-    end
     class_methods do
       def import_from_360(account_id = nil)
         ActsAsTenant.current_tenant = tenant(account_id) if account_id
