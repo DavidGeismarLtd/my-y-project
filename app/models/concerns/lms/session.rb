@@ -14,7 +14,7 @@ module Lms
       "#{lms_base_url}session/#{_id}/home"
     end
 
-    def get_from_360
+    def get_from_lms
       account
         .lms_client
         .get_session(_id)
@@ -27,18 +27,21 @@ module Lms
     end
 
     def fully_booked_on_lms?
-      session_from_lms = get_from_360
+      session_from_lms = get_from_lms
       return false unless session_from_lms.hasUserLimit
 
       return false unless session_from_lms.userLimit
 
-      learners_from_lms.count > session_from_lms.userLimit
+      learners_from_lms.count >= session_from_lms.userLimit
     end
 
     def available_seats?
       !fully_booked_on_lms?
     end
-
+    demo.sessions.select do |session|
+      session.fully_booked_on_lms?
+    rescue StandardError
+    end
     class_methods do
       def import_from_360(account_id = nil)
         ActsAsTenant.current_tenant = tenant(account_id) if account_id
