@@ -33,7 +33,7 @@ class Collaborator::Import
 
   def process!
     @imported_count = 0
-    CSV.foreach(import_job.csv_file.url, headers: true, header_converters: :symbol, col_sep: ';') do |row|
+    CSV.parse(csv_uri, headers: true, header_converters: :symbol, col_sep: ';') do |row|
       @row = row.to_h
       # deleting what we dont handle
       @row.except!(nil, :role)
@@ -67,6 +67,10 @@ class Collaborator::Import
         handle_error(e)
       end
     end
+  end
+
+  def csv_uri
+    URI.parse(import_job.csv_file.url).read
   end
 
   def import_job

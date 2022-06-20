@@ -42,8 +42,17 @@ module Organizations
 
     def broadcast!
       if registration.persisted?
-        ActionCable.server.broadcast 'organization_channel',
-                                     budget_spent_cents: registration&.training_budget_transaction&.total_cents
+        OrganizationChannel.broadcast_to(
+          organization,
+          budget_spent_cents: registration&.training_budget_transaction&.total_cents
+        )
+
+        OrganizationChannel.broadcast_to(
+          Organization.first,
+          budget_spent_cents: Registration.last&.training_budget_transaction&.total_cents
+        )
+        # ActionCable.server.broadcast 'organization_channel_1',
+        #                              budget_spent_cents: Registration.last&.training_budget_transaction&.total_cents
       end
     end
 
@@ -58,6 +67,10 @@ module Organizations
       @registration ||= Registration.new(
         registration_params
       )
+    end
+
+    def organization
+      @organization ||= Organization.find(@organization_id)
     end
 
     def product

@@ -1,6 +1,7 @@
 class OrganizationChannel < ApplicationCable::Channel
   def subscribed
-    stream_from 'organization_channel'
+    organization = Organization.find(params[:organization_id])
+    stream_from organization
   end
 
   def unsubscribed
