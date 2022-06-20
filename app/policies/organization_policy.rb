@@ -13,6 +13,10 @@ class OrganizationPolicy < ApplicationPolicy
     @user.admin?
   end
 
+  def upload_collaborators?
+    @user.admin? || (@user.organization_owner? && @user.organization == record)
+  end
+
   def register_collaborator_to_learning_items?
     @user.admin? || (@user.organization_owner? && @user.organization == record)
   end

@@ -78,12 +78,22 @@ class OrganizationsController < ApplicationController
   end
 
   def upload_collaborators
-    @import_collaborators = Collaborator::Import.new collaborator_import_param.merge!(organization_id: @organization.id)
-    if @import_collaborators.save
+    authorize @organization
+    import_job = current_user.import_jobs.build(
+      csv_file: collaborator_import_param[:file],
+      organization: @organization
+    )
+
+    if import_job.save
+      Organizations::CsvCollaboratorsImportJob.perform_later(
+        import_job.id,
+        @organization.id
+      )
       redirect_to organization_path(@organization),
-                  notice: "Imported #{@import_collaborators.imported_count} collaborators"
+                  success: 'We are currently processing your file, please reload your page in a few moments to see collaborators'
     else
-      redirect_to organization_path(@organization), notice: @import_collaborators.errors.full_messages.join(', ')
+      redirect_to organization_path(@organization),
+                  notice: 'An error happened importing your file, please try again later'
     end
   end
 

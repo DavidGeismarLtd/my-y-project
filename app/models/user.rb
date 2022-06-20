@@ -62,6 +62,7 @@ class User < ApplicationRecord
     request_keys: %i[subdomain domain]
   )
   has_many :registrations, dependent: :destroy
+  has_many :import_jobs, dependent: :destroy
   scope :without_registrations, -> { where.missing(:registrations) }
   scope :without_registration_to_learning_item, lambda { |learning_item|
     where.not(

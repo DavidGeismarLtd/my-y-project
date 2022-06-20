@@ -274,6 +274,16 @@ ActiveRecord::Schema.define(version: 2022_08_14_141559) do
     t.index ["lms_id", "account_id"], name: "index_groups_on_lms_id_and_account_id", unique: true
   end
 
+  create_table "import_jobs", force: :cascade do |t|
+    t.string "status"
+    t.bigint "organization_id", null: false
+    t.bigint "user_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["organization_id"], name: "index_import_jobs_on_organization_id"
+    t.index ["user_id"], name: "index_import_jobs_on_user_id"
+  end
+
   create_table "invoice_items", force: :cascade do |t|
     t.string "description"
     t.integer "amount_subtotal_cents"
@@ -768,6 +778,8 @@ ActiveRecord::Schema.define(version: 2022_08_14_141559) do
   add_foreign_key "group_items", "accounts"
   add_foreign_key "group_items", "groups"
   add_foreign_key "groups", "accounts"
+  add_foreign_key "import_jobs", "organizations"
+  add_foreign_key "import_jobs", "users"
   add_foreign_key "invoice_items", "invoices"
   add_foreign_key "invoices", "accounts"
   add_foreign_key "invoices", "payment_transactions"

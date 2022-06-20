@@ -24,6 +24,7 @@ class Organization < ApplicationRecord
   has_many :organization_managers
   has_many :organization_credits
   has_many :organizations_users
+  has_many :import_jobs
   has_many :users, through: :organizations_users
   has_many :valid_credits, -> { where(status: 'valid') }, class_name: 'OrganizationCredit'
   has_many :collaborators, lambda {
