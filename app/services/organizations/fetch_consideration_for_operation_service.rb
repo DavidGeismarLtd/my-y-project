@@ -42,6 +42,7 @@ module Organizations
 
     def valid_organization_credit
       @valid_organization_credit ||= OrganizationCredit.find_by(
+        account: organization.account,
         organization_id: @organization_id,
         status: 'valid',
         product_id: @product_id
@@ -51,7 +52,8 @@ module Organizations
     def training_budget_transaction
       TrainingBudgetTransaction.create!(
         total_cents: - product.price_cents,
-        organization: organization
+        organization: organization,
+        account: organization.account
       )
     end
 

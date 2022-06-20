@@ -193,22 +193,6 @@ ActiveRecord::Schema.define(version: 2022_08_14_141559) do
     t.index ["account_id"], name: "index_custom_fields_on_account_id"
   end
 
-  create_table "customer_billing_details", force: :cascade do |t|
-    t.bigint "user_id", null: false
-    t.string "name"
-    t.string "tax_type"
-    t.string "tax_data"
-    t.text "city"
-    t.text "country"
-    t.text "line_1"
-    t.text "line_2"
-    t.string "postal_code"
-    t.string "state"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-    t.index ["user_id"], name: "index_customer_billing_details_on_user_id"
-  end
-
   create_table "editable_fields", force: :cascade do |t|
     t.string "label"
     t.string "kind"
@@ -772,7 +756,6 @@ ActiveRecord::Schema.define(version: 2022_08_14_141559) do
   add_foreign_key "billing_details", "accounts"
   add_foreign_key "courses_programs", "courses"
   add_foreign_key "courses_programs", "programs"
-  add_foreign_key "customer_billing_details", "users"
   add_foreign_key "editable_fields", "accounts"
   add_foreign_key "editable_fields", "pages"
   add_foreign_key "frequently_asked_questions", "accounts"

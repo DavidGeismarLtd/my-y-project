@@ -48,11 +48,10 @@ class OrganizationsController < ApplicationController
   def register_collaborator_to_learning_items
     authorize @organization
     Organizations::RegisterCollaboratorToLearningItemsJob.perform_later(
-      organization_id: params[:organization_id],
-      organization_manager_id: current_user.id,
-      collaborator_id: register_collaborator_to_learning_items_params[:collaborator_id],
-      learning_item_global_product_ids: register_collaborator_to_learning_items_params[:learning_item_global_product_ids],
-      locale: I18n.locale
+      params[:organization_id],
+      current_user.id,
+      register_collaborator_to_learning_items_params[:collaborator_id],
+      register_collaborator_to_learning_items_params[:learning_item_global_product_ids]
     )
 
     flash[:notice] = I18n.t('organizations_controller.register_collaborator_to_learning_items.notice_message')
@@ -61,13 +60,12 @@ class OrganizationsController < ApplicationController
 
   def register_collaborators
     authorize @organization
-    Organizations::RegisterCollaboratorsToLearningItemService.call(
-      organization_id: params[:organization_id],
-      organization_manager_id: current_user.id,
-      collaborator_ids: register_collaborator_params[:collaborator_ids],
-      product_id: register_collaborator_params[:product_id],
-      learning_item_global_id: register_collaborator_params[:learning_item_global_id],
-      locale: I18n.locale
+    Organizations::RegisterCollaboratorsToLearningItemJob.perform_later(
+      params[:organization_id],
+      current_user.id,
+      register_collaborator_params[:collaborator_ids],
+      register_collaborator_params[:product_id],
+      register_collaborator_params[:learning_item_global_id]
     )
 
     flash[:notice] = I18n.t('organizations_controller.register_collaborators_to_learning_item.notice_message')
