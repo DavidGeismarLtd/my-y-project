@@ -746,6 +746,8 @@ fr:
           not_received_confirmation_email: Vous n'avez pas reçu d'email de confirmation ?
           login: Se connecter
     sessions:
+      available_seats: Encore %{available_seats_count} places disponibles
+      unlimited_seats: Places illimitées
       from: Du
       to: au
     terms_and_conditions: Conditions Générales

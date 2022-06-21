@@ -4,19 +4,12 @@ class PartialsController < ApplicationController
   skip_before_action :authenticate_user!
   layout false
 
-  def sessions_modal
-    future_sessions.map do |session|
-      session.update(
-        full: session.fully_booked_on_lms?
-      )
-    end
-  end
+  def sessions_modal; end
 
   def future_sessions_with_available_seats
-    @future_sessions_with_available_seats ||= future_sessions.map do |session|
-      session.update(full: session.fully_booked_on_lms?)
-      session unless session.full
-    end.compact
+    @future_sessions_with_available_seats ||= Sessions::RetrieveAvailableSessionsForProgram.call(
+      program_id: params[:program_id]
+    )
   end
 
   def future_sessions
