@@ -6,6 +6,8 @@ class PartialsController < ApplicationController
 
   def sessions_modal; end
 
+  private
+
   def future_sessions_with_available_seats
     @future_sessions_with_available_seats ||= Sessions::RetrieveAvailableSessionsForProgram.call(
       program_id: params[:program_id]
@@ -16,19 +18,7 @@ class PartialsController < ApplicationController
     @future_sessions ||= program.sessions_with_future_end_date.first(5)
   end
 
-  def program
-    @program ||= Program.find(params[:program_id])
-  end
-
   def product
     @product ||= Product.find(params[:product_id]).decorate
-  end
-
-  def learning_item
-    @learning_item ||= GlobalID::Locator.locate(params[:learning_item_global_id])
-  end
-
-  def organization
-    @organization ||= Organization.find(params[:organization_id])
   end
 end
