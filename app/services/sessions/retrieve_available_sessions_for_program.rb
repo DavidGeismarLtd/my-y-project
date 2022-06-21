@@ -1,6 +1,9 @@
 module Sessions
   class RetrieveAvailableSessionsForProgram < ApplicationService
-    def initialize(program_id:, limit: 5)
+    # if we need to deal with offset
+    # background job
+    #
+    def initialize(program_id:, limit: 5, offset: 0)
       @program_id = program_id
       @limit = limit
     end
@@ -26,8 +29,14 @@ module Sessions
 
     private
 
+    # def future_session_full
+    #   @future_sessions ||= program.sessions_with_future_end_date.where(full: false).first(@limit)
+    # end
+
     def future_sessions
-      @future_sessions ||= program.sessions_with_future_end_date.first(@limit)
+      # pass offset and limit
+      # .all
+      @future_sessions ||= program.sessions_with_future_end_date.first(10)
     end
 
     def program

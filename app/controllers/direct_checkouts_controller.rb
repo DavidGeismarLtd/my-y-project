@@ -1,5 +1,8 @@
+# booking system
+#
 class DirectCheckoutsController < ApplicationController
   include CheckoutSupport
+  rescue_from Learning360::ApiResponseError, with: :handle_360_api_error, only: :create
 
   def create
     authorize :checkout, :create?
@@ -65,6 +68,11 @@ class DirectCheckoutsController < ApplicationController
       products: products,
       payment_transaction_id: nil
     )
+  end
+
+  def handle_360_api_error
+    flash[:error] = 'An error happened'
+    redirect_to on_error_path
   end
 
   def checkout_params

@@ -1,5 +1,6 @@
 class PartialsController < ApplicationController
   helper_method :future_sessions_with_available_seats, :product
+  # no problem because only post / no get
   skip_before_action :verify_authenticity_token
   skip_before_action :authenticate_user!
   layout false
