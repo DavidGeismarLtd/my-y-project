@@ -79,7 +79,8 @@ module StripeProductSupport
     {
       unit_amount: price_cents,
       currency: account.shop.currency,
-      product: stripe_product_id
+      product: stripe_product_id,
+      tax_behavior: 'inclusive'
     }
   end
 

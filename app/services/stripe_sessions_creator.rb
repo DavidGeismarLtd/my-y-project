@@ -40,6 +40,9 @@ class StripeSessionsCreator
       allow_promotion_codes: true,
       tax_id_collection: {
         enabled: true
+      },
+      automatic_tax: {
+        enabled: true
       }
     }
   end
@@ -105,7 +108,6 @@ class StripeSessionsCreator
   def build_stripe_item(product)
     {
       price: product.stripe_price_id,
-      dynamic_tax_rates: dynamic_tax_rates,
       quantity: 1
     }
   end
@@ -157,12 +159,5 @@ class StripeSessionsCreator
     cart_items.reduce(0) do |total, item|
       total + (item[:product].price_cents * 1)
     end
-  end
-
-  def dynamic_tax_rates
-    Stripe::TaxRate.list(
-      { active: true },
-      { stripe_account: @account.stripe_account['id'] }
-    )['data'].map { |tax_rate| tax_rate['id'] }
   end
 end
