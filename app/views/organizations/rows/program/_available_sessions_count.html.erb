@@ -1,0 +1,13 @@
+<p class="mb-1 flex items-center text-sm text-gray-500">
+  <%= svg_icon(name: "session", classes: "h-5 w-5", stroke: 'black') %>
+  <% if program.session_subscription_mode_selectable? %>
+    <span class="truncate">
+      <%= program.sessions_with_future_end_date.count %>
+        <%= I18n.t('views.organizations.show.rows.sessions') %>
+    </span>
+  <% elsif program.open_for_registrations_session %>
+    <span class="truncate">
+      <%= I18n.t('views.organizations.show.rows.always_available') %>
+    </span>
+  <% end %>
+</p>

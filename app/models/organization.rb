@@ -4,6 +4,7 @@
 #
 #  id                    :bigint           not null, primary key
 #  learners_count        :string
+#  manage_with_budget    :boolean          default(FALSE)
 #  message               :text
 #  name                  :string
 #  phone                 :string

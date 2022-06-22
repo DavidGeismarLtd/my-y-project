@@ -685,7 +685,15 @@ fr:
   callback_form_submission:
     success: 'Votre message a bien été envoyé à notre équipe, nous reviendrons vers vous rapidement'
   views:
+    search:
+      label: Rechercher
+      collaborators:
+        placeholder: Rechercher des collaborateurs
+      trainings:
+        placeholder: Rechercher des formations
     organizations:
+      collaborator_list:
+        title: Collaborateurs éligibles à cette formation
       show:
         budget:
           available_budget: Budget disponible
@@ -889,10 +897,13 @@ fr:
         frequently_asked_questions: Questions fréquentes
         testimonials: Ce qu'en disent nos apprenants
         download_course_program_pdf: Télécharger le programme de formation
+        train_collaborators: Former vos collaborateurs
         program_duration:
           hours: '%{hours} h.'
           minutes: '%{minutes} min'
         indicative_price: Ce prix est indicatif et peut varier en fonction des différentes sessions proposées
+        select_quantity:
+          label: Sélectionner le nombre de collaborateurs que vous souhaitez former
         select_session:
           no_available_sessions: Pas de sessions disponible pour le moment
           subtitle: Veuillez selectionner une session

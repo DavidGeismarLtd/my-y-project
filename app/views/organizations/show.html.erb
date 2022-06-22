@@ -1,39 +1,26 @@
 <div class="pt-10 pb-10" id="organization-wrapper" data-organization-id="<%= @organization.id %>">
-    <div class="px-5 mx-auto container">
-        <%= render 'hero_banner' %>
-        <section class="report-card mt-10">
-          <div class="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            <%= render 'add_collaborators' %>
-            <%= render 'add_budget' %>
-          </div>
-
-        </section>
-        <section class="dash-data mt-10">
-            <div data-controller="tabs" class="col-span-1 bg-white rounded-lg shadow divide-y divide-gray-200">
-                <div class="block">
-                    <div class="border-b border-gray-200 pt-5">
-                        <nav class="relative flex" data-tabs-toggle="#tabContents" role="tablist">
-                            <a href="#1" data-tabs-target="tab" data-action="click->tabs#change"
-                                class="border-transparent text-gray-500 min-w-0 flex-1 overflow-hidden hover:bg-gray-50 focus:z-10 py-4 text-center border-b-2 font-medium text-sm"
-                                role="tab" aria-controls="sessions"> <%= I18n.t('views.organizations.show.tab.trainings.title') %> (<%= @product_credit_counts.count %>)</a>
-                            <a href="#1" data-tabs-target="tab" data-action="click->tabs#change"
-                                class="border-transparent text-gray-500 hover:text-gray-700 min-w-0 flex-1 overflow-hidden hover:bg-gray-50 py-4 focus:z-10 1 text-center border-b-2 font-medium text-sm"
-                                role="tab" aria-controls="employees"> <%= I18n.t('views.organizations.show.tab.collaborators.title') %> (<%= @organization.collaborators.count %>) </a>
-                        </nav>
-                    </div>
-                </div>
-
-                <div class="flex flex-col mx-auto lg\:px-8 sm:px-6 lg:px-8 gap-1" id="tabContents">
-                    <%= render "organizations/tabs/learning_items" %>
-                    <%= render "organizations/tabs/collaborators" %>
-                </div>
-            </div>
-        </section>
-    </div>
+  <div class="px-5 mx-auto container">
+    <%= render 'hero_banner' %>
+    <section class="report-card mt-10">
+      <div class="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <%= render 'add_collaborators' %>
+        <% if @organization.training_budget_transactions.present? %>
+          <%= render 'add_budget' %>
+        <% end %>
+      </div>
+    </section>
+    <section class="dash-data mt-10">
+      <div data-controller="tabs" class="col-span-1 bg-white rounded-lg shadow divide-y divide-gray-200">
+        <%= render "organizations/tabs/header" %>
+        <div class="flex flex-col mx-auto lg\:px-8 sm:px-6 lg:px-8 gap-1" id="tabContents">
+          <%= render "organizations/tabs/learning_items" %>
+          <%= render "organizations/tabs/collaborators" %>
+        </div>
+      </div>
+    </section>
+  </div>
 </div>
 
 <%= render 'organizations/modals/enroll_collaborator_to_learning_items' %>
-
-<%= render 'organizations/modals/add_budget' %>
 
 <%= render 'organizations/modals/enroll_collaborators_to_learning_item' %>

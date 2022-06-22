@@ -12,6 +12,9 @@
                     product: product,
                     learning_item: product.learning_item,
                     credit_count: credit_budget_info_on_product(organization, product),
+                    form: false,
+                    enroll_button: true,
+                    collaborator: nil,
                     free: product.stripe_checkout_mode_free?
                   ) %>
               <% end %>
@@ -22,6 +25,9 @@
                     "/organizations/rows/#{product.learning_item_type.underscore}",
                     product: product,
                     learning_item: product.learning_item,
+                    form: false,
+                    collaborator: nil,
+                    enroll_button: true,
                     free: true,
                     credit_count: nil
                   ) %>
@@ -32,6 +38,9 @@
                     "/organizations/rows/#{product.learning_item_type.underscore}",
                     product: product,
                     learning_item: product.learning_item,
+                    form: false,
+                    collaborator: nil,
+                    enroll_button: true,
                     credit_count: credit_count,
                     free: false
                     ) %>

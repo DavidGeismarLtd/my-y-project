@@ -7,12 +7,13 @@
               <% if organization.training_budget_total.positive? %>
                 <% Product.publication_status_published.each do |product| %>
                   <%= render(
-                      "/organizations/modals/learning_items/#{product.learning_item_type.underscore}",
+                      "partials/learning_items/#{product.learning_item_type.underscore}",
                       product: product,
                       learning_item: product.learning_item,
                       credit_count: nil,
                       form: form,
                       collaborator: collaborator,
+                      enroll_button: false,
                       free: product.stripe_checkout_mode_free?
                     ) %>
                 <% end %>
@@ -20,11 +21,12 @@
                 <!-- free products -->
                 <% Product.publication_status_published.stripe_checkout_mode_free.each do |product| %>
                   <%= render(
-                      "/organizations/modals/learning_items/#{product.learning_item_type.underscore}",
+                      "partials/learning_items/#{product.learning_item_type.underscore}",
                       product: product,
                       learning_item: product.learning_item,
                       credit_count: nil,
                       form: form,
+                      enroll_button: false,
                       collaborator: collaborator,
                       free: true
                     ) %>
@@ -32,11 +34,12 @@
                 <!-- accessible products -->
                 <% product_credit_counts.each do |product, credit_count| %>
                     <%= render(
-                        "/organizations/modals/learning_items/#{product.learning_item_type.underscore}",
+                        "/partials/learning_items/#{product.learning_item_type.underscore}",
                         product: product,
                         learning_item: product.learning_item,
                         credit_count: credit_count,
                         form: form,
+                        enroll_button: false,
                         collaborator: collaborator,
                         free: false
                       ) %>

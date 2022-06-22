@@ -1,0 +1,14 @@
+<% if product.program.open_for_registrations_session %>
+  <% unless product.program.session_subscription_mode_unique? && collaborator.registered_for_learning_item?(product.program.open_for_registrations_session) %>
+    <%= render(
+          'organizations/rows/program',
+          learning_item: product.program,
+          form: form,
+          collaborator: collaborator,
+          product: product,
+          credit_count: credit_count,
+          enroll_button: enroll_button,
+          free: free
+        ) %>
+  <% end %>
+<% end %>

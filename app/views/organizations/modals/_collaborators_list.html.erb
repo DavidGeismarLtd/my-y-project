@@ -1,11 +1,13 @@
 <div class="mt-8">
     <div class="md:flex sm:items-center">
       <div class="sm:flex-auto">
-          <h1 class="text-xl font-semibold text-gray-900">All collaborators</h1>
+          <h1 class="text-xl font-semibold text-gray-900">
+            <%= I18n.t('views.organizations.collaborator_list.title') %>
+          </h1>
       </div>
       <div class="mt-4 sm:mt-0 sm:ml-16 sm:flex-none">
         <div class="mt-3 sm:mt-0 sm:ml-4">
-            <label for="desktop-search-candidate" class="sr-only">Search</label>
+            <label for="desktop-search-collaborators" class="sr-only"><%= I18n.t('views.search.label') %></label>
             <div class="flex rounded-md shadow-sm">
               <div
                 data-controller="search"
@@ -22,7 +24,7 @@
                   name="desktop-search-candidate"
                   id="desktop-search-candidate"
                   class="p-2 border focus:ring-indigo-500 focus:border-indigo-500 w-full rounded-none rounded-l-md pl-10 sm:block sm:text-sm border-gray-300"
-                  placeholder="Search candidates"
+                  placeholder="<%= I18n.t('views.search.collaborators.placeholder') %>"
                   data-action='input->search#filter'
                   data-search-target="query"
                   >
