@@ -10,9 +10,9 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   # which determines how the attribute is displayed
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
-    learning_api_key: Field::String,
-    learning_company_id: Field::String,
-    learning_sso_secret: Field::String,
+    learning_api_key: Field::Password,
+    learning_company_id: Field::Password,
+    learning_sso_secret: Field::Password,
     lms_base_url: Field::String,
     account_owner: Field::String,
     maintenance_mode: Field::Boolean,
