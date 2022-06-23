@@ -1,7 +1,7 @@
 import { Controller } from '@hotwired/stimulus';
 import Rails from '@rails/ujs';
 export default class extends Controller {
-  static targets = ["total"]
+  static targets = ["total", "form"]
   static values = {
     currency: String,
   }
@@ -12,6 +12,7 @@ export default class extends Controller {
 
   update(){
     this.totalTarget.textContent = this.humanizedTotal();
+    Rails.fire(this.formTarget, 'submit')
   }
 
   currencyMapping() {

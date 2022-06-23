@@ -14,7 +14,7 @@ class OrganizationDashboard < Administrate::BaseDashboard
     phone: Field::String,
     organization_owner: Field::BelongsTo,
     organization_collaborators: Field::HasMany,
-    # organization_accesses: Field::HasMany,
+    organization_credits: Field::HasMany,
     training_budget_transactions: Field::HasMany,
     collaborators: Field::HasMany
   }.freeze
@@ -34,6 +34,7 @@ class OrganizationDashboard < Administrate::BaseDashboard
     name
     phone
     organization_owner
+    organization_credits
     collaborators
     training_budget_transactions
   ].freeze

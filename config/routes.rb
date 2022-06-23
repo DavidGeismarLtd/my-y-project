@@ -42,6 +42,7 @@ Rails.application.routes.draw do
     resources :arguments
     resources :testimonials
     resources :frequently_asked_questions
+    resources :organization_credits
     resources :learning_items_skills, only: [:show, :edit, :update]
     resources :tickets
     resources :customers

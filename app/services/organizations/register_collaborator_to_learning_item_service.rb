@@ -41,19 +41,12 @@ module Organizations
     private
 
     def broadcast!
-      if registration.persisted?
-        OrganizationChannel.broadcast_to(
-          organization,
-          budget_spent_cents: registration&.training_budget_transaction&.total_cents
-        )
+      return unless registration.persisted? && registration.training_budget_transaction
 
-        OrganizationChannel.broadcast_to(
-          Organization.first,
-          budget_spent_cents: Registration.last&.training_budget_transaction&.total_cents
-        )
-        # ActionCable.server.broadcast 'organization_channel_1',
-        #                              budget_spent_cents: Registration.last&.training_budget_transaction&.total_cents
-      end
+      OrganizationChannel.broadcast_to(
+        organization,
+        budget_spent_cents: registration.training_budget_transaction.total_cents
+      )
     end
 
     def process_registration!

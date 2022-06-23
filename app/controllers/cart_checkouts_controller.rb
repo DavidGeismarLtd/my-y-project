@@ -3,6 +3,12 @@ class CartCheckoutsController < ApplicationController
 
   def create
     authorize :checkout, :create?
+    # binding.pry
+    # if request.xhr?
+    #   binding.pry
+    #   session["cart_#{current_tenant.id}"] = session_cart_params
+    #   return render :head, :200
+    # end
     case checkout.current_step
     when :sign_up
       store_user_location!

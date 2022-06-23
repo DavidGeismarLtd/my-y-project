@@ -1,5 +1,4 @@
 import { Controller } from '@hotwired/stimulus';
-import Rails from '@rails/ujs';
 export default class extends Controller {
   static targets = ["totalPrice", "quantity", "element"]
 
@@ -20,6 +19,7 @@ export default class extends Controller {
     const event = new CustomEvent('cart-item-removed');
     window.dispatchEvent(event)
   }
+
   update(){
     this.totalPriceTarget.textContent = this.humanizedTotal();
     this.totalValue = this.totalCents();

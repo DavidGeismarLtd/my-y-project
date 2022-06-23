@@ -3,7 +3,7 @@ import consumer from "./consumer"
 document.addEventListener("DOMContentLoaded", function (event) {
   // fetch organization id
   const organizationID = document.getElementById("organization-wrapper").dataset.organizationId
-  debugger
+  
   consumer.subscriptions.create({
     channel: "OrganizationChannel",
     organization_id: organizationID
@@ -12,7 +12,6 @@ document.addEventListener("DOMContentLoaded", function (event) {
       console.log('connected')
     },
     received(data) {
-      alert("hey")
       const budgetSpentCents = parseInt(data['budget_spent_cents'])
       const budgetSpentUnit = budgetSpentCents / 100.0
       const trainingBudgetTotal = document.getElementById('training-budget-total')

@@ -22,7 +22,9 @@
   <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
     <%= render 'organizations/rows/product/skills', product: product %>
   </td>
-  <td class='px-2'>
-    <%= render 'organizations/rows/product/enroll_collaborators_button', product: product, learning_item: learning_item, organization_id: params[:id] %>
-  </td>
+  <% if enroll_button %>
+    <td class='px-2'>
+      <%= render 'organizations/rows/product/enroll_collaborators_button', product: product, learning_item: learning_item, organization_id: params[:id] %>
+    </td>
+  <% end %>
 </tr>

@@ -1,4 +1,19 @@
 en:
+  organizations_controller:
+  register_collaborators_to_learning_item:
+    notice_message: Vos assignations ont été envoyées, vérifiez vos emails pour le récapitulatif.
+  register_collaborator_to_learning_items:
+    notice_message: Vos assignations ont été envoyées, vérifiez vos emails pour le récapitulatif.
+register_collaborators_mailer:
+  recap:
+    not_created: Les collaborateurs suivants n'ont pas pu être inscrits aux formations
+    not_registered_header:
+      collaborator: Collaborateurs
+      learning_item: Formations
+      error: Message d'erreur
+  banner:
+    training_teams: Vous souhaitez former vos équipes. Par ici pour créer un
+    organization_account: Compte Entreprise
   banner:
     training_teams: Training a team ? This way to create a
     organization_account: Enterprise Account
