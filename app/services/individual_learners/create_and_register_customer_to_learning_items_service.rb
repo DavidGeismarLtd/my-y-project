@@ -1,4 +1,5 @@
 module IndividualLearners
+  # product_learning_items = { product_id:, learning_item_id:}
   class CreateAndRegisterCustomerToLearningItemsService < ApplicationService
     def initialize(
       customer_id:,
@@ -15,7 +16,7 @@ module IndividualLearners
     def call
       LmsUserCreationService.call(
         user_id: @customer_id,
-        groups: groups,
+        group_ids: group_ids,
         locale: @locale
       )
       RegisterCustomerToLearningItemsService.call(
@@ -27,8 +28,8 @@ module IndividualLearners
 
     private
 
-    def groups
-      @groups ||= FindGroupAutomationsService.call(learning_item_global_ids: learning_item_global_ids)
+    def group_ids
+      @group_ids ||= FindGroupIdsAutomationsService.call(learning_item_global_ids: learning_item_global_ids)
     end
 
     def learning_item_global_ids

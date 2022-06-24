@@ -1,4 +1,4 @@
-class FindGroupAutomationsService < ApplicationService
+class FindGroupIdsAutomationsService < ApplicationService
   def initialize(learning_item_global_ids: [])
     @learning_item_global_ids = learning_item_global_ids
   end
@@ -14,7 +14,7 @@ class FindGroupAutomationsService < ApplicationService
       end
     end
 
-    groups.flatten.uniq
+    groups.flatten.uniq.pluck(:id)
   end
 
   def learning_items

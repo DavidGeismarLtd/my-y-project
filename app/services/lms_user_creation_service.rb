@@ -16,6 +16,10 @@ class LmsUserCreationService < ApplicationService
 
   private
 
+  def groups
+    @groups = Group.find(@group_ids)
+  end
+
   def user_attributes
     {
       lang: locale,

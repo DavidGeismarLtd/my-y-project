@@ -14,7 +14,7 @@ module Organizations
     def call
       ::LmsUserCreationService.call(
         user_id: @collaborator_id,
-        groups: groups,
+        group_ids: group_ids,
         locale: @locale
       )
       RegisterCollaboratorToLearningItemService.call(
@@ -27,8 +27,8 @@ module Organizations
 
     private
 
-    def groups
-      @groups ||= FindGroupAutomationsService.call(learning_item_global_ids: [@learning_item_global_id])
+    def group_ids
+      @group_ids ||= FindGroupIdsAutomationsService.call(learning_item_global_ids: [@learning_item_global_id])
     end
 
     def collaborator
