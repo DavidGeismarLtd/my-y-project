@@ -1,5 +1,6 @@
 module Organizations
   class CreditsCreationService < ApplicationService
+    # products_learning_items [{product_id:, learning_item_global_id}]
     def initialize(
       organization_manager_id:,
       products_learning_items:,
