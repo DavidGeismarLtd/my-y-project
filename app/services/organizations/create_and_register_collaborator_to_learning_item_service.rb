@@ -5,6 +5,7 @@ module Organizations
       @collaborator_id = collaborator_id
       @product_id = product_id
       @learning_item_global_id = learning_item_global_id
+      @locale = locale
       @product_learning_item = [{
         learning_item_global_id: learning_item_global_id,
         product_id: product_id
