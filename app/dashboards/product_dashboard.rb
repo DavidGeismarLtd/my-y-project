@@ -22,7 +22,7 @@ class ProductDashboard < Administrate::BaseDashboard
     stripe_product_name: Field::String,
     stripe_product_description: Field::Text,
     learning_item_type: Field::String,
-    price: Field::Number,
+    price_cents: Field::Number,
     argument_ids: MultipleSelectField.with_options(
       searchable: false,
       display: :description
@@ -68,7 +68,7 @@ class ProductDashboard < Administrate::BaseDashboard
     order
     learning_item
     stripe_checkout_mode
-    price
+    price_cents
     publication_status
   ].freeze
 
@@ -96,7 +96,7 @@ class ProductDashboard < Administrate::BaseDashboard
     stripe_price_id
     stripe_checkout_mode
     price_recurring_interval
-    price
+    price_cents
     publication_status
     only_show_in_available_languages
   ].freeze
@@ -108,7 +108,7 @@ class ProductDashboard < Administrate::BaseDashboard
     learning_item
     publication_status
     stripe_checkout_mode
-    price
+    price_cents
     price_recurring_interval
     image_cover
     yunoo_title

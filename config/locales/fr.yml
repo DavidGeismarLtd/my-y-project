@@ -346,7 +346,7 @@ fr:
       user_deactivation_period_in_days: Désactivation de l'utilisateur après n jours
       price: Prix (en unité)
       deprecated: Obsolète
-      price_cents: Prix
+      price_cents: Prix TTC (en centimes)
       price_currency: Devise
       stripe_checkout_mode: Modèle économique
       price_recurring_intervals:

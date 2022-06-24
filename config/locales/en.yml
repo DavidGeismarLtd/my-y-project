@@ -264,6 +264,7 @@ en:
       yunoo_title: Yunoo title
       preview_video_url: Video Preview (URL embedded youtube)
     product:
+      price_cents: Price tax included (in cents)
       price: Price (in units)
       deprecated: Deprecated
       price_currency: Currency
