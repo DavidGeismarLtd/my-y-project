@@ -1,13 +1,13 @@
 module Organizations
   class CreditsCreationService < ApplicationService
-    # products_learning_items [{product_id:, learning_item_global_id}]
+    # products_learning_items [{product_id:, learning_item_global_id, quantity:}]
     def initialize(
-      organization_manager_id:,
+      organization_owner_id:,
       products_learning_items:,
       locale:,
       payment_transaction_id:
     )
-      @organization_manager_id = organization_manager_id
+      @organization_owner_id = organization_owner_id
       @products_learning_items = products_learning_items
       @locale = locale
       @payment_transaction_id = payment_transaction_id
@@ -26,18 +26,18 @@ module Organizations
 
     def organization_credit_params(product_id)
       {
-        account_id: organization_manager.account.id,
-        user_id: organization_manager.id,
+        account_id: organization_owner.account.id,
+        user_id: organization_owner.id,
         product_id: product_id,
         payment_transaction_id: @payment_transaction_id,
-        organization_id: organization_manager.organization.id,
+        organization_id: organization_owner.organization.id,
         created_at: Time.now,
         updated_at: Time.now
       }
     end
 
-    def organization_manager
-      @organization_manager ||= User.find(@organization_manager_id)
+    def organization_owner
+      @organization_owner ||= User.find(@organization_owner_id)
     end
   end
 end

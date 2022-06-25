@@ -26,9 +26,9 @@ class OrderFulfillment < ApplicationService
     end
 
     # only organization_owner can buy
-    if @user.organization_owner?
-      OrganizationCreditsCreationService.call(
-        organization_manager: user,
+    if user.organization_owner?
+      Organizations::CreditsCreationService.call(
+        organization_owner: user,
         products_learning_items: products_learning_items,
         locale: user_locale,
         payment_transaction: payment_transaction
