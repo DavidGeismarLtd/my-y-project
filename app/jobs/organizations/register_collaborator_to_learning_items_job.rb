@@ -6,7 +6,7 @@ module Organizations
     def perform(organization_id, user_id, collaborator_id, learning_item_global_product_ids)
       Organizations::RegisterCollaboratorToLearningItemsService.call(
         organization_id: organization_id,
-        organization_manager_id: user_id,
+        organization_owner_id: user_id,
         collaborator_id: collaborator_id,
         learning_item_global_product_ids: learning_item_global_product_ids,
         locale: I18n.locale

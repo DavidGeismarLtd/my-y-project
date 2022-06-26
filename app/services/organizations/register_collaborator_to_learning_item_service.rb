@@ -1,17 +1,6 @@
 # frozen_string_literal: true
 
 module Organizations
-  class RegisterCollaboratorToLearningItemError < StandardError
-    attr_accessor :collaborator, :learning_item
-
-    def initialize(msg = 'An error happened', collaborator, learning_item, product)
-      @collaborator = collaborator
-      @learning_item = learning_item
-      @product = product
-      super(msg)
-    end
-  end
-
   class RegisterCollaboratorToLearningItemService < ApplicationService
     def initialize(collaborator_id:, learning_item_global_id:, product_id:, organization_id:)
       @collaborator_id = collaborator_id

@@ -86,8 +86,7 @@ class StripeSessionsCreator
   end
 
   def find_or_create_stripe_customer
-    find_or_create_service = StripeFindOrCreateCustomerService.new(@user)
-    find_or_create_service.perform
+    StripeFindOrCreateCustomerService.call(@user)
   end
 
   def cart_items

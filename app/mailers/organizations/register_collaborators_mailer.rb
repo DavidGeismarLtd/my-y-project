@@ -3,10 +3,10 @@ module Organizations
     include MailerHelper
     def recap
       @errors = params[:errors]
-      @organization_manager = params[:organization_manager]
+      @organization_owner = params[:organization_owner]
       logger.info 'sending organization recap employees mailer...'
       mail(
-        to: @organization_manager.email,
+        to: @organization_owner.email,
         subject: I18n.t('register_collaborators_mailer.subject')
       )
     end

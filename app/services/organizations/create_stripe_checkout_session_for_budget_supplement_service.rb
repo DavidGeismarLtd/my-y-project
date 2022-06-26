@@ -11,7 +11,7 @@ module Organizations
     end
 
     def stripe_customer
-      StripeFindOrCreateCustomerService.new(@user).perform
+      StripeFindOrCreateCustomerService.call(@user)
     end
 
     def call

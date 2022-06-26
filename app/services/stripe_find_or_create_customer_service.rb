@@ -1,4 +1,4 @@
-class StripeFindOrCreateCustomerService
+class StripeFindOrCreateCustomerService < ApplicationService
   include StripeSupport
 
   def initialize(user)
@@ -7,7 +7,7 @@ class StripeFindOrCreateCustomerService
     @account = @user.account
   end
 
-  def perform
+  def call
     if @user.stripe_id.present?
       stripe_customer = Stripe::Customer.retrieve(
         @user.stripe_id,

@@ -1,8 +1,8 @@
 module Organizations
   class RegisterCollaboratorsToLearningItemService < ApplicationService
-    def initialize(organization_id:, organization_manager_id:, collaborator_ids:, product_id:, learning_item_global_id:, locale: 'fr')
+    def initialize(organization_id:, organization_owner_id:, collaborator_ids:, product_id:, learning_item_global_id:, locale: 'fr')
       @organization_id = organization_id
-      @organization_manager_id = organization_manager_id
+      @organization_owner_id = organization_owner_id
       @collaborator_ids = collaborator_ids
       @product_id = product_id
       @learning_item_global_id = learning_item_global_id
@@ -25,13 +25,13 @@ module Organizations
 
     def send_recap_email
       Organizations::RegisterCollaboratorsMailer.with(
-        organization_manager: organization_manager,
+        organization_owner: organization_owner,
         errors: @errors
       ).recap.deliver
     end
 
     def organization_manager
-      @organization_manager ||= User.find(@organization_manager_id)
+      @organization_manager ||= User.find(@organization_owner_id)
     end
   end
 end
