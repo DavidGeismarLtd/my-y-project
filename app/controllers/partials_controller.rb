@@ -10,13 +10,11 @@ class PartialsController < ApplicationController
   private
 
   def future_sessions_with_available_seats
-    @future_sessions_with_available_seats ||= Sessions::RetrieveAvailableSessionsForProgram.call(
-      program_id: params[:program_id]
-    )
+    @future_sessions_with_available_seats ||= program.sessions_with_future_end_date.available_seats
   end
 
-  def future_sessions
-    @future_sessions ||= program.sessions_with_future_end_date.first(5)
+  def program
+    @program ||= product.program
   end
 
   def product

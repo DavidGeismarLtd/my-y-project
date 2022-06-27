@@ -4,13 +4,14 @@
 #
 # Table name: sessions
 #
-#  id         :bigint           not null, primary key
-#  full       :boolean          default(TRUE)
-#  lms_data   :jsonb            not null
-#  created_at :datetime         not null
-#  updated_at :datetime         not null
-#  account_id :bigint           not null
-#  program_id :bigint           not null
+#  id                    :bigint           not null, primary key
+#  available_seats_count :integer
+#  full                  :boolean          default(TRUE)
+#  lms_data              :jsonb            not null
+#  created_at            :datetime         not null
+#  updated_at            :datetime         not null
+#  account_id            :bigint           not null
+#  program_id            :bigint           not null
 #
 # Indexes
 #
