@@ -1,4 +1,4 @@
 # frozen_string_literal: true
 
-class CollaboratorPolicy < ApplicationPolicy
+class CollaboratorPolicy < EnterpriseFeaturesPolicy
 end

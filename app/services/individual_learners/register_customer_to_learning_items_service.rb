@@ -18,8 +18,8 @@ module IndividualLearners
         )
         next unless product.user_deactivation_period_in_days
 
-        user.account.lms_client.update_user(
-          user.learning_360_id,
+        customer.account.lms_client.update_user(
+          customer.learning_360_id,
           toDeactivateAt: deactivation_date(product)
         )
       end

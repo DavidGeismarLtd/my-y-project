@@ -1,4 +1,4 @@
 # frozen_string_literal: true
 
-class TrainingBudgetTransactionPolicy < ApplicationPolicy
+class TrainingBudgetTransactionPolicy < EnterpriseFeaturesPolicy
 end

@@ -1,9 +1,16 @@
 require 'rails_helper'
 
-RSpec.describe Organizations::CreateAndRegisterCollaboratorToLearningItemService do
-  let(:collaborator_id) { 1 }
+RSpec.describe IndividualLearners::CreateAndRegisterCustomerToLearningItemsService do
+  let(:customer_id) { 1 }
   let(:locale) { 'fr' }
   let(:product_id) { 2 }
+  let(:payment_transaction_id) { 1 }
+  let(:product_learning_items) do
+    [{
+      learning_item_global_id: learning_item_global_id,
+      product_id: product_id
+    }]
+  end
   let(:learning_item_global_id) { 'gid://yunoo/Program/63' }
   let(:organization_id) { 1 }
   let(:group_ids) do
@@ -11,21 +18,18 @@ RSpec.describe Organizations::CreateAndRegisterCollaboratorToLearningItemService
   end
 
   subject do
-    Organizations::CreateAndRegisterCollaboratorToLearningItemService.call(
-      organization_id: organization_id,
-      collaborator_id: collaborator_id,
-      product_id: product_id,
-      learning_item_global_id: learning_item_global_id,
-      locale: locale
+    IndividualLearners::CreateAndRegisterCustomerToLearningItemsService.call(
+      customer_id: customer_id,
+      product_learning_items: product_learning_items,
+      payment_transaction_id: payment_transaction_id,
+      locale: 'fr'
     )
   end
 
   def mock_register_collaborator_service
-    allow(Organizations::RegisterCollaboratorToLearningItemService).to receive(:call).with(
-      collaborator_id: 1,
-      product_id: 2,
-      learning_item_global_id: 'gid://yunoo/Program/63',
-      organization_id: 1
+    allow(IndividualLearners::RegisterCollaboratorToLearningItemService).to receive(:call).with(
+      product_learning_items: product_learning_items,
+      payment_transaction_id: payment_transaction_id
     ).and_return(nil)
   end
 
@@ -72,11 +76,10 @@ RSpec.describe Organizations::CreateAndRegisterCollaboratorToLearningItemService
   it 'calls RegisterCustomerToLearningItemsService' do
     mock_find_group_automation_service([])
     mock_lms_user_registration_service
-    expect(Organizations::RegisterCollaboratorToLearningItemService).to receive(:call).with(
-      collaborator_id: 1,
-      product_id: 2,
-      learning_item_global_id: 'gid://yunoo/Program/63',
-      organization_id: 1
+    expect(IndividualLearners::RegisterCustomerToLearningItemsService).to receive(:call).with(
+      customer_id: 1,
+      product_learning_items: product_learning_items,
+      payment_transaction_id: payment_transaction_id
     ).and_return(nil)
     subject
   end

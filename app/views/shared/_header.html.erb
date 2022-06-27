@@ -26,8 +26,16 @@
       <!-- only desktop -->
       <div class="hidden lg:flex justify-around items-center">
         <% if current_user&.admin?%>
-          <%= link_to I18n.t('menu.admin.organizations'), organizations_path, class: "btn btn-secondary btn-sm max-w-xxs" %>
-          <%= link_to I18n.t('menu.admin_space'), admin_root_path, class: "btn btn-primary  btn-sm max-w-xxs" %>
+          <%= link_to(
+              I18n.t('menu.admin.organizations'),
+              organizations_path,
+              class: "btn btn-secondary btn-sm max-w-xxs"
+            ) if enterprise_features_available %>
+          <%= link_to(
+              I18n.t('menu.admin_space'),
+              admin_root_path,
+              class: "btn btn-primary  btn-sm max-w-xxs"
+            ) %>
         <% end %>
         <% if current_user&.organization_manager? %>
           <%= link_to(
@@ -59,8 +67,16 @@
               <%= render partial: 'shared/dropdown', locals: { partial_id: "account-items", items: account_items } %>
             </div>
           <% else %>
-            <%= link_to I18n.t('menu.sign_up_business'), new_organization_path, class: 'rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary ml-4' %>
-            <%= link_to I18n.t('menu.sign_up'), new_user_registration_path, class: 'rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary ml-4' %>
+            <%= link_to(
+                I18n.t('menu.sign_up_business'),
+                new_organization_path,
+                class: 'rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary ml-4'
+              ) if enterprise_features_available %>
+            <%= link_to(
+                I18n.t('menu.sign_up'),
+                new_user_registration_path,
+                class: 'rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary ml-4'
+              ) %>
           <% end %>
 
           <%= link_to cart_path, class: 'ml-4' do %>

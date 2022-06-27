@@ -19,6 +19,7 @@ class ApplicationController < ActionController::Base
   before_action :authenticate_user!, except: :switch_locale
   helper_method :skills, :languages
   helper :masquerades_url
+  helper_method :enterprise_features_available
 
   def after_sign_in_path_for(resource)
     if resource.manager? || resource.account_owner?
@@ -99,6 +100,11 @@ class ApplicationController < ActionController::Base
   def set_currency
     ActsAsTenant.current_tenant&.shops&.first&.currency
   end
+
+  def enterprise_features_available
+    @enterprise_features_available ||= current_tenant.has_enterprise_features
+  end
+
 
   def skills
     @skills ||= Skill.visible_in_published_products

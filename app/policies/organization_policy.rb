@@ -1,40 +1,47 @@
 # frozen_string_literal: true
 
-class OrganizationPolicy < ApplicationPolicy
+class OrganizationPolicy < EnterpriseFeaturesPolicy
   def new?
-    @user.nil?
+    super() && @user.nil?
   end
 
   def create?
-    true
+    super() && true
   end
 
   def index?
-    @user.admin?
+    super() && @user.admin?
   end
 
   def upload_collaborators?
-    @user.admin? || (@user.organization_owner? && @user.organization == record)
+    super() && (@user.admin? ||
+      (@user.organization_owner? && @user.organization == record)
+               )
   end
 
   def register_collaborator_to_learning_items?
-    @user.admin? || (@user.organization_owner? && @user.organization == record)
+    super() && (@user.admin? ||
+      (@user.organization_owner? && @user.organization == record)
+               )
   end
 
   def register_collaborators?
-    @user.admin? || (@user.organization_owner? && @user.organization == record)
+    super() && (@user.admin? ||
+      (@user.organization_owner? && @user.organization == record))
   end
 
   def show?
-    @user.admin? || (@user.organization_owner? && @user.organization == record)
+    super() && (@user.admin? ||
+      (@user.organization_owner? && @user.organization == record))
   end
 
   def add_budget?
-    @user.admin? || (@user.organization_owner? && @user.organization == record)
+    super() && (@user.admin? ||
+      (@user.organization_owner? && @user.organization == record))
   end
 
   def index?
-    @user.present?
+    super() && @user.present?
   end
 
   class Scope < OrganizationPolicy

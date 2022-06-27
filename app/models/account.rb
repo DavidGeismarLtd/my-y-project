@@ -89,6 +89,10 @@ class Account < ApplicationRecord
     end
   end
 
+  def has_enterprise_features
+    app_options.pluck(:name).include?('enterprise')
+  end
+
   def account_owner_email
     account_owner.email
   end

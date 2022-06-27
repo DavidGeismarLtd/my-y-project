@@ -1,4 +1,4 @@
 # frozen_string_literal: true
 
-class OrganizationCreditPolicy < ApplicationPolicy
+class OrganizationCreditPolicy < EnterpriseFeaturesPolicy
 end
