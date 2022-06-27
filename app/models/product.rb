@@ -93,16 +93,6 @@ class Product < ApplicationRecord
     learning_item.categories_for_gtm
   end
 
-  def self.published_available_languages_cached(tenant)
-    data = Rails.cache.fetch(default_cache_key) if tenant
-    if data.blank?
-      data = Language.in_published_products(tenant)
-      Rails.cache.write(default_cache_key, data) if tenant
-    end
-
-    data
-  end
-
   def self.present_stripe_checkout_modes_select
     stripe_checkout_modes.map do |k, _v|
       Translator.new(k) do |k|
@@ -119,20 +109,6 @@ class Product < ApplicationRecord
     end
   end
 
-  # registration should only be associated to a session or a group
-  # but product can also be associated to Program
-  def learning_item_for_registration
-    return learning_item unless program
-
-    program.open_for_registrations_session
-  end
-
-  # Override again the to_param method to provide conditional support for friendly id
-  def to_param
-    # the expression (id && id.to_s) is the original active record implementation
-    ::FriendlyId::Disabler.disabled? ? (id && id.to_s) : super
-  end
-
   def yunoo_title_with_default
     return yunoo_title if yunoo_title.present?
 
@@ -141,24 +117,6 @@ class Product < ApplicationRecord
     return session.program.name if session
   end
 
-  def self.published_available_languages_cached(tenant)
-    data = Rails.cache.fetch(default_cache_key) if tenant
-    if data.blank?
-      data = Language.in_published_products(tenant)
-      Rails.cache.write(default_cache_key, data) if tenant
-    end
-
-    data
-  end
-
-  # registration should only be associated to a session or a group
-  # but product can also be associated to Program
-  def learning_item_for_registration
-    return learning_item unless program
-
-    program.open_for_registrations_session
-  end
-
   # Override again the to_param method to provide conditional support for friendly id
   def to_param
     # the expression (id && id.to_s) is the original active record implementation
@@ -173,14 +131,6 @@ class Product < ApplicationRecord
     end
 
     data
-  end
-
-  # registration should only be associated to a session or a group
-  # but product can also be associated to Program
-  def learning_item_for_registration
-    return learning_item unless program
-
-    program.open_for_registrations_session
   end
 
   def learning_item_global_id
@@ -214,11 +164,5 @@ class Product < ApplicationRecord
         quantity: 1
       }
     ]
-  end
-
-  # Override again the to_param method to provide conditional support for friendly id
-  def to_param
-    # the expression (id && id.to_s) is the original active record implementation
-    ::FriendlyId::Disabler.disabled? ? (id && id.to_s) : super
   end
 end
