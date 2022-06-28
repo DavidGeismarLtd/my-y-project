@@ -3,6 +3,7 @@ class EmbeddedVideoValidator < ActiveModel::Validator
   VIDEO_ATTRIBUTES = %i[
     preview_video_url
     header_video
+    main_video
   ].freeze
   def validate(record)
     validate_preview_video_format(record, video_attributes(record))
