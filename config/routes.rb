@@ -32,6 +32,7 @@ Rails.application.routes.draw do
     end
     resources :languages, except: :index
     resources :sessions, except: :index
+    resources :testimonials
     resources :groups, except: [:create, :new, :destroy]
     resources :courses_programs, except: :index
     resources :group_items, except: :index

@@ -23,7 +23,9 @@ class ProductDashboard < Administrate::BaseDashboard
     stripe_product_name: Field::String,
     stripe_product_description: Field::Text,
     learning_item_type: Field::String,
-    price_cents: Field::Number,
+    price: PriceField.with_options(
+      searchable: false
+    ),
     argument_ids: MultipleSelectField.with_options(
       searchable: false,
       display: :description
@@ -46,7 +48,7 @@ class ProductDashboard < Administrate::BaseDashboard
     og_description: TextTranslatableField.with_options(searchable: false),
     seo_title: StringTranslatableField.with_options(searchable: false),
     languages: Field::HasMany,
-    # header_video: StringTranslatableField.with_options(searchable: false),
+    header_video: StringTranslatableField.with_options(searchable: false),
     yunoo_title: StringTranslatableField.with_options(searchable: false),
     publication_status: ImprovedSelectField.with_options(
       collection: Product.present_publication_status_select
@@ -70,7 +72,7 @@ class ProductDashboard < Administrate::BaseDashboard
     order
     learning_item
     stripe_checkout_mode
-    price_cents
+    price
     publication_status
   ].freeze
 
@@ -101,7 +103,7 @@ class ProductDashboard < Administrate::BaseDashboard
     stripe_price_id
     stripe_checkout_mode
     price_recurring_interval
-    price_cents
+    price
     publication_status
     only_show_in_available_languages
   ].freeze
@@ -113,7 +115,7 @@ class ProductDashboard < Administrate::BaseDashboard
     learning_item
     publication_status
     stripe_checkout_mode
-    price_cents
+    price
     price_recurring_interval
     image_cover
     course_program_pdf
