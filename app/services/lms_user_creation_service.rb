@@ -17,7 +17,8 @@ class LmsUserCreationService < ApplicationService
   private
 
   def groups
-    @groups = Group.find(@group_ids)
+    # check if this render an array
+    @groups ||= Group.find(@group_ids)
   end
 
   def user_attributes

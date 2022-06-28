@@ -23,6 +23,8 @@ class CartCheckoutsController < ApplicationController
         flash[:error] = cart.errors.full_message.join(', ')
         return redirect_to cart_path
       end
+      return head :ok if request.xhr?
+
       redirect_to_stripe_checkout
     end
   end

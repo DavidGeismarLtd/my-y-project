@@ -4,7 +4,6 @@ en:
     notice_message: Vos assignations ont été envoyées, vérifiez vos emails pour le récapitulatif.
   register_collaborator_to_learning_items:
     notice_message: Vos assignations ont été envoyées, vérifiez vos emails pour le récapitulatif.
-register_collaborators_mailer:
   recap:
     not_created: Les collaborateurs suivants n'ont pas pu être inscrits aux formations
     not_registered_header:
@@ -536,6 +535,71 @@ register_collaborators_mailer:
   callback_form_submission:
     success: Your message was successfully sent, we will come back to you shortly
   views:
+    search:
+      label: Search
+      collaborators:
+        placeholder: Search collaborators
+      trainings:
+        placeholder: Search trainings
+    organizations:
+      collaborator_list:
+        title: Employees eligible for this training
+      show:
+        budget:
+          available_budget: Available Budget
+          add_budget: Redeem training budget
+        add_collaborator:
+          button: Add a collaborator
+        add_collaborators:
+          title: Collaborators
+          button: Upload the list of your collaborators
+        hero_banner:
+          title: Learn how to use your admin panel
+          subtitle: The administration panel allows you to assign your employees to training
+          welcome: Welcome
+          view_tutorial: Discover
+        upload_collaborators_list_modal:
+          title: Upload the list of your collaborators
+          subtitle: The list must respect the CSV format
+          example_file: Download sample file
+        add_collaborator_modal:
+          title: Add a collaborator
+          subtitle: Please fill in the details of the collaborator
+        tab:
+          collaborators:
+            title: Your collaborators
+            no_collaborator:
+              title: You have not yet added collaborators
+              subtitle: Please add collaborators to continue
+              add_collaborator: Add a collaborator
+              add_collaborators: Add collaborators (csv)
+            table:
+              header:
+                collaborator: Collaborator
+                action: Action
+              line:
+                register: Register
+          trainings:
+            title: Your trainings
+        rows:
+          sessions: Sessions
+          free_of_charge: Free
+          always_available: Free access
+          collaborators_enrolled: Registered collaborators
+          credits_left: Credits available
+          submit: Register
+    modal:
+      cancel: Cancel
+      submit: Submit
+      enroll_collaborator_to_learning_items:
+        title: Enroll a collaborator in courses
+        subtitle: Please select the training courses in which you want to register this employee
+        submit: Submit
+      enroll_collaborators:
+        no_assignable_collaborators: You have no employees eligible for this training
+        title: Register your employees for a course
+        subtitle: Please select the employees you wish to enroll in this courses
+        submit: Submit
     price_recurring_interval:
       short:
         day: da.
@@ -782,10 +846,6 @@ register_collaborators_mailer:
       submit: Submit
       optional: Optional
       max_chars: Max. %{max} characters
-    organizations:
-      show:
-        add_employees_modal:
-          submit: Save
   admin:
     select_version_language: Select version language
     translatable_field: Translatable field
