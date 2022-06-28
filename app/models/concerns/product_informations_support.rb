@@ -20,9 +20,10 @@ module ProductInformationsSupport
     translates :description, :prerequisites, :goals, type: :text, fallback_proc: proc {
       ActsAsTenant.current_tenant&.default_locale&.to_sym
     }
-    translates :header_video, :main_video, :headline, :yunoo_title, :short_description, type: :string, fallback_proc: proc {
+    translates :header_video, :headline, :yunoo_title, :short_description, type: :string, fallback_proc: proc {
       ActsAsTenant.current_tenant&.default_locale&.to_sym
     }
+    translates :main_video, type: :string
   end
 
   def limit_arguments
