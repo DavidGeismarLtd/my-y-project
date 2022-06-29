@@ -9,9 +9,7 @@
       allowfullscreen
     ></iframe>
   </div>
-<% end %>
-
-<% if product.vimeo_main_video.present? %>
+<% elsif product.vimeo_main_video.present? %>
   <div class="mb-8">
     <iframe
       src="<%= product.vimeo_main_video %>"
