@@ -50,7 +50,7 @@ class EmbeddedVideoValidator < ActiveModel::Validator
     return if url.include? VIDEO_URL_PATTERNS[provider][:embed]
 
     record.errors.add(
-      "#{provider}_wrong_forma".to_sym,
+      "#{provider}_wrong_format".to_sym,
       I18n.t(
         "embedded_videos.#{provider}.wrong_format",
         embed_pattern: VIDEO_URL_PATTERNS[provider][:embed],
