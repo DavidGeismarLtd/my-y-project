@@ -3,8 +3,8 @@
 es:
   organizations_controller:
     upload_collaborators:
-      success_message: 'Actualmente estamos procesando su archivo, vuelva a cargar su página en unos momentos para ver colaboradores'
-      error_message: 'Ocurrió un error al importar su archivo, intente nuevamente más tarde: %{errors}'
+      success_message: "Actualmente estamos procesando su archivo, vuelva a cargar su página en unos momentos para ver colaboradores"
+      error_message: "Ocurrió un error al importar su archivo, intente nuevamente más tarde: %{errors}"
     create:
       success_message: 'Gracias por crear una cuenta empresarial, solo necesita revisar su correo electrónico para finalizar la creación de su cuenta y comenzar a comprar capacitaciones para su equipo'
       error_message: 'Los siguientes errores impidieron que se creara su cuenta %{errors}'

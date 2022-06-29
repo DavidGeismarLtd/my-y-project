@@ -2,8 +2,8 @@
 pl:
   organizations_controller:
     upload_collaborators:
-      success_message: 'W tej chwili przetwarzamy Twój plik, załaduj ponownie swoją stronę za kilka chwil, aby zobaczyć współpracowników'
-      error_message: 'Wystąpił błąd podczas importowania pliku, spróbuj ponownie później: %{errors}'
+      success_message: "W tej chwili przetwarzamy Twój plik, załaduj ponownie swoją stronę za kilka chwil, aby zobaczyć współpracowników"
+      error_message: "Wystąpił błąd podczas importowania pliku, spróbuj ponownie później: %{errors}"
     create:
       success_message: "Dziękujemy za utworzenie konta firmowego, wystarczy sprawdzić pocztę e-mail, aby sfinalizować tworzenie konta i zacząć kupować szkolenia dla swojego zespołu"
       error_message: 'Następujące błędy uniemożliwiły utworzenie Twojego konta %{errors}'
