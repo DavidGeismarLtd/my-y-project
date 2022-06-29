@@ -10,6 +10,7 @@ module Organizations
 
     def call
       @errors = []
+      @successes = []
       @collaborator_ids.each do |collaborator_id|
         CreateAndRegisterCollaboratorToLearningItemService.call(
           organization_id: @organization_id,
@@ -17,21 +18,28 @@ module Organizations
           product_id: @product_id,
           learning_item_global_id: @learning_item_global_id
         )
+        @successes.push(
+          OpenStruct.new(
+            collaborator: Collaborator.find(collaborator_id),
+            learning_item: GlobalID::Locator.locate(@learning_item_global_id)
+          )
+        )
       rescue RegisterCollaboratorToLearningItemError => e
         @errors.push(e)
       end
-      send_recap_email if @errors.present?
+      send_recap_email
     end
 
     def send_recap_email
       Organizations::RegisterCollaboratorsMailer.with(
         organization_owner: organization_owner,
-        errors: @errors
+        errors: @errors,
+        successes: @successes
       ).recap.deliver
     end
 
-    def organization_manager
-      @organization_manager ||= User.find(@organization_owner_id)
+    def organization_owner
+      @organization_owner ||= User.find(@organization_owner_id)
     end
   end
 end

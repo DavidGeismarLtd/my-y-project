@@ -1,6 +1,22 @@
 
 ---
 es:
+  organizations_controller:
+    register_collaborators_to_learning_item:
+      notice_message: Tus tareas han sido enviadas, revisa tus correos electrónicos para ver el resumen.
+    register_collaborator_to_learning_items:
+      notice_message: Tus tareas han sido enviadas, revisa tus correos electrónicos para ver el resumen.
+  register_collaborators_mailer:
+    recap:
+      successfully_created: Los siguientes empleados han sido registrados para recibir capacitación.
+      registered_header:
+        collaborator: Colaboradores
+        learning_item: Entrenamientos
+      not_created: Los siguientes empleados no pudieron registrarse para recibir capacitación
+      not_registered_header:
+        collaborator: Colaboradores
+        learning_item: Entrenamientos
+        error: Mensaje de error
   checkout:
     errors:
       full_session: "%{session_details} ya no puede acomodar nuevos participantes. Elija otra sesión."
@@ -272,9 +288,10 @@ es:
       total_amount_discount: Descuento total
       created_at: Date
     registration:
+      learning_item: clase
       program_presenter: Programa
-      user_id: Cliente
-      user: Cliente
+      user_id: Aprendiz
+      user: Aprendiz
       session_id: Sesión
       session_start_date: Fecha de inicio de la sesión
       session_end_date: Fecha de finalización de la sesión
@@ -506,6 +523,10 @@ es:
           prevent_update_currency_after_first_transaction: No puedes cambiar la moneda
             de la Tienda
           single_shop_per_account: Solo puedes tener una tienda por cuenta
+        registration:
+          attributes:
+            user_id:
+              taken: ya registrado
         administrator:
           already_email_recipient: Ya definiste un destinatario de correo electrónico
           max_reached: No puede tener más de 3 administradores
@@ -898,6 +919,7 @@ es:
           total: Total
     privacy_policy: Política de privacidad
     thank_you:
+      about_enterprise_training: Ahora debe ir a su espacio comercial para asignar a sus empleados a los diferentes cursos de capacitación que ha comprado.
       title: Gracias
       subtitle: "¡Tu pago fue exitoso y podrás comenzar tu curso pronto!"
       cta: Curso de acceso
@@ -1019,6 +1041,9 @@ es:
         frequently_asked_questions: Preguntas frecuentes
         testimonials: Reseñas
         download_course_program_pdf: Descarga el programa de entrenamiento
+        select_quantity:
+          label: Seleccione el número de empleados que desea capacitar
+        buy_for_collaborators: Capacite a sus empleados
         subscribe_cta: suscribir
         free_subscribe_cta: Inscribirse
         price_free: Gratis

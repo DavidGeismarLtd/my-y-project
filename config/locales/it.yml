@@ -1,5 +1,21 @@
 ---
 it:
+  organizations_controller:
+    register_collaborators_to_learning_item:
+      notice_message: I tuoi compiti sono stati inviati, controlla le tue e-mail per il riepilogo.
+    register_collaborator_to_learning_items:
+      notice_message: I tuoi compiti sono stati inviati, controlla le tue e-mail per il riepilogo.
+  register_collaborators_mailer:
+    recap:
+      successfully_created: I seguenti dipendenti sono stati iscritti per la formazione
+      registered_header:
+        collaborator: Collaboratori
+        learning_item: Corsi di formazione
+      not_created: I seguenti dipendenti non possono essere registrati per la formazione
+      not_registered_header:
+        collaborator: Collaboratori
+        learning_item: Corsi di formazione
+        error: Messaggio di errore
   checkout:
     errors:
       full_session: "%{session_details} non può più ospitare nuovi partecipanti. Scegli un'altra sessione."
@@ -270,9 +286,10 @@ it:
       total_amount_discount: Sconto totale
       created_at: Data
     registration:
+      learning_item: Classi
       program_presenter: Programma
-      user_id: Cliente
-      user: Cliente
+      user_id: Studente
+      user: Studente
       session_id: Sessione
       session_start_date: Data di inizio della sessione
       session_end_date: Data di fine della sessione
@@ -504,6 +521,10 @@ it:
           prevent_update_currency_after_first_transaction: Non puoi cambiare la valuta
             del Negozio
           single_shop_per_account: Puoi avere un solo negozio per account
+        registration:
+          attributes:
+            user_id:
+              taken: già registrato
         administrator:
           already_email_recipient: Hai già definito un destinatario di posta elettronica
           max_reached: Non puoi avere più di 3 amministratori
@@ -898,6 +919,7 @@ it:
           total: Totale
     privacy_policy: Politica sulla riservatezza
     thank_you:
+      about_enterprise_training: Ora devi andare nel tuo spazio aziendale per assegnare i tuoi dipendenti ai diversi corsi di formazione che hai acquistato.
       title: Grazie
       subtitle: Il tuo pagamento è andato a buon fine e presto potrai iniziare il
         tuo corso!
@@ -1021,6 +1043,9 @@ it:
         frequently_asked_questions: Domande frequenti
         testimonials: Recensioni
         download_course_program_pdf: Scarica il programma di formazione
+        select_quantity:
+          label: Seleziona il numero di dipendenti che desideri formare
+        buy_for_collaborators: Forma i tuoi dipendenti
         program_duration:
           hours: '%{hours} h.'
           minutes: '%{minutes} min'

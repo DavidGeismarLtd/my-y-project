@@ -140,6 +140,14 @@ class Account < ApplicationRecord
       is_premium?
   end
 
+  def add_enterprise_option
+    enterprise_option = AppOption.find_by_name('enterprise')
+    AppOptionsSubscription.create(
+      account: self,
+      app_option: enterprise_option
+    )
+  end
+
   # def stripe_platform_secret_key
   #   env_var = stripe_payment_mode_test? ? 'STRIPE_PLATFORM_TEST_SECRET_KEY' : 'STRIPE_PLATFORM_SECRET_KEY'
   #   ENV.fetch(env_var)

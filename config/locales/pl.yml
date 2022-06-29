@@ -1,5 +1,21 @@
 ---
 pl:
+  organizations_controller:
+    register_collaborators_to_learning_item:
+      notice_message: Twoje zadania zostały wysłane, sprawdź podsumowanie w e-mailach.
+    register_collaborator_to_learning_items:
+      notice_message: Twoje zadania zostały wysłane, sprawdź podsumowanie w e-mailach.
+  register_collaborators_mailer:
+    recap:
+      successfully_created: Na szkolenia zostali zarejestrowani następujący pracownicy
+      registered_header:
+        collaborator: Współpracownicy
+        learning_item: Szkolenia
+      not_created: Następujący pracownicy nie mogli zostać zarejestrowani jako trenerzy
+      not_registered_header:
+        collaborator: Współpracownicy
+        learning_item: Szkolenia
+        error: Komunikat o błędzie
   checkout:
     errors:
       full_session: "%{session details} nie może już pomieścić nowych uczestników. Wybierz inną sesję."
@@ -261,9 +277,10 @@ pl:
       total_amount_discount: Całkowity rabat
       created_at: Data
     registration:
+      learning_item: Klasy
       program_presenter: Program
-      user_id: Klient
-      user: Klient
+      user_id: Uczeń
+      user: Uczeń
       session_id: Sesja
       session_start_date: Data rozpoczęcia sesji
       session_end_date: Data zakończenia sesji
@@ -493,6 +510,10 @@ pl:
           prevent_update_currency_after_first_transaction: Nie możesz zmienić waluty
             Sklepu
           single_shop_per_account: Możesz mieć tylko jeden sklep na konto
+        registration:
+          attributes:
+            user_id:
+              taken: już zarejestrowany
         administrator:
           already_email_recipient: Zdefiniowałeś już odbiorcę e-maili
           max_reached: Nie możesz mieć więcej niż 3 administratorów
@@ -883,6 +904,7 @@ pl:
           total: Całkowity
     privacy_policy: Polityka prywatności
     thank_you:
+      about_enterprise_training: Musisz teraz przejść do swojej przestrzeni biznesowej, aby przypisać swoich pracowników do różnych zakupionych kursów szkoleniowych.
       title: Dziękuję Ci
       subtitle: Twoja płatność się powiodła i wkrótce będziesz mógł rozpocząć kurs
         !
@@ -1009,6 +1031,9 @@ pl:
         view_less_course_modules: Zobacz mniej
         testimonials: Opinie
         download_course_program_pdf: Pobierz program szkoleniowy
+        select_quantity:
+          label: Wybierz liczbę pracowników, których chcesz przeszkolić
+        buy_for_collaborators: Szkol swoich pracowników
         price_free: Gratis!
         program_duration:
           hours: '%{hours} h.'

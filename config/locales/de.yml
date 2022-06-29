@@ -1,5 +1,21 @@
 ---
 de:
+  organizations_controller:
+    register_collaborators_to_learning_item:
+      notice_message: Ihre Aufgaben wurden gesendet, überprüfen Sie Ihre E-Mails für die Zusammenfassung.
+    register_collaborator_to_learning_items:
+      notice_message: Ihre Aufgaben wurden gesendet, überprüfen Sie Ihre E-Mails für die Zusammenfassung.
+  register_collaborators_mailer:
+    recap:
+      successfully_created: Folgende Mitarbeiter sind zur Schulung angemeldet
+      registered_header:
+        collaborator: Mitarbeiter
+        learning_item: Schulungen
+      not_created: Folgende Mitarbeiter konnten nicht zur Schulung angemeldet werden
+      not_registered_header:
+        collaborator: Mitarbeiter
+        learning_item: Schulungen
+        error: Fehlermeldung
   checkout:
     errors:
       full_session: "%{session details} kann keine neuen Teilnehmer mehr aufnehmen. Bitte wählen Sie eine andere Sitzung."
@@ -267,9 +283,10 @@ de:
       total_amount_discount: Totaler Rabatt
       created_at: Date
     registration:
+      learning_item: Klassen
       program_presenter: Programm
-      user_id: Klient
-      user: Klient
+      user_id: Lerner
+      user: Lerner
       session_id: Sitzung
       session_start_date: Startdatum der Sitzung
       session_end_date: Enddatum der Sitzung
@@ -501,6 +518,10 @@ de:
           prevent_update_currency_after_first_transaction: Sie können die Shop-Währung
             nicht ändern
           single_shop_per_account: Sie können nur einen Shop pro Konto haben
+        registration:
+          attributes:
+            user_id:
+              taken: bereits registriert
         administrator:
           already_email_recipient: Sie haben bereits einen E-Mail-Empfänger definiert
           max_reached: Sie können nicht mehr als 3 Administratoren haben
@@ -899,6 +920,7 @@ de:
           total: Gesamt
     privacy_policy: Datenschutz-Bestimmungen
     thank_you:
+      about_enterprise_training: Sie müssen nun zu Ihrem Geschäftsraum gehen, um Ihre Mitarbeiter den verschiedenen von Ihnen gekauften Schulungen zuzuweisen.
       title: Danke schön
       subtitle: Ihre Zahlung war erfolgreich und Sie können bald mit Ihrem Kurs beginnen!
       cta: Zugang zum Kurs
@@ -1020,6 +1042,9 @@ de:
         view_more_course_modules: Mehr sehen
         view_less_course_modules: Weniger anzeigen
         download_course_program_pdf: Laden Sie das Trainingsprogramm herunter
+        select_quantity:
+          label: Wählen Sie die Anzahl der Mitarbeiter aus, die Sie schulen möchten
+        buy_for_collaborators: Schulen Sie Ihre Mitarbeiter
         subscribe_cta: Abonnieren
         free_subscribe_cta: Registrieren
         price_free: Kostenlos

@@ -12,8 +12,8 @@
         <div class='text-red-800'>
           <% if current_user.customer? %>
             <%= I18n.t("views.thank_you.about_training", account_name: current_tenant.name.capitalize) %>
-          <% elsif current_user.organization_manager? %>
-            Vous devez maintenant vous rendre dans votre espace entreprise pour assigner vos collaborateurs au différentes formations que vous avez achetés.
+          <% elsif current_user.organization_owner? %>
+            <%= I18n.t("views.thank_you.about_enterprise_training") %>
           <% end %>
         </div>
       </div>

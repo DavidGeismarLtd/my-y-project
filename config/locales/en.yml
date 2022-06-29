@@ -1,9 +1,20 @@
 en:
   organizations_controller:
-  register_collaborators_to_learning_item:
-    notice_message: Vos assignations ont été envoyées, vérifiez vos emails pour le récapitulatif.
-  register_collaborator_to_learning_items:
-    notice_message: Vos assignations ont été envoyées, vérifiez vos emails pour le récapitulatif.
+    register_collaborators_to_learning_item:
+      notice_message: Your assignments have been sent, check your emails for the summary.
+    register_collaborator_to_learning_items:
+      notice_message: Your assignments have been sent, check your emails for the summary.
+  register_collaborators_mailer:
+    recap:
+      successfully_created: The following employees have been registered for training
+      registered_header:
+        collaborator: Collaborators
+        learning_item: Trainings
+      not_created: The following employees could not be registered for training
+      not_registered_header:
+        collaborator: Collaborators
+        learning_item: Trainings
+        error: Error Message
   recap:
     not_created: Les collaborateurs suivants n'ont pas pu être inscrits aux formations
     not_registered_header:
@@ -265,9 +276,10 @@ en:
       total_amount_discount: Total Discount
       created_at: Date
     registration:
+      learning_item: Training
       program_presenter: Program
-      user_id: Client
-      user: Client
+      user_id: Learner
+      user: Learner
       session_id: Session
       session_start_date: Session start date
       session_end_date: Session end date
@@ -339,6 +351,10 @@ en:
         shop:
           prevent_update_currency_after_first_transaction: You can't change the Shop currency
           single_shop_per_account: You can only have one shop per account
+        registration:
+          attributes:
+            user_id:
+              taken: already registered
         administrator:
           already_email_recipient: You've already defined an email receiver
           max_reached: You can't have more than 3 admins
@@ -631,6 +647,7 @@ en:
           total: Total
     privacy_policy: Privacy policy
     thank_you:
+      about_enterprise_training: You must now go to your business space to assign your employees to the different training courses you have purchased.
       title: Thank you
       subtitle: Your payment was successfull and you will be able to start your course soon !
       cta: Access course
@@ -726,6 +743,9 @@ en:
         frequently_asked_questions: Frequently asked Questions
         testimonials: Reviews
         download_course_program_pdf: Download the training program
+        select_quantity:
+          label: Select the number of employees you want to train
+        buy_for_collaborators: Train your employees
         program_duration:
           hours: '%{hours} h.'
           minutes: '%{minutes} min'

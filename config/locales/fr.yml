@@ -6,6 +6,10 @@ fr:
       notice_message: Vos assignations ont été envoyées, vérifiez vos emails pour le récapitulatif.
   register_collaborators_mailer:
     recap:
+      successfully_created: Les collaborateurs suivants ont bien été inscrits aux formations
+      registered_header:
+        collaborator: Collaborateurs
+        learning_item: Formations
       not_created: Les collaborateurs suivants n'ont pas pu être inscrits aux formations
       not_registered_header:
         collaborator: Collaborateurs
@@ -335,9 +339,10 @@ fr:
       total_amount_discount: Total Remise
       created_at: Date
     registration:
+      learning_item: Formation
       program_presenter: Parcours
-      user_id: Client
-      user: Client
+      user_id: Apprenant
+      user: Apprenant
       session_id: Session
       session_start_date: Début de session
       session_end_date: Fin de session
@@ -437,6 +442,10 @@ fr:
           attributes:
             email:
               already_confirmed: Votre email est déjà été confirmé, vous pouvez vous connectez
+        registration:
+          attributes:
+            user_id:
+              taken: Déjà inscrit
         user:
           attributes:
             email:
@@ -786,6 +795,7 @@ fr:
       subtitle: Votre paiement a bien été pris en compte, nous vous remercions pour votre confiance
       cta: Accéder à la formation
       important_informations: Informations importantes
+      about_enterprise_training: Vous devez maintenant vous rendre dans votre espace entreprise pour assigner vos collaborateurs au différentes formations que vous avez achetés.
       about_training: Le suivi de votre formation se déroule sur notre espace e-learning. Vous pouvez vous connectez à cet espace, soit directement en utilisant l'identifiant et le mot de passe qui vous ont été transmis par email soit en cliquant sur le bouton "Mon espace pédagogique" dans votre barre de navigation.
       support: Support
       support_details: En cas de problème avec votre formation, vous pouvez nous contacter via notre <a href=%{contact_page_path}>page de contact<a/>.
@@ -897,6 +907,7 @@ fr:
         frequently_asked_questions: Questions fréquentes
         testimonials: Ce qu'en disent nos apprenants
         download_course_program_pdf: Télécharger le programme de formation
+        buy_for_collaborators: Former vos collaborateurs
         train_collaborators: Former vos collaborateurs
         program_duration:
           hours: '%{hours} h.'
