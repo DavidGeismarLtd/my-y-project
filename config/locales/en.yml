@@ -1,5 +1,11 @@
 en:
   organizations_controller:
+    upload_collaborators:
+      success_message: 'We are currently processing your file, please reload your page in a few moments to see collaborators'
+      error_message: 'An error happened importing your file, please try again later : %{errors}'
+    create:
+      success_message: 'Thank you for creating an enterprise account, you just need to check your email to finalize the creation of your account and start buying trainings for your team'
+      error_message: 'The following errors prevented your account from being created %{errors}'
     register_collaborators_to_learning_item:
       notice_message: Your assignments have been sent, check your emails for the summary.
     register_collaborator_to_learning_items:

@@ -35,7 +35,6 @@ RSpec.describe 'OrganizationsController', type: :request do
   let(:organization_owner) { create(:organization_owner) }
 
   before do
-    I18n.locale = :en
     ActsAsTenant.current_tenant = account
     create_page('all', account)
     create_page('catalogue', account)
@@ -59,7 +58,9 @@ RSpec.describe 'OrganizationsController', type: :request do
     follow_redirect!
 
     expect(response).to render_template(:index)
-    expect(response.body).to include('Thank you for creating an enterprise account, you just need to check your email to finalize the creation of your account and start buying trainings for your team')
+    expect(response.body).to include(
+      I18n.t('organizations_controller.create.success_message')
+    )
   end
   context 'with a signed in user' do
     before do
@@ -77,7 +78,28 @@ RSpec.describe 'OrganizationsController', type: :request do
       follow_redirect!
 
       expect(response).to render_template(:show)
-      # expect(response.body).to include('Your assignments have been sent, check your emails for the summary.')
+      # need to escape special characters
+      # expect(CGI.unescapeHTML(response.body)).to include(
+      #   I18n.t('organizations_controller.register_collaborators_to_learning_item.notice_message')
+      # )
+    end
+
+    it '#register_collaborators_to_learning_item' do
+      post "http://app.lvh.me:3000/organizations/#{organization.id}/register-collaborators-to-learning-item", params: {
+        register_collaborators_to_learning_item: {
+          learning_item_global_id: 1,
+          product_id: 1,
+          collaborator_ids: [1, 2, 3]
+        }
+      }
+
+      expect(response).to redirect_to(organization_path(organization))
+      follow_redirect!
+
+      expect(response).to render_template(:show)
+      expect(response.body).to include(
+        I18n.t('organizations_controller.register_collaborators_to_learning_item.notice_message')
+      )
     end
   end
 end

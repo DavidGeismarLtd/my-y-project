@@ -1,5 +1,11 @@
 fr:
   organizations_controller:
+    upload_collaborators:
+      success_message: Nous traitons actuellement votre fichier, merci de recharger votre page dans quelques instants pour voir les collaborateurs
+      error_message: 'Une erreur s'est produite lors de l'importation de votre fichier, veuillez réessayer plus tard : %{errors}'
+    create:
+      success_message: "Merci d'avoir créé un compte entreprise, il vous suffit de consulter votre messagerie pour finaliser la création de votre compte et commencer à acheter des formations pour votre équipe"
+      error_message: "Les erreurs suivantes ont empêchés votre compte d'être créer %{errors}"
     register_collaborators_to_learning_item:
       notice_message: Vos assignations ont été envoyées, vérifiez vos emails pour le récapitulatif.
     register_collaborator_to_learning_items:

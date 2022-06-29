@@ -1,6 +1,12 @@
 ---
 de:
   organizations_controller:
+    upload_collaborators:
+      success_message: 'Ihre Datei wird derzeit verarbeitet. Bitte aktualisieren Sie Ihre Seite in wenigen Augenblicken, um Mitbearbeiter anzuzeigen.'
+      error_message: 'Beim Importieren Ihrer Datei ist ein Fehler aufgetreten, bitte versuchen Sie es später noch einmal: %{errors}'
+    create:
+      success_message: Vielen Dank, dass Sie ein Unternehmenskonto erstellt haben. Sie müssen nur Ihre E-Mails abrufen, um die Erstellung Ihres Kontos abzuschließen und mit dem Kauf von Schulungen für Ihr Team zu beginnen.
+      error_message: 'Die folgenden Fehler haben die Erstellung Ihres Kontos verhindert %{errors}'
     register_collaborators_to_learning_item:
       notice_message: Ihre Aufgaben wurden gesendet, überprüfen Sie Ihre E-Mails für die Zusammenfassung.
     register_collaborator_to_learning_items:

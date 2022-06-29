@@ -87,7 +87,7 @@ Rails.application.routes.draw do
   resources :organizations, only: [:new, :create, :show, :index] do
     post 'add-budget', to: 'organizations#add_budget', as: :add_budget
     post 'add-collaborators', to: 'organizations#upload_collaborators',as: :add_collaborators
-    post '/register-register_collaborators-to-learning-item', to: 'organizations#register_collaborators_to_learning_item', as: :register_collaborators_to_learning_item
+    post '/register-collaborators-to-learning-item', to: 'organizations#register_collaborators_to_learning_item', as: :register_collaborators_to_learning_item
     post '/register-collaborator-to-learning-items', to: 'organizations#register_collaborator_to_learning_items', as: :register_collaborator_to_learning_items
     resources :collaborators, only: %i[create]
   end

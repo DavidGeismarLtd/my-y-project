@@ -1,6 +1,12 @@
 ---
 it:
   organizations_controller:
+    upload_collaborators:
+      success_message: "Stiamo elaborando il tuo file, ricarica la tua pagina tra qualche istante per vedere i collaboratori"
+      error_message: 'Si è verificato un errore durante l'importazione del file, riprova più tardi: %{errors}'
+    create:
+      success_message: "Grazie per aver creato un account aziendale, devi solo controllare la tua posta elettronica per finalizzare la creazione del tuo account e iniziare ad acquistare corsi di formazione per il tuo team"
+      error_message: "I seguenti errori hanno impedito la creazione del tuo account %{errors}"
     register_collaborators_to_learning_item:
       notice_message: I tuoi compiti sono stati inviati, controlla le tue e-mail per il riepilogo.
     register_collaborator_to_learning_items:

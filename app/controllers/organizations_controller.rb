@@ -14,27 +14,21 @@ class OrganizationsController < ApplicationController
 
   def create
     @organization = Organization.new(organization_params)
+    @organization_owner = OrganizationOwner.new
     authorize @organization
-    if @organization.save!
-      organization_owner = OrganizationOwner.new(
-        organization_owner_params.merge(organization_id: @organization.id)
+    setup_new_organization!
+    redirect_to(
+      products_path,
+      notice: I18n.t('organizations_controller.create.success_message')
+    )
+  rescue StandardError => e
+    if @organization_owner.errors.present? || @organization.errors.present?
+      redirect_to(
+        new_organization_path,
+        error: handle_flash_error_create_message
       )
-      organization_owner.skip_password_validation = true
-      if organization_owner.valid?
-        organization_owner.invite!
-        @organization.update(
-          organization_owner_id: organization_owner.id
-        )
-        organization_owner.save
-      else
-        flash[:error] = "Organization owner could not be saved : #{organization_owner.errors.full_messages.join(', ')}"
-        redirect_to new_organization_path and return
-      end
-      flash[:notice] =
-        'Thank you for creating an enterprise account, you just need to check your email to finalize the creation of your account and start buying trainings for your team'
-      redirect_to products_path and return
     else
-      flash[:error] = "organization could not be saved : #{organization.errors.full_messages.join(', ')}" and return
+      raise e
     end
   end
 
@@ -54,8 +48,10 @@ class OrganizationsController < ApplicationController
       register_collaborator_to_learning_items_params[:learning_item_global_product_ids]
     )
 
-    flash[:notice] = I18n.t('organizations_controller.register_collaborator_to_learning_items.notice_message')
-    redirect_to organization_path(params[:organization_id])
+    redirect_to(
+      organization_path(params[:organization_id]),
+      notice: I18n.t('organizations_controller.register_collaborator_to_learning_items.notice_message')
+    )
   end
 
   def register_collaborators_to_learning_item
@@ -68,8 +64,10 @@ class OrganizationsController < ApplicationController
       register_collaborator_params[:learning_item_global_id]
     )
 
-    flash[:notice] = I18n.t('organizations_controller.register_collaborators_to_learning_item.notice_message')
-    redirect_to organization_path(params[:organization_id])
+    redirect_to(
+      organization_path(params[:organization_id]),
+      notice: I18n.t('organizations_controller.register_collaborators_to_learning_item.notice_message')
+    )
   end
 
   def index
@@ -89,11 +87,18 @@ class OrganizationsController < ApplicationController
         import_job.id,
         @organization.id
       )
-      redirect_to organization_path(@organization),
-                  success: 'We are currently processing your file, please reload your page in a few moments to see collaborators'
+      redirect_to(
+        organization_path(@organization),
+        success: I18n.t('organizations_controller.upload_collaborators.success_message')
+      )
     else
-      redirect_to organization_path(@organization),
-                  notice: 'An error happened importing your file, please try again later'
+      redirect_to(
+        organization_path(@organization),
+        error: I18n.t(
+          'organizations_controller.upload_collaborators.error_message',
+          errors: import_job.errors.full_messages.join(', ')
+        )
+      )
     end
   end
 
@@ -103,6 +108,33 @@ class OrganizationsController < ApplicationController
   end
 
   private
+
+  def handle_flash_error_create_message
+    I18n.t(
+      'organizations_controller.create.error_message',
+      errors: handle_errors_create
+    )
+  end
+
+  def handle_errors_create
+    return @organization_owner.errors.full_messages.join(', ') if @organization_owner.errors.present?
+
+    return @organization.errors.full_messages.join(', ') if @organization.errors.present?
+  end
+
+  def setup_new_organization!
+    ActiveRecord::Base.transaction do
+      @organization.save!
+      @organization_owner = OrganizationOwner.new(
+        organization_owner_params.merge(organization_id: @organization.id)
+      )
+      @organization_owner.skip_password_validation = true
+      @organization_owner.invite!
+      @organization.update!(
+        organization_owner_id: @organization_owner.id
+      )
+    end
+  end
 
   def stripe_session
     Organizations::CreateStripeCheckoutSessionForBudgetSupplementService.call(
