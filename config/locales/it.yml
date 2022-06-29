@@ -17,9 +17,9 @@ it:
   embedded_videos:
     wrong_format: Formato non supportato. I provider supportati sono Youtube o vimeo
     youtube:
-      wrong_format: Formato errato, segui https://www.youtube.com/embed/
+      wrong_format: Formato errato, segui https://www.youtube.com/embed/ o https://www.youtube.com/watch/
     vimeo:
-      wrong_format: Formato sbagliato, segui https://player.vimeo.com/
+      wrong_format: Formato sbagliato, segui https://player.vimeo.com/ o https://vimeo.com/
   user:
     delete:
       cta: cancella il tuo account

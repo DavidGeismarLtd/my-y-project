@@ -14,11 +14,12 @@ en:
   stripe_account_created:
     success: Your stripe account was successfully connected to Yunoo !
   embedded_videos:
+    # TODO
     wrong_format: 'Unsupported format. Supported providers are Youtube or vimeo'
     youtube:
-      wrong_format: Wrong format, please follow https://www.youtube.com/embed/
+      wrong_format: Wrong format, please follow https://www.youtube.com/embed/ or https://www.youtube.com/watch/
     vimeo:
-      wrong_format: Wrong format, please follow https://player.vimeo.com/
+      wrong_format: Wrong format, please follow https://player.vimeo.com/ or https://vimeo.com/
   user:
     delete:
       cta: Delete your account

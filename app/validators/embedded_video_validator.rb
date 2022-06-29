@@ -1,5 +1,16 @@
 # embedded video validator
 class EmbeddedVideoValidator < ActiveModel::Validator
+  VIDEO_URL_PATTERNS = {
+    youtube: {
+      watch: 'https://www.youtube.com/watch/',
+      embed: 'https://www.youtube.com/embed/'
+    },
+    vimeo: {
+      watch: 'https://vimeo.com/',
+      embed: 'https://player.vimeo.com/video/'
+    }
+  }
+
   VIDEO_ATTRIBUTES = %i[
     preview_video_url
     header_video
@@ -35,21 +46,14 @@ class EmbeddedVideoValidator < ActiveModel::Validator
   end
 
   def validate_video_format_for(record, video_attribute, provider)
-    case provider
-    when 'youtube'
-      unless record.send(video_attribute).include?('https://www.youtube.com/embed/')
-        record.errors.add(
-          :youtube_wrong_format,
-          I18n.t('embedded_videos.youtube.wrong_format')
-        )
-      end
-    when 'vimeo'
-      unless record.send(video_attribute).include?('https://player.vimeo.com/')
-        record.errors.add(
-          :vimeo_wrong_format,
-          I18n.t('embedded_videos.vimeo.wrong_format')
-        )
-      end
-    end
+    url = record.send(video_attribute)
+    provider = provider.to_sym
+    url.gsub! VIDEO_URL_PATTERNS[provider][:watch], VIDEO_URL_PATTERNS[provider][:embed]
+    return if url.include? VIDEO_URL_PATTERNS[provider][:embed]
+
+    record.errors.add(
+      "#{provider}_wrong_forma".to_sym,
+      I18n.t("embedded_videos.#{provider}.wrong_format")
+    )
   end
 end

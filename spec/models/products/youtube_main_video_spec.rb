@@ -22,14 +22,28 @@ RSpec.describe 'Product - :youtube_main_video', type: :model do
     end
   end
 
-  context 'with a youtube main_video' do
+  context 'with a youtube watch main_video' do
+    let(:main_video) { 'https://www.youtube.com/watch/uo4-23nznRU' }
+    it 'works' do
+      expect(subject).to eq 'https://www.youtube.com/embed/uo4-23nznRU'
+    end
+  end
+
+  context 'with a youtube embed main_video' do
     let(:main_video) { 'https://www.youtube.com/embed/uo4-23nznRU' }
     it 'works' do
       expect(subject).to eq main_video
     end
   end
 
-  context 'with a vimeo main_video' do
+  context 'with a vimeo watch main_video' do
+    let(:main_video) { 'https://vimeo.com/653430917' }
+    it 'works' do
+      expect(subject).to eq nil
+    end
+  end
+
+  context 'with a vimeo embed main_video' do
     let(:main_video) { 'https://player.vimeo.com/video/653430917' }
     it 'works' do
       expect(subject).to eq nil

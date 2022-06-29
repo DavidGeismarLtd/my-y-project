@@ -17,9 +17,9 @@ es:
   embedded_videos:
     wrong_format: Formato no compatible. Los proveedores admitidos son Youtube o vimeo
     youtube:
-      wrong_format: Formato incorrecto, siga https://www.youtube.com/embed/
+      wrong_format: Formato incorrecto, siga https://www.youtube.com/embed/ o https://www.youtube.com/watch/
     vimeo:
-      wrong_format: Formato incorrecto, siga https://player.vimeo.com/
+      wrong_format: Formato incorrecto, siga https://player.vimeo.com/ o https://vimeo.com/
   user:
     delete:
       cta: Borra tu cuenta
