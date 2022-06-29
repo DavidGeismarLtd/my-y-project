@@ -878,6 +878,71 @@ pl:
   callback_form_submission:
     success: Twoja wiadomość została pomyślnie wysłana, wkrótce do Ciebie wrócimy
   views:
+    search:
+      label: Szukaj
+      collaborators:
+        placeholder: Wyszukaj współpracowników
+      trainings:
+        placeholder: Szukaj szkoleń
+    organizations:
+      collaborator_list:
+        title: Pracownicy kwalifikujący się do tego szkolenia
+      show:
+        budget:
+          available_budget: Dostępny budżet
+          add_budget: Wykorzystaj budżet szkoleniowy
+        add_collaborator:
+          button: Dodaj współpracownika
+        add_collaborators:
+          title: Współpracownicy
+          button: Prześlij listę swoich współpracowników
+        hero_banner:
+          title: Dowiedz się, jak korzystać z panelu administracyjnego
+          subtitle: Panel administracyjny umożliwia przypisanie pracowników do szkoleń
+          welcome: Powitanie
+          view_tutorial: Odkryć
+        upload_collaborators_list_modal:
+          title: Prześlij listę swoich współpracowników
+          subtitle: Lista musi być zgodna z formatem CSV
+          example_file: Pobierz przykładowy plik
+        add_collaborator_modal:
+          title: Dodaj współpracownika
+          subtitle: Podaj dane współpracownika
+        tab:
+          collaborators:
+            title: Twoi współpracownicy
+            no_collaborator:
+              title: Nie dodałeś jeszcze współpracowników
+              subtitle: Dodaj współpracowników, aby kontynuować
+              add_collaborator: Dodaj współpracownika
+              add_collaborators: Dodaj współpracowników (csv)
+            table:
+              header:
+                collaborator: Współpracownik
+                action: Akcja
+              line:
+                register: Zarejestrować
+          trainings:
+            title: Twoje treningi
+        rows:
+          sessions: Sesje
+          free_of_charge: Bezpłatny
+          always_available: Darmowy dostęp
+          collaborators_enrolled: Zarejestrowani współpracownicy
+          credits_left: Dostępne kredyty
+          submit: Zarejestrować
+    modal:
+      cancel: Anulować
+      submit: Składać
+      enroll_collaborator_to_learning_items:
+        title: Zapisz współpracownika na kursy
+        subtitle: Proszę wybrać szkolenia, na które chcesz zarejestrować tego pracownika
+        submit: Składać
+      enroll_collaborators:
+        no_assignable_collaborators: Nie masz pracowników kwalifikujących się do tego szkolenia
+        title: Zarejestruj swoich pracowników na kurs
+        subtitle: Wybierz pracowników, których chcesz zapisać na te kursy
+        submit: Składać
     price_recurring_interval:
       short:
         day: dz.

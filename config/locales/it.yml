@@ -893,6 +893,71 @@ it:
   callback_form_submission:
     success: Il tuo messaggio è stato inviato con successo, ti ricontatteremo a breve
   views:
+    search:
+      label: Ricerca
+      collaborators:
+        placeholder: Cerca collaboratori
+      trainings:
+        placeholder: Cerca corsi di formazione
+    organizations:
+      collaborator_list:
+        title: Dipendenti ammissibili a questa formazione
+      show:
+        budget:
+          available_budget: Budget disponibile
+          add_budget: Riscatta il budget di formazione
+        add_collaborator:
+          button: Aggiungi un collaboratore
+        add_collaborators:
+          title: Collaboratori
+          button: Carica l'elenco dei tuoi collaboratori
+        hero_banner:
+          title: Scopri come utilizzare il tuo pannello di amministrazione
+          subtitle: Il pannello di amministrazione ti consente di assegnare i tuoi dipendenti alla formazione
+          welcome: Benarrivato
+          view_tutorial: Scoprire
+        upload_collaborators_list_modal:
+          title: Carica l'elenco dei tuoi collaboratori
+          subtitle: L'elenco deve rispettare il formato CSV
+          example_file: Scarica file di esempio
+        add_collaborator_modal:
+          title: Aggiungi un collaboratore
+          subtitle: Si prega di compilare i dati del collaboratore
+        tab:
+          collaborators:
+            title: I tuoi collaboratori
+            no_collaborator:
+              title: Non hai ancora aggiunto collaboratori
+              subtitle: Aggiungi collaboratori per continuare
+              add_collaborator: Aggiungi un collaboratore
+              add_collaborators: Aggiungi collaboratori (csv)
+            table:
+              header:
+                collaborator: Collaboratore
+                action: Azione
+              line:
+                register: Registrati
+          trainings:
+            title: I tuoi allenamenti
+        rows:
+          sessions: Sessioni
+          free_of_charge: Gratuito
+          always_available: Accesso libero
+          collaborators_enrolled: Collaboratori iscritti
+          credits_left: Crediti disponibili
+          submit: Registrati
+    modal:
+      cancel: Cancel
+      submit: Submit
+      enroll_collaborator_to_learning_items:
+        title: Enroll a collaborator in courses
+        subtitle: Please select the training courses in which you want to register this employee
+        submit: Submit
+      enroll_collaborators:
+        no_assignable_collaborators: You have no employees eligible for this training
+        title: Register your employees for a course
+        subtitle: Please select the employees you wish to enroll in this courses
+        submit: Submit
     price_recurring_interval:
       short:
         day: gio.

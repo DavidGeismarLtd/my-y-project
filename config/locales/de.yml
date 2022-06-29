@@ -894,6 +894,71 @@ de:
     success: Ihre Nachricht wurde erfolgreich versendet, wir werden uns in Kürze bei
       Ihnen melden
   views:
+    search:
+      label: Suche
+      collaborators:
+        placeholder: Mitarbeiter suchen
+      trainings:
+        placeholder: Schulungen suchen
+    organizations:
+      collaborator_list:
+        title: Mitarbeiter, die für diese Schulung in Frage kommen
+      show:
+        budget:
+          available_budget: Verfügbares Budget
+          add_budget: Trainingsbudget einlösen
+        add_collaborator:
+          button: Fügen Sie einen Mitarbeiter hinzu
+        add_collaborators:
+          title: Mitarbeiter
+          button: Laden Sie die Liste Ihrer Mitarbeiter hoch
+        hero_banner:
+          title: Erfahren Sie, wie Sie Ihr Admin-Panel verwenden
+          subtitle: Über das Administrationspanel können Sie Ihre Mitarbeiter Schulungen zuweisen
+          welcome: Herzlich willkommen
+          view_tutorial: Entdecken
+        upload_collaborators_list_modal:
+          title: Laden Sie die Liste Ihrer Mitarbeiter hoch
+          subtitle: Die Liste muss das CSV-Format einhalten
+          example_file: Beispieldatei herunterladen
+        add_collaborator_modal:
+          title: Fügen Sie einen Mitarbeiter hinzu
+          subtitle: Bitte geben Sie die Daten des Mitarbeiters ein
+        tab:
+          collaborators:
+            title: Ihre Mitarbeiter
+            no_collaborator:
+              title: Sie haben noch keine Mitbearbeiter hinzugefügt
+              subtitle: Bitte fügen Sie Mitbearbeiter hinzu, um fortzufahren
+              add_collaborator: Fügen Sie einen Mitarbeiter hinzu
+              add_collaborators: Mitbearbeiter hinzufügen (csv)
+            table:
+              header:
+                collaborator: Mitarbeiter
+                action: Aktion
+              line:
+                register: Registrieren
+          trainings:
+            title: Ihre Schulungen
+        rows:
+          sessions: Sitzungen
+          free_of_charge: Frei
+          always_available: Den freien Zugang
+          collaborators_enrolled: Registrierte Mitarbeiter
+          credits_left: Kredite verfügbar
+          submit: Registrieren
+    modal:
+      cancel: Absagen
+      submit: Einreichen
+      enroll_collaborator_to_learning_items:
+        title: Melden Sie einen Mitarbeiter für Kurse an
+        subtitle: Bitte wählen Sie die Schulungen aus, in die Sie diesen Mitarbeiter einschreiben möchten
+        submit: Einreichen
+      enroll_collaborators:
+        no_assignable_collaborators: Sie haben keine Mitarbeiter, die für diese Schulung berechtigt sind
+        title: Melden Sie Ihre Mitarbeiter für einen Kurs an
+        subtitle: Bitte wählen Sie die Mitarbeiter aus, die Sie für diese Kurse anmelden möchten
+        submit: Einreichen
     price_recurring_interval:
       short:
         day: Tag.

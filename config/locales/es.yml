@@ -893,6 +893,71 @@ es:
   callback_form_submission:
     success: Su mensaje fue enviado con éxito, le responderemos a la brevedad.
   views:
+    search:
+      label: Búsqueda
+      collaborators:
+        placeholder: Buscar colaboradores
+      trainings:
+        placeholder: Buscar capacitaciones
+    organizations:
+      collaborator_list:
+        title: Empleados elegibles para esta capacitación
+      show:
+        budget:
+          available_budget: Presupuesto disponible
+          add_budget: Canjear presupuesto de formación
+        add_collaborator:
+          button: Añadir un colaborador
+        add_collaborators:
+          title: Colaboradores
+          button: Sube la lista de tus colaboradores.
+        hero_banner:
+          title: Aprende a usar tu panel de administración
+          subtitle: El panel de administración te permite asignar a tus empleados a la formación
+          welcome: Bienvenidos
+          view_tutorial: Descubrir
+        upload_collaborators_list_modal:
+          title: Sube la lista de tus colaboradores.
+          subtitle: La lista debe respetar el formato CSV
+          example_file: Descargar archivo de muestra
+        add_collaborator_modal:
+          title: Añadir un colaborador
+          subtitle: Por favor complete los datos del colaborador
+        tab:
+          collaborators:
+            title: Tus colaboradores
+            no_collaborator:
+              title: Aún no has añadido colaboradores.
+              subtitle: Agregue colaboradores para continuar
+              add_collaborator: Añadir un colaborador
+              add_collaborators: Agregar colaboradores (csv)
+            table:
+              header:
+                collaborator: Colaborador
+                action: Acción
+              line:
+                register: Registro
+          trainings:
+            title: tus entrenamientos
+        rows:
+          sessions: Sesiones
+          free_of_charge: Libre
+          always_available: Acceso libre
+          collaborators_enrolled: Colaboradores registrados
+          credits_left: Créditos disponibles
+          submit: Registro
+    modal:
+      cancel: Cancelar
+      submit: Enviar
+      enroll_collaborator_to_learning_items:
+        title: Inscribir a un colaborador en cursos
+        subtitle: Seleccione los cursos de formación en los que desea inscribir a este empleado
+        submit: Enviar
+      enroll_collaborators:
+        no_assignable_collaborators: No tiene empleados elegibles para esta capacitación
+        title: Registrar a sus empleados para un curso
+        subtitle: Seleccione los empleados que desea inscribir en estos cursos
+        submit: Enviar
     price_recurring_interval:
       short:
         day: día.
