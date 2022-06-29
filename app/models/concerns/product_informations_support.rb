@@ -34,4 +34,12 @@ module ProductInformationsSupport
       )
     end
   end
+
+  def youtube_main_video
+    main_video if main_video&.include?('youtube')
+  end
+
+  def vimeo_main_video
+    main_video if main_video&.include?('vimeo')
+  end
 end

@@ -1,0 +1,38 @@
+require 'rails_helper'
+
+RSpec.describe 'Product - :vimeo_main_video', type: :model do
+  subject { product.vimeo_main_video }
+
+  let(:account) { create(:account, :with_global_config, :with_shop) }
+
+  let(:product) do
+    create(
+      :product,
+      :with_program,
+      price_cents: 1000,
+      account: account,
+      main_video: main_video
+    )
+  end
+
+  context 'without any main_video' do
+    let(:main_video) { nil }
+    it 'works' do
+      expect(subject).to eq nil
+    end
+  end
+
+  context 'with a youtube main_video' do
+    let(:main_video) { 'https://www.youtube.com/embed/uo4-23nznRU' }
+    it 'works' do
+      expect(subject).to eq nil
+    end
+  end
+
+  context 'with a vimeo main_video' do
+    let(:main_video) { 'https://player.vimeo.com/video/653430917' }
+    it 'works' do
+      expect(subject).to eq main_video
+    end
+  end
+end
