@@ -33,10 +33,9 @@ class EmbeddedVideoValidator < ActiveModel::Validator
   end
 
   def validate_format_for_provider(record, video_attribute)
-    return validate_video_format_for(record, video_attribute, 'vimeo') if record.send(video_attribute).include?('vimeo')
-
-    if record.send(video_attribute).include?('youtube')
-      return validate_video_format_for(record, video_attribute, 'youtube')
+    VIDEO_URL_PATTERNS.keys.each do |provider|
+      return validate_video_format_for(record, video_attribute, provider) if
+        record.send(video_attribute).include?(provider.to_s)
     end
 
     record.errors.add(
@@ -47,13 +46,16 @@ class EmbeddedVideoValidator < ActiveModel::Validator
 
   def validate_video_format_for(record, video_attribute, provider)
     url = record.send(video_attribute)
-    provider = provider.to_sym
     url.gsub! VIDEO_URL_PATTERNS[provider][:watch], VIDEO_URL_PATTERNS[provider][:embed]
     return if url.include? VIDEO_URL_PATTERNS[provider][:embed]
 
     record.errors.add(
       "#{provider}_wrong_forma".to_sym,
-      I18n.t("embedded_videos.#{provider}.wrong_format")
+      I18n.t(
+        "embedded_videos.#{provider}.wrong_format",
+        embed_pattern: VIDEO_URL_PATTERNS[provider][:embed],
+        watch_pattern: VIDEO_URL_PATTERNS[provider][:watch]
+      )
     )
   end
 end

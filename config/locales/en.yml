@@ -17,9 +17,9 @@ en:
     # TODO
     wrong_format: 'Unsupported format. Supported providers are Youtube or vimeo'
     youtube:
-      wrong_format: Wrong format, please follow https://www.youtube.com/embed/ or https://www.youtube.com/watch/
+      wrong_format: Wrong format, please follow %{embed_pattern} or %{watch_pattern}
     vimeo:
-      wrong_format: Wrong format, please follow https://player.vimeo.com/ or https://vimeo.com/
+      wrong_format: Wrong format, please follow %{embed_pattern} or %{watch_pattern}
   user:
     delete:
       cta: Delete your account

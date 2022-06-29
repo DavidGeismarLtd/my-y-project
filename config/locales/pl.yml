@@ -16,9 +16,9 @@ pl:
   embedded_videos:
     wrong_format: Format nieobsługiwany. Obsługiwani dostawcy to Youtube lub vimeo
     youtube:
-      wrong_format: Nieprawidłowy format, postępuj zgodnie z https://www.youtube.com/embed/ lub https://www.youtube.com/watch/
+      wrong_format: Nieprawidłowy format, postępuj zgodnie z %{embed_pattern} lub %{watch_pattern}
     vimeo:
-      wrong_format: Nieprawidłowy format, postępuj zgodnie z https://player.vimeo.com/ lub https://vimeo.com/
+      wrong_format: Nieprawidłowy format, postępuj zgodnie z %{embed_pattern} lub %{watch_pattern}
   user:
     delete:
       cta: Usuń swoje konto

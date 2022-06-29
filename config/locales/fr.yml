@@ -16,9 +16,9 @@ fr:
   embedded_videos:
     wrong_format: Le format de cette vidéo n'est pas supporté. Providers supportés Vimeo, Youtube
     youtube:
-      wrong_format: Le format de l'url embedd youtube doit être https://www.youtube.com/embed/ ou https://www.youtube.com/watch/
+      wrong_format: Le format de l'url embedd youtube doit être %{embed_pattern} ou %{watch_pattern}
     vimeo:
-      wrong_format: Le format de l'url embedd vimeo doit être https://player.vimeo.com/ ou https://vimeo.com/
+      wrong_format: Le format de l'url embedd vimeo doit être %{embed_pattern} ou %{watch_pattern}
   user:
     delete:
       cta: Supprimer votre compte

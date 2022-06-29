@@ -18,9 +18,9 @@ de:
     wrong_format: Nicht unterstütztes Format. Unterstützte Anbieter sind Youtube oder
       vimeo
     youtube:
-      wrong_format: Falsches Format, bitte folgen Sie https://www.youtube.com/embed/ oder or https://www.youtube.com/watch/
+      wrong_format: Falsches Format, bitte folgen Sie %{embed_pattern} oder %{watch_pattern}
     vimeo:
-      wrong_format: Falsches Format, bitte folgen Sie https://player.vimeo.com/ oder or https://vimeo.com/
+      wrong_format: Falsches Format, bitte folgen Sie %{embed_pattern} oder %{watch_pattern}
   user:
     delete:
       cta: Lösche deinen Account
