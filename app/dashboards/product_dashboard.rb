@@ -23,6 +23,7 @@ class ProductDashboard < Administrate::BaseDashboard
     stripe_product_name: Field::String,
     stripe_product_description: Field::Text,
     learning_item_type: Field::String,
+    testimonials: Field::HasMany,
     price: PriceField.with_options(
       searchable: false
     ),
@@ -132,6 +133,7 @@ class ProductDashboard < Administrate::BaseDashboard
     og_title
     meta_description
     og_description
+    testimonials
     recommended_products
     argument_ids
     order

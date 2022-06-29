@@ -3,8 +3,6 @@ class CreateTestimonials < ActiveRecord::Migration[6.1]
     create_table :testimonials do |t|
       t.references :account, null: false, foreign_key: true
       t.string :learner_full_name
-      t.text :content
-      t.string :title
       t.timestamps
     end
 
