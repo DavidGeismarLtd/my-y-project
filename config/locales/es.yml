@@ -288,6 +288,7 @@ es:
     product:
       course_program_pdf: Programa de formación (PDF)
       prerequisites: Requisitos previos
+      main_video: Vídeo principal (youtube o vimeo)
       stripe_checkout_modes:
         free: gratis
         payment: À la carte

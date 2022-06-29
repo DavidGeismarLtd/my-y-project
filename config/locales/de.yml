@@ -289,6 +289,7 @@ de:
     product:
       course_program_pdf: Trainingsprogramm (PDF)
       prerequisites: Voraussetzungen
+      main_video: Hauptvideo (youtube oder vimeo)
       price: Preis (in Einheiten)
       deprecated: Veraltet
       price_currency: Währung

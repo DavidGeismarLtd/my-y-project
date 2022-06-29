@@ -284,6 +284,7 @@ pl:
     product:
       course_program_pdf: Program szkoleniowy (PDF)
       prerequisites: Warunki wstępne
+      main_video: Główny film (youtube lub vimeo)
       stripe_checkout_modes:
         free: gratis!
         payment: À la carte

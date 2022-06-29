@@ -288,6 +288,7 @@ it:
     product:
       course_program_pdf: Programma di formazione (PDF)
       prerequisites: Prerequisiti
+      main_video: Video principale (youtube o vimeo)
       price: Prezzo (in unità)
       deprecated: Deprecato
       price_currency: Moneta
