@@ -201,7 +201,6 @@ es:
       languages: Idiomas
       programs_skills: Habilidades
       future_sessions: Sesiones futuras
-      header_video: Video de la cabecera
       recommended_programs: Cursos recomendados
       default_lms_image: Imagen predeterminada de LMS
       lms_title: Título de LMS
@@ -405,7 +404,6 @@ es:
         languages: Idiomas
         programs_skills: Habilidades
         future_sessions: Sesiones futuras
-        header_video: Video de la cabecera
         default_lms_image: Imagen predeterminada de LMS
         lms_title: Título de LMS
         courses_programs: Cursos
@@ -674,7 +672,6 @@ es:
         languages: Idiomas
         programs_skills: Habilidades
         future_sessions: Sesiones futuras
-        header_video: Video de la cabecera
         default_lms_image: Imagen predeterminada de LMS
         lms_title: Título de LMS
         courses_programs: Cursos

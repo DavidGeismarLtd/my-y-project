@@ -200,7 +200,6 @@ it:
       languages: Le lingue
       programs_skills: Abilità
       future_sessions: Sessioni future
-      header_video: Video dell'intestazione
       default_lms_image: Immagine predefinita da LMS
       recommended_courses: Corsi consigliati
       lms_title: Titolo LMS
@@ -399,7 +398,6 @@ it:
         languages: Le lingue
         programs_skills: Abilità
         future_sessions: Sessioni future
-        header_video: Video dell'intestazione
         default_lms_image: Immagine predefinita da LMS
         lms_title: Titolo LMS
         courses_programs: Corsi
@@ -672,7 +670,6 @@ it:
         languages: Le lingue
         programs_skills: Abilità
         future_sessions: Sessioni future
-        header_video: Video dell'intestazione
         default_lms_image: Immagine predefinita da LMS
         lms_title: Titolo LMS
         courses_programs: Corsi

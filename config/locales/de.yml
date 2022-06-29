@@ -204,7 +204,6 @@ de:
       languages: Sprachen
       programs_skills: Fähigkeiten
       future_sessions: Zukünftige Sitzungen
-      header_video: Video des Headers
       default_lms_image: Standardbild von LMS
       lms_title: LMS-Titel
       courses_programs: Kurse
@@ -401,7 +400,6 @@ de:
         languages: Sprachen
         programs_skills: Fähigkeiten
         future_sessions: Zukünftige Sitzungen
-        header_video: Video des Headers
         default_lms_image: Standardbild von LMS
         lms_title: LMS-Titel
         courses_programs: Kurse
@@ -677,7 +675,6 @@ de:
         languages: Sprachen
         programs_skills: Fähigkeiten
         future_sessions: Zukünftige Sitzungen
-        header_video: Video des Headers
         default_lms_image: Standardbild von LMS
         lms_title: LMS-Titel
         courses_programs: Kurse

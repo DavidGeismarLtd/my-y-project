@@ -199,7 +199,6 @@ pl:
       recommended_courses: Polecane kursy
       programs_skills: Umiejętności
       future_sessions: Przyszłe sesje
-      header_video: Wideo nagłówka
       default_lms_image: Domyślny obraz z LMS
       lms_title: Tytuł LMS
       courses_programs: Kursy
@@ -398,7 +397,6 @@ pl:
         languages: Języki
         programs_skills: Umiejętności
         future_sessions: Przyszłe sesje
-        header_video: Wideo nagłówka
         default_lms_image: Domyślny obraz z LMS
         lms_title: Tytuł LMS
         courses_programs: Kursy
@@ -666,7 +664,6 @@ pl:
         languages: Języki
         programs_skills: Umiejętności
         future_sessions: Przyszłe sesje
-        header_video: Wideo nagłówka
         default_lms_image: Domyślny obraz z LMS
         lms_title: Tytuł LMS
         courses_programs: Kursy
