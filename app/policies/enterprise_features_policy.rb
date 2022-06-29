@@ -25,7 +25,7 @@ class EnterpriseFeaturesPolicy < ApplicationPolicy
     ActsAsTenant.current_tenant.has_enterprise_features
   end
 
-  def register_collaborators?
+  def register_collaborators_to_learning_item?
     ActsAsTenant.current_tenant.has_enterprise_features
   end
 

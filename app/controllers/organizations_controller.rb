@@ -2,7 +2,7 @@ class OrganizationsController < ApplicationController
   include CheckoutSupport
   after_action :verify_authorized
   before_action :set_organization,
-                only: %i[register_collaborators register_collaborator_to_learning_items show upload_collaborators
+                only: %i[register_collaborators_to_learning_item register_collaborator_to_learning_items show upload_collaborators
                          add_budget]
 
   def new
@@ -58,7 +58,7 @@ class OrganizationsController < ApplicationController
     redirect_to organization_path(params[:organization_id])
   end
 
-  def register_collaborators
+  def register_collaborators_to_learning_item
     authorize @organization
     Organizations::RegisterCollaboratorsToLearningItemJob.perform_later(
       params[:organization_id],
@@ -151,7 +151,7 @@ class OrganizationsController < ApplicationController
 
   def register_collaborator_params
     params
-      .require(:register_collaborators)
+      .require(:register_collaborators_to_learning_item)
       .permit(
         :learning_item_global_id,
         :product_id,

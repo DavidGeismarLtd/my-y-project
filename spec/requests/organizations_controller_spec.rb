@@ -1,12 +1,52 @@
 require 'rails_helper'
 
 RSpec.describe 'OrganizationsController', type: :request do
-  it 'creates an organization' do
+  let!(:account) do
+    create(
+      :account,
+      :with_active_premium_plan,
+      :with_global_config,
+      :with_app_style,
+      :with_shop,
+      subdomain: 'app'
+    )
+  end
+
+  let(:organization) do
+    create(
+      :organization,
+      account: account,
+      organization_owner_id: organization_owner.id
+    )
+  end
+
+  let!(:enterprise_app_option) do
+    create(:app_option, name: 'enterprise')
+  end
+
+  let!(:enterprise_subscription) do
+    create(
+      :app_options_subscription,
+      account: account,
+      app_option: enterprise_app_option
+    )
+  end
+
+  let(:organization_owner) { create(:organization_owner) }
+
+  before do
+    I18n.locale = :en
+    ActsAsTenant.current_tenant = account
+    create_page('all', account)
+    create_page('catalogue', account)
+  end
+
+  it '#create' do
     post 'http://app.lvh.me:3000/organizations', params: {
       organization: {
         name: 'myorga',
         phone: 'O63738389339',
-        learners_count: 2,
+        learners_count: 'one',
         organization_owner_attributes: {
           first_name: 'David',
           last_name: 'GEISMAR',
@@ -20,5 +60,24 @@ RSpec.describe 'OrganizationsController', type: :request do
 
     expect(response).to render_template(:index)
     expect(response.body).to include('Thank you for creating an enterprise account, you just need to check your email to finalize the creation of your account and start buying trainings for your team')
+  end
+  context 'with a signed in user' do
+    before do
+      sign_in organization_owner
+    end
+    it '#register_collaborator_to_learning_items' do
+      post "http://app.lvh.me:3000/organizations/#{organization.id}/register-collaborator-to-learning-items", params: {
+        register_collaborator_to_learning_items: {
+          collaborator_id: 1,
+          learning_item_global_product_ids: 'some-random-string'
+        }
+      }
+
+      expect(response).to redirect_to(organization_path(organization))
+      follow_redirect!
+
+      expect(response).to render_template(:show)
+      # expect(response.body).to include('Your assignments have been sent, check your emails for the summary.')
+    end
   end
 end

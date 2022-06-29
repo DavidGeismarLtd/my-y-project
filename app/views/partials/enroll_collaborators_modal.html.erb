@@ -8,7 +8,7 @@
       subtitle: I18n.t('views.modal.enroll_collaborators.title')
     ) %>
    <!-- Modal form -->
-  <%= form_with scope: :register_collaborators, url: organization_register_collaborators_path(organization), local: true  do |form| %>
+  <%= form_with scope: :register_collaborators_to_learning_item, url: organization_register_collaborators_to_learning_item_path(organization), local: true  do |form| %>
     <%= form.hidden_field "learning_item_global_id", value: learning_item.to_global_id.to_s %>
     <%= form.hidden_field "product_id", value: product.id %>
     <!-- Modal body -->

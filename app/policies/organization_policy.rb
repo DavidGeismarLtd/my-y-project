@@ -6,7 +6,7 @@ class OrganizationPolicy < EnterpriseFeaturesPolicy
   end
 
   def create?
-    super() && true
+    super()
   end
 
   def index?
@@ -25,7 +25,7 @@ class OrganizationPolicy < EnterpriseFeaturesPolicy
                )
   end
 
-  def register_collaborators?
+  def register_collaborators_to_learning_item?
     super() && (@user.admin? ||
       (@user.organization_owner? && @user.organization == record))
   end
