@@ -28,13 +28,13 @@ class EmbeddedVideoValidator < ActiveModel::Validator
 
   def validate_preview_video_format(record, video_attributes = [])
     video_attributes.each do |video_attribute|
-      validate_format_for_provider(record, video_attribute) if record.send(video_attribute).present?
+      validate_video_format(record, video_attribute) if record.send(video_attribute).present?
     end
   end
 
-  def validate_format_for_provider(record, video_attribute)
+  def validate_video_format(record, video_attribute)
     VIDEO_URL_PATTERNS.keys.each do |provider|
-      return validate_video_format_for(record, video_attribute, provider) if
+      return validate_video_format_for_provider(record, video_attribute, provider) if
         record.send(video_attribute).include?(provider.to_s)
     end
 
@@ -44,7 +44,7 @@ class EmbeddedVideoValidator < ActiveModel::Validator
     )
   end
 
-  def validate_video_format_for(record, video_attribute, provider)
+  def validate_video_format_for_provider(record, video_attribute, provider)
     url = record.send(video_attribute)
     url.gsub! VIDEO_URL_PATTERNS[provider][:watch], VIDEO_URL_PATTERNS[provider][:embed]
     return if url.include? VIDEO_URL_PATTERNS[provider][:embed]
