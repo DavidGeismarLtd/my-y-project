@@ -10,6 +10,7 @@ class ApplicationController < ActionController::Base
   include DomainIdentification
   include RedirectHelper
 
+  around_action :global_request_logging
   before_action :check_admin_mode
   before_action :set_datalayer_actions
   before_action :set_global_editables
@@ -73,6 +74,15 @@ class ApplicationController < ActionController::Base
   end
 
   protected
+
+  def global_request_logging
+    logger.info "USERAGENT: #{request.headers['HTTP_USER_AGENT']}"
+    begin
+      yield
+    ensure
+      logger.info "response_status: #{response.status}"
+    end
+  end
 
   def transfer_guest_to_user
     return if current_user.admin?
