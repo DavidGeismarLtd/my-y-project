@@ -77,6 +77,7 @@ class ApplicationController < ActionController::Base
 
   def global_request_logging
     logger.info "USERAGENT: #{request.headers['HTTP_USER_AGENT']}"
+    logger.info "REMOTE IP: #{request.remote_ip}, IP : #{request.ip}"
     begin
       yield
     ensure
