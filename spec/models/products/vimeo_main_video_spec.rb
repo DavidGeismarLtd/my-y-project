@@ -41,12 +41,26 @@ RSpec.describe 'Product - :vimeo_main_video', type: :model do
     it 'works' do
       expect(subject).to eq 'https://player.vimeo.com/video/653430917'
     end
+
+    context 'with any params' do
+      let(:main_video) { 'https://vimeo.com/653430917?foo=bar&fee=stool' }
+      it 'works' do
+        expect(subject).to eq 'https://player.vimeo.com/video/653430917'
+      end
+    end
   end
 
   context 'with a vimeo embed main_video' do
     let(:main_video) { 'https://player.vimeo.com/video/653430917' }
     it 'works' do
       expect(subject).to eq main_video
+    end
+
+    context 'with any params' do
+      let(:main_video) { 'https://player.vimeo.com/video/653430917?foo=bar&fee=stool' }
+      it 'works' do
+        expect(subject).to eq 'https://player.vimeo.com/video/653430917'
+      end
     end
   end
 end

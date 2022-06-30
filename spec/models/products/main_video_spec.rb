@@ -43,19 +43,10 @@ RSpec.describe 'Product - :main_video', type: :model do
       end
     end
 
-    context 'with a correct value with correct params' do
+    context 'with a correct value with any params' do
       let(:main_video) { 'https://www.youtube.com/embed/uo4-23nznRU?start=161' }
       it 'is valid' do
         expect(product).to be_valid
-      end
-    end
-
-    xcontext 'with a correct value with incorrect params' do
-      # TODO? we could strip undesirable params during validation to prevent
-      # breaking the embedded iframe
-      let(:main_video) { 'https://www.youtube.com/embed/uo4-23nznRU?t=161s&foo=bar' }
-      it 'is valid' do
-        expect(product).not_to be_valid
       end
     end
   end

@@ -45,8 +45,9 @@ class EmbeddedVideoValidator < ActiveModel::Validator
   end
 
   def validate_video_format_for_provider(record, video_attribute, provider)
-    url = record.send(video_attribute)
+    url = record.send(video_attribute).split('?').first
     url.gsub! VIDEO_URL_PATTERNS[provider][:watch], VIDEO_URL_PATTERNS[provider][:embed]
+    record.send "#{video_attribute}=", url
     return if url.include? VIDEO_URL_PATTERNS[provider][:embed]
 
     record.errors.add(

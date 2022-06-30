@@ -27,12 +27,26 @@ RSpec.describe 'Product - :youtube_main_video', type: :model do
     it 'works' do
       expect(subject).to eq 'https://www.youtube.com/embed/uo4-23nznRU'
     end
+
+    context 'with any params' do
+      let(:main_video) { 'https://www.youtube.com/watch/uo4-23nznRU?foo=bar&fee=stool' }
+      it 'works' do
+        expect(subject).to eq 'https://www.youtube.com/embed/uo4-23nznRU'
+      end
+    end
   end
 
   context 'with a youtube embed main_video' do
     let(:main_video) { 'https://www.youtube.com/embed/uo4-23nznRU' }
     it 'works' do
       expect(subject).to eq main_video
+    end
+
+    context 'with any params' do
+      let(:main_video) { 'https://www.youtube.com/embed/uo4-23nznRU?foo=bar&fee=stool' }
+      it 'works' do
+        expect(subject).to eq 'https://www.youtube.com/embed/uo4-23nznRU'
+      end
     end
   end
 
