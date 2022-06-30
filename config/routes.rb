@@ -77,6 +77,8 @@ Rails.application.routes.draw do
       masquerades: 'devise_users/masquerades'
     }
   )
+
+  post '/reset-cart', to: 'carts#reset', as: :reset_cart
   match '/add_to_cart', to: 'carts#add',  via: %i[get post], as: :add_to_cart
   match '/remove_from_cart', to: 'carts#remove', via: %i[get post], as: :remove_from_cart
   get '/switch_locale/:locale', to: 'application#switch_locale', as: :switch_locale

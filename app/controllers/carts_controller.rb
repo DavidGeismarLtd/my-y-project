@@ -29,6 +29,12 @@ class CartsController < ApplicationController
     redirect_back(fallback_location: root_path)
   end
 
+  def reset
+    binding.pry
+    session["cart_#{current_tenant.id}"] = session_cart_params
+    head :ok
+  end
+
   def update
     # should I update session here or in model
     @cart = Cart.new(cart_params)

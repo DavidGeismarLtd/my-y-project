@@ -8,5 +8,11 @@ namespace :app_options do
     app_option = AppOption.create(
       name: 'enterprise'
     )
+    demo = Account.find_by_name('Demo')
+
+    AppOptionsSubscription.create(
+      account: demo,
+      app_option: app_option
+    )
   end
 end

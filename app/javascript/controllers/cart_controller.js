@@ -12,7 +12,14 @@ export default class extends Controller {
 
   update(){
     this.totalTarget.textContent = this.humanizedTotal();
-    Rails.fire(this.formTarget, 'submit')
+    Rails.ajax({
+      url: "/reset-cart",
+      type: "post",
+      data: {},
+      success: function(data) { console.log('success') },
+      error: function(data) { console.log('error') }
+    })
+    // Rails.fire(this.formTarget, 'submit')
   }
 
   currencyMapping() {
