@@ -24,7 +24,7 @@ Devise.setup do |config|
   # Configure the e-mail address which will be shown in Devise::Mailer,
   # note that it will be overwritten if you use your own mailer class
   # with default "from" parameter.
-  config.mailer_sender = Proc.new { "#{ActsAsTenant.current_tenant.human_name} <noreply@#{ActsAsTenant.current_tenant.name.underscore}.io>" }
+  config.mailer_sender = Proc.new { "#{ActsAsTenant&.current_tenant&.human_name || 'Yunoo'} <noreply@#{ActsAsTenant&.current_tenant&.name&.underscore || 'yunoo'}.io>" }
 
   # Configure the class responsible to send e-mails.
   config.mailer = 'Devise::CustomMailer'
