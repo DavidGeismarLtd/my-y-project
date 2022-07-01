@@ -14,16 +14,18 @@ module StripeProductSupport
   end
 
   def should_touch_stripe_product?
+    return false if Rails.env.development?
+
     return false if learning_item_type == 'Session'
 
-    (stripe_product_id.nil? || any_stripe_product_attributes_changed?) &&
-      (Rails.env.production? || account.subdomain == 'demo')
+    (stripe_product_id.nil? || any_stripe_product_attributes_changed?)
   end
 
   def should_create_stripe_price?
+    return false if Rails.env.development?
+
     !stripe_checkout_mode_free? &&
-      (stripe_price_id.nil? || any_price_attributes_changed?) &&
-      (Rails.env.production? || account.subdomain == 'demo')
+      (stripe_price_id.nil? || any_price_attributes_changed?)
   end
 
   def any_stripe_product_attributes_changed?
