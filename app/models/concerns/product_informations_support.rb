@@ -24,6 +24,8 @@ module ProductInformationsSupport
       ActsAsTenant.current_tenant&.default_locale&.to_sym
     }
     translates :main_video, type: :string
+    validates :headline, :yunoo_title, :short_description, :description, presence: true, if: :published?
+    validate  :validates_mobility_attributes
   end
 
   def limit_arguments
@@ -41,5 +43,9 @@ module ProductInformationsSupport
 
   def vimeo_main_video
     main_video if main_video&.include?('vimeo')
+  end
+  
+  def published?
+    publication_status == 'published'
   end
 end
