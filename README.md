@@ -272,7 +272,7 @@ Add a human name
 ### creating a new demo<sub>account</sub>
 
 #### creating the account with the subdomain and the account owner email
-heroku run bundle exec rake accounts:create_account\["thetribe","davidgeismar+thetriibe@yunoo.io"\] -a yunoo-staging
+heroku run bundle exec rake accounts:create_account\["greta-cdma","davidgeismar+greta-cdma@yunoo.io"\] -a yunoo-staging
 
 ### adding languages to an account
 rake accounts:add_languages\["fr it es pl","prestashop"\]

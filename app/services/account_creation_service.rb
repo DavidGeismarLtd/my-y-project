@@ -11,7 +11,8 @@ class AccountCreationService
         subdomain: @subdomain,
         domain: ENV['APP_DOMAIN'],
         email: @account_owner_email,
-        name: @subdomain
+        name: @subdomain,
+        human_name: @subdomain
       )
 
       @account.save!
