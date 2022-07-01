@@ -31,7 +31,7 @@ class CartsController < ApplicationController
 
   def reset
     binding.pry
-    session["cart_#{current_tenant.id}"] = session_cart_params
+    # session["cart_#{current_tenant.id}"] = session_cart_params
     head :ok
   end
 
