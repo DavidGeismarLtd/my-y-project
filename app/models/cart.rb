@@ -19,10 +19,22 @@ class Cart
     end
   end
 
+  def serialize
+    cart_items.map(&:serialize)
+  end
+
+  def serialize_with_totals
+    {
+      cart: cart_items.map(&:serialize_with_total),
+      total: total,
+      currency: ActsAsTenant.current_tenant.shop.currency
+    }
+  end
+
   def total
     @total ||= cart_items.reduce(0) do |total, item|
-      total.to_f + (item.product.price_cents.to_f * item.quantity.to_f)
-    end / 100.to_f
+      total + (item.product.price_cents * item.quantity.to_i)
+    end
   end
 
   def items_for_gtm

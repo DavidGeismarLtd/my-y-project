@@ -30,9 +30,17 @@ class CartsController < ApplicationController
   end
 
   def reset
-    binding.pry
-    # session["cart_#{current_tenant.id}"] = session_cart_params
-    head :ok
+    cart = Cart.new(
+      cart_items_attributes: cart_params[:cart_items_attributes]
+    )
+    session["cart_#{current_tenant.id}"] = cart.serialize
+    render json: cart.serialize_with_totals
+  end
+
+  def serialized_cart
+    Cart.new(
+      cart_items_attributes: cart_params[:cart_items_attributes]
+    ).serialize
   end
 
   def update

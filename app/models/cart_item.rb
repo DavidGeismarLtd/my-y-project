@@ -12,12 +12,25 @@ class CartItem
     @product_learning_item ||= product.learning_item
   end
 
-  def to_session
+  def serialize
     {
       product_id: product_id,
       learning_item_global_id: learning_item_global_id,
       quantity: quantity
     }
+  end
+
+  def serialize_with_total
+    {
+      product_id: product_id,
+      learning_item_global_id: learning_item_global_id,
+      quantity: quantity,
+      total: total
+    }
+  end
+
+  def total
+    product.price_cents.to_i * quantity.to_i
   end
 
   def quantity

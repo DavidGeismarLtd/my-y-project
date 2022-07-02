@@ -1,4 +1,4 @@
-<li data-cart-item-target="element" data-controller='cart-item' data-cart-item-currency-value="<%= current_tenant.shop.currency %>" data-cart-item-total-value="<%= product.price_cents * quantity.to_i %>" data-cart-item-unit-price-value="<%= product.price_cents %>" class="flex py-6 sm:py-10">
+<li  data-cart-item-product-id="<%= product.id %>" class="flex py-6 sm:py-10">
   <div class="flex-shrink-0">
     <%= image_tag(
       product.decorate.image_cover_url_with_fallbacks(
@@ -44,7 +44,7 @@
                 value: quantity,
                 in: 1...100,
                 class: "max-w-full rounded-md border border-gray-300 py-1 text-base leading-5 font-medium text-gray-700 text-left shadow-sm focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm",
-                data: { action: "change->cart-item#update change->cart#update", 'cart-item-target':'quantity' }
+                data: { action: "change->cart#update", 'cart-item-target':'quantity' }
               ) %>
             </div>
           <% end %>
@@ -53,7 +53,7 @@
             remove_from_cart_path(
               product_id: product.id
             )) do %>
-          <div class="absolute top-0 right-0" data-action="click->cart-item#remove click->cart#update">
+          <div class="absolute top-0 right-0">
               <button type="button" class="-m-2 p-2 inline-flex text-gray-400 hover:text-gray-500">
                 <span class="sr-only">Remove</span>
                 <!-- Heroicon name: solid/x -->
