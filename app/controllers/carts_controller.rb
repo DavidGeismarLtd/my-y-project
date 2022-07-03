@@ -37,23 +37,11 @@ class CartsController < ApplicationController
     render json: cart.serialize_with_totals
   end
 
-  def serialized_cart
-    Cart.new(
-      cart_items_attributes: cart_params[:cart_items_attributes]
-    ).serialize
-  end
-
   def update
     # should I update session here or in model
     @cart = Cart.new(cart_params)
     binding.pry
     session["cart_#{current_tenant.id}"] = @cart.to_session
-  end
-
-  def add_item_to_session
-    session["cart_#{current_tenant.id}"].push(
-      checkout_params
-    )
   end
 
   def learning_item_has_available_seats
@@ -81,7 +69,19 @@ class CartsController < ApplicationController
 
   private
 
-   def cart_params
+  def serialized_cart
+    Cart.new(
+      cart_items_attributes: cart_params[:cart_items_attributes]
+    ).serialize
+  end
+
+  def add_item_to_session
+    session["cart_#{current_tenant.id}"].push(
+      checkout_params
+    )
+  end
+
+  def cart_params
     params
       .require(:cart)
       .permit(
