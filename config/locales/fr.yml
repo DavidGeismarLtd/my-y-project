@@ -331,7 +331,8 @@ fr:
     testimonial:
       content: Contenu
       image: Image
-      title: Titre
+      name: Nom
+      learner_title: Titre
       learner_full_name: Nom/Prénom
     product:
       testimonials: Témoignages
@@ -477,6 +478,9 @@ fr:
       author:
         one: Formateur
         other: Formateurs
+      testimonial:
+        one: Témoignage
+        other: Témoignages
       faq_item:
         one: FAQ
         other: FAQs

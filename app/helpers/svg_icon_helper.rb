@@ -1,6 +1,14 @@
 module SvgIconHelper
-  def svg_icon(name, classes = '', width = nil, height = nil, fill = 'none', stroke = '#FFFF', data_attributes = nil)
-    stroke = stroke.present? ? stroke : '#FFFF'
+  def svg_icon(
+    name:,
+    classes: '',
+    width: nil,
+    height: nil,
+    fill: 'none',
+    stroke: '#FFFF',
+    data_attributes: nil
+  )
+    stroke = '#FFFF' unless stroke.present?
     svg_str = File.read(
       File.join(
         Rails.root,

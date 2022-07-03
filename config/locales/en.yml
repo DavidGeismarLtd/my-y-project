@@ -266,7 +266,8 @@ en:
     testimonial:
       content: Contents
       image: Image
-      title: Title
+      learner_title: Title
+      name: Name
       learner_full_name: Full name
     product:
       course_program_pdf: Training program (PDF)
@@ -364,6 +365,9 @@ en:
       courses_program:
         one: Course
         other: Courses
+      testimonial:
+        one: Review
+        other: Reviews
       invoice:
         one: Invoice
         other: Invoices

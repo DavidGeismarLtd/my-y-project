@@ -16,6 +16,11 @@
   -webkit-line-clamp: 3;
 }
 
+.trunc-4{
+  -webkit-line-clamp: 4;
+}
+
+
 .trunc-5 {
   -webkit-line-clamp: 5;
 }

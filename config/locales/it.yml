@@ -282,7 +282,8 @@ it:
     testimonial:
       content: Contenuti
       image: Immagine
-      title: Titolo
+      learner_title: Titolo
+      name: Id
       learner_full_name: Nome e cognome
     product:
       course_program_pdf: Programma di formazione (PDF)

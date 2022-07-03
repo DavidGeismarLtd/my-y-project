@@ -24,7 +24,7 @@ class Testimonial < ApplicationRecord
   translates :content, type: :text, fallback_proc: proc {
     ActsAsTenant.current_tenant&.default_locale&.to_sym
   }
-  translates :title, type: :string, fallback_proc: proc {
+  translates :name, :learner_title, type: :string, fallback_proc: proc {
     ActsAsTenant.current_tenant&.default_locale&.to_sym
   }
 end
