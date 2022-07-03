@@ -329,6 +329,8 @@ fr:
       yunoo_title: Titre Yunoo
       preview_video_url: Preview vidéo (URL embed youtube ou vimeo)
     product:
+      prerequisites: Pré-requis
+      course_program_pdf: Programme de formation (Pdf)
       price_recurring_interval: Intervalle de facturation
       yunoo_title: Titre Yunoo
       headline: Accroche
@@ -769,6 +771,7 @@ fr:
         session_selectable_cta: VOIR LES SESSIONS
         callback_cta: Se faire rappeler
         description: Description
+        prerequisites: Pré-requis
         goals: Objectifs
         course_modules: Contenu de la formation
         trainer: Le formateur

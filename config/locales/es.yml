@@ -281,6 +281,8 @@ es:
       yunoo_title: Título de Yunoo
       preview_video_url: Vista previa de video (URL incrustada de youtube)
     product:
+      course_program_pdf: Programa de formación (PDF)
+      prerequisites: Requisitos previos
       stripe_checkout_modes:
         free: gratis
         payment: À la carte
@@ -1018,6 +1020,7 @@ es:
         session_selectable_cta: SESIONES ABIERTAS
         callback_cta: Pedir detalles
         description: En pocas palabras
+        prerequisites: Requisitos previos
         goals: Objetivos
         course_modules: Módulos del curso
         trainer: Entrenador

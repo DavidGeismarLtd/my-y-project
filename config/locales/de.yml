@@ -282,6 +282,8 @@ de:
       yunoo_title: Yunoo-Titel
       preview_video_url: Videovorschau (in die URL eingebettetes YouTube)
     product:
+      course_program_pdf: Trainingsprogramm (PDF)
+      prerequisites: Voraussetzungen
       price: Preis (in Einheiten)
       deprecated: Veraltet
       price_currency: Währung
@@ -1025,6 +1027,7 @@ de:
         session_selectable_cta: OFFENE SITZUNGEN
         callback_cta: Anfragedetails
         description: In wenigen Worten
+        prerequisites: Voraussetzungen
         goals: Ziele
         course_modules: Kursmodule
         trainer: Trainer

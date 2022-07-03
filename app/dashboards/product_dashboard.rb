@@ -17,6 +17,7 @@ class ProductDashboard < Administrate::BaseDashboard
       order: "lms_data->'name' ASC".arel_sql
     ),
     image_cover: Field::ActiveStorage,
+    course_program_pdf: Field::ActiveStorage,
     stripe_product_id: Field::String,
     stripe_price_id: Field::String,
     stripe_product_name: Field::String,
@@ -37,6 +38,7 @@ class ProductDashboard < Administrate::BaseDashboard
     meta_description: TextTranslatableField.with_options(searchable: false),
     headline: StringTranslatableField.with_options(searchable: false),
     description: TrixTranslatableField.with_options(searchable: false),
+    prerequisites: TrixTranslatableField.with_options(searchable: false),
     short_description: StringTranslatableField.with_options(searchable: false),
     # best_seller_tag: Field::Boolean,
     goals: TrixTranslatableField,
@@ -75,6 +77,8 @@ class ProductDashboard < Administrate::BaseDashboard
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
+    image_cover
+    course_program_pdf
     order
     yunoo_title
     headline
@@ -82,6 +86,7 @@ class ProductDashboard < Administrate::BaseDashboard
     short_description
     stripe_product_name
     stripe_product_description
+    prerequisites
     goals
     languages
     seo_title
@@ -111,7 +116,9 @@ class ProductDashboard < Administrate::BaseDashboard
     price_cents
     price_recurring_interval
     image_cover
+    course_program_pdf
     yunoo_title
+    prerequisites
     headline
     description
     stripe_product_name

@@ -47,6 +47,10 @@
           </div>
         <% end %>
         <a href='#' data-target-id="product-callback-modal" class="open-modal text-color-gradient-bg inline-block w-full text-center text-2xl"><%= I18n.t('views.products.show.callback_cta') %></a>
+
+        <% if product.course_program_pdf.attached? %>
+          <%= link_to product.course_program_pdf.url, I18n.t('views.products.show.download_course_program_pdf') %>
+        <% end %>
       </div>
     </div>
   </div>

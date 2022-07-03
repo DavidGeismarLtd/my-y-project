@@ -264,6 +264,8 @@ en:
       yunoo_title: Yunoo title
       preview_video_url: Video Preview (URL embedded youtube)
     product:
+      course_program_pdf: Training program (PDF)
+      prerequisites: Prerequisites
       price_cents: Price tax included (in cents)
       price: Price (in units)
       deprecated: Deprecated
@@ -616,6 +618,7 @@ en:
         session_selectable_cta: OPEN SESSIONS
         callback_cta: Request details
         description: In a few words
+        prerequisites: Prerequisites
         goals: Goals
         course_modules: Course modules
         trainer: Trainer
