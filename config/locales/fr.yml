@@ -332,7 +332,7 @@ fr:
       content: Contenu
       image: Image
       name: Nom
-      learner_title: Titre
+      learner_title: Titre de l'apprenant
       learner_full_name: Nom/Prénom
     product:
       testimonials: Témoignages
