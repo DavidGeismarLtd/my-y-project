@@ -279,6 +279,11 @@ it:
       course_id: Corso
       yunoo_title: Titolo Yunoo
       preview_video_url: Anteprima video (URL incorporato youtube)
+    testimonial:
+      content: Contenuti
+      image: Immagine
+      title: Titolo
+      learner_full_name: Nome e cognome
     product:
       course_program_pdf: Programma di formazione (PDF)
       prerequisites: Prerequisiti
@@ -1002,6 +1007,7 @@ it:
             subtitle: Non abbiamo ancora nessun corso disponibile
             message: Torna presto a scoprire i nostri corsi...
       show:
+        testimonials: Recensioni
         download_course_program_pdf: Scarica il programma di formazione
         program_duration:
           hours: '%{hours} h.'

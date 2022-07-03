@@ -83,6 +83,7 @@ class ProductDashboard < Administrate::BaseDashboard
     image_cover
     course_program_pdf
     order
+    testimonials
     yunoo_title
     headline
     description
