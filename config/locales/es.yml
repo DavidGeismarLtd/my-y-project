@@ -280,6 +280,11 @@ es:
       course_id: Curso
       yunoo_title: Título de Yunoo
       preview_video_url: Vista previa de video (URL incrustada de youtube)
+    testimonial:
+      content: Contenido
+      image: imagen
+      title: Título
+      learner_full_name: nombre completo
     product:
       course_program_pdf: Programa de formación (PDF)
       prerequisites: Requisitos previos
@@ -1000,6 +1005,7 @@ es:
             subtitle: Aún no tenemos ningún curso disponible
             message: Vuelve pronto para descubrir nuestros cursos ...
       show:
+        testimonials: Reseñas
         download_course_program_pdf: Descarga el programa de entrenamiento
         subscribe_cta: suscribir
         free_subscribe_cta: Inscribirse

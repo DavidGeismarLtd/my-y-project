@@ -19,7 +19,13 @@
         <% product.arguments.each do |argument| %>
           <div class="flex mb-4">
             <div class="mr-4">
-              <%= svg_icon(argument.icon, [], 26, 26, "none", app_styles.text_color_on_gradient) %>
+              <%= svg_icon(
+                name: argument.icon,
+                classes: [],
+                width: 26,
+                height: 26,
+                fill: "none",
+                stroke: app_styles.text_color_on_gradient) %>
             </div>
             <div class="text-color-gradient-bg">
               <%= argument.description %>

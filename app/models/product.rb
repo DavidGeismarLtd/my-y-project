@@ -41,6 +41,8 @@ class Product < ApplicationRecord
   has_many :registrations, dependent: :nullify
   has_many :languages_products, dependent: :destroy
   has_many :languages, through: :languages_products
+  has_many :products_testimonials, dependent: :destroy
+  has_many :testimonials, through: :products_testimonials
   has_one :program_through_session, through: :session, class_name: 'Program'
   has_one :author, through: :program
   # handles many to many recommandations

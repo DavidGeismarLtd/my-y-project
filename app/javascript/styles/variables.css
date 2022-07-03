@@ -61,6 +61,10 @@
   color: var(--btn-primary-background-color);
 }
 
+.border-bg-primary {
+  border-color: var(--btn-primary-background-color);
+}
+
 .bg-primary-as-text {
   color: var(--btn-primary-background-color);
 }

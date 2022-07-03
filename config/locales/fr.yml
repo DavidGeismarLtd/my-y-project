@@ -328,7 +328,14 @@ fr:
       course_id: Module
       yunoo_title: Titre Yunoo
       preview_video_url: Preview vidéo (URL embed youtube ou vimeo)
+    testimonial:
+      content: Contenu
+      image: Image
+      name: Nom
+      learner_title: Titre
+      learner_full_name: Nom/Prénom
     product:
+      testimonials: Témoignages
       prerequisites: Pré-requis
       course_program_pdf: Programme de formation (Pdf)
       price_recurring_interval: Intervalle de facturation
@@ -471,6 +478,9 @@ fr:
       author:
         one: Formateur
         other: Formateurs
+      testimonial:
+        one: Témoignage
+        other: Témoignages
       faq_item:
         one: FAQ
         other: FAQs
@@ -751,6 +761,7 @@ fr:
             subtitle: Il n'y a pas encore de formations disponibles
             message: Revenez nous voir plus tard pour découvrir les formations proposées.
       show:
+        testimonials: Ce qu'en disent nos apprenants
         download_course_program_pdf: Télécharger le programme de formation
         program_duration:
           hours: '%{hours} h.'

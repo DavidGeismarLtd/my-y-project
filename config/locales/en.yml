@@ -263,6 +263,12 @@ en:
       course_id: Course
       yunoo_title: Yunoo title
       preview_video_url: Video Preview (URL embedded youtube)
+    testimonial:
+      content: Contents
+      image: Image
+      learner_title: Title
+      name: Name
+      learner_full_name: Full name
     product:
       course_program_pdf: Training program (PDF)
       prerequisites: Prerequisites
@@ -359,6 +365,9 @@ en:
       courses_program:
         one: Course
         other: Courses
+      testimonial:
+        one: Review
+        other: Reviews
       invoice:
         one: Invoice
         other: Invoices
@@ -598,6 +607,7 @@ en:
           subscription: Subscriptions
           free: Free Courses
       show:
+        testimonials: Reviews
         download_course_program_pdf: Download the training program
         program_duration:
           hours: '%{hours} h.'

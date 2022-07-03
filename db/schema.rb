@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_06_16_213321) do
+ActiveRecord::Schema.define(version: 2022_06_28_125016) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -441,6 +441,17 @@ ActiveRecord::Schema.define(version: 2022_06_16_213321) do
     t.index ["account_id"], name: "index_products_on_account_id"
   end
 
+  create_table "products_testimonials", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "product_id", null: false
+    t.bigint "testimonial_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["account_id"], name: "index_products_testimonials_on_account_id"
+    t.index ["product_id"], name: "index_products_testimonials_on_product_id"
+    t.index ["testimonial_id"], name: "index_products_testimonials_on_testimonial_id"
+  end
+
   create_table "programs", force: :cascade do |t|
     t.text "description"
     t.integer "duration_in_hours", default: 0
@@ -549,6 +560,14 @@ ActiveRecord::Schema.define(version: 2022_06_16_213321) do
     t.datetime "updated_at", precision: 6, null: false
   end
 
+  create_table "testimonials", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "learner_full_name"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["account_id"], name: "index_testimonials_on_account_id"
+  end
+
   create_table "tickets", force: :cascade do |t|
     t.string "first_name"
     t.string "last_name"
@@ -643,6 +662,9 @@ ActiveRecord::Schema.define(version: 2022_06_16_213321) do
   add_foreign_key "payment_transactions", "shops"
   add_foreign_key "plans_subscriptions", "accounts"
   add_foreign_key "plans_subscriptions", "plans"
+  add_foreign_key "products_testimonials", "accounts"
+  add_foreign_key "products_testimonials", "products"
+  add_foreign_key "products_testimonials", "testimonials"
   add_foreign_key "programs", "accounts"
   add_foreign_key "programs", "authors"
   add_foreign_key "registrations", "accounts"
@@ -653,6 +675,7 @@ ActiveRecord::Schema.define(version: 2022_06_16_213321) do
   add_foreign_key "shops", "accounts"
   add_foreign_key "skills", "accounts"
   add_foreign_key "stripe_events", "accounts"
+  add_foreign_key "testimonials", "accounts"
   add_foreign_key "tickets", "programs"
   add_foreign_key "tickets", "users"
 end

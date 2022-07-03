@@ -281,6 +281,11 @@ de:
       course_id: Kurs
       yunoo_title: Yunoo-Titel
       preview_video_url: Videovorschau (in die URL eingebettetes YouTube)
+    testimonial:
+      content: Inhalt
+      image: Bild
+      title: Título
+      learner_full_name: Vollständiger Name
     product:
       course_program_pdf: Trainingsprogramm (PDF)
       prerequisites: Voraussetzungen
@@ -1053,6 +1058,7 @@ de:
             subtitle: Wir haben noch keine Kurse im Angebot
             message: Kommen Sie bald wieder, um unsere Kurse zu entdecken...
       show:
+        testimonials: Bewertungen
         program_duration:
           hours: '%{hours} h.'
           minutes: '%{minutes} min'

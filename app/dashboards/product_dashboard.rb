@@ -23,6 +23,7 @@ class ProductDashboard < Administrate::BaseDashboard
     stripe_product_name: Field::String,
     stripe_product_description: Field::Text,
     learning_item_type: Field::String,
+    testimonials: Field::HasMany,
     price_cents: Field::Number,
     argument_ids: MultipleSelectField.with_options(
       searchable: false,
@@ -46,7 +47,7 @@ class ProductDashboard < Administrate::BaseDashboard
     og_description: TextTranslatableField.with_options(searchable: false),
     seo_title: StringTranslatableField.with_options(searchable: false),
     languages: Field::HasMany,
-    # header_video: StringTranslatableField.with_options(searchable: false),
+    header_video: StringTranslatableField.with_options(searchable: false),
     yunoo_title: StringTranslatableField.with_options(searchable: false),
     publication_status: ImprovedSelectField.with_options(
       collection: Product.present_publication_status_select
@@ -80,6 +81,7 @@ class ProductDashboard < Administrate::BaseDashboard
     image_cover
     course_program_pdf
     order
+    testimonials
     yunoo_title
     headline
     description
@@ -130,6 +132,7 @@ class ProductDashboard < Administrate::BaseDashboard
     og_title
     meta_description
     og_description
+    testimonials
     recommended_products
     argument_ids
     order
