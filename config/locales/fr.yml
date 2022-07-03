@@ -751,6 +751,7 @@ fr:
             subtitle: Il n'y a pas encore de formations disponibles
             message: Revenez nous voir plus tard pour découvrir les formations proposées.
       show:
+        download_course_program_pdf: Télécharger le programme de formation
         program_duration:
           hours: '%{hours} h.'
           minutes: '%{minutes} min'

@@ -49,7 +49,10 @@
         <a href='#' data-target-id="product-callback-modal" class="open-modal text-color-gradient-bg inline-block w-full text-center text-2xl"><%= I18n.t('views.products.show.callback_cta') %></a>
 
         <% if product.course_program_pdf.attached? %>
-          <%= link_to product.course_program_pdf.url, I18n.t('views.products.show.download_course_program_pdf') %>
+          <%= link_to product.course_program_pdf.url, class: "mt-4 text-color-gradient-bg inline-block w-full text-center text-md" do %>
+            <i class="far fa-file-alt"></i>
+            <%= I18n.t('views.products.show.download_course_program_pdf') %>
+          <% end %>
         <% end %>
       </div>
     </div>

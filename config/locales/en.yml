@@ -598,6 +598,7 @@ en:
           subscription: Subscriptions
           free: Free Courses
       show:
+        download_course_program_pdf: Download the training program
         program_duration:
           hours: '%{hours} h.'
           minutes: '%{minutes} min'

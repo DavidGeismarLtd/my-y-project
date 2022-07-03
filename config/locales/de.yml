@@ -1007,6 +1007,7 @@ de:
             subtitle: Wir haben noch keine Kurse im Angebot
             message: Kommen Sie bald wieder, um unsere Kurse zu entdecken...
       show:
+        download_course_program_pdf: Laden Sie das Trainingsprogramm herunter
         subscribe_cta: Abonnieren
         free_subscribe_cta: Registrieren
         price_free: Kostenlos

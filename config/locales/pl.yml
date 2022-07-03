@@ -995,6 +995,7 @@ pl:
             subtitle: Nie mamy jeszcze żadnych dostępnych kursów
             message: Wróć wkrótce, aby odkryć nasze kursy...
       show:
+        download_course_program_pdf: Pobierz program szkoleniowy
         price_free: Gratis!
         program_duration:
           hours: '%{hours} h.'

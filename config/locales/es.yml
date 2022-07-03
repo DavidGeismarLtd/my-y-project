@@ -1000,6 +1000,7 @@ es:
             subtitle: Aún no tenemos ningún curso disponible
             message: Vuelve pronto para descubrir nuestros cursos ...
       show:
+        download_course_program_pdf: Descarga el programa de entrenamiento
         subscribe_cta: suscribir
         free_subscribe_cta: Inscribirse
         price_free: Gratis
