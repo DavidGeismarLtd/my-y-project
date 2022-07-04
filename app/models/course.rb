@@ -2,14 +2,18 @@
 #
 # Table name: courses
 #
-#  id         :bigint           not null, primary key
-#  lms_data   :jsonb            not null
-#  created_at :datetime         not null
-#  updated_at :datetime         not null
+#  id                  :bigint           not null, primary key
+#  duration_in_hours   :integer          default(0)
+#  duration_in_minutes :integer          default(0)
+#  lms_data            :jsonb            not null
+#  created_at          :datetime         not null
+#  updated_at          :datetime         not null
+#  account_id          :bigint
 #
 # Indexes
 #
-#  index_courses_on_lms_data  (lms_data) USING gin
+#  index_courses_on_account_id  (account_id)
+#  index_courses_on_lms_data    (lms_data) USING gin
 #
 class Course < ApplicationRecord
   include Lms::Course

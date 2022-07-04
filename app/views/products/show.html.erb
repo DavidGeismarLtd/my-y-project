@@ -27,6 +27,7 @@
      <%= render 'trainer_description', author: product.learning_item.author  if product.learning_item.author %>
      <%= render 'course_content', program: product.program, product: product if product.program %>
      <%= render 'testimonials', testimonials: product.testimonials if product.testimonials.present? %>
+     <%= render 'frequently_asked_questions', frequently_asked_questions: product.frequently_asked_questions if product.frequently_asked_questions.present? %>
      <%= render 'recommendations', recommendations: @recommendations if @recommendations.present? %>
    </div>
    <!-- Arguments et prix de la formation ---->
