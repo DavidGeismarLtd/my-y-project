@@ -240,6 +240,12 @@ fr:
     frequently_asked_question:
       yunoo_title: Question
       content: Réponse
+    course:
+      duration_in_minutes: Durée en minutes
+      duration_in_hours: Durée en heures
+      preview_video_url: Vidéo de preview
+      description: Description
+      yunoo_title: Titre
     program:
       learning_items_skills: Compétences
       sessions_with_future_end_date: Sessions futures
@@ -418,6 +424,9 @@ fr:
       frequently_asked_question:
         one: Question fréquente
         other: Questions fréquentes
+      courses:
+        one: Module
+        other: Modules
       payment_link:
         one: Lien de paiement
         other: Liens de paiement

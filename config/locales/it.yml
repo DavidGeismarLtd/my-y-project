@@ -193,6 +193,12 @@ it:
     frequently_asked_question:
       yunoo_title: Domanda
       content: Risposta
+    course:
+      duration_in_minutes: Durata in minuti
+      duration_in_hours: Durata in ore
+      preview_video_url: Anteprima video
+      description: Descrizione
+      yunoo_title: Titolo
     program:
       only_show_in_available_languages: Visibile solo nelle lingue disponibili
       best_seller_tag: Best seller tag

@@ -193,6 +193,12 @@ es:
     frequently_asked_question:
       yunoo_title: Pregunta
       content: Respuesta
+    course:
+      duration_in_minutes: Duración en minutos
+      duration_in_hours: Duración en horas
+      preview_video_url: Vista previa de vídeo
+      description: Descripción
+      yunoo_title: Título
     program:
       active_languages_filter: Filtros de idioma visibles
       active_skills_filter: Filtros de habilidades visibles
