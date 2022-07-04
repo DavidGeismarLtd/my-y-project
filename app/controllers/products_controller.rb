@@ -35,7 +35,7 @@ class ProductsController < ApplicationController
                                     { program: :sessions },
                                     :arguments,
                                     :languages,
-                                    :frequently_asked_question,
+                                    :frequently_asked_questions,
                                     { program: :session_with_earliest_future_start_date },
                                     { program: :session_with_earliest_future_end_date }
                                   ]).find(params[:id]).decorate
