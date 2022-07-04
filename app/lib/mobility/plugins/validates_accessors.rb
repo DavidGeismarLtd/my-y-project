@@ -17,6 +17,19 @@ module Mobility
         else
           names.each do |name|
             define_accessors_locales(name, Language.distinct.pluck(:code).map(&:to_sym))
+            # NB
+            # we want to dynamically generate methods in used locales only
+            # (instead of all 165ish Mobility locales)
+            # since we query the DB here, we need to restart the server each time we create a instance
+            # of Language with a new :code
+            #
+            # an alternative would be to pass variables (locales) from the instance
+            # down the :translates method but since Mobility plugins are ran at runtime,
+            # not sure it is possible
+            # for ex, if the attribute is defined on a Product instance, we want to pass
+            # translates :headline, type: :string, validates_accessors: {
+            #   locales: account.language&.distinct&.pluck(:code)&.map(&:to_sym)
+            # }
           end
 
           include Mobility::Validations::Concern
