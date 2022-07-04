@@ -35,6 +35,7 @@ Rails.application.routes.draw do
     resources :testimonials
     resources :frequently_asked_questions
     resources :groups, except: [:create, :new, :destroy]
+    resources :courses
     resources :courses_programs, except: :index
     resources :group_items, except: :index
     resources :products

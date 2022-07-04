@@ -535,6 +535,7 @@ fr:
       hour: heure
       minute: minute
       minutes: minutes
+      short_hours: h.
       short_minutes: min.
   funnels:
     errors:

@@ -1,0 +1,15 @@
+class Migrate < ActiveRecord::Migration[6.1]
+  def change
+    CoursesProgram.find_each do |course_program|
+      course = course_program.course
+      account = course_program.account
+      account.available_languages.each do |lang|
+        Mobility.with_locale lang.code do
+          course.yunoo_title = course_program.yunoo_title
+          course.preview_video_url = course_program.preview_video_url
+          course.save
+        end
+      end
+    end
+  end
+end
