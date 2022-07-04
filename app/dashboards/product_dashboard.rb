@@ -47,7 +47,7 @@ class ProductDashboard < Administrate::BaseDashboard
     og_description: TextTranslatableField.with_options(searchable: false),
     seo_title: StringTranslatableField.with_options(searchable: false),
     languages: Field::HasMany,
-    header_video: StringTranslatableField.with_options(searchable: false),
+    main_video: StringTranslatableField.with_options(searchable: false),
     yunoo_title: StringTranslatableField.with_options(searchable: false),
     publication_status: ImprovedSelectField.with_options(
       collection: Product.present_publication_status_select
@@ -84,6 +84,7 @@ class ProductDashboard < Administrate::BaseDashboard
     testimonials
     yunoo_title
     headline
+    main_video
     description
     short_description
     stripe_product_name
@@ -122,6 +123,7 @@ class ProductDashboard < Administrate::BaseDashboard
     yunoo_title
     prerequisites
     headline
+    main_video
     description
     stripe_product_name
     stripe_product_description

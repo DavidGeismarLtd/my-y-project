@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_06_28_125016) do
+ActiveRecord::Schema.define(version: 2022_06_29_122254) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -465,7 +465,6 @@ ActiveRecord::Schema.define(version: 2022_06_28_125016) do
     t.bigint "account_id", null: false
     t.jsonb "default_lms_image", default: "{}", null: false
     t.string "lms_title"
-    t.string "header_video"
     t.integer "duration_in_minutes", default: 0
     t.boolean "best_seller_tag"
     t.integer "order"

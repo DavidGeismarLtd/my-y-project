@@ -18,9 +18,9 @@ de:
     wrong_format: Nicht unterstütztes Format. Unterstützte Anbieter sind Youtube oder
       vimeo
     youtube:
-      wrong_format: Falsches Format, bitte folgen Sie https://www.youtube.com/embed/
+      wrong_format: Falsches Format, bitte folgen Sie %{embed_pattern} oder %{watch_pattern}
     vimeo:
-      wrong_format: Falsches Format, bitte folgen Sie https://player.vimeo.com/
+      wrong_format: Falsches Format, bitte folgen Sie %{embed_pattern} oder %{watch_pattern}
   user:
     delete:
       cta: Lösche deinen Account
@@ -204,7 +204,6 @@ de:
       languages: Sprachen
       programs_skills: Fähigkeiten
       future_sessions: Zukünftige Sitzungen
-      header_video: Video des Headers
       default_lms_image: Standardbild von LMS
       lms_title: LMS-Titel
       courses_programs: Kurse
@@ -289,6 +288,7 @@ de:
     product:
       course_program_pdf: Trainingsprogramm (PDF)
       prerequisites: Voraussetzungen
+      main_video: Hauptvideo (youtube oder vimeo)
       price: Preis (in Einheiten)
       deprecated: Veraltet
       price_currency: Währung
@@ -400,7 +400,6 @@ de:
         languages: Sprachen
         programs_skills: Fähigkeiten
         future_sessions: Zukünftige Sitzungen
-        header_video: Video des Headers
         default_lms_image: Standardbild von LMS
         lms_title: LMS-Titel
         courses_programs: Kurse
@@ -676,7 +675,6 @@ de:
         languages: Sprachen
         programs_skills: Fähigkeiten
         future_sessions: Zukünftige Sitzungen
-        header_video: Video des Headers
         default_lms_image: Standardbild von LMS
         lms_title: LMS-Titel
         courses_programs: Kurse

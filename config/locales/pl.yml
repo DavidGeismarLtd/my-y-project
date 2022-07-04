@@ -16,9 +16,9 @@ pl:
   embedded_videos:
     wrong_format: Format nieobsługiwany. Obsługiwani dostawcy to Youtube lub vimeo
     youtube:
-      wrong_format: Nieprawidłowy format, postępuj zgodnie z https://www.youtube.com/embed/
+      wrong_format: Nieprawidłowy format, postępuj zgodnie z %{embed_pattern} lub %{watch_pattern}
     vimeo:
-      wrong_format: Nieprawidłowy format, postępuj zgodnie z https://player.vimeo.com/
+      wrong_format: Nieprawidłowy format, postępuj zgodnie z %{embed_pattern} lub %{watch_pattern}
   user:
     delete:
       cta: Usuń swoje konto
@@ -199,7 +199,6 @@ pl:
       recommended_courses: Polecane kursy
       programs_skills: Umiejętności
       future_sessions: Przyszłe sesje
-      header_video: Wideo nagłówka
       default_lms_image: Domyślny obraz z LMS
       lms_title: Tytuł LMS
       courses_programs: Kursy
@@ -284,6 +283,7 @@ pl:
     product:
       course_program_pdf: Program szkoleniowy (PDF)
       prerequisites: Warunki wstępne
+      main_video: Główny film (youtube lub vimeo)
       stripe_checkout_modes:
         free: gratis!
         payment: À la carte
@@ -397,7 +397,6 @@ pl:
         languages: Języki
         programs_skills: Umiejętności
         future_sessions: Przyszłe sesje
-        header_video: Wideo nagłówka
         default_lms_image: Domyślny obraz z LMS
         lms_title: Tytuł LMS
         courses_programs: Kursy
@@ -665,7 +664,6 @@ pl:
         languages: Języki
         programs_skills: Umiejętności
         future_sessions: Przyszłe sesje
-        header_video: Wideo nagłówka
         default_lms_image: Domyślny obraz z LMS
         lms_title: Tytuł LMS
         courses_programs: Kursy
