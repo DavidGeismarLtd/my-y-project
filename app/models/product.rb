@@ -38,6 +38,8 @@ class Product < ApplicationRecord
   include SeoSupport
   include Learnable
   include StripeProductSupport
+  has_many :frequently_asked_questions_products, dependent: :destroy
+  has_many :frequently_asked_questions, through: :frequently_asked_questions_products
   has_many :registrations, dependent: :nullify
   has_many :languages_products, dependent: :destroy
   has_many :languages, through: :languages_products

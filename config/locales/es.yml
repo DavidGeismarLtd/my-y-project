@@ -1,3 +1,4 @@
+
 ---
 es:
   checkout:
@@ -1005,6 +1006,7 @@ es:
             subtitle: Aún no tenemos ningún curso disponible
             message: Vuelve pronto para descubrir nuestros cursos ...
       show:
+        frequently_asked_questions: Preguntas frecuentes
         testimonials: Reseñas
         download_course_program_pdf: Descarga el programa de entrenamiento
         subscribe_cta: suscribir

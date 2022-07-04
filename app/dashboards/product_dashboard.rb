@@ -25,6 +25,7 @@ class ProductDashboard < Administrate::BaseDashboard
     learning_item_type: Field::String,
     testimonials: Field::HasMany,
     price_cents: Field::Number,
+    frequently_asked_questions: Field::HasMany,
     argument_ids: MultipleSelectField.with_options(
       searchable: false,
       display: :description
@@ -95,6 +96,7 @@ class ProductDashboard < Administrate::BaseDashboard
     og_title
     meta_description
     og_description
+    frequently_asked_questions
     recommended_products
     argument_ids
     learning_item
@@ -133,6 +135,7 @@ class ProductDashboard < Administrate::BaseDashboard
     meta_description
     og_description
     testimonials
+    frequently_asked_questions
     recommended_products
     argument_ids
     order

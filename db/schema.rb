@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_06_28_125016) do
+ActiveRecord::Schema.define(version: 2022_07_04_115238) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -162,6 +162,10 @@ ActiveRecord::Schema.define(version: 2022_06_28_125016) do
     t.jsonb "lms_data", default: "{}", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.integer "duration_in_minutes", default: 0
+    t.integer "duration_in_hours", default: 0
+    t.bigint "account_id"
+    t.index ["account_id"], name: "index_courses_on_account_id"
     t.index ["lms_data"], name: "index_courses_on_lms_data", using: :gin
   end
 
@@ -190,6 +194,22 @@ ActiveRecord::Schema.define(version: 2022_06_28_125016) do
     t.bigint "account_id", null: false
     t.index ["account_id"], name: "index_editable_fields_on_account_id"
     t.index ["page_id"], name: "index_editable_fields_on_page_id"
+  end
+
+  create_table "frequently_asked_questions", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["account_id"], name: "index_frequently_asked_questions_on_account_id"
+  end
+
+  create_table "frequently_asked_questions_products", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "product_id", null: false
+    t.bigint "frequently_asked_question_id", null: false
+    t.index ["account_id"], name: "index_frequently_asked_questions_products_on_account_id"
+    t.index ["frequently_asked_question_id"], name: "index_faqs_products_on_faq_id"
+    t.index ["product_id"], name: "index_frequently_asked_questions_products_on_product_id"
   end
 
   create_table "global_configs", force: :cascade do |t|
@@ -640,6 +660,10 @@ ActiveRecord::Schema.define(version: 2022_06_28_125016) do
   add_foreign_key "courses_programs", "programs"
   add_foreign_key "editable_fields", "accounts"
   add_foreign_key "editable_fields", "pages"
+  add_foreign_key "frequently_asked_questions", "accounts"
+  add_foreign_key "frequently_asked_questions_products", "accounts"
+  add_foreign_key "frequently_asked_questions_products", "frequently_asked_questions"
+  add_foreign_key "frequently_asked_questions_products", "products"
   add_foreign_key "global_configs", "accounts"
   add_foreign_key "global_configs_languages", "global_configs"
   add_foreign_key "global_configs_languages", "languages"
