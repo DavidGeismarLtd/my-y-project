@@ -1,19 +1,29 @@
 <div class="w-full mb-8">
-  <h2 class="heading3 mb-6"><%= I18n.t('views.programs.show.course_modules') %> - <%=  program_duration_presenter(program) %></h2>
+  <h2 class="heading3 mb-6"><%= I18n.t('views.products.show.course_modules') %> - <%=  program_duration_presenter(program) %></h2>
   <div class="tracking-wide text-gray-700 font-bold text-sm"><%= product.yunoo_title %></div>
-  <div data-controller="reveal" data-reveal-hidden-class="hidden">
+  <%= content_tag(
+    :div,
+    data: {
+      controller: "read-more",
+      read_more_hidden_class: "hidden",
+      read_more_more_text_value: I18n.t('views.products.show.view_more_course_modules'),
+      read_more_less_text_value: I18n.t('views.products.show.view_less_course_modules'),
+    }
+  ) do %>
     <div data-read-more-target="content">
       <% program.courses_programs.visible.includes([:string_translations])&.order(:position).first(5).each do |course_program| %>
         <%= render 'course_program', course: course_program.course %>
       <% end %>
     </div>
-    <div data-reveal-target="item" class='hidden'>
+    <div data-read-more-target="item" class='hidden'>
       <% program.courses_programs.visible.includes([:string_translations])&.order(:position).offset(5).each do |course_program| %>
         <%= render 'course_program', course: course_program.course %>
       <% end %>
     </div>
     <% if program.courses_programs.visible.count > 5 %>
-      <button data-action="click->reveal#toggle" type="button" class="btn w-full btn-secondary">Read more</button>
+      <button data-action="click->read-more#toggle" type="button" class="w-full btn-secondary">
+        <%= I18n.t('views.products.show.view_more_course_modules') %>
+      </button>
     <% end %>
-  </div>
+  <% end %>
 </div>

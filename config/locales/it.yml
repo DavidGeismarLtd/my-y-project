@@ -1040,6 +1040,8 @@ it:
         goals: Obiettivi
         course_modules: Moduli del corso
         trainer: Allenatore
+        view_more_course_modules: visualizza di più
+        view_less_course_modules: Visualizza meno
     programs:
       date:
         starting_from: A partire dal

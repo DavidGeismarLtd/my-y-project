@@ -14,7 +14,7 @@ class CoursePresenter
   end
 
   def duration_defined?
-    @course.duration_in_hours > 0 || @course.duration_in_minutes > 0
+    (@course.duration_in_hours.present? && @course.duration_in_hours > 0) || (@course.duration_in_minutes.present? && @course&.duration_in_minutes > 0)
   end
 
   def total_duration

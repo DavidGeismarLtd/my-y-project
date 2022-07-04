@@ -3,8 +3,8 @@
 # Table name: courses
 #
 #  id                  :bigint           not null, primary key
-#  duration_in_hours   :integer
-#  duration_in_minutes :integer
+#  duration_in_hours   :integer          default(0)
+#  duration_in_minutes :integer          default(0)
 #  lms_data            :jsonb            not null
 #  created_at          :datetime         not null
 #  updated_at          :datetime         not null

@@ -1000,6 +1000,8 @@ pl:
             subtitle: Nie mamy jeszcze żadnych dostępnych kursów
             message: Wróć wkrótce, aby odkryć nasze kursy...
       show:
+        view_more_course_modules: Zobacz więcej
+        view_less_course_modules: Zobacz mniej
         testimonials: Opinie
         download_course_program_pdf: Pobierz program szkoleniowy
         price_free: Gratis!

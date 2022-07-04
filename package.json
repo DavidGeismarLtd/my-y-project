@@ -20,7 +20,6 @@
     "postcss": "^7.0.39",
     "querystring": "^0.2.1",
     "stimulus": "^1.1.1",
-    "stimulus-read-more": "^3.0.0",
     "stimulus-reveal-controller": "^4.0.0",
     "swiper": "^6.1.1",
     "tailwindcss": "npm:@tailwindcss/postcss7-compat@^2.2.17",
