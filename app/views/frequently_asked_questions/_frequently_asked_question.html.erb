@@ -2,22 +2,23 @@
     :div,
     data:  {
       controller: 'expand',
-      expand_elements_to_expand_selector_value: ".content-for-faq-#{frequently_asked_question.id}",
       expand_active_class_value: 'fa-rotate-90',
-      expand_active_elements_selector_value: ".show-content-caret-#{frequently_asked_question.id}",
-      action: 'click->expand#expand'
+      action: 'click->expand#expand toggle_all@window->expand#toggle'
     }
   ) do %>
   <dt class="text-lg">
     <%# Expand/collapse  @click="show=!show"question button  %>
     <button type="button" class="text-left w-full flex justify-between items-start text-gray-400" aria-controls="faq-0" aria-expanded="false">
       <span class="font-medium text-gray-900"><%= frequently_asked_question.yunoo_title %></span>
-      <i class="mx-3 mt-1 show-content-caret-<%= frequently_asked_question.id %> fas fa-angle-right text-2xl text-black transition transition-all ease-in-out duration-300">
-      </i>
+      <i class="mx-3 mt-1 fas fa-angle-right text-2xl text-black transition transition-all ease-in-out duration-300"
+        data-expand-target="caret"
+      ></i>
     </button>
   </dt>
   <% if frequently_asked_question.content.present? %>
-    <dd class="max-h-0 overflow-hidden mt-2 pr-12 content-for-faq-<%= frequently_asked_question.id %>">
+    <dd class="max-h-0 overflow-hidden mt-2 pr-12"
+      data-expand-target="expandable"
+    >
       <p class="text-md text-gray-500">
         <%= frequently_asked_question.content %>
       </p>
