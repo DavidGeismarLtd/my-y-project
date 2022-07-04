@@ -25,7 +25,6 @@ module ProductInformationsSupport
     }
     translates :main_video, type: :string
     validates :headline, :yunoo_title, :short_description, :description, presence: true, if: :published?
-    validate  :validates_mobility_attributes
   end
 
   def limit_arguments
