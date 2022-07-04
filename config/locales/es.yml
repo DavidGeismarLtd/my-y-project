@@ -190,6 +190,9 @@ es:
       startDate: Fecha de inicio
       endDate: Fecha final
       argument_ids: Argumentos
+    frequently_asked_question:
+      yunoo_title: Pregunta
+      content: Respuesta
     program:
       active_languages_filter: Filtros de idioma visibles
       active_skills_filter: Filtros de habilidades visibles
@@ -514,6 +517,9 @@ es:
         payment_link:
           define_products_title_at_least_in_default_lang: "Merci de définir le titre de vous produits dans votre langue par défaut"
     models:
+      frequently_asked_question:
+        one: Pregunta frecuente
+        other: Preguntas frecuentes
       billing_detail:
         one: Detalles de facturación
         other: Detalles de facturación
