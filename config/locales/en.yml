@@ -647,6 +647,8 @@ en:
         description: In a few words
         prerequisites: Prerequisites
         goals: Goals
+        view_more_course_modules: View more
+        view_less_course_modules: View less
         course_modules: Course modules
         trainer: Trainer
       index:

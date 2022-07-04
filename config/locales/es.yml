@@ -1043,6 +1043,8 @@ es:
         goals: Objetivos
         course_modules: Módulos del curso
         trainer: Entrenador
+        view_more_course_modules: Ver más
+        view_less_course_modules: ver menos
     programs:
       date:
         starting_from: Comenzando el

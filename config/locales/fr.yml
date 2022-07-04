@@ -803,6 +803,8 @@ fr:
         description: Description
         prerequisites: Pré-requis
         goals: Objectifs
+        view_more_course_modules: Voir plus
+        view_less_course_modules: Voir moins
         course_modules: Contenu de la formation
         trainer: Le formateur
     programs:
