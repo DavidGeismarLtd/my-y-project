@@ -11,10 +11,6 @@ class CoursesProgramDashboard < Administrate::BaseDashboard
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
     id: Field::Number,
-    yunoo_title: StringTranslatableField.with_options(searchable: false),
-    description: TextTranslatableField.with_options(searchable: false),
-    duration_in_hours: Field::Number,
-    duration_in_minutes: Field::Number,
     visible: Field::Boolean,
     program: Field::BelongsTo,
     position: Field::Number,
@@ -27,9 +23,6 @@ class CoursesProgramDashboard < Administrate::BaseDashboard
   # By default, it's limited to four items to reduce clutter on index pages.
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
-    yunoo_title
-    duration_in_hours
-    duration_in_minutes
     visible
     position
   ].freeze
@@ -37,26 +30,16 @@ class CoursesProgramDashboard < Administrate::BaseDashboard
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
-    yunoo_title
-    duration_in_hours
-    duration_in_minutes
-    description
     program
     visible
     position
-    preview_video_url
   ].freeze
 
   # FORM_ATTRIBUTES
   # an array of attributes that will be displayed
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
-    yunoo_title
-    duration_in_hours
-    duration_in_minutes
-    description
     visible
-    preview_video_url
   ].freeze
 
   # COLLECTION_FILTERS

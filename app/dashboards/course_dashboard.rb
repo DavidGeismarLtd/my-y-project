@@ -15,7 +15,6 @@ class CourseDashboard < Administrate::BaseDashboard
     description: TextTranslatableField.with_options(searchable: false),
     duration_in_hours: Field::Number,
     duration_in_minutes: Field::Number,
-    preview_video_url: StringTranslatableField.with_options(searchable: false),
     programs: Field::HasMany
   }.freeze
 
@@ -37,7 +36,6 @@ class CourseDashboard < Administrate::BaseDashboard
     duration_in_hours
     duration_in_minutes
     description
-    preview_video_url
   ].freeze
 
   # FORM_ATTRIBUTES
@@ -48,7 +46,6 @@ class CourseDashboard < Administrate::BaseDashboard
     duration_in_hours
     duration_in_minutes
     description
-    preview_video_url
   ].freeze
 
   # COLLECTION_FILTERS

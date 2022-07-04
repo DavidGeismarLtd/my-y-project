@@ -257,6 +257,12 @@ en:
       answer: Answer
       question: Question
       position: Position
+    course:
+      duration_in_minutes: Duration in minutes
+      duration_in_hours: Duration in hours
+      preview_video_url: Preview video
+      description: Description
+      yunoo_title: Title
     courses_program:
       visible: Show
       program_id: Program
@@ -328,6 +334,9 @@ en:
         payment_link:
           define_products_title_at_least_in_default_lang: "Merci de définir le titre de vous produits dans votre langue par défaut"
     models:
+      courses:
+        one: Course
+        other: Courses
       billing_detail:
         one: Billing detail
         other: Billing detail
