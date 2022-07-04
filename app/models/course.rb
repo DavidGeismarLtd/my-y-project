@@ -2,17 +2,31 @@
 #
 # Table name: courses
 #
-#  id         :bigint           not null, primary key
-#  lms_data   :jsonb            not null
-#  created_at :datetime         not null
-#  updated_at :datetime         not null
+#  id                  :bigint           not null, primary key
+#  duration_in_hours   :integer
+#  duration_in_minutes :integer
+#  lms_data            :jsonb            not null
+#  created_at          :datetime         not null
+#  updated_at          :datetime         not null
+#  account_id          :bigint
 #
 # Indexes
 #
-#  index_courses_on_lms_data  (lms_data) USING gin
+#  index_courses_on_account_id  (account_id)
+#  index_courses_on_lms_data    (lms_data) USING gin
 #
 class Course < ApplicationRecord
   include Lms::Course
+  acts_as_tenant(:account)
+  belongs_to :account
+  translates :preview_video_url, :yunoo_title, type: :string, fallback_proc: proc {
+                                                                               ActsAsTenant&.current_tenant&.default_locale&.to_sym
+                                                                             }
+  translates :description, type: :text, fallback_proc: proc {
+                                                         ActsAsTenant.current_tenant&.default_locale&.to_sym
+                                                       }
+  validates_with EmbeddedVideoValidator
+  validates :preview_video_url, format: { without: /\s/ }, allow_blank: true
   has_many :courses_programs, dependent: :destroy
   has_many :programs, through: :courses_programs
   store_accessor :lms_data, :name, :_id

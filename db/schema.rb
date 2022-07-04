@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_06_28_125016) do
+ActiveRecord::Schema.define(version: 2022_07_04_084032) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -162,6 +162,10 @@ ActiveRecord::Schema.define(version: 2022_06_28_125016) do
     t.jsonb "lms_data", default: "{}", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.integer "duration_in_minutes"
+    t.integer "duration_in_hours"
+    t.bigint "account_id"
+    t.index ["account_id"], name: "index_courses_on_account_id"
     t.index ["lms_data"], name: "index_courses_on_lms_data", using: :gin
   end
 

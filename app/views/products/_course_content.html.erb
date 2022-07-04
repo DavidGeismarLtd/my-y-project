@@ -1,9 +1,19 @@
 <div class="w-full mb-8">
   <h2 class="heading3 mb-6"><%= I18n.t('views.programs.show.course_modules') %> - <%=  program_duration_presenter(program) %></h2>
   <div class="tracking-wide text-gray-700 font-bold text-sm"><%= product.yunoo_title %></div>
-  <% program.courses_programs.includes([:string_translations])&.order(:position).each do |course_program| %>
-    <% if course_program.visible %>
-      <%= render 'course_program', course_program: course_program %>
+  <div data-controller="reveal" data-reveal-hidden-class="hidden">
+    <div data-read-more-target="content">
+      <% program.courses_programs.visible.includes([:string_translations])&.order(:position).first(5).each do |course_program| %>
+        <%= render 'course_program', course: course_program.course %>
+      <% end %>
+    </div>
+    <div data-reveal-target="item" class='hidden'>
+      <% program.courses_programs.visible.includes([:string_translations])&.order(:position).offset(5).each do |course_program| %>
+        <%= render 'course_program', course: course_program.course %>
+      <% end %>
+    </div>
+    <% if program.courses_programs.visible.count > 5 %>
+      <button data-action="click->reveal#toggle" type="button" class="btn w-full btn-secondary">Read more</button>
     <% end %>
-  <% end %>
+  </div>
 </div>

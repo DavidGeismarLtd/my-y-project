@@ -14,6 +14,7 @@ class ProgramDashboard < Administrate::BaseDashboard
       searchable_field: :email
     ),
     products: Field::HasMany,
+    courses: Field::HasMany,
     courses_programs: Field::HasMany,
     learning_items_skills: Field::HasMany,
     sessions_with_future_end_date: Field::HasMany.with_options(sort_by: :id, class_name: 'Session'),
