@@ -15,6 +15,7 @@ require("channels")
 // const images = require.context('../images', true)
 // const imagePath = (name) => images(name, true)
 import css from '../styles/yunoo.css';
+import 'controllers';
 import defaultTheme from 'medium-editor/dist/css/themes/default.min.css';
 import 'medium-editor/dist/css/medium-editor.min.css';
 import 'flag-icon-css/css/flag-icons.min.css'
@@ -29,7 +30,6 @@ require('./mobileMenu');
 require('./langSwitch');
 require('./mobileMenu');
 require('./flash');
-require('./swiper');
 require('./buyMeOnScrollProgram');
 require('./datalayer');
 require('./modal');
