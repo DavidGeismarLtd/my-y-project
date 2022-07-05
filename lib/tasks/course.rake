@@ -13,4 +13,12 @@ namespace :course do
       end
     end
   end
+
+  task cleanup: :environment do
+    CoursesProgram.find_each do |cp|
+      if cp.course.nil?
+        cp.destroy
+      end
+    end
+  end
 end
