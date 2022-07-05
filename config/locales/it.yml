@@ -190,6 +190,9 @@ it:
       startDate: Data d'inizio
       endDate: Data di fine
       argument_ids: argomenti
+    frequently_asked_question:
+      yunoo_title: Domanda
+      content: Risposta
     program:
       only_show_in_available_languages: Visibile solo nelle lingue disponibili
       best_seller_tag: Best seller tag
@@ -512,6 +515,9 @@ it:
         payment_link:
           define_products_title_at_least_in_default_lang: "Merci de définir le titre de vous produits dans votre langue par défaut"
     models:
+      frequently_asked_question:
+        one: Domanda frequente
+        other: Domande frequenti
       billing_detail:
         one: Dettagli di fatturazione
         other: Dettagli di fatturazione
@@ -1006,6 +1012,7 @@ it:
             subtitle: Non abbiamo ancora nessun corso disponibile
             message: Torna presto a scoprire i nostri corsi...
       show:
+        frequently_asked_questions: Domande frequenti
         testimonials: Recensioni
         download_course_program_pdf: Scarica il programma di formazione
         program_duration:
