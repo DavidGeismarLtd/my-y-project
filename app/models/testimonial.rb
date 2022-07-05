@@ -27,4 +27,7 @@ class Testimonial < ApplicationRecord
   translates :name, :learner_title, type: :string, fallback_proc: proc {
     ActsAsTenant.current_tenant&.default_locale&.to_sym
   }
+
+  validates_length_of :content, minimum: 5, maximum: 196, allow_blank: false
+  validates_length_of :learner_title, minimum: 5, maximum: 50, allow_blank: false
 end
