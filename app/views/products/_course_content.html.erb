@@ -17,7 +17,7 @@
     </div>
     <div data-read-more-target="item" class='hidden'>
       <% program.courses_programs.visible.includes([:string_translations])&.order(:position).offset(5).each do |course_program| %>
-        <%= render 'course_program', course: course_program.course %>
+        <%= render 'course_program', course: course_program.course if course_program.course %>
       <% end %>
     </div>
     <% if program.courses_programs.visible.count > 5 %>
