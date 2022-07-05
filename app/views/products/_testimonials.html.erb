@@ -1,6 +1,6 @@
 <div class="w-full mb-8">
   <h2 class="heading3 mb-6"><%= I18n.t('views.products.show.testimonials') %></h2>
-  <div class="md:px-12 relative"
+  <div class="relative"
     data-controller="swiper"
     data-action="resize@window->swiper#update"
     data-swiper-responsive-slides-per-view="1/2/2/2/2"
@@ -12,12 +12,12 @@
       </div>
     </div>
 
-    <div class="hidden md:block">
+    <div class="hidden">
       <div class="swiper-button-prev" data-swiper-target="buttonPrev"></div>
       <div class="swiper-button-next" data-swiper-target="buttonNext"></div>
     </div>
 
-    <div class="md:hidden flex justify-center w-full">
+    <div class="flex justify-center w-full my-4">
       <div class="swiper-pagination flex" style="gap: 8px;" data-swiper-target="pagination"></div>
     </div>
   </div>
