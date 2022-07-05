@@ -1,5 +1,6 @@
-class Migrate < ActiveRecord::Migration[6.1]
-  def change
+namespace :course do
+  desc 'Reset db for development'
+  task migrate_course_program_to_programs: :environment do
     CoursesProgram.find_each do |course_program|
       course = course_program.course
       account = course_program.account
