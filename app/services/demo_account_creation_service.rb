@@ -1,0 +1,129 @@
+require Rails.root.join('spec', 'factories', 'testimonial.rb')
+require Rails.root.join('spec', 'factories', 'frequently_asked_question.rb')
+
+class DemoAccountCreationService
+  include Rails.application.routes.url_helpers
+  def initialize(subdomain, account_owner_email)
+    @subdomain = subdomain
+    @account_owner_email = account_owner_email
+  end
+
+  def perform
+    ActiveRecord::Base.transaction do
+      @account = Account.new(
+        subdomain: @subdomain,
+        domain: ENV['APP_DOMAIN'],
+        email: @account_owner_email,
+        name: @subdomain,
+        human_name: @subdomain
+      )
+
+      @account.save!
+      create_plan_subscription
+      create_account_dependencies
+      seed_account
+    end
+  end
+
+  private
+
+  def create_account_dependencies
+    account_owner = AccountOwner.new(
+      email: @account_owner_email,
+      account: @account
+    )
+    account_owner.skip_confirmation!
+    account_owner.save(validate: false)
+    @account.update!(account_owner_id: account_owner.id)
+    @account.create_global_config!(
+      stripe_account: stripe_account,
+      stripe_account_link: stripe_account_link
+    )
+    @account.create_app_style!
+    @account.create_billing_detail!
+    @account.create_shop!(
+      currency: 'EUR'
+    )
+    @account.create_page_and_fields
+    @account.account_owner.invite!
+    @account.update(status: 'deployed')
+  end
+
+  def create_plan_subscription
+    @account.plans_subscriptions.create(
+      plan: Plan.find_by_name('premium')
+    )
+  end
+
+  def stripe_account
+    @stripe_account ||= Stripe::Account.create(
+      type: 'standard',
+      country: 'FR',
+      email: @account.email
+    )
+  end
+
+  def seed_account
+    create_manager
+    sync_with_360
+    create_testimonials
+    create_faqs
+  end
+
+  def create_manager
+    m = Manager.new(
+      email: "isabellemeunier+#{@subdomain}@yunoo.io",
+      password: 'password',
+      password_confirmation: 'password',
+      account: @account
+    )
+    m.save(validate: false)
+  end
+
+  def create_faqs
+    Mobility.with_locale @account.default_locale do
+      FactoryBot.create_list(
+        :frequently_asked_question,
+        3,
+        { account: @account }
+      )
+    end
+  end
+
+  def create_testimonials
+    Mobility.with_locale @account.default_locale do
+      FactoryBot.create_list(
+        :testimonial,
+        3,
+        { account: @account }
+      )
+    end
+  end
+
+  def sync_with_360
+    gc = @account.global_config
+    gc.update!(
+      learning_company_id: ENV['DEMO_LEARNING_COMPANY_ID'],
+      learning_api_key: ENV['DEMO_LEARNING_API_KEY']
+    )
+    Sync360Service.call(@account.id)
+  end
+
+  def stripe_account_link
+    @stripe_account_link ||= Stripe::AccountLink.create(
+      account: stripe_account.id,
+      refresh_url: generate_stripe_account_link_url(
+        protocol: 'https',
+        stripe_account_id: stripe_account['id'],
+        host: ENV['PLATFORM_ROOT_DOMAIN']
+      ),
+      return_url: new_user_session_url(
+        protocol: 'https',
+        host: @account.domain,
+        subdomain: @account.subdomain,
+        from_redirection: 'stripe'
+      ),
+      type: 'account_onboarding'
+    )
+  end
+end

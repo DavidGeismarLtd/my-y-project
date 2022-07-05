@@ -46,6 +46,14 @@ namespace :accounts do
     main_account.create_page_and_fields
   end
 
+
+  task :create_demo_account, %i[subdomain account_owner_email] => [:environment] do |_task, args|
+    DemoAccountCreationService.new(
+      args[:subdomain],
+      args[:account_owner_email]
+    ).perform
+  end
+
   task :create_account, %i[subdomain account_owner_email] => [:environment] do |_task, args|
     AccountCreationService.new(
       args[:subdomain],
