@@ -16,9 +16,9 @@ en:
   embedded_videos:
     wrong_format: 'Unsupported format. Supported providers are Youtube or vimeo'
     youtube:
-      wrong_format: Wrong format, please follow https://www.youtube.com/embed/
+      wrong_format: Wrong format, please follow %{embed_pattern} or %{watch_pattern}
     vimeo:
-      wrong_format: Wrong format, please follow https://player.vimeo.com/
+      wrong_format: Wrong format, please follow %{embed_pattern} or %{watch_pattern}
   user:
     delete:
       cta: Delete your account
@@ -194,7 +194,6 @@ en:
       languages: Languages
       programs_skills: Skills
       future_sessions: Future Sessions
-      header_video: Video du header
       default_lms_image: Default image from LMS
       lms_title: LMS Title
       courses_programs: Courses
@@ -275,6 +274,7 @@ en:
     product:
       course_program_pdf: Training program (PDF)
       prerequisites: Prerequisites
+      main_video: Main video (youtube or vimeo)
       price_cents: Price tax included (in cents)
       price: Price (in units)
       deprecated: Deprecated

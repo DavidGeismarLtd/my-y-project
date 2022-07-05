@@ -485,7 +485,6 @@ ActiveRecord::Schema.define(version: 2022_07_04_115238) do
     t.bigint "account_id", null: false
     t.jsonb "default_lms_image", default: "{}", null: false
     t.string "lms_title"
-    t.string "header_video"
     t.integer "duration_in_minutes", default: 0
     t.boolean "best_seller_tag"
     t.integer "order"
