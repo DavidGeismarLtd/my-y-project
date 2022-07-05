@@ -12,7 +12,7 @@
   ) do %>
     <div data-read-more-target="content">
       <% program.courses_programs.visible.includes([:string_translations])&.order(:position).first(5).each do |course_program| %>
-        <%= render 'course_program', course: course_program.course %>
+        <%= render 'course_program', course: course_program.course if course_program.course %>
       <% end %>
     </div>
     <div data-read-more-target="item" class='hidden'>
