@@ -63,7 +63,7 @@ class CourseDashboard < Administrate::BaseDashboard
   # Overwrite this method to customize how faq items are displayed
   # across all pages of the admin dashboard.
   #
-  # def display_resource(faq_item)
-  #   "FaqItem ##{faq_item.id}"
-  # end
+  def display_resource(course)
+    course.lms_data['name']
+  end
 end

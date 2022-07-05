@@ -81,7 +81,6 @@ module Lms
           end
           ::CoursesProgram.create(
             position: index,
-            yunoo_title: course.name,
             course_id: course.id,
             program_id: program.id
           )

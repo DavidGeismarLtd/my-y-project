@@ -24,7 +24,14 @@ module Lms
 
       def find_by_lms_id_and_upsert(lms_id, attributes = {})
         course = find_by_lms_id(lms_id)
-        return create!(attributes) unless course
+        binding.pry
+        unless course
+          return create!(
+            attributes.merge(
+              yunoo_title: attributes[:lms_data].name
+            )
+          )
+        end
 
         course.update!(attributes)
         course
