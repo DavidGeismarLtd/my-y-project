@@ -16,9 +16,9 @@ en:
   embedded_videos:
     wrong_format: 'Unsupported format. Supported providers are Youtube or vimeo'
     youtube:
-      wrong_format: Wrong format, please follow https://www.youtube.com/embed/
+      wrong_format: Wrong format, please follow %{embed_pattern} or %{watch_pattern}
     vimeo:
-      wrong_format: Wrong format, please follow https://player.vimeo.com/
+      wrong_format: Wrong format, please follow %{embed_pattern} or %{watch_pattern}
   user:
     delete:
       cta: Delete your account
@@ -180,6 +180,9 @@ en:
     skill:
       order: Order
       yunoo_name: Yunoo name
+    frequently_asked_question:
+      yunoo_title: Question
+      content: Answer
     program:
       only_show_in_available_languages: Only visible in available languages
       best_seller_tag: Best seller tag
@@ -191,7 +194,6 @@ en:
       languages: Languages
       programs_skills: Skills
       future_sessions: Future Sessions
-      header_video: Video du header
       default_lms_image: Default image from LMS
       lms_title: LMS Title
       courses_programs: Courses
@@ -278,6 +280,7 @@ en:
     product:
       course_program_pdf: Training program (PDF)
       prerequisites: Prerequisites
+      main_video: Main video (youtube or vimeo)
       price_cents: Price tax included (in cents)
       price: Price (in units)
       deprecated: Deprecated
@@ -334,7 +337,10 @@ en:
         payment_link:
           define_products_title_at_least_in_default_lang: "Merci de définir le titre de vous produits dans votre langue par défaut"
     models:
-      courses:
+      frequently_asked_question:
+        one: Frequently asked question
+        other: Frequently asked questions
+      course:
         one: Course
         other: Courses
       billing_detail:
@@ -616,6 +622,7 @@ en:
           subscription: Subscriptions
           free: Free Courses
       show:
+        frequently_asked_questions: Frequently asked Questions
         testimonials: Reviews
         download_course_program_pdf: Download the training program
         program_duration:

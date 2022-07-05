@@ -17,9 +17,9 @@ it:
   embedded_videos:
     wrong_format: Formato non supportato. I provider supportati sono Youtube o vimeo
     youtube:
-      wrong_format: Formato errato, segui https://www.youtube.com/embed/
+      wrong_format: Formato errato, segui %{embed_pattern} o %{watch_pattern}
     vimeo:
-      wrong_format: Formato sbagliato, segui https://player.vimeo.com/
+      wrong_format: Formato sbagliato, segui %{embed_pattern} o %{watch_pattern}
   user:
     delete:
       cta: cancella il tuo account
@@ -190,6 +190,9 @@ it:
       startDate: Data d'inizio
       endDate: Data di fine
       argument_ids: argomenti
+    frequently_asked_question:
+      yunoo_title: Domanda
+      content: Risposta
     course:
       duration_in_minutes: Durata in minuti
       duration_in_hours: Durata in ore
@@ -206,7 +209,6 @@ it:
       languages: Le lingue
       programs_skills: Abilità
       future_sessions: Sessioni future
-      header_video: Video dell'intestazione
       default_lms_image: Immagine predefinita da LMS
       recommended_courses: Corsi consigliati
       lms_title: Titolo LMS
@@ -294,6 +296,7 @@ it:
     product:
       course_program_pdf: Programma di formazione (PDF)
       prerequisites: Prerequisiti
+      main_video: Video principale (youtube o vimeo)
       price: Prezzo (in unità)
       deprecated: Deprecato
       price_currency: Moneta
@@ -404,7 +407,6 @@ it:
         languages: Le lingue
         programs_skills: Abilità
         future_sessions: Sessioni future
-        header_video: Video dell'intestazione
         default_lms_image: Immagine predefinita da LMS
         lms_title: Titolo LMS
         courses_programs: Corsi
@@ -519,6 +521,9 @@ it:
         payment_link:
           define_products_title_at_least_in_default_lang: "Merci de définir le titre de vous produits dans votre langue par défaut"
     models:
+      frequently_asked_question:
+        one: Domanda frequente
+        other: Domande frequenti
       billing_detail:
         one: Dettagli di fatturazione
         other: Dettagli di fatturazione
@@ -677,7 +682,6 @@ it:
         languages: Le lingue
         programs_skills: Abilità
         future_sessions: Sessioni future
-        header_video: Video dell'intestazione
         default_lms_image: Immagine predefinita da LMS
         lms_title: Titolo LMS
         courses_programs: Corsi
@@ -1014,6 +1018,7 @@ it:
             subtitle: Non abbiamo ancora nessun corso disponibile
             message: Torna presto a scoprire i nostri corsi...
       show:
+        frequently_asked_questions: Domande frequenti
         testimonials: Recensioni
         download_course_program_pdf: Scarica il programma di formazione
         program_duration:

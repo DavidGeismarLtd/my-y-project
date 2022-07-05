@@ -18,9 +18,9 @@ de:
     wrong_format: Nicht unterstütztes Format. Unterstützte Anbieter sind Youtube oder
       vimeo
     youtube:
-      wrong_format: Falsches Format, bitte folgen Sie https://www.youtube.com/embed/
+      wrong_format: Falsches Format, bitte folgen Sie %{embed_pattern} oder %{watch_pattern}
     vimeo:
-      wrong_format: Falsches Format, bitte folgen Sie https://player.vimeo.com/
+      wrong_format: Falsches Format, bitte folgen Sie %{embed_pattern} oder %{watch_pattern}
   user:
     delete:
       cta: Lösche deinen Account
@@ -192,6 +192,9 @@ de:
       startDate: Startdatum
       endDate: Endtermin
       argument_ids: Argumente
+    frequently_asked_question:
+      yunoo_title: Frage
+      content: Antworten
     program:
       active_languages_filter: Sichtbare Sprachfilter
       active_skills_filter: Filter für sichtbare Fähigkeiten
@@ -204,7 +207,6 @@ de:
       languages: Sprachen
       programs_skills: Fähigkeiten
       future_sessions: Zukünftige Sitzungen
-      header_video: Video des Headers
       default_lms_image: Standardbild von LMS
       lms_title: LMS-Titel
       courses_programs: Kurse
@@ -289,6 +291,7 @@ de:
     product:
       course_program_pdf: Trainingsprogramm (PDF)
       prerequisites: Voraussetzungen
+      main_video: Hauptvideo (youtube oder vimeo)
       price: Preis (in Einheiten)
       deprecated: Veraltet
       price_currency: Währung
@@ -400,7 +403,6 @@ de:
         languages: Sprachen
         programs_skills: Fähigkeiten
         future_sessions: Zukünftige Sitzungen
-        header_video: Video des Headers
         default_lms_image: Standardbild von LMS
         lms_title: LMS-Titel
         courses_programs: Kurse
@@ -516,6 +518,9 @@ de:
         payment_link:
           define_products_title_at_least_in_default_lang: "Merci de définir le titre de vous produits dans votre langue par défaut"
     models:
+      frequently_asked_question:
+        one: Häufig gestellte Frage
+        other: Häufig gestellte Fragen
       billing_detail:
         one: Rechnungsdetails
         other: Rechnungsdetails
@@ -676,7 +681,6 @@ de:
         languages: Sprachen
         programs_skills: Fähigkeiten
         future_sessions: Zukünftige Sitzungen
-        header_video: Video des Headers
         default_lms_image: Standardbild von LMS
         lms_title: LMS-Titel
         courses_programs: Kurse
@@ -1012,6 +1016,7 @@ de:
             subtitle: Wir haben noch keine Kurse im Angebot
             message: Kommen Sie bald wieder, um unsere Kurse zu entdecken...
       show:
+        frequently_asked_questions: Häufig gestellte Fragen
         view_more_course_modules: Mehr sehen
         view_less_course_modules: Weniger anzeigen
         download_course_program_pdf: Laden Sie das Trainingsprogramm herunter

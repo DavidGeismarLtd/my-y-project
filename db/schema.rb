@@ -196,6 +196,22 @@ ActiveRecord::Schema.define(version: 2022_07_04_095128) do
     t.index ["page_id"], name: "index_editable_fields_on_page_id"
   end
 
+  create_table "frequently_asked_questions", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["account_id"], name: "index_frequently_asked_questions_on_account_id"
+  end
+
+  create_table "frequently_asked_questions_products", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "product_id", null: false
+    t.bigint "frequently_asked_question_id", null: false
+    t.index ["account_id"], name: "index_frequently_asked_questions_products_on_account_id"
+    t.index ["frequently_asked_question_id"], name: "index_faqs_products_on_faq_id"
+    t.index ["product_id"], name: "index_frequently_asked_questions_products_on_product_id"
+  end
+
   create_table "global_configs", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.jsonb "stripe_account", default: "{}", null: false
@@ -469,7 +485,6 @@ ActiveRecord::Schema.define(version: 2022_07_04_095128) do
     t.bigint "account_id", null: false
     t.jsonb "default_lms_image", default: "{}", null: false
     t.string "lms_title"
-    t.string "header_video"
     t.integer "duration_in_minutes", default: 0
     t.boolean "best_seller_tag"
     t.integer "order"
@@ -644,6 +659,10 @@ ActiveRecord::Schema.define(version: 2022_07_04_095128) do
   add_foreign_key "courses_programs", "programs"
   add_foreign_key "editable_fields", "accounts"
   add_foreign_key "editable_fields", "pages"
+  add_foreign_key "frequently_asked_questions", "accounts"
+  add_foreign_key "frequently_asked_questions_products", "accounts"
+  add_foreign_key "frequently_asked_questions_products", "frequently_asked_questions"
+  add_foreign_key "frequently_asked_questions_products", "products"
   add_foreign_key "global_configs", "accounts"
   add_foreign_key "global_configs_languages", "global_configs"
   add_foreign_key "global_configs_languages", "languages"

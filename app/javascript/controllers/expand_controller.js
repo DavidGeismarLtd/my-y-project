@@ -1,25 +1,38 @@
 import { Controller } from '@hotwired/stimulus';
 export default class extends Controller {
-  static targets = ["query"]
+  static targets = ['expandable', 'caret']
   static values = {
-    elementsToExpandSelector: String,
-    activeElementsSelector: String,
     activeClass: String
   }
 
-  connected(){
-    console.log('connected bruv')
+  expand(e){
+    this.element.dataset.expanded = 'true'
+    this._toggleAll()
   }
 
-  expand(){
-    let elementsToExpand = document.querySelectorAll(`${this.elementsToExpandSelectorValue}`)
-    let activeElements = document.querySelectorAll(`${this.activeElementsSelectorValue}`)
-    activeElements.forEach(el => {
-      el.classList.toggle(`${this.activeClassValue}`)
-    })
-    elementsToExpand.forEach(el => {
-      el.classList.toggle("max-h-0");
-      el.classList.toggle("max-h-100");
-    })
+  toggle() {
+    if (this.element.dataset.expanded == 'true') {
+      delete this.element.dataset.expanded
+      this._expand()
+    } else {
+      this._collapse()
+    }
+  }
+
+  _expand() {
+    this.caretTarget.classList.add(this.activeClassValue)
+    this.expandableTarget.classList.remove("max-h-0")
+    this.expandableTarget.classList.add("max-h-100")
+  }
+
+  _collapse() {
+    this.caretTarget.classList.remove(this.activeClassValue)
+    this.expandableTarget.classList.add("max-h-0")
+    this.expandableTarget.classList.remove("max-h-100")
+  }
+
+  _toggleAll() {
+    const event = new Event('toggle_all')
+    window.dispatchEvent(event)
   }
 }

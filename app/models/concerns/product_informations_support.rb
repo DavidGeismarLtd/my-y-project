@@ -23,6 +23,7 @@ module ProductInformationsSupport
     translates :header_video, :headline, :yunoo_title, :short_description, type: :string, fallback_proc: proc {
       ActsAsTenant.current_tenant&.default_locale&.to_sym
     }
+    translates :main_video, type: :string
   end
 
   def limit_arguments
@@ -32,5 +33,13 @@ module ProductInformationsSupport
         'Vous ne pouvez pas avoir plus de 3 arguments de vente'
       )
     end
+  end
+
+  def youtube_main_video
+    main_video if main_video&.include?('youtube')
+  end
+
+  def vimeo_main_video
+    main_video if main_video&.include?('vimeo')
   end
 end

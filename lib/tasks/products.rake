@@ -16,4 +16,18 @@ namespace :products do
       )
     end
   end
+
+  desc 'copy header_video to main_video - all locales'
+  task migrate_header_video_into_main_video: :environment do
+    locales = Language.pluck(:code)
+
+    Product.all.each do |product|
+      locales.each do |locale|
+        att = "header_video_#{locale}".to_sym
+        next unless product.respond_to?(att) && product.send(att).present?
+
+        product.update "main_video_#{locale}".to_sym => product.send(att)
+      end
+    end
+  end
 end
