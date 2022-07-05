@@ -24,7 +24,6 @@ module Lms
 
       def find_by_lms_id_and_upsert(lms_id, attributes = {})
         course = find_by_lms_id(lms_id)
-        binding.pry
         unless course
           return create!(
             attributes.merge(
