@@ -424,7 +424,7 @@ fr:
       frequently_asked_question:
         one: Question fréquente
         other: Questions fréquentes
-      courses:
+      course:
         one: Module
         other: Modules
       payment_link:

@@ -340,7 +340,7 @@ en:
       frequently_asked_question:
         one: Frequently asked question
         other: Frequently asked questions
-      courses:
+      course:
         one: Course
         other: Courses
       billing_detail:
