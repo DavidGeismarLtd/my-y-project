@@ -30,7 +30,6 @@ require('./mobileMenu');
 require('./langSwitch');
 require('./mobileMenu');
 require('./flash');
-require('./swiper');
 require('./buyMeOnScrollProgram');
 require('./datalayer');
 require('./modal');

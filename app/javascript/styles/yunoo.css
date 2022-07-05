@@ -97,15 +97,6 @@ input[type=file][data-direct-upload-url][disabled] {
   margin: auto;
 }
 
-@media only screen and (max-width: 768px) {
-  .swiper-button-prev.swiper-button-prev--recommendations {
-    left: -21px !important;
-  }
-
-  .swiper-button-next.swiper-button-next--recommendations {
-    right: -21px !important;
-  }
-}
 .registration-separator {
     border: none;
     border-top: 3px solid black;
