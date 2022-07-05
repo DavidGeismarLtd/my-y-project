@@ -24,6 +24,7 @@ module ProductInformationsSupport
       ActsAsTenant.current_tenant&.default_locale&.to_sym
     }
     translates :main_video, type: :string
+    validates :headline, :yunoo_title, :short_description, :description, presence: true, if: :publication_status_published?
   end
 
   def limit_arguments

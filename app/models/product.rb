@@ -79,6 +79,8 @@ class Product < ApplicationRecord
                                 left_outer_joins(languages_products: :language).order(Arel.sql("languages.code = '#{lang}' DESC"))
                               }
 
+  validate :validates_mobility_attributes
+
   def skills
     return group_skills if learning_item.is_a?(Group)
 
