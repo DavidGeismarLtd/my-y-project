@@ -1,23 +1,31 @@
 import { Controller } from '@hotwired/stimulus';
-
 export default class extends Controller {
   static targets = ['expandable', 'caret']
   static values = {
     activeClass: String
   }
 
-  expand(e){
-    this.element.dataset.expanded = 'true'
+  expand(){
+    if (this._expanded()) {
+      delete this.element.dataset.expanding
+      this._collapse()
+    } else {
+      this.element.dataset.expanding = 'true'
+    }
     this._toggleAll()
   }
 
   toggle() {
-    if (this.element.dataset.expanded == 'true') {
-      delete this.element.dataset.expanded
+    if (this.element.dataset.expanding == 'true') {
+      delete this.element.dataset.expanding
       this._expand()
     } else {
       this._collapse()
     }
+  }
+
+  _expanded() {
+    return this.caretTarget.classList.contains(this.activeClassValue)
   }
 
   _expand() {

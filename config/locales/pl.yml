@@ -1005,6 +1005,8 @@ pl:
             message: Wróć wkrótce, aby odkryć nasze kursy...
       show:
         frequently_asked_questions: Często Zadawane Pytania
+        view_more_course_modules: Zobacz więcej
+        view_less_course_modules: Zobacz mniej
         testimonials: Opinie
         download_course_program_pdf: Pobierz program szkoleniowy
         price_free: Gratis!

@@ -259,6 +259,12 @@ en:
       answer: Answer
       question: Question
       position: Position
+    course:
+      duration_in_minutes: Duration in minutes
+      duration_in_hours: Duration in hours
+      preview_video_url: Preview video
+      description: Description
+      yunoo_title: Title
     courses_program:
       visible: Show
       program_id: Program
@@ -334,6 +340,9 @@ en:
       frequently_asked_question:
         one: Frequently asked question
         other: Frequently asked questions
+      course:
+        one: Course
+        other: Courses
       billing_detail:
         one: Billing detail
         other: Billing detail
@@ -638,6 +647,8 @@ en:
         description: In a few words
         prerequisites: Prerequisites
         goals: Goals
+        view_more_course_modules: View more
+        view_less_course_modules: View less
         course_modules: Course modules
         trainer: Trainer
       index:

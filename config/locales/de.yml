@@ -1017,6 +1017,8 @@ de:
             message: Kommen Sie bald wieder, um unsere Kurse zu entdecken...
       show:
         frequently_asked_questions: Häufig gestellte Fragen
+        view_more_course_modules: Mehr sehen
+        view_less_course_modules: Weniger anzeigen
         download_course_program_pdf: Laden Sie das Trainingsprogramm herunter
         subscribe_cta: Abonnieren
         free_subscribe_cta: Registrieren
