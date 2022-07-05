@@ -52,10 +52,13 @@ gem 'sidekiq-failures'
 
 gem 'devise-guests'
 
+group :development, :test, :staging do
+  gem 'factory_bot'
+end
+
 group :development, :test do
   gem 'database_cleaner-active_record'
   gem 'dotenv-rails'
-  gem 'factory_bot'
   gem 'pry-byebug'
   gem 'rspec-rails'
   gem 'selenium-webdriver'

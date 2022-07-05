@@ -274,6 +274,7 @@ Add a human name
 #### creating the account with the subdomain and the account owner email
 heroku run bundle exec rake accounts:create_account\["greta-cdma","davidgeismar+greta-cdma@yunoo.io"\] -a yunoo-b2c-staging
 
+rake accounts:create_demo_account\["greta-cdma","davidgeismar+greta-cdma@yunoo.io"\]
 #### associate stripe staging accounton staging
 heroku run bundle exec rake staging_server:associate_stripe_staging_account\["greta-cdma"\] -a yunoo-b2c-staging
 
