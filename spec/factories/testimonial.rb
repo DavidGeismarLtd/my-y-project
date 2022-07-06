@@ -1,7 +1,7 @@
 FactoryBot.define do
   factory :testimonial do
     association :account
-    sequence(:name) { |n| "testimonial_#{n}" }
+    sequence(:human_id) { |n| "testimonial_#{n}" }
     content { Faker::Quote.matz[0..195] }
     learner_full_name { Faker::Name.name }
     learner_title { Faker::Company.profession[0..40] }
