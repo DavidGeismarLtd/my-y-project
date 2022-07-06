@@ -3,16 +3,7 @@
     <div class="relative bg-gradient-to-b from-gradient-start to-gradient-end rounded-lg p-8 mb-8">
       <div class="absolute top-0 left-0 right-0 bottom-0 bg-cover bg-center bg-nor-repeat z-0"></div>
 
-      <div class="flex py-2 gap-1"
-        data-controller='stars'
-        data-stars-ranking-percentage='75'
-      >
-        <% 5.times do %>
-          <i   class="fa fa-star relative text-xl text-white">
-            <i class="fa fa-star absolute text-xl text-accent overflow-hidden top-0 left-0 hidden" data-stars-target='star'></i>
-          </i>
-        <% end %>
-      </div>
+      <%= render RankingStarsComponent.new(percentage: 73) %>
 
       <div class="mb-4">
         <% if product.languages.present? %>
