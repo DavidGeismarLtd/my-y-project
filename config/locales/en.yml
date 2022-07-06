@@ -272,6 +272,7 @@ en:
       yunoo_title: Yunoo title
       preview_video_url: Video Preview (URL embedded youtube)
     testimonial:
+      human_id: Identifier
       content: Contents
       image: Image
       learner_title: Learner's Title
