@@ -104,7 +104,8 @@ class DemoAccountCreationService
     gc = @account.global_config
     gc.update!(
       learning_company_id: ENV['DEMO_LEARNING_COMPANY_ID'],
-      learning_api_key: ENV['DEMO_LEARNING_API_KEY']
+      learning_api_key: ENV['DEMO_LEARNING_API_KEY'],
+      learning_sso_secret: ENV['DEMO_LEARNING_SSO_SECRET']
     )
     Sync360Service.call(@account.id)
   end
