@@ -29,6 +29,6 @@ class Testimonial < ApplicationRecord
     ActsAsTenant.current_tenant&.default_locale&.to_sym
   }
   validates :human_id, presence: true
-  validates_length_of :content, minimum: 5, maximum: 196, allow_blank: false
-  validates_length_of :learner_title, minimum: 5, maximum: 50, allow_blank: false
+  validates_length_of :content, maximum: 196, allow_blank: false
+  validates_length_of :learner_title, maximum: 50, allow_blank: false
 end
