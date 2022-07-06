@@ -30,6 +30,7 @@ class ProductsController < ApplicationController
                         .includes([
                                     { image_cover_attachment: :blob },
                                     { program: :author },
+                                    { program: { courses_programs: :course } },
                                     { program: { author: [{ avatar_attachment: :blob }, :string_translations] } },
                                     { arguments: :string_translations },
                                     { program: :sessions },

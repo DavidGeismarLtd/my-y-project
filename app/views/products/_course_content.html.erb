@@ -11,13 +11,13 @@
     }
   ) do %>
     <div data-read-more-target="content">
-      <% program.courses_programs.visible.includes([:string_translations])&.order(:position).first(5).each do |course_program| %>
-        <%= render 'course_program', course: course_program.course if course_program.course %>
+      <% program.courses_programs.includes([:string_translations])&.order(:position).first(5).each do |course_program| %>
+        <%= render 'course_program', course: course_program.course if course_program.course && course_program.visible %>
       <% end %>
     </div>
     <div data-read-more-target="item" class='hidden'>
-      <% program.courses_programs.visible.includes([:string_translations])&.order(:position).offset(5).each do |course_program| %>
-        <%= render 'course_program', course: course_program.course if course_program.course %>
+      <% program.courses_programs.includes([:string_translations])&.order(:position).offset(5).each do |course_program| %>
+        <%= render 'course_program', course: course_program.course if course_program.course && course_program.visible %>
       <% end %>
     </div>
     <% if program.courses_programs.visible.count > 5 %>

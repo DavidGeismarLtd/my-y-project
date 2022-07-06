@@ -345,6 +345,7 @@ fr:
       learner_title: Titre de l'apprenant
       learner_full_name: Nom/Prénom
     product:
+      ranking_percentage: Taux de satisfaction (%)
       testimonials: Témoignages
       prerequisites: Pré-requis
       course_program_pdf: Programme de formation (Pdf)
