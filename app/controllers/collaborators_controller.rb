@@ -19,6 +19,7 @@ class CollaboratorsController < ApplicationController
   end
 
   def collaborator
+    # find_or_initialize_by
     return @collaborator if @collaborator
 
     @collaborator = Collaborator.find_by(email: collaborator_params[:email])
@@ -28,7 +29,9 @@ class CollaboratorsController < ApplicationController
     @collaborator = Collaborator.new(collaborator_params)
 
     @collaborator.lms_email = collaborator_params[:email]
-    @collaborator.password = 'random'
+    # check devise invitable
+    # or generate true strong password
+    # @collaborator.password = 'random' true random number
 
     @collaborator
   end
