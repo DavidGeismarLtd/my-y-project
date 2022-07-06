@@ -1,5 +1,6 @@
 require Rails.root.join('spec', 'factories', 'testimonial.rb')
 require Rails.root.join('spec', 'factories', 'frequently_asked_question.rb')
+require Rails.root.join('spec', 'factories', 'billing_detail.rb')
 
 class DemoAccountCreationService
   include Rails.application.routes.url_helpers
@@ -39,11 +40,11 @@ class DemoAccountCreationService
       learning_company_id: ENV['DEMO_LEARNING_COMPANY_ID'],
       learning_api_key: ENV['DEMO_LEARNING_API_KEY'],
       learning_sso_secret: ENV['DEMO_LEARNING_SSO_SECRET'],
+      lms_base_url: ENV['DEMO_LMS_BASE_URL'],
       stripe_account: stripe_account,
       stripe_account_link: stripe_account_link
     )
     @account.create_app_style!
-    @account.create_billing_detail!
     @account.create_shop!(
       currency: 'EUR'
     )
