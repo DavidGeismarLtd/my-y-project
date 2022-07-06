@@ -1,0 +1,15 @@
+<% if valid_percentage %>
+  <div
+    class="flex py-2 gap-1"
+    data-controller='ranking-stars'
+    data-ranking-stars-ranking-percentage='<%= @percentage %>'
+  >
+    <% @stars_count.times do %>
+      <i   class="fa fa-star relative text-xl text-white">
+        <i class="fa fa-star absolute text-xl text-accent overflow-hidden top-0 left-0 hidden"
+          data-ranking-stars-target='star'
+        ></i>
+      </i>
+    <% end %>
+  </div>
+<% end %>

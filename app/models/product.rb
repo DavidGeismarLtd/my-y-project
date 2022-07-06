@@ -10,6 +10,7 @@
 #  price_cents                      :integer          default(0), not null
 #  price_recurring_interval         :string
 #  publication_status               :string           default("draft")
+#  ranking_percentage               :integer
 #  stripe_checkout_mode             :string           default("payment")
 #  stripe_product_description       :string
 #  stripe_product_name              :string

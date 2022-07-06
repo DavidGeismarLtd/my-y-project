@@ -59,7 +59,8 @@ class ProductDashboard < Administrate::BaseDashboard
     order: Field::Number,
     # user_deactivation_period_in_days: Field::Number,
     created_at: Field::DateTime,
-    updated_at: Field::DateTime
+    updated_at: Field::DateTime,
+    ranking_percentage: Field::Number
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -109,6 +110,7 @@ class ProductDashboard < Administrate::BaseDashboard
     price_cents
     publication_status
     only_show_in_available_languages
+    ranking_percentage
   ].freeze
 
   # FORM_ATTRIBUTES
@@ -142,6 +144,7 @@ class ProductDashboard < Administrate::BaseDashboard
     argument_ids
     order
     only_show_in_available_languages
+    ranking_percentage
   ].freeze
 
   # COLLECTION_FILTERS

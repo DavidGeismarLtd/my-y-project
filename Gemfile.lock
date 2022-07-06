@@ -500,6 +500,9 @@ GEM
     unicode-display_width (2.1.0)
     uniform_notifier (1.14.2)
     vcr (6.0.0)
+    view_component (2.57.1)
+      activesupport (>= 5.0.0, < 8.0)
+      method_source (~> 1.0)
     warden (1.2.9)
       rack (>= 2.0.9)
     web-console (4.1.0)
@@ -600,6 +603,7 @@ DEPENDENCIES
   trix-rails
   tzinfo-data
   vcr
+  view_component
   web-console (>= 3.3.0)
   webmock
   webpacker (~> 5.0)
@@ -610,4 +614,4 @@ RUBY VERSION
    ruby 2.7.3p183
 
 BUNDLED WITH
-   2.2.31
+   2.3.9

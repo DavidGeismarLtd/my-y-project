@@ -51,6 +51,7 @@ gem 'friendly_id-mobility'
 gem 'sidekiq-failures'
 
 gem 'devise-guests'
+gem 'view_component'
 
 group :development, :test, :staging do
   gem 'factory_bot'

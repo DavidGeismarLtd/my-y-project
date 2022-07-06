@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_07_04_095128) do
+ActiveRecord::Schema.define(version: 2022_07_06_075442) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -458,6 +458,7 @@ ActiveRecord::Schema.define(version: 2022_07_04_095128) do
     t.boolean "only_show_in_available_languages", default: false
     t.string "stripe_product_name"
     t.string "stripe_product_description"
+    t.integer "ranking_percentage"
     t.index ["account_id"], name: "index_products_on_account_id"
   end
 
