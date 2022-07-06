@@ -345,6 +345,11 @@ fr:
       learner_title: Titre de l'apprenant
       learner_full_name: Nom/Prénom
     product:
+      stripe_product_name: Nom Stripe
+      stripe_product_description: Description Stripe
+      frequently_asked_questions: Questions fréquentes
+      arguments: Arguments de vente
+      recommendations: Suggestions produits
       ranking_percentage: Taux de satisfaction (%)
       testimonials: Témoignages
       prerequisites: Pré-requis
