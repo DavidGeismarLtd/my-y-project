@@ -8,6 +8,12 @@ module ProductInformationsSupport
     has_many :arguments, through: :arguments_argumentables
     validates_with EmbeddedVideoValidator
     validate :limit_arguments
+    validates :ranking_percentage, numericality: {
+      only_integer: true,
+      greater_than_or_equal_to: 0,
+      less_than_or_equal_to: 100
+    }
+    # numericality validation offers better errors messages than inclusion: 0..100
     validates :course_program_pdf, content_type: %i[pdf], size: {
       less_than: 1.megabytes,
       message: I18n.t('activerecord.errors.models.file_size_to_big')
@@ -24,7 +30,8 @@ module ProductInformationsSupport
       ActsAsTenant.current_tenant&.default_locale&.to_sym
     }
     translates :main_video, type: :string
-    validates :headline, :yunoo_title, :short_description, :description, presence: true, if: :publication_status_published?
+    validates :headline, :yunoo_title, :short_description, :description, presence: true,
+                                                                         if: :publication_status_published?
   end
 
   def limit_arguments

@@ -5,4 +5,10 @@ class RankingStarsComponent < ViewComponent::Base
     @percentage = percentage
     @stars_count = stars_count
   end
+
+  def valid_percentage
+    return false if @percentage.nil?
+
+    @percentage >= 0 && @percentage <= 100
+  end
 end
