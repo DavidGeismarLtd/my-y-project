@@ -16,7 +16,14 @@ namespace :products do
       )
     end
   end
-
+  desc 'headline as short description'
+  task migrate_headline_as_short_description: :environment do
+    Product.find_each do |product|
+      product.short_description = product.headline
+      product.save
+    end
+  end
+  
   desc 'copy header_video to main_video - all locales'
   task migrate_header_video_into_main_video: :environment do
     locales = Language.pluck(:code)

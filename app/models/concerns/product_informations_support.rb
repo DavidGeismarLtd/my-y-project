@@ -12,7 +12,7 @@ module ProductInformationsSupport
       only_integer: true,
       greater_than_or_equal_to: 0,
       less_than_or_equal_to: 100
-    }
+    }, allow_blank: true
     # numericality validation offers better errors messages than inclusion: 0..100
     validates :course_program_pdf, content_type: %i[pdf], size: {
       less_than: 1.megabytes,

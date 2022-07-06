@@ -79,7 +79,7 @@ namespace :after_production_db_pull do
     Account.find_by_name('Demo').products.publication_status_published.each do |product|
       product.stripe_product_id = nil
       product.stripe_price_id = nil
-      product.save
+      product.save(validate: false)
     end
   end
 end
