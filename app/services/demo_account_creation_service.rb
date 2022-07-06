@@ -36,6 +36,9 @@ class DemoAccountCreationService
     account_owner.save(validate: false)
     @account.update!(account_owner_id: account_owner.id)
     @account.create_global_config!(
+      learning_company_id: ENV['DEMO_LEARNING_COMPANY_ID'],
+      learning_api_key: ENV['DEMO_LEARNING_API_KEY'],
+      learning_sso_secret: ENV['DEMO_LEARNING_SSO_SECRET'],
       stripe_account: stripe_account,
       stripe_account_link: stripe_account_link
     )
@@ -64,6 +67,7 @@ class DemoAccountCreationService
   end
 
   def seed_account
+    create_billing_detail
     create_manager
     sync_with_360
     create_testimonials
@@ -78,6 +82,14 @@ class DemoAccountCreationService
       account: @account
     )
     m.save(validate: false)
+  end
+
+  def create_billing_detail
+    FactoryBot.create(
+      :billing_detail,
+      account: @account,
+      send_invoice_after_checkout: true
+    )
   end
 
   def create_faqs
@@ -101,12 +113,6 @@ class DemoAccountCreationService
   end
 
   def sync_with_360
-    gc = @account.global_config
-    gc.update!(
-      learning_company_id: ENV['DEMO_LEARNING_COMPANY_ID'],
-      learning_api_key: ENV['DEMO_LEARNING_API_KEY'],
-      learning_sso_secret: ENV['DEMO_LEARNING_SSO_SECRET']
-    )
     Sync360Service.call(@account.id)
   end
 
