@@ -9,22 +9,11 @@ module Sessions
     end
 
     def call
-      future_sessions.map do |session|
-        session_from_lms = session.get_from_lms
-        if session_from_lms.hasUserLimit.blank? || session_from_lms.userLimit.blank?
-          session.update(full: false)
-          session.available_seats_count = nil
-        end
-        learners_for_session = session.learners_from_lms
-        if session_from_lms.userLimit.present?
-          session.update(full:
-            learners_for_session.count >= session_from_lms.userLimit)
-          unless session.full
-            session.available_seats_count = session_from_lms.userLimit.to_i - learners_for_session.count
-          end
-        end
-        session unless session.full
-      end.compact
+      future_sessions.each_with_object([]) do |session, results|
+        Session::UpdateSeatsAvailabilityService.call(session)
+        results << session unless session.full
+      end
+      results
     end
 
     private

@@ -25,8 +25,6 @@
 #  fk_rails_...  (program_id => programs.id)
 #
 class Session < ApplicationRecord
-  attr_accessor :available_seats_count
-
   acts_as_tenant(:account)
   include Lms::Session
   belongs_to :program
