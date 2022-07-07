@@ -52,10 +52,7 @@ gem 'sidekiq-failures'
 
 gem 'devise-guests'
 gem 'view_component'
-
-group :development, :test, :staging do
-  gem 'factory_bot'
-end
+gem 'factory_bot'
 
 group :development, :test do
   gem 'database_cleaner-active_record'
