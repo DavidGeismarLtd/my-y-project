@@ -1,6 +1,12 @@
-require Rails.root.join('spec', 'factories', 'testimonial.rb')
-require Rails.root.join('spec', 'factories', 'frequently_asked_question.rb')
-require Rails.root.join('spec', 'factories', 'billing_detail.rb')
+%w[
+  testimonial
+  frequently_asked_question
+  billing_detail
+  product
+  argument
+].each do |resource|
+  require Rails.root.join('spec', 'factories', "#{resource}.rb")
+end
 
 class DemoAccountCreationService
   include Rails.application.routes.url_helpers
@@ -72,7 +78,9 @@ class DemoAccountCreationService
     create_manager
     sync_with_360
     create_testimonials
+    create_arguments
     create_faqs
+    create_published_products
   end
 
   def create_manager
@@ -109,6 +117,30 @@ class DemoAccountCreationService
         :testimonial,
         3,
         { account: @account }
+      )
+    end
+  end
+
+  def create_arguments
+    Mobility.with_locale @account.default_locale do
+      FactoryBot.create_list(
+        :argument,
+        3,
+        { account: @account }
+      )
+    end
+  end
+
+  def create_published_products
+    Mobility.with_locale @account.default_locale do
+      FactoryBot.create_list(
+        :product,
+        3,
+        {
+          account: @account,
+          learning_item: @account.programs.first,
+          publication_status: 'published'
+        }
       )
     end
   end

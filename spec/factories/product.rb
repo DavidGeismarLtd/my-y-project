@@ -1,14 +1,21 @@
 FactoryBot.define do
   factory :product do
-    transient do
-      account nil
-    end
+    # transient do
+    #   account nil
+    # end
+    association :account
     sequence(:yunoo_title) { |n| "Formation #{n}" }
     learning_item { FactoryBot.build(:program, account: account) }
     price_cents { (2000..5000).to_a.sample * 100 }
     user_deactivation_period_in_days { 30 }
-    stripe_product_description { 'random product description' }
-    stripe_product_name { 'random product name' }
+    stripe_product_description { Faker::Lorem.sentences(number: 1) }
+    stripe_product_name { Faker::Lorem.words(number: 4) }
+    short_description { Faker::Lorem.sentences(number: 1) }
+    description { Faker::Lorem.paragraphs(number: 4).join(', ') }
+    prerequisites { Faker::Lorem.paragraphs(number: 4).join(', ') }
+    goals { Faker::Lorem.paragraphs(number: 4).join(', ') }
+    headline { Faker::Lorem.sentences(number: 1) }
+    publication_status { 'published' }
     trait :for_program do
       association :learning_item, factory: :program
     end
