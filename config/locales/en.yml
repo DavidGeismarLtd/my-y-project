@@ -633,6 +633,7 @@ en:
           minutes: '%{minutes} min'
         indicative_price: Price can vary depending on the session
         select_session:
+          subtitle: Please choose a session
           label: Please choose a session
           price: Price
           advantages: Specials

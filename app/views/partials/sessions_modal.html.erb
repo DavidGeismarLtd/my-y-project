@@ -24,7 +24,7 @@
                     <div class="w-full mb-1">
                       <label for="about"
                           class="block text-sm font-medium text-gray-700">
-                          <%= I18n.t("views.programs.show.select_session.subtitle") %>
+                          <%= I18n.t("views.products.show.select_session.subtitle") %>
                       </label>
                     </div>
                     <div class="relative mb-2">
@@ -37,8 +37,10 @@
                                   <div class="relative">
                                     <div class="min-w-full rounded-lg">
                                       <div class="relative bg-white rounded-lg -space-y-px">
-                                        <% future_sessions_with_available_seats.each do |session| %>
-                                          <%= render "session", session: session%>
+                                        <% if future_sessions_with_available_seats.present? %>
+                                            <%= render future_sessions_with_available_seats %>
+                                        <% else %>
+                                          <%= I18n.t("views.products.show.select_session.no_available_sessions") %>
                                         <% end %>
                                       </div>
                                     </div>

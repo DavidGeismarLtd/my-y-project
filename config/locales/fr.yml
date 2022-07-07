@@ -796,6 +796,8 @@ fr:
           minutes: '%{minutes} min'
         indicative_price: Ce prix est indicatif et peut varier en fonction des différentes sessions proposées
         select_session:
+          no_available_sessions: Pas de sessions disponible pour le moment
+          subtitle: Veuillez selectionner une session
           label: Veuillez selectionner une session
           price: Prix
           advantages: Les avantages

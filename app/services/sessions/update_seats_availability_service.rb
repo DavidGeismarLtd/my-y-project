@@ -1,19 +1,15 @@
-module Session
-  class UpdateSeatsAvailabilityService
-    def self.call(session)
-      new(session).call
-    end
+module Sessions
+  class UpdateSeatsAvailabilityService < ApplicationService
+    attr_accessor :session
 
     def initialize(session)
-      self.session = session
+      @session = session
+      super()
     end
 
     def call
       update_from_lms_session
       update_from_lms_learners
-      return if session.full
-
-      session.available_seats_count = lms_session.userLimit.to_i - lms_learners.count
     end
 
     protected
@@ -29,14 +25,19 @@ module Session
     def update_from_lms_session
       return unless limitless_lms_session?
 
-      session.update(full: false)
-      session.available_seats_count = nil
+      session.update(
+        full: false,
+        available_seats_count: nil
+      )
     end
 
     def update_from_lms_learners
-      return unless lms_learners.userLimit.present?
+      return unless lms_session.userLimit.present?
 
-      session.update(full: lms_learners.count >= lms_session.userLimit)
+      session.update(
+        full: lms_learners.count >= lms_session.userLimit,
+        available_seats_count: lms_session.userLimit.to_i - lms_learners.count
+      )
     end
 
     # FIXME: Should be move on the lms_session object
