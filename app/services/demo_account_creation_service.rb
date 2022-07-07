@@ -81,6 +81,7 @@ class DemoAccountCreationService
     create_arguments
     create_faqs
     create_published_products
+    update_authors
   end
 
   def create_manager
@@ -108,6 +109,19 @@ class DemoAccountCreationService
         3,
         { account: @account }
       )
+    end
+  end
+
+  def update_authors
+    @account.authors.each do |author|
+      Mobility.with_locale @account.default_locale do
+        author.update(
+          first_name: Faker::Name.first_name,
+          last_name: Faker::Name.last_name,
+          bio: Faker::Lorem.sentences(number: 1),
+          headline: Faker::Lorem.sentences(number: 1)
+        )
+      end
     end
   end
 
