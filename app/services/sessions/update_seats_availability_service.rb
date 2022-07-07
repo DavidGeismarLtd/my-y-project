@@ -1,3 +1,4 @@
+# this module updates available seats on the session
 module Sessions
   class UpdateSeatsAvailabilityService < ApplicationService
     attr_accessor :session

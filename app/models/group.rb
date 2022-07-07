@@ -26,6 +26,10 @@ class Group < ApplicationRecord
   has_many :registrations, as: :learning_item, dependent: :destroy
   store_accessor :lms_data, :name, :_id, :parent, :public
 
+  def fully_booked_on_lms?
+    false
+  end
+
   def duration_in_hours
     0
   end

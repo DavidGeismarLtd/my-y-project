@@ -2,7 +2,8 @@ require 'rails_helper'
 
 RSpec.describe LmsItemRegistrationService do
   describe '.call' do
-    let(:account) { create(:account, :with_global_config) }
+    I18n.locale = :fr
+    let(:account) { create(:account, :with_global_config, :with_fr_language) }
     let(:shop) { create(:shop, account: account) }
     let(:customer) { create(:user, :customer, account: account) }
     let(:product) { create(:product, account: account, learning_item: learning_item) }
@@ -23,21 +24,42 @@ RSpec.describe LmsItemRegistrationService do
     end
     before do
       allow_any_instance_of(Learning360::Client).to receive(:add_user_to_session).and_return(nil)
-      subject
+      allow_any_instance_of(Learning360::Client).to receive(:add_user_to_group).and_return(nil)
     end
     context 'learning_item is a session' do
       let(:author) { create(:author, account: account) }
       let(:program) { create(:program, author: author, account: account) }
       let(:learning_item) { create(:session, account: account, program: program) }
+
       it 'creates a new registration' do
+        allow_any_instance_of(Session).to receive(:fully_booked_on_lms?).and_return(false)
+        subject
         expect(Registration.last.user.id).to eq(customer.id)
         expect(Registration.last.session.id).to eq(learning_item.id)
         expect(Registration.last.payment_transaction.id).to eq(payment_transaction.id)
+      end
+
+      context 'session is fully booked' do
+        before do
+          allow_any_instance_of(Session).to receive(:fully_booked_on_lms?).and_return(true)
+          allow(Stripe::RefundProductService).to receive(:call).and_return(nil)
+        end
+        it 'calls Stripe RefundProductService' do
+          expect(Stripe::RefundProductService).to receive(:call)
+            .with(
+              product_id: product.id,
+              learning_item_global_id: learning_item.to_global_id.to_s,
+              user_id: customer.id,
+              payment_transaction_id: payment_transaction.id
+            )
+          subject
+        end
       end
     end
     context 'learning_item is a group' do
       let(:learning_item) { create(:group, account: account) }
       it 'creates a new registration' do
+        subject
         expect(Registration.last.user.id).to eq(customer.id)
         expect(Registration.last.group.id).to eq(learning_item.id)
         expect(Registration.last.payment_transaction.id).to eq(payment_transaction.id)

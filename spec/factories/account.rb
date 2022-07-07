@@ -16,6 +16,21 @@ FactoryBot.define do
       end
     end
 
+    trait :with_fr_language do
+      after(:create) do |account|
+        fr = create(
+          :language,
+          code: 'fr',
+          name: 'français'
+        )
+        create(
+          :global_configs_language,
+          global_config: account.global_config,
+          language: fr
+        )
+      end
+    end
+
     trait :with_global_config do
       after(:create) do |account|
         create(

@@ -14,7 +14,7 @@ FactoryBot.define do
     description { Faker::Lorem.paragraphs(number: 4).join(', ') }
     prerequisites { Faker::Lorem.paragraphs(number: 4).join(', ') }
     goals { Faker::Lorem.paragraphs(number: 4).join(', ') }
-    headline { Faker::Lorem.sentences(number: 1) }
+    headline { Faker::Lorem.words(number: 2) }
     publication_status { 'published' }
     trait :for_program do
       association :learning_item, factory: :program

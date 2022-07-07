@@ -23,17 +23,18 @@ class LmsItemRegistrationService < ApplicationService
       registration.granted_at = DateTime.now
       registration.save!
       if registration.learning_item.is_a?(Session) && registration.session.fully_booked_on_lms?
-        raise FullyBookedSessionError
+        raise Registrations::FullyBookedSessionError.new(
+          registration: registration
+        )
       end
-
       registration.add_user_to_learning_item_on_lms
     end
-  rescue FullyBookedSessionError
+  rescue Registrations::FullyBookedSessionError => e
     Stripe::RefundProductService.call(
       payment_transaction_id: @payment_transaction.id,
-      product_id: registration.product.id,
-      learning_item_global_id: registration.learning_item.to_global_id.to_s,
-      user_id: registration.user.id
+      product_id: e.registration.product.id,
+      learning_item_global_id: e.registration.learning_item.to_global_id.to_s,
+      user_id: e.registration.user.id
     )
     # add rescue here to send email to admin in case of problem
   end
