@@ -1,13 +1,19 @@
-<p class="text-sm font-medium text-gray-400 truncate">
-  From
-  <span class="text-gray-800">
-    <%= session_formatted_date(session.startDate) %>
-  </span>
-  to
-  <span class="text-gray-800">
-    <%= session_formatted_date(session.endDate) %>
-  </span>
-  <span class='text-sm font-medium text-gray-400'>
+<div class="text-sm font-medium text-gray-400 truncate flex flex-col md:flex-row gap-x-3">
+  <div class="flex flex-col md:flex-row gap-x-1">
+    <div>
+      From
+      <span class="text-gray-800">
+        <%= session_formatted_date(session.startDate) %>
+      </span>
+    </div>
+    <div>
+      to
+      <span class="text-gray-800">
+        <%= session_formatted_date(session.endDate) %>
+      </span>
+    </div>
+  </div>
+  <div class="text-sm font-medium text-gray-400">
     <%= available_seats_tag(session) %>
-  </span>
-</p>
+  </div>
+</div>
