@@ -8,9 +8,9 @@ class SessionHasAvailableSeatsService < ApplicationService
 
     learning_item.available_seats_on_lms?
 
-    learning_item.update(full: learning_item.fully_booked_on_lms?)
+    learning_item.update(fully_booked: learning_item.fully_booked_on_lms?)
 
-    !learning_item.reload.full
+    !learning_item.reload.fully_booked
   end
 
   def learning_item
