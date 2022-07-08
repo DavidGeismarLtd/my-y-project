@@ -9,6 +9,7 @@ RSpec.describe 'Visit product page', type: :feature do
       :account,
       :with_active_premium_plan,
       :with_global_config,
+      :with_fr_language,
       :with_app_style,
       :with_shop,
       subdomain: 'test-product'

@@ -6,6 +6,7 @@ RSpec.feature 'login functionality' do
       :account,
       :with_app_style,
       :with_active_premium_plan,
+      :with_en_language,
       :with_global_config_en,
       :with_shop,
       subdomain: 'test-product'

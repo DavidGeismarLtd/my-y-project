@@ -2,7 +2,6 @@ require 'rails_helper'
 
 RSpec.describe Stripe::RefundProductService do
   describe '.call' do
-    I18n.locale = :fr
     let(:account) { create(:account, :with_global_config, :with_fr_language) }
     let(:shop) { create(:shop, account: account) }
     let(:customer) { create(:user, :customer, account: account) }
@@ -26,6 +25,7 @@ RSpec.describe Stripe::RefundProductService do
       )
     end
     before do
+      I18n.locale = :fr
       allow_any_instance_of(Learning360::Client).to receive(:add_user_to_session).and_return(nil)
       allow_any_instance_of(Learning360::Client).to receive(:add_user_to_group).and_return(nil)
       allow(Stripe::Refund).to receive(:create).and_return({

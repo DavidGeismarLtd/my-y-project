@@ -2,7 +2,9 @@ require 'rails_helper'
 
 RSpec.describe RevokeRegistrationService do
   describe '.call' do
-    let(:account) { create(:account, :with_global_config, :with_shop) }
+    let(:account) do
+      create(:account, :with_global_config, :with_fr_language, :with_shop)
+    end
     let(:stripe_event) { create(:stripe_event, account: account) }
     let(:stripe_cancel_event) do
       create(
@@ -32,6 +34,9 @@ RSpec.describe RevokeRegistrationService do
         learning_item_type: learning_item_type,
         learning_item_id: learning_item.id
       )
+    end
+    before do
+      I18n.locale = :fr
     end
     context 'learning_item is a group' do
       let(:learning_item) do

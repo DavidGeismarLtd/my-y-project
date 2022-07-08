@@ -2,7 +2,7 @@ require 'rails_helper'
 
 RSpec.describe HandleProductsService do
   describe '.call' do
-    let(:account) { create(:account, :with_global_config) }
+    let(:account) { create(:account, :with_global_config, :with_fr_language) }
     let(:shop) { create(:shop, account: account) }
     let(:customer) { create(:user, learning_360_id: 'random_360_id', account: account) }
     let(:author) { create(:author, account: account) }

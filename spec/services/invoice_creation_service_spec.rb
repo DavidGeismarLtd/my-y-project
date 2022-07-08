@@ -75,7 +75,11 @@ RSpec.describe InvoiceCreationService do
         'allow_promotion_codes' => nil,
         'payment_method_options' => {},
         'billing_address_collection' => nil,
-        'shipping_address_collection' => nil
+        'shipping_address_collection' => nil,
+        'customer' => stripe_customer,
+        'line_items' => {
+          'data' => line_items
+        }
       }
     end
 
@@ -106,74 +110,72 @@ RSpec.describe InvoiceCreationService do
 
     let(:line_items) do
       [
-        OpenStruct.new({
-                         id: 'li_1JvCWXCqegLAVRuiccGOPQak',
-                         object: 'item',
-                         amount_subtotal: 4900,
-                         amount_total: 4900,
-                         currency: 'eur',
-                         description: 'Session - 02/09/2021 - 31/12/2021 - Developpement  Apprenez à programmer avec JavaScript',
-                         price: {
-                           id: 'price_1JvCWXCqegLAVRuicg3FvOHi',
-                           object: 'price',
-                           active: false,
-                           billing_scheme: 'per_unit',
-                           created: 1_636_772_605,
-                           currency: 'eur',
-                           livemode: false,
-                           lookup_key: nil,
-                           metadata: {},
-                           nickname: nil,
-                           product: 'prod_KaNHcwiBNxJtWO',
-                           recurring: nil,
-                           tax_behavior: 'unspecified',
-                           tiers_mode: nil,
-                           transform_quantity: nil,
-                           type: 'one_time',
-                           unit_amount: 4900,
-                           unit_amount_decimal: '4900'
-                         },
-                         quantity: 1
-                       })
+        {
+          id: 'li_1JvCWXCqegLAVRuiccGOPQak',
+          object: 'item',
+          amount_subtotal: 4900,
+          amount_total: 4900,
+          currency: 'eur',
+          description: 'Session - 02/09/2021 - 31/12/2021 - Developpement  Apprenez à programmer avec JavaScript',
+          price: {
+            id: 'price_1JvCWXCqegLAVRuicg3FvOHi',
+            object: 'price',
+            active: false,
+            billing_scheme: 'per_unit',
+            created: 1_636_772_605,
+            currency: 'eur',
+            livemode: false,
+            lookup_key: nil,
+            metadata: {},
+            nickname: nil,
+            product: 'prod_KaNHcwiBNxJtWO',
+            recurring: nil,
+            tax_behavior: 'unspecified',
+            tiers_mode: nil,
+            transform_quantity: nil,
+            type: 'one_time',
+            unit_amount: 4900,
+            unit_amount_decimal: '4900'
+          },
+          quantity: 1
+        }
       ]
     end
 
     let(:stripe_customer) do
-      OpenStruct.new(
-        {
-          id: 'cus_Jq4ukyJ9DxFYDe',
-          object: 'customer',
-          address: OpenStruct.new({
-                                    city: 'Londres',
-                                    country: 'UK',
-                                    line1: '73 Brunswick House',
-                                    line2: 'Parrs way',
-                                    postal_code: 'W69LH',
-                                    state: nil
-                                  }),
-          balance: 0,
-          created: 1_626_094_875,
-          currency: nil,
-          default_source: nil,
-          delinquent: false,
-          description: nil,
-          discount: nil,
-          email: 'client@gmail.com',
-          invoice_prefix: '0DF30297',
-          invoice_settings: {
-            custom_fields: nil,
-            default_payment_method: nil,
-            footer: nil
-          },
-          livemode: false,
-          metadata: {},
-          name: 'Jean Client',
-          phone: nil,
-          preferred_locales: [],
-          shipping: nil,
-          tax_exempt: 'none'
-        }
-      )
+      {
+        id: 'cus_Jq4ukyJ9DxFYDe',
+        object: 'customer',
+        address: {
+          city: 'Londres',
+          country: 'UK',
+          line1: '73 Brunswick House',
+          line2: 'Parrs way',
+          postal_code: 'W69LH',
+          state: nil
+        },
+        balance: 0,
+        created: 1_626_094_875,
+        currency: nil,
+        default_source: nil,
+        delinquent: false,
+        description: nil,
+        discount: nil,
+        email: 'client@gmail.com',
+        invoice_prefix: '0DF30297',
+        invoice_settings: {
+          custom_fields: nil,
+          default_payment_method: nil,
+          footer: nil
+        },
+        livemode: false,
+        metadata: {},
+        name: 'Jean Client',
+        phone: nil,
+        preferred_locales: [],
+        shipping: nil,
+        tax_exempt: 'none'
+      }
     end
 
     subject do

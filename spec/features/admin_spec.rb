@@ -5,6 +5,9 @@ RSpec.feature 'admin functionality' do
     create(
       :account,
       :with_app_style,
+      :with_global_config_en,
+      :with_fr_language,
+      :with_en_language,
       :with_active_premium_plan,
       :with_global_config_en,
       :with_shop,
@@ -26,7 +29,7 @@ RSpec.feature 'admin functionality' do
 
   before do
     ActsAsTenant.current_tenant = account
-
+    I18n.locale = :en
     Capybara.app_host = 'http://test-program.lvh.me'
     ENV['PLATFORM_SUBDOMAINS'] = 'app, www'
   end

@@ -6,43 +6,13 @@ RSpec.describe 'Visit catalog', type: :feature do
   let!(:account) do
     create(
       :account,
+      :with_global_config,
       :with_active_premium_plan,
       :with_app_style,
+      :with_fr_language,
+      :with_en_language,
       :with_shop,
       subdomain: 'test-product'
-    )
-  end
-
-  let(:global_config) do
-    create(
-      :global_config,
-      account: account
-    )
-  end
-
-  let(:french) { create(:language, code: 'fr') }
-  let(:english) { create(:language, code: 'en') }
-
-  let!(:global_configs_languages_fr) do
-    create(
-      :global_configs_language,
-      global_config: global_config,
-      language: french
-    )
-  end
-
-  let!(:global_configs_languages_en) do
-    create(
-      :global_configs_language,
-      global_config: global_config,
-      language: english
-    )
-  end
-
-  let(:author) do
-    create(
-      :author,
-      account: account
     )
   end
 

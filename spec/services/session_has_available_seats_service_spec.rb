@@ -29,7 +29,7 @@ RSpec.describe SessionHasAvailableSeatsService do
       end
       context 'session is not full' do
         before do
-          allow_any_instance_of(Session).to receive(:available_seats?).and_return(true)
+          allow_any_instance_of(Session).to receive(:fully_booked_on_lms?).and_return(false)
         end
         it 'returns true' do
           expect(subject).to eq(true)
@@ -37,7 +37,7 @@ RSpec.describe SessionHasAvailableSeatsService do
       end
       context 'session is full' do
         before do
-          allow_any_instance_of(Session).to receive(:available_seats?).and_return(false)
+          allow_any_instance_of(Session).to receive(:fully_booked_on_lms?).and_return(true)
         end
         it 'returns true' do
           expect(subject).to eq(false)

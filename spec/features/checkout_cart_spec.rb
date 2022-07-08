@@ -6,6 +6,7 @@ RSpec.describe 'buy a Product', type: :feature, js: true do
       :account,
       :with_active_premium_plan,
       :with_global_config,
+      :with_fr_language,
       :with_shop,
       subdomain: 'test-product'
     )
