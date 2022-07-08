@@ -30,6 +30,10 @@ class Group < ApplicationRecord
     false
   end
 
+  def available_seats_on_lms?
+    true
+  end
+
   def duration_in_hours
     0
   end

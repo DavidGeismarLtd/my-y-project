@@ -27,7 +27,7 @@ module Sessions
       return unless limitless_lms_session?
 
       session.update(
-        full: false,
+        fully_booked: false,
         available_seats_count: nil
       )
     end
@@ -36,7 +36,7 @@ module Sessions
       return unless lms_session.userLimit.present?
 
       session.update(
-        full: lms_learners.count >= lms_session.userLimit,
+        fully_booked: lms_learners.count >= lms_session.userLimit,
         available_seats_count: lms_session.userLimit.to_i - lms_learners.count
       )
     end

@@ -17,7 +17,7 @@ describe Sessions::UpdateSeatsAvailabilityService do
       Sessions::UpdateSeatsAvailabilityService.call(session)
     end
     it "should flag session db has available if there's available space on the lms" do
-      expect(session.full).to eq(false)
+      expect(session.fully_booked).to eq(false)
     end
 
     it 'should flag session db available seats as nil' do
@@ -43,14 +43,14 @@ describe Sessions::UpdateSeatsAvailabilityService do
       Sessions::UpdateSeatsAvailabilityService.call(session)
     end
     it "should flag session db has available if there's available space on the lms" do
-      expect(session.full).to eq(false)
+      expect(session.fully_booked).to eq(false)
     end
     it 'should flag session db available seats with the correct number of seats' do
       expect(session.available_seats_count).to eq(1)
     end
   end
 
-  context 'lms session is full' do
+  context 'lms session is fully_booked' do
     before do
       allow(session).to receive(:get_from_lms).and_return(
         OpenStruct.new(
@@ -68,7 +68,7 @@ describe Sessions::UpdateSeatsAvailabilityService do
       Sessions::UpdateSeatsAvailabilityService.call(session)
     end
     it "should flag session db has available if there's available space on the lms" do
-      expect(session.full).to eq(true)
+      expect(session.fully_booked).to eq(true)
     end
     it 'should flag session db available seats with the correct number of seats' do
       expect(session.available_seats_count).to eq(0)

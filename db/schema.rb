@@ -548,9 +548,10 @@ ActiveRecord::Schema.define(version: 2022_07_07_160903) do
     t.datetime "updated_at", precision: 6, null: false
     t.bigint "program_id", null: false
     t.bigint "account_id", null: false
-    t.boolean "full", default: true
+    t.boolean "fully_booked", default: true
     t.integer "available_seats_count"
     t.index ["account_id"], name: "index_sessions_on_account_id"
+    t.index ["fully_booked"], name: "index_sessions_on_fully_booked"
     t.index ["lms_data"], name: "index_sessions_on_lms_data", using: :gin
     t.index ["program_id"], name: "index_sessions_on_program_id"
   end

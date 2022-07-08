@@ -35,7 +35,7 @@ module Lms
       learners_from_lms.count >= session_from_lms.userLimit
     end
 
-    def available_seats?
+    def available_seats_on_lms?
       !fully_booked_on_lms?
     end
 
