@@ -13,5 +13,9 @@ module Sessions
         )
       end
     end
+
+    def program
+      @program ||= Program.find(@program_id)
+    end
   end
 end
