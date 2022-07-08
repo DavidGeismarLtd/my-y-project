@@ -10,6 +10,14 @@ module SessionsHelper
     l(date.to_date, format: '%d. %b %Y')
   end
 
+  def available_seats_tag(session)
+    if session.available_seats_count.present?
+      I18n.t('views.sessions.available_seats', available_seats_count: session.available_seats_count)
+    else
+      I18n.t('views.sessions.unlimited_seats')
+    end
+  end
+
   # can a product be free ???
   def format_session_price(price)
     return price if price == 'NA'

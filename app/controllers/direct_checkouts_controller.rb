@@ -1,43 +1,93 @@
+# booking system
+#
 class DirectCheckoutsController < ApplicationController
   include CheckoutSupport
+  rescue_from Learning360::ApiResponseError, with: :handle_360_api_error
 
   def create
     authorize :checkout, :create?
 
     case checkout.current_step
     when :sign_up
-      store_user_location!(checkout: checkout_params.first)
-      redirect_to new_user_registration_path(checkout_type: 'direct', checkout: checkout_params.first) and return
+      store_current_location_and_redirect_to_sign_up
     when :ready_to_checkout
-      if current_product.stripe_checkout_mode_free?
-        handle_free_product
-        redirect_to thank_you_path(free_product_id: current_product.id) and return
+      # checks if the session is full
+      if current_learning_item.is_a?(Session) && !session_checkout_has_available_seats
+        return handle_full_session_error_redirect
       end
-      session["direct_buy_#{current_tenant.id}"] = checkout_params.to_a
-      redirect_to_stripe_checkout
+
+      return subscribe_user_to_free_product_and_redirect_to_thank_you_page if current_product.stripe_checkout_mode_free?
+
+      update_session_and_redirect_to_stripe_checkout
     end
   end
 
   private
 
+  def update_session_and_redirect_to_stripe_checkout
+    session["direct_buy_#{current_tenant.id}"] = checkout_params.to_a
+    redirect_to_stripe_checkout
+  end
+
+  def store_current_location_and_redirect_to_sign_up
+    store_user_location!(checkout: checkout_params.first)
+    redirect_to new_user_registration_path(
+      checkout_type: 'direct',
+      checkout: checkout_params.first
+    )
+  end
+
+  def subscribe_user_to_free_product_and_redirect_to_thank_you_page
+    subscribe_user_to_free_product
+    redirect_to thank_you_path(free_product_id: current_product.id)
+  end
+
+  def handle_full_session_error_redirect
+    flash[:error] = I18n.t('checkout.errors.full_session', session_details: current_learning_item.yunoo_title)
+    redirect_to on_error_path
+  end
+
+  def session_checkout_has_available_seats
+    SessionHasAvailableSeatsService.call(
+      learning_item_global_id: current_learning_item_id
+    )
+  end
+
   def current_product
-    @current_product ||= Product.find_by(id: checkout_params.first[:product_id])
+    @current_product ||= Product.find_by(id: current_product_id)
+  end
+
+  def current_product_id
+    @current_product_id ||= checkout_params.first[:product_id]
+  end
+
+  def current_learning_item
+    @current_learning_item ||= GlobalID::Locator.locate(current_learning_item_id)
+  end
+
+  def current_learning_item_id
+    @current_learning_item_id ||= checkout_params.first[:learning_item_global_id]
   end
 
   def products
     [{
-      product_id: checkout_params.first[:product_id],
-      learning_item_global_id: checkout_params.first[:learning_item_global_id]
+      product_id: current_product_id,
+      learning_item_global_id: current_learning_item_id
     }]
   end
 
-  def handle_free_product
+  def subscribe_user_to_free_product
     LmsRegistrationService.call(
       user_id: current_user.id,
       locale: I18n.locale,
       products: products,
       payment_transaction_id: nil
     )
+  end
+
+  def handle_360_api_error
+    flash[:error] = 'An error happened'
+    redirect_to on_error_path
   end
 
   def checkout_params

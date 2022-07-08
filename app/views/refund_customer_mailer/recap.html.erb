@@ -1,0 +1,5 @@
+<p><%= I18n.t('mailers.hello', identifier: @invoice.user.email ) %></p>
+<%= raw I18n.t(
+  'mailers.refund_customer_mailer.recap.session_fully_booked.content_html'
+) %>
+<%= signature(@customer) %>

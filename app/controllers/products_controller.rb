@@ -19,6 +19,11 @@ class ProductsController < ApplicationController
   end
 
   def show
+    if product&.program&.session_subscription_mode_selectable?
+      Sessions::UpdateSessionsAvailabilityJob.perform_later(
+        @product.program.id
+      )
+    end
     @current_cart_has_product = current_cart_has_product?
     @recommendations = product.recommended_products.decorate
   end

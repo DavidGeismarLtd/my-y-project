@@ -1,6 +1,7 @@
 en:
   checkout:
     errors:
+      full_session: "%{session details} can no longer accommodate new participants. Please choose another session."
       stripe:
         api_error: 'An error has occurred, please try again in a few moments'
         invalid_request: 'An error has occured, please contact the site administrator : %{error}'
@@ -632,6 +633,7 @@ en:
           minutes: '%{minutes} min'
         indicative_price: Price can vary depending on the session
         select_session:
+          subtitle: Please choose a session
           label: Please choose a session
           price: Price
           advantages: Specials

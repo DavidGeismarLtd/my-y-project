@@ -1,0 +1,48 @@
+require 'rails_helper'
+
+RSpec.describe SessionHasAvailableSeatsService do
+  describe '.call' do
+    let(:account) { create(:account, :with_global_config, :with_shop) }
+    subject do
+      described_class.call(
+        learning_item_global_id: learning_item.to_global_id
+      )
+    end
+    context 'learning_item is a group' do
+      let(:learning_item) do
+        create(:group, account: account)
+      end
+      it 'returns true' do
+        expect(subject).to eq(true)
+      end
+    end
+
+    context 'learning item is a session' do
+      let(:author) do
+        create(:author, account: account)
+      end
+      let(:program) do
+        create(:program, account: account, author: author)
+      end
+      let(:learning_item) do
+        create(:session, account: account, program: program)
+      end
+      context 'session is not full' do
+        before do
+          allow_any_instance_of(Session).to receive(:available_seats?).and_return(true)
+        end
+        it 'returns true' do
+          expect(subject).to eq(true)
+        end
+      end
+      context 'session is full' do
+        before do
+          allow_any_instance_of(Session).to receive(:available_seats?).and_return(false)
+        end
+        it 'returns true' do
+          expect(subject).to eq(false)
+        end
+      end
+    end
+  end
+end

@@ -4,18 +4,21 @@
 #
 # Table name: sessions
 #
-#  id         :bigint           not null, primary key
-#  lms_data   :jsonb            not null
-#  created_at :datetime         not null
-#  updated_at :datetime         not null
-#  account_id :bigint           not null
-#  program_id :bigint           not null
+#  id                    :bigint           not null, primary key
+#  available_seats_count :integer
+#  fully_booked          :boolean          default(TRUE)
+#  lms_data              :jsonb            not null
+#  created_at            :datetime         not null
+#  updated_at            :datetime         not null
+#  account_id            :bigint           not null
+#  program_id            :bigint           not null
 #
 # Indexes
 #
-#  index_sessions_on_account_id  (account_id)
-#  index_sessions_on_lms_data    (lms_data) USING gin
-#  index_sessions_on_program_id  (program_id)
+#  index_sessions_on_account_id    (account_id)
+#  index_sessions_on_fully_booked  (fully_booked)
+#  index_sessions_on_lms_data      (lms_data) USING gin
+#  index_sessions_on_program_id    (program_id)
 #
 # Foreign Keys
 #
@@ -40,6 +43,8 @@ class Session < ApplicationRecord
   scope :unlimited_user, -> { where('sessions.lms_data @> ?', '{"hasUserLimit": false}') }
   scope :order_by_start_date_asc, -> { order(Arel.sql("lms_data->>'startDate'").asc) }
   scope :with_product, -> { includes(:arguments).joins(:product) }
+  scope :available_seats, -> { where(fully_booked: false) }
+  scope :fully_booked, -> { where(fully_booked: true) }
   scope :open_for_new_registrations, -> { future_start_date }
   delegate :image_cover, :description, :skills, to: :program
 
@@ -52,7 +57,7 @@ class Session < ApplicationRecord
   end
 
   def open_for_new_registrations?
-    future_end_date? && (unlimited_user? || !full?)
+    future_end_date? && (unlimited_user? || !full)
   end
 
   def all_group_automations
@@ -65,11 +70,6 @@ class Session < ApplicationRecord
 
   def unlimited_user?
     !hasUserLimit
-  end
-
-  def full?
-    session_users = current_tenant.lms_client.retrieve_program_session_users(_id)
-    session_users.count > userLimit
   end
 
   # upon creation of user on 360 we can directly add him to the groups he's supposed to be part of

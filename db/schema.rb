@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_07_06_124026) do
+ActiveRecord::Schema.define(version: 2022_07_07_160903) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -503,6 +503,21 @@ ActiveRecord::Schema.define(version: 2022_07_06_124026) do
     t.index ["recommendable_product_id", "recommended_product_id"], name: "recommendable_recommended_products", unique: true
   end
 
+  create_table "refunds", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "product_id", null: false
+    t.bigint "payment_transaction_id", null: false
+    t.bigint "user_id", null: false
+    t.jsonb "stripe_refund", default: "{}", null: false
+    t.string "learning_item_type"
+    t.bigint "learning_item_id"
+    t.index ["account_id"], name: "index_refunds_on_account_id"
+    t.index ["learning_item_type", "learning_item_id"], name: "index_refunds_on_learning_item"
+    t.index ["payment_transaction_id"], name: "index_refunds_on_payment_transaction_id"
+    t.index ["product_id"], name: "index_refunds_on_product_id"
+    t.index ["user_id"], name: "index_refunds_on_user_id"
+  end
+
   create_table "registrations", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.datetime "closed_at"
@@ -533,7 +548,10 @@ ActiveRecord::Schema.define(version: 2022_07_06_124026) do
     t.datetime "updated_at", precision: 6, null: false
     t.bigint "program_id", null: false
     t.bigint "account_id", null: false
+    t.boolean "fully_booked", default: true
+    t.integer "available_seats_count"
     t.index ["account_id"], name: "index_sessions_on_account_id"
+    t.index ["fully_booked"], name: "index_sessions_on_fully_booked"
     t.index ["lms_data"], name: "index_sessions_on_lms_data", using: :gin
     t.index ["program_id"], name: "index_sessions_on_program_id"
   end
@@ -692,6 +710,10 @@ ActiveRecord::Schema.define(version: 2022_07_06_124026) do
   add_foreign_key "products_testimonials", "testimonials"
   add_foreign_key "programs", "accounts"
   add_foreign_key "programs", "authors"
+  add_foreign_key "refunds", "accounts"
+  add_foreign_key "refunds", "payment_transactions"
+  add_foreign_key "refunds", "products"
+  add_foreign_key "refunds", "users"
   add_foreign_key "registrations", "accounts"
   add_foreign_key "registrations", "stripe_events", column: "stripe_revokation_event_id"
   add_foreign_key "registrations", "users"

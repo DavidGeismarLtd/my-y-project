@@ -1,6 +1,7 @@
 fr:
   checkout:
     errors:
+      full_session: "%{session_details} ne peut plus acceuillir de nouveaux participants. Veuillez choisir une autre session."
       stripe:
         api_error: 'Une erreur est survenue, veuillez réessayer dans quelques instants'
         invalid_request: "Une erreur est survenue. Merci de contacter l'administrateur du site : %{error}"
@@ -745,6 +746,8 @@ fr:
           not_received_confirmation_email: Vous n'avez pas reçu d'email de confirmation ?
           login: Se connecter
     sessions:
+      available_seats: Encore %{available_seats_count} places disponibles
+      unlimited_seats: Places illimitées
       from: Du
       to: au
     terms_and_conditions: Conditions Générales
@@ -793,6 +796,8 @@ fr:
           minutes: '%{minutes} min'
         indicative_price: Ce prix est indicatif et peut varier en fonction des différentes sessions proposées
         select_session:
+          no_available_sessions: Pas de sessions disponible pour le moment
+          subtitle: Veuillez selectionner une session
           label: Veuillez selectionner une session
           price: Prix
           advantages: Les avantages

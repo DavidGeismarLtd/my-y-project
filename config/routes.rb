@@ -106,6 +106,7 @@ Rails.application.routes.draw do
     end
     resources :invoices, only: [:index, :show]
 
+    post 'partials/sessions-modal', to: 'partials#sessions_modal', as: :sessions_modal
     root to: 'products#index'
     get '/profile', to: 'customers#show', as: :profile
     resources :groups, only: %i[index show]

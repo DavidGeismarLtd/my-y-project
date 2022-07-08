@@ -3,6 +3,7 @@
 es:
   checkout:
     errors:
+      full_session: "%{session_details} ya no puede acomodar nuevos participantes. Elija otra sesión."
       stripe:
         api_error: Ha ocurrido un error, inténtalo de nuevo en unos momentos
         invalid_request: "Se ha producido un error. Por favor contacte al administrador del sitio : %{error}"

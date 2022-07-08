@@ -34,6 +34,7 @@ require('./buyMeOnScrollProgram');
 require('./datalayer');
 require('./modal');
 require('./cookieBanner')
+require('./remoteModal')
 
 document.addEventListener("DOMContentLoaded", function (event) {
 

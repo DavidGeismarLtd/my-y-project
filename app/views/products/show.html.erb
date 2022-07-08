@@ -43,11 +43,3 @@
   }
 %>
 <%= render partial: 'components/video_preview_modal' %>
-<% if product.program&.selectable? %>
-  <%= render partial: 'components/select_session_modal',
-    locals: {
-      # array of sessions
-      product: product,
-      program: product.program
-    } %>
-<% end %>

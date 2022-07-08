@@ -2,6 +2,7 @@
 de:
   checkout:
     errors:
+      full_session: "%{session details} kann keine neuen Teilnehmer mehr aufnehmen. Bitte wählen Sie eine andere Sitzung."
       stripe:
         api_error: Ein Fehler ist aufgetreten, bitte versuchen Sie es in einigen Augenblicken erneut
         invalid_request: "Ein Fehler ist aufgetreten. Bitte wenden Sie sich an den Site-Administrator: %{error}"

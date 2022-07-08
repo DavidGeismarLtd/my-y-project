@@ -14,7 +14,7 @@ module StripeProductSupport
   end
 
   def should_touch_stripe_product?
-    # return false if Rails.env.development?
+    return false if Rails.env.test?
 
     return false if learning_item_type == 'Session'
 
@@ -22,7 +22,7 @@ module StripeProductSupport
   end
 
   def should_create_stripe_price?
-    # return false if Rails.env.development?
+    return false if Rails.env.test?
 
     !stripe_checkout_mode_free? &&
       (stripe_price_id.nil? || any_price_attributes_changed?)
