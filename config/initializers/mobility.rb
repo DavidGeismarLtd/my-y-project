@@ -115,6 +115,6 @@ Mobility.configure do
     # attribute_methods
 
     # https://stackoverflow.com/questions/66052774/how-to-validate-translations-using-locale-or-fallthrough-accessors-in-mobility
-    validates_accessors
+    # validates_accessors
   end
 end

@@ -32,7 +32,7 @@ module Mobility
             # }
           end
 
-          include Mobility::Validations::Concern
+          # include Mobility::Validations::Concern
         end
       end
 
@@ -47,6 +47,6 @@ module Mobility
       end
     end
 
-    register_plugin(:validates_accessors, ValidatesAccessors)
+    # register_plugin(:validates_accessors, ValidatesAccessors)
   end
 end

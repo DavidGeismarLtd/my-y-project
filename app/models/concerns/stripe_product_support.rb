@@ -2,7 +2,9 @@ module StripeProductSupport
   include StripeSupport
   extend ActiveSupport::Concern
   included do
-    after_save :sync_stripe_product_price
+    attr_accessor :skip_sync_stripe
+
+    after_save :sync_stripe_product_price, unless: :skip_sync_stripe
     validates :stripe_product_description, length: { minimum: 5, maximum: 250 }, allow_blank: false
     validates :stripe_product_name, length: { minimum: 5, maximum: 250 }, allow_blank: false
   end
