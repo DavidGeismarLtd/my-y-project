@@ -4,8 +4,6 @@ module ProductInformationsSupport
     has_one_attached :course_program_pdf, dependent: :detach
     has_one_attached :image_cover, dependent: :detach
     has_one_attached :og_image, dependent: :detach
-    has_many :arguments_argumentables, as: :argumentable
-    has_many :arguments, through: :arguments_argumentables
     validates_with EmbeddedVideoValidator
     validate :limit_arguments
     validates :ranking_percentage, numericality: {

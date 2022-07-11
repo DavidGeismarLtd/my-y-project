@@ -35,6 +35,7 @@ class Product < ApplicationRecord
   default_scope { order(order: :asc) }
   belongs_to :account
   include ProductRepository
+  include Argumentable
   include MoneyRails::ActionViewExtension
   include CacheSupport
   include PublishableSupport

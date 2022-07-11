@@ -28,10 +28,7 @@ class SessionDashboard < Administrate::BaseDashboard
     endDate: Field::Date.with_options(
       searchable: false
     ),
-    argument_ids: MultipleSelectField.with_options(
-      searchable: false,
-      display: :description
-    )
+    details: TextTranslatableField.with_options(searchable: false)
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -54,14 +51,14 @@ class SessionDashboard < Administrate::BaseDashboard
     userLimit
     startDate
     endDate
-    argument_ids
+    details
   ].freeze
 
   # FORM_ATTRIBUTES
   # an array of attributes that will be displayed
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
-    argument_ids
+    details
   ].freeze
   # COLLECTION_FILTERS
   # a hash that defines filters that can be used while searching via the search

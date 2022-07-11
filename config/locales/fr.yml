@@ -333,6 +333,7 @@ fr:
     courses_program:
       visible: Afficher
       program: Parcours
+      course: Module
       program_id: Parcours
       course_id: Module
       yunoo_title: Titre Yunoo
