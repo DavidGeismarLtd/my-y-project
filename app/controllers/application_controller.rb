@@ -17,7 +17,7 @@ class ApplicationController < ActionController::Base
   before_action :store_user_location!, if: :storable_location?
   before_action :masquerade!
   before_action :authenticate_user!, except: :switch_locale
-  before_action :set_skills, :set_languages
+  helper_method :skills, :languages
   helper :masquerades_url
 
   def after_sign_in_path_for(resource)
@@ -100,25 +100,12 @@ class ApplicationController < ActionController::Base
     ActsAsTenant.current_tenant&.shops&.first&.currency
   end
 
-  # https://stackoverflow.com/questions/25283493/multiple-inner-joins-with-polymorphic-association
-  def set_skills
-    @skills = Skill
-              .preload(
-                :string_translations,
-                learning_items_skills: { learning_item: :products }
-              )
-              .joins(
-                'JOIN learning_items_skills ON learning_items_skills.skill_id = skills.id JOIN products ON products.learning_item_id = learning_items_skills.learning_item_id'
-              )
-              .where(
-                learning_items_skills: { visible: true },
-                products: { publication_status: 'published' }
-              )
-              .uniq
+  def skills
+    @skills ||= SkillRepository.visible_in_published_products
   end
 
-  def set_languages
-    @languages = Product.published_available_languages_cached(current_tenant)
+  def languages
+    @languages ||= Product.published_available_languages_cached(current_tenant)
   end
 
   def check_admin_mode

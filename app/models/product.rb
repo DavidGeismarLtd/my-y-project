@@ -9,7 +9,6 @@
 #  order                            :integer
 #  price_cents                      :integer          default(0), not null
 #  price_recurring_interval         :string
-#  publication_status               :string           default("draft")
 #  ranking_percentage               :integer
 #  stripe_checkout_mode             :string           default("payment")
 #  stripe_product_description       :string
@@ -133,7 +132,7 @@ class Product < ApplicationRecord
   def self.published_available_languages_cached(tenant)
     data = Rails.cache.fetch(default_cache_key) if tenant
     if data.blank?
-      data = Language.in_published_products(tenant)
+      data = Language.in_published_products
       Rails.cache.write(default_cache_key, data) if tenant
     end
 

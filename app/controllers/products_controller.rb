@@ -66,7 +66,7 @@ class ProductsController < ApplicationController
   end
 
   def products
-    @products ||= FilterProductsService.new(params).perform
+    @products ||= FilterProductsService.call(params)
   end
 
   def set_ticket

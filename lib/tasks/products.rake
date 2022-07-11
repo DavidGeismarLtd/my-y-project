@@ -29,8 +29,13 @@ namespace :products do
       next unless product.account
       product.account.available_languages_codes.each do |locale|
         Mobility.with_locale locale do
-          product.pub_status = product.publication_status
           product.skip_sync_stripe = true
+          #
+          if product.valid?
+            product.pub_status = product.publication_status
+          else
+            product.pub_status = 'draft'
+          end
           product.save(validate: false)
         end
       end
@@ -38,8 +43,8 @@ namespace :products do
   end
   desc 'rename pub_status to publication_status'
   task rename_pub_status_publication_status: :environment do
-    require 'mobility'
-    Mobility::Backends::ActiveRecord::KeyValue::StringTranslation.where(
+    Product.last.string_translations
+     Mobility::Backends::ActiveRecord::KeyValue::StringTranslation.where(
       key: 'pub_status',
       translatable_type: 'Product'
     ).update_all(
