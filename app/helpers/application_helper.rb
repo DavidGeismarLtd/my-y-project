@@ -78,6 +78,8 @@ module ApplicationHelper
   end
 
   def lms_test_account?
+    return true unless current_tenant
+
     current_tenant.subdomain == 'demo' &&
       current_tenant.domain == 'yunoo.io'
   end

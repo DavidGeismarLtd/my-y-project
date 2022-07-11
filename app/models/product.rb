@@ -31,6 +31,7 @@ class Product < ApplicationRecord
   acts_as_tenant(:account)
   default_scope { order(order: :asc) }
   belongs_to :account
+  include LocalesValidationSupport
   include MoneyRails::ActionViewExtension
   include CacheSupport
   include PublishableSupport

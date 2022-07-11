@@ -26,8 +26,17 @@ module ProductInformationsSupport
     translates :description, :prerequisites, :goals, type: :text
     translates :header_video, :headline, :yunoo_title, :short_description, type: :string
     translates :main_video, type: :string
-    validates :headline, :yunoo_title, :short_description, :description, presence: true,
-                                                                         if: :publication_status_published?
+
+    localy_validates(
+      {
+        presence: true,
+        if: -> { publication_status_published }
+      },
+      :headline,
+      :yunoo_title,
+      :short_description,
+      :description
+    )
   end
 
   def limit_arguments
