@@ -11,7 +11,7 @@ class StaticPagesController < ApplicationController
   ].freeze
 
   skip_before_action :authenticate_user!
-  helper_method :page, :editables, :products_for_gtm
+  helper_method :page, :editables, :products_for_gtm, :event_type_for_gtm
   include Cart
 
   STANDARD_EDITABLE_PAGES.each do |page_name|
@@ -50,6 +50,12 @@ class StaticPagesController < ApplicationController
                           elsif @free_product
                             @free_product.build_free_product_for_gtm
                           end
+  end
+
+  def event_type_for_gtm
+    return 'free_subscription' if @free_product
+
+    return 'purchase' if @payment_transaction
   end
 
   def page

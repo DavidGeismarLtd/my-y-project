@@ -33,14 +33,14 @@
     </div>
   </section>
 </div>
-<% if should_render_datalayer_js && products_for_gtm.present? && current_user %>
+<% if should_render_datalayer_js && products_for_gtm.present? && current_user && event_type_for_gtm %>
   <%= content_for :head do %>
     <script>
       document.addEventListener("DOMContentLoaded", function(event) {
         dataLayer = dataLayer || [];
         dataLayer.push({ ecommerce: null });
         dataLayer.push({
-          event: 'purchase',
+          event: '<%= event_type_for_gtm %>',
           user_id: '<%= current_user.id %>',
           ecommerce: {
             items: <%= products_for_gtm.to_json.html_safe %>,
