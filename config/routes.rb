@@ -30,31 +30,31 @@ Rails.application.routes.draw do
       post '/import_360', on: :collection, action: :import_360
       delete :image_cover, on: :member, action: :destroy_image_cover
     end
+    resources :courses
+    resources :groups, except: [:create, :new, :destroy]
+    resources :skills
     resources :languages, except: :index
     resources :sessions, except: :index
-    resources :testimonials
-    resources :frequently_asked_questions
-    resources :groups, except: [:create, :new, :destroy]
-    resources :courses
     resources :courses_programs, except: :index
     resources :group_items, except: :index
     resources :products
     resources :authors
     resources :arguments
-    resources :skills
+    resources :testimonials
+    resources :frequently_asked_questions
     resources :learning_items_skills, only: [:show, :edit, :update]
     resources :tickets
-    resources :managers
     resources :customers
     resources :registrations, except: [:index, :edit, :update]
     resources :payment_transactions
+    resources :billing_details
+    resources :managers
     resources :pages
-    resources :global_configs
     resources :app_styles
+    resources :global_configs
     resources :users
     resources :accounts
     resources :invoices, except: [:index, :edit, :update, :destroy]
-    resources :billing_details
     # resources :payment_links
     # resources :payment_links_products, only: [:show]
     root to: 'customers#index'
