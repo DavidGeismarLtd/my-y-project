@@ -24,7 +24,7 @@ class ManagerValidator < ActiveModel::Validator
   private
 
   def max_admins_per_account
-    return MAX_PER_ACCOUNT_TEST if ApplicationController.helpers.lms_test_account?
+    return MAX_PER_ACCOUNT_TEST if ApplicationController.helpers.current_tenant_and_lms_test_account?
 
     MAX_PER_ACCOUNT
   end
