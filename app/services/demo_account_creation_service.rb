@@ -9,6 +9,55 @@
 end
 
 class DemoAccountCreationService
+  STAGING_STRIPE_ACCOUNT = {
+    'id' => 'acct_1IsyEcKKjaxwtHS6',
+    'type' => 'standard',
+    'email' => 'dageismar+test-stripe-staging-7@gmail.com',
+    'object' => 'account',
+    'country' => 'FR',
+    'created' => 1_621_464_686,
+    'metadata' => {},
+    'settings' => {
+      'payouts' => {
+        'schedule' => {
+          'interval' => 'daily', 'delay_days' => 7
+        }, 'statement_descriptor' => nil, 'debit_negative_balances' => true
+      }, 'branding' => {
+        'icon' => nil, 'logo' => nil, 'primary_color' => nil, 'secondary_color' => nil
+      }, 'payments' => {
+        'statement_descriptor' => nil, 'statement_descriptor_kana' => nil, 'statement_descriptor_kanji' => nil
+      }, 'dashboard' => {
+        'timezone' => 'Etc/UTC', 'display_name' => nil
+      }, 'card_issuing' => {
+        'tos_acceptance' => {
+          'ip' => nil, 'date' => nil
+        }
+      }, 'card_payments' => {
+        'decline_on' => {
+          'avs_failure' => false, 'cvc_failure' => true
+        }, 'statement_descriptor_prefix' => nil
+      }, 'bacs_debit_payments' => {}, 'sepa_debit_payments' => {}
+    },
+    'capabilities' => {},
+    'requirements' => {
+      'errors' => [], 'past_due' => ['external_account', 'tos_acceptance.date',
+                                     'tos_acceptance.ip'], 'currently_due' => ['business_profile.product_description', 'business_profile.support_phone', 'business_profile.url', 'email', 'external_account', 'tos_acceptance.date', 'tos_acceptance.ip'], 'eventually_due' => ['business_profile.product_description', 'business_profile.support_phone', 'business_profile.url', 'email', 'external_account', 'tos_acceptance.date', 'tos_acceptance.ip'], 'disabled_reason' => 'requirements.past_due', 'current_deadline' => nil, 'pending_verification' => []
+    },
+    'business_type' => nil,
+    'tos_acceptance' => {
+      'ip' => nil, 'date' => nil, 'user_agent' => nil
+    },
+    'charges_enabled' => false,
+    'payouts_enabled' => false,
+    'business_profile' => {
+      'mcc' => nil, 'url' => nil, 'name' => nil, 'support_url' => nil, 'support_email' => nil, 'support_phone' => nil, 'support_address' => nil, 'product_description' => nil
+    },
+    'default_currency' => 'eur',
+    'details_submitted' => false,
+    'external_accounts' => {
+      'url' => '/v1/accounts/acct_1IsyEcKKjaxwtHS6/external_accounts', 'data' => [], 'object' => 'list', 'has_more' => false, 'total_count' => 0
+    }
+  }
   include Rails.application.routes.url_helpers
   def initialize(subdomain, account_owner_email)
     @subdomain = subdomain
@@ -47,8 +96,7 @@ class DemoAccountCreationService
       learning_api_key: ENV['DEMO_LEARNING_API_KEY'],
       learning_sso_secret: ENV['DEMO_LEARNING_SSO_SECRET'],
       lms_base_url: ENV['DEMO_LMS_BASE_URL'],
-      stripe_account: stripe_account,
-      stripe_account_link: stripe_account_link
+      stripe_account: STAGING_STRIPE_ACCOUNT
     )
     @account.create_app_style!
     @account.create_shop!(
@@ -62,14 +110,6 @@ class DemoAccountCreationService
   def create_plan_subscription
     @account.plans_subscriptions.create(
       plan: Plan.find_by_name('premium')
-    )
-  end
-
-  def stripe_account
-    @stripe_account ||= Stripe::Account.create(
-      type: 'standard',
-      country: 'FR',
-      email: @account.email
     )
   end
 
@@ -161,23 +201,5 @@ class DemoAccountCreationService
 
   def sync_with_360
     Sync360Service.call(@account.id)
-  end
-
-  def stripe_account_link
-    @stripe_account_link ||= Stripe::AccountLink.create(
-      account: stripe_account.id,
-      refresh_url: generate_stripe_account_link_url(
-        protocol: 'https',
-        stripe_account_id: stripe_account['id'],
-        host: ENV['PLATFORM_ROOT_DOMAIN']
-      ),
-      return_url: new_user_session_url(
-        protocol: 'https',
-        host: @account.domain,
-        subdomain: @account.subdomain,
-        from_redirection: 'stripe'
-      ),
-      type: 'account_onboarding'
-    )
   end
 end
