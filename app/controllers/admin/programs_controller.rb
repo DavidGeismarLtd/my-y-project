@@ -70,7 +70,7 @@ module Admin
     #     transform_values { |value| value == "" ? nil : value }
     # end
     def valid_action?(name, resource = resource_class)
-      valid_actions = current_tenant_and_lms_test_account? ? %w[new] : %w[new destroy]
+      valid_actions = lms_test_account? ? %w[new] : %w[new destroy]
       valid_actions.exclude?(name.to_s) && super
     end
 

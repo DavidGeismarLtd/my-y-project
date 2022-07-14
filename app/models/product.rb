@@ -5,10 +5,10 @@
 #  id                               :bigint           not null, primary key
 #  deprecated                       :boolean          default(FALSE)
 #  learning_item_type               :string
-#  only_show_in_available_languages :boolean          default(FALSE)
 #  order                            :integer
 #  price_cents                      :integer          default(0), not null
 #  price_recurring_interval         :string
+#  publication_status               :string           default("draft")
 #  ranking_percentage               :integer
 #  stripe_checkout_mode             :string           default("payment")
 #  stripe_product_description       :string
@@ -31,7 +31,7 @@ class Product < ApplicationRecord
   acts_as_tenant(:account)
   default_scope { order(order: :asc) }
   belongs_to :account
-  include LocalesValidationSupport
+  include ProductRepository
   include MoneyRails::ActionViewExtension
   include CacheSupport
   include PublishableSupport
@@ -79,8 +79,6 @@ class Product < ApplicationRecord
   scope :ordered_by_language, lambda { |lang|
                                 left_outer_joins(languages_products: :language).order(Arel.sql("languages.code = '#{lang}' DESC"))
                               }
-
-  # validate :validates_mobility_attributes
 
   def skills
     return group_skills if learning_item.is_a?(Group)
@@ -131,12 +129,13 @@ class Product < ApplicationRecord
   end
 
   def self.published_available_languages_cached(tenant)
-    data = Rails.cache.fetch(default_cache_key) if tenant
-    if data.blank?
-      data = Language.in_published_products
-      Rails.cache.write(default_cache_key, data) if tenant
-    end
+    return Language.in_published_products(I18n.locale) unless tenant
 
+    data = Rails.cache.fetch(default_cache_key)
+    if data.blank?
+      data = Language.in_published_products(I18n.locale)
+      Rails.cache.write(default_cache_key, data)
+    end
     data
   end
 

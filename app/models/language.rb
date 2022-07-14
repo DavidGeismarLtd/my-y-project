@@ -16,6 +16,7 @@
 #
 class Language < ApplicationRecord
   extend FriendlyId
+  include LanguageRepository
   has_many :global_configs_languages
   has_many :languages_products, dependent: :destroy
   has_many :products, through: :languages_products
@@ -41,7 +42,6 @@ class Language < ApplicationRecord
   validates :code, presence: true, uniqueness: true
   validates :name, presence: true, uniqueness: true
   friendly_id :code, use: :slugged
-  scope :in_published_products, -> { LanguageRepository.in_published_products }
 
   def associated_country_code
     ASSOCIATED_COUNTRIES[code]

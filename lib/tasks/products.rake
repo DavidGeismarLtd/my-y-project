@@ -30,12 +30,18 @@ namespace :products do
       product.account.available_languages_codes.each do |locale|
         Mobility.with_locale locale do
           product.skip_sync_stripe = true
-          #
           if product.valid?
+            puts("valid product product_id: #{product.id}")
             product.pub_status = product.publication_status
           else
+            puts('-------------------------------------------')
+            puts("errors product_id: #{product.id}")
+            puts(product.errors.full_messages.join(', '))
+            puts('-------------------------------------------')
             product.pub_status = 'draft'
           end
+
+          puts('before save')
           product.save(validate: false)
         end
       end

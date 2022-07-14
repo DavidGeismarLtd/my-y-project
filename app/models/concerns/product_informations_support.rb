@@ -28,14 +28,12 @@ module ProductInformationsSupport
     translates :main_video, type: :string
 
     localy_validates(
-      {
-        presence: true,
-        if: -> { publication_status_published }
-      },
       :headline,
       :yunoo_title,
       :short_description,
-      :description
+      :description,
+      presence: true,
+      if: :publication_status_published
     )
   end
 

@@ -101,7 +101,7 @@ class ApplicationController < ActionController::Base
   end
 
   def skills
-    @skills ||= SkillRepository.visible_in_published_products
+    @skills ||= Skill.visible_in_published_products
   end
 
   def languages
