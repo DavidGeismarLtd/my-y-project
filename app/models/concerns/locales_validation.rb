@@ -3,7 +3,7 @@ module LocalesValidation
     Language::SUPPORTED
   end
 
-  def self.call(model, validations = {}, *keys)
+  def self.call(model, *keys, validations)
     locales.each do |locale|
       validate_locale(locale, model, keys, validations)
     end
