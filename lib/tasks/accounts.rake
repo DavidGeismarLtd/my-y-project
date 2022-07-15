@@ -54,6 +54,16 @@ namespace :accounts do
     ).perform
   end
 
+  task :create_demo_accounts, %i[subdomains account_owner_email] => [:environment] do |_task, args|
+    subdomains = args[:subdomains].split ' '
+    subdomains.each do |subdomain|
+      DemoAccountCreationService.new(
+        subdomain,
+        "davidgeismar+#{subdomain}@yunoo.io"
+      ).perform
+    end
+  end
+
   task :create_account, %i[subdomain account_owner_email] => [:environment] do |_task, args|
     AccountCreationService.new(
       args[:subdomain],

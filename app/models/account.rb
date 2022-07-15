@@ -53,8 +53,13 @@ class Account < ApplicationRecord
   has_many :arguments, dependent: :destroy
   has_many :sessions, dependent: :destroy
   has_many :group_items, dependent: :destroy
+  has_many :stripe_events, dependent: :destroy
+  has_many :payment_links, dependent: :destroy
+  has_many :payment_links_products, dependent: :destroy
   has_many :groups, dependent: :destroy
   has_many :plans_subscriptions, dependent: :destroy
+  has_many :testimonials, dependent: :destroy
+  has_many :frequently_asked_questions, dependent: :destroy
   has_many :app_options_subscriptions
   has_many :app_options, through: :app_options_subscriptions, dependent: :destroy
   has_many :plans, through: :plans_subscriptions

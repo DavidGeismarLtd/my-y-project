@@ -73,7 +73,6 @@ class DemoAccountCreationService
         name: @subdomain,
         human_name: @subdomain
       )
-
       @account.save!
       create_plan_subscription
       create_account_dependencies
@@ -98,7 +97,7 @@ class DemoAccountCreationService
       lms_base_url: ENV['DEMO_LMS_BASE_URL'],
       stripe_account: STAGING_STRIPE_ACCOUNT
     )
-    @account.create_app_style!
+    @account.create_app_style
     @account.create_shop!(
       currency: 'EUR'
     )

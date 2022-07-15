@@ -4,7 +4,7 @@ module EditablePageSupport
     editables = YAML.safe_load(File.open(editable_config_path.to_s))
 
     editables['pages'].each do |page_name, page_config|
-      page = pages.find_or_create_by!(name: page_name) do |current_page|
+      page = pages.find_or_create_by(name: page_name) do |current_page|
         current_page.description = page_config['description']
         current_page.kind = page_config['kind']
         current_page.meta_description = page_config['meta_description']
@@ -13,7 +13,7 @@ module EditablePageSupport
         current_page.og_title = page_config['og_title']
       end
       page_config['fields'].each do |field_name, field_config|
-        editable_fields.create!(
+        editable_fields.create(
            label: field_name,
            kind: field_config['kind'],
            value: field_config['value'],

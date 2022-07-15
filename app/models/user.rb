@@ -55,6 +55,7 @@ class User < ApplicationRecord
     request_keys: %i[subdomain domain]
   )
   has_many :registrations, dependent: :destroy
+  has_many :tickets, dependent: :destroy
   devise :omniauthable, omniauth_providers: %i[facebook google_oauth2]
   belongs_to :account
 

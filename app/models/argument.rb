@@ -28,7 +28,6 @@ class Argument < ApplicationRecord
     bookmark: 'bookmark'
   }.freeze
   belongs_to :account
-  has_and_belongs_to_many :programs
   validates :description, presence: true
   validates :icon, presence: true
   validates :icon, inclusion: { in: ICONS.stringify_keys.keys }

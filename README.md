@@ -281,6 +281,8 @@ heroku run bundle exec rake staging_server:associate_stripe_staging_account\["gr
 ### adding languages to an account
 rake accounts:add_languages\["fr it es pl","prestashop"\]
 
+### create demo accounts
+rake accounts:create_demo_accounts\["centre-inffo"\]
 ### Generating a new yml file in a new locale
 bundle exec rake translations:create_translation_file\["pl"\]
 where pl is the target language

@@ -21,6 +21,12 @@ Rails.application.configure do
   config.hosts << "prestashop.lvh.me"
   config.hosts << "thetribe.lvh.me"
   config.hosts << "main_app.lvh.me"
+  config.hosts << "opco2i"
+  config.hosts << "centre-inffo"
+  config.hosts << "afdas"
+  config.hosts << "mcampus"
+  config.hosts << "ocapiat"
+  config.hosts << "constructys"
 
   # In the development environment your application's code is reloaded on
   # every request. This slows down response time but is perfect for development
