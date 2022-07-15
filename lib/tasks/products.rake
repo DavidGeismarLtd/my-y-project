@@ -24,39 +24,47 @@ namespace :products do
     end
   end
   desc 'migrate publication_status to pub_status'
-  task migrate_publication_status_to_pub_status: :environment do
+  task migrate_publication_status_to_translatable_type: :environment do
+    # include ActiveRecord::Sanitization::ClassMethods
     Product.find_each do |product|
       next unless product.account
+      query="
+        SELECT publication_status
+        FROM products
+        WHERE id = '#{product.id}'
+      "
+      results = ActiveRecord::Base.connection.execute(query)
+      publication_status = results.first["publication_status"]
       product.account.available_languages_codes.each do |locale|
+
         Mobility.with_locale locale do
           product.skip_sync_stripe = true
           if product.valid?
             puts("valid product product_id: #{product.id}")
-            product.pub_status = product.publication_status
+            product.send("publication_status_#{locale}=", publication_status)
           else
             puts('-------------------------------------------')
             puts("errors product_id: #{product.id}")
             puts(product.errors.full_messages.join(', '))
             puts('-------------------------------------------')
-            product.pub_status = 'draft'
+            product.send("publication_status_#{locale}=", 'draft')
           end
-
           puts('before save')
           product.save(validate: false)
         end
       end
     end
   end
-  desc 'rename pub_status to publication_status'
-  task rename_pub_status_publication_status: :environment do
-    Product.last.string_translations
-     Mobility::Backends::ActiveRecord::KeyValue::StringTranslation.where(
-      key: 'pub_status',
-      translatable_type: 'Product'
-    ).update_all(
-      key: 'publication_status'
-    )
-  end
+  # desc 'rename pub_status to publication_status'
+  # task rename_pub_status_publication_status: :environment do
+  #   Product.last.string_translations
+  #    Mobility::Backends::ActiveRecord::KeyValue::StringTranslation.where(
+  #     key: 'pub_status',
+  #     translatable_type: 'Product'
+  #   ).update_all(
+  #     key: 'publication_status'
+  #   )
+  # end
 
   desc 'copy header_video to main_video - all locales'
   task migrate_header_video_into_main_video: :environment do

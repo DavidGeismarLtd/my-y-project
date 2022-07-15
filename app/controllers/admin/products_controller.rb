@@ -14,6 +14,7 @@ module Admin
           recommended_product_ids: resource_params['recommended_product_ids']
         }
         requested_resource.assign_attributes(resource_params.except(:recommended_product_ids))
+        requested_resource.current_locale_to_validate = params[:translation_locale] if params[:translation_locale]
         if requested_resource.save(
           context: resource_params['publication_status'].to_sym
         ) && requested_resource.update(recommended_product_params)

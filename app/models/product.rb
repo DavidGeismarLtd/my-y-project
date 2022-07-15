@@ -5,6 +5,7 @@
 #  id                               :bigint           not null, primary key
 #  deprecated                       :boolean          default(FALSE)
 #  learning_item_type               :string
+#  only_show_in_available_languages :boolean          default(FALSE)
 #  order                            :integer
 #  price_cents                      :integer          default(0), not null
 #  price_recurring_interval         :string
@@ -26,6 +27,8 @@
 #  index_products_on_account_id  (account_id)
 #
 class Product < ApplicationRecord
+  attr_accessor :current_locale_to_validate
+
   DEFAULT_IMG_COVER = 'https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg'
   monetize :price_cents
   acts_as_tenant(:account)
