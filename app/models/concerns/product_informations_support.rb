@@ -33,7 +33,7 @@ module ProductInformationsSupport
       :short_description,
       :description,
       presence: true,
-      if: :publication_status_published
+      if: ->(product) { product.publication_status_published? }
     )
   end
 

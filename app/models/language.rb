@@ -21,7 +21,7 @@ class Language < ApplicationRecord
   has_many :languages_products, dependent: :destroy
   has_many :products, through: :languages_products
   has_many :global_configs, through: :global_configs_languages
-  SUPPORTED = %w[fr en de es it ru pt nl pl ch ja ko tr zh-CN]
+  SUPPORTED = %w[fr en de es it pl]
   ASSOCIATED_COUNTRIES = {
     'fr' => 'fr',
     'en' => 'gb',

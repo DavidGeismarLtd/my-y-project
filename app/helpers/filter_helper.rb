@@ -10,6 +10,7 @@ module FilterHelper
   end
 
   def filters_present?
-    (skills.present? || languages.count > 1) && (current_tenant.active_languages_filter || current_tenant.active_skills_filter)
+    (current_tenant.active_skills_filter && skills.present?) ||
+      (current_tenant.active_languages_filter && languages.count > 1)
   end
 end
