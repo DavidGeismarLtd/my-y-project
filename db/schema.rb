@@ -449,13 +449,11 @@ ActiveRecord::Schema.define(version: 2022_07_14_123458) do
     t.bigint "account_id"
     t.integer "price_cents", default: 0, null: false
     t.integer "user_deactivation_period_in_days"
-    t.string "publication_status", default: "draft"
     t.string "stripe_checkout_mode", default: "payment"
     t.string "price_recurring_interval"
     t.string "stripe_product_id"
     t.string "stripe_price_id"
     t.integer "order"
-    t.boolean "only_show_in_available_languages", default: false
     t.string "stripe_product_name"
     t.string "stripe_product_description"
     t.integer "ranking_percentage"
@@ -480,7 +478,6 @@ ActiveRecord::Schema.define(version: 2022_07_14_123458) do
     t.datetime "updated_at", precision: 6, null: false
     t.jsonb "lms_data", default: "{}", null: false
     t.bigint "author_id"
-    t.string "publication_status", default: "draft"
     t.date "upcoming_date"
     t.string "session_subscription_mode", default: "unique"
     t.bigint "account_id", null: false
@@ -489,7 +486,6 @@ ActiveRecord::Schema.define(version: 2022_07_14_123458) do
     t.integer "duration_in_minutes", default: 0
     t.boolean "best_seller_tag"
     t.integer "order"
-    t.boolean "only_show_in_available_languages", default: false
     t.index ["account_id"], name: "index_programs_on_account_id"
     t.index ["author_id"], name: "index_programs_on_author_id"
     t.index ["lms_data"], name: "index_programs_on_lms_data", using: :gin

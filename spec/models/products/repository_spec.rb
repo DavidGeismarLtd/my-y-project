@@ -1,10 +1,9 @@
-# frozen_string_literal: true
-
 require 'rails_helper'
-describe ProductRepository do
+
+RSpec.describe 'Language - LanguageRepository', type: :model do
   let(:account) { create(:account, subdomain: 'my_random_subdomain') }
   let(:program) { create(:program, account: account) }
-  let(:subject) { ProductRepository.index }
+  let(:subject) { Product.published_in_current_locale }
   let!(:product) do
     create(
       :product,
@@ -13,7 +12,7 @@ describe ProductRepository do
       account: account
     )
   end
-  describe '.index' do
+  describe '.published_in_current_locale' do
     context 'in french' do
       before do
         I18n.locale = :fr
@@ -33,10 +32,17 @@ describe ProductRepository do
 
       context 'with 1 draft product in french but published in en' do
         let(:publication_status) { 'draft' }
+        let!(:product) do
+          create(
+            :product,
+            publication_status: publication_status,
+            learning_item: program,
+            account: account,
+            publication_status_fr: 'draft',
+            publication_status_en: 'published'
+          )
+        end
         it 'does not return anything' do
-          product.publication_status_fr = 'draft'
-          product.publication_status_en = 'published'
-          product.save!
           expect(subject).to be_empty
         end
       end

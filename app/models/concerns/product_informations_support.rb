@@ -33,7 +33,10 @@ module ProductInformationsSupport
       :short_description,
       :description,
       presence: true,
-      if: ->(product) { product.publication_status_published? }
+      if: lambda { |record|
+        locale_to_validate = record.current_locale_to_validate || I18n.locale
+        record.send("publication_status_#{locale_to_validate}") == 'published'
+      }
     )
   end
 

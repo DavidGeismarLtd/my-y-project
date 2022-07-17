@@ -24,11 +24,20 @@ module LocalesValidation
 
   def self.validation_conditions(locale, validations)
     locale_condition = ->(x) { (x.current_locale_to_validate || I18n.locale.to_s) == locale.to_s }
-    initial_condition = validations[:if]
+    initial_condition = handle_initial_condition(validations[:if])
     if initial_condition
-      ->(x) { locale_condition.call(x) && initial_condition.call(x) }
+      ->(record) { locale_condition.call(record) && initial_condition.call(record) }
     else
       locale_condition
+    end
+  end
+
+  def self.handle_initial_condition(initial_condition)
+    case initial_condition.class.to_s
+    when 'Symbol'
+      ->(record) { record.send(initial_condition) }
+    when 'Proc'
+      ->(record) { initial_condition.call(record) }
     end
   end
 

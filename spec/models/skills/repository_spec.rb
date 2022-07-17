@@ -1,11 +1,10 @@
-# frozen_string_literal: true
-
 require 'rails_helper'
-describe SkillRepository do
+
+RSpec.describe 'Skill - SkillRepository', type: :model do
   let(:account) { create(:account, subdomain: 'my_random_subdomain') }
   let(:skill) { create(:skill, account: account) }
   let(:program) { create(:program, account: account) }
-  let(:subject) { SkillRepository.visible_in_published_products }
+  let(:subject) { Skill.visible_in_published_products }
   let!(:learning_items_skill) do
     create(
       :learning_items_skill,
@@ -23,6 +22,7 @@ describe SkillRepository do
       account: account
     )
   end
+
   describe '.visible_in_published_products' do
     context 'in french' do
       before do
