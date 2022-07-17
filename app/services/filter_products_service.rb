@@ -26,9 +26,8 @@ class FilterProductsService < ApplicationService
   def call
     filtered_products = visible_products
     if params[:skill_ids].present?
-      filtered_products = Product.filter_by_skills(
-        skill_ids,
-        filtered_products
+      filtered_products = filtered_products.filter_by_skills(
+        params[:skill_ids]
       )
     end
 
@@ -40,14 +39,14 @@ class FilterProductsService < ApplicationService
 
     if params[:language_id]
       filtered_products = filtered_products.filter_by_language(
-        language_id,
+        params[:language_id],
         filtered_products
       )
     end
 
     if params[:skill_id]
       filtered_products = filtered_products.filter_by_skill(
-        skill_id,
+        params[:skill_id],
         filtered_products
       )
     end
@@ -56,32 +55,14 @@ class FilterProductsService < ApplicationService
 
     if params[:language_ids].present?
       filtered_products = filtered_products.filter_by_skills(
-        language_ids,
-        filtered_products
+        params[:language_ids]
       )
     end
+
     filtered_products
       .ordered_by_language(I18n.locale)
       .decorate
       .uniq
-  end
-
-  private
-
-  def language_ids
-    @language_ids ||= Language.where(slug: params[:language_ids]).pluck(:id)
-  end
-
-  def skill_ids
-    @skill_ids ||= Skill.where(slug: params[:skill_ids]).pluck(:id)
-  end
-
-  def skill_id
-    @skill_id ||= Skill.friendly.find(params[:skill_id]).id
-  end
-
-  def language_id
-    @language_id ||= Language.friendly.find(params[:language_id]).id
   end
 
   def visible_products
