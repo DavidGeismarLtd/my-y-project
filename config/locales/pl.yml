@@ -193,7 +193,6 @@ pl:
       yunoo_title: Pytanie
       content: Odpowiedź
     program:
-      only_show_in_available_languages: Widoczne tylko w dostępnych językach
       best_seller_tag: Best seller tag
       short_description: Short description (Max 120 c)
       og_title: ORAZ tytuł

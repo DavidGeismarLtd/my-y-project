@@ -1,5 +1,5 @@
 <% Product.stripe_checkout_modes.each do |checkout_mode| %>
-  <% if Product.publication_status_published.where(stripe_checkout_mode: checkout_mode).present? %>
+  <% if Product.i18n.publication_status_published.where(stripe_checkout_mode: checkout_mode).present? %>
     <div
       id='stripe-checkout-mode-<%= checkout_mode.first %>'
       data-value='<%= checkout_mode.first %>'

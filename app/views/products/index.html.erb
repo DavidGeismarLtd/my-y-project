@@ -11,7 +11,7 @@
 <!-- Static sidebar for desktop -->
 <div class="lg:grid lg:grid-cols-6">
   <% if filters_present? %>
-    <%= render 'filters_sidebar', skills: @skills, languages: @languages %>
+    <%= render 'filters_sidebar', skills: skills, languages: languages %>
   <% end %>
   <div class="<%= filters_present? ? 'lg:col-span-5' : 'lg:col-span-6' %> relative" id='hero-programs'>
     <%= render 'hero' %>

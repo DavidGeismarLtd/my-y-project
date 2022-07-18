@@ -16,6 +16,13 @@ RSpec.describe 'Visit catalog', type: :feature do
     )
   end
 
+  let(:learning_item) do
+    create(
+      :program,
+      account: account
+    )
+  end
+
   before do
     ActsAsTenant.current_tenant = account
 
@@ -25,106 +32,65 @@ RSpec.describe 'Visit catalog', type: :feature do
     Capybara.app_host = 'http://test-product.lvh.me'
   end
 
-  context 'with published products' do
-    it 'displays 5 products' do
-      create_list(
-        :product,
-        5,
-        :published,
-        account: account
-      )
-      visit '/products'
-      expect(page).to have_css('.small-card', count: 5)
-    end
-  end
-
-  context 'with draft products' do
-    it 'displays 0 products' do
-      create_list(
-        :product,
-        5,
-        :draft,
-        account: account
-      )
-      visit '/products'
-      expect(page).to have_css('.small-card', count: 0)
-    end
-  end
-
-  context 'with 5 published products each with a learning_item' do
-    context 'when 5 products show in all locales' do
+  context 'in french' do
+    context 'with published products in french' do
       it 'displays 5 products' do
         create_list(
           :product,
           5,
           :published,
-          :with_program,
+          learning_item: learning_item,
           account: account
         )
-        visit '/products'
+        visit products_path('fr')
         expect(page).to have_css('.small-card', count: 5)
-        expect(page).to have_content('Formation 1')
-        expect(page).to have_content('Formation 2')
-        expect(page).to have_content('Formation 3')
-        expect(page).to have_content('Formation 4')
-        expect(page).to have_content('Formation 5')
       end
     end
 
-    context 'when 1 product is not available in the current locale and has only_show_in_available_languages' do
-      let(:product_visible_in_fr) do
-        create(
+    context 'with draft products' do
+      it 'displays 0 products' do
+        create_list(
           :product,
-          :published,
-          :with_program,
-          only_show_in_available_languages: true,
+          5,
+          :draft,
+          learning_item: learning_item,
           account: account
         )
+        visit products_path('fr')
+        expect(page).to have_css('.small-card', count: 0)
+      end
+    end
+
+    context 'with 4 published products in french, 1 published in english' do
+      let(:product_published_in_english) do
+        create(
+          :product,
+          learning_item: learning_item,
+          account: account
+        )
+      end
+      before do
+        product_published_in_english.publication_status_fr = 'draft'
+        product_published_in_english.publication_status_en = 'published'
+        product_published_in_english.save!
       end
       it 'displays 4 products' do
         create_list(
           :product,
           4,
           :published,
-          :with_program,
+          learning_item: learning_item,
           account: account
         )
-        create(
-          :languages_product,
-          product: product_visible_in_fr,
-          language: french
-        )
-        visit 'en/products'
+        visit products_path('fr')
         expect(page).to have_css('.small-card', count: 4)
       end
-    end
 
-    context 'when 1 product set as visible in the current locale and has only_show_in_available_languages' do
-      let(:product_visible_in_fr) do
-        create(
-          :product,
-          :published,
-          :with_program,
-          only_show_in_available_languages: true,
-          account: account
-        )
-      end
-
-      it 'displays 5 products' do
-        create_list(
-          :product,
-          4,
-          :published,
-          :with_program,
-          account: account
-        )
-        create(
-          :languages_product,
-          product: product_visible_in_fr,
-          language: french
-        )
-        visit 'fr/products'
-        expect(page).to have_css('.small-card', count: 5)
+      context 'in english' do
+        it 'displays 1 product' do
+          visit products_path('en')
+          expect(page).to have_css('.small-card', count: 1)
+        end
       end
     end
   end

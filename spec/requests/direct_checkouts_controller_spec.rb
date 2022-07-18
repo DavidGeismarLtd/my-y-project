@@ -2,6 +2,7 @@ require 'rails_helper'
 
 RSpec.describe DirectCheckoutsController, type: :request do
   before { ActsAsTenant.current_tenant = account }
+  # I18n.locale = :fr
 
   let!(:account) do
     create(
@@ -9,6 +10,7 @@ RSpec.describe DirectCheckoutsController, type: :request do
       :with_active_premium_plan,
       :with_global_config,
       :with_app_style,
+      :with_en_language,
       :with_fr_language,
       :with_shop,
       subdomain: 'app'
@@ -50,12 +52,11 @@ RSpec.describe DirectCheckoutsController, type: :request do
   let(:stripe_checkout_mode) { 'payment' }
   let(:session_has_available_seats) { true }
   before do
-    I18n.locale = :fr
     create_page('all', account)
     allow(SessionHasAvailableSeatsService).to receive(:call).and_return(session_has_available_seats)
   end
 
-  let(:direct_checkout_url) { direct_checkouts_url(subdomain: 'app', domain: 'lvh.me', port: 3000) }
+  let(:direct_checkout_url) { direct_checkouts_url(I18n.locale, subdomain: 'app', domain: 'lvh.me', port: 3000) }
 
   context 'when current step is sign up' do
     before do

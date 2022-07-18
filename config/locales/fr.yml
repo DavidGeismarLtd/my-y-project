@@ -251,7 +251,6 @@ fr:
       learning_items_skills: Compétences
       sessions_with_future_end_date: Sessions futures
       group_items: Groupes associés
-      only_show_in_available_languages: Visible seulement dans les languages disponibles
       best_seller_tag: Tag Meilleure vente
       short_description: Courte description (Max 120 c)
       recommended_programs: Parcours Suggérés
@@ -366,7 +365,6 @@ fr:
       recommended_products: Recommendations
       argument_ids: Arguments
       order: Ordre d'affichage
-      only_show_in_available_languages: Afficher seulement dans les langues disponibles
       publication_status: Status de publication
       learning_item: Objet LMS lié
       learning_item_type: Type objet LMS

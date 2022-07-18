@@ -201,7 +201,6 @@ it:
       description: Descrizione
       yunoo_title: Titolo
     program:
-      only_show_in_available_languages: Visibile solo nelle lingue disponibili
       best_seller_tag: Best seller tag
       short_description: Short description (Max 120 c)
       og_title: AND titolo

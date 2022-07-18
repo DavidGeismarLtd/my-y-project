@@ -25,6 +25,7 @@
 class Skill < ApplicationRecord
   extend FriendlyId
   include Lms::Skill
+  include SkillRepository
   translates :yunoo_name, type: :string, fallback_proc: proc { ActsAsTenant.current_tenant&.default_locale&.to_sym }
   acts_as_tenant(:account)
   attr_accessor :skip_yunoo_name_validation

@@ -98,6 +98,12 @@ RSpec.describe ProductsController, type: :request do
       end
     end
   end
+  #
+  # describe 'index' do
+  #   context 'In french' do
+  #
+  #   end
+  # end
 
   describe 'it renders a product', wip: true do
     it 'english slug points in en points to program' do

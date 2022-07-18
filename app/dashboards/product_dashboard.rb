@@ -31,12 +31,11 @@ class ProductDashboard < Administrate::BaseDashboard
       display: :description
     ),
     recommended_products: Field::HasMany.with_options(
-      scope: -> { Product.publication_status_published }
+      scope: -> { Product.i18n.publication_status_published }
     ),
     stripe_checkout_mode: ImprovedSelectField.with_options(
       collection: Product.present_stripe_checkout_modes_select
     ),
-    only_show_in_available_languages: Field::Boolean,
     meta_description: TextTranslatableField.with_options(searchable: false),
     headline: StringTranslatableField.with_options(searchable: false),
     description: TrixTranslatableField.with_options(searchable: false),
@@ -109,7 +108,6 @@ class ProductDashboard < Administrate::BaseDashboard
     price_recurring_interval
     price_cents
     publication_status
-    only_show_in_available_languages
     ranking_percentage
   ].freeze
 
@@ -143,7 +141,6 @@ class ProductDashboard < Administrate::BaseDashboard
     recommended_products
     argument_ids
     order
-    only_show_in_available_languages
     ranking_percentage
   ].freeze
 

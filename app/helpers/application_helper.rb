@@ -82,6 +82,10 @@ module ApplicationHelper
       current_tenant.domain == 'yunoo.io'
   end
 
+  def current_tenant_and_lms_test_account?
+    current_tenant && lms_test_account?
+  end
+
   def resource
     @user ||= User.new
   end

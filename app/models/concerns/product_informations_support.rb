@@ -23,15 +23,21 @@ module ProductInformationsSupport
       message: I18n.t('activerecord.errors.models.file_size_to_big')
     }
 
-    translates :description, :prerequisites, :goals, type: :text, fallback_proc: proc {
-      ActsAsTenant.current_tenant&.default_locale&.to_sym
-    }
-    translates :header_video, :headline, :yunoo_title, :short_description, type: :string, fallback_proc: proc {
-      ActsAsTenant.current_tenant&.default_locale&.to_sym
-    }
+    translates :description, :prerequisites, :goals, type: :text
+    translates :header_video, :headline, :yunoo_title, :short_description, type: :string
     translates :main_video, type: :string
-    validates :headline, :yunoo_title, :short_description, :description, presence: true,
-                                                                         if: :publication_status_published?
+
+    localy_validates(
+      :headline,
+      :yunoo_title,
+      :short_description,
+      :description,
+      presence: true,
+      if: lambda { |record|
+        locale_to_validate = record.current_locale_to_validate || I18n.locale
+        record.send("publication_status_#{locale_to_validate}") == 'published'
+      }
+    )
   end
 
   def limit_arguments

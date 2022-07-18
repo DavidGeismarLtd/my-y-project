@@ -76,7 +76,7 @@ namespace :after_production_db_pull do
   end
   desc 'Reset stripe products for development'
   task update_demo_products: :environment do
-    Account.find_by_name('Demo').products.publication_status_published.each do |product|
+    Account.find_by_name('Demo').products.each do |product|
       product.stripe_product_id = nil
       product.stripe_price_id = nil
       product.save(validate: false)
