@@ -6,5 +6,10 @@ FactoryBot.define do
       code { 'fr' }
       name { 'french' }
     end
+
+    trait :en do
+      code { 'en' }
+      name { 'english' }
+    end
   end
 end
