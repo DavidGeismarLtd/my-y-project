@@ -37,6 +37,10 @@ class Session < ApplicationRecord
   has_many :registrations, as: :learning_item, dependent: :destroy
   # max 200 caracteres
   translates :details, type: :text
+  localy_validates(
+    :details,
+    length: { minimum: 5, maximum: 200 }
+  )
   store_accessor :lms_data, :_id, :startDate, :endDate, :hasUserLimit, :userLimit
   scope :future_start_date, -> { where('(sessions.lms_data::jsonb->> ?) > ?', 'startDate', Time.now) }
   scope :future_end_date, -> { where('(sessions.lms_data::jsonb->> ?) > ?', 'endDate', Time.now) }
