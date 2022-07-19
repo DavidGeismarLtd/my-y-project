@@ -27,14 +27,13 @@
 #  index_products_on_account_id  (account_id)
 #
 class Product < ApplicationRecord
-  attr_accessor :current_locale_to_validate
-
   DEFAULT_IMG_COVER = 'https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg'
   monetize :price_cents
   acts_as_tenant(:account)
   default_scope { order(order: :asc) }
   belongs_to :account
   include ProductRepository
+  include Argumentable
   include MoneyRails::ActionViewExtension
   include CacheSupport
   include PublishableSupport

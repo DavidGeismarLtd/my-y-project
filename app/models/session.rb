@@ -28,14 +28,19 @@
 class Session < ApplicationRecord
   acts_as_tenant(:account)
   include Lms::Session
+  include Argumentable
   belongs_to :program
   belongs_to :account
-  has_many :arguments_argumentables, as: :argumentable
-  has_many :arguments, through: :arguments_argumentables
   has_many :products, dependent: :destroy, as: :learning_item
   has_many :group_items, as: :item, dependent: :destroy
   has_many :groups, through: :group_items
   has_many :registrations, as: :learning_item, dependent: :destroy
+  # max 200 caracteres
+  translates :details, type: :text
+  localy_validates(
+    :details,
+    length: { minimum: 5, maximum: 200 }
+  )
   store_accessor :lms_data, :_id, :startDate, :endDate, :hasUserLimit, :userLimit
   scope :future_start_date, -> { where('(sessions.lms_data::jsonb->> ?) > ?', 'startDate', Time.now) }
   scope :future_end_date, -> { where('(sessions.lms_data::jsonb->> ?) > ?', 'endDate', Time.now) }
