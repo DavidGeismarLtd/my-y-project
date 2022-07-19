@@ -1,8 +1,9 @@
 class AccountCreationService
   include Rails.application.routes.url_helpers
-  def initialize(subdomain, account_owner_email)
+  def initialize(subdomain, account_owner_email, default_language)
     @subdomain = subdomain
     @account_owner_email = account_owner_email
+    @default_language = default_language
   end
 
   def perform
@@ -32,8 +33,13 @@ class AccountCreationService
     account_owner.save(validate: false)
     @account.update!(account_owner_id: account_owner.id)
     @account.create_global_config!(
+      default_locale: @default_language,
       stripe_account: stripe_account,
       stripe_account_link: stripe_account_link
+    )
+    GlobalConfigsLanguage.create(
+      language: Language.find_by(code: @default_language),
+      global_config: @account.global_config
     )
     @account.create_app_style!
     @account.create_billing_detail!

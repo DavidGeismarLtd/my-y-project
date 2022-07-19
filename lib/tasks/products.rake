@@ -23,6 +23,7 @@ namespace :products do
       product.save
     end
   end
+
   desc 'migrate publication_status to translatable_type'
   task migrate_publication_status_to_translatable_type: :environment do
     # include ActiveRecord::Sanitization::ClassMethods

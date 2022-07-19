@@ -59,9 +59,10 @@ class DemoAccountCreationService
     }
   }
   include Rails.application.routes.url_helpers
-  def initialize(subdomain, account_owner_email)
+  def initialize(subdomain, account_owner_email, default_locale)
     @subdomain = subdomain
     @account_owner_email = account_owner_email
+    @default_language = default_locale
   end
 
   def perform
@@ -95,7 +96,12 @@ class DemoAccountCreationService
       learning_api_key: ENV['DEMO_LEARNING_API_KEY'],
       learning_sso_secret: ENV['DEMO_LEARNING_SSO_SECRET'],
       lms_base_url: ENV['DEMO_LMS_BASE_URL'],
-      stripe_account: STAGING_STRIPE_ACCOUNT
+      stripe_account: STAGING_STRIPE_ACCOUNT,
+      default_locale: @default_language
+    )
+    GlobalConfigsLanguage.create(
+      language: Language.find_by(code: @default_language),
+      global_config: @account.global_config
     )
     @account.create_app_style
     @account.create_shop!(

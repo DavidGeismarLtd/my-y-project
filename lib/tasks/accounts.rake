@@ -13,6 +13,21 @@ namespace :accounts do
       )
     end
   end
+
+  desc 'add language if empty available languages'
+  task add_default_language: :environment do
+    Account.find_each do |account|
+      if account.available_languages.empty?
+        language = Langage.find_by(code: account.default_locale)
+        gc = account.global_config
+        GlobalConfigsLanguage.create(
+          language: language,
+          global_config: gc
+        )
+      end
+    end
+  end
+
   task create_main_account: :environment do
     Account.create!(
       subdomain: 'app',

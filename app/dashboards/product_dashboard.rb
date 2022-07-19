@@ -73,7 +73,6 @@ class ProductDashboard < Administrate::BaseDashboard
     learning_item
     stripe_checkout_mode
     price_cents
-    publication_status
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
