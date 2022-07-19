@@ -21,13 +21,13 @@ Rails.application.configure do
   config.hosts << "prestashop.lvh.me"
   config.hosts << "thetribe.lvh.me"
   config.hosts << "main_app.lvh.me"
-  config.hosts << "opco2i"
-  config.hosts << "centre-inffo"
-  config.hosts << "afdas"
-  config.hosts << "mcampus"
-  config.hosts << "ocapiat"
-  config.hosts << "constructys"
-
+  config.hosts << "opco2i.lvh.me"
+  config.hosts << "centre-inffo.lvh.me"
+  config.hosts << "afdas.lvh.me"
+  config.hosts << "mcampus.lvh.me"
+  config.hosts << "ocapiat.lvh.me"
+  config.hosts << "constructys.lvh.me"
+  config.hosts << "inpi.lvh.me"
   # In the development environment your application's code is reloaded on
   # every request. This slows down response time but is perfect for development
   # since you don't have to restart the web server when you make code changes.

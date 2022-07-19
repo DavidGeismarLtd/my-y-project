@@ -18,7 +18,7 @@ namespace :accounts do
   task add_default_language: :environment do
     Account.find_each do |account|
       if account.available_languages.empty?
-        language = Langage.find_by(code: account.default_locale)
+        language = Language.find_by(code: account.default_locale)
         gc = account.global_config
         GlobalConfigsLanguage.create(
           language: language,
