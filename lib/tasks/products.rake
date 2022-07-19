@@ -42,12 +42,16 @@ namespace :products do
           product.skip_sync_stripe = true
           if product.account.available_languages_codes.count > 1
             # published && only_show_in_available_languages && current_locale included in available languages
-            if publication_status == 'published' && product.only_show_in_available_languages && product.languages.pluck(:code).include?(locale.to_s)
-              @published_counter += 1
-              puts("publishing, product_id: #{product.id}, in #{locale}, total published #{@published_counter}")
-              product.send("publication_status_#{locale}=", 'published')
+            if product.only_show_in_available_languages
+              if publication_status == 'published' && product.languages.pluck(:code).include?(locale.to_s)
+                @published_counter += 1
+                puts("publishing, product_id: #{product.id}, in #{locale}, total published #{@published_counter}")
+                product.send("publication_status_#{locale}=", 'published')
+              else
+                product.send("publication_status_#{locale}=", 'draft')
+              end
             else
-              product.send("publication_status_#{locale}=", 'draft')
+              product.send("publication_status_#{locale}=", publication_status)
             end
           else
             product.send("publication_status_#{locale}=", publication_status)

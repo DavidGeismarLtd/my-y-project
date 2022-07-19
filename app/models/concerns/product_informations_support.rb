@@ -23,8 +23,9 @@ module ProductInformationsSupport
       message: I18n.t('activerecord.errors.models.file_size_to_big')
     }
 
+    translates :yunoo_title, type: :string, fallback_proc: proc { ActsAsTenant.current_tenant&.default_locale&.to_sym }
     translates :description, :prerequisites, :goals, type: :text
-    translates :header_video, :headline, :yunoo_title, :short_description, type: :string
+    translates :header_video, :headline, :short_description, type: :string
     translates :main_video, type: :string
 
     localy_validates(
