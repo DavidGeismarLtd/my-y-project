@@ -4,7 +4,7 @@ module Sessions
     attr_accessor :session
 
     def initialize(session)
-      @session = session
+      self.session = session
       super()
     end
 
@@ -17,6 +17,12 @@ module Sessions
 
     def lms_session
       @lms_session ||= session.get_from_lms
+    rescue Learning360::ApiResponseError => e
+      if e.message == 'programSession_not_found'
+        session.destroy
+      else
+        raise e
+      end
     end
 
     def lms_learners
