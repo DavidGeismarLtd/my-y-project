@@ -4,6 +4,7 @@ module Lms
   # import/sync methods for skills
   module Skill
     extend ActiveSupport::Concern
+    include Resource
     class_methods do
       def tenant(account_id)
         return Account.find(account_id) if account_id
@@ -41,13 +42,6 @@ module Lms
         skill.skip_yunoo_name_validation = true
         skill.update!(attributes)
         skill
-      end
-
-      def find_by_lms_id(lms_skill_id)
-        where(
-          'lms_data @> ?',
-          { _id: lms_skill_id }.to_json
-        ).first
       end
     end
   end
