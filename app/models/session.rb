@@ -39,7 +39,8 @@ class Session < ApplicationRecord
   translates :details, type: :text
   localy_validates(
     :details,
-    length: { minimum: 5, maximum: 200 }
+    length: { minimum: 5, maximum: 200 },
+    allow_blank: true
   )
   store_accessor :lms_data, :_id, :startDate, :endDate, :hasUserLimit, :userLimit
   scope :future_start_date, -> { where('(sessions.lms_data::jsonb->> ?) > ?', 'startDate', Time.now) }

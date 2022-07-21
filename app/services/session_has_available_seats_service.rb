@@ -1,6 +1,9 @@
 class SessionHasAvailableSeatsService < ApplicationService
+  attr_accessor :learning_item_global_id
+
   def initialize(learning_item_global_id:)
-    @learning_item_global_id = learning_item_global_id
+    self.learning_item_global_id = learning_item_global_id
+    super()
   end
 
   def call
@@ -12,6 +15,6 @@ class SessionHasAvailableSeatsService < ApplicationService
   end
 
   def learning_item
-    @learning_item ||= GlobalID::Locator.locate @learning_item_global_id
+    @learning_item ||= GlobalID::Locator.locate learning_item_global_id
   end
 end
