@@ -5,7 +5,7 @@
   </div>
   <div class="field-unit__field">
     <%= form_with(url: request.original_fullpath, method: :get, local: true, id: 'set-resource-translation-version-form') do |f| %>
-      <%= f.select :translation_locale, current_tenant.available_languages.pluck(:code), selected: params[:translation_locale] %>
+      <%= f.select :translation_locale, current_tenant.available_languages.pluck(:code), selected: params[:translation_locale] || current_tenant.default_locale.to_sym %>
     <% end %>
   </div>
 </div>
