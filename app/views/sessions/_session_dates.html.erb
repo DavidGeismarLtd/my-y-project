@@ -1,19 +1,17 @@
-<div class="text-sm font-medium text-gray-400 truncate flex flex-col md:flex-row gap-x-3">
-  <div class="flex flex-col md:flex-row gap-x-1">
-    <div>
-      From
+<div class="min-w-0 flex-1 grid grid-cols-1">
+  <div>
+    <p class="text-sm font-medium text-gray-400 mb-2">
+      <%= I18n.t('views.sessions.from') %>
       <span class="text-gray-800">
         <%= session_formatted_date(session.startDate) %>
       </span>
-    </div>
-    <div>
-      to
+      <%= I18n.t('views.sessions.to') %>
       <span class="text-gray-800">
         <%= session_formatted_date(session.endDate) %>
       </span>
-    </div>
+    </p>
   </div>
-  <div class="text-sm font-medium text-gray-400">
-    <%= available_seats_tag(session) %>
+  <div class="text-sm text-gray-600">
+    <%= session.details %>
   </div>
 </div>

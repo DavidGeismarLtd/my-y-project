@@ -1,22 +1,29 @@
-<div class="relative p-4 flex justify-between cursor-pointer md:pl-4 md:pr-6 focus:outline-none gap-y-2 hover:bg-indigo-100 focus:bg-gray-100">
+<label class="relative p-4 flex cursor-pointer md:pl-4 md:pr-4 focus:outline-none gap-y-2 hover:bg-indigo-100 focus:bg-indigo-100">
   <div class="flex items-center text-sm">
-    <%= radio_button_tag(
-        "checkout[learning_item_global_id]",
-        session.to_global_id.to_s,
-        class: 'h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500'
-      ) %>
-    <!-- Checked: "text-indigo-900", Not Checked: "text-gray-900" -->
+    <div class="h-4 w-4">
+      <%= radio_button_tag(
+          "checkout[learning_item_global_id]",
+          session.to_global_id.to_s,
+          class: 'text-indigo-600 border-gray-300 focus:ring-indigo-500'
+        ) %>
+    </div>
     <div class="ml-3 font-medium md:ml-6 pl-1">
-      <div class="min-w-0 flex-1 md:grid md:grid-cols-1">
+      <div class="min-w-0 flex-1 grid grid-cols-1">
         <div>
           <%= render 'sessions/session_dates', session: session %>
-          <%= render 'sessions/session_details', session: session if session.details.present? %>
-          <%= render 'sessions/session_arguments', session: session if session.arguments.present? %>
+          <div class="min-w-full my-2">
+            <span class="md:hidden inline-flex items-center px-2 py-0.5 rounded text-xs font-medium <%= available_seats_class(session) %>">
+              <%= available_seats_tag(session) %>
+            </span>
+          </div>
         </div>
       </div>
     </div>
   </div>
-  <div class="flex items-center text-sm text-black md:ml-auto font-bold">
-    <%= product.price_format %>
+  <div class="flex flex-col text-right text-sm text-black md:ml-auto pl-3">
+    <span><%= product.price_format %></span>
+    <span class="md:inline-flex hidden items-center px-2 py-0.5 rounded text-xs font-medium <%= available_seats_class(session) %>">
+      <%= available_seats_tag(session) %>
+    </span>
   </div>
-</div>
+</label>

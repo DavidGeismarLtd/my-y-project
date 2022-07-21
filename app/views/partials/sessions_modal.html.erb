@@ -23,26 +23,28 @@
                   <div class="inline-block min-w-full align-middle">
                     <div class="relative mb-2">
                       <div class="border rounded-lg mb-2">
-                        <table class="min-w-full">
-                          <tbody class="divide-y divide-gray-200">
-                            <tr>
-                              <td colspan="4">
-                                  <!--Open Content-->
-                                  <div class="relative">
-                                    <div class="min-w-full rounded-lg">
-                                      <div class="relative bg-white rounded-lg -space-y-px">
-                                        <% if future_sessions_with_available_seats.present? %>
-                                            <%= render future_sessions_with_available_seats %>
-                                        <% else %>
-                                          <%= I18n.t("views.products.show.select_session.no_available_sessions") %>
-                                        <% end %>
+                        <div class="relative overflow-y-auto max-h-100">
+                          <table class="min-w-full">
+                            <tbody class="divide-y divide-gray-200">
+                              <tr>
+                                <td colspan="4">
+                                    <!--Open Content-->
+                                    <div class="relative">
+                                      <div class="min-w-full rounded-lg">
+                                        <div class="relative bg-white rounded-lg -space-y-px">
+                                          <% if future_sessions_with_available_seats.present? %>
+                                              <%= render future_sessions_with_available_seats %>
+                                          <% else %>
+                                            <%= I18n.t("views.products.show.select_session.no_available_sessions") %>
+                                          <% end %>
+                                        </div>
                                       </div>
                                     </div>
-                                  </div>
-                                </td>
-                              </tr>
-                            </tbody>
+                                  </td>
+                                </tr>
+                              </tbody>
                           </table>
+                        </div>
                       </div>
                     </div>
                   </div>
