@@ -10,6 +10,12 @@ module SessionsHelper
     l(date.to_date, format: '%d. %b %Y')
   end
 
+  def available_seats_class(session)
+    return 'bg-yellow-100 text-yellow-500' if session.available_seats_count.present?
+
+    'bg-green-100 text-green-600'
+  end
+
   def available_seats_tag(session)
     if session.available_seats_count.present?
       I18n.t('views.sessions.available_seats', available_seats_count: session.available_seats_count)
