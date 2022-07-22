@@ -11,18 +11,18 @@ module Sessions
     def call
       update_from_lms_session
       update_from_lms_learners
-    end
-
-    protected
-
-    def lms_session
-      @lms_session ||= session.get_from_lms
     rescue Learning360::ApiResponseError => e
       if e.message == 'programSession_not_found'
         session.destroy
       else
         raise e
       end
+    end
+
+    protected
+
+    def lms_session
+      @lms_session ||= session.get_from_lms
     end
 
     def lms_learners
@@ -32,7 +32,7 @@ module Sessions
     def update_from_lms_session
       return unless limitless_lms_session?
 
-      session.update(
+      session.update!(
         fully_booked: false,
         available_seats_count: nil
       )
