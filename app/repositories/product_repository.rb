@@ -28,6 +28,7 @@ module ProductRepository
           ON products.learning_item_id = learning_items_skills.learning_item_id"
       )
         .where('learning_items_skills.skill_id = (?)', skill_id)
+        .where('learning_items_skills.visible = (?)', true)
     }
 
     scope :filter_by_language, lambda { |language_id|
@@ -53,6 +54,7 @@ module ProductRepository
           ON products.learning_item_id = learning_items_skills.learning_item_id"
       )
         .where('learning_items_skills.skill_id IN (?)', skill_ids)
+        .where('learning_items_skills.visible = (?)', true)
     }
 
     scope :filter_by_languages, lambda { |language_ids|
