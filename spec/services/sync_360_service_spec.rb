@@ -104,7 +104,7 @@ describe Sync360Service do
 
   context 'resources dont exist' do
     before do
-      setup_lms_calls_mocks(account)
+      setup_lms_calls_mocks
       described_class.call(account.id)
     end
 
@@ -132,6 +132,7 @@ describe Sync360Service do
       create(
         :group,
         account: account,
+        lms_id: '5f760c123b0aa8974e155335',
         lms_data: {
           _id: '5f760c123b0aa8974e155335',
           name: 'Les auteurs yunoo avant update'
@@ -143,6 +144,7 @@ describe Sync360Service do
       create(
         :program,
         account: account,
+        lms_id: '5f58f89755fcd368997fbcf9',
         lms_data: {
           _id: '5f58f89755fcd368997fbcf9',
           name: 'La Parodontologie avant update'
@@ -152,7 +154,7 @@ describe Sync360Service do
 
     before do
       program.groups << group
-      setup_lms_calls_mocks(account)
+      setup_lms_calls_mocks
       described_class.call(account.id)
 
       program.reload
@@ -173,10 +175,11 @@ describe Sync360Service do
   end
 
   context 'resources were deleted from LMS but still exist in database' do
-    let(:group) do
+    let!(:group) do
       create(
         :group,
         account: account,
+        lms_id: '5f760c123b0aa8974e155335',
         lms_data: {
           _id: '5f760c123b0aa8974e155335',
           name: 'Les auteurs yunoo avant update'
@@ -184,13 +187,38 @@ describe Sync360Service do
       )
     end
 
-    let(:program) do
+    let!(:program) do
       create(
         :program,
         account: account,
+        lms_id: '5f760c123b0aa8974e155335',
         lms_data: {
           _id: '5f58f89755fcd368997fbcf9',
           name: 'La Parodontologie avant update'
+        }
+      )
+    end
+
+    let!(:skill) do
+      create(
+        :skill,
+        account: account,
+        lms_id: '5f760c123b0aa8974e155335',
+        lms_data: {
+          _id: '5f58f89755fcd368997fbcf9',
+          name: 'some skill'
+        }
+      )
+    end
+
+    let!(:course) do
+      create(
+        :course,
+        account: account,
+        lms_id: '5f760c123b0aa8974e155335',
+        lms_data: {
+          _id: '5f58f89755fcd368997fbcf9',
+          name: 'some skill'
         }
       )
     end
@@ -205,28 +233,51 @@ describe Sync360Service do
 
     let(:lms_sessions) { [] }
     before do
-      program.groups << group
-      setup_lms_calls_mocks(account)
-      described_class.call(account.id)
-
-      program.reload
-      group.reload
+      setup_lms_calls_mocks
     end
 
-    it 'removes the program archived on LMS' do
-      expect(program.lms_data['name']).to eq "Parodontologie\n"
+    it 'removes the program archived on LMS in the current db' do
+      expect { described_class.call(account.id) }.to change {
+        Program.count
+      }.from(1).to(0)
     end
 
-    it 'updates the program group association' do
-      expect(program.groups.first.lms_data['_id']).to eq '5f760c123b0aa8974e155335'
+    it 'removes the group archived on LMS in the current db' do
+      binding.pry
+      expect { described_class.call(account.id) }.to change {
+        Group.count
+      }.from(1).to(0)
     end
 
-    it 'updates the group' do
-      expect(group.lms_data['name']).to eq 'Les auteurs  de yunoo'
+    it 'removes the skill archived on LMS in the current db' do
+      expect { described_class.call(account.id)  }.to change {
+        Skill.count
+      }.from(1).to(0)
+    end
+
+    it 'removes the course archived on LMS in the current db' do
+      expect { described_class.call(account.id) }.to change {
+        Course.count
+      }.from(1).to(0)
     end
   end
 
-  def setup_lms_calls_mocks(_account)
+  context 'with too many remote ids' do
+    let(:lms_program_templates) do
+      build_list(
+        :lms_program_template,
+        350
+      )
+    end
+    before do
+      setup_lms_calls_mocks
+    end
+    it 'raises an error' do
+      expect { described_class.call(account.id) }.to raise_error(Lms::Resource::ExceededResourceRemoteIdsLimit)
+    end
+  end
+
+  def setup_lms_calls_mocks
     {
       program_templates: lms_program_templates,
       groups: lms_groups,
@@ -235,8 +286,8 @@ describe Sync360Service do
       retrieve_group_program_sessions: lms_sessions,
       get_courses: lms_courses
     }.each do |fetch_lms_method, lms_resources|
-      allow_any_instance_of(Learning360::Client).to
-      receive(fetch_lms_method)
+      allow_any_instance_of(Learning360::Client)
+        .to receive(fetch_lms_method)
         .and_return(lms_resources)
     end
     allow(FastImage).to receive(:size).and_return([20, 30])

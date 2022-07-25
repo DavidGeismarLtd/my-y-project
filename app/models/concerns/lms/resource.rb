@@ -4,6 +4,8 @@ module Lms
   # import/sync methods for programs
   module Resource
     extend ActiveSupport::Concern
+    class ExceededResourceRemoteIdsLimit < StandardError; end
+    PROCESSABLE_LMS_REMOTE_IDS_LIMIT = 300
     class_methods do
       def tenant(account_id)
         return Account.find(account_id) if account_id
@@ -18,40 +20,21 @@ module Lms
           .learning_company_id
       end
 
-      def where_lms_ids(lms_resource_ids = [])
-        where(
-          "lms_data -> '_id' ?| array[:lms_resource_ids]",
-          lms_resource_ids: lms_resource_ids
-        )
-      end
-
       def absent_from_lms(account_id)
-        where(
-          id: absent_from_lms_ids(account_id)
-        )
-      end
+        remote_ids = all_lms_remote_ids(account_id)
+        if remote_ids.count > PROCESSABLE_LMS_REMOTE_IDS_LIMIT
+          raise ExceededResourceRemoteIdsLimit, "#{self.class} : #{remote_ids.count} ids received"
+        end
 
-      def absent_from_lms_ids(account_id)
         where(
           account_id: account_id
-        ).map(&:id) -
-          where_lms_ids(
-            all_lms_ids(account_id)
-          ).map(&:id)
-      end
-
-      def all_lms_ids(account_id)
-        import_from_360(account_id).map(&:_id)
-      end
-
-      def find_by_lms_id(lms_resource_id)
-        collection = where(
-          'lms_data @> ?',
-          { _id: lms_resource_id }.to_json
+        ).where.not(
+          lms_id: remote_ids
         )
-        return collection if lms_resource_id.is_a?(Array)
+      end
 
-        collection.first
+      def all_lms_remote_ids(account_id)
+        @all_lms_remote_ids ||= import_from_360(account_id).map(&:_id)
       end
     end
   end

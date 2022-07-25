@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_07_07_160903) do
+ActiveRecord::Schema.define(version: 2022_07_23_065901) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -165,8 +165,10 @@ ActiveRecord::Schema.define(version: 2022_07_07_160903) do
     t.integer "duration_in_minutes", default: 0
     t.integer "duration_in_hours", default: 0
     t.bigint "account_id"
+    t.string "lms_id"
     t.index ["account_id"], name: "index_courses_on_account_id"
     t.index ["lms_data"], name: "index_courses_on_lms_data", using: :gin
+    t.index ["lms_id", "account_id"], name: "index_courses_on_lms_id_and_account_id"
   end
 
   create_table "courses_programs", force: :cascade do |t|
@@ -259,8 +261,10 @@ ActiveRecord::Schema.define(version: 2022_07_07_160903) do
     t.jsonb "lms_data", default: "{}", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.string "lms_id"
     t.index ["account_id"], name: "index_groups_on_account_id"
     t.index ["lms_data"], name: "index_groups_on_lms_data", using: :gin
+    t.index ["lms_id", "account_id"], name: "index_groups_on_lms_id_and_account_id"
   end
 
   create_table "invoice_items", force: :cascade do |t|
@@ -490,9 +494,11 @@ ActiveRecord::Schema.define(version: 2022_07_07_160903) do
     t.boolean "best_seller_tag"
     t.integer "order"
     t.boolean "only_show_in_available_languages", default: false
+    t.string "lms_id"
     t.index ["account_id"], name: "index_programs_on_account_id"
     t.index ["author_id"], name: "index_programs_on_author_id"
     t.index ["lms_data"], name: "index_programs_on_lms_data", using: :gin
+    t.index ["lms_id", "account_id"], name: "index_programs_on_lms_id_and_account_id"
   end
 
   create_table "recommendable_products_recommended_products", force: :cascade do |t|
@@ -550,9 +556,11 @@ ActiveRecord::Schema.define(version: 2022_07_07_160903) do
     t.bigint "account_id", null: false
     t.boolean "fully_booked", default: true
     t.integer "available_seats_count"
+    t.string "lms_id"
     t.index ["account_id"], name: "index_sessions_on_account_id"
     t.index ["fully_booked"], name: "index_sessions_on_fully_booked"
     t.index ["lms_data"], name: "index_sessions_on_lms_data", using: :gin
+    t.index ["lms_id", "account_id"], name: "index_sessions_on_lms_id_and_account_id"
     t.index ["program_id"], name: "index_sessions_on_program_id"
   end
 
@@ -576,8 +584,10 @@ ActiveRecord::Schema.define(version: 2022_07_07_160903) do
     t.string "yunoo_name"
     t.string "slug"
     t.integer "order"
+    t.string "lms_id"
     t.index ["account_id"], name: "index_skills_on_account_id"
     t.index ["lms_data"], name: "index_skills_on_lms_data", using: :gin
+    t.index ["lms_id", "account_id"], name: "index_skills_on_lms_id_and_account_id"
     t.index ["slug", "account_id"], name: "index_skills_on_slug_and_account_id", unique: true
     t.index ["yunoo_name", "account_id"], name: "index_skills_on_yunoo_name_and_account_id", unique: true
   end

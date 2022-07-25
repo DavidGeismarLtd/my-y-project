@@ -85,4 +85,19 @@ namespace :accounts do
       args[:account_owner_email]
     ).perform
   end
+
+  task :migrate_lms_id => [:environment] do |_task, args|
+    [
+      Course,
+      Skill,
+      Group,
+      Program,
+      Session
+    ].each do |lms_resource_klass|
+      lms_resource_klass.find_each do |lms_resource|
+        lms_resource.lms_id = lms_resource._id
+        lms_resource.save(validate: false)
+      end
+    end
+  end
 end
