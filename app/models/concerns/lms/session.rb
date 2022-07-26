@@ -3,6 +3,8 @@
 module Lms
   # import/sync methods for programs
   module Session
+    class ExceededProcessableRemoteSessionsLimit < StandardError; end
+    PROCESSABLE_REMOTE_SESSIONS_LIMIT = 500
     extend ActiveSupport::Concern
     include Resource
 
@@ -41,12 +43,19 @@ module Lms
 
     class_methods do
       def import_from_360(account_id = nil)
+        return @remote_sessions if @remote_sessions.present?
+
         ActsAsTenant.current_tenant = tenant(account_id) if account_id
 
-        ActsAsTenant
-          .current_tenant
-          .lms_client
-          .retrieve_sessions
+        @remote_sessions = ActsAsTenant
+                           .current_tenant
+                           .lms_client
+                           .retrieve_sessions
+        if @remote_sessions.count > PROCESSABLE_REMOTE_SESSIONS_LIMIT
+          raise ExceededProcessableRemoteSessionsLimit, "#{@remote_sessions.count} sessions received"
+        end
+
+        @remote_sessions
       end
 
       def create_or_update_from_360(lms_session)

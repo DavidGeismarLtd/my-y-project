@@ -5,6 +5,8 @@ module Lms
   # import/sync methods for programs
   module Program
     BASE_IMG_URL = 'https://app.360learning.com/api/medias/program/template'
+    class ExceededProcessableRemoteProgramsLimit < StandardError; end
+    PROCESSABLE_REMOTE_PROGRAMS_LIMIT = 300
     extend ActiveSupport::Concern
     include Resource
 
@@ -29,10 +31,17 @@ module Lms
 
     class_methods do
       def import_from_360(account_id = nil)
+        return @remote_programs if @remote_programs.present?
+
         ActsAsTenant.current_tenant = tenant(account_id) if account_id
-        ActsAsTenant.current_tenant
-                    .lms_client
-                    .retrieve_programs
+        @remote_programs = ActsAsTenant.current_tenant
+                                       .lms_client
+                                       .retrieve_programs
+        if @remote_programs.count > PROCESSABLE_REMOTE_PROGRAMS_LIMIT
+          raise ExceededProcessableRemoteProgramsLimit, "#{@remote_programs.count} programs received"
+        end
+
+        @remote_programs
       end
 
       def create_or_update_from_360(lms_program)

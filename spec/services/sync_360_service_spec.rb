@@ -243,7 +243,6 @@ describe Sync360Service do
     end
 
     it 'removes the group archived on LMS in the current db' do
-      binding.pry
       expect { described_class.call(account.id) }.to change {
         Group.count
       }.from(1).to(0)
@@ -262,7 +261,7 @@ describe Sync360Service do
     end
   end
 
-  context 'with too many remote ids' do
+  context 'with too many remote program templates' do
     let(:lms_program_templates) do
       build_list(
         :lms_program_template,
@@ -273,7 +272,22 @@ describe Sync360Service do
       setup_lms_calls_mocks
     end
     it 'raises an error' do
-      expect { described_class.call(account.id) }.to raise_error(Lms::Resource::ExceededResourceRemoteIdsLimit)
+      expect { described_class.call(account.id) }.to raise_error(Lms::Program::ExceededProcessableRemoteProgramsLimit)
+    end
+  end
+
+  context 'with too many remote skills' do
+    let(:lms_skills) do
+      build_list(
+        :lms_skill,
+        350
+      )
+    end
+    before do
+      setup_lms_calls_mocks
+    end
+    it 'raises an error' do
+      expect { described_class.call(account.id) }.to raise_error(Lms::Skill::ExceededProcessableRemoteSkillsLimit)
     end
   end
 

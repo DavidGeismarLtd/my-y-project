@@ -3,6 +3,8 @@
 module Lms
   # import/sync methods for groups
   module Group
+    class ExceededProcessableRemoteGroupsLimit < StandardError; end
+    PROCESSABLE_REMOTE_GROUPS_LIMIT = 300
     extend ActiveSupport::Concern
     include Resource
     def lms_access_url
@@ -15,12 +17,19 @@ module Lms
 
     class_methods do
       def import_from_360(account_id = nil)
+        return @remote_groups if @remote_groups.present?
+
         ActsAsTenant.current_tenant = tenant(account_id) if account_id
 
-        ActsAsTenant
-          .current_tenant
-          .lms_client
-          .retrieve_groups
+        @remote_groups = ActsAsTenant
+                         .current_tenant
+                         .lms_client
+                         .retrieve_groups
+        if @remote_groups.count > PROCESSABLE_REMOTE_GROUPS_LIMIT
+          raise ExceededProcessableRemoteGroupsLimit, "#{@remote_groups.count} groups received"
+        end
+
+        @remote_groups
       end
 
       def create_or_update_from_360(lms_group)
