@@ -186,6 +186,12 @@ ActiveRecord::Schema.define(version: 2022_07_23_065901) do
     t.index ["program_id"], name: "index_courses_programs_on_program_id"
   end
 
+  create_table "custom_fields", force: :cascade do |t|
+    t.bigint "account_id"
+    t.jsonb "lms_data", default: "{}", null: false
+    t.index ["account_id"], name: "index_custom_fields_on_account_id"
+  end
+
   create_table "editable_fields", force: :cascade do |t|
     t.string "label"
     t.string "kind"
@@ -265,6 +271,16 @@ ActiveRecord::Schema.define(version: 2022_07_23_065901) do
     t.index ["account_id"], name: "index_groups_on_account_id"
     t.index ["lms_data"], name: "index_groups_on_lms_data", using: :gin
     t.index ["lms_id", "account_id"], name: "index_groups_on_lms_id_and_account_id"
+  end
+
+  create_table "import_jobs", force: :cascade do |t|
+    t.string "status"
+    t.bigint "organization_id", null: false
+    t.bigint "user_id", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["organization_id"], name: "index_import_jobs_on_organization_id"
+    t.index ["user_id"], name: "index_import_jobs_on_user_id"
   end
 
   create_table "invoice_items", force: :cascade do |t|
@@ -368,6 +384,48 @@ ActiveRecord::Schema.define(version: 2022_07_23_065901) do
     t.datetime "updated_at", precision: 6, null: false
     t.index ["translatable_id", "translatable_type", "key"], name: "index_mobility_text_translations_on_translatable_attribute"
     t.index ["translatable_id", "translatable_type", "locale", "key"], name: "index_mobility_text_translations_on_keys", unique: true
+  end
+
+  create_table "organization_credits", force: :cascade do |t|
+    t.bigint "user_id"
+    t.bigint "organization_id"
+    t.bigint "payment_transaction_id"
+    t.bigint "product_id"
+    t.string "status", default: "valid"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "used_at"
+    t.datetime "granted_at"
+    t.bigint "account_id"
+    t.index ["account_id"], name: "index_organization_credits_on_account_id"
+    t.index ["organization_id"], name: "index_organization_credits_on_organization_id"
+    t.index ["payment_transaction_id"], name: "index_organization_credits_on_payment_transaction_id"
+    t.index ["product_id"], name: "index_organization_credits_on_product_id"
+    t.index ["user_id"], name: "index_organization_credits_on_user_id"
+  end
+
+  create_table "organizations", force: :cascade do |t|
+    t.bigint "account_id"
+    t.bigint "organization_owner_id"
+    t.string "name"
+    t.string "learners_count"
+    t.string "phone"
+    t.text "message"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.boolean "manage_with_budget", default: false
+    t.index ["account_id"], name: "index_organizations_on_account_id"
+    t.index ["organization_owner_id"], name: "index_organizations_on_organization_owner_id"
+  end
+
+  create_table "organizations_users", force: :cascade do |t|
+    t.bigint "organization_id"
+    t.bigint "user_id"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["organization_id", "user_id"], name: "index_organizations_users_on_organization_id_and_user_id", unique: true
+    t.index ["organization_id"], name: "index_organizations_users_on_organization_id"
+    t.index ["user_id"], name: "index_organizations_users_on_user_id"
   end
 
   create_table "pages", force: :cascade do |t|
@@ -539,12 +597,16 @@ ActiveRecord::Schema.define(version: 2022_07_23_065901) do
     t.datetime "revoked_at"
     t.string "access_status"
     t.bigint "stripe_revokation_event_id"
+    t.bigint "organization_credit_id"
+    t.bigint "training_budget_transaction_id"
     t.index ["account_id"], name: "index_registrations_on_account_id"
     t.index ["learning_item_type", "learning_item_id", "user_id"], name: "index_registrations_on_user_and_learning_item", unique: true
     t.index ["learning_item_type", "learning_item_id"], name: "index_registrations_on_learning_item"
+    t.index ["organization_credit_id"], name: "index_registrations_on_organization_credit_id"
     t.index ["payment_transaction_id"], name: "index_registrations_on_payment_transaction_id"
     t.index ["product_id"], name: "index_registrations_on_product_id"
     t.index ["stripe_revokation_event_id"], name: "index_registrations_on_stripe_revokation_event_id"
+    t.index ["training_budget_transaction_id"], name: "index_registrations_on_training_budget_transaction_id"
     t.index ["user_id"], name: "index_registrations_on_user_id"
   end
 
@@ -637,6 +699,17 @@ ActiveRecord::Schema.define(version: 2022_07_23_065901) do
     t.index ["user_id"], name: "index_tickets_on_user_id"
   end
 
+  create_table "training_budget_transactions", force: :cascade do |t|
+    t.bigint "account_id"
+    t.bigint "organization_id"
+    t.bigint "payment_transaction_id"
+    t.integer "total_cents", default: 0, null: false
+    t.string "total_currency", default: "EUR", null: false
+    t.index ["account_id"], name: "index_training_budget_transactions_on_account_id"
+    t.index ["organization_id"], name: "index_training_budget_transactions_on_organization_id"
+    t.index ["payment_transaction_id"], name: "index_training_budget_transactions_on_payment_transaction_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "email", default: "", null: false
     t.string "encrypted_password", default: "", null: false
@@ -668,12 +741,16 @@ ActiveRecord::Schema.define(version: 2022_07_23_065901) do
     t.string "type", default: "Customer"
     t.boolean "email_recipient", default: false
     t.boolean "guest", default: false
+    t.bigint "organization_id"
+    t.jsonb "lms_data", default: "{}", null: false
+    t.string "title"
     t.index ["account_id"], name: "index_users_on_account_id"
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["email", "account_id"], name: "index_users_on_email_and_account_id", unique: true
     t.index ["invitation_token"], name: "index_users_on_invitation_token", unique: true
     t.index ["invited_by_id"], name: "index_users_on_invited_by_id"
     t.index ["invited_by_type", "invited_by_id"], name: "index_users_on_invited_by_type_and_invited_by_id"
+    t.index ["organization_id"], name: "index_users_on_organization_id"
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
@@ -699,6 +776,8 @@ ActiveRecord::Schema.define(version: 2022_07_23_065901) do
   add_foreign_key "group_items", "accounts"
   add_foreign_key "group_items", "groups"
   add_foreign_key "groups", "accounts"
+  add_foreign_key "import_jobs", "organizations"
+  add_foreign_key "import_jobs", "users"
   add_foreign_key "invoice_items", "invoices"
   add_foreign_key "invoices", "accounts"
   add_foreign_key "invoices", "payment_transactions"
@@ -707,6 +786,7 @@ ActiveRecord::Schema.define(version: 2022_07_23_065901) do
   add_foreign_key "languages_products", "products"
   add_foreign_key "learning_items_skills", "accounts"
   add_foreign_key "learning_items_skills", "skills"
+  add_foreign_key "organization_credits", "payment_transactions"
   add_foreign_key "payment_links", "accounts"
   add_foreign_key "payment_links_products", "accounts"
   add_foreign_key "payment_links_products", "payment_links"

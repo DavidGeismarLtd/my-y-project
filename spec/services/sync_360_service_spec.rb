@@ -272,7 +272,7 @@ describe Sync360Service do
       setup_lms_calls_mocks
     end
     it 'raises an error' do
-      expect { described_class.call(account.id) }.to raise_error(Lms::Program::ExceededProcessableRemoteProgramsLimit)
+      expect { described_class.call(account.id) }.to raise_error(Lms::Resources::ExceededProcessableRemoteProgramsLimit)
     end
   end
 
@@ -287,18 +287,18 @@ describe Sync360Service do
       setup_lms_calls_mocks
     end
     it 'raises an error' do
-      expect { described_class.call(account.id) }.to raise_error(Lms::Skill::ExceededProcessableRemoteSkillsLimit)
+      expect { described_class.call(account.id) }.to raise_error(Lms::Resources::ExceededProcessableRemoteSkillsLimit)
     end
   end
 
   def setup_lms_calls_mocks
     {
-      program_templates: lms_program_templates,
-      groups: lms_groups,
+      retrieve_programs: lms_program_templates,
+      retrieve_groups: lms_groups,
       retrieve_sessions: lms_sessions,
-      get_skills: lms_skills,
+      retrieve_skills: lms_skills,
       retrieve_group_program_sessions: lms_sessions,
-      get_courses: lms_courses
+      retrieve_courses: lms_courses
     }.each do |fetch_lms_method, lms_resources|
       allow_any_instance_of(Learning360::Client)
         .to receive(fetch_lms_method)

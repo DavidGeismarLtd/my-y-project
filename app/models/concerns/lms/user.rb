@@ -4,7 +4,6 @@ module Lms
   # 360Learning api utilities
   module User
     extend ActiveSupport::Concern
-    include Resource
 
     def lms_client
       account.lms_client

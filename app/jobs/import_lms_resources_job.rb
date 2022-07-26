@@ -3,6 +3,7 @@ class ImportLmsResourcesJob < ApplicationJob
   sidekiq_options retry: false
 
   def perform(account_id)
-    Sync360Service.call(account_id)
+    account = Account.find(account_id)
+    account.sync_all_remote_resources
   end
 end

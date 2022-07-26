@@ -5,10 +5,7 @@ module Lms
   # import/sync methods for programs
   module Program
     BASE_IMG_URL = 'https://app.360learning.com/api/medias/program/template'
-    class ExceededProcessableRemoteProgramsLimit < StandardError; end
-    PROCESSABLE_REMOTE_PROGRAMS_LIMIT = 300
     extend ActiveSupport::Concern
-    include Resource
 
     def default_image_config
       dimensions = default_image_dimensions
@@ -22,7 +19,7 @@ module Lms
     end
 
     def default_image_url
-      "#{BASE_IMG_URL}/#{lms_data['_id']}?company=#{::Program.learning_company_id}"
+      "#{BASE_IMG_URL}/#{lms_data['_id']}?company=#{account.learning_company_id}"
     end
 
     def default_image_dimensions
@@ -56,15 +53,16 @@ module Lms
           create_courses_program(existing_program)
           create_programs_skills(existing_program)
         else
-          create_from_360(lms_program)
+          create_from_360(lms_program, account_id)
         end
       end
 
-      def create_from_360(lms_program)
+      def create_from_360(lms_program, account_id)
         program = new(
           lms_title: lms_program.name,
           lms_data: lms_program,
-          author_id: find_or_create_author(lms_program)&.id
+          author_id: find_or_create_author(lms_program)&.id,
+          account_id: account_id
         )
         program.default_lms_image = program.default_image_config
         program.save!(context: :import)

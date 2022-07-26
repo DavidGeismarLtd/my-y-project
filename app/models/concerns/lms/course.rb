@@ -3,8 +3,6 @@
 module Lms
   # import/sync methods for groups
   module Course
-    class ExceededProcessableRemoteCoursesLimit < StandardError; end
-    PROCESSABLE_REMOTE_COURSES_LIMIT = 600
     extend ActiveSupport::Concern
     include Resource
     class_methods do
@@ -25,10 +23,12 @@ module Lms
         @remote_courses
       end
 
-      def create_or_update_from_360(lms_course)
+    class_methods do
+      def create_or_update_from_360(lms_course, account_id)
         find_by_lms_id_and_upsert(
           lms_course._id,
-          lms_data: lms_course
+          lms_data: lms_course,
+          account_id: account_id
         )
       end
 
@@ -37,7 +37,8 @@ module Lms
         unless course
           return create!(
             attributes.merge(
-              yunoo_title: attributes[:lms_data].name
+              yunoo_title: attributes[:lms_data].name,
+              account_id: attributes[:account_id]
             )
           )
         end

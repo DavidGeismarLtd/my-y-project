@@ -3,10 +3,7 @@
 module Lms
   # import/sync methods for skills
   module Skill
-    class ExceededProcessableRemoteSkillsLimit < StandardError; end
-    PROCESSABLE_REMOTE_SKILLS_LIMIT = 300
     extend ActiveSupport::Concern
-    include Resource
     class_methods do
       def tenant(account_id)
         return Account.find(account_id) if account_id
@@ -33,7 +30,8 @@ module Lms
       def create_or_update_from_360(lms_skill)
         find_by_lms_id_and_upsert(
           lms_skill._id,
-          lms_data: lms_skill
+          lms_data: lms_skill,
+          account_id: account_id
         )
       end
 
@@ -43,7 +41,8 @@ module Lms
           # we only update yunoo_name on create
           return create(
             attributes.merge(
-              yunoo_name: attributes[:lms_data].name
+              yunoo_name: attributes[:lms_data].name,
+              account_id: attributes[:account_id]
             )
           )
         end

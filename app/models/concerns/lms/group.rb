@@ -3,10 +3,7 @@
 module Lms
   # import/sync methods for groups
   module Group
-    class ExceededProcessableRemoteGroupsLimit < StandardError; end
-    PROCESSABLE_REMOTE_GROUPS_LIMIT = 300
     extend ActiveSupport::Concern
-    include Resource
     def lms_access_url
       tenant_lms_base_url = ActsAsTenant.current_tenant.global_config.lms_base_url
       lms_base_url = 'https://app.360learning.com/'
@@ -35,7 +32,8 @@ module Lms
       def create_or_update_from_360(lms_group)
         find_by_lms_id_and_upsert(
           lms_group._id,
-          lms_data: lms_group
+          lms_data: lms_group,
+          account_id: account_id
         )
       end
 
