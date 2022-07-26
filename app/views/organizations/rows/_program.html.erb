@@ -8,68 +8,66 @@
     enroll_button: enroll_button,
     free: free
   ) %>
-  <%= content_tag(
-      :tr,
-      class: program_row_presenter.tr_class,
-      data: program_row_presenter.tr_data_attributes
-    ) do %>
-    <% if form %>
-      <td class="whitespace-nowrap px-3 py-4">
-        <% if learning_item.session_subscription_mode_unique? %>
-          <%= form.check_box(
-            :learning_item_global_product_ids,
-            { multiple: true, class: "h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500"},
-            program_row_presenter.check_box_value,
-            nil
+  <%= content_tag(:tbody, data: program_row_presenter.tr_data_attributes) do %>
+    <%= content_tag(:tr, class: program_row_presenter.tr_class) do %>
+      <% if form %>
+        <td class="whitespace-nowrap px-3 py-4">
+          <% if learning_item.session_subscription_mode_unique? %>
+            <%= form.check_box(
+              :learning_item_global_product_ids,
+              { multiple: true, class: "h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500"},
+              program_row_presenter.check_box_value,
+              nil
+            ) %>
+          <% end %>
+        </td>
+      <% end %>
+      <td class="whitespace-nowrap px-3 py-4 text-sm font-medium text-gray-900">
+        <%= render 'organizations/rows/product/title_and_image', product: product %>
+      </td>
+      <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+        <%= render 'organizations/rows/product/pricing', product: product %>
+        <%= render 'organizations/rows/program/available_sessions_count', program: product.program %>
+        <%= render 'organizations/rows/product/credit_count', credit_count: credit_count, free: free %>
+      </td>
+      <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+        <div class="flex-shrink-0">
+          <%= render 'organizations/rows/product/skills', product: product %>
+          <% unless product.should_display_session? %>
+            <%= render 'organizations/rows/collaborators_enrolled', organization: @organization, learning_item: learning_item.open_for_registrations_session %>
+          <% end %>
+        </div>
+      </td>
+      <td class='cursor-pointer text-right pr-4' colspan="2">
+        <% if product.should_display_session? %>
+          <%= render(
+            'organizations/rows/program/expand_sessions_caret',
+            product: product
           ) %>
+        <% elsif enroll_button %>
+          <%= render(
+              'organizations/rows/product/enroll_collaborators_button',
+              product: product,
+              learning_item: learning_item.open_for_registrations_session,
+              organization_id: params[:id]
+            ) %>
         <% end %>
       </td>
     <% end %>
-    <td class="whitespace-nowrap px-3 py-4 text-sm font-medium text-gray-900">
-      <%= render 'organizations/rows/product/title_and_image', product: product %>
-    </td>
-    <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-      <%= render 'organizations/rows/product/pricing', product: product %>
-      <%= render 'organizations/rows/program/available_sessions_count', program: product.program %>
-      <%= render 'organizations/rows/product/credit_count', credit_count: credit_count, free: free %>
-    </td>
-    <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-      <div class="flex-shrink-0">
-        <%= render 'organizations/rows/product/skills', product: product %>
-        <% unless product.should_display_session? %>
-          <%= render 'organizations/rows/collaborators_enrolled', organization: @organization, learning_item: learning_item.open_for_registrations_session %>
-        <% end %>
-      </div>
-    </td>
-    <td class='cursor-pointer text-right pr-4' colspan="2">
-      <% if product.should_display_session? %>
-        <%= render(
-          'organizations/rows/program/expand_sessions_caret',
-          product: product
-        ) %>
-      <% elsif enroll_button %>
-        <%= render(
-            'organizations/rows/product/enroll_collaborators_button',
-            product: product,
-            learning_item: learning_item.open_for_registrations_session,
-            organization_id: params[:id]
-          ) %>
-      <% end %>
-    </td>
-  <% end %>
-  <% if product.should_display_session? %>
-    <tr>
-      <td colspan="4">
-        <%= render(
-            'organizations/rows/program/available_sessions',
-            product: product,
-            learning_item: learning_item,
-            form: form,
-            enroll_button: enroll_button,
-            collaborator: collaborator
-          )
-        %>
-      </td>
-    </tr>
+    <% if product.should_display_session? %>
+      <tr>
+        <td colspan="4">
+          <%= render(
+              'organizations/rows/program/available_sessions',
+              product: product,
+              learning_item: learning_item,
+              form: form,
+              enroll_button: enroll_button,
+              collaborator: collaborator
+            )
+          %>
+        </td>
+      </tr>
+    <% end %>
   <% end %>
 <% end %>

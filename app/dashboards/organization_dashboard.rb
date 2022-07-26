@@ -13,8 +13,10 @@ class OrganizationDashboard < Administrate::BaseDashboard
     name: Field::String,
     phone: Field::String,
     organization_owner: Field::BelongsTo,
+    training_budget_total: Field::Number,
     organization_collaborators: Field::HasMany,
     organization_credits: Field::HasMany,
+    grouped_organization_credits: GroupedOrganizationCreditsField,
     training_budget_transactions: Field::HasMany,
     collaborators: Field::HasMany
   }.freeze
@@ -26,6 +28,7 @@ class OrganizationDashboard < Administrate::BaseDashboard
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
     name
+    training_budget_total
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
@@ -35,6 +38,8 @@ class OrganizationDashboard < Administrate::BaseDashboard
     phone
     organization_owner
     organization_credits
+    grouped_organization_credits
+    training_budget_total
     collaborators
     training_budget_transactions
   ].freeze

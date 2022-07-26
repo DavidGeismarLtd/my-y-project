@@ -25,12 +25,16 @@ class CartItem
       product_id: product_id,
       learning_item_global_id: learning_item_global_id,
       quantity: quantity,
-      total: total
+      total_cents: total_cents
     }
   end
 
-  def total
+  def total_cents
     product.price_cents.to_i * quantity.to_i
+  end
+
+  def total
+    total_cents.to_f / 100.O
   end
 
   def quantity

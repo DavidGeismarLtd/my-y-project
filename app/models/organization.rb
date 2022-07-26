@@ -56,6 +56,10 @@ class Organization < ApplicationRecord
     )
   end
 
+  def grouped_organization_credits
+    organization_credits.group_by(&:product)
+  end
+
   def valid_credits_for(product)
     valid_credits.where(product: product)
   end

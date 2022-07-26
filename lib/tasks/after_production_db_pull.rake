@@ -76,11 +76,13 @@ namespace :after_production_db_pull do
   end
   desc 'Reset stripe products for development'
   task update_demo_products: :environment do
-    Account.find_by_name('Demo').products.each do |product|
-      product.stripe_product_id = nil
-      product.stripe_price_id = nil
-      product.save(validate: false)
-    rescue Stripe::InvalidRequestError
+    demo = Account.find_by_name('Demo')
+    Mobility.with_locale demo.default_locale do
+      demo.products.publication_status_published.each do |product|
+        product.stripe_product_id = nil
+        product.stripe_price_id = nil
+        product.save(validate: false)
+      end
     end
   end
 end

@@ -1,5 +1,5 @@
 <!--Open Content-->
-<div class="sessions-for-program-<%= product.program.id %> transition-all ease-out duration-400 relative overflow-y-auto ml-20 max-h-0 sessions-wrapper">
+<div data-expand-target="expandable" class="sessions-for-program-<%= product.program.id %> transition-all ease-out duration-400 relative overflow-y-auto ml-20 max-h-0 sessions-wrapper">
   <div class="min-w-full">
     <div class="relative bg-white rounded-md -space-y-px">
       <% learning_item&.sessions_with_future_end_date.each do |program_session| %>

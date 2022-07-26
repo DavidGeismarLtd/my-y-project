@@ -60,6 +60,16 @@ class ProductsController < ApplicationController
     @products ||= FilterProductsService.call(params)
   end
 
+  def product_ids_in_cart
+    session["cart_#{current_tenant.id}"]&.pluck('product_id') || []
+  end
+
+  def current_cart_has_product?
+    (product_ids_in_cart &
+      [product.id.to_s].uniq.compact
+    ).count.positive?
+  end
+
   def set_ticket
     @ticket = Ticket.new
   end

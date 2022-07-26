@@ -1,13 +1,14 @@
 module AvatarHelper
   def avatar(user, klasses = nil)
-
     return image_tag(avatar_url(user), class: klasses) if user&.avatar&.attached?
 
     image_tag('user_icon.png', class: klasses)
   end
 
   def avatar_url(user)
-    return cl_image_path(
+    return unless user&.avatar&.key
+
+    cl_image_path(
       user&.avatar&.key,
       transformation: [
         { gravity: 'face:auto' },

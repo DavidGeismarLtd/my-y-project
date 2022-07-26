@@ -25,7 +25,7 @@ class CartsController < ApplicationController
         session_details: product.yunoo_title
       )
     end
-    @items_count = cart.count
+    @items_count = cart.cart_items.count
     redirect_back(fallback_location: root_path)
   end
 
@@ -40,7 +40,6 @@ class CartsController < ApplicationController
   def update
     # should I update session here or in model
     @cart = Cart.new(cart_params)
-    binding.pry
     session["cart_#{current_tenant.id}"] = @cart.to_session
   end
 

@@ -27,7 +27,7 @@ module Organizations
           expand_elements_to_expand_selector_value: ".sessions-for-program-#{@learning_item.id}",
           expand_active_class_value: 'fa-rotate-90',
           expand_active_elements_selector_value: ".sessions-caret-#{@learning_item.id}",
-          action: 'click->expand#expand'
+          action: 'click->expand#expand toggle_all@window->expand#toggle'
         }
       end
     end

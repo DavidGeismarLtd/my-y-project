@@ -38,10 +38,6 @@ require('./datalayer');
 require('./modal');
 require('./cookieBanner')
 require('./remoteModal')
-require('./enrollCollaboratorModal');
-require('./enrollCollaboratorToLearningItemsModal');
-require('./organizationDashboard');
-require('./remoteModal');
 require('./popup_collaborators');
 
 // const fireEvent = (eventName, details) => {
