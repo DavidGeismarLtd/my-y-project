@@ -1,21 +1,39 @@
+
+
 <%#
-# HasMany Show Partial
-
-This partial renders a has_many relationship,
-to be displayed on a resource's show page.
-
-By default, the relationship is rendered
-as a table of the first few associated resources.
-The columns of the table are taken
-from the associated resource class's dashboard.
-
+# Collection
+This partial is used on the `index` and `show` pages
+to display a collection of resources in an HTML table.
 ## Local variables:
-
-- `field`:
-  An instance of [Administrate::Field::HasMany][1].
-  Contains methods to help display a table of associated resources.
-
-[1]: http://www.rubydoc.info/gems/administrate/Administrate/Field/HasMany
+- `collection_presenter`:
+  An instance of [Administrate::Page::Collection][1].
+  The table presenter uses `ResourceDashboard::COLLECTION_ATTRIBUTES` to determine
+  the columns displayed in the table
+- `resources`:
+  An ActiveModel::Relation collection of resources to be displayed in the table.
+  By default, the number of resources is limited by pagination
+  or by a hard limit to prevent excessive page load times
+[1]: http://www.rubydoc.info/gems/administrate/Administrate/Page/Collection
 %>
 
-<% binding.pry %>
+<table aria-labelledby="grouped_organization_credits">
+  <thead>
+    <tr>
+      <th>Product name</th>
+      <th>Organization credit count</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% field.data.each do |product, credit_count| %>
+      <tr class="js-table-row">
+        <td class="cell-data cell-data--string">
+          <%= product.yunoo_title %>
+        </td>
+        <td class="cell-data cell-data--string">
+          <%= credit_count %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
