@@ -15,7 +15,7 @@
   ]),
   class: "button",
   style: 'float: right;'
-) if valid_action?(:new) && show_action?(:new, field.attribute.to_s.singularize.classify.constantize.new) %>
+) if show_has_many_new_button?(field) %>
 
 <% if field.resources.any? %>
   <% order = field.order_from_params(params.fetch(field.name, {})) %>

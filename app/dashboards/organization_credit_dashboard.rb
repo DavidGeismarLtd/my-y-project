@@ -62,6 +62,6 @@ class OrganizationCreditDashboard < Administrate::BaseDashboard
   # across all pages of the admin dashboard.
   #
   def display_resource(organization_credit)
-    "credit for #{organization_credit.organization.name} - #{organization.product.yunoo_title}"
+    "credit for #{organization_credit.organization.name} - #{organization_credit.product.yunoo_title}"
   end
 end

@@ -31,7 +31,7 @@ class OrganizationCredit < ApplicationRecord
   belongs_to :account
   belongs_to :organization
   belongs_to :product
-  belongs_to :payment_transaction
+  belongs_to :payment_transaction, optional: true
   enum status: { valid: 'valid', used: 'used' },
        _prefix: :session_subscription_mode
 

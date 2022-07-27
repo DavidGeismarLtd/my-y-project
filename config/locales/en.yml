@@ -118,6 +118,9 @@ en:
         administrator:
           subject: "You were invited to join %{account_name} as an admin"
   common: &commons
+    grouped_organization_credit:
+      product: Product
+      organization_credits_count: Number of credits
     payment_link:
       name: Nom
       description: Description
