@@ -43,16 +43,6 @@ module ProductRepository
         .where('learning_items_skills.visible = (?)', true)
     }
 
-    scope :filter_by_language_id, lambda { |language_id|
-      includes(:languages_products)
-        .where('languages_products.language_id': language_id)
-    }
-
-    scope :filter_by_language_slug, lambda { |language_slug|
-      joins(languages_products: :language)
-        .where(language: { slug: language_slug })
-    }
-
     scope :filter_by_stripe_checkout_modes, lambda { |stripe_checkout_modes|
       where(
         stripe_checkout_mode: stripe_checkout_modes
@@ -96,11 +86,17 @@ module ProductRepository
       # limiting the number of filtering items
       language_slugs = language_slugs.first(10)
       joins(languages_products: :language)
-        .where(
-          languages: {
-            slug: language_slugs
-          }
-        )
+        .where('languages.slug IN (?)', language_slugs)
+    }
+
+    scope :filter_by_language_slug, lambda { |language_slug|
+      joins(languages_products: :language)
+        .where('languages.slug IN (?)', language_slug)
+    }
+
+    scope :filter_by_language_id, lambda { |language_id|
+      includes(:languages_products)
+        .where('languages_products.language_id': language_id)
     }
 
     scope :filter_by_language_ids, lambda { |language_ids|
