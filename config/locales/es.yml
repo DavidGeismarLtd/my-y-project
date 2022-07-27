@@ -1001,6 +1001,7 @@ es:
       support_details: Si tiene algún problema con su capacitación, puede comunicarse con nosotros a través de nuestra <a href=%{contact_page_path}>página de contacto<a/>.
     cart:
       show:
+        order_summary: Resumen del pedido
         total: Total
         title: Su carrito
         checkout: Verificar

@@ -664,6 +664,7 @@ en:
       support_details: If you have any issues with your training, you can contact us via our <a href=%{contact_page_path}>contact page<a/>.
     cart:
       show:
+        order_summary: Order summary
         total: Total
         title: Your Cart
         checkout: Checkout

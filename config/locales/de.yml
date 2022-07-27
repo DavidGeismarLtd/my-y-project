@@ -1002,6 +1002,7 @@ de:
       support_details: Wenn Sie Probleme mit Ihrem Training haben, können Sie uns über unsere <a href=%{contact_page_path}>Kontaktseite<a/> kontaktieren.
     cart:
       show:
+        order_summary: Bestellübersicht
         total: Gesamt
         title: Ihr Warenkorb
         checkout: Kasse

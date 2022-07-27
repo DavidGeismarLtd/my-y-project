@@ -987,6 +987,7 @@ pl:
       support_details: Jeśli masz jakiekolwiek problemy ze swoim szkoleniem, możesz skontaktować się z nami za pośrednictwem naszej <a href=%{contact_page_path}>strony kontaktowej<a/>.
     cart:
       show:
+        order_summary: podsumowanie zamowienia
         total: Całkowity
         title: Twój wózek
         checkout: Sprawdzić
