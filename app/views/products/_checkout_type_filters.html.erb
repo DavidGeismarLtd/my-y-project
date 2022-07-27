@@ -4,6 +4,7 @@
       id='stripe-checkout-mode-<%= checkout_mode.first %>'
       data-value='<%= checkout_mode.first %>'
       data-param='stripe_checkout_mode'
+      data-slug='<%= checkout_mode.first %>'
       data-id='<%= checkout_mode.first %>'
       class="<%= filter_active_klass(checkout_mode.first, params[:stripe_checkout_mode_ids]) %> bg-gray-100 cursor-pointer text-center filter rounded-full py-1 px-3 font-medium btn-primary bg-white text-black mb-2"
       >

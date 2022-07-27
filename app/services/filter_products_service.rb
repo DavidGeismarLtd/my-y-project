@@ -2,12 +2,12 @@ class FilterProductsService < ApplicationService
   attr_accessor :params
 
   PRODUCT_FILTERS = {
-    skill_ids: :filter_by_skills,
+    skill_ids: :filter_by_skill_slugs,
     stripe_checkout_mode_ids: :filter_by_stripe_checkout_modes,
     stripe_checkout_mode: :filter_by_stripe_checkout_mode,
-    language_id: :filter_by_language,
-    skill_id: :filter_by_skill,
-    language_ids: :filter_by_languages
+    language_id: :filter_by_language_slug,
+    skill_id: :filter_by_skill_slug,
+    language_ids: :filter_by_language_slugs
   }.freeze
 
   def initialize(params)

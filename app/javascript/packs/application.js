@@ -24,7 +24,7 @@ import ContentEditable from './contentEditable';
 import LazyLoad from "vanilla-lazyload";
 import './session_selectable';
 require('./linkTargetBlankInRichText');
-require('./filterPrograms');
+require('./filterProducts');
 require('./dropdown');
 require('./mobileMenu');
 require('./langSwitch');

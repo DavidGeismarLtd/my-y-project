@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const filterCache = queryString.parse(location.search, { arrayFormat: 'bracket' });
   const body = document.body;
   const heroPrograms = document.getElementById('hero-programs')
-  const filterPrograms = (filterCache) => {
+  const filterProducts = (filterCache) => {
     heroPrograms.classList.add('h-screen', 'overflow-hidden')
     heroPrograms.insertAdjacentHTML(
       'afterbegin',
@@ -34,7 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const removeFilterFromCache = (filter) => {
     let cache = filterCache[`${filter.getAttribute('data-param')}_ids`]
-    const index = cache.indexOf(filter.getAttribute('data-id'));
+    const index = cache.indexOf(filter.getAttribute('data-slug'));
     if (index > -1) {
       cache.splice(index, 1);
     }
@@ -43,9 +43,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const addFilterToCache = (filter) => {
     if (filterCache[`${filter.getAttribute('data-param')}_ids`]) {
-      filterCache[`${filter.getAttribute('data-param')}_ids`].push(filter.getAttribute('data-id'))
+      filterCache[`${filter.getAttribute('data-param')}_ids`].push(filter.getAttribute('data-slug'))
     } else {
-      filterCache[`${filter.getAttribute('data-param')}_ids`] = [filter.getAttribute('data-id')]
+      filterCache[`${filter.getAttribute('data-param')}_ids`] = [filter.getAttribute('data-slug')]
     }
     filter.classList.add('active')
   }
@@ -60,7 +60,7 @@ document.addEventListener("DOMContentLoaded", () => {
   Array.from(filters).forEach(filter => {
     filter.addEventListener('click', () => {
       handleCache(filter)
-      filterPrograms(filterCache)
+      filterProducts(filterCache)
     })
   })
 })

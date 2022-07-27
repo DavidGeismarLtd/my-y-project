@@ -22,7 +22,19 @@ module ProductRepository
         .where.not(learning_item_type: 'Session')
     }
 
-    scope :filter_by_skill, lambda { |skill_id|
+    scope :filter_by_skill_slug, lambda { |slug|
+      joins(
+        "JOIN learning_items_skills
+          ON products.learning_item_id = learning_items_skills.learning_item_id
+         JOIN skills
+          ON skills.id = learning_items_skills.skill_id
+        "
+      )
+        .where('learning_items_skills.visible = (?)', true)
+        .where('skills.slug IN (?)', slug)
+    }
+
+    scope :filter_by_skill_id, lambda { |skill_id|
       joins(
         "JOIN learning_items_skills
           ON products.learning_item_id = learning_items_skills.learning_item_id"
@@ -31,9 +43,14 @@ module ProductRepository
         .where('learning_items_skills.visible = (?)', true)
     }
 
-    scope :filter_by_language, lambda { |language_id|
+    scope :filter_by_language_id, lambda { |language_id|
       includes(:languages_products)
         .where('languages_products.language_id': language_id)
+    }
+
+    scope :filter_by_language_slug, lambda { |language_slug|
+      joins(languages_products: :language)
+        .where(language: { slug: language_slug })
     }
 
     scope :filter_by_stripe_checkout_modes, lambda { |stripe_checkout_modes|
@@ -46,7 +63,7 @@ module ProductRepository
       where(stripe_checkout_mode: stripe_checkout_mode)
     }
 
-    scope :filter_by_skills, lambda { |skill_ids|
+    scope :filter_by_skill_ids, lambda { |skill_ids|
       # limiting the number of filtering items
       skill_ids = skill_ids.first(10)
       joins(
@@ -57,9 +74,38 @@ module ProductRepository
         .where('learning_items_skills.visible = (?)', true)
     }
 
-    scope :filter_by_languages, lambda { |language_ids|
+    # scope :filter_by_skill_slugs_ids, lambda { |ids_or_slugs|
+    #   if ids_or_slugs.is_a?()
+    # }
+
+    scope :filter_by_skill_slugs, lambda { |slugs|
       # limiting the number of filtering items
-      languages_ids = language_ids.first(10)
+      slugs = slugs.first(10)
+      joins(
+        "JOIN learning_items_skills
+          ON products.learning_item_id = learning_items_skills.learning_item_id
+         JOIN skills
+          ON skills.id = learning_items_skills.skill_id
+        "
+      )
+        .where('learning_items_skills.visible = (?)', true)
+        .where('skills.slug IN (?)', slugs)
+    }
+
+    scope :filter_by_language_slugs, lambda { |language_slugs|
+      # limiting the number of filtering items
+      language_slugs = language_slugs.first(10)
+      joins(languages_products: :language)
+        .where(
+          languages: {
+            slug: language_slugs
+          }
+        )
+    }
+
+    scope :filter_by_language_ids, lambda { |language_ids|
+      # limiting the number of filtering items
+      language_ids = language_ids.first(10)
       includes(:languages_products)
         .where('languages_products.language_id IN (?)', language_ids)
     }
