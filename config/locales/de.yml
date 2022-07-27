@@ -1116,6 +1116,7 @@ de:
         select_quantity:
           label: Wählen Sie die Anzahl der Mitarbeiter aus, die Sie schulen möchten
         buy_for_collaborators: Schulen Sie Ihre Mitarbeiter
+        train_collaborators: Schulen Sie Ihre Mitarbeiter
         subscribe_cta: Abonnieren
         free_subscribe_cta: Registrieren
         price_free: Kostenlos

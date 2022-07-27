@@ -1105,6 +1105,7 @@ pl:
         select_quantity:
           label: Wybierz liczbę pracowników, których chcesz przeszkolić
         buy_for_collaborators: Szkol swoich pracowników
+        train_collaborators: Szkol swoich pracowników
         price_free: Gratis!
         program_duration:
           hours: '%{hours} h.'

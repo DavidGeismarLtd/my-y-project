@@ -1115,6 +1115,7 @@ es:
         select_quantity:
           label: Seleccione el número de empleados que desea capacitar
         buy_for_collaborators: Capacite a sus empleados
+        train_collaborators: Capacite a sus empleados
         subscribe_cta: suscribir
         free_subscribe_cta: Inscribirse
         price_free: Gratis

@@ -1117,6 +1117,7 @@ it:
         select_quantity:
           label: Seleziona il numero di dipendenti che desideri formare
         buy_for_collaborators: Forma i tuoi dipendenti
+        train_collaborators: Forma i tuoi dipendenti
         program_duration:
           hours: '%{hours} h.'
           minutes: '%{minutes} min'
