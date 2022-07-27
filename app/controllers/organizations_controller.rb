@@ -21,15 +21,16 @@ class OrganizationsController < ApplicationController
       products_path,
       notice: I18n.t('organizations_controller.create.success_message')
     )
-  rescue StandardError => e
-    if @organization_owner.errors.present? || @organization.errors.present?
-      redirect_to(
-        new_organization_path,
-        error: handle_flash_error_create_message
-      )
-    else
-      raise e
+  rescue ActiveRecord::RecordNotUnique => e
+    if e.message.include?('index_users_on_email_and_account_id')
+      flash[:error] = 'This email is already taken'
+      redirect_to(new_organization_path)
     end
+  rescue StandardError => e
+    raise e unless @organization_owner.errors.present? || @organization.errors.present?
+
+    flash[:error] = handle_flash_error_create_message
+    redirect_to(new_organization_path)
   end
 
   def show

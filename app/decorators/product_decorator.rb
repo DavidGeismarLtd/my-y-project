@@ -98,7 +98,7 @@ class ProductDecorator < Draper::Decorator
   def go_to_organization_dashboard_cta(klasses)
     h.content_tag :div, class: 'text-center' do
       h.link_to(
-        I18n.t('views.product.show.train_collaborators'),
+        I18n.t('views.products.show.train_collaborators'),
         h.organization_path(h.current_user.organization),
         class: "btn btn-secondary w-full #{klasses}"
       )
