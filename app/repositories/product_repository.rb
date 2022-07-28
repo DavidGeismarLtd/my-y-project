@@ -1,4 +1,5 @@
 module ProductRepository
+  include FriendlyId::ObjectUtils
   extend ActiveSupport::Concern
 
   included do
@@ -22,6 +23,13 @@ module ProductRepository
         .where.not(learning_item_type: 'Session')
     }
 
+    scope :filter_by_skill_slugs_or_ids, lambda { |slug_or_ids|
+      if slug_or_ids.first.friendly_id?
+        filter_by_skill_slugs(slug_or_ids)
+      else
+        filter_by_skill_ids(slug_or_ids)
+      end
+    }
     scope :filter_by_skill_slug, lambda { |slug|
       joins(
         "JOIN learning_items_skills
