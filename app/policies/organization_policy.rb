@@ -2,7 +2,8 @@
 
 class OrganizationPolicy < EnterpriseFeaturesPolicy
   def new?
-    super() && @user.nil?
+    (super() && @user.nil?) ||
+      (super() && @user.admin?)
   end
 
   def create?

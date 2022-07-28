@@ -489,6 +489,9 @@ fr:
       manager:
         one: Manager
         other: Managers
+      organization_owner:
+        one: Propriétaire organisation
+        other: Propriétaires organisation
       customer:
         one: Client
         other: Clients

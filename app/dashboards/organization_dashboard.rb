@@ -51,7 +51,6 @@ class OrganizationDashboard < Administrate::BaseDashboard
     name
     phone
     organization_owner
-    collaborators
   ].freeze
 
   # COLLECTION_FILTERS

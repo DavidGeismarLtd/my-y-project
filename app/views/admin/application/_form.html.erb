@@ -1,7 +1,6 @@
 <%= render 'select_translation_locale' %>
 
 <% Mobility.with_locale(@translation_locale) do %>
-  <% binding.pry %>
   <%= form_for([namespace, page.resource], html: { class: "form" }) do |f| %>
     <%= hidden_field_tag :translation_locale, @translation_locale %>
     <% if page.resource.errors.any? %>

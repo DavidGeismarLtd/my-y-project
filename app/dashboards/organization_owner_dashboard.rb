@@ -12,6 +12,9 @@ class OrganizationOwnerDashboard < Administrate::BaseDashboard
   ATTRIBUTE_TYPES = {
     id: Field::Number,
     email: Field::String,
+    organization: Field::HasOne,
+    first_name: Field::String,
+    last_name: Field::String,
     encrypted_password: Field::String,
     reset_password_token: Field::String,
     reset_password_sent_at: Field::DateTime,
@@ -46,6 +49,7 @@ class OrganizationOwnerDashboard < Administrate::BaseDashboard
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
     email
+    organization
   ].freeze
 
   # COLLECTION_FILTERS
