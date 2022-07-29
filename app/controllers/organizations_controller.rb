@@ -14,9 +14,12 @@ class OrganizationsController < ApplicationController
 
   def create
     @organization = Organization.new(organization_params)
-    @organization_owner = OrganizationOwner.new
+    @organization_owner = OrganizationOwner.new(organization_owner_params)
     authorize @organization
-    setup_new_organization!
+    Organizations::CreateOrganizationService.call(
+      organization: @organization,
+      organization_owner: @organization_owner
+    )
     redirect_to(
       products_path,
       notice: I18n.t('organizations_controller.create.success_message')
@@ -121,20 +124,6 @@ class OrganizationsController < ApplicationController
     return @organization_owner.errors.full_messages.join(', ') if @organization_owner.errors.present?
 
     return @organization.errors.full_messages.join(', ') if @organization.errors.present?
-  end
-
-  def setup_new_organization!
-    ActiveRecord::Base.transaction do
-      @organization.save!
-      @organization_owner = OrganizationOwner.new(
-        organization_owner_params.merge(organization_id: @organization.id)
-      )
-      @organization_owner.skip_password_validation = true
-      @organization_owner.invite!
-      @organization.update!(
-        organization_owner_id: @organization_owner.id
-      )
-    end
   end
 
   def stripe_session

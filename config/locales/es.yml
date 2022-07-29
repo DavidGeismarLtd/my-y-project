@@ -114,6 +114,12 @@ es:
         administrator:
           subject: Se le invitó a unirse a %{account_name} como administrador.
   common:
+    organization:
+      name: nombre de la organización
+      learners_count: Numero de alumnos
+      last_name: Apellido del gerente
+      first_name: Nombre del gerente
+      email: correo electrónico del administrador
     payment_link:
       name: Nom
       description: Description

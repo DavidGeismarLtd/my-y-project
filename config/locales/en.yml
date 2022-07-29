@@ -118,6 +118,12 @@ en:
         administrator:
           subject: "You were invited to join %{account_name} as an admin"
   common: &commons
+    organization:
+      name: Name of the organization
+      learners_count: Number of learners
+      last_name: Manager's last name
+      first_name: Manager's first name
+      email: Manager email
     grouped_organization_credit:
       product: Product
       organization_credits_count: Number of credits

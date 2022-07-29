@@ -19,7 +19,7 @@
 #  index_organizations_on_organization_owner_id  (organization_owner_id)
 #
 class Organization < ApplicationRecord
-  validates_uniqueness_of :name
+  validates_uniqueness_of :name, allow_blank: false
   belongs_to :organization_owner, foreign_key: :organization_owner_id, class_name: 'OrganizationOwner',
                                   optional: true
   has_many :organization_managers
@@ -70,6 +70,18 @@ class Organization < ApplicationRecord
 
   def training_budget_total
     training_budget_total_cents / 100.0
+  end
+
+  def organization_owner_first_name
+    organization_owner&.first_name
+  end
+
+  def organization_owner_last_name
+    organization_owner&.last_name
+  end
+
+  def organization_owner_email
+    organization_owner&.email
   end
 
   # def organization_accesses

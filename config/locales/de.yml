@@ -118,6 +118,12 @@ de:
         administrator:
           subject: Du wurdest eingeladen, %{account_name} als Administrator beizutreten
   common:
+    organization:
+      name: Organisationsname
+      learners_count: Anzahl der Studenten
+      last_name: Nachname des Managers
+      first_name: Name des Managers
+      email: Administrator-E-Mail
     payment_link:
       name: Nom
       description: Description

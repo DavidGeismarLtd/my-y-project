@@ -112,6 +112,12 @@ pl:
         administrator:
           subject: Zaproszono Cię do dołączenia do %{account_name} jako administrator
   common:
+    organization:
+      name: Nazwa organizacji
+      learners_count: Liczba studentów
+      last_name: Nazwisko menedżera
+      first_name: Imię i nazwisko kierownika
+      email: Adres e-mail administratora
     payment_link:
       name: Nom
       description: Description

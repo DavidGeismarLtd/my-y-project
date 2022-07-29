@@ -165,6 +165,12 @@ fr:
         signed_up: Votre compte a bien été créé
         signed_up_but_unconfirmed: Un email de confirmation vous a été envoyé, merci de confirmer votre compte pour pouvoir vous connectez
   common: &commons
+    organization:
+      name: Nom de l'organisation
+      learners_count: Nombre d'apprenant
+      last_name: Nom de famille du gérant
+      first_name: Prénom du gérant
+      email: Email du gérant
     grouped_organization_credit:
       product: Produit
       organization_credits_count: Nombre de crédits

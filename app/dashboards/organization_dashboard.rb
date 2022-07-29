@@ -13,6 +13,9 @@ class OrganizationDashboard < Administrate::BaseDashboard
     name: Field::String,
     phone: Field::String,
     organization_owner: Field::BelongsTo,
+    organization_owner_first_name: Field::String,
+    organization_owner_last_name: Field::String,
+    organization_owner_email: Field::Email,
     training_budget_total: Field::Number,
     organization_collaborators: Field::HasMany,
     organization_credits: Field::HasMany,
@@ -50,7 +53,9 @@ class OrganizationDashboard < Administrate::BaseDashboard
   FORM_ATTRIBUTES = %i[
     name
     phone
-    organization_owner
+    organization_owner_first_name
+    organization_owner_last_name
+    organization_owner_email
   ].freeze
 
   # COLLECTION_FILTERS

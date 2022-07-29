@@ -113,6 +113,12 @@ it:
         administrator:
           subject: Sei stato invitato a unirti a %{account_name} come amministratore
   common:
+    organization:
+      name: Nome dell'organizzazione
+      learners_count: Numero di studenti
+      last_name: Cognome gestore
+      first_name: nome del gestore
+      email: e-mail dell'amministratore
     payment_link:
       name: Nom
       description: Description
