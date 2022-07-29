@@ -20,7 +20,9 @@ module StripeWebhooks
     def create
       return render status: 200, json: {} unless SUPPORTED_EVENTS.include?(payload[:type])
 
-      handle_event!
+      ActiveRecord::Base.transaction do
+        handle_event!
+      end
       render status: 200, json: {}
     rescue JSON::ParserError
       render status: 400, json: { error: 'Invalid payload' } and return
