@@ -9,10 +9,6 @@ module StripeWebhooks
       SESSION_COMPLETED_EVENT_TYPE,
       SUBSCRIPTION_DELETED_EVENT_TYPE
     ].freeze
-    class UnexpectedEventTypeError < StandardError; end
-
-    class EventAlreadyProcessedError < StandardError; end
-
     skip_before_action :verify_authenticity_token, raise: false
     skip_before_action :authenticate_user!, raise: false
     skip_before_action :set_locale, raise: false
@@ -30,7 +26,7 @@ module StripeWebhooks
       render status: 400, json: { error: 'Invalid signature' } and return
     rescue UnexpectedEventTypeError
       render status: 200, json: {} and return
-    rescue EventAlreadyProcessedError => e
+    rescue Stripe::EventAlreadyProcessedError => e
       Sentry.capture_exception(e)
       render status: 200, json: {} and return
     end

@@ -1,4 +1,6 @@
 module Stripe
+  class EventAlreadyProcessedError < StandardError; end
+
   class FindOrCreateEventService < ApplicationService
     attr_reader :webhook_event, :account
 
