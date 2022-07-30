@@ -1,13 +1,27 @@
 class OrganizationForm
-  include ActiveModel::API
+  include ActiveModel::Model
 
-  attr_accessor :name, :email, :message, :first_name, :last_name, :email
-  attr_accessor :errors
+  attr_accessor(
+    :name,
+    :phone,
+    :organization_owner_email,
+    :organization_owner_first_name,
+    :organization_owner_last_name,
+    :learners_count
+  )
 
-  def save(params)
+  # def initialize(*args)
+  #   self.errors = []
+  #   super()
+  # end
+
+  def save
     ActiveRecord::Base.transaction do
       create_organization
       create_organization_owner
+      @organization.update!(
+        organization_owner_id: @organization_owner.id
+      )
     end
   end
 
@@ -17,26 +31,27 @@ class OrganizationForm
     @organization = Organization.new(
       name: name,
       phone: phone,
-      learner_count: learner_count
+      learners_count: learners_count
     )
     @organization.save!
-  rescue Exception => e
-    self.errors += @organization.errors
+  rescue ActiveRecord::RecordInvalid => e
+    errors.add(organization_errors: @organization.errors)
   end
 
   def create_organization_owner
-    @user = OrganizationOwner.new(
+    @organization_owner = OrganizationOwner.new(
       organization_id: @organization&.id,
-      first_name: first_name,
-      last_name: last_name,
-      email: email
+      first_name: organization_owner_first_name,
+      last_name: organization_owner_last_name,
+      email: organization_owner_email
     )
-    @user.save!
-  rescue Exception => e
+    organization_owner.skip_password_validation = true
+    @organization_owner.invite!
+  rescue ActiveRecord::RecordInvalid => e
     user_errors = @user.errors
     if user_errors
       user_errors.delete(:organization)
-      self.errors = += user_errors
+      errors.add(user_errors: user_errors)
     end
   end
 end

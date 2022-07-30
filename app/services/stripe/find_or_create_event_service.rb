@@ -13,7 +13,7 @@ module Stripe
       stripe_event = StripeEvent.find_by(
         stripe_event_id: webhook_event['id']
       )
-      raise EventAlreadyProcessedError, "event_id: #{webhook_event['id']}" if stripe_event
+      raise Stripe::EventAlreadyProcessedError, "event_id: #{webhook_event['id']}" if stripe_event
 
       StripeEvent.create!(
         account: account,

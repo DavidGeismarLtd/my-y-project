@@ -6,34 +6,22 @@ class OrganizationsController < ApplicationController
                          add_budget]
 
   def new
+    @organization_form = OrganizationForm.new
     authorize :organization, :new?
     redirect_to root_path if current_user
-    @organization = Organization.new
-    @organization.build_organization_owner
   end
 
   def create
-    @organization = Organization.new(organization_params)
-    @organization_owner = OrganizationOwner.new(organization_owner_params)
-    authorize @organization
-    Organizations::CreateOrganizationService.call(
-      organization: @organization,
-      organization_owner: @organization_owner
-    )
-    redirect_to(
-      products_path,
-      notice: I18n.t('organizations_controller.create.success_message')
-    )
-  rescue ActiveRecord::RecordNotUnique => e
-    if e.message.include?('index_users_on_email_and_account_id')
-      flash[:error] = 'This email is already taken'
-      redirect_to(new_organization_path)
+    @organization_form = OrganizationForm.new(organization_form_params)
+    authorize Organization.new
+    if @organization_form.save
+      redirect_to(
+        products_path,
+        notice: I18n.t('organizations_controller.create.success_message')
+      )
+    else
+      render :new
     end
-  rescue StandardError => e
-    raise e unless @organization_owner.errors.present? || @organization.errors.present?
-
-    flash[:error] = handle_flash_error_create_message
-    redirect_to(new_organization_path)
   end
 
   def show
@@ -143,23 +131,17 @@ class OrganizationsController < ApplicationController
     params.require(:collaborator_import).permit(:file)
   end
 
-  def organization_organization_owner_params
+  def organization_form_params
     params
-      .require(:organization)
+      .require(:organization_form)
       .permit(
         :name,
         :phone,
         :learners_count,
-        organization_owner_attributes: %i[first_name last_name email]
+        :organization_owner_first_name,
+        :organization_owner_last_name,
+        :organization_owner_email
       )
-  end
-
-  def organization_params
-    organization_organization_owner_params.except(:organization_owner_attributes)
-  end
-
-  def organization_owner_params
-    organization_organization_owner_params.extract!(:organization_owner_attributes)[:organization_owner_attributes]
   end
 
   def register_collaborator_to_learning_items_params
