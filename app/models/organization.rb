@@ -33,17 +33,6 @@ class Organization < ApplicationRecord
                            }, class_name: 'Collaborator', through: :organizations_users, source: :user
   has_many :registrations, through: :collaborators
   has_many :training_budget_transactions
-  # has_many :organization_accesses, -> {
-  #   self.organization_credits.group(:product_id, :status).count.map do |product_id_status, count|
-  #     product_id, status = *product_id_status
-  #     OrganizationAccess.new(
-  #       organization: self,
-  #       product: Product.find(product_id),
-  #       status: status,
-  #       count: count
-  #     )
-  #   end
-  # }, class_name: 'OrganizationAccess'
   accepts_nested_attributes_for :organization_owner
   belongs_to :account
   acts_as_tenant(:account)

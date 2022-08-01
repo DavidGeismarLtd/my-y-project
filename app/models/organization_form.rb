@@ -23,6 +23,10 @@ class OrganizationForm
     errors.blank?
   end
 
+  def organization
+    @organization ||= Organization.new(organization_params)
+  end
+
   protected
 
   def create_organization
@@ -52,7 +56,7 @@ class OrganizationForm
     )
 
     errors.add(
-      :organization_owner,
+      :organization_owner_email,
       message: 'Cant create account with this email'
     )
   end
@@ -65,10 +69,6 @@ class OrganizationForm
       :user_errors,
       organization_owner.errors.full_messages.join(', ')
     )
-  end
-
-  def organization
-    @organization ||= Organization.new(organization_params)
   end
 
   def organization_params
