@@ -101,19 +101,6 @@ class OrganizationsController < ApplicationController
 
   private
 
-  def handle_flash_error_create_message
-    I18n.t(
-      'organizations_controller.create.error_message',
-      errors: handle_errors_create
-    )
-  end
-
-  def handle_errors_create
-    return @organization_owner.errors.full_messages.join(', ') if @organization_owner.errors.present?
-
-    return @organization.errors.full_messages.join(', ') if @organization.errors.present?
-  end
-
   def stripe_session
     Organizations::CreateStripeCheckoutSessionForBudgetSupplementService.call(
       organization_id: @organization.id,
