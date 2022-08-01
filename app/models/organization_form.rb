@@ -66,7 +66,7 @@ class OrganizationForm
 
     organization_owner.errors.delete(:organization)
     errors.add(
-      :user_errors,
+      :organization_owner,
       organization_owner.errors.full_messages.join(', ')
     )
   end
