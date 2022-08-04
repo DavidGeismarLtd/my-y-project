@@ -24,8 +24,6 @@ module StripeWebhooks
       render status: 400, json: { error: 'Invalid payload' } and return
     rescue Stripe::SignatureVerificationError
       render status: 400, json: { error: 'Invalid signature' } and return
-    rescue UnexpectedEventTypeError
-      render status: 200, json: {} and return
     rescue Stripe::EventAlreadyProcessedError => e
       Sentry.capture_exception(e)
       render status: 200, json: {} and return
