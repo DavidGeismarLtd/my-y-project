@@ -50,6 +50,8 @@
 #
 class Collaborator < User
   after_create :skip_confirmation!
+  attr_accessor :skip_password_validation  # virtual attribute to skip password validation while saving
+
   include Lms::User
   has_many :organizations, through: :organizations_users, foreign_key: 'user_id'
   has_many :registrations, foreign_key: :user_id
@@ -95,5 +97,13 @@ class Collaborator < User
         end
       end
     end
+  end
+
+  protected
+
+  def password_required?
+    return false if skip_password_validation
+
+    super
   end
 end

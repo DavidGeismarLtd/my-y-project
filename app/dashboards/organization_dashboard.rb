@@ -21,6 +21,7 @@ class OrganizationDashboard < Administrate::BaseDashboard
     organization_credits: Field::HasMany,
     grouped_organization_credits: GroupedOrganizationCreditsField,
     training_budget_transactions: Field::HasMany,
+    create_collaborator_on_lms_from_import: Field::Boolean,
     collaborators: Field::HasMany
   }.freeze
 
@@ -56,6 +57,7 @@ class OrganizationDashboard < Administrate::BaseDashboard
     organization_owner_first_name
     organization_owner_last_name
     organization_owner_email
+    create_collaborator_on_lms_from_import
   ].freeze
 
   # COLLECTION_FILTERS

@@ -1,0 +1,88 @@
+require 'rails_helper'
+
+RSpec.describe Organizations::CreateCollaboratorService do
+  let(:account) { create(:account, :with_global_config) }
+  let(:organization) do
+    create(
+      :organization,
+      create_collaborator_on_lms_from_import: create_collaborator_on_lms_from_import,
+      account: account
+    )
+  end
+  let(:raw_data) do
+    {
+      email: 'dageismar@gmail.com',
+      first_name: 'David',
+      last_name: 'GEISMAR'
+    }
+  end
+  subject do
+    Organizations::CreateCollaboratorService.call(
+      organization,
+      raw_data
+    )
+  end
+
+  def mock_register_collaborator_service
+    allow(IndividualLearners::RegisterCollaboratorToLearningItemService).to receive(:call).with(
+      product_learning_items: product_learning_items,
+      payment_transaction_id: payment_transaction_id
+    ).and_return(nil)
+  end
+
+  context 'when collaborator already in organization' do
+    let(:create_collaborator_on_lms_from_import) { false }
+    let(:collaborator) do
+      create(:collaborator, email: 'dageismar@gmail.com', account: account)
+    end
+    let!(:collaborator_organization) do
+      create(
+        :organizations_user,
+        user: collaborator,
+        organization: organization
+      )
+    end
+    it 'raises an error' do
+      expect { subject }.to raise_error(Organizations::ExistingCollabatorError)
+    end
+  end
+
+  context 'when collaborator does not exist' do
+    context 'when create_collaborator_on_lms_from_import is false' do
+      let(:create_collaborator_on_lms_from_import) { false }
+      it 'creates the collaborator in the database' do
+        expect { subject }.to change { Collaborator.count }.by(1)
+      end
+    end
+    context 'when create_collaborator_on_lms_from_import is true' do
+      before do
+        allow_any_instance_of(Collaborator).to receive(:find_or_create_on_360).and_return(nil)
+        allow_any_instance_of(Learning360::Client).to receive(:add_custom_field_value).and_return(nil)
+        allow_any_instance_of(Learning360::Client).to receive(:update_user).and_return(nil)
+      end
+      let(:create_collaborator_on_lms_from_import) { true }
+      it 'creates the collaborator on lms' do
+        expect_any_instance_of(Collaborator).to receive(:find_or_create_on_360).with(
+          raw_data
+        )
+        subject
+      end
+    end
+  end
+
+  context 'when collaborator exists in different organization' do
+    before do
+      create(
+        :collaborator,
+        account: account,
+        email: 'dageismar@gmail.com'
+      )
+    end
+    context 'when create_collaborator_on_lms_from_import is false' do
+      let(:create_collaborator_on_lms_from_import) { false }
+      it 'creates the collaborator in the database' do
+        expect { subject }.to change { OrganizationsUser.count }.by(1)
+      end
+    end
+  end
+end

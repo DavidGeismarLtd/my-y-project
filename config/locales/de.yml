@@ -1,5 +1,9 @@
 ---
 de:
+  collaborators_controller:
+    create:
+      success: 'Collaborator successfully created'
+      failure: 'Could not save collaborator'
   organizations_controller:
     upload_collaborators:
       success_message: "Ihre Datei wird derzeit verarbeitet. Bitte aktualisieren Sie Ihre Seite in wenigen Augenblicken, um Mitbearbeiter anzuzeigen."
@@ -118,6 +122,14 @@ de:
         administrator:
           subject: Du wurdest eingeladen, %{account_name} als Administrator beizutreten
   common:
+    organization_form:
+      name: Nom de l'organisation
+      learners_count: Nombre d'apprenant
+      organization_owner_last_name: Nom de famille
+      organization_owner_first_name: Prénom
+      organization_owner_email: Email
+      organization: Organisation
+      organization_owner: Propriétaire du compte
     organization:
       name: Organisationsname
       learners_count: Anzahl der Studenten

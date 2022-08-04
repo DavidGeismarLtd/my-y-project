@@ -1,4 +1,8 @@
 en:
+  collaborators_controller:
+    create:
+      success: 'Collaborator successfully created'
+      failure: 'Could not save collaborator'
   organizations_controller:
     upload_collaborators:
       success_message: "We are currently processing your file, please reload your page in a few moments to see collaborators"
@@ -124,6 +128,8 @@ en:
       organization_owner_last_name: Manager's last name
       organization_owner_first_name: Manager's first name
       organization_owner_email: Manager email
+      organization: Organisation
+      organization_owner: Propriétaire du compte
     organization:
       name: Name of the organization
       learners_count: Number of learners

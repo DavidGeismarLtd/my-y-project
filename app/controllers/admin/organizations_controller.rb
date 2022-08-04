@@ -5,7 +5,7 @@ module Admin
       authorize_resource(organization_form.organization)
       if organization_form.save
         redirect_to(
-          after_resource_created_path(organization_form.organization),
+          admin_organization_path(organization_form.organization),
           notice: translate_with_resource('create.success')
         )
       else

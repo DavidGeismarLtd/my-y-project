@@ -1,6 +1,10 @@
 
 ---
 es:
+  collaborators_controller:
+    create:
+      success: 'Collaborator successfully created'
+      failure: 'Could not save collaborator'
   organizations_controller:
     upload_collaborators:
       success_message: "Actualmente estamos procesando su archivo, vuelva a cargar su página en unos momentos para ver colaboradores"
@@ -114,6 +118,14 @@ es:
         administrator:
           subject: Se le invitó a unirse a %{account_name} como administrador.
   common:
+    organization_form:
+      name: Nom de l'organisation
+      learners_count: Nombre d'apprenant
+      organization_owner_last_name: Nom de famille
+      organization_owner_first_name: Prénom
+      organization_owner_email: Email
+      organization: Organisation
+      organization_owner: Propriétaire du compte
     organization:
       name: nombre de la organización
       learners_count: Numero de alumnos

@@ -2,16 +2,17 @@
 #
 # Table name: organizations
 #
-#  id                    :bigint           not null, primary key
-#  learners_count        :string
-#  manage_with_budget    :boolean          default(FALSE)
-#  message               :text
-#  name                  :string
-#  phone                 :string
-#  created_at            :datetime         not null
-#  updated_at            :datetime         not null
-#  account_id            :bigint
-#  organization_owner_id :bigint
+#  id                                     :bigint           not null, primary key
+#  create_collaborator_on_lms_from_import :boolean          default(FALSE)
+#  learners_count                         :string
+#  manage_with_budget                     :boolean          default(FALSE)
+#  message                                :text
+#  name                                   :string
+#  phone                                  :string
+#  created_at                             :datetime         not null
+#  updated_at                             :datetime         not null
+#  account_id                             :bigint
+#  organization_owner_id                  :bigint
 #
 # Indexes
 #

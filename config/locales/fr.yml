@@ -1,4 +1,8 @@
 fr:
+  collaborators_controller:
+    create:
+      success: 'Collaborator successfully created'
+      failure: 'Could not save collaborator'
   organizations_controller:
     upload_collaborators:
       success_message: "Nous traitons actuellement votre fichier, merci de recharger votre page dans quelques instants pour voir les collaborateurs"
@@ -166,6 +170,11 @@ fr:
         signed_up_but_unconfirmed: Un email de confirmation vous a été envoyé, merci de confirmer votre compte pour pouvoir vous connectez
   common: &commons
     organization_form:
+      name: Nom de l'organisation
+      learners_count: Nombre d'apprenant
+      organization_owner_last_name: Nom de famille
+      organization_owner_first_name: Prénom
+      organization_owner_email: Email
       organization: Organisation
       organization_owner: Propriétaire du compte
     organization:
