@@ -39,7 +39,7 @@ RSpec.describe OrganizationForm, type: :model do
         it 'adds an error to organization name' do
           subject.save
           expect(
-            subject.errors.added?(:organization)
+            subject.errors.attribute_names.include?(:name)
           ).to eq(true)
         end
       end
@@ -50,7 +50,7 @@ RSpec.describe OrganizationForm, type: :model do
         it 'adds an error to organization owner email' do
           subject.save
           expect(
-            subject.errors.added?(:organization_owner)
+            subject.errors.attribute_names.include?(:email)
           ).to eq(true)
         end
       end
