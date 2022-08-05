@@ -5,7 +5,7 @@ class Sync360Service
   def self.call(account_id = nil)
     Rails.logger.info 'Starting sync 360 --> yunoo'
     account = Account.find(account_id)
-    account.sync_all_remote_resources
+    account.synchronise_remote_resources_with_transaction!
     Rails.logger.info 'Finished sync 360 --> yunoo'
   end
 end

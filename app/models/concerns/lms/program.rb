@@ -61,7 +61,7 @@ module Lms
         program = new(
           lms_title: lms_program.name,
           lms_data: lms_program,
-          author_id: find_or_create_author(lms_program)&.id,
+          author_id: find_or_create_author(lms_program, account_id)&.id,
           account_id: account_id
         )
         program.default_lms_image = program.default_image_config
@@ -103,11 +103,11 @@ module Lms
         end
       end
 
-      def find_or_create_author(lms_program)
+      def find_or_create_author(lms_program, account_id)
         author = Author.find_by_email(lms_program.author)
         return author if author
 
-        Author.new(email: lms_program.author).tap do |a|
+        Author.new(email: lms_program.author, account_id: account_id).tap do |a|
           a.save(validate: false)
         end
       end

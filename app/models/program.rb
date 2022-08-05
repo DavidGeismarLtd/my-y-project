@@ -44,7 +44,7 @@ class Program < ApplicationRecord
   include SkillsSupport
 
   acts_as_tenant(:account)
-  store_accessor :lms_data, :name, :elements
+  store_accessor :lms_data, :name, :elements, :_id
   belongs_to :author, optional: true
   belongs_to :account
   has_many :products, as: :learning_item, dependent: :destroy

@@ -22,13 +22,11 @@
 #  invited_by_type              :string
 #  last_name                    :string
 #  learning_360_creation_status :string
-#  lms_data                     :jsonb            not null
 #  lms_email                    :string
 #  provider                     :string
 #  remember_created_at          :datetime
 #  reset_password_sent_at       :datetime
 #  reset_password_token         :string
-#  title                        :string
 #  type                         :string           default("Customer")
 #  uid                          :string
 #  created_at                   :datetime         not null
@@ -36,7 +34,6 @@
 #  account_id                   :bigint
 #  invited_by_id                :bigint
 #  learning_360_id              :string
-#  organization_id              :bigint
 #  stripe_id                    :string
 #
 # Indexes
@@ -47,7 +44,6 @@
 #  index_users_on_invitation_token                   (invitation_token) UNIQUE
 #  index_users_on_invited_by_id                      (invited_by_id)
 #  index_users_on_invited_by_type_and_invited_by_id  (invited_by_type,invited_by_id)
-#  index_users_on_organization_id                    (organization_id)
 #  index_users_on_reset_password_token               (reset_password_token) UNIQUE
 #
 class User < ApplicationRecord

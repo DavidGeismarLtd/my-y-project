@@ -2,35 +2,31 @@
 #
 # Table name: registrations
 #
-#  id                             :bigint           not null, primary key
-#  access_status                  :string
-#  closed_at                      :datetime
-#  granted_at                     :datetime
-#  learning_item_type             :string
-#  revoked_at                     :datetime
-#  created_at                     :datetime
-#  updated_at                     :datetime
-#  account_id                     :bigint           not null
-#  learning_item_id               :bigint
-#  organization_credit_id         :bigint
-#  payment_transaction_id         :bigint
-#  product_id                     :bigint
-#  stripe_revokation_event_id     :bigint
-#  stripe_subscription_id         :string
-#  training_budget_transaction_id :bigint
-#  user_id                        :bigint           not null
+#  id                         :bigint           not null, primary key
+#  access_status              :string
+#  closed_at                  :datetime
+#  granted_at                 :datetime
+#  learning_item_type         :string
+#  revoked_at                 :datetime
+#  created_at                 :datetime
+#  updated_at                 :datetime
+#  account_id                 :bigint           not null
+#  learning_item_id           :bigint
+#  payment_transaction_id     :bigint
+#  product_id                 :bigint
+#  stripe_revokation_event_id :bigint
+#  stripe_subscription_id     :string
+#  user_id                    :bigint           not null
 #
 # Indexes
 #
-#  index_registrations_on_account_id                      (account_id)
-#  index_registrations_on_learning_item                   (learning_item_type,learning_item_id)
-#  index_registrations_on_organization_credit_id          (organization_credit_id)
-#  index_registrations_on_payment_transaction_id          (payment_transaction_id)
-#  index_registrations_on_product_id                      (product_id)
-#  index_registrations_on_stripe_revokation_event_id      (stripe_revokation_event_id)
-#  index_registrations_on_training_budget_transaction_id  (training_budget_transaction_id)
-#  index_registrations_on_user_and_learning_item          (learning_item_type,learning_item_id,user_id) UNIQUE
-#  index_registrations_on_user_id                         (user_id)
+#  index_registrations_on_account_id                  (account_id)
+#  index_registrations_on_learning_item               (learning_item_type,learning_item_id)
+#  index_registrations_on_payment_transaction_id      (payment_transaction_id)
+#  index_registrations_on_product_id                  (product_id)
+#  index_registrations_on_stripe_revokation_event_id  (stripe_revokation_event_id)
+#  index_registrations_on_user_and_learning_item      (learning_item_type,learning_item_id,user_id) UNIQUE
+#  index_registrations_on_user_id                     (user_id)
 #
 # Foreign Keys
 #
