@@ -56,6 +56,24 @@ RSpec.describe LmsItemRegistrationService do
         end
       end
 
+      context 'session end date is passed' do
+        before do
+          allow_any_instance_of(Session).to receive(:fully_booked_on_lms?).and_return(false)
+          allow_any_instance_of(Registration).to receive(:add_user_to_learning_item_on_lms).and_raise(
+            Learning360::ApiResponseError, 'program_session_finished'
+          )
+          allow(RegistrationFailureMailer).to receive(:with).and_return(nil)
+        end
+        it 'calls RegistrationFailureMailer' do
+          expect(RegistrationFailureMailer).to receive(:with)
+            .with(
+              registration: an_instance_of(Registration),
+              failure_reason: 'program_session_finished'
+            )
+          expect { subject }.to raise_error(Learning360::ApiResponseError, 'program_session_finished')
+        end
+      end
+
       context 'product is linked to a program' do
         let(:program) { create(:program, author: author, account: account) }
         let(:product) { create(:product, account: account, learning_item: program) }

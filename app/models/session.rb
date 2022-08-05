@@ -76,6 +76,10 @@ class Session < ApplicationRecord
     Date.today < Date.parse(endDate)
   end
 
+  def passed_end_date?
+    Date.today > Date.parse(endDate)
+  end
+
   def unlimited_user?
     !hasUserLimit
   end

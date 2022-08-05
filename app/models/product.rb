@@ -98,6 +98,15 @@ class Product < ApplicationRecord
     end
   end
 
+  # RAW SQL IF THIS DOESNT WORK
+  def unpublish!
+    Mobility::Backends::ActiveRecord::KeyValue::StringTranslation.where(
+      key: 'publication_status',
+      translatable_type: 'Product',
+      translatable_id: id
+    ).update(value: 'draft')
+  end
+
   def categories_for_gtm
     learning_item.categories_for_gtm
   end

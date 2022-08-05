@@ -5,7 +5,7 @@
 # user is added to sessions and groups and 360Learning
 class LmsItemRegistrationService < ApplicationService
   class FullyBookedSessionError < StandardError; end
-  attr_accessor :user, :learning_item, :product, :payment_transaction
+  attr_accessor :user, :payment_transaction, :product, :learning_item
 
   def initialize(user:, learning_item_global_id:, product_id:, payment_transaction:)
     self.user = user
@@ -20,19 +20,29 @@ class LmsItemRegistrationService < ApplicationService
       create_registration!
     end
   rescue Registrations::FullyBookedSessionError
-    refund_customer
+    refund_customer!
+  rescue Learning360::ApiResponseError => e
+    send_registration_failure_email(e) if e.message == 'program_session_finished'
+    raise e
   end
 
-  protected
+  private
+  def send_registration_failure_email(error)
+    RegistrationFailureMailer.with(
+      registration: registration,
+      failure_reason: error.message
+    )
+  end
 
-  def refund_customer
+  def refund_customer!
     Stripe::RefundProductService.call(
       payment_transaction_id: payment_transaction.id,
-      product_id: registration.product.id,
-      learning_item_global_id: registration.learning_item.to_global_id.to_s,
+      product_id: product.id,
+      learning_item_global_id: learning_item.to_global_id.to_s,
       user_id: user.id
     )
   end
+
 
   def create_registration!
     registration.save!
@@ -67,8 +77,7 @@ class LmsItemRegistrationService < ApplicationService
       account: user.account,
       user: user,
       learning_item: learning_item_for_registration,
-      product: product,
-      payment_transaction: payment_transaction
+      product: product
     }
   end
 

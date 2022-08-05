@@ -30,6 +30,21 @@ require 'rails_helper'
 
 RSpec.describe Product, type: :model do
   let(:account) { create(:account) }
+
+  describe 'unpublish!' do
+    let(:product) do
+      create(:product, :with_program, account: account).tap do |product|
+        product.publication_status_en = 'published'
+        product.save!
+      end
+    end
+
+    it 'unpublishes in english and fr' do
+      product.unpublish!
+      expect(product.reload.publication_status_en).to eq('draft')
+      expect(product.reload.publication_status_fr).to eq('draft')
+    end
+  end
   describe '#yunoo_title' do
     context 'the title is translatable' do
       let(:product) do

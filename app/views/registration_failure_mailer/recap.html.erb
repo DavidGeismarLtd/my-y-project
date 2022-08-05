@@ -1,0 +1,5 @@
+<p><%= I18n.t('mailers.hello', identifier: @account_owner_email) %></p>
+<%= raw I18n.t(
+  "mailers.registration_failure_mailer.recap.#{@failure_reason}.content_html"
+) %>
+<%= signature(@account_owner_email) %>

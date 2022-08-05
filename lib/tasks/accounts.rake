@@ -14,6 +14,26 @@ namespace :accounts do
     end
   end
 
+  desc 'checks if session is finished and cannot be accessed for programs selectable mode unique' do
+    task check_session_finished: :environment do
+      Product
+        .joins(:program)
+        .joins(:account).where(
+          program: { session_subscription_mode: 'unique' },
+          account: { auto_sync: true }
+        ).find_each do |product|
+          if product.open_for_registrations_session.passed_end_date?
+            product.unpublish!
+            ProductLinkedToPassedSessionAlertMailer.with(
+              account_owner: product.account.account_owner,
+              product: product,
+              session: product.open_for_registrations_session
+            )
+          end
+      end
+    end
+  end
+
   desc 'add language if empty available languages'
   task add_default_language: :environment do
     Account.find_each do |account|
