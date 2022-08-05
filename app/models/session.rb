@@ -11,14 +11,16 @@
 #  created_at            :datetime         not null
 #  updated_at            :datetime         not null
 #  account_id            :bigint           not null
+#  lms_id                :string
 #  program_id            :bigint           not null
 #
 # Indexes
 #
-#  index_sessions_on_account_id    (account_id)
-#  index_sessions_on_fully_booked  (fully_booked)
-#  index_sessions_on_lms_data      (lms_data) USING gin
-#  index_sessions_on_program_id    (program_id)
+#  index_sessions_on_account_id             (account_id)
+#  index_sessions_on_fully_booked           (fully_booked)
+#  index_sessions_on_lms_data               (lms_data) USING gin
+#  index_sessions_on_lms_id_and_account_id  (lms_id,account_id)
+#  index_sessions_on_program_id             (program_id)
 #
 # Foreign Keys
 #

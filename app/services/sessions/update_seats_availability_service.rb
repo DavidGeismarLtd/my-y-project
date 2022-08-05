@@ -22,7 +22,7 @@ module Sessions
     protected
 
     def lms_session
-      @lms_session ||= session.get_from_lms
+      @lms_session ||= session.retrieve_from_lms
     end
 
     def lms_learners

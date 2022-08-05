@@ -21,7 +21,7 @@ describe Sessions::UpdateSeatsAvailabilityService do
   end
   context 'without errors' do
     before do
-      allow(session).to receive(:get_from_lms).and_return(
+      allow(session).to receive(:retrieve_from_lms).and_return(
         session_from_lms
       )
       allow(session).to receive(:learners_from_lms).and_return(
@@ -66,7 +66,7 @@ describe Sessions::UpdateSeatsAvailabilityService do
 
   context 'lms session doesnt exist anymore' do
     before do
-      allow(session).to receive(:get_from_lms).and_raise(
+      allow(session).to receive(:retrieve_from_lms).and_raise(
         Learning360::ApiResponseError,
         'programSession_not_found'
       )

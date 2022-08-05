@@ -5,6 +5,7 @@ FactoryBot.define do
     transient do
       account nil
     end
+    lms_id { '5f760c123b0aa8974e155335' }
     author { FactoryBot.build(:author, account: account) }
     session_subscription_mode { 'unique' }
     duration_in_hours { (5..50).to_a.sample }

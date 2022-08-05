@@ -5,6 +5,7 @@
 # Table name: accounts
 #
 #  id                                    :bigint           not null, primary key
+#  auto_sync                             :boolean          default(FALSE)
 #  domain                                :string           default("yunoo.io")
 #  email                                 :string
 #  human_name                            :string
@@ -32,6 +33,7 @@ class Account < ApplicationRecord
     basic
   ].freeze
   MAIN_APP_NAME = 'main_app'
+  include Lms::Resources
   include EditablePageSupport
   belongs_to :account_owner, foreign_key: :account_owner_id, class_name: 'AccountOwner', inverse_of: 'ownable_account',
                              optional: true
@@ -47,6 +49,7 @@ class Account < ApplicationRecord
   has_one :app_style, dependent: :destroy
   has_many :products, dependent: :destroy
   has_many :programs, dependent: :destroy
+  has_many :courses, dependent: :destroy
   has_one :shop, dependent: :destroy
   has_many :authors, dependent: :destroy
   has_many :skills, dependent: :destroy
@@ -71,10 +74,12 @@ class Account < ApplicationRecord
   has_many :managers, dependent: :destroy
   delegate :app_logo, to: :app_style
   has_one :billing_detail, dependent: :destroy
+  scope :auto_sync, -> { where(auto_sync: true) }
   delegate :lms_client, :stripe_account, :maintenance_mode, :maintenance_message, :languages,
            :available_languages_codes, :default_locale, :backoffice_language, :available_languages,
            :guest_checkout, :google_tag_manager_container_id, :send_customer_confirmation_email,
            :active_languages_filter, :active_skills_filter, :active_checkout_types_filter,
+           :learning_company_id, :learning_sso_secret, :learning_api_key,
            to: :global_config
 
   PLANS.each do |plan|
@@ -118,6 +123,10 @@ class Account < ApplicationRecord
 
   def base_account?
     name == Account::MAIN_APP_NAME
+  end
+
+  def sync_with_lms
+    ImportLmsResourcesJob.perform_later(id)
   end
 
   def sso_active?

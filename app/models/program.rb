@@ -21,12 +21,14 @@
 #  updated_at                       :datetime         not null
 #  account_id                       :bigint           not null
 #  author_id                        :bigint
+#  lms_id                           :string
 #
 # Indexes
 #
-#  index_programs_on_account_id  (account_id)
-#  index_programs_on_author_id   (author_id)
-#  index_programs_on_lms_data    (lms_data) USING gin
+#  index_programs_on_account_id             (account_id)
+#  index_programs_on_author_id              (author_id)
+#  index_programs_on_lms_data               (lms_data) USING gin
+#  index_programs_on_lms_id_and_account_id  (lms_id,account_id)
 #
 # Foreign Keys
 #
@@ -42,7 +44,7 @@ class Program < ApplicationRecord
   include SkillsSupport
 
   acts_as_tenant(:account)
-  store_accessor :lms_data, :name, :elements
+  store_accessor :lms_data, :name, :elements, :_id
   belongs_to :author, optional: true
   belongs_to :account
   has_many :products, as: :learning_item, dependent: :destroy

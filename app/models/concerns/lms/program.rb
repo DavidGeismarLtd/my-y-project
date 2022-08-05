@@ -6,7 +6,6 @@ module Lms
   module Program
     BASE_IMG_URL = 'https://app.360learning.com/api/medias/program/template'
     extend ActiveSupport::Concern
-    include Resource
 
     def default_image_config
       dimensions = default_image_dimensions
@@ -20,7 +19,7 @@ module Lms
     end
 
     def default_image_url
-      "#{BASE_IMG_URL}/#{lms_data['_id']}?company=#{::Program.learning_company_id}"
+      "#{BASE_IMG_URL}/#{lms_data['_id']}?company=#{account.learning_company_id}"
     end
 
     def default_image_dimensions
@@ -29,13 +28,20 @@ module Lms
 
     class_methods do
       def import_from_360(account_id = nil)
+        return @remote_programs if @remote_programs.present?
+
         ActsAsTenant.current_tenant = tenant(account_id) if account_id
-        ActsAsTenant.current_tenant
-                    .lms_client
-                    .retrieve_programs
+        @remote_programs = ActsAsTenant.current_tenant
+                                       .lms_client
+                                       .retrieve_programs
+        if @remote_programs.count > PROCESSABLE_REMOTE_PROGRAMS_LIMIT
+          raise ExceededProcessableRemoteProgramsLimit, "#{@remote_programs.count} programs received"
+        end
+
+        @remote_programs
       end
 
-      def create_or_update_from_360(lms_program)
+      def create_or_update_from_360(lms_program, account_id)
         existing_program = find_by_lms_id(lms_program._id)
         if existing_program
           existing_program.assign_attributes(
@@ -47,15 +53,16 @@ module Lms
           create_courses_program(existing_program)
           create_programs_skills(existing_program)
         else
-          create_from_360(lms_program)
+          create_from_360(lms_program, account_id)
         end
       end
 
-      def create_from_360(lms_program)
+      def create_from_360(lms_program, account_id)
         program = new(
           lms_title: lms_program.name,
           lms_data: lms_program,
-          author_id: find_or_create_author(lms_program)&.id
+          author_id: find_or_create_author(lms_program, account_id)&.id,
+          account_id: account_id
         )
         program.default_lms_image = program.default_image_config
         program.save!(context: :import)
@@ -96,11 +103,11 @@ module Lms
         end
       end
 
-      def find_or_create_author(lms_program)
+      def find_or_create_author(lms_program, account_id)
         author = Author.find_by_email(lms_program.author)
         return author if author
 
-        Author.new(email: lms_program.author).tap do |a|
+        Author.new(email: lms_program.author, account_id: account_id).tap do |a|
           a.save(validate: false)
         end
       end

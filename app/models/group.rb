@@ -7,11 +7,13 @@
 #  created_at :datetime         not null
 #  updated_at :datetime         not null
 #  account_id :bigint           not null
+#  lms_id     :string
 #
 # Indexes
 #
-#  index_groups_on_account_id  (account_id)
-#  index_groups_on_lms_data    (lms_data) USING gin
+#  index_groups_on_account_id             (account_id)
+#  index_groups_on_lms_data               (lms_data) USING gin
+#  index_groups_on_lms_id_and_account_id  (lms_id,account_id)
 #
 # Foreign Keys
 #
@@ -22,6 +24,7 @@ class Group < ApplicationRecord
   include Lms::Group
   acts_as_tenant(:account)
   belongs_to :account
+  has_many :group_items, dependent: :destroy
   has_many :products, as: :learning_item, dependent: :destroy
   has_many :registrations, as: :learning_item, dependent: :destroy
   store_accessor :lms_data, :name, :_id, :parent, :public

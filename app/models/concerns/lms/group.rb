@@ -4,7 +4,6 @@ module Lms
   # import/sync methods for groups
   module Group
     extend ActiveSupport::Concern
-    include Resource
     def lms_access_url
       tenant_lms_base_url = ActsAsTenant.current_tenant.global_config.lms_base_url
       lms_base_url = 'https://app.360learning.com/'
@@ -15,18 +14,26 @@ module Lms
 
     class_methods do
       def import_from_360(account_id = nil)
+        return @remote_groups if @remote_groups.present?
+
         ActsAsTenant.current_tenant = tenant(account_id) if account_id
 
-        ActsAsTenant
-          .current_tenant
-          .lms_client
-          .retrieve_groups
+        @remote_groups = ActsAsTenant
+                         .current_tenant
+                         .lms_client
+                         .retrieve_groups
+        if @remote_groups.count > PROCESSABLE_REMOTE_GROUPS_LIMIT
+          raise ExceededProcessableRemoteGroupsLimit, "#{@remote_groups.count} groups received"
+        end
+
+        @remote_groups
       end
 
-      def create_or_update_from_360(lms_group)
+      def create_or_update_from_360(lms_group, account_id)
         find_by_lms_id_and_upsert(
           lms_group._id,
-          lms_data: lms_group
+          lms_data: lms_group,
+          account_id: account_id
         )
       end
 

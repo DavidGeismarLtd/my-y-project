@@ -12,18 +12,26 @@ module Lms
       end
 
       def import_from_360(account_id = nil)
+        return @remote_skills if @remote_skills.present?
+
         ActsAsTenant.current_tenant = tenant(account_id) if account_id
 
-        ActsAsTenant
-          .current_tenant
-          .lms_client
-          .retrieve_skills
+        @remote_skills = ActsAsTenant
+                         .current_tenant
+                         .lms_client
+                         .retrieve_skills
+        if @remote_skills.count > PROCESSABLE_REMOTE_SKILLS_LIMIT
+          raise ExceededProcessableRemoteSkillsLimit, "#{@remote_skills.count} skills received"
+        end
+
+        @remote_skills
       end
 
-      def create_or_update_from_360(lms_skill)
+      def create_or_update_from_360(lms_skill, account_id)
         find_by_lms_id_and_upsert(
           lms_skill._id,
-          lms_data: lms_skill
+          lms_data: lms_skill,
+          account_id: account_id
         )
       end
 
@@ -33,7 +41,8 @@ module Lms
           # we only update yunoo_name on create
           return create(
             attributes.merge(
-              yunoo_name: attributes[:lms_data].name
+              yunoo_name: attributes[:lms_data].name,
+              account_id: attributes[:account_id]
             )
           )
         end
@@ -41,13 +50,6 @@ module Lms
         skill.skip_yunoo_name_validation = true
         skill.update!(attributes)
         skill
-      end
-
-      def find_by_lms_id(lms_skill_id)
-        where(
-          'lms_data @> ?',
-          { _id: lms_skill_id }.to_json
-        ).first
       end
     end
   end
