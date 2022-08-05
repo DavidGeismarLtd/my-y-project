@@ -4,11 +4,11 @@ module Lms
   # import/sync methods for groups
   module Resources
     PROCESSABLE_REMOTE_ITEMS_LIMIT = {
-      skills: 300,
-      groups: 300,
-      courses: 700,
-      programs: 300,
-      sessions: 500
+      skills: 400,
+      groups: 400,
+      courses: 1600,
+      programs: 400,
+      sessions: 700
     }.freeze
 
     REMOTE_RESOURCES = %w[
