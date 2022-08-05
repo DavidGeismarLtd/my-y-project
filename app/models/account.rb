@@ -5,6 +5,7 @@
 # Table name: accounts
 #
 #  id                                    :bigint           not null, primary key
+#  auto_sync                             :boolean          default(FALSE)
 #  domain                                :string           default("yunoo.io")
 #  email                                 :string
 #  human_name                            :string
@@ -73,6 +74,7 @@ class Account < ApplicationRecord
   has_many :managers, dependent: :destroy
   delegate :app_logo, to: :app_style
   has_one :billing_detail, dependent: :destroy
+  scope :auto_sync, -> { where(auto_sync: true) }
   delegate :lms_client, :stripe_account, :maintenance_mode, :maintenance_message, :languages,
            :available_languages_codes, :default_locale, :backoffice_language, :available_languages,
            :guest_checkout, :google_tag_manager_container_id, :send_customer_confirmation_email,

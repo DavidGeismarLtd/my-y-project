@@ -28,6 +28,20 @@ namespace :accounts do
     end
   end
 
+  desc 'add auto_sync to prod accounts'
+  task auto_sync_accounts: :environment do
+    %w[Demo Ecocert koida prestashop thetribe].each do |account_name|
+      Account.find_by_name(account_name).update(auto_sync: true)
+    end
+  end
+
+  desc 'sync all accounts'
+  task sync_accounts: :environment do
+    Benchmark.measure do
+      Account.auto_sync.each(&:synchronise_remote_resources_with_transaction!)
+    end
+  end
+
   task create_main_account: :environment do
     Account.create!(
       subdomain: 'app',
@@ -61,7 +75,6 @@ namespace :accounts do
     main_account.create_page_and_fields
   end
 
-
   task :create_demo_account, %i[subdomain account_owner_email] => [:environment] do |_task, args|
     DemoAccountCreationService.new(
       args[:subdomain],
@@ -86,7 +99,7 @@ namespace :accounts do
     ).perform
   end
 
-  task :migrate_lms_id => [:environment] do |_task, args|
+  task migrate_lms_id: [:environment] do |_task, _args|
     [
       Course,
       Skill,

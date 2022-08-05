@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_07_23_065901) do
+ActiveRecord::Schema.define(version: 2022_08_05_080602) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -31,6 +31,7 @@ ActiveRecord::Schema.define(version: 2022_07_23_065901) do
     t.string "sitemap_url"
     t.string "yunoo_google_tag_manager_container_id"
     t.string "human_name"
+    t.boolean "auto_sync", default: false
     t.index ["account_owner_id"], name: "index_accounts_on_account_owner_id"
     t.index ["subdomain", "domain"], name: "index_accounts_on_subdomain_and_domain", unique: true
   end
