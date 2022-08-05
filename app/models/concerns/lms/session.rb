@@ -13,7 +13,7 @@ module Lms
       "#{lms_base_url}session/#{_id}/home"
     end
 
-    def remote_instance
+    def retrieve_from_lms
       account
         .lms_client
         .get_session(_id)
@@ -26,7 +26,7 @@ module Lms
     end
 
     def fully_booked_on_lms?
-      session_from_lms = remote_instance
+      session_from_lms = retrieve_from_lms
       return false unless session_from_lms.hasUserLimit
 
       return false unless session_from_lms.userLimit
