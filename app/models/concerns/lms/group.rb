@@ -20,7 +20,7 @@ module Lms
         ActsAsTenant
           .current_tenant
           .lms_client
-          .groups
+          .retrieve_groups
       end
 
       def create_or_update_from_360(lms_group)

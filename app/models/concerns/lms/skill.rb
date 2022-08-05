@@ -17,7 +17,7 @@ module Lms
         ActsAsTenant
           .current_tenant
           .lms_client
-          .get_skills
+          .retrieve_skills
       end
 
       def create_or_update_from_360(lms_skill)

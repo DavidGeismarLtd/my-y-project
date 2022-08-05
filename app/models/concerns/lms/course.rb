@@ -12,7 +12,7 @@ module Lms
         ActsAsTenant
           .current_tenant
           .lms_client
-          .get_courses
+          .retrieve_courses
       end
 
       def create_or_update_from_360(lms_course)

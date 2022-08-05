@@ -32,7 +32,7 @@ module Lms
         ActsAsTenant.current_tenant = tenant(account_id) if account_id
         ActsAsTenant.current_tenant
                     .lms_client
-                    .program_templates
+                    .retrieve_programs
       end
 
       def create_or_update_from_360(lms_program)
