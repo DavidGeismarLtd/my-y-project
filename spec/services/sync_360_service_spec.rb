@@ -265,7 +265,7 @@ describe Sync360Service do
     let(:lms_program_templates) do
       build_list(
         :lms_program_template,
-        350
+        800
       )
     end
     before do
@@ -280,7 +280,7 @@ describe Sync360Service do
     let(:lms_skills) do
       build_list(
         :lms_skill,
-        350
+        500
       )
     end
     before do

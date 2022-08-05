@@ -27,7 +27,7 @@ module Lms
         @remote_skills
       end
 
-      def create_or_update_from_360(lms_skill)
+      def create_or_update_from_360(lms_skill, account_id)
         find_by_lms_id_and_upsert(
           lms_skill._id,
           lms_data: lms_skill,

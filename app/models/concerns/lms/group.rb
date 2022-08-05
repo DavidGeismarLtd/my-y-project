@@ -29,7 +29,7 @@ module Lms
         @remote_groups
       end
 
-      def create_or_update_from_360(lms_group)
+      def create_or_update_from_360(lms_group, account_id)
         find_by_lms_id_and_upsert(
           lms_group._id,
           lms_data: lms_group,

@@ -4,7 +4,6 @@ module Lms
   # import/sync methods for groups
   module Course
     extend ActiveSupport::Concern
-    include Resource
     class_methods do
       def import_from_360(account_id = nil)
         return @remote_courses if @remote_courses.present?
@@ -23,7 +22,6 @@ module Lms
         @remote_courses
       end
 
-    class_methods do
       def create_or_update_from_360(lms_course, account_id)
         find_by_lms_id_and_upsert(
           lms_course._id,

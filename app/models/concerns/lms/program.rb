@@ -41,7 +41,7 @@ module Lms
         @remote_programs
       end
 
-      def create_or_update_from_360(lms_program)
+      def create_or_update_from_360(lms_program, account_id)
         existing_program = find_by_lms_id(lms_program._id)
         if existing_program
           existing_program.assign_attributes(
