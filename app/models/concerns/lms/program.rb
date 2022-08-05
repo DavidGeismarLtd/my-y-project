@@ -27,22 +27,11 @@ module Lms
     end
 
     class_methods do
-      def import_from_360(account_id = nil)
-        return @remote_programs if @remote_programs.present?
-
-        ActsAsTenant.current_tenant = tenant(account_id) if account_id
-        @remote_programs = ActsAsTenant.current_tenant
-                                       .lms_client
-                                       .retrieve_programs
-        if @remote_programs.count > PROCESSABLE_REMOTE_PROGRAMS_LIMIT
-          raise ExceededProcessableRemoteProgramsLimit, "#{@remote_programs.count} programs received"
-        end
-
-        @remote_programs
-      end
-
       def create_or_update_from_360(lms_program, account_id)
-        existing_program = find_by_lms_id(lms_program._id)
+        existing_program = find_by(
+          lms_id: lms_program._id,
+          account_id: account_id
+        )
         if existing_program
           existing_program.assign_attributes(
             lms_title: lms_program.name,
@@ -50,8 +39,8 @@ module Lms
             default_lms_image: existing_program.default_image_config
           )
           existing_program.save(validate: false)
-          create_courses_program(existing_program)
-          create_programs_skills(existing_program)
+          create_courses_program(existing_program, account_id)
+          create_programs_skills(existing_program, account_id)
         else
           create_from_360(lms_program, account_id)
         end
@@ -66,16 +55,19 @@ module Lms
         )
         program.default_lms_image = program.default_image_config
         program.save!(context: :import)
-        create_courses_program(program)
-        create_programs_skills(program)
+        create_courses_program(program, account_id)
+        create_programs_skills(program, account_id)
       end
 
-      def create_courses_program(program)
+      def create_courses_program(program, account_id)
         destroy_diff_courses_program(program)
         program.elements.each_with_index do |element, index|
           next unless element['type'] == 'course'
 
-          course = ::Course.find_by_lms_id(element['_id'])
+          course = ::Course.find_by(
+            lms_id: element['_id'],
+            account_id: account_id
+          )
           next unless course
 
           existing_course_program = ::CoursesProgram.find_by(
@@ -94,11 +86,14 @@ module Lms
         end
       end
 
-      def create_programs_skills(program)
+      def create_programs_skills(program, account_id)
         program.lms_data['skills'].each do |skill_id|
           LearningItemsSkill.create(
             learning_item: program,
-            skill: ::Skill.find_by_lms_id(skill_id)
+            skill: ::Skill.find_by(
+              lms_id: skill_id,
+              account_id: account_id
+            )
           )
         end
       end

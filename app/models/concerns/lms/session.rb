@@ -40,7 +40,10 @@ module Lms
 
     class_methods do
       def create_or_update_from_360(lms_session, account_id)
-        existing_sesssion = find_by_lms_id(lms_session._id)
+        existing_sesssion = find_by(
+          lms_id: lms_session._id,
+          account_id: account_id
+        )
         if existing_sesssion
           existing_sesssion.update_attribute('lms_data', lms_session)
         else
@@ -51,7 +54,10 @@ module Lms
       def create_from_360(lms_session, account_id)
         create(
           lms_data: lms_session,
-          program_id: ::Program.find_by_lms_id(lms_session.programTemplate)&.id,
+          program_id: ::Program.find_by(
+            lms_id: lms_session.programTemplate,
+            account_id: account_id
+          )&.id,
           account_id: account_id
         )
       end
