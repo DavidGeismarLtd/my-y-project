@@ -53,6 +53,10 @@ module Stripe
     end
 
     def expanded_checkout_session
+      Rails.logger.info '----------------expanded_checkout_session------------------'
+      Rails.logger.info "checkout_session_params : #{checkout_session_params}"
+      Rails.logger.info "account_id : #{account.stripe_account['id']}"
+      Rails.logger.info '-------------------------------------------------------------'
       @expanded_checkout_session ||= Stripe::Checkout::Session.retrieve(
         checkout_session_params,
         { stripe_account: account.stripe_account['id'] }
