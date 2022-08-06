@@ -55,6 +55,29 @@ RSpec.describe LmsItemRegistrationService do
           subject
         end
       end
+
+      context 'product is linked to a program' do
+        let(:program) { create(:program, author: author, account: account) }
+        let(:product) { create(:product, account: account, learning_item: program) }
+        let!(:open_for_registration_session) do
+          create(
+            :session,
+            account: account,
+            program: program,
+            lms_data: {
+              startDate: 1.day.from_now.iso8601(3),
+              endDate: 2.month.from_now.iso8601(3)
+            }
+          )
+        end
+        it 'creates a new registration with the open for registration session' do
+          allow_any_instance_of(Session).to receive(:fully_booked_on_lms?).and_return(false)
+          subject
+          expect(Registration.last.user.id).to eq(customer.id)
+          expect(Registration.last.session.id).to eq(open_for_registration_session.id)
+          expect(Registration.last.payment_transaction.id).to eq(payment_transaction.id)
+        end
+      end
     end
     context 'learning_item is a group' do
       let(:learning_item) { create(:group, account: account) }
