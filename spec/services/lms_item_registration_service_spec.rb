@@ -16,9 +16,9 @@ RSpec.describe LmsItemRegistrationService do
 
     subject do
       LmsItemRegistrationService.call(
-        user_id: customer.id,
+        user: customer,
         learning_item_global_id: learning_item.to_global_id.to_s,
-        payment_transaction_id: payment_transaction.id,
+        payment_transaction: payment_transaction,
         product_id: product.id
       )
     end

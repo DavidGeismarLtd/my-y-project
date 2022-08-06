@@ -11,7 +11,7 @@ RSpec.describe LmsUserCreationService do
 
     subject do
       LmsUserCreationService.call(
-        user_id: customer.id,
+        user: customer,
         products: products_learning_items,
         locale: locale
       )

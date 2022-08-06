@@ -1,26 +1,28 @@
 class LmsRegistrationService < ApplicationService
+  attr_accessor :user, :products, :locale, :payment_transaction
+
   def initialize(
-    user_id:,
+    user:,
     products:,
     locale:,
-    payment_transaction_id:
+    payment_transaction:
   )
-    @user_id = user_id
-    @products = products
-    @locale = locale
-    @payment_transaction_id = payment_transaction_id
+    self.user = user
+    self.products = products
+    self.locale = locale
+    self.payment_transaction = payment_transaction
   end
 
   def call
     LmsUserCreationService.call(
-      user_id: @user_id,
-      products: @products,
-      locale: @locale
+      user: user,
+      products: products,
+      locale: locale
     )
     HandleProductsService.call(
-      user_id: @user_id,
-      products: @products,
-      payment_transaction_id: @payment_transaction_id
+      user: user,
+      products: products,
+      payment_transaction: payment_transaction
     )
   end
 end

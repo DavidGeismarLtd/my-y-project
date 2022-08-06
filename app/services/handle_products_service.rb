@@ -1,30 +1,38 @@
 class HandleProductsService < ApplicationService
+  attr_accessor :products, :user, :payment_transaction
+
   # products {learning_item_global_id, product_id}
-  def initialize(products:, user_id:, payment_transaction_id:)
-    @user = User.find(user_id)
-    @products = products
-    @payment_transaction_id = payment_transaction_id
+  def initialize(products:, user:, payment_transaction:)
+    self.user = user
+    self.products = products
+    self.payment_transaction = payment_transaction
+    super()
   end
 
   def call
-    @products.each do |product_learning_item|
-      LmsItemRegistrationService.call(
-        user_id: @user.id,
-        learning_item_global_id: product_learning_item[:learning_item_global_id],
-        product_id: product_learning_item[:product_id],
-        payment_transaction_id: @payment_transaction_id
-      )
+    products.each do |product_learning_item|
+      register_user_to_learning_item!(product_learning_item)
+
       product = Product.find(product_learning_item[:product_id])
       next unless product.user_deactivation_period_in_days
 
-      @user.account.lms_client.update_user(
-        @user.learning_360_id,
+      user.account.lms_client.update_user(
+        user.learning_360_id,
         toDeactivateAt: deactivation_date(product)
       )
     end
   end
 
   private
+
+  def register_user_to_learning_item!(product_learning_item)
+    LmsItemRegistrationService.call(
+      user: user,
+      learning_item_global_id: product_learning_item[:learning_item_global_id],
+      product_id: product_learning_item[:product_id],
+      payment_transaction: payment_transaction
+    )
+  end
 
   # def accessible_learning_item
   # end

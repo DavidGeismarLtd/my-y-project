@@ -24,10 +24,10 @@ class OrderFulfillment < ApplicationService
       )
     end
     LmsRegistrationService.call(
-      user_id: @user.id,
+      user: @user,
       products: products,
       locale: user_locale,
-      payment_transaction_id: @payment_transaction.id
+      payment_transaction: @payment_transaction
     )
   end
 

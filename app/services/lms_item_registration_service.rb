@@ -7,9 +7,9 @@ class LmsItemRegistrationService < ApplicationService
   class FullyBookedSessionError < StandardError; end
   attr_accessor :user, :learning_item, :product, :payment_transaction
 
-  def initialize(user_id:, learning_item_global_id:, product_id:, payment_transaction_id:)
-    self.user = User.find(user_id)
-    self.payment_transaction = PaymentTransaction.find_by(id: payment_transaction_id)
+  def initialize(user:, learning_item_global_id:, product_id:, payment_transaction:)
+    self.user = user
+    self.payment_transaction = payment_transaction
     self.product = Product.find(product_id)
     self.learning_item = GlobalID::Locator.locate learning_item_global_id
     super()
