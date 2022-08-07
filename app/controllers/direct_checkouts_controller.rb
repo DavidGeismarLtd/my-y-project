@@ -78,10 +78,10 @@ class DirectCheckoutsController < ApplicationController
 
   def subscribe_user_to_free_product
     LmsRegistrationService.call(
-      user_id: current_user.id,
+      user: current_user,
       locale: I18n.locale,
       products: products,
-      payment_transaction_id: nil
+      payment_transaction: nil
     )
   end
 
