@@ -3,13 +3,15 @@ class RegistrationFailureMailer < ApplicationMailer
   def recap
     @registration = params[:registration]
     @failure_reason = params[:failure_reason]
-    @account = params[:account]
-    @account_owner_email = @account.account_owner.email
+    @account_owner = @registration.account.account_owner
     mail(
       from: 'noreply@yunoo.io',
-      to: @account_owner_email,
-      subject: I18n.t('mailers.registration_failure.subject', product_title: @registration.product.yunoo_title,
-                                                              account_name: @invoice.account.human_name)
+      to: @account_owner.email,
+      subject: I18n.t(
+        'mailers.registration_failure.subject',
+        customer_email: @registration.user.email,
+        learning_item_title: @registration.learning_item.yunoo_title
+      )
     )
   end
 end

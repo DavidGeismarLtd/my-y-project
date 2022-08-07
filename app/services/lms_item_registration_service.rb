@@ -22,7 +22,7 @@ class LmsItemRegistrationService < ApplicationService
   rescue Registrations::FullyBookedSessionError
     refund_customer!
   rescue Learning360::ApiResponseError => e
-    send_registration_failure_email(e) if e.message == 'program_session_finished'
+    send_registration_failure_email(e)
     raise e
   end
 
@@ -32,7 +32,7 @@ class LmsItemRegistrationService < ApplicationService
     RegistrationFailureMailer.with(
       registration: registration,
       failure_reason: error.message
-    )
+    ).recap.deliver
   end
 
   def refund_customer!
@@ -45,7 +45,7 @@ class LmsItemRegistrationService < ApplicationService
   end
 
   def create_registration!
-    raise Learning360::ApiResponseError, 'program_session_finished'
+    # raise Learning360::ApiResponseError, 'program_session_finished'
     registration.save!
     if registration.learning_item.is_a?(Session) && registration.session.fully_booked_on_lms?
       raise Registrations::FullyBookedSessionError.new(
@@ -62,13 +62,22 @@ class LmsItemRegistrationService < ApplicationService
   end
 
   def registration_params
-    unless payment_transaction && payment_transaction.stripe_checkout_session['subscription']
-      return base_registration_params
+    final_registration_params = base_registration_params
+    if payment_transaction
+      final_registration_params.merge!(
+        payment_transaction_id: payment_transaction.id
+      )
     end
+    if paid_subscription?
+      final_registration_params.merge!(
+        stripe_subscription_id: payment_transaction.stripe_checkout_session['subscription']
+      )
+    end
+    final_registration_params
+  end
 
-    base_registration_params.merge(
-      stripe_subscription_id: payment_transaction.stripe_checkout_session['subscription']
-    )
+  def paid_subscription?
+    payment_transaction && payment_transaction.stripe_checkout_session['subscription']
   end
 
   def base_registration_params
