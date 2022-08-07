@@ -80,6 +80,7 @@ namespace :after_production_db_pull do
       product.stripe_product_id = nil
       product.stripe_price_id = nil
       product.save(validate: false)
+    rescue Stripe::InvalidRequestError
     end
   end
 end

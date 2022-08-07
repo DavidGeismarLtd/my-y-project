@@ -39,7 +39,7 @@ module Sessions
     end
 
     def update_from_lms_learners
-      return unless lms_session.userLimit.present?
+      return unless lms_session.hasUserLimit
 
       session.update(
         fully_booked: lms_learners.count >= lms_session.userLimit,
