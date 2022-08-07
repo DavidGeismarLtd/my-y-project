@@ -51,10 +51,10 @@ RSpec.describe OrderFulfillment do
       end
       it 'should call LmsUserCreationService' do
         expect(LmsRegistrationService).to receive(:call).with(
-          user_id: user.id,
+          user: user,
           products: [],
           locale: 'en',
-          payment_transaction_id: payment_transaction.id
+          payment_transaction: payment_transaction
         )
         OrderFulfillment.call(payment_transaction: payment_transaction, user: user)
       end
