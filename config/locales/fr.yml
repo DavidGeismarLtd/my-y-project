@@ -103,6 +103,11 @@ fr:
         didnt_receive_confirmation_instructions?: "Vous n'avez pas reçu de courriel de confirmation?"
         didnt_receive_unlock_instructions?: "Vous n'avez pas reçu de courriel de déverrouillage de votre compte?"
     mailer:
+      registration_failure_mailer:
+        recap:
+          program_session_finished:
+            account_owner:
+              content_html: "La session %{session_details} est terminé. Nous n'avons pas pu réaliser l'inscription de %{user_email}."
       confirmation_instructions:
         subject: '%{account_name} - Instructions de confirmation du compte'
       reset_password_instructions:

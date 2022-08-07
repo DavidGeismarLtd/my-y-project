@@ -18,18 +18,19 @@ namespace :accounts do
     task check_session_finished: :environment do
       Product
         .joins(:program)
+        .joins(:string_translations)
         .joins(:account).where(
           program: { session_subscription_mode: 'unique' },
-          account: { auto_sync: true }
+          account: { auto_sync: true },
+          string_translations: { key: 'publication_status', value: 'published' }
         ).find_each do |product|
-          if product.open_for_registrations_session.passed_end_date?
-            product.unpublish!
-            ProductLinkedToPassedSessionAlertMailer.with(
-              account_owner: product.account.account_owner,
-              product: product,
-              session: product.open_for_registrations_session
-            )
-          end
+        if product.open_for_registrations_session.blank?
+          product.unpublish!
+          ProductWithNoEmptyOpenForRegistrationSessionMailer.with(
+            account_owner: product.account.account_owner,
+            product: product
+          )
+        end
       end
     end
   end

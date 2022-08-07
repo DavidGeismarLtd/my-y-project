@@ -27,6 +27,7 @@ class LmsItemRegistrationService < ApplicationService
   end
 
   private
+
   def send_registration_failure_email(error)
     RegistrationFailureMailer.with(
       registration: registration,
@@ -43,8 +44,8 @@ class LmsItemRegistrationService < ApplicationService
     )
   end
 
-
   def create_registration!
+    raise Learning360::ApiResponseError, 'program_session_finished'
     registration.save!
     if registration.learning_item.is_a?(Session) && registration.session.fully_booked_on_lms?
       raise Registrations::FullyBookedSessionError.new(
