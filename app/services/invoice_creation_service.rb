@@ -1,15 +1,22 @@
 class InvoiceCreationService
   include StripeSupport
-  attr_reader :checkout_session, :shop, :stripe_connected_account_id, :user
+  attr_accessor(
+    :checkout_session,
+    :shop,
+    :stripe_connected_account_id,
+    :user,
+    :account,
+    :payment_transaction
+  )
 
   def initialize(stripe_connected_account_id, payment_transaction_id)
-    @payment_transaction = PaymentTransaction.find(payment_transaction_id)
-    @checkout_session = @payment_transaction.stripe_checkout_session
-    @user = @payment_transaction.user
-    @account = @payment_transaction.account
-    @shop = @payment_transaction.shop
-    @stripe_connected_account_id = stripe_connected_account_id
-    Stripe.api_key = stripe_platform_secret_key(@account)
+    self.payment_transaction = PaymentTransaction.find(payment_transaction_id)
+    self.checkout_session = payment_transaction.stripe_checkout_session
+    self.user = payment_transaction.user
+    self.account = payment_transaction.account
+    self.shop = payment_transaction.shop
+    self.stripe_connected_account_id = stripe_connected_account_id
+    Stripe.api_key = stripe_platform_secret_key(account)
   end
 
   def perform
@@ -23,19 +30,30 @@ class InvoiceCreationService
 
   def create_invoice
     # for address get_stripe customer
-    @invoice = @user.invoices.build(
-      account_id: @account.id,
-      number: @account.billing_detail.next_invoice_number,
-      payment_transaction_id: @payment_transaction.id,
-      from_company_name: @account.billing_detail.company_name,
-      from_company_number: @account.billing_detail.company_number,
-      from_line_1: @account.billing_detail.line_1_address,
-      from_line_2: @account.billing_detail.line_2_address,
-      from_city: @account.billing_detail.city,
-      from_postal_code: @account.billing_detail.postal_code,
-      from_country: @account.billing_detail.country,
-      from_email: @account.billing_detail.email,
-      from_tax_number: @account.billing_detail.tax_number,
+    invoice.save!
+    account.billing_detail.update(
+      current_increment: account.billing_detail.current_increment + 1
+    )
+  end
+
+  def invoice
+    @invoice ||= user.invoices.build(invoice_params)
+  end
+
+  def invoice_params
+    {
+      account_id: account.id,
+      number: account.billing_detail.next_invoice_number,
+      payment_transaction_id: payment_transaction.id,
+      from_company_name: account.billing_detail.company_name,
+      from_company_number: account.billing_detail.company_number,
+      from_line_1: account.billing_detail.line_1_address,
+      from_line_2: account.billing_detail.line_2_address,
+      from_city: account.billing_detail.city,
+      from_postal_code: account.billing_detail.postal_code,
+      from_country: account.billing_detail.country,
+      from_email: account.billing_detail.email,
+      from_tax_number: account.billing_detail.tax_number,
       to_email: stripe_customer['email'],
       to_full_name: stripe_customer['name'],
       to_city: stripe_customer['address']['city'],
@@ -49,11 +67,7 @@ class InvoiceCreationService
       amount_tax_cents: stripe_checkout_session['total_details']['amount_tax'],
       amount_discount_cents: stripe_checkout_session['total_details']['amount_discount'],
       currency: stripe_checkout_session['currency']
-    )
-    @invoice.save!
-    @account.billing_detail.update(
-      current_increment: @account.billing_detail.current_increment + 1
-    )
+    }
   end
 
   def stripe_customer
@@ -79,7 +93,7 @@ class InvoiceCreationService
   end
 
   def create_invoice_item(line_item)
-    @invoice.invoice_items.create!(
+    invoice.invoice_items.create!(
       amount_subtotal_cents: line_item['amount_subtotal'],
       description: line_item['description'],
       currency: line_item['currency'],

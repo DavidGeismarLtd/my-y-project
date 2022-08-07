@@ -17,12 +17,6 @@ RSpec.describe HandleProductsService do
     let(:payment_transaction) do
       create(:payment_transaction, account: account, stripe_event: stripe_event, user: customer, shop: shop)
     end
-    Stripe::Checkout::Session.retrieve(
-      { id: 'cs_live_b1qicMsyzcBiKn4l0B547AcXI9BmvB97BhdNuvXkWsifBW7vWPB2t972nl',
-        expand: %w[line_items.data.price.product customer payment_intent
-                   line_items.data.discounts] }, { stripe_account: 'acct_1JtUdX2HqMLaRN4C' }
-    )
-
     subject do
       HandleProductsService.call(
         user: customer,

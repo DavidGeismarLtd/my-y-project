@@ -10,6 +10,7 @@ RSpec.describe Stripe::CheckoutSessionCompletedService do
       create(
         :shop,
         account: account,
+        current_month_revenue: 100,
         total_revenue: 100
       )
     end
