@@ -41,7 +41,13 @@ RSpec.describe LmsItemRegistrationService do
             allow_any_instance_of(Registration).to receive(:add_user_to_learning_item_on_lms).and_raise(
               Learning360::ApiResponseError, 'program_session_finished'
             )
-            allow(RegistrationFailureMailer).to receive(:with).and_return(nil)
+            allow(RegistrationFailureMailer).to receive(:with).and_return(
+              double(
+                recap: double(
+                  deliver: nil
+                )
+              )
+            )
           end
           it 'calls RegistrationFailureMailer' do
             expect(RegistrationFailureMailer).to receive(:with)
