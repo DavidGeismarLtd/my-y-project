@@ -463,6 +463,13 @@ en:
     thank_you: Thank you
     invoice:
       subject: Your invoice for your training with %{account_name}
+    registration_failure:
+      subject: "Subscription of %{customer_email} for %{learning_item_title} failed"
+      recap:
+        account_owner:
+          content_html: "<p>A subscription could not be placed for the following reason : %{failure_reason}</p>
+            <p>Customer %{customer_email}, who bought product %{product_title} could not be subscribed to %{learning_item_title}</p>
+            <p>For your records, this is the stripe checkout session id : %{stripe_checkout_session_id}"
     order_fulfillment:
       confirm:
         content_html: "<p>Your payment was successfull. We thank you for trusting us in your training.</p>
