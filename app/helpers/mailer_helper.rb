@@ -1,6 +1,7 @@
 module MailerHelper
   CLOUDINARY_LOGO_URL = 'https://res.cloudinary.com/dockcyr0z/image/upload/v1619614019/25t4fafdpl5r4ikk6kdyybsi2pcz.png'.freeze
-  MAILER_SENDER = '<noreply@yunoo.io>'
+  MAILER_FROM = 'noreply@yunoo.io'.freeze
+
   def account_logo(resource)
     styles = resource.account.app_style
     url = if styles&.app_logo&.attached?
@@ -19,7 +20,7 @@ module MailerHelper
   def account_mailer_from(account)
     return "#{account.human_name} #{no_reply_email_sender_account(account)}" if account.human_name.present?
 
-    MAILER_SENDER
+    MAILER_FROM
   end
 
   def signature(resource)
