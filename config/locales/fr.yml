@@ -576,6 +576,10 @@ fr:
   path:
     programs: formations
   mailers:
+    alert_mailer:
+      product_linked_to_passed_session:
+        content_html: "<p>Attention, le produit %{product_title} est lié à une session qui est terminée.</p>
+          <p>Pour éviter que vos clients rencontrent une erreur au moment de l'achat, nous avons dépublié ce produit</p>"
     link: lien
     team_with_name: L’équipe %{account_name}.
     team: L’équipe

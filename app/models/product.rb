@@ -70,6 +70,13 @@ class Product < ApplicationRecord
   scope :with_session, -> { where(item_type: 'Session') }
   scope :with_group, -> { where(item_type: 'Session') }
   scope :with_program, -> { where(item_type: 'Program') }
+  scope :from_auto_sync_accounts, -> { joins(:account).where(account: { auto_sync: true }) }
+  scope :published_in_at_least_one_language, lambda {
+                                               joins(:string_translations).where(string_translations: { key: 'publication_status', value: 'published' })
+                                             }
+  scope :with_program_unique_session_subscription_mode, lambda {
+                                                          joins(:program).where(program: { session_subscription_mode: 'unique' })
+                                                        }
   scope :with_session_future, lambda {
                                 joins(:session).with_session.where('(sessions.lms_data::jsonb->> ?) > ?', 'endDate', Time.now)
                               }
