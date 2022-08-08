@@ -4,6 +4,7 @@ FactoryBot.define do
     stripe_payment_mode { 'test' }
     stripe_account_mode { 'live' }
     subdomain { 'random' }
+    auto_sync { true }
     domain { 'lvh.me' }
     email { Faker::Internet.email }
     trait :with_global_config_en do

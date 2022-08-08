@@ -14,6 +14,12 @@ namespace :accounts do
     end
   end
 
+  desc 'checks if session is finished and cannot be accessed for programs selectable mode unique' do
+    task check_session_finished: :environment do
+      UnpublishProductswithPassedSessionsService.call
+    end
+  end
+
   desc 'add language if empty available languages'
   task add_default_language: :environment do
     Account.find_each do |account|

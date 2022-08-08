@@ -5,7 +5,7 @@
 # user is added to sessions and groups and 360Learning
 class LmsItemRegistrationService < ApplicationService
   class FullyBookedSessionError < StandardError; end
-  attr_accessor :user, :learning_item, :product, :payment_transaction
+  attr_accessor :user, :payment_transaction, :product, :learning_item
 
   def initialize(user:, learning_item_global_id:, product_id:, payment_transaction:)
     self.user = user
@@ -20,21 +20,32 @@ class LmsItemRegistrationService < ApplicationService
       create_registration!
     end
   rescue Registrations::FullyBookedSessionError
-    refund_customer
+    refund_customer!
+  rescue Learning360::ApiResponseError => e
+    send_registration_failure_email(e)
+    raise e
   end
 
-  protected
+  private
 
-  def refund_customer
+  def send_registration_failure_email(error)
+    RegistrationFailureMailer.with(
+      registration: registration,
+      failure_reason: error.message
+    ).recap.deliver
+  end
+
+  def refund_customer!
     Stripe::RefundProductService.call(
       payment_transaction_id: payment_transaction.id,
-      product_id: registration.product.id,
-      learning_item_global_id: registration.learning_item.to_global_id.to_s,
+      product_id: product.id,
+      learning_item_global_id: learning_item.to_global_id.to_s,
       user_id: user.id
     )
   end
 
   def create_registration!
+    # raise Learning360::ApiResponseError, 'program_session_finished'
     registration.save!
     if registration.learning_item.is_a?(Session) && registration.session.fully_booked_on_lms?
       raise Registrations::FullyBookedSessionError.new(
@@ -51,13 +62,22 @@ class LmsItemRegistrationService < ApplicationService
   end
 
   def registration_params
-    unless payment_transaction && payment_transaction.stripe_checkout_session['subscription']
-      return base_registration_params
+    final_registration_params = base_registration_params
+    if payment_transaction
+      final_registration_params.merge!(
+        payment_transaction_id: payment_transaction.id
+      )
     end
+    if paid_subscription?
+      final_registration_params.merge!(
+        stripe_subscription_id: payment_transaction.stripe_checkout_session['subscription']
+      )
+    end
+    final_registration_params
+  end
 
-    base_registration_params.merge(
-      stripe_subscription_id: payment_transaction.stripe_checkout_session['subscription']
-    )
+  def paid_subscription?
+    payment_transaction && payment_transaction.stripe_checkout_session['subscription']
   end
 
   def base_registration_params
@@ -67,8 +87,7 @@ class LmsItemRegistrationService < ApplicationService
       account: user.account,
       user: user,
       learning_item: learning_item_for_registration,
-      product: product,
-      payment_transaction: payment_transaction
+      product: product
     }
   end
 
