@@ -37,7 +37,6 @@ RSpec.describe InvoiceCreationService do
         'locale' => 'fr',
         'object' => 'checkout.session',
         'currency' => 'eur',
-        'customer' => 'cus_Jq4ukyJ9DxFYDe',
         'livemode' => false,
         'metadata' => {
           'shop_id' => '3',
@@ -177,11 +176,10 @@ RSpec.describe InvoiceCreationService do
         tax_exempt: 'none'
       }
     end
-
     subject do
       allow(Stripe::Checkout::Session).to receive(:list_line_items).and_return(line_items)
       allow(Stripe::Customer).to receive(:retrieve).and_return(stripe_customer)
-      InvoiceCreationService.new(
+      InvoiceCreationService.call(
         account.global_config.stripe_account['id'],
         payment_transaction.id
       )
@@ -194,7 +192,7 @@ RSpec.describe InvoiceCreationService do
       let(:current_increment) { 0 }
       it 'create a new invoice with correct data' do
         billing_detail
-        subject.perform
+        subject
         invoice = Invoice.last
         expect(invoice.account).to eq(account)
         expect(invoice.number).to eq('1')
@@ -224,14 +222,14 @@ RSpec.describe InvoiceCreationService do
         let(:current_increment) { 5 }
         it 'updates billing details current_increment' do
           billing_detail
-          subject.perform
+          subject
           expect(billing_detail.reload.current_increment).to eq(6)
         end
       end
 
       it 'creates correct invoice items' do
         billing_detail
-        subject.perform
+        subject
         invoice_item = Invoice.last.invoice_items.first
         expect(invoice_item.description).to eq('Session - 02/09/2021 - 31/12/2021 - Developpement  Apprenez à programmer avec JavaScript')
         expect(invoice_item.amount_subtotal_cents).to eq(4900)

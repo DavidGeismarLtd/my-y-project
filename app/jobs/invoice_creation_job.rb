@@ -3,9 +3,9 @@ class InvoiceCreationJob < ApplicationJob
   sidekiq_options retry: false
 
   def perform(stripe_account_id, payment_transaction_id)
-    InvoiceCreationService.new(
+    InvoiceCreationService.call(
       stripe_account_id,
       payment_transaction_id
-    ).perform
+    )
   end
 end

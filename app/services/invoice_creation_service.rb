@@ -1,4 +1,4 @@
-class InvoiceCreationService
+class InvoiceCreationService < ApplicationService
   include StripeSupport
   attr_accessor(
     :checkout_session,
@@ -19,7 +19,7 @@ class InvoiceCreationService
     Stripe.api_key = stripe_platform_secret_key(account)
   end
 
-  def perform
+  def call
     create_invoice
     create_invoice_items
     PdfCreationService.new(@invoice).perform
