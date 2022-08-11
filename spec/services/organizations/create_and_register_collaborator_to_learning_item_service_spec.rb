@@ -1,85 +1,83 @@
 require 'rails_helper'
 
-RSpec.describe IndividualLearners::CreateAndRegisterCustomerToLearningItemsService do
-  let(:customer_id) { 1 }
+RSpec.describe Organizations::CreateAndRegisterCollaboratorToLearningItemService do
+  let(:account) { create(:account, :with_global_config) }
+  let(:organization) { create(:organization, account: account) }
+  let(:shop) { create(:shop, account: account) }
+  let(:collaborator) { create(:collaborator, account: account) }
   let(:locale) { 'fr' }
-  let(:product_id) { 2 }
-  let(:payment_transaction_id) { 1 }
-  let(:product_learning_items) do
-    [{
-      learning_item_global_id: learning_item_global_id,
-      product_id: product_id
-    }]
+  let(:product) do
+    create(
+      :product,
+      learning_item: learning_item,
+      account: account
+    )
   end
-  let(:learning_item_global_id) { 'gid://yunoo/Program/63' }
-  let(:organization_id) { 1 }
-  let(:group_ids) do
-    [1]
+  let(:program) do
+    create(
+      :program,
+      :with_future_start_date_sessions,
+      account: account
+    )
+  end
+  let(:learning_item) do
+    program.sessions.first
   end
 
   subject do
-    IndividualLearners::CreateAndRegisterCustomerToLearningItemsService.call(
-      customer_id: customer_id,
-      product_learning_items: product_learning_items,
-      payment_transaction_id: payment_transaction_id,
+    Organizations::CreateAndRegisterCollaboratorToLearningItemService.call(
+      organization: organization,
+      collaborator: collaborator,
+      learning_item: learning_item,
+      product: product,
       locale: 'fr'
     )
   end
 
-  def mock_register_collaborator_service
-    allow(IndividualLearners::RegisterCollaboratorToLearningItemService).to receive(:call).with(
-      product_learning_items: product_learning_items,
-      payment_transaction_id: payment_transaction_id
-    ).and_return(nil)
+  def mock_find_group_automation_service
+    allow(FindGroupAutomationsService).to receive(:call).with(
+      [learning_item]
+    ).and_return([])
   end
 
-  def mock_find_group_automation_service(return_value)
-    allow(FindGroupIdsAutomationsService).to receive(:call).with(
-      learning_item_global_ids: ['gid://yunoo/Program/63']
-    ).and_return(return_value)
+  def mock_registration_service
+    allow(Organizations::RegisterCollaboratorToLearningItemService).to receive(:call).with(
+      collaborator: collaborator,
+      learning_item: learning_item,
+      product: product,
+      organization: organization
+    ).and_return(nil)
   end
 
   def mock_lms_user_registration_service
     allow(LmsUserCreationService).to receive(:call).with(
-      user_id: 1,
+      user: collaborator,
       locale: 'fr',
-      group_ids: []
+      groups: []
     ).and_return(nil)
   end
 
-  context 'without groups' do
-    it 'calls LmsUserCreationService' do
-      mock_find_group_automation_service([])
-      mock_register_collaborator_service
-      expect(LmsUserCreationService).to receive(:call).with(
-        user_id: 1,
-        locale: 'fr',
-        group_ids: []
-      ).and_return(nil)
-      subject
-    end
-  end
-
-  context 'with groups' do
-    it 'calls LmsUserCreationService with group params' do
-      mock_find_group_automation_service([1])
-      mock_register_collaborator_service
-      expect(LmsUserCreationService).to receive(:call).with(
-        user_id: 1,
-        group_ids: [1],
-        locale: 'fr'
-      )
-      subject
-    end
-  end
-
-  it 'calls RegisterCustomerToLearningItemsService' do
-    mock_find_group_automation_service([])
+  before do
+    mock_registration_service
     mock_lms_user_registration_service
-    expect(IndividualLearners::RegisterCustomerToLearningItemsService).to receive(:call).with(
-      customer_id: 1,
-      product_learning_items: product_learning_items,
-      payment_transaction_id: payment_transaction_id
+    mock_find_group_automation_service
+  end
+
+  it 'calls LmsUserCreationService' do
+    expect(LmsUserCreationService).to receive(:call).with(
+      user: collaborator,
+      locale: 'fr',
+      groups: []
+    ).and_return(nil)
+    subject
+  end
+
+  it 'calls RegisterCollaboratorToLearningItemService' do
+    expect(Organizations::RegisterCollaboratorToLearningItemService).to receive(:call).with(
+      collaborator: collaborator,
+      learning_item: learning_item,
+      product: product,
+      organization: organization
     ).and_return(nil)
     subject
   end

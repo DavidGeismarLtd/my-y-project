@@ -83,6 +83,10 @@ class Program < ApplicationRecord
     false
   end
 
+  def yunoo_title
+    lms_title
+  end
+
   def categories_for_gtm
     visible_learning_items_skills.map do |program_skill|
       program_skill.skill.yunoo_name

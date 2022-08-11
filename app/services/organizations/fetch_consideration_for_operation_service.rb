@@ -4,11 +4,18 @@ module Organizations
   # either returns true if free prouduct
   # raises an error if no consideration
   class FetchConsiderationForOperationService < ApplicationService
-    def initialize(product_id:, organization_id:, collaborator_id:, learning_item_global_id:)
-      @product_id = product_id
-      @organization_id = organization_id
-      @collaborator_id = collaborator_id
-      @learning_item_global_id = learning_item_global_id
+    attr_accessor(
+      :product,
+      :organization,
+      :collaborator,
+      :learning_item
+    )
+
+    def initialize(product:, organization:, collaborator:, learning_item:)
+      self.product = product
+      self.organization = organization
+      self.collaborator = collaborator
+      self.learning_item = learning_item
       super()
     end
 
@@ -43,9 +50,9 @@ module Organizations
     def valid_organization_credit
       @valid_organization_credit ||= OrganizationCredit.find_by(
         account: organization.account,
-        organization_id: @organization_id,
+        organization: organization,
         status: 'valid',
-        product_id: @product_id
+        product: product
       )
     end
 
@@ -55,22 +62,6 @@ module Organizations
         organization: organization,
         account: organization.account
       )
-    end
-
-    def product
-      @product ||= Product.find(@product_id)
-    end
-
-    def organization
-      @organization = Organization.find(@organization_id)
-    end
-
-    def collaborator
-      @collaborator ||= Collaborator.find(@collaborator_id)
-    end
-
-    def learning_item
-      @learning_item ||= GlobalID::Locator.locate(@learning_item_global_id)
     end
   end
 end

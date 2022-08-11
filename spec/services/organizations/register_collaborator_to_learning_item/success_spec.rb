@@ -1,41 +1,8 @@
 require 'rails_helper'
+require_relative 'shared_context'
 
 RSpec.describe Organizations::RegisterCollaboratorToLearningItemService do
-  let(:account) { create(:account, :with_global_config) }
-  let(:organization) { create(:organization, account: account) }
-  let(:organization_id) { organization.id }
-  let(:collaborator) { create(:collaborator, account: account) }
-  let(:collaborator_id) { collaborator.id }
-  let(:product) { create(:product, account: account) }
-  let(:program) { create(:program, account: account) }
-  let(:product_id) { product.id }
-  let(:learning_item_global_id) { program.to_global_id.to_s }
-  let(:organization_id) { organization.id }
-
-  subject do
-    Organizations::RegisterCollaboratorToLearningItemService.call(
-      organization_id: organization_id,
-      collaborator_id: collaborator_id,
-      product_id: product_id,
-      learning_item_global_id: learning_item_global_id
-    )
-  end
-
-  def mock_add_user_to_learning_item_on_lms
-    allow_any_instance_of(Registration).to receive(:add_user_to_learning_item_on_lms).and_return(nil)
-  end
-
-  def mock_consideration_for_operation_service(return_value)
-    allow(Organizations::FetchConsiderationForOperationService).to receive(:call).with(
-      product_id: product_id,
-      organization_id: organization_id,
-      learning_item_global_id: learning_item_global_id,
-      collaborator_id: collaborator_id
-    ).and_return(
-      return_value
-    )
-  end
-
+  include_context 'register_collaborator_to_learning_item_context'
   context 'when success' do
     before do
       mock_add_user_to_learning_item_on_lms
@@ -98,36 +65,6 @@ RSpec.describe Organizations::RegisterCollaboratorToLearningItemService do
         expect(registration.training_budget_transaction).to eq(nil)
         expect(registration.organization_credit).to eq(nil)
       end
-    end
-  end
-
-  context 'when errors' do
-    context 'ActiveRecord::RecordInvalid' do
-      expect { subject }.to raise_error(
-        RegisterCollaboratorToLearningItemError,
-        I18n.t('errors.unsufficient_credit_or_budget')
-      )
-    end
-
-    context 'Exceptions::FindOrCreateCollaboratorOn360ServiceError' do
-      expect { subject }.to raise_error(
-        RegisterCollaboratorToLearningItemError,
-        I18n.t('errors.unsufficient_credit_or_budget')
-      )
-    end
-
-    context 'Exceptions::InsufficientCreditOrBudgetErrorForOperation' do
-      expect { subject }.to raise_error(
-        RegisterCollaboratorToLearningItemError,
-        I18n.t('errors.unsufficient_credit_or_budget')
-      )
-    end
-
-    context 'Exceptions::RegisterLearnerToLearningItemError' do
-      expect { subject }.to raise_error(
-        RegisterCollaboratorToLearningItemError,
-        I18n.t('errors.unsufficient_credit_or_budget')
-      )
     end
   end
 end

@@ -1,50 +1,60 @@
 module Organizations
   class RegisterCollaboratorToLearningItemsService < ApplicationService
+    attr_accessor(
+      :organization,
+      :organization_owner,
+      :collaborator,
+      :learning_item_global_product_ids,
+      :locale
+    )
+
     # learning_item_global_ids_product_ids
     # ["%{learning_item_global_id}-%{product_id}"]
     def initialize(
-      organization_id:,
-      organization_owner_id:,
-      collaborator_id:, learning_item_global_product_ids:, locale: 'fr'
+      organization:,
+      organization_owner:,
+      collaborator:,
+      learning_item_global_product_ids:,
+      locale: 'fr'
     )
-      @organization_id = organization_id
-      @organization_owner_id = organization_owner_id
-      @collaborator_id = collaborator_id
-      @learning_item_global_product_ids = learning_item_global_product_ids
+      self.organization = organization
+      self.organization_owner = organization_owner
+      self.collaborator = collaborator
+      self.learning_item_global_product_ids = learning_item_global_product_ids
+      self.locale = locale
       super()
     end
 
     def call
-      @errors = []
-      @learning_item_global_product_ids.each do |learning_item_global_ids_product_ids|
+      learning_item_global_product_ids.each do |learning_item_global_ids_product_ids|
         learning_item_global_id, product_id = learning_item_global_ids_product_ids.split('-')
         register_collaborator_to_learning_item(product_id, learning_item_global_id)
       rescue ::Organizations::RegisterCollaboratorToLearningItemError => e
-        @errors.push(e)
+        errors.push(e)
       end
-      send_recap_email if @errors.present?
+      send_recap_email if errors.present?
     end
 
     private
 
+    def errors
+      @errors ||= []
+    end
+
     def register_collaborator_to_learning_item(product_id, learning_item_global_id)
       CreateAndRegisterCollaboratorToLearningItemService.call(
-        organization_id: @organization_id,
-        collaborator_id: @collaborator_id,
-        product_id: product_id,
-        learning_item_global_id: learning_item_global_id
+        organization: organization,
+        collaborator: collaborator,
+        product: Product.find(product_id),
+        learning_item: GlobalID::Locator.locate(learning_item_global_id)
       )
     end
 
     def send_recap_email
-      Organizations::RegisterCollaboratorsMailer.with(
+      RegisterCollaboratorsMailer.with(
         organization_owner: organization_owner,
-        errors: @errors
+        errors: errors
       ).recap.deliver
-    end
-
-    def organization_owner
-      @organization_owner ||= User.find(@organization_owner_id)
     end
   end
 end

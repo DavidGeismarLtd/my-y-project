@@ -15,7 +15,7 @@ module Organizations
         organization_owner.skip_password_validation = true
         organization_owner.invite!
         organization.update!(
-          organization_owner_id: @organization_owner.id
+          organization_owner_id: organization_owner.id
         )
       end
     end

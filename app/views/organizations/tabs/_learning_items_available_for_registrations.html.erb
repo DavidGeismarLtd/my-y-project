@@ -33,7 +33,7 @@
                   ) %>
               <% end %>
               <%# accessible products %>
-              <% @product_credit_counts.each do |product, credit_count| %>
+              <% product_credit_counts.each do |product, credit_count| %>
                   <%= render(
                     "/organizations/rows/#{product.learning_item_type.underscore}",
                     product: product,

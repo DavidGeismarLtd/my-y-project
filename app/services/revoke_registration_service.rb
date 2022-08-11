@@ -1,40 +1,51 @@
 class RevokeRegistrationService < ApplicationService
-  def initialize(stripe_subscription_id, stripe_event_id)
-    @stripe_subscription_id = stripe_subscription_id
+  attr_accessor :stripe_subscription_id, :stripe_event
 
-    @stripe_event_id = stripe_event_id
+  def initialize(stripe_subscription_id, stripe_event_id)
+    self.stripe_subscription_id = stripe_subscription_id
+    self.stripe_event = StripeEvent.find(stripe_event_id)
+    super()
   end
 
   def call
-    if b2c_registration
-      b2c_registration.revoke_access!
-
-      b2c_registration.update(
-        stripe_revokation_event_id: stripe_event.id
-      )
-    end
-
-    if b2b_registrations.present?
-      b2b_registrations.each do |b2b_registration|
-        b2b_registration.revoke_access!
-        b2b_registration.update(
-          stripe_revokation_event_id: stripe_event.id
-        )
-        PaymentRegistration.find_by(
-          "stripe_checkout_session ->> 'subscription' = '#{@stripe_subscription_id}'"
-        ).organization_credits.update_all(
-          status: 'used',
-          revoked_at: Time.now
-        )
-      end
-    end
+    revoke_b2c_registration if b2c_registration
+    revoke_b2b_registrations if b2b_registrations.present?
   end
 
-  private
+  protected
+
+  def revoke_b2b_registrations
+    b2b_registrations.each(&:revoke_b2b_registration)
+  end
+
+  def revoke_b2b_registration(b2b_registration)
+    b2b_registration.revoke_access!
+    b2b_registration.update(
+      stripe_revokation_event_id: stripe_event.id
+    )
+    use_organization_credits
+  end
+
+  def use_organization_credits
+    PaymentRegistration.find_by(
+      "stripe_checkout_session ->> 'subscription' = '#{stripe_subscription_id}'"
+    ).organization_credits.update_all(
+      status: 'used',
+      revoked_at: Time.now
+    )
+  end
+
+  def revoke_b2c_registration
+    b2c_registration.revoke_access!
+
+    b2c_registration.update(
+      stripe_revokation_event_id: stripe_event.id
+    )
+  end
 
   def b2c_registration
     @b2c_registration ||= Registration.find_by(
-      stripe_subscription_id: @stripe_subscription_id
+      stripe_subscription_id: stripe_subscription_id
     )
   end
 
@@ -42,12 +53,8 @@ class RevokeRegistrationService < ApplicationService
     @b2b_registrations ||= Registration
                            .joins(organization_credit: :payment_transaction)
                            .where(
-                             "payment_transactions.stripe_checkout_session ->> 'subscription' = '#{@stripe_subscription_id}'"
+                             "payment_transactions.stripe_checkout_session ->> 'subscription' = '#{stripe_subscription_id}'"
                            )
-  end
-
-  def stripe_event
-    @stripe_event ||= StripeEvent.find(@stripe_event_id)
   end
 end
 

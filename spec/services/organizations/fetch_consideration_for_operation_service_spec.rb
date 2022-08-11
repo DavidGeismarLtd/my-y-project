@@ -3,20 +3,16 @@ require 'rails_helper'
 RSpec.describe Organizations::FetchConsiderationForOperationService do
   let(:account) { create(:account, :with_global_config) }
   let(:product) { create(:product, account: account, price_cents: product_price_cents) }
-  let(:product_id) { product.id }
   let(:organization) { create(:organization, account: account) }
-  let(:organization_id) { organization.id }
   let(:collaborator) { create(:collaborator, account: account) }
-  let(:collaborator_id) { collaborator.id }
   let(:program) { create(:program, account: account) }
-  let(:learning_item_global_id) { program.to_global_id }
 
   subject do
     Organizations::FetchConsiderationForOperationService.call(
-      organization_id: organization_id,
-      collaborator_id: collaborator_id,
-      product_id: product_id,
-      learning_item_global_id: learning_item_global_id
+      organization: organization,
+      collaborator: collaborator,
+      product: product,
+      learning_item: program
     )
   end
 
@@ -42,8 +38,8 @@ RSpec.describe Organizations::FetchConsiderationForOperationService do
       it 'returns a training budget negative training budget transaction' do
         result_training_budget_transaction = subject[:training_budget_transaction]
         expect(result_training_budget_transaction.total_cents).to eq(-100)
-        expect(result_training_budget_transaction.account_id).to eq(account.id)
-        expect(result_training_budget_transaction.organization_id).to eq(organization_id)
+        expect(result_training_budget_transaction.account).to eq(account)
+        expect(result_training_budget_transaction.organization).to eq(organization)
         # remove currency
       end
     end

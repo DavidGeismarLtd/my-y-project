@@ -2,7 +2,7 @@ class OrganizationsController < ApplicationController
   include Organizations::RegisterCollaboratorJobs
   include CheckoutSupport
   after_action :verify_authorized
-  helper_method :organization
+  helper_method :organization, :product_credit_counts
 
   def new
     @organization_form = OrganizationForm.new
@@ -27,15 +27,32 @@ class OrganizationsController < ApplicationController
     authorize organization
     @import_employees = Collaborator::Import.new
     @valid_credits = organization.valid_credits
+    # Product
+    #   .left_joins(:organization_credits)
+    #   .where(
+    #     organization_credits: {
+    #       id: @organization.valid_credits.select(:id)
+    #     }
+    #   ).or(
+    #     Product
+    #       .left_joins(:organization_credits)
+    #       .where(
+    #         organization_credits: {
+    #           id: nil
+    #         }
+    #       )
+    #     ).group(:id).count
     # @product_credit_counts = Product
     #   .publication_status_published
     #   .left_outer_joins(:organization_credits)
     #   .where(organization_credits: { status: 'valid'})
     #   .group('organization')
     #   binding.pry
-    @product_credit_counts = @valid_credits
-                             .joins(left_outer_join_product_on_organization_credit)
-                             .group(:product).count
+
+    # @product_credit_counts =
+    # @product_credit_counts = @valid_credits
+    #                          .joins(left_outer_join_product_on_organization_credit)
+    #                          .group(:product).count
   end
 
   def left_outer_join_product_on_organization_credit
@@ -80,6 +97,20 @@ class OrganizationsController < ApplicationController
 
   private
 
+  def product_credit_counts
+    @product_credit_counts ||= Product
+                               .includes(:organization_credits)
+                               .published_in_at_least_one_language
+                               .each_with_object({}) do |product, hash|
+      hash[product] = product
+                      .organization_credits
+                      .where(
+                        organization_id: organization.id,
+                        status: 'valid'
+                      ).count
+    end
+  end
+
   def stripe_session
     Organizations::CreateStripeCheckoutSessionForBudgetSupplementService.call(
       organization_id: organization.id,
@@ -90,7 +121,7 @@ class OrganizationsController < ApplicationController
   end
 
   def organization
-    organization ||= Organization.find(params[:id] || params[:organization_id])
+    @organization ||= Organization.find(params[:id] || params[:organization_id])
   end
 
   def collaborator_import_param
@@ -104,9 +135,9 @@ class OrganizationsController < ApplicationController
         :name,
         :phone,
         :learners_count,
-        :organization_owner_first_name,
-        :organization_owner_last_name,
-        :organization_owner_email
+        :first_name,
+        :last_name,
+        :email
       )
   end
 end

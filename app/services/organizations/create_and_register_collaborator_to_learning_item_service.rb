@@ -1,47 +1,48 @@
 module Organizations
   class CreateAndRegisterCollaboratorToLearningItemService < ApplicationService
-    def initialize(organization_id:, collaborator_id:, product_id:, learning_item_global_id:, locale: 'fr')
-      @organization_id = organization_id
-      @collaborator_id = collaborator_id
-      @product_id = product_id
-      @learning_item_global_id = learning_item_global_id
-      @locale = locale
-      @product_learning_item = [{
-        learning_item_global_id: learning_item_global_id,
-        product_id: product_id
-      }]
+    attr_accessor(
+      :organization,
+      :collaborator,
+      :product,
+      :learning_item,
+      :locale
+    )
+
+    def initialize(organization:, collaborator:, product:, learning_item:, locale: 'fr')
+      self.organization = organization
+      self.collaborator = collaborator
+      self.product = product
+      self.learning_item = learning_item
+      self.locale = locale
+      super()
     end
 
     def call
-      ::LmsUserCreationService.call(
-        user_id: @collaborator_id,
-        group_ids: group_ids,
-        locale: @locale
-      )
-      RegisterCollaboratorToLearningItemService.call(
-        learning_item_global_id: @learning_item_global_id,
-        product_id: @product_id,
-        collaborator_id: @collaborator_id,
-        organization_id: @organization_id
-      )
+      create_collaborator!
+      register_collaborator_to_learning_item!
     end
 
     private
 
-    def group_ids
-      @group_ids ||= FindGroupIdsAutomationsService.call(learning_item_global_ids: [@learning_item_global_id])
+    def create_collaborator!
+      ::LmsUserCreationService.call(
+        user: collaborator,
+        groups: groups,
+        locale: locale
+      )
     end
 
-    def collaborator
-      @collaborator ||= Collaborator.find(@collaborator_id)
+    def register_collaborator_to_learning_item!
+      RegisterCollaboratorToLearningItemService.call(
+        learning_item: learning_item,
+        product: product,
+        collaborator: collaborator,
+        organization: organization
+      )
     end
 
-    def learning_item
-      @learning_item ||= GlobalID::Locator.locate(@learning_item_global_id)
-    end
-
-    def product
-      @product ||= Product.find(@product_id)
+    def groups
+      @groups ||= FindGroupAutomationsService.call([learning_item])
     end
   end
 end

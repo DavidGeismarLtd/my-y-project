@@ -1,39 +1,49 @@
+# frozen_string_literal: true
+
 module IndividualLearners
-  # product_learning_items = { product_id:, learning_item_id:}
+  # products_learning_items = { product_id:, learning_item_id:}
   class CreateAndRegisterCustomerToLearningItemsService < ApplicationService
-    def initialize(
-      customer_id:,
-      product_learning_items:,
-      locale:,
-      payment_transaction_id:
+    attr_accessor(
+      :customer,
+      :products_learning_items,
+      :locale,
+      :payment_transaction
     )
-      @customer_id = customer_id
-      @product_learning_items = product_learning_items
-      @locale = locale
-      @payment_transaction_id = payment_transaction_id
+
+    def initialize(
+      customer:,
+      products_learning_items:,
+      payment_transaction:,
+      locale: 'fr'
+    )
+      self.customer = customer
+      self.products_learning_items = products_learning_items
+      self.locale = locale
+      self.payment_transaction = payment_transaction
+      super()
     end
 
     def call
       LmsUserCreationService.call(
-        user_id: @customer_id,
-        group_ids: group_ids,
-        locale: @locale
+        user: customer,
+        groups: groups,
+        locale: locale
       )
       RegisterCustomerToLearningItemsService.call(
-        customer_id: @customer_id,
-        product_learning_items: @product_learning_items,
-        payment_transaction_id: @payment_transaction_id
+        customer: customer,
+        products_learning_items: products_learning_items,
+        payment_transaction: payment_transaction
       )
     end
 
     private
 
-    def group_ids
-      @group_ids ||= FindGroupIdsAutomationsService.call(learning_item_global_ids: learning_item_global_ids)
+    def groups
+      @groups ||= FindGroupAutomationsService.call(learning_items)
     end
 
-    def learning_item_global_ids
-      @product_learning_items.pluck(:learning_item_global_id)
+    def learning_items
+      GlobalID::Locator.locate_many products_learning_items.pluck(:learning_item_global_id)
     end
   end
 end

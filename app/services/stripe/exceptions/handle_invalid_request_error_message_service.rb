@@ -1,10 +1,11 @@
 module Stripe
   module Exceptions
     class HandleInvalidRequestErrorMessageService < ApplicationService
-      attr_reader :message
+      attr_accessor :message
 
       def initialize(message)
-        @message = message
+        self.message = message
+        super()
       end
 
       def call

@@ -17,12 +17,13 @@ class InvoiceCreationService < ApplicationService
     self.shop = payment_transaction.shop
     self.stripe_connected_account_id = stripe_connected_account_id
     Stripe.api_key = stripe_platform_secret_key(account)
+    super()
   end
 
   def call
     create_invoice
     create_invoice_items
-    PdfCreationService.new(@invoice).perform
+    PdfCreationService.call(@invoice)
     OrderFulfillmentMailer.with(invoice: @invoice).confirm.deliver
   end
 

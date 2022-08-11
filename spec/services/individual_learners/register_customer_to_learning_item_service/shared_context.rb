@@ -5,18 +5,16 @@ RSpec.shared_context 'lms_item_registration_shared_context', shared_context: :me
   let(:customer) { create(:user, :customer, account: account) }
   let(:product) { create(:product, account: account, learning_item: learning_item) }
   let(:stripe_event) { create(:stripe_event, account: account) }
-  let(:payment_transaction) do
-    create(:payment_transaction, account: account, stripe_event: stripe_event, user: customer, shop: shop)
-  end
   let(:user_locale) { :en }
+  let(:payment_transaction) { nil }
   let(:program) { create(:program, account: account) }
 
   subject do
-    LmsItemRegistrationService.call(
-      user: customer,
-      learning_item_global_id: learning_item.to_global_id.to_s,
+    IndividualLearners::RegisterCustomerToLearningItemService.call(
+      customer: customer,
+      learning_item: learning_item,
       payment_transaction: payment_transaction,
-      product_id: product.id
+      product: product
     )
   end
   before do

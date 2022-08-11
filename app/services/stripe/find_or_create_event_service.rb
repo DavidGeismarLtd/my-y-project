@@ -2,11 +2,12 @@ module Stripe
   class EventAlreadyProcessedError < StandardError; end
 
   class FindOrCreateEventService < ApplicationService
-    attr_reader :webhook_event, :account
+    attr_accessor :webhook_event, :account
 
     def initialize(webhook_event:, account:)
-      @webhook_event = webhook_event
-      @account = account
+      self.webhook_event = webhook_event
+      self.account = account
+      super()
     end
 
     def call

@@ -2,11 +2,13 @@
 
 module Organizations
   class RegisterCollaboratorToLearningItemService < ApplicationService
-    def initialize(collaborator_id:, learning_item_global_id:, product_id:, organization_id:)
-      @collaborator_id = collaborator_id
-      @learning_item_global_id = learning_item_global_id
-      @product_id = product_id
-      @organization_id = organization_id
+    attr_accessor :collaborator, :learning_item, :product, :organization
+
+    def initialize(collaborator:, learning_item:, product:, organization:)
+      self.collaborator = collaborator
+      self.learning_item = learning_item
+      self.product = product
+      self.organization = organization
       super()
     end
 
@@ -51,22 +53,6 @@ module Organizations
       )
     end
 
-    def organization
-      @organization ||= Organization.find(@organization_id)
-    end
-
-    def product
-      @product ||= Product.find(@product_id)
-    end
-
-    def collaborator
-      @collaborator ||= User.find(@collaborator_id)
-    end
-
-    def learning_item
-      @learning_item ||= GlobalID::Locator.locate @learning_item_global_id
-    end
-
     def registration_params
       {
         account: collaborator.account,
@@ -80,10 +66,10 @@ module Organizations
 
     def consideration_for_operation
       FetchConsiderationForOperationService.call(
-        product_id: @product_id,
-        organization_id: @organization_id,
-        learning_item_global_id: @learning_item_global_id,
-        collaborator_id: @collaborator_id
+        product: product,
+        organization: organization,
+        learning_item: learning_item,
+        collaborator: collaborator
       )
     end
   end

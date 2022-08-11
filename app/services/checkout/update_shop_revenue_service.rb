@@ -3,7 +3,7 @@ module Checkout
     attr_accessor :checkout_session
 
     def initialize(checkout_session)
-      @checkout_session = checkout_session
+      self.checkout_session = checkout_session
     end
 
     def call

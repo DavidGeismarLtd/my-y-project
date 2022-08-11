@@ -35,6 +35,13 @@ module Organizations
     end
 
     def call
+      create_collaborator!
+      update_collaborator_details_on_lms! if organization.create_collaborator_on_lms_from_import
+    end
+
+    private
+
+    def create_collaborator!
       if collaborator_in_organization?
 
         raise ExistingCollabatorError,
@@ -42,16 +49,14 @@ module Organizations
       end
       collaborator.skip_password_validation = true
       add_collaborator_to_organization!
+    end
 
-      return unless organization.create_collaborator_on_lms_from_import
-
+    def update_collaborator_details_on_lms!
       # setting automatic deletion
       update_automatic_deletion_on_lms if raw_data['automatic_deletion']
       # custom fields
       create_user_custom_fields_on_lms if valid_custom_fields.present?
     end
-
-    private
 
     def add_collaborator_to_organization!
       # creating collaborator on lms

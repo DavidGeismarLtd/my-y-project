@@ -1,11 +1,12 @@
 # ensures that it is the stripe webhook that emitted the event
 module Stripe
   class ConstructEventService < ApplicationService
-    attr_reader :request, :account
+    attr_accessor :request, :account
 
     def initialize(request:, account:)
-      @request = request
-      @account = account
+      self.request = request
+      self.account = account
+      super()
     end
 
     def call

@@ -1,13 +1,15 @@
 class LmsUserCreationService < ApplicationService
   attr_accessor :user, :groups, :locale
+
   def initialize(user:, locale:, groups: [])
     self.user = user
     self.groups = groups
     self.locale = locale
+    super()
   end
 
   def call
-    return user.add_to_groups_on_360(@groups) if user.learning_360_id && groups.present?
+    return user.add_to_groups_on_360(groups) if user.learning_360_id && groups.present?
 
     return if user.learning_360_id
 
@@ -15,11 +17,6 @@ class LmsUserCreationService < ApplicationService
   end
 
   private
-
-  def groups
-    # check if this render an array
-    @groups ||= Group.find(@group_ids)
-  end
 
   def user_attributes
     {

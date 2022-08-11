@@ -3,17 +3,12 @@ require 'rails_helper'
 RSpec.describe Organizations::RegisterCollaboratorToLearningItemsService do
   let(:account) { create(:account, :with_global_config) }
   let(:organization) { create(:organization, account: account) }
-  let(:organization_id) { organization.id }
   let(:organization_owner) { create(:organization_owner, account: account) }
-  let(:organization_owner_id) { organization_owner.id }
   let(:collaborator) { create(:collaborator, account: account) }
-  let(:collaborator_id) { collaborator.id }
   let(:product1) { create(:product, account: account) }
   let(:product2) { create(:product, account: account) }
   let(:program1) { create(:program, account: account) }
   let(:program2) { create(:program, account: account) }
-  let(:product_id) { product.id }
-  let(:organization_id) { organization.id }
   let(:learning_item_global_product_ids) do
     [
       "#{program1.to_global_id}-#{product1.id}"
@@ -21,9 +16,9 @@ RSpec.describe Organizations::RegisterCollaboratorToLearningItemsService do
   end
   subject do
     Organizations::RegisterCollaboratorToLearningItemsService.call(
-      organization_id: organization_id,
-      collaborator_id: collaborator_id,
-      organization_owner_id: organization_owner_id,
+      organization: organization,
+      collaborator: collaborator,
+      organization_owner: organization_owner,
       learning_item_global_product_ids: learning_item_global_product_ids
     )
   end
@@ -34,10 +29,10 @@ RSpec.describe Organizations::RegisterCollaboratorToLearningItemsService do
         expect(
           Organizations::CreateAndRegisterCollaboratorToLearningItemService
         ).to receive(:call).with({
-                                   organization_id: organization_id,
-                                   collaborator_id: collaborator_id,
-                                   product_id: product1.id.to_s,
-                                   learning_item_global_id: program1.to_global_id.to_s
+                                   organization: organization,
+                                   collaborator: collaborator,
+                                   product: product1,
+                                   learning_item: program1
                                  }).once
         subject
       end
@@ -70,6 +65,14 @@ RSpec.describe Organizations::RegisterCollaboratorToLearningItemsService do
           Organizations::CreateAndRegisterCollaboratorToLearningItemService
         ).to receive(:call)
           .and_raise(error)
+
+        allow(Organizations::RegisterCollaboratorsMailer).to receive(:with).and_return(
+          double(
+            recap: double(
+              deliver: nil
+            )
+          )
+        )
 
         expect(Organizations::RegisterCollaboratorsMailer).to receive(:with).with(
           organization_owner: organization_owner,

@@ -18,6 +18,7 @@ module StripeWebhooks
     skip_before_action :set_locale, raise: false
 
     def create
+      binding.pry
       return render status: 200, json: {} unless SUPPORTED_EVENTS.include?(payload[:type])
 
       handle_event!
@@ -51,12 +52,12 @@ module StripeWebhooks
     end
 
     def handle_subscription_deleted
-      if payload_object[:object] == 'subscription' && payload_object[:canceled_at]
-        RevokeRegistrationJob.perform_later(
-          payload_object[:id],
-          @stripe_event.id
-        )
-      end
+      return unless payload_object[:object] == 'subscription' && payload_object[:canceled_at]
+
+      RevokeRegistrationJob.perform_later(
+        payload_object[:id],
+        @stripe_event.id
+      )
     end
 
     def handle_checkout_session_completed

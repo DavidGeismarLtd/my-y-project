@@ -1,21 +1,25 @@
+# frozen_string_literal: true
+
 module IndividualLearners
   class RegisterCustomerToLearningItemsService < ApplicationService
+    attr_accessor :products_learning_items, :customer, :payment_transaction, :organization_credit
+
     # products {learning_item_global_id, product_id}
-    def initialize(product_learning_items:, customer_id:, payment_transaction_id:)
-      @customer_id = customer_id
-      @product_learning_items = product_learning_items
-      @payment_transaction_id = payment_transaction_id
+    def initialize(products_learning_items:, customer:, payment_transaction: nil, organization_credit: nil)
+      self.customer = customer
+      self.products_learning_items = products_learning_items
+      self.payment_transaction = payment_transaction
+      self.organization_credit = organization_credit
+      super()
     end
 
     def call
-      @product_learning_items.each do |product_learning_item|
+      products_learning_items.each do |product_learning_item|
         product = Product.find(product_learning_item[:product_id])
-        RegisterCustomerToLearningItemService.call(
-          customer_id: customer.id,
-          learning_item_global_id: product_learning_item[:learning_item_global_id],
-          product_id: product_learning_item[:product_id],
-          payment_transaction_id: @payment_transaction_id
-        )
+        learning_item = GlobalID::Locator.locate product_learning_item[:learning_item_global_id]
+        register_user_to_learning_item!(product, learning_item)
+
+        product = Product.find(product_learning_item[:product_id])
         next unless product.user_deactivation_period_in_days
 
         customer.account.lms_client.update_user(
@@ -27,8 +31,14 @@ module IndividualLearners
 
     private
 
-    def customer
-      @customer ||= Customer.find(@customer_id)
+    def register_user_to_learning_item!(product, learning_item)
+      RegisterCustomerToLearningItemService.call(
+        customer: customer,
+        learning_item: learning_item,
+        product: product,
+        payment_transaction: payment_transaction,
+        organization_credit: organization_credit
+      )
     end
 
     def deactivation_date(product)

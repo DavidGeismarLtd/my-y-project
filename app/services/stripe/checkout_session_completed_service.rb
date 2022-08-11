@@ -9,54 +9,69 @@ module Stripe
       payment_intent
       line_items.data.discounts
     ].freeze
-    attr_accessor :checkout_session, :account, :stripe_event
+    attr_accessor(
+      :checkout_session,
+      :account,
+      :stripe_event,
+      :organization_id,
+      :requested_budget,
+      :shop,
+      :checkout_kind,
+      :customer
+    )
 
     def initialize(checkout_session:, stripe_event:, account:)
       self.checkout_session = checkout_session
       self.stripe_event = stripe_event
       self.account = account
+      self.organization_id = checkout_session.metadata[:organization_id]
+      self.requested_budget = checkout_session.metadata[:requested_budget].to_i
+      self.shop = account.shop
+      self.checkout_kind = checkout_session.metadata[:kind]
+      self.customer = ::User.find(checkout_session.metadata[:user_id])
       super()
     end
 
     def call
-      update_shop_revenue unless PaymentTransaction.find_by(
-        stripe_checkout_session_id: expanded_checkout_session['id']
-      )
+      update_shop_revenue unless payment_transaction_already_processed?
       if checkout_kind == 'budget_addition'
-        TrainingBudgetTransaction.create!(
-          account: @account,
-          organization_id: organization_id,
-          payment_transaction: payment_transaction,
-          total_cents: requested_budget
-        )
+        create_budget_transaction!
       else
-        OrderFulfillment.call(
-          payment_transaction: payment_transaction,
-          user: user
-        )
+        fullfil_order
       end
+
       Rails.logger.info 'CheckoutSessionCompletedService success'
     end
 
     private
 
+    def payment_transaction_already_processed?
+      PaymentTransaction.find_by(
+        stripe_checkout_session_id: expanded_checkout_session['id']
+      )
+    end
+
+    def fullfil_order
+      OrderFulfillment.call(
+        payment_transaction: payment_transaction,
+        user: customer
+      )
+    end
+
     def update_shop_revenue
-      current_shop.update_revenue(
+      shop.update_revenue(
         expanded_checkout_session.amount_total,
         expanded_checkout_session.payment_intent.application_fee_amount
       )
     end
-    
-    def organization_id
-      @organization_id ||= checkout_session.metadata[:organization_id]
-    end
 
-    def requested_budget
-      @requested_budget ||= checkout_session.metadata[:requested_budget].to_i
-    end
-
-    def current_shop
-      @current_shop ||= account.shop
+    def create_budget_transaction!
+      TrainingBudgetTransaction.create!(
+        account: account,
+        organization_id: organization_id,
+        payment_transaction: payment_transaction,
+        total_cents: requested_budget
+      )
     end
 
     def payment_transaction
@@ -65,7 +80,7 @@ module Stripe
       ) do |pt|
         pt.account = account
         pt.user = customer
-        pt.shop = account.shop
+        pt.shop = shop
         pt.amount = expanded_checkout_session.amount_total
         pt.application_fee_amount = expanded_checkout_session.payment_intent.application_fee_amount
         pt.stripe_payment_intent = expanded_checkout_session.payment_intent
@@ -74,19 +89,7 @@ module Stripe
       end
     end
 
-    def user
-      @user ||= ::User.find(checkout_session.metadata[:user_id])
-    end
-
-    def checkout_kind
-      checkout_session.metadata[:kind]
-    end
-
     def expanded_checkout_session
-      Rails.logger.info '----------------expanded_checkout_session------------------'
-      Rails.logger.info "checkout_session_params : #{checkout_session_params}"
-      Rails.logger.info "account_id : #{account.stripe_account['id']}"
-      Rails.logger.info '-------------------------------------------------------------'
       @expanded_checkout_session ||= Stripe::Checkout::Session.retrieve(
         checkout_session_params,
         { stripe_account: account.stripe_account['id'] }

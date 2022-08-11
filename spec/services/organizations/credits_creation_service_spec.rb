@@ -22,10 +22,10 @@ RSpec.describe Organizations::CreditsCreationService do
   let(:locale) { 'fr' }
   subject do
     Organizations::CreditsCreationService.call(
-      organization_owner_id: organization_owner.id,
+      organization_owner: organization_owner,
       products_learning_items: products_learning_items,
       locale: locale,
-      payment_transaction_id: payment_transaction.id
+      payment_transaction: payment_transaction
     )
   end
   context 'with one product_learning_item quantity 1' do

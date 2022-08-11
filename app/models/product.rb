@@ -73,7 +73,13 @@ class Product < ApplicationRecord
   scope :with_program, -> { where(item_type: 'Program') }
   scope :from_auto_sync_accounts, -> { joins(:account).where(account: { auto_sync: true }) }
   scope :published_in_at_least_one_language, lambda {
-                                               joins(:string_translations).where(string_translations: { key: 'publication_status', value: 'published' })
+                                               joins(:string_translations)
+                                                 .where(
+                                                   string_translations: {
+                                                     key: 'publication_status',
+                                                     value: 'published'
+                                                   }
+                                                 )
                                              }
   scope :with_program_unique_session_subscription_mode, lambda {
                                                           joins(:program).where(program: { session_subscription_mode: 'unique' })

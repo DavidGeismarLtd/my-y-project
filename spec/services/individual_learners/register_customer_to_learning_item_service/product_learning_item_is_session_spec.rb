@@ -1,20 +1,23 @@
 require 'rails_helper'
 require_relative 'shared_context'
 
-RSpec.describe LmsItemRegistrationService do
+RSpec.describe IndividualLearners::RegisterCustomerToLearningItemService do
   include_context 'lms_item_registration_shared_context'
   describe '.call' do
     context 'learning_item is a session' do
       let(:author) { create(:author, account: account) }
       let(:program) { create(:program, author: author, account: account) }
       let(:learning_item) { create(:session, account: account, program: program) }
-
-      it 'creates a new registration' do
-        allow_any_instance_of(Session).to receive(:fully_booked_on_lms?).and_return(false)
-        subject
-        expect(Registration.last.user.id).to eq(customer.id)
-        expect(Registration.last.session.id).to eq(learning_item.id)
-        expect(Registration.last.payment_transaction.id).to eq(payment_transaction.id)
+      context 'session has availabilities' do
+        before do
+          allow_any_instance_of(Session).to receive(:fully_booked_on_lms?).and_return(false)
+        end
+        it 'creates a new registration' do
+          subject
+          expect(Registration.last.user.id).to eq(customer.id)
+          expect(Registration.last.session.id).to eq(learning_item.id)
+          expect(Registration.last.payment_transaction).to eq(nil)
+        end
       end
 
       context 'session is fully booked' do
@@ -25,10 +28,10 @@ RSpec.describe LmsItemRegistrationService do
         it 'calls Stripe RefundProductService' do
           expect(Stripe::RefundProductService).to receive(:call)
             .with(
-              product_id: product.id,
-              learning_item_global_id: learning_item.to_global_id.to_s,
-              user_id: customer.id,
-              payment_transaction_id: payment_transaction.id
+              product: product,
+              learning_item: learning_item,
+              user: customer,
+              payment_transaction: payment_transaction
             )
           subject
         end
@@ -79,7 +82,7 @@ RSpec.describe LmsItemRegistrationService do
           subject
           expect(Registration.last.user.id).to eq(customer.id)
           expect(Registration.last.session.id).to eq(open_for_registration_session.id)
-          expect(Registration.last.payment_transaction.id).to eq(payment_transaction.id)
+          expect(Registration.last.payment_transaction).to eq(nil)
         end
       end
     end

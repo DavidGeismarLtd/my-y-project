@@ -1,74 +1,128 @@
 # frozen_string_literal: true
 
+# Post successfull checkout
+# user is created on 360Learning
+# user is added to sessions and groups and 360Learning
 module IndividualLearners
-  # Post successfull checkout
-  # user is created on 360Learning
-  # user is added to sessions and groups and 360Learning
   class RegisterCustomerToLearningItemService < ApplicationService
-    # include ActiveModel::Model
-    # attr_accessor :user_id, :learning_item_global_id, :product_id, :payment_transaction_id, :organization_credit_id
+    class FullyBookedSessionError < StandardError; end
+    attr_accessor :customer, :payment_transaction, :product, :learning_item, :organization_credit
 
-    def initialize(customer_id:, learning_item_global_id:, product_id:, payment_transaction_id:)
-      @customer_id = customer_id
-      @learning_item_global_id = learning_item_global_id
-      @product_id = product_id
-      @payment_transaction_id = payment_transaction_id
+    def initialize(
+      customer:,
+      learning_item:,
+      product:,
+      payment_transaction: nil,
+      organization_credit: nil
+    )
+      self.customer = customer
+      self.payment_transaction = payment_transaction
+      self.organization_credit = organization_credit
+      self.product = product
+      self.learning_item = learning_item
+      super()
     end
-    # def save
-    #   process!
-    #   errors.none?
-    # end
 
     def call
       ActiveRecord::Base.transaction do
-        registration = Registration.new(
-          registration_params
-        )
-        registration.access_status = 'granted'
-        registration.granted_at = DateTime.now
-        registration.save!
-        registration.add_user_to_learning_item_on_lms
+        create_registration!
       end
-      # rescue StandardError => error
-      #   errors.add(:base, "Failed to register #{user.full_name} to #{learning_item.title} - #{error.message}")
+    rescue Registrations::FullyBookedSessionError
+      refund_customer!
+    rescue Learning360::ApiResponseError => e
+      send_registration_failure_email(e)
+      raise e
     end
 
     private
 
-    def product
-      @product ||= Product.find(@product_id)
+    def send_registration_failure_email(error)
+      RegistrationFailureMailer.with(
+        registration: registration,
+        failure_reason: error.message
+      ).recap.deliver
     end
 
-    def customer
-      @customer ||= Customer.find(@customer_id)
+    def refund_customer!
+      Stripe::RefundProductService.call(
+        payment_transaction: payment_transaction,
+        product: product,
+        learning_item: learning_item,
+        user: customer
+      )
     end
 
-    def payment_transaction
-      @payment_transaction ||= PaymentTransaction.find_by(id: @payment_transaction_id)
+    def create_registration!
+      registration.save!
+      if registration.learning_item.is_a?(Session) && registration.session.fully_booked_on_lms?
+        raise Registrations::FullyBookedSessionError.new(
+          registration: registration
+        )
+      end
+      update_organization_credit if valid_organization_credit
+      registration.add_user_to_learning_item_on_lms
     end
 
-    def learning_item
-      @learning_item ||= GlobalID::Locator.locate @learning_item_global_id
+    def update_organization_credit
+      valid_organization_credit.update(
+        status: 'used',
+        used_at: Time.now
+      )
+    end
+
+    def registration
+      @registration ||= Registration.new(
+        registration_params
+      )
+    end
+
+    def valid_organization_credit
+      @valid_organization_credit ||= OrganizationCredit.find_by(id: @organization_credit_id)
     end
 
     def registration_params
-      if payment_transaction&.stripe_checkout_session.try(:[], 'subscription')
-        return base_registration_params.merge(
-          stripe_subscription_id: payment_transaction.stripe_checkout_session['subscription']
-        )
-      end
+      @registration_params = base_registration_params
+      merge_payment_transaction_params! if payment_transaction
+      merge_subscription_params! if paid_subscription?
+      @registration_params
+    end
 
-      base_registration_params
+    def merge_payment_transaction_params!
+      @registration_params.merge!(
+        payment_transaction_id: payment_transaction.id
+      )
+    end
+
+    def merge_subscription_params!
+      @registration_params.merge!(
+        stripe_subscription_id: payment_transaction.stripe_checkout_session['subscription']
+      )
+    end
+
+    def paid_subscription?
+      payment_transaction && payment_transaction.stripe_checkout_session['subscription']
     end
 
     def base_registration_params
       {
+        access_status: 'granted',
+        granted_at: DateTime.now,
         account: customer.account,
         user: customer,
-        learning_item: learning_item,
-        product: product,
-        payment_transaction: payment_transaction
+        learning_item: learning_item_for_registration,
+        organization_credit: organization_credit,
+        product: product
       }
+    end
+
+    # if product is linked to a program we fetch
+    # the most recent open_for_registration_session
+    def learning_item_for_registration
+      if product&.program&.session_subscription_mode_unique?
+        product.program.open_for_registrations_session
+      else
+        learning_item
+      end
     end
   end
 end
