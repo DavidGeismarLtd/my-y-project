@@ -11,7 +11,16 @@ module OrganizationHelper
       collaborators.map do |registration|
         "<li style='color: white'>#{registration.user.full_name} - #{registration.user.email}</li>"
       end.join(', ')
+    end
+  end
 
+  def row_button_type(organization, product)
+    # si credit/or budget -> enroll_button
+    # else buy_credits button
+    if organization.can_spend_on_product(product)
+      'enroll_button'
+    else
+      'buy_credit'
     end
   end
 

@@ -1,13 +1,14 @@
 module Organizations
   module Rows
     class ProgramPresenter
-      def initialize(learning_item:, form:, collaborator:, product:, credit_count:, enroll_button:, free:)
+      def initialize(learning_item:, form:, collaborator:, product:, credit_count:, enroll_button:, free:, button_type:)
         @learning_item = learning_item
         @form = form
         @collaborator = collaborator
         @product = product
         @credit_count = credit_count
         @enroll_button = enroll_button
+        @button_type = button_type
         @free = free
       end
 

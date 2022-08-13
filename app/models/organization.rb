@@ -58,6 +58,16 @@ class Organization < ApplicationRecord
     training_budget_transactions.sum(:total_cents)
   end
 
+  def can_spend_on_product(product)
+    return true if product.stripe_checkout_mode_free?
+
+    valid_credit_for_product_count = valid_credits_for(product).count
+
+    return true unless valid_credit_for_product_count.zero?
+
+    training_budget_total_cents >= product.price_cents
+  end
+
   def training_budget_total
     training_budget_total_cents / 100.0
   end

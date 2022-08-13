@@ -22,9 +22,11 @@
   <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
     <%= render 'organizations/rows/product/skills', product: product %>
   </td>
-  <% if enroll_button %>
+  <% if  button_type == "enroll" %>
     <td class='px-2'>
       <%= render 'organizations/rows/product/enroll_collaborators_button', product: product, learning_item: learning_item, organization_id: params[:id] %>
     </td>
+  <% elsif button_type == "buy_credits" %>
+    <%= link_to 'buy credits', product_path(product) %>
   <% end %>
 </tr>

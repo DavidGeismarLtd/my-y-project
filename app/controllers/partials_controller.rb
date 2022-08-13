@@ -1,5 +1,6 @@
 class PartialsController < ApplicationController
-  helper_method :future_sessions_with_available_seats, :product, :collaborators, :product, :learning_item, :organization
+  helper_method :future_sessions_with_available_seats, :product, :collaborators, :product, :learning_item,
+                :organization, :product_credit_counts
   # no problem because only post / no get
   skip_before_action :verify_authenticity_token
   skip_before_action :authenticate_user!
@@ -10,7 +11,6 @@ class PartialsController < ApplicationController
   def enroll_collaborator_to_learning_items_modal
     @collaborator = Collaborator.find(params[:collaborator_id])
     @valid_credits = organization.valid_credits
-    @product_credit_counts = @valid_credits.group(:product).count
   end
 
   def collaborators
@@ -25,6 +25,10 @@ class PartialsController < ApplicationController
   end
 
   private
+
+  def product_credit_counts
+    @valid_credits.group(:product).count
+  end
 
   def future_sessions_with_available_seats
     @future_sessions_with_available_seats ||= program.sessions_with_future_end_date.available_seats

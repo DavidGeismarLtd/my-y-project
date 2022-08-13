@@ -13,6 +13,7 @@
                     learning_item: product.learning_item,
                     credit_count: credit_budget_info_on_product(organization, product),
                     form: false,
+                    button_type: row_button_type(organization, product),
                     enroll_button: true,
                     collaborator: nil,
                     free: product.stripe_checkout_mode_free?
@@ -27,6 +28,7 @@
                     learning_item: product.learning_item,
                     form: false,
                     collaborator: nil,
+                    button_type: row_button_type(organization, product),
                     enroll_button: true,
                     free: true,
                     credit_count: nil
@@ -40,6 +42,7 @@
                     learning_item: product.learning_item,
                     form: false,
                     collaborator: nil,
+                    button_type: row_button_type(organization, product),
                     enroll_button: true,
                     credit_count: credit_count,
                     free: false
