@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_08_06_070819) do
+ActiveRecord::Schema.define(version: 2022_08_14_132040) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -169,7 +169,7 @@ ActiveRecord::Schema.define(version: 2022_08_06_070819) do
     t.string "lms_id"
     t.index ["account_id"], name: "index_courses_on_account_id"
     t.index ["lms_data"], name: "index_courses_on_lms_data", using: :gin
-    t.index ["lms_id", "account_id"], name: "index_courses_on_lms_id_and_account_id"
+    t.index ["lms_id", "account_id"], name: "index_courses_on_lms_id_and_account_id", unique: true
   end
 
   create_table "courses_programs", force: :cascade do |t|
@@ -265,7 +265,7 @@ ActiveRecord::Schema.define(version: 2022_08_06_070819) do
     t.string "lms_id"
     t.index ["account_id"], name: "index_groups_on_account_id"
     t.index ["lms_data"], name: "index_groups_on_lms_data", using: :gin
-    t.index ["lms_id", "account_id"], name: "index_groups_on_lms_id_and_account_id"
+    t.index ["lms_id", "account_id"], name: "index_groups_on_lms_id_and_account_id", unique: true
   end
 
   create_table "invoice_items", force: :cascade do |t|
@@ -501,7 +501,7 @@ ActiveRecord::Schema.define(version: 2022_08_06_070819) do
     t.index ["account_id"], name: "index_programs_on_account_id"
     t.index ["author_id"], name: "index_programs_on_author_id"
     t.index ["lms_data"], name: "index_programs_on_lms_data", using: :gin
-    t.index ["lms_id", "account_id"], name: "index_programs_on_lms_id_and_account_id"
+    t.index ["lms_id", "account_id"], name: "index_programs_on_lms_id_and_account_id", unique: true
   end
 
   create_table "recommendable_products_recommended_products", force: :cascade do |t|
@@ -563,7 +563,7 @@ ActiveRecord::Schema.define(version: 2022_08_06_070819) do
     t.index ["account_id"], name: "index_sessions_on_account_id"
     t.index ["fully_booked"], name: "index_sessions_on_fully_booked"
     t.index ["lms_data"], name: "index_sessions_on_lms_data", using: :gin
-    t.index ["lms_id", "account_id"], name: "index_sessions_on_lms_id_and_account_id"
+    t.index ["lms_id", "account_id"], name: "index_sessions_on_lms_id_and_account_id", unique: true
     t.index ["program_id"], name: "index_sessions_on_program_id"
   end
 
@@ -590,7 +590,7 @@ ActiveRecord::Schema.define(version: 2022_08_06_070819) do
     t.string "lms_id"
     t.index ["account_id"], name: "index_skills_on_account_id"
     t.index ["lms_data"], name: "index_skills_on_lms_data", using: :gin
-    t.index ["lms_id", "account_id"], name: "index_skills_on_lms_id_and_account_id"
+    t.index ["lms_id", "account_id"], name: "index_skills_on_lms_id_and_account_id", unique: true
     t.index ["slug", "account_id"], name: "index_skills_on_slug_and_account_id", unique: true
     t.index ["yunoo_name", "account_id"], name: "index_skills_on_yunoo_name_and_account_id", unique: true
   end

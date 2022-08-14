@@ -22,7 +22,8 @@ module Lms
           return create!(
             attributes.merge(
               yunoo_title: attributes[:lms_data].name,
-              account_id: attributes[:account_id]
+              account_id: attributes[:account_id],
+              lms_id: lms_id
             )
           )
         end

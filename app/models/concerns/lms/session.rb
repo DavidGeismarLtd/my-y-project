@@ -53,6 +53,7 @@ module Lms
 
       def create_from_360(lms_session, account_id)
         create(
+          lms_id: lms_session._id,
           lms_data: lms_session,
           program_id: ::Program.find_by(
             lms_id: lms_session.programTemplate,

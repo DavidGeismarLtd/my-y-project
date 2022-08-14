@@ -13,7 +13,7 @@
 #
 #  index_groups_on_account_id             (account_id)
 #  index_groups_on_lms_data               (lms_data) USING gin
-#  index_groups_on_lms_id_and_account_id  (lms_id,account_id)
+#  index_groups_on_lms_id_and_account_id  (lms_id,account_id) UNIQUE
 #
 # Foreign Keys
 #
@@ -27,6 +27,7 @@ class Group < ApplicationRecord
   has_many :group_items, dependent: :destroy
   has_many :products, as: :learning_item, dependent: :destroy
   has_many :registrations, as: :learning_item, dependent: :destroy
+  validates :lms_id, presence: true, uniqueness: { scope: :account_id }
   store_accessor :lms_data, :name, :_id, :parent, :public
 
   def fully_booked_on_lms?

@@ -22,6 +22,7 @@ module Lms
           # we only update yunoo_name on create
           return create(
             attributes.merge(
+              lms_id: lms_id,
               yunoo_name: attributes[:lms_data].name,
               account_id: attributes[:account_id]
             )

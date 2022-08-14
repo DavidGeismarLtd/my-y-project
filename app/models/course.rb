@@ -15,7 +15,7 @@
 #
 #  index_courses_on_account_id             (account_id)
 #  index_courses_on_lms_data               (lms_data) USING gin
-#  index_courses_on_lms_id_and_account_id  (lms_id,account_id)
+#  index_courses_on_lms_id_and_account_id  (lms_id,account_id) UNIQUE
 #
 class Course < ApplicationRecord
   include Lms::Course
@@ -29,6 +29,7 @@ class Course < ApplicationRecord
                                                        }
   validates_with EmbeddedVideoValidator
   validates :preview_video_url, format: { without: /\s/ }, allow_blank: true
+  validates :lms_id, uniqueness: { scope: :account_id }
   has_many :courses_programs, dependent: :destroy
   has_many :programs, through: :courses_programs
   store_accessor :lms_data, :name, :_id

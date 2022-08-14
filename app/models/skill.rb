@@ -16,7 +16,7 @@
 #
 #  index_skills_on_account_id                 (account_id)
 #  index_skills_on_lms_data                   (lms_data) USING gin
-#  index_skills_on_lms_id_and_account_id      (lms_id,account_id)
+#  index_skills_on_lms_id_and_account_id      (lms_id,account_id) UNIQUE
 #  index_skills_on_slug_and_account_id        (slug,account_id) UNIQUE
 #  index_skills_on_yunoo_name_and_account_id  (yunoo_name,account_id) UNIQUE
 #
@@ -38,6 +38,7 @@ class Skill < ApplicationRecord
   store_accessor :lms_data, :_id, :name, :author, :isMain
   validates_length_of :yunoo_name, maximum: 14, allow_blank: true, on: :update, unless: :skip_yunoo_name_validation
   validates :yunoo_name, uniqueness: { scope: :account_id }
+  validates :lms_id, presence: true, uniqueness: { scope: :account_id }
   friendly_id :yunoo_name, use: :scoped, scope: :account_id
   scope :most_used_in_published_programs, lambda { |limit, tenant|
                                             where(

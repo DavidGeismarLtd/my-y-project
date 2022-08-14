@@ -28,7 +28,7 @@
 #  index_programs_on_account_id             (account_id)
 #  index_programs_on_author_id              (author_id)
 #  index_programs_on_lms_data               (lms_data) USING gin
-#  index_programs_on_lms_id_and_account_id  (lms_id,account_id)
+#  index_programs_on_lms_id_and_account_id  (lms_id,account_id) UNIQUE
 #
 # Foreign Keys
 #
@@ -77,6 +77,7 @@ class Program < ApplicationRecord
   validates_numericality_of :duration_in_hours, greater_than_or_equal_to: 0, allow_blank: true
   validates_numericality_of :duration_in_minutes, greater_than_or_equal_to: 0, less_than_or_equal_to: 60,
                                                   alow_blank: true
+  validates :lms_id, presence: true, uniqueness: { scope: :account_id }
 
   def fully_booked_on_lms?
     false

@@ -28,7 +28,7 @@
 #  index_programs_on_account_id             (account_id)
 #  index_programs_on_author_id              (author_id)
 #  index_programs_on_lms_data               (lms_data) USING gin
-#  index_programs_on_lms_id_and_account_id  (lms_id,account_id)
+#  index_programs_on_lms_id_and_account_id  (lms_id,account_id) UNIQUE
 #
 # Foreign Keys
 #

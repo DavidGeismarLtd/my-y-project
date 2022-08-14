@@ -17,6 +17,7 @@ module Lms
         find_by_lms_id_and_upsert(
           lms_group._id,
           lms_data: lms_group,
+          lms_id: lms_group._id,
           account_id: account_id
         )
       end

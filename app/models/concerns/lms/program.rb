@@ -48,6 +48,7 @@ module Lms
 
       def create_from_360(lms_program, account_id)
         program = new(
+          lms_id: lms_program._id,
           lms_title: lms_program.name,
           lms_data: lms_program,
           author_id: find_or_create_author(lms_program, account_id)&.id,

@@ -19,7 +19,7 @@
 #  index_sessions_on_account_id             (account_id)
 #  index_sessions_on_fully_booked           (fully_booked)
 #  index_sessions_on_lms_data               (lms_data) USING gin
-#  index_sessions_on_lms_id_and_account_id  (lms_id,account_id)
+#  index_sessions_on_lms_id_and_account_id  (lms_id,account_id) UNIQUE
 #  index_sessions_on_program_id             (program_id)
 #
 # Foreign Keys
@@ -55,6 +55,8 @@ class Session < ApplicationRecord
   scope :fully_booked, -> { where(fully_booked: true) }
   scope :open_for_new_registrations, -> { future_start_date }
   delegate :image_cover, :description, :skills, to: :program
+
+  validates :lms_id, presence: true, uniqueness: { scope: :account_id }
 
   def yunoo_title
     <<~YUNOO_TITLE
