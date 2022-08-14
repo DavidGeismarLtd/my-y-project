@@ -12,11 +12,11 @@ module Lms
     }.freeze
 
     REMOTE_RESOURCES = %w[
-      session
-      group
-      skill
-      program
       course
+      skill
+      group
+      program
+      session
     ].freeze
     # FIXME, you should have only one limit error and have the class as data
     class ExceededProcessableRemoteSkillsLimit < StandardError; end
