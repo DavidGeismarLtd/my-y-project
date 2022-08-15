@@ -92,6 +92,7 @@ module Lms
         program.lms_data['skills'].each do |skill_id|
           LearningItemsSkill.create(
             learning_item: program,
+            account_id: account_id,
             skill: ::Skill.find_by(
               lms_id: skill_id,
               account_id: account_id

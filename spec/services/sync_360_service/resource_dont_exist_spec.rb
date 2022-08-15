@@ -17,6 +17,12 @@ describe Sync360Service do
     it 'creates courses' do
     end
 
+    it 'creates a skill' do
+    end
+
+    it 'associates a skill to a learning item' do
+    end
+
     it 'associates courses to programs' do
     end
 
