@@ -434,7 +434,6 @@ fr:
       user_deactivation_period_in_days: Désactivation de l'utilisateur après n jours
       price: Prix (en unité)
       deprecated: Obsolète
-      price_without_tax_cents: Prix HT (en centimes)
       price_cents: Prix TTC (en centimes)
       price_currency: Devise
       stripe_checkout_mode: Modèle économique
@@ -442,6 +441,11 @@ fr:
       stripe_payment_modes:
         live: production
         test: test
+      price_without_tax_cents: Prix HT (en centimes)
+      display_price_kind: Affichage prix
+      display_price_kinds:
+        price_with_tax:  Prix TTC
+        price_without_tax: Prix HT
       price_recurring_intervals:
         day: Jour
         week: Semaine

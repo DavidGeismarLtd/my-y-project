@@ -346,6 +346,12 @@ en:
       name: Name
       learner_full_name: Full name
     product:
+      learning_item: Related Lms Object
+      price_without_tax_cents: Price without tax (in cents)
+      display_price_kind: Display price
+      display_price_kinds:
+        price_with_tax:  Price with tax
+        price_without_tax: Price without tax
       course_program_pdf: Training program (PDF)
       prerequisites: Prerequisites
       main_video: Main video (youtube or vimeo)

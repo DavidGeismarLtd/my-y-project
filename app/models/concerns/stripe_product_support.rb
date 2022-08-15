@@ -44,7 +44,8 @@ module StripeProductSupport
   end
 
   def any_price_attributes_changed?
-    saved_change_to_price_cents? ||
+    saved_change_to_price_without_tax_cents ||
+      saved_change_to_price_cents? ||
       saved_change_to_price_recurring_interval? ||
       saved_change_to_stripe_checkout_mode?
   end
@@ -84,8 +85,14 @@ module StripeProductSupport
       unit_amount: price_cents,
       currency: account.shop.currency,
       product: stripe_product_id,
-      tax_behavior: 'inclusive'
+      tax_behavior: tax_behavior
     }
+  end
+
+  def tax_behavior
+    return 'exclusive' if price_without_tax_cents.positive?
+
+    'inclusive'
   end
 
   def subscription_stripe_price_params
