@@ -82,7 +82,8 @@ module Lms
           ::CoursesProgram.create(
             position: index,
             course_id: course.id,
-            program_id: program.id
+            program_id: program.id,
+            account_id: account_id
           )
         end
       end

@@ -14,6 +14,12 @@ describe Sync360Service do
       expect(Program.first.lms_data['_id']).to eq '5f58f89755fcd368997fbcf9'
     end
 
+    it 'creates courses' do
+    end
+
+    it 'associates courses to programs' do
+    end
+
     it 'creates an author' do
       expect(Author.first.email).to eq 'test_author@gmail.com'
     end
