@@ -18,7 +18,6 @@ module StripeWebhooks
     skip_before_action :set_locale, raise: false
 
     def create
-      binding.pry
       return render status: 200, json: {} unless SUPPORTED_EVENTS.include?(payload[:type])
 
       handle_event!

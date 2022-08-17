@@ -13,7 +13,7 @@ module IndividualLearners
     def initialize(
       customer:,
       products_learning_items:,
-      payment_transaction:,
+      payment_transaction: nil,
       locale: 'fr'
     )
       self.customer = customer

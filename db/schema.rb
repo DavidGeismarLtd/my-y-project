@@ -525,6 +525,9 @@ ActiveRecord::Schema.define(version: 2022_08_14_141559) do
     t.string "stripe_product_name"
     t.string "stripe_product_description"
     t.integer "ranking_percentage"
+    t.string "display_price_kind"
+    t.integer "price_without_tax_cents", default: 0, null: false
+    t.string "price_without_tax_currency", default: "EUR", null: false
     t.index ["account_id"], name: "index_products_on_account_id"
   end
 

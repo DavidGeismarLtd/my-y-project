@@ -69,7 +69,7 @@ class DirectCheckoutsController < ApplicationController
     @current_learning_item_id ||= checkout_params.first[:learning_item_global_id]
   end
 
-  def product_learning_items
+  def products_learning_items
     [{
       product_id: current_product_id,
       learning_item_global_id: current_learning_item_id
@@ -77,10 +77,10 @@ class DirectCheckoutsController < ApplicationController
   end
 
   def subscribe_user_to_free_product
-    LmsRegistrationService.call(
-      user: current_user,
+    IndividualLearners::CreateAndRegisterCustomerToLearningItemsService.call(
+      customer: current_user,
       locale: I18n.locale,
-      products: products,
+      products_learning_items: products_learning_items,
       payment_transaction: nil
     )
   end

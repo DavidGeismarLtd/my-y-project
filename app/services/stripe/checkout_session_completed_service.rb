@@ -43,18 +43,14 @@ module Stripe
     end
 
     def payment_transaction
-      binding.pry
       @payment_transaction ||= PaymentTransaction.find_or_create_by!(
         stripe_checkout_session_id: expanded_checkout_session['id']
       ) do |pt|
         pt.account = account
         pt.user = customer
         pt.shop = account.shop
-        pt.total_amount_with_tax = expanded_checkout_session.amount_total
-        pt.total_amount_tax = expanded_checkout_session['total_details']['amount_tax'].to_i
-        pt.total_amount_discount = expanded_checkout_session['total_details']['amount_discount'].to_i
-        pt.total_amount_without_tax =
-          pt.application_fee_amount = expanded_checkout_session.payment_intent.application_fee_amount
+        pt.amount = expanded_checkout_session.amount_total
+        pt.application_fee_amount = expanded_checkout_session.payment_intent.application_fee_amount
         pt.stripe_payment_intent = expanded_checkout_session.payment_intent
         pt.stripe_checkout_session = expanded_checkout_session
         pt.stripe_event = stripe_event
