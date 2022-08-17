@@ -22,11 +22,13 @@
 #  invited_by_type              :string
 #  last_name                    :string
 #  learning_360_creation_status :string
+#  lms_data                     :jsonb            not null
 #  lms_email                    :string
 #  provider                     :string
 #  remember_created_at          :datetime
 #  reset_password_sent_at       :datetime
 #  reset_password_token         :string
+#  title                        :string
 #  type                         :string           default("Customer")
 #  uid                          :string
 #  created_at                   :datetime         not null
@@ -34,6 +36,7 @@
 #  account_id                   :bigint
 #  invited_by_id                :bigint
 #  learning_360_id              :string
+#  organization_id              :bigint
 #  stripe_id                    :string
 #
 # Indexes
@@ -44,9 +47,13 @@
 #  index_users_on_invitation_token                   (invitation_token) UNIQUE
 #  index_users_on_invited_by_id                      (invited_by_id)
 #  index_users_on_invited_by_type_and_invited_by_id  (invited_by_type,invited_by_id)
+#  index_users_on_organization_id                    (organization_id)
 #  index_users_on_reset_password_token               (reset_password_token) UNIQUE
 #
 class User < ApplicationRecord
+  attr_accessor :skip_password_validation  # virtual attribute to skip password validation while saving
+
+  has_one_attached :avatar, dependent: :detach
   acts_as_tenant(:account)
   devise(
     :invitable, :database_authenticatable, :registerable,
@@ -55,6 +62,14 @@ class User < ApplicationRecord
     request_keys: %i[subdomain domain]
   )
   has_many :registrations, dependent: :destroy
+  has_many :import_jobs, dependent: :destroy
+  scope :without_registrations, -> { where.missing(:registrations) }
+  scope :without_registration_to_learning_item, lambda { |learning_item|
+    where.not(
+      'registrations.learning_item_id': learning_item.id,
+      'registrations.learning_item_type': learning_item.class.to_s
+    )
+  }
   has_many :tickets, dependent: :destroy
   devise :omniauthable, omniauth_providers: %i[facebook google_oauth2]
   belongs_to :account
@@ -102,11 +117,25 @@ class User < ApplicationRecord
     type == 'Customer'
   end
 
+  def organization_manager?
+    organization_owner? || type == 'OrganizationManager'
+  end
+
   def account_owner?
     type == 'AccountOwner'
   end
 
   def manager?
     type == 'Manager'
+  end
+
+  def organization_owner?
+    type == 'OrganizationOwner'
+  end
+
+  def password_required?
+    return false if skip_password_validation
+
+    super
   end
 end

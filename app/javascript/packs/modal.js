@@ -36,7 +36,6 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   const modalCloseElements = document.getElementsByClassName('close-modal')
-
   Array.from(modalCloseElements).forEach(function(element) {
     element.addEventListener("click", (event) => closeModal(event.target))
   });

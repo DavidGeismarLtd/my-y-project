@@ -23,6 +23,9 @@ import * as editor from './mediumEditor';
 import ContentEditable from './contentEditable';
 import LazyLoad from "vanilla-lazyload";
 import './session_selectable';
+import Accordion from 'accordion-js';
+import 'accordion-js/dist/accordion.min.css';
+import 'controllers'
 require('./linkTargetBlankInRichText');
 require('./filterProducts');
 require('./dropdown');
@@ -35,6 +38,12 @@ require('./datalayer');
 require('./modal');
 require('./cookieBanner')
 require('./remoteModal')
+require('./popup_collaborators');
+
+// const fireEvent = (eventName, details) => {
+//   const myEvent = new CustomEvent(eventName, details);
+//   event.target.dispatchEvent(myEvent);
+// }
 
 document.addEventListener("DOMContentLoaded", function (event) {
 

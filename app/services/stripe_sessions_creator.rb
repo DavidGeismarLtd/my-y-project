@@ -86,8 +86,7 @@ class StripeSessionsCreator
   end
 
   def find_or_create_stripe_customer
-    find_or_create_service = StripeFindOrCreateCustomerService.new(@user)
-    find_or_create_service.perform
+    StripeFindOrCreateCustomerService.call(@user)
   end
 
   def cart_items
@@ -97,18 +96,19 @@ class StripeSessionsCreator
   def build_cart_item(item)
     {
       product: Product.find(item[:product_id]),
-      learning_item: GlobalID::Locator.locate(id: item[:learning_item_global_id])
+      learning_item: GlobalID::Locator.locate(item[:learning_item_global_id]),
+      quantity: item[:quantity] || 1
     }
   end
 
   def stripe_line_items
-    @stripe_line_items ||= cart_items.map { |item| build_stripe_item(item[:product]) }
+    @stripe_line_items ||= cart_items.map { |item| build_stripe_item(item) }
   end
 
-  def build_stripe_item(product)
+  def build_stripe_item(item)
     {
-      price: product.stripe_price_id,
-      quantity: 1
+      price: item[:product].stripe_price_id,
+      quantity: item[:quantity]
     }
   end
 

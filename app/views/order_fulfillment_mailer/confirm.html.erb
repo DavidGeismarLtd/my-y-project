@@ -1,8 +1,8 @@
 <p><%= I18n.t('mailers.hello', identifier: @invoice.user.email ) %></p>
-<%= raw I18n.t('mailers.order_fulfillment.confirm.content_html', invoice_email: @invoice.from_email) %>
+<%= raw I18n.t("mailers.order_fulfillment.confirm.#{@user.class.to_s.underscore}.content_html", invoice_email: @invoice.from_email) %>
 <ul>
   <% @invoice.invoice_items.each do |invoice_item| %>
-    <li>Formation: <%= invoice_item.description %></li>
+    <li>Formation: <%= invoice_item.description %> (<%= invoice_item.quantity %>)</li>
   <% end %>
 </ul>
 <%= signature(@invoice.user) %>

@@ -265,6 +265,7 @@ Devise.setup do |config|
   # Turn scoped views on. Before rendering "sessions/new", it will first check for
   # "users/sessions/new". It's turned off by default because it's slower if you
   # are using only default views.
+  #https://stackoverflow.com/questions/53114334/how-to-create-two-custom-registration-forms-in-devise
   # config.scoped_views = false
 
   # Configure the default scope given to Warden. By default it's the first

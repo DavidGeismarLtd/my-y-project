@@ -1,5 +1,9 @@
 # frozen_string_literal: true
 
+module Stripe
+  class UnexpectedEventTypeError < StandardError; end
+end
+
 module StripeWebhooks
   # controller receiving stripe events from webhook
   class EventsController < ApplicationController
@@ -22,6 +26,8 @@ module StripeWebhooks
       render status: 400, json: { error: 'Invalid payload' } and return
     rescue Stripe::SignatureVerificationError
       render status: 400, json: { error: 'Invalid signature' } and return
+    rescue Stripe::UnexpectedEventTypeError
+      render status: 200, json: {} and return
     rescue Stripe::EventAlreadyProcessedError => e
       Sentry.capture_exception(e)
       render status: 200, json: {} and return
@@ -45,12 +51,12 @@ module StripeWebhooks
     end
 
     def handle_subscription_deleted
-      if payload_object[:object] == 'subscription' && payload_object[:canceled_at]
-        RevokeRegistrationJob.perform_later(
-          payload_object[:id],
-          @stripe_event.id
-        )
-      end
+      return unless payload_object[:object] == 'subscription' && payload_object[:canceled_at]
+
+      RevokeRegistrationJob.perform_later(
+        payload_object[:id],
+        @stripe_event.id
+      )
     end
 
     def handle_checkout_session_completed

@@ -1,6 +1,6 @@
 class CartsController < ApplicationController
   include DatalayerSupport
-  include Cart
+  include CartSupport
   helper_method :cart_items_for_gtm
   skip_before_action :authenticate_user!
   skip_before_action :verify_authenticity_token, only: :add
@@ -25,14 +25,22 @@ class CartsController < ApplicationController
         session_details: product.yunoo_title
       )
     end
-    @items_count = cart.count
+    @items_count = cart.cart_items.count
     redirect_back(fallback_location: root_path)
   end
 
-  def add_item_to_session
-    session["cart_#{current_tenant.id}"].push(
-      checkout_params
+  def reset
+    cart = Cart.new(
+      cart_items_attributes: cart_params[:cart_items_attributes]
     )
+    session["cart_#{current_tenant.id}"] = cart.serialize
+    render json: cart.serialize_with_totals
+  end
+
+  def update
+    # should I update session here or in model
+    @cart = Cart.new(cart_params)
+    session["cart_#{current_tenant.id}"] = @cart.to_session
   end
 
   def learning_item_has_available_seats
@@ -55,10 +63,30 @@ class CartsController < ApplicationController
   end
 
   def show
-    @products = cart.map { |item| Product.find(item[:product_id]) }
+    @cart = Cart.new(session_cart_params)
   end
 
   private
+
+  def serialized_cart
+    Cart.new(
+      cart_items_attributes: cart_params[:cart_items_attributes]
+    ).serialize
+  end
+
+  def add_item_to_session
+    session["cart_#{current_tenant.id}"].push(
+      checkout_params
+    )
+  end
+
+  def cart_params
+    params
+      .require(:cart)
+      .permit(
+        cart_items_attributes: %i[product_id learning_item_global_id quantity]
+      )
+  end
 
   def learning_item
     @learning_item ||= GlobalID::Locator.locate checkout_params[:learning_item_global_id]
@@ -71,6 +99,9 @@ class CartsController < ApplicationController
   def checkout_params
     return [] unless params[:checkout].present?
 
-    params[:checkout].permit(%i[product_id learning_item_global_id]).to_h.symbolize_keys
+    params[:checkout]
+      .permit(%i[product_id learning_item_global_id quantity])
+      .to_h
+      .symbolize_keys
   end
 end

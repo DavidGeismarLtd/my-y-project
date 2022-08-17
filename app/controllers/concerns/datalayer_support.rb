@@ -1,6 +1,6 @@
 # when using it, you should define a specific method `detect_locale`
 module DatalayerSupport
-  include Cart
+  # include Cart
   include GtmDatalayerHelper
 
   extend ActiveSupport::Concern

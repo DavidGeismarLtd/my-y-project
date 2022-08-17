@@ -1,7 +1,7 @@
 require 'rails_helper'
 
 RSpec.describe InvoiceCreationService do
-  describe '.perform' do
+  describe '.call' do
     let(:account) do
       create(
         :account,

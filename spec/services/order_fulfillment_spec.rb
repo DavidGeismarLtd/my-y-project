@@ -25,7 +25,7 @@ RSpec.describe OrderFulfillment do
 
     before do
       allow(InvoiceCreationJob).to receive(:perform_later).and_return(nil)
-      allow(LmsRegistrationService).to receive(:call).and_return(nil)
+      allow(IndividualLearners::CreateAndRegisterCustomerToLearningItemsService).to receive(:call).and_return(nil)
     end
 
     context 'Automatic invoicing is not activated' do
@@ -49,10 +49,10 @@ RSpec.describe OrderFulfillment do
       before do
         billing_detail
       end
-      it 'should call LmsUserCreationService' do
-        expect(LmsRegistrationService).to receive(:call).with(
-          user: user,
-          products: [],
+      it 'should call IndividualLearners::CreateAndRegisterCustomerToLearningItemsService' do
+        expect(IndividualLearners::CreateAndRegisterCustomerToLearningItemsService).to receive(:call).with(
+          customer: user,
+          products_learning_items: [],
           locale: 'en',
           payment_transaction: payment_transaction
         )

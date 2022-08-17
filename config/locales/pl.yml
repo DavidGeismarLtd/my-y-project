@@ -1,5 +1,31 @@
 ---
 pl:
+  collaborators_controller:
+    create:
+      success: 'Collaborator successfully created'
+      failure: 'Could not save collaborator'
+  organizations_controller:
+    upload_collaborators:
+      success_message: "W tej chwili przetwarzamy Twój plik, załaduj ponownie swoją stronę za kilka chwil, aby zobaczyć współpracowników"
+      error_message: "Wystąpił błąd podczas importowania pliku, spróbuj ponownie później: %{errors}"
+    create:
+      success_message: "Dziękujemy za utworzenie konta firmowego, wystarczy sprawdzić pocztę e-mail, aby sfinalizować tworzenie konta i zacząć kupować szkolenia dla swojego zespołu"
+      error_message: 'Następujące błędy uniemożliwiły utworzenie Twojego konta %{errors}'
+    register_collaborators_to_learning_item:
+      notice_message: Twoje zadania zostały wysłane, sprawdź podsumowanie w e-mailach.
+    register_collaborator_to_learning_items:
+      notice_message: Twoje zadania zostały wysłane, sprawdź podsumowanie w e-mailach.
+  register_collaborators_mailer:
+    recap:
+      successfully_created: Na szkolenia zostali zarejestrowani następujący pracownicy
+      registered_header:
+        collaborator: Współpracownicy
+        learning_item: Szkolenia
+      not_created: Następujący pracownicy nie mogli zostać zarejestrowani jako trenerzy
+      not_registered_header:
+        collaborator: Współpracownicy
+        learning_item: Szkolenia
+        error: Komunikat o błędzie
   checkout:
     errors:
       full_session: "%{session details} nie może już pomieścić nowych uczestników. Wybierz inną sesję."
@@ -90,6 +116,20 @@ pl:
         administrator:
           subject: Zaproszono Cię do dołączenia do %{account_name} jako administrator
   common:
+    organization_form:
+      name: Nom de l'organisation
+      learners_count: Nombre d'apprenant
+      organization_owner_last_name: Nom de famille
+      organization_owner_first_name: Prénom
+      organization_owner_email: Email
+      organization: Organisation
+      organization_owner: Propriétaire du compte
+    organization:
+      name: Nazwa organizacji
+      learners_count: Liczba studentów
+      last_name: Nazwisko menedżera
+      first_name: Imię i nazwisko kierownika
+      email: Adres e-mail administratora
     payment_link:
       name: Nom
       description: Description
@@ -261,9 +301,10 @@ pl:
       total_amount_discount: Całkowity rabat
       created_at: Data
     registration:
+      learning_item: Klasy
       program_presenter: Program
-      user_id: Klient
-      user: Klient
+      user_id: Uczeń
+      user: Uczeń
       session_id: Sesja
       session_start_date: Data rozpoczęcia sesji
       session_end_date: Data zakończenia sesji
@@ -493,6 +534,10 @@ pl:
           prevent_update_currency_after_first_transaction: Nie możesz zmienić waluty
             Sklepu
           single_shop_per_account: Możesz mieć tylko jeden sklep na konto
+        registration:
+          attributes:
+            user_id:
+              taken: już zarejestrowany
         administrator:
           already_email_recipient: Zdefiniowałeś już odbiorcę e-maili
           max_reached: Nie możesz mieć więcej niż 3 administratorów
@@ -851,6 +896,71 @@ pl:
   callback_form_submission:
     success: Twoja wiadomość została pomyślnie wysłana, wkrótce do Ciebie wrócimy
   views:
+    search:
+      label: Szukaj
+      collaborators:
+        placeholder: Wyszukaj współpracowników
+      trainings:
+        placeholder: Szukaj szkoleń
+    organizations:
+      collaborator_list:
+        title: Pracownicy kwalifikujący się do tego szkolenia
+      show:
+        budget:
+          available_budget: Dostępny budżet
+          add_budget: Wykorzystaj budżet szkoleniowy
+        add_collaborator:
+          button: Dodaj współpracownika
+        add_collaborators:
+          title: Współpracownicy
+          button: Prześlij listę swoich współpracowników
+        hero_banner:
+          title: Dowiedz się, jak korzystać z panelu administracyjnego
+          subtitle: Panel administracyjny umożliwia przypisanie pracowników do szkoleń
+          welcome: Powitanie
+          view_tutorial: Odkryć
+        upload_collaborators_list_modal:
+          title: Prześlij listę swoich współpracowników
+          subtitle: Lista musi być zgodna z formatem CSV
+          example_file: Pobierz przykładowy plik
+        add_collaborator_modal:
+          title: Dodaj współpracownika
+          subtitle: Podaj dane współpracownika
+        tab:
+          collaborators:
+            title: Twoi współpracownicy
+            no_collaborator:
+              title: Nie dodałeś jeszcze współpracowników
+              subtitle: Dodaj współpracowników, aby kontynuować
+              add_collaborator: Dodaj współpracownika
+              add_collaborators: Dodaj współpracowników (csv)
+            table:
+              header:
+                collaborator: Współpracownik
+                action: Akcja
+              line:
+                register: Zarejestrować
+          trainings:
+            title: Twoje treningi
+        rows:
+          sessions: Sesje
+          free_of_charge: Bezpłatny
+          always_available: Darmowy dostęp
+          collaborators_enrolled: Zarejestrowani współpracownicy
+          credits_left: Dostępne kredyty
+          submit: Zarejestrować
+    modal:
+      cancel: Anulować
+      submit: Składać
+      enroll_collaborator_to_learning_items:
+        title: Zapisz współpracownika na kursy
+        subtitle: Proszę wybrać szkolenia, na które chcesz zarejestrować tego pracownika
+        submit: Składać
+      enroll_collaborators:
+        no_assignable_collaborators: Nie masz pracowników kwalifikujących się do tego szkolenia
+        title: Zarejestruj swoich pracowników na kurs
+        subtitle: Wybierz pracowników, których chcesz zapisać na te kursy
+        submit: Składać
     price_recurring_interval:
       short:
         day: dz.
@@ -883,6 +993,7 @@ pl:
           total: Całkowity
     privacy_policy: Polityka prywatności
     thank_you:
+      about_enterprise_training: Musisz teraz przejść do swojej przestrzeni biznesowej, aby przypisać swoich pracowników do różnych zakupionych kursów szkoleniowych.
       title: Dziękuję Ci
       subtitle: Twoja płatność się powiodła i wkrótce będziesz mógł rozpocząć kurs
         !
@@ -894,6 +1005,7 @@ pl:
       support_details: Jeśli masz jakiekolwiek problemy ze swoim szkoleniem, możesz skontaktować się z nami za pośrednictwem naszej <a href=%{contact_page_path}>strony kontaktowej<a/>.
     cart:
       show:
+        order_summary: podsumowanie zamowienia
         total: Całkowity
         title: Twój wózek
         checkout: Sprawdzić
@@ -1009,6 +1121,10 @@ pl:
         view_less_course_modules: Zobacz mniej
         testimonials: Opinie
         download_course_program_pdf: Pobierz program szkoleniowy
+        select_quantity:
+          label: Wybierz liczbę pracowników, których chcesz przeszkolić
+        buy_for_collaborators: Szkol swoich pracowników
+        train_collaborators: Szkol swoich pracowników
         price_free: Gratis!
         program_duration:
           hours: '%{hours} h.'

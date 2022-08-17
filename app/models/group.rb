@@ -54,6 +54,14 @@ class Group < ApplicationRecord
     {}
   end
 
+  def title
+    name
+  end
+
+  def yunoo_title
+    name
+  end
+
   def categories_for_gtm
     ''
   end

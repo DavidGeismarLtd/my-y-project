@@ -40,7 +40,7 @@ module CheckoutSupport
 
   def checkout
     @checkout ||= CheckoutService.new(
-      customer: current_user,
+      user: current_user,
       checkout_type: checkout_type,
       shop: current_shop,
       session: session

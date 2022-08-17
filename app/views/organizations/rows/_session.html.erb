@@ -1,0 +1,26 @@
+<div class="relative border-t p-4 flex flex-col cursor-pointer md:pl-4 md:pr-6 md:grid md:grid-cols-4 focus:outline-none">
+    <div class="flex items-center text-sm">
+      <% if form %>
+        <%= form.check_box(
+          :learning_item_global_product_ids,
+          { multiple: true, class: "h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500"},
+          "#{program_session.to_global_id}-#{product.id}",
+          nil) %>
+      <% end %>
+      <%= render 'organizations/rows/session/dates', program_session: program_session %>
+    </div>
+    <%= render 'organizations/rows/session/arguments', program_session: program_session %>
+    <div class="flex items-center text-sm text-gray-500">
+      <%= render 'organizations/rows/collaborators_enrolled', learning_item: program_session, organization: @organization %>
+    </div>
+    <% if enroll_button %>
+      <div class="ml-auto py-3.5 pl-3 text-right">
+        <%= render(
+            'organizations/rows/product/enroll_collaborators_button',
+            product: product,
+            learning_item: program_session,
+            organization_id: params[:id]
+          ) %>
+      </div>
+    <% end %>
+</div>

@@ -1,0 +1,26 @@
+<div class="pt-10 pb-10" id="organization-wrapper" data-organization-id="<%= organization.id %>">
+  <div class="px-5 mx-auto container">
+    <%= render 'hero_banner' %>
+    <section class="report-card mt-10">
+      <div class="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <%= render 'add_collaborators' %>
+        <% if organization.training_budget_transactions.present? %>
+          <%= render 'add_budget', organization: organization %>
+        <% end %>
+      </div>
+    </section>
+    <section class="dash-data mt-10">
+      <div data-controller="tabs" class="col-span-1 bg-white rounded-lg shadow divide-y divide-gray-200">
+        <%= render "organizations/tabs/header", organization: organization, product_credit_counts: product_credit_counts %>
+        <div class="flex flex-col mx-auto lg\:px-8 sm:px-6 lg:px-8 gap-1" id="tabContents">
+          <%= render "organizations/tabs/learning_items" %>
+          <%= render "organizations/tabs/collaborators" %>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<%= render 'organizations/modals/enroll_collaborator_to_learning_items' %>
+
+<%= render 'organizations/modals/enroll_collaborators_to_learning_item' %>

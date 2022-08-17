@@ -18,10 +18,10 @@ RSpec.describe Stripe::RefundProductService do
 
     subject do
       Stripe::RefundProductService.call(
-        user_id: customer.id,
-        learning_item_global_id: learning_item.to_global_id.to_s,
-        payment_transaction_id: payment_transaction.id,
-        product_id: product.id
+        user: customer,
+        learning_item: learning_item,
+        payment_transaction: payment_transaction,
+        product: product
       )
     end
     before do

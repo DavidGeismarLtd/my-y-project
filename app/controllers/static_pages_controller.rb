@@ -12,7 +12,7 @@ class StaticPagesController < ApplicationController
 
   skip_before_action :authenticate_user!
   helper_method :page, :editables, :products_for_gtm, :event_type_for_gtm
-  include Cart
+  include CartSupport
 
   STANDARD_EDITABLE_PAGES.each do |page_name|
     define_method(page_name) {}

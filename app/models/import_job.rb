@@ -1,0 +1,26 @@
+# == Schema Information
+#
+# Table name: import_jobs
+#
+#  id              :bigint           not null, primary key
+#  status          :string
+#  created_at      :datetime         not null
+#  updated_at      :datetime         not null
+#  organization_id :bigint           not null
+#  user_id         :bigint           not null
+#
+# Indexes
+#
+#  index_import_jobs_on_organization_id  (organization_id)
+#  index_import_jobs_on_user_id          (user_id)
+#
+# Foreign Keys
+#
+#  fk_rails_...  (organization_id => organizations.id)
+#  fk_rails_...  (user_id => users.id)
+#
+class ImportJob < ApplicationRecord
+  belongs_to :user
+  belongs_to :organization
+  has_one_attached :csv_file, dependent: :detach
+end

@@ -1,0 +1,62 @@
+module Organizations
+  class CreditsCreationService < ApplicationService
+    attr_accessor(
+      :organization_owner,
+      :products_learning_items,
+      :locale,
+      :payment_transaction
+    )
+
+    # products_learning_items [{product_id:, learning_item_global_id, quantity:}]
+    def initialize(
+      organization_owner:,
+      products_learning_items:,
+      locale:,
+      payment_transaction:
+    )
+      self.organization_owner = organization_owner
+      self.products_learning_items = products_learning_items
+      self.locale = locale
+      self.payment_transaction = payment_transaction
+      super()
+    end
+
+    def call
+      products_learning_items.each do |product_learning_item|
+        create_organization_credits(
+          product_learning_item[:quantity],
+          product_learning_item[:product_id]
+        )
+      end
+    end
+
+    private
+
+    def create_organization_credits(quantity, product_id)
+      OrganizationCredit.insert_all(
+        credits_params(
+          quantity,
+          product_id
+        )
+      )
+    end
+
+    def credits_params(quantity, product_id)
+      quantity.to_i.times.map do |_t|
+        organization_credit_params(product_id)
+      end
+    end
+
+    def organization_credit_params(product_id)
+      {
+        account_id: organization_owner.account.id,
+        user_id: organization_owner.id,
+        product_id: product_id,
+        payment_transaction_id: payment_transaction.id,
+        organization_id: organization_owner.organization.id,
+        created_at: Time.now,
+        updated_at: Time.now
+      }
+    end
+  end
+end

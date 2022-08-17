@@ -1,4 +1,42 @@
 en:
+  collaborators_controller:
+    create:
+      success: 'Collaborator successfully created'
+      failure: 'Could not save collaborator'
+  organizations_controller:
+    upload_collaborators:
+      success_message: "We are currently processing your file, please reload your page in a few moments to see collaborators"
+      error_message: "An error happened importing your file, please try again later : %{errors}"
+    create:
+      success_message: 'Thank you for creating an enterprise account, you just need to check your email to finalize the creation of your account and start buying trainings for your team'
+      error_message: 'The following errors prevented your account from being created %{errors}'
+    register_collaborators_to_learning_item:
+      notice_message: Your assignments have been sent, check your emails for the summary.
+    register_collaborator_to_learning_items:
+      notice_message: Your assignments have been sent, check your emails for the summary.
+  register_collaborators_mailer:
+    recap:
+      successfully_created: The following employees have been registered for training
+      registered_header:
+        collaborator: Collaborators
+        learning_item: Trainings
+      not_created: The following employees could not be registered for training
+      not_registered_header:
+        collaborator: Collaborators
+        learning_item: Trainings
+        error: Error Message
+  recap:
+    not_created: Les collaborateurs suivants n'ont pas pu être inscrits aux formations
+    not_registered_header:
+      collaborator: Collaborateurs
+      learning_item: Formations
+      error: Message d'erreur
+  banner:
+    training_teams: Vous souhaitez former vos équipes. Par ici pour créer un
+    organization_account: Compte Entreprise
+  banner:
+    training_teams: Training a team ? This way to create a
+    organization_account: Enterprise Account
   checkout:
     errors:
       full_session: "%{session details} can no longer accommodate new participants. Please choose another session."
@@ -84,6 +122,23 @@ en:
         administrator:
           subject: "You were invited to join %{account_name} as an admin"
   common: &commons
+    organization_form:
+      name: Name of the organization
+      learners_count: Number of learners
+      organization_owner_last_name: Manager's last name
+      organization_owner_first_name: Manager's first name
+      organization_owner_email: Manager email
+      organization: Organisation
+      organization_owner: Propriétaire du compte
+    organization:
+      name: Name of the organization
+      learners_count: Number of learners
+      last_name: Manager's last name
+      first_name: Manager's first name
+      email: Manager email
+    grouped_organization_credit:
+      product: Product
+      organization_credits_count: Number of credits
     payment_link:
       name: Nom
       description: Description
@@ -248,9 +303,10 @@ en:
       total_amount_discount: Total Discount
       created_at: Date
     registration:
+      learning_item: Training
       program_presenter: Program
-      user_id: Client
-      user: Client
+      user_id: Learner
+      user: Learner
       session_id: Session
       session_start_date: Session start date
       session_end_date: Session end date
@@ -322,6 +378,10 @@ en:
         shop:
           prevent_update_currency_after_first_transaction: You can't change the Shop currency
           single_shop_per_account: You can only have one shop per account
+        registration:
+          attributes:
+            user_id:
+              taken: already registered
         administrator:
           already_email_recipient: You've already defined an email receiver
           max_reached: You can't have more than 3 admins
@@ -339,6 +399,9 @@ en:
         payment_link:
           define_products_title_at_least_in_default_lang: "Merci de définir le titre de vous produits dans votre langue par défaut"
     models:
+      organization_owner:
+        one: Organization owner
+        other: Organization owners
       frequently_asked_question:
         one: Frequently asked question
         other: Frequently asked questions
@@ -415,6 +478,7 @@ en:
     attributes:
        <<: *commons
   menu:
+    organization_space: Dashboard
     site_languages: Website language
     languages: Languages
     categories:
@@ -435,7 +499,8 @@ en:
     profile: Profile
     logout: logout
     login: Login
-    sign_up: Sign up
+    sign_up_business: Enterprise Account
+    sign_up: Learner Account
     mission: Our vision
     contact: Contact
     home: Home
@@ -485,6 +550,14 @@ en:
     password_change:
       confirm: This mail is to confirm that your password was changed
     invitation_instructions:
+      organization_owner:
+        content_html: "<p>Merci pour la création de votre compte entreprise</p>
+          <p>Attention en vous connectant en tant qu'administrateur d'un compte entreprise, vous avez la possibilité de :</p>
+          <ul>
+            <li>Acheter des formations pour vos collaborateurs</li>
+            <li>Administrer vos collaborateurs</li>
+          </ul>
+          <p>Pour finaliser votre inscription, merci %{accept_invitation_link}.</p>"
       confirm_yunoo_account_html: "<p>Your Yunoo account was successfully created, please accept this invitation %{accept_invitation_link} to start using Yunoo.</p>"
       accept_invitation: Accept invitation
       accept_invitation_v2: accept invitation
@@ -508,6 +581,71 @@ en:
   callback_form_submission:
     success: Your message was successfully sent, we will come back to you shortly
   views:
+    search:
+      label: Search
+      collaborators:
+        placeholder: Search collaborators
+      trainings:
+        placeholder: Search trainings
+    organizations:
+      collaborator_list:
+        title: Employees eligible for this training
+      show:
+        budget:
+          available_budget: Available Budget
+          add_budget: Redeem training budget
+        add_collaborator:
+          button: Add a collaborator
+        add_collaborators:
+          title: Collaborators
+          button: Upload the list of your collaborators
+        hero_banner:
+          title: Learn how to use your admin panel
+          subtitle: The administration panel allows you to assign your employees to training
+          welcome: Welcome
+          view_tutorial: Discover
+        upload_collaborators_list_modal:
+          title: Upload the list of your collaborators
+          subtitle: The list must respect the CSV format
+          example_file: Download sample file
+        add_collaborator_modal:
+          title: Add a collaborator
+          subtitle: Please fill in the details of the collaborator
+        tab:
+          collaborators:
+            title: Your collaborators
+            no_collaborator:
+              title: You have not yet added collaborators
+              subtitle: Please add collaborators to continue
+              add_collaborator: Add a collaborator
+              add_collaborators: Add collaborators (csv)
+            table:
+              header:
+                collaborator: Collaborator
+                action: Action
+              line:
+                register: Register
+          trainings:
+            title: Your trainings
+        rows:
+          sessions: Sessions
+          free_of_charge: Free
+          always_available: Free access
+          collaborators_enrolled: Registered collaborators
+          credits_left: Credits available
+          submit: Register
+    modal:
+      cancel: Cancel
+      submit: Submit
+      enroll_collaborator_to_learning_items:
+        title: Enroll a collaborator in courses
+        subtitle: Please select the training courses in which you want to register this employee
+        submit: Submit
+      enroll_collaborators:
+        no_assignable_collaborators: You have no employees eligible for this training
+        title: Register your employees for a course
+        subtitle: Please select the employees you wish to enroll in this courses
+        submit: Submit
     price_recurring_interval:
       short:
         day: da.
@@ -539,6 +677,7 @@ en:
           total: Total
     privacy_policy: Privacy policy
     thank_you:
+      about_enterprise_training: You must now go to your business space to assign your employees to the different training courses you have purchased.
       title: Thank you
       subtitle: Your payment was successfull and you will be able to start your course soon !
       cta: Access course
@@ -549,6 +688,7 @@ en:
       support_details: If you have any issues with your training, you can contact us via our <a href=%{contact_page_path}>contact page<a/>.
     cart:
       show:
+        order_summary: Order summary
         total: Total
         title: Your Cart
         checkout: Checkout
@@ -634,6 +774,10 @@ en:
         frequently_asked_questions: Frequently asked Questions
         testimonials: Reviews
         download_course_program_pdf: Download the training program
+        select_quantity:
+          label: Select the number of employees you want to train
+        buy_for_collaborators: Train your employees
+        train_collaborators: Train your employees
         program_duration:
           hours: '%{hours} h.'
           minutes: '%{minutes} min'

@@ -13,6 +13,16 @@ module Lms
     end
 
     class_methods do
+      # upon creation of user on 360 we can directly add him to the groups he's supposed to be part of
+      def params_for_lms(groups = [])
+        return unless groups
+
+        groups.each_with_object({}).with_index do |(group, hash), index|
+          index += 1
+          hash[index.to_s] = group._id
+        end
+      end
+      
       def create_or_update_from_360(lms_group, account_id)
         find_by_lms_id_and_upsert(
           lms_group._id,

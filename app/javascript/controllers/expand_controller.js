@@ -5,6 +5,10 @@ export default class extends Controller {
     activeClass: String
   }
 
+  connected(){
+    console.log('connected bruv')
+  }
+
   expand(){
     if (this._expanded()) {
       delete this.element.dataset.expanding

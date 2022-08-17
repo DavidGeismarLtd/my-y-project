@@ -1,0 +1,101 @@
+# == Schema Information
+#
+# Table name: organizations
+#
+#  id                                     :bigint           not null, primary key
+#  create_collaborator_on_lms_from_import :boolean          default(FALSE)
+#  learners_count                         :string
+#  manage_with_budget                     :boolean          default(FALSE)
+#  message                                :text
+#  name                                   :string
+#  phone                                  :string
+#  created_at                             :datetime         not null
+#  updated_at                             :datetime         not null
+#  account_id                             :bigint
+#  organization_owner_id                  :bigint
+#
+# Indexes
+#
+#  index_organizations_on_account_id             (account_id)
+#  index_organizations_on_organization_owner_id  (organization_owner_id)
+#
+class Organization < ApplicationRecord
+  validates_uniqueness_of :name, allow_blank: false
+  belongs_to :organization_owner, foreign_key: :organization_owner_id, class_name: 'OrganizationOwner',
+                                  optional: true
+  has_many :organization_managers
+  has_many :organization_credits
+  has_many :organizations_users
+  has_many :import_jobs
+  has_many :users, through: :organizations_users
+  has_many :valid_credits, -> { where(status: 'valid') }, class_name: 'OrganizationCredit'
+  has_many :collaborators, lambda {
+                             where(type: 'Collaborator')
+                           }, class_name: 'Collaborator', through: :organizations_users, source: :user
+  has_many :registrations, through: :collaborators
+  has_many :training_budget_transactions
+  accepts_nested_attributes_for :organization_owner
+  belongs_to :account
+  acts_as_tenant(:account)
+  enum learners_count: { one: 'one', two_to_ten: 'two_to_ten', eleven_to_one_hundred: 'eleven_to_one_hundred',
+                         more_than_one_hundred: 'more_than_one_hundred' }
+
+  def collaborator_registrations_for(learning_item)
+    registrations.where(
+      learning_item: learning_item
+    )
+  end
+
+  def grouped_organization_credits
+    organization_credits.group(:product).count
+  end
+
+  def valid_credits_for(product)
+    valid_credits.where(product: product)
+  end
+
+  def training_budget_total_cents
+    training_budget_transactions.sum(:total_cents)
+  end
+
+  def can_spend_on_product(product)
+    return true if product.stripe_checkout_mode_free?
+
+    valid_credit_for_product_count = valid_credits_for(product).count
+
+    return true unless valid_credit_for_product_count.zero?
+
+    training_budget_total_cents >= product.price_cents
+  end
+
+  def training_budget_total
+    training_budget_total_cents / 100.0
+  end
+
+  def organization_owner_first_name
+    organization_owner&.first_name
+  end
+
+  def organization_owner_last_name
+    organization_owner&.last_name
+  end
+
+  def organization_owner_email
+    organization_owner&.email
+  end
+
+  # def organization_accesses
+  #   ActiveRecord::Associations::CollectionProxy.new(
+  #     klass: OrganizationAccess,
+  #       organization_credits.group(:product_id, :status).count.map do |product_id_status, count|
+  #         product_id, status = *product_id_status
+  #         OrganizationAccess.new(
+  #           organization: self,
+  #           product: Product.find(product_id),
+  #           status: status,
+  #           count: count
+  #         )
+  #     end
+  #   )
+  # end
+end

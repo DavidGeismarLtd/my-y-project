@@ -1,0 +1,59 @@
+class Cart
+  include ActiveModel::Model
+  attr_accessor :cart_items, :cart_items_attributes
+
+  def cart_items
+    @cart_items || []
+  end
+
+  def cart_items_attributes=(attributes)
+    @cart_items ||= []
+    if attributes.is_a?(Array)
+      attributes.each do |cart_item_params|
+        @cart_items.push(CartItem.new(cart_item_params))
+      end
+    else
+      attributes.each do |_i, cart_item_params|
+        @cart_items.push(CartItem.new(cart_item_params))
+      end
+    end
+  end
+
+  def serialize
+    cart_items.map(&:serialize)
+  end
+
+  def serialize_with_totals
+    {
+      cart: cart_items.map(&:serialize_with_total),
+      total_cents: total_cents,
+      currency: ActsAsTenant.current_tenant.shop.currency
+    }
+  end
+
+  def total_cents
+    @total ||= cart_items.reduce(0) do |total, item|
+      total + (item.product.price_cents * item.quantity.to_i)
+    end
+  end
+
+  def total
+    total_cents.to_f / 100.0
+  end
+
+  def items_for_gtm
+    @items_for_gtm ||= cart_items.map do |item|
+      {
+        item_id: item.product.id,
+        item_name: item.product.yunoo_title,
+        currency: item.product.account.shop.currency,
+        price: item.product.price_cents,
+        quantity: 1
+      }
+    end
+  end
+
+  def includes_product(product_id)
+    cart_items.map(&:product_id).include?(product_id)
+  end
+end

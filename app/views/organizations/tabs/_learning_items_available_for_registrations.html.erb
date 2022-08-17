@@ -1,0 +1,57 @@
+<div class="flex flex-col">
+  <div class="-my-2 -mx-4 overflow-x-auto sm:-mx-6 lg:-mx-8">
+    <div class="inline-block min-w-full py-2 align-middle md:px-6 lg:px-8">
+      <div class="relative shadow ring-1 ring-black ring-opacity-5 md:rounded-lg overflow-y-auto h-200">
+        <table id='products-tab-table' class="min-w-full table-fixed divide-y divide-gray-300 ">
+          <tbody class="divide-y divide-gray-200 bg-white">
+
+            <% if organization.training_budget_total.positive? %>
+              <% Product.publication_status_published.each do |product| %>
+                <%= render(
+                    "/organizations/rows/#{product.learning_item_type.underscore}",
+                    product: product,
+                    learning_item: product.learning_item,
+                    credit_count: credit_budget_info_on_product(organization, product),
+                    form: false,
+                    button_type: row_button_type(organization, product),
+                    enroll_button: true,
+                    collaborator: nil,
+                    free: product.stripe_checkout_mode_free?
+                  ) %>
+              <% end %>
+            <% else %>
+              <!-- free products -->
+              <% Product.publication_status_published.stripe_checkout_mode_free.each do |product| %>
+                <%= render(
+                    "/organizations/rows/#{product.learning_item_type.underscore}",
+                    product: product,
+                    learning_item: product.learning_item,
+                    form: false,
+                    collaborator: nil,
+                    button_type: row_button_type(organization, product),
+                    enroll_button: true,
+                    free: true,
+                    credit_count: nil
+                  ) %>
+              <% end %>
+              <%# accessible products %>
+              <% product_credit_counts.each do |product, credit_count| %>
+                  <%= render(
+                    "/organizations/rows/#{product.learning_item_type.underscore}",
+                    product: product,
+                    learning_item: product.learning_item,
+                    form: false,
+                    collaborator: nil,
+                    button_type: row_button_type(organization, product),
+                    enroll_button: true,
+                    credit_count: credit_count,
+                    free: false
+                    ) %>
+              <% end %>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

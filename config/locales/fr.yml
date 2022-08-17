@@ -1,4 +1,33 @@
 fr:
+  collaborators_controller:
+    create:
+      success: 'Collaborator successfully created'
+      failure: 'Could not save collaborator'
+  organizations_controller:
+    upload_collaborators:
+      success_message: "Nous traitons actuellement votre fichier, merci de recharger votre page dans quelques instants pour voir les collaborateurs"
+      error_message: "Une erreur s'est produite lors de l'importation de votre fichier, veuillez réessayer plus tard : %{errors}"
+    create:
+      success_message: "Merci d'avoir créé un compte entreprise, il vous suffit de consulter votre messagerie pour finaliser la création de votre compte et commencer à acheter des formations pour votre équipe"
+      error_message: "Les erreurs suivantes ont empêchés votre compte d'être créer %{errors}"
+    register_collaborators_to_learning_item:
+      notice_message: Vos assignations ont été envoyées, vérifiez vos emails pour le récapitulatif.
+    register_collaborator_to_learning_items:
+      notice_message: Vos assignations ont été envoyées, vérifiez vos emails pour le récapitulatif.
+  register_collaborators_mailer:
+    recap:
+      successfully_created: Les collaborateurs suivants ont bien été inscrits aux formations
+      registered_header:
+        collaborator: Collaborateurs
+        learning_item: Formations
+      not_created: Les collaborateurs suivants n'ont pas pu être inscrits aux formations
+      not_registered_header:
+        collaborator: Collaborateurs
+        learning_item: Formations
+        error: Message d'erreur
+  banner:
+    training_teams: Vous souhaitez former vos équipes. Par ici pour créer un
+    organization_account: Compte Entreprise
   checkout:
     errors:
       full_session: "%{session_details} ne peut plus acceuillir de nouveaux participants. Veuillez choisir une autre session."
@@ -8,6 +37,7 @@ fr:
         live_key_for_test_user_mismatch: Vous utilisez un utilisateur de test mais ce compte est désormais live.
         cart_total_max_amount_exceeded: Vos achats ne peuvent être suppérieur à 10.000€
   errors:
+    unsufficient_credit_or_budget: Vous ne disposez pas de crédits ou budget suffisant pour réaliser cette opération.
     messages:
       not_saved: Nous n'avons pas pu enregistrer votre compte
   languages:
@@ -139,6 +169,23 @@ fr:
         signed_up: Votre compte a bien été créé
         signed_up_but_unconfirmed: Un email de confirmation vous a été envoyé, merci de confirmer votre compte pour pouvoir vous connectez
   common: &commons
+    organization_form:
+      name: Nom de l'organisation
+      learners_count: Nombre d'apprenant
+      organization_owner_last_name: Nom de famille
+      organization_owner_first_name: Prénom
+      organization_owner_email: Email
+      organization: Organisation
+      organization_owner: Propriétaire du compte
+    organization:
+      name: Nom de l'organisation
+      learners_count: Nombre d'apprenant
+      last_name: Nom de famille du gérant
+      first_name: Prénom du gérant
+      email: Email du gérant
+    grouped_organization_credit:
+      product: Produit
+      organization_credits_count: Nombre de crédits
     payment_link:
       payment_link_url: lien de paiement
       name: Nom
@@ -319,9 +366,10 @@ fr:
       total_amount_discount: Total Remise
       created_at: Date
     registration:
+      learning_item: Formation
       program_presenter: Parcours
-      user_id: Client
-      user: Client
+      user_id: Apprenant
+      user: Apprenant
       session_id: Session
       session_start_date: Début de session
       session_end_date: Fin de session
@@ -421,6 +469,10 @@ fr:
           attributes:
             email:
               already_confirmed: Votre email est déjà été confirmé, vous pouvez vous connectez
+        registration:
+          attributes:
+            user_id:
+              taken: Déjà inscrit
         user:
           attributes:
             email:
@@ -455,6 +507,9 @@ fr:
       manager:
         one: Manager
         other: Managers
+      organization_owner:
+        one: Propriétaire organisation
+        other: Propriétaires organisation
       customer:
         one: Client
         other: Clients
@@ -516,6 +571,7 @@ fr:
     attributes:
        <<: *commons
   menu:
+    organization_space: Espace Entreprise
     site_languages: Langue du site
     categories:
       checkout_mode:
@@ -537,7 +593,8 @@ fr:
     profile: mon profil
     logout: Se déconnecter
     login: Se connecter
-    sign_up: Créer un compte
+    sign_up: Créer un compte particulier
+    sign_up_business: Créer un Compte Entreprise
     mission: notre mission
     contact: contact
     home: accueil
@@ -596,9 +653,14 @@ fr:
             <p>Pour information, voici l'identifiant Stripe de la transaction %{stripe_checkout_session_id}"
     order_fulfillment:
       confirm:
-        content_html: "<p>Nous avons bien reçu votre paiement et vous remercions pour votre confiance.</p>
-          <p>Vous avez du recevoir vos identifiants pour accéder à notre accadémie en ligne. Si ce n'est pas le cas merci de contacter %{invoice_email} </p>
-          <p>Voici le récapitulatif de vos achats ainsi que votre facture en pièce jointe :</p>"
+        organization_owner:
+          content_html: "<p>Nous avons bien reçu votre paiement et vous remercions pour votre confiance.</p>
+            <p>Vous avez accès à votre espace entreprise, d'où vous pouvez administrer vos apprenants.</p>
+            <p>Voici le récapitulatif de vos achats ainsi que votre facture en pièce jointe :</p>"
+        customer:
+          content_html: "<p>Nous avons bien reçu votre paiement et vous remercions pour votre confiance.</p>
+            <p>Vous avez du recevoir vos identifiants pour accéder à notre accadémie en ligne. Si ce n'est pas le cas merci de contacter %{invoice_email} </p>
+            <p>Voici le récapitulatif de vos achats ainsi que votre facture en pièce jointe :</p>"
     unlock_instructions:
       unlock: 'Unlock my account'
       locked_reason: Votre compte a été bloqué après de trop nombreuses tentatives de connexion
@@ -614,6 +676,14 @@ fr:
       accept_invitation_v2: d'accepter l'invitation
       account_owner:
         confirm_stripe: "Pour commencer à vendre vos formations en ligne, vous devez finaliser la création de votre compte Stripe en cliquant sur ce "
+      organization_owner:
+        content_html: "<p>Merci pour la création de votre compte entreprise</p>
+          <p>Attention en vous connectant en tant qu'administrateur d'un compte entreprise, vous avez la possibilité de :</p>
+          <ul>
+            <li>Acheter des formations pour vos collaborateurs</li>
+            <li>Administrer vos collaborateurs</li>
+          </ul>
+          <p>Pour finaliser votre inscription, merci %{accept_invitation_link}.</p>"
       administrator:
         content_html: "<p>Vous avez été invité à rejoindre %{account_name} en tant qu'administrateur.</p>
           <p>Attention en vous connectant en tant qu'administrateur, vous avez la possibilité de :</p>
@@ -654,6 +724,71 @@ fr:
   callback_form_submission:
     success: 'Votre message a bien été envoyé à notre équipe, nous reviendrons vers vous rapidement'
   views:
+    search:
+      label: Rechercher
+      collaborators:
+        placeholder: Rechercher des collaborateurs
+      trainings:
+        placeholder: Rechercher des formations
+    organizations:
+      collaborator_list:
+        title: Collaborateurs éligibles à cette formation
+      show:
+        budget:
+          available_budget: Budget disponible
+          add_budget: Racheter du budget de formation
+        add_collaborator:
+          button: Ajoutter un collaborateur
+        add_collaborators:
+          title: Collaborateurs
+          button: Uploader la liste de vos collaborateurs
+        hero_banner:
+          title: Apprenez comment utilisez votre pannel d'administration
+          subtitle: Le pannel d'administration vous permet d'assigner vos collaborateurs à des formations
+          welcome: Bienvenue
+          view_tutorial: Découvrir
+        upload_collaborators_list_modal:
+          title: Uploader la liste de vos collaborateurs
+          subtitle: La liste doit respecter le format CSV
+          example_file: Télécharger le fichier d'exemple
+        add_collaborator_modal:
+          title: Ajoutter un collaborateur
+          subtitle: Veuillez renseigner les détails du collborateur
+        tab:
+          collaborators:
+            title: Vos collaborateurs
+            no_collaborator:
+              title: Vous n'avez pas encore ajoutté de collaborateurs
+              subtitle: Veuillez ajoutter des collaborateurs pour continuer
+              add_collaborator: Ajoutter un collaborateur
+              add_collaborators: Ajoutter des collaborateurs (csv)
+            table:
+              header:
+                collaborator: Collaborateur
+                action: Action
+              line:
+                register: Inscrire
+          trainings:
+            title: Vos formations
+        rows:
+          sessions: sessions
+          free_of_charge: Gratuit
+          always_available: Accès libre
+          collaborators_enrolled: Collaborateurs inscrits
+          credits_left: Crédits disponibles
+          submit: Inscrire
+    modal:
+      cancel: Annuler
+      submit: Valider
+      enroll_collaborator_to_learning_items:
+        title: Inscrire un collaborateur à des cours
+        subtitle: Veuillez sélectionner les formations auxquelles vous voulez inscire ce collaborateur
+        submit: Valider
+      enroll_collaborators:
+        no_assignable_collaborators: Vous n'avez pas de collaborateurs éligibles à cette formation
+        title: Inscrire vos collaborateurs à un cours
+        subtitle: Veuillez sélectionner les collaboraeurs que vous souhaitez inscrire à ce cours
+        submit: Valider
     price_recurring_interval:
       short:
         day: jo.
@@ -690,11 +825,13 @@ fr:
       subtitle: Votre paiement a bien été pris en compte, nous vous remercions pour votre confiance
       cta: Accéder à la formation
       important_informations: Informations importantes
+      about_enterprise_training: Vous devez maintenant vous rendre dans votre espace entreprise pour assigner vos collaborateurs au différentes formations que vous avez achetés.
       about_training: Le suivi de votre formation se déroule sur notre espace e-learning. Vous pouvez vous connectez à cet espace, soit directement en utilisant l'identifiant et le mot de passe qui vous ont été transmis par email soit en cliquant sur le bouton "Mon espace pédagogique" dans votre barre de navigation.
       support: Support
       support_details: En cas de problème avec votre formation, vous pouvez nous contacter via notre <a href=%{contact_page_path}>page de contact<a/>.
     cart:
       show:
+        order_summary: Récapitulatif de la commande
         total: Total
         title: Votre panier
         checkout: Payer
@@ -801,10 +938,14 @@ fr:
         frequently_asked_questions: Questions fréquentes
         testimonials: Ce qu'en disent nos apprenants
         download_course_program_pdf: Télécharger le programme de formation
+        buy_for_collaborators: Former vos collaborateurs
+        train_collaborators: Former vos collaborateurs
         program_duration:
           hours: '%{hours} h.'
           minutes: '%{minutes} min'
         indicative_price: Ce prix est indicatif et peut varier en fonction des différentes sessions proposées
+        select_quantity:
+          label: Sélectionner le nombre de collaborateurs que vous souhaitez former
         select_session:
           no_available_sessions: Pas de sessions disponible pour le moment
           subtitle: Veuillez selectionner une session

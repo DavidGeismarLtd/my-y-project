@@ -1,0 +1,32 @@
+<tr>
+  <% if form %>
+    <td class="whitespace-nowrap px-3 py-4">
+      <%= form.check_box(
+        :learning_item_global_product_ids,
+        { multiple: true, class: "h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500"},
+        "#{learning_item.to_global_id}-#{product.id}",
+        nil) %>
+    </td>
+  <% end %>
+  <td>
+    <%= render 'organizations/rows/product/title_and_image', product: product %>
+  </td>
+  <td class="whitespace-nowrap px-3 py-4 text-sm font-medium text-gray-900">
+    <div class="flex items-center text-sm text-gray-500">
+      <%= render 'organizations/rows/collaborators_enrolled', organization: @organization, learning_item: learning_item %>
+    </div>
+  </td>
+  <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+    <%= render 'organizations/rows/product/credit_count', credit_count: credit_count, free: free %>
+  </td>
+  <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+    <%= render 'organizations/rows/product/skills', product: product %>
+  </td>
+  <% if  button_type == "enroll" %>
+    <td class='px-2'>
+      <%= render 'organizations/rows/product/enroll_collaborators_button', product: product, learning_item: learning_item, organization_id: params[:id] %>
+    </td>
+  <% elsif button_type == "buy_credits" %>
+    <%= link_to 'buy credits', product_path(product) %>
+  <% end %>
+</tr>

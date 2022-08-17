@@ -1,0 +1,29 @@
+  <!-- Modal content -->
+  <div class="relative bg-white rounded-lg shadow dark:bg-gray-700">
+      <!-- Modal header -->
+      <%= render(
+          'modal_header',
+          title: I18n.t('views.modal.enroll_collaborator_to_learning_items.title'),
+          subtitle: I18n.t('views.modal.enroll_collaborator_to_learning_items.title')
+        ) %>
+
+      <%= form_with scope: :register_collaborator_to_learning_items, url: organization_register_collaborator_to_learning_items_path(@organization), local: true  do |form| %>
+        <%= form.hidden_field "collaborator_id", value: @collaborator.id %>
+        <!-- Modal body -->
+        <div class="px-6">
+            <div class="w-full">
+              <%= render 'collaborator_details', collaborator: @collaborator %>
+              <%= render(
+                  'learning_items_available_for_registrations',
+                  collaborator: @collaborator,
+                  product_credit_counts: product_credit_counts,
+                  enroll_button: false,
+                  form: form
+                ) %>
+
+            </div>
+        </div>
+        <!-- Modal footer -->
+        <%= render 'modal_footer', form: form %>
+      <% end %>
+  </div>

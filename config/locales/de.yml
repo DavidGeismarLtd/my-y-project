@@ -1,5 +1,31 @@
 ---
 de:
+  collaborators_controller:
+    create:
+      success: 'Collaborator successfully created'
+      failure: 'Could not save collaborator'
+  organizations_controller:
+    upload_collaborators:
+      success_message: "Ihre Datei wird derzeit verarbeitet. Bitte aktualisieren Sie Ihre Seite in wenigen Augenblicken, um Mitbearbeiter anzuzeigen."
+      error_message: "Beim Importieren Ihrer Datei ist ein Fehler aufgetreten, bitte versuchen Sie es später noch einmal: %{errors}"
+    create:
+      success_message: Vielen Dank, dass Sie ein Unternehmenskonto erstellt haben. Sie müssen nur Ihre E-Mails abrufen, um die Erstellung Ihres Kontos abzuschließen und mit dem Kauf von Schulungen für Ihr Team zu beginnen.
+      error_message: 'Die folgenden Fehler haben die Erstellung Ihres Kontos verhindert %{errors}'
+    register_collaborators_to_learning_item:
+      notice_message: Ihre Aufgaben wurden gesendet, überprüfen Sie Ihre E-Mails für die Zusammenfassung.
+    register_collaborator_to_learning_items:
+      notice_message: Ihre Aufgaben wurden gesendet, überprüfen Sie Ihre E-Mails für die Zusammenfassung.
+  register_collaborators_mailer:
+    recap:
+      successfully_created: Folgende Mitarbeiter sind zur Schulung angemeldet
+      registered_header:
+        collaborator: Mitarbeiter
+        learning_item: Schulungen
+      not_created: Folgende Mitarbeiter konnten nicht zur Schulung angemeldet werden
+      not_registered_header:
+        collaborator: Mitarbeiter
+        learning_item: Schulungen
+        error: Fehlermeldung
   checkout:
     errors:
       full_session: "%{session details} kann keine neuen Teilnehmer mehr aufnehmen. Bitte wählen Sie eine andere Sitzung."
@@ -96,6 +122,20 @@ de:
         administrator:
           subject: Du wurdest eingeladen, %{account_name} als Administrator beizutreten
   common:
+    organization_form:
+      name: Nom de l'organisation
+      learners_count: Nombre d'apprenant
+      organization_owner_last_name: Nom de famille
+      organization_owner_first_name: Prénom
+      organization_owner_email: Email
+      organization: Organisation
+      organization_owner: Propriétaire du compte
+    organization:
+      name: Organisationsname
+      learners_count: Anzahl der Studenten
+      last_name: Nachname des Managers
+      first_name: Name des Managers
+      email: Administrator-E-Mail
     payment_link:
       name: Nom
       description: Description
@@ -267,9 +307,10 @@ de:
       total_amount_discount: Totaler Rabatt
       created_at: Date
     registration:
+      learning_item: Klassen
       program_presenter: Programm
-      user_id: Klient
-      user: Klient
+      user_id: Lerner
+      user: Lerner
       session_id: Sitzung
       session_start_date: Startdatum der Sitzung
       session_end_date: Enddatum der Sitzung
@@ -501,6 +542,10 @@ de:
           prevent_update_currency_after_first_transaction: Sie können die Shop-Währung
             nicht ändern
           single_shop_per_account: Sie können nur einen Shop pro Konto haben
+        registration:
+          attributes:
+            user_id:
+              taken: bereits registriert
         administrator:
           already_email_recipient: Sie haben bereits einen E-Mail-Empfänger definiert
           max_reached: Sie können nicht mehr als 3 Administratoren haben
@@ -867,6 +912,71 @@ de:
     success: Ihre Nachricht wurde erfolgreich versendet, wir werden uns in Kürze bei
       Ihnen melden
   views:
+    search:
+      label: Suche
+      collaborators:
+        placeholder: Mitarbeiter suchen
+      trainings:
+        placeholder: Schulungen suchen
+    organizations:
+      collaborator_list:
+        title: Mitarbeiter, die für diese Schulung in Frage kommen
+      show:
+        budget:
+          available_budget: Verfügbares Budget
+          add_budget: Trainingsbudget einlösen
+        add_collaborator:
+          button: Fügen Sie einen Mitarbeiter hinzu
+        add_collaborators:
+          title: Mitarbeiter
+          button: Laden Sie die Liste Ihrer Mitarbeiter hoch
+        hero_banner:
+          title: Erfahren Sie, wie Sie Ihr Admin-Panel verwenden
+          subtitle: Über das Administrationspanel können Sie Ihre Mitarbeiter Schulungen zuweisen
+          welcome: Herzlich willkommen
+          view_tutorial: Entdecken
+        upload_collaborators_list_modal:
+          title: Laden Sie die Liste Ihrer Mitarbeiter hoch
+          subtitle: Die Liste muss das CSV-Format einhalten
+          example_file: Beispieldatei herunterladen
+        add_collaborator_modal:
+          title: Fügen Sie einen Mitarbeiter hinzu
+          subtitle: Bitte geben Sie die Daten des Mitarbeiters ein
+        tab:
+          collaborators:
+            title: Ihre Mitarbeiter
+            no_collaborator:
+              title: Sie haben noch keine Mitbearbeiter hinzugefügt
+              subtitle: Bitte fügen Sie Mitbearbeiter hinzu, um fortzufahren
+              add_collaborator: Fügen Sie einen Mitarbeiter hinzu
+              add_collaborators: Mitbearbeiter hinzufügen (csv)
+            table:
+              header:
+                collaborator: Mitarbeiter
+                action: Aktion
+              line:
+                register: Registrieren
+          trainings:
+            title: Ihre Schulungen
+        rows:
+          sessions: Sitzungen
+          free_of_charge: Frei
+          always_available: Den freien Zugang
+          collaborators_enrolled: Registrierte Mitarbeiter
+          credits_left: Kredite verfügbar
+          submit: Registrieren
+    modal:
+      cancel: Absagen
+      submit: Einreichen
+      enroll_collaborator_to_learning_items:
+        title: Melden Sie einen Mitarbeiter für Kurse an
+        subtitle: Bitte wählen Sie die Schulungen aus, in die Sie diesen Mitarbeiter einschreiben möchten
+        submit: Einreichen
+      enroll_collaborators:
+        no_assignable_collaborators: Sie haben keine Mitarbeiter, die für diese Schulung berechtigt sind
+        title: Melden Sie Ihre Mitarbeiter für einen Kurs an
+        subtitle: Bitte wählen Sie die Mitarbeiter aus, die Sie für diese Kurse anmelden möchten
+        submit: Einreichen
     price_recurring_interval:
       short:
         day: Tag.
@@ -899,6 +1009,7 @@ de:
           total: Gesamt
     privacy_policy: Datenschutz-Bestimmungen
     thank_you:
+      about_enterprise_training: Sie müssen nun zu Ihrem Geschäftsraum gehen, um Ihre Mitarbeiter den verschiedenen von Ihnen gekauften Schulungen zuzuweisen.
       title: Danke schön
       subtitle: Ihre Zahlung war erfolgreich und Sie können bald mit Ihrem Kurs beginnen!
       cta: Zugang zum Kurs
@@ -909,6 +1020,7 @@ de:
       support_details: Wenn Sie Probleme mit Ihrem Training haben, können Sie uns über unsere <a href=%{contact_page_path}>Kontaktseite<a/> kontaktieren.
     cart:
       show:
+        order_summary: Bestellübersicht
         total: Gesamt
         title: Ihr Warenkorb
         checkout: Kasse
@@ -1020,6 +1132,10 @@ de:
         view_more_course_modules: Mehr sehen
         view_less_course_modules: Weniger anzeigen
         download_course_program_pdf: Laden Sie das Trainingsprogramm herunter
+        select_quantity:
+          label: Wählen Sie die Anzahl der Mitarbeiter aus, die Sie schulen möchten
+        buy_for_collaborators: Schulen Sie Ihre Mitarbeiter
+        train_collaborators: Schulen Sie Ihre Mitarbeiter
         subscribe_cta: Abonnieren
         free_subscribe_cta: Registrieren
         price_free: Kostenlos

@@ -52,6 +52,10 @@ class DeviseUsers::RegistrationsController < Devise::RegistrationsController
         password
         email
         lms_email
+        role
+        company
+        phone
+        type
       ]
     )
   end

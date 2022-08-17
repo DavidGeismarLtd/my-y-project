@@ -75,6 +75,11 @@
       <%= render 'layouts/modal_container' %>
       <%= render 'shared/header' %>
       <%= render 'components/mobile_menu' %>
+      <% if !current_user && %w(products).include?(controller_name) && enterprise_features_available %>
+        <div class="banner bg-primary text-color-primary text-center py-5">
+          <%= I18n.t('banner.training_teams') %> <%= link_to I18n.t('banner.organization_account'), new_organization_path, class: 'underline' %>
+        </div>
+      <% end %>
       <% if flash[:success] %>
         <div id="flash" class="bg-green-500 text-gray-200 p-8 w-full"><%= flash[:success] %></div>
       <% end %>
@@ -91,5 +96,7 @@
       <%= render 'shared/cookie_banner' unless cookies[:'_yunoo-cookie-preferences'] %>
       <%= render 'shared/footer' %>
     </div>
+    <script src="https://unpkg.com/popper.js@1"></script>
+    <script src="https://unpkg.com/tippy.js@4"></script>
   </body>
 </html>

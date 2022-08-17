@@ -9,32 +9,52 @@
 
 # TODO: should be completely rethought to handle product session and default product
 class OrderFulfillment < ApplicationService
+  attr_accessor :payment_transaction, :user
+
   def initialize(payment_transaction:, user:)
-    @payment_transaction = payment_transaction
-    @user = user
+    self.payment_transaction = payment_transaction
+    self.user = user
+    super()
   end
 
   def call
     I18n.locale = user_locale
 
-    if @user.account.billing_detail.send_invoice_after_checkout
-      InvoiceCreationJob.perform_later(
-        @user.account.stripe_account['id'],
-        @payment_transaction.id
-      )
-    end
-    LmsRegistrationService.call(
-      user: @user,
-      products: products,
-      locale: user_locale,
-      payment_transaction: @payment_transaction
-    )
+    create_invoice! if user.account.billing_detail.send_invoice_after_checkout
+
+    # only organization_owner can buy
+    user.organization_owner? ? create_organization_credits! : register_customer_to_learning_items!
   end
 
   private
 
-  def products
-    @products ||= JSON.parse(stripe_metadata['products']).map(&:with_indifferent_access)
+  def register_customer_to_learning_items!
+    IndividualLearners::CreateAndRegisterCustomerToLearningItemsService.call(
+      customer: user,
+      products_learning_items: products_learning_items,
+      locale: user_locale,
+      payment_transaction: payment_transaction
+    )
+  end
+
+  def create_organization_credits!
+    Organizations::CreditsCreationService.call(
+      organization_owner: user,
+      products_learning_items: products_learning_items,
+      locale: user_locale,
+      payment_transaction: payment_transaction
+    )
+  end
+
+  def create_invoice!
+    InvoiceCreationJob.perform_later(
+      user.account.stripe_account['id'],
+      payment_transaction.id
+    )
+  end
+
+  def products_learning_items
+    @products_learning_items ||= JSON.parse(stripe_metadata['products']).map(&:with_indifferent_access)
   end
 
   def user_locale

@@ -1,0 +1,31 @@
+RSpec.shared_context 'register_collaborator_to_learning_item_context', shared_context: :metadata do
+  let(:account) { create(:account, :with_global_config) }
+  let(:organization) { create(:organization, account: account) }
+  let(:collaborator) { create(:collaborator, account: account) }
+  let(:product) { create(:product, account: account) }
+  let(:program) { create(:program, account: account) }
+
+  subject do
+    Organizations::RegisterCollaboratorToLearningItemService.call(
+      organization: organization,
+      collaborator: collaborator,
+      product: product,
+      learning_item: program
+    )
+  end
+
+  def mock_add_user_to_learning_item_on_lms
+    allow_any_instance_of(Registration).to receive(:add_user_to_learning_item_on_lms).and_return(nil)
+  end
+
+  def mock_consideration_for_operation_service(return_value)
+    allow(Organizations::FetchConsiderationForOperationService).to receive(:call).with(
+      product: product,
+      organization: organization,
+      learning_item: program,
+      collaborator: collaborator
+    ).and_return(
+      return_value
+    )
+  end
+end

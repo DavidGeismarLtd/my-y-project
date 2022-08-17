@@ -60,6 +60,7 @@ class Account < ApplicationRecord
   has_many :payment_links, dependent: :destroy
   has_many :payment_links_products, dependent: :destroy
   has_many :groups, dependent: :destroy
+  has_many :organizations, dependent: :destroy
   has_many :plans_subscriptions, dependent: :destroy
   has_many :testimonials, dependent: :destroy
   has_many :frequently_asked_questions, dependent: :destroy
@@ -86,6 +87,10 @@ class Account < ApplicationRecord
     define_method("is_#{plan}?") do
       active_plan.name == plan
     end
+  end
+
+  def has_enterprise_features
+    app_options.pluck(:name).include?('enterprise')
   end
 
   def account_owner_email
@@ -134,6 +139,19 @@ class Account < ApplicationRecord
       global_config.lms_base_url.present? &&
       is_premium?
   end
+
+  def add_enterprise_option
+    enterprise_option = AppOption.find_by_name('enterprise')
+    AppOptionsSubscription.create(
+      account: self,
+      app_option: enterprise_option
+    )
+  end
+
+  # def stripe_platform_secret_key
+  #   env_var = stripe_payment_mode_test? ? 'STRIPE_PLATFORM_TEST_SECRET_KEY' : 'STRIPE_PLATFORM_SECRET_KEY'
+  #   ENV.fetch(env_var)
+  # end
 
   def active_plan
     plans_subscriptions.active&.first&.plan

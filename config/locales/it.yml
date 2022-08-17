@@ -1,5 +1,31 @@
 ---
 it:
+  collaborators_controller:
+    create:
+      success: 'Collaborator successfully created'
+      failure: 'Could not save collaborator'
+  organizations_controller:
+    upload_collaborators:
+      success_message: "Stiamo elaborando il tuo file, ricarica la tua pagina tra qualche istante per vedere i collaboratori"
+      error_message: "Si è verificato un errore durante l'importazione del file, riprova più tardi: %{errors}"
+    create:
+      success_message: "Grazie per aver creato un account aziendale, devi solo controllare la tua posta elettronica per finalizzare la creazione del tuo account e iniziare ad acquistare corsi di formazione per il tuo team"
+      error_message: "I seguenti errori hanno impedito la creazione del tuo account %{errors}"
+    register_collaborators_to_learning_item:
+      notice_message: I tuoi compiti sono stati inviati, controlla le tue e-mail per il riepilogo.
+    register_collaborator_to_learning_items:
+      notice_message: I tuoi compiti sono stati inviati, controlla le tue e-mail per il riepilogo.
+  register_collaborators_mailer:
+    recap:
+      successfully_created: I seguenti dipendenti sono stati iscritti per la formazione
+      registered_header:
+        collaborator: Collaboratori
+        learning_item: Corsi di formazione
+      not_created: I seguenti dipendenti non possono essere registrati per la formazione
+      not_registered_header:
+        collaborator: Collaboratori
+        learning_item: Corsi di formazione
+        error: Messaggio di errore
   checkout:
     errors:
       full_session: "%{session_details} non può più ospitare nuovi partecipanti. Scegli un'altra sessione."
@@ -91,6 +117,20 @@ it:
         administrator:
           subject: Sei stato invitato a unirti a %{account_name} come amministratore
   common:
+    organization_form:
+      name: Nom de l'organisation
+      learners_count: Nombre d'apprenant
+      organization_owner_last_name: Nom de famille
+      organization_owner_first_name: Prénom
+      organization_owner_email: Email
+      organization: Organisation
+      organization_owner: Propriétaire du compte
+    organization:
+      name: Nome dell'organizzazione
+      learners_count: Numero di studenti
+      last_name: Cognome gestore
+      first_name: nome del gestore
+      email: e-mail dell'amministratore
     payment_link:
       name: Nom
       description: Description
@@ -270,9 +310,10 @@ it:
       total_amount_discount: Sconto totale
       created_at: Data
     registration:
+      learning_item: Classi
       program_presenter: Programma
-      user_id: Cliente
-      user: Cliente
+      user_id: Studente
+      user: Studente
       session_id: Sessione
       session_start_date: Data di inizio della sessione
       session_end_date: Data di fine della sessione
@@ -504,6 +545,10 @@ it:
           prevent_update_currency_after_first_transaction: Non puoi cambiare la valuta
             del Negozio
           single_shop_per_account: Puoi avere un solo negozio per account
+        registration:
+          attributes:
+            user_id:
+              taken: già registrato
         administrator:
           already_email_recipient: Hai già definito un destinatario di posta elettronica
           max_reached: Non puoi avere più di 3 amministratori
@@ -866,6 +911,71 @@ it:
   callback_form_submission:
     success: Il tuo messaggio è stato inviato con successo, ti ricontatteremo a breve
   views:
+    search:
+      label: Ricerca
+      collaborators:
+        placeholder: Cerca collaboratori
+      trainings:
+        placeholder: Cerca corsi di formazione
+    organizations:
+      collaborator_list:
+        title: Dipendenti ammissibili a questa formazione
+      show:
+        budget:
+          available_budget: Budget disponibile
+          add_budget: Riscatta il budget di formazione
+        add_collaborator:
+          button: Aggiungi un collaboratore
+        add_collaborators:
+          title: Collaboratori
+          button: Carica l'elenco dei tuoi collaboratori
+        hero_banner:
+          title: Scopri come utilizzare il tuo pannello di amministrazione
+          subtitle: Il pannello di amministrazione ti consente di assegnare i tuoi dipendenti alla formazione
+          welcome: Benarrivato
+          view_tutorial: Scoprire
+        upload_collaborators_list_modal:
+          title: Carica l'elenco dei tuoi collaboratori
+          subtitle: L'elenco deve rispettare il formato CSV
+          example_file: Scarica file di esempio
+        add_collaborator_modal:
+          title: Aggiungi un collaboratore
+          subtitle: Si prega di compilare i dati del collaboratore
+        tab:
+          collaborators:
+            title: I tuoi collaboratori
+            no_collaborator:
+              title: Non hai ancora aggiunto collaboratori
+              subtitle: Aggiungi collaboratori per continuare
+              add_collaborator: Aggiungi un collaboratore
+              add_collaborators: Aggiungi collaboratori (csv)
+            table:
+              header:
+                collaborator: Collaboratore
+                action: Azione
+              line:
+                register: Registrati
+          trainings:
+            title: I tuoi allenamenti
+        rows:
+          sessions: Sessioni
+          free_of_charge: Gratuito
+          always_available: Accesso libero
+          collaborators_enrolled: Collaboratori iscritti
+          credits_left: Crediti disponibili
+          submit: Registrati
+    modal:
+      cancel: Cancel
+      submit: Submit
+      enroll_collaborator_to_learning_items:
+        title: Enroll a collaborator in courses
+        subtitle: Please select the training courses in which you want to register this employee
+        submit: Submit
+      enroll_collaborators:
+        no_assignable_collaborators: You have no employees eligible for this training
+        title: Register your employees for a course
+        subtitle: Please select the employees you wish to enroll in this courses
+        submit: Submit
     price_recurring_interval:
       short:
         day: gio.
@@ -898,6 +1008,7 @@ it:
           total: Totale
     privacy_policy: Politica sulla riservatezza
     thank_you:
+      about_enterprise_training: Ora devi andare nel tuo spazio aziendale per assegnare i tuoi dipendenti ai diversi corsi di formazione che hai acquistato.
       title: Grazie
       subtitle: Il tuo pagamento è andato a buon fine e presto potrai iniziare il
         tuo corso!
@@ -909,6 +1020,7 @@ it:
       support_details: In caso di problemi con la tua formazione, puoi contattarci tramite la nostra <a href=%{contact_page_path}>pagina dei contatti<a/>.
     cart:
       show:
+        order_summary: Riepilogo ordine
         total: Totale
         title: Il tuo carrello
         checkout: Guardare
@@ -1021,6 +1133,10 @@ it:
         frequently_asked_questions: Domande frequenti
         testimonials: Recensioni
         download_course_program_pdf: Scarica il programma di formazione
+        select_quantity:
+          label: Seleziona il numero di dipendenti che desideri formare
+        buy_for_collaborators: Forma i tuoi dipendenti
+        train_collaborators: Forma i tuoi dipendenti
         program_duration:
           hours: '%{hours} h.'
           minutes: '%{minutes} min'

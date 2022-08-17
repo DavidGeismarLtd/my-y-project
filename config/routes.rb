@@ -42,9 +42,14 @@ Rails.application.routes.draw do
     resources :arguments
     resources :testimonials
     resources :frequently_asked_questions
+    resources :organization_credits
     resources :learning_items_skills, only: [:show, :edit, :update]
     resources :tickets
     resources :customers
+    resources :training_budget_transactions, only: [:show, :new, :create]
+    resources :organizations
+    resources :collaborators
+    resources :organization_credits, only: [:show]
     resources :registrations, except: [:index, :edit, :update]
     resources :payment_transactions
     resources :billing_details
@@ -54,6 +59,7 @@ Rails.application.routes.draw do
     resources :global_configs
     resources :users
     resources :accounts
+    resources :organization_owners, only: [:new, :create]
     resources :invoices, except: [:index, :edit, :update, :destroy]
     # resources :payment_links
     # resources :payment_links_products, only: [:show]
@@ -72,6 +78,8 @@ Rails.application.routes.draw do
       masquerades: 'devise_users/masquerades'
     }
   )
+
+  post '/reset-cart', to: 'carts#reset', as: :reset_cart
   match '/add_to_cart', to: 'carts#add',  via: %i[get post], as: :add_to_cart
   match '/remove_from_cart', to: 'carts#remove', via: %i[get post], as: :remove_from_cart
   get '/switch_locale/:locale', to: 'application#switch_locale', as: :switch_locale
@@ -79,6 +87,13 @@ Rails.application.routes.draw do
   get '/stripe_account_links/generate', to: 'stripe_account_links#generate_link', as: :generate_stripe_account_link
   resources :customers, only: [:destroy, :edit, :update]
   resources :tickets, only: :create
+  resources :organizations, only: [:new, :create, :show, :index] do
+    post 'add-budget', to: 'organizations#add_budget', as: :add_budget
+    post 'add-collaborators', to: 'collaborators#upload_list', as: :add_collaborators
+    post '/register-collaborators-to-learning-item', to: 'organizations#register_collaborators_to_learning_item', as: :register_collaborators_to_learning_item
+    post '/register-collaborator-to-learning-items', to: 'organizations#register_collaborator_to_learning_items', as: :register_collaborator_to_learning_items
+    resources :collaborators, only: %i[create]
+  end
   resources :stripe_sessions, only: [:create]
   resources :editable_fields, only: [:update]
   get '/sitemap.xml', to: 'sitemaps#show'
@@ -86,7 +101,7 @@ Rails.application.routes.draw do
   get '/payment_link/checkout/:id', to: 'payment_links#checkout', as: :payment_link_checkout
   resources :customer_portal_sessions, only: [:create]
   scope "(:locale)", locale: /#{Language::SUPPORTED.join('|')}/ do
-    get '/cart', to: 'carts#show', as: :cart
+    resource :cart
     match '/cart-checkout', to: 'cart_checkouts#create', via: %i[get post], as: :cart_checkouts
     match '/direct-checkout', to: 'direct_checkouts#create', via: %i[get post], as: :direct_checkouts
     devise_for(
@@ -107,6 +122,8 @@ Rails.application.routes.draw do
     resources :invoices, only: [:index, :show]
 
     post 'partials/sessions-modal', to: 'partials#sessions_modal', as: :sessions_modal
+    post 'partials/enroll-collaborators-modal', to: 'partials#enroll_collaborators_modal'
+    post 'partials/enroll-collaborator-to-learning-items-modal', to: 'partials#enroll_collaborator_to_learning_items_modal'
     root to: 'products#index'
     get '/profile', to: 'customers#show', as: :profile
     resources :groups, only: %i[index show]
@@ -116,6 +133,5 @@ Rails.application.routes.draw do
     get '/terms', to: 'static_pages#terms', as: :terms
     get '/maintenance', to: 'static_pages#maintenance', as: :maintenance
     get '/privacy-policy', to: 'static_pages#privacy_policy'
-
   end
 end

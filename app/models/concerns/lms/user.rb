@@ -28,59 +28,72 @@ module Lms
       end
     end
 
-    def find_or_create_on_360(user_locale, groups = [])
+    def add_custom_field_on_lms(lms_attributes = {})
+      lms_client.add_custom_field_value(
+        collection: lms_attributes[:collection] || 'users',
+        target_id: lms_attributes[:target_id] || learning_360_id,
+        value: lms_attributes[:value],
+        custom_field_id: lms_attributes[:custom_field_id]
+      )
+    end
+
+    def update_on_lms(lms_attributes = {})
+      lms_client.update_user(
+        lms_attributes
+      )
+    end
+
+    def find_or_create_on_360(lms_attributes = {})
       find_on_360
     rescue Learning360::ApiResponseError => e
       raise e unless e.message == 'user_not_found'
 
-      create_on_360(user_locale, groups)
+      create_on_360(lms_attributes)
     end
 
-    def create_on_360(user_locale = 'fr', groups = [])
+    def create_on_360(lms_attributes = {})
       response = lms_client.create_or_invite_user(
-        create_or_invite_user_params(user_locale, groups)
+        create_or_invite_user_params(lms_attributes)
       )
       update(
+        lms_email: lms_attributes[:email] || lms_attributes[:lms_email] || lms_email || email,
         learning_360_creation_status: response&.status,
         learning_360_id: response&._id
       )
     rescue Learning360::ApiResponseError => e
       raise e unless e.message == 'unavailableEmails'
 
-      create_on_360_with_alias(user_locale, groups)
-    end
-
-    def create_on_360_with_alias(user_locale = nil, groups = [])
-      response = lms_client.create_or_invite_user(
-        create_or_invite_user_params(
-          user_locale,
-          groups
-        ).merge!(mail: lms_email_alias)
-      )
-      update(
-        lms_email: lms_email_alias,
-        learning_360_creation_status: response&.status,
-        learning_360_id: response&._id
+      create_on_360(
+        lms_attributes.merge!(mail: lms_email_alias)
       )
     end
 
-    def create_or_invite_user_params(user_locale = nil, groups = [])
+    def create_or_invite_user_params(lms_attributes = {})
       base = {
-        mail: lms_email,
-        firstName: first_name,
-        lastName: last_name,
-        sendCredentials: 'true',
-        lang: user_locale || account.default_locale || 'fr',
-        groups: group_items_params(groups)
+        mail: lms_attributes[:mail] || lms_attributes[:email] || lms_email,
+        firstName: lms_attributes[:firstName] || lms_attributes[:first_name] || first_name,
+        lastName: lms_attributes[:lastName] || lms_attributes[:last_name] || last_name,
+        sendCredentials: lms_attributes[:sendCredentials] || lms_attributes[:send_credentials] || true,
+        lang: lms_attributes[:lang] || lms_attributes[:language] || lms_attributes[:locale] || account.default_locale || 'fr',
+        phone: lms_attributes[:phone],
+        job: lms_attributes[:job] || lms_attributes[:title],
+        organization: lms_attributes[:organization],
+        custom: lms_attributes[:additional_information]
       }
-    end
 
-    # upon creation of user on 360 we can directly add him to the groups he's supposed to be part of
-    def group_items_params(groups)
-      groups.each_with_object({}).with_index do |(group, hash), index|
-        index += 1
-        hash[index.to_s] = group._id
+      if lms_attributes[:password].present?
+        base.merge!(
+          password: lms_attributes[:password]
+        )
       end
+
+      if lms_attributes[:groups].present?
+        base.merge!(
+          groups: lms_attributes[:groups]
+        )
+      end
+
+      base
     end
   end
 end

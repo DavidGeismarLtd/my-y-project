@@ -36,6 +36,8 @@ class Session < ApplicationRecord
   has_many :products, dependent: :destroy, as: :learning_item
   has_many :group_items, as: :item, dependent: :destroy
   has_many :groups, through: :group_items
+  has_many :arguments_argumentables, as: :argumentable
+  has_many :arguments, through: :arguments_argumentables
   has_many :registrations, as: :learning_item, dependent: :destroy
   # max 200 caracteres
   translates :details, type: :text

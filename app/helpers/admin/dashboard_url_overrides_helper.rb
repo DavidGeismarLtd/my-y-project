@@ -9,6 +9,8 @@ module Admin::DashboardUrlOverridesHelper
     argument
     programs_skill
     learning_items_skills
+    training_budget_transactions
+    organization_credits
   ].each do |resource_name|
     {
       edit: 'edit_',

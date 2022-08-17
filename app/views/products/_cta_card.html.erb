@@ -50,9 +50,11 @@
               ) %>
           </div>
         <% else %>
-          <div class='mb-4'>
-            <%= product.cart_cta(session["cart_#{current_tenant.id}"]) %>
-          </div>
+          <% unless current_user&.organization_manager? %>
+            <div class='mb-4'>
+              <%= product.cart_cta(session["cart_#{current_tenant.id}"]) %>
+            </div>
+          <% end %>
           <div>
             <%= product.cta('inline-block mb-4', 'buy-cta-desktop', cart_has_product) %>
           </div>

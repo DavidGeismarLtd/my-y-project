@@ -1,0 +1,7 @@
+<div class="mt-2 flex items-center text-sm text-gray-500">
+  <%= svg_icon(name: 'fellow',classes: 'h-5 w-5 mr-1', stroke: 'black', fill: 'black') %>
+  <span class="truncate bg-primary-as-text <%= organization.collaborator_registrations_for(learning_item).present? ? "collaborators-enrolled cursor-pointer" : nil %>"  data-tippy-content='<ul><%= popover_collaborator_list(learning_item) %></ul>'>
+    <%= organization.collaborator_registrations_for(learning_item).count %>
+    <%= I18n.t('views.organizations.show.rows.collaborators_enrolled') %>
+  </span>
+</div>

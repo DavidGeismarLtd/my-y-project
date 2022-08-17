@@ -25,6 +25,10 @@ FactoryBot.define do
       end
     end
 
+    trait :free do
+      stripe_checkout_mode { 'free' }
+    end
+
     trait :with_program do
       after(:build) do |product|
         program = create(

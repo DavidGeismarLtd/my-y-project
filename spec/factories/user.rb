@@ -17,6 +17,16 @@ FactoryBot.define do
       guest { true }
     end
 
+    trait :collaborator do
+      type { 'Collaborator' }
+      association :organization
+    end
+
+    trait :organization_owner do
+      type { 'OrganizationOwner' }
+      association :organization
+    end
+
     trait :customer do
       type { 'Customer' }
     end

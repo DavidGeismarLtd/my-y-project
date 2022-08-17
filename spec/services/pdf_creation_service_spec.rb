@@ -22,7 +22,7 @@ RSpec.describe PdfCreationService do
         payment_transaction: payment_transaction
       )
     end
-    before { PdfCreationService.new(invoice).perform }
+    before { PdfCreationService.call(invoice) }
 
     it 'creates a pdf and attaches it to the invoice' do
       expect(invoice.pdf_record).to be_attached

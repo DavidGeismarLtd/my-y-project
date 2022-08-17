@@ -4,11 +4,14 @@
 #
 #  id                               :bigint           not null, primary key
 #  deprecated                       :boolean          default(FALSE)
+#  display_price_kind               :string
 #  learning_item_type               :string
 #  only_show_in_available_languages :boolean          default(FALSE)
 #  order                            :integer
 #  price_cents                      :integer          default(0), not null
 #  price_recurring_interval         :string
+#  price_without_tax_cents          :integer          default(0), not null
+#  price_without_tax_currency       :string           default("EUR"), not null
 #  publication_status               :string           default("draft")
 #  ranking_percentage               :integer
 #  stripe_checkout_mode             :string           default("payment")
@@ -49,6 +52,7 @@ class Product < ApplicationRecord
   has_many :languages_products, dependent: :destroy
   has_many :languages, through: :languages_products
   has_many :products_testimonials, dependent: :destroy
+  has_many :organization_credits, dependent: :destroy
   has_many :testimonials, through: :products_testimonials
   has_one :program_through_session, through: :session, class_name: 'Program'
   has_one :author, through: :program
@@ -72,7 +76,13 @@ class Product < ApplicationRecord
   scope :with_program, -> { where(item_type: 'Program') }
   scope :from_auto_sync_accounts, -> { joins(:account).where(account: { auto_sync: true }) }
   scope :published_in_at_least_one_language, lambda {
-                                               joins(:string_translations).where(string_translations: { key: 'publication_status', value: 'published' })
+                                               joins(:string_translations)
+                                                 .where(
+                                                   string_translations: {
+                                                     key: 'publication_status',
+                                                     value: 'published'
+                                                   }
+                                                 )
                                              }
   scope :with_program_unique_session_subscription_mode, lambda {
                                                           joins(:program).where(program: { session_subscription_mode: 'unique' })
@@ -191,5 +201,15 @@ class Product < ApplicationRecord
         quantity: 1
       }
     ]
+  end
+
+  def should_display_session?
+    program&.sessions_with_future_end_date && program&.session_subscription_mode_selectable?
+  end
+
+  # Override again the to_param method to provide conditional support for friendly id
+  def to_param
+    # the expression (id && id.to_s) is the original active record implementation
+    ::FriendlyId::Disabler.disabled? ? (id && id.to_s) : super
   end
 end
