@@ -36,11 +36,9 @@ module StripeProductSupport
   end
 
   def create_or_update_stripe_product
-    if stripe_product_id
-      update_stripe_product
-    else
-      create_stripe_product
-    end
+    Stripe::CreateUpdateProductService.call(
+      product: self
+    )
   end
 
   def any_price_attributes_changed?
@@ -50,68 +48,9 @@ module StripeProductSupport
       saved_change_to_stripe_checkout_mode?
   end
 
-  def create_stripe_product
-    stripe_product = Stripe::Product.create(
-      stripe_product_params,
-      { stripe_account: account.stripe_account['id'] }
-    )
-    update_column('stripe_product_id', stripe_product.id)
-  end
-
   def create_stripe_price
-    stripe_price = Stripe::Price.create(
-      stripe_price_params,
-      { stripe_account: account.stripe_account['id'] }
+    Stripe::CreatePriceService.call(
+      product: self
     )
-    update_column('stripe_price_id', stripe_price.id)
-  end
-
-  def update_stripe_product
-    Stripe::Product.update(
-      stripe_product_id,
-      stripe_product_params,
-      { stripe_account: account.stripe_account['id'] }
-    )
-  end
-
-  def stripe_price_params
-    return base_stripe_price_params unless stripe_checkout_mode_subscription?
-
-    base_stripe_price_params.merge(subscription_stripe_price_params)
-  end
-
-  def base_stripe_price_params
-    {
-      unit_amount: price_cents,
-      currency: account.shop.currency,
-      product: stripe_product_id,
-      tax_behavior: tax_behavior
-    }
-  end
-
-  def tax_behavior
-    return 'exclusive' if price_without_tax_cents.positive?
-
-    'inclusive'
-  end
-
-  def subscription_stripe_price_params
-    { recurring: { interval: price_recurring_interval } }
-  end
-
-  def stripe_product_params
-    {
-      name: stripe_product_name,
-      description: stripe_product_description,
-      images: [decorate.image_cover_url_with_fallbacks],
-      url: Rails.application.routes.url_helpers.product_url(
-        self,
-        locale: account.default_locale,
-        host: account.domain,
-        domain: account.domain,
-        subdomain: account.subdomain,
-        port: Rails.env.development? ? 3000 : nil
-      )
-    }
   end
 end

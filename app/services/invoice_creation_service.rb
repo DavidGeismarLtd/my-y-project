@@ -23,8 +23,8 @@ class InvoiceCreationService < ApplicationService
   def call
     create_invoice
     create_invoice_items
-    PdfCreationService.call(@invoice)
-    OrderFulfillmentMailer.with(invoice: @invoice).confirm.deliver
+    PdfCreationService.call(invoice, 'invoices/show.html.erb')
+    OrderFulfillmentMailer.with(invoice: invoice).confirm.deliver
   end
 
   private

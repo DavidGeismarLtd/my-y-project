@@ -135,7 +135,7 @@ class Product < ApplicationRecord
   end
 
   def self.present_display_price_kinds
-    stripe_checkout_modes.map do |k, _v|
+    display_price_kinds.map do |k, _v|
       Translator.new(k) do |k|
         I18n.t "activerecord.attributes.product.display_price_kinds.#{k}"
       end

@@ -48,11 +48,17 @@ class ProductDecorator < Draper::Decorator
 
     return price_format_for_subscription if stripe_checkout_mode_subscription?
 
-    humanized_money_with_symbol(price)
+    humanized_money_with_symbol(display_price)
   end
 
   def price_format_for_subscription
-    "#{humanized_money_with_symbol(price)} / #{I18n.t("views.price_recurring_interval.short.#{price_recurring_interval}")}"
+    "#{humanized_money_with_symbol(display_price)} / #{I18n.t("views.price_recurring_interval.short.#{price_recurring_interval}")}"
+  end
+
+  def display_price
+    return price_without_tax if display_price_kind == 'price_without_tax'
+
+    price
   end
 
   def cta(klasses, html_id, current_cart_has_product)

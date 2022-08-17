@@ -8,8 +8,6 @@ module PublishableSupport
     # TO uncomment after migration
     validate :price_presence, if: -> { %w[payment subscription].include?(stripe_checkout_mode) }
     validates :price_recurring_interval, presence: true, if: -> { stripe_checkout_mode == 'subscription' }
-    validates :price_cents, numericality: { greater_than: 0 }, allow_blank: true
-    validates :price_without_tax_cents, numericality: { greater_than: 0 }, allow_blank: true
     validates :publication_status, inclusion: { in: publication_statuses.keys }
     translates :publication_status, type: :string
     # temporary TOREMOVE
@@ -23,7 +21,7 @@ module PublishableSupport
   end
 
   def price_presence
-    price_cents.positive? || price_without_tax_cents.positive?
+    price_cents&.positive? || price_without_tax_cents&.positive?
   end
 
   class_methods do
