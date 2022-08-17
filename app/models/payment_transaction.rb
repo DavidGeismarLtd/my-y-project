@@ -3,10 +3,16 @@
 # Table name: payment_transactions
 #
 #  id                         :bigint           not null, primary key
-#  amount                     :integer
 #  application_fee_amount     :integer
 #  stripe_checkout_session    :jsonb            not null
 #  stripe_payment_intent      :jsonb
+#  total_discount_cents       :integer          default(0), not null
+#  total_discount_currency    :string           default("EUR"), not null
+#  total_tax_cents            :integer          default(0), not null
+#  total_tax_currency         :string           default("EUR"), not null
+#  total_with_tax_cents       :integer
+#  total_without_tax_cents    :integer          default(0), not null
+#  total_without_tax_currency :string           default("EUR"), not null
 #  created_at                 :datetime         not null
 #  updated_at                 :datetime         not null
 #  account_id                 :bigint           not null
@@ -30,6 +36,12 @@
 #
 
 class PaymentTransaction < ApplicationRecord
+  monetize(
+    :total_with_tax_cents,
+    :total_without_tax_cents,
+    :total_tax_cents,
+    :total_discount_cents
+  )
   acts_as_tenant(:account)
   belongs_to :account
   belongs_to :shop

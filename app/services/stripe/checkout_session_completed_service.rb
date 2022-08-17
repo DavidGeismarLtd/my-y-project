@@ -70,7 +70,10 @@ module Stripe
         pt.account = account
         pt.user = user
         pt.shop = account.shop
-        pt.amount = expanded_checkout_session.amount_total
+        pt.total_with_tax = expanded_checkout_session.amount_total
+        pt.total_without_tax = expanded_checkout_session.amount_subtotal
+        pt.total_discount = expanded_checkout_session.total_details.amount_discount
+        pt.total_tax = expanded_checkout_session.total_details.amount_tax
         pt.application_fee_amount = expanded_checkout_session.payment_intent.application_fee_amount
         pt.stripe_payment_intent = expanded_checkout_session.payment_intent
         pt.stripe_checkout_session = expanded_checkout_session

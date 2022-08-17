@@ -29,11 +29,23 @@ module Stripe
 
     def base_stripe_price_params
       {
-        unit_amount: product.price_without_tax_cents,
+        unit_amount: unit_amount,
         currency: account.shop.currency,
         product: product.stripe_product_id,
-        tax_behavior: 'exclusive'
+        tax_behavior: tax_behavior
       }
+    end
+
+    def tax_behavior
+      return 'exclusive' if product.price_without_tax_cents
+
+      'inclusive'
+    end
+
+    def unit_amount
+      return product.price_without_tax_cents if product.price_without_tax_cents
+
+      product.price_cents
     end
 
     def subscription_stripe_price_params

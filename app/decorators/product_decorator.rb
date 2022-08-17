@@ -56,7 +56,7 @@ class ProductDecorator < Draper::Decorator
   end
 
   def display_price
-    return price_without_tax if display_price_kind == 'price_without_tax'
+    return price_without_tax if display_price_kind == 'price_without_tax' && price_without_tax_cents&.positive?
 
     price
   end
