@@ -24,6 +24,7 @@ class ProductDashboard < Administrate::BaseDashboard
     stripe_product_description: Field::Text,
     learning_item_type: Field::String,
     testimonials: Field::HasMany,
+    price_without_tax_cents: Field::Number,
     price_cents: Field::Number,
     frequently_asked_questions: Field::HasMany,
     argument_ids: MultipleSelectField.with_options(
@@ -72,6 +73,7 @@ class ProductDashboard < Administrate::BaseDashboard
     order
     learning_item
     stripe_checkout_mode
+    price_without_tax_cents
     price_cents
   ].freeze
 
@@ -105,6 +107,7 @@ class ProductDashboard < Administrate::BaseDashboard
     stripe_price_id
     stripe_checkout_mode
     price_recurring_interval
+    price_without_tax_cents
     price_cents
     publication_status
     ranking_percentage
@@ -117,6 +120,7 @@ class ProductDashboard < Administrate::BaseDashboard
     learning_item
     publication_status
     stripe_checkout_mode
+    price_without_tax_cents
     price_cents
     price_recurring_interval
     image_cover

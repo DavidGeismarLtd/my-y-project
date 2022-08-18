@@ -342,6 +342,7 @@ en:
       price_cents: Price tax included (in cents)
       price: Price (in units)
       deprecated: Deprecated
+      price_without_tax_cents: Price without tax (in cents)
       price_currency: Currency
       price_in_euros: Price
       price_recurring_intervals:

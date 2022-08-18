@@ -4,13 +4,12 @@
 #
 #  id                               :bigint           not null, primary key
 #  deprecated                       :boolean          default(FALSE)
-#  display_price_kind               :string
 #  learning_item_type               :string
 #  only_show_in_available_languages :boolean          default(FALSE)
 #  order                            :integer
 #  price_cents                      :integer          default(0), not null
 #  price_recurring_interval         :string
-#  price_without_tax_cents          :integer          default(0), not null
+#  price_without_tax_cents          :integer
 #  price_without_tax_currency       :string           default("EUR"), not null
 #  publication_status               :string           default("draft")
 #  ranking_percentage               :integer
