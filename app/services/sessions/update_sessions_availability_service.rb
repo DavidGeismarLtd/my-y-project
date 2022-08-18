@@ -12,7 +12,9 @@ module Sessions
     def call
       program
         .sessions_with_future_end_date
-        .each(&:update_session_availability)
+        .each(
+          &method(:update_session_availability)
+        )
     end
 
     protected
