@@ -28,7 +28,11 @@ class ApplicationPolicy
   # FIXME should be named current_account_mananger? to be accurate
   # or manager_of_current_account? to be even clearer
   def is_account_manager?
-    @user && (@user.manager? || @user.account_owner?) && @user.account == record.account
+    if @record.is_a?(Class)
+      @user && (@user.manager? || @user.account_owner?)
+    else
+      @user && (@user.manager? || @user.account_owner?) && @user.account == @record.account
+    end
   end
 
   def is_super_admin?
