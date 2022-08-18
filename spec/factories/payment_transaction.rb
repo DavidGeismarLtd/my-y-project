@@ -4,7 +4,10 @@ FactoryBot.define do
     association :shop
     association :account
     association :stripe_event
-    amount { 100_000 }
+    total_with_tax { 100_000 }
+    total_without_tax { 80_000 }
+    total_discount { 10_000 }
+    total_tax { 10_000 }
     stripe_checkout_session do
       {
         'id' => 'cs_test_b184aAzTZz9Bqx4NuTkKDX2t1wVLO0cFZJSGIlHHRfVfjrwO38FHtMJPz8',
