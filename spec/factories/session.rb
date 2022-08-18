@@ -4,7 +4,7 @@ FactoryBot.define do
     association :account
     sequence(:lms_id) { |n| "lms_id-#{n}" }
     lms_data { { '_id' => 'randomId' } }
-
+    sequence(:lms_id) { |n| "lms_id-#{n}" }
     trait :with_group_item do
       after(:create) do |session|
         create(
