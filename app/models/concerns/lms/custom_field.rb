@@ -1,7 +1,6 @@
 module Lms
   module CustomField
     extend ActiveSupport::Concern
-    include Resource
     class_methods do
       def import_from_360(account_id = nil)
         ActsAsTenant.current_tenant = tenant(account_id) if account_id
