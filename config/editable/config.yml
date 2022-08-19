@@ -161,3 +161,22 @@ pages:
       title:
         kind: text
         value: We are under maintenance, please come back later
+  organization_new:
+      description: Organization page
+      meta_description: Page creation organization
+      seo_title: Page creation organization
+      og_title: Page creation organization
+      og_description: Page creation organization
+      fields:
+        page_title_1:
+          kind: text
+          value: Contactez-nous
+        page_description_1:
+          kind: text
+          value: Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+        email:
+          kind: text
+          value: support@workcation.com
+        phone_number:
+          kind: text
+          value: +1 (555) 123-4567

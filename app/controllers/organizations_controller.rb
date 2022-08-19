@@ -2,12 +2,12 @@ class OrganizationsController < ApplicationController
   include Organizations::RegisterCollaboratorJobs
   include CheckoutSupport
   after_action :verify_authorized
-  helper_method :organization, :product_credit_counts
+  helper_method :organization, :product_credit_counts, :page, :editables
 
   def new
     @organization_form = OrganizationForm.new
     authorize :organization, :new?
-    redirect_to root_path if current_user
+    redirect_to root_path if current_user && !current_user&.admin?
   end
 
   def create
@@ -21,6 +21,23 @@ class OrganizationsController < ApplicationController
     else
       render :new
     end
+  end
+
+  def editables
+    @editables ||=
+      EditableFieldsCollection.new(
+        value: editable_fields
+      )
+  end
+
+  def editable_fields
+    @editable_fields ||= page
+                         .editable_fields
+                         .where.not(kind: %w[background_image image])
+  end
+
+  def page
+    @page ||= Page.find_by(name: "organization_#{params[:action]}")
   end
 
   def show

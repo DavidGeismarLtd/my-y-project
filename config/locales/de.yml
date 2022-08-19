@@ -130,6 +130,8 @@ de:
       organization_owner_email: Email
       organization: Organisation
       organization_owner: Propriétaire du compte
+      first_name: Prénom
+      last_name: Email
     organization:
       name: Organisationsname
       learners_count: Anzahl der Studenten
@@ -808,6 +810,8 @@ de:
         present_group_name: Gruppenname
         item: Programm- oder Sitzungsname
   menu:
+    admin:
+      organizations: Organizations
     site_languages: Website-Sprache
     languages: Sprachen
     categories:

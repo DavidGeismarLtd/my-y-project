@@ -124,6 +124,8 @@ es:
       organization_owner_last_name: Nom de famille
       organization_owner_first_name: Prénom
       organization_owner_email: Email
+      first_name: Prénom
+      last_name: Email
       organization: Organisation
       organization_owner: Propriétaire du compte
     organization:
@@ -812,6 +814,8 @@ es:
         present_group_name: Nombre del grupo
         item: Nombre del programa o sesión
   menu:
+    admin:
+      organizations: Organizations
     site_languages: Idioma del sitio web
     languages: Idiomas
     categories:

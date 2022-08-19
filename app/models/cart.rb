@@ -1,6 +1,6 @@
 class Cart
   include ActiveModel::Model
-  attr_accessor :cart_items, :cart_items_attributes
+  attr_writer :cart_items
 
   def cart_items
     @cart_items || []

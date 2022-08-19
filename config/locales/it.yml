@@ -123,6 +123,8 @@ it:
       organization_owner_last_name: Nom de famille
       organization_owner_first_name: Prénom
       organization_owner_email: Email
+      first_name: Prénom
+      last_name: Email
       organization: Organisation
       organization_owner: Propriétaire du compte
     organization:
@@ -809,6 +811,8 @@ it:
         present_group_name: Nome del gruppo
         item: Nome del programma o della sessione
   menu:
+    admin:
+      organizations: Organizations
     site_languages: Lingua del sito web
     languages: Le lingue
     categories:

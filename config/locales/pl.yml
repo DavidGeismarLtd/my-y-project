@@ -796,6 +796,8 @@ pl:
         present_group_name: Nazwa grupy
         item: Nazwa programu lub sesji
   menu:
+    admin:
+      organizations: Organizations
     site_languages: Język strony
     languages: Języki
     categories:
