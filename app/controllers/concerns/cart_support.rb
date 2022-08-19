@@ -41,8 +41,8 @@ module CartSupport
   def loaded_cart_items
     @loaded_cart_items ||= cart.cart_items.map do |item|
       {
-        product: Product.find(item[:product_id]),
-        learning_item_global_id: GlobalID::Locator.locate(item[:learning_item_global_id])
+        product: Product.find(item.product_id),
+        learning_item_global_id: GlobalID::Locator.locate(item.learning_item_global_id)
       }
     end
   end
