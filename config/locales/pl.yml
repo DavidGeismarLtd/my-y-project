@@ -908,6 +908,7 @@ pl:
       collaborator_list:
         title: Pracownicy kwalifikujący się do tego szkolenia
       show:
+        buy_credit: Kup
         budget:
           available_budget: Dostępny budżet
           add_budget: Wykorzystaj budżet szkoleniowy

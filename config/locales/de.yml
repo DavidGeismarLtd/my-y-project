@@ -928,6 +928,7 @@ de:
       collaborator_list:
         title: Mitarbeiter, die für diese Schulung in Frage kommen
       show:
+        buy_credit: Besorgen
         budget:
           available_budget: Verfügbares Budget
           add_budget: Trainingsbudget einlösen

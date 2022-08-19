@@ -741,6 +741,7 @@ fr:
       collaborator_list:
         title: Collaborateurs éligibles à cette formation
       show:
+        buy_credit: Acheter
         budget:
           available_budget: Budget disponible
           add_budget: Racheter du budget de formation

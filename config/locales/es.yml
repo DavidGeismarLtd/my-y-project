@@ -927,6 +927,7 @@ es:
       collaborator_list:
         title: Empleados elegibles para esta capacitación
       show:
+        buy_credit: Comprar
         budget:
           available_budget: Presupuesto disponible
           add_budget: Canjear presupuesto de formación

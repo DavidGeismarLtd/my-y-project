@@ -13,13 +13,20 @@
     <div class="flex items-center text-sm text-gray-500">
       <%= render 'organizations/rows/collaborators_enrolled', learning_item: program_session, organization: @organization %>
     </div>
-    <% if enroll_button %>
+    <% if button_type == 'enroll_button' %>
       <div class="ml-auto py-3.5 pl-3 text-right">
         <%= render(
             'organizations/rows/product/enroll_collaborators_button',
             product: product,
             learning_item: program_session,
             organization_id: params[:id]
+          ) %>
+      </div>
+    <% elsif button_type == "buy_credit" %>
+      <div class="ml-auto py-3.5 pl-3 text-right">
+        <%= render(
+            'organizations/rows/buy_product_button',
+            product: product,
           ) %>
       </div>
     <% end %>

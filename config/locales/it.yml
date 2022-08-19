@@ -927,6 +927,7 @@ it:
       collaborator_list:
         title: Dipendenti ammissibili a questa formazione
       show:
+        buy_credit: Acquistare
         budget:
           available_budget: Budget disponibile
           add_budget: Riscatta il budget di formazione
