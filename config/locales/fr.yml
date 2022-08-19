@@ -140,6 +140,8 @@ fr:
       unlock_instructions:
         subject: Comment débloquer votre compte
       invitation_instructions:
+        organization_owner:
+          subject: "Félicitation pour la création de votre compte entreprise sur %{account_name} !"
         account_owner:
           subject: "Félicitation pour votre inscription sur Yunoo ! %{account_name} a bien été déployé."
         user:

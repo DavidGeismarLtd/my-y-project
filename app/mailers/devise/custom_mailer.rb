@@ -22,6 +22,8 @@ module Devise
                     'account_owner'
                   elsif resource.manager?
                     'administrator'
+                  elsif resource.organization_owner?
+                    'organization_owner'
                   else
                     'user'
                   end

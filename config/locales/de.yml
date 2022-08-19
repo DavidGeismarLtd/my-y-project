@@ -113,6 +113,8 @@ de:
       confirmation_instructions:
         subject: "%{account_name} - Bestätigungsanweisungen"
       invitation_instructions:
+        organization_owner:
+          subject: "Herzlichen Glückwunsch zur Erstellung Ihres Geschäftskontos auf %{account_name}!"
         account_owner:
           subject: Ihr Abonnement für Yunoo ist jetzt aktiv! %{account_name} ist bereitgestellt
             und wird ausgeführt.

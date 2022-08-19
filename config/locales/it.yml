@@ -109,6 +109,8 @@ it:
       confirmation_instructions:
         subject: "%{account_name} - Istruzioni di conferma"
       invitation_instructions:
+        organization_owner:
+          subject: "Congratulazioni per aver creato il tuo account business su %{account_name}!"
         account_owner:
           subject: Il tuo abbonamento a Yunoo è ora attivo! %{account_name} è distribuito
             e in esecuzione.
