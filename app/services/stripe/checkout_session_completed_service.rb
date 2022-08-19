@@ -22,10 +22,19 @@ module Stripe
       update_shop_revenue unless PaymentTransaction.find_by(
         stripe_checkout_session_id: expanded_checkout_session['id']
       )
-      OrderFulfillment.call(
-        payment_transaction: payment_transaction,
-        user: user
-      )
+      if checkout_kind == 'budget_addition'
+        TrainingBudgetTransaction.create!(
+          account: account,
+          organization_id: organization_id,
+          payment_transaction: payment_transaction,
+          total_cents: requested_budget
+        )
+      else
+        OrderFulfillment.call(
+          payment_transaction: payment_transaction,
+          user: user
+        )
+      end
       Rails.logger.info 'CheckoutSessionCompletedService success'
     end
 
@@ -59,6 +68,14 @@ module Stripe
 
     def user
       @user ||= ::User.find(checkout_session.metadata[:user_id])
+    end
+
+    def organization_id
+      @organization_id ||= checkout_session.metadata[:organization_id]
+    end
+
+    def requested_budget
+      @requested_budget ||= checkout_session.metadata[:requested_budget].to_i
     end
 
     def expanded_checkout_session

@@ -22,7 +22,7 @@
             <!-- Modal body -->
             <div class="px-6">
                 <div class="mt-4 w-full">
-                    <p>Enter the credit amount here</p>
+                    <p>Enter the credit amount here (in units) :</p>
                     <div class="relative text-gray-500 focus-within:text-gray-400">
                         <div
                             class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -38,7 +38,7 @@
                         </div>
                         <%= form.number_field(
                           :requested_budget,
-                          placeholder: "$ 0.00",
+                          placeholder: "0",
                           min: 0,
                           class: "block w-full pl-10 pr-3 py-2 border border-gray-400 rounded-md leading-5 text-gray-600 placeholder-gray-500 focus:outline-none focus:bg-white focus:ring-0 focus:placeholder-gray-400 focus:text-gray-900 sm:text-sm"
                           ) %>
