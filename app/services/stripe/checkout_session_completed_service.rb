@@ -24,7 +24,7 @@ module Stripe
       )
       OrderFulfillment.call(
         payment_transaction: payment_transaction,
-        user: customer
+        user: user
       )
       Rails.logger.info 'CheckoutSessionCompletedService success'
     end
@@ -47,7 +47,7 @@ module Stripe
         stripe_checkout_session_id: expanded_checkout_session['id']
       ) do |pt|
         pt.account = account
-        pt.user = customer
+        pt.user = user
         pt.shop = account.shop
         pt.amount = expanded_checkout_session.amount_total
         pt.application_fee_amount = expanded_checkout_session.payment_intent.application_fee_amount
@@ -57,8 +57,8 @@ module Stripe
       end
     end
 
-    def customer
-      @customer ||= ::Customer.find(checkout_session.metadata[:user_id])
+    def user
+      @user ||= ::User.find(checkout_session.metadata[:user_id])
     end
 
     def expanded_checkout_session
