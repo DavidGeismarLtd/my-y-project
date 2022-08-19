@@ -17,6 +17,7 @@ es:
     register_collaborator_to_learning_items:
       notice_message: Tus tareas han sido enviadas, revisa tus correos electrónicos para ver el resumen.
   register_collaborators_mailer:
+    subject: Revisión de su tarea
     recap:
       successfully_created: Los siguientes empleados han sido registrados para recibir capacitación.
       registered_header:

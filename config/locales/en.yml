@@ -15,6 +15,7 @@ en:
     register_collaborator_to_learning_items:
       notice_message: Your assignments have been sent, check your emails for the summary.
   register_collaborators_mailer:
+    subject: Review of your assignment
     recap:
       successfully_created: The following employees have been registered for training
       registered_header:

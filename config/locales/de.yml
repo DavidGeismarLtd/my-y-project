@@ -16,6 +16,7 @@ de:
     register_collaborator_to_learning_items:
       notice_message: Ihre Aufgaben wurden gesendet, überprüfen Sie Ihre E-Mails für die Zusammenfassung.
   register_collaborators_mailer:
+    subject: Überprüfung Ihrer Aufgabe
     recap:
       successfully_created: Folgende Mitarbeiter sind zur Schulung angemeldet
       registered_header:

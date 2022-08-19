@@ -16,6 +16,7 @@ pl:
     register_collaborator_to_learning_items:
       notice_message: Twoje zadania zostały wysłane, sprawdź podsumowanie w e-mailach.
   register_collaborators_mailer:
+    subject: Przegląd twojego zadania
     recap:
       successfully_created: Na szkolenia zostali zarejestrowani następujący pracownicy
       registered_header:

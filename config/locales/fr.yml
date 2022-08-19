@@ -15,6 +15,7 @@ fr:
     register_collaborator_to_learning_items:
       notice_message: Vos assignations ont été envoyées, vérifiez vos emails pour le récapitulatif.
   register_collaborators_mailer:
+    subject: Bilan de votre assignation
     recap:
       successfully_created: Les collaborateurs suivants ont bien été inscrits aux formations
       registered_header:
