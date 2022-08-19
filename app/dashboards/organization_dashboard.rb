@@ -18,7 +18,6 @@ class OrganizationDashboard < Administrate::BaseDashboard
     organization_owner_email: Field::Email,
     training_budget_total: Field::Number,
     organization_collaborators: Field::HasMany,
-    organization_credits: Field::HasMany,
     grouped_organization_credits: GroupedOrganizationCreditsField,
     training_budget_transactions: Field::HasMany,
     create_collaborator_on_lms_from_import: Field::Boolean,
@@ -41,7 +40,6 @@ class OrganizationDashboard < Administrate::BaseDashboard
     name
     phone
     organization_owner
-    organization_credits
     grouped_organization_credits
     training_budget_total
     collaborators
