@@ -23,7 +23,7 @@ module Stripe
         stripe_checkout_session_id: expanded_checkout_session['id']
       )
       if checkout_kind == 'budget_addition'
-        create_traing_budget_transaction!
+        create_training_budget_transaction!
       else
         fulfill_order!
       end
@@ -32,7 +32,7 @@ module Stripe
 
     private
 
-    def create_traing_budget_transaction!
+    def create_training_budget_transaction!
       TrainingBudgetTransaction.create!(
         account: account,
         organization_id: organization_id,

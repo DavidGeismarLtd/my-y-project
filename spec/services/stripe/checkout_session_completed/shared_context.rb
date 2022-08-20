@@ -1,0 +1,55 @@
+require 'rails_helper'
+
+RSpec.shared_context 'checkout_session_completed_context', shared_context: :metadata do
+  let(:account) do
+    create(:account, :with_global_config)
+  end
+
+  let(:shop) do
+    create(
+      :shop,
+      account: account,
+      current_month_revenue: 100,
+      total_revenue: 100
+    )
+  end
+
+  let(:expanded_checkout_session) do
+    build(
+      :stripe_checkout_session,
+      amount_total: 100,
+      payment_intent: build(
+        :stripe_payment_intent,
+        application_fee_amount: 50
+      ),
+      metadata: build(
+        :stripe_metadata,
+        user_id: customer.id,
+        shop_id: shop.id
+      )
+    )
+  end
+
+  let(:stripe_event) do
+    create(:stripe_event, account: account)
+  end
+
+  let(:customer) do
+    create(
+      :user,
+      account: account
+    )
+  end
+  before do
+    allow(OrderFulfillment).to receive(:call).and_return(nil)
+    allow(Stripe::Checkout::Session).to receive(:retrieve).and_return(expanded_checkout_session)
+  end
+
+  let(:subject) do
+    Stripe::CheckoutSessionCompletedService.call(
+      checkout_session: expanded_checkout_session,
+      stripe_event: stripe_event,
+      account: account
+    )
+  end
+end
