@@ -23,22 +23,34 @@ module Stripe
         stripe_checkout_session_id: expanded_checkout_session['id']
       )
       if checkout_kind == 'budget_addition'
-        TrainingBudgetTransaction.create!(
-          account: account,
-          organization_id: organization_id,
-          payment_transaction: payment_transaction,
-          total_cents: requested_budget
-        )
+        create_traing_budget_transaction!
       else
-        OrderFulfillment.call(
-          payment_transaction: payment_transaction,
-          user: user
-        )
+        fulfill_order!
       end
       Rails.logger.info 'CheckoutSessionCompletedService success'
     end
 
     private
+
+    def create_traing_budget_transaction!
+      TrainingBudgetTransaction.create!(
+        account: account,
+        organization_id: organization_id,
+        payment_transaction: payment_transaction,
+        total_cents: requested_budget
+      )
+    end
+
+    def fulfill_order!
+      OrderFulfillment.call(
+        payment_transaction: payment_transaction,
+        user: user
+      )
+    end
+
+    def checkout_kind
+      expanded_checkout_session.metadata[:kind]
+    end
 
     def update_shop_revenue
       current_shop.update_revenue(
