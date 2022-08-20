@@ -33,12 +33,11 @@ en:
       learning_item: Formations
       error: Message d'erreur
   banner:
-    training_teams: Vous souhaitez former vos équipes. Par ici pour créer un
-    organization_account: Compte Entreprise
-  banner:
     training_teams: Training a team ? This way to create a
     organization_account: Enterprise Account
   checkout:
+    organizations:
+      add_budget: 'Purchase training budget for a value of:'
     errors:
       full_session: "%{session details} can no longer accommodate new participants. Please choose another session."
       stripe:

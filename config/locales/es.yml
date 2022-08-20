@@ -29,6 +29,8 @@ es:
         learning_item: Entrenamientos
         error: Mensaje de error
   checkout:
+    organizations:
+      add_budget: 'Compra de presupuesto de formación por un valor de:'
     errors:
       full_session: "%{session_details} ya no puede acomodar nuevos participantes. Elija otra sesión."
       stripe:

@@ -28,6 +28,8 @@ it:
         learning_item: Corsi di formazione
         error: Messaggio di errore
   checkout:
+    organizations:
+      add_budget: 'Acquista il budget di formazione per un valore di:'
     errors:
       full_session: "%{session_details} non può più ospitare nuovi partecipanti. Scegli un'altra sessione."
       stripe:

@@ -30,6 +30,8 @@ fr:
     training_teams: Vous souhaitez former vos équipes. Par ici pour créer un
     organization_account: Compte Entreprise
   checkout:
+    organizations:
+      add_budget: 'Achat budget de formation pour une valeur de :'
     errors:
       full_session: "%{session_details} ne peut plus acceuillir de nouveaux participants. Veuillez choisir une autre session."
       stripe:

@@ -28,6 +28,8 @@ pl:
         learning_item: Szkolenia
         error: Komunikat o błędzie
   checkout:
+    organizations:
+      add_budget: 'Zakup budżet szkoleniowy o wartości:'
     errors:
       full_session: "%{session details} nie może już pomieścić nowych uczestników. Wybierz inną sesję."
       stripe:

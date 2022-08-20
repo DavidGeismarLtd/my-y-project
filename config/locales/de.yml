@@ -28,6 +28,8 @@ de:
         learning_item: Schulungen
         error: Fehlermeldung
   checkout:
+    organizations:
+      add_budget: 'Erwerben Sie Schulungsbudget im Wert von:'
     errors:
       full_session: "%{session details} kann keine neuen Teilnehmer mehr aufnehmen. Bitte wählen Sie eine andere Sitzung."
       stripe:

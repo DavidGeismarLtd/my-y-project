@@ -101,7 +101,7 @@ module Organizations
 
     def product_name
       I18n.t(
-        'partners.credits_checkout.product_denomination',
+        'checkout.organizations.add_budget',
         requested_budget: requested_budget.to_i * 100,
         account_name: account.human_name
       )
