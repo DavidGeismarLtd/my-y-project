@@ -30,8 +30,8 @@
 #
 class Product < ApplicationRecord
   DEFAULT_IMG_COVER = 'https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg'
-  monetize :price_cents, numericality: { greater_than: 0 }
-  monetize :price_without_tax_cents, numericality: { greater_than: 0 }
+  monetize :price_cents, numericality: { greater_than: 0 }, allow_nil: true
+  monetize :price_without_tax_cents, numericality: { greater_than: 0 }, allow_nil: true
   acts_as_tenant(:account)
   default_scope { order(order: :asc) }
   belongs_to :account
@@ -205,11 +205,5 @@ class Product < ApplicationRecord
 
   def should_display_session?
     program&.sessions_with_future_end_date && program&.session_subscription_mode_selectable?
-  end
-
-  # Override again the to_param method to provide conditional support for friendly id
-  def to_param
-    # the expression (id && id.to_s) is the original active record implementation
-    ::FriendlyId::Disabler.disabled? ? (id && id.to_s) : super
   end
 end
