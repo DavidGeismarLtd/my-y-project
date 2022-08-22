@@ -4,6 +4,7 @@ module Checkout
 
     def initialize(checkout_session)
       self.checkout_session = checkout_session
+      super()
     end
 
     def call

@@ -526,7 +526,7 @@ it:
         preview_video_url: Anteprima video (URL incorporato youtube)
       product:
         stripe_checkout_modes:
-          free: gratuità
+          free: Gratis
           payment: À la carte
           subscription: Abonnement
         price: Prezzo (in unità)
@@ -992,7 +992,7 @@ it:
         week: set.
         month: me.
     small_card:
-      free: gratuità
+      free: Gratis
       best_seller_tag: Best seller
     maintenances:
       show:

@@ -19,17 +19,20 @@ module IndividualLearners
         learning_item = GlobalID::Locator.locate product_learning_item[:learning_item_global_id]
         register_user_to_learning_item!(product, learning_item)
 
-        product = Product.find(product_learning_item[:product_id])
         next unless product.user_deactivation_period_in_days
 
-        customer.account.lms_client.update_user(
-          customer.learning_360_id,
-          toDeactivateAt: deactivation_date(product)
-        )
+        update_learner_deactivation_date_on_lms(product)
       end
     end
 
     private
+
+    def update_learner_deactivation_date_on_lms(product)
+      customer.account.lms_client.update_user(
+        customer.learning_360_id,
+        toDeactivateAt: deactivation_date(product)
+      )
+    end
 
     def register_user_to_learning_item!(product, learning_item)
       RegisterCustomerToLearningItemService.call(
