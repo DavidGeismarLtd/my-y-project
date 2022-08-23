@@ -10,7 +10,7 @@ class Collaborator
 
     def process!
       @imported_count = 0
-      CSV.parse(csv_uri, headers: true, header_converters: :symbol, col_sep: ';') do |_row|
+      CSV.parse(csv_uri, headers: true, header_converters: :symbol, col_sep: ';', liberal_parsing: true) do |_row|
         add_collaborator_to_organization!
         @imported_count += 1
       rescue ActiveRecord::RecordNotUnique, ActiveRecord::RecordInvalid, ExistingCollabatorError,
