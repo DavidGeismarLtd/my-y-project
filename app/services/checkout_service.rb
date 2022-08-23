@@ -22,7 +22,7 @@ class CheckoutService
   end
 
   def stripe_session
-    StripeSessionsCreator.new(
+    Stripe::CreateCheckoutSessionService.call(
       user: user,
       cart: session["#{checkout_type}_#{account.id}"].map(&:symbolize_keys),
       checkout_type: checkout_type,
