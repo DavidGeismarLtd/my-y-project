@@ -14,7 +14,7 @@ class OrganizationPolicy < EnterpriseFeaturesPolicy
     super() && @user.admin?
   end
 
-  def upload_collaborators?
+  def upload_list?
     super() && (@user.admin? ||
       (@user.organization_owner? && @user.organization == record)
                )

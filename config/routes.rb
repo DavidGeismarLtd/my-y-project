@@ -40,6 +40,7 @@ Rails.application.routes.draw do
     resources :products
     resources :authors
     resources :arguments
+    resources :organization_owners, only: :show
     resources :testimonials
     resources :frequently_asked_questions
     resources :learning_items_skills, only: [:show, :edit, :update]

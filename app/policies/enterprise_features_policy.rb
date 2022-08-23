@@ -17,7 +17,7 @@ class EnterpriseFeaturesPolicy < ApplicationPolicy
     ActsAsTenant.current_tenant.has_enterprise_features
   end
 
-  def upload_collaborators?
+  def upload_list?
     ActsAsTenant.current_tenant.has_enterprise_features
   end
 
