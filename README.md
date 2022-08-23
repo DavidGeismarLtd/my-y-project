@@ -346,3 +346,8 @@ heroku addons:destroy postgresql-elliptical-05144 --app yunoo-b2b-prod
 ## Pushing to staging from terminal using heroku cli
 
 git push staging staging:master
+
+
+## Adding enterprise features to an account
+
+bundle exec rake app_options:add_enterprise_features\["prestashop"\]
