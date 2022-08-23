@@ -32,8 +32,10 @@ class OrganizationPolicy < EnterpriseFeaturesPolicy
   end
 
   def show?
-    super() && (@user.admin? ||
+    (
+      super() && (@user.admin? ||
       (@user.organization_owner? && @user.organization == record))
+    ) || @user.nil?
   end
 
   def add_budget?
