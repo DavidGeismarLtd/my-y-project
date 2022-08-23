@@ -5,8 +5,8 @@ class StripeFindOrCreateCustomerService < ApplicationService
     :account
   )
 
-  def initialize(user)
-    Stripe.api_key = stripe_platform_secret_key(user.account)
+  def initialize(user, stripe_payment_mode)
+    Stripe.api_key = stripe_platform_secret_key(user.account, stripe_payment_mode)
     self.user = user
     self.account = @user.account
     super()

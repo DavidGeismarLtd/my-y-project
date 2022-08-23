@@ -22,7 +22,7 @@ module CheckoutSupport
     flash[:error] = I18n.t('checkout.errors.stripe.api_error')
     Sentry.capture_exception(e)
     redirect_to on_error_path
-  rescue Stripe::InvalidRequestError => e
+  rescue Stripe::InvalidRequestError, Stripe::PaymentModeMismatchError => e
     flash[:error] = stripe_invalid_request_error_flash(e.message)
     Sentry.capture_exception(e)
     redirect_to on_error_path

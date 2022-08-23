@@ -1,21 +1,43 @@
 class StripeSessionsCreator
   include StripeSupport
   include Rails.application.routes.url_helpers
-  def initialize(user:, cart:, checkout_type:, cancel_url: nil, success_url: nil)
-    Stripe.api_key = stripe_platform_secret_key(user.account)
-    @user = user
-    @account = @user.account
-    @checkout_type = checkout_type
-    @shop = @account.shop
-    @cart = cart
-    @cancel_url = cancel_url
-    @success_url = success_url
+  attr_accessor(
+    :user,
+    :account,
+    :checkout_type,
+    :shop,
+    :cart,
+    :cancel_url,
+    :success_url,
+    :stripe_payment_mode
+  )
+
+  def initialize(
+    user:,
+    cart:,
+    checkout_type:,
+    stripe_payment_mode:,
+    cancel_url: nil,
+    success_url: nil
+  )
+    Stripe.api_key = stripe_platform_secret_key(
+      user.account,
+      stripe_payment_mode
+    )
+    self.user = user
+    self.account = user.account
+    self.checkout_type = checkout_type
+    self.shop = account.shop
+    self.cart = cart
+    self.cancel_url = cancel_url
+    self.success_url = success_url
+    self.stripe_payment_mode = stripe_payment_mode
   end
 
   def perform
     Stripe::Checkout::Session.create(
       stripe_checkout_session_params.merge(stripe_customer_params),
-      { stripe_account: @account.stripe_account['id'] }
+      { stripe_account: account.stripe_account['id'] }
     )
   end
 
@@ -59,12 +81,16 @@ class StripeSessionsCreator
     {
       submit_type: 'pay',
       payment_intent_data: {
-        application_fee_amount: ApplicationFeeCalculator.call(
-          @shop,
-          total_amount
-        )
+        application_fee_amount: application_fee_amount
       }
     }
+  end
+
+  def application_fee_amount
+    ApplicationFeeCalculator.call(
+      shop,
+      total_amount
+    )
   end
 
   def stripe_checkout_mode
@@ -86,11 +112,14 @@ class StripeSessionsCreator
   end
 
   def find_or_create_stripe_customer
-    StripeFindOrCreateCustomerService.call(@user)
+    StripeFindOrCreateCustomerService.call(
+      user,
+      stripe_payment_mode
+    )
   end
 
   def cart_items
-    @cart_items ||= @cart.map { |item| build_cart_item(item) }
+    @cart_items ||= cart.map { |item| build_cart_item(item) }
   end
 
   def build_cart_item(item)
@@ -127,31 +156,24 @@ class StripeSessionsCreator
   end
 
   def product_ids
-    @product_ids ||= @cart.pluck(:product_id)
+    @product_ids ||= cart.pluck(:product_id)
   end
 
   def success_url_with_default
-    return @success_url if @success_url.present?
+    return success_url if success_url.present?
 
-    Rails
-      .application
-      .routes
-      .url_helpers
-      .thank_you_url(
-        locale: I18n.locale,
-        host: @account.app_host
-      ) + '?checkout_session_id={CHECKOUT_SESSION_ID}'
+    "#{thank_you_url(locale: I18n.locale, host: account.app_host)}?checkout_session_id={CHECKOUT_SESSION_ID}"
   end
 
   def cancel_url_with_default
-    return @cancel_url if @cancel_url.present?
+    return cancel_url if cancel_url.present?
 
-    return cart_url(locale: I18n.locale, host: @account.app_host) if @checkout_type == :cart
+    return cart_url(locale: I18n.locale, host: account.app_host) if checkout_type == :cart
 
     product_url(
       products.first,
       locale: I18n.locale,
-      host: @account.app_host
+      host: account.app_host
     )
   end
 

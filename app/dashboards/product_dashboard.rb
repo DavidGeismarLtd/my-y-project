@@ -56,6 +56,9 @@ class ProductDashboard < Administrate::BaseDashboard
     price_recurring_interval: ImprovedSelectField.with_options(
       collection: Product.present_price_recurring_interval
     ),
+    stripe_payment_mode: ImprovedSelectField.with_options(
+      collection: Product.present_stripe_payment_modes
+    ),
     order: Field::Number,
     # user_deactivation_period_in_days: Field::Number,
     created_at: Field::DateTime,
@@ -73,6 +76,7 @@ class ProductDashboard < Administrate::BaseDashboard
     order
     learning_item
     stripe_checkout_mode
+    stripe_payment_mode
     price_without_tax_cents
     price_cents
   ].freeze
@@ -106,6 +110,7 @@ class ProductDashboard < Administrate::BaseDashboard
     stripe_product_id
     stripe_price_id
     stripe_checkout_mode
+    stripe_payment_mode
     price_recurring_interval
     price_without_tax_cents
     price_cents
@@ -120,6 +125,7 @@ class ProductDashboard < Administrate::BaseDashboard
     learning_item
     publication_status
     stripe_checkout_mode
+    stripe_payment_mode
     price_without_tax_cents
     price_cents
     price_recurring_interval

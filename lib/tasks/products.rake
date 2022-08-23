@@ -62,16 +62,16 @@ namespace :products do
     end
     puts("total published = #{@published_counter}")
   end
-  # desc 'rename pub_status to publication_status'
-  # task rename_pub_status_publication_status: :environment do
-  #   Product.last.string_translations
-  #    Mobility::Backends::ActiveRecord::KeyValue::StringTranslation.where(
-  #     key: 'pub_status',
-  #     translatable_type: 'Product'
-  #   ).update_all(
-  #     key: 'publication_status'
-  #   )
-  # end
+  desc 'migrate products to live mode'
+  task migrate_stripe_payment_mode_to_live: :environment do
+    Account.stripe_payment_mode_live.find_each do |account_live|
+      account_live.products.each do |product|
+        product.skip_sync_stripe = true
+        product.stripe_payment_mode = 'live'
+        product.save(validate: false)
+      end
+    end
+  end
 
   desc 'copy header_video to main_video - all locales'
   task migrate_header_video_into_main_video: :environment do
