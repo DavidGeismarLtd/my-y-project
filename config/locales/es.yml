@@ -10,7 +10,7 @@ es:
       success_message: "Actualmente estamos procesando su archivo, vuelva a cargar su página en unos momentos para ver colaboradores"
       error_message: "Ocurrió un error al importar su archivo, intente nuevamente más tarde: %{errors}"
     create:
-      success_message: 'Gracias por crear una cuenta empresarial, solo necesita revisar su correo electrónico para finalizar la creación de su cuenta y comenzar a comprar capacitaciones para su equipo'
+      success_message: 'Gracias por crear una cuenta comercial. Ya puedes comprar entrenamientos para tus equipos.'
       error_message: 'Los siguientes errores impidieron que se creara su cuenta %{errors}'
     register_collaborators_to_learning_item:
       notice_message: Tus tareas han sido enviadas, revisa tus correos electrónicos para ver el resumen.
@@ -124,6 +124,7 @@ es:
           subject: Se le invitó a unirse a %{account_name} como administrador.
   common:
     organization_form:
+      password: Contraseña
       name: Nom de l'organisation
       learners_count: Nombre d'apprenant
       organization_owner_last_name: Nom de famille

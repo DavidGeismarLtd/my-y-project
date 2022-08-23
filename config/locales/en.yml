@@ -8,7 +8,7 @@ en:
       success_message: "We are currently processing your file, please reload your page in a few moments to see collaborators"
       error_message: "An error happened importing your file, please try again later : %{errors}"
     create:
-      success_message: 'Thank you for creating an enterprise account, you just need to check your email to finalize the creation of your account and start buying trainings for your team'
+      success_message: 'Thank you for creating a business account. You can now buy training for your teams.'
       error_message: 'The following errors prevented your account from being created %{errors}'
     register_collaborators_to_learning_item:
       notice_message: Your assignments have been sent, check your emails for the summary.
@@ -125,6 +125,7 @@ en:
           subject: "You were invited to join %{account_name} as an admin"
   common: &commons
     organization_form:
+      password: Password
       name: Name of the organization
       learners_count: Number of learners
       organization_owner_last_name: Manager's last name

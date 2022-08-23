@@ -9,7 +9,7 @@ pl:
       success_message: "W tej chwili przetwarzamy Twój plik, załaduj ponownie swoją stronę za kilka chwil, aby zobaczyć współpracowników"
       error_message: "Wystąpił błąd podczas importowania pliku, spróbuj ponownie później: %{errors}"
     create:
-      success_message: "Dziękujemy za utworzenie konta firmowego, wystarczy sprawdzić pocztę e-mail, aby sfinalizować tworzenie konta i zacząć kupować szkolenia dla swojego zespołu"
+      success_message: "Dziękujemy za utworzenie konta firmowego. Możesz teraz kupić szkolenia dla swoich zespołów."
       error_message: 'Następujące błędy uniemożliwiły utworzenie Twojego konta %{errors}'
     register_collaborators_to_learning_item:
       notice_message: Twoje zadania zostały wysłane, sprawdź podsumowanie w e-mailach.
@@ -120,6 +120,7 @@ pl:
           subject: Zaproszono Cię do dołączenia do %{account_name} jako administrator
   common:
     organization_form:
+      password: Hasło
       name: Nom de l'organisation
       learners_count: Nombre d'apprenant
       organization_owner_last_name: Nom de famille

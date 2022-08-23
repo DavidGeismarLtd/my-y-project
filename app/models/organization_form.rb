@@ -4,10 +4,13 @@
 class OrganizationForm
   # see https://guides.rubyonrails.org/active_model_basics.html#attribute-methods
   include ActiveModel::Model
+  attr_accessor :organization_owner
+
   OWNER_ATTRS = %i[
     email
     first_name
     last_name
+    password
   ]
 
   ORGANIZATION_ATTRS = %i[
@@ -30,20 +33,11 @@ class OrganizationForm
     # FIXME
     # RESET_ERROR
     ActiveRecord::Base.transaction do
-      handle_error(&method(:create_organization))
-      handle_error(&method(:create_organization_owner))
+      create_organization
+      create_organization_owner
     end
     errors.empty?
-  rescue Exception => e
-    errors.empty?
-    # FIXME: dchange Exception for specific Transaction error
-    # NOTE: Silent transaction error
-    # ensure
-  end
-
-  def handle_error
-    yield
-  rescue Exception => e
+  rescue StandardError => e
     if e.respond_to?(:record)
       e.record.errors.each do |error|
         errors.add(error.attribute, error.type, error.options)
@@ -53,6 +47,10 @@ class OrganizationForm
     else
       errors.add(:base, 'Cannot save')
     end
+    errors.empty?
+    # FIXME: dchange Exception for specific Transaction error
+    # NOTE: Silent transaction error
+    # ensure
   end
 
   def create_organization
@@ -72,9 +70,14 @@ class OrganizationForm
   end
 
   def create_organization_owner
-    organization_owner.skip_password_validation = true
-    organization_owner.invite!
+    if organization_owner.password.present?
+      organization_owner.save!
+    else
+      organization_owner.skip_password_validation = true
+      organization_owner.invite!
+    end
     # remove self referential
+    self.organization_owner = organization_owner
     organization.update!(
       organization_owner_id: organization_owner.id
     )
@@ -91,7 +94,8 @@ class OrganizationForm
       organization_id: organization&.id,
       first_name: first_name,
       last_name: last_name,
-      email: email
+      email: email,
+      password: password
     }
   end
 end

@@ -14,6 +14,7 @@ class OrganizationsController < ApplicationController
     @organization_form = OrganizationForm.new(organization_form_params)
     authorize Organization.new
     if @organization_form.save
+      sign_in @organization_form.organization_owner
       redirect_to(
         products_path,
         notice: I18n.t('organizations_controller.create.success_message')
@@ -37,39 +38,13 @@ class OrganizationsController < ApplicationController
   end
 
   def page
-    @page ||= Page.find_by(name: "organization_#{params[:action]}")
+    @page ||= Page.find_by(name: 'organization_new')
   end
 
   def show
     authorize organization
     @import_employees = Collaborator::Import.new
     @valid_credits = organization.valid_credits
-    # Product
-    #   .left_joins(:organization_credits)
-    #   .where(
-    #     organization_credits: {
-    #       id: @organization.valid_credits.select(:id)
-    #     }
-    #   ).or(
-    #     Product
-    #       .left_joins(:organization_credits)
-    #       .where(
-    #         organization_credits: {
-    #           id: nil
-    #         }
-    #       )
-    #     ).group(:id).count
-    # @product_credit_counts = Product
-    #   .publication_status_published
-    #   .left_outer_joins(:organization_credits)
-    #   .where(organization_credits: { status: 'valid'})
-    #   .group('organization')
-    #   binding.pry
-
-    # @product_credit_counts =
-    # @product_credit_counts = @valid_credits
-    #                          .joins(left_outer_join_product_on_organization_credit)
-    #                          .group(:product).count
   end
 
   def left_outer_join_product_on_organization_credit
@@ -154,7 +129,8 @@ class OrganizationsController < ApplicationController
         :learners_count,
         :first_name,
         :last_name,
-        :email
+        :email,
+        :password
       )
   end
 end
