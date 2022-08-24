@@ -5,7 +5,7 @@
               fill="currentColor" viewBox="0 0 8 8">
               <circle cx="4" cy="4" r="3" />
           </svg>
-          <% if credit_count %>
+          <% if credit_count && !free %>
             <%= credit_count %> <%= I18n.t('views.organizations.show.rows.credits_left') %>
           <% end %>
           <% if free %>

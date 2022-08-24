@@ -27,7 +27,17 @@ class PartialsController < ApplicationController
   private
 
   def product_credit_counts
-    @valid_credits.group(:product).count
+    @product_credit_counts ||= Product
+                               .includes(:organization_credits)
+                               .published_in_current_locale
+                               .each_with_object({}) do |product, hash|
+      hash[product] = product
+                      .organization_credits
+                      .where(
+                        organization_id: organization.id,
+                        status: 'valid'
+                      ).count
+    end
   end
 
   def future_sessions_with_available_seats

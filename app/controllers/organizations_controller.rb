@@ -2,7 +2,7 @@ class OrganizationsController < ApplicationController
   include Organizations::RegisterCollaboratorJobs
   include CheckoutSupport
   after_action :verify_authorized
-  helper_method :organization, :product_credit_counts, :page, :editables
+  helper_method :organization, :product_credit_counts, :page, :editables, :products_published_in_current_locale
 
   def new
     @organization_form = OrganizationForm.new
@@ -89,10 +89,14 @@ class OrganizationsController < ApplicationController
 
   private
 
+  def products_published_in_current_locale
+    @products_published_in_current_locale ||= Product.published_in_current_locale
+  end
+
   def product_credit_counts
     @product_credit_counts ||= Product
                                .includes(:organization_credits)
-                               .published_in_at_least_one_language
+                               .published_in_current_locale
                                .each_with_object({}) do |product, hash|
       hash[product] = product
                       .organization_credits
@@ -113,7 +117,9 @@ class OrganizationsController < ApplicationController
   end
 
   def organization
-    @organization ||= Organization.find(params[:id] || params[:organization_id])
+    @organization ||= Organization.includes(
+      :registrations
+    ).find(params[:id] || params[:organization_id])
   end
 
   def collaborator_import_param

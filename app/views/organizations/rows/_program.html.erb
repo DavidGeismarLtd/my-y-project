@@ -5,9 +5,7 @@
     collaborator: collaborator,
     product: product,
     credit_count: credit_count,
-    button_type: row_button_type(organization, product),
-    enroll_button: enroll_button,
-    free: free
+    button_type: row_button_type(organization, product)
   ) %>
   <%= content_tag(:tbody, data: program_row_presenter.tr_data_attributes) do %>
     <%= content_tag(:tr, class: program_row_presenter.tr_class) do %>
@@ -38,7 +36,8 @@
         <%= render(
           'organizations/rows/product/credit_count',
           credit_count: credit_count,
-          free: free) %>
+          free: product.stripe_checkout_mode_free?
+        ) %>
       </td>
       <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
         <div class="flex-shrink-0">
@@ -81,7 +80,7 @@
               product: product,
               learning_item: learning_item,
               form: form,
-              enroll_button: enroll_button,
+              button_type: row_button_type(organization, product),
               collaborator: collaborator
             )
           %>

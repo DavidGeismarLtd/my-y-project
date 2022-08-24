@@ -8,8 +8,7 @@
           product: product,
           credit_count: credit_count,
           button_type: row_button_type(organization, product),
-          enroll_button: enroll_button,
-          free: free
+          free: product.stripe_checkout_mode_free?
         ) %>
   <% end %>
 <% end %>

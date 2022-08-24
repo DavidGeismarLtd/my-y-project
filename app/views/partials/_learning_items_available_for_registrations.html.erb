@@ -4,46 +4,17 @@
         <div class="overflow-y-auto max-h-100 relative shadow ring-1 ring-black ring-opacity-5 md:rounded-lg overflow-y-auto h-200">
           <table class="min-w-full divide-y divide-gray-300 border-t" id="learning_items_available_for_registrations_table">
             <tbody class=" divide-y divide-gray-200 bg-white">
-              <% if organization.training_budget_total.positive? %>
-                <% Product.publication_status_published.each do |product| %>
+              <!-- accessible products -->
+              <% product_credit_counts.each do |product, credit_count| %>
                   <%= render(
-                      "partials/learning_items/#{product.learning_item_type.underscore}",
+                      "/partials/learning_items/#{product.learning_item_type.underscore}",
                       product: product,
                       learning_item: product.learning_item,
-                      credit_count: nil,
+                      credit_count: credit_count,
                       form: form,
+                      button_type: row_button_type(organization, product),
                       collaborator: collaborator,
-                      enroll_button: false,
-                      free: product.stripe_checkout_mode_free?
-                    ) %>
-                <% end %>
-              <% else %>
-                <!-- free products -->
-                <% Product.publication_status_published.stripe_checkout_mode_free.each do |product| %>
-                  <%= render(
-                      "partials/learning_items/#{product.learning_item_type.underscore}",
-                      product: product,
-                      learning_item: product.learning_item,
-                      credit_count: nil,
-                      form: form,
-                      enroll_button: false,
-                      collaborator: collaborator,
-                      free: true
-                    ) %>
-                <% end %>
-                <!-- accessible products -->
-                <% product_credit_counts.each do |product, credit_count| %>
-                    <%= render(
-                        "/partials/learning_items/#{product.learning_item_type.underscore}",
-                        product: product,
-                        learning_item: product.learning_item,
-                        credit_count: credit_count,
-                        form: form,
-                        enroll_button: false,
-                        collaborator: collaborator,
-                        free: false
-                      ) %>
-                <% end %>
+                  ) %>
               <% end %>
             </tbody>
           </table>
