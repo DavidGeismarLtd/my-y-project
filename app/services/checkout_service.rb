@@ -27,7 +27,7 @@ class CheckoutService
       cart: session["#{checkout_type}_#{account.id}"].map(&:symbolize_keys),
       checkout_type: checkout_type,
       stripe_payment_mode: stripe_payment_mode
-    ).perform
+    )
   end
 
   private
