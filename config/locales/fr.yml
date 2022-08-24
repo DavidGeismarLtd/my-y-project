@@ -479,7 +479,7 @@ fr:
           prevent_update_currency_after_first_transaction: Vous ne pouvez pas changer la devise de la boutique
           single_shop_per_account: Vous ne pouvez avoir qu'une boutique par compte
         administrator:
-          max_reached: 'Vous pouvez ajoutter au maximum 3 admins'
+          max_reached: 'Vous pouvez ajouter au maximum 3 admins'
           already_email_recipient: Vous avez déjà défini un récipiendaire des notifications emails
           attributes:
             email:
