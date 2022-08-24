@@ -361,6 +361,10 @@ en:
         month: Monthly
         year: Yearly
       stripe_checkout_mode: Checkout mode
+      stripe_payment_mode: Payment mode
+      stripe_payment_modes:
+        live: Live
+        test: Test
       stripe_checkout_modes:
         free: Free
         payment: One time payment

@@ -14,6 +14,7 @@
 #  publication_status               :string           default("draft")
 #  ranking_percentage               :integer
 #  stripe_checkout_mode             :string           default("payment")
+#  stripe_payment_mode              :string           default("test")
 #  stripe_product_description       :string
 #  stripe_product_name              :string
 #  user_deactivation_period_in_days :integer
@@ -70,6 +71,9 @@ class Product < ApplicationRecord
 
   enum price_recurring_interval: { day: 'day', week: 'week', month: 'month', year: 'year' },
        _prefix: :price_recurring_interval
+
+  enum stripe_payment_mode: { test: 'test', live: 'live' },
+       _prefix: :stripe_payment_mode
 
   scope :with_session, -> { where(item_type: 'Session') }
   scope :with_group, -> { where(item_type: 'Session') }
@@ -140,6 +144,14 @@ class Product < ApplicationRecord
     price_recurring_intervals.map do |k, _v|
       Translator.new(k) do |k|
         I18n.t "activerecord.attributes.product.price_recurring_intervals.#{k}"
+      end
+    end
+  end
+
+  def self.present_stripe_payment_modes
+    stripe_payment_modes.map do |k, _v|
+      Translator.new(k) do |k|
+        I18n.t "activerecord.attributes.product.stripe_payment_modes.#{k}"
       end
     end
   end

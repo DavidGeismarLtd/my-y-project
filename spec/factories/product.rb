@@ -19,6 +19,15 @@ FactoryBot.define do
     trait :for_program do
       association :learning_item, factory: :program
     end
+
+    trait :test_payment_mode do
+      stripe_payment_mode { 'test' }
+    end
+
+    trait :live_payment_mode do
+      stripe_payment_mode { 'live' }
+    end
+
     trait(:without_callbacks) do
       after(:build) do
         Product.skip_callback(:save, :after, :sync_stripe_product_price, raise: false)
