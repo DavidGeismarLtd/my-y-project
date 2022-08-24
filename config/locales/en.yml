@@ -514,8 +514,8 @@ en:
     profile: Profile
     logout: logout
     login: Login
-    sign_up_business: Enterprise Account
-    sign_up: Learner Account
+    sign_up_business: Register your team
+    sign_up: Register
     mission: Our vision
     contact: Contact
     home: Home

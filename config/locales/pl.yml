@@ -1,5 +1,8 @@
 ---
 pl:
+  banner:
+    training_teams: Chcesz trenować swoje zespoły. Kliknij tutaj, aby
+    organization_account: utworzyć konto dla swojej organizacji
   collaborators_controller:
     create:
       success: 'Collaborator successfully created'
@@ -823,6 +826,7 @@ pl:
     logout: Wyloguj
     login: Zaloguj sie
     sign_up: Zapisz się
+    sign_up_business: Zarejestruj swój zespół
     mission: Nasza wizja
     contact: Kontakt
     home: Dom

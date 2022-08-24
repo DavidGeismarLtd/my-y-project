@@ -1,5 +1,8 @@
 ---
 it:
+  banner:
+    training_teams: Vuoi allenare le tue squadre. Clicca qui per creare un
+    organization_account: account per la tua organizzazione
   collaborators_controller:
     create:
       success: 'Collaborator successfully created'
@@ -839,6 +842,7 @@ it:
     profile: Profilo
     logout: disconnettersi
     login: Login
+    sign_up_business: Iscrivi la tua squadra
     sign_up: Iscriviti
     mission: La nostra visione
     contact: Contatto
