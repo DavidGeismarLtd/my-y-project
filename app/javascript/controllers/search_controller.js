@@ -6,7 +6,7 @@ export default class extends Controller {
   }
 
   filter(){
-    const searchTerm = this.queryTarget.value.toLowerCase();;
+    const searchTerm = this.queryTarget.value.toLowerCase();
     document.querySelectorAll(`#${this.targetIdValue} tbody tr`).forEach((tr) => {
       if (!tr.textContent.toLowerCase().includes(searchTerm)){
         tr.classList.add('hidden')
