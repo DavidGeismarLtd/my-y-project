@@ -121,16 +121,19 @@ pl:
           subject: Zapraszamy do dołączenia do %{account_name} w celu śledzenia kursu
         administrator:
           subject: Zaproszono Cię do dołączenia do %{account_name} jako administrator
-  common:
+  common: &commons
     organization_form:
       password: Hasło
-      name: Nom de l'organisation
-      learners_count: Nombre d'apprenant
-      organization_owner_last_name: Nom de famille
-      organization_owner_first_name: Prénom
-      organization_owner_email: Email
-      organization: Organisation
-      organization_owner: Propriétaire du compte
+      name: Nazwa Organizacji
+      learners_count: Liczba uczniów
+      organization_owner_last_name: Nazwisko menedżera
+      organization_owner_first_name: Imię menedżera
+      organization_owner_email: Adres e-mail menedżera
+      first_name: Imię menedżera
+      last_name: Nazwisko menedżera
+      email: Adres e-mail menedżera
+      organization: Organizacja
+      organization_owner: Właściciel konta
     organization:
       name: Nazwa organizacji
       learners_count: Liczba studentów
@@ -353,182 +356,7 @@ pl:
       item: Nazwa programu lub sesji
   helpers:
     label:
-      app_style:
-        tag_background_color: Kolor tła tagów (cena)
-        tag_text_color: Kolor tekstu tagów (cena)
-        callback_modal_background: Kolor tła kontaktowego modalnego
-        base_text_color: Podstawowy kolor tekstu
-        text_color_on_gradient: Kolor tekstu na gradientowym tle (strona główna, cele
-          na stronie szkolenia)
-        btn_primary_background_color: Kolor tła przycisków podstawowych (Dowiedz się
-          więcej, Kup teraz)
-        btn_primary_text_color: Kolor tekstu przycisków podstawowych (Dowiedz się
-          więcej, Kup teraz)
-        btn_secondary_background_color: Dodatkowe przyciski koloru tła (Dodaj do koszyka)
-        btn_secondary_text_color: Dodatkowe przyciski koloru tekstu (Dodaj do koszyka)
-        btn_tertiary_background_color: Przyciski trzeciorzędne koloru tła (Dostęp
-          do koszyka)
-        btn_tertiary_text_color: Dodatkowe przyciski koloru tekstu (Dostęp do koszyka)
-        background_gradient_start: Kolor gradientu początkowego (strona główna, cele
-          na stronie treningu)
-        background_gradient_end: Kolor gradientu końcowego (strona główna, cele na
-          stronie treningu)
-        font_css_rule: Reguła CSS (rodzina czcionek)
-        font_href: Link do literówki
-      global_config:
-        maintenance_message: Komunikat konserwacyjny
-        maintenance_mode: tryb konserwacji
-        backoffice_language: Język zaplecza
-        default_locale: Domyślny język
-        program_index_seo_title: Strona katalogu tytułów SEO (indeks)
-        program_index_meta_description: Strona katalogu z opisem meta (indeks)
-        program_index_og_title: Strona katalogu tytułowego OG (indeks)
-        program_index_og_description: OG opis strona katalogowa (indeks)
-        account_name: Nazwa konta
-        account_subdomain: Subdomena konta
-        account_owner: Właściciel konta
-        locale: Język
-        lms_base_url: Podstawowy adres URL LMS
-        present_active_plan: Plan
-        learning_api_key: Klucz API 360Nauka
-        learning_company_id: Identyfikator organizacji 360Nauka
-        learning_sso_secret: Tajne logowanie jednokrotne
-      invoice:
-        user: Klient
-        pdf_record: PDF
-        number: Numer
-      billing_detail:
-        next_invoice_number: Numer następnej faktury
-        invoice_prefix: Prefiks płatności
-        current_increment: Przyrost punktu początkowego
-        email: E-mail
-        send_invoice_after_checkout: Wyślij fakturę automatycznie
-        company_name: Nazwa firmy
-        line_1_address: Wiersz adresowy 1
-        line_2_address: Wiersz adresu 2
-        city: Miasto
-        country: Kraj
-        postal_code: Kod pocztowy
-      argument:
-        description: Opis
-        icon: Ikona
-      ticket:
-        sent_at: Wyślij to
-        status: Status
-        email: E-mail
-        first_name: Imię
-        last_name: Nazwisko
-        message: Wiadomość
-        company_name: Nazwa firmy
-        phone_number: Telefon
-        user: Klient
-        program: Program
-        learners_count: Ile osób chcesz wyszkolić?
-        themes_of_interest: Tematy zainteresowania
-        statuses:
-          to_do: Do zrobienia
-          doing: Czyn
-          done: Gotowe
-        learners_counts:
-          one: '1'
-          two_to_ten: Między 2 a 10
-          eleven_to_one_hundred: Między 11 a 100
-          more_than_one_hundred: Więcej niż 100
-      session:
-        program: Program
-        hasUserLimit: Ma limit użytkowników
-        userLimit: Limit użytkowników
-        startDate: Data rozpoczęcia
-        endDate: Data zakonczenia
-        argument_ids: Argumenty
-      program:
-        og_title: ORAZ tytuł
-        og_description: ORAZ Opis
-        meta_description: Meta opis
-        languages: Języki
-        programs_skills: Umiejętności
-        future_sessions: Przyszłe sesje
-        default_lms_image: Domyślny obraz z LMS
-        lms_title: Tytuł LMS
-        courses_programs: Kursy
-        image_cover: Okładka obrazu
-        present_session_subscription_mode: Tryb rejestracji
-        session_subscription_mode: Tryb rejestracji
-        upcoming_date: Nadchodząca data
-        argument_ids: Argumenty
-        publication_status: Status
-        author: Autor
-        category: Kategoria
-        goals: Cele
-        yunoo_title: Tytuł Yunoo
-        headline: Nagłówek
-        description: Opis
-        duration_in_hours: Czas trwania (w godzinach)
-        created_at: Utworzono w
-        updated_at: Zaktualizowano w
-        author_id: Autor
-        present_publication_status: Status
-        no_available_open_session: Nie ma sesji pasującej do wybranego trybu
-        open_for_registrations_session_presenter: Klienci zostaną dodani do następnej
-          sesji
-        session_subscription_modes:
-          unique: Jedyny w swoim rodzaju
-          selectable: Do wyboru
-        publication_statuses:
-          published: Opublikowany
-          draft: Projekt
-          upcoming: Nadchodzące
-      shop:
-        currency: Waluta
-        locale: Język
-        current_month_revenue: Przychody w bieżącym miesiącu
-        total_revenue: Łączne przychody
-        total_application_fee_amount: Opłata za wniosek
-      administrator:
-        email: E-mail
-        password: Hasło
-        email_recipient: Odbiorca powiadomień e-mail
-        password_confirmation: Potwierdzenie hasła
-        accepted_legal_notice_at: Nota prawna
-        first_name: Imię
-        last_name: Nazwisko
-      user:
-        email: e-mail
-        password: hasło
-        password_confirmation: Potwierdzenie hasła
-        accepted_legal_notice_at: Nota prawna
-        first_name: Imię
-        last_name: Nazwisko
-      registration:
-        program_presenter: Program
-        user_id: Klient
-        user: Klient
-        session_id: Sesja
-        session_start_date: Data rozpoczęcia sesji
-        session_end_date: Data zakończenia sesji
-      faq_item:
-        answer: Odpowiedź
-        question: Pytanie
-        position: Pozycja
-      courses_program:
-        visible: Pokazać
-        program_id: Program
-        course_id: Kurs
-        yunoo_title: Tytuł Yunoo
-        preview_video_url: Podgląd wideo (wbudowany adres URL youtube)
-      product:
-        price: Cena (w jednostkach)
-        deprecated: Przestarzałe
-        price_currency: Waluta
-        price_in_euros: Cena £
-      author:
-        avatar: Awatara
-        first_name: Imię
-        last_name: Nazwisko
-        headline: Nagłówek
-      group_item:
-        present_group_name: Nazwa grupy
-        item: Nazwa programu lub sesji
+       <<: *commons
   activerecord:
     errors:
       models:

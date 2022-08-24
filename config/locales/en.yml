@@ -130,9 +130,10 @@ en:
       learners_count: Number of learners
       organization_owner_last_name: Manager's last name
       organization_owner_first_name: Manager's first name
-      first_name: Manager's last name
+      first_name: Manager's first name
       last_name: Manager's last name
-      organization_owner_email: Manager email
+      organization_owner_email: Manager's email
+      email: Manager's email
       organization: Organisation
       organization_owner: Propriétaire du compte
     organization:

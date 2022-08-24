@@ -129,18 +129,19 @@ de:
             zu folgen
         administrator:
           subject: Du wurdest eingeladen, %{account_name} als Administrator beizutreten
-  common:
+  common: &commons
     organization_form:
       password: Passwort
-      name: Nom de l'organisation
-      learners_count: Nombre d'apprenant
-      organization_owner_last_name: Nom de famille
-      organization_owner_first_name: Prénom
-      organization_owner_email: Email
+      name: Name der Organisation
+      learners_count: Anzahl der zu schulenden Personen
+      organization_owner_last_name: Nachname des Managers
+      organization_owner_first_name: Vorname des Managers
+      organization_owner_email: Manager-E-Mail
       organization: Organisation
-      organization_owner: Propriétaire du compte
-      first_name: Prénom
-      last_name: Email
+      organization_owner: Kontoinhaber
+      first_name: Vorname des Managers
+      last_name: Nachname des Managers
+      email: Manager-E-Mail
     organization:
       name: Organisationsname
       learners_count: Anzahl der Studenten
@@ -358,189 +359,7 @@ de:
       item: Programm- oder Sitzungsname
   helpers:
     label:
-      app_style:
-        tag_background_color: Hintergrundfarbe der Tags (Preisschild)
-        tag_text_color: Textfarbe der Tags (Preisschild)
-        callback_modal_background: Hintergrundfarbe Kontaktmodal
-        base_text_color: Basistextfarbe
-        text_color_on_gradient: Textfarbe auf dem Hintergrund mit Farbverlauf (Homepage,
-          Ziele auf der Trainingsseite)
-        btn_primary_background_color: Hintergrundfarbe der primären Schaltflächen
-          (Weitere Informationen, Jetzt kaufen)
-        btn_primary_text_color: Textfarbe der primären Schaltflächen (Weitere Informationen,
-          Jetzt kaufen)
-        btn_secondary_background_color: Sekundäre Schaltflächen mit Hintergrundfarbe
-          (In den Warenkorb)
-        btn_secondary_text_color: Sekundäre Schaltflächen in der Textfarbe (In den
-          Warenkorb)
-        btn_tertiary_background_color: Tertiäre Schaltflächen mit Hintergrundfarbe
-          (Zugriff auf den Warenkorb)
-        btn_tertiary_text_color: Sekundäre Schaltflächen in der Textfarbe (Zugriff
-          auf den Warenkorb)
-        background_gradient_start: Startfarbverlauf (Startseite, Ziele auf Trainingsseite)
-        background_gradient_end: Ende des Farbverlaufs (Startseite, Ziele auf der
-          Trainingsseite)
-        font_css_rule: CSS-Regel (Schriftfamilie)
-        font_href: Tippfehler-Link
-      global_config:
-        maintenance_message: Wartungsmeldung
-        maintenance_mode: Wartungsmodus
-        backoffice_language: Backoffice-Sprache
-        default_locale: Standardsprache
-        program_index_seo_title: SEO Title Katalogseite (Index)
-        program_index_meta_description: Katalogseite der Meta-Beschreibung (Index)
-        program_index_og_title: OG-Titelkatalogseite (Index)
-        program_index_og_description: OG-Beschreibung Katalogseite (Index)
-        account_name: Kontobezeichnung
-        account_subdomain: Konto-Subdomain
-        account_owner: Kontoinhaber
-        locale: Sprache
-        lms_base_url: LMS-Basis-URL
-        present_active_plan: Planen
-        learning_api_key: API-Schlüssel 360Learning
-        learning_company_id: Organisations-ID 360Learning
-        learning_sso_secret: Geheimes SSO
-      invoice:
-        user: Kunde
-        pdf_record: PDF
-        number: Nummer
-      billing_detail:
-        next_invoice_number: Nächste Rechnungsnummer
-        invoice_prefix: Rechnungspräfix
-        current_increment: Startpunktinkrementierung
-        email: Email
-        send_invoice_after_checkout: Rechnung automatisch senden
-        company_name: Name der Firma
-        line_1_address: Adresszeile 1
-        line_2_address: Adresszeile 2
-        city: Stadt
-        country: Land
-        postal_code: Postleitzahl
-      argument:
-        description: Beschreibung
-        icon: Symbol
-      ticket:
-        sent_at: Schicken Sie es
-        status: Status
-        email: Email
-        first_name: Vorname
-        last_name: Nachname
-        message: Nachricht
-        company_name: Name der Firma
-        phone_number: Telefon
-        user: Klient
-        program: Programm
-        learners_count: Wie viele Personen möchten Sie trainieren?
-        themes_of_interest: Themen von Interesse
-        statuses:
-          to_do: Machen
-          doing: Tun
-          done: Fertig
-        learners_counts:
-          one: '1'
-          two_to_ten: Zwischen 2 und 10
-          eleven_to_one_hundred: Zwischen 11 und 100
-          more_than_one_hundred: Mehr als 100
-      session:
-        program: Programm
-        hasUserLimit: Hat Benutzerlimit
-        userLimit: Benutzerlimit
-        startDate: Startdatum
-        endDate: Endtermin
-        argument_ids: Argumente
-      program:
-        og_title: UND Titel
-        og_description: UND Beschreibung
-        meta_description: Meta-Beschreibung
-        languages: Sprachen
-        programs_skills: Fähigkeiten
-        future_sessions: Zukünftige Sitzungen
-        default_lms_image: Standardbild von LMS
-        lms_title: LMS-Titel
-        courses_programs: Kurse
-        image_cover: Bildabdeckung
-        present_session_subscription_mode: Registrierungsmodus
-        session_subscription_mode: Registrierungsmodus
-        upcoming_date: Kommendes Datum
-        argument_ids: Argumente
-        publication_status: Status
-        author: Autor
-        category: Kategorie
-        goals: Ziele
-        yunoo_title: Yunoo-Titel
-        headline: Überschrift
-        description: Beschreibung
-        duration_in_hours: Dauer (in Stunden)
-        created_at: Hergestellt in
-        updated_at: Aktualisiert am
-        author_id: Autor
-        no_available_open_session: Es gibt keine Sitzung, die dem ausgewählten Modus
-          entspricht
-        open_for_registrations_session_presenter: Kunden werden der folgenden Sitzung
-          hinzugefügt
-        session_subscription_modes:
-          unique: Einzigartig
-          selectable: Wählbar
-        publication_statuses:
-          published: Veröffentlicht
-          draft: Entwurf
-          upcoming: Bevorstehende
-      shop:
-        currency: Währung
-        locale: Sprache
-        current_month_revenue: Umsatz im aktuellen Monat
-        total_revenue: Gesamtumsatz
-        total_application_fee_amount: Anmeldegebühr
-      administrator:
-        email: Email
-        password: Passwort
-        email_recipient: E-Mail-Benachrichtigungsempfänger
-        password_confirmation: Passwort Bestätigung
-        accepted_legal_notice_at: Impressum
-        first_name: Vorname
-        last_name: Nachname
-      user:
-        email: Email
-        password: Passwort
-        password_confirmation: Passwort Bestätigung
-        accepted_legal_notice_at: Impressum
-        first_name: Vorname
-        last_name: Nachname
-      registration:
-        program_presenter: Programm
-        user_id: Klient
-        user: Klient
-        session_id: Sitzung
-        session_start_date: Startdatum der Sitzung
-        session_end_date: Enddatum der Sitzung
-        created_at: Date
-      faq_item:
-        answer: Antworten
-        question: Frage
-        position: Position
-      courses_program:
-        visible: Show
-        program_id: Programm
-        course_id: Kurs
-        yunoo_title: Yunoo-Titel
-        preview_video_url: Videovorschau (in die URL eingebettetes YouTube)
-      product:
-        stripe_checkout_modes:
-          free: kostenlos
-          payment: À la carte
-          subscription: Abonnement
-        price: Preis (in Einheiten)
-        deprecated: Veraltet
-        price_currency: Währung
-        price_in_euros: Preis
-      author:
-        avatar: Benutzerbild
-        first_name: Vorname
-        last_name: Nachname
-        headline: Überschrift
-      group_item:
-        present_group_name: Gruppenname
-        item: Programm- oder Sitzungsname
+       <<: *commons
   activerecord:
     errors:
       models:

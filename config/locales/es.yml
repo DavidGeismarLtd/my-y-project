@@ -125,24 +125,25 @@ es:
           subject: Estás invitado a unirte  a %{account_name} para seguir un curso.
         administrator:
           subject: Se le invitó a unirse a %{account_name} como administrador.
-  common:
+  common: &commons
     organization_form:
       password: Contraseña
-      name: Nom de l'organisation
-      learners_count: Nombre d'apprenant
-      organization_owner_last_name: Nom de famille
-      organization_owner_first_name: Prénom
-      organization_owner_email: Email
-      first_name: Prénom
-      last_name: Email
-      organization: Organisation
-      organization_owner: Propriétaire du compte
+      name: Nombre de la organización
+      learners_count: Número de personas a capacitar
+      organization_owner_last_name: Apellido del gerente
+      organization_owner_first_name: Nombre del gerente
+      organization_owner_email: Correo electrónico del gerente
+      email: Correo electrónico del gerente
+      first_name: Apellido del gerente
+      last_name: Nombre del gerente
+      organization: Organización
+      organization_owner: Propietario de la cuenta
     organization:
-      name: nombre de la organización
+      name: Nombre de la organización
       learners_count: Numero de alumnos
       last_name: Apellido del gerente
       first_name: Nombre del gerente
-      email: correo electrónico del administrador
+      email: Correo electrónico del gerente
     payment_link:
       name: Nom
       description: Description
@@ -368,185 +369,7 @@ es:
       item: Nombre del programa o sesión
   helpers:
     label:
-      app_style:
-        tag_background_color: Etiquetas color de fondo (etiqueta de precio)
-        tag_text_color: Color del texto de las etiquetas (etiqueta de precio)
-        callback_modal_background: Modal de contacto de color de fondo
-        base_text_color: Color de texto base
-        text_color_on_gradient: Color del texto sobre fondo degradado (página de inicio,
-          objetivos en la página de formación)
-        btn_primary_background_color: Color de fondo de los botones primarios (Obtenga
-          más información, compre ahora)
-        btn_primary_text_color: Color del texto de los botones primarios (Obtenga
-          más información, Compre ahora)
-        btn_secondary_background_color: Botones secundarios de color de fondo (Agregar
-          al carrito)
-        btn_secondary_text_color: Botones secundarios de color de texto (Agregar al
-          carrito)
-        btn_tertiary_background_color: Botones terciarios de color de fondo (carrito
-          de acceso)
-        btn_tertiary_text_color: Botones secundarios de color de texto (carrito de
-          acceso)
-        background_gradient_start: Color de degradado inicial (página de inicio, objetivos
-          en la página de entrenamiento)
-        background_gradient_end: Color de degradado final (página de inicio, objetivos
-          en la página de entrenamiento)
-        font_css_rule: Regla CSS (familia de fuentes)
-        font_href: Enlace de error
-      global_config:
-        maintenance_message: Mensaje de mantenimiento
-        maintenance_mode: Modo de mantenimiento
-        backoffice_language: Idioma de backoffice
-        default_locale: Idioma predeterminado
-        program_index_seo_title: Página del catálogo de títulos SEO (índice)
-        program_index_meta_description: Página del catálogo de metadescripción (índice)
-        program_index_og_title: Página del catálogo de títulos de OG (índice)
-        program_index_og_description: Página del catálogo de descripción de OG (índice)
-        account_name: Nombre de la cuenta
-        account_subdomain: Subdominio de cuenta
-        account_owner: Propietario de la cuenta
-        locale: Idioma
-        lms_base_url: URL base de LMS
-        present_active_plan: Plan
-        learning_api_key: Api key 360
-        learning_company_id: ID de organización 360
-        learning_sso_secret: SSO secreto
-      invoice:
-        user: Cliente
-        pdf_record: PDF
-        number: Número
-      billing_detail:
-        next_invoice_number: Siguiente número de factura
-        invoice_prefix: Prefijo de facturación
-        current_increment: Incremento del punto de partida
-        email: Correo electrónico
-        send_invoice_after_checkout: Enviar factura automáticamente
-        company_name: nombre de empresa
-        line_1_address: Línea de dirección 1
-        line_2_address: Dirección línea 2
-        city: Ciudad
-        country: País
-        postal_code: Código postal
-      argument:
-        description: Descripción
-        icon: Icono
-      ticket:
-        sent_at: Mándalo
-        status: Estado
-        email: Correo electrónico
-        first_name: Nombre de pila
-        last_name: Apellido
-        message: Mensaje
-        company_name: Nombre de empresa
-        phone_number: Teléfono
-        user: Cliente
-        program: Programa
-        learners_count: "¿A cuántas personas quieres formar?"
-        themes_of_interest: Temas de interés
-        statuses:
-          to_do: Hacer
-          doing: Haciendo
-          done: Hecho
-        learners_counts:
-          one: '1'
-          two_to_ten: Entre 2 y 10
-          eleven_to_one_hundred: Entre 11 y 100
-          more_than_one_hundred: Mas que 100
-      session:
-        program: Programa
-        hasUserLimit: Tiene límite de usuarios
-        userLimit: Límite de usuarios
-        startDate: Fecha de inicio
-        endDate: Fecha final
-        argument_ids: Argumentos
-      program:
-        og_title: Y título
-        og_description: Y descripción
-        meta_description: Metadescripción
-        languages: Idiomas
-        programs_skills: Habilidades
-        future_sessions: Sesiones futuras
-        default_lms_image: Imagen predeterminada de LMS
-        lms_title: Título de LMS
-        courses_programs: Cursos
-        image_cover: Portada de imagen
-        present_session_subscription_mode: Modo de registro
-        session_subscription_mode: Modo de registro
-        upcoming_date: Próxima fecha
-        argument_ids: Argumentos
-        publication_status: Estado
-        author: Autor
-        category: Categoría
-        goals: Objetivos
-        yunoo_title: Título de Yunoo
-        headline: Titular
-        description: Descripción
-        duration_in_hours: Duración (en horas)
-        created_at: Creado en
-        updated_at: Actualizado en
-        author_id: Autor
-        no_available_open_session: No hay ninguna sesión que coincida con el modo
-          que seleccionaste
-        open_for_registrations_session_presenter: Los clientes se agregarán a la siguiente
-          sesión
-        session_subscription_modes:
-          unique: Único
-          selectable: Seleccionable
-        publication_statuses:
-          published: Publicado
-          draft: Sequía
-          upcoming: Próximamente
-      shop:
-        currency: Divisa
-        locale: Idioma
-        current_month_revenue: Ingresos del mes actual
-        total_revenue: Los ingresos totales
-        total_application_fee_amount: Tasa de solicitud
-      administrator:
-        email: Correo electrónico
-        password: Contraseña
-        email_recipient: Receptor de notificaciones por correo electrónico
-        password_confirmation: confirmación de contraseña
-        accepted_legal_notice_at: Aviso Legal
-        first_name: Nombre de pila
-        last_name: Apellido
-      user:
-        email: Email
-        password: contraseña
-        password_confirmation: confirmación de contraseña
-        accepted_legal_notice_at: Aviso Legal
-        first_name: Nombre de pila
-        last_name: Apellido
-      registration:
-        program_presenter: Programa
-        user_id: Cliente
-        user: Cliente
-        session_id: Sesión
-        session_start_date: Fecha de inicio de la sesión
-        session_end_date: Fecha de finalización de la sesión
-      faq_item:
-        answer: Respuesta
-        question: Pregunta
-        position: Posición
-      courses_program:
-        visible: Show
-        program_id: Programa
-        course_id: Curso
-        yunoo_title: Título de Yunoo
-        preview_video_url: Vista previa de video (URL incrustada de youtube)
-      product:
-        price: Precio (en unidades)
-        deprecated: Obsoleto
-        price_currency: Divisa
-        price_in_euros: Precio
-      author:
-        avatar: Avatar
-        first_name: Nombre de pila
-        last_name: Apellido
-        headline: Titular
-      group_item:
-        present_group_name: Nombre del grupo
-        item: Nombre del programa o sesión
+       <<: *commons
   activerecord:
     errors:
       models:

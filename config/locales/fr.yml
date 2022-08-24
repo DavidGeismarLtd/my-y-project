@@ -178,11 +178,12 @@ fr:
       password: Mot de passe
       name: Nom de l'organisation
       learners_count: Nombre d'apprenant
-      organization_owner_last_name: Nom de famille
-      organization_owner_first_name: Prénom
-      first_name: Prénom
-      last_name: Nom de famille
-      organization_owner_email: Email
+      organization_owner_last_name: Nom du responsable
+      organization_owner_first_name: Prénom du responsable
+      first_name: Prénom du responsable
+      last_name: Nom du responsable
+      organization_owner_email: Email du responsable
+      email: Email du responsable
       organization: Organisation
       organization_owner: Propriétaire du compte
     organization:
