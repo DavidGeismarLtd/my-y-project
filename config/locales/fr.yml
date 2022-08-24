@@ -763,7 +763,7 @@ fr:
           available_budget: Budget disponible
           add_budget: Racheter du budget de formation
         add_collaborator:
-          button: Ajoutter un collaborateur
+          button: Ajouter un collaborateur
         add_collaborators:
           title: Collaborateurs
           button: Uploader la liste de vos collaborateurs
@@ -777,16 +777,16 @@ fr:
           subtitle: La liste doit respecter le format CSV
           example_file: Télécharger le fichier d'exemple
         add_collaborator_modal:
-          title: Ajoutter un collaborateur
+          title: Ajouter un collaborateur
           subtitle: Veuillez renseigner les détails du collborateur
         tab:
           collaborators:
             title: Vos collaborateurs
             no_collaborator:
               title: Vous n'avez pas encore ajoutté de collaborateurs
-              subtitle: Veuillez ajoutter des collaborateurs pour continuer
-              add_collaborator: Ajoutter un collaborateur
-              add_collaborators: Ajoutter des collaborateurs (csv)
+              subtitle: Veuillez ajouter des collaborateurs pour continuer
+              add_collaborator: Ajouter un collaborateur
+              add_collaborators: Ajouter des collaborateurs (csv)
             table:
               header:
                 collaborator: Collaborateur
