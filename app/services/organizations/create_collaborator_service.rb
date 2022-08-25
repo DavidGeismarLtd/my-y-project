@@ -134,10 +134,10 @@ module Organizations
 
     def valid_custom_fields
       custom_fields.map do |key, value|
-        custom_field = CustomField.where(
-          "lms_data -> 'name' ? :name", name: key
-        ).first
-        return { custom_field._id => value } if custom_field
+        custom_field = CustomField.find_by(
+          name: key
+        )
+        return { custom_field.lms_id => value } if custom_field
       end.compact
     end
 

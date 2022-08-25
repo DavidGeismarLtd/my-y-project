@@ -30,8 +30,8 @@ class Collaborator
     end
 
     def csv_file
-      # URI.open("/Users/davidgeismar/Downloads/employees_with_custom_fields_csv.csv")
-      URI.open(import_job.csv_file.url)
+      URI.open('/Users/davidgeismar/Downloads/employees_3_csv_v2.csv')
+      # URI.open(import_job.csv_file.url)
     end
 
     def import_job

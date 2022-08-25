@@ -15,7 +15,8 @@ module Lms
         find_by_lms_id_and_upsert(
           lms_custom_field._id,
           lms_data: lms_custom_field,
-          account_id: account_id
+          account_id: account_id,
+          name: lms_custom_field.name
         )
       end
 
@@ -24,9 +25,16 @@ module Lms
           lms_id: lms_id,
           account_id: attributes[:account_id]
         )
-        return create!(attributes.merge(lms_id: lms_id)) unless custom_field
-
-        custom_field.update!(attributes)
+        unless custom_field
+          return create!(
+            attributes.merge(
+              lms_id: lms_id
+            )
+          )
+        end
+        custom_field.update!(
+          attributes
+        )
         custom_field
       end
     end

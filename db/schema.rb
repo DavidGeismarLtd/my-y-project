@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_08_25_003004) do
+ActiveRecord::Schema.define(version: 2022_08_25_003922) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -191,8 +191,10 @@ ActiveRecord::Schema.define(version: 2022_08_25_003004) do
     t.bigint "account_id"
     t.jsonb "lms_data", default: "{}", null: false
     t.string "lms_id"
+    t.string "name"
     t.index ["account_id"], name: "index_custom_fields_on_account_id"
     t.index ["lms_id", "account_id"], name: "index_custom_fields_on_lms_id_and_account_id", unique: true
+    t.index ["name", "account_id"], name: "index_custom_fields_on_name_and_account_id", unique: true
   end
 
   create_table "editable_fields", force: :cascade do |t|
