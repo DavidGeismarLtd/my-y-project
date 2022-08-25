@@ -13,9 +13,6 @@ class OrganizationDashboard < Administrate::BaseDashboard
     name: Field::String,
     phone: Field::String,
     organization_owner: Field::BelongsTo,
-    organization_owner_first_name: Field::String,
-    organization_owner_last_name: Field::String,
-    organization_owner_email: Field::Email,
     training_budget_total: Field::Number,
     organization_collaborators: Field::HasMany,
     grouped_organization_credits: GroupedOrganizationCreditsField,
@@ -52,9 +49,6 @@ class OrganizationDashboard < Administrate::BaseDashboard
   FORM_ATTRIBUTES = %i[
     name
     phone
-    organization_owner_first_name
-    organization_owner_last_name
-    organization_owner_email
     create_collaborator_on_lms_from_import
   ].freeze
 

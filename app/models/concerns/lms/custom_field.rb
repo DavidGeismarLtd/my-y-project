@@ -11,16 +11,20 @@ module Lms
           .list_custom_fields
       end
 
-      def create_or_update_from_360(lms_custom_field)
+      def create_or_update_from_360(lms_custom_field, account_id)
         find_by_lms_id_and_upsert(
           lms_custom_field._id,
-          lms_data: lms_custom_field
+          lms_data: lms_custom_field,
+          account_id: account_id
         )
       end
 
       def find_by_lms_id_and_upsert(lms_id, attributes = {})
-        custom_field = find_by_lms_id(lms_id)
-        return create!(attributes) unless custom_field
+        custom_field = find_by(
+          lms_id: lms_id,
+          account_id: attributes[:account_id]
+        )
+        return create!(attributes.merge(lms_id: lms_id)) unless custom_field
 
         custom_field.update!(attributes)
         custom_field

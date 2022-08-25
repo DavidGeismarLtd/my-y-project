@@ -8,15 +8,12 @@ module Lms
       groups: 400,
       courses: 1600,
       programs: 400,
-      sessions: 700
+      sessions: 700,
+      custom_fields: 200
     }.freeze
 
     REMOTE_RESOURCES = %w[
-      course
-      skill
-      group
-      program
-      session
+      custom_field
     ].freeze
     # FIXME, you should have only one limit error and have the class as data
     class ExceededProcessableRemoteSkillsLimit < StandardError; end

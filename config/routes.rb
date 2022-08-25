@@ -47,7 +47,7 @@ Rails.application.routes.draw do
     resources :tickets
     resources :customers
     resources :training_budget_transactions, only: [:show, :new, :create]
-    resources :organizations
+    resources :organizations, except: [:new, :create]
     resources :collaborators
     resources :organization_credits, only: [:show]
     resources :registrations, except: [:index, :edit, :update]
