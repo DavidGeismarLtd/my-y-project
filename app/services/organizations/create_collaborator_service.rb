@@ -2,7 +2,7 @@ module Organizations
   class ExistingCollabatorError < StandardError; end
 
   class CreateCollaboratorService < ApplicationService
-    AUTHORIZED_PARAMS_LIST = %i[
+    AUTHORIZED_PARAMS_LIST = %w[
       account_id
       email
       mail
@@ -92,23 +92,23 @@ module Organizations
     end
 
     def collaborator
-      @collaborator ||= Collaborator.find_by(email: raw_data[:email]) ||
+      @collaborator ||= Collaborator.find_by(email: raw_data['email']) ||
                         Collaborator.new(collaborator_params)
     end
 
     def collaborator_params
       {
-        email: raw_data[:email],
-        lms_email: raw_data[:email],
-        first_name: raw_data[:first_name],
-        last_name: raw_data[:last_name],
+        email: raw_data['email'],
+        lms_email: raw_data['email'],
+        first_name: raw_data['first_name'],
+        last_name: raw_data['last_name'],
         account_id: organization.account.id
       }
     end
 
     def user_params_on_lms
-      merge_group_id_in_authorized_params! if raw_data[:group_id].present?
-      merge_label_in_authorized_params! if raw_data[:label].present?
+      merge_group_id_in_authorized_params! if raw_data['group_id'].present?
+      merge_label_in_authorized_params! if raw_data['label'].present?
       authorized_params
     end
 
@@ -149,7 +149,7 @@ module Organizations
       OrganizationsUser
         .joins(:user)
         .where(
-          'user.email': raw_data[:email], organization_id: organization.id
+          'user.email': raw_data['email'], organization_id: organization.id
         ).first
     end
   end

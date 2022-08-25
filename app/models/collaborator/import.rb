@@ -12,7 +12,7 @@ class Collaborator
 
     def process!
       @imported_count = 0
-      CSV.parse(csv_file, headers: true, header_converters: :symbol, col_sep: ';',
+      CSV.parse(csv_file, headers: true, col_sep: ';',
                           liberal_parsing: true) do |collaborator_data|
         add_collaborator_to_organization!(collaborator_data)
         @imported_count += 1

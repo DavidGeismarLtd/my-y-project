@@ -30,10 +30,10 @@ module Lms
 
     def add_custom_field_on_lms(lms_attributes = {})
       lms_client.add_custom_field_value(
-        collection: lms_attributes[:collection] || 'users',
-        target_id: lms_attributes[:target_id] || learning_360_id,
-        value: lms_attributes[:value],
-        custom_field_id: lms_attributes[:custom_field_id]
+        lms_attributes[:collection] || 'users',
+        lms_attributes[:target_id] || learning_360_id,
+        lms_attributes[:custom_field_id],
+        lms_attributes[:value]
       )
     end
 
