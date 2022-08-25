@@ -21,10 +21,6 @@ module Stripe
       cancel_url: nil,
       success_url: nil
     )
-      Stripe.api_key = stripe_platform_secret_key(
-        user.account,
-        stripe_payment_mode
-      )
       self.user = user
       self.account = user.account
       self.checkout_type = checkout_type
@@ -39,11 +35,21 @@ module Stripe
     def call
       Stripe::Checkout::Session.create(
         stripe_checkout_session_params.merge(stripe_customer_params),
-        { stripe_account: account.stripe_account['id'] }
+        {
+          api_key: stripe_api_key,
+          stripe_account: account.stripe_account['id']
+        }
       )
     end
 
     private
+
+    def stripe_api_key
+      stripe_platform_secret_key(
+        user.account,
+        stripe_payment_mode
+      )
+    end
 
     def stripe_checkout_session_params
       return base_stripe_params.merge(subscription_params) if stripe_checkout_mode == 'subscription'
@@ -115,8 +121,7 @@ module Stripe
 
     def find_or_create_stripe_customer
       StripeFindOrCreateCustomerService.call(
-        user,
-        stripe_payment_mode
+        user
       )
     end
 
