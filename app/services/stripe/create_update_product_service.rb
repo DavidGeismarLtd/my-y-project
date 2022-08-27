@@ -5,6 +5,8 @@
 # and a production version
 module Stripe
   class CreateUpdateProductService < ApplicationService
+    MODES = %w[test live].freeze
+    include StripeSupport
     attr_accessor :product, :account
 
     def initialize(product:)
@@ -14,28 +16,40 @@ module Stripe
     end
 
     def call
-      if product.stripe_product_id
-        update_stripe_product
-      else
-        create_stripe_product
+      MODES.each do |mode|
+        create_or_update_product(mode)
       end
     end
 
     protected
 
-    def create_stripe_product
-      stripe_product = Stripe::Product.create(
-        stripe_product_params,
-        { stripe_account: account.stripe_account['id'] }
-      )
-      product.update_column('stripe_product_id', stripe_product.id)
+    def create_or_update_product(mode)
+      if product.send("stripe_#{mode}_product_id")
+        update_stripe_product(mode)
+      else
+        create_stripe_product(mode)
+      end
     end
 
-    def update_stripe_product
+    def create_stripe_product(mode)
+      stripe_product = Stripe::Product.create(
+        stripe_product_params,
+        {
+          stripe_account: account.stripe_account['id'],
+          api_key: stripe_secret_key(account, mode)
+        }
+      )
+      product.update_column("stripe_#{mode}_product_id", stripe_product.id)
+    end
+
+    def update_stripe_product(mode)
       Stripe::Product.update(
         product.stripe_product_id,
         stripe_product_params,
-        { stripe_account: account.stripe_account['id'] }
+        {
+          stripe_account: account.stripe_account['id'],
+          api_key: stripe_secret_key(account, mode)
+        }
       )
     end
 

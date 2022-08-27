@@ -120,7 +120,7 @@ module Stripe
     end
 
     def find_or_create_stripe_customer
-      StripeFindOrCreateCustomerService.call(
+      Stripe::FindOrCreateCustomerService.call(
         user
       )
     end

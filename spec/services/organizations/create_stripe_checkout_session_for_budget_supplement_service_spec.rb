@@ -78,7 +78,7 @@ RSpec.describe Organizations::CreateStripeCheckoutSessionForBudgetSupplementServ
 
   it 'calls stripe checkout session create with correct params' do
     allow(ApplicationFeeCalculator).to receive(:call).and_return(application_fee_amount)
-    allow(StripeFindOrCreateCustomerService).to receive(:call).and_return(stripe_customer_id)
+    allow(Stripe::FindOrCreateCustomerService).to receive(:call).and_return(stripe_customer_id)
     expect(
       Stripe::Checkout::Session
     ).to receive(:create).with(
