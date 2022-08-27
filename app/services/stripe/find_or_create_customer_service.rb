@@ -1,14 +1,17 @@
 module Stripe
+  # retrieving or creating stripe customers whichever mode TEST or live
   class FindOrCreateCustomerService < ApplicationService
     include StripeSupport
     attr_accessor(
       :user,
-      :account
+      :account,
+      :stripe_mode
     )
 
-    def initialize(user)
+    def initialize(user, stripe_mode)
       self.user = user
       self.account = user.account
+      self.stripe_mode = stripe_mode
       super()
     end
 
@@ -30,7 +33,7 @@ module Stripe
     end
 
     def find_or_create_stripe_customer
-      if user.stripe_id.present?
+      if user.send("stripe_#{stripe_mode}_id").present?
         retrieve_stripe_customer
       else
         create_stripe_customer
@@ -46,7 +49,7 @@ module Stripe
 
     def retrieve_stripe_customer
       Stripe::Customer.retrieve(
-        user.stripe_id,
+        user.send("stripe_#{stripe_mode}_id"),
         stripe_account_header
       )
     end
@@ -61,12 +64,11 @@ module Stripe
     def stripe_account_header
       {
         stripe_account: account.stripe_account['id'],
-        api_key: stripe_api_key
+        api_key: stripe_platform_secret_key(
+          user.account,
+          stripe_mode
+        )
       }
-    end
-
-    def stripe_api_key
-      stripe_platform_secret_key(user.account)
     end
   end
 end

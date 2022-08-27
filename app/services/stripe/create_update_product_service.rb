@@ -16,9 +16,9 @@ module Stripe
     end
 
     def call
-      MODES.each do |mode|
-        create_or_update_product(mode)
-      end
+      MODES.each(
+        &method(:create_or_update_product)
+      )
     end
 
     protected

@@ -1,8 +1,10 @@
-# updates shop revenue
-# creates payment_transaction
-# fulfills order
+# creates a stripe price
+# when product is updated
+# everytime a test version and a prod version
 module Stripe
   class CreatePriceService < ApplicationService
+    MODES = %w[test live].freeze
+    include StripeSupport
     attr_accessor :product, :account
 
     def initialize(product:)
@@ -12,14 +14,23 @@ module Stripe
     end
 
     def call
-      stripe_price = Stripe::Price.create(
-        stripe_price_params,
-        { stripe_account: account.stripe_account['id'] }
+      MODES.each(
+        &method(:create_stripe_price)
       )
-      product.update_column('stripe_price_id', stripe_price.id)
     end
 
     protected
+
+    def create_stripe_price(mode)
+      stripe_price = Stripe::Price.create(
+        stripe_price_params,
+        {
+          stripe_account: account.stripe_account['id'],
+          api_key: stripe_secret_key(account, mode)
+        }
+      )
+      product.update_column("stripe_#{mode}_price_id", stripe_price.id)
+    end
 
     def stripe_price_params
       return base_stripe_price_params unless product.stripe_checkout_mode_subscription?
