@@ -2,25 +2,28 @@
 #
 # Table name: invoice_items
 #
-#  id                    :bigint           not null, primary key
-#  amount_subtotal_cents :integer
-#  currency              :string
-#  description           :string
-#  quantity              :integer
-#  vat_rate              :decimal(, )
-#  created_at            :datetime         not null
-#  updated_at            :datetime         not null
-#  invoice_id            :bigint           not null
+#  id                      :bigint           not null, primary key
+#  currency                :string
+#  description             :string
+#  quantity                :integer
+#  total_without_tax_cents :integer
+#  vat_rate                :decimal(, )
+#  created_at              :datetime         not null
+#  updated_at              :datetime         not null
+#  invoice_id              :bigint           not null
+#  product_id              :bigint
 #
 # Indexes
 #
 #  index_invoice_items_on_invoice_id  (invoice_id)
+#  index_invoice_items_on_product_id  (product_id)
 #
 # Foreign Keys
 #
 #  fk_rails_...  (invoice_id => invoices.id)
+#  fk_rails_...  (product_id => products.id)
 #
 class InvoiceItem < ApplicationRecord
   belongs_to :invoice
-  monetize :amount_subtotal_cents
+  monetize :total_without_tax_cents
 end

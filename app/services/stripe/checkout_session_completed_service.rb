@@ -76,6 +76,7 @@ module Stripe
         pt.total_tax = expanded_checkout_session.total_details['amount_tax']
         pt.application_fee_amount = expanded_checkout_session.payment_intent['application_fee_amount']
         pt.stripe_payment_intent = expanded_checkout_session.payment_intent
+        pt.total_with_tax_and_discount = expanded_checkout_session.amount_total - expanded_checkout_session.total_details['amount_discount']
         pt.stripe_checkout_session = expanded_checkout_session
         pt.stripe_event = stripe_event
       end

@@ -156,7 +156,7 @@
       <tr class="text-center">
         <td><%= invoice_item.description %></td>
         <td><%= invoice_item.quantity %></td>
-        <td><%= humanized_money_with_symbol(invoice_item.amount_subtotal) %></td>
+        <td><%= humanized_money_with_symbol(invoice_item.total_without_tax) %></td>
       </tr>
     <% end %>
     </tbody>
@@ -174,19 +174,19 @@
       <tbody>
       <tr>
         <th><%= I18n.t('views.invoices.show.header.subtotal') %></th>
-        <td class="text-center"><%= humanized_money_with_symbol(file.amount_subtotal) %></td>
+        <td class="text-center"><%= humanized_money_with_symbol(file.total_without_tax) %></td>
       </tr>
       <tr>
         <th><%= I18n.t('views.invoices.show.header.discount') %></th>
-        <td class="text-center"><%= humanized_money_with_symbol(file.amount_discount) %></td>
+        <td class="text-center"><%= humanized_money_with_symbol(file.total_discount) %></td>
       </tr>
       <tr>
         <th><%= I18n.t('views.invoices.show.header.tax') %></th>
-        <td class="text-center"><%= humanized_money_with_symbol(file.amount_tax) %></td>
+        <td class="text-center"><%= humanized_money_with_symbol(file.total_tax) %></td>
       </tr>
       <tr>
         <th><%= I18n.t('views.invoices.show.header.total') %></th>
-        <td class="text-center"><%= humanized_money_with_symbol(file.amount_total) %></td>
+        <td class="text-center"><%= humanized_money_with_symbol(file.total_with_tax_and_discount) %></td>
       </tr>
 
       </tbody>

@@ -50,6 +50,7 @@ class Account < ApplicationRecord
   has_many :products, dependent: :destroy
   has_many :programs, dependent: :destroy
   has_many :courses, dependent: :destroy
+  has_many :invoices, dependent: :destroy
   has_many :custom_fields, dependent: :destroy
   has_one :shop, dependent: :destroy
   has_many :authors, dependent: :destroy
@@ -59,6 +60,7 @@ class Account < ApplicationRecord
   has_many :group_items, dependent: :destroy
   has_many :stripe_events, dependent: :destroy
   has_many :payment_links, dependent: :destroy
+  has_many :payment_transactions, dependent: :destroy
   has_many :payment_links_products, dependent: :destroy
   has_many :groups, dependent: :destroy
   has_many :organizations, dependent: :destroy

@@ -58,7 +58,7 @@ Rails.application.configure do
 
   # Store uploaded files osn the local file system (see config/storage.yml for options).
   # config.active_storage.service = :local
-  config.active_storage.service = :cloudinary
+  config.active_storage.service = :local
 
   config.active_job.queue_adapter = :sidekiq
   # Don't care if the mailer can't send.

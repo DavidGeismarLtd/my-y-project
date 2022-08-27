@@ -54,7 +54,7 @@ namespace :after_production_db_pull do
     Account.find_each do |account|
       gc = account.global_config
       gc.maintenance_mode = false
-      gc.stripe_account = staging_stripe_account
+      # gc.stripe_account = staging_stripe_account
       gc.save!
       account.subdomain = account.name.gsub(' ', '').underscore
       account.stripe_payment_mode = 'test'

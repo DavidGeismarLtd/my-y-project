@@ -2,24 +2,26 @@
 #
 # Table name: payment_transactions
 #
-#  id                         :bigint           not null, primary key
-#  application_fee_amount     :integer
-#  stripe_checkout_session    :jsonb            not null
-#  stripe_payment_intent      :jsonb
-#  total_discount_cents       :integer          default(0), not null
-#  total_discount_currency    :string           default("EUR"), not null
-#  total_tax_cents            :integer          default(0), not null
-#  total_tax_currency         :string           default("EUR"), not null
-#  total_with_tax_cents       :integer
-#  total_without_tax_cents    :integer          default(0), not null
-#  total_without_tax_currency :string           default("EUR"), not null
-#  created_at                 :datetime         not null
-#  updated_at                 :datetime         not null
-#  account_id                 :bigint           not null
-#  shop_id                    :bigint           not null
-#  stripe_checkout_session_id :string
-#  stripe_event_id            :bigint
-#  user_id                    :bigint
+#  id                                   :bigint           not null, primary key
+#  application_fee_amount               :integer
+#  stripe_checkout_session              :jsonb            not null
+#  stripe_payment_intent                :jsonb
+#  total_discount_cents                 :integer          default(0), not null
+#  total_discount_currency              :string           default("EUR"), not null
+#  total_tax_cents                      :integer          default(0), not null
+#  total_tax_currency                   :string           default("EUR"), not null
+#  total_with_tax_and_discount_cents    :integer          default(0), not null
+#  total_with_tax_and_discount_currency :string           default("EUR"), not null
+#  total_with_tax_cents                 :integer
+#  total_without_tax_cents              :integer          default(0), not null
+#  total_without_tax_currency           :string           default("EUR"), not null
+#  created_at                           :datetime         not null
+#  updated_at                           :datetime         not null
+#  account_id                           :bigint           not null
+#  shop_id                              :bigint           not null
+#  stripe_checkout_session_id           :string
+#  stripe_event_id                      :bigint
+#  user_id                              :bigint
 #
 # Indexes
 #
@@ -37,6 +39,7 @@
 
 class PaymentTransaction < ApplicationRecord
   monetize(
+    :total_with_tax_and_discount_cents,
     :total_with_tax_cents,
     :total_without_tax_cents,
     :total_tax_cents,

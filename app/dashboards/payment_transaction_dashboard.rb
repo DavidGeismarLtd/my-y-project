@@ -15,10 +15,26 @@ class PaymentTransactionDashboard < Administrate::BaseDashboard
       searchable_fields: ['email']
     ),
     registrations: Field::HasMany,
-    total_amount_with_tax: Field::String.with_options(searchable: false),
-    total_amount_without_tax: Field::String.with_options(searchable: false),
-    total_amount_tax: Field::String.with_options(searchable: false),
-    total_amount_discount: Field::String.with_options(searchable: false),
+    total_with_tax: Field::Number.with_options(
+      prefix: '€',
+      decimals: 2
+    ),
+    total_with_tax_and_discount: Field::Number.with_options(
+      prefix: '€',
+      decimals: 2
+    ),
+    total_without_tax: Field::Number.with_options(
+      prefix: '€',
+      decimals: 2
+    ),
+    total_tax: Field::Number.with_options(
+      prefix: '€',
+      decimals: 2
+    ),
+    total_discount: Field::Number.with_options(
+      prefix: '€',
+      decimals: 2
+    ),
     invoice: Field::HasOne,
     created_at: Field::DateTime
   }.freeze
@@ -30,10 +46,11 @@ class PaymentTransactionDashboard < Administrate::BaseDashboard
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
     user
-    total_amount_with_tax
-    total_amount_without_tax
-    total_amount_tax
-    total_amount_discount
+    total_with_tax_and_discount
+    total_with_tax
+    total_without_tax
+    total_tax
+    total_discount
     created_at
   ].freeze
 
@@ -43,10 +60,11 @@ class PaymentTransactionDashboard < Administrate::BaseDashboard
     user
     invoice
     registrations
-    total_amount_with_tax
-    total_amount_without_tax
-    total_amount_tax
-    total_amount_discount
+    total_with_tax_and_discount
+    total_with_tax
+    total_without_tax
+    total_tax
+    total_discount
     created_at
   ].freeze
 
@@ -56,10 +74,10 @@ class PaymentTransactionDashboard < Administrate::BaseDashboard
   FORM_ATTRIBUTES = %i[
     user
     registrations
-    total_amount_with_tax
-    total_amount_without_tax
-    total_amount_tax
-    total_amount_discount
+    total_with_tax_cents
+    total_without_tax_cents
+    total_tax_cents
+    total_discount_cents
     created_at
   ].freeze
 

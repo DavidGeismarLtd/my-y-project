@@ -1,4 +1,32 @@
 namespace :payment_transactions do
+  desc 'fix payment transaction without users'
+  # after this we can just delete the remaining payment_transactions
+  task fix_payment_transactions_without_users: :environment do
+    PaymentTransaction.where(user_id: nil).each do |pt|
+      customer_email = pt.stripe_checkout_session['customer_email']
+      customer = Customer.find_by(email: customer_email)
+      next unless customer
+
+      pt.user_id = customer.id
+      pt.save(validate: false)
+    end
+  end
+
+  desc 'migrate financial data'
+  task migrate_financial_data: :environment do
+    PaymentTransaction.find_each do |pt|
+      pt.total_discount_cents = pt.stripe_checkout_session['total_details']['amount_discount'].to_i
+      # subtotal is the total amount with tax here as so far tax was included
+      pt.total_with_tax_cents = pt.stripe_checkout_session['amount_subtotal'].to_i
+      # amount total includes tax and discount at stripe
+      pt.total_with_tax_and_discount_cents = pt.stripe_checkout_session['amount_total'].to_i
+      pt.total_tax_cents = pt.stripe_checkout_session['total_details']['amount_tax'].to_i
+      # total without tax is amount_subtotal - tax
+      pt.total_without_tax_cents = pt.stripe_checkout_session['amount_subtotal'].to_i - pt.stripe_checkout_session['total_details']['amount_tax'].to_i
+      pt.save(validate: false)
+    end
+  end
+
   desc 'migrate stripe_checkout_id'
   task migrate_stripe_checkout_id: :environment do
     PaymentTransaction.find_each do |pt|

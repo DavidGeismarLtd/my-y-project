@@ -1,6 +1,8 @@
 # updates shop revenue
 # creates payment_transaction
 # fulfills order
+# for every stripe item we create a test version
+# and a production version
 module Stripe
   class CreateUpdateProductService < ApplicationService
     attr_accessor :product, :account
