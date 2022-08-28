@@ -1,4 +1,4 @@
-require_relative 'shared_context'
+require_relative '../shared_context'
 RSpec.describe Stripe::CreateCheckoutSessionService do
   include_context 'stripe_create_checkout_session_service_context'
 

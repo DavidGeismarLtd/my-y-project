@@ -104,6 +104,11 @@ RSpec.describe InvoiceCreationService do
         user: user,
         stripe_event: stripe_event,
         stripe_checkout_session: checkout_session
+        expect(invoice.total_with_tax_and_discount_cents).to eq(49_900)
+        expect(invoice.total_with_tax_cents).to eq(49_900)
+        expect(invoice.total_without_tax_cents).to eq(49_900)
+        expect(invoice.total_discount_cents)
+        expect(invoice.total_tax_cents).to eq(0)
       )
     end
 
@@ -213,9 +218,11 @@ RSpec.describe InvoiceCreationService do
         expect(invoice.to_line_2).to eq('Parrs way')
         expect(invoice.to_postal_code).to eq('W69LH')
         expect(invoice.to_tax_number).to eq(nil)
-        expect(invoice.amount_subtotal_cents).to eq(49_900)
-        expect(invoice.amount_total_cents).to eq(49_900)
-        expect(invoice.amount_tax_cents).to eq(0)
+        expect(invoice.total_with_tax_and_discount_cents).to eq(49_900)
+        expect(invoice.total_with_tax_cents).to eq(49_900)
+        expect(invoice.total_without_tax_cents).to eq(49_900)
+        expect(invoice.total_discount_cents)
+        expect(invoice.total_tax_cents).to eq(0)
         expect(invoice.currency).to eq('eur')
       end
       context 'with set current_increment' do

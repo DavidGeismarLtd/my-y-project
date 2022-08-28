@@ -3,10 +3,10 @@ FactoryBot.define do
     association :user
     association :account
     association :payment_transaction
-    amount_subtotal_cents { 1000 }
-    amount_discount_cents { 0 }
-    amount_tax_cents { 100 }
-    amount_total_cents { 1100 }
+    total_without_tax_cents { 1000 }
+    total_discount_cents { 0 }
+    total_tax_cents { 100 }
+    total_with_tax_cents { 1200 }
     currency { 'eur' }
     from_city { 'london' }
     from_company_name { 'My company' }
