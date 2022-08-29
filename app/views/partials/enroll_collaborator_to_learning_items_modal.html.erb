@@ -25,12 +25,19 @@
                   'learning_items_available_for_registrations',
                   collaborator: @collaborator,
                   product_credit_counts: product_credit_counts,
+                  show_enroll_button: false,
                   form: form
                 ) %>
 
             </div>
         </div>
         <!-- Modal footer -->
-        <%= render 'modal_footer', form: form %>
+        <%= render(
+            'modal_footer',
+            form: form,
+            confirm: I18n.t(
+             'views.partials.enroll_collaborator_modal_to_learning_items_modal.confirm'
+            )
+          )%>
       <% end %>
   </div>

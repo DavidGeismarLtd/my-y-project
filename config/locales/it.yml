@@ -745,6 +745,11 @@ it:
   callback_form_submission:
     success: Il tuo messaggio è stato inviato con successo, ti ricontatteremo a breve
   views:
+    partials:
+      enroll_collaborator_to_learning_items_modal:
+        confirm: "Attenzione, una volta inviati, gli incarichi sono irrevocabili. Assicurati di non aver commesso errori prima di assegnare il tuo collaboratore."
+      enroll_collaborators_modal:
+        confirm: "Attenzione, una volta inviati, gli incarichi sono irrevocabili. Assicurati di non aver commesso errori prima di assegnare i tuoi collaboratori."
     search:
       label: Ricerca
       collaborators:

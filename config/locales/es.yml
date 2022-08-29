@@ -748,6 +748,11 @@ es:
   callback_form_submission:
     success: Su mensaje fue enviado con éxito, le responderemos a la brevedad.
   views:
+    partials:
+      enroll_collaborator_to_learning_items_modal:
+        confirm: "Atención, una vez enviadas, las asignaciones son irrevocables. Asegúrate de no haber cometido ningún error antes de asignar a tu colaborador."
+      enroll_collaborators_modal:
+        confirm: "Atención, una vez enviadas, las asignaciones son irrevocables. Por favor, asegúrese de no haber cometido ningún error antes de asignar a sus colaboradores."
     search:
       label: Búsqueda
       collaborators:

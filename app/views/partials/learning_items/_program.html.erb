@@ -1,3 +1,4 @@
+<% show_enroll_button = true if local_assigns[:show_enroll_button].nil? %>
 <% if product.program.open_for_registrations_session %>
   <% unless product.program.session_subscription_mode_unique? && collaborator.registered_for_learning_item?(product.program.open_for_registrations_session) %>
     <%= render(
@@ -7,6 +8,7 @@
           collaborator: collaborator,
           product: product,
           credit_count: credit_count,
+          show_enroll_button: show_enroll_button,
           button_type: row_button_type(organization, product),
           free: product.stripe_checkout_mode_free?
         ) %>

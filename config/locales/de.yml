@@ -745,6 +745,11 @@ de:
     success: Ihre Nachricht wurde erfolgreich versendet, wir werden uns in Kürze bei
       Ihnen melden
   views:
+    partials:
+      enroll_collaborator_to_learning_items_modal:
+        confirm: "Achtung, einmal gesendete Aufträge sind unwiderruflich. Bitte stellen Sie sicher, dass Sie keine Fehler gemacht haben, bevor Sie Ihren Mitarbeiter zuweisen."
+      enroll_collaborators_modal:
+        confirm: "Achtung, einmal gesendete Aufträge sind unwiderruflich. Bitte stellen Sie sicher, dass Sie keine Fehler gemacht haben, bevor Sie Ihre Mitarbeiter zuweisen."
     search:
       label: Suche
       collaborators:

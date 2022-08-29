@@ -1,3 +1,4 @@
+<% show_enroll_button = true if local_assigns[:show_enroll_button].nil? %>
 <tr>
   <% if form %>
     <td class="whitespace-nowrap px-3 py-4">
@@ -22,7 +23,7 @@
   <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
     <%= render 'organizations/rows/product/skills', product: product %>
   </td>
-  <% if button_type == "enroll_button" %>
+  <% if button_type == "enroll_button" && show_enroll_button %>
     <td class='px-2'>
       <%= render 'organizations/rows/product/enroll_collaborators_button', product: product, learning_item: learning_item, organization_id: params[:id] %>
     </td>

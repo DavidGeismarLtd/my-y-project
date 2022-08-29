@@ -734,6 +734,11 @@ pl:
   callback_form_submission:
     success: Twoja wiadomość została pomyślnie wysłana, wkrótce do Ciebie wrócimy
   views:
+    partials:
+      enroll_collaborator_to_learning_items_modal:
+        confirm: "Uwaga, raz wysłana cesja jest nieodwołalna. Przed przypisaniem współpracownika upewnij się, że nie popełniłeś żadnych błędów."
+      enroll_collaborators_modal:
+        confirm: "Uwaga, raz wysłana cesja jest nieodwołalna. Przed przypisaniem współpracowników upewnij się, że nie popełniłeś żadnych błędów."
     search:
       label: Szukaj
       collaborators:

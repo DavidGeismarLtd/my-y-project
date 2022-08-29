@@ -1,3 +1,5 @@
+<% show_enroll_button = true if local_assigns[:show_enroll_button].nil? %>
+
 <% if learning_item.open_for_registrations_session %>
   <% program_row_presenter = Organizations::Rows::ProgramPresenter.new(
     learning_item: learning_item,
@@ -57,7 +59,7 @@
             'organizations/rows/program/expand_sessions_caret',
             product: product
           ) %>
-        <% elsif button_type == "enroll_button" %>
+        <% elsif button_type == "enroll_button" && show_enroll_button %>
           <%= render(
               'organizations/rows/product/enroll_collaborators_button',
               product: product,
