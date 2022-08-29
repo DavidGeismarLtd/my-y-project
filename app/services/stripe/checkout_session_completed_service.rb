@@ -116,5 +116,9 @@ module Stripe
         expand: STRIPE_CHECKOUT_SESSION_EXPANDABLE_ITEMS
       }
     end
+
+    def payment_mode
+      @payment_mode ||= checkout_session.id.starts_with?('cs_test') ? 'test' : 'live'
+    end
   end
 end

@@ -34,8 +34,8 @@
 #
 class Product < ApplicationRecord
   DEFAULT_IMG_COVER = 'https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg'
-  monetize :price_cents, numericality: { greater_than: 0 }, allow_nil: true
-  monetize :price_without_tax_cents, numericality: { greater_than: 0 }, allow_nil: true
+  monetize :price_cents, numericality: { greater_than: 50 }, allow_nil: true
+  monetize :price_without_tax_cents, numericality: { greater_than: 50 }, allow_nil: true
   acts_as_tenant(:account)
   default_scope { order(order: :asc) }
   belongs_to :account

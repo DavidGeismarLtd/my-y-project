@@ -2,15 +2,6 @@
 
 # TODO: RUN AFTER STRIPE_PRODUCTS_DEPLOYMENT
 namespace :products do
-  desc 'update products on stripe'
-  task add_stripe_test_product_price: :environment do
-    include StripeSupport
-    Product.find_each do |product|
-      Stripe::CreateUpdateProductService.call(product: product)
-      Stripe::CreatePriceService.call(product: product)
-    end
-  end
-
   desc 'headline as short description'
   task migrate_headline_as_short_description: :environment do
     Product.find_each do |product|
