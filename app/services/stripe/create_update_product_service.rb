@@ -12,6 +12,8 @@ module Stripe
     def initialize(product:)
       self.product = product
       self.account = product.account
+      puts("product_id: #{product.id}")
+      puts("account: #{account}")
       super()
     end
 
@@ -63,6 +65,7 @@ module Stripe
     end
 
     def product_url
+      puts("default_locale: #{account.default_locale}")
       Rails.application.routes.url_helpers.product_url(
         product,
         locale: account.default_locale,
