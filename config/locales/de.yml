@@ -835,12 +835,15 @@ de:
           label: Zahlungsmethode
           card: Karte
         header:
-          discount: Rabatt
-          item: Artikel
-          quantity: Menge
-          subtotal: Höhe
-          tax: Steuern
-          total: Gesamt
+          item:
+            designation: Désignation
+            quantity: Quantity
+            total_with_tax: Total (including tax)
+            total_without_tax: Total (excluding tax)
+          total_without_tax: Total (excluding tax)
+          total_discount: Discount
+          total_tax: Taxes
+          total_with_tax_and_discount: Total (including tax)
     privacy_policy: Datenschutz-Bestimmungen
     thank_you:
       about_enterprise_training: Sie müssen nun zu Ihrem Geschäftsraum gehen, um Ihre Mitarbeiter den verschiedenen von Ihnen gekauften Schulungen zuzuweisen.

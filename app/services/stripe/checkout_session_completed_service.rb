@@ -70,13 +70,13 @@ module Stripe
         pt.account = account
         pt.user = user
         pt.shop = account.shop
-        pt.total_with_tax = expanded_checkout_session.amount_total
-        pt.total_without_tax = expanded_checkout_session.amount_subtotal
-        pt.total_discount = expanded_checkout_session.total_details['amount_discount']
-        pt.total_tax = expanded_checkout_session.total_details['amount_tax']
-        pt.application_fee_amount = expanded_checkout_session.payment_intent['application_fee_amount']
+        pt.total_with_tax_cents = expanded_checkout_session.amount_total.to_i
+        pt.total_without_tax_cents = expanded_checkout_session.amount_subtotal
+        pt.total_discount_cents = expanded_checkout_session.total_details['amount_discount'].to_i
+        pt.total_tax_cents = expanded_checkout_session.total_details['amount_tax'].to_i
+        pt.application_fee_amount = expanded_checkout_session.payment_intent['application_fee_amount'].to_i
         pt.stripe_payment_intent = expanded_checkout_session.payment_intent
-        pt.total_with_tax_and_discount = expanded_checkout_session.amount_total - expanded_checkout_session.total_details['amount_discount']
+        pt.total_with_tax_and_discount_cents = expanded_checkout_session.amount_total.to_i - expanded_checkout_session.total_details['amount_discount'].to_i
         pt.stripe_checkout_session = expanded_checkout_session
         pt.stripe_event = stripe_event
       end

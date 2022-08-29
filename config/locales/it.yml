@@ -835,12 +835,15 @@ it:
           label: Metodo di pagamento
           card: Carta
         header:
-          discount: sconto
-          item: Elemento
-          quantity: Quantità
-          subtotal: Quantità
-          tax: Le tasse
-          total: Totale
+          item:
+            designation: Designazione
+            quantity: Quantità
+            total_with_tax: Totale (tasse incluse)
+            total_without_tax: Totale (tasse escluse)
+          total_without_tax: Totale (tasse escluse)
+          total_discount: Sconto
+          total_tax: Le tasse
+          total_with_tax_and_discount: Totale (tasse incluse)
     privacy_policy: Politica sulla riservatezza
     thank_you:
       about_enterprise_training: Ora devi andare nel tuo spazio aziendale per assegnare i tuoi dipendenti ai diversi corsi di formazione che hai acquistato.

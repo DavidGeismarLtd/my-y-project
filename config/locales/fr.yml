@@ -842,12 +842,15 @@ fr:
           label: Méthode de paiement
           card: Carte
         header:
-          discount: Remise
-          item: Désignation
-          quantity: Quantité
-          subtotal: Montant (HT)
-          tax: Taxes
-          total: Total (TTC)
+          item:
+            designation: Désignation
+            quantity: Quantité
+            total_with_tax: Montant (TTC)
+            total_without_tax: Montant (HT)
+          total_discount: Remise
+          total_tax: Taxes
+          total_without_tax: Total (HT)
+          total_with_tax_and_discount: Total (TTC)
     privacy_policy: Politique de confidentialité
     thank_you:
       title: Merci

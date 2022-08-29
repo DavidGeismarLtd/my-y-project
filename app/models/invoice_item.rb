@@ -25,5 +25,6 @@
 #
 class InvoiceItem < ApplicationRecord
   belongs_to :invoice
+  belongs_to :product
   monetize :total_without_tax_cents
 end

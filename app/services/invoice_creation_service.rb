@@ -96,6 +96,7 @@ class InvoiceCreationService < ApplicationService
 
   def create_invoice_item(line_item)
     invoice.invoice_items.create!(
+      product: Product.find_by(stripe_product_id: line_item['price']['product']['id']),
       total_without_tax_cents: line_item['amount_subtotal'],
       description: line_item['description'],
       currency: line_item['currency'],

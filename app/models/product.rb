@@ -46,6 +46,7 @@ class Product < ApplicationRecord
   include SeoSupport
   include Learnable
   include StripeProductSupport
+  has_many :invoice_items, dependent: :nullify
   has_many :payment_links_products, dependent: :destroy
   has_many :payment_links, through: :payment_links_products, dependent: :destroy
   has_many :frequently_asked_questions_products, dependent: :destroy

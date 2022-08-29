@@ -146,9 +146,9 @@
   <table class="table">
     <thead>
     <tr>
-      <th><%= I18n.t('views.invoices.show.header.item') %></th>
-      <th><%= I18n.t('views.invoices.show.header.quantity') %></th>
-      <th><%= I18n.t('views.invoices.show.header.total_with_tax') %></th>
+      <th><%= I18n.t('views.invoices.show.header.item.designation') %></th>
+      <th><%= I18n.t('views.invoices.show.header.item.quantity') %></th>
+      <th><%= I18n.t('views.invoices.show.header.item.total_with_tax') %></th>
     </tr>
     </thead>
     <tbody>
@@ -173,19 +173,19 @@
     <table class="table">
       <tbody>
       <tr>
-        <th><%= I18n.t('views.invoices.show.header.subtotal') %></th>
+        <th><%= I18n.t('views.invoices.show.header.total_without_tax') %></th>
         <td class="text-center"><%= humanized_money_with_symbol(file.total_without_tax) %></td>
       </tr>
       <tr>
-        <th><%= I18n.t('views.invoices.show.header.discount') %></th>
+        <th><%= I18n.t('views.invoices.show.header.total_discount') %></th>
         <td class="text-center"><%= humanized_money_with_symbol(file.total_discount) %></td>
       </tr>
       <tr>
-        <th><%= I18n.t('views.invoices.show.header.tax') %></th>
+        <th><%= I18n.t('views.invoices.show.header.total_tax') %></th>
         <td class="text-center"><%= humanized_money_with_symbol(file.total_tax) %></td>
       </tr>
       <tr>
-        <th><%= I18n.t('views.invoices.show.header.total') %></th>
+        <th><%= I18n.t('views.invoices.show.header.total_with_tax_and_discount') %></th>
         <td class="text-center"><%= humanized_money_with_symbol(file.total_with_tax_and_discount) %></td>
       </tr>
 
