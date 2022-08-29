@@ -105,7 +105,7 @@ module Stripe
         checkout_session_params,
         {
           stripe_account: account.stripe_account['id'],
-          api_key: stripe_platform_secret_key(account)
+          api_key: stripe_platform_secret_key(account, payment_mode)
         }
       )
     end

@@ -86,7 +86,7 @@ class InvoiceCreationService < ApplicationService
   def stripe_connected_account_header
     {
       stripe_account: stripe_connected_account_id,
-      api_key: stripe_platform_secret_key(account, mode)
+      api_key: stripe_platform_secret_key(account, payment_mode)
     }
   end
 
