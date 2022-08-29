@@ -1,46 +1,47 @@
 class PdfCreationService < ApplicationService
-  attr_accessor :invoice
+  attr_accessor :file, :template_path
 
-  def initialize(invoice)
-    self.invoice = invoice
+  def initialize(file, template_path)
+    self.file = file
+    self.template_path = template_path
     super()
   end
 
   def call
-    save_pdf_locally
-    attach_pdf_to_invoice
+    save_file_locally
+    attach_pdf_to_file
   end
 
   protected
 
-  def attach_pdf_to_invoice
-    invoice.pdf_record.attach(
-      io: File.open(invoice_local_path),
-      filename: "#{invoice.number}.pdf"
+  def pdf
+    @pdf ||= ActionController::Base.new.render_to_string(
+      file_params
     )
   end
 
-  def save_pdf_locally
-    File.open(invoice_local_path, 'wb') do |file|
+  def attach_pdf_to_file
+    file.pdf_record.attach(
+      io: File.open(tmp_local_path),
+      filename: "#{file.number}.pdf"
+    )
+  end
+
+  def save_file_locally
+    File.open(tmp_local_path, 'wb') do |file|
       file << pdf
     end
   end
 
-  def invoice_local_path
-    @invoice_local_path ||= "/tmp/invoice-#{invoice.number}.pdf"
+  def tmp_local_path
+    "/tmp/file-#{file.number}.pdf"
   end
 
-  def pdf
-    @pdf ||= ActionController::Base.new.render_to_string(
-      pdf_params
-    )
-  end
-
-  def pdf_params
+  def file_params
     {
-      pdf: "Invoice No. #{invoice.number}",
+      pdf: "File No. #{file.number}",
       page_size: 'A4',
-      template: 'invoices/show.html.erb',
+      template: template_path,
       layout: 'pdf.html',
       orientation: 'Portrait',
       lowquality: true,
@@ -49,7 +50,7 @@ class PdfCreationService < ApplicationService
       zoom: 1,
       dpi: 75,
       locals: {
-        invoice: invoice
+        file: file
       }
     }
   end

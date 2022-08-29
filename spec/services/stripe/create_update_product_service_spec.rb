@@ -1,0 +1,79 @@
+require 'rails_helper'
+
+RSpec.describe Stripe::CreateUpdateProductService do
+  describe '.call' do
+    let(:account) do
+      create(:account, :with_global_config)
+    end
+    let!(:shop) { create(:shop, currency: 'EUR', account: account) }
+    let(:stripe_checkout_mode) { 'payment' }
+
+    let(:product) do
+      create(
+        :product,
+        account: account,
+        stripe_product_id: stripe_product_id,
+        stripe_product_name: 'stripe_product_name',
+        stripe_product_description: 'stripe_product_description'
+      )
+    end
+
+    before do
+      allow(Stripe::Product).to receive(:create).and_return(
+        OpenStruct.new(id: 'stripe_product_id')
+      )
+      allow(Stripe::Product).to receive(:update).and_return(
+        OpenStruct.new(id: 'stripe_product_id')
+      )
+    end
+
+    let(:subject) do
+      Stripe::CreateUpdateProductService.call(
+        product: product
+      )
+    end
+
+    context 'create' do
+      let(:stripe_product_id) { nil }
+      it 'creates a stripe product with tax_behavior exclusive' do
+        expect(Stripe::Product).to receive(:create).with(
+          {
+            name: 'stripe_product_name',
+            description: 'stripe_product_description',
+            images: ['https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg'],
+            url: 'http://random.lvh.me/fr/products/formation-1'
+          },
+          { stripe_account: 'acct_1IsyEcKKjaxwtHS6' }
+        )
+        subject
+      end
+
+      it 'updates the stripe_product_id column in product' do
+        subject
+        expect(product.stripe_product_id).to eq('stripe_product_id')
+      end
+    end
+
+    context 'update' do
+      let(:stripe_product_id) { 'stripe_product_id' }
+      it 'creates a stripe price with a recurring interval' do
+        expect(Stripe::Product).to receive(:update).with(
+          'stripe_product_id',
+          {
+            name: 'stripe_product_name',
+            description: 'stripe_product_description',
+            images: ['https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg'],
+            url: 'http://random.lvh.me/fr/products/formation-1'
+          },
+          { stripe_account: 'acct_1IsyEcKKjaxwtHS6' }
+        )
+        subject
+      end
+
+      it 'updates the stripe_product_id column in product' do
+        subject
+        expect(product.stripe_product_id).to eq('stripe_product_id')
+      end
+    end
+  end
+end

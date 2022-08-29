@@ -2,37 +2,39 @@
 #
 # Table name: invoices
 #
-#  id                     :bigint           not null, primary key
-#  amount_discount_cents  :integer
-#  amount_subtotal_cents  :integer
-#  amount_tax_cents       :integer
-#  amount_total_cents     :integer
-#  currency               :string
-#  from_city              :string
-#  from_company_name      :string
-#  from_company_number    :string
-#  from_country           :string
-#  from_email             :string
-#  from_line_1            :string
-#  from_line_2            :string
-#  from_postal_code       :string
-#  from_tax_number        :string
-#  number                 :string
-#  status                 :string
-#  to_city                :string
-#  to_country             :string
-#  to_email               :string
-#  to_full_name           :string
-#  to_line_1              :string
-#  to_line_2              :string
-#  to_phone               :string
-#  to_postal_code         :string
-#  to_tax_number          :string
-#  created_at             :datetime         not null
-#  updated_at             :datetime         not null
-#  account_id             :bigint           not null
-#  payment_transaction_id :bigint           not null
-#  user_id                :bigint           not null
+#  id                                   :bigint           not null, primary key
+#  currency                             :string
+#  from_city                            :string
+#  from_company_name                    :string
+#  from_company_number                  :string
+#  from_country                         :string
+#  from_email                           :string
+#  from_line_1                          :string
+#  from_line_2                          :string
+#  from_postal_code                     :string
+#  from_tax_number                      :string
+#  number                               :string
+#  status                               :string
+#  to_city                              :string
+#  to_country                           :string
+#  to_email                             :string
+#  to_full_name                         :string
+#  to_line_1                            :string
+#  to_line_2                            :string
+#  to_phone                             :string
+#  to_postal_code                       :string
+#  to_tax_number                        :string
+#  total_discount_cents                 :integer
+#  total_tax_cents                      :integer
+#  total_with_tax_and_discount_cents    :integer          default(0), not null
+#  total_with_tax_and_discount_currency :string           default("EUR"), not null
+#  total_with_tax_cents                 :integer
+#  total_without_tax_cents              :integer
+#  created_at                           :datetime         not null
+#  updated_at                           :datetime         not null
+#  account_id                           :bigint           not null
+#  payment_transaction_id               :bigint           not null
+#  user_id                              :bigint           not null
 #
 # Indexes
 #
@@ -53,7 +55,8 @@ class Invoice < ApplicationRecord
   belongs_to :account
   belongs_to :user
   belongs_to :payment_transaction
-  monetize :amount_subtotal_cents, :amount_total_cents, :amount_tax_cents, :amount_discount_cents
+  monetize :total_without_tax_cents, :total_with_tax_cents, :total_tax_cents, :total_discount_cents,
+           :total_with_tax_and_discount_cents
 
   def to_address
     "#{to_line_1} #{to_line_2} #{to_postal_code} #{to_city}"

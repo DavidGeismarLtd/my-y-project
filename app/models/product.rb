@@ -4,6 +4,7 @@
 #
 #  id                               :bigint           not null, primary key
 #  deprecated                       :boolean          default(FALSE)
+#  display_price_kind               :string           default("price_without_tax")
 #  learning_item_type               :string
 #  only_show_in_available_languages :boolean          default(FALSE)
 #  order                            :integer
@@ -45,6 +46,7 @@ class Product < ApplicationRecord
   include SeoSupport
   include Learnable
   include StripeProductSupport
+  has_many :invoice_items, dependent: :nullify
   has_many :payment_links_products, dependent: :destroy
   has_many :payment_links, through: :payment_links_products, dependent: :destroy
   has_many :frequently_asked_questions_products, dependent: :destroy
@@ -68,7 +70,8 @@ class Product < ApplicationRecord
   has_many :recommended_products, through: :recommendable_products_recommended_products
   enum stripe_checkout_mode: { payment: 'payment', subscription: 'subscription', free: 'free' },
        _prefix: :stripe_checkout_mode
-
+  enum display_price_kind: { price_without_tax: 'price_without_tax', price_with_tax: 'price_with_tax' },
+       _prefix: :display_price_kind
   enum price_recurring_interval: { day: 'day', week: 'week', month: 'month', year: 'year' },
        _prefix: :price_recurring_interval
 
@@ -130,6 +133,14 @@ class Product < ApplicationRecord
 
   def categories_for_gtm
     learning_item.categories_for_gtm
+  end
+
+  def self.present_display_price_kinds
+    display_price_kinds.map do |k, _v|
+      Translator.new(k) do |k|
+        I18n.t "activerecord.attributes.product.display_price_kinds.#{k}"
+      end
+    end
   end
 
   def self.present_stripe_checkout_modes_select

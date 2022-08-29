@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_08_25_003922) do
+ActiveRecord::Schema.define(version: 2022_08_27_164056) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -290,14 +290,16 @@ ActiveRecord::Schema.define(version: 2022_08_25_003922) do
 
   create_table "invoice_items", force: :cascade do |t|
     t.string "description"
-    t.integer "amount_subtotal_cents"
+    t.integer "total_without_tax_cents"
     t.string "currency"
     t.integer "quantity"
     t.decimal "vat_rate"
     t.bigint "invoice_id", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.bigint "product_id"
     t.index ["invoice_id"], name: "index_invoice_items_on_invoice_id"
+    t.index ["product_id"], name: "index_invoice_items_on_product_id"
   end
 
   create_table "invoices", force: :cascade do |t|
@@ -319,9 +321,9 @@ ActiveRecord::Schema.define(version: 2022_08_25_003922) do
     t.string "to_phone"
     t.string "status"
     t.string "to_tax_number"
-    t.integer "amount_tax_cents"
-    t.integer "amount_subtotal_cents"
-    t.integer "amount_total_cents"
+    t.integer "total_tax_cents"
+    t.integer "total_without_tax_cents"
+    t.integer "total_with_tax_cents"
     t.string "currency"
     t.bigint "user_id", null: false
     t.bigint "payment_transaction_id", null: false
@@ -330,7 +332,9 @@ ActiveRecord::Schema.define(version: 2022_08_25_003922) do
     t.datetime "updated_at", precision: 6, null: false
     t.string "number"
     t.string "from_company_number"
-    t.integer "amount_discount_cents"
+    t.integer "total_discount_cents"
+    t.integer "total_with_tax_and_discount_cents", default: 0, null: false
+    t.string "total_with_tax_and_discount_currency", default: "EUR", null: false
     t.index ["account_id"], name: "index_invoices_on_account_id"
     t.index ["payment_transaction_id"], name: "index_invoices_on_payment_transaction_id", unique: true
     t.index ["user_id"], name: "index_invoices_on_user_id"
@@ -476,12 +480,20 @@ ActiveRecord::Schema.define(version: 2022_08_25_003922) do
     t.jsonb "stripe_payment_intent", default: "{}"
     t.jsonb "stripe_checkout_session", default: "{}", null: false
     t.integer "application_fee_amount"
-    t.integer "amount"
+    t.integer "total_with_tax_cents"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.bigint "user_id"
     t.bigint "stripe_event_id"
     t.string "stripe_checkout_session_id"
+    t.integer "total_without_tax_cents", default: 0, null: false
+    t.string "total_without_tax_currency", default: "EUR", null: false
+    t.integer "total_discount_cents", default: 0, null: false
+    t.string "total_discount_currency", default: "EUR", null: false
+    t.integer "total_tax_cents", default: 0, null: false
+    t.string "total_tax_currency", default: "EUR", null: false
+    t.integer "total_with_tax_and_discount_cents", default: 0, null: false
+    t.string "total_with_tax_and_discount_currency", default: "EUR", null: false
     t.index ["account_id"], name: "index_payment_transactions_on_account_id"
     t.index ["shop_id"], name: "index_payment_transactions_on_shop_id"
     t.index ["stripe_checkout_session_id"], name: "index_payment_transactions_on_stripe_checkout_session_id"
@@ -532,6 +544,7 @@ ActiveRecord::Schema.define(version: 2022_08_25_003922) do
     t.integer "price_without_tax_cents"
     t.string "price_without_tax_currency", default: "EUR", null: false
     t.string "stripe_payment_mode", default: "test"
+    t.string "display_price_kind", default: "price_without_tax"
     t.index ["account_id"], name: "index_products_on_account_id"
   end
 
@@ -790,6 +803,7 @@ ActiveRecord::Schema.define(version: 2022_08_25_003922) do
   add_foreign_key "import_jobs", "organizations"
   add_foreign_key "import_jobs", "users"
   add_foreign_key "invoice_items", "invoices"
+  add_foreign_key "invoice_items", "products"
   add_foreign_key "invoices", "accounts"
   add_foreign_key "invoices", "payment_transactions"
   add_foreign_key "invoices", "users"

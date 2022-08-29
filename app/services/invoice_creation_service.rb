@@ -23,8 +23,8 @@ class InvoiceCreationService < ApplicationService
   def call
     create_invoice
     create_invoice_items
-    PdfCreationService.call(@invoice)
-    OrderFulfillmentMailer.with(invoice: @invoice).confirm.deliver
+    PdfCreationService.call(invoice, 'invoices/show.html.erb')
+    OrderFulfillmentMailer.with(invoice: invoice).confirm.deliver
   end
 
   private
@@ -63,10 +63,11 @@ class InvoiceCreationService < ApplicationService
       to_line_2: stripe_customer['address']['line2'],
       to_postal_code: stripe_customer['address']['postal_code'],
       to_tax_number: stripe_checkout_session['customer_details']['tax_ids']&.first.try(:[], 'value'),
-      amount_subtotal_cents: stripe_checkout_session['amount_subtotal'],
-      amount_total_cents: stripe_checkout_session['amount_total'],
-      amount_tax_cents: stripe_checkout_session['total_details']['amount_tax'],
-      amount_discount_cents: stripe_checkout_session['total_details']['amount_discount'],
+      total_without_tax_cents: payment_transaction.total_without_tax_cents,
+      total_with_tax_cents: payment_transaction.total_with_tax_cents,
+      total_tax_cents: payment_transaction.total_tax_cents,
+      total_discount_cents: payment_transaction.total_discount_cents,
+      total_with_tax_and_discount_cents: payment_transaction.total_with_tax_and_discount_cents,
       currency: stripe_checkout_session['currency']
     }
   end
@@ -95,7 +96,8 @@ class InvoiceCreationService < ApplicationService
 
   def create_invoice_item(line_item)
     invoice.invoice_items.create!(
-      amount_subtotal_cents: line_item['amount_subtotal'],
+      product: Product.find_by(stripe_product_id: line_item['price']['product']['id']),
+      total_without_tax_cents: line_item['amount_subtotal'],
       description: line_item['description'],
       currency: line_item['currency'],
       quantity: line_item['quantity']
