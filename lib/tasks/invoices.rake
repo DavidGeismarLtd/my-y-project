@@ -5,18 +5,25 @@
 namespace :invoices do
   desc 'regenerate with correct data'
   task update_with_correct_data: :environment do
-    Account.find_each do |account|
-      PaymentTransaction.find_each do |pt|
-        invoice = pt.invoice
-        invoice.update(
-          total_discount_cents: pt.total_discount_cents,
-          total_tax_cents: pt.total_tax_cents,
-          total_with_tax_and_discount_cents: pt.total_with_tax_and_discount_cents,
-          total_with_tax_cents: pt.total_with_tax_cents,
-          total_without_tax_cents: pt.total_without_tax_cents
-        )
+    @no_invoice_for_pt = []
+    PaymentTransaction.find_each do |pt|
+      invoice = pt.invoice
+      if pt.invoice.nil?
+        puts "pt without invoice #{pt.id}"
+        @no_invoice_for_pt.push(pt.id)
+        next
       end
+      invoice.update(
+        total_discount_cents: pt.total_discount_cents,
+        total_tax_cents: pt.total_tax_cents,
+        total_with_tax_and_discount_cents: pt.total_with_tax_and_discount_cents,
+        total_with_tax_cents: pt.total_with_tax_cents,
+        total_without_tax_cents: pt.total_without_tax_cents
+      )
     end
+    puts('-----------------------------')
+    puts("invoices without pts (#{@no_invoice_for_pt.count}) : #{@no_invoice_for_pt}")
+    puts('-----------------------------')
   end
 
   desc 'fill product id in invoice item when possible'
@@ -95,6 +102,11 @@ namespace :invoices do
           @successes += 1
           puts "invoice #{invoice.id} item #{item.id} was successfully updated"
         end
+        puts "inpecting pt #{pt.id}"
+        PdfCreationService.call(
+          invoice.reload,
+          'invoices/show.html.erb'
+        )
         @successfull_pts.push(pt.id)
       end
       puts '--------------------------------------'
