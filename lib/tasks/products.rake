@@ -18,6 +18,16 @@ namespace :products do
     end
   end
 
+  desc 'switch products to display price_ttc' do
+    task migrate_headline_as_short_description: :environment do
+      Product.find_each do |product|
+        product.display_price_kind = 'price_with_tax'
+        product.skip_sync_stripe = true
+        product.save(validate: false)
+      end
+    end
+  end
+
   desc 'migrate publication_status to translatable_type'
   task migrate_publication_status_to_translatable_type: :environment do
     # include ActiveRecord::Sanitization::ClassMethods
