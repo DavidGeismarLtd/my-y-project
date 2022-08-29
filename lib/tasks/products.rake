@@ -19,7 +19,7 @@ namespace :products do
   end
 
   desc 'switch products to display price_ttc' do
-    task migrate_headline_as_short_description: :environment do
+    task switch_products_to_display_price_with_tax: :environment do
       Product.find_each do |product|
         product.display_price_kind = 'price_with_tax'
         product.skip_sync_stripe = true

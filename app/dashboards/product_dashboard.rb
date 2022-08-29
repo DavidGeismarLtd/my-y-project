@@ -26,7 +26,6 @@ class ProductDashboard < Administrate::BaseDashboard
     testimonials: Field::HasMany,
     price_without_tax_cents: Field::Number,
     price_cents: Field::Number,
-    price_without_tax_cents: Field::Number,
     display_price_kind: ImprovedSelectField.with_options(
       collection: Product.present_display_price_kinds
     ),
@@ -118,7 +117,6 @@ class ProductDashboard < Administrate::BaseDashboard
     price_recurring_interval
     price_without_tax_cents
     price_cents
-    price_without_tax_cents
     display_price_kind
     publication_status
     ranking_percentage
@@ -134,7 +132,6 @@ class ProductDashboard < Administrate::BaseDashboard
     stripe_payment_mode
     price_without_tax_cents
     price_cents
-    price_without_tax_cents
     display_price_kind
     price_recurring_interval
     image_cover
