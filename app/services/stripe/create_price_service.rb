@@ -23,26 +23,26 @@ module Stripe
 
     def create_stripe_price(mode)
       stripe_price = Stripe::Price.create(
-        stripe_price_params,
+        stripe_price_params(mode),
         {
           stripe_account: account.stripe_account['id'],
-          api_key: stripe_secret_key(account, mode)
+          api_key: stripe_platform_secret_key(account, mode)
         }
       )
       product.update_column("stripe_#{mode}_price_id", stripe_price.id)
     end
 
-    def stripe_price_params
-      return base_stripe_price_params unless product.stripe_checkout_mode_subscription?
+    def stripe_price_params(mode)
+      return base_stripe_price_params(mode) unless product.stripe_checkout_mode_subscription?
 
-      base_stripe_price_params.merge(subscription_stripe_price_params)
+      base_stripe_price_params(mode).merge(subscription_stripe_price_params)
     end
 
-    def base_stripe_price_params
+    def base_stripe_price_params(mode)
       {
         unit_amount: unit_amount,
         currency: account.shop.currency,
-        product: product.stripe_product_id,
+        product: product.send("stripe_#{mode}_product_id"),
         tax_behavior: tax_behavior
       }
     end

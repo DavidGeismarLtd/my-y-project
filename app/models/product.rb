@@ -23,8 +23,10 @@
 #  updated_at                       :datetime         not null
 #  account_id                       :bigint
 #  learning_item_id                 :integer
-#  stripe_price_id                  :string
-#  stripe_product_id                :string
+#  stripe_live_price_id             :string
+#  stripe_live_product_id           :string
+#  stripe_test_price_id             :string
+#  stripe_test_product_id           :string
 #
 # Indexes
 #

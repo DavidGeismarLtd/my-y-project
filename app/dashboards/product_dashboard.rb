@@ -18,8 +18,10 @@ class ProductDashboard < Administrate::BaseDashboard
     ),
     image_cover: Field::ActiveStorage,
     course_program_pdf: Field::ActiveStorage,
-    stripe_product_id: Field::String,
-    stripe_price_id: Field::String,
+    stripe_live_product_id: Field::String,
+    stripe_test_product_id: Field::String,
+    stripe_live_price_id: Field::String,
+    stripe_test_price_id: Field::String,
     stripe_product_name: Field::String,
     stripe_product_description: Field::Text,
     learning_item_type: Field::String,
@@ -110,8 +112,10 @@ class ProductDashboard < Administrate::BaseDashboard
     argument_ids
     learning_item
     learning_item_type
-    stripe_product_id
-    stripe_price_id
+    stripe_live_product_id
+    stripe_test_product_id
+    stripe_live_price_id
+    stripe_test_price_id
     stripe_checkout_mode
     stripe_payment_mode
     price_recurring_interval

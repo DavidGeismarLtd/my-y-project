@@ -20,14 +20,19 @@ module StripeProductSupport
 
     return false if learning_item_type == 'Session'
 
-    (stripe_product_id.nil? || any_stripe_product_attributes_changed?)
+    (stripe_test_product_id.nil? ||
+      stripe_live_product_id.nil? ||
+      any_stripe_product_attributes_changed?)
   end
 
   def should_create_stripe_price?
     return false if Rails.env.test?
 
     !stripe_checkout_mode_free? &&
-      (stripe_price_id.nil? || any_price_attributes_changed?)
+      (stripe_test_price_id.nil? ||
+          stripe_live_price_id.nil? ||
+          any_price_attributes_changed?
+      )
   end
 
   def any_stripe_product_attributes_changed?

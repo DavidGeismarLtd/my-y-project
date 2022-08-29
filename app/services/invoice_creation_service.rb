@@ -16,7 +16,6 @@ class InvoiceCreationService < ApplicationService
     self.account = payment_transaction.account
     self.shop = payment_transaction.shop
     self.stripe_connected_account_id = stripe_connected_account_id
-    Stripe.api_key = stripe_platform_secret_key(account)
     super()
   end
 
@@ -85,7 +84,10 @@ class InvoiceCreationService < ApplicationService
   end
 
   def stripe_connected_account_header
-    { stripe_account: stripe_connected_account_id }
+    {
+      stripe_account: stripe_connected_account_id,
+      api_key: stripe_platform_secret_key(account, mode)
+    }
   end
 
   def create_invoice_items
@@ -96,11 +98,21 @@ class InvoiceCreationService < ApplicationService
 
   def create_invoice_item(line_item)
     invoice.invoice_items.create!(
-      product: Product.find_by(stripe_product_id: line_item['price']['product']['id']),
+      product: product_for_line_item(line_item),
       total_without_tax_cents: line_item['amount_subtotal'],
       description: line_item['description'],
       currency: line_item['currency'],
       quantity: line_item['quantity']
     )
+  end
+
+  def product_for_line_item(line_item)
+    Product.find_by(
+      "stripe_#{payment_mode}_product_id": line_item['price']['product']['id']
+    )
+  end
+
+  def payment_mode
+    @payment_mode ||= payment_transaction.stripe_checkout_session['id'].starts_with?('cs_test') ? 'test' : 'live'
   end
 end

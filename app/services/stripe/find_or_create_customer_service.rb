@@ -24,7 +24,7 @@ module Stripe
 
     def update_user_with_stripe_customer!
       user.update!(
-        stripe_id: stripe_customer.id
+        "stripe_#{stripe_mode}_id": stripe_customer.id
       )
     end
 

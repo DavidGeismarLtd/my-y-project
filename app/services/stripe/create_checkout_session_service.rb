@@ -144,7 +144,7 @@ module Stripe
 
     def build_stripe_item(item)
       {
-        price: item[:product].stripe_price_id,
+        price: item[:product].send("stripe_#{stripe_payment_mode}_price_id"),
         quantity: item[:quantity]
       }
     end
