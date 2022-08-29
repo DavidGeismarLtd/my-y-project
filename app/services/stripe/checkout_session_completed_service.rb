@@ -3,6 +3,8 @@
 # fulfills order
 module Stripe
   class CheckoutSessionCompletedService < ApplicationService
+    include StripeSupport
+
     STRIPE_CHECKOUT_SESSION_EXPANDABLE_ITEMS = %w[
       line_items.data.price.product
       customer
@@ -101,7 +103,10 @@ module Stripe
       Rails.logger.info '-------------------------------------------------------------'
       @expanded_checkout_session ||= Stripe::Checkout::Session.retrieve(
         checkout_session_params,
-        { stripe_account: account.stripe_account['id'] }
+        {
+          stripe_account: account.stripe_account['id'],
+          api_key: stripe_platform_secret_key(account)
+        }
       )
     end
 
