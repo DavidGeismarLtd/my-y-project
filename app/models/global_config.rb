@@ -32,6 +32,7 @@
 #
 #  fk_rails_...  (account_id => accounts.id)
 #
+
 class GlobalConfig < ApplicationRecord
   acts_as_tenant(:account)
   encrypts :learning_company_id
