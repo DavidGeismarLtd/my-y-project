@@ -18,7 +18,7 @@ module Organizations
     end
 
     def stripe_customer
-      StripeFindOrCreateCustomerService.call(user)
+      Stripe::FindOrCreateCustomerService.call(user)
     end
 
     def call

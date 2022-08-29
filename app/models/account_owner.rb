@@ -37,7 +37,8 @@
 #  invited_by_id                :bigint
 #  learning_360_id              :string
 #  organization_id              :bigint
-#  stripe_id                    :string
+#  stripe_live_id               :string
+#  stripe_test_id               :string
 #
 # Indexes
 #

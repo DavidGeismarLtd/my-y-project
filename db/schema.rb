@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_08_27_164056) do
+ActiveRecord::Schema.define(version: 2022_08_29_134951) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -534,8 +534,8 @@ ActiveRecord::Schema.define(version: 2022_08_27_164056) do
     t.string "publication_status", default: "draft"
     t.string "stripe_checkout_mode", default: "payment"
     t.string "price_recurring_interval"
-    t.string "stripe_product_id"
-    t.string "stripe_price_id"
+    t.string "stripe_live_product_id"
+    t.string "stripe_live_price_id"
     t.integer "order"
     t.boolean "only_show_in_available_languages", default: false
     t.string "stripe_product_name"
@@ -545,6 +545,8 @@ ActiveRecord::Schema.define(version: 2022_08_27_164056) do
     t.string "price_without_tax_currency", default: "EUR", null: false
     t.string "stripe_payment_mode", default: "test"
     t.string "display_price_kind", default: "price_without_tax"
+    t.string "stripe_test_product_id"
+    t.string "stripe_test_price_id"
     t.index ["account_id"], name: "index_products_on_account_id"
   end
 
@@ -744,7 +746,7 @@ ActiveRecord::Schema.define(version: 2022_08_27_164056) do
     t.datetime "updated_at", precision: 6, null: false
     t.string "first_name"
     t.string "last_name"
-    t.string "stripe_id"
+    t.string "stripe_live_id"
     t.string "learning_360_id"
     t.string "invitation_token"
     t.datetime "invitation_created_at"
@@ -768,6 +770,7 @@ ActiveRecord::Schema.define(version: 2022_08_27_164056) do
     t.bigint "organization_id"
     t.jsonb "lms_data", default: "{}", null: false
     t.string "title"
+    t.string "stripe_test_id"
     t.index ["account_id"], name: "index_users_on_account_id"
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["email", "account_id"], name: "index_users_on_email_and_account_id", unique: true

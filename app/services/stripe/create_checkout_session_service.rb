@@ -120,8 +120,9 @@ module Stripe
     end
 
     def find_or_create_stripe_customer
-      StripeFindOrCreateCustomerService.call(
-        user
+      Stripe::FindOrCreateCustomerService.call(
+        user,
+        stripe_payment_mode
       )
     end
 
@@ -143,7 +144,7 @@ module Stripe
 
     def build_stripe_item(item)
       {
-        price: item[:product].stripe_price_id,
+        price: item[:product].send("stripe_#{stripe_payment_mode}_price_id"),
         quantity: item[:quantity]
       }
     end
