@@ -22,11 +22,15 @@
                 </div>
               </div>
               <%= render(
-                  'learning_items_available_for_registrations',
-                  collaborator: @collaborator,
-                  product_credit_counts: product_credit_counts,
-                  show_enroll_button: false,
-                  form: form
+                  partial: 'organizations/tabs/learning_items_available_for_registrations',
+                  layout: 'organizations/layouts/table',
+                  locals: {
+                    collaborator: @collaborator,
+                    product_credit_counts: product_credit_counts,
+                    show_enroll_button: false,
+                    form: form,
+                    table_id: "learning_items_available_for_registrations_table"
+                  }
                 ) %>
 
             </div>

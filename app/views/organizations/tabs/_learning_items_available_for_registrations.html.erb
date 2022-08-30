@@ -1,23 +1,22 @@
-<div class="flex flex-col">
-  <div class="-my-2 -mx-4 overflow-x-auto sm:-mx-6 lg:-mx-8">
-    <div class="inline-block min-w-full py-2 align-middle md:px-6 lg:px-8">
-      <div class="relative shadow ring-1 ring-black ring-opacity-5 md:rounded-lg overflow-y-auto h-200">
-        <table id='products-tab-table' class="min-w-full table-fixed divide-y divide-gray-300 ">
-          <tbody class="divide-y divide-gray-200 bg-white">
-            <% product_credit_counts.each do |product, credit_count| %>
-              <%= render(
-                  "/organizations/rows/#{product.learning_item_type.underscore}",
-                  product: product,
-                  learning_item: product.learning_item,
-                  form: false,
-                  collaborator: nil,
-                  button_type: row_button_type(organization, product),
-                  credit_count: credit_count,
-                ) %>
-            <% end %>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-</div>
+<% show_enroll_button = true if local_assigns[:show_enroll_button].nil? %>
+<% form = false if local_assigns[:form].nil? %>
+<% collaborator = nil if local_assigns[:collaborator].nil? %>
+
+<!-- accessible products -->
+<% content_for :table_id do %>
+  <%= table_id %>
+<% end %>
+<% content_for :tbody %>
+  <% product_credit_counts.each do |product, credit_count| %>
+    <%= render(
+        "/organizations/rows/#{product.learning_item_type.underscore}",
+        product: product,
+        learning_item: product.learning_item,
+        credit_count: credit_count,
+        show_enroll_button: show_enroll_button,
+        form: form,
+        button_type: row_button_type(organization, product),
+        collaborator: collaborator
+      ) %>
+  <% end %>
+<% end %>

@@ -18,6 +18,10 @@
       </div>
     </div>
     <hr class="border-b border-gray-200 block w-full mt-5">
-
-    <%= render 'organizations/tabs/learning_items_available_for_registrations', organization: organization %>
+      <%= render(
+          partial: 'organizations/tabs/learning_items_available_for_registrations',
+          layout: 'organizations/layouts/table',
+          locals: {
+            organization: organization,
+          }) %>
 </div>
