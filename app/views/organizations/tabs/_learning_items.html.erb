@@ -1,11 +1,17 @@
 <div data-tabs-target="panel" role="tabpanel" aria-labelledby="sessions-tab" class="w-full p-6">
-    <div class="md:flex sm:items-center">
-      <div class="sm:flex-auto">
+    <div class="flex">
+      <div class="sm:flex-auto w-1/5">
         <h3 class="text-lg leading-6 font-medium text-gray-900">
           <%= I18n.t('views.organizations.show.tab.trainings.title') %>
         </h3>
       </div>
-      <div class="mt-4 sm:mt-0 sm:ml-16 sm:flex-none">
+      <%# render(
+          partial: 'organizations/tabs/skill_filters',
+          locals: {
+            filters_target_id_value: "products-tab-table"
+          }
+        ) %>
+      <div class="w-1/5 mt-4 sm:mt-0 sm:ml-16 sm:flex-none">
         <div class="mt-3 sm:mt-0 sm:ml-4">
             <label for="desktop-search-candidate" class="sr-only">Search</label>
             <div class="flex rounded-md shadow-sm">
@@ -22,6 +28,7 @@
           partial: 'organizations/tabs/learning_items_available_for_registrations',
           layout: 'organizations/layouts/table',
           locals: {
+            table_id: 'products-tab-table',
             organization: organization,
           }) %>
 </div>

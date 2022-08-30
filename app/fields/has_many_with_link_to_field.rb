@@ -2,5 +2,5 @@
 
 require 'administrate/field/base'
 
-class HasManyAggregateField < Administrate::Field::HasMany
+class HasManyWithLinkToField < Administrate::Field::HasMany
 end

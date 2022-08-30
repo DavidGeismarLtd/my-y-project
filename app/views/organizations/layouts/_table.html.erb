@@ -2,10 +2,8 @@
   <div class="-my-2 -mx-4 overflow-x-auto sm:-mx-6 lg:-mx-8">
     <div class="inline-block min-w-full py-2 align-middle md:px-6 lg:px-8">
       <div class="overflow-y-auto max-h-100 relative shadow ring-1 ring-black ring-opacity-5 md:rounded-lg overflow-y-auto h-200">
-        <table class="min-w-full divide-y divide-gray-300 border-t">
-          <tbody class="divide-y divide-gray-200 bg-white" id="<%= yield :table_id %>">
-            <%= yield :tbody %>
-          </tbody>
+        <table class="min-w-full divide-y divide-gray-300 border-t" id='<%= table_id %>'>
+          <%= yield %>
         </table>
       </div>
     </div>

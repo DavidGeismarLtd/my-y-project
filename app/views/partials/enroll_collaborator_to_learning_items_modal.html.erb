@@ -14,7 +14,14 @@
             <div class="w-full">
               <%= render 'collaborator_details', collaborator: @collaborator %>
               <div class="mt-4">
-                <div class="mt-3 sm:mt-0 sm:ml-4">
+
+                <!-- <div class="mt-3 sm:mt-0 sm:ml-4 flex"> -->
+                  <%# render(
+                      partial: 'organizations/tabs/skill_filters',
+                      locals: {
+                        filters_target_id_value: "learning_items_available_for_registrations_table"
+                      }
+                    )%>
                   <%= render(
                       'organizations/search_products',
                       search_target_id: "learning_items_available_for_registrations_table"

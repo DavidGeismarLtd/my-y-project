@@ -302,6 +302,8 @@ fr:
     frequently_asked_question:
       yunoo_title: Question
       content: Réponse
+    collaborator:
+      email: Email
     course:
       duration_in_minutes: Durée en minutes
       duration_in_hours: Durée en heures
@@ -530,6 +532,9 @@ fr:
       manager:
         one: Manager
         other: Managers
+      collaborator:
+        one: Collaborateur
+        other: Collaborateurs
       organization_owner:
         one: Propriétaire organisation
         other: Propriétaires organisation

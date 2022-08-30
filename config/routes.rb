@@ -45,10 +45,10 @@ Rails.application.routes.draw do
     resources :frequently_asked_questions
     resources :learning_items_skills, only: [:show, :edit, :update]
     resources :tickets
-    resources :customers
+    resources :customers, except: [:new, :create, :index]
     resources :training_budget_transactions, only: [:show, :new, :create]
-    resources :organizations, except: [:new, :create]
-    resources :collaborators
+    resources :organizations
+    resources :collaborators, only: :show
     resources :organization_credits, only: [:show]
     resources :registrations, except: [:index, :edit, :update]
     resources :payment_transactions

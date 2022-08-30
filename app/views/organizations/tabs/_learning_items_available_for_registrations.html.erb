@@ -3,20 +3,16 @@
 <% collaborator = nil if local_assigns[:collaborator].nil? %>
 
 <!-- accessible products -->
-<% content_for :table_id do %>
-  <%= table_id %>
-<% end %>
-<% content_for :tbody %>
-  <% product_credit_counts.each do |product, credit_count| %>
-    <%= render(
-        "/organizations/rows/#{product.learning_item_type.underscore}",
-        product: product,
-        learning_item: product.learning_item,
-        credit_count: credit_count,
-        show_enroll_button: show_enroll_button,
-        form: form,
-        button_type: row_button_type(organization, product),
-        collaborator: collaborator
-      ) %>
-  <% end %>
+
+<% product_credit_counts.each do |product, credit_count| %>
+  <%= render(
+      "/organizations/rows/#{product.learning_item_type.underscore}",
+      product: product,
+      learning_item: product.learning_item,
+      credit_count: credit_count,
+      show_enroll_button: show_enroll_button,
+      form: form,
+      button_type: row_button_type(organization, product),
+      collaborator: collaborator
+    ) %>
 <% end %>

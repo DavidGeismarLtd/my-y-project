@@ -435,6 +435,9 @@ en:
       shop:
         one: Shop
         other: Shops
+      collaborator:
+        one: Collaborator
+        many: Collaborators
       programs_skill:
         one: Compétence
         other: Compétences
