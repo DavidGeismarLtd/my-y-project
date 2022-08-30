@@ -83,6 +83,7 @@ module Organizations
     end
 
     def create_user_custom_fields_on_lms
+      # revoir + create custom_fields locally
       valid_custom_fields.each do |custom_field_id, custom_field_value|
         collaborator.add_custom_field_on_lms(
           value: custom_field_value,

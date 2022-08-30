@@ -18,11 +18,13 @@ module Organizations
     end
 
     def stripe_customer
-      Stripe::FindOrCreateCustomerService.call(user)
+      Stripe::FindOrCreateCustomerService.call(
+        user,
+        account.stripe_payment_mode
+      )
     end
 
     def call
-      Stripe.api_key = stripe_platform_secret_key(account)
       create_stripe_checkout_session!
     end
 
@@ -31,7 +33,10 @@ module Organizations
     def create_stripe_checkout_session!
       Stripe::Checkout::Session.create(
         stripe_params,
-        { stripe_account: account.stripe_account['id'] }
+        {
+          stripe_account: account.stripe_account['id'],
+          api_key: stripe_platform_secret_key(account)
+        }
       )
     end
 

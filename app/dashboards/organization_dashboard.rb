@@ -16,7 +16,7 @@ class OrganizationDashboard < Administrate::BaseDashboard
     training_budget_total: Field::Number,
     organization_collaborators: Field::HasMany,
     grouped_organization_credits: GroupedOrganizationCreditsField,
-    training_budget_transactions: Field::HasMany,
+    training_budget_transactions: HasManyWithLinkToField,
     create_collaborator_on_lms_from_import: Field::Boolean,
     collaborators: Field::HasMany
   }.freeze

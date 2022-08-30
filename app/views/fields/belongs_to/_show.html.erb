@@ -9,24 +9,6 @@ By default, the relationship is rendered as a link to the associated object.
   A wrapper around the belongs_to relationship pulled from the database.
 [1]: http://www.rubydoc.info/gems/administrate/Administrate/Field/BelongsTo
 %>
-<%= link_to(
-  t(
-    "administrate.actions.new_resource",
-    name: display_resource_name(field.attribute.to_s.singularize, singular: true).downcase
-  ),
-  url_for([
-    :new,
-    namespace,
-    field.name.singularize.to_sym,
-    {
-      "#{field.attribute.to_s.singularize}": {
-        "#{page.resource_name}_id": page.resource.id
-      },
-    }
-  ]),
-  class: "button",
-  style: 'float: right;'
-) if show_has_many_new_button?(field) %>
 <% if field.data %>
   <% if valid_action?(:show, field.associated_class) && show_action?(:show, field.associated_class) %>
     <%= link_to(

@@ -1,15 +1,21 @@
 module Admin
   class OrganizationsController < Admin::ApplicationController
+    helper_method :learners_count_select_values
+
+    def new
+      @organization_form = OrganizationForm.new
+    end
+
     def create
-      organization_form = OrganizationForm.new(organization_form_params)
-      authorize_resource(organization_form.organization)
-      if organization_form.save
+      @organization_form = OrganizationForm.new(organization_form_params)
+      authorize_resource(@organization_form.organization)
+      if @organization_form.save
         redirect_to(
-          admin_organization_path(organization_form.organization),
+          admin_organization_path(@organization_form.organization),
           notice: translate_with_resource('create.success')
         )
       else
-        flash[:error] = organization_form.errors.full_messages.join(', ')
+        flash[:error] = @organization_form.errors.full_messages.join(', ')
         redirect_to new_admin_organization_path
       end
     end
@@ -38,18 +44,24 @@ module Admin
       )
     end
 
+    def learners_count_select_values
+      Ticket.learners_counts.keys.map do |key|
+        [I18n.t("activerecord.attributes.ticket.learners_counts.#{key}"), key]
+      end
+    end
+
     private
 
     def organization_form_params
       params
-        .require(:organization)
+        .require(:organization_form)
         .permit(
           :name,
           :phone,
           :learners_count,
-          :organization_owner_first_name,
-          :organization_owner_last_name,
-          :organization_owner_email
+          :first_name,
+          :last_name,
+          :email
         )
     end
   end
