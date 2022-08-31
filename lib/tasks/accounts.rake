@@ -81,10 +81,11 @@ namespace :accounts do
     main_account.create_page_and_fields
   end
 
-  task :create_demo_account, %i[subdomain account_owner_email] => [:environment] do |_task, args|
+  task :create_demo_account, %i[subdomain account_owner_email default_language] => [:environment] do |_task, args|
     DemoAccountCreationService.new(
       args[:subdomain],
-      args[:account_owner_email]
+      args[:account_owner_email],
+      args[:default_language]
     ).perform
   end
 
