@@ -854,6 +854,7 @@ es:
           total_with_tax_and_discount: Total (including tax)
     privacy_policy: Política de privacidad
     thank_you:
+      enterprise_space: Tablero del equipo
       about_enterprise_training: Ahora debe ir a su espacio comercial para asignar a sus empleados a los diferentes cursos de capacitación que ha comprado.
       title: Gracias
       subtitle: "¡Tu pago fue exitoso y podrás comenzar tu curso pronto!"

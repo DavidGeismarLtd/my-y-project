@@ -840,10 +840,10 @@ pl:
           total_with_tax_and_discount: Total (including tax)
     privacy_policy: Polityka prywatności
     thank_you:
+      enterprise_space: Tablica rozdzielcza zespołu
       about_enterprise_training: Musisz teraz przejść do swojej przestrzeni biznesowej, aby przypisać swoich pracowników do różnych zakupionych kursów szkoleniowych.
       title: Dziękuję Ci
-      subtitle: Twoja płatność się powiodła i wkrótce będziesz mógł rozpocząć kurs
-        !
+      subtitle: Twoja płatność się powiodła i wkrótce będziesz mógł rozpocząć kurs!
       cta: Kurs dostępu
       important_informations: Ważny
       about_training: Będziesz śledzić swój kurs na naszej platformie e-learningowej. Możesz połączyć się ze swoją przestrzenią e-learningową za pomocą loginu i hasła, które otrzymałeś e-mailem, lub

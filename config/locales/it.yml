@@ -851,6 +851,7 @@ it:
           total_with_tax_and_discount: Totale (tasse incluse)
     privacy_policy: Politica sulla riservatezza
     thank_you:
+      enterprise_space: Cruscotto della squadra
       about_enterprise_training: Ora devi andare nel tuo spazio aziendale per assegnare i tuoi dipendenti ai diversi corsi di formazione che hai acquistato.
       title: Grazie
       subtitle: Il tuo pagamento è andato a buon fine e presto potrai iniziare il
