@@ -29,13 +29,27 @@ module Organizations
       learning_item_global_product_ids.each do |learning_item_global_ids_product_ids|
         learning_item_global_id, product_id = learning_item_global_ids_product_ids.split('-')
         register_collaborator_to_learning_item(product_id, learning_item_global_id)
+        add_success(learning_item_global_id)
       rescue ::Organizations::RegisterCollaboratorToLearningItemError => e
         errors.push(e)
       end
-      send_recap_email if errors.present?
+      send_recap_email
     end
 
     private
+
+    def add_success(learning_item_global_id)
+      successes.push(
+        OpenStruct.new(
+          collaborator: collaborator,
+          learning_item: GlobalID::Locator.locate(learning_item_global_id)
+        )
+      )
+    end
+
+    def successes
+      @successes ||= []
+    end
 
     def errors
       @errors ||= []
@@ -53,7 +67,8 @@ module Organizations
     def send_recap_email
       RegisterCollaboratorsMailer.with(
         organization_owner: organization_owner,
-        errors: errors
+        errors: errors,
+        successes: successes
       ).recap.deliver
     end
   end
