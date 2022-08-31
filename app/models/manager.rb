@@ -52,7 +52,7 @@
 #  index_users_on_reset_password_token               (reset_password_token) UNIQUE
 #
 class Manager < User
-  validates_with ManagerValidator
+  # validates_with ManagerValidator
   validate :only_email_and_max_num_admins, on: [:create_via_admin_dashboard]
   def only_email_and_max_num_admins
     # removes all errors except the given keys.
