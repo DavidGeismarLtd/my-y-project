@@ -13,6 +13,11 @@ module Lms
     }.freeze
 
     REMOTE_RESOURCES = %w[
+      course
+      skill
+      group
+      program
+      session
       custom_field
     ].freeze
     # FIXME, you should have only one limit error and have the class as data
