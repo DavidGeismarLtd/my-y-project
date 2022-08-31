@@ -7,6 +7,7 @@ class AccountCreationService
   end
 
   def perform
+    I18n.locale = @default_language
     ActiveRecord::Base.transaction do
       @account = Account.new(
         subdomain: @subdomain,
