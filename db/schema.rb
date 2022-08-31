@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_08_29_134951) do
+ActiveRecord::Schema.define(version: 2022_08_31_100135) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -529,7 +529,7 @@ ActiveRecord::Schema.define(version: 2022_08_29_134951) do
     t.datetime "updated_at", precision: 6, null: false
     t.boolean "deprecated", default: false
     t.bigint "account_id"
-    t.integer "price_cents", default: 0, null: false
+    t.integer "price_cents", default: 0
     t.integer "user_deactivation_period_in_days"
     t.string "publication_status", default: "draft"
     t.string "stripe_checkout_mode", default: "payment"

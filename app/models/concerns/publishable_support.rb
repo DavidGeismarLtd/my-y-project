@@ -21,7 +21,12 @@ module PublishableSupport
   end
 
   def price_presence
-    price_cents&.positive? || price_without_tax_cents&.positive?
+    unless price_cents&.positive? || price_without_tax_cents&.positive?
+      errors.add(
+        :base,
+        'Price must be filled in payment or subscription mode'
+      )
+    end
   end
 
   class_methods do

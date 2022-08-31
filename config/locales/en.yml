@@ -356,7 +356,9 @@ en:
       prerequisites: Prerequisites
       main_video: Main video (youtube or vimeo)
       price_cents: Price tax included (in cents)
+      price_without_tax_cents: Price without tax (in cents)
       price: Price (in units)
+      price_without_tax: Price withtout tax (in units)
       deprecated: Deprecated
       price_without_tax_cents: Price without tax (in cents)
       price_currency: Currency
