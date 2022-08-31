@@ -78,7 +78,7 @@ module Lms
         phone: lms_attributes[:phone],
         job: lms_attributes[:job] || lms_attributes[:title],
         organization: lms_attributes[:organization],
-        custom: lms_attributes[:additional_information]
+        custom: lms_attributes[:additional_information] || lms_attributes[:custom]
       }
 
       if lms_attributes[:password].present?

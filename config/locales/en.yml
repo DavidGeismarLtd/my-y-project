@@ -142,6 +142,8 @@ en:
       last_name: Manager's last name
       first_name: Manager's first name
       email: Manager email
+      enable_budget_mode: Enable budget mode
+      enable_collaborator_upload: Enable collaborators upload
     grouped_organization_credit:
       product: Product
       organization_credits_count: Number of credits

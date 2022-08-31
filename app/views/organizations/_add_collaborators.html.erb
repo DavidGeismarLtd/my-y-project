@@ -18,13 +18,17 @@
             <div class="text-sm">
                 <a href="#" data-target-id='add-collaborator-modal' class="open-modal px-1 font-medium bg-primary-as-text">
                   <%= I18n.t('views.organizations.show.add_collaborator.button') %></a>
-                <a href="#" class="open-modal px-1 font-medium bg-primary-as-text" data-target-id='upload-collaborators-list'>
-                  <%= I18n.t('views.organizations.show.add_collaborators.button') %>
-                </a>
+                  <% if organization.enable_collaborator_upload %>
+                    <a href="#" class="open-modal px-1 font-medium bg-primary-as-text" data-target-id='upload-collaborators-list'>
+                      <%= I18n.t('views.organizations.show.add_collaborators.button') %>
+                    </a>
+                  <% end %>
             </div>
         </div>
     </dd>
 </div>
 
 <%= render 'organizations/modals/add_collaborator' %>
-<%= render 'organizations/modals/upload_collaborators_list' %>
+<% if organization.enable_collaborator_upload %>
+  <%= render 'organizations/modals/upload_collaborators_list' %>
+<% end %>

@@ -32,10 +32,11 @@
               <!-- Modal body -->
               <div class="px-6">
                 <div class="w-full">
-                  <p class="text-base leading-relaxed text-indigo-500 dark:text-gray-400 mb-2">
-                    <%= I18n.t("views.organizations.show.upload_collaborators_list_modal.example_file") %>
-                  </p>
-
+                  <%= link_to(
+                      I18n.t("views.organizations.show.upload_collaborators_list_modal.example_file"),
+                      "https://res.cloudinary.com/dreqxlyry/raw/upload/v1661943627/example_file_upload_csv_izqafd.csv",
+                      class:"text-base leading-relaxed text-indigo-500 dark:text-gray-400 mb-2"
+                    ) %>
                   <div class="relative mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md">
                       <%= f.file_field :file, class: "absolute w-full h-full z-100 cursor-pointer" %>
                       <div class="space-y-1 text-center">

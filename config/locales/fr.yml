@@ -188,6 +188,8 @@ fr:
       organization: Organisation
       organization_owner: Propriétaire du compte
     organization:
+      enable_budget_mode: Autoriser l'achat de budget de formation
+      enable_collaborator_upload: Autoriser l'upload de collaborateurs
       name: Nom de l'organisation
       learners_count: Nombre d'apprenant
       last_name: Nom de famille du gérant

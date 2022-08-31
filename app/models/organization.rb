@@ -4,6 +4,8 @@
 #
 #  id                                     :bigint           not null, primary key
 #  create_collaborator_on_lms_from_import :boolean          default(FALSE)
+#  enable_budget_mode                     :boolean          default(FALSE)
+#  enable_collaborator_upload             :boolean          default(FALSE)
 #  learners_count                         :string
 #  manage_with_budget                     :boolean          default(FALSE)
 #  message                                :text

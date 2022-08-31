@@ -18,6 +18,8 @@ class OrganizationDashboard < Administrate::BaseDashboard
     grouped_organization_credits: GroupedOrganizationCreditsField,
     training_budget_transactions: HasManyWithLinkToField,
     create_collaborator_on_lms_from_import: Field::Boolean,
+    enable_budget_mode: Field::Boolean,
+    enable_collaborator_upload: Field::Boolean,
     collaborators: Field::HasMany
   }.freeze
 
@@ -29,6 +31,8 @@ class OrganizationDashboard < Administrate::BaseDashboard
   COLLECTION_ATTRIBUTES = %i[
     name
     training_budget_total
+    enable_budget_mode
+    enable_collaborator_upload
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
@@ -36,6 +40,8 @@ class OrganizationDashboard < Administrate::BaseDashboard
   SHOW_PAGE_ATTRIBUTES = %i[
     name
     phone
+    enable_budget_mode
+    enable_collaborator_upload
     organization_owner
     grouped_organization_credits
     training_budget_total
@@ -49,6 +55,8 @@ class OrganizationDashboard < Administrate::BaseDashboard
   FORM_ATTRIBUTES = %i[
     name
     phone
+    enable_budget_mode
+    enable_collaborator_upload
     create_collaborator_on_lms_from_import
   ].freeze
 
