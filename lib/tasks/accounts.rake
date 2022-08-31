@@ -48,6 +48,11 @@ namespace :accounts do
     end
   end
 
+  task :sync_account_with_lms, %i[account_name] => [:environment] do |_task, args|
+    account = Account.find_by_name(args[:account_name])
+    account.synchronise_remote_resources_with_transaction!
+  end
+
   task create_main_account: :environment do
     Account.create!(
       subdomain: 'app',
