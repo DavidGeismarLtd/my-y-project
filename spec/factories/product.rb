@@ -8,7 +8,8 @@ FactoryBot.define do
     learning_item { FactoryBot.build(:program, account: account) }
     price_cents { (2000..5000).to_a.sample * 100 }
     price_without_tax_cents { (2000..5000).to_a.sample * 100 }
-    stripe_product_id { 'stripe_product_id' }
+    stripe_live_product_id { 'stripe_live_product_id' }
+    stripe_test_product_id { 'stripe_test_product_id' }
     user_deactivation_period_in_days { 30 }
     stripe_product_description { Faker::Lorem.sentences(number: 1) }
     stripe_product_name { Faker::Lorem.words(number: 4) }

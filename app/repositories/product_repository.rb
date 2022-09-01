@@ -23,6 +23,10 @@ module ProductRepository
         .where.not(learning_item_type: 'Session')
     }
 
+    scope :product_credit_count, lambda { |organization|
+      # TODO
+    }
+
     scope :filter_by_skill_slugs_or_ids, lambda { |slug_or_ids|
       if slug_or_ids.first.friendly_id?
         filter_by_skill_slugs(slug_or_ids)
@@ -71,10 +75,6 @@ module ProductRepository
         .where('learning_items_skills.skill_id IN (?)', skill_ids)
         .where('learning_items_skills.visible = (?)', true)
     }
-
-    # scope :filter_by_skill_slugs_ids, lambda { |ids_or_slugs|
-    #   if ids_or_slugs.is_a?()
-    # }
 
     scope :filter_by_skill_slugs, lambda { |slugs|
       # limiting the number of filtering items

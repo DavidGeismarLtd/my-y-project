@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe 'Language - LanguageRepository', type: :model do
+RSpec.describe 'Product - ProductRepository', type: :model do
   let(:account) { create(:account, subdomain: 'my_random_subdomain') }
   let(:program) { create(:program, account: account) }
   let(:subject) { Product.published_in_current_locale }
