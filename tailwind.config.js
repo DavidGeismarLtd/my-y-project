@@ -3,6 +3,9 @@ module.exports = {
     require('@tailwindcss/forms')
   ],
   theme: {
+    container: {
+      center: true,
+    },
     extend: {
       transitionProperty: {
         'height': 'height'
@@ -54,14 +57,6 @@ module.exports = {
         '3/4': '75%',
         '280': '280px',
       },
-    },
-    screens: {
-      xxs: '280px',
-      xs: '320px',
-      sm: '375px',
-      md: '768px',
-      lg: '1024px',
-      xl: '1280px',
     },
     fontFamily: {
       sans: [

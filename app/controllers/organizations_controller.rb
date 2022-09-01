@@ -20,8 +20,9 @@ class OrganizationsController < ApplicationController
     if @organization_form.save
       sign_in @organization_form.organization_owner
       redirect_to(
-        products_path,
-        notice: I18n.t('organizations_controller.create.success_message')
+        after_sign_in_path_for(
+          @organization_form.organization_owner
+        )
       )
     else
       render :new

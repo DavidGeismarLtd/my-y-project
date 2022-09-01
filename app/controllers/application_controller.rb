@@ -22,7 +22,7 @@ class ApplicationController < ActionController::Base
   helper_method :enterprise_features_available
 
   def after_sign_in_path_for(resource)
-    if resource.manager? || resource.account_owner?
+    if resource.manager? || resource.account_owner? || resource.organization_owner?
       stored_location_for(resource) || '/admin'
     else
       super
@@ -104,7 +104,6 @@ class ApplicationController < ActionController::Base
   def enterprise_features_available
     @enterprise_features_available ||= current_tenant.has_enterprise_features
   end
-
 
   def skills
     @skills ||= Skill.visible_in_published_products

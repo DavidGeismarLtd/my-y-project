@@ -748,6 +748,8 @@ es:
   callback_form_submission:
     success: Su mensaje fue enviado con éxito, le responderemos a la brevedad.
   views:
+    organization_form:
+      submit: Create an enterprise account
     organizations:
       recap_table:
         collaborator: Colaborador
@@ -938,6 +940,10 @@ es:
           password_confirmation: confirmación de contraseña
       registrations:
         new:
+          account_type:
+            label: Quel type de compte souhaitez vous créer ?
+            individual_learner: Compte individuel (pour vous formez vous-même)
+            team: Compte collectif (pour former votre équipe)
           title_checkout_started_html: Para completar su compra, <strong>Cree una cuenta</strong>
           title: Crea una cuenta
           first_name: Nombre de pila

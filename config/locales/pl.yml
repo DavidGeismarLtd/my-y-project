@@ -738,6 +738,8 @@ pl:
       recap_table:
         collaborator: Współpracownik
         learning_item: trening/kurs
+    organization_form:
+      submit: Create an enterprise account
     partials:
       enroll_collaborator_to_learning_items_modal:
         confirm: "Uwaga, raz wysłana cesja jest nieodwołalna. Przed przypisaniem współpracownika upewnij się, że nie popełniłeś żadnych błędów."
@@ -924,6 +926,10 @@ pl:
           password_confirmation: Potwierdzenie hasła
       registrations:
         new:
+          account_type:
+            label: Quel type de compte souhaitez vous créer ?
+            individual_learner: Compte individuel (pour vous formez vous-même)
+            team: Compte collectif (pour former votre équipe)
           title_checkout_started_html: Aby sfinalizować zakup, <strong>Utwórz konto</strong>
           title: Utwórz konto
           first_name: Imię

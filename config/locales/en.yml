@@ -635,6 +635,8 @@ en:
   callback_form_submission:
     success: Your message was successfully sent, we will come back to you shortly
   views:
+    organization_form:
+      submit: Create an enterprise account
     organizations:
       recap_table:
         collaborator: Collaborator
@@ -827,6 +829,10 @@ en:
           password_confirmation: Password confirmation
       registrations:
         new:
+          account_type:
+            label: Quel type de compte souhaitez vous créer ?
+            individual_learner: Compte individuel (pour vous formez vous-même)
+            team: Compte collectif (pour former votre équipe)
           title_checkout_started_html: To complete your purchase, please <strong>Create an account</strong>
           title: Create an account
           first_name: First name

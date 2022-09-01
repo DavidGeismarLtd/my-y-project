@@ -1,5 +1,5 @@
 <% if products.present?%>
-  <div class="min-h-24 container mx-auto px-1 md:px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+  <div class="min-h-24 max-w-sm	 md:max-w-2xl lg:max-w-7xl mx-auto px-1 md:px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
     <% products.each do |product| %>
       <div class="z-20">
         <%= render partial: 'components/small_card', locals: { product: product, cta_text: I18n.t('program_card.cta_text'), cta_path: product_path(product), cta_target: nil } %>

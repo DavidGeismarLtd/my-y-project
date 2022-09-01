@@ -771,6 +771,8 @@ fr:
         recap_table:
           collaborator: Collaborateur
           learning_item: Formation/Cours
+    organization_form:
+      submit: Créer un compte entreprise
     partials:
       enroll_collaborator_to_learning_items_modal:
         confirm: "Attention, une fois envoyées, les assignations sont irrévocables. Veuillez vous assurez que vous n'avez pas fait d'erreurs avant d'assigner votre collaborateur."
@@ -966,6 +968,10 @@ fr:
           password: Mot de passe (plus de 6 caractères)
           password_confirmation: Confirmation du mot de passe
           create_account: "Créer mon compte"
+          account_type:
+            label: Quel type de compte souhaitez vous créer ?
+            individual_learner: Compte individuel (pour vous formez <span class='underline font-bold'>vous-même</span>)
+            team: Compte collectif (pour former <span class='underline font-bold'>votre équipe</span>)
       sessions:
         new:
           title: Connexion
