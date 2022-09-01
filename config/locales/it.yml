@@ -757,6 +757,14 @@ it:
       trainings:
         placeholder: Cerca corsi di formazione
     organizations:
+      index:
+        title: Vos Organisations
+        table:
+          header:
+            organization: Organisation
+            learners_count: Nombre d'apprenants
+            organization_owner: Responsable
+            action: Action
       collaborator_list:
         title: Dipendenti ammissibili a questa formazione
       show:

@@ -773,6 +773,14 @@ fr:
       trainings:
         placeholder: Rechercher des formations
     organizations:
+      index:
+        title: Vos Organisations
+        table:
+          header:
+            organization: Organisation
+            learners_count: Nombre d'apprenants
+            organization_owner: Responsable
+            action: Action
       collaborator_list:
         title: Collaborateurs éligibles à cette formation
       show:

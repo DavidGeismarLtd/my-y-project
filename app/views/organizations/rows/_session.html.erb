@@ -1,6 +1,6 @@
 <div class="relative border-t p-4 flex flex-col cursor-pointer md:pl-4 md:pr-6 md:grid md:grid-cols-4 focus:outline-none">
     <div class="flex items-center text-sm">
-      <% if form %>
+      <% if form && organization.can_spend_on_product(product)%>
         <%= form.check_box(
           :learning_item_global_product_ids,
           { multiple: true, class: "h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500"},

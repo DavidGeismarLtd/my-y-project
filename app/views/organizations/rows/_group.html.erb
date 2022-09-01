@@ -1,6 +1,6 @@
 <% show_enroll_button = true if local_assigns[:show_enroll_button].nil? %>
 <tr>
-  <% if form %>
+  <% if form && organization.can_spend_on_product(product)%>
     <td class="whitespace-nowrap px-3 py-4">
       <%= form.check_box(
         :learning_item_global_product_ids,

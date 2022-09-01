@@ -11,7 +11,7 @@
   ) %>
   <%= content_tag(:tbody, data: program_row_presenter.tr_data_attributes) do %>
     <%= content_tag(:tr, class: program_row_presenter.tr_class) do %>
-      <% if form %>
+      <% if form && organization.can_spend_on_product(product) %>
         <td class="whitespace-nowrap px-3 py-4">
           <% if learning_item.session_subscription_mode_unique? %>
             <%= form.check_box(

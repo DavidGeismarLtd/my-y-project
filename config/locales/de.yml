@@ -757,6 +757,14 @@ de:
       trainings:
         placeholder: Schulungen suchen
     organizations:
+      index:
+        title: Vos Organisations
+        table:
+          header:
+            organization: Organisation
+            learners_count: Nombre d'apprenants
+            organization_owner: Responsable
+            action: Action
       collaborator_list:
         title: Mitarbeiter, die für diese Schulung in Frage kommen
       show:

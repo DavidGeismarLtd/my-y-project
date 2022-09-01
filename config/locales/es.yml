@@ -760,6 +760,14 @@ es:
       trainings:
         placeholder: Buscar capacitaciones
     organizations:
+      index:
+        title: Vos Organisations
+        table:
+          header:
+            organization: Organisation
+            learners_count: Nombre d'apprenants
+            organization_owner: Responsable
+            action: Action
       collaborator_list:
         title: Empleados elegibles para esta capacitación
       show:
