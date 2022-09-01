@@ -6,7 +6,7 @@ module Lms
     PROCESSABLE_REMOTE_ITEMS_LIMIT = {
       skills: 400,
       groups: 400,
-      courses: 1600,
+      courses: 1800,
       programs: 400,
       sessions: 700,
       custom_fields: 200
