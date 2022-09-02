@@ -796,7 +796,7 @@ en:
           password: Password
       shared:
         links:
-          already_client: Already client ?
+          already_client: Already a client ?
           not_client_yet: Not client yet ?
           create_account: Create account
           forgot_password: Forgotten password
