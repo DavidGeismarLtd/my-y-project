@@ -872,6 +872,7 @@ it:
       support_details: In caso di problemi con la tua formazione, puoi contattarci tramite la nostra <a href=%{contact_page_path}>pagina dei contatti<a/>.
     cart:
       show:
+        tax_info: Eventuali tasse verranno calcolate in fase di pagamento
         order_summary: Riepilogo ordine
         total: Totale
         title: Il tuo carrello
@@ -950,6 +951,8 @@ it:
         message: Messaggio
         submit: Confermare
     products:
+      price:
+        without_tax: tasse escluse
       filters:
         checkout_types:
           payment: formazione

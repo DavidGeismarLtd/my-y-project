@@ -740,6 +740,7 @@ en:
       support_details: If you have any issues with your training, you can contact us via our <a href=%{contact_page_path}>contact page<a/>.
     cart:
       show:
+        tax_info: Taxes, if applicable, will be calculated at checkout.
         order_summary: Order summary
         total: Total
         title: Your Cart
@@ -817,6 +818,8 @@ en:
         message: Message
         submit: Confirm
     products:
+      price:
+        without_tax: excluding tax
       filters:
         checkout_types:
           payment: Courses

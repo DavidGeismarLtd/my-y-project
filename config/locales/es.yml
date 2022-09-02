@@ -874,6 +874,7 @@ es:
       support_details: Si tiene algún problema con su capacitación, puede comunicarse con nosotros a través de nuestra <a href=%{contact_page_path}>página de contacto<a/>.
     cart:
       show:
+        tax_info: Cualquier impuesto se calculará en la etapa de pago.
         order_summary: Resumen del pedido
         total: Total
         title: Su carrito
@@ -951,6 +952,8 @@ es:
         message: Mensaje
         submit: Confirmar
     products:
+      price:
+        without_tax: sin impuestos
       filters:
         checkout_types:
           payment: Clase

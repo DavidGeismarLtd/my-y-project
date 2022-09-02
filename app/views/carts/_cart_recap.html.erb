@@ -9,7 +9,12 @@
       <h2 id="cart-heading" class="sr-only">Items in your shopping cart</h2>
         <ul role="list" class="border-t border-b border-gray-200 divide-y divide-gray-200">
           <% @cart.cart_items.each do |cart_item| %>
-            <%= render "cart_item", cart_item: cart_item, product: cart_item.product, quantity: cart_item.quantity, form: f %>
+            <%= render(
+                "cart_item",
+                cart_item: cart_item,
+                product: cart_item.product,
+                quantity: cart_item.quantity,
+                form: f) %>
           <% end %>
         </ul>
     </section>

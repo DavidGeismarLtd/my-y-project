@@ -18,6 +18,9 @@
       <div class="text-color-gradient-bg subtitle-body-large text-4xl font-light mb-10 z-10 mt-4">
         <div class='text-color-gradient-bg'>
           <%= product.price_format %>
+          <% if product.display_price_kind == 'price_without_tax' %>
+            <span class='text-sm'>(<%= I18n.t('views.products.price.without_tax') %>)</span>
+          <% end %>
         </div>
       </div>
       <div class='z-10 relative mb-10'>

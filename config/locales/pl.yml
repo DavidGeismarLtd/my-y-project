@@ -860,6 +860,7 @@ pl:
       support_details: Jeśli masz jakiekolwiek problemy ze swoim szkoleniem, możesz skontaktować się z nami za pośrednictwem naszej <a href=%{contact_page_path}>strony kontaktowej<a/>.
     cart:
       show:
+        tax_info: Wszelkie podatki zostaną naliczone na etapie płatności
         order_summary: podsumowanie zamowienia
         total: Całkowity
         title: Twój wózek
@@ -936,6 +937,8 @@ pl:
         message: Wiadomość
         submit: Potwierdzać
     products:
+      price:
+        without_tax: bez podatku
       filters:
         checkout_types:
           payment: kurs

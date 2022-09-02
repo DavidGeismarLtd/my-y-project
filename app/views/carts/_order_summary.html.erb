@@ -3,8 +3,13 @@
 
   <dl class="mt-6 space-y-4">
     <div class="border-t border-gray-200 pt-4 flex items-center justify-between">
-      <dt class="text-base font-medium text-gray-900" ><%= I18n.t('views.cart.show.total') %></dt>
-      <dd class="text-base font-medium text-gray-900" id='cart-total' data-cart-target='total'><%= humanized_money_with_symbol(cart.total) %></dd>
+      <dt class="text-base font-medium text-gray-900" >
+        <%= I18n.t('views.cart.show.total') %></dt>
+      <dd class="text-base font-medium text-gray-900" id='cart-total' data-cart-target='total'>
+        <%= humanized_money_with_symbol(cart.total) %> <span class='text-xs text-gray-500'>(<%= I18n.t('views.products.price.without_tax') %>)</span></dd>
+    </div>
+    <div class="">
+      <p class="mt-1 text-sm text-gray-500"><%= I18n.t('views.cart.show.tax_info') %></p>
     </div>
   </dl>
 

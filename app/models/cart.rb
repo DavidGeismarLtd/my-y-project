@@ -33,7 +33,7 @@ class Cart
 
   def total_cents
     @total ||= cart_items.reduce(0) do |total, item|
-      total + (item.product.price_cents * item.quantity.to_i)
+      total + (item.product.price_without_tax_cents * item.quantity.to_i)
     end
   end
 

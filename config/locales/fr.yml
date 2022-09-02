@@ -886,6 +886,7 @@ fr:
       support_details: En cas de problème avec votre formation, vous pouvez nous contacter via notre <a href=%{contact_page_path}>page de contact<a/>.
     cart:
       show:
+        tax_info: Les éventuelles taxes seront calculées à l'étape de paiement
         order_summary: Récapitulatif de la commande
         total: Total
         title: Votre panier
@@ -965,6 +966,8 @@ fr:
         message: Message
         submit: Envoyer
     products:
+      price:
+        without_tax: Hors taxe
       filters:
         checkout_types:
           payment: À la carte
