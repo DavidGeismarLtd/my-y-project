@@ -22,7 +22,7 @@ module Organizations
     def call
       return {} if product.stripe_checkout_mode_free?
 
-      if organization.training_budget_total_cents >= product.price_cents
+      if organization.training_budget_total_cents >= product.price_without_tax_cents
         return {
           training_budget_transaction: training_budget_transaction
         }
@@ -58,7 +58,7 @@ module Organizations
 
     def training_budget_transaction
       TrainingBudgetTransaction.create!(
-        total_cents: - product.price_cents,
+        total_cents: - product.price_without_tax_cents,
         organization: organization,
         account: organization.account
       )

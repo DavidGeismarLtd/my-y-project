@@ -3,22 +3,28 @@
     <div class="relative bg-gradient-to-b from-gradient-start to-gradient-end rounded-lg p-8 mb-8">
       <div class="absolute top-0 left-0 right-0 bottom-0 bg-cover bg-center bg-nor-repeat z-0"></div>
       <div class="flex items-center text-color-gradient-bg mb-3">
-        <%= render RankingStarsComponent.new(percentage: product.ranking_percentage) %>
-        <!-- <span class='ml-2'>Avis clients</span> -->
+        <%= render(
+          RankingStarsComponent.new(
+            percentage: product.ranking_percentage
+          )
+        )%>
       </div>
 
       <div class="mb-4">
         <% if product.languages.present? %>
           <span class='mr-2 text-white text-xl'>
             <%= I18n.t('languages.available_in') %>
-            <%= render 'shared/available_languages', product: product %>
+            <%= render(
+                'shared/available_languages',
+                product: product
+              )%>
           </span>
         <% end %>
       </div>
       <div class="text-color-gradient-bg subtitle-body-large text-4xl font-light mb-10 z-10 mt-4">
         <div class='text-color-gradient-bg'>
           <%= product.price_format %>
-          <% if product.display_price_kind == 'price_without_tax' %>
+          <% if should_display_excluding_tax_label?(product) %>
             <span class='text-sm'>(<%= I18n.t('views.products.price.without_tax') %>)</span>
           <% end %>
         </div>
