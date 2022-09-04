@@ -55,7 +55,7 @@ module Organizations
       # setting automatic deletion
       update_automatic_deletion_on_lms if raw_data['automatic_deletion']
       # custom fields
-      create_user_custom_fields_on_lms if valid_custom_fields.present?
+      create_user_custom_fields_on_lms if valid_custom_fields_lms_params.present?
     end
 
     def add_collaborator_to_organization!
@@ -76,20 +76,17 @@ module Organizations
 
     def update_automatic_deletion_on_lms
       collaborator.update_on_lms(
-        toDeactivateAt: Date.new(
-          lms_data['automatic_deletion']
+        toDeactivateAt: Date.parse(
+          raw_data['automatic_deletion']
         ).strftime('%Y-%m-%d')
       )
     end
 
     def create_user_custom_fields_on_lms
       # revoir + create custom_fields locally
-      valid_custom_fields.each do |custom_field_id, custom_field_value|
-        collaborator.add_custom_field_on_lms(
-          value: custom_field_value,
-          custom_field_id: custom_field_id
-        )
-      end
+      collaborator.add_custom_fields_on_lms(
+        values: valid_custom_fields_lms_params
+      )
     end
 
     def collaborator
@@ -133,12 +130,17 @@ module Organizations
       raw_data.slice(*AUTHORIZED_PARAMS_LIST)
     end
 
-    def valid_custom_fields
+    def valid_custom_fields_lms_params
       custom_fields.map do |key, value|
         custom_field = CustomField.find_by(
           name: key
         )
-        return { custom_field.lms_id => value } if custom_field
+        next unless custom_field
+
+        {
+          'customFieldId' => custom_field.lms_id,
+          'value' => value
+        }
       end.compact
     end
 
