@@ -38,7 +38,11 @@
                       class:"text-base leading-relaxed text-indigo-500 dark:text-gray-400 mb-2"
                     ) %>
                   <div class="relative mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md">
-                      <%= f.file_field :file, class: "absolute w-full h-full z-100 cursor-pointer" %>
+                      <%= f.file_field(
+                          :file,
+                          class: "absolute w-full h-full z-100 cursor-pointer",
+                          accept: 'text/csv'
+                        ) %>
                       <div class="space-y-1 text-center">
                           <svg class="mx-auto h-12 w-12 text-gray-400" stroke="currentColor"
                               fill="none" viewBox="0 0 48 48" aria-hidden="true">

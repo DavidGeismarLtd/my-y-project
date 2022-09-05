@@ -23,4 +23,12 @@ class ImportJob < ApplicationRecord
   belongs_to :user
   belongs_to :organization
   has_one_attached :csv_file, dependent: :detach
+
+  validate :correct_document_mime_type
+
+  private
+
+  def correct_document_mime_type
+    errors.add(:document, 'Must be a CSV file') if csv_file.attached? && !csv_file.content_type.in?(%w[text/csv])
+  end
 end
