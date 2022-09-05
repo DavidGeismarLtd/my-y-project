@@ -21,14 +21,23 @@ module Admin
     end
 
     def update
-      if params[:organization][:collaborators_file]
-        if import_collaborators_job.save
-          async_import_collaborators_job
-        else
-          return failed_upload_redirect
+      if requested_resource.update(resource_params)
+        if params[:organization][:collaborators_file]
+          if import_collaborators_job.save
+            async_import_collaborators_job
+          else
+            return failed_upload_redirect
+          end
         end
+        redirect_to(
+          [namespace, requested_resource],
+          notice: translate_with_resource('update.success')
+        )
+      else
+        render :edit, locals: {
+          page: Administrate::Page::Form.new(dashboard, requested_resource)
+        }, status: :unprocessable_entity
       end
-      super()
     end
 
     def import_collaborators_job

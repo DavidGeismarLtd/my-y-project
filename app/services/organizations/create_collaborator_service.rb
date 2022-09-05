@@ -105,26 +105,35 @@ module Organizations
     end
 
     def user_params_on_lms
-      merge_group_id_in_authorized_params! if raw_data['group_id'].present?
-      merge_label_in_authorized_params! if raw_data['label'].present?
-      authorized_params
+      @user_params_on_lms = authorized_params
+      @user_params_on_lms = merge_groups_from_organization_in_authorized_params! if organization.groups.present?
+      # merge_group_id_in_authorized_params! if raw_data['group_id'].present?
+      # @user_params_on_lms = merge_label_in_authorized_params! if raw_data['label'].present?
+      @user_params_on_lms
     end
 
-    def merge_label_in_authorized_params!
-      authorized_params.merge!(
-        labels: {
-          '0' => authorized_params[:label]
-        }
+    def merge_groups_from_organization_in_authorized_params!
+      @user_params_on_lms.merge!(
+        groups: Group.params_for_lms(organization.groups)
       )
     end
 
-    def merge_group_id_in_authorized_params!
-      authorized_params.merge!(
-        groups: {
-          '0' => authorized_params[:group_id]
-        }
-      )
-    end
+    # def merge_group_id_in_authorized_params!
+    #   groups = authorized
+    #   authorized_params.merge!(
+    #     groups: {
+    #       '0' => authorized_params[:group_id]
+    #     }
+    #   )
+    # end
+
+    # def merge_label_in_authorized_params!
+    #   @user_params_on_lms.merge!(
+    #     labels: {
+    #       '0' => authorized_params[:label]
+    #     }
+    #   )
+    # end
 
     def authorized_params
       raw_data.slice(*AUTHORIZED_PARAMS_LIST)

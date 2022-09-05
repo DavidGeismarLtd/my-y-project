@@ -401,7 +401,7 @@ en:
       headline: Headline
     group_item:
       present_group_name: Group name
-      item: Program or session name
+      item:  Item (Program/Organization...)
   helpers:
     label:
        <<: *commons

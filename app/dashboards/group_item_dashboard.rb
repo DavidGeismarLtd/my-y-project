@@ -12,9 +12,8 @@ class GroupItemDashboard < Administrate::BaseDashboard
   ATTRIBUTE_TYPES = {
     # cannot be made searchable ...
     item: Field::Polymorphic.with_options(
-      classes: [Program, Session],
-      order: "lms_data ->'name' ASC".arel_sql,
-      scope: { session: -> { Session.includes([:program]).future_end_date } }
+      classes: [Program, Organization],
+      order: "lms_data ->'name' ASC".arel_sql
     ),
     group: Field::BelongsTo.with_options(
       searchable: false

@@ -36,6 +36,8 @@ class Organization < ApplicationRecord
                            }, class_name: 'Collaborator', through: :organizations_users, source: :user
   has_many :registrations, through: :collaborators
   has_many :training_budget_transactions
+  has_many :group_items, as: :item, dependent: :destroy
+  has_many :groups, through: :group_items
   accepts_nested_attributes_for :organization_owner
   belongs_to :account
   acts_as_tenant(:account)

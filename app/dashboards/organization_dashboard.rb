@@ -20,7 +20,9 @@ class OrganizationDashboard < Administrate::BaseDashboard
     create_collaborator_on_lms_from_import: Field::Boolean,
     enable_budget_mode: Field::Boolean,
     enable_collaborator_upload: Field::Boolean,
-    collaborators: Field::HasMany
+    collaborators: Field::HasMany,
+    group_items: Field::HasMany,
+    groups: Field::HasMany
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -48,6 +50,7 @@ class OrganizationDashboard < Administrate::BaseDashboard
     training_budget_total
     collaborators
     training_budget_transactions
+    group_items
   ].freeze
 
   # FORM_ATTRIBUTES
@@ -59,6 +62,7 @@ class OrganizationDashboard < Administrate::BaseDashboard
     enable_budget_mode
     enable_collaborator_upload
     create_collaborator_on_lms_from_import
+    groups
   ].freeze
 
   # COLLECTION_FILTERS

@@ -473,7 +473,7 @@ fr:
       headline: Accroche
       skills: Spécialités
     group_item:
-      item_id: Session Ou Parcours
+      item_id: Item (Parcours/Organisation...)
       group_id: Groupe
       present_group_name: Nom du groupe
       item: Nom du Parcours ou session

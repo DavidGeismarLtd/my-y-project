@@ -22,7 +22,7 @@ module Lms
           hash[index.to_s] = group._id
         end
       end
-      
+
       def create_or_update_from_360(lms_group, account_id)
         find_by_lms_id_and_upsert(
           lms_group._id,

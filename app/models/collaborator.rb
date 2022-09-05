@@ -55,7 +55,7 @@ class Collaborator < User
 
   include Lms::User
   has_many :organizations, through: :organizations_users, foreign_key: 'user_id'
-  has_many :registrations, foreign_key: :user_id
+  has_many :registrations, dependent: :destroy, foreign_key: :user_id
   has_many :programs, through: :registrations
   has_many :groups, through: :registrations
 
