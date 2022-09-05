@@ -11,11 +11,13 @@
         class="open-modal inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
         <%= I18n.t('views.organizations.show.tab.collaborators.no_collaborator.add_collaborator') %>
     </button>
-    <button type="button" data-action="modal#open"
-        data-target-id='upload-collaborators-list'
-        class="open-modal inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-        <%= I18n.t('views.organizations.show.tab.collaborators.no_collaborator.add_collaborators') %>
-    </button>
+    <% if organization.enable_collaborator_upload %>
+      <button type="button"
+          data-target-id='upload-collaborators-list'
+          class="open-modal inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+          <%= I18n.t('views.organizations.show.tab.collaborators.no_collaborator.add_collaborators') %>
+      </button>
+    <% end %>
     <div class="block text-center p-6">
         <img class="inline-block mx-auto" src="../src/img/empty_collaborators.svg" alt="">
     </div>
