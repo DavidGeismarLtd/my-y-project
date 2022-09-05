@@ -224,6 +224,7 @@ en:
       last_name: Last name
       message: Message
       company_name: Company name
+      phone: Phone
       phone_number: Phone
       user: Client
       program: Program
