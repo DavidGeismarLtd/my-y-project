@@ -366,6 +366,7 @@ en:
       price_without_tax_cents: Price without tax (in cents)
       price_currency: Currency
       price_in_euros: Price
+      headline: Headline
       order: Order
       price_recurring_intervals:
         day: Dayly
