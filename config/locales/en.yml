@@ -137,6 +137,7 @@ en:
       organization: Organisation
       organization_owner: Propriétaire du compte
     organization:
+      create_collaborator_on_lms_from_import: Creation of collaborator on LMS during import (or create)
       name: Name of the organization
       learners_count: Number of learners
       last_name: Manager's last name

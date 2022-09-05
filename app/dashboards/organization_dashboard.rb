@@ -42,6 +42,7 @@ class OrganizationDashboard < Administrate::BaseDashboard
     phone
     enable_budget_mode
     enable_collaborator_upload
+    create_collaborator_on_lms_from_import
     organization_owner
     grouped_organization_credits
     training_budget_total

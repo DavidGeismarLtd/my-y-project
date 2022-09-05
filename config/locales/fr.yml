@@ -188,6 +188,7 @@ fr:
       organization: Organisation
       organization_owner: Propriétaire du compte
     organization:
+      create_collaborator_on_lms_from_import: Création du collaborateur sur le LMS au moment de l'import
       enable_budget_mode: Autoriser l'achat de budget de formation
       enable_collaborator_upload: Autoriser l'upload de collaborateurs
       name: Nom de l'organisation
