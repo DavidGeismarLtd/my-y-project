@@ -48,7 +48,7 @@
                                                       <%= organization.learners_count %> Learners
                                                     </td>
                                                     <td>
-                                                      <%= organization.organization_owner.email %> Learners
+                                                      <%= organization.organization_owner&.email %>
                                                     </td>
                                                     <td><%= link_to 'Administrate', organization_path(organization), class: 'text-blue-500' %></td>
                                                 </tr>
