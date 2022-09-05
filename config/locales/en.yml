@@ -349,6 +349,13 @@ en:
       name: Name
       learner_full_name: Full name
     product:
+      stripe_product_name: Stripe product name
+      stripe_product_description: Stripe product description
+      short_description: Short Description
+      goals: Learning Goals
+      languages: Available languages
+      testimonials: Testimonials
+      ranking_percentage: Satisfaction rate (%)
       learning_item: Related Lms Object
       price_without_tax_cents: Price without tax (in cents)
       display_price_kind: Display price
