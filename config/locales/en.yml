@@ -597,13 +597,13 @@ en:
       confirm: This mail is to confirm that your password was changed
     invitation_instructions:
       organization_owner:
-        content_html: "<p>Merci pour la création de votre compte entreprise</p>
-          <p>Attention en vous connectant en tant qu'administrateur d'un compte entreprise, vous avez la possibilité de :</p>
-          <ul>
-            <li>Acheter des formations pour vos collaborateurs</li>
-            <li>Administrer vos collaborateurs</li>
-          </ul>
-          <p>Pour finaliser votre inscription, merci %{accept_invitation_link}.</p>"
+        content_html: "<p>Thank you for creating your business account</p>
+           <p>Please note that by logging in as the administrator of a company account, you have the option of:</p>
+           <ul>
+             <li>Buy training for your employees</li>
+             <li>Administer your collaborators</li>
+           </ul>
+           <p>To finalize your registration, please click the following link :%{accept_invitation_link}.</p>"
       confirm_yunoo_account_html: "<p>Your Yunoo account was successfully created, please accept this invitation %{accept_invitation_link} to start using Yunoo.</p>"
       accept_invitation: Accept invitation
       accept_invitation_v2: accept invitation
