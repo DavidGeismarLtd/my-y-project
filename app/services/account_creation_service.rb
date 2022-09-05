@@ -1,9 +1,15 @@
 class AccountCreationService
   include Rails.application.routes.url_helpers
-  def initialize(subdomain, account_owner_email, default_language)
+  def initialize(
+    subdomain,
+    account_owner_email,
+    default_language,
+    account_currency
+  )
     @subdomain = subdomain
     @account_owner_email = account_owner_email
     @default_language = default_language
+    @account_currency = account_currency
   end
 
   def perform
@@ -45,7 +51,7 @@ class AccountCreationService
     @account.create_app_style!
     @account.create_billing_detail!
     @account.create_shop!(
-      currency: 'EUR'
+      currency: @account_currency
     )
     @account.create_page_and_fields
     @account.account_owner.invite!

@@ -11,7 +11,6 @@
 #  price_cents                      :integer          default(0)
 #  price_recurring_interval         :string
 #  price_without_tax_cents          :integer
-#  price_without_tax_currency       :string           default("EUR"), not null
 #  publication_status               :string           default("draft")
 #  ranking_percentage               :integer
 #  stripe_checkout_mode             :string           default("payment")

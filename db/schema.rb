@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_08_31_110305) do
+ActiveRecord::Schema.define(version: 2022_09_05_122007) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -489,13 +489,9 @@ ActiveRecord::Schema.define(version: 2022_08_31_110305) do
     t.bigint "stripe_event_id"
     t.string "stripe_checkout_session_id"
     t.integer "total_without_tax_cents", default: 0, null: false
-    t.string "total_without_tax_currency", default: "EUR", null: false
     t.integer "total_discount_cents", default: 0, null: false
-    t.string "total_discount_currency", default: "EUR", null: false
     t.integer "total_tax_cents", default: 0, null: false
-    t.string "total_tax_currency", default: "EUR", null: false
     t.integer "total_with_tax_and_discount_cents", default: 0, null: false
-    t.string "total_with_tax_and_discount_currency", default: "EUR", null: false
     t.index ["account_id"], name: "index_payment_transactions_on_account_id"
     t.index ["shop_id"], name: "index_payment_transactions_on_shop_id"
     t.index ["stripe_checkout_session_id"], name: "index_payment_transactions_on_stripe_checkout_session_id"
@@ -544,7 +540,6 @@ ActiveRecord::Schema.define(version: 2022_08_31_110305) do
     t.string "stripe_product_description"
     t.integer "ranking_percentage"
     t.integer "price_without_tax_cents"
-    t.string "price_without_tax_currency", default: "EUR", null: false
     t.string "stripe_payment_mode", default: "test"
     t.string "display_price_kind", default: "price_without_tax"
     t.string "stripe_test_product_id"

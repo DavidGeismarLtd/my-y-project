@@ -954,6 +954,7 @@ es:
     products:
       price:
         without_tax: sin impuestos
+        starting_from: Desde
       filters:
         checkout_types:
           payment: Clase
@@ -961,8 +962,6 @@ es:
           free: curso gratis
       date:
         starting_from: Comenzando el
-      price:
-        starting_from: Desde
       next_session_tag: 'Próxima sesión:'
       upcoming_tag: Próximamente
       index:
