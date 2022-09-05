@@ -1,0 +1,22 @@
+<% if product.should_display_session? %>
+  <%= render(
+    'organizations/rows/program/expand_sessions_caret',
+    product: product
+  ) %>
+<% elsif button_type == "enroll_button" && show_enroll_button %>
+  <%= render(
+      'organizations/rows/product/enroll_collaborators_button',
+      product: product,
+      learning_item: learning_item.open_for_registrations_session,
+      organization_id: params[:id]
+    ) %>
+<% elsif button_type == "buy_credit" %>
+  <%= render(
+      'organizations/rows/buy_product_button',
+      product: product,
+    ) %>
+<% elsif button_type == "coming_soon" %>
+  <span class='max-w-hello text-sm text-center justify-center upcoming-tag accent-tag'>
+    <%=   I18n.t('views.programs.upcoming_tag') %>
+  </span>
+<% end %>

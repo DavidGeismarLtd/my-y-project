@@ -18,7 +18,11 @@ module OrganizationHelper
     # si credit/or budget -> enroll_button
     # else buy_credits button
     if organization.can_spend_on_product(product)
-      'enroll_button'
+      return 'enroll_button' unless product.program
+
+      return 'enroll_button' if product.program.open_for_registrations_session
+
+      'coming_soon'
     else
       'buy_credit'
     end
