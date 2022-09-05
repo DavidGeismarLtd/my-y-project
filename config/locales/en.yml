@@ -217,14 +217,14 @@ en:
       total: Amount (in units)
       organization: Organization
     ticket:
-      sent_at: Envoyé le
+      sent_at: Sent at
       status: Status
       email: Email
       first_name: First name
       last_name: Last name
       message: Message
       company_name: Company name
-      phone_number: Tel
+      phone_number: Phone
       user: Client
       program: Program
       learners_count: How many people do you wish to train?
