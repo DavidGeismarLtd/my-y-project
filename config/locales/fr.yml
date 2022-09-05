@@ -209,8 +209,8 @@ fr:
       success_url_with_default: Url de succès (redirection après paiement)
       products: Produits associés
     app_style:
-      tag_background_color: Couleur de fond des tags (prix)
-      tag_text_color: Couleur du texte des tags (prix)
+      tag_background_color: Couleur de fond des tags (à venir)
+      tag_text_color: Couleur du texte des tags (à venir)
       callback_modal_background: Couleur de fond Popup contact
       base_text_color: Couleur de base texte
       text_color_on_gradient: Couleur de texte sur fond gradient (homepage, encart objectifs page formation)
