@@ -852,14 +852,15 @@ es:
           card: Tarjeta
         header:
           item:
-            designation: Désignation
-            quantity: Quantity
-            total_with_tax: Total (including tax)
-            total_without_tax: Total (excluding tax)
-          total_without_tax: Total (excluding tax)
-          total_discount: Discount
-          total_tax: Taxes
-          total_with_tax_and_discount: Total (including tax)
+            designation: Designacion
+            quantity: Cantidad
+            total_with_tax: Total (impuestos incluidos)
+            total_without_tax: Total (sin impuestos)
+          total_without_tax: Total (sin impuestos)
+          total_discount: Descuento
+          total_tax: Impuestos
+          total_with_tax: Total (impuestos incluidos)
+          total_with_tax_and_discount: Total (impuestos incluidos)
     privacy_policy: Política de privacidad
     thank_you:
       enterprise_space: Tablero del equipo

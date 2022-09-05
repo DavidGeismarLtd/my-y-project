@@ -872,6 +872,7 @@ fr:
           total_discount: Remise
           total_tax: Taxes
           total_without_tax: Total (HT)
+          total_with_tax: Total (TTC)
           total_with_tax_and_discount: Total (TTC)
     privacy_policy: Politique de confidentialité
     thank_you:

@@ -16,23 +16,19 @@ class PaymentTransactionDashboard < Administrate::BaseDashboard
     ),
     registrations: Field::HasMany,
     total_with_tax: Field::Number.with_options(
-      prefix: '€',
-      decimals: 2
-    ),
-    total_with_tax_and_discount: Field::Number.with_options(
-      prefix: '€',
+      prefix: MoneyRails.default_currency.symbol,
       decimals: 2
     ),
     total_without_tax: Field::Number.with_options(
-      prefix: '€',
+      prefix: MoneyRails.default_currency.symbol,
       decimals: 2
     ),
     total_tax: Field::Number.with_options(
-      prefix: '€',
+      prefix: MoneyRails.default_currency.symbol,
       decimals: 2
     ),
     total_discount: Field::Number.with_options(
-      prefix: '€',
+      prefix: MoneyRails.default_currency.symbol,
       decimals: 2
     ),
     invoice: Field::HasOne,
@@ -46,7 +42,6 @@ class PaymentTransactionDashboard < Administrate::BaseDashboard
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
     user
-    total_with_tax_and_discount
     total_with_tax
     total_without_tax
     total_tax
@@ -60,7 +55,6 @@ class PaymentTransactionDashboard < Administrate::BaseDashboard
     user
     invoice
     registrations
-    total_with_tax_and_discount
     total_with_tax
     total_without_tax
     total_tax

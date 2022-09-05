@@ -20,6 +20,31 @@ module Admin
       end
     end
 
+    def update
+      if params[:organization][:collaborators_file]
+        if import_collaborators_job.save
+          async_import_collaborators_job
+        else
+          return failed_upload_redirect
+        end
+      end
+      super()
+    end
+
+    def import_collaborators_job
+      @import_collaborators_job ||= current_user.import_jobs.build(
+        csv_file: params[:organization][:collaborators_file],
+        organization_id: params[:id]
+      )
+    end
+
+    def async_import_collaborators_job
+      Organizations::CsvCollaboratorsImportJob.perform_later(
+        import_collaborators_job.id,
+        params[:id]
+      )
+    end
+
     # Override this method to specify custom lookup behavior.
     # This will be used to set the resource for the `show`, `edit`, and `update`
     # actions.
@@ -48,6 +73,16 @@ module Admin
       Ticket.learners_counts.keys.map do |key|
         [I18n.t("activerecord.attributes.ticket.learners_counts.#{key}"), key]
       end
+    end
+
+    def failed_upload_redirect
+      redirect_to(
+        admin_edit_organization_path(params[:id]),
+        error: I18n.t(
+          'organizations_controller.upload_collaborators.error_message',
+          errors: import_job.errors.full_messages.join(', ')
+        )
+      )
     end
 
     private

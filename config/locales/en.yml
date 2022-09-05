@@ -737,6 +737,7 @@ en:
           total_without_tax: Total (excluding tax)
           total_discount: Discount
           total_tax: Taxes
+          total_with_tax: Total (including tax)
           total_with_tax_and_discount: Total (including tax)
     privacy_policy: Privacy policy
     thank_you:

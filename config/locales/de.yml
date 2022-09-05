@@ -849,14 +849,15 @@ de:
           card: Karte
         header:
           item:
-            designation: Désignation
-            quantity: Quantity
-            total_with_tax: Total (including tax)
-            total_without_tax: Total (excluding tax)
-          total_without_tax: Total (excluding tax)
+            designation: Bezeichnung
+            quantity: Menge
+            total_with_tax: Gesamt (einschließlich Steuern)
+            total_without_tax: Gesamt (ohne Steuern)
+          total_without_tax: Gesamt (ohne Steuern)
           total_discount: Discount
-          total_tax: Taxes
-          total_with_tax_and_discount: Total (including tax)
+          total_tax: Steuern
+          total_with_tax: Gesamt (einschließlich Steuern)
+          total_with_tax_and_discount: Gesamt (einschließlich Steuern)
     privacy_policy: Datenschutz-Bestimmungen
     thank_you:
       about_enterprise_training: Sie müssen nun zu Ihrem Geschäftsraum gehen, um Ihre Mitarbeiter den verschiedenen von Ihnen gekauften Schulungen zuzuweisen.

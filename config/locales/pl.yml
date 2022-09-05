@@ -838,14 +838,15 @@ pl:
           card: Karta
         header:
           item:
-            designation: Désignation
-            quantity: Quantity
-            total_with_tax: Total (including tax)
-            total_without_tax: Total (excluding tax)
-          total_without_tax: Total (excluding tax)
-          total_discount: Discount
-          total_tax: Taxes
-          total_with_tax_and_discount: Total (including tax)
+            designation: Przeznaczenie
+            quantity: Ilość
+            total_with_tax: Razem (w tym podatek)
+            total_without_tax: Razem (bez podatku)
+          total_without_tax: Razem (bez podatku)
+          total_discount: Zniżka
+          total_tax: Podatki
+          total_with_tax: Razem (w tym podatek)
+          total_with_tax_and_discount: Razem (w tym podatek)
     privacy_policy: Polityka prywatności
     thank_you:
       enterprise_space: Tablica rozdzielcza zespołu

@@ -66,7 +66,6 @@ class InvoiceCreationService < ApplicationService
       total_with_tax_cents: payment_transaction.total_with_tax_cents,
       total_tax_cents: payment_transaction.total_tax_cents,
       total_discount_cents: payment_transaction.total_discount_cents,
-      total_with_tax_and_discount_cents: payment_transaction.total_with_tax_and_discount_cents,
       currency: stripe_checkout_session['currency']
     }
   end
