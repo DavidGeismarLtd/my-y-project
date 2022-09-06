@@ -54,6 +54,6 @@ class GroupDashboard < Administrate::BaseDashboard
   # across all pages of the admin dashboard.
   #
   def display_resource(group)
-    "Group : #{group.name}"
+    "#{I18n.t('activerecord.models.group.one')}  : #{group.name}"
   end
 end

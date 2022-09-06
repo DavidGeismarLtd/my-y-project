@@ -13,7 +13,10 @@ class GroupItemDashboard < Administrate::BaseDashboard
     # cannot be made searchable ...
     item: Field::Polymorphic.with_options(
       classes: [Program, Organization],
-      order: "lms_data ->'name' ASC".arel_sql
+      order: {
+        program: 'lms_title ASC'.arel_sql,
+        organization: 'name ASC'.arel_sql
+      }
     ),
     group: Field::BelongsTo.with_options(
       searchable: false

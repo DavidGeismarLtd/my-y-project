@@ -10,11 +10,19 @@ Administrate::Field::Polymorphic.class_eval do
        end]
      end
   end
+
   def candidate_resources_for(klass)
     scope = options.try(:[], :scope).try(:[], klass.to_s.underscore.to_sym)
     return scope.call if scope
-
-    order ? klass.order(order) : klass.all
+    if order
+      if order.is_a?(Hash)
+        klass.order(order[klass.to_s.underscore.to_sym])
+      else
+        klass.order(order)
+      end
+    else
+      klass.all
+    end
   end
 end
 

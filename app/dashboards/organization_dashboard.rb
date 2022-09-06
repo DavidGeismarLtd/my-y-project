@@ -82,6 +82,6 @@ class OrganizationDashboard < Administrate::BaseDashboard
   # across all pages of the admin dashboard.
   #
   def display_resource(resource)
-    resource.name.to_s
+    "#{I18n.t('activerecord.models.organization.one')} : #{resource.name}"
   end
 end
