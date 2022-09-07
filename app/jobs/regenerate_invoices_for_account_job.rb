@@ -11,9 +11,9 @@ class RegenerateInvoicesForAccountJob < ApplicationJob
       transaction_locale = invoice.payment_transaction.stripe_checkout_session.try(:[], 'metadata').try(:[],
                                                                                                         'user_locale')
       locale = transaction_locale || account.default_locale
-      Mobility.with_locale locale do
-        PdfCreationService.call(invoice, 'invoices/show.html.erb')
-      end
+
+      I18n.locale = locale
+      PdfCreationService.call(invoice, 'invoices/show.html.erb')
     end
   end
 end
