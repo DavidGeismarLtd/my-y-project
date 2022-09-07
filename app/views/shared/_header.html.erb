@@ -64,7 +64,12 @@
           <% if current_user.present? %>
             <div class="ml-4 relative">
               <i class="fas fa-user text-2xl hover:bg-primary-as-text cursor-pointer py-2 dropdown" data-target-id="account-items"></i>
-              <%= render partial: 'shared/dropdown', locals: { partial_id: "account-items", items: account_items } %>
+              <%= render(
+                partial: 'shared/dropdown',
+                locals: {
+                  partial_id: "account-items",
+                  items: account_items
+                }) %>
             </div>
           <% else %>
             <%= link_to(
@@ -74,7 +79,7 @@
               ) if enterprise_features_available && current_tenant.name != "prestashop" %>
             <%= link_to(
                 I18n.t('menu.sign_up'),
-                new_user_registration_path,
+                sign_up_path,
                 class: 'rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary ml-4'
               ) %>
           <% end %>

@@ -98,4 +98,10 @@ module ApplicationHelper
   def devise_mapping
     @devise_mapping ||= Devise.mappings[:user]
   end
+
+  def sign_up_path
+    return select_account_path if enterprise_features_available
+
+    new_user_registration_path
+  end
 end

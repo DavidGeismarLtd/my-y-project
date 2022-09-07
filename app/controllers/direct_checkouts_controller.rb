@@ -9,7 +9,7 @@ class DirectCheckoutsController < ApplicationController
 
     case checkout.current_step
     when :sign_up
-      store_current_location_and_redirect_to_sign_up
+      store_current_location_and_redirect
     when :ready_to_checkout
       # checks if the session is full
       if current_learning_item.is_a?(Session) && !session_checkout_has_available_seats
@@ -29,8 +29,21 @@ class DirectCheckoutsController < ApplicationController
     redirect_to_stripe_checkout
   end
 
-  def store_current_location_and_redirect_to_sign_up
+  def store_current_location_and_redirect
     store_user_location!(checkout: checkout_params.first)
+    return redirect_to_select_account_type if current_tenant.has_enterprise_features
+
+    redirect_to_sign_up
+  end
+
+  def redirect_to_select_account_type
+    redirect_to select_account_path(
+      checkout_type: 'direct',
+      checkout: checkout_params.first
+    )
+  end
+
+  def redirect_to_sign_up
     redirect_to new_user_registration_path(
       checkout_type: 'direct',
       checkout: checkout_params.first

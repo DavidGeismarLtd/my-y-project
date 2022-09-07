@@ -1,50 +1,22 @@
 <% title 'Créer un compte' %>
-<div class="mx-auto w-full lg:w-500 p-8">
-  <div class='text-bold text-2xl py-8 border-black border-b-2 text-center'>
-    <% if params[:checkout_type] %>
-      <%= raw I18n.t('views.devise.registrations.new.title_checkout_started_html') %>
-    <% else %>
-      <%= I18n.t('views.devise.registrations.new.title') %>
+<div>
+  <div class="mx-auto w-full lg:w-500 p-8">
+    <div class='text-bold text-2xl py-8 border-black border-b-2 text-center'>
+      <% if params[:checkout_type] %>
+        <%= raw I18n.t('views.devise.registrations.new.title_checkout_started_html') %>
+      <% else %>
+        <%= I18n.t('views.devise.registrations.new.title') %>
+      <% end %>
+    </div>
+  </div>
+  <div>
+    <div class="mx-auto w-full lg:w-500 mb-4 px-8 md:px-0" id='new-customer' data-registration-target='learnerForm'>
+      <%= render 'new_customer' %>
+    </div>
+    <% if current_tenant.has_enterprise_features %>
+      <div class="shadow-xl hidden max-w-7xl mx-auto px-4 my-4 sm:px-6 lg:px-8" data-registration-target='teamForm'>
+        <%= render "organizations/form_and_editables", organization_form: @organization_form if enterprise_features_available %>
+      </div>
     <% end %>
   </div>
-</div>
-<div data-controller="registration">
-  <% if current_tenant.has_enterprise_features %>
-    <div class="mx-auto lg:w-500 px-8 md:px-0">
-      <div class='text-xl font-bold'><%= I18n.t('views.devise.registrations.new.account_type.label') %></div>
-      <ul class='list-disc'>
-        <li>
-          <label for="" class='text-lg'>
-            <%= raw I18n.t(
-              'views.devise.registrations.new.account_type.individual_learner'
-            ) %></label>
-          <%= radio_button_tag(
-              "account[type]",
-              "individual_learner",
-              true,
-              data: {
-                action: 'click->registration#showIndividualLearnerForm'
-              }) %>
-        </li>
-        <li>
-          <label for="" class='text-lg'><%= raw I18n.t('views.devise.registrations.new.account_type.team') %></label>
-          <%= radio_button_tag(
-              "account[type]",
-              "team",
-              false,
-              data: {
-                action: 'click->registration#showTeamForm'
-              }) %>
-        </li>
-      </ul>
-    </div>
-  <% end %>
-  <div class="mx-auto w-full lg:w-500 mb-4 px-8 md:px-0" id='new-customer' data-registration-target='learnerForm'>
-    <%= render 'new_customer' %>
-  </div>
-  <% if current_tenant.has_enterprise_features %>
-    <div class="shadow-xl hidden max-w-7xl mx-auto px-4 my-4 sm:px-6 lg:px-8" data-registration-target='teamForm'>
-      <%= render "organizations/form_and_editables", organization_form: @organization_form if enterprise_features_available %>
-    </div>
-  <% end %>
 </div>

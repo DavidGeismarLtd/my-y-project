@@ -258,6 +258,7 @@ en:
       yunoo_title: Question
       content: Answer
     program:
+      group_items: Associated groups
       best_seller_tag: Best seller tag
       short_description: Short description (Max 120 c)
       recommended_programs: Recommended programs
@@ -830,9 +831,9 @@ en:
       registrations:
         new:
           account_type:
-            label: Quel type de compte souhaitez vous créer ?
-            individual_learner: Compte individuel (pour vous formez vous-même)
-            team: Compte collectif (pour former votre équipe)
+            label: What type of account do you want to create?
+            individual_learner: Individual account (for you train yourself)
+            team: Collective account (to train your team)
           title_checkout_started_html: To complete your purchase, please <strong>Create an account</strong>
           title: Create an account
           first_name: First name
