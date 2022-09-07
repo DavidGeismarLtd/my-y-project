@@ -35,6 +35,15 @@
                                                     <%= I18n.t("views.organizations.index.table.header.organization_owner") %>
                                                   </th>
                                                   <th scope="col" class="sticky top-0 z-10 min-w-[12rem] py-3.5 pr-3 text-left text-sm font-semibold text-gray-900">
+                                                    <%= I18n.t("views.organizations.index.table.header.management_mode") %>
+                                                  </th>
+                                                  <th scope="col" class="sticky top-0 z-10 min-w-[12rem] py-3.5 pr-3 text-left text-sm font-semibold text-gray-900">
+                                                    <%= I18n.t("views.organizations.index.table.header.allow_buy_budget") %>
+                                                  </th>
+                                                  <th scope="col" class="sticky top-0 z-10 min-w-[12rem] py-3.5 pr-3 text-left text-sm font-semibold text-gray-900">
+                                                    <%= I18n.t("views.organizations.index.table.header.enable_collaborator_upload") %>
+                                                  </th>
+                                                  <th scope="col" class="sticky top-0 z-10 min-w-[12rem] py-3.5 pr-3 text-left text-sm font-semibold text-gray-900">
                                                     <%= I18n.t("views.organizations.index.table.header.action") %>
                                                   </th>
                                                 </tr>
@@ -49,6 +58,15 @@
                                                     </td>
                                                     <td>
                                                       <%= organization.organization_owner&.email %>
+                                                    </td>
+                                                    <td>
+                                                      <%= organization.management_mode %>
+                                                    </td>
+                                                    <td>
+                                                      <%= organization.allow_buy_budget %>
+                                                    </td>
+                                                    <td>
+                                                      <%= organization.enable_collaborator_upload %>
                                                     </td>
                                                     <td><%= link_to 'Administrate', organization_path(organization), class: 'text-blue-500' %></td>
                                                 </tr>

@@ -3,11 +3,11 @@
 # Table name: organizations
 #
 #  id                                     :bigint           not null, primary key
+#  allow_buy_budget                       :boolean          default(FALSE)
 #  create_collaborator_on_lms_from_import :boolean          default(FALSE)
-#  enable_budget_mode                     :boolean          default(FALSE)
 #  enable_collaborator_upload             :boolean          default(FALSE)
 #  learners_count                         :string
-#  manage_with_budget                     :boolean          default(FALSE)
+#  management_mode                        :string           default("buy")
 #  message                                :text
 #  name                                   :string
 #  phone                                  :string
@@ -23,6 +23,7 @@
 #
 class Organization < ApplicationRecord
   validates_uniqueness_of :name, allow_blank: false
+  validate :enable_buy_budget_if_budget_mode
   belongs_to :organization_owner, foreign_key: :organization_owner_id, class_name: 'OrganizationOwner',
                                   optional: true
   has_many :organization_managers
@@ -41,6 +42,7 @@ class Organization < ApplicationRecord
   accepts_nested_attributes_for :organization_owner
   belongs_to :account
   acts_as_tenant(:account)
+  enum management_mode: { budget: 'budget', buy: 'buy' }, _prefix: :management_mode
   enum learners_count: { one: 'one', two_to_ten: 'two_to_ten', eleven_to_one_hundred: 'eleven_to_one_hundred',
                          more_than_one_hundred: 'more_than_one_hundred' }
 
@@ -86,6 +88,23 @@ class Organization < ApplicationRecord
 
   def organization_owner_email
     organization_owner&.email
+  end
+
+  def self.present_management_modes
+    management_modes.map do |k, _v|
+      Translator.new(k) do |k|
+        I18n.t "activerecord.attributes.organization.management_modes.#{k}"
+      end
+    end
+  end
+
+  def enable_buy_budget_if_budget_mode
+    if allow_buy_budget && management_mode_buy?
+      errors.add(
+        :allow_buy_budget,
+        'You can only allow organization to buy budget if you are in "budget" management mode'
+      )
+    end
   end
 
   # def organization_accesses

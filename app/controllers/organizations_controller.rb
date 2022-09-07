@@ -2,7 +2,12 @@ class OrganizationsController < ApplicationController
   include Organizations::RegisterCollaboratorJobs
   include CheckoutSupport
   after_action :verify_authorized
-  helper_method :organization, :product_credit_counts, :page, :editables, :products_published_in_current_locale
+  helper_method(
+    :organization,
+    :product_credit_counts,
+    :page, :editables,
+    :products_published_in_current_locale
+  )
 
   def new
     @organization_form = OrganizationForm.new
@@ -94,9 +99,8 @@ class OrganizationsController < ApplicationController
   end
 
   def product_credit_counts
-    @product_credit_counts ||= Product
+    @product_credit_counts ||= products_published_in_current_locale
                                .includes(:organization_credits)
-                               .published_in_current_locale
                                .each_with_object({}) do |product, hash|
       hash[product] = product
                       .organization_credits

@@ -68,11 +68,21 @@ class ProductDecorator < Draper::Decorator
       return go_to_organization_dashboard_cta(klasses)
     end
 
-    return business_manager_cta(klasses, html_id) if h.current_user&.organization_manager?
+    if h.current_user&.organization_manager? && h.current_user.organization.management_mode_buy?
+      return organization_cta(klasses,
+                              html_id)
+    end
 
-    return program_session_selectable_cta(current_cart_has_product, klasses) if program&.selectable?
+    if program&.selectable? && nil_current_user_or_customer?
+      return program_session_selectable_cta(current_cart_has_product,
+                                            klasses)
+    end
 
-    buy_cta(klasses, html_id)
+    buy_cta(klasses, html_id) if nil_current_user_or_customer?
+  end
+
+  def nil_current_user_or_customer?
+    h.current_user.nil? || h.current_user.customer?
   end
 
   def program_upcoming_cta
@@ -111,7 +121,7 @@ class ProductDecorator < Draper::Decorator
     end
   end
 
-  def business_manager_cta(klasses, html_id)
+  def organization_cta(klasses, html_id)
     h.content_tag :div, class: 'text-center' do
       h.link_to(
         I18n.t('views.products.show.buy_for_collaborators'),

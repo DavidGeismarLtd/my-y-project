@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_09_05_122007) do
+ActiveRecord::Schema.define(version: 2022_09_07_141411) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -422,10 +422,10 @@ ActiveRecord::Schema.define(version: 2022_09_05_122007) do
     t.text "message"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.boolean "manage_with_budget", default: false
     t.boolean "create_collaborator_on_lms_from_import", default: false
-    t.boolean "enable_budget_mode", default: false
+    t.boolean "allow_buy_budget", default: false
     t.boolean "enable_collaborator_upload", default: false
+    t.string "management_mode", default: "buy"
     t.index ["account_id"], name: "index_organizations_on_account_id"
     t.index ["organization_owner_id"], name: "index_organizations_on_organization_owner_id"
   end

@@ -188,8 +188,12 @@ fr:
       organization: Organisation
       organization_owner: Propriétaire du compte
     organization:
+      management_modes:
+        budget: au budget
+        buy: à l'achat
+      management_mode: Mode de management
       create_collaborator_on_lms_from_import: Création du collaborateur sur le LMS au moment de l'import
-      enable_budget_mode: Autoriser l'achat de budget de formation
+      allow_buy_budget: Autoriser l'achat de budget de formation
       enable_collaborator_upload: Autoriser l'upload de collaborateurs
       name: Nom de l'organisation
       learners_count: Nombre d'apprenant
@@ -778,10 +782,13 @@ fr:
         title: Vos Organisations
         table:
           header:
+            allow_buy_budget: Achat budget
+            enable_collaborator_upload: Upload collaborateurs (csv)
             organization: Organisation
             learners_count: Nombre d'apprenants
             organization_owner: Responsable
             action: Action
+            management_mode: Mode de management
       collaborator_list:
         title: Collaborateurs éligibles à cette formation
       show:

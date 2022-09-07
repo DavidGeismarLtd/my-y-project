@@ -1,18 +1,33 @@
 <% show_enroll_button = true if local_assigns[:show_enroll_button].nil? %>
 <% form = false if local_assigns[:form].nil? %>
 <% collaborator = nil if local_assigns[:collaborator].nil? %>
+<% credit_count = nil if local_assigns[:collaborator].nil? %>
 
 <!-- accessible products -->
-
-<% product_credit_counts.each do |product, credit_count| %>
-  <%= render(
-      "/organizations/rows/#{product.learning_item_type.underscore}",
-      product: product,
-      learning_item: product.learning_item,
-      credit_count: credit_count,
-      show_enroll_button: show_enroll_button,
-      form: form,
-      button_type: row_button_type(organization, product),
-      collaborator: collaborator
-    ) %>
+<% if organization.management_mode_buy? %>
+  <% product_credit_counts.each do |product, credit_count| %>
+    <%= render(
+        "/organizations/rows/#{product.learning_item_type.underscore}",
+        product: product,
+        learning_item: product.learning_item,
+        credit_count: credit_count,
+        show_enroll_button: show_enroll_button,
+        form: form,
+        button_type: row_button_type(organization, product),
+        collaborator: collaborator
+      ) %>
+  <% end %>
+<% elsif organization.management_mode_budget? %>
+  <% products_published_in_current_locale.each do |product| %>
+    <%= render(
+        "/organizations/rows/#{product.learning_item_type.underscore}",
+        product: product,
+        learning_item: product.learning_item,
+        credit_count: credit_count,
+        show_enroll_button: show_enroll_button,
+        form: form,
+        button_type: row_button_type(organization, product),
+        collaborator: collaborator
+      ) %>
+  <% end %>
 <% end %>

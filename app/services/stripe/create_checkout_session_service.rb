@@ -60,7 +60,7 @@ module Stripe
     def base_stripe_params
       {
         billing_address_collection: 'required',
-        payment_method_types: %w[card sepa_debit],
+        payment_method_types: payment_method_types,
         line_items: stripe_line_items,
         mode: stripe_checkout_mode,
         success_url: success_url_with_default,
@@ -83,6 +83,12 @@ module Stripe
           application_fee_percent: 7.5
         }
       }
+    end
+
+    def payment_method_types
+      return %w[card sepa_debit] if shop.currency.downcase == 'eur'
+
+      %w[card]
     end
 
     def payment_params

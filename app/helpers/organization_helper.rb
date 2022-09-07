@@ -23,7 +23,7 @@ module OrganizationHelper
       return 'enroll_button' if product.program.open_for_registrations_session
 
       'coming_soon'
-    else
+    elsif organization.management_mode_buy?
       'buy_credit'
     end
   end

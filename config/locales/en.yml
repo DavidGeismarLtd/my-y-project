@@ -137,13 +137,17 @@ en:
       organization: Organisation
       organization_owner: Propriétaire du compte
     organization:
+      management_modes:
+        budget: au budget
+        buy: à l'achat
+      management_mode: Management Mode
       create_collaborator_on_lms_from_import: Creation of collaborator on LMS during import (or create)
       name: Name of the organization
       learners_count: Number of learners
       last_name: Manager's last name
       first_name: Manager's first name
       email: Manager email
-      enable_budget_mode: Enable budget mode
+      allow_buy_budget: Enable budget mode
       enable_collaborator_upload: Enable collaborators upload
     grouped_organization_credit:
       product: Product
@@ -520,6 +524,9 @@ en:
       mobility_string_translation:
         one: Translation
         other: Translations
+      organization:
+        one: Organization
+        other: Organizations
     attributes:
        <<: *commons
   menu:
@@ -644,10 +651,13 @@ en:
         title: Organizations
         table:
           header:
+            allow_buy_budget: Buy budget
+            enable_collaborator_upload: Upload collaborators (csv)
             organization: Organization
             learners_count: Learner count
             organization_owner: Manager
             action: Action
+            management_mode: Management mode
       collaborator_list:
         title: Employees eligible for this training
       show:
