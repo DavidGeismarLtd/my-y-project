@@ -14,33 +14,30 @@ class OrganizationPolicy < EnterpriseFeaturesPolicy
     super() && @user.admin?
   end
 
+  def enrollment_recap?
+    super() && user_admin_or_owns_organization?
+  end
+
   def upload_list?
-    super() && (@user.admin? ||
-      (@user.organization_owner? && @user.organization == record)
-               )
+    super() && user_admin_or_owns_organization?
   end
 
   def register_collaborator_to_learning_items?
-    super() && (@user.admin? ||
-      (@user.organization_owner? && @user.organization == record)
-               )
+    super() && user_admin_or_owns_organization?
   end
 
   def register_collaborators_to_learning_item?
-    super() && (@user.admin? ||
-      (@user.organization_owner? && @user.organization == record))
+    super() && user_admin_or_owns_organization?
   end
 
   def show?
     (
-      super() && (@user.admin? ||
-      (@user.organization_owner? && @user.organization == record))
+      super() && user_admin_or_owns_organization?
     ) || @user.nil?
   end
 
   def add_budget?
-    super() && (@user.admin? ||
-      (@user.organization_owner? && @user.organization == record))
+    super() && user_admin_or_owns_organization?
   end
 
   def index?

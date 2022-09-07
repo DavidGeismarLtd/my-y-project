@@ -36,6 +36,22 @@ class OrganizationsController < ApplicationController
       )
   end
 
+  def enrollment_recap
+    authorize organization
+    respond_to do |format|
+      format.js { render 'enrollment_confirmation_step.js.erb' }
+    end
+    # if organization.management_mode_budget?
+    #   CheckExpectedBudgetExpenditureService.call(
+    #     collaborators: collaborators,
+    #     product: product
+    #   )
+    # else
+    # end
+    # collaborators
+    # product
+  end
+
   def editable_fields
     @editable_fields ||= page
                          .editable_fields
