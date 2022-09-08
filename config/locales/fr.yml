@@ -846,7 +846,9 @@ fr:
       enroll_collaborators:
         no_assignable_collaborators: Vous n'avez pas de collaborateurs éligibles à cette formation
         title: Inscrire vos collaborateurs à un cours
-        subtitle: Veuillez sélectionner les collaboraeurs que vous souhaitez inscrire à ce cours
+        subtitle:
+          step_one: "<span class='text-black font-bold'>Etape 1</span> : Sélectionner vos collaborateurs que vous souhaitez inscrire à ce cours"
+          step_two: "<span class='text-black font-bold'>Etape 2</span> : Confirmer les inscriptions"
         submit: Valider
     price_recurring_interval:
       short:

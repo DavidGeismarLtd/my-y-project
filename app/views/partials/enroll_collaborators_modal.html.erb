@@ -5,7 +5,7 @@
   <%= render(
       'modal_header',
       title: I18n.t('views.modal.enroll_collaborators.title'),
-      subtitle: I18n.t('views.modal.enroll_collaborators.title')
+      subtitle: raw(I18n.t('views.modal.enroll_collaborators.subtitle.step_one'))
     ) %>
    <!-- Modal form -->
   <%= form_with(
@@ -54,10 +54,8 @@
       <!-- Modal footer -->
       <%= render(
         'modal_footer',
-         form: form,
-         confirm: I18n.t(
-          'views.partials.enroll_collaborators_modal.confirm'
-         )
-        ) %>
+        form: form,
+        show_submit_button: collaborators.present?
+      ) %>
   <% end %>
 </div>

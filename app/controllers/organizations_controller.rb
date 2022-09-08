@@ -36,8 +36,15 @@ class OrganizationsController < ApplicationController
       )
   end
 
+  # https://dev.to/mirmayne/live-query-render-with-rails-6-and-stimulus-js-1n8p
   def enrollment_recap
     authorize organization
+    @expected_collaborators_enrolled = Collaborator.where(id: params[:collaborator_ids])
+    @product = Product.find(params[:product_id]).decorate
+    @learning_item = GlobalID::Locator.locate(params[:learning_item_global_id])
+    if organization.management_mode_budget?
+      @expected_budget_expenditure = @expected_collaborators_enrolled.count * @product.price_without_tax_cents
+    end
     respond_to do |format|
       format.js { render 'enrollment_confirmation_step.js.erb' }
     end
