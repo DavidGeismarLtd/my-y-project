@@ -138,8 +138,8 @@ en:
       organization_owner: Propriétaire du compte
     organization:
       management_modes:
-        budget: au budget
-        buy: à l'achat
+        budget: Budget
+        buy: Sale
       management_mode: Management Mode
       create_collaborator_on_lms_from_import: Creation of collaborator on LMS during import (or create)
       name: Name of the organization

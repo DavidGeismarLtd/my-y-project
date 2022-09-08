@@ -29,11 +29,15 @@ module Lms
     end
 
     def add_custom_fields_on_lms(lms_attributes = {})
-      lms_client.add_custom_field_value(
-        lms_attributes[:collection] || 'users',
-        lms_attributes[:target_id] || learning_360_id,
-        lms_attributes[:values]
-      )
+      # HACK: until I understand the fucking problem
+      # with 360learning api
+      (lms_attributes[:values] || []).each do |custom_field|
+        lms_client.add_custom_field_value(
+          lms_attributes[:collection] || 'users',
+          lms_attributes[:target_id] || learning_360_id,
+          [custom_field]
+        )
+      end
     end
 
     def update_on_lms(lms_attributes = {})

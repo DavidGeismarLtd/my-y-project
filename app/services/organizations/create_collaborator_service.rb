@@ -26,10 +26,11 @@ module Organizations
       label
     ].freeze
 
-    attr_accessor :organization, :raw_data
+    attr_accessor :organization, :raw_data, :account
 
     def initialize(organization, raw_data)
       self.organization = organization
+      self.account = organization.account
       self.raw_data = raw_data
       super()
     end
@@ -52,7 +53,7 @@ module Organizations
     end
 
     def update_collaborator_details_on_lms!
-      # setting automatic deletion
+      # setting automatic automatic_deletion
       update_automatic_deletion_on_lms if raw_data['automatic_deletion']
       # custom fields
       create_user_custom_fields_on_lms if valid_custom_fields_lms_params.present?
@@ -142,6 +143,7 @@ module Organizations
     def valid_custom_fields_lms_params
       custom_fields.map do |key, value|
         custom_field = CustomField.find_by(
+          account_id: account.id,
           name: key
         )
         next unless custom_field
