@@ -1,4 +1,5 @@
 <!-- Modal content -->
+<!-- https://kwd.io/2020/04/27/implementing-wizards-with-stimulusreflex/ -->
 <div class="relative bg-white rounded-lg shadow dark:bg-gray-700">
   <!-- Modal header -->
   <%= render(
@@ -8,6 +9,19 @@
         I18n.t('views.modal.enroll_collaborators.subtitle.step_two')
       )
     ) %>
+    <div class="">
+      <i class=' text-md cursor-pointer fas fa-chevron-left'></i>
+      retour à l'étape 1
+    </div>
+    <% if @expected_budget_expenditure %>
+      <div class='p-5 bg-gray-100'>
+        <svg class="flex-shrink-0 -mt-0.5 mr-2 h-6 w-6 text-blue-gray-200" x-description="Heroicon name: outline/cash" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z">
+            </path>
+        </svg>
+        you are about to spend a total of <span class="truncate"><%= humanized_money_with_symbol(@expected_budget_expenditure) %></span>
+      </div>
+    <% end %>
    <!-- Modal form -->
   <%= form_with(
       url:  organization_register_collaborators_to_learning_item_path(
@@ -19,8 +33,6 @@
         value: learning_item.to_global_id.to_s) %>
       <%# form.hidden_field "product_id", value: product.id %>
       <!-- Modal body -->
-      <p>you are about to spend a total of <%= humanized_money_with_symbol(@expected_budget_expenditure) %></p>
-
       <div class="px-6">
           <div class="w-full">
               <div class="-my-2 -mx-4 overflow-x-auto sm:-mx-6 lg:-mx-8">
