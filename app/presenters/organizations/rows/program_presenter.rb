@@ -7,16 +7,18 @@ module Organizations
         :collaborator,
         :product,
         :credit_count,
-        :button_type
+        :button_type,
+        :organization
       )
 
-      def initialize(learning_item:, form:, collaborator:, product:, credit_count:, button_type:)
+      def initialize(learning_item:, form:, collaborator:, product:, credit_count:, button_type:, organization:)
         self.learning_item = learning_item
         self.form = form
         self.collaborator = collaborator
         self.product = product
         self.credit_count = credit_count
         self.button_type = button_type
+        self.organization = organization
       end
 
       def tr_class
@@ -25,6 +27,10 @@ module Organizations
 
       def check_box_value
         "#{learning_item.open_for_registrations_session.to_global_id}-#{product.id}"
+      end
+
+      def can_be_selected?
+        form && organization.can_spend_on_product(product) && learning_item.open_for_registrations_session
       end
 
       def tr_data_attributes

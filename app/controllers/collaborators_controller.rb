@@ -2,9 +2,10 @@ class CollaboratorsController < ApplicationController
   def create
     add_collaborator_to_organization!
     flash[:success] = I18n.t('collaborators_controller.create.success')
-  rescue StandardError
+  rescue StandardError => e
     flash[:error] = I18n.t('collaborators_controller.create.failure')
   ensure
+    Sentry.capture_exception(e)
     redirect_to organization_path(params[:organization_id])
   end
 

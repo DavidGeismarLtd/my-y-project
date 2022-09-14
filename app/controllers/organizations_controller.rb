@@ -1,12 +1,11 @@
 class OrganizationsController < ApplicationController
   include Organizations::RegisterCollaboratorJobs
+  include Organizations::ProductSupport
   include CheckoutSupport
   after_action :verify_authorized
   helper_method(
     :organization,
-    :product_credit_counts,
-    :page, :editables,
-    :products_published_in_current_locale
+    :page, :editables
   )
 
   def new
@@ -34,29 +33,6 @@ class OrganizationsController < ApplicationController
       EditableFieldsCollection.new(
         value: editable_fields
       )
-  end
-
-  # https://dev.to/mirmayne/live-query-render-with-rails-6-and-stimulus-js-1n8p
-  def enrollment_recap
-    authorize organization
-    @expected_collaborators_enrolled = Collaborator.where(id: params[:collaborator_ids])
-    @product = Product.find(params[:product_id]).decorate
-    @learning_item = GlobalID::Locator.locate(params[:learning_item_global_id])
-    if organization.management_mode_budget?
-      @expected_budget_expenditure = @expected_collaborators_enrolled.count * @product.price_without_tax_cents
-    end
-    respond_to do |format|
-      format.js { render 'enrollment_confirmation_step.js.erb' }
-    end
-    # if organization.management_mode_budget?
-    #   CheckExpectedBudgetExpenditureService.call(
-    #     collaborators: collaborators,
-    #     product: product
-    #   )
-    # else
-    # end
-    # collaborators
-    # product
   end
 
   def editable_fields
@@ -87,24 +63,6 @@ class OrganizationsController < ApplicationController
     )
   end
 
-  def register_collaborator_to_learning_items
-    authorize organization
-    register_collaborator_to_learning_item_job
-    redirect_to(
-      organization_path(params[:organization_id]),
-      notice: I18n.t('organizations_controller.register_collaborator_to_learning_items.notice_message')
-    )
-  end
-
-  def register_collaborators_to_learning_item
-    authorize organization
-    register_collaborators_to_learning_item_job
-    redirect_to(
-      organization_path(params[:organization_id]),
-      notice: I18n.t('organizations_controller.register_collaborators_to_learning_item.notice_message')
-    )
-  end
-
   def index
     authorize :organization, :index?
     @organizations = policy_scope(Organization)
@@ -116,23 +74,6 @@ class OrganizationsController < ApplicationController
   end
 
   private
-
-  def products_published_in_current_locale
-    @products_published_in_current_locale ||= Product.published_in_current_locale
-  end
-
-  def product_credit_counts
-    @product_credit_counts ||= products_published_in_current_locale
-                               .includes(:organization_credits)
-                               .each_with_object({}) do |product, hash|
-      hash[product] = product
-                      .organization_credits
-                      .where(
-                        organization_id: organization.id,
-                        status: 'valid'
-                      ).count
-    end
-  end
 
   def stripe_session
     Organizations::CreateStripeCheckoutSessionForBudgetSupplementService.call(

@@ -29,7 +29,7 @@
                   data-modal-param-collaborator-id="<%= collaborator.id %>"
                   data-modal-target-id="enroll-collaborator-to-learning-items-modal"
                   data-modal-param-organization-id="<%= params[:id] %>"
-                  data-modal-remote-url="/partials/enroll-collaborator-to-learning-items-modal"
+                  data-modal-remote-url=<%= organization_enroll_collaborator_wizard_select_learning_items_path(organization) %>
                 >
                   <%= I18n.t('views.organizations.show.tab.collaborators.table.line.register') %>
                 </a>

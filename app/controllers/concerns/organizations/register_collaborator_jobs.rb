@@ -3,7 +3,6 @@ module Organizations
     extend ActiveSupport::Concern
     def register_collaborator_to_learning_items_params
       params
-        .require(:register_collaborator_to_learning_items)
         .permit(
           :collaborator_id,
           learning_item_global_product_ids: []
@@ -12,7 +11,6 @@ module Organizations
 
     def register_collaborator_params
       params
-        .require(:register_collaborators_to_learning_item)
         .permit(
           :learning_item_global_id,
           :product_id,

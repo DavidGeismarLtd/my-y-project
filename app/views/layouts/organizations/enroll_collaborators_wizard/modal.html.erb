@@ -1,0 +1,11 @@
+<div style='max-height: 90%' data-controller='enroll-collaborators' class="container overflow-y-auto relative bg-white rounded-lg shadow dark:bg-gray-700" id="enroll_collaborators_modal">
+  <%= render(
+      'organizations/shared/modal_header',
+      title: I18n.t('views.modal.enroll_collaborator_to_learning_items.title'),
+      subtitle: I18n.t('views.modal.enroll_collaborator_to_learning_items.title')
+    ) %>
+    <%= render 'organizations/shared/step_bar', steps: %i(select_learning_items validate_assignations success) %>
+  <div data-target='enroll-collaborators.content'>
+    <%= yield %>
+  </div>
+</div>

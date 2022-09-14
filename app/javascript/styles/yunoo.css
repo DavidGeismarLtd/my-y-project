@@ -36,9 +36,9 @@
   --swiper-theme-color: #ce0166;
 }
 
-ul, ol {
+/* ul, ol {
   @apply ml-8;
-}
+} */
 
 ol > li {
   list-style-type: decimal;

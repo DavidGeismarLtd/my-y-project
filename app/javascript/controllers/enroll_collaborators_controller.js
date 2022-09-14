@@ -1,11 +1,11 @@
 import { Controller } from '@hotwired/stimulus';
 export default class extends Controller {
   static targets = [
-    'steps'
-    'finalStep',
-    'confirmExpectedTransactionStep',
-    'selectCollaboratorsForm'
     'selectCollaboratorsStep',
+    'confirmExpectedTransactionStep',
+    'finalStep',
+    'selectCollaboratorsForm',
+    'content',
     'submitButton',
     'form',
     'collaboratorCheckboxes'
@@ -19,41 +19,54 @@ export default class extends Controller {
 
   static values = { currentStep: String, default: 'selectCollaboratorsStep' }
 
-  selectCollaboratorSubmit(){
-    Rails.fire(this.selectCollaboratorsFormTarget, 'submit')
+  validate(event) {
+    var formData = Object.fromEntries(new FormData(this.selectCollaboratorsFormTarget).entries());
+    let collaboratorIds = formData['collaborator_ids[]']
+    let learningItemGlobalProductIds = formData['learning_item_global_product_ids[]']
+    if (collaboratorIds || learningItemGlobalProductIds) {
+      this.submitButtonTarget.classList.add('btn-active-primary')
+      this.submitButtonTarget.classList.remove('btn-disabled')
+      this.submitButtonTarget.disabled = false
+    } else {
+      this.submitButtonTarget.classList.remove('btn-active-primary')
+      this.submitButtonTarget.classList.add('btn-disabled')
+      this.submitButtonTarget.disabled = true
+    }
   }
 
-  resultSelectCollaborator(event){
+  resultSelectCollaborators(event){
     // event is ajax success
-    const response = event.detail[0].body.innerHTML
-    if (response.length > 0) {
-      this.currentStepValue = 'confirmExpectedTransactionStep'
-      return this.displayTarget.innerHTML = data
+    const [, , xhr] = event.detail;
+    if (xhr.response.length > 0) {
+      this.confirmExpectedTransactionStepTarget.classList.remove('border-gray-200')
+      this.confirmExpectedTransactionStepTarget.classList.add('border-indigo-600')
+      this.confirmExpectedTransactionStepTarget.classList.remove('text-gray-500')
+      this.confirmExpectedTransactionStepTarget.classList.add('text-indigo-800')
+      return this.contentTarget.innerHTML = xhr.response
     }
 
     this.resultTarget.innerHTML = '<p>No matching results found</p>'
   }
 
-  errorSelectCollaborator(event) {
-    // handle ajax error
+  errorSelectCollaborators(event) {
+    const [, , xhr] = event.detail;
+    if (xhr.status == 402){
+
+      return alert("You don't have enough credit to perform that operation" )
+    }
   }
 
   resultSubmitRegistrations(event){
     // event is ajax success
-    const response = event.detail[0].body.innerHTML
-    if (response.length > 0) {
-      this.currentStepValue = 'finalStep'
-      return this.displayTarget.innerHTML = data
+    const [, , xhr] = event.detail;
+    if (xhr.response.length > 0) {
+      this.finalStepTarget.classList.remove('border-gray-200')
+      this.finalStepTarget.classList.add('border-indigo-600')
+      this.finalStepTarget.classList.remove('text-gray-500')
+      this.finalStepTarget.classList.add('text-indigo-800')
+      return this.contentTarget.innerHTML = xhr.response
     }
 
     this.resultTarget.innerHTML = '<p>No matching results found</p>'
-  }
-
-  highlightCurrentStep {
-    // remove active class from other steps
-    // adds active class to currentStep
-    this.send(`${this.currentStepValue}Target`).addClass('active')
-
-    // should highlight the curren step
   }
 }

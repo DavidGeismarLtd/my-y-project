@@ -1,0 +1,36 @@
+<!-- Modal form -->
+<%= form_with(
+   html: {
+     data: {
+       type: "html",
+       target: 'enroll-collaborators.registerCollaboratorsForm',
+       action: "ajax:success->enroll-collaborators#resultSubmitRegistrations",
+     }
+   },
+   url: organization_enroll_collaborators_wizard_register_to_learning_item_path(
+     organization
+   )
+ )  do |form| %>
+   <%= form.hidden_field(
+     "learning_item_global_id",
+     value: learning_item.to_global_id.to_s) %>
+   <%= form.hidden_field "product_id", value: product.id %>
+   <% collaborators.each do |collaborator| %>
+    <%= form.hidden_field :collaborator_ids, multiple: true, value: collaborator.id %>
+   <% end %>
+
+  <div class='text-green-500 px-6 py-2'>The following collaborators will be enrolled</div>
+  <%= render(
+    partial: 'expected_assignations_rows',
+    layout: 'layouts/organizations/recap_table',
+    collaborators: collaborators,
+  )%>
+  <!-- Modal footer -->
+  <%= render(
+     'organizations/shared/modal_footer',
+      form: form,
+      confirm: I18n.t(
+       'views.partials.enroll_collaborators_modal.confirm'
+      )
+     ) %>
+<% end %>

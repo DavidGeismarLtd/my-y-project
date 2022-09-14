@@ -3,7 +3,13 @@
       <% if form && organization.can_spend_on_product(product)%>
         <%= form.check_box(
           :learning_item_global_product_ids,
-          { multiple: true, class: "h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500"},
+          {
+            multiple: true,
+            class: "h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500",
+            data: {
+              action: "change->enroll-collaborator#validate"
+            }
+          },
           "#{program_session.to_global_id}-#{product.id}",
           nil) %>
       <% end %>
@@ -11,9 +17,9 @@
     </div>
     <%= render 'organizations/rows/session/arguments', program_session: program_session %>
     <div class="flex items-center text-sm text-gray-500">
-      <%= render 'organizations/rows/collaborators_enrolled', learning_item: program_session, organization: @organization %>
+      <%= render 'organizations/rows/collaborators_enrolled', learning_item: program_session, organization: organization %>
     </div>
-    <% if button_type == 'enroll_button' %>
+    <% if button_type == 'enroll_button' && show_enroll_button %>
       <div class="ml-auto py-3.5 pl-3 text-right">
         <%= render(
             'organizations/rows/product/enroll_collaborators_button',

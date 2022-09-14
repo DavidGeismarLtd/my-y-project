@@ -1,4 +1,5 @@
-<!-- Modal header -->
+<% subtitle = false if local_assigns[:subtitle].nil? %>
+
 <div class="w-full">
   <div class="flex justify-between items-start p-5 rounded-t">
     <div class="w-full-0">
@@ -6,10 +7,12 @@
         class="text-lg font-semibold text-gray-900 lg:text-2xl dark:text-white">
         <%= title %>
       </h3>
-      <p
-        class="text-base leading-relaxed text-gray-500 dark:text-gray-400 mt-1">
-        <%= subtitle %>
-      </p>
+      <% if subtitle %>
+        <p
+          class="text-base leading-relaxed text-gray-500 dark:text-gray-400 mt-1">
+          <%= subtitle %>
+        </p>
+      <% end %>
     </div>
     <i class="fas fa-times text-lg close-modal cursor-pointer"></i>
   </div>
