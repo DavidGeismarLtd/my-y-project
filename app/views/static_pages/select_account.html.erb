@@ -1,18 +1,22 @@
 <% title 'Sélectionner un compte' %>
 
 <div class="h-full">
-  <div class="flex flex-col mx-auto w-full lg:max-w-2xl pt-24">
-    <%= link_to new_user_registration_path(
-      checkout_type: params[:checkout_type],
-      checkout: params[:checkout]&.to_unsafe_h
-    ) do %>
-      <div class="cursor-pointer text-2xl text-bold border-b-4 border-black pb-8 flex justify-between hover:underline">
+  <div class="flex flex-col mx-auto w-full lg:max-w-2xl py-24 px-2 md:px-0">
+    <%= link_to(
+        new_user_registration_path(
+          checkout_type: params[:checkout_type],
+          checkout: params[:checkout]&.to_unsafe_h,
+        ),
+        class: 'hover:bg-gray-100') do %>
+      <div class="cursor-pointer text-xl md:text-2xl text-bold border-b-4 border-black pb-8 flex justify-between">
         <div class="">
           <%= raw I18n.t(
             'views.devise.registrations.new.account_type.individual_learner'
           ) %>
-          <p class='text-lg text-gray-500'>
-            Le compte individuel vous permet d'acheter des formations pour vous former vous même.
+          <p class='text-sm text-gray-500'>
+            <%= I18n.t(
+              'views.select_account.individual_account.description'
+            ) %>
           </p>
         </div>
         <div>
@@ -20,29 +24,39 @@
         </div>
       </div>
     <% end %>
-    <%= link_to new_organization_path(
-      checkout_type: params[:checkout_type],
-      checkout: params[:checkout]&.to_unsafe_h
-    ) do %>
-      <div class="cursor-pointer mt-8 text-2xl text-bold border-b-4 border-black pb-8 flex justify-between hover:underline">
+    <%= link_to(
+      new_organization_path(
+        checkout_type: params[:checkout_type],
+        checkout: params[:checkout]&.to_unsafe_h,
+      ),
+      class: 'hover:bg-gray-100') do %>
+      <div class="cursor-pointer mt-8 text-xl md:text-2xl text-bold border-b-4 border-black pb-8 flex justify-between">
         <div class="">
           <%= raw I18n.t('views.devise.registrations.new.account_type.team') %>
-          <p class='text-lg text-gray-500'>
-            Le compte collectif vous permet d'acheter des formations pour former votre équipe !
+          <p class='text-sm text-gray-500 mt-2'>
+            <%= raw I18n.t(
+              'views.select_account.team_account.description'
+            ) %>
           </p>
         </div>
-        <div class="">
+        <div>
           <i class="fas fa-arrow-right"></i>
         </div>
       </div>
     <% end %>
 
-    <%= link_to new_session_path(resource_name, checkout_type: params[:checkout_type], checkout: params[:checkout]&.to_unsafe_h) do %>
-      <div class="hover:underline cursor-pointer mt-8 text-2xl text-bold border-b-4 border-black pb-8 flex justify-between">
-        <div class="">
-          <%= I18n.t('views.devise.shared.links.already_client') %>, Se connecter
+    <%= link_to(
+        new_session_path(
+          resource_name,
+          checkout_type: params[:checkout_type],
+          checkout: params[:checkout]&.to_unsafe_h,
+          ),
+        class: 'hover:bg-gray-100') do %>
+      <div class="cursor-pointer mt-8 text-xl md:text-2xl text-bold border-b-4 border-black pb-8 flex justify-between">
+        <div>
+          <%= I18n.t('views.devise.shared.links.already_client') %> Se connecter
         </div>
-        <div class="">
+        <div>
           <i class="fas fa-arrow-right"></i>
         </div>
       </div>
