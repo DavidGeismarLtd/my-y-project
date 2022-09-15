@@ -745,6 +745,16 @@ it:
   callback_form_submission:
     success: Il tuo messaggio è stato inviato con successo, ti ricontatteremo a breve
   views:
+    select_account:
+      individual_account:
+        title: Crea un account individuale
+        description: L'account individuale permette di consultare il catalogo e acquistare corsi di formazione per allenarsi.
+      already_have_account:
+        title: Hai già un account ? Per accedere
+        description: ''
+      team_account:
+        title: Forma il tuo team
+        description: "<strong>Perché creare un account aziendale? </strong> In qualità di team manager, un account aziendale consente di acquistare diversi corsi e di assegnare ogni corso ai vari collaboratori interessati. </br> <strong>Come iscrivere il tuo team?</strong>Tutte i corsi acquistati sono elencati nel tuo conto. Una volta che avrai inserito le informazioni riguardanti i membri del tuo team (nome, cognome, e-mail), questi riceveranno una e-mail per poter seguire i corsi che gli hai assegnato."
     organizations:
       recap_table:
         collaborator: Collaboratore
