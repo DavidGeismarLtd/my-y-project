@@ -1,0 +1,14 @@
+<% description = nil unless local_assigns[:description] %>
+<div class="cursor-pointer border-b-4 border-black pb-8 flex justify-between">
+  <div>
+    <h2 class='mt-4 text-xl md:text-2xl'><%= title %></h2>
+    <% if description %>
+      <p class='text-sm text-gray-500 mt-2'>
+        <%= raw description %>
+      </p>
+    <% end %>
+  </div>
+  <div class='text-xl md:text-2xl mt-4'>
+    <i class="fas fa-arrow-right"></i>
+  </div>
+</div>

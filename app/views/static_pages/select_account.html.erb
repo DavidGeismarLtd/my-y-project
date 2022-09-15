@@ -8,21 +8,11 @@
           checkout: params[:checkout]&.to_unsafe_h,
         ),
         class: 'hover:bg-gray-100') do %>
-      <div class="cursor-pointer text-xl md:text-2xl text-bold border-b-4 border-black pb-8 flex justify-between">
-        <div class="">
-          <%= raw I18n.t(
-            'views.devise.registrations.new.account_type.individual_learner'
+        <%= render(
+            'account_type_option',
+            title: I18n.t('views.select_account.individual_account.title'),
+            description: I18n.t('views.select_account.individual_account.description')
           ) %>
-          <p class='text-sm text-gray-500'>
-            <%= I18n.t(
-              'views.select_account.individual_account.description'
-            ) %>
-          </p>
-        </div>
-        <div>
-          <i class="fas fa-arrow-right"></i>
-        </div>
-      </div>
     <% end %>
     <%= link_to(
       new_organization_path(
@@ -30,19 +20,11 @@
         checkout: params[:checkout]&.to_unsafe_h,
       ),
       class: 'hover:bg-gray-100') do %>
-      <div class="cursor-pointer mt-8 text-xl md:text-2xl text-bold border-b-4 border-black pb-8 flex justify-between">
-        <div class="">
-          <%= raw I18n.t('views.devise.registrations.new.account_type.team') %>
-          <p class='text-sm text-gray-500 mt-2'>
-            <%= raw I18n.t(
-              'views.select_account.team_account.description'
-            ) %>
-          </p>
-        </div>
-        <div>
-          <i class="fas fa-arrow-right"></i>
-        </div>
-      </div>
+      <%= render(
+          'account_type_option',
+          title: I18n.t('views.select_account.team_account.title'),
+          description: I18n.t('views.select_account.team_account.description')
+        )%>
     <% end %>
 
     <%= link_to(
@@ -52,14 +34,10 @@
           checkout: params[:checkout]&.to_unsafe_h,
           ),
         class: 'hover:bg-gray-100') do %>
-      <div class="cursor-pointer mt-8 text-xl md:text-2xl text-bold border-b-4 border-black pb-8 flex justify-between">
-        <div>
-          <%= I18n.t('views.devise.shared.links.already_client') %> Se connecter
-        </div>
-        <div>
-          <i class="fas fa-arrow-right"></i>
-        </div>
-      </div>
+        <%= render(
+          'account_type_option',
+          title: I18n.t('views.select_account.already_have_account.title')
+          )%>
     <% end %>
   </div>
 
