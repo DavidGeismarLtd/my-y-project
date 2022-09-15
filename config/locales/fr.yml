@@ -778,14 +778,33 @@ fr:
       trainings:
         placeholder: Rechercher des formations
     organizations:
+      enrollment_wizard:
+        steps:
+          select_collaborators: Sélectionner vos collaborateurs
+          select_courses: Sélectionner des formations
+          validate_assignations: Vérifier vos inscription
+          success: "C'est terminé !"
+        success:
+          title: Félécitations vos invitations ont été envoyées.
+          subtitle: 'Dans quelques minutes, vous recevrez un e-mail récapitulatif de cette transaction. Pour voir les mises à jour sur votre tableau de bord, veuillez recharger la page.'
+          reload_dashboard: Mettre à jour le tableau de bord
+      enroll_collaborators_wizard:
+        expected_collaborators_enrolled: Vous allez envoyer des invitations pour les collaborateurs suivants
+        expected_budget_expenditure: Vous allez dépenser %{expected_budget_expenditure} pour cette transaction
+        expected_credit_expenditure: Vous allez dépenser #{expected_credit_expenditure} crédit(s) pour %{product_title}
+        free_transaction: Cette transaction est gratuite
+      enroll_collaborator_wizard:
+        expected_budget_expenditure: Vous allez dépenser %{expected_budget_expenditure} pour cette transaction
+        expected_credit_expenditure: Vous allez dépenser 1 crédit pour %{product_title}
+        expected_collaborators_enrolled: Vous allez envoyer des invitations pour les collaborateurs suivants
       index:
         title: Vos Organisations
         table:
           header:
+            collaborators_count: Nombre de collaborateurs
             allow_buy_budget: Achat budget
             enable_collaborator_upload: Upload collaborateurs (csv)
             organization: Organisation
-            learners_count: Nombre d'apprenants
             organization_owner: Responsable
             action: Action
             management_mode: Mode de management
@@ -839,16 +858,14 @@ fr:
     modal:
       cancel: Annuler
       submit: Valider
-      enroll_collaborator_to_learning_items:
+      enroll_collaborators_wizard:
         title: Inscrire un collaborateur à des cours
-        subtitle: Veuillez sélectionner les formations auxquelles vous voulez inscire ce collaborateur
+        subtitle: Veuillez suivre les différentes étapes pour envoyer vos invitations
         submit: Valider
-      enroll_collaborators:
+      enroll_collaborator_wizard:
         no_assignable_collaborators: Vous n'avez pas de collaborateurs éligibles à cette formation
         title: Inscrire vos collaborateurs à un cours
-        subtitle:
-          step_one: "<span class='text-black font-bold'>Etape 1</span> : Sélectionner vos collaborateurs que vous souhaitez inscrire à ce cours"
-          step_two: "<span class='text-black font-bold'>Etape 2</span> : Confirmer les inscriptions"
+        subtitle: Veuillez suivre les différentes étapes pour envoyer vos invitations
         submit: Valider
     price_recurring_interval:
       short:

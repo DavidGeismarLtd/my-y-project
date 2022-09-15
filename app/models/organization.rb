@@ -46,6 +46,14 @@ class Organization < ApplicationRecord
   enum learners_count: { one: 'one', two_to_ten: 'two_to_ten', eleven_to_one_hundred: 'eleven_to_one_hundred',
                          more_than_one_hundred: 'more_than_one_hundred' }
 
+  def collaborators_without_registration_to_learning_item(learning_item)
+    collaborators.left_joins(:registrations)
+                 .where.not(
+                   'registrations.learning_item_id': learning_item.id,
+                   'registrations.learning_item_type': learning_item.class.to_s
+                 )
+  end
+
   def collaborator_registrations_for(learning_item)
     registrations.where(
       learning_item: learning_item

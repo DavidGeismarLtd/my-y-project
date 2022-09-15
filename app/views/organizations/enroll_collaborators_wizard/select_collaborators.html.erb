@@ -18,11 +18,7 @@
    <!-- Modal body -->
    <div class="px-6">
      <div class="w-full">
-       <% if collaborators.present? %>
-         <%= render('organizations/modals/collaborators_list', form: form, collaborators: collaborators) %>
-       <% else %>
-         <%= render 'no_assignable_collaborators' %>
-       <% end %>
+       <%= render('collaborators_list', form: form, collaborators: assignable_collaborators) %>
        <%= render(partial: 'product_details', layout: 'layouts/gray_rectangle', product: product, learning_item: learning_item) %>
      </div>
    </div>

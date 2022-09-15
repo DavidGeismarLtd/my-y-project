@@ -11,24 +11,14 @@
 ) %>
 <%= content_tag(:tbody, data: program_row_presenter.tr_data_attributes) do %>
   <%= content_tag(:tr, class: program_row_presenter.tr_class) do %>
-    <% if form && learning_item.session_subscription_mode_unique? %>
-      <td class="whitespace-nowrap px-3 py-4">
-        <% if program_row_presenter.can_be_selected? %>
-          <%= form.check_box(
-            :learning_item_global_product_ids,
-            {
-              data: {
-                action: "change->enroll-collaborator#validate"
-              },
-              multiple: true,
-              class: "h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500"
-            },
-            program_row_presenter.check_box_value,
-            nil
-          ) %>
-        <% end %>
-      </td>
-    <% end %>
+    <td class="whitespace-nowrap px-3 py-4">
+      <% if program_row_presenter.can_be_selected? && learning_item.session_subscription_mode_unique? %>
+        <%= render(
+          'organizations/rows/program/selection_checkbox',
+          program_row_presenter: program_row_presenter,
+          form: form) %>
+      <% end %>
+    </td>
     <td class="whitespace-nowrap px-3 py-4 text-sm font-medium text-gray-900">
       <%= render(
         'organizations/rows/product/title_and_image',

@@ -761,6 +761,7 @@ it:
         title: Vos Organisations
         table:
           header:
+            collaborators_count: Collaborators Count
             organization: Organisation
             learners_count: Nombre d'apprenants
             organization_owner: Responsable
@@ -960,7 +961,7 @@ it:
           subscription: Abbonamenti
           free: formazione gratuita
       date:
-        starting_from: A partire dal        
+        starting_from: A partire dal
       next_session_tag: 'Prossima sessione:'
       upcoming_tag: Prossimamente
       index:

@@ -15,9 +15,11 @@ module Organizations
       end
 
       def call
+        return true if product.stripe_checkout_mode_free?
+
         if organization.management_mode_budget?
           enough_budget_for_operation?
-        elsif organization.management_mode_sale?
+        elsif organization.management_mode_buy?
           enough_credits_for_operation?
         end
       end

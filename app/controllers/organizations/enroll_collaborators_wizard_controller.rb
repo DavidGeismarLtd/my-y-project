@@ -1,14 +1,11 @@
 module Organizations
   class EnrollCollaboratorsWizardController < ApplicationController
     include Organizations::EnrollmentWizardSupport
-    # no problem because only post / no get
-    skip_before_action :verify_authenticity_token
-    before_action :prepend_view_paths
-    layout false
     helper_method(
       :learning_item,
       :product,
-      :collaborators,
+      :assignable_collaborators,
+      :collaborators_to_enroll,
       :expected_budget_expenditure,
       :expected_credit_expenditure_count
     )
@@ -37,27 +34,31 @@ module Organizations
       )
     end
 
-    def collaborators
-      @collaborators ||= organization
-                         .collaborators
-                         .without_registrations
-                         .or(
-                           organization
-                             .collaborators
-                             .without_registration_to_learning_item(learning_item)
-                         ).distinct
+    def assignable_collaborators
+      @assignable_collaborators ||= organization
+                                    .collaborators
+                                    .without_registrations
+                                    .or(
+                                      organization
+                                        .collaborators
+                                        .without_registration_to_learning_item(learning_item)
+                                    ).distinct
     end
 
     def expected_credit_expenditure_count
       return @expected_credit_expenditure_count if @expected_credit_expenditure_count
 
-      demanded_expenditure_count = collaborators.count
+      demanded_expenditure_count = collaborators_to_enroll.count
       valid_credits_for_product_count = organization.valid_credits_for(product).count
       @expected_credit_expenditure_count = valid_credits_for_product_count >= demanded_expenditure_count ? demanded_expenditure_count : valid_credits_for_product_count
     end
 
     def expected_budget_expenditure
-      @expected_budget_expenditure ||= collaborators.count * product.price_without_tax_cents
+      @expected_budget_expenditure ||= collaborators_to_enroll.count * product.price_without_tax_cents
+    end
+
+    def collaborators_to_enroll
+      @collaborators_to_enroll ||= Collaborator.where(id: params[:collaborator_ids])
     end
 
     def product

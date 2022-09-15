@@ -15,7 +15,7 @@ module Organizations
       def call
         if organization.management_mode_budget?
           enough_budget_for_operation?
-        elsif organization.management_mode_sale?
+        elsif organization.management_mode_buy?
           enough_credits_for_operation?
         end
       end
@@ -28,6 +28,7 @@ module Organizations
 
       def enough_credits_for_operation?
         products.each do |product|
+          next if product.stripe_checkout_mode_free
           return false unless organization.valid_credits_for(product)
         end
         true
@@ -38,7 +39,13 @@ module Organizations
       end
 
       def total_budget_for_operation
-        products.reduce(0) { |total, product| total + product.price_without_tax_cents }
+        products.reduce(0) do |total, product|
+          total + product_price(product)
+        end
+      end
+
+      def product_price(product)
+        product.stripe_checkout_mode_free? ? 0 : product.price_without_tax_cents
       end
     end
   end

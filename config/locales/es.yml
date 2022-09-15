@@ -764,6 +764,7 @@ es:
         title: Vos Organisations
         table:
           header:
+            collaborators_count: Collaborators Count
             organization: Organisation
             learners_count: Nombre d'apprenants
             organization_owner: Responsable

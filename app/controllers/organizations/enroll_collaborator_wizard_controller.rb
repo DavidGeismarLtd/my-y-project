@@ -1,14 +1,12 @@
 module Organizations
   class EnrollCollaboratorWizardController < ApplicationController
     include Organizations::EnrollmentWizardSupport
-    skip_before_action :verify_authenticity_token
-    before_action :prepend_view_paths
-    layout false
     helper_method(
       :collaborator,
       :valid_credits,
       :expected_learning_items_for_enrollment,
       :expected_budget_expenditure,
+      :expected_products_for_enrollment,
       :learning_item_global_product_ids,
       :learning_items_products
     )
@@ -77,9 +75,17 @@ module Organizations
       @collaborator ||= Collaborator.find(params[:collaborator_id])
     end
 
+    def expected_credit_expenditure_count
+      # TODO
+    end
+
     def expected_budget_expenditure
       @expected_budget_expenditure ||= expected_products_for_enrollment.reduce(0) do |total, product|
-        total += product.price_without_tax_cents
+        if product.stripe_checkout_mode_free?
+          total + 0
+        else
+          total + product.price_without_tax_cents
+        end
       end
     end
 
