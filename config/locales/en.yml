@@ -868,6 +868,7 @@ en:
           not_received_confirmation_email: Didnt receive confirmation email ?
           login: Login
     sessions:
+      unlimited_seats: unlimited seats
       from: From
       to: to
     terms_and_conditions: Terms and conditions

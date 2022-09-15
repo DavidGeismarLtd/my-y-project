@@ -964,6 +964,7 @@ pl:
           not_received_confirmation_email: Nie otrzymałeś e-maila z potwierdzeniem?
           login: Zaloguj sie
     sessions:
+      unlimited_seats: nieograniczona liczba miejsc
       from: Z
       to: do
     terms_and_conditions: Zasady i warunki

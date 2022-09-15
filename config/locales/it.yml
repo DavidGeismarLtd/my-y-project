@@ -976,6 +976,7 @@ it:
           not_received_confirmation_email: Non hai ricevuto l'email di conferma?
           login: Login
     sessions:
+      unlimited_seats: posti illimitati
       from: A partire dal
       to: a
     terms_and_conditions: Termini e Condizioni

@@ -978,6 +978,7 @@ es:
           not_received_confirmation_email: "¿No recibió el correo electrónico de confirmación?"
           login: Acceso
     sessions:
+      unlimited_seats: plazas ilimitadas
       from: Desde
       to: a
     terms_and_conditions: Términos y condiciones
