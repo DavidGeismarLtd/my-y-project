@@ -13,16 +13,7 @@ module Organizations
     end
 
     def product_credit_counts
-      @product_credit_counts ||= products_published_in_current_locale
-                                 .includes(:organization_credits)
-                                 .each_with_object({}) do |product, hash|
-        hash[product] = product
-                        .organization_credits
-                        .where(
-                          organization_id: organization.id,
-                          status: 'valid'
-                        ).count
-      end
+      @product_credit_counts ||= Product.product_credit_count(organization)
     end
   end
 end

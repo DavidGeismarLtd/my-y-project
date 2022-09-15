@@ -24,7 +24,12 @@ module ProductRepository
     }
 
     scope :product_credit_count, lambda { |organization|
-      # TODO
+      Product
+        .select('products.*, COUNT(organization_credits.id)')
+        .joins("LEFT OUTER JOIN organization_credits ON organization_credits.product_id = products.id AND organization_credits.organization_id = #{organization.id} AND organization_credits.status = 'valid'")
+        .published_in_current_locale
+        .group(:'products.id')
+        .map { |p| [p, p.count] }.to_h
     }
 
     scope :filter_by_skill_slugs_or_ids, lambda { |slug_or_ids|
