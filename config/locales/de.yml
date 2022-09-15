@@ -757,25 +757,25 @@ de:
       trainings:
         placeholder: Schulungen suchen
     organizations:
-        enrollment_wizard:
-          steps:
-            select_collaborators: Wählen Sie Ihre Mitarbeiter aus
-            select_courses: Kurse auswählen
-            validate_assignations: Überprüfen Sie Ihre Anmeldungen
-            success: "Fertig !"
-          success:
-            title: Herzlichen Glückwunsch, Ihre Einladungen wurden verschickt.
-            subtitle: 'In wenigen Minuten erhalten Sie eine E-Mail-Zusammenfassung dieser Transaktion. Um Aktualisierungen auf Ihrem Dashboard anzuzeigen, laden Sie bitte die Seite neu.'
-            reload_dashboard: Aktualisieren Sie das Dashboard
-        enroll_collaborators_wizard:
-          expected_collaborators_enrolled: Sie senden Einladungen für die folgenden Mitarbeiter
-          expected_budget_expenditure: Sie werden %{expected_budget_expenditure} für diese Transaktion ausgeben
-          expected_credit_expenditure: Sie werden {expected_credit_expenditure} Credit(s) für %{product_title} ausgeben
-          free_transaction: Diese Transaktion ist kostenlos
-        enroll_collaborator_wizard:
-          expected_budget_expenditure: Sie werden %{expected_budget_expenditure} für diese Transaktion ausgeben
-          expected_credit_expenditure: Sie geben 1 Guthaben für %{product_title} aus
-          expected_collaborators_enrolled: Sie senden Einladungen für die folgenden Mitarbeiter
+      enrollment_wizard:
+        steps:
+          select_collaborators: Wählen Sie Ihre Mitarbeiter aus
+          select_courses: Kurse auswählen
+          validate_assignations: Überprüfen Sie Ihre Anmeldungen
+          success: "Fertig !"
+        success:
+          title: Herzlichen Glückwunsch, Ihre Einladungen wurden verschickt.
+          subtitle: 'In wenigen Minuten erhalten Sie eine E-Mail-Zusammenfassung dieser Transaktion. Um Aktualisierungen auf Ihrem Dashboard anzuzeigen, laden Sie bitte die Seite neu.'
+          reload_dashboard: Aktualisieren Sie das Dashboard
+      enroll_collaborators_wizard:
+        expected_collaborators_enrolled: Sie senden Einladungen für die folgenden Mitarbeiter
+        expected_budget_expenditure: Sie werden %{expected_budget_expenditure} für diese Transaktion ausgeben
+        expected_credit_expenditure: Sie werden %{expected_credit_expenditure} Credit(s) für %{product_title} ausgeben
+        free_transaction: Diese Transaktion ist kostenlos
+      enroll_collaborator_wizard:
+        expected_budget_expenditure: Sie werden %{expected_budget_expenditure} für diese Transaktion ausgeben
+        expected_credit_expenditure: Sie geben 1 Guthaben für %{product_title} aus
+        expected_collaborators_enrolled: Sie senden Einladungen für die folgenden Mitarbeiter
       index:
         title: Vos Organisations
         table:

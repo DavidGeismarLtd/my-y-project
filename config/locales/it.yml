@@ -757,25 +757,25 @@ it:
       trainings:
         placeholder: Cerca corsi di formazione
     organizations:
-        enrollment_wizard:
-          steps:
-            select_collaborators: Seleziona i tuoi collaboratori
-            select_courses: Seleziona i corsi
-            validate_assignations: Controlla le tue registrazioni
-            success: "Finito !"
-          success:
-            title: Congratulazioni i tuoi inviti sono stati inviati.
-            subtitle: 'Tra pochi minuti riceverai un'e-mail di riepilogo di questa transazione. Per vedere gli aggiornamenti sulla dashboard, ricarica la pagina.'
-            reload_dashboard: Aggiorna dashboard
-        enroll_collaborators_wizard:
-          expected_collaborators_enrolled: Invierai gli inviti per i seguenti collaboratori
-          expected_budget_expenditure: Spenderai %{expected_budget_expenditure} per questa transazione
-          expected_credit_expenditure: Spenderai %{expected_credit_expenditure} crediti per %{product_title}
-          free_transaction: Questa transazione è gratuita
-        enroll_collaborator_wizard:
-          expected_budget_expenditure: Spenderai %{expected_budget_expenditure} per questa transazione
-          expected_credit_expenditure: Spenderai 1 credito per %{product_title}
-          expected_collaborators_enrolled: Invierai gli inviti per i seguenti collaboratori
+      enrollment_wizard:
+        steps:
+          select_collaborators: Seleziona i tuoi collaboratori
+          select_courses: Seleziona i corsi
+          validate_assignations: Controlla le tue registrazioni
+          success: "Finito !"
+        success:
+          title: 'Congratulazioni i tuoi inviti sono stati inviati.'
+          subtitle: 'Tra pochi minuti riceverai un e-mail di riepilogo di questa transazione. Per vedere gli aggiornamenti sulla dashboard, ricarica la pagina.'
+          reload_dashboard: Aggiorna dashboard
+      enroll_collaborators_wizard:
+        expected_collaborators_enrolled: Invierai gli inviti per i seguenti collaboratori
+        expected_budget_expenditure: Spenderai %{expected_budget_expenditure} per questa transazione
+        expected_credit_expenditure: Spenderai %{expected_credit_expenditure} crediti per %{product_title}
+        free_transaction: Questa transazione è gratuita
+      enroll_collaborator_wizard:
+        expected_budget_expenditure: Spenderai %{expected_budget_expenditure} per questa transazione
+        expected_credit_expenditure: Spenderai 1 credito per %{product_title}
+        expected_collaborators_enrolled: Invierai gli inviti per i seguenti collaboratori
       index:
         title: Vos Organisations
         table:
