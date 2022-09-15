@@ -746,6 +746,25 @@ pl:
       trainings:
         placeholder: Szukaj szkoleń
     organizations:
+      enrollment_wizard:
+        steps:
+          select_collaborators: Wybierz swoich współpracowników
+          select_courses: Wybierz kursy
+          validate_assignations: Sprawdź swoje rejestracje
+          success: "Skończone !"
+        success:
+          title: Gratulacje, Twoje zaproszenia zostały wysłane.
+          subtitle: „Za kilka minut otrzymasz e-mail z podsumowaniem tej transakcji. Aby zobaczyć aktualizacje na pulpicie nawigacyjnym, odśwież stronę.'
+          reload_dashboard: Zaktualizuj pulpit nawigacyjny
+      enroll_collaborators_wizard:
+        expected_collaborators_enrolled: Wyślesz zaproszenia do następujących współpracowników
+        expected_budget_expenditure: Wydasz %{expected_budget_expenditure} na tę transakcję
+        expected_credit_expenditure: Wydasz %{expected_credit_expenditure} kredytu na %{product_title}
+        free_transaction: Ta transakcja jest bezpłatna
+      enroll_collaborator_wizard:
+        expected_budget_expenditure: Wydasz %{expected_budget_expenditure} na tę transakcję
+        expected_credit_expenditure: Wydasz 1 kredyt na %{product_title}
+        expected_collaborators_enrolled: Wyślesz zaproszenia do następujących współpracowników
       index:
         title: Vos Organisations
         table:

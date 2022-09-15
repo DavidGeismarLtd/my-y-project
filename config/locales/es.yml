@@ -760,6 +760,25 @@ es:
       trainings:
         placeholder: Buscar capacitaciones
     organizations:
+      enrollment_wizard:
+        steps:
+          select_collaborators: Selecciona tus colaboradores
+          select_courses: Seleccionar cursos
+          validate_assignations: Consulta tus registros
+          success: "Terminado!"
+        success:
+          title: Felicitaciones sus invitaciones han sido enviadas.
+          subtitle: 'En unos minutos recibirá un correo electrónico con el resumen de esta transacción. Para ver las actualizaciones en su tablero, vuelva a cargar la página.'
+          reload_dashboard: Actualizar panel
+      enroll_collaborators_wizard:
+        expected_collaborators_enrolled: Enviarás invitaciones para los siguientes colaboradores
+        expected_budget_expenditure: Gastarás %{expected_budget_expenditure} en esta transacción
+        expected_credit_expenditure: Gastará %{expected_credit_expenditure} crédito(s) por %{product_title}
+        free_transaction: Esta transacción es gratis
+      enroll_collaborator_wizard:
+        expected_budget_expenditure: Gastarás %{expected_budget_expenditure} en esta transacción
+        expected_credit_expenditure: Gastarás 1 crédito por %{product_title}
+        expected_collaborators_enrolled: Enviarás invitaciones para los siguientes colaboradores
       index:
         title: Vos Organisations
         table:

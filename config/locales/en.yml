@@ -647,6 +647,25 @@ en:
       trainings:
         placeholder: Search trainings
     organizations:
+      enrollment_wizard:
+        steps:
+          select_collaborators: Select your collaborators
+          select_courses: Select courses
+          validate_assignations: Check your registrations
+          success: "Finished !"
+        success:
+          title: Congratulations your invitations have been sent.
+          subtitle: 'In a few minutes you will receive an email summary of this transaction. To see updates on your dashboard, please reload the page.'
+          reload_dashboard: Update Dashboard
+      enroll_collaborators_wizard:
+        expected_collaborators_enrolled: You will send invitations for the following collaborators
+        expected_budget_expenditure: You will spend %{expected_budget_expenditure} for this transaction
+        expected_credit_expenditure: You will spend %{expected_credit_expenditure} credit(s) for %{product_title}
+        free_transaction: This transaction is free
+      enroll_collaborator_wizard:
+        expected_budget_expenditure: You will spend %{expected_budget_expenditure} for this transaction
+        expected_credit_expenditure: You will spend 1 credit for %{product_title}
+        expected_collaborators_enrolled: You will send invitations for the following collaborators
       index:
         title: Organizations
         table:
