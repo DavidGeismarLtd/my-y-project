@@ -835,15 +835,15 @@ it:
     modal:
       cancel: Cancel
       submit: Submit
-      enroll_collaborator_to_learning_items:
+      enroll_collaborators_wizard:
         title: Enroll a collaborator in courses
-        subtitle: Please select the training courses in which you want to register this employee
-        submit: Submit
-      enroll_collaborators:
-        no_assignable_collaborators: You have no employees eligible for this training
-        title: Register your employees for a course
-        subtitle: Please select the employees you wish to enroll in this courses
-        submit: Submit
+        subtitle: Segui i diversi passaggi per inviare i tuoi inviti
+        submit: convalidare
+      enroll_collaborator_wizard:
+        no_assignable_collaborators: Non hai dipendenti idonei per questa formazione
+        title: Iscrivi i tuoi dipendenti a un corso
+        subtitle: Segui i diversi passaggi per inviare i tuoi inviti
+        submit: convalidare
     price_recurring_interval:
       short:
         day: gio.

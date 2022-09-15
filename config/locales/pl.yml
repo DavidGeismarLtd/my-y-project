@@ -824,15 +824,15 @@ pl:
     modal:
       cancel: Anulować
       submit: Składać
-      enroll_collaborator_to_learning_items:
+      enroll_collaborators_wizard:
         title: Zapisz współpracownika na kursy
-        subtitle: Proszę wybrać szkolenia, na które chcesz zarejestrować tego pracownika
-        submit: Składać
-      enroll_collaborators:
+        subtitle: Wykonaj różne kroki, aby wysłać swoje zaproszenia
+        submit: Aby potwierdzić
+      enroll_collaborator_wizard:
         no_assignable_collaborators: Nie masz pracowników kwalifikujących się do tego szkolenia
         title: Zarejestruj swoich pracowników na kurs
-        subtitle: Wybierz pracowników, których chcesz zapisać na te kursy
-        submit: Składać
+        subtitle: Wykonaj różne kroki, aby wysłać swoje zaproszenia
+        submit: Aby potwierdzić
     price_recurring_interval:
       short:
         day: dz.

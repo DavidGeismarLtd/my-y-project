@@ -728,14 +728,14 @@ en:
     modal:
       cancel: Cancel
       submit: Submit
-      enroll_collaborator_to_learning_items:
+      enroll_collaborators_wizard:
         title: Enroll a collaborator in courses
-        subtitle: Please select the training courses in which you want to register this employee
+        subtitle: Please follow the different steps to send your invitations
         submit: Submit
-      enroll_collaborators:
+      enroll_collaborator_wizard:
         no_assignable_collaborators: You have no employees eligible for this training
         title: Register your employees for a course
-        subtitle: Please select the employees you wish to enroll in this courses
+        subtitle: Please follow the different steps to send your invitations
         submit: Submit
     price_recurring_interval:
       short:

@@ -838,15 +838,15 @@ es:
     modal:
       cancel: Cancelar
       submit: Enviar
-      enroll_collaborator_to_learning_items:
+      enroll_collaborators_wizard:
         title: Inscribir a un colaborador en cursos
-        subtitle: Seleccione los cursos de formación en los que desea inscribir a este empleado
-        submit: Enviar
-      enroll_collaborators:
+        subtitle: Por favor sigue los diferentes pasos para enviar tus invitaciones
+        submit: Validar
+      enroll_collaborator_wizard:
         no_assignable_collaborators: No tiene empleados elegibles para esta capacitación
-        title: Registrar a sus empleados para un curso
-        subtitle: Seleccione los empleados que desea inscribir en estos cursos
-        submit: Enviar
+        title: Registre a sus empleados para un curso
+        subtitle: Por favor sigue los diferentes pasos para enviar tus invitaciones
+        submit: Validar
     price_recurring_interval:
       short:
         day: día.

@@ -835,15 +835,15 @@ de:
     modal:
       cancel: Absagen
       submit: Einreichen
-      enroll_collaborator_to_learning_items:
+      enroll_collaborators_wizard:
         title: Melden Sie einen Mitarbeiter für Kurse an
-        subtitle: Bitte wählen Sie die Schulungen aus, in die Sie diesen Mitarbeiter einschreiben möchten
-        submit: Einreichen
-      enroll_collaborators:
+        subtitle: Bitte befolgen Sie die verschiedenen Schritte, um Ihre Einladungen zu versenden
+        submit: Bestätigen
+      enroll_collaborator_wizard:
         no_assignable_collaborators: Sie haben keine Mitarbeiter, die für diese Schulung berechtigt sind
         title: Melden Sie Ihre Mitarbeiter für einen Kurs an
-        subtitle: Bitte wählen Sie die Mitarbeiter aus, die Sie für diese Kurse anmelden möchten
-        submit: Einreichen
+        subtitle: Bitte befolgen Sie die verschiedenen Schritte, um Ihre Einladungen zu versenden
+        submit: Bestätigen
     price_recurring_interval:
       short:
         day: Tag.
