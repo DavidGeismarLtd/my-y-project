@@ -35,7 +35,15 @@ class StaticPagesController < ApplicationController
 
   def platform_terms; end
 
+  def select_account; end
+
   private
+
+  def checkout_params
+    return [] unless params[:checkout].present?
+
+    [params[:checkout].permit(%i[product_id learning_item_global_id quantity]).to_h.symbolize_keys]
+  end
 
   def editables
     @editables ||=

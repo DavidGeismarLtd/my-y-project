@@ -13,10 +13,5 @@
     <div class="mx-auto w-full lg:w-500 mb-4 px-8 md:px-0" id='new-customer' data-registration-target='learnerForm'>
       <%= render 'new_customer' %>
     </div>
-    <% if current_tenant.has_enterprise_features %>
-      <div class="shadow-xl hidden max-w-7xl mx-auto px-4 my-4 sm:px-6 lg:px-8" data-registration-target='teamForm'>
-        <%= render "organizations/form_and_editables", organization_form: @organization_form if enterprise_features_available %>
-      </div>
-    <% end %>
   </div>
 </div>

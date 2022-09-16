@@ -3,25 +3,15 @@ module SelectAccountTypeHelper
     [
       [
         'individual_account',
-        new_user_registration_path(
-          checkout_type: params[:checkout_type],
-          checkout: params[:checkout]&.to_unsafe_h
-        )
+        new_user_registration_path
       ],
       [
         'team_account',
-        new_organization_path(
-          checkout_type: params[:checkout_type],
-          checkout: params[:checkout]&.to_unsafe_h
-        )
+        new_organization_path
       ],
       [
         'already_have_account',
-        new_session_path(
-          resource_name,
-          checkout_type: params[:checkout_type],
-          checkout: params[:checkout]&.to_unsafe_h
-        )
+        new_session_path(resource_name)
       ]
     ]
   end

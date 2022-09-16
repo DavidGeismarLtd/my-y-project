@@ -6,7 +6,6 @@ class DirectCheckoutsController < ApplicationController
 
   def create
     authorize :checkout, :create?
-
     case checkout.current_step
     when :sign_up
       store_current_location_and_redirect
@@ -30,7 +29,6 @@ class DirectCheckoutsController < ApplicationController
   end
 
   def store_current_location_and_redirect
-    store_user_location!(checkout: checkout_params.first)
     return redirect_to_select_account_type if current_tenant.has_enterprise_features
 
     redirect_to_sign_up
@@ -38,9 +36,16 @@ class DirectCheckoutsController < ApplicationController
 
   def redirect_to_select_account_type
     redirect_to select_account_path(
-      checkout_type: 'direct',
-      checkout: checkout_params.first
+      redirect_after_sign_in: redirect_after_sign_in_url
     )
+  end
+
+  def redirect_after_sign_in_url
+    uri = URI.parse(request.original_url)
+    new_query_ar = URI.decode_www_form(String(uri.query)) << %w[checkout_type direct]
+    new_query_ar << ['checkout', checkout_params.first.to_query]
+    uri.query = URI.encode_www_form(new_query_ar)
+    uri.to_s
   end
 
   def redirect_to_sign_up

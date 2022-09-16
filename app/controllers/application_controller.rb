@@ -22,6 +22,13 @@ class ApplicationController < ActionController::Base
   helper_method :enterprise_features_available
 
   def after_sign_in_path_for(resource)
+    stored_location = stored_location_for(resource)
+    if stored_location
+      full_url = request.base_url + stored_location
+      uri = URI.parse(full_url)
+      params = CGI.parse(uri.query)
+      return params['redirect_after_sign_in'].first if params['redirect_after_sign_in'].first
+    end
     if resource.manager? || resource.account_owner? || resource.organization_owner?
       stored_location_for(resource) || '/admin'
     else
@@ -84,17 +91,6 @@ class ApplicationController < ActionController::Base
     ensure
       logger.info "response_status: #{response.status}"
     end
-  end
-
-  def transfer_guest_to_user
-    return if current_user.admin?
-
-    current_user.lms_email = guest_user.lms_email if guest_user.lms_email
-    guest_user.registrations.update_all(user_id: current_user.id)
-    guest_user.tickets.update_all(user_id: current_user.id)
-    guest_user.payment_transactions.update_all(user_id: current_user.id)
-    guest_user.invoices.update_all(user_id: current_user.id)
-    current_user.save!
   end
 
   def set_currency
