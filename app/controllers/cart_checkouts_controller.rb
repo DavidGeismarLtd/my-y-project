@@ -5,11 +5,7 @@ class CartCheckoutsController < ApplicationController
     authorize :checkout, :create?
     case checkout.current_step
     when :sign_up
-      store_user_location!
-      redirect_to new_user_registration_path(
-        I18n.locale,
-        checkout_type: 'cart'
-      )
+      redirect_to identify_user_path
     when :ready_to_checkout
       if cart.valid?
         session["cart_#{current_tenant.id}"] = session_cart_params
@@ -22,6 +18,14 @@ class CartCheckoutsController < ApplicationController
   end
 
   private
+
+  def identify_user_path
+    if current_tenant.has_enterprise_features
+      return select_account_path(redirect_after_sign_in: redirect_after_sign_in_url)
+    end
+
+    new_user_registration_path(I18n.locale, checkout_type: 'cart')
+  end
 
   def cart
     @cart ||= Cart.new(cart_params)
@@ -44,6 +48,13 @@ class CartCheckoutsController < ApplicationController
     else
       cart_params[:cart_items_attributes].map(&:symbolize_keys)
     end
+  end
+
+  def redirect_after_sign_in_url
+    uri = URI.parse(request.original_url)
+    new_query_ar = URI.decode_www_form(String(uri.query)) << %w[checkout_type cart]
+    uri.query = URI.encode_www_form(new_query_ar)
+    uri.to_s
   end
 
   def cart_items_attributes_from_session

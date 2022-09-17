@@ -26,8 +26,8 @@ class ApplicationController < ActionController::Base
     if stored_location
       full_url = request.base_url + stored_location
       uri = URI.parse(full_url)
-      params = CGI.parse(uri.query)
-      return params['redirect_after_sign_in'].first if params['redirect_after_sign_in'].first
+      uri_params = CGI.parse(uri.query)
+      return uri_params['redirect_after_sign_in'].first if uri_params['redirect_after_sign_in'].first
     end
     if resource.manager? || resource.account_owner? || resource.organization_owner?
       stored_location_for(resource) || '/admin'
@@ -58,8 +58,16 @@ class ApplicationController < ActionController::Base
   def storable_location?
     request.get? &&
       is_navigational_format? &&
-      !devise_controller? &&
+      location_storable_controller &&
       !request.xhr?
+  end
+
+  def location_storable_controller
+    !devise_controller? && !organizations_controller?
+  end
+
+  def organizations_controller?
+    is_a?(OrganizationsController)
   end
 
   def set_global_editables
@@ -121,6 +129,10 @@ class ApplicationController < ActionController::Base
       arr << [key, val]
     end
     arr
+  end
+
+  def request_base_url_with_path
+    request.base_url + request.path
   end
 
   def set_datalayer_actions
