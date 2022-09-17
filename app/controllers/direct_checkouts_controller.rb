@@ -8,6 +8,8 @@ class DirectCheckoutsController < ApplicationController
     authorize :checkout, :create?
     case checkout.current_step
     when :sign_up
+      # force storing location for after_sign_in_pat cause here request can be post (checkout with session)
+      store_user_location!(checkout: checkout_params.first)
       redirect_to identify_user_path
     when :ready_to_checkout
       # checks if the session is full
@@ -29,20 +31,9 @@ class DirectCheckoutsController < ApplicationController
   end
 
   def identify_user_path
-    if current_tenant.has_enterprise_features
-      return select_account_path(redirect_after_sign_in: redirect_after_sign_in_url)
-    end
+    return select_account_path if current_tenant.has_enterprise_features
 
     new_user_registration_path(checkout_type: 'direct', checkout: checkout_params.first)
-  end
-
-  def redirect_after_sign_in_url
-    uri = URI.parse(request_base_url_with_path)
-    new_query_ar = URI.decode_www_form(String(uri.query)) << %w[checkout_type direct]
-    new_query_ar << ['checkout[product_id]', current_product_id]
-    new_query_ar << ['checkout[learning_item_global_id]', current_learning_item_id]
-    uri.query = URI.encode_www_form(new_query_ar)
-    uri.to_s
   end
 
   def subscribe_user_to_free_product_and_redirect_to_thank_you_page

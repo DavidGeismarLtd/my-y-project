@@ -54,7 +54,6 @@ module Lms
       end
 
       def synchronize!
-        binding.pry
         absent_from_lms_scope.destroy_all
         remote_data.each do |lms_resource|
           Mobility.with_locale account.default_locale do
@@ -82,12 +81,10 @@ module Lms
       end
 
       def remote_data_ids
-        binding.pry
         remote_data.map(&:_id)
       end
 
       def absent_from_lms_scope
-        binding.pry
         account.send(
           plural_resource_name
         ).where.not(

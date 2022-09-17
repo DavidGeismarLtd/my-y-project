@@ -22,13 +22,13 @@ class ApplicationController < ActionController::Base
   helper_method :enterprise_features_available
 
   def after_sign_in_path_for(resource)
-    stored_location = stored_location_for(resource)
-    if stored_location
-      full_url = request.base_url + stored_location
-      uri = URI.parse(full_url)
-      uri_params = CGI.parse(uri.query)
-      return uri_params['redirect_after_sign_in'].first if uri_params['redirect_after_sign_in'].first
-    end
+    # stored_location = stored_location_for(resource)
+    # if stored_location
+    #   full_url = request.base_url + stored_location
+    #   uri = URI.parse(full_url)
+    #   uri_params = CGI.parse(uri.query)
+    #   return uri_params['redirect_after_sign_in'].first if uri_params['redirect_after_sign_in'].first
+    # end
     if resource.manager? || resource.account_owner? || resource.organization_owner?
       stored_location_for(resource) || '/admin'
     else
@@ -58,12 +58,16 @@ class ApplicationController < ActionController::Base
   def storable_location?
     request.get? &&
       is_navigational_format? &&
-      location_storable_controller &&
+      location_storable_page &&
       !request.xhr?
   end
 
-  def location_storable_controller
-    !devise_controller? && !organizations_controller?
+  def location_storable_page
+    !devise_controller? && !organizations_controller? && !select_account_page?
+  end
+
+  def select_account_page?
+    is_a?(StaticPagesController) && action_name == 'select_account'
   end
 
   def organizations_controller?
