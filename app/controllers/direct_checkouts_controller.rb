@@ -43,7 +43,6 @@ class DirectCheckoutsController < ApplicationController
   def redirect_after_sign_in_url
     uri = URI.parse(request.original_url)
     new_query_ar = URI.decode_www_form(String(uri.query)) << %w[checkout_type direct]
-    new_query_ar << ['checkout', checkout_params.first.to_query]
     uri.query = URI.encode_www_form(new_query_ar)
     uri.to_s
   end
