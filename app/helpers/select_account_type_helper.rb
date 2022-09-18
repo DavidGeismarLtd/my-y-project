@@ -3,11 +3,11 @@ module SelectAccountTypeHelper
     [
       [
         'individual_account',
-        new_user_registration_path
+        new_user_registration_path(checkout_type: params[:checkout_type])
       ],
       [
         'team_account',
-        new_organization_path
+        new_organization_path(checkout_type: params[:checkout_type])
       ],
       [
         'already_have_account',

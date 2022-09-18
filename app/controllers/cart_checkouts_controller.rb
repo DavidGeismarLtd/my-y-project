@@ -24,7 +24,7 @@ class CartCheckoutsController < ApplicationController
   private
 
   def identify_user_path
-    return select_account_path if current_tenant.has_enterprise_features
+    return select_account_path(checkout_type: 'direct') if current_tenant.has_enterprise_features
 
     new_user_registration_path(I18n.locale, checkout_type: 'cart')
   end
