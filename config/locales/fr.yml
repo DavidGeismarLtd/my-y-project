@@ -802,7 +802,7 @@ fr:
         steps:
           select_collaborators: Sélectionner vos collaborateurs
           select_courses: Sélectionner des formations
-          validate_assignations: Vérifier vos inscription
+          validate_assignations: Vérifier vos inscriptions
           success: "C'est terminé !"
         success:
           title: Félécitations vos invitations ont été envoyées.
