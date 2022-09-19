@@ -734,10 +734,24 @@ pl:
   callback_form_submission:
     success: Twoja wiadomość została pomyślnie wysłana, wkrótce do Ciebie wrócimy
   views:
-    organizations:
-      recap_table:
-        collaborator: Współpracownik
-        learning_item: trening/kurs
+    layouts:
+      organizations:
+        recap_table:
+          collaborator: Współpracownik
+          learning_item: trening/kurs
+    select_account:
+      select_account_type: Wybierz rodzaj konta, które chcesz utworzyć
+      individual_account:
+        title: Utwórz konto indywidualne
+        description: Konto indywidualne umożliwia zapoznanie się z katalogiem i zakup szkoleń do samodzielnego szkolenia.
+      already_have_account:
+        title: Posiadasz już konto ? Zalogować się
+        description: ''
+      team_account:
+        title: Zadbaj o szkolenie Twoich zespołów
+        description: "<strong>Po co zakładać konto firmowe?</strong>Konto firmowe pozwala managerowi zespołu na zakup kilku szkoleń i przypisanie każdego z nich do danych pracowników. </br> <strong>Jak zarejestrować zespół?</strong>Wszystkie zakupione przez Ciebie szkolenia znajdują się na Twoim koncie. Po wprowadzeniu danych członków Twojego zespołu (imię, nazwisko, adres e-mail), zostanie do nich wysłana wiadomość e-mail z dostępem do szkoleń, które zostały im przydzielone."
+    organization_form:
+      submit: Utwórz konto firmowe
     partials:
       enroll_collaborator_to_learning_items_modal:
         confirm: "Uwaga, raz wysłana cesja jest nieodwołalna. Przed przypisaniem współpracownika upewnij się, że nie popełniłeś żadnych błędów."
@@ -750,6 +764,8 @@ pl:
       trainings:
         placeholder: Szukaj szkoleń
     organizations:
+      new:
+        title: Utwórz konto firmowe
       enrollment_wizard:
         steps:
           select_collaborators: Wybierz swoich współpracowników
@@ -924,6 +940,10 @@ pl:
           password_confirmation: Potwierdzenie hasła
       registrations:
         new:
+          account_type:
+            label: Quel type de compte souhaitez vous créer ?
+            individual_learner: Compte individuel (pour vous formez vous-même)
+            team: Compte collectif (pour former votre équipe)
           title_checkout_started_html: Aby sfinalizować zakup, <strong>Utwórz konto</strong>
           title: Utwórz konto
           first_name: Imię
@@ -948,6 +968,7 @@ pl:
           not_received_confirmation_email: Nie otrzymałeś e-maila z potwierdzeniem?
           login: Zaloguj sie
     sessions:
+      unlimited_seats: nieograniczona liczba miejsc
       from: Z
       to: do
     terms_and_conditions: Zasady i warunki

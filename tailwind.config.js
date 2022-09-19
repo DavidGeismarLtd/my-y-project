@@ -3,6 +3,9 @@ module.exports = {
     require('@tailwindcss/forms')
   ],
   theme: {
+    container: {
+      center: true,
+    },
     extend: {
       transitionProperty: {
         'height': 'height'

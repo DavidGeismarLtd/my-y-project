@@ -748,10 +748,24 @@ es:
   callback_form_submission:
     success: Su mensaje fue enviado con éxito, le responderemos a la brevedad.
   views:
-    organizations:
-      recap_table:
-        collaborator: Colaborador
-        learning_item: Capacitación/curso
+    select_account:
+      select_account_type: Por favor elige el tipo de cuenta que deseas crear
+      individual_account:
+        title: Crear una cuenta individual
+        description: La cuenta individual te permite consultar el catálogo y comprar cursos de formación para formarte.
+      already_have_account:
+        title: Ya tienes una cuenta ? Conectarse
+        description: ''
+      team_account:
+        title: Forma a tus equipos
+        description: "<strong>¿Por qué crear una cuenta de empresa?</strong>Como responsable de equipo, una cuenta de empresa te permite adquirir varias formaciones y asignarlas a los colaboradores interesados.</br> <strong>¿Cómo inscribir a tu equipo?</strong>Todas las formaciones que has adquirido aparecen registradas en tu cuenta. Una vez que hayas rellenado los datos de los miembros de tu equipo (nombre, apellido, correo electrónico), recibirán un e-mail para seguir los cursos que les hayas asignado."
+    organization_form:
+      submit: Crear una cuenta empresarial
+    layouts:
+      organizations:
+        recap_table:
+          collaborator: Colaborador
+          learning_item: Capacitación/curso
     partials:
       enroll_collaborator_to_learning_items_modal:
         confirm: "Atención, una vez enviadas, las asignaciones son irrevocables. Asegúrate de no haber cometido ningún error antes de asignar a tu colaborador."
@@ -764,6 +778,8 @@ es:
       trainings:
         placeholder: Buscar capacitaciones
     organizations:
+      new:
+        title: Crear una cuenta empresarial
       enrollment_wizard:
         steps:
           select_collaborators: Selecciona tus colaboradores
@@ -938,6 +954,10 @@ es:
           password_confirmation: confirmación de contraseña
       registrations:
         new:
+          account_type:
+            label: Quel type de compte souhaitez vous créer ?
+            individual_learner: Compte individuel (pour vous formez vous-même)
+            team: Compte collectif (pour former votre équipe)
           title_checkout_started_html: Para completar su compra, <strong>Cree una cuenta</strong>
           title: Crea una cuenta
           first_name: Nombre de pila
@@ -962,6 +982,7 @@ es:
           not_received_confirmation_email: "¿No recibió el correo electrónico de confirmación?"
           login: Acceso
     sessions:
+      unlimited_seats: plazas ilimitadas
       from: Desde
       to: a
     terms_and_conditions: Términos y condiciones

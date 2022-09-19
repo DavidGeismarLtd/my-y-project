@@ -1,17 +1,17 @@
-<div class="min-w-0 flex-1 grid grid-cols-1">
-  <div>
-    <p class="text-sm font-medium text-gray-400 mb-2">
-      <%= I18n.t('views.sessions.from') %>
-      <span class="text-gray-800">
-        <%= session_formatted_date(session.startDate) %>
-      </span>
-      <%= I18n.t('views.sessions.to') %>
-      <span class="text-gray-800">
-        <%= session_formatted_date(session.endDate) %>
-      </span>
-    </p>
-  </div>
+<div>
+  <p class="text-sm font-medium text-gray-400 mb-2">
+    <%= I18n.t('views.sessions.from') %>
+    <span class="text-gray-800">
+      <%= session_formatted_date(session.startDate) %>
+    </span>
+    <%= I18n.t('views.sessions.to') %>
+    <span class="text-gray-800">
+      <%= session_formatted_date(session.endDate) %>
+    </span>
+  </p>
+</div>
+<% if session.details.present? %>
   <div class="text-sm text-gray-600">
     <%= session.details %>
   </div>
-</div>
+<% end %>

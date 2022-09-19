@@ -22,7 +22,7 @@ class ApplicationController < ActionController::Base
   helper_method :enterprise_features_available
 
   def after_sign_in_path_for(resource)
-    if resource.manager? || resource.account_owner?
+    if resource.manager? || resource.account_owner? || resource.organization_owner?
       stored_location_for(resource) || '/admin'
     else
       super
@@ -51,8 +51,20 @@ class ApplicationController < ActionController::Base
   def storable_location?
     request.get? &&
       is_navigational_format? &&
-      !devise_controller? &&
+      location_storable_page &&
       !request.xhr?
+  end
+
+  def location_storable_page
+    !devise_controller? && !organizations_controller? && !select_account_page?
+  end
+
+  def select_account_page?
+    is_a?(StaticPagesController) && action_name == 'select_account'
+  end
+
+  def organizations_controller?
+    is_a?(OrganizationsController)
   end
 
   def set_global_editables
@@ -86,17 +98,6 @@ class ApplicationController < ActionController::Base
     end
   end
 
-  def transfer_guest_to_user
-    return if current_user.admin?
-
-    current_user.lms_email = guest_user.lms_email if guest_user.lms_email
-    guest_user.registrations.update_all(user_id: current_user.id)
-    guest_user.tickets.update_all(user_id: current_user.id)
-    guest_user.payment_transactions.update_all(user_id: current_user.id)
-    guest_user.invoices.update_all(user_id: current_user.id)
-    current_user.save!
-  end
-
   def set_currency
     ActsAsTenant.current_tenant&.shops&.first&.currency
   end
@@ -104,7 +105,6 @@ class ApplicationController < ActionController::Base
   def enterprise_features_available
     @enterprise_features_available ||= current_tenant.has_enterprise_features
   end
-
 
   def skills
     @skills ||= Skill.visible_in_published_products

@@ -5,11 +5,11 @@ class CartCheckoutsController < ApplicationController
     authorize :checkout, :create?
     case checkout.current_step
     when :sign_up
+      # request is post here so we force storing user_location
+      # in order to properly redirect to checkout path
+      # then we use session[cart] to build the cart
       store_user_location!
-      redirect_to new_user_registration_path(
-        I18n.locale,
-        checkout_type: 'cart'
-      )
+      redirect_to identify_user_path
     when :ready_to_checkout
       if cart.valid?
         session["cart_#{current_tenant.id}"] = session_cart_params
@@ -22,6 +22,12 @@ class CartCheckoutsController < ApplicationController
   end
 
   private
+
+  def identify_user_path
+    return select_account_path(checkout_type: 'direct') if current_tenant.has_enterprise_features
+
+    new_user_registration_path(I18n.locale, checkout_type: 'cart')
+  end
 
   def cart
     @cart ||= Cart.new(cart_params)

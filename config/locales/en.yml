@@ -258,6 +258,7 @@ en:
       yunoo_title: Question
       content: Answer
     program:
+      group_items: Associated groups
       best_seller_tag: Best seller tag
       short_description: Short description (Max 120 c)
       recommended_programs: Recommended programs
@@ -635,10 +636,24 @@ en:
   callback_form_submission:
     success: Your message was successfully sent, we will come back to you shortly
   views:
-    organizations:
-      recap_table:
-        collaborator: Collaborator
-        learning_item: Training/course
+    select_account:
+      select_account_type: Please select the type of account you wish to create
+      individual_account:
+        title: Create an individual account
+        description: The individual account allows you to consult the catalog and buy training courses to train yourself.
+      already_have_account:
+        title: Already have an account ? Login
+        description: ''
+      team_account:
+        title: Create a business account
+        description: "<strong>Why create a business account?</strong>A business account allows you as Team Leader to purchase several training courses and assign each of them to the employees concerned. <br> <strong>How to register your team?</strong> All training courses purchased are listed on your account. Once you have entered your team members’ information (last name, first name, email address), they will receive an email so that they can follow the training courses you have assigned to them"
+    organization_form:
+      submit: Create an enterprise account
+    layouts:
+      organizations:
+        recap_table:
+          collaborator: Collaborator
+          learning_item: Training/course
     partials:
       enroll_collaborator_to_learning_items_modal:
         confirm: "Attention, once sent, assignments are irrevocable. Please make sure you haven't made any mistakes before assigning your collaborator."
@@ -651,6 +666,8 @@ en:
       trainings:
         placeholder: Search trainings
     organizations:
+      new:
+        title: Create enterprise account
       enrollment_wizard:
         steps:
           select_collaborators: Select your collaborators
@@ -827,6 +844,10 @@ en:
           password_confirmation: Password confirmation
       registrations:
         new:
+          account_type:
+            label: What type of account do you want to create?
+            individual_learner: Individual account (for you train yourself)
+            team: Collective account (to train your team)
           title_checkout_started_html: To complete your purchase, please <strong>Create an account</strong>
           title: Create an account
           first_name: First name
@@ -851,6 +872,7 @@ en:
           not_received_confirmation_email: Didnt receive confirmation email ?
           login: Login
     sessions:
+      unlimited_seats: unlimited seats
       from: From
       to: to
     terms_and_conditions: Terms and conditions

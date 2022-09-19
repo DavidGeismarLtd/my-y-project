@@ -35,6 +35,8 @@ class StaticPagesController < ApplicationController
 
   def platform_terms; end
 
+  def select_account; end
+
   private
 
   def editables

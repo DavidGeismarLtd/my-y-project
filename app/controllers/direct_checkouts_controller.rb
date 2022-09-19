@@ -6,10 +6,11 @@ class DirectCheckoutsController < ApplicationController
 
   def create
     authorize :checkout, :create?
-
     case checkout.current_step
     when :sign_up
-      store_current_location_and_redirect_to_sign_up
+      # force storing location for after_sign_in_pat cause here request can be post (checkout with session)
+      store_user_location!(checkout: checkout_params.first)
+      redirect_to identify_user_path
     when :ready_to_checkout
       # checks if the session is full
       if current_learning_item.is_a?(Session) && !session_checkout_has_available_seats
@@ -29,12 +30,10 @@ class DirectCheckoutsController < ApplicationController
     redirect_to_stripe_checkout
   end
 
-  def store_current_location_and_redirect_to_sign_up
-    store_user_location!(checkout: checkout_params.first)
-    redirect_to new_user_registration_path(
-      checkout_type: 'direct',
-      checkout: checkout_params.first
-    )
+  def identify_user_path
+    return select_account_path(checkout_type: 'direct') if current_tenant.has_enterprise_features
+
+    new_user_registration_path(checkout_type: 'direct')
   end
 
   def subscribe_user_to_free_product_and_redirect_to_thank_you_page

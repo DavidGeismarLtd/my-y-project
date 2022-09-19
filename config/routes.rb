@@ -131,6 +131,7 @@ Rails.application.routes.draw do
     resources :groups, only: %i[index show]
     resources :products, only: %i[index show]
     post 'partials/sessions-modal', to: 'partials#sessions_modal', as: :sessions_modal
+    get '/select-account', to: 'static_pages#select_account', as: :select_account
     get '/thank-you', to: 'static_pages#thank_you', as: :thank_you
     get '/contact', to: 'static_pages#contact', as: :contact
     get '/terms', to: 'static_pages#terms', as: :terms
