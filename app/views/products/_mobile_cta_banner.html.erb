@@ -3,10 +3,16 @@
     <%= product.price_format %>
   </div>
   <div>
-    <%= product.cta(
-      'm-4 text-xs p-2 w-min',
-      'buy-cta-mobile',
-      cart_has_product
+
+    <%= render(
+      ProductCtaComponent.new(
+        product: product,
+        learning_item: product.learning_item,
+        user: current_user,
+        current_cart_has_product: cart_has_product,
+        extra_html_klasses: 'm-4 text-xs p-2 w-min',
+        html_id: 'buy-cta-mobile'
+      )
     ) %>
   </div>
 </div>
