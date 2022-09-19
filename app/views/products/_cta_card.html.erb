@@ -7,7 +7,7 @@
           RankingStarsComponent.new(
             percentage: product.ranking_percentage
           )
-        )%>
+        ) %>
       </div>
 
       <div class="mb-4">
@@ -61,11 +61,25 @@
         <% else %>
           <% unless current_user&.organization_manager? %>
             <div class='mb-4'>
-              <%= product.cart_cta(session["cart_#{current_tenant.id}"]) %>
+              <%= render(
+                CartCtaComponent.new(
+                  product: product,
+                  learning_item: product.learning_item,
+                  current_cart_has_product: cart_has_product
+                )
+              ) %>
             </div>
           <% end %>
           <div>
-            <%= product.cta('inline-block mb-4', 'buy-cta-desktop', cart_has_product) %>
+            <%= render(
+              ProductCtaComponent.new(
+                product: product,
+                learning_item: product.learning_item,
+                user: current_user,
+                current_cart_has_product: cart_has_product,
+                extra_html_klasses: 'mb-4'
+              )
+            ) %>
           </div>
         <% end %>
         <a href='#' data-target-id="product-callback-modal" class="open-modal text-color-gradient-bg inline-block w-full text-center text-2xl"><%= I18n.t('views.products.show.callback_cta') %></a>
