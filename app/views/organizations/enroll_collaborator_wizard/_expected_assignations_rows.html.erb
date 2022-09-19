@@ -1,0 +1,52 @@
+<% learning_items_products.each do |learning_item, product| %>
+  <tr class="bg-white">
+    <td class="px-6 py-4 whitespace-nowrap">
+        <div class="flex items-center">
+            <div class="min-w-0 flex-1 flex items-center">
+                <div class="flex-shrink-0">
+                    <%= avatar(collaborator, "h-12 w-12 rounded-full group-hover:opacity-75") %>
+                </div>
+                <div class="min-w-0 flex-1 flex items-center">
+                    <div class="min-w-0 flex-1 px-4 md:grid md:grid-cols-1">
+                    <p class="text-base font-medium text-gray-700 truncate"><%= collaborator.full_name %></p>
+                    <p class="mt-1 flex items-center text-sm text-gray-500">
+                        <span class="truncate"><%= collaborator.email %></span>
+                    </p>
+                    </div>
+                </div>
+            </div>
+            <div>
+              <%= svg_icon(
+                  name: "chevron_right",
+                  classes: "h-6 w-6 text-gray-500",
+                ) %>
+          </div>
+         </div>
+    </td>
+    <td class="px-6 py-4 whitespace-nowrap">
+        <div class="min-w-0 flex-1 flex items-center">
+            <div class="flex-shrink-0">
+                <%= image_tag(
+                   product.image_cover_url_with_fallbacks(
+                     height: 256,
+                     quality: 'auto',
+                     crop: 'scale'
+                   ), class: "h-12 w-12 rounded group-hover:opacity-75") %>
+            </div>
+            <div class="min-w-0 flex-1 px-4 md:grid md:grid-cols-1">
+                <div>
+                    <p class="text-sm font-medium text-purple-600 truncate">
+                        <%= learning_item.yunoo_title %></p>
+                    <p class="mt-1 flex items-center text-sm text-gray-500">
+                        <svg class="flex-shrink-0 -mt-0.5 mr-2 h-6 w-6 text-blue-gray-200" x-description="Heroicon name: outline/cash" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z">
+                            </path>
+                        </svg>
+                        <span class="truncate"><%= humanized_money_with_symbol(product.price_without_tax) %></span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </td>
+  </tr>
+<% end %>

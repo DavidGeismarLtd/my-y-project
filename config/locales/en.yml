@@ -635,6 +635,10 @@ en:
   callback_form_submission:
     success: Your message was successfully sent, we will come back to you shortly
   views:
+    organizations:
+      recap_table:
+        collaborator: Collaborator
+        learning_item: Training/course
     partials:
       enroll_collaborator_to_learning_items_modal:
         confirm: "Attention, once sent, assignments are irrevocable. Please make sure you haven't made any mistakes before assigning your collaborator."
@@ -647,10 +651,30 @@ en:
       trainings:
         placeholder: Search trainings
     organizations:
+      enrollment_wizard:
+        steps:
+          select_collaborators: Select your collaborators
+          select_courses: Select courses
+          validate_assignations: Check your registrations
+          success: "Finished !"
+        success:
+          title: Congratulations your invitations have been sent.
+          subtitle: 'In a few minutes you will receive an email summary of this transaction. To see updates on your dashboard, please reload the page.'
+          reload_dashboard: Update Dashboard
+      enroll_collaborators_wizard:
+        expected_collaborators_enrolled: You will send invitations for the following collaborators
+        expected_budget_expenditure: You will spend %{expected_budget_expenditure} for this transaction
+        expected_credit_expenditure: You will spend %{expected_credit_expenditure} credit(s) for %{product_title}
+        free_transaction: This transaction is free
+      enroll_collaborator_wizard:
+        expected_budget_expenditure: You will spend %{expected_budget_expenditure} for this transaction
+        expected_credit_expenditure: You will spend 1 credit for %{product_title}
+        expected_collaborators_enrolled: You will send invitations for the following collaborators
       index:
         title: Organizations
         table:
           header:
+            collaborators_count: Collaborators Count
             allow_buy_budget: Buy budget
             enable_collaborator_upload: Upload collaborators (csv)
             organization: Organization
@@ -708,14 +732,14 @@ en:
     modal:
       cancel: Cancel
       submit: Submit
-      enroll_collaborator_to_learning_items:
+      enroll_collaborators_wizard:
         title: Enroll a collaborator in courses
-        subtitle: Please select the training courses in which you want to register this employee
+        subtitle: Please follow the different steps to send your invitations
         submit: Submit
-      enroll_collaborators:
+      enroll_collaborator_wizard:
         no_assignable_collaborators: You have no employees eligible for this training
         title: Register your employees for a course
-        subtitle: Please select the employees you wish to enroll in this courses
+        subtitle: Please follow the different steps to send your invitations
         submit: Submit
     price_recurring_interval:
       short:

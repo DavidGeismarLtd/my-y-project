@@ -2,38 +2,36 @@
 
 class EnterpriseFeaturesPolicy < ApplicationPolicy
   def new?
-    ActsAsTenant.current_tenant.has_enterprise_features
+    enterprise_features_activated_for_tenant
   end
 
   def create?
-    ActsAsTenant.current_tenant.has_enterprise_features
+    enterprise_features_activated_for_tenant
   end
 
   def edit?
-    ActsAsTenant.current_tenant.has_enterprise_features
+    enterprise_features_activated_for_tenant
   end
 
   def index?
-    ActsAsTenant.current_tenant.has_enterprise_features
-  end
-
-  def upload_list?
-    ActsAsTenant.current_tenant.has_enterprise_features
-  end
-
-  def register_collaborator_to_learning_items?
-    ActsAsTenant.current_tenant.has_enterprise_features
-  end
-
-  def register_collaborators_to_learning_item?
-    ActsAsTenant.current_tenant.has_enterprise_features
+    enterprise_features_activated_for_tenant
   end
 
   def show?
+    enterprise_features_activated_for_tenant
+  end
+
+  # def method_missing(_m, *_args)
+  #   enterprise_features_activated_for_tenant
+  # end
+
+  def enterprise_features_activated_for_tenant
     ActsAsTenant.current_tenant.has_enterprise_features
   end
 
-  def add_budget?
-    ActsAsTenant.current_tenant.has_enterprise_features
+  def user_admin_or_owns_organization?
+    (@user.admin? ||
+      (@user.organization_owner? && @user.organization == record)
+    )
   end
 end

@@ -139,6 +139,14 @@ class Product < ApplicationRecord
     learning_item.categories_for_gtm
   end
 
+  def self.sum_price_without_tax(products)
+    products.reduce(0) do |total, product|
+      product_cost = 0
+      product_cost = product.price_without_tax_cents unless product.stripe_checkout_mode_free?
+      total + product_cost
+    end
+  end
+
   def self.present_display_price_kinds
     display_price_kinds.map do |k, _v|
       Translator.new(k) do |k|

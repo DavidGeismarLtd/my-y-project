@@ -16,7 +16,6 @@ module Organizations
       ActiveRecord::Base.transaction do
         process_registration!
       end
-      broadcast!
     rescue ActiveRecord::RecordInvalid,
            Exceptions::FindOrCreateCollaboratorOn360ServiceError,
            Exceptions::InsufficientCreditOrBudgetErrorForOperation,
@@ -30,15 +29,6 @@ module Organizations
     end
 
     private
-
-    def broadcast!
-      return unless registration.persisted? && registration.training_budget_transaction
-
-      OrganizationChannel.broadcast_to(
-        organization,
-        budget_spent_cents: registration.training_budget_transaction.total_cents
-      )
-    end
 
     def process_registration!
       registration.access_status = 'granted'

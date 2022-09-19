@@ -1,0 +1,54 @@
+<div data-controller='enroll-collaborators' class="relative bg-white rounded-lg shadow dark:bg-gray-700 container">
+  <%= form_with(
+      html: {
+        data: {
+          type: 'html',
+          target: 'enroll-collaborator.selectLearningItemsForm',
+          action: 'ajax:success->enroll-collaborator#resultSelectLearningItems ajax:error->enroll-collaborator#errorSelectLearningItems',
+        }
+      },
+      url: organization_enroll_collaborator_wizard_validate_assignations_path(organization),
+    ) do |form| %>
+      <%= form.hidden_field "collaborator_id", value: collaborator.id %>
+      <div class="px-6">
+          <div class="w-full">
+            <div class="mt-4">
+              <%= render 'collaborator_details', collaborator: collaborator %>
+            </div>
+            <div class="mt-4">
+
+            <div class="mt-3 sm:mt-0 sm:ml-4 flex">
+                <%# render(
+                    partial: 'organizations/tabs/skill_filters',
+                    locals: {
+                      filters_target_id_value: "learning_items_available_for_registrations_table"
+                    }
+                  )%>
+                <%= render(
+                    'organizations/search_products',
+                    search_target_id: "learning_items_available_for_registrations_table"
+                  ) %>
+              </div>
+            </div>
+            <%= render(
+                partial: 'organizations/tabs/learning_items_available_for_registrations',
+                layout: 'organizations/layouts/table',
+                locals: {
+                  collaborator: collaborator,
+                  product_credit_counts: product_credit_counts,
+                  show_enroll_button: false,
+                  form: form,
+                  table_id: "learning_items_available_for_registrations_table"
+                }
+              ) %>
+
+          </div>
+      </div>
+      <%= render(
+          'organizations/shared/modal_footer',
+          form: form,
+          show_submit_button: product_credit_counts.present?,
+          disabled: true
+        )%>
+    <% end %>
+</div>

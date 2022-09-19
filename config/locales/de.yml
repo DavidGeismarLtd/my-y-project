@@ -745,6 +745,10 @@ de:
     success: Ihre Nachricht wurde erfolgreich versendet, wir werden uns in Kürze bei
       Ihnen melden
   views:
+    organizations:
+      recap_table:
+        collaborator: Mitarbeiter
+        learning_item: Ausbildung/Kurs
     partials:
       enroll_collaborator_to_learning_items_modal:
         confirm: "Achtung, einmal gesendete Aufträge sind unwiderruflich. Bitte stellen Sie sicher, dass Sie keine Fehler gemacht haben, bevor Sie Ihren Mitarbeiter zuweisen."
@@ -757,10 +761,30 @@ de:
       trainings:
         placeholder: Schulungen suchen
     organizations:
+      enrollment_wizard:
+        steps:
+          select_collaborators: Wählen Sie Ihre Mitarbeiter aus
+          select_courses: Kurse auswählen
+          validate_assignations: Überprüfen Sie Ihre Anmeldungen
+          success: "Fertig !"
+        success:
+          title: Herzlichen Glückwunsch, Ihre Einladungen wurden verschickt.
+          subtitle: 'In wenigen Minuten erhalten Sie eine E-Mail-Zusammenfassung dieser Transaktion. Um Aktualisierungen auf Ihrem Dashboard anzuzeigen, laden Sie bitte die Seite neu.'
+          reload_dashboard: Aktualisieren Sie das Dashboard
+      enroll_collaborators_wizard:
+        expected_collaborators_enrolled: Sie senden Einladungen für die folgenden Mitarbeiter
+        expected_budget_expenditure: Sie werden %{expected_budget_expenditure} für diese Transaktion ausgeben
+        expected_credit_expenditure: Sie werden %{expected_credit_expenditure} Credit(s) für %{product_title} ausgeben
+        free_transaction: Diese Transaktion ist kostenlos
+      enroll_collaborator_wizard:
+        expected_budget_expenditure: Sie werden %{expected_budget_expenditure} für diese Transaktion ausgeben
+        expected_credit_expenditure: Sie geben 1 Guthaben für %{product_title} aus
+        expected_collaborators_enrolled: Sie senden Einladungen für die folgenden Mitarbeiter
       index:
         title: Vos Organisations
         table:
           header:
+            collaborators_count: Collaborators Count
             organization: Organisation
             learners_count: Nombre d'apprenants
             organization_owner: Responsable
@@ -815,15 +839,15 @@ de:
     modal:
       cancel: Absagen
       submit: Einreichen
-      enroll_collaborator_to_learning_items:
+      enroll_collaborators_wizard:
         title: Melden Sie einen Mitarbeiter für Kurse an
-        subtitle: Bitte wählen Sie die Schulungen aus, in die Sie diesen Mitarbeiter einschreiben möchten
-        submit: Einreichen
-      enroll_collaborators:
+        subtitle: Bitte befolgen Sie die verschiedenen Schritte, um Ihre Einladungen zu versenden
+        submit: Bestätigen
+      enroll_collaborator_wizard:
         no_assignable_collaborators: Sie haben keine Mitarbeiter, die für diese Schulung berechtigt sind
         title: Melden Sie Ihre Mitarbeiter für einen Kurs an
-        subtitle: Bitte wählen Sie die Mitarbeiter aus, die Sie für diese Kurse anmelden möchten
-        submit: Einreichen
+        subtitle: Bitte befolgen Sie die verschiedenen Schritte, um Ihre Einladungen zu versenden
+        submit: Bestätigen
     price_recurring_interval:
       short:
         day: Tag.

@@ -1,12 +1,11 @@
 class OrganizationsController < ApplicationController
   include Organizations::RegisterCollaboratorJobs
+  include Organizations::ProductSupport
   include CheckoutSupport
   after_action :verify_authorized
   helper_method(
     :organization,
-    :product_credit_counts,
-    :page, :editables,
-    :products_published_in_current_locale
+    :page, :editables
   )
 
   def new
@@ -64,24 +63,6 @@ class OrganizationsController < ApplicationController
     )
   end
 
-  def register_collaborator_to_learning_items
-    authorize organization
-    register_collaborator_to_learning_item_job
-    redirect_to(
-      organization_path(params[:organization_id]),
-      notice: I18n.t('organizations_controller.register_collaborator_to_learning_items.notice_message')
-    )
-  end
-
-  def register_collaborators_to_learning_item
-    authorize organization
-    register_collaborators_to_learning_item_job
-    redirect_to(
-      organization_path(params[:organization_id]),
-      notice: I18n.t('organizations_controller.register_collaborators_to_learning_item.notice_message')
-    )
-  end
-
   def index
     authorize :organization, :index?
     @organizations = policy_scope(Organization)
@@ -93,23 +74,6 @@ class OrganizationsController < ApplicationController
   end
 
   private
-
-  def products_published_in_current_locale
-    @products_published_in_current_locale ||= Product.published_in_current_locale
-  end
-
-  def product_credit_counts
-    @product_credit_counts ||= products_published_in_current_locale
-                               .includes(:organization_credits)
-                               .each_with_object({}) do |product, hash|
-      hash[product] = product
-                      .organization_credits
-                      .where(
-                        organization_id: organization.id,
-                        status: 'valid'
-                      ).count
-    end
-  end
 
   def stripe_session
     Organizations::CreateStripeCheckoutSessionForBudgetSupplementService.call(

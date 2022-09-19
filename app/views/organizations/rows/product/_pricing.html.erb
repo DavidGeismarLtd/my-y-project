@@ -5,6 +5,6 @@
         classes: "flex-shrink-0 -mt-0.5 mr-0.5 h-5 w-5 text-blue-gray-400",
         stroke: 'black'
       ) %>
-    <span class="truncate"><%= humanized_money_with_symbol(product.price) %></span>
+    <span class="truncate"><%= humanized_money_with_symbol(product.price_without_tax) %></span>
   </div>
 <% end %>

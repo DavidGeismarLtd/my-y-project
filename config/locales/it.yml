@@ -745,6 +745,10 @@ it:
   callback_form_submission:
     success: Il tuo messaggio è stato inviato con successo, ti ricontatteremo a breve
   views:
+    organizations:
+      recap_table:
+        collaborator: Collaboratore
+        learning_item: Formazione/corso
     partials:
       enroll_collaborator_to_learning_items_modal:
         confirm: "Attenzione, una volta inviati, gli incarichi sono irrevocabili. Assicurati di non aver commesso errori prima di assegnare il tuo collaboratore."
@@ -757,10 +761,30 @@ it:
       trainings:
         placeholder: Cerca corsi di formazione
     organizations:
+      enrollment_wizard:
+        steps:
+          select_collaborators: Seleziona i tuoi collaboratori
+          select_courses: Seleziona i corsi
+          validate_assignations: Controlla le tue registrazioni
+          success: "Finito !"
+        success:
+          title: 'Congratulazioni i tuoi inviti sono stati inviati.'
+          subtitle: 'Tra pochi minuti riceverai un e-mail di riepilogo di questa transazione. Per vedere gli aggiornamenti sulla dashboard, ricarica la pagina.'
+          reload_dashboard: Aggiorna dashboard
+      enroll_collaborators_wizard:
+        expected_collaborators_enrolled: Invierai gli inviti per i seguenti collaboratori
+        expected_budget_expenditure: Spenderai %{expected_budget_expenditure} per questa transazione
+        expected_credit_expenditure: Spenderai %{expected_credit_expenditure} crediti per %{product_title}
+        free_transaction: Questa transazione è gratuita
+      enroll_collaborator_wizard:
+        expected_budget_expenditure: Spenderai %{expected_budget_expenditure} per questa transazione
+        expected_credit_expenditure: Spenderai 1 credito per %{product_title}
+        expected_collaborators_enrolled: Invierai gli inviti per i seguenti collaboratori
       index:
         title: Vos Organisations
         table:
           header:
+            collaborators_count: Collaborators Count
             organization: Organisation
             learners_count: Nombre d'apprenants
             organization_owner: Responsable
@@ -815,15 +839,15 @@ it:
     modal:
       cancel: Cancel
       submit: Submit
-      enroll_collaborator_to_learning_items:
+      enroll_collaborators_wizard:
         title: Enroll a collaborator in courses
-        subtitle: Please select the training courses in which you want to register this employee
-        submit: Submit
-      enroll_collaborators:
-        no_assignable_collaborators: You have no employees eligible for this training
-        title: Register your employees for a course
-        subtitle: Please select the employees you wish to enroll in this courses
-        submit: Submit
+        subtitle: Segui i diversi passaggi per inviare i tuoi inviti
+        submit: convalidare
+      enroll_collaborator_wizard:
+        no_assignable_collaborators: Non hai dipendenti idonei per questa formazione
+        title: Iscrivi i tuoi dipendenti a un corso
+        subtitle: Segui i diversi passaggi per inviare i tuoi inviti
+        submit: convalidare
     price_recurring_interval:
       short:
         day: gio.
@@ -960,7 +984,7 @@ it:
           subscription: Abbonamenti
           free: formazione gratuita
       date:
-        starting_from: A partire dal        
+        starting_from: A partire dal
       next_session_tag: 'Prossima sessione:'
       upcoming_tag: Prossimamente
       index:
