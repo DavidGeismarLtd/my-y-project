@@ -36,7 +36,6 @@ class OrganizationPolicy < EnterpriseFeaturesPolicy
     def initialize(user, scope)
       @user  = user
       @scope = scope
-      super()
     end
 
     def resolve

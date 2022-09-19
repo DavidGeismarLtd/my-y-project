@@ -130,6 +130,7 @@ Rails.application.routes.draw do
     get '/profile', to: 'customers#show', as: :profile
     resources :groups, only: %i[index show]
     resources :products, only: %i[index show]
+    post 'partials/sessions-modal', to: 'partials#sessions_modal', as: :sessions_modal
     get '/thank-you', to: 'static_pages#thank_you', as: :thank_you
     get '/contact', to: 'static_pages#contact', as: :contact
     get '/terms', to: 'static_pages#terms', as: :terms
