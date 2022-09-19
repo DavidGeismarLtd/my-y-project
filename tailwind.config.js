@@ -58,6 +58,14 @@ module.exports = {
         '280': '280px',
       },
     },
+    screens: {
+      xxs: '280px',
+      xs: '320px',
+      sm: '375px',
+      md: '768px',
+      lg: '1024px',
+      xl: '1280px',
+    },
     fontFamily: {
       sans: [
         "Raleway",

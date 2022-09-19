@@ -745,9 +745,21 @@ de:
     success: Ihre Nachricht wurde erfolgreich versendet, wir werden uns in Kürze bei
       Ihnen melden
   views:
+    select_account:
+      select_account_type: Bitte wählen Sie die Art des Kontos aus, das Sie erstellen möchten
+      individual_account:
+        title: Erstellen Sie ein individuelles Konto
+        description: Mit dem individuellen Konto können Sie den Katalog einsehen und Schulungen kaufen, um sich weiterzubilden.
+      already_have_account:
+        title: Sie haben bereits ein Konto? Anmeldung
+        description: ''
+      team_account:
+        title: Erstellen Sie ein Geschäftskonto
+        description: "<strong>Warum ein Geschäftskonto erstellen?</strong> Mit einem Geschäftskonto können Sie als Teamleiter mehrere Schulungen erwerben und diese jeweils den betreffenden Mitarbeitern zuweisen. <br> <strong>Wie registriere ich mein Team?< /strong> Alle gekauften Schulungen werden in Ihrem Konto aufgelistet. Sobald Sie die Informationen Ihrer Teammitglieder (Nachname, Vorname, E-Mail-Adresse) eingegeben haben, erhalten diese eine E-Mail, damit sie die von Ihnen zugewiesenen Schulungen verfolgen können Sie"
     organization_form:
-      submit: Create an enterprise account
-    organizations:
+      submit: Erstellen Sie ein Unternehmenskonto
+    layouts:
+      organizations:
       recap_table:
         collaborator: Mitarbeiter
         learning_item: Ausbildung/Kurs
@@ -763,6 +775,8 @@ de:
       trainings:
         placeholder: Schulungen suchen
     organizations:
+      new:
+        title: Erstellen Sie ein Unternehmenskonto
       enrollment_wizard:
         steps:
           select_collaborators: Wählen Sie Ihre Mitarbeiter aus

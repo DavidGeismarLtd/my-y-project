@@ -749,6 +749,7 @@ es:
     success: Su mensaje fue enviado con éxito, le responderemos a la brevedad.
   views:
     select_account:
+      select_account_type: Por favor elige el tipo de cuenta que deseas crear
       individual_account:
         title: Crear una cuenta individual
         description: La cuenta individual te permite consultar el catálogo y comprar cursos de formación para formarte.
@@ -760,10 +761,11 @@ es:
         description: "<strong>¿Por qué crear una cuenta de empresa?</strong>Como responsable de equipo, una cuenta de empresa te permite adquirir varias formaciones y asignarlas a los colaboradores interesados.</br> <strong>¿Cómo inscribir a tu equipo?</strong>Todas las formaciones que has adquirido aparecen registradas en tu cuenta. Una vez que hayas rellenado los datos de los miembros de tu equipo (nombre, apellido, correo electrónico), recibirán un e-mail para seguir los cursos que les hayas asignado."
     organization_form:
       submit: Crear una cuenta empresarial
-    organizations:
-      recap_table:
-        collaborator: Colaborador
-        learning_item: Capacitación/curso
+    layouts:
+      organizations:
+        recap_table:
+          collaborator: Colaborador
+          learning_item: Capacitación/curso
     partials:
       enroll_collaborator_to_learning_items_modal:
         confirm: "Atención, una vez enviadas, las asignaciones son irrevocables. Asegúrate de no haber cometido ningún error antes de asignar a tu colaborador."
@@ -776,6 +778,8 @@ es:
       trainings:
         placeholder: Buscar capacitaciones
     organizations:
+      new:
+        title: Crear una cuenta empresarial
       enrollment_wizard:
         steps:
           select_collaborators: Selecciona tus colaboradores

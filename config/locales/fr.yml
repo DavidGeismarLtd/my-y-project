@@ -772,6 +772,7 @@ fr:
           collaborator: Collaborateur
           learning_item: Formation/Cours
     select_account:
+      select_account_type: Veuillez choisir le type de compte que vous souhaitez créer
       individual_account:
         title: Créer un compte individuel
         description: Le compte individuel vous permet de consulter le catalogue et d'acheter des formations pour vous former vous-même.
@@ -795,6 +796,8 @@ fr:
       trainings:
         placeholder: Rechercher des formations
     organizations:
+      new:
+        title: Créer un compte entreprise
       enrollment_wizard:
         steps:
           select_collaborators: Sélectionner vos collaborateurs

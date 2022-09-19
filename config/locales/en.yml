@@ -637,6 +637,7 @@ en:
     success: Your message was successfully sent, we will come back to you shortly
   views:
     select_account:
+      select_account_type: Please select the type of account you wish to create
       individual_account:
         title: Create an individual account
         description: The individual account allows you to consult the catalog and buy training courses to train yourself.
@@ -648,10 +649,11 @@ en:
         description: "<strong>Why create a business account?</strong>A business account allows you as Team Leader to purchase several training courses and assign each of them to the employees concerned. <br> <strong>How to register your team?</strong> All training courses purchased are listed on your account. Once you have entered your team members’ information (last name, first name, email address), they will receive an email so that they can follow the training courses you have assigned to them"
     organization_form:
       submit: Create an enterprise account
-    organizations:
-      recap_table:
-        collaborator: Collaborator
-        learning_item: Training/course
+    layouts:
+      organizations:
+        recap_table:
+          collaborator: Collaborator
+          learning_item: Training/course
     partials:
       enroll_collaborator_to_learning_items_modal:
         confirm: "Attention, once sent, assignments are irrevocable. Please make sure you haven't made any mistakes before assigning your collaborator."
@@ -664,6 +666,8 @@ en:
       trainings:
         placeholder: Search trainings
     organizations:
+      new:
+        title: Create enterprise account
       enrollment_wizard:
         steps:
           select_collaborators: Select your collaborators

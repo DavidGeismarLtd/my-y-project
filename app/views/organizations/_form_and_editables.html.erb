@@ -34,9 +34,11 @@
         </defs>
       </svg>
     </div>
-    <h3 class="text-2xl font-medium text-color-primary">Pour finaliser votre achat, veuillez créer un compte entreprise</h3>
-    <div class="hidden md:block mt-6 text-base text-color-primary max-w-3xl" <%= data_editables editables['page_description_1'] %>>
-      <%= sanitize editables['page_description_1'].value %></div>
+    <h3 class="text-2xl font-medium text-color-primary">
+      <%= I18n.t('views.organizations.new.title') %>
+    </h3>
+    <div class="hidden md:block mt-6 text-base text-color-primary max-w-3xl">
+      <%= raw I18n.t("views.select_account.team_account.description") %></div>
     <dl class="mt-8 space-y-6">
       <dt><span class="sr-only">Phone number</span></dt>
       <dd class="flex text-base text-color-primary flex items-center">
