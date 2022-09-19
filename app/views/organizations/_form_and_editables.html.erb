@@ -40,14 +40,12 @@
     <div class="hidden md:block mt-6 text-base text-color-primary max-w-3xl">
       <%= raw I18n.t("views.select_account.team_account.description") %></div>
     <dl class="mt-8 space-y-6">
-      <dt><span class="sr-only">Phone number</span></dt>
       <dd class="flex text-base text-color-primary flex items-center">
         <!-- Heroicon name: outline/phone -->
         <i class="fas fa-phone text-color-primary text-3xl"></i>
         <div class="ml-3 text-color-primary" <%= data_editables editables['phone_number'] %>>
           <%= sanitize editables['phone_number'].value %></div>
       </dd>
-      <dt><span class="sr-only text-color-primary">Email</span></dt>
       <dd class="flex text-base text-color-primary flex items-center">
         <!-- Heroicon name: outline/mail -->
         <i class="fas fa-envelope-square text-3xl text-color-primary"></i>
@@ -62,10 +60,15 @@
   <div class="py-10 px-6 sm:px-10 lg:col-span-2 xl:p-12">
     <%= render 'organizations/form', organization_form: @organization_form %>
     <div id='devise-links'>
-      <%- if controller_name != 'sessions' %>
-        <span class="mr-2"><%= I18n.t('views.devise.shared.links.already_client') %></span>
-        <%= link_to I18n.t('views.devise.shared.links.login'), new_session_path(resource_name, checkout_type: params[:checkout_type], checkout: params[:checkout]&.to_unsafe_h), class: "inline-block link mt-4" %><br />
-      <% end %>
+      <span class="mr-2"><%= I18n.t('views.devise.shared.links.already_client') %></span>
+      <%= link_to(
+          I18n.t('views.devise.shared.links.login'),
+          new_session_path(
+            resource_name,
+            checkout_type: params[:checkout_type],
+            checkout: params[:checkout]&.to_unsafe_h
+          ), class: "inline-block link mt-4"
+        ) %><br />
     </div>
   </div>
 </div>
