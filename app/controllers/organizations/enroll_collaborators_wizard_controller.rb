@@ -37,11 +37,9 @@ module Organizations
     def assignable_collaborators
       @assignable_collaborators ||= organization
                                     .collaborators
-                                    .without_registrations
-                                    .or(
-                                      organization
-                                        .collaborators
-                                        .without_registration_to_learning_item(learning_item)
+                                    .left_joins(:registrations)
+                                    .where.not(
+                                      id: User.with_registration_to_learning_item(learning_item)
                                     ).distinct
     end
 

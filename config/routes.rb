@@ -126,8 +126,6 @@ Rails.application.routes.draw do
       resources :products, only: :index
     end
     resources :invoices, only: [:index, :show]
-    post 'partials/sessions-modal', to: 'partials#sessions_modal', as: :sessions_modal
-    post 'partials/enroll-collaborator-to-learning-items-modal', to: 'partials#enroll_collaborator_to_learning_items_modal'
     root to: 'products#index'
     get '/profile', to: 'customers#show', as: :profile
     resources :groups, only: %i[index show]
