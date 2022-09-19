@@ -10,22 +10,16 @@ class OrganizationPolicy < EnterpriseFeaturesPolicy
     super() && @user.admin?
   end
 
-  def enrollment_recap?
+  def show?
     super() && user_admin_or_owns_organization?
   end
 
   def upload_list?
-    super() && user_admin_or_owns_organization?
-  end
-
-  def show?
-    (
-      super() && user_admin_or_owns_organization?
-    ) || @user.nil?
+    enterprise_features_activated_for_tenant && user_admin_or_owns_organization?
   end
 
   def add_budget?
-    super() && user_admin_or_owns_organization?
+    enterprise_features_activated_for_tenant && user_admin_or_owns_organization?
   end
 
   def register_to_learning_item?
