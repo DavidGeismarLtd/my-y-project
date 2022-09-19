@@ -33,7 +33,7 @@ module Organizations
       end
 
       def enough_credits_for_operation?
-        valid_credits_for_product_count > collaborator_ids.count
+        valid_credits_for_product_count >= collaborator_ids.count
       end
 
       def valid_credits_for_product_count
