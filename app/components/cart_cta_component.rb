@@ -38,7 +38,7 @@ class CartCtaComponent < ViewComponent::Base
   end
 
   def should_render?
-    return false if upcoming_learning_item? || subscription_product? || free_product?
+    return false if upcoming_learning_item? || subscription_product? || free_product? || selectable_learning_item?
 
     true
   end
