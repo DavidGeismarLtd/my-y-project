@@ -62,9 +62,17 @@ class User < ApplicationRecord
     :recoverable, :validatable, :rememberable, :confirmable,
     request_keys: %i[subdomain domain]
   )
+  has_many :organizations_users
   has_many :registrations, dependent: :destroy
   has_many :import_jobs, dependent: :destroy
   scope :without_registrations, -> { where.missing(:registrations) }
+  scope :with_registration_to_learning_item, lambda { |learning_item|
+    joins(:registrations)
+      .where(
+        'registrations.learning_item_id': learning_item.id,
+        'registrations.learning_item_type': learning_item.class.to_s
+      )
+  }
   scope :without_registration_to_learning_item, lambda { |learning_item|
     where.not(
       'registrations.learning_item_id': learning_item.id,
