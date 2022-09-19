@@ -6,10 +6,6 @@ class OrganizationPolicy < EnterpriseFeaturesPolicy
       (super() && @user.admin?)
   end
 
-  def create?
-    super()
-  end
-
   def index?
     super() && @user.admin?
   end
@@ -19,14 +15,6 @@ class OrganizationPolicy < EnterpriseFeaturesPolicy
   end
 
   def upload_list?
-    super() && user_admin_or_owns_organization?
-  end
-
-  def register_collaborator_to_learning_items?
-    super() && user_admin_or_owns_organization?
-  end
-
-  def register_collaborators_to_learning_item?
     super() && user_admin_or_owns_organization?
   end
 
@@ -40,8 +28,12 @@ class OrganizationPolicy < EnterpriseFeaturesPolicy
     super() && user_admin_or_owns_organization?
   end
 
-  def index?
-    super() && @user.present?
+  def register_to_learning_item?
+    enterprise_features_activated_for_tenant && user_admin_or_owns_organization?
+  end
+
+  def register_to_learning_items?
+    enterprise_features_activated_for_tenant && user_admin_or_owns_organization?
   end
 
   class Scope < OrganizationPolicy
@@ -50,6 +42,7 @@ class OrganizationPolicy < EnterpriseFeaturesPolicy
     def initialize(user, scope)
       @user  = user
       @scope = scope
+      super()
     end
 
     def resolve
