@@ -11,14 +11,6 @@ export default class extends Controller {
     'collaboratorCheckboxes'
   ]
 
-  static stepsOrder = [
-    'selectCollaborators',
-    'confirmExpectedTransaction',
-    'final'
-  ]
-
-  static values = { currentStep: String, default: 'selectCollaboratorsStep' }
-
   validate(event) {
     var formData = Object.fromEntries(new FormData(this.selectCollaboratorsFormTarget).entries());
     let collaboratorIds = formData['collaborator_ids[]']
@@ -39,9 +31,9 @@ export default class extends Controller {
     const [, , xhr] = event.detail;
     if (xhr.response.length > 0) {
       this.confirmExpectedTransactionStepTarget.classList.remove('border-gray-200')
-      this.confirmExpectedTransactionStepTarget.classList.add('border-indigo-600')
+      this.confirmExpectedTransactionStepTarget.classList.add('border-bg-primary')
       this.confirmExpectedTransactionStepTarget.classList.remove('text-gray-500')
-      this.confirmExpectedTransactionStepTarget.classList.add('text-indigo-800')
+      this.confirmExpectedTransactionStepTarget.classList.add('bg-primary-as-text')
       return this.contentTarget.innerHTML = xhr.response
     }
 
@@ -51,7 +43,7 @@ export default class extends Controller {
   errorSelectCollaborators(event) {
     const [, , xhr] = event.detail;
     if (xhr.status == 402){
-
+      // TODO add i18n yarn package https://stackoverflow.com/questions/59181356/how-to-use-i18n-js-with-webpacker-in-rails-6
       return alert("You don't have enough credit to perform that operation" )
     }
   }
@@ -61,12 +53,10 @@ export default class extends Controller {
     const [, , xhr] = event.detail;
     if (xhr.response.length > 0) {
       this.finalStepTarget.classList.remove('border-gray-200')
-      this.finalStepTarget.classList.add('border-indigo-600')
+      this.finalStepTarget.classList.add('border-bg-primary')
       this.finalStepTarget.classList.remove('text-gray-500')
-      this.finalStepTarget.classList.add('text-indigo-800')
+      this.finalStepTarget.classList.add('bg-primary-as-text')
       return this.contentTarget.innerHTML = xhr.response
     }
-
-    this.resultTarget.innerHTML = '<p>No matching results found</p>'
   }
 }

@@ -745,6 +745,10 @@ de:
     success: Ihre Nachricht wurde erfolgreich versendet, wir werden uns in Kürze bei
       Ihnen melden
   views:
+    organizations:
+      recap_table:
+        collaborator: Mitarbeiter
+        learning_item: Ausbildung/Kurs
     partials:
       enroll_collaborator_to_learning_items_modal:
         confirm: "Achtung, einmal gesendete Aufträge sind unwiderruflich. Bitte stellen Sie sicher, dass Sie keine Fehler gemacht haben, bevor Sie Ihren Mitarbeiter zuweisen."

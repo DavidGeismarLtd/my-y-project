@@ -1,9 +1,9 @@
 <% if organization.management_mode_budget? %>
   <div class='p-5 bg-gray-100 flex items-center'>
-    <svg class="flex-shrink-0 -mt-0.5 mr-2 h-6 w-6 text-blue-gray-200" x-description="Heroicon name: outline/cash" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z">
-        </path>
-    </svg>
+    <%= svg_icon(
+        name: "cash",
+        classes: "flex-shrink-0 -mt-0.5 mr-2 h-6 w-6 text-blue-gray-200",
+      ) %>
     <p>
       <%= I18n.t(
       'views.organizations.enroll_collaborators_wizard.expected_budget_expenditure',

@@ -17,6 +17,8 @@ module Organizations
           enough_budget_for_operation?
         elsif organization.management_mode_buy?
           enough_credits_for_operation?
+        else
+          raise "Unexpected or nil management mode for #{organization}"
         end
       end
 
@@ -39,13 +41,7 @@ module Organizations
       end
 
       def total_budget_for_operation
-        products.reduce(0) do |total, product|
-          total + product_price(product)
-        end
-      end
-
-      def product_price(product)
-        product.stripe_checkout_mode_free? ? 0 : product.price_without_tax_cents
+        Product.sum_price_without_tax(products)
       end
     end
   end

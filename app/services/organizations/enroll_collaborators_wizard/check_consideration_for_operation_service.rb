@@ -21,6 +21,8 @@ module Organizations
           enough_budget_for_operation?
         elsif organization.management_mode_buy?
           enough_credits_for_operation?
+        else
+          raise "Unexpected or nil management mode for #{organization}"
         end
       end
 

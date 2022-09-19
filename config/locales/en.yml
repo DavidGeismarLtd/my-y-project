@@ -635,6 +635,10 @@ en:
   callback_form_submission:
     success: Your message was successfully sent, we will come back to you shortly
   views:
+    organizations:
+      recap_table:
+        collaborator: Collaborator
+        learning_item: Training/course
     partials:
       enroll_collaborator_to_learning_items_modal:
         confirm: "Attention, once sent, assignments are irrevocable. Please make sure you haven't made any mistakes before assigning your collaborator."

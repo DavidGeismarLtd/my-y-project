@@ -4,11 +4,10 @@ module SvgIconHelper
     classes: '',
     width: nil,
     height: nil,
-    fill: 'none',
-    stroke: '#FFFF',
+    fill: nil,
+    stroke: nil,
     data_attributes: nil
   )
-    stroke = '#FFFF' unless stroke.present?
     svg_str = File.read(
       File.join(
         Rails.root,
@@ -41,7 +40,9 @@ module SvgIconHelper
   end
 
   def svg_details(width, height, fill, stroke)
-    details = base_details(width, height)
+    details = {}
+    details.merge!('width' => width) if width
+    details.merge!('height' => height) if height
     details.merge!('fill' => fill) if fill
     details.merge!('stroke' => stroke) if stroke
     details

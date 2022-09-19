@@ -21,9 +21,9 @@ class EnterpriseFeaturesPolicy < ApplicationPolicy
     enterprise_features_activated_for_tenant
   end
 
-  def method_missing(_m, *_args)
-    enterprise_features_activated_for_tenant
-  end
+  # def method_missing(_m, *_args)
+  #   enterprise_features_activated_for_tenant
+  # end
 
   def enterprise_features_activated_for_tenant
     ActsAsTenant.current_tenant.has_enterprise_features

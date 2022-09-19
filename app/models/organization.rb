@@ -49,8 +49,10 @@ class Organization < ApplicationRecord
   def collaborators_without_registration_to_learning_item(learning_item)
     collaborators.left_joins(:registrations)
                  .where.not(
-                   'registrations.learning_item_id': learning_item.id,
-                   'registrations.learning_item_type': learning_item.class.to_s
+                   registrations: {
+                     learning_item_id: learning_item.id,
+                     learning_item_type: learning_item.class.to_s
+                   }
                  )
   end
 

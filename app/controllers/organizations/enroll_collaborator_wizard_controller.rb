@@ -80,13 +80,7 @@ module Organizations
     end
 
     def expected_budget_expenditure
-      @expected_budget_expenditure ||= expected_products_for_enrollment.reduce(0) do |total, product|
-        if product.stripe_checkout_mode_free?
-          total + 0
-        else
-          total + product.price_without_tax_cents
-        end
-      end
+      @expected_budget_expenditure ||= Product.sum_price_without_tax(expected_products_for_enrollment)
     end
 
     def expected_products_for_enrollment
