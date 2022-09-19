@@ -49,7 +49,6 @@ RSpec.describe Organization, type: :model do
 
     it 'returns all collaborators without registrations' do
       collaborators = organization.collaborators_without_registration_to_learning_item(learning_item)
-      binding.pry
       expect(collaborators).to eq([collaborator_1])
     end
   end

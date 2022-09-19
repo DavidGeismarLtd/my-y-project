@@ -35,13 +35,13 @@ module Organizations
     def create_organization_credits(quantity, product_id)
       OrganizationCredit.insert_all(
         credits_params(
-          quantity,
-          product_id
+          product_id,
+          quantity
         )
       )
     end
 
-    def credits_params(quantity, product_id)
+    def credits_params(product_id, quantity = 1)
       quantity.to_i.times.map do |_t|
         organization_credit_params(product_id)
       end

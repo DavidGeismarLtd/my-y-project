@@ -153,7 +153,6 @@
 #         it 'ends up on the stripe checkout page for the one time payment product' do
 #           expect(current_url).to match('checkout')
 #           expect(page).to have_content('Connexion')
-#           binding.pry
 #         end
 #
 #         # it 'simulates the redirection' do
@@ -184,7 +183,6 @@
 #         it 'ends up on the stripe checkout page for the one time payment product' do
 #           expect(current_url).to match('checkout')
 #           expect(page).to have_content('Connexion')
-#           binding.pry
 #         end
 #
 #         # it 'simulates the redirection' do
