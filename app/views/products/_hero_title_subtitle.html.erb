@@ -10,10 +10,10 @@
     <span class="flag-icon flag-icon-<%= @featured_language.associated_country_code.downcase %>">
     </span>
   </h1>
-<% elsif params[:checkout_mode] %>
+<% elsif params[:stripe_checkout_mode] %>
   <h1 class="heading1 text-color-gradient-bg mt-0 mb-4">
     <%= I18n.t(
-          "views.products.index.featured_checkout_mode.#{params[:checkout_mode]}"
+          "views.products.index.featured_checkout_mode.#{params[:stripe_checkout_mode]}"
         ) %>
   </h1>
 <% else %>

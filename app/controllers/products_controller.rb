@@ -1,8 +1,7 @@
 class ProductsController < ApplicationController
   include DatalayerSupport
   include CartSupport
-  helper_method :product
-  helper_method :products
+  helper_method :product, :products
   skip_before_action :authenticate_user!, only: %i[show index filter_products]
   before_action :set_ticket, only: [:show]
 
