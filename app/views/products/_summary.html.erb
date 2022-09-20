@@ -16,7 +16,7 @@
               <p class="text-sm font-medium text-black">
                 <%= product.yunoo_title %>
               </p>
-              <% if learning_item.is_a?(Session) %>
+              <% if learning_item && learning_item.is_a?(Session) %>
                 <p class="flex items-center text-sm text-gray-500">
                   <%= present_session_date_range(
                         learning_item.startDate,
