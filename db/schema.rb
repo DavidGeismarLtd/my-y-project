@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_09_07_141411) do
+ActiveRecord::Schema.define(version: 2022_09_20_130632) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -717,6 +717,9 @@ ActiveRecord::Schema.define(version: 2022_09_07_141411) do
     t.string "learners_count"
     t.text "themes_of_interest"
     t.string "phone_number"
+    t.string "kind"
+    t.string "contact_kind"
+    t.string "contact_level"
     t.index ["account_id"], name: "index_tickets_on_account_id"
     t.index ["program_id"], name: "index_tickets_on_program_id"
     t.index ["user_id"], name: "index_tickets_on_user_id"

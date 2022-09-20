@@ -4,8 +4,11 @@
 #
 #  id                 :bigint           not null, primary key
 #  company_name       :string
+#  contact_kind       :string
+#  contact_level      :string
 #  email              :string
 #  first_name         :string
+#  kind               :string
 #  last_name          :string
 #  learners_count     :string
 #  message            :string
