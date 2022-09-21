@@ -41,16 +41,9 @@
 .prose a:visited {
   color: #551A8B;
 }
-.bullets > ul {
-  list-style: none
-}
-
-.bullets li::before {
-  content: url("../../assets/images/svg/bullet.svg");
-  font-weight: bold;
-  display: inline-block;
-  width: 2rem; /* Also needed for space (tweak if needed) */
-  margin-left: -2rem; /* Also needed for space (tweak if needed) */
+.prose ul {
+  list-style: disc;
+  margin-left: 2rem;
 }
 
 .brand-name {
@@ -59,13 +52,6 @@
 }
 
 .product-description > ul {
-  list-style: none
-}
-
-.product-description > ul > li::before {
-  content: url("../../assets/images/svg/bullet.svg");
-  font-weight: bold;
-  display: inline-block;
-  width: 2rem; /* Also needed for space (tweak if needed) */
-  margin-left: -2rem; /* Also needed for space (tweak if needed) */
+  list-style: disc;
+  margin-left: 2rem;
 }

@@ -113,3 +113,9 @@ input[type=file][data-direct-upload-url][disabled] {
     position: relative;
     top: -13px;
 }
+/* 
+.revealator {
+  @apply max-h-96 overflow-hidden;
+  -webkit-mask-image: linear-gradient(#fff,#fff,rgba(255,255,255,0));
+
+} */
