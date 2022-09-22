@@ -889,6 +889,7 @@ en:
         submit: Confirm
     products:
       price:
+        with_tax: tax included
         without_tax: excluding tax
       filters:
         checkout_types:

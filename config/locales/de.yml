@@ -995,6 +995,7 @@ de:
         submit: Bestätigen Sie
     products:
       price:
+        with_tax: Steuern inklusive
         without_tax: Steuer nicht inbegriffen
       checkout_types:
         payment: Klassen

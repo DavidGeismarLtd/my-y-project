@@ -997,6 +997,7 @@ it:
         submit: Confermare
     products:
       price:
+        with_tax: tasse incluse
         without_tax: tasse escluse
         starting_from: A partire dal
       filters:

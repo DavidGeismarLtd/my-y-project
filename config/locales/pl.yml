@@ -984,6 +984,7 @@ pl:
         submit: Potwierdzać
     products:
       price:
+        with_tax: z wliczonym podatkiem
         without_tax: bez podatku
       filters:
         checkout_types:

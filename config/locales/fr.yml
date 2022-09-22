@@ -1019,6 +1019,7 @@ fr:
         submit: Envoyer
     products:
       price:
+        with_tax: TTC
         without_tax: Hors taxe
       filters:
         checkout_types:

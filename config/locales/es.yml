@@ -999,6 +999,7 @@ es:
         submit: Confirmar
     products:
       price:
+        with_tax: impuesto incluido
         without_tax: sin impuestos
         starting_from: Desde
       filters:
