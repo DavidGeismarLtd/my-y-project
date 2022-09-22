@@ -56,7 +56,7 @@ class ProductCtaComponent < ViewComponent::Base
   def cta_link
     return '#' if upcoming_learning_item?
 
-    return organization_path(h.current_user.organization) if organization_manager? && free_product?
+    return organization_path(user.organization) if organization_manager? && free_product?
 
     return '#' if organization_manager? && organization_buy_mode?
 
