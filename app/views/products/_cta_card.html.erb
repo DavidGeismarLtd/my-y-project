@@ -21,11 +21,8 @@
           </span>
         <% end %>
       </div>
-      <div class="text-color-gradient-bg subtitle-body-large text-4xl font-light mb-8 z-10 mt-4">
-        <div class='text-color-gradient-bg'>
-          <%= product.price_format %>
-          <span class='text-sm'><%= I18n.t("views.products.price.#{product.display_price_kind.gsub('price_', '')}") %></span>
-        </div>
+      <div class="text-color-gradient-bg text-4xl font-light mb-8 z-10 mt-4">
+        <%= render 'price_with_details' %>
       </div>
       <div class='z-10 relative mb-10'>
         <% product.arguments.each do |argument| %>
