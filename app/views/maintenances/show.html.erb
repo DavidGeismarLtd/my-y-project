@@ -4,7 +4,7 @@
       <%= logo_footer %>
     </div>
     <h1 class='heading1 text-color-primary'><%= I18n.t('views.maintenances.show.title', account_name: current_tenant.name.capitalize ) %></h1>
-    <div class='prose text-color-primary richtext'>
+    <div class='text-color-primary richtext'>
         <%= raw current_tenant.maintenance_message %>
     </div>
   </div>

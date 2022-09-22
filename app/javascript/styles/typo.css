@@ -33,17 +33,13 @@
 .text-color-gradient-bg .prose a {
   color: var(--text-color-on-gradient);
 }
-.prose a {
+.richtext a {
   @apply underline font-bold;
   color: #0000EE;
 }
 
-.prose a:visited {
+.richtext a:visited {
   color: #551A8B;
-}
-.prose ul {
-  list-style: disc;
-  margin-left: 2rem;
 }
 
 .brand-name {
@@ -51,7 +47,11 @@
   color: #4F46E4;
 }
 
-.product-description > ul {
+.richtext ul {
   list-style: disc;
   margin-left: 2rem;
+}
+
+.richtext h1 {
+  @apply text-xl;
 }
