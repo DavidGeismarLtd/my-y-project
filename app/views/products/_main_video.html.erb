@@ -1,22 +1,10 @@
-<% if product.youtube_main_video.present? %>
-  <div class="mb-8">
-     <iframe
-      src="<%= product.youtube_main_video %>"
-      style='width: 100%; aspect-ratio: 16 / 9;'
-      frameborder="0"
-      title="YouTube video player"
-      allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-      allowfullscreen
-    ></iframe>
-  </div>
-<% elsif product.vimeo_main_video.present? %>
-  <div class="mb-8">
-    <iframe
-      src="<%= product.vimeo_main_video %>"
-      style='width: 100%; aspect-ratio: 16 / 9;'
-      frameborder="0"
-      allow="fullscreen; picture-in-picture"
-      allowfullscreen
-    ></iframe>
-  </div>
-<% end %>
+<div class="p-4 md:p-0">
+   <iframe
+    src="<%= product.youtube_main_video.present? ? product.youtube_main_video : product.vimeo_main_video %>"
+    style='width: 100%; aspect-ratio: 16 / 9;'
+    frameborder="0"
+    title="YouTube video player"
+    allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowfullscreen
+  ></iframe>
+</div>

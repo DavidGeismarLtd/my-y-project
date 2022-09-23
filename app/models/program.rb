@@ -79,6 +79,16 @@ class Program < ApplicationRecord
                                                   alow_blank: true
   validates :lms_id, presence: true, uniqueness: { scope: :account_id }
 
+  def visible_courses
+    Course.joins(:courses_programs)
+          .where(
+            courses_programs: {
+              visible: true,
+              program_id: id
+            }
+          ).distinct
+  end
+
   def fully_booked_on_lms?
     false
   end

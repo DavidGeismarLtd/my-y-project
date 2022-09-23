@@ -1,36 +1,33 @@
-<div class="relative <%= klasses %>">
-  <div class="w-full lg:sticky top-2 mb-5">
-    <div class="relative bg-gradient-to-b from-gradient-start to-gradient-end rounded-lg p-4 md:p-6 mb-8">
-      <div class="absolute top-0 left-0 right-0 bottom-0 bg-cover bg-center bg-nor-repeat z-0"></div>
-      <% if product.ranking_percentage %>
-        <div class="flex items-center text-color-gradient-bg mb-3">
-          <%= render(RankingStarsComponent.new(percentage: product.ranking_percentage)) %>
-        </div>
-      <% end %>
+<div class="relative bg-gradient-to-b from-gradient-start to-gradient-end md:rounded-lg p-4 md:p-6">
+  <div class="flex items-center text-color-gradient-bg mb-3">
+    <%= render(
+      RankingStarsComponent.new(
+        percentage: product.ranking_percentage
+      )
+    ) %>
+  </div>
 
-      <div class="mb-4">
-        <% if product.languages.present? %>
-          <span class='text-color-gradient-bg text-md'>
-            <%= I18n.t('languages.available_in') %>
-            <%= render(
-                'shared/available_languages',
-                product: product
-              )%>
-          </span>
-        <% end %>
-      </div>
-      <div class="z-10 relative text-color-gradient-bg">
-        <div class="text-4xl font-light mt-4">
-          <%= render 'price_with_details' %>
-        </div>
-        <div class='my-6 md:my-8'>
-          <%= render product.arguments %>
-        </div>
-        <%= render 'acquisition_ctas', cart_has_product: cart_has_product %>
-        <a href='#' data-target-id="product-callback-modal" class="open-modal inline-block w-full text-center text-xl"><%= I18n.t('views.products.show.callback_cta') %></a>
+  <div class="mb-4">
+    <% if product.languages.present? %>
+      <span class='mr-2 text-white text-xl'>
+        <%= I18n.t('languages.available_in') %>
+        <%= render(
+            'shared/available_languages',
+            product: product
+          )%>
+      </span>
+    <% end %>
+  </div>
 
-        <%= render 'course_program_pdf' if product.course_program_pdf.attached? %>
-      </div>
+  <div class="text-color-gradient-bg text-4xl font-light mb-4 mt-4">
+    <%= render 'price_with_tax_details' %>
+  </div>
+  <div class="text-color-gradient-bg">
+    <div class='mb-4'>
+      <%= render product.arguments %>
     </div>
+    <%= render 'acquisition_ctas', cart_has_product: cart_has_product %>
+    <a href='#' data-target-id="product-callback-modal" class="open-modal inline-block w-full text-center text-xl"><%= I18n.t('views.products.show.callback_cta') %></a>
+    <%= render 'course_program_pdf' if product.course_program_pdf.attached? %>
   </div>
 </div>
