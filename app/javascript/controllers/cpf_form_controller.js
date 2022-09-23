@@ -5,11 +5,36 @@ export default class extends Controller {
     'finalStepContainer',
     'firstStepContainer',
     'backStepButton',
-    'submitButton'
+    'submitButton',
+    'cpfForm',
   ]
 
   validateFirstStep(event) {
-    // var formData = Object.fromEntries(new FormData(this.selectCollaboratorsFormTarget).entries());
+    let contactKindField = this.cpfFormTarget.querySelector("select[name='ticket[contact_kind]']")
+    let contactLevelFied = this.cpfFormTarget.querySelector("select[name='ticket[contact_level]']")
+    if (contactKindField.value.length > 0 && contactLevelFied.value.length > 0){
+      this._next()
+    } else {
+      if (contactKindField.value.length == 0) {
+        contactKindField.classList.add('border-red-500')
+        contactKindField.insertAdjacentHTML(
+          'afterend',
+          "<span class='text-sm text-red-500'>Please select somehing</span>"
+        )
+      } else {
+        contactKindField.classList.remove('border-red-500')
+      }
+      if (contactLevelField.value.length == 0) {
+        contactLevelField.classList.add('border-red-500')
+        contactLevelField.insertAdjacentHTML(
+          'afterend',
+          "<span class='text-sm text-red-500'>Please select somehing</span>"
+        )
+      } else {
+        contactLevelField.classList.remove('border-red-500')
+      }
+    }
+
     // let collaboratorIds = formData['collaborator_ids[]']
     // let learningItemGlobalProductIds = formData['learning_item_global_product_ids[]']
     // if (collaboratorIds || learningItemGlobalProductIds) {
@@ -53,7 +78,7 @@ export default class extends Controller {
     this.submitButtonTarget.classList.add('hidden')
   }
 
-  next(event){
+  _next() {
     this.backStepButtonTarget.classList.remove('hidden')
     this.firstStepContainerTarget.classList.add('hidden')
     this.finalStepContainerTarget.classList.remove('hidden')

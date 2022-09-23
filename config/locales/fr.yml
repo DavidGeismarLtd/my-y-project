@@ -296,6 +296,19 @@ fr:
       required_expertise: Raison
       user: Client
       program: Parcours
+      contact_levels:
+        bep_cap: BEP CAP
+        bac: BAC
+        bac_plus_two: BAC +2
+        bac_plus_three: BAC +3
+        bac_plus_four: BAC +4
+        bac_plus_five: BAC +5
+        sup_bac_plus_five: '> BAC +5'
+      contact_kinds:
+        current_employee: Salarié en poste
+        job_seeker: Demandeur d'emploi
+        company: Entreprise
+        student: Étudiant
       statuses:
         to_do: "À traiter"
         doing: En cours

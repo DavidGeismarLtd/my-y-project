@@ -37,6 +37,21 @@ class Ticket < ApplicationRecord
   belongs_to :program, optional: true
   belongs_to :account
   belongs_to :customer, optional: true, foreign_key: 'user_id'
+  enum contact_level: {
+    bep_cap: 'bep_cap',
+    bac: 'bac',
+    bac_plus_two: 'bac_plus_two',
+    bac_plus_three: 'bac_plus_three',
+    bac_plus_four: 'bac_plus_four',
+    bac_plus_five: 'bac_plus_five',
+    sup_bac_plus_five: 'sup_bac_plus_five'
+  }
+  enum contact_kind: {
+    current_employee: 'current_employee',
+    job_seeker: 'job_seeker',
+    company: 'company',
+    student: 'student'
+  }
   enum status: { to_do: 'to_do', doing: 'doing', done: 'done' }, _prefix: :status
   enum learners_count: { one: 'one', two_to_ten: 'two_to_ten', eleven_to_one_hundred: 'eleven_to_one_hundred',
                          more_than_one_hundred: 'more_than_one_hundred' }

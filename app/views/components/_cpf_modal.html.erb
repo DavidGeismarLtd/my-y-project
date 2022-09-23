@@ -1,6 +1,12 @@
 <%= render layout: 'shared/modal', locals: { modal_id: "cpf-modal", modal_layout_klasses: 'text-white bg-opacity-75 bg-black' } do %>
   <div data-controller='cpf-form' class="relative px-4 w-full max-w-2xl h-full md:h-auto">
-    <%= form_with local: true, model: ticket, class: "space-y-6" do |f| %>
+    <%= form_with(
+      local: true,
+      model: ticket,
+      class: "space-y-6",
+      data: {
+        target: 'cpf-form.cpfForm'
+      }) do |f| %>
 
       <!-- Modal content -->
       <div class="relative bg-white rounded-lg shadow dark:bg-gray-700">
@@ -39,7 +45,7 @@
           <button
             type="button"
             data-target='cpf-form.nextStepButton'
-            data-action='click->cpf-form#next'
+            data-action='click->cpf-form#validateFirstStep '
             class="btn-primary rounded-lg border border-gray-200 text-sm font-medium px-5 py-2.5 ml-3">
             Valider
           </button>
