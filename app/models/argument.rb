@@ -21,17 +21,13 @@
 #
 class Argument < ApplicationRecord
   acts_as_tenant(:account)
-  ICONS = {
-    clock: 'clock',
-    chat: 'chat',
-    check: 'check',
-    bookmark: 'bookmark'
-  }.freeze
   belongs_to :account
   validates :description, presence: true
-  validates :icon, presence: true
-  validates :icon, inclusion: { in: ICONS.stringify_keys.keys }
   translates :description, type: :string, fallback_proc: proc { ActsAsTenant&.current_tenant&.default_locale&.to_sym }
-
-  enum icon: ICONS
+  localy_validates(
+    :description,
+    presence: true,
+    length: 5..40,
+    allow_blank: false
+  )
 end
