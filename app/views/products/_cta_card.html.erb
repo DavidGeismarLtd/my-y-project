@@ -24,67 +24,14 @@
       <div class="text-color-gradient-bg text-4xl font-light mb-8 z-10 mt-4">
         <%= render 'price_with_details' %>
       </div>
-      <div class='z-10 relative mb-10'>
-        <% product.arguments.each do |argument| %>
-          <div class="flex items-center mb-4">
-            <div class="mr-4">
-              <%= svg_icon(
-                name: argument.icon,
-                classes: [],
-                width: 26,
-                height: 26,
-                fill: "none",
-                stroke: app_styles.text_color_on_gradient) %>
-            </div>
-            <div class="text-color-gradient-bg">
-              <%= argument.description %>
-            </div>
-          </div>
-        <% end %>
+      <div class='z-10 relative mb-10 text-color-gradient-bg'>
+        <%= render product.arguments %>
       </div>
       <div class="z-10 relative">
-        <% if current_user&.customer? && current_user&.registration_for_product(product) %>
-          <div class='mb-4'>
-            <%= link_to(
-                I18n.t("views.products.show.access_course"),
-                pedagogical_space_path(
-                  lms_learning_item_global_id: current_user&.registration_for_product(product)&.to_global_id.to_s
-                ),
-                class: 'btn btn-primary', target: '_blank'
-              ) %>
-          </div>
-        <% else %>
-          <% unless current_user&.organization_manager? %>
-            <div class='mb-4'>
-              <%= render(
-                CartCtaComponent.new(
-                  product: product,
-                  learning_item: product.learning_item,
-                  current_cart_has_product: cart_has_product
-                )
-              ) %>
-            </div>
-          <% end %>
-          <div>
-            <%= render(
-              ProductCtaComponent.new(
-                product: product,
-                learning_item: product.learning_item,
-                user: current_user,
-                current_cart_has_product: cart_has_product,
-                extra_html_klasses: 'mb-4'
-              )
-            ) %>
-          </div>
-        <% end %>
+        <%= render 'acquisition_ctas', cart_has_product: cart_has_product %>
         <a href='#' data-target-id="product-callback-modal" class="open-modal text-color-gradient-bg inline-block w-full text-center text-2xl"><%= I18n.t('views.products.show.callback_cta') %></a>
 
-        <% if product.course_program_pdf.attached? %>
-          <%= link_to product.course_program_pdf.url, class: "mt-4 text-color-gradient-bg inline-block w-full text-center text-md" do %>
-            <i class="far fa-file-alt"></i>
-            <%= I18n.t('views.products.show.download_course_program_pdf') %>
-          <% end %>
-        <% end %>
+        <%= render 'course_program_pdf' if product.course_program_pdf.attached? %>
       </div>
     </div>
   </div>
