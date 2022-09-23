@@ -410,6 +410,9 @@ en:
   helpers:
     label:
        <<: *commons
+  activemodel:
+    attributes:
+      <<: *commons
   activerecord:
     errors:
       models:
