@@ -30,7 +30,9 @@ module Organizations
       end
 
       def can_be_selected?
-        form && organization.can_spend_on_product(product) && learning_item.open_for_registrations_session
+        form &&
+          organization.can_spend_on_product(product, credit_count) &&
+          learning_item.open_for_registrations_session
       end
 
       def tr_data_attributes
