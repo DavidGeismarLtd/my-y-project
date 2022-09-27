@@ -4,7 +4,6 @@
 #
 #  id                               :bigint           not null, primary key
 #  deprecated                       :boolean          default(FALSE)
-#  discount_original_price_cents    :integer
 #  display_price_kind               :string           default("price_without_tax")
 #  learning_item_type               :string
 #  only_show_in_available_languages :boolean          default(FALSE)

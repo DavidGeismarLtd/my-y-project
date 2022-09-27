@@ -52,11 +52,13 @@ class Ticket < ApplicationRecord
     company: 'company',
     student: 'student'
   }
+  enum kind: { cpf_request: 'cpf_request', generic_request: 'generic_request' }, _prefix: :kind
   enum status: { to_do: 'to_do', doing: 'doing', done: 'done' }, _prefix: :status
   enum learners_count: { one: 'one', two_to_ten: 'two_to_ten', eleven_to_one_hundred: 'eleven_to_one_hundred',
                          more_than_one_hundred: 'more_than_one_hundred' }
+  validates :contact_level, :contact_kind, presence: true, if: kind_cpf_request
   validates :first_name, :last_name, :email, presence: true
-  validates_length_of :message, minimum: 5, maximum: 500
+  validates_length_of :message, minimum: 5, maximum: 500, if: kind_generic_request
   default_scope { order(created_at: :desc) }
 
   def full_name
@@ -65,6 +67,30 @@ class Ticket < ApplicationRecord
 
   def sent_at
     created_at.strftime('%d/%m/%Y at %H:%M:%S')
+  end
+
+  def self.present_kind_select
+    kinds.map do |k, _v|
+      Translator.new(k) do |k|
+        I18n.t "activerecord.attributes.ticket.kinds.#{k}"
+      end
+    end
+  end
+
+  def self.present_contact_kind_select
+    contact_kinds.map do |k, _v|
+      Translator.new(k) do |k|
+        I18n.t "activerecord.attributes.ticket.contact_kinds.#{k}"
+      end
+    end
+  end
+
+  def self.present_contact_level_select
+    contact_levels.map do |k, _v|
+      Translator.new(k) do |k|
+        I18n.t "activerecord.attributes.ticket.contact_levels.#{k}"
+      end
+    end
   end
 
   def self.present_status_select
