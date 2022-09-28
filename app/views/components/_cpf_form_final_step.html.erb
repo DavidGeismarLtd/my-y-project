@@ -4,7 +4,16 @@
       <%= f.text_field(
           :first_name,
           placeholder: I18n.t('views.callback_modal.form.first_name'),
-          data: { action: 'blur->cpf-form#validateCurrentInput', target: 'cpf-form.input', validate: { presence: {  allowEmpty: false, message: '^Name is required' } } },
+          data: {
+            action: 'blur->cpf-form#validateCurrentInput',
+            target: 'cpf-form.input',
+            validate: {
+              presence: {
+                allowEmpty: false,
+                message: I18n.t("activerecord.errors.models.ticket.attributes.first_name.blank")
+              }
+            }
+          },
           class: "appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
         ) %>
     </div>
@@ -12,7 +21,16 @@
       <%= f.text_field(
           :last_name,
           placeholder: I18n.t('views.callback_modal.form.last_name'),
-          data: { action: 'blur->cpf-form#validateCurrentInput', target: 'cpf-form.input', validate: { presence: {  allowEmpty: false, message: '^Name is required' } } },
+          data: {
+            action: 'blur->cpf-form#validateCurrentInput',
+            target: 'cpf-form.input',
+            validate: {
+              presence: {
+                allowEmpty: false,
+                message: I18n.t("activerecord.errors.models.ticket.attributes.last_name.blank")
+              }
+            }
+          },
           class: "appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
         ) %>
     </div>
@@ -22,7 +40,16 @@
       <%= f.text_field(
           :phone_number,
           placeholder: I18n.t('views.callback_modal.form.phone_number'),
-          data: { action: 'blur->cpf-form#validateCurrentInput', target: 'cpf-form.input', validate: { presence: {  allowEmpty: false, message: '^Name is required' } } },
+          data: {
+            action: 'blur->cpf-form#validateCurrentInput',
+            target: 'cpf-form.input',
+            validate: {
+              presence: {
+                allowEmpty: false,
+                message: I18n.t("activerecord.errors.models.ticket.attributes.phone_number.blank")
+              }
+            }
+          },
           class: "appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
         )%>
     </div>
@@ -30,7 +57,17 @@
       <%= f.text_field(
           :email,
           placeholder: I18n.t('views.callback_modal.form.email'),
-          data: { action: 'blur->cpf-form#validateCurrentInput', target: 'cpf-form.input', validate: { email: true, presence: {  allowEmpty: false, message: '^Name is required' } } },
+          data: {
+            action: 'blur->cpf-form#validateCurrentInput',
+            target: 'cpf-form.input',
+            validate: {
+              email: true,
+              presence: {
+                allowEmpty: false,
+                message:  I18n.t("activerecord.errors.models.ticket.attributes.email.blank")
+              }
+            }
+          },
           class: "appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
         ) %>
     </div>

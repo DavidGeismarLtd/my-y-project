@@ -1,7 +1,7 @@
 <%= render layout: 'shared/modal', locals: { modal_id: "cpf-modal", modal_layout_klasses: 'text-white bg-opacity-75 bg-black' } do %>
   <div data-controller='cpf-form' data-target='cpf-form.container',class="relative px-4 w-full max-w-2xl h-full md:h-auto">
     <%= form_with(
-      model: cpf_request,
+      model: ticket,
       class: "space-y-6",
       html: {
         data: {
@@ -10,7 +10,7 @@
         }
       }) do |f| %>
 
-      <%= f.hidden_field :kind, 'cpf_request' %>
+      <%= f.hidden_field :kind, value: 'cpf_request' %>
 
       <!-- Modal content -->
       <div class="relative bg-white rounded-lg shadow dark:bg-gray-700">
@@ -19,7 +19,7 @@
           <div class="flex justify-between items-start p-5 rounded-t">
             <div class="w-full">
               <h3 class="text-lg font-semibold text-gray-900 lg:text-2xl dark:text-white">
-                Je m’informe gratuitement et sans engagement
+                <%= I18n.t('views.products.show.cpf_modal.title') %>
               </h3>
             </div>
             <%= render 'shared/close_button_modal' %>
@@ -33,8 +33,7 @@
             <%= render 'components/cpf_form_final_step', f: f %>
           </div>
           <p class='text-xs mt-4'>
-            By submitting this form, you agree that your data may be used by Demo to contact you and offer you our training offers.
-            <br> <a href="#" class="text-indigo-500">Learn more about management of your data and your rights.</a>
+            <%= raw I18n.t('views.callback_modal.form.info', privacy_policy_url: privacy_policy_url, account_name: current_tenant.human_name) %>
           </p>
         </div>
         <!-- Modal footer -->
