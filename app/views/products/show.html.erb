@@ -32,9 +32,11 @@
          <%= render 'main_video', product: product %>
        </div>
     <% end %>
-    <div class="md:mb-4">
-     <%= render 'goals', product: product %>
-    </div>
+    <% if product.goals.present? %>
+      <div class="md:mb-4">
+       <%= render 'goals', product: product%>
+      </div>
+    <% end %>
     <div class="md:mb-4">
      <%= render 'description', product: product %>
     </div>
