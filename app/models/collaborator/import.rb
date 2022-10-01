@@ -31,7 +31,12 @@ class Collaborator
 
     def csv_file
       # URI.open('/Users/davidgeismar/Downloads/employees_3_csv_v2.csv')
-      URI.open(import_job.csv_file.url)
+      file = URI.open(import_job.csv_file.url)
+      # removes BOM from excel file
+      # https://stackoverflow.com/questions/5011504/is-there-a-way-to-remove-the-bom-from-a-utf-8-encoded-file
+      content = file.read.force_encoding('UTF-8')
+      content.gsub!("\xEF\xBB\xBF".force_encoding('UTF-8'), '')
+      content
     end
 
     def import_job

@@ -32,6 +32,7 @@ module Organizations
       self.organization = organization
       self.account = organization.account
       self.raw_data = raw_data
+      binding.pry
       super()
     end
 
@@ -68,6 +69,7 @@ module Organizations
         next if collaborator.learning_360_id
 
         if organization.create_collaborator_on_lms_from_import
+          binding.pry
           collaborator.find_or_create_on_360(
             user_params_on_lms
           )
@@ -96,6 +98,7 @@ module Organizations
     end
 
     def collaborator_params
+      binding.pry
       {
         email: raw_data['email'],
         lms_email: raw_data['email'],
