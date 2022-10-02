@@ -1,0 +1,14 @@
+<% Product.fundings.each do |funding| %>
+  <% if Product.i18n.publication_status_published.where.not(funding: nil).present? %>
+    <div
+      id='funding-<%= funding.first %>'
+      data-value='<%= funding.first %>'
+      data-param='funding'
+      data-slug='<%= funding.first %>'
+      data-id='<%= funding.first %>'
+      class="<%= filter_active_klass(funding.first, params[:stripe_funding_ids]) %> bg-gray-100 cursor-pointer text-center filter rounded-full py-1 px-3 font-medium btn-primary bg-white text-black mb-2"
+      >
+      <%= I18n.t("views.products.filters.fundings.#{funding.first}") %>
+    </div>
+  <% end %>
+<% end %>

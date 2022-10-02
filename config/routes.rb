@@ -87,6 +87,7 @@ Rails.application.routes.draw do
   get '/stripe_account_links/generate', to: 'stripe_account_links#generate_link', as: :generate_stripe_account_link
   resources :customers, only: [:destroy, :edit, :update]
   resources :tickets, only: :create
+  post '/cpf-request', to: 'tickets#create_cpf_request', as: :create_cpf_request
   resources :organizations, only: [:new, :create, :show, :index] do
     scope module: :organizations do
       post 'enroll-collaborators-wizard/select-collaborators', to: 'enroll_collaborators_wizard#select_collaborators', as: :enroll_collaborators_wizard_select_collaborators

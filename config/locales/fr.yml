@@ -283,6 +283,8 @@ fr:
       country: Pays
       postal_code: Code Postal
     ticket:
+      contact_kind: Situation
+      contact_level: Niveau actuel
       sent_at: Envoyé le
       learners_count: Nombre d'apprenants à former
       phone: Téléphone
@@ -436,6 +438,8 @@ fr:
       learner_title: Titre de l'apprenant
       learner_full_name: Nom/Prénom
     product:
+      funding: Type de financement
+      cpf_training_url: URL de la formation sur site CPF
       stripe_product_name: Nom Stripe
       stripe_product_description: Description Stripe
       frequently_asked_questions: Questions fréquentes
@@ -489,6 +493,8 @@ fr:
         published: Publié
         draft: Brouillon
         upcoming: À venir
+      fundings:
+        cpf: CPF
     author:
       avatar: avatar
       first_name: Prénom
@@ -1071,6 +1077,26 @@ fr:
             subtitle: Il n'y a pas encore de formations disponibles
             message: Revenez nous voir plus tard pour découvrir les formations proposées.
       show:
+        cpf_modal:
+          title: Je m’informe gratuitement et sans engagement
+          success:
+            title: Bravo, votre demande a bien été prise en compte
+            subtitle: Pour finaliser cette inscription, vous devez vous rendre sur le site gouvernemental et suivre les étapes suivantes
+            finalize_subscription_step_1:
+              title:
+                Créer un compte formation sur le site gouvernemental (1 minute)
+              subtitle: Créer votre compte formation ou vous connectez
+            finalize_subscription_step_2:
+              title: Rendez-vous sur la fiche formation
+              subtitle: Cliquez sur "Créer Mon dossier d'inscription" et renseigner les informations demandées
+            finalize_subscription_step_3:
+              title: Payez le reste à charge
+              subtitle: Si un reste à charge subsiste après déduction du montant de vos droits formation, vous devez vous en acquitter sur le site gouvernemental pour finaliser votre inscription.
+          cpf_form:
+            contact_level:
+              prompt: Sélectionner votre niveau
+            contact_kind:
+              prompt: Choisissez
         frequently_asked_questions: Questions fréquentes
         testimonials: Ce qu'en disent nos apprenants
         download_course_program_pdf: Télécharger le programme de formation

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_09_20_130632) do
+ActiveRecord::Schema.define(version: 2022_10_02_134320) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -370,6 +370,16 @@ ActiveRecord::Schema.define(version: 2022_09_20_130632) do
     t.index ["skill_id"], name: "index_learning_items_skills_on_skill_id"
   end
 
+  create_table "mobility_boolean_translations", force: :cascade do |t|
+    t.string "locale", null: false
+    t.string "key", null: false
+    t.boolean "value"
+    t.string "translatable_type"
+    t.bigint "translatable_id"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+  end
+
   create_table "mobility_string_translations", force: :cascade do |t|
     t.string "locale", null: false
     t.string "key", null: false
@@ -391,7 +401,9 @@ ActiveRecord::Schema.define(version: 2022_09_20_130632) do
     t.bigint "translatable_id"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.index ["translatable_id", "translatable_type", "key"], name: "index_mobility_boolean_translations_on_translatable_attribute"
     t.index ["translatable_id", "translatable_type", "key"], name: "index_mobility_text_translations_on_translatable_attribute"
+    t.index ["translatable_id", "translatable_type", "locale", "key"], name: "index_mobility_boolean_translations_on_keys", unique: true
     t.index ["translatable_id", "translatable_type", "locale", "key"], name: "index_mobility_text_translations_on_keys", unique: true
   end
 
@@ -428,6 +440,17 @@ ActiveRecord::Schema.define(version: 2022_09_20_130632) do
     t.string "management_mode", default: "buy"
     t.index ["account_id"], name: "index_organizations_on_account_id"
     t.index ["organization_owner_id"], name: "index_organizations_on_organization_owner_id"
+  end
+
+  create_table "organizations_products", force: :cascade do |t|
+    t.bigint "organization_id"
+    t.bigint "product_id"
+    t.bigint "account_id"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["account_id"], name: "index_organizations_products_on_account_id"
+    t.index ["organization_id"], name: "index_organizations_products_on_organization_id"
+    t.index ["product_id"], name: "index_organizations_products_on_product_id"
   end
 
   create_table "organizations_users", force: :cascade do |t|
@@ -544,7 +567,21 @@ ActiveRecord::Schema.define(version: 2022_09_20_130632) do
     t.string "display_price_kind", default: "price_without_tax"
     t.string "stripe_test_product_id"
     t.string "stripe_test_price_id"
+    t.boolean "allow_sessions_selection", default: false
+    t.string "cpf_training_url"
+    t.string "funding"
     t.index ["account_id"], name: "index_products_on_account_id"
+  end
+
+  create_table "products_sessions", force: :cascade do |t|
+    t.bigint "product_id"
+    t.bigint "session_id"
+    t.bigint "account_id"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["account_id"], name: "index_products_sessions_on_account_id"
+    t.index ["product_id"], name: "index_products_sessions_on_product_id"
+    t.index ["session_id"], name: "index_products_sessions_on_session_id"
   end
 
   create_table "products_testimonials", force: :cascade do |t|
@@ -709,7 +746,6 @@ ActiveRecord::Schema.define(version: 2022_09_20_130632) do
     t.string "message"
     t.string "status", default: "to_do"
     t.bigint "user_id"
-    t.bigint "program_id"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.bigint "account_id"
@@ -720,8 +756,9 @@ ActiveRecord::Schema.define(version: 2022_09_20_130632) do
     t.string "kind"
     t.string "contact_kind"
     t.string "contact_level"
+    t.bigint "product_id"
     t.index ["account_id"], name: "index_tickets_on_account_id"
-    t.index ["program_id"], name: "index_tickets_on_program_id"
+    t.index ["product_id"], name: "index_tickets_on_product_id"
     t.index ["user_id"], name: "index_tickets_on_user_id"
   end
 
@@ -841,6 +878,6 @@ ActiveRecord::Schema.define(version: 2022_09_20_130632) do
   add_foreign_key "skills", "accounts"
   add_foreign_key "stripe_events", "accounts"
   add_foreign_key "testimonials", "accounts"
-  add_foreign_key "tickets", "programs"
+  add_foreign_key "tickets", "products"
   add_foreign_key "tickets", "users"
 end

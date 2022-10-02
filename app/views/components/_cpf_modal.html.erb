@@ -2,6 +2,7 @@
   <div data-controller='cpf-form' data-target='cpf-form.container',class="relative px-4 w-full max-w-2xl h-full md:h-auto">
     <%= form_with(
       model: ticket,
+      url: create_cpf_request_url,
       class: "space-y-6",
       html: {
         data: {
@@ -10,21 +11,13 @@
         }
       }) do |f| %>
 
+      <%= f.hidden_field :product_id, value: product.id %>
       <%= f.hidden_field :kind, value: 'cpf_request' %>
 
       <!-- Modal content -->
       <div class="relative bg-white rounded-lg shadow dark:bg-gray-700">
         <!-- Modal header -->
-        <div class="w-full">
-          <div class="flex justify-between items-start p-5 rounded-t">
-            <div class="w-full">
-              <h3 class="text-lg font-semibold text-gray-900 lg:text-2xl dark:text-white">
-                <%= I18n.t('views.products.show.cpf_modal.title') %>
-              </h3>
-            </div>
-            <%= render 'shared/close_button_modal' %>
-          </div>
-        </div>
+        <%= render 'shared/modal_header', title: I18n.t('views.products.show.cpf_modal.title') %>
         <!-- Modal body -->
         <div class="px-6">
           <%= render 'summary', product: product, learning_item: nil %>

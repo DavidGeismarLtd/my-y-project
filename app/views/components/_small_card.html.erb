@@ -24,6 +24,11 @@
            <%= render 'shared/available_languages', product: product %>
          </span>
        <% end %>
+       <% if product.funding_cpf? %>
+         <span class="absolute top-0 right-0 rounded text-xs p-2 font-bold bg-green-500 text-white">
+           Finançable CPF
+         </span>
+        <% end %>
        <% if product.stripe_checkout_mode_free? %>
          <span class="absolute bottom-0 left-0 ml-6 mb-2 rounded text-xs p-2 font-bold bg-gray-100 text-black">
            <%= I18n.t('views.small_card.free') %>

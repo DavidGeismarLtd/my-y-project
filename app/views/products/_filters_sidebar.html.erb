@@ -1,5 +1,15 @@
 <div class="hidden lg:col-span-1 lg:flex lg:flex-col lg:px-12 lg:py-8 lg:shadow-lg">
   <div class="sticky top-0">
+    <div class="border-b border-gray-200 text-center">
+      <div class='text-xl font-bold pb-2'>
+        <%= I18n.t('views.products.index.filter_by_funding') %>
+      </div>
+    </div>
+    <div class="max-h-96 overflow-y-auto mt-2">
+      <div class="flex flex-col">
+        <%= render 'products/filters/fundings' %>
+      </div>
+    </div>
     <% if current_tenant.active_checkout_types_filter %>
       <div class="border-b border-gray-200 text-center">
         <div class='text-xl font-bold pb-2'>
@@ -8,7 +18,7 @@
       </div>
       <div class="max-h-96 overflow-y-auto mt-2">
         <div class="flex flex-col">
-          <%= render 'checkout_type_filters' %>
+          <%= render 'products/filters/checkout_types' %>
         </div>
       </div>
     <% end %>
@@ -20,7 +30,7 @@
       </div>
       <div class="max-h-96 overflow-y-auto mt-2">
         <div class="flex flex-col">
-          <%= render 'skill_filters', skills: skills %>
+          <%= render 'products/filters/skills', skills: skills %>
         </div>
       </div>
     <% end %>
@@ -30,9 +40,9 @@
           <%= I18n.t('views.products.index.filter_by_language') %>
         </div>
       </div>
-      <div class="max-h-64 overflow-y-auto mt-2"">
+      <div class="max-h-96 overflow-y-auto mt-2"">
         <div class="flex flex-col">
-          <%= render 'language_filters', languages: languages %>
+          <%= render 'products/filters/languages', languages: languages %>
         </div>
       </div>
     <% end %>

@@ -3,8 +3,11 @@
 # Table name: products
 #
 #  id                               :bigint           not null, primary key
+#  allow_sessions_selection         :boolean          default(FALSE)
+#  cpf_training_url                 :string
 #  deprecated                       :boolean          default(FALSE)
 #  display_price_kind               :string           default("price_without_tax")
+#  funding                          :string
 #  learning_item_type               :string
 #  only_show_in_available_languages :boolean          default(FALSE)
 #  order                            :integer
@@ -81,6 +84,7 @@ class Product < ApplicationRecord
 
   enum stripe_payment_mode: { test: 'test', live: 'live' },
        _prefix: :stripe_payment_mode
+  enum funding: { cpf: 'cpf' }, _prefix: :funding
 
   scope :with_session, -> { where(item_type: 'Session') }
   scope :with_group, -> { where(item_type: 'Session') }
@@ -144,6 +148,14 @@ class Product < ApplicationRecord
       product_cost = 0
       product_cost = product.price_without_tax_cents unless product.stripe_checkout_mode_free?
       total + product_cost
+    end
+  end
+
+  def self.present_fundings
+    fundings.map do |k, _v|
+      Translator.new(k) do |k|
+        I18n.t "activerecord.attributes.product.fundings.#{k}"
+      end
     end
   end
 

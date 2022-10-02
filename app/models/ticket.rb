@@ -18,23 +18,23 @@
 #  created_at         :datetime         not null
 #  updated_at         :datetime         not null
 #  account_id         :bigint
-#  program_id         :bigint
+#  product_id         :bigint
 #  user_id            :bigint
 #
 # Indexes
 #
 #  index_tickets_on_account_id  (account_id)
-#  index_tickets_on_program_id  (program_id)
+#  index_tickets_on_product_id  (product_id)
 #  index_tickets_on_user_id     (user_id)
 #
 # Foreign Keys
 #
-#  fk_rails_...  (program_id => programs.id)
+#  fk_rails_...  (product_id => products.id)
 #  fk_rails_...  (user_id => users.id)
 #
 class Ticket < ApplicationRecord
   acts_as_tenant(:account)
-  belongs_to :program, optional: true
+  belongs_to :product, optional: true
   belongs_to :account
   belongs_to :customer, optional: true, foreign_key: 'user_id'
   enum contact_level: {

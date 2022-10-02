@@ -77,12 +77,12 @@ export default class extends Controller {
 
   firstStepErrors(){
     let allConstraints = this.constraints()
-    const firstStepConstraints = ['cpf_request[contact_kind]', 'cpf_request[contact_level]']
+    const firstStepConstraints = ['ticket[contact_kind]', 'ticket[contact_level]']
       .filter(key => key in allConstraints) // line can be removed to make it inclusive
       .reduce((obj2, key) => (obj2[key] = allConstraints[key], obj2), {});
     return validate({
-        'cpf_request[contact_kind]': this.inputTargets.find(el => el.id == 'cpf_request_contact_kind').value,
-        'cpf_request[contact_level]': this.inputTargets.find(el => el.id == 'cpf_request_contact_level').value
+        'ticket[contact_kind]': this.inputTargets.find(el => el.id == 'ticket_contact_kind').value,
+        'ticket[contact_level]': this.inputTargets.find(el => el.id == 'ticket_contact_level').value
       },
       firstStepConstraints
     )
