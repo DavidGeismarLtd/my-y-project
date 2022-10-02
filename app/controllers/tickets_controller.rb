@@ -1,7 +1,6 @@
 class TicketsController < ApplicationController
   include DatalayerSupport
   skip_before_action :authenticate_user!, only: %i[create]
-  helper_method :product
 
   def create
     if ticket.save
@@ -14,6 +13,7 @@ class TicketsController < ApplicationController
   end
 
   def create_cpf_request
+    @product = Product.find(cpf_request.product_id)
     TicketMailer.with(ticket: cpf_request).summary.deliver if cpf_request.save
 
     render layout: false
@@ -35,10 +35,6 @@ class TicketsController < ApplicationController
                 else
                   Ticket.new(ticket_params)
                 end
-  end
-
-  def product
-    @product = Product.find(params[:product_id])
   end
 
   def cpf_request_params

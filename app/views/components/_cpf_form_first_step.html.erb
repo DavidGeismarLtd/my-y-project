@@ -14,7 +14,7 @@
             validate: {
               presence: {
                 allowEmpty: false,
-                message: I18n.t("activerecord.errors.models.ticket.attributes.contact_kind.blank")
+                message: "^#{I18n.t("activerecord.errors.models.ticket.attributes.contact_kind.blank")}"
               }
             }
           }
@@ -36,7 +36,7 @@
             validate: {
               presence: {
                 allowEmpty: false,
-                message:  I18n.t("activerecord.errors.models.ticket.attributes.contact_level.blank")
+                message:  "^#{I18n.t("activerecord.errors.models.ticket.attributes.contact_level.blank")}"
               }
             }
           }

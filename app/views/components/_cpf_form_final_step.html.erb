@@ -27,7 +27,7 @@
             validate: {
               presence: {
                 allowEmpty: false,
-                message: I18n.t("activerecord.errors.models.ticket.attributes.last_name.blank")
+                message: "^#{I18n.t("activerecord.errors.models.ticket.attributes.last_name.blank")}"
               }
             }
           },
@@ -46,7 +46,7 @@
             validate: {
               presence: {
                 allowEmpty: false,
-                message: I18n.t("activerecord.errors.models.ticket.attributes.phone_number.blank")
+                message: "^#{I18n.t("activerecord.errors.models.ticket.attributes.phone_number.blank")}"
               }
             }
           },
@@ -64,7 +64,7 @@
               email: true,
               presence: {
                 allowEmpty: false,
-                message:  I18n.t("activerecord.errors.models.ticket.attributes.email.blank")
+                message:  "^#{I18n.t("activerecord.errors.models.ticket.attributes.email.blank")}"
               }
             }
           },

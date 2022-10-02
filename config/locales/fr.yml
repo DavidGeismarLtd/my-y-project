@@ -515,6 +515,20 @@ fr:
   activerecord:
     errors:
       models:
+        ticket:
+          attributes:
+            contact_kind:
+              blank: Situation doit être renseignée
+            contact_level:
+              blank: Niveau doit être renseigné
+            first_name:
+              blank: Prénom doit être renseigné
+            last_name:
+              blank: Nom de famille doit être renseigné
+            phone_number:
+              blank: Numéro de téléphone doit être renseigné
+            email:
+              blank: Email doit être renseigné
         file_size_to_big: L'image est trop volumineuse, veuillez en choisir une autre plus petite (max 1MB)
         programs_skill:
           too_many_visible_skills: Vous ne pouvez avoir que 2 compétence visible par programme
@@ -1053,11 +1067,14 @@ fr:
         with_tax: TTC
         without_tax: Hors taxe
       filters:
+        fundings:
+          cpf: CPF
         checkout_types:
           payment: À la carte
           subscription: Abonnement
           free: Gratuit
       index:
+        filter_by_funding: Filtrer par type de financement
         filter_by_checkout_type: Filtrer par offres
         filter_by_language: 'Filtrer par langues'
         filter_by_skill: 'Filtrer par compétences'

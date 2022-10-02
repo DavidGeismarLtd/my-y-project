@@ -24,7 +24,8 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     google_tag_manager_container_id: Field::String,
     active_languages_filter: Field::Boolean,
     active_skills_filter: Field::Boolean,
-    active_checkout_types_filter: Field::Boolean
+    active_checkout_types_filter: Field::Boolean,
+    active_fundings_filter: Field::Boolean
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -57,6 +58,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     active_languages_filter
     active_skills_filter
     active_checkout_types_filter
+    active_fundings_filter
   ].freeze
 
   # FORM_ATTRIBUTES
@@ -74,6 +76,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     active_languages_filter
     active_skills_filter
     active_checkout_types_filter
+    active_fundings_filter
   ].freeze
 
   # COLLECTION_FILTERS

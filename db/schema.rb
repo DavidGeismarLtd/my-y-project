@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_10_02_134320) do
+ActiveRecord::Schema.define(version: 2022_10_02_163851) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -242,6 +242,7 @@ ActiveRecord::Schema.define(version: 2022_10_02_134320) do
     t.boolean "active_languages_filter", default: true
     t.boolean "active_skills_filter", default: true
     t.boolean "active_checkout_types_filter", default: true
+    t.boolean "active_fundings_filter", default: false
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
