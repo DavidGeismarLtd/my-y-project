@@ -228,6 +228,8 @@ en:
       total: Amount (in units)
       organization: Organization
     ticket:
+      contact_kind: Contact kind
+      contact_level: Contact level
       sent_at: Sent at
       status: Status
       email: Email
@@ -250,6 +252,19 @@ en:
         two_to_ten: Between 2 and 10
         eleven_to_one_hundred: Between 11 and 100
         more_than_one_hundred: More than 100
+      contact_levels:
+        bep_cap: BEP CAP
+        bac: BAC
+        bac_plus_two: BAC +2
+        bac_plus_three: BAC +3
+        bac_plus_four: BAC +4
+        bac_plus_five: BAC +5
+        sup_bac_plus_five: '> BAC +5'
+      contact_kinds:
+        current_employee: Current employee
+        job_seeker: Job seeker
+        company: Company
+        student: Student
     session:
       program: Program
       hasUserLimit: Has user limit
@@ -361,6 +376,8 @@ en:
       name: Name
       learner_full_name: Full name
     product:
+      funding: Type of funding
+      cpf_training_url: CPF training url
       stripe_product_name: Stripe product name
       stripe_product_description: Stripe product description
       short_description: Short Description
@@ -422,6 +439,20 @@ en:
   activerecord:
     errors:
       models:
+        ticket:
+          attributes:
+            contact_kind:
+              blank: Contact kind can't be blank
+            contact_level:
+              blank: Contact level can't be blank
+            first_name:
+              blank: First name can't be blank
+            last_name:
+              blank: Last name can't be blank
+            phone_number:
+              blank: Phone number can't be blank
+            email:
+              blank: Email can't be blank
         file_size_to_big: The file you are trying to upload is too big. Please choose a smaller one (Max 1MB)
         programs_skill:
           too_many_visible_skills: You can only have two visible skill per program
@@ -901,11 +932,32 @@ en:
         with_tax: tax included
         without_tax: excluding tax
       filters:
+        fundings:
+          cpf: CPF
         checkout_types:
           payment: Courses
           subscription: Subscriptions
           free: Free Courses
       show:
+        cpf_modal:
+          title: I inform myself free of charge and without obligation
+          success:
+            title: Congratulations, your request has been taken into account.
+            subtitle: To finalize this registration, you must go to the government site and follow the following steps
+            finalize_subscription_step_1:
+              title: Create a training account on the government site (1 minute)
+              subtitle: Create your training account or log in
+            finalize_subscription_step_2:
+              title: Go to the training sheet
+              subtitle: Click on "Create My registration file" and fill in the requested information
+            finalize_subscription_step_3:
+              title: Pay the rest
+              subtitle: If an outstanding balance remains after deduction of the amount of your training rights, you must pay it on the government site to finalize your registration.
+          cpf_form:
+            contact_level:
+              prompt: Select your level
+            contact_kind:
+              prompt: Choose
         frequently_asked_questions: Frequently asked Questions
         testimonials: Reviews
         download_course_program_pdf: Download the training program
@@ -945,6 +997,7 @@ en:
           payment: Courses on demand
           subscription: Subscriptions deals
           free: Free courses
+        filter_by_funding: Filter by funding type
         filter_by_checkout_type: Filter by offers
         filter_by_language: Filter by language
         filter_by_skill: Filter by skill

@@ -238,6 +238,19 @@ pl:
         two_to_ten: Między 2 a 10
         eleven_to_one_hundred: Między 11 a 100
         more_than_one_hundred: Więcej niż 100
+      contact_levels:
+        bep_cap: BEP CAP
+        bac: BAC
+        bac_plus_two: BAC +2
+        bac_plus_three: BAC +3
+        bac_plus_four: BAC +4
+        bac_plus_five: BAC +5
+        sup_bac_plus_five: '> BAC +5'
+      contact_kinds:
+        current_employee: Aktualny pracownik
+        job_seeker: Szukający pracy
+        company: Firma
+        student: Student
     session:
       program: Program
       hasUserLimit: Ma limit użytkowników
@@ -341,6 +354,8 @@ pl:
       title: Tytuł
       learner_full_name: Pełne imię i nazwisko
     product:
+      funding: Type de financement
+      cpf_training_url: URL de la formation sur site CPF
       course_program_pdf: Program szkoleniowy (PDF)
       prerequisites: Warunki wstępne
       main_video: Główny film (youtube lub vimeo)
@@ -369,6 +384,20 @@ pl:
   activerecord:
     errors:
       models:
+        ticket:
+          attributes:
+            contact_kind:
+              blank: Sytuacja musi być wypełniona
+            contact_level:
+              blank: Poziom musi być wypełniony
+            first_name:
+              blank: Należy podać imię
+            last_name:
+              blank: Należy podać nazwisko
+            phone_number:
+              blank: Należy podać numer telefonu
+            email:
+              blank: E-mail musi być wypełniony
         file_size_to_big: Plik, który próbujesz przesłać, jest za duży. Wybierz mniejszy
           (maks. 1 MB)
         programs_skill:
@@ -996,6 +1025,8 @@ pl:
         with_tax: z wliczonym podatkiem
         without_tax: bez podatku
       filters:
+        fundings:
+          cpf: CPF
         checkout_types:
           payment: kurs
           subscription: subskrypcje
@@ -1010,6 +1041,7 @@ pl:
       next_session_tag: 'Następna sesja :'
       upcoming_tag: Wkrótce
       index:
+        filter_by_funding: Filtruj według rodzaju finansowania
         filter_by_checkout_type: Filtruj według ofert
         filter_by_language: Filtruj według języka
         filter_by_skill: Filtruj według umiejętności
@@ -1030,6 +1062,25 @@ pl:
             subtitle: Nie mamy jeszcze żadnych dostępnych kursów
             message: Wróć wkrótce, aby odkryć nasze kursy...
       show:
+        cpf_modal:
+          title: Otrzymuję informacje za darmo i bez zobowiązań
+          success:
+            title: Gratulacje, Twoja prośba została uwzględniona.
+            subtitle: Aby sfinalizować tę rejestrację, musisz wejść na stronę rządową i wykonać następujące kroki
+            finalize_subscription_step_1:
+              title: Utwórz konto szkoleniowe w witrynie rządowej (1 minuta)
+              subtitle: Utwórz swoje konto treningowe lub zaloguj się
+            finalize_subscription_step_2:
+              title: Przejdź do arkusza szkoleniowego
+              subtitle: Kliknij „Utwórz mój plik rejestracyjny” i wypełnij wymagane informacje
+            finalize_subscription_step_3:
+              title: Zapłać resztę
+              subtitle: Jeśli po odjęciu kwoty przysługujących Ci praw do szkolenia pozostanie zaległe saldo, musisz zapłacić je na stronie rządowej, aby sfinalizować rejestrację.
+          cpf_form:
+            contact_level:
+              prompt: Wybierz swój poziom
+            contact_kind:
+              prompt: Wybierać
         frequently_asked_questions: Często Zadawane Pytania
         view_more_course_modules: Zobacz więcej
         view_less_course_modules: Zobacz mniej
