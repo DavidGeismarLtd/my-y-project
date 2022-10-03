@@ -49,7 +49,7 @@ class Collaborator
       # removes BOM from excel file
       # https://stackoverflow.com/questions/5011504/is-there-a-way-to-remove-the-bom-from-a-utf-8-encoded-file
       # try 'bom|utf-8'
-      content = file.read.force_encoding('bom|utf-8')
+      content = file.read.force_encoding('UTF-8')
       content.gsub!("\xEF\xBB\xBF".force_encoding('UTF-8'), '')
       content
     end
