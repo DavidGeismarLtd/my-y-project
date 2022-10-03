@@ -4,7 +4,9 @@ module LearningItemHelper
   end
 
   def program_duration_presenter(program)
-    "#{program_duration_hours_presenter(program)} #{program_duration_unit_minutes_presenter(program)}"
+    total_duration = "#{program_duration_hours_presenter(program)} #{program_duration_unit_minutes_presenter(program)}"
+
+    "- #{total_duration}" if total_duration.present?
   end
 
   def program_duration_hours_presenter(program)
