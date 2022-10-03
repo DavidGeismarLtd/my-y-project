@@ -689,6 +689,8 @@ es:
     site_languages: Idioma del sitio web
     languages: Idiomas
     categories:
+      funding:
+        cpf: Courses funded by CPF
       checkout_mode:
         payment: Cursos bajo demanda
         subscription: ofertas de suscripciones
@@ -1057,6 +1059,8 @@ es:
         filter_by_skill: Filtrar por habilidad
         featured_category: " %{category} cursos"
         featured_language: Cursos en
+        featured_funding:
+          cpf: Courses funded by CPF
         featured_checkout_mode:
           payment: Cursos bajo demanda
           subscription: ofertas de suscripciones

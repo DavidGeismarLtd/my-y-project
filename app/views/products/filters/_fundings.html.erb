@@ -1,5 +1,5 @@
 <% Product.fundings.each do |funding| %>
-  <% if Product.i18n.publication_status_published.where.not(funding: nil).present? %>
+  <% if Product.i18n.publication_status_published.where(funding: funding).present? %>
     <div
       id='funding-<%= funding.first %>'
       data-value='<%= funding.first %>'

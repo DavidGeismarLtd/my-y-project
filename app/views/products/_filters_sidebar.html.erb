@@ -1,11 +1,6 @@
 <div class="hidden lg:col-span-1 lg:flex lg:flex-col lg:px-12 lg:py-8 lg:shadow-lg">
   <div class="sticky top-0">
-    <% {
-        funding: current_tenant.active_fundings_filter,
-        checkout_type: current_tenant.active_checkout_types_filter,
-        skill: skills.present? && current_tenant.active_skills_filter,
-        language: languages.count.positive? && current_tenant.active_languages_filter
-      }.each do |filter_param, display_condition| %>
+    <% filters_config.each do |filter_param, display_condition| %>
         <% if display_condition %>
           <div class="border-b border-gray-200 text-center">
             <div class='text-xl font-bold pb-2'>

@@ -674,6 +674,8 @@ pl:
     site_languages: Język strony
     languages: Języki
     categories:
+      funding:
+        cpf: Courses funded by CPF
       checkout_mode:
         payment: Kursy na żądanie
         subscription: Oferty subskrypcji
@@ -1047,6 +1049,8 @@ pl:
         filter_by_skill: Filtruj według umiejętności
         featured_category: "%{category} kursów"
         featured_language: Kursy w
+        featured_funding:
+          cpf: Courses funded by CPF
         featured_checkout_mode:
           payment: Kursy na żądanie
           subscription: Oferty subskrypcji

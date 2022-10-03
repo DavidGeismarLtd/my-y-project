@@ -666,6 +666,8 @@ fr:
     organization_space: Espace Entreprise
     site_languages: Langue du site
     categories:
+      funding:
+        cpf: Formations finançables CPF
       checkout_mode:
         payment: Formations à la carte
         subscription: Formules abonnements
@@ -1084,6 +1086,8 @@ fr:
         filter_by_language: 'Filtrer par langues'
         filter_by_skill: 'Filtrer par compétences'
         featured_category: 'Formations %{category}'
+        featured_funding:
+          cpf: Formations Finançables par le CPF
         featured_language: 'Formations en'
         featured_checkout_mode:
           payment: Formations à la carte

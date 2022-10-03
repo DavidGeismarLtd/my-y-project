@@ -683,6 +683,8 @@ it:
     site_languages: Lingua del sito web
     languages: Le lingue
     categories:
+      funding:
+        cpf: Courses funded by CPF
       checkout_mode:
         payment: Corsi su richiesta
         subscription: Offerte di abbonamenti
@@ -1050,6 +1052,8 @@ it:
       next_session_tag: 'Prossima sessione:'
       upcoming_tag: Prossimamente
       index:
+        featured_funding:
+          cpf: Courses funded by CPF
         featured_checkout_mode:
           payment: Corsi su richiesta
           subscription: Offerte di abbonamenti

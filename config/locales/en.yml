@@ -582,6 +582,8 @@ en:
     site_languages: Website language
     languages: Languages
     categories:
+      funding:
+        cpf: Courses funded by CPF
       checkout_mode:
         payment: Courses on demand
         subscription: Subscriptions deals
@@ -998,6 +1000,8 @@ en:
         course_modules: Course modules
         trainer: Trainer
       index:
+        featured_funding:
+          cpf: Courses funded by CPF
         featured_checkout_mode:
           payment: Courses on demand
           subscription: Subscriptions deals

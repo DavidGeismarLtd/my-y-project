@@ -683,6 +683,8 @@ de:
     site_languages: Website-Sprache
     languages: Sprachen
     categories:
+      funding:
+        cpf: Courses funded by CPF
       checkout_mode:
         payment: Kurse auf Anfrage
         subscription: Abo-Angebote
@@ -1061,6 +1063,8 @@ de:
         filter_by_skill: Nach Fähigkeiten filtern
         featured_category: "%{category} Kurse"
         featured_language: Kurse in
+        featured_funding:
+          cpf: Courses funded by CPF
         featured_checkout_mode:
           payment: Kurse auf Anfrage
           subscription: Abo-Angebote
