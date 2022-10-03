@@ -77,7 +77,7 @@ class Organization < ApplicationRecord
   def can_spend_on_product(product, valid_credit_for_product_count = nil)
     return true if product.stripe_checkout_mode_free?
 
-    if organization.management_mode_buy
+    if management_mode_buy?
       valid_credit_for_product_count ||= valid_credits_for(product).count
       return valid_credit_for_product_count > 0
     end

@@ -183,6 +183,8 @@ en:
       font_css_rule: Css rule (font-family)
       font_href: Typo link
     global_config:
+      active_fundings_filter: Visible fundings filters
+      active_checkout_types_filter: Visible business models filters
       active_languages_filter: Visible language filters
       active_skills_filter: Visible skills filters
       google_tag_manager_container_id: GTM container id
