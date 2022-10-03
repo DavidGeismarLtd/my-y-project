@@ -2,23 +2,35 @@ require 'open-uri'
 
 class Collaborator
   class Import
+    HANDLED_ERRORS = %w[
+      Organizations::ExistingCollabatorError
+      Learning360::ApiResponseError
+      ActiveRecord::RecordInvalid
+    ].freeze
+
     include ActiveModel::Model
     attr_accessor :import_job_id, :organization_id
 
     def save
       process!
-      errors.none?
+      if errors.present?
+        ::Organizations::ImportCollaboratorsMailer.with(
+          organization_owner: organization.organization_owner,
+          errors: errors
+        ).errors.deliver
+      end
     end
 
     def process!
       @imported_count = 0
       CSV.parse(csv_file, headers: true, col_sep: ';',
-                          liberal_parsing: true) do |collaborator_data|
+                          liberal_parsing: true).each.with_index(1) do |collaborator_data, line_number|
         add_collaborator_to_organization!(collaborator_data)
         @imported_count += 1
       rescue ActiveRecord::RecordNotUnique, ActiveRecord::RecordInvalid, Organizations::ExistingCollabatorError,
              Learning360::ApiResponseError => e
-        handle_error(e)
+        puts "Line Collaborator Import - error on line #{line_number} - #{e.message}"
+        handle_error(e, line_number)
       end
     end
 
@@ -30,23 +42,29 @@ class Collaborator
     end
 
     def csv_file
+      # create data sample
+      # keep searching
       # URI.open('/Users/davidgeismar/Downloads/employees_3_csv_v2.csv')
-      URI.open(import_job.csv_file.url)
+      file = URI.open(import_job.csv_file.url)
+      # removes BOM from excel file
+      # https://stackoverflow.com/questions/5011504/is-there-a-way-to-remove-the-bom-from-a-utf-8-encoded-file
+      # try 'bom|utf-8'
+      content = file.read.force_encoding('UTF-8')
+      content.gsub!("\xEF\xBB\xBF".force_encoding('UTF-8'), '')
+      content
+    end
+
+    def handle_error(error, line_number)
+      if HANDLED_ERRORS.include?(error.class.to_s)
+        errors.add(:base, "Line Collaborator Import - error on line #{line_number} - #{error.message}")
+      else
+        Sentry.capture_message "Collaborator Import Error #{import_job.csv_file.url} - error on line #{line_number} - #{error.message}"
+        Sentry.capture_exception(error)
+      end
     end
 
     def import_job
       @import_job ||= ImportJob.find(import_job_id)
-    end
-
-    def handle_error(error)
-      case error.class.to_s
-      when 'Organizations::ExistingCollabatorError'
-        errors.add(:base, "Line #{$.} - #{error.message}")
-      when 'Learning360::ApiResponseError'
-        errors.add(:base, "Line #{$.} - #{error.message}")
-      when 'ActiveRecord::RecordInvalid'
-        errors.add(:base, "Line #{$.} - #{error.message}")
-      end
     end
 
     def organization

@@ -18,6 +18,12 @@ de:
       notice_message: Ihre Aufgaben wurden gesendet, überprüfen Sie Ihre E-Mails für die Zusammenfassung.
     register_collaborator_to_learning_items:
       notice_message: Ihre Aufgaben wurden gesendet, überprüfen Sie Ihre E-Mails für die Zusammenfassung.
+  import_collaborators_mailer:
+    errors:
+      subject: Des collaborateurs n'ont pas pu être créée
+      not_created: Des erreurs sont survenus durant l'import et certains collaborateurs n'ont pas pu être enregistré
+      not_registered_header:
+        collaborator: Erreurs
   register_collaborators_mailer:
     subject: Überprüfung Ihrer Aufgabe
     recap:

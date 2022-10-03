@@ -18,6 +18,12 @@ it:
       notice_message: I tuoi compiti sono stati inviati, controlla le tue e-mail per il riepilogo.
     register_collaborator_to_learning_items:
       notice_message: I tuoi compiti sono stati inviati, controlla le tue e-mail per il riepilogo.
+  import_collaborators_mailer:
+    errors:
+      subject: Des collaborateurs n'ont pas pu être créée
+      not_created: Des erreurs sont survenus durant l'import et certains collaborateurs n'ont pas pu être enregistré
+      not_registered_header:
+        collaborator: Erreurs
   register_collaborators_mailer:
     subject: Revisione del tuo compito
     recap:
