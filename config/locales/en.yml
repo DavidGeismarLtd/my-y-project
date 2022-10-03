@@ -230,6 +230,9 @@ en:
       total: Amount (in units)
       organization: Organization
     ticket:
+      kinds:
+        cpf_request: CPF Request
+        generic_request: Generic request
       contact_kind: Contact kind
       contact_level: Contact level
       sent_at: Sent at

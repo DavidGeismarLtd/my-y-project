@@ -30,7 +30,7 @@ class TicketDashboard < Administrate::BaseDashboard
       collection: Ticket.present_kind_select
     ),
     customer: Field::BelongsTo,
-    program: Field::BelongsTo,
+    product: Field::BelongsTo,
     sent_at: Field::String,
     created_at: Field::DateTime,
     updated_at: Field::DateTime,
@@ -51,7 +51,7 @@ class TicketDashboard < Administrate::BaseDashboard
     first_name
     last_name
     company_name
-    program
+    product
     sent_at
   ].freeze
 
@@ -71,7 +71,7 @@ class TicketDashboard < Administrate::BaseDashboard
     contact_level
     contact_kind
     sent_at
-    program
+    product
   ].freeze
 
   # FORM_ATTRIBUTES
@@ -90,7 +90,7 @@ class TicketDashboard < Administrate::BaseDashboard
     customer
     contact_level
     contact_kind
-    program
+    product
   ].freeze
 
   # COLLECTION_FILTERS

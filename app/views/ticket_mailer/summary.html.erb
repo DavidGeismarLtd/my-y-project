@@ -1,13 +1,14 @@
 <div>
   <p>New request on your Yunoo platform : <%= @account.human_name %></p>
-  <% if @ticket.program %>
+  <% if @ticket.product %>
     <p>
-      Program : <%= @ticket.program.yunoo_title %>
+      Product : <%= @ticket.product.yunoo_title %>
     </p>
   <% end %>
   <p>
     From : <%= @ticket.full_name %>
   </p>
+  <p>Request type : <%= @ticket.kind %></p>
   <p>Email : <%= @ticket.email %></p>
   <p>Phone number : <%= @ticket.phone_number %></p>
   <p>Company : <%= @ticket.company_name %></p>

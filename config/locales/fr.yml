@@ -285,6 +285,9 @@ fr:
       country: Pays
       postal_code: Code Postal
     ticket:
+      kinds:
+        cpf_request: Demande CPF
+        generic_request: Demande Générale
       contact_kind: Situation
       contact_level: Niveau actuel
       sent_at: Envoyé le
