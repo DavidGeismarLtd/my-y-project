@@ -19,6 +19,12 @@ es:
       notice_message: Tus tareas han sido enviadas, revisa tus correos electrónicos para ver el resumen.
     register_collaborator_to_learning_items:
       notice_message: Tus tareas han sido enviadas, revisa tus correos electrónicos para ver el resumen.
+  import_collaborators_mailer:
+    errors:
+      subject: Des collaborateurs n'ont pas pu être créée
+      not_created: Des erreurs sont survenus durant l'import et certains collaborateurs n'ont pas pu être enregistré
+      not_registered_header:
+        collaborator: Erreurs
   register_collaborators_mailer:
     subject: Revisión de su tarea
     recap:
