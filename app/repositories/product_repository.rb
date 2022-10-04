@@ -70,6 +70,16 @@ module ProductRepository
       where(stripe_checkout_mode: stripe_checkout_mode)
     }
 
+    scope :filter_by_fundings, lambda { |fundings|
+      where(
+        funding: fundings
+      )
+    }
+
+    scope :filter_by_funding, lambda { |funding|
+      where(funding: funding)
+    }
+
     scope :filter_by_skill_ids, lambda { |skill_ids|
       # limiting the number of filtering items
       skill_ids = skill_ids.first(10)

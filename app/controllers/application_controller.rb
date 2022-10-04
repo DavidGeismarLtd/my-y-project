@@ -3,7 +3,7 @@
 # application controller
 class ApplicationController < ActionController::Base
   include PunditRescue
-  include Pundit
+  include Pundit::Authorization
   include TenantSetter
   include ShopIdentification
   include LocaleHandler

@@ -37,8 +37,8 @@ module Admin
       email.match(Devise.email_regexp)
     end
 
-    def valid_action?(name, resource = resource_class)
-      %w[destroy new].exclude?(name.to_s) && super
-    end
+    # def valid_action?(name, resource = resource_class)
+    #   %w[destroy new].exclude?(name.to_s) && super
+    # end
   end
 end

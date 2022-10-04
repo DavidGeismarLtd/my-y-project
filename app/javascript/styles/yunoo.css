@@ -9,6 +9,7 @@
 @import "./typo.css";
 @import "./layout.css";
 @import "./cart.css";
+@import "./validations.css";
 
 @import "./components/small-card.css";
 @import "./components/btn.css";
@@ -42,10 +43,6 @@
 
 ol > li {
   list-style-type: decimal;
-}
-
-li {
- @apply py-2;
 }
 
 .support-details > a {

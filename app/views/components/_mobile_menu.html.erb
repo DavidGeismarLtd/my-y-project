@@ -3,6 +3,15 @@
     <%= I18n.t('menu.trainings').capitalize %>
   </div>
   <div class="mobile-submenu flex flex-col text-black max-h-0 overflow-hidden transition-all duration-500 ease-out" id='skills-mobile-menu'>
+    <% if current_tenant.active_fundings_filter %>
+      <% Product.fundings.each do |funding| %>
+        <% if Product.i18n.publication_status_published.where(funding: funding).present? %>
+          <%= link_to products_path(funding: funding.first), class: 'uppercase text-sm hover:font-bold active:bg-primary active:text-color-primary cursor-pointer border-gray-200 border-b px-6 py-2 uppercase' do %>
+            <%= I18n.t("menu.categories.funding.#{funding.first}") %>
+          <% end %>
+        <% end %>
+      <% end %>
+    <% end %>
     <% if current_tenant.active_checkout_types_filter %>
       <% Product.stripe_checkout_modes.each do |checkout_mode| %>
         <% if Product.i18n.publication_status_published.where(stripe_checkout_mode: checkout_mode.first).present? %>

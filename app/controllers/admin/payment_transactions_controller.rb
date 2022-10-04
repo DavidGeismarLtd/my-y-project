@@ -45,9 +45,9 @@ module Admin
     #   redirect_to action: :index
     # end
 
-    def valid_action?(name, resource = resource_class)
-      %w[edit destroy new].exclude?(name.to_s) && super
-    end
+    # def valid_action?(name, resource = resource_class)
+    #   %w[edit destroy new].exclude?(name.to_s) && super
+    # end
 
     # Override this method to specify custom lookup behavior.
     # This will be used to set the resource for the `show`, `edit`, and `update`

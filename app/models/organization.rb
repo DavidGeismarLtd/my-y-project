@@ -71,21 +71,23 @@ class Organization < ApplicationRecord
   end
 
   def training_budget_total_cents
-    training_budget_transactions.sum(:total_cents)
+    @training_budget_total_cents ||= training_budget_transactions.sum(:total_cents)
   end
 
-  def can_spend_on_product(product)
+  def can_spend_on_product(product, valid_credit_for_product_count = nil)
     return true if product.stripe_checkout_mode_free?
 
-    valid_credit_for_product_count = valid_credits_for(product).count
+    if management_mode_buy?
+      valid_credit_for_product_count ||= valid_credits_for(product).count
+      return valid_credit_for_product_count > 0
+    end
+    return training_budget_total_cents >= product.price_cents if organization.management_mode_budget
 
-    return true unless valid_credit_for_product_count.zero?
-
-    training_budget_total_cents >= product.price_cents
+    raise 'unidentified management mode for organization'
   end
 
   def training_budget_total
-    training_budget_total_cents / 100.0
+    @training_budget_total ||= training_budget_total_cents / 100.0
   end
 
   def organization_owner_first_name

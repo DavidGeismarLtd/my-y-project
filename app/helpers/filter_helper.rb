@@ -1,4 +1,13 @@
 module FilterHelper
+  def filters_config
+    {
+      funding: current_tenant.active_fundings_filter && Product.i18n.publication_status_published.where.not(funding: nil).present?,
+      checkout_type: current_tenant.active_checkout_types_filter,
+      skill: skills.present? && current_tenant.active_skills_filter,
+      language: languages.count.positive? && current_tenant.active_languages_filter
+    }
+  end
+
   def filter_active_klass(filter, filter_ids)
     return '' unless filter_ids.present?
 

@@ -7,7 +7,9 @@ class FilterProductsService < ApplicationService
     stripe_checkout_mode: :filter_by_stripe_checkout_mode,
     language_id: :filter_by_language_slug,
     skill_id: :filter_by_skill_slug,
-    language_ids: :filter_by_language_slugs
+    language_ids: :filter_by_language_slugs,
+    funding_ids: :filter_by_fundings,
+    funding: :filter_by_funding
   }.freeze
 
   def initialize(params)

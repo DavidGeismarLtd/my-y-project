@@ -69,10 +69,10 @@ module Admin
     #     permit(dashboard.permitted_attributes).
     #     transform_values { |value| value == "" ? nil : value }
     # end
-    def valid_action?(name, resource = resource_class)
-      valid_actions = lms_test_account? ? %w[new] : %w[new destroy]
-      valid_actions.exclude?(name.to_s) && super
-    end
+    # def valid_action?(name, resource = resource_class)
+    #   valid_actions = lms_test_account? ? %w[new] : %w[new destroy]
+    #   valid_actions.exclude?(name.to_s) && super
+    # end
 
     def import_360
       global_config = current_tenant.global_config

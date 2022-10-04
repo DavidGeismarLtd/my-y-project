@@ -223,6 +223,8 @@ de:
       description: Beschreibung
       icon: Symbol
     ticket:
+      contact_kind: Lage
+      contact_level: Tatsächliches Niveau
       sent_at: Schicken Sie es
       status: Status
       email: Email
@@ -244,6 +246,19 @@ de:
         two_to_ten: Zwischen 2 und 10
         eleven_to_one_hundred: Zwischen 11 und 100
         more_than_one_hundred: Mehr als 100
+      contact_levels:
+        bep_cap: BEP CAP
+        bac: BAC
+        bac_plus_two: BAC +2
+        bac_plus_three: BAC +3
+        bac_plus_four: BAC +4
+        bac_plus_five: BAC +5
+        sup_bac_plus_five: '> BAC +5'
+      contact_kinds:
+        current_employee: Aktueller Angestellter
+        job_seeker: Arbeitssuchender
+        company: Gesellschaft
+        student: Student
     session:
       program: Programm
       hasUserLimit: Hat Benutzerlimit
@@ -348,6 +363,8 @@ de:
       title: Título
       learner_full_name: Vollständiger Name
     product:
+      funding: Art der Finanzierung
+      cpf_training_url: CPF-Schulungs-URL vor Ort
       course_program_pdf: Trainingsprogramm (PDF)
       prerequisites: Voraussetzungen
       main_video: Hauptvideo (youtube oder vimeo)
@@ -372,6 +389,20 @@ de:
   activerecord:
     errors:
       models:
+        ticket:
+          attributes:
+            contact_kind:
+              blank: Situation muss ausgefüllt werden
+            contact_level:
+              blank: Ebene muss ausgefüllt werden
+            first_name:
+              blank: Vorname muss ausgefüllt werden
+            last_name:
+              blank: Nachname muss ausgefüllt werden
+            phone_number:
+              blank: Telefonnummer muss angegeben werden
+            email:
+              blank: E-Mail muss ausgefüllt werden
         file_size_to_big: Die Datei, die Sie hochladen möchten, ist zu groß. Bitte
           wählen Sie ein kleineres (Max 1MB)
         programs_skill:
@@ -652,6 +683,8 @@ de:
     site_languages: Website-Sprache
     languages: Sprachen
     categories:
+      funding:
+        cpf: Courses funded by CPF
       checkout_mode:
         payment: Kurse auf Anfrage
         subscription: Abo-Angebote
@@ -1003,6 +1036,13 @@ de:
         message: Nachricht
         submit: Bestätigen Sie
     products:
+      filters:
+        fundings:
+          cpf: CPF
+        checkout_types:
+          payment: Courses
+          subscription: Subscriptions
+          free: Free Courses
       price:
         with_tax: Steuern inklusive
         without_tax: Steuer nicht inbegriffen
@@ -1017,11 +1057,14 @@ de:
       next_session_tag: 'Nächste Sitzung:'
       upcoming_tag: Kommt bald
       index:
+        filter_by_funding: Filtern Sie nach Art der Finanzierung
         filter_by_checkout_type: Nach Angeboten filtern
         filter_by_language: Nach Sprache filtern
         filter_by_skill: Nach Fähigkeiten filtern
         featured_category: "%{category} Kurse"
         featured_language: Kurse in
+        featured_funding:
+          cpf: Courses funded by CPF
         featured_checkout_mode:
           payment: Kurse auf Anfrage
           subscription: Abo-Angebote
@@ -1037,6 +1080,28 @@ de:
             subtitle: Wir haben noch keine Kurse im Angebot
             message: Kommen Sie bald wieder, um unsere Kurse zu entdecken...
       show:
+        cpf_info:
+          cta_text: Überprüfen Sie Ihre CPF-Rechte
+          title: Diese Schulung kann durch Ihre CPF-Rechte finanziert werden
+        cpf_modal:
+          title: Ich erhalte kostenlos und unverbindlich Informationen
+          success:
+            title: Herzlichen Glückwunsch, Ihre Anfrage wurde berücksichtigt.
+            subtitle: Um diese Registrierung abzuschließen, müssen Sie zur Website der Regierung gehen und die folgenden Schritte ausführen
+            finalize_subscription_step_1:
+              title: Erstellen Sie ein Schulungskonto auf der Website der Regierung (1 Minute)
+              subtitle: Erstellen Sie Ihr Trainingskonto oder melden Sie sich an
+            finalize_subscription_step_2:
+              title: Gehen Sie zum Trainingsblatt
+              subtitle: Klicken Sie auf „Meine Registrierungsdatei erstellen“ und geben Sie die angeforderten Informationen ein
+            finalize_subscription_step_3:
+              title: Den Rest bezahlen
+              subtitle: Wenn nach Abzug des Betrags Ihrer Schulungsrechte ein ausstehender Betrag verbleibt, müssen Sie diesen auf der Website der Regierung bezahlen, um Ihre Registrierung abzuschließen.
+          cpf_form:
+            contact_level:
+              prompt: Wählen Sie Ihr Niveau
+            contact_kind:
+              prompt: Wählen
         frequently_asked_questions: Häufig gestellte Fragen
         view_more_course_modules: Mehr sehen
         view_less_course_modules: Weniger anzeigen

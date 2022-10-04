@@ -3,8 +3,11 @@
 # Table name: products
 #
 #  id                               :bigint           not null, primary key
+#  allow_sessions_selection         :boolean          default(FALSE)
+#  cpf_training_url                 :string
 #  deprecated                       :boolean          default(FALSE)
 #  display_price_kind               :string           default("price_without_tax")
+#  funding                          :string
 #  learning_item_type               :string
 #  only_show_in_available_languages :boolean          default(FALSE)
 #  order                            :integer

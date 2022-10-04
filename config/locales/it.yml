@@ -242,6 +242,19 @@ it:
         two_to_ten: Tra 2 e 10
         eleven_to_one_hundred: Tra 11 e 100
         more_than_one_hundred: Più di 100
+      contact_levels:
+        bep_cap: BEP CAP
+        bac: BAC
+        bac_plus_two: BAC +2
+        bac_plus_three: BAC +3
+        bac_plus_four: BAC +4
+        bac_plus_five: BAC +5
+        sup_bac_plus_five: '> BAC +5'
+      contact_kinds:
+        current_employee: Salarié en poste
+        job_seeker: Demandeur d'emploi
+        company: Entreprise
+        student: Étudiant
     session:
       program: Programma
       hasUserLimit: Ha un limite di utenti
@@ -353,6 +366,8 @@ it:
       name: Id
       learner_full_name: Nome e cognome
     product:
+      funding: Type de financement
+      cpf_training_url: URL de la formation sur site CPF
       course_program_pdf: Programma di formazione (PDF)
       prerequisites: Prerequisiti
       main_video: Video principale (youtube o vimeo)
@@ -376,6 +391,20 @@ it:
       <<: *commons
   activerecord:
     errors:
+      ticket:
+        attributes:
+          contact_kind:
+            blank: La situazione deve essere compilata
+          contact_level:
+            blank: Il livello deve essere compilato
+          first_name:
+            blank: Il nome deve essere compilato
+          last_name:
+            blank: Il cognome deve essere inserito
+          phone_number:
+            blank: È necessario fornire il numero di telefono
+          email:
+            blank: L'e-mail deve essere compilata
       models:
         file_size_to_big: Il file che stai tentando di caricare è troppo grande. Si
           prega di scegliere uno più piccolo (Max 1 MB)
@@ -654,6 +683,8 @@ it:
     site_languages: Lingua del sito web
     languages: Le lingue
     categories:
+      funding:
+        cpf: Courses funded by CPF
       checkout_mode:
         payment: Corsi su richiesta
         subscription: Offerte di abbonamenti
@@ -1010,6 +1041,8 @@ it:
         without_tax: tasse escluse
         starting_from: A partire dal
       filters:
+        fundings:
+          cpf: CPF
         checkout_types:
           payment: formazione
           subscription: Abbonamenti
@@ -1019,10 +1052,13 @@ it:
       next_session_tag: 'Prossima sessione:'
       upcoming_tag: Prossimamente
       index:
+        featured_funding:
+          cpf: Courses funded by CPF
         featured_checkout_mode:
           payment: Corsi su richiesta
           subscription: Offerte di abbonamenti
           free: Corsi gratuiti
+        filter_by_funding: Filtra per tipo di finanziamento
         filter_by_checkout_type: filtra per offerte
         filter_by_language: Filtra per lingua
         filter_by_skill: Filtra per abilità
@@ -1039,6 +1075,28 @@ it:
             subtitle: Non abbiamo ancora nessun corso disponibile
             message: Torna presto a scoprire i nostri corsi...
       show:
+        cpf_info:
+          cta_text: Controlla i tuoi diritti CPF
+          title: Questa formazione può essere finanziata dai tuoi diritti CPF
+        cpf_modal:
+          title: Ricevo informazioni gratuitamente e senza impegno
+          success:
+            title: Congratulazioni, la tua richiesta è stata presa in considerazione.
+            subtitle: Per finalizzare questa registrazione, devi andare sul sito del governo e seguire i seguenti passaggi
+            finalize_subscription_step_1:
+              title: Crea un account di formazione sul sito del governo (1 minuto)
+              subtitle: Crea il tuo account di formazione o accedi
+            finalize_subscription_step_2:
+              title: Vai alla scheda di formazione
+              subtitle: Clicca su "Crea il mio file di registrazione" e inserisci le informazioni richieste
+            finalize_subscription_step_3:
+              title: Paga il resto
+              subtitle: Se rimane un saldo residuo dopo la detrazione dell'importo dei tuoi diritti di formazione, devi pagarlo sul sito del governo per finalizzare la tua registrazione.
+          cpf_form:
+            contact_level:
+              prompt: Seleziona il tuo livello
+            contact_kind:
+              prompt: Scegliere
         frequently_asked_questions: Domande frequenti
         testimonials: Recensioni
         download_course_program_pdf: Scarica il programma di formazione

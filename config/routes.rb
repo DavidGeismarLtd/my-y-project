@@ -26,13 +26,13 @@ Rails.application.routes.draw do
   end
 
   namespace :admin do
-    resources :programs do
+    resources :programs, except: [:create, :new, :destroy] do
       post '/import_360', on: :collection, action: :import_360
       delete :image_cover, on: :member, action: :destroy_image_cover
     end
-    resources :courses
+    resources :courses, except: [:create, :new, :destroy]
     resources :groups, except: [:create, :new, :destroy]
-    resources :skills
+    resources :skills, except: [:create, :new, :destroy]
     resources :languages, except: :index
     resources :sessions, except: :index
     resources :courses_programs, except: :index
@@ -45,25 +45,25 @@ Rails.application.routes.draw do
     resources :frequently_asked_questions
     resources :learning_items_skills, only: [:show, :edit, :update]
     resources :tickets
-    resources :customers, except: [:new, :create, :index]
     resources :training_budget_transactions, only: [:show, :new, :create]
     resources :organizations
     resources :collaborators, only: :show
     resources :organization_credits, only: [:show]
     resources :registrations, except: [:index, :edit, :update]
-    resources :payment_transactions
-    resources :billing_details
+    root to: 'customers#index'
+    resources :customers, except: [:new, :create, :index, :destroy]
+    resources :payment_transactions, except: [:create, :new, :destroy]
+    resources :billing_details, except: [:create, :new, :destroy]
     resources :managers
-    resources :pages
-    resources :app_styles
-    resources :global_configs
+    resources :pages, except: [:create, :new, :destroy]
+    resources :app_styles, except: [:create, :new, :destroy]
+    resources :global_configs, except: [:create, :new, :destroy]
     resources :users
     resources :accounts
     resources :organization_owners, only: [:new, :create]
     resources :invoices, except: [:index, :edit, :update, :destroy]
     # resources :payment_links
     # resources :payment_links_products, only: [:show]
-    root to: 'customers#index'
   end
 
   namespace :stripe_webhooks do
@@ -87,6 +87,7 @@ Rails.application.routes.draw do
   get '/stripe_account_links/generate', to: 'stripe_account_links#generate_link', as: :generate_stripe_account_link
   resources :customers, only: [:destroy, :edit, :update]
   resources :tickets, only: :create
+  post '/cpf-request', to: 'tickets#create_cpf_request', as: :create_cpf_request
   resources :organizations, only: [:new, :create, :show, :index] do
     scope module: :organizations do
       post 'enroll-collaborators-wizard/select-collaborators', to: 'enroll_collaborators_wizard#select_collaborators', as: :enroll_collaborators_wizard_select_collaborators
@@ -119,10 +120,10 @@ Rails.application.routes.draw do
         sessions: 'devise_users/sessions',
       }
     )
-    resources :languages, only: :index do
+    resources :languages, only: [:index, :show] do
       resources :products, only: :index
     end
-    resources :skills, only: :index do
+    resources :skills, only: [:index, :show] do
       resources :products, only: :index
     end
     resources :invoices, only: [:index, :show]

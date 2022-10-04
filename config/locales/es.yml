@@ -242,6 +242,19 @@ es:
         two_to_ten: Entre 2 y 10
         eleven_to_one_hundred: Entre 11 y 100
         more_than_one_hundred: Mas que 100
+      contact_levels:
+        bep_cap: BEP CAP
+        bac: BAC
+        bac_plus_two: BAC +2
+        bac_plus_three: BAC +3
+        bac_plus_four: BAC +4
+        bac_plus_five: BAC +5
+        sup_bac_plus_five: '> BAC +5'
+      contact_kinds:
+        current_employee: Empleado actual
+        job_seeker: Solicitante de empleo
+        company: Compañía
+        student: Alumno
     session:
       program: Programa
       hasUserLimit: Tiene límite de usuarios
@@ -354,6 +367,8 @@ es:
       title: Título
       learner_full_name: nombre completo
     product:
+      funding: Type de financement
+      cpf_training_url: URL de la formation sur site CPF
       course_program_pdf: Programa de formación (PDF)
       prerequisites: Requisitos previos
       main_video: Vídeo principal (youtube o vimeo)
@@ -382,6 +397,20 @@ es:
   activerecord:
     errors:
       models:
+        ticket:
+          attributes:
+            contact_kind:
+              blank: Se debe completar la situación
+            contact_level:
+              blank: Se debe completar el nivel
+            first_name:
+              blank: El nombre debe ser completado
+            last_name:
+              blank: Se debe completar el apellido
+            phone_number:
+              blank: Se debe proporcionar el número de teléfono
+            email:
+              blank: El correo electrónico debe ser completado
         file_size_to_big: El archivo que está intentando cargar es demasiado grande.
           Elija uno más pequeño (máximo 1 MB)
         programs_skill:
@@ -660,6 +689,8 @@ es:
     site_languages: Idioma del sitio web
     languages: Idiomas
     categories:
+      funding:
+        cpf: Courses funded by CPF
       checkout_mode:
         payment: Cursos bajo demanda
         subscription: ofertas de suscripciones
@@ -1012,6 +1043,8 @@ es:
         without_tax: sin impuestos
         starting_from: Desde
       filters:
+        fundings:
+          cpf: CPF
         checkout_types:
           payment: Clase
           subscription: Suscripciones
@@ -1026,6 +1059,8 @@ es:
         filter_by_skill: Filtrar por habilidad
         featured_category: " %{category} cursos"
         featured_language: Cursos en
+        featured_funding:
+          cpf: Courses funded by CPF
         featured_checkout_mode:
           payment: Cursos bajo demanda
           subscription: ofertas de suscripciones
@@ -1041,6 +1076,28 @@ es:
             subtitle: Aún no tenemos ningún curso disponible
             message: Vuelve pronto para descubrir nuestros cursos ...
       show:
+        cpf_info:
+          cta_text: Consulta tus derechos CPF
+          title: Esta formación puede ser financiada por sus derechos CPF
+        cpf_modal:
+          title: Recibo información gratis y sin compromiso
+          success:
+            title: Felicitaciones, su solicitud ha sido tomada en cuenta.
+            subtitle: Para finalizar este registro, debe ir al sitio del gobierno y seguir los siguientes pasos
+            finalize_subscription_step_1:
+              title: Crear una cuenta de capacitación en el sitio del gobierno (1 minuto)
+              subtitle: Crea tu cuenta de entrenamiento o inicia sesión
+            finalize_subscription_step_2:
+              title: Ir a la ficha de formación
+              subtitle: Haga clic en "Crear mi archivo de registro" y complete la información solicitada
+            finalize_subscription_step_3:
+              title: paga el resto
+              subtitle: Si queda un saldo pendiente después de la deducción del monto de sus derechos de capacitación, debe pagarlo en el sitio del gobierno para finalizar su registro.
+          cpf_form:
+            contact_level:
+              prompt: Selecciona tu nivel
+            contact_kind:
+              prompt: Elegir
         frequently_asked_questions: Preguntas frecuentes
         testimonials: Reseñas
         download_course_program_pdf: Descarga el programa de entrenamiento
@@ -1082,6 +1139,7 @@ es:
       next_session_tag: 'Próxima sesión:'
       upcoming_tag: Próximamente
       index:
+        filter_by_funding: Filtrar por tipo de financiación
         filter_by_language: Filtrar por idioma
         filter_by_skill: Filtrar por habilidad
         featured_category: " %{category} cursos"

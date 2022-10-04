@@ -6,6 +6,7 @@
 #
 #  id                               :bigint           not null, primary key
 #  active_checkout_types_filter     :boolean          default(TRUE)
+#  active_fundings_filter           :boolean          default(FALSE)
 #  active_languages_filter          :boolean          default(TRUE)
 #  active_skills_filter             :boolean          default(TRUE)
 #  backoffice_language              :string           default("fr")

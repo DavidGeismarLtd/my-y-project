@@ -1,19 +1,55 @@
 class TicketsController < ApplicationController
   include DatalayerSupport
-  skip_before_action :authenticate_user!, only: %i[create]
+  skip_before_action :authenticate_user!, only: %i[create create_cpf_request]
 
   def create
-    @ticket = current_user&.customer? ? current_user.tickets.new(ticket_params) : Ticket.new(ticket_params)
-    if @ticket.save
-      TicketMailer.with(ticket: @ticket).summary.deliver
+    if ticket.save
+      TicketMailer.with(ticket: ticket).summary.deliver
       flash[:success] = I18n.t('callback_form_submission.success')
     else
-      flash[:error] = @ticket.errors.full_messages.join('</br>')
+      flash[:error] = ticket.errors.full_messages.join('</br>')
     end
     redirect_back(fallback_location: root_path)
   end
 
+  def create_cpf_request
+    @product = Product.find(cpf_request.product_id)
+    TicketMailer.with(ticket: cpf_request).summary.deliver if cpf_request.save
+
+    render layout: false
+  end
+
   private
+
+  def cpf_request
+    @cpf_request ||= if current_user&.customer?
+                       current_user.tickets.new(cpf_request_params)
+                     else
+                       Ticket.new(cpf_request_params)
+                     end
+  end
+
+  def ticket
+    @ticket ||= if current_user&.customer?
+                  current_user.tickets.new(ticket_params)
+                else
+                  Ticket.new(ticket_params)
+                end
+  end
+
+  def cpf_request_params
+    params.require(:ticket)
+          .permit(
+            :first_name,
+            :last_name,
+            :email,
+            :phone_number,
+            :product_id,
+            :contact_kind,
+            :contact_level,
+            :kind
+          )
+  end
 
   def ticket_params
     params.require(:ticket)
@@ -25,7 +61,10 @@ class TicketsController < ApplicationController
             :company_name,
             :learners_count,
             :phone_number,
-            :program_id
+            :product_id,
+            :contact_kind,
+            :contact_level,
+            :kind
           )
   end
 end

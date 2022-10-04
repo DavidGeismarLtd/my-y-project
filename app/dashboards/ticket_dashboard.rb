@@ -20,8 +20,17 @@ class TicketDashboard < Administrate::BaseDashboard
     status: ImprovedSelectField.with_options(
       collection: Ticket.present_status_select
     ),
+    contact_level: ImprovedSelectField.with_options(
+      collection: Ticket.present_contact_level_select
+    ),
+    contact_kind: ImprovedSelectField.with_options(
+      collection: Ticket.present_contact_kind_select
+    ),
+    kind: ImprovedSelectField.with_options(
+      collection: Ticket.present_kind_select
+    ),
     customer: Field::BelongsTo,
-    program: Field::BelongsTo,
+    product: Field::BelongsTo,
     sent_at: Field::String,
     created_at: Field::DateTime,
     updated_at: Field::DateTime,
@@ -36,19 +45,20 @@ class TicketDashboard < Administrate::BaseDashboard
   # By default, it's limited to four items to reduce clutter on index pages.
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
+    kind
     status
     email
     first_name
     last_name
     company_name
-    message
-    program
+    product
     sent_at
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
+    kind
     status
     email
     first_name
@@ -58,14 +68,17 @@ class TicketDashboard < Administrate::BaseDashboard
     learners_count
     message
     customer
+    contact_level
+    contact_kind
     sent_at
-    program
+    product
   ].freeze
 
   # FORM_ATTRIBUTES
   # an array of attributes that will be displayed
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
+    kind
     status
     email
     first_name
@@ -75,7 +88,9 @@ class TicketDashboard < Administrate::BaseDashboard
     learners_count
     message
     customer
-    program
+    contact_level
+    contact_kind
+    product
   ].freeze
 
   # COLLECTION_FILTERS

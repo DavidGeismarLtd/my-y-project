@@ -25,11 +25,16 @@ class ProductDashboard < Administrate::BaseDashboard
     stripe_product_name: Field::String,
     stripe_product_description: Field::Text,
     learning_item_type: Field::String,
+    cpf_training_url: Field::String,
     testimonials: Field::HasMany,
     price_without_tax_cents: Field::Number,
     price_cents: Field::Number,
     display_price_kind: ImprovedSelectField.with_options(
       collection: Product.present_display_price_kinds
+    ),
+    funding: ImprovedSelectField.with_options(
+      collection: Product.present_fundings,
+      include_blank: true
     ),
     frequently_asked_questions: Field::HasMany,
     argument_ids: MultipleSelectField.with_options(
@@ -91,6 +96,8 @@ class ProductDashboard < Administrate::BaseDashboard
   SHOW_PAGE_ATTRIBUTES = %i[
     image_cover
     course_program_pdf
+    funding
+    cpf_training_url
     order
     testimonials
     yunoo_title
@@ -132,6 +139,8 @@ class ProductDashboard < Administrate::BaseDashboard
   FORM_ATTRIBUTES = %i[
     learning_item
     publication_status
+    funding
+    cpf_training_url
     stripe_checkout_mode
     stripe_payment_mode
     price_without_tax_cents

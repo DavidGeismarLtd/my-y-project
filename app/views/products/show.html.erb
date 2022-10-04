@@ -89,6 +89,15 @@
     product_id: product.id
   }
 %>
+<% if product.funding_cpf? %>
+  <%= render partial: 'components/cpf_modal',
+    locals: {
+      ticket: @ticket,
+      product_id: product.id
+    }
+  %>
+<% end %>
+
 <%= render partial: 'components/video_preview_modal' %>
 <% if current_user&.organization_manager? %>
   <%= render partial: 'components/select_quantity_modal',

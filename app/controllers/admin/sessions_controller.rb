@@ -64,9 +64,9 @@ module Admin
         .order("lms_data ->'startDate'".arel_sql)
     end
 
-    def valid_action?(name, resource = resource_class)
-      %w[new destroy].exclude?(name.to_s) && super
-    end
+    # def valid_action?(name, resource = resource_class)
+    #   %w[new destroy].exclude?(name.to_s) && super
+    # end
 
     # The result of this lookup will be available as `requested_resource`
 

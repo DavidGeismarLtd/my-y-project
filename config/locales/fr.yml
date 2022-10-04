@@ -236,6 +236,8 @@ fr:
       font_css_rule: Valeur règle css (font-family)
       font_href: Lien typo
     global_config:
+      active_fundings_filter: Filtres de financement visibles
+      active_checkout_types_filter: Fitres de modèle économique visibles
       active_languages_filter: Filtres de langues visibles
       active_skills_filter: Filtres de compétences visibles
       google_tag_manager_container_id: GTM container id
@@ -283,6 +285,11 @@ fr:
       country: Pays
       postal_code: Code Postal
     ticket:
+      kinds:
+        cpf_request: Demande CPF
+        generic_request: Demande Générale
+      contact_kind: Situation
+      contact_level: Niveau actuel
       sent_at: Envoyé le
       learners_count: Nombre d'apprenants à former
       phone: Téléphone
@@ -296,6 +303,19 @@ fr:
       required_expertise: Raison
       user: Client
       program: Parcours
+      contact_levels:
+        bep_cap: BEP CAP
+        bac: BAC
+        bac_plus_two: BAC +2
+        bac_plus_three: BAC +3
+        bac_plus_four: BAC +4
+        bac_plus_five: BAC +5
+        sup_bac_plus_five: '> BAC +5'
+      contact_kinds:
+        current_employee: Salarié en poste
+        job_seeker: Demandeur d'emploi
+        company: Entreprise
+        student: Étudiant
       statuses:
         to_do: "À traiter"
         doing: En cours
@@ -423,6 +443,8 @@ fr:
       learner_title: Titre de l'apprenant
       learner_full_name: Nom/Prénom
     product:
+      funding: Type de financement
+      cpf_training_url: URL de la formation sur site CPF
       stripe_product_name: Nom Stripe
       stripe_product_description: Description Stripe
       frequently_asked_questions: Questions fréquentes
@@ -476,6 +498,8 @@ fr:
         published: Publié
         draft: Brouillon
         upcoming: À venir
+      fundings:
+        cpf: CPF
     author:
       avatar: avatar
       first_name: Prénom
@@ -496,6 +520,20 @@ fr:
   activerecord:
     errors:
       models:
+        ticket:
+          attributes:
+            contact_kind:
+              blank: Situation doit être renseignée
+            contact_level:
+              blank: Niveau doit être renseigné
+            first_name:
+              blank: Prénom doit être renseigné
+            last_name:
+              blank: Nom de famille doit être renseigné
+            phone_number:
+              blank: Numéro de téléphone doit être renseigné
+            email:
+              blank: Email doit être renseigné
         file_size_to_big: L'image est trop volumineuse, veuillez en choisir une autre plus petite (max 1MB)
         programs_skill:
           too_many_visible_skills: Vous ne pouvez avoir que 2 compétence visible par programme
@@ -628,6 +666,8 @@ fr:
     organization_space: Espace Entreprise
     site_languages: Langue du site
     categories:
+      funding:
+        cpf: Formations finançables CPF
       checkout_mode:
         payment: Formations à la carte
         subscription: Formules abonnements
@@ -1034,15 +1074,20 @@ fr:
         with_tax: TTC
         without_tax: Hors taxe
       filters:
+        fundings:
+          cpf: CPF
         checkout_types:
           payment: À la carte
           subscription: Abonnement
           free: Gratuit
       index:
+        filter_by_funding: Filtrer par type de financement
         filter_by_checkout_type: Filtrer par offres
         filter_by_language: 'Filtrer par langues'
         filter_by_skill: 'Filtrer par compétences'
         featured_category: 'Formations %{category}'
+        featured_funding:
+          cpf: Formations Finançables par le CPF
         featured_language: 'Formations en'
         featured_checkout_mode:
           payment: Formations à la carte
@@ -1058,6 +1103,29 @@ fr:
             subtitle: Il n'y a pas encore de formations disponibles
             message: Revenez nous voir plus tard pour découvrir les formations proposées.
       show:
+        cpf_info:
+          cta_text: Vérifier vos droits CPF
+          title: Cette formation est finançable par vos droits CPF
+        cpf_modal:
+          title: Je m’informe gratuitement et sans engagement
+          success:
+            title: Bravo, votre demande a bien été prise en compte
+            subtitle: Pour finaliser cette inscription, vous devez vous rendre sur le site gouvernemental et suivre les étapes suivantes
+            finalize_subscription_step_1:
+              title:
+                Créer un compte formation sur le site gouvernemental (1 minute)
+              subtitle: Créer votre compte formation ou vous connectez
+            finalize_subscription_step_2:
+              title: Rendez-vous sur la fiche formation
+              subtitle: Cliquez sur "Créer Mon dossier d'inscription" et renseigner les informations demandées
+            finalize_subscription_step_3:
+              title: Payez le reste à charge
+              subtitle: Si un reste à charge subsiste après déduction du montant de vos droits formation, vous devez vous en acquitter sur le site gouvernemental pour finaliser votre inscription.
+          cpf_form:
+            contact_level:
+              prompt: Sélectionner votre niveau
+            contact_kind:
+              prompt: Choisissez
         frequently_asked_questions: Questions fréquentes
         testimonials: Ce qu'en disent nos apprenants
         download_course_program_pdf: Télécharger le programme de formation
