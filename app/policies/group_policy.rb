@@ -1,15 +1,11 @@
 # frozen_string_literal: true
 
 class GroupPolicy < ApplicationPolicy
-  def new?
-    false
+  def edit?
+    is_account_manager? || is_super_admin?
   end
 
-  def create?
-    false
-  end
-
-  def destroy?
-    false
+  def update?
+    is_account_manager? || is_super_admin?
   end
 end

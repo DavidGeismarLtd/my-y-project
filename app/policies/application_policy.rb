@@ -9,30 +9,43 @@ class ApplicationPolicy
     @record = record
   end
 
-  %i[
-    new?
-    update?
-    create?
-    destroy?
-    show?
-    edit?
-  ].each do |action|
-    define_method(action) { is_account_manager? || is_super_admin? }
+  def new?
+    false
+  end
+
+  def update?
+    false
+  end
+
+  def create?
+    false
+  end
+
+  def destroy?
+    false
+  end
+
+  def edit?
+    false
+  end
+
+  def show?
+    is_account_manager? || is_super_admin?
   end
 
   def index?
-    (@user.manager? || @user.account_owner?) && @user.account == ActsAsTenant.current_tenant
+    ((@user.manager? || @user.account_owner?) && @user.account == ActsAsTenant.current_tenant) || is_super_admin?
   end
 
   # FIXME: replace by accout_manager?
   # FIXME should be named current_account_mananger? to be accurate
   # or manager_of_current_account? to be even clearer
   def is_account_manager?
-    if @record.is_a?(Class)
-      @user && (@user.manager? || @user.account_owner?)
-    else
-      @user && (@user.manager? || @user.account_owner?) && @user.account == @record.account
-    end
+    # if @record.is_a?(Class)
+    #   @user && (@user.manager? || @user.account_owner?)
+    # else
+    @user && (@user.manager? || @user.account_owner?) && @user.account == @record.account
+    # end
   end
 
   def is_super_admin?

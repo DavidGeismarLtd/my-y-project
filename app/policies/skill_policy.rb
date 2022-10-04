@@ -2,16 +2,11 @@
 
 class SkillPolicy < ApplicationPolicy
   # skills can only be created and destroyed through the LMS API
-  def new
-    binding.pry
-    false
+  def edit?
+    is_account_manager? || is_super_admin?
   end
 
-  def create
-    false
-  end
-
-  def destroy
-    false
+  def update?
+    is_account_manager? || is_super_admin?
   end
 end

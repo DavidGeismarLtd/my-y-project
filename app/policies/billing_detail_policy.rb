@@ -8,4 +8,12 @@ class BillingDetailPolicy < ApplicationPolicy
   def create?
     false
   end
+
+  def edit?
+    is_account_manager? || is_super_admin?
+  end
+
+  def update?
+    is_account_manager? || is_super_admin?
+  end
 end
