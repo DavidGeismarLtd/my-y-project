@@ -230,6 +230,7 @@ en:
       total: Amount (in units)
       organization: Organization
     ticket:
+      customer: Customer
       kind: Request type
       product: Product
       kinds:

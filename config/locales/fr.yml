@@ -285,6 +285,7 @@ fr:
       country: Pays
       postal_code: Code Postal
     ticket:
+      customer: Client
       kind: Type de demande
       product: Produit
       kinds:
