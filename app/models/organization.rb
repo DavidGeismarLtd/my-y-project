@@ -79,9 +79,9 @@ class Organization < ApplicationRecord
 
     if management_mode_buy?
       valid_credit_for_product_count ||= valid_credits_for(product).count
-      return valid_credit_for_product_count > 0
+      return valid_credit_for_product_count.positive?
     end
-    return training_budget_total_cents >= product.price_cents if organization.management_mode_budget
+    return training_budget_total_cents >= product.price_cents if management_mode_budget
 
     raise 'unidentified management mode for organization'
   end
