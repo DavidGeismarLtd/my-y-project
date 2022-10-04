@@ -16,9 +16,9 @@ module Admin
       Skill.find_by!(slug: param)
     end
 
-    def accessible_action?(name, resource = resource_class)
-      %w[new destroy].exclude?(name.to_s) && super
-    end
+    # def accessible_action?(name, resource = resource_class)
+    #   %w[new destroy].exclude?(name.to_s) && super
+    # end
 
     def scoped_resource
       resource_class.includes(%i[

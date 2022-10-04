@@ -120,10 +120,10 @@ Rails.application.routes.draw do
         sessions: 'devise_users/sessions',
       }
     )
-    resources :languages, only: :index do
+    resources :languages, only: [:index, :show] do
       resources :products, only: :index
     end
-    resources :skills, only: :index do
+    resources :skills, only: [:index, :show] do
       resources :products, only: :index
     end
     resources :invoices, only: [:index, :show]
