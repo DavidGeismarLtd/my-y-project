@@ -230,6 +230,8 @@ en:
       total: Amount (in units)
       organization: Organization
     ticket:
+      kind: Request type
+      product: Product
       kinds:
         cpf_request: CPF Request
         generic_request: Generic request
