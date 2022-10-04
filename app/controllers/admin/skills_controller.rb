@@ -16,7 +16,7 @@ module Admin
       Skill.find_by!(slug: param)
     end
 
-    def valid_action?(name, resource = resource_class)
+    def accessible_action?(name, resource = resource_class)
       %w[new destroy].exclude?(name.to_s) && super
     end
 

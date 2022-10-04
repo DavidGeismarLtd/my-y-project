@@ -342,7 +342,7 @@ GEM
     public_suffix (4.0.6)
     puma (5.5.2)
       nio4r (~> 2.0)
-    pundit (2.1.1)
+    pundit (2.2.0)
       activesupport (>= 3.0.0)
     racc (1.6.0)
     rack (2.2.4)
@@ -579,7 +579,7 @@ DEPENDENCIES
   pg (>= 0.18, < 2.0)
   pry-byebug
   puma (~> 5.0)
-  pundit (~> 2.1)
+  pundit (~> 2.2.0)
   rails (= 6.1.4.1)
   rails-controller-testing
   rails-i18n (~> 7.0.0)

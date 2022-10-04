@@ -13,7 +13,7 @@ module Admin
     include TenantSetter
     include ShopIdentification
     include DomainIdentification
-    # include Administrate::Punditize
+    include Administrate::Punditize
     include AdminLocaleHandler
     include AdminRedirectionSupport
     before_action :set_translation_locale, only: %i[show edit update]

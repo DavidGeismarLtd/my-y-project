@@ -22,9 +22,9 @@ module Admin
     # this will be used to set the records shown on the `index` action.
     #
 
-    def valid_action?(name, resource = resource_class)
-      %w[destroy new].exclude?(name.to_s) && super
-    end
+    # def valid_action?(name, resource = resource_class)
+    #   %w[destroy new].exclude?(name.to_s) && super
+    # end
     # Override `resource_params` if you want to transform the submitted
     # data before it's persisted. For example, the following would turn all
     # empty values into nil values. It uses other APIs such as `resource_class`

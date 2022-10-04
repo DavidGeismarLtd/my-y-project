@@ -67,9 +67,9 @@ module Admin
     # Override this if you have certain roles that require a subset
     # this will be used to set the records shown on the `index` action.
 
-    def valid_action?(name, resource = resource_class)
-      %w[].exclude?(name.to_s) && super
-    end
+    # def valid_action?(name, resource = resource_class)
+    #   %w[].exclude?(name.to_s) && super
+    # end
 
     def setup_redirection
       params[:after_action_redirect] = admin_organization_path(

@@ -9,7 +9,6 @@ class ProgramDashboard < Administrate::BaseDashboard
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
     author: Field::BelongsTo.with_options(
-      class_name: 'Author',
       searchable: true,
       searchable_field: :email
     ),

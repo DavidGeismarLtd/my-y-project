@@ -31,9 +31,9 @@ module Admin
     #   send_foo_updated_email(requested_resource)
     # end
 
-    def valid_action?(name, resource = resource_class)
-      %w[].exclude?(name.to_s) && super
-    end
+    # def valid_action?(name, resource = resource_class)
+    #   %w[].exclude?(name.to_s) && super
+    # end
 
     # Override this method to specify custom lookup behavior.
     # This will be used to set the resource for the `show`, `edit`, and `update`

@@ -38,7 +38,7 @@ gem 'devise_invitable', '~> 2.0.0'
 gem 'devise_masquerade'
 gem 'faker', git: 'https://github.com/faker-ruby/faker.git', branch: 'master'
 gem 'image_processing'
-gem 'pundit', '~> 2.1'
+gem 'pundit', '~> 2.2.0'
 gem "roo", "~> 2.9.0"
 gem 'stripe'
 gem 'trix-rails', require: 'trix'

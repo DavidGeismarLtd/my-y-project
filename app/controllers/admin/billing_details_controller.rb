@@ -37,9 +37,9 @@ module Admin
     #   end
     # end
 
-    def valid_action?(name, resource = resource_class)
-      %w[new].exclude?(name.to_s) && super
-    end
+    # def valid_action?(name, resource = resource_class)
+    #   %w[new].exclude?(name.to_s) && super
+    # end
 
     # Override `resource_params` if you want to transform the submitted
     # data before it's persisted. For example, the following would turn all
