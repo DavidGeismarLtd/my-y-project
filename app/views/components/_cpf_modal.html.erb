@@ -1,5 +1,5 @@
 <%= render layout: 'shared/modal', locals: { modal_id: "cpf-modal", modal_layout_klasses: 'text-white bg-opacity-75 bg-black' } do %>
-  <div data-controller='cpf-form' data-target='cpf-form.container' class="relative px-4 max-w-full md:max-w-6xl h-full md:h-auto">
+  <div data-controller='cpf-form' data-target='cpf-form.container' class="relative px-4 max-w-full md:max-w-6xl">
     <%= form_with(
       model: ticket,
       url: create_cpf_request_url,

@@ -1066,6 +1066,9 @@ pl:
             subtitle: Nie mamy jeszcze żadnych dostępnych kursów
             message: Wróć wkrótce, aby odkryć nasze kursy...
       show:
+        cpf_info:
+          cta_text: Sprawdź swoje uprawnienia do CPF
+          title: To szkolenie może być finansowane z Twoich praw CPF
         cpf_modal:
           title: Otrzymuję informacje za darmo i bez zobowiązań
           success:

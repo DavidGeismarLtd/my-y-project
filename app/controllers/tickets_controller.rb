@@ -1,6 +1,6 @@
 class TicketsController < ApplicationController
   include DatalayerSupport
-  skip_before_action :authenticate_user!, only: %i[create]
+  skip_before_action :authenticate_user!, only: %i[create create_cpf_request]
 
   def create
     if ticket.save

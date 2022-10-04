@@ -1103,6 +1103,9 @@ fr:
             subtitle: Il n'y a pas encore de formations disponibles
             message: Revenez nous voir plus tard pour découvrir les formations proposées.
       show:
+        cpf_info:
+          cta_text: Vérifier vos droits CPF
+          title: Cette formation est finançable par vos droits CPF
         cpf_modal:
           title: Je m’informe gratuitement et sans engagement
           success:

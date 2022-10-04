@@ -45,10 +45,6 @@ ol > li {
   list-style-type: decimal;
 }
 
-li {
- @apply py-2;
-}
-
 .support-details > a {
   @apply font-bold hover:underline;
 }

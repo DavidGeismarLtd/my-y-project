@@ -946,6 +946,9 @@ en:
           subscription: Subscriptions
           free: Free Courses
       show:
+        cpf_info:
+          cta_text: Check your CPF rights
+          title: This training can be financed by your CPF rights
         cpf_modal:
           title: I inform myself free of charge and without obligation
           success:

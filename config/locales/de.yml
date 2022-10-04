@@ -1080,6 +1080,9 @@ de:
             subtitle: Wir haben noch keine Kurse im Angebot
             message: Kommen Sie bald wieder, um unsere Kurse zu entdecken...
       show:
+        cpf_info:
+          cta_text: Überprüfen Sie Ihre CPF-Rechte
+          title: Diese Schulung kann durch Ihre CPF-Rechte finanziert werden
         cpf_modal:
           title: Ich erhalte kostenlos und unverbindlich Informationen
           success:
