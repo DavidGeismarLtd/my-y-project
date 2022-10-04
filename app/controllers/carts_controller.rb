@@ -6,6 +6,7 @@ class CartsController < ApplicationController
   skip_before_action :verify_authenticity_token, only: :add
 
   def add
+    authorize :cart, :add?
     if learning_item_has_available_seats
       if cart_includes_product(checkout_params[:product_id])
         flash[:error] = I18n.t(

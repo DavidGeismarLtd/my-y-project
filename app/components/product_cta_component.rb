@@ -40,11 +40,15 @@ class ProductCtaComponent < ViewComponent::Base
 
     return I18n.t('views.products.show.buy_for_collaborators') if organization_manager? && organization_buy_mode?
 
-    return I18n.t('views.programs.show.session_selectable_cta') if selectable_learning_item? && nil_user_or_customer?
+    if selectable_learning_item? && (nil_user_or_customer? || user.admin?)
+      return I18n.t('views.programs.show.session_selectable_cta')
+    end
 
-    return I18n.t('views.products.show.free_subscribe_cta') if nil_user_or_customer? && free_product?
+    return I18n.t('views.products.show.free_subscribe_cta') if (nil_user_or_customer? || user.admin?) && free_product?
 
-    return I18n.t('views.products.show.subscribe_cta') if nil_user_or_customer? && subscription_product?
+    if (nil_user_or_customer? || user.admin?) && subscription_product?
+      return I18n.t('views.products.show.subscribe_cta')
+    end
 
     I18n.t('views.products.show.buy_now_cta')
   end
@@ -66,7 +70,7 @@ class ProductCtaComponent < ViewComponent::Base
   def data_attributes
     return { target_id: 'select-quantity-modal' } if organization_manager? && organization_buy_mode?
 
-    if selectable_learning_item? && nil_user_or_customer?
+    if selectable_learning_item? && (nil_user_or_customer? || user.admin?)
       return {
         modal_param_program_id: learning_item.id,
         modal_remote_url: sessions_modal_path,
@@ -84,7 +88,9 @@ class ProductCtaComponent < ViewComponent::Base
 
     return 'open-modal btn btn-secondary w-full' if organization_manager? && organization_buy_mode?
 
-    return 'select-session-open btn btn-primary w-full' if selectable_learning_item? && nil_user_or_customer?
+    if selectable_learning_item? && (nil_user_or_customer? || user.admin?)
+      return 'select-session-open btn btn-primary w-full'
+    end
 
     'mb-4 btn btn-primary w-full '
   end
