@@ -1,2 +1,2 @@
-class ProductsSessionPolicy < ApplicationPolicy
+class ProductsSessionPolicy < BaseAccountManagerPolicy
 end

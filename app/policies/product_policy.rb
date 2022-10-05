@@ -1,27 +1,4 @@
 # frozen_string_literal: true
 
-class ProductPolicy < ApplicationPolicy
-  def new?
-    is_account_manager? || is_super_admin?
-  end
-
-  def update?
-    is_account_manager? || is_super_admin?
-  end
-
-  def create?
-    is_account_manager? || is_super_admin?
-  end
-
-  def destroy?
-    is_account_manager? || is_super_admin?
-  end
-
-  def edit?
-    is_account_manager? || is_super_admin?
-  end
-
-  def show?
-    is_account_manager? || is_super_admin?
-  end
+class ProductPolicy < BaseAccountManagerPolicy
 end

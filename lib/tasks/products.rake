@@ -15,7 +15,7 @@ namespace :products do
     Product.find_each do |product|
       product.skip_sync_stripe = true
       if product.learning_item_type == 'Program' && product.learning_item
-        product.allow_sessions_selection = product.learning_item.session_subscription_mode_selectable?
+        product.allow_sessions_selection = product.learning_item.session_subscription_mode == 'selectable'
         product.save(validate: false)
       end
     end

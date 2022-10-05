@@ -47,6 +47,7 @@ class Session < ApplicationRecord
     allow_blank: true
   )
   store_accessor :lms_data, :_id, :startDate, :endDate, :hasUserLimit, :userLimit
+  scope :ordered_by_start_date, -> { order("lms_data ->'startDate' ASC".arel_sql) }
   scope :future_start_date, -> { where('(sessions.lms_data::jsonb->> ?) > ?', 'startDate', Time.now) }
   scope :future_end_date, -> { where('(sessions.lms_data::jsonb->> ?) > ?', 'endDate', Time.now) }
   scope :passed, -> { where('(sessions.lms_data::jsonb->> ?) < ?', 'startDate', Time.now) }

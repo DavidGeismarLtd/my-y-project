@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_10_02_163851) do
+ActiveRecord::Schema.define(version: 2022_10_05_095359) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -371,16 +371,6 @@ ActiveRecord::Schema.define(version: 2022_10_02_163851) do
     t.index ["skill_id"], name: "index_learning_items_skills_on_skill_id"
   end
 
-  create_table "mobility_boolean_translations", force: :cascade do |t|
-    t.string "locale", null: false
-    t.string "key", null: false
-    t.boolean "value"
-    t.string "translatable_type"
-    t.bigint "translatable_id"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-  end
-
   create_table "mobility_string_translations", force: :cascade do |t|
     t.string "locale", null: false
     t.string "key", null: false
@@ -402,9 +392,7 @@ ActiveRecord::Schema.define(version: 2022_10_02_163851) do
     t.bigint "translatable_id"
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
-    t.index ["translatable_id", "translatable_type", "key"], name: "index_mobility_boolean_translations_on_translatable_attribute"
     t.index ["translatable_id", "translatable_type", "key"], name: "index_mobility_text_translations_on_translatable_attribute"
-    t.index ["translatable_id", "translatable_type", "locale", "key"], name: "index_mobility_boolean_translations_on_keys", unique: true
     t.index ["translatable_id", "translatable_type", "locale", "key"], name: "index_mobility_text_translations_on_keys", unique: true
   end
 
@@ -441,17 +429,6 @@ ActiveRecord::Schema.define(version: 2022_10_02_163851) do
     t.string "management_mode", default: "buy"
     t.index ["account_id"], name: "index_organizations_on_account_id"
     t.index ["organization_owner_id"], name: "index_organizations_on_organization_owner_id"
-  end
-
-  create_table "organizations_products", force: :cascade do |t|
-    t.bigint "organization_id"
-    t.bigint "product_id"
-    t.bigint "account_id"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-    t.index ["account_id"], name: "index_organizations_products_on_account_id"
-    t.index ["organization_id"], name: "index_organizations_products_on_organization_id"
-    t.index ["product_id"], name: "index_organizations_products_on_product_id"
   end
 
   create_table "organizations_users", force: :cascade do |t|
@@ -568,9 +545,9 @@ ActiveRecord::Schema.define(version: 2022_10_02_163851) do
     t.string "display_price_kind", default: "price_without_tax"
     t.string "stripe_test_product_id"
     t.string "stripe_test_price_id"
-    t.boolean "allow_sessions_selection", default: false
     t.string "cpf_training_url"
     t.string "funding"
+    t.boolean "allow_sessions_selection", default: false
     t.index ["account_id"], name: "index_products_on_account_id"
   end
 

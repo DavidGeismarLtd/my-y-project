@@ -48,6 +48,7 @@ class Product < ApplicationRecord
   include Argumentable
   include MoneyRails::ActionViewExtension
   include CacheSupport
+  include ProgramSupport::SessionSupport
   include PublishableSupport
   include ProductInformationsSupport
   include SeoSupport
