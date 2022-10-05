@@ -10,6 +10,17 @@ namespace :products do
     end
   end
 
+  desc 'migrate sessions selection'
+  task migrate_sessions_selection: :environment do
+    Product.find_each do |product|
+      product.skip_sync_stripe = true
+      if product.learning_item_type == 'Program' && product.learning_item
+        product.allow_sessions_selection = product.learning_item.session_subscription_mode_selectable?
+        product.save(validate: false)
+      end
+    end
+  end
+
   desc 'switch products to display price_ttc' do
     task switch_products_to_display_price_with_tax: :environment do
       Product.find_each do |product|

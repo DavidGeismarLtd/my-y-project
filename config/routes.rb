@@ -62,8 +62,6 @@ Rails.application.routes.draw do
     resources :accounts
     resources :organization_owners, only: [:new, :create]
     resources :invoices, except: [:index, :edit, :update, :destroy]
-    # resources :payment_links
-    # resources :payment_links_products, only: [:show]
   end
 
   namespace :stripe_webhooks do

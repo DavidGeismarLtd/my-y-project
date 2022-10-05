@@ -118,11 +118,9 @@ module IndividualLearners
     # if product is linked to a program we fetch
     # the most recent open_for_registration_session
     def learning_item_for_registration
-      if product&.program&.session_subscription_mode_unique?
-        product.program.open_for_registrations_session
-      else
-        learning_item
-      end
+      return product.next_open_for_registrations_session if product.automatic_session_selection
+
+      learning_item
     end
   end
 end

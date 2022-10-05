@@ -365,8 +365,6 @@ fr:
       lms_title: Titre LMS
       courses_programs: Modules
       image_cover: Image de couverture
-      present_session_subscription_mode: Mode d'inscription à la session
-      session_subscription_mode: Mode d'inscription à la session
       upcoming_date: Date (à venir)
       argument_ids: Arguments
       publication_status: Status

@@ -53,6 +53,8 @@ class Product < ApplicationRecord
   include SeoSupport
   include Learnable
   include StripeProductSupport
+  has_many :products_sessions, dependent: :destroy
+  has_many :sessions, through: :products_sessions, dependent: :destroy
   has_many :invoice_items, dependent: :nullify
   has_many :payment_links_products, dependent: :destroy
   has_many :payment_links, through: :payment_links_products, dependent: :destroy
@@ -99,19 +101,12 @@ class Product < ApplicationRecord
                                                    }
                                                  )
                                              }
-  scope :with_program_unique_session_subscription_mode, lambda {
-                                                          joins(:program).where(program: { session_subscription_mode: 'unique' })
-                                                        }
+
   scope :with_session_future, lambda {
                                 joins(:session).with_session.where('(sessions.lms_data::jsonb->> ?) > ?', 'endDate', Time.now)
                               }
-  scope :with_session_subscription_mode_unique_program_and_future_end_date_sessions, lambda {
-                                                                                       joins(program: :sessions).where('(sessions.lms_data::jsonb->> ?) > ?', 'endDate', Time.now).where('program.session_subscription_mode' => %w[unique])
-                                                                                     }
+
   scope :for_sale, -> { where(deprecated: false) }
-  scope :with_session_future_or_unique_program_with_future_sessions, lambda {
-                                                                       with_session_future + with_session_subscription_mode_unique_program_and_future_end_date_sessions
-                                                                     }
   scope :ordered_by_language, lambda { |lang|
                                 left_outer_joins(languages_products: :language).order(Arel.sql("languages.code = '#{lang}' DESC"))
                               }
@@ -122,12 +117,8 @@ class Product < ApplicationRecord
     return program_skills if learning_item.is_a?(Program)
   end
 
-  def associated_session
-    return learning_item if learning_item.is_a?(Session)
-
-    if learning_item.is_a?(Program) && learning_item.session_subscription_mode_unique?
-      learning_item.open_for_registrations_session
-    end
+  def automatic_session_selection
+    program && !allow_sessions_selection
   end
 
   # RAW SQL IF THIS DOESNT WORK
@@ -219,10 +210,36 @@ class Product < ApplicationRecord
   def learning_item_global_id
     case learning_item_type
     when 'Program'
-      program.open_for_registrations_session.to_global_id.to_s
+      next_open_for_registrations_session.to_global_id.to_s
     when 'Group'
       group.to_global_id.to_s
     end
+  end
+
+  def open_for_registrations_session_presenter
+    if automatic_session_selection
+      session = next_open_for_registrations_session
+      return I18n.t('activerecord.attributes.program.no_available_open_session') unless session
+
+      "#{I18n.t('views.sessions.from')} \
+      #{Date.parse(session.startDate).strftime('%d/%m/%Y')} \
+       #{I18n.t('views.sessions.to')} \
+       #{Date.parse(session.endDate).strftime('%d/%m/%Y')}"
+    else
+      'NOT APPLICABLE'
+    end
+  end
+
+  def available_sessions
+    @available_sessions ||= relevant_sessions&.future_end_date&.ordered_by_start_date&.available_seats
+  end
+
+  def relevant_sessions
+    @relevant_sessions ||= if sessions.present?
+                             sessions
+                           elsif program
+                             program.sessions
+                           end
   end
 
   def build_for_gtm

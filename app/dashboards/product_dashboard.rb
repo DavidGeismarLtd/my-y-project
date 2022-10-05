@@ -16,6 +16,12 @@ class ProductDashboard < Administrate::BaseDashboard
       classes: [Program, Group],
       order: "lms_data->'name' ASC".arel_sql
     ),
+    products_sessions: Field::HasMany,
+    sessions: Field::HasMany.with_options(
+      scope: -> { Session.future_end_date }
+    ),
+    allow_sessions_selection: Field::Boolean,
+    open_for_registrations_session_presenter: Field::String.with_options(searchable: false),
     image_cover: Field::ActiveStorage,
     course_program_pdf: Field::ActiveStorage,
     stripe_live_product_id: Field::String,
@@ -119,6 +125,9 @@ class ProductDashboard < Administrate::BaseDashboard
     argument_ids
     learning_item
     learning_item_type
+    open_for_registrations_session_presenter
+    products_sessions
+    allow_sessions_selection
     stripe_live_product_id
     stripe_test_product_id
     stripe_live_price_id
@@ -138,6 +147,8 @@ class ProductDashboard < Administrate::BaseDashboard
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
     learning_item
+    allow_sessions_selection
+    sessions
     publication_status
     funding
     cpf_training_url

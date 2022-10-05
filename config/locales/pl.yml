@@ -275,8 +275,6 @@ pl:
       lms_title: Tytuł LMS
       courses_programs: Kursy
       image_cover: Okładka obrazu
-      present_session_subscription_mode: Tryb rejestracji
-      session_subscription_mode: Tryb rejestracji
       upcoming_date: Nadchodząca data
       argument_ids: Argumenty
       publication_status: Status
