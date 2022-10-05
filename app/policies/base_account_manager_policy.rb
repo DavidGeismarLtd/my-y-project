@@ -1,4 +1,5 @@
 class BaseAccountManagerPolicy
+  include PolicySupport
   attr_reader :user, :record
 
   def initialize(user, record)
