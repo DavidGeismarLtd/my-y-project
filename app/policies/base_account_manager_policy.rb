@@ -30,4 +30,8 @@ class BaseAccountManagerPolicy
   def show?
     is_account_manager? || is_super_admin?
   end
+
+  def index?
+    ((@user.manager? || @user.account_owner?) && @user.account == ActsAsTenant.current_tenant) || is_super_admin?
+  end
 end

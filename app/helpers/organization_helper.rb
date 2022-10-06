@@ -20,7 +20,7 @@ module OrganizationHelper
     if organization.can_spend_on_product(product)
       return 'enroll_button' unless product.program
 
-      return 'enroll_button' if product.program.open_for_registrations_session
+      return 'enroll_button' if product.program.sessions_with_future_end_date.available_seats
 
       'coming_soon'
     elsif organization.management_mode_buy?

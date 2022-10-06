@@ -1,13 +1,9 @@
 <p class="mb-1 flex items-center text-sm text-gray-500">
   <%= svg_icon(name: "session", classes: "h-5 w-5", stroke: 'black') %>
-  <% if product.allow_sessions_selection %>
+  <% if program.sessions_with_future_end_date.available_seats %>
     <span class="truncate">
-      <%= product.available_sessions.count %>
+      <%= program.sessions_with_future_end_date.available_seats.count %>
         <%= I18n.t('views.organizations.show.rows.sessions') %>
-    </span>
-  <% elsif product.next_open_for_registrations_session %>
-    <span class="truncate">
-      <%= I18n.t('views.organizations.show.rows.always_available') %>
     </span>
   <% end %>
 </p>

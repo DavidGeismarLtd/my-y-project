@@ -35,6 +35,8 @@
 #  index_products_on_account_id  (account_id)
 #
 class Product < ApplicationRecord
+  attr_accessor :valid_credits_count
+
   DEFAULT_IMG_COVER = 'https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg'
   monetize :price_cents
   monetize :price_without_tax_cents
@@ -266,9 +268,5 @@ class Product < ApplicationRecord
         quantity: 1
       }
     ]
-  end
-
-  def should_display_session?
-    program&.sessions_with_future_end_date && program&.session_subscription_mode_selectable?
   end
 end

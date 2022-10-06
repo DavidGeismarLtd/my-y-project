@@ -1,4 +1,4 @@
-<% if product.should_display_session? %>
+<% if product&.program.sessions_with_future_end_date %>
   <%= render(
     'organizations/rows/program/expand_sessions_caret',
     product: product

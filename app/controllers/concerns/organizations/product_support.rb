@@ -3,13 +3,23 @@ module Organizations
     extend ActiveSupport::Concern
     included do
       helper_method(
-        :product_credit_counts,
-        :products_published_in_current_locale
+        :products_available_for_registrations
       )
     end
 
+    def products_available_for_registrations
+      return product_credit_counts if organization.management_mode_buy?
+
+      products_published_in_current_locale
+    end
+
+    private
+
     def products_published_in_current_locale
-      @products_published_in_current_locale ||= Product.published_in_current_locale
+      @products_published_in_current_locale ||= Product
+                                                .published_in_current_locale
+                                                .joins(program: :sessions_with_future_end_date)
+                                                .uniq
     end
 
     def product_credit_counts
