@@ -444,6 +444,8 @@ fr:
       learner_title: Titre de l'apprenant
       learner_full_name: Nom/Prénom
     product:
+      sessions: Sessions disponibles (par défault - si vide - les sessions futures du parcours choisi)
+      allow_sessions_selection: Laisser le client choisir sa session
       funding: Type de financement
       cpf_training_url: URL de la formation sur site CPF
       stripe_product_name: Nom Stripe

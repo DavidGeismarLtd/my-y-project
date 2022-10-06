@@ -382,6 +382,8 @@ en:
       name: Name
       learner_full_name: Full name
     product:
+      sessions: Available sessions for selection (by default - if left blank - all futures sessions from the program selected)
+      allow_sessions_selection: Let client select session
       funding: Type of funding
       cpf_training_url: CPF training url
       stripe_product_name: Stripe product name
