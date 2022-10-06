@@ -37,7 +37,6 @@
 #
 class Program < ApplicationRecord
   include ProgramSupport::ProductSupport
-  include ProgramSupport::SessionSupport
   include ProgramSupport::ProgramStatusSupport
   include Lms::Program
   include SkillsSupport
