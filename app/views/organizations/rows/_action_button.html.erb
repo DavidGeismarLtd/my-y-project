@@ -1,9 +1,4 @@
-<% if product&.program.sessions_with_future_end_date %>
-  <%= render(
-    'organizations/rows/program/expand_sessions_caret',
-    product: product
-  ) %>
-<% elsif button_type == "enroll_button" && show_enroll_button %>
+<% if button_type == "enroll_button" && show_enroll_button %>
   <%= render(
       'organizations/rows/product/enroll_collaborators_button',
       product: product,

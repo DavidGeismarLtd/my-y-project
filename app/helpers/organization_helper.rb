@@ -17,15 +17,9 @@ module OrganizationHelper
   def row_button_type(organization, product)
     # si credit/or budget -> enroll_button
     # else buy_credits button
-    if organization.can_spend_on_product(product)
-      return 'enroll_button' unless product.program
+    return 'enroll_button' if organization.can_spend_on_product(product)
 
-      return 'enroll_button' if product.program.sessions_with_future_end_date.available_seats
-
-      'coming_soon'
-    elsif organization.management_mode_buy?
-      'buy_credit'
-    end
+    return 'buy_credit' if organization.management_mode_buy?
   end
 
   def credit_budget_info_on_product(organization, product)

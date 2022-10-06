@@ -7,17 +7,15 @@ module Organizations
         :collaborator,
         :product,
         :credit_count,
-        :button_type,
         :organization
       )
 
-      def initialize(learning_item:, form:, collaborator:, product:, credit_count:, button_type:, organization:)
+      def initialize(learning_item:, form:, collaborator:, product:, credit_count:, organization:)
         self.learning_item = learning_item
         self.form = form
         self.collaborator = collaborator
         self.product = product
         self.credit_count = credit_count
-        self.button_type = button_type
         self.organization = organization
       end
 

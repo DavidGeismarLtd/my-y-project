@@ -7,7 +7,6 @@
   collaborator: collaborator,
   product: product,
   credit_count: credit_count,
-  button_type: row_button_type(organization, product)
 ) %>
 <%= content_tag(:tbody, data: program_row_presenter.tr_data_attributes) do %>
   <%= content_tag(:tr, class: program_row_presenter.tr_class) do %>
@@ -45,12 +44,9 @@
     </td>
     <td class='cursor-pointer text-right pr-4' colspan="2">
       <%= render(
-          'organizations/rows/action_button',
-          button_type: button_type,
-          show_enroll_button: show_enroll_button,
-          learning_item: learning_item,
-          product: product,
-        )%>
+        'organizations/rows/program/expand_sessions_caret',
+        product: product
+      ) %>
     </td>
   <% end %>
   <tr>
