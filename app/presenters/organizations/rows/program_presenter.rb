@@ -20,7 +20,7 @@ module Organizations
       end
 
       def tr_class
-        return 'cursor-pointer' if product&.program
+        'cursor-pointer'
       end
 
       def check_box_value
