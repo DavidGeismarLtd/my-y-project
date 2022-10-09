@@ -46,7 +46,8 @@ class Session < ApplicationRecord
     length: { minimum: 5, maximum: 200 },
     allow_blank: true
   )
-  store_accessor :lms_data, :_id, :startDate, :endDate, :hasUserLimit, :userLimit
+  store_accessor :lms_data, :_id, :startDate, :endDate, :hasUserLimit, :userLimit, :name
+  scope :ordered_by_start_date, -> { order("lms_data ->'startDate' ASC".arel_sql) }
   scope :future_start_date, -> { where('(sessions.lms_data::jsonb->> ?) > ?', 'startDate', Time.now) }
   scope :future_end_date, -> { where('(sessions.lms_data::jsonb->> ?) > ?', 'endDate', Time.now) }
   scope :passed, -> { where('(sessions.lms_data::jsonb->> ?) < ?', 'startDate', Time.now) }
@@ -74,6 +75,10 @@ class Session < ApplicationRecord
 
   def all_group_automations
     (groups + program.groups).uniq
+  end
+
+  def lms_name
+    name
   end
 
   def future_end_date?

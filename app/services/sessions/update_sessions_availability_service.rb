@@ -1,20 +1,16 @@
 module Sessions
   class UpdateSessionsAvailabilityService < ApplicationService
     # if we need to deal with offset
-    attr_accessor :program
+    attr_accessor :product
 
     # background job
-    def initialize(program_id)
-      self.program = Program.find(program_id)
+    def initialize(product_id)
+      self.product = Product.find(product_id)
       super()
     end
 
     def call
-      program
-        .sessions_with_future_end_date
-        .each(
-          &method(:update_session_availability)
-        )
+      product.available_sessions.each(&method(:update_session_availability))
     end
 
     protected

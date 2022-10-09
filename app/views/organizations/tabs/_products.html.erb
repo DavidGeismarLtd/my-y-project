@@ -25,10 +25,11 @@
     </div>
     <hr class="border-b border-gray-200 block w-full mt-5">
       <%= render(
-          partial: 'organizations/tabs/learning_items_available_for_registrations',
+          partial: 'organizations/tabs/products_available_for_registrations',
           layout: 'organizations/layouts/table',
           locals: {
             table_id: 'products-tab-table',
             organization: organization,
+            products: products_available_for_registrations
           }) %>
 </div>

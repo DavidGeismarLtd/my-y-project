@@ -28,7 +28,7 @@ class ProductCtaComponent < ViewComponent::Base
   end
 
   def should_render?
-    return false if current_cart_has_product && selectable_learning_item?
+    return false if current_cart_has_product && product.should_display_sessions_selector?
 
     true
   end
@@ -40,7 +40,7 @@ class ProductCtaComponent < ViewComponent::Base
 
     return I18n.t('views.products.show.buy_for_collaborators') if organization_manager? && organization_buy_mode?
 
-    if selectable_learning_item? && (nil_user_or_customer? || user.admin?)
+    if product.should_display_sessions_selector? && (nil_user_or_customer? || user.admin?)
       return I18n.t('views.programs.show.session_selectable_cta')
     end
 
@@ -70,7 +70,7 @@ class ProductCtaComponent < ViewComponent::Base
   def data_attributes
     return { target_id: 'select-quantity-modal' } if organization_manager? && organization_buy_mode?
 
-    if selectable_learning_item? && (nil_user_or_customer? || user.admin?)
+    if product.should_display_sessions_selector? && (nil_user_or_customer? || user.admin?)
       return {
         modal_param_program_id: learning_item.id,
         modal_remote_url: sessions_modal_path,
@@ -88,7 +88,7 @@ class ProductCtaComponent < ViewComponent::Base
 
     return 'open-modal btn btn-secondary w-full' if organization_manager? && organization_buy_mode?
 
-    if selectable_learning_item? && (nil_user_or_customer? || user.admin?)
+    if product.should_display_sessions_selector? && (nil_user_or_customer? || user.admin?)
       return 'select-session-open btn btn-primary w-full'
     end
 
@@ -106,10 +106,6 @@ class ProductCtaComponent < ViewComponent::Base
 
   def subscription_product?
     product.stripe_checkout_mode_subscription?
-  end
-
-  def selectable_learning_item?
-    learning_item.is_a?(Program) && learning_item.selectable?
   end
 
   def nil_user_or_customer?

@@ -16,6 +16,7 @@
 #  price_without_tax_cents          :integer
 #  publication_status               :string           default("draft")
 #  ranking_percentage               :integer
+#  sessions_selection_mode          :string
 #  stripe_checkout_mode             :string           default("payment")
 #  stripe_payment_mode              :string           default("test")
 #  stripe_product_description       :string
@@ -35,6 +36,8 @@
 #  index_products_on_account_id  (account_id)
 #
 class Product < ApplicationRecord
+  attr_accessor :valid_credits_count
+
   DEFAULT_IMG_COVER = 'https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg'
   monetize :price_cents
   monetize :price_without_tax_cents
@@ -53,6 +56,8 @@ class Product < ApplicationRecord
   include SeoSupport
   include Learnable
   include StripeProductSupport
+  has_many :products_sessions, dependent: :destroy
+  has_many :sessions, through: :products_sessions, dependent: :destroy
   has_many :invoice_items, dependent: :nullify
   has_many :payment_links_products, dependent: :destroy
   has_many :payment_links, through: :payment_links_products, dependent: :destroy
@@ -84,6 +89,13 @@ class Product < ApplicationRecord
 
   enum stripe_payment_mode: { test: 'test', live: 'live' },
        _prefix: :stripe_payment_mode
+  enum sessions_selection_mode: {
+    automatic_earliest_start_date_with_future_end_date: 'automatic_earliest_start_date_with_future_end_date',
+    automatic_next_earliest_future_start_date: 'automatic_next_earliest_future_start_date',
+    display_sessions_with_future_end_date: 'display_sessions_with_future_end_date',
+    display_sessions_with_future_start_date: 'display_sessions_with_future_start_date',
+    custom: 'custom'
+  }, _prefix: :sessions_selection_mode
   enum funding: { cpf: 'cpf' }, _prefix: :funding
 
   scope :with_session, -> { where(item_type: 'Session') }
@@ -99,19 +111,12 @@ class Product < ApplicationRecord
                                                    }
                                                  )
                                              }
-  scope :with_program_unique_session_subscription_mode, lambda {
-                                                          joins(:program).where(program: { session_subscription_mode: 'unique' })
-                                                        }
+
   scope :with_session_future, lambda {
                                 joins(:session).with_session.where('(sessions.lms_data::jsonb->> ?) > ?', 'endDate', Time.now)
                               }
-  scope :with_session_subscription_mode_unique_program_and_future_end_date_sessions, lambda {
-                                                                                       joins(program: :sessions).where('(sessions.lms_data::jsonb->> ?) > ?', 'endDate', Time.now).where('program.session_subscription_mode' => %w[unique])
-                                                                                     }
+
   scope :for_sale, -> { where(deprecated: false) }
-  scope :with_session_future_or_unique_program_with_future_sessions, lambda {
-                                                                       with_session_future + with_session_subscription_mode_unique_program_and_future_end_date_sessions
-                                                                     }
   scope :ordered_by_language, lambda { |lang|
                                 left_outer_joins(languages_products: :language).order(Arel.sql("languages.code = '#{lang}' DESC"))
                               }
@@ -122,12 +127,14 @@ class Product < ApplicationRecord
     return program_skills if learning_item.is_a?(Program)
   end
 
-  def associated_session
-    return learning_item if learning_item.is_a?(Session)
+  def should_display_sessions_selector?
+    sessions_selection_mode_display_sessions_with_future_end_date? ||
+      sessions_selection_mode_display_sessions_with_future_start_date? ||
+      sessions_selection_mode_custom?
+  end
 
-    if learning_item.is_a?(Program) && learning_item.session_subscription_mode_unique?
-      learning_item.open_for_registrations_session
-    end
+  def automatic_session_selection
+    program && !allow_sessions_selection
   end
 
   # RAW SQL IF THIS DOESNT WORK
@@ -155,6 +162,14 @@ class Product < ApplicationRecord
     fundings.map do |k, _v|
       Translator.new(k) do |k|
         I18n.t "activerecord.attributes.product.fundings.#{k}"
+      end
+    end
+  end
+
+  def self.present_sessions_selection_modes
+    sessions_selection_modes.map do |k, _v|
+      Translator.new(k) do |k|
+        I18n.t "activerecord.attributes.product.sessions_selection_modes.#{k}"
       end
     end
   end
@@ -216,13 +231,53 @@ class Product < ApplicationRecord
     data
   end
 
+  def next_open_for_registrations_session
+    @next_open_for_registrations_session ||= available_sessions&.first
+  end
+
   def learning_item_global_id
     case learning_item_type
     when 'Program'
-      program.open_for_registrations_session.to_global_id.to_s
+      next_open_for_registrations_session.to_global_id.to_s
     when 'Group'
       group.to_global_id.to_s
     end
+  end
+
+  def sessions_selection_mode_automatic?
+    sessions_selection_mode_automatic_earliest_start_date_with_future_end_date? ||
+      sessions_selection_mode_automatic_next_earliest_future_start_date?
+  end
+
+  def open_for_registrations_session_presenter
+    if program && sessions_selection_mode_automatic?
+      session = next_open_for_registrations_session
+      return I18n.t('activerecord.attributes.program.no_available_open_session') unless session
+
+      "#{I18n.t('views.sessions.from')} \
+      #{Date.parse(session.startDate).strftime('%d/%m/%Y')} \
+       #{I18n.t('views.sessions.to')} \
+       #{Date.parse(session.endDate).strftime('%d/%m/%Y')}"
+    else
+      'NOT APPLICABLE'
+    end
+  end
+
+  def available_sessions
+    @available_sessions ||= case sessions_selection_mode
+                            when 'automatic_earliest_start_date_with_future_end_date'
+                              [program.sessions.future_end_date.ordered_by_start_date.available_seats&.first]
+                            when 'automatic_next_earliest_future_start_date'
+                              [program.sessions.future_start_date.ordered_by_start_date.available_seats&.first]
+                            when 'display_sessions_with_future_end_date'
+                              program.sessions.future_end_date.ordered_by_start_date.available_seats
+                            when 'display_sessions_with_future_start_date'
+                              program.sessions.future_start_date.ordered_by_start_date.available_seats
+                            when 'custom'
+                              sessions.ordered_by_start_date.available_seats
+                            else
+                              program.sessions.future_end_date.ordered_by_start_date.available_seats
+                            end
   end
 
   def build_for_gtm
@@ -248,9 +303,5 @@ class Product < ApplicationRecord
         quantity: 1
       }
     ]
-  end
-
-  def should_display_session?
-    program&.sessions_with_future_end_date && program&.session_subscription_mode_selectable?
   end
 end

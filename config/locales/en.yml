@@ -301,8 +301,6 @@ en:
       lms_title: LMS Title
       courses_programs: Courses
       image_cover: Image Cover
-      present_session_subscription_mode: Registration mode
-      session_subscription_mode: Registration mode
       upcoming_date: Upcoming date
       argument_ids: Arguments
       publication_status: Status
@@ -384,6 +382,14 @@ en:
       name: Name
       learner_full_name: Full name
     product:
+      sessions_selection_modes:
+        automatic_earliest_start_date_with_future_end_date: Automatic selection (earliest start date - passed or future - and future start date)
+        automatic_next_earliest_future_start_date: Automatic selection (earliest future start date)
+        display_sessions_with_future_end_date: Display sessions with a future end date
+        display_sessions_with_future_start_date: Display sessions with a future start date
+        custom: Display custom session (pick from sessions selector)
+      sessions: Available sessions for selection (by default - if left blank - all futures sessions from the program selected)
+      session_selection_mode: Sessions selection mode
       funding: Type of funding
       cpf_training_url: CPF training url
       stripe_product_name: Stripe product name

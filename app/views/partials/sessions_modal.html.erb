@@ -32,8 +32,8 @@
                                     <div class="relative">
                                       <div class="min-w-full rounded-lg">
                                         <div class="relative bg-white rounded-lg -space-y-px">
-                                          <% if future_sessions_with_available_seats.present? %>
-                                              <%= render future_sessions_with_available_seats %>
+                                          <% if product.available_sessions.present? %>
+                                              <%= render product.available_sessions %>
                                           <% else %>
                                             <%= I18n.t("views.products.show.select_session.no_available_sessions") %>
                                           <% end %>

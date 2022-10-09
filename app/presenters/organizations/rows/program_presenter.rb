@@ -7,22 +7,20 @@ module Organizations
         :collaborator,
         :product,
         :credit_count,
-        :button_type,
         :organization
       )
 
-      def initialize(learning_item:, form:, collaborator:, product:, credit_count:, button_type:, organization:)
+      def initialize(learning_item:, form:, collaborator:, product:, credit_count:, organization:)
         self.learning_item = learning_item
         self.form = form
         self.collaborator = collaborator
         self.product = product
         self.credit_count = credit_count
-        self.button_type = button_type
         self.organization = organization
       end
 
       def tr_class
-        return 'cursor-pointer' if product.should_display_session?
+        'cursor-pointer'
       end
 
       def check_box_value
@@ -32,11 +30,11 @@ module Organizations
       def can_be_selected?
         form &&
           organization.can_spend_on_product(product, credit_count) &&
-          learning_item.open_for_registrations_session
+          learning_item&.sessions_with_future_end_date.present?
       end
 
       def tr_data_attributes
-        return {} unless product.should_display_session?
+        return {} unless product&.program
 
         {
           controller: 'expand',

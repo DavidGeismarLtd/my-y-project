@@ -1,0 +1,18 @@
+<% show_enroll_button = true if local_assigns[:show_enroll_button].nil? %>
+<% form = false if local_assigns[:form].nil? %>
+<% collaborator = nil if local_assigns[:collaborator].nil? %>
+<% credit_count = nil if local_assigns[:collaborator].nil? %>
+
+<!-- accessible products -->
+<% products.each do |product| %>
+  <%= render(
+      "/organizations/rows/#{product.learning_item_type.underscore}",
+      product: product,
+      learning_item: product.learning_item,
+      credit_count: product.valid_credits_count,
+      show_enroll_button: show_enroll_button,
+      organization: organization,
+      form: form,
+      collaborator: collaborator
+    ) %>
+  <% end %>

@@ -31,11 +31,11 @@
               </div>
             </div>
             <%= render(
-                partial: 'organizations/tabs/learning_items_available_for_registrations',
+                partial: 'organizations/tabs/products_available_for_registrations',
                 layout: 'organizations/layouts/table',
                 locals: {
+                  products: products_available_for_registrations,
                   collaborator: collaborator,
-                  product_credit_counts: product_credit_counts,
                   show_enroll_button: false,
                   form: form,
                   table_id: "learning_items_available_for_registrations_table"
@@ -47,7 +47,7 @@
       <%= render(
           'organizations/shared/modal_footer',
           form: form,
-          show_submit_button: product_credit_counts.present?,
+          show_submit_button: products_available_for_registrations.present?,
           disabled: true
         )%>
     <% end %>

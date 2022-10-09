@@ -4,17 +4,15 @@
   <div class="min-w-full">
     <div class="relative bg-white rounded-md -space-y-px">
       <% learning_item&.sessions_with_future_end_date.each do |program_session| %>
-        <% if collaborator.nil? || !collaborator&.registered_for_learning_item?(program_session) %>
-          <%= render(
-            'organizations/rows/session',
-            program_session: program_session,
-            product: product,
-            program: product.program,
-            show_enroll_button: show_enroll_button,
-            button_type: button_type,
-            form: form
-            ) %>
-        <% end %>
+        <%= render(
+          'organizations/rows/session',
+          program_session: program_session,
+          product: product,
+          program: product.program,
+          show_enroll_button: show_enroll_button,
+          button_type: button_type,
+          form: form
+          ) %>
       <% end %>
     </div>
   </div>

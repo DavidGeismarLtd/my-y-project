@@ -18,15 +18,10 @@ class ProgramDashboard < Administrate::BaseDashboard
     learning_items_skills: Field::HasMany,
     sessions_with_future_end_date: Field::HasMany.with_options(sort_by: :id, class_name: 'Session'),
     lms_title: Field::String.with_options(searchable: false),
-    open_for_registrations_session_presenter: Field::String.with_options(searchable: false),
     duration_in_hours: Field::Number,
     duration_in_minutes: Field::Number,
     created_at: Field::DateTime,
     updated_at: Field::DateTime,
-    present_session_subscription_mode: Field::String.with_options(searchable: false),
-    session_subscription_mode: ImprovedSelectField.with_options(
-      collection: Program.present_session_subscription_modes_select
-    ),
     group_items: Field::HasMany,
     groups: Field::HasMany
   }.freeze
@@ -34,7 +29,6 @@ class ProgramDashboard < Administrate::BaseDashboard
   COLLECTION_ATTRIBUTES = %i[
     lms_title
     author
-    present_session_subscription_mode
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
@@ -46,8 +40,6 @@ class ProgramDashboard < Administrate::BaseDashboard
     author
     created_at
     updated_at
-    present_session_subscription_mode
-    open_for_registrations_session_presenter
     courses_programs
     learning_items_skills
     sessions_with_future_end_date
@@ -61,7 +53,6 @@ class ProgramDashboard < Administrate::BaseDashboard
     duration_in_hours
     duration_in_minutes
     author
-    session_subscription_mode
     groups
   ].freeze
 

@@ -7,18 +7,9 @@
   collaborator: collaborator,
   product: product,
   credit_count: credit_count,
-  button_type: row_button_type(organization, product)
 ) %>
 <%= content_tag(:tbody, data: program_row_presenter.tr_data_attributes) do %>
   <%= content_tag(:tr, class: program_row_presenter.tr_class) do %>
-    <td class="whitespace-nowrap px-3 py-4">
-      <% if program_row_presenter.can_be_selected? && learning_item.session_subscription_mode_unique? %>
-        <%= render(
-          'organizations/rows/program/selection_checkbox',
-          program_row_presenter: program_row_presenter,
-          form: form) %>
-      <% end %>
-    </td>
     <td class="whitespace-nowrap px-3 py-4 text-sm font-medium text-gray-900">
       <%= render(
         'organizations/rows/product/title_and_image',
@@ -42,7 +33,7 @@
     <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
       <div class="flex-shrink-0">
         <%= render 'organizations/rows/product/skills', product: product %>
-        <% unless product.should_display_session? %>
+        <% unless product&.program %>
           <%= render(
             'organizations/rows/collaborators_enrolled',
             organization: organization,
@@ -53,28 +44,23 @@
     </td>
     <td class='cursor-pointer text-right pr-4' colspan="2">
       <%= render(
-          'organizations/rows/action_button',
-          button_type: button_type,
-          show_enroll_button: show_enroll_button,
-          learning_item: learning_item,
-          product: product,
-        )%>
+        'organizations/rows/program/expand_sessions_caret',
+        product: product
+      ) %>
     </td>
   <% end %>
-  <% if product.should_display_session? %>
-    <tr>
-      <td colspan="4">
-        <%= render(
-            'organizations/rows/program/available_sessions',
-            product: product,
-            learning_item: learning_item,
-            form: form,
-            show_enroll_button: show_enroll_button,
-            button_type: row_button_type(organization, product),
-            collaborator: collaborator
-          )
-        %>
-      </td>
-    </tr>
-  <% end %>
+  <tr>
+    <td colspan="4">
+      <%= render(
+          'organizations/rows/program/available_sessions',
+          product: product,
+          learning_item: learning_item,
+          form: form,
+          show_enroll_button: show_enroll_button,
+          button_type: row_button_type(organization, product),
+          collaborator: collaborator
+        )
+      %>
+    </td>
+  </tr>
 <% end %>
