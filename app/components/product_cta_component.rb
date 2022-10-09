@@ -58,7 +58,7 @@ class ProductCtaComponent < ViewComponent::Base
   end
 
   def cta_link
-    return '#' if upcoming_learning_item?
+    return '#' if upcoming_learning_item? || product.should_display_sessions_selector?
 
     return organization_path(user.organization) if organization_manager? && free_product?
 
