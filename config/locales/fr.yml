@@ -444,6 +444,14 @@ fr:
       learner_title: Titre de l'apprenant
       learner_full_name: Nom/Prénom
     product:
+      open_for_registrations_session_presenter: Vos clients seront ajoutés à la session
+      sessions_selection_mode: Sessions à afficher à l'utilisateur
+      sessions_selection_modes:
+        automatic_earliest_start_date_with_future_end_date: Selection automatique de la session avec la date de début la plus tôt (passée ou future) et une date de fin future.
+        automatic_next_earliest_future_start_date: Selection automatique de la session avec la date de fin future la plus tôt
+        display_sessions_with_future_end_date: Afficher toutes les sessions avec une date de fin future
+        display_sessions_with_future_start_date: Afficher toutes les sessions avec une date de début future
+        custom: Choisir les sessions à afficher (champ sessions suivants)
       sessions: Sessions disponibles (par défault - si vide - les sessions futures du parcours choisi)
       allow_sessions_selection: Laisser le client choisir sa session
       funding: Type de financement

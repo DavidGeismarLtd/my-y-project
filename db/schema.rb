@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_10_05_095359) do
+ActiveRecord::Schema.define(version: 2022_10_07_110845) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -548,6 +548,7 @@ ActiveRecord::Schema.define(version: 2022_10_05_095359) do
     t.string "cpf_training_url"
     t.string "funding"
     t.boolean "allow_sessions_selection", default: false
+    t.string "sessions_selection_mode"
     t.index ["account_id"], name: "index_products_on_account_id"
   end
 

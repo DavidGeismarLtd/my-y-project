@@ -16,6 +16,7 @@
 #  price_without_tax_cents          :integer
 #  publication_status               :string           default("draft")
 #  ranking_percentage               :integer
+#  sessions_selection_mode          :string
 #  stripe_checkout_mode             :string           default("payment")
 #  stripe_payment_mode              :string           default("test")
 #  stripe_product_description       :string

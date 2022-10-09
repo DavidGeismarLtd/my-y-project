@@ -118,7 +118,9 @@ module IndividualLearners
     # if product is linked to a program we fetch
     # the most recent open_for_registration_session
     def learning_item_for_registration
-      return product.next_open_for_registrations_session if product.automatic_session_selection
+      # TO DO REMOVE THIS WE SHOULD
+      # ALWAYS HAVE A SESSION PROVIDED BEFORE CHECKOUT
+      # return product.next_open_for_registrations_session if product.automatic_session_selection
 
       learning_item
     end

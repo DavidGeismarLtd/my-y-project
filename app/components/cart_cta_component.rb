@@ -38,7 +38,7 @@ class CartCtaComponent < ViewComponent::Base
   end
 
   def should_render?
-    if upcoming_learning_item? || subscription_product? || free_product? || (product.allow_sessions_selection && !current_cart_has_product)
+    if upcoming_learning_item? || subscription_product? || free_product? || (product.should_display_sessions_selector? && !current_cart_has_product)
       return false
     end
 

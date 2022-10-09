@@ -10,12 +10,16 @@ namespace :products do
     end
   end
 
-  desc 'migrate sessions selection'
+  desc 'migrate product sessions_selection_mode'
   task migrate_sessions_selection: :environment do
     Product.find_each do |product|
       product.skip_sync_stripe = true
       if product.learning_item_type == 'Program' && product.learning_item
-        product.allow_sessions_selection = product.learning_item.session_subscription_mode == 'selectable'
+        product.sessions_selection_mode = if product.learning_item.session_subscription_mode == 'selectable'
+          'display_sessions_with_future_end_date'
+        else
+          'automatic_earliest_start_date_with_future_end_date'
+        end
         product.save(validate: false)
       end
     end

@@ -382,8 +382,14 @@ en:
       name: Name
       learner_full_name: Full name
     product:
+      sessions_selection_modes:
+        automatic_earliest_start_date_with_future_end_date: Automatic selection (earliest start date - passed or future - and future start date)
+        automatic_next_earliest_future_start_date: Automatic selection (earliest future start date)
+        display_sessions_with_future_end_date: Display sessions with a future end date
+        display_sessions_with_future_start_date: Display sessions with a future start date
+        custom: Display custom session (pick from sessions selector)
       sessions: Available sessions for selection (by default - if left blank - all futures sessions from the program selected)
-      allow_sessions_selection: Let client select session
+      session_selection_mode: Sessions selection mode
       funding: Type of funding
       cpf_training_url: CPF training url
       stripe_product_name: Stripe product name

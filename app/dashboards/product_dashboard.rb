@@ -20,7 +20,6 @@ class ProductDashboard < Administrate::BaseDashboard
     sessions: Field::HasMany.with_options(
       scope: -> { Session.future_end_date }
     ),
-    allow_sessions_selection: Field::Boolean,
     open_for_registrations_session_presenter: Field::String.with_options(searchable: false),
     image_cover: Field::ActiveStorage,
     course_program_pdf: Field::ActiveStorage,
@@ -35,6 +34,10 @@ class ProductDashboard < Administrate::BaseDashboard
     testimonials: Field::HasMany,
     price_without_tax_cents: Field::Number,
     price_cents: Field::Number,
+    sessions_selection_mode: ImprovedSelectField.with_options(
+      collection: Product.present_sessions_selection_modes,
+      include_blank: true
+    ),
     display_price_kind: ImprovedSelectField.with_options(
       collection: Product.present_display_price_kinds
     ),
@@ -126,8 +129,8 @@ class ProductDashboard < Administrate::BaseDashboard
     learning_item
     learning_item_type
     open_for_registrations_session_presenter
+    sessions_selection_mode
     products_sessions
-    allow_sessions_selection
     stripe_live_product_id
     stripe_test_product_id
     stripe_live_price_id
@@ -147,7 +150,7 @@ class ProductDashboard < Administrate::BaseDashboard
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
     learning_item
-    allow_sessions_selection
+    sessions_selection_mode
     sessions
     publication_status
     funding

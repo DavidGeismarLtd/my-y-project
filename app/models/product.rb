@@ -16,6 +16,7 @@
 #  price_without_tax_cents          :integer
 #  publication_status               :string           default("draft")
 #  ranking_percentage               :integer
+#  sessions_selection_mode          :string
 #  stripe_checkout_mode             :string           default("payment")
 #  stripe_payment_mode              :string           default("test")
 #  stripe_product_description       :string
@@ -50,7 +51,6 @@ class Product < ApplicationRecord
   include Argumentable
   include MoneyRails::ActionViewExtension
   include CacheSupport
-  include ProgramSupport::SessionSupport
   include PublishableSupport
   include ProductInformationsSupport
   include SeoSupport
@@ -89,6 +89,13 @@ class Product < ApplicationRecord
 
   enum stripe_payment_mode: { test: 'test', live: 'live' },
        _prefix: :stripe_payment_mode
+  enum sessions_selection_mode: {
+    automatic_earliest_start_date_with_future_end_date: 'automatic_earliest_start_date_with_future_end_date',
+    automatic_next_earliest_future_start_date: 'automatic_next_earliest_future_start_date',
+    display_sessions_with_future_end_date: 'display_sessions_with_future_end_date',
+    display_sessions_with_future_start_date: 'display_sessions_with_future_start_date',
+    custom: 'custom'
+  }, _prefix: :sessions_selection_mode
   enum funding: { cpf: 'cpf' }, _prefix: :funding
 
   scope :with_session, -> { where(item_type: 'Session') }
@@ -120,6 +127,12 @@ class Product < ApplicationRecord
     return program_skills if learning_item.is_a?(Program)
   end
 
+  def should_display_sessions_selector?
+    sessions_selection_mode_display_sessions_with_future_end_date? ||
+      sessions_selection_mode_display_sessions_with_future_start_date? ||
+      sessions_selection_mode_custom?
+  end
+
   def automatic_session_selection
     program && !allow_sessions_selection
   end
@@ -149,6 +162,14 @@ class Product < ApplicationRecord
     fundings.map do |k, _v|
       Translator.new(k) do |k|
         I18n.t "activerecord.attributes.product.fundings.#{k}"
+      end
+    end
+  end
+
+  def self.present_sessions_selection_modes
+    sessions_selection_modes.map do |k, _v|
+      Translator.new(k) do |k|
+        I18n.t "activerecord.attributes.product.sessions_selection_modes.#{k}"
       end
     end
   end
@@ -210,6 +231,10 @@ class Product < ApplicationRecord
     data
   end
 
+  def next_open_for_registrations_session
+    @next_open_for_registrations_session ||= available_sessions&.first
+  end
+
   def learning_item_global_id
     case learning_item_type
     when 'Program'
@@ -219,8 +244,13 @@ class Product < ApplicationRecord
     end
   end
 
+  def sessions_selection_mode_automatic?
+    sessions_selection_mode_automatic_earliest_start_date_with_future_end_date? ||
+      sessions_selection_mode_automatic_next_earliest_future_start_date?
+  end
+
   def open_for_registrations_session_presenter
-    if automatic_session_selection
+    if program && sessions_selection_mode_automatic?
       session = next_open_for_registrations_session
       return I18n.t('activerecord.attributes.program.no_available_open_session') unless session
 
@@ -234,15 +264,20 @@ class Product < ApplicationRecord
   end
 
   def available_sessions
-    @available_sessions ||= relevant_sessions&.future_end_date&.ordered_by_start_date&.available_seats
-  end
-
-  def relevant_sessions
-    @relevant_sessions ||= if sessions.present?
-                             sessions
-                           elsif program
-                             program.sessions
-                           end
+    @available_sessions ||= case sessions_selection_mode
+                            when 'automatic_earliest_start_date_with_future_end_date'
+                              [program.sessions.future_end_date.ordered_by_start_date.available_seats&.first]
+                            when 'automatic_next_earliest_future_start_date'
+                              [program.sessions.future_start_date.ordered_by_start_date.available_seats&.first]
+                            when 'display_sessions_with_future_end_date'
+                              program.sessions.future_end_date.ordered_by_start_date.available_seats
+                            when 'display_sessions_with_future_start_date'
+                              program.sessions.future_start_date.ordered_by_start_date.available_seats
+                            when 'custom'
+                              sessions.ordered_by_start_date.available_seats
+                            else
+                              program.sessions.future_end_date.ordered_by_start_date.available_seats
+                            end
   end
 
   def build_for_gtm
