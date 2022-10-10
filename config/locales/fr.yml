@@ -329,6 +329,7 @@ fr:
         eleven_to_one_hundred: 'De 11 à 100'
         more_than_one_hundred: 'Plus de 100'
     session:
+      fully_booked: Complète
       program: Parcours
       hasUserLimit: Limite d'apprenants
       userLimit: Nombre max d'apprenants

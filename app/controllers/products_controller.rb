@@ -19,7 +19,7 @@ class ProductsController < ApplicationController
   end
 
   def show
-    update_sessions_availabilities if product.should_display_sessions_selector?
+    update_sessions_availabilities
 
     @current_cart_has_product = current_cart_has_product?
     @recommendations = product.recommended_products.decorate

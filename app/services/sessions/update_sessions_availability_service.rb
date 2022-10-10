@@ -16,7 +16,7 @@ module Sessions
     protected
 
     def sessions_to_update
-      return product.program.sessions.future_end_date if product&.program
+      return product.program.sessions.future_end_date if product&.program && !product.sessions_selection_mode_custom?
 
       return product.sessions if product.sessions.present?
 

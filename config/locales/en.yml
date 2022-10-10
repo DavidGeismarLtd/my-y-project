@@ -274,6 +274,7 @@ en:
         company: Company
         student: Student
     session:
+      fully_booked: Fully booked
       program: Program
       hasUserLimit: Has user limit
       userLimit: User limit

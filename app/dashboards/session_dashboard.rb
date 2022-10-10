@@ -28,6 +28,7 @@ class SessionDashboard < Administrate::BaseDashboard
     endDate: Field::Date.with_options(
       searchable: false
     ),
+    fully_booked: Field::Boolean,
     details: TextTranslatableField.with_options(searchable: false)
   }.freeze
 
@@ -41,6 +42,7 @@ class SessionDashboard < Administrate::BaseDashboard
     userLimit
     startDate
     endDate
+    fully_booked
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
@@ -52,6 +54,7 @@ class SessionDashboard < Administrate::BaseDashboard
     startDate
     endDate
     details
+    fully_booked
   ].freeze
 
   # FORM_ATTRIBUTES
