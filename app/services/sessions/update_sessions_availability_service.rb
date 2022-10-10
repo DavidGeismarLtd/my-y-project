@@ -10,10 +10,18 @@ module Sessions
     end
 
     def call
-      product.available_sessions.each(&method(:update_session_availability))
+      sessions_to_update.each(&method(:update_session_availability))
     end
 
     protected
+
+    def sessions_to_update
+      return product.program.sessions.future_end_date if product&.program
+
+      return product.sessions if product.sessions.present?
+
+      []
+    end
 
     def update_session_availability(session)
       UpdateSeatsAvailabilityService.call(

@@ -3,7 +3,6 @@
 # Table name: products
 #
 #  id                               :bigint           not null, primary key
-#  allow_sessions_selection         :boolean          default(FALSE)
 #  cpf_training_url                 :string
 #  deprecated                       :boolean          default(FALSE)
 #  display_price_kind               :string           default("price_without_tax")
