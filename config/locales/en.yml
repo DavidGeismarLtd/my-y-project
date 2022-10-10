@@ -389,7 +389,7 @@ en:
         display_sessions_with_future_start_date: Display sessions with a future start date
         custom: Display custom session (pick from sessions selector)
       sessions: Available sessions for selection (by default - if left blank - all futures sessions from the program selected)
-      session_selection_mode: Sessions selection mode
+      sessions_selection_mode: Sessions display mode
       funding: Type of funding
       cpf_training_url: CPF training url
       stripe_product_name: Stripe product name
