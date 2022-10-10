@@ -351,3 +351,14 @@ git push staging staging:master
 ## Adding enterprise features to an account
 
 bundle exec rake app_options:add_enterprise_features\["prestashop"\]
+
+# COMMISSIONS
+
+- Commissions are calculated based on the subtotal of the basket ```price_without_tax``` of items
+- application_fee is calculated before user has opportunity to enter promotion code
+- If promo code is used during checkout we perform a partial refund of the application fee based on the actual subtotal of basket
+
+# STRIPE CHECKOUT SESSION
+- stripe_checkout_session["amount_total"] includes discount and tax
+- stripe_checkout_session["amount_subtotal"] doesnt include discount
+- 

@@ -1,7 +1,7 @@
 class ApplicationFeeRefundService < ApplicationService
   attr_accessor :payment_transaction
 
-  def initialize(payment_transaction)
+  def initialize(payment_transaction:)
     self.payment_transaction = payment_transaction
     super()
   end
@@ -13,6 +13,13 @@ class ApplicationFeeRefundService < ApplicationService
   private
 
   def partial_refund_application_fee!
+    ApplicationFeeRefund.create!(
+      stripe_data: stripe_application_fee_refund,
+      payment_transaction: payment_transaction
+    )
+  end
+
+  def stripe_application_fee_refund
     Stripe::ApplicationFee.create_refund(
       stripe_application_fee_id,
       {
@@ -22,35 +29,38 @@ class ApplicationFeeRefundService < ApplicationService
   end
 
   def stripe_partial_refund_application_fee_amount
-    @stripe_partial_refund_application_fee_amount ||= perceived_application_fee_amount - stripe_application_fee_amount
+    @stripe_partial_refund_application_fee_amount ||= stripe_perceived_application_fee_amount - actual_application_fee
   end
 
-  def stripe_application_fee_amount
+  def actual_application_fee
     @actual_application_fee = ApplicationFeeCalculator.call(
-      user.account.shop,
-      actual_amount_charged_with_discount
+      payment_transaction.account.shop,
+      actual_subtotal_charged_with_discount
     )
   end
 
-  def actual_amount_charged_with_discount
-    payment_transaction.stripe_checkout_session['amount_total']
+  def actual_subtotal_charged_with_discount
+    transaction_subtotal - total_discount
   end
 
-  def discount_total
-    @discount_total ||= payment_transaction.stripe_checkout_session
-                                           .try(:[], 'total_details')
-                                           .try(:[], 'amount_discount')
+  def transaction_subtotal
+    @transaction_subtotal ||= payment_transaction.stripe_checkout_session['amount_subtotal']
+  end
+
+  def total_discount
+    @total_discount ||= payment_transaction
+                        .stripe_checkout_session['total_details']['amount_discount']
   end
 
   def stripe_charge_data
-    @stripe_charge_data ||= payment_transasction.stripe_payment_intent['charges']['data'].first
+    @stripe_charge_data ||= payment_transaction.stripe_payment_intent['charges']['data'].first
   end
 
   def stripe_application_fee_id
-    @stripe_application_fee_id ||= @stripe_charge_data['application_fee']
+    @stripe_application_fee_id ||= stripe_charge_data['application_fee']
   end
 
   def stripe_perceived_application_fee_amount
-    @stripe_perceived_application_fee_amount ||= @stripe_charge_data['application_fee_amount']
+    @stripe_perceived_application_fee_amount ||= stripe_charge_data['application_fee_amount']
   end
 end

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_10_07_110845) do
+ActiveRecord::Schema.define(version: 2022_10_10_131513) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -112,6 +112,12 @@ ActiveRecord::Schema.define(version: 2022_10_07_110845) do
     t.string "btn_tertiary_background_color", default: "#E61C1A"
     t.string "btn_tertiary_text_color", default: "#FFFFFF"
     t.index ["account_id"], name: "index_app_styles_on_account_id"
+  end
+
+  create_table "application_fee_refunds", force: :cascade do |t|
+    t.jsonb "stripe_data", default: "{}", null: false
+    t.bigint "payment_transaction_id"
+    t.index ["payment_transaction_id"], name: "index_application_fee_refunds_on_payment_transaction_id"
   end
 
   create_table "arguments", force: :cascade do |t|
@@ -547,7 +553,6 @@ ActiveRecord::Schema.define(version: 2022_10_07_110845) do
     t.string "stripe_test_price_id"
     t.string "cpf_training_url"
     t.string "funding"
-    t.boolean "allow_sessions_selection", default: false
     t.string "sessions_selection_mode"
     t.index ["account_id"], name: "index_products_on_account_id"
   end
@@ -802,6 +807,7 @@ ActiveRecord::Schema.define(version: 2022_10_07_110845) do
   add_foreign_key "app_options_subscriptions", "accounts"
   add_foreign_key "app_options_subscriptions", "app_options"
   add_foreign_key "app_styles", "accounts"
+  add_foreign_key "application_fee_refunds", "payment_transactions"
   add_foreign_key "arguments", "accounts"
   add_foreign_key "authors", "accounts"
   add_foreign_key "billing_details", "accounts"

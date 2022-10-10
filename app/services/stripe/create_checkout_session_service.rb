@@ -193,7 +193,7 @@ module Stripe
 
     def total_amount
       cart_items.reduce(0) do |total, item|
-        total + (item[:product].price_cents * 1)
+        total + (item[:product].price_without_tax_cents * 1)
       end
     end
   end
