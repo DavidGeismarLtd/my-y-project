@@ -22,11 +22,18 @@ class OrderFulfillment < ApplicationService
 
     create_invoice! if user.account.billing_detail.send_invoice_after_checkout
 
+    ApplicationFeeRefundService.call(payment_transaction: payment_transaction) if discount_total
     # only organization_owner can buy
     user.organization_owner? ? create_organization_credits! : register_customer_to_learning_items!
   end
 
   private
+
+  def discount_total
+    @discount_total ||= stripe_checkout_session
+                        .try(:[], 'total_details')
+                        .try(:[], 'amount_discount')
+  end
 
   def register_customer_to_learning_items!
     IndividualLearners::CreateAndRegisterCustomerToLearningItemsService.call(
