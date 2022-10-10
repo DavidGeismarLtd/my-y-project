@@ -6,7 +6,7 @@
 #
 #  id                    :bigint           not null, primary key
 #  available_seats_count :integer
-#  fully_booked          :boolean          default(TRUE)
+#  fully_booked          :boolean          default(FALSE)
 #  lms_data              :jsonb            not null
 #  created_at            :datetime         not null
 #  updated_at            :datetime         not null

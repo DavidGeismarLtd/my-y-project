@@ -104,6 +104,10 @@ class ProductCtaComponent < ViewComponent::Base
     }
   end
 
+  def no_upcoming_session?
+    product&.program? && product.learning_item_global_id.nil?
+  end
+
   def subscription_product?
     product.stripe_checkout_mode_subscription?
   end
@@ -125,6 +129,6 @@ class ProductCtaComponent < ViewComponent::Base
   end
 
   def upcoming_learning_item?
-    learning_item.is_a?(Program) && learning_item.upcoming?
+    learning_item.is_a?(Program) && product.available_sessions.blank?
   end
 end
