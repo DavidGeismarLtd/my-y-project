@@ -128,7 +128,7 @@ module Stripe
     def find_or_create_stripe_customer
       Stripe::FindOrCreateCustomerService.call(
         user,
-        stripe_payment_mode
+        subtotal
       )
     end
 
@@ -191,7 +191,7 @@ module Stripe
       )
     end
 
-    def total_amount
+    def subtotal
       cart_items.reduce(0) do |total, item|
         total + (item[:product].price_without_tax_cents * 1)
       end
