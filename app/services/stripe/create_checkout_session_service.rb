@@ -103,7 +103,7 @@ module Stripe
     def application_fee_amount
       ApplicationFeeCalculator.call(
         shop,
-        total_amount
+        subtotal
       )
     end
 
@@ -128,7 +128,7 @@ module Stripe
     def find_or_create_stripe_customer
       Stripe::FindOrCreateCustomerService.call(
         user,
-        subtotal
+        stripe_payment_mode
       )
     end
 
