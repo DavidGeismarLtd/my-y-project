@@ -22,11 +22,23 @@ class OrderFulfillment < ApplicationService
 
     create_invoice! if user.account.billing_detail.send_invoice_after_checkout
 
+    refund_partially_application_fee! if total_discount.positive?
     # only organization_owner can buy
     user.organization_owner? ? create_organization_credits! : register_customer_to_learning_items!
   end
 
   private
+
+  def refund_partially_application_fee!
+    ApplicationFeeRefundService.call(payment_transaction: payment_transaction)
+  end
+
+  def total_discount
+    payment_transaction
+      .stripe_checkout_session
+      .try(:[], 'total_details')
+      .try(:[], 'amount_discount')
+  end
 
   def register_customer_to_learning_items!
     IndividualLearners::CreateAndRegisterCustomerToLearningItemsService.call(

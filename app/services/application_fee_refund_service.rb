@@ -1,0 +1,70 @@
+class ApplicationFeeRefundService < ApplicationService
+  attr_accessor :payment_transaction
+
+  def initialize(payment_transaction:)
+    self.payment_transaction = payment_transaction
+    super()
+  end
+
+  def call
+    partial_refund_application_fee!
+  end
+
+  private
+
+  def partial_refund_application_fee!
+    ApplicationFeeRefund.create!(
+      stripe_data: stripe_application_fee_refund,
+      payment_transaction: payment_transaction
+    )
+  end
+
+  def stripe_application_fee_refund
+    @stripe_application_fee_refund ||= Stripe::ApplicationFee.create_refund(
+      stripe_application_fee_id,
+      {
+        amount: stripe_partial_refund_application_fee_amount
+      }
+    )
+  end
+
+  # 675 - 555 = 120
+  def stripe_partial_refund_application_fee_amount
+    @stripe_partial_refund_application_fee_amount ||= stripe_perceived_application_fee_amount - actual_application_fee
+  end
+
+  #  6000 * 10/100 +75 = 675
+  def stripe_perceived_application_fee_amount
+    @stripe_perceived_application_fee_amount ||= stripe_charge_data['application_fee_amount']
+  end
+
+  # 4800 * 10/100 + 75 = 555
+  def actual_application_fee
+    @actual_application_fee = ApplicationFeeCalculator.call(
+      payment_transaction.account.shop,
+      actual_subtotal_charged_with_discount
+    )
+  end
+
+  #   6000 - 1200 4800
+  def actual_subtotal_charged_with_discount
+    transaction_subtotal - total_discount
+  end
+
+  def transaction_subtotal
+    @transaction_subtotal ||= payment_transaction.stripe_checkout_session['amount_subtotal']
+  end
+
+  def total_discount
+    @total_discount ||= payment_transaction
+                        .stripe_checkout_session['total_details']['amount_discount']
+  end
+
+  def stripe_charge_data
+    @stripe_charge_data ||= payment_transaction.stripe_payment_intent['charges']['data'].first
+  end
+
+  def stripe_application_fee_id
+    @stripe_application_fee_id ||= stripe_charge_data['application_fee']
+  end
+end

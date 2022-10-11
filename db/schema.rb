@@ -114,6 +114,12 @@ ActiveRecord::Schema.define(version: 2022_10_10_134015) do
     t.index ["account_id"], name: "index_app_styles_on_account_id"
   end
 
+  create_table "application_fee_refunds", force: :cascade do |t|
+    t.jsonb "stripe_data", default: "{}", null: false
+    t.bigint "payment_transaction_id"
+    t.index ["payment_transaction_id"], name: "index_application_fee_refunds_on_payment_transaction_id"
+  end
+
   create_table "arguments", force: :cascade do |t|
     t.string "description"
     t.string "icon"
@@ -801,6 +807,7 @@ ActiveRecord::Schema.define(version: 2022_10_10_134015) do
   add_foreign_key "app_options_subscriptions", "accounts"
   add_foreign_key "app_options_subscriptions", "app_options"
   add_foreign_key "app_styles", "accounts"
+  add_foreign_key "application_fee_refunds", "payment_transactions"
   add_foreign_key "arguments", "accounts"
   add_foreign_key "authors", "accounts"
   add_foreign_key "billing_details", "accounts"
