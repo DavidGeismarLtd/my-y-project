@@ -22,7 +22,7 @@ class OrderFulfillment < ApplicationService
 
     create_invoice! if user.account.billing_detail.send_invoice_after_checkout
 
-    # refund_partially_application_fee! if total_discount.positive?
+    refund_partially_application_fee! if total_discount.positive?
     # only organization_owner can buy
     user.organization_owner? ? create_organization_credits! : register_customer_to_learning_items!
   end

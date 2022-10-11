@@ -24,11 +24,18 @@ class ApplicationFeeRefundService < ApplicationService
     @stripe_application_fee_refund ||= Stripe::ApplicationFee.create_refund(
       stripe_application_fee_id,
       stripe_application_fee_refund_params,
-      {
-        api_key: stripe_platform_secret_key(account),
-        stripe_account: account.stripe_account['id']
-      }
+      stripe_connected_account_header
     )
+  end
+
+  def stripe_connected_account_header
+    {
+      api_key: stripe_platform_secret_key(account, payment_mode)
+    }
+  end
+
+  def payment_mode
+    @payment_mode ||= payment_transaction.stripe_checkout_session['id'].starts_with?('cs_test') ? 'test' : 'live'
   end
 
   def stripe_application_fee_refund_params
