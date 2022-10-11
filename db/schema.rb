@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_10_10_134015) do
+ActiveRecord::Schema.define(version: 2022_10_11_090547) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -117,6 +117,8 @@ ActiveRecord::Schema.define(version: 2022_10_10_134015) do
   create_table "application_fee_refunds", force: :cascade do |t|
     t.jsonb "stripe_data", default: "{}", null: false
     t.bigint "payment_transaction_id"
+    t.datetime "created_at", precision: 6
+    t.datetime "updated_at", precision: 6
     t.index ["payment_transaction_id"], name: "index_application_fee_refunds_on_payment_transaction_id"
   end
 

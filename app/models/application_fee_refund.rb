@@ -4,6 +4,8 @@
 #
 #  id                     :bigint           not null, primary key
 #  stripe_data            :jsonb            not null
+#  created_at             :datetime
+#  updated_at             :datetime
 #  payment_transaction_id :bigint
 #
 # Indexes
