@@ -1,4 +1,5 @@
 class ApplicationFeeRefundService < ApplicationService
+  include StripeSupport
   attr_accessor :payment_transaction
 
   def initialize(payment_transaction:)
@@ -22,10 +23,18 @@ class ApplicationFeeRefundService < ApplicationService
   def stripe_application_fee_refund
     @stripe_application_fee_refund ||= Stripe::ApplicationFee.create_refund(
       stripe_application_fee_id,
+      stripe_application_fee_refund_params,
       {
-        amount: stripe_partial_refund_application_fee_amount
+        api_key: stripe_platform_secret_key(account),
+        stripe_account: account.stripe_account['id']
       }
     )
+  end
+
+  def stripe_application_fee_refund_params
+    {
+      amount: stripe_partial_refund_application_fee_amount
+    }
   end
 
   # 675 - 555 = 120
@@ -41,7 +50,7 @@ class ApplicationFeeRefundService < ApplicationService
   # 4800 * 10/100 + 75 = 555
   def actual_application_fee
     @actual_application_fee = ApplicationFeeCalculator.call(
-      payment_transaction.account.shop,
+      account.shop,
       actual_subtotal_charged_with_discount
     )
   end
@@ -49,6 +58,10 @@ class ApplicationFeeRefundService < ApplicationService
   #   6000 - 1200 4800
   def actual_subtotal_charged_with_discount
     transaction_subtotal - total_discount
+  end
+
+  def account
+    @account ||= payment_transaction.account
   end
 
   def transaction_subtotal
