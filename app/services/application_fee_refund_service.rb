@@ -21,7 +21,6 @@ class ApplicationFeeRefundService < ApplicationService
   end
 
   def stripe_application_fee_refund
-    binding.pry
     @stripe_application_fee_refund ||= Stripe::ApplicationFee.create_refund(
       stripe_application_fee_id,
       stripe_application_fee_refund_params,
@@ -31,7 +30,6 @@ class ApplicationFeeRefundService < ApplicationService
 
   def stripe_connected_account_header
     {
-      stripe_account: account.stripe_account['id'],
       api_key: stripe_platform_secret_key(account, payment_mode)
     }
   end
