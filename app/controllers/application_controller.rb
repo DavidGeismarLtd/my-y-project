@@ -12,6 +12,7 @@ class ApplicationController < ActionController::Base
 
   around_action :global_request_logging
   before_action :check_admin_mode
+  before_action :set_currency
   before_action :set_datalayer_actions
   before_action :set_global_editables
   before_action :store_user_location!, if: :storable_location?
@@ -99,7 +100,7 @@ class ApplicationController < ActionController::Base
   end
 
   def set_currency
-    ActsAsTenant.current_tenant&.shops&.first&.currency
+    MoneyRails.default_currency = Utilities.shop_currency_code
   end
 
   def enterprise_features_available

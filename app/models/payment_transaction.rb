@@ -14,6 +14,7 @@
 #  created_at                        :datetime         not null
 #  updated_at                        :datetime         not null
 #  account_id                        :bigint           not null
+#  organization_id                   :bigint
 #  shop_id                           :bigint           not null
 #  stripe_checkout_session_id        :string
 #  stripe_event_id                   :bigint
@@ -22,6 +23,7 @@
 # Indexes
 #
 #  index_payment_transactions_on_account_id                  (account_id)
+#  index_payment_transactions_on_organization_id             (organization_id)
 #  index_payment_transactions_on_shop_id                     (shop_id)
 #  index_payment_transactions_on_stripe_checkout_session_id  (stripe_checkout_session_id)
 #  index_payment_transactions_on_stripe_event_id             (stripe_event_id) UNIQUE
@@ -46,6 +48,7 @@ class PaymentTransaction < ApplicationRecord
   belongs_to :shop
   belongs_to :user
   belongs_to :stripe_event
+  belongs_to :organization, optional: true
   has_one :invoice, dependent: :destroy
   has_many :registrations, dependent: :nullify
 

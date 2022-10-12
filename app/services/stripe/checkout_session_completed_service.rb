@@ -72,6 +72,7 @@ module Stripe
         pt.account = account
         pt.user = user
         pt.shop = account.shop
+        pt.organization_id = organization_id
         pt.total_with_tax_cents = expanded_checkout_session.amount_total.to_i
         pt.total_without_tax_cents = expanded_checkout_session.amount_subtotal
         pt.total_discount_cents = expanded_checkout_session.total_details['amount_discount'].to_i

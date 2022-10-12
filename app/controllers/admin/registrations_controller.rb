@@ -33,6 +33,10 @@ module Admin
       end
     end
 
+    def scoped_resource
+      super.order(created_at: :desc)
+    end
+
     # def valid_action?(name, resource = resource_class)
     #   %w[edit destroy new].exclude?(name.to_s) && super
     # end

@@ -16,19 +16,19 @@ class PaymentTransactionDashboard < Administrate::BaseDashboard
     ),
     registrations: Field::HasMany,
     total_with_tax: Field::Number.with_options(
-      prefix: MoneyRails.default_currency.symbol,
+      prefix: Utilities.shop_currency_symbol,
       decimals: 2
     ),
     total_without_tax: Field::Number.with_options(
-      prefix: MoneyRails.default_currency.symbol,
+      prefix: Utilities.shop_currency_symbol,
       decimals: 2
     ),
     total_tax: Field::Number.with_options(
-      prefix: MoneyRails.default_currency.symbol,
+      prefix: Utilities.shop_currency_symbol,
       decimals: 2
     ),
     total_discount: Field::Number.with_options(
-      prefix: MoneyRails.default_currency.symbol,
+      prefix: Utilities.shop_currency_symbol,
       decimals: 2
     ),
     invoice: Field::HasOne,

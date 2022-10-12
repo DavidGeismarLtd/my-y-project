@@ -48,7 +48,8 @@ module Organizations
         account: collaborator.account,
         user: collaborator,
         learning_item: learning_item,
-        product: product
+        product: product,
+        organization: organization
       }.merge(
         consideration_for_operation
       )

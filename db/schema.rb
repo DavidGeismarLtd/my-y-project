@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_10_11_090547) do
+ActiveRecord::Schema.define(version: 2022_10_12_094347) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -501,7 +501,9 @@ ActiveRecord::Schema.define(version: 2022_10_11_090547) do
     t.integer "total_discount_cents", default: 0, null: false
     t.integer "total_tax_cents", default: 0, null: false
     t.integer "total_with_tax_and_discount_cents", default: 0, null: false
+    t.bigint "organization_id"
     t.index ["account_id"], name: "index_payment_transactions_on_account_id"
+    t.index ["organization_id"], name: "index_payment_transactions_on_organization_id"
     t.index ["shop_id"], name: "index_payment_transactions_on_shop_id"
     t.index ["stripe_checkout_session_id"], name: "index_payment_transactions_on_stripe_checkout_session_id"
     t.index ["stripe_event_id"], name: "index_payment_transactions_on_stripe_event_id", unique: true
@@ -645,10 +647,12 @@ ActiveRecord::Schema.define(version: 2022_10_11_090547) do
     t.bigint "stripe_revokation_event_id"
     t.bigint "organization_credit_id"
     t.bigint "training_budget_transaction_id"
+    t.bigint "organization_id"
     t.index ["account_id"], name: "index_registrations_on_account_id"
     t.index ["learning_item_type", "learning_item_id", "user_id"], name: "index_registrations_on_user_and_learning_item", unique: true
     t.index ["learning_item_type", "learning_item_id"], name: "index_registrations_on_learning_item"
     t.index ["organization_credit_id"], name: "index_registrations_on_organization_credit_id"
+    t.index ["organization_id"], name: "index_registrations_on_organization_id"
     t.index ["payment_transaction_id"], name: "index_registrations_on_payment_transaction_id"
     t.index ["product_id"], name: "index_registrations_on_product_id"
     t.index ["stripe_revokation_event_id"], name: "index_registrations_on_stripe_revokation_event_id"

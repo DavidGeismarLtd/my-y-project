@@ -29,13 +29,14 @@ class Organization < ApplicationRecord
   has_many :organization_managers
   has_many :organization_credits
   has_many :organizations_users
+  has_many :payment_transactions
+  has_many :registrations
   has_many :import_jobs
   has_many :users, through: :organizations_users
   has_many :valid_credits, -> { where(status: 'valid') }, class_name: 'OrganizationCredit'
   has_many :collaborators, lambda {
                              where(type: 'Collaborator')
                            }, class_name: 'Collaborator', through: :organizations_users, source: :user
-  has_many :registrations, through: :collaborators
   has_many :training_budget_transactions
   has_many :group_items, as: :item, dependent: :destroy
   has_many :groups, through: :group_items
@@ -54,6 +55,10 @@ class Organization < ApplicationRecord
                      learning_item_type: learning_item.class.to_s
                    }
                  )
+  end
+
+  def collaborators_count
+    collaborators.count
   end
 
   def collaborator_registrations_for(learning_item)

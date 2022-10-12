@@ -64,11 +64,6 @@ class OrganizationsController < ApplicationController
     )
   end
 
-  def index
-    authorize :organization, :index?
-    @organizations = policy_scope(Organization)
-  end
-
   def add_budget
     authorize(organization)
     redirect_to_stripe_checkout

@@ -18,6 +18,10 @@ class RegistrationDashboard < Administrate::BaseDashboard
     learning_item: Field::Polymorphic.with_options(
       classes: [Session, Group]
     ),
+    organization: Field::BelongsTo.with_options(
+      searchable: true,
+      searchable_fields: ['name']
+    ),
     id: Field::Number,
     created_at: Field::DateTime
   }.freeze
@@ -30,6 +34,7 @@ class RegistrationDashboard < Administrate::BaseDashboard
   COLLECTION_ATTRIBUTES = %i[
     user
     learning_item
+    organization
     created_at
   ].freeze
 

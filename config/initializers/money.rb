@@ -3,7 +3,7 @@ Money.locale_backend = :i18n
 
 MoneyRails.configure do |config|
   # Sets the default currency
-  config.default_currency = -> { ActsAsTenant.current_tenant&.shop&.currency || 'EUR' }
+  # config.default_currency = -> { ActsAsTenant.current_tenant&.shop&.currency || 'EUR' }
 
   # Set default bank object
   #
