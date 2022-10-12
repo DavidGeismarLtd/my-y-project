@@ -11,7 +11,7 @@ namespace :registrations do
     end
   end
 
-  task set_creation_date: :environement do
+  task set_creation_date: :environment do
     Registration.where(created_at: nil).update_all(
       created_at: DateTime.new(2001,2,3)
     )
