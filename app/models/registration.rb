@@ -13,6 +13,7 @@
 #  account_id                     :bigint           not null
 #  learning_item_id               :bigint
 #  organization_credit_id         :bigint
+#  organization_id                :bigint
 #  payment_transaction_id         :bigint
 #  product_id                     :bigint
 #  stripe_revokation_event_id     :bigint
@@ -25,6 +26,7 @@
 #  index_registrations_on_account_id                      (account_id)
 #  index_registrations_on_learning_item                   (learning_item_type,learning_item_id)
 #  index_registrations_on_organization_credit_id          (organization_credit_id)
+#  index_registrations_on_organization_id                 (organization_id)
 #  index_registrations_on_payment_transaction_id          (payment_transaction_id)
 #  index_registrations_on_product_id                      (product_id)
 #  index_registrations_on_stripe_revokation_event_id      (stripe_revokation_event_id)
@@ -45,6 +47,7 @@ class Registration < ApplicationRecord
   belongs_to :user
   belongs_to :account
   belongs_to :product, optional: true
+  belongs_to :organization, optional: true
   belongs_to :payment_transaction, optional: true
   belongs_to :organization_credit, optional: true
   belongs_to :training_budget_transaction, optional: true

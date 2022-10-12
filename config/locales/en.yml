@@ -143,6 +143,7 @@ en:
       organization: Organisation
       organization_owner: Propriétaire du compte
     organization:
+      collaborators_count: Collaborators count
       management_modes:
         budget: Budget
         buy: Sale
@@ -1109,6 +1110,8 @@ en:
       optional: Optional
       max_chars: Max. %{max} characters
   admin:
+    actions:
+      administer: Administer
     select_version_language: Select version language
     translatable_field: Translatable field
     logout: Logout

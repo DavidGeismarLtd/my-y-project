@@ -14,6 +14,7 @@ class OrganizationDashboard < Administrate::BaseDashboard
     phone: Field::String,
     organization_owner: Field::BelongsTo,
     training_budget_total: Field::Number,
+    collaborators_count: Field::Number,
     organization_collaborators: Field::HasMany,
     grouped_organization_credits: GroupedOrganizationCreditsField,
     training_budget_transactions: HasManyWithLinkToField,
@@ -23,6 +24,8 @@ class OrganizationDashboard < Administrate::BaseDashboard
     collaborators: Field::HasMany,
     group_items: Field::HasMany,
     groups: Field::HasMany,
+    payment_transactions: Field::HasMany,
+    registrations: Field::HasMany,
     management_mode: ImprovedSelectField.with_options(
       collection: Organization.present_management_modes
     )
@@ -35,9 +38,8 @@ class OrganizationDashboard < Administrate::BaseDashboard
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
     name
-    training_budget_total
-    allow_buy_budget
-    enable_collaborator_upload
+    collaborators_count
+    organization_owner
     management_mode
   ].freeze
 
@@ -56,6 +58,8 @@ class OrganizationDashboard < Administrate::BaseDashboard
     collaborators
     training_budget_transactions
     group_items
+    payment_transactions
+    registrations
   ].freeze
 
   # FORM_ATTRIBUTES

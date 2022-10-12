@@ -54,6 +54,7 @@ Rails.application.routes.draw do
     root to: 'customers#index'
     resources :customers, except: [:new, :create, :index, :destroy]
     resources :payment_transactions, except: [:create, :new, :destroy]
+    resources :registrations, except: [:create, :new, :destroy, :update]
     resources :billing_details, except: [:create, :new, :destroy]
     resources :managers
     resources :pages, except: [:create, :new, :destroy]

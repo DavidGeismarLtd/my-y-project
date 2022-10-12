@@ -73,7 +73,9 @@ to display a collection of resources in an HTML table.
             <% end -%>
           </td>
         <% end %>
-
+        <td>
+          <%= link_to t("admin.actions.administer"), organization_path(resource) %>
+        </td>
         <% if valid_action? :edit, collection_presenter.resource_name %>
           <td><%= link_to(
             t("administrate.actions.edit"),
