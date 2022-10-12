@@ -1,6 +1,6 @@
 class Utilities
   def self.shop_currency_code
-    MoneyRails.default_currency
+    ActsAsTenant.current_tenant&.shop&.currency
   end
 
   def self.shop_currency_symbol

@@ -27,11 +27,6 @@
       <div class="hidden lg:flex justify-around items-center">
         <% if current_user&.admin?%>
           <%= link_to(
-              I18n.t('menu.admin.organizations'),
-              organizations_path,
-              class: "btn btn-secondary btn-sm max-w-xxs mr-2"
-            ) if enterprise_features_available %>
-          <%= link_to(
               I18n.t('menu.admin_space'),
               admin_root_path,
               class: "btn btn-primary  btn-sm max-w-xxs"
