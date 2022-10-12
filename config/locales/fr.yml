@@ -574,6 +574,9 @@ fr:
         payment_link:
           define_products_title_at_least_in_default_lang: "Merci de définir le titre de vous produits dans votre langue par défaut"
     models:
+      courses_program:
+        one: Module
+        other: Modules
       organization_form:
         one: Organisation
         other: Organisations
