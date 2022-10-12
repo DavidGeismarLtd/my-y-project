@@ -580,6 +580,9 @@ fr:
       organization:
         one: Organisation
         other: Organisations
+      courses_program:
+        one: Module
+        other: Modules
       organization_form:
         one: Organisation
         other: Organisations
