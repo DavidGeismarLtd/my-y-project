@@ -4,7 +4,7 @@ class TicketsController < ApplicationController
 
   def create
     if ticket.save
-      TicketMailer.with(ticket: ticket).summary.deliver
+      notify_tenant!(ticket)
       flash[:success] = I18n.t('callback_form_submission.success')
     else
       flash[:error] = ticket.errors.full_messages.join('</br>')
@@ -14,12 +14,16 @@ class TicketsController < ApplicationController
 
   def create_cpf_request
     @product = Product.find(cpf_request.product_id)
-    TicketMailer.with(ticket: cpf_request).summary.deliver if cpf_request.save
+    notify_tenant!(cpf_request) if cpf_request.save
 
     render layout: false
   end
 
   private
+
+  def notify_tenant!(request)
+    AccountNotificationsMailer.with(ticket: request).new_ticket.deliver
+  end
 
   def cpf_request
     @cpf_request ||= if current_user&.customer?

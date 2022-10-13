@@ -40,4 +40,4 @@
   </div>
 <% end %>
 
-<%= signature(@organization_owner) %>
+<%= render 'shared/mailers/account_signature', account: @organization_owner.account %>

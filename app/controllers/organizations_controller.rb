@@ -18,6 +18,7 @@ class OrganizationsController < ApplicationController
     @organization_form = OrganizationForm.new(organization_form_params)
     authorize Organization.new
     if @organization_form.save
+      notify_tenant!
       sign_in @organization_form.organization_owner
       redirect_to(
         after_sign_in_path_for(
@@ -70,6 +71,12 @@ class OrganizationsController < ApplicationController
   end
 
   private
+
+  def notify_tenant!
+    AccountNotificationsMailer.with(
+      organization_owner: @organization_form.organization_owner
+    ).new_organization.deliver
+  end
 
   def stripe_session
     Organizations::CreateStripeCheckoutSessionForBudgetSupplementService.call(

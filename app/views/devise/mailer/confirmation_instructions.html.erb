@@ -17,4 +17,4 @@
         ),
         class: 'btn btn-primary ') %></p>
 
-<%= signature(@resource) %>
+<%= render 'shared/mailers/account_signature', account: @resource.account %>

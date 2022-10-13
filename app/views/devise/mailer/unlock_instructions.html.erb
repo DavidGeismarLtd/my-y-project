@@ -1,7 +1,3 @@
-<% class_eval do
-    include MailerHelper
-  end
-%>
 <p><%= I18n.t('mailers.hello', identifier: @resource.email) %></p>
 
 <p><%= I18n.t('mailers.unlock_instructions.locked_reason') %></p>
@@ -13,4 +9,4 @@
         unlock_url(@resource, unlock_token: @token)
       ) %></p>
 
-<%= signature(@resource) %>
+<%= render 'shared/mailers/account_signature', account: @resource.account %>

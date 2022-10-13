@@ -7,7 +7,6 @@
 #  confirmation_token           :string
 #  confirmed_at                 :datetime
 #  email                        :string           default(""), not null
-#  email_recipient              :boolean          default(FALSE)
 #  encrypted_password           :string           default(""), not null
 #  first_name                   :string
 #  guest                        :boolean          default(FALSE)
@@ -51,6 +50,7 @@
 #
 class Customer < User
   after_create :skip_confirmation!, if: -> { !account.global_config&.send_customer_confirmation_email }
+  after_create :notify_admin
   include Lms::User
   has_many :tickets, dependent: :nullify, foreign_key: 'user_id'
   has_many :payment_transactions, dependent: :nullify, foreign_key: 'user_id'
@@ -68,5 +68,11 @@ class Customer < User
     alias_key = "##{account.name.gsub(/[^0-9A-Za-z]/, '')&.downcase}"
     email_parts = email.split('@')
     "#{email_parts[0]}#{alias_key}@#{email_parts[1]}"
+  end
+
+  def notify_admin
+    AccountNotificationsMailer.with(
+      customer: self
+    ).new_customer.deliver
   end
 end

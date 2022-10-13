@@ -239,6 +239,7 @@ fr:
       font_css_rule: Valeur règle css (font-family)
       font_href: Lien typo
     global_config:
+      email_recipient: Email réceptionnaire des notifications
       active_fundings_filter: Filtres de financement visibles
       active_checkout_types_filter: Fitres de modèle économique visibles
       active_languages_filter: Filtres de langues visibles
