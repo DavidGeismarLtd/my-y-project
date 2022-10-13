@@ -26,7 +26,7 @@
                   </div>
               </td>
               <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                  <a href="#" class="text-indigo-600 hover:text-indigo-900 enroll-collaborator-to-learning-items"
+                  <a href="#" class="bg-primary-as-text hover:text-indigo-900 enroll-collaborator-to-learning-items"
                     data-modal-param-collaborator-id="<%= collaborator.id %>"
                     data-modal-target-id="enroll-collaborator-to-learning-items-modal"
                     data-modal-param-organization-id="<%= params[:id] %>"
@@ -34,6 +34,14 @@
                   >
                     <%= I18n.t('views.organizations.show.tab.collaborators.table.line.register') %>
                   </a>
+                  <%= link_to(
+                    I18n.t('views.organizations.show.tab.collaborators.table.remove_collaborator_from_organization.remove'),
+                    organization_organizations_user_path(organization, collaborator),
+                    class: "ml-4 text-red-500 hover:text-indigo-900 enroll-collaborator-to-learning-items",
+                    data: {
+                      method: :delete,
+                      confirm: I18n.t('views.organizations.show.tab.collaborators.table.remove_collaborator_from_organization.confirm')
+                    }) %>
               </td>
           </tr>
         <% end %>

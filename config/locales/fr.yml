@@ -1,4 +1,8 @@
 fr:
+  collaborators:
+    remove_collaborator_from_organization:
+      success: Le collaborateur a été supprimé de votre organisation
+      error: Une erreur est survenu, merci d'essayer plus tard
   collaborators_controller:
     create:
       success: 'Collaborator successfully created'
@@ -935,6 +939,9 @@ fr:
               add_collaborator: Ajouter un collaborateur
               add_collaborators: Ajouter des collaborateurs (csv)
             table:
+              remove_collaborator_from_organization:
+                confirm: Il s'agit d'une action destructrice, toutes les données concernant ce collaborateur seront perdues. Êtes-vous sûr ?
+                remove: Supprimer
               header:
                 collaborator: Collaborateur
                 action: Action

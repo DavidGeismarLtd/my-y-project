@@ -1,5 +1,9 @@
 ---
 it:
+  collaborators:
+    remove_collaborator_from_organization:
+      success: Collaboratore rimosso con successo dalla tua organizzazione
+      error: Qualcosa è andato storto, riprova più tardi
   banner:
     training_teams: Vuoi allenare le tue squadre. Clicca qui per creare un
     organization_account: account per la tua organizzazione
@@ -878,6 +882,9 @@ it:
               add_collaborator: Aggiungi un collaboratore
               add_collaborators: Aggiungi collaboratori (csv)
             table:
+              remove_collaborator_from_organization:
+                confirm: Questa è un'azione distruttiva, tutti i dati sul collaboratore andranno persi. Sei sicuro?
+                remove: Cancellare
               header:
                 collaborator: Collaboratore
                 action: Azione

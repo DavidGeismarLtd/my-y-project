@@ -1,5 +1,9 @@
 ---
 de:
+  collaborators:
+    remove_collaborator_from_organization:
+      success: Mitbearbeiter erfolgreich aus Ihrer Organisation entfernt
+      error: Etwas ist schief gelaufen, bitte versuchen Sie es später erneut
   banner:
     training_teams: Sie wollen Ihre Teams schulen. Klicken Sie hier, um
     organization_account: ein Konto für Ihre Organisation zu erstellen
@@ -878,6 +882,9 @@ de:
               add_collaborator: Fügen Sie einen Mitarbeiter hinzu
               add_collaborators: Mitbearbeiter hinzufügen (csv)
             table:
+              remove_collaborator_from_organization:
+                confirm: Dies ist eine destruktive Aktion, alle Daten über den Mitarbeiter gehen verloren. Bist du dir sicher?
+                remove: Löschen
               header:
                 collaborator: Mitarbeiter
                 action: Aktion
