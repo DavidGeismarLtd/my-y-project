@@ -12,6 +12,16 @@ module MailerHelper
   end
 
   def account_recipient_email
-    ActsAsTenant.current_tenant.email_recipient || ActsAsTenant.current_tenant.account_owner.email
+    return email_recipient if email_recipient.present?
+
+    account_owner_email
+  end
+
+  def account_owner_email
+    ActsAsTenant.current_tenant.account_owner.email
+  end
+
+  def email_recipient
+    ActsAsTenant.current_tenant.email_recipient
   end
 end
