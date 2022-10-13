@@ -100,7 +100,9 @@ Rails.application.routes.draw do
     post 'add-budget', to: 'organizations#add_budget', as: :add_budget
     post 'add-collaborators', to: 'collaborators#upload_list', as: :add_collaborators
     resources :collaborators, only: %i[create]
+    resources :organizations_users, only: :destroy
   end
+
   resources :stripe_sessions, only: [:create]
   resources :editable_fields, only: [:update]
   get '/sitemap.xml', to: 'sitemaps#show'

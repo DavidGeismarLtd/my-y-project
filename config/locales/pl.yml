@@ -1,5 +1,9 @@
 ---
 pl:
+  collaborators:
+    remove_collaborator_from_organization:
+      success: Współpracownik został pomyślnie usunięty z Twojej organizacji
+      error: Coś poszło nie tak. Proszę spróbować później
   banner:
     training_teams: Chcesz trenować swoje zespoły. Kliknij tutaj, aby
     organization_account: utworzyć konto dla swojej organizacji
@@ -865,6 +869,9 @@ pl:
               add_collaborator: Dodaj współpracownika
               add_collaborators: Dodaj współpracowników (csv)
             table:
+              remove_collaborator_from_organization:
+                confirm: To destrukcyjna akcja, wszystkie dane o współpracowniku zostaną utracone. Jesteś pewny?
+                remove: Usunąć
               header:
                 collaborator: Współpracownik
                 action: Akcja

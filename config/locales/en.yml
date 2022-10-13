@@ -1,4 +1,8 @@
 en:
+  collaborators:
+    remove_collaborator_from_organization:
+      success: Collaborator successfully removed from your organization
+      error: An error happened, please try again later or contact the system admin
   collaborators_controller:
     create:
       success: 'Collaborator successfully created'
@@ -794,6 +798,9 @@ en:
               add_collaborator: Add a collaborator
               add_collaborators: Add collaborators (csv)
             table:
+              remove_collaborator_from_organization:
+                confirm: This is a destructive action, all data about collaborator will be lost. Are you sure ?
+                remove: Remove
               header:
                 collaborator: Collaborator
                 action: Action
