@@ -213,8 +213,8 @@ en:
       number: Number
     billing_detail:
       next_invoice_number: Next invoice number
-      invoice_prefix: Préfixe facturation
-      current_increment: Point de départ incrémentation
+      invoice_prefix: Invoice name prefix
+      current_increment: Invoice starting number
       email: Email
       send_invoice_after_checkout: Send Invoice automatically
       company_name: Company Name
