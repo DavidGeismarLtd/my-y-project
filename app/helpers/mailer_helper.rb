@@ -23,6 +23,10 @@ module MailerHelper
     MAILER_FROM
   end
 
+  def account_recipient_email
+    ActsAsTenant.current_tenant.email_recipient || ActsAsTenant.current_tenant.account_owner.email
+  end
+
   def signature(resource)
     account_name = resource.account.human_name if resource.account
     account_name = 'Yunoo' if !resource.is_a?(Ticket) && resource.account_owner?

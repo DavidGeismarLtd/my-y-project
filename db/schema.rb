@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_10_12_094347) do
+ActiveRecord::Schema.define(version: 2022_10_13_103841) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -251,6 +251,7 @@ ActiveRecord::Schema.define(version: 2022_10_12_094347) do
     t.boolean "active_skills_filter", default: true
     t.boolean "active_checkout_types_filter", default: true
     t.boolean "active_fundings_filter", default: false
+    t.string "email_recipient"
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
@@ -435,8 +436,21 @@ ActiveRecord::Schema.define(version: 2022_10_12_094347) do
     t.boolean "allow_buy_budget", default: false
     t.boolean "enable_collaborator_upload", default: false
     t.string "management_mode", default: "buy"
+    t.string "catalog_mode", default: "default"
     t.index ["account_id"], name: "index_organizations_on_account_id"
     t.index ["organization_owner_id"], name: "index_organizations_on_organization_owner_id"
+  end
+
+  create_table "organizations_products", force: :cascade do |t|
+    t.bigint "organization_id"
+    t.bigint "product_id"
+    t.bigint "account_id"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.string "locale"
+    t.index ["account_id"], name: "index_organizations_products_on_account_id"
+    t.index ["organization_id"], name: "index_organizations_products_on_organization_id"
+    t.index ["product_id"], name: "index_organizations_products_on_product_id"
   end
 
   create_table "organizations_users", force: :cascade do |t|
@@ -792,7 +806,6 @@ ActiveRecord::Schema.define(version: 2022_10_12_094347) do
     t.string "provider"
     t.string "uid"
     t.string "type", default: "Customer"
-    t.boolean "email_recipient", default: false
     t.boolean "guest", default: false
     t.bigint "organization_id"
     t.jsonb "lms_data", default: "{}", null: false

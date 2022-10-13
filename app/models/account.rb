@@ -84,6 +84,7 @@ class Account < ApplicationRecord
            :guest_checkout, :google_tag_manager_container_id, :send_customer_confirmation_email,
            :active_languages_filter, :active_skills_filter, :active_checkout_types_filter,
            :learning_company_id, :learning_sso_secret, :learning_api_key, :active_fundings_filter,
+           :email_recipient,
            to: :global_config
 
   PLANS.each do |plan|
@@ -114,10 +115,6 @@ class Account < ApplicationRecord
 
   def app_port
     Rails.env.development? ? ':3000' : nil
-  end
-
-  def email_recipient
-    users.where(type: 'Manager', email_recipient: true).first
   end
 
   def change_plan(plan_name)

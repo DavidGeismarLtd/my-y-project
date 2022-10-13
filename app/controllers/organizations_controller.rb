@@ -18,6 +18,9 @@ class OrganizationsController < ApplicationController
     @organization_form = OrganizationForm.new(organization_form_params)
     authorize Organization.new
     if @organization_form.save
+      AccountNotificationsMailer.with(
+        organization_owner: @organization_form.organization_owner
+      ).new_organization.deliver
       sign_in @organization_form.organization_owner
       redirect_to(
         after_sign_in_path_for(

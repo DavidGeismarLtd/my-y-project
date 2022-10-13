@@ -17,6 +17,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     account_owner: Field::String,
     maintenance_mode: Field::Boolean,
     send_customer_confirmation_email: Field::Boolean,
+    email_recipient: Field::Email,
     account_name: Field::String,
     default_locale: Field::Select.with_options(collection: %w[fr en]),
     account_subdomain: Field::String,
@@ -50,6 +51,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     account_owner
     account_name
     account_subdomain
+    email_recipient
     maintenance_mode
     google_tag_manager_container_id
     default_locale
@@ -69,6 +71,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     learning_company_id
     lms_base_url
     learning_sso_secret
+    email_recipient
     maintenance_mode
     google_tag_manager_container_id
     backoffice_language

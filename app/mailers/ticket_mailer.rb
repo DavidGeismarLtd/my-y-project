@@ -4,8 +4,8 @@ class TicketMailer < ApplicationMailer
     @ticket = params[:ticket]
     @account = @ticket.account
     mail(
-      from: account_mailer_from(@account),
-      to: @account.account_owner.email,
+      from: 'noreply@yunoo.io',
+      to: account_recipient_email,
       subject: 'Vous avez reçu une nouvelle demande'
     )
   end
