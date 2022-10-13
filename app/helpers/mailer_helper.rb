@@ -1,5 +1,4 @@
 module MailerHelper
-  CLOUDINARY_LOGO_URL = 'https://res.cloudinary.com/dockcyr0z/image/upload/v1619614019/25t4fafdpl5r4ikk6kdyybsi2pcz.png'.freeze
   MAILER_FROM = 'noreply@yunoo.io'.freeze
 
   def no_reply_email_sender_account(account)
