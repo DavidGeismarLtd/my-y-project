@@ -5,4 +5,5 @@
     <li>Formation: <%= invoice_item.description %> (<%= invoice_item.quantity %>)</li>
   <% end %>
 </ul>
-<%= signature(@invoice.user) %>
+
+<%= render 'shared/mailers/account_signature', account: @invoice.account %>

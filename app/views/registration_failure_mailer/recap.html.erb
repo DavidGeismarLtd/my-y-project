@@ -7,4 +7,5 @@
   learning_item_title: @registration.learning_item.yunoo_title,
   stripe_checkout_session_id: @registration.payment_transaction.stripe_checkout_session_id
 ) %>
-<%= signature(@account_owner) %>
+
+<%= render 'shared/mailers/account_signature', account: @account_owner.account %>

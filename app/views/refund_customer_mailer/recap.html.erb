@@ -6,4 +6,5 @@
   'mailers.refund_customer_mailer.recap.session_fully_booked.content_html',
   locale: @locale
 ) %>
-<%= signature(@customer) %>
+
+<%= render 'shared/mailers/account_signature', account: @customer.account %>

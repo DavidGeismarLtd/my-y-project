@@ -1,0 +1,12 @@
+<div>
+  <p><%= I18n.t('mailers.team_with_name', account_name: account.human_name) %></p>
+  <p><%= I18n.t('mailers.thank_you') %></p>
+  <% if account.app_style&.app_logo&.attached? %>
+    <%= image_tag(
+        cloudinary_url(account.app_style&.app_logo&.key, secure: true),
+        height: '50px'
+      ) %>
+  <% else %>
+    <%= image_tag("yunoo_logo.png", height: '50px') %>
+  <% end %>
+</div>
