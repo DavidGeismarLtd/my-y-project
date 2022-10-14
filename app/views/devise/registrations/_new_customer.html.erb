@@ -1,12 +1,42 @@
 <div class="mt-8">
   <%= render 'oauth_buttons' %>
   <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
-    <%= render "devise/shared/error_messages", resource: resource %>
-      <%= f.text_field :first_name, autofocus: true, autocomplete: "given-name", class: "field form-field border-gray-300 tracking-wide px-5 py-3", placeholder: I18n.t('views.devise.registrations.new.first_name'), required: true %>
-      <%= f.text_field :last_name, autofocus: true, autocomplete: "family-name", class: "field form-field border-gray-300 tracking-wide px-5 py-3", placeholder: I18n.t('views.devise.registrations.new.last_name'), required: true %>
-      <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "field form-field border-gray-300 tracking-wide px-5 py-3", placeholder: I18n.t('views.devise.registrations.new.email')  %>
-      <%= f.password_field :password, autocomplete: "new-password", class: "field form-field border-gray-300 tracking-wide px-5 py-3", placeholder: I18n.t('views.devise.registrations.new.password')   %>
-      <%= f.submit  I18n.t('views.devise.registrations.new.create_account'), class: "actions btn btn-primary  inline-block w-full #{current_tenant.guest_checkout ? 'mb-8' : 'mb-2'}"  %>
+    <div class="mb-3 md:mb-5">
+      <%= f.text_field(
+        :first_name,
+        autofocus: true,
+        autocomplete: "given-name",
+        class: "font-bold tracking-wide p-2 md:px-5 md:py-3 w-full rounded-lg p-2 border-2 border-solid border-gray-200 focus:border-gray-300 border-gray-300 tracking-wide",
+        placeholder: I18n.t('views.devise.registrations.new.first_name'),
+        required: true )%>
+    </div>
+    <div class="mb-3 md:mb-5">
+      <%= f.text_field(
+        :last_name,
+        autofocus: true,
+        autocomplete: "family-name",
+        class: "font-bold tracking-wide p-2 md:px-5 md:py-3 w-full rounded-lg p-2 border-2 border-solid border-gray-200 focus:border-gray-300 border-gray-300 tracking-wide",
+        placeholder: I18n.t('views.devise.registrations.new.last_name'),
+        required: true )%>
+    </div>
+    <div class="mb-3 md:mb-5">
+        <%= f.email_field(
+          :email,
+          autofocus: true,
+          autocomplete: "email",
+          class: "font-bold tracking-wide p-2 md:px-5 md:py-3 w-full rounded-lg p-2 border-2 border-solid border-gray-200 focus:border-gray-300 border-gray-300 tracking-wide",
+          placeholder: I18n.t('views.devise.registrations.new.email') )%>
+    </div>
+    <div class="mb-3 md:mb-5">
+      <%= f.password_field(
+        :password,
+        autocomplete: "new-password",
+        class: "font-bold tracking-wide p-2 md:px-5 md:py-3 w-full rounded-lg p-2 border-2 border-solid border-gray-200 focus:border-gray-300 border-gray-300 tracking-wide",
+        placeholder: I18n.t('views.devise.registrations.new.password') )%>
+    </div>
+    <%= f.submit(
+      I18n.t('views.devise.registrations.new.create_account'),
+      class: "actions btn btn-primary  inline-block w-full mb-2" )%>
   <% end %>
 </div>
 <div class='text-sm text-center'>
