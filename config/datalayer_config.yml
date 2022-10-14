@@ -5,9 +5,13 @@ products:
   show:
     event: 'view_item'
     payload: :item
+organizations:
+  create:
+    event: 'sign_up_enterprise'
+    payload: null
 registrations:
   create:
-    event: 'sign_up'
+    event: 'sign_up_customer'
     payload: null
 sessions:
   create:
