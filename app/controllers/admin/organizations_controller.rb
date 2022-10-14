@@ -1,6 +1,5 @@
 module Admin
   class OrganizationsController < Admin::ApplicationController
-    include DatalayerSupport
     helper_method :learners_count_select_values
 
     def new

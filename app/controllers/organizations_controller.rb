@@ -1,4 +1,5 @@
 class OrganizationsController < ApplicationController
+  include DatalayerSupport
   include Organizations::RegisterCollaboratorJobs
   include Organizations::ProductSupport
   include CheckoutSupport
