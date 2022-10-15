@@ -1,0 +1,39 @@
+<% i18n_scope = %i[views organizations show tab collaborators table] %>
+<tr>
+  <td class="px-6 py-4 whitespace-nowrap">
+    <div class="flex items-center">
+      <div class="flex-shrink-0 h-10 w-10">
+        <%= avatar(collaborator, "h-10 w-10 rounded-full") %>
+      </div>
+      <div class="ml-4">
+        <div class="text-sm font-medium text-gray-900">
+          <%= collaborator.full_name %>
+        </div>
+        <div class="text-sm text-gray-500">
+          <%= collaborator.email %>
+        </div>
+      </div>
+    </div>
+  </td>
+  <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+    <%= link_to(
+      I18n.t('line.register', scope: i18n_scope),
+      '#',
+      class: "bg-primary-as-text enroll-collaborator-to-learning-items",
+      data: {
+        'modal-param-collaborator-id' => collaborator.id,
+        'modal-target-id' => 'enroll-collaborator-to-learning-items-modal',
+        'modal-param-organization-id' => params[:id],
+        'modal-remote-url' => organization_enroll_collaborator_wizard_select_learning_items_path(organization)
+      }
+    ) %>
+    <%= link_to(
+      I18n.t('remove_collaborator_from_organization.remove', scope: i18n_scope),
+      organization_organizations_user_path(organization, collaborator),
+      class: "ml-4 text-red-500 hover:text-indigo-900 enroll-collaborator-to-learning-items",
+      data: {
+        method: :delete,
+        confirm: I18n.t('remove_collaborator_from_organization.confirm', scope: i18n_scope)
+      }) %>
+  </td>
+</tr>
