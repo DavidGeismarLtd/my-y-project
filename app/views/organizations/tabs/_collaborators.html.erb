@@ -36,7 +36,7 @@
     <hr class="border-b border-gray-200 block w-full mt-5">
     <div class="w-full">
       <div class="shadow overflow-hidden border-b border-gray-200 sm:rounded-lg">
-        <% if organization.collaborators.present? %>
+        <% if organization.users.present? %>
           <%= render 'organizations/tabs/collaborators_table' %>
         <% else %>
           <%= render 'organizations/tabs/no_collaborators' %>

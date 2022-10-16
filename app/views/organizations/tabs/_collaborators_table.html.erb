@@ -12,7 +12,7 @@
       </tr>
     </thead>
     <tbody class="bg-white divide-y divide-gray-200 overflow-y-auto h-48 max-h-full">
-      <% organization.collaborators.each do |collaborator| %>
+      <% organization.users.each do |collaborator| %>
         <%= render 'organizations/tabs/collaborator_line', collaborator: collaborator %>
       <% end %>
     </tbody>
