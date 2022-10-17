@@ -36,7 +36,7 @@ module Organizations
 
     def assignable_collaborators
       @assignable_collaborators ||= organization
-                                    .collaborators
+                                    .users
                                     .left_joins(:registrations)
                                     .where.not(
                                       id: User.with_registration_to_learning_item(learning_item)
@@ -56,7 +56,7 @@ module Organizations
     end
 
     def collaborators_to_enroll
-      @collaborators_to_enroll ||= Collaborator.where(id: params[:collaborator_ids])
+      @collaborators_to_enroll ||= User.where(id: params[:collaborator_ids])
     end
 
     def product

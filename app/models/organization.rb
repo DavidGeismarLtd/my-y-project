@@ -25,8 +25,8 @@
 class Organization < ApplicationRecord
   validates_uniqueness_of :name, allow_blank: false
   validate :enable_buy_budget_if_budget_mode
-  belongs_to :organization_owner, foreign_key: :organization_owner_id, class_name: 'OrganizationOwner',
-                                  optional: true
+  has_one :organization_owner, foreign_key: :organization_owner_id, class_name: 'OrganizationOwner',
+                               dependent: :destroy
   has_many :organization_managers
   has_many :organization_credits
   has_many :organizations_users
