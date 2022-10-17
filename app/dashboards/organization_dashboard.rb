@@ -12,7 +12,10 @@ class OrganizationDashboard < Administrate::BaseDashboard
   ATTRIBUTE_TYPES = {
     name: Field::String,
     phone: Field::String,
-    organization_owner: Field::BelongsTo,
+    organization_owner: Field::BelongsTo.with_options(
+      searchable: true,
+      searchable_fields: ['email']
+    ),
     training_budget_total: Field::Number,
     collaborators_count: Field::Number,
     organization_collaborators: Field::HasMany,
