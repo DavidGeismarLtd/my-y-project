@@ -436,21 +436,8 @@ ActiveRecord::Schema.define(version: 2022_10_13_103841) do
     t.boolean "allow_buy_budget", default: false
     t.boolean "enable_collaborator_upload", default: false
     t.string "management_mode", default: "buy"
-    t.string "catalog_mode", default: "default"
     t.index ["account_id"], name: "index_organizations_on_account_id"
     t.index ["organization_owner_id"], name: "index_organizations_on_organization_owner_id"
-  end
-
-  create_table "organizations_products", force: :cascade do |t|
-    t.bigint "organization_id"
-    t.bigint "product_id"
-    t.bigint "account_id"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-    t.string "locale"
-    t.index ["account_id"], name: "index_organizations_products_on_account_id"
-    t.index ["organization_id"], name: "index_organizations_products_on_organization_id"
-    t.index ["product_id"], name: "index_organizations_products_on_product_id"
   end
 
   create_table "organizations_users", force: :cascade do |t|

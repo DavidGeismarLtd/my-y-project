@@ -3,6 +3,7 @@
 namespace :after_production_db_pull do
   desc 'Reset db for development'
   task update_accounts_subdomain: :environment do
+    # PLATFORM ACCOUNT FOR THIS CONNECTED ACCOUNT IS YUNOO-STAGING
     dev_livemode_stripe_account = {
       id: 'acct_1Lc8s1AR2BXLFdw0',
       object: 'account',

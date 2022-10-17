@@ -156,13 +156,23 @@ module Stripe
     end
 
     def stripe_metadata
-      @stripe_metadata ||= {
+      @stripe_metadata ||= base_stripe_metadata.merge(organization_metadata)
+    end
+
+    def base_stripe_metadata
+      {
         user_locale: I18n.locale,
         shop_id: shop.id,
         user_id: user.id,
         products: cart.to_json,
         account_id: account.id
       }
+    end
+
+    def organization_metadata
+      return { organization_id: user.organization_id } if user.organization_owner?
+
+      {}
     end
 
     def products

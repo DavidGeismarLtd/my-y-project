@@ -198,6 +198,11 @@ fr:
       organization: Organisation
       organization_owner: Propriétaire du compte
     organization:
+      organization_owner: Responsable
+      grouped_organization_credits: Crédits disponibles
+      collaborators: Collaborateurs
+      training_budget_transactions: Transactions (Budget)
+      training_budget_total: Total Budget
       collaborators_count: Nombre de collaborateurs
       payment_transactions: Achats
       registrations: Inscriptions
