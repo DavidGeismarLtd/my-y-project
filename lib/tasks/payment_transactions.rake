@@ -1,11 +1,19 @@
 namespace :payment_transactions do
-
   desc 'regenerate_invoices'
   task :regenerate_invoices, %i[account_name] => [:environment] do |_task, args|
     account = Account.find_by_name(args[:account_name])
     RegenerateInvoicesForAccountJob.perform_later(
       account.id
     )
+  end
+
+  desc 'Add locale to payment transactions'
+  task add_locale: :environment do
+    PaymentTransaction.find_each do |pt|
+      if pt.stripe_checkout_session['metadata'].try(:[], 'user_locale')
+        pt.update(locale: pt.stripe_checkout_session['metadata']['user_locale'])
+      end
+    end
   end
   desc 'fix payment transaction without users'
   # after this we can just delete the remaining payment_transactions

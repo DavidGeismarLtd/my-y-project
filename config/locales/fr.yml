@@ -1273,6 +1273,10 @@ fr:
       optional: Optionnel
       max_chars: Max. %{max} caractères
   admin:
+    payment_transactions:
+      regenerate_invoice:
+        cta: Regénérer la facture
+        success: La facture est en cours de regénération, veuillez revenir dans quelque secondes pour la télécharger
     actions:
       administer: Administrer
     select_version_language: Sélectionner la langue de traduction

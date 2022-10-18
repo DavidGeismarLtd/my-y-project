@@ -20,13 +20,21 @@ class InvoiceCreationService < ApplicationService
   end
 
   def call
-    create_invoice
-    create_invoice_items
-    PdfCreationService.call(invoice, 'invoices/show.html.erb')
-    OrderFulfillmentMailer.with(invoice: invoice).confirm.deliver
+    Mobility.with_locale transaction_locale do
+      payment_transaction.invoice&.destroy!
+      create_invoice
+      create_invoice_items
+      MoneyRails.default_currency = shop&.currency || 'EUR'
+      PdfCreationService.call(invoice, 'invoices/show.html.erb')
+      OrderFulfillmentMailer.with(invoice: invoice).confirm.deliver
+    end
   end
 
   private
+
+  def transaction_locale
+    payment_transaction.stripe_checkout_session['metadata'].try(:[], 'user_locale') || account.default_locale
+  end
 
   def create_invoice
     # for address get_stripe customer
@@ -61,13 +69,21 @@ class InvoiceCreationService < ApplicationService
       to_line_1: stripe_customer['address']['line1'],
       to_line_2: stripe_customer['address']['line2'],
       to_postal_code: stripe_customer['address']['postal_code'],
-      to_tax_number: stripe_checkout_session['customer_details']['tax_ids']&.first.try(:[], 'value'),
+      to_tax_number: to_tax_number,
       total_without_tax_cents: payment_transaction.total_without_tax_cents,
       total_with_tax_cents: payment_transaction.total_with_tax_cents,
       total_tax_cents: payment_transaction.total_tax_cents,
       total_discount_cents: payment_transaction.total_discount_cents,
       currency: stripe_checkout_session['currency']
     }
+  end
+
+  def to_tax_number
+    @to_tax_number ||= if user.organization_owner?
+                         user.organization.tax_number
+                       else
+                         user.tax_number
+                       end
   end
 
   def stripe_customer

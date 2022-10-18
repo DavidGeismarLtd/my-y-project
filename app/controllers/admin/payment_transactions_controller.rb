@@ -8,6 +8,16 @@ module Admin
     #   send_foo_updated_email(requested_resource)
     # end
 
+    def regenerate_invoice
+      InvoiceCreationJob.perform_later(
+        current_tenant.stripe_account['id'],
+        params[:payment_transaction_id]
+      )
+      redirect_to(
+        admin_payment_transaction_path(params[:payment_transaction_id]),
+        notice: I18n.t('admin.payment_transactions.regenerate_invoice.success')
+      )
+    end
     # def create
     #   resource = resource_class.new(resource_params)
     #   authorize_resource(resource)

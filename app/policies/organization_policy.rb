@@ -10,6 +10,10 @@ class OrganizationPolicy < EnterpriseFeaturesPolicy
     is_account_manager? || is_super_admin?
   end
 
+  def update?
+    super() || @user.admin?
+  end
+
   def index?
     super() && @user.admin?
   end
