@@ -9,8 +9,7 @@ module Admin
     # end
 
     def regenerate_invoice
-      InvoiceCreationJob.perform_later(
-        current_tenant.stripe_account['id'],
+      UpdateInvoiceJob.perform_later(
         params[:payment_transaction_id]
       )
       redirect_to(

@@ -74,7 +74,6 @@ class OrderFulfillment < ApplicationService
 
   def create_invoice!
     InvoiceCreationJob.perform_later(
-      user.account.stripe_account['id'],
       payment_transaction.id
     )
   end

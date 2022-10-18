@@ -1,21 +1,18 @@
 class InvoiceCreationService < ApplicationService
-  include StripeSupport
   attr_accessor(
     :checkout_session,
     :shop,
-    :stripe_connected_account_id,
     :user,
     :account,
     :payment_transaction
   )
 
-  def initialize(stripe_connected_account_id, payment_transaction_id)
+  def initialize(payment_transaction_id)
     self.payment_transaction = PaymentTransaction.find(payment_transaction_id)
     self.checkout_session = payment_transaction.stripe_checkout_session
     self.user = payment_transaction.user
     self.account = payment_transaction.account
     self.shop = payment_transaction.shop
-    self.stripe_connected_account_id = stripe_connected_account_id
     super()
   end
 
@@ -95,13 +92,6 @@ class InvoiceCreationService < ApplicationService
 
   def stripe_checkout_session
     @stripe_checkout_session ||= @payment_transaction.stripe_checkout_session
-  end
-
-  def stripe_connected_account_header
-    {
-      stripe_account: stripe_connected_account_id,
-      api_key: stripe_platform_secret_key(account, payment_mode)
-    }
   end
 
   def create_invoice_items
