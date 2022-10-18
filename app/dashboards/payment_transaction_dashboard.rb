@@ -32,7 +32,6 @@ class PaymentTransactionDashboard < Administrate::BaseDashboard
       decimals: 2
     ),
     invoice: Field::HasOne,
-    locale: Field::String,
     created_at: Field::DateTime
   }.freeze
 
