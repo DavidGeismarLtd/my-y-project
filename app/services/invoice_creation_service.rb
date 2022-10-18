@@ -20,14 +20,13 @@ class InvoiceCreationService < ApplicationService
   end
 
   def call
-    Mobility.with_locale transaction_locale do
-      payment_transaction.invoice&.destroy!
-      create_invoice
-      create_invoice_items
-      MoneyRails.default_currency = shop&.currency || 'EUR'
-      PdfCreationService.call(invoice, 'invoices/show.html.erb')
-      OrderFulfillmentMailer.with(invoice: invoice).confirm.deliver
-    end
+    I18n.locale = transaction_locale
+    payment_transaction.invoice&.destroy!
+    create_invoice
+    create_invoice_items
+    MoneyRails.default_currency = shop&.currency || 'EUR'
+    PdfCreationService.call(invoice, 'invoices/show.html.erb')
+    OrderFulfillmentMailer.with(invoice: invoice).confirm.deliver
   end
 
   private
