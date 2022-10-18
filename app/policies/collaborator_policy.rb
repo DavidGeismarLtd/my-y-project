@@ -2,6 +2,6 @@
 
 class CollaboratorPolicy < EnterpriseFeaturesPolicy
   def create?
-    enterprise_features_activated_for_tenant && user_admin_or_owns_organization?
+    super() && (@user.admin? || @user.organization_owner?)
   end
 end
