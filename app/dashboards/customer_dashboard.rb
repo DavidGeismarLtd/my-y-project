@@ -16,6 +16,7 @@ class CustomerDashboard < Administrate::BaseDashboard
     first_name: Field::String,
     last_name: Field::String,
     encrypted_password: Field::String,
+    tax_number: Field::String,
     reset_password_token: Field::String,
     reset_password_sent_at: Field::DateTime,
     remember_created_at: Field::DateTime,
@@ -43,6 +44,7 @@ class CustomerDashboard < Administrate::BaseDashboard
     lms_email
     first_name
     last_name
+    tax_number
     reset_password_sent_at
     remember_created_at
     created_at
@@ -57,6 +59,7 @@ class CustomerDashboard < Administrate::BaseDashboard
     email
     first_name
     last_name
+    tax_number
   ].freeze
 
   # COLLECTION_FILTERS

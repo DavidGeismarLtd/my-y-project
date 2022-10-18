@@ -20,6 +20,8 @@ class OrderFulfillment < ApplicationService
   def call
     I18n.locale = user_locale
 
+    update_tax_number if tax_number.present?
+
     create_invoice! if user.account.billing_detail.send_invoice_after_checkout
 
     refund_partially_application_fee! if total_discount.positive?
@@ -28,6 +30,18 @@ class OrderFulfillment < ApplicationService
   end
 
   private
+
+  def update_tax_number
+    if user.organization_owner?
+      user.organization.update(tax_number: tax_number)
+    else
+      user.update(tax_number: tax_number)
+    end
+  end
+
+  def tax_number
+    @tax_number ||= payment_transaction.stripe_checkout_session['customer_details']['tax_ids']&.first.try(:[], 'value')
+  end
 
   def refund_partially_application_fee!
     ApplicationFeeRefundService.call(payment_transaction: payment_transaction)

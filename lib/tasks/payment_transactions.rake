@@ -1,5 +1,4 @@
 namespace :payment_transactions do
-
   desc 'regenerate_invoices'
   task :regenerate_invoices, %i[account_name] => [:environment] do |_task, args|
     account = Account.find_by_name(args[:account_name])
@@ -7,6 +6,7 @@ namespace :payment_transactions do
       account.id
     )
   end
+  
   desc 'fix payment transaction without users'
   # after this we can just delete the remaining payment_transactions
   task fix_payment_transactions_without_users: :environment do

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_10_13_103841) do
+ActiveRecord::Schema.define(version: 2022_10_17_184805) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -436,6 +436,7 @@ ActiveRecord::Schema.define(version: 2022_10_13_103841) do
     t.boolean "allow_buy_budget", default: false
     t.boolean "enable_collaborator_upload", default: false
     t.string "management_mode", default: "buy"
+    t.string "tax_number"
     t.index ["account_id"], name: "index_organizations_on_account_id"
     t.index ["organization_owner_id"], name: "index_organizations_on_organization_owner_id"
   end
@@ -503,6 +504,7 @@ ActiveRecord::Schema.define(version: 2022_10_13_103841) do
     t.integer "total_tax_cents", default: 0, null: false
     t.integer "total_with_tax_and_discount_cents", default: 0, null: false
     t.bigint "organization_id"
+    t.string "locale"
     t.index ["account_id"], name: "index_payment_transactions_on_account_id"
     t.index ["organization_id"], name: "index_payment_transactions_on_organization_id"
     t.index ["shop_id"], name: "index_payment_transactions_on_shop_id"
@@ -798,6 +800,7 @@ ActiveRecord::Schema.define(version: 2022_10_13_103841) do
     t.jsonb "lms_data", default: "{}", null: false
     t.string "title"
     t.string "stripe_test_id"
+    t.string "tax_number"
     t.index ["account_id"], name: "index_users_on_account_id"
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["email", "account_id"], name: "index_users_on_email_and_account_id", unique: true

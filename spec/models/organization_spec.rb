@@ -11,6 +11,7 @@
 #  message                                :text
 #  name                                   :string
 #  phone                                  :string
+#  tax_number                             :string
 #  created_at                             :datetime         not null
 #  updated_at                             :datetime         not null
 #  account_id                             :bigint

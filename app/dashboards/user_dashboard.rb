@@ -17,6 +17,7 @@ class UserDashboard < Administrate::BaseDashboard
     lms_email: Field::String,
     first_name: Field::String,
     last_name: Field::String,
+    tax_number: Field::String,
     encrypted_password: Field::String,
     reset_password_token: Field::String,
     reset_password_sent_at: Field::DateTime,
@@ -49,6 +50,7 @@ class UserDashboard < Administrate::BaseDashboard
     lms_email
     first_name
     last_name
+    tax_number
     reset_password_sent_at
     remember_created_at
     created_at
@@ -61,6 +63,7 @@ class UserDashboard < Administrate::BaseDashboard
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
     email
+    tax_number
     first_name
     last_name
   ].freeze

@@ -16,6 +16,7 @@ class OrganizationDashboard < Administrate::BaseDashboard
       searchable: true,
       searchable_fields: ['email']
     ),
+    tax_number: Field::String,
     training_budget_total: Field::Number,
     collaborators_count: Field::Number,
     organization_collaborators: Field::HasMany,
@@ -50,6 +51,7 @@ class OrganizationDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
     name
+    tax_number
     phone
     management_mode
     allow_buy_budget
@@ -70,6 +72,7 @@ class OrganizationDashboard < Administrate::BaseDashboard
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
     name
+    tax_number
     phone
     management_mode
     allow_buy_budget

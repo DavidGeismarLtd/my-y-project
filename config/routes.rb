@@ -53,7 +53,9 @@ Rails.application.routes.draw do
     resources :registrations, except: [:index, :edit, :update]
     root to: 'customers#index'
     resources :customers, except: [:new, :create, :index, :destroy]
-    resources :payment_transactions, except: [:create, :new, :destroy]
+    resources :payment_transactions, except: [:create, :new, :destroy] do
+      get 'regenerate_invoice', action: :regenerate_invoice
+    end
     resources :registrations, except: [:create, :new, :destroy, :update]
     resources :billing_details, except: [:create, :new, :destroy]
     resources :managers

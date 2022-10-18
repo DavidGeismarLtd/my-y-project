@@ -1121,6 +1121,10 @@ en:
       optional: Optional
       max_chars: Max. %{max} characters
   admin:
+    payment_transactions:
+      regenerate_invoice:
+        cta: Regenerate invoice
+        success: Invoice is regenerating, come back in a few seconds to download it again
     actions:
       administer: Administer
     select_version_language: Select version language
