@@ -702,6 +702,13 @@ en:
   callback_form_submission:
     success: Your message was successfully sent, we will come back to you shortly
   views:
+    registration:
+      granted_on: Inscrit le
+    collaborator_modal:
+      registrations: Inscriptions
+    collaborator_details:
+      registered_on: Crée le
+      email: Email
     select_account:
       select_account_type: Please select the type of account you wish to create
       individual_account:

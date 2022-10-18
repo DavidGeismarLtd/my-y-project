@@ -15,13 +15,7 @@ class OrganizationOwnerDashboard < Administrate::BaseDashboard
     organization: Field::HasOne,
     first_name: Field::String,
     last_name: Field::String,
-    encrypted_password: Field::String,
-    reset_password_token: Field::String,
-    reset_password_sent_at: Field::DateTime,
-    remember_created_at: Field::DateTime,
-    created_at: Field::DateTime,
-    updated_at: Field::DateTime,
-    invitation_sent_at: Field::DateTime
+    created_at: Field::DateTime
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -37,11 +31,7 @@ class OrganizationOwnerDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
     email
-    reset_password_sent_at
-    remember_created_at
     created_at
-    updated_at
-    invitation_sent_at
   ].freeze
 
   # FORM_ATTRIBUTES

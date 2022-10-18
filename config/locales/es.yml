@@ -791,6 +791,13 @@ es:
   callback_form_submission:
     success: Su mensaje fue enviado con éxito, le responderemos a la brevedad.
   views:
+    registration:
+      granted_on: Inscrit le
+    collaborator_modal:
+      registrations: Inscriptions
+    collaborator_details:
+      registered_on: Crée le
+      email: Email
     select_account:
       select_account_type: Por favor elige el tipo de cuenta que deseas crear
       individual_account:

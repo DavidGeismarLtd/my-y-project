@@ -17,14 +17,8 @@ class UserDashboard < Administrate::BaseDashboard
     lms_email: Field::String,
     first_name: Field::String,
     last_name: Field::String,
-    tax_number: Field::String,
-    encrypted_password: Field::String,
-    reset_password_token: Field::String,
-    reset_password_sent_at: Field::DateTime,
-    remember_created_at: Field::DateTime,
-    created_at: Field::DateTime,
-    updated_at: Field::DateTime,
-    invitation_sent_at: Field::DateTime
+    tax_number: Field::String,    
+    created_at: Field::DateTime
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -51,11 +45,7 @@ class UserDashboard < Administrate::BaseDashboard
     first_name
     last_name
     tax_number
-    reset_password_sent_at
-    remember_created_at
     created_at
-    updated_at
-    invitation_sent_at
   ].freeze
 
   # FORM_ATTRIBUTES
