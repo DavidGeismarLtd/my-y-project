@@ -44,7 +44,6 @@ module Organizations
 
     def create_collaborator!
       if collaborator_in_organization?
-
         raise ExistingCollabatorError,
               "#{raw_data[:email]} already present in #{organization.name}"
       end

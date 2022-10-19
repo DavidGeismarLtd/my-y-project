@@ -58,7 +58,7 @@ class CollaboratorsController < ApplicationController
   def add_collaborator_to_organization!
     Organizations::CreateCollaboratorService.call(
       organization,
-      collaborator_params
+      collaborator_params.to_h
     )
   end
 
