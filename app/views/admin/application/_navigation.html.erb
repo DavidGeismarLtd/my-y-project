@@ -16,7 +16,7 @@ as defined by the routes in the `admin/` namespace
 <nav class="navigation" role="navigation">
   <%= link_to(t("administrate.navigation.back_to_app"), root_url, class: "button button--alt mb-1") if defined?(root_url) %>
   <%= link_to(t('admin.logout'), destroy_user_session_path, method: :delete, class: "button button--alt mb-1") %>
-  <% if @current_account.name == "Demo" %>
+  <% if %w(Demo cmacgm).include?(@current_account.name) %>
     <%= link_to(
         t('admin.import_cta'),
         import_360_admin_programs_path,
