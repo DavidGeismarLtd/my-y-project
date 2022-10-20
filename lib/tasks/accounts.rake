@@ -104,11 +104,12 @@ namespace :accounts do
     end
   end
 
-  task :create_account, %i[subdomain account_owner_email default_language] => [:environment] do |_task, args|
+  task :create_account, %i[subdomain account_owner_email default_language currency] => [:environment] do |_task, args|
     AccountCreationService.new(
       args[:subdomain],
       args[:account_owner_email],
-      args[:default_language]
+      args[:default_language],
+      args[:currency]
     ).perform
   end
 
