@@ -87,6 +87,12 @@ class User < ApplicationRecord
     "#{first_name} #{last_name}"
   end
 
+  def registrations_for_organization(organization)
+    registrations.where(
+      organization_id: organization.id
+    )
+  end
+
   def self.from_omniauth(auth)
     where(provider: auth.provider, uid: auth.uid).first_or_create do |user|
       user.email = auth.info.email

@@ -12,9 +12,7 @@
       <div class="px-6">
         <div class="w-full">
           <%= render 'organizations/tabs/collaborator_details', collaborator: collaborator %>
-          <% if collaborator.registrations.present? %>
-            <%= render 'organizations/tabs/registrations_table', registrations: collaborator.registrations %>
-          <% end %>
+          <%= render('organizations/tabs/registrations_table', registrations: registrations) if registrations.present? %>
         </div>
       </div>
     </div>

@@ -18,6 +18,8 @@
     </tbody>
   </table>
 </div>
-<% organization.users.each do |collaborator| %>
-  <%= render 'organizations/tabs/collaborator_modal', collaborator: collaborator %>
+<% organization.users.limit(2).each do |collaborator| %>
+  <% binding.pry %>
+  <%= render 'organizations/tabs/collaborator_modal', collaborator: collaborator, registrations: collaborator.registrations_for_organization(organization) %>
+  <% binding.pry %>
 <% end %>
