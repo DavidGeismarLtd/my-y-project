@@ -90,7 +90,7 @@ class OrganizationsController < ApplicationController
 
   def organization
     @organization ||= Organization.includes(
-      :registrations
+      users: :registrations
     ).find(params[:id] || params[:organization_id])
   end
 
