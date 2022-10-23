@@ -350,7 +350,7 @@ git push staging staging:master
 
 ## Adding enterprise features to an account
 
-bundle exec rake app_options:add_enterprise_features\["prestashop"\]
+bundle exec rake app_options:add_enterprise_features\["cmacgm"\]
 
 # COMMISSIONS
 

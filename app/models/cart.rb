@@ -6,7 +6,7 @@ class Cart
     @cart_items || []
   end
 
-  def cart_items_attributes=(attributes)
+  def cart_items_attributes=(attributes = [])
     @cart_items ||= []
     if attributes.is_a?(Array)
       attributes.each do |cart_item_params|

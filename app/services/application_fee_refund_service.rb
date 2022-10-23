@@ -1,4 +1,5 @@
 class ApplicationFeeRefundService < ApplicationService
+  class UndefinedApplicationFeeIdError < StandardError; end
   include StripeSupport
   attr_accessor :payment_transaction
 
@@ -18,6 +19,8 @@ class ApplicationFeeRefundService < ApplicationService
       stripe_data: stripe_application_fee_refund,
       payment_transaction: payment_transaction
     )
+  rescue UndefinedApplicationFeeIdError => e
+    Sentry.capture(e)
   end
 
   def stripe_application_fee_refund
@@ -84,7 +87,18 @@ class ApplicationFeeRefundService < ApplicationService
     @stripe_charge_data ||= payment_transaction.stripe_payment_intent['charges']['data'].first
   end
 
+  def payment_intent_id
+    @payment_intent_id ||= payment_transaction.stripe_payment_intent['id']
+  end
+
   def stripe_application_fee_id
+    return @stripe_application_fee_id if @stripe_application_fee_id
+
     @stripe_application_fee_id ||= stripe_charge_data['application_fee']
+
+    return @stripe_application_fee_id unless @stripe_application_fee_id.blank?
+
+    raise UndefinedApplicationFeeIdError,
+          "Stripe fails to provide application_fee_id for payment intent #{payment_intent_id}, cannot perform partial refund"
   end
 end
