@@ -54,18 +54,6 @@ class OrganizationsController < ApplicationController
     @valid_credits = organization.valid_credits
   end
 
-  def left_outer_join_product_on_organization_credit
-    product_table = Product.arel_table
-    Arel::Nodes::OuterJoin.new(
-      product_table,
-      product_table.create_on(
-        product_table[:id].eq(OrganizationCredit.arel_table[:product_id]).and(
-          product_table[:publication_status].eq('published')
-        )
-      )
-    )
-  end
-
   def add_budget
     authorize(organization)
     redirect_to_stripe_checkout

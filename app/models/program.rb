@@ -70,6 +70,9 @@ class Program < ApplicationRecord
     future_end_date.includes(%i[program arguments])
   }, class_name: 'Session'
 
+  has_many :available_sessions_with_future_end_date, lambda {
+    future_end_date.available_seats
+  }, class_name: 'Session'
   validates_numericality_of :duration_in_hours, greater_than_or_equal_to: 0, allow_blank: true
   validates_numericality_of :duration_in_minutes, greater_than_or_equal_to: 0, less_than_or_equal_to: 60,
                                                   alow_blank: true
