@@ -19,7 +19,7 @@ module Organizations
     )
       self.organization = Organization.find(organization_id)
       self.organization_owner = User.find(organization_owner_id)
-      self.collaborators = Collaborator.where(id: collaborator_ids)
+      self.collaborators = User.where(id: collaborator_ids)
       self.product = Product.find(product_id)
       self.learning_item = GlobalID::Locator.locate(learning_item_global_id)
       self.locale = locale

@@ -72,7 +72,7 @@ module Organizations
     end
 
     def collaborator
-      @collaborator ||= Collaborator.find(params[:collaborator_id])
+      @collaborator ||= User.find(params[:collaborator_id])
     end
 
     def expected_credit_expenditure_count

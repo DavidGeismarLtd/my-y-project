@@ -1,7 +1,7 @@
 <% i18n_scope = %i[views organizations show tab collaborators table] %>
 <tr>
   <td class="px-6 py-4 whitespace-nowrap">
-    <div class="flex items-center">
+    <div class="flex items-center open-modal cursor-pointer" data-target-id="collaborator-modal-<%= collaborator.id %>">
       <div class="flex-shrink-0 h-10 w-10">
         <%= avatar(collaborator, "h-10 w-10 rounded-full") %>
       </div>

@@ -10,6 +10,12 @@ module Lms
     end
 
     def find_on_360
+      raise 'no email or lms_email provided' if email.nil? && lms_email.nil?
+
+      if lms_email.nil?
+        self.lms_email = email
+        save(validate: false)
+      end
       response = lms_client.get_user(lms_email)
       update(
         learning_360_id: response&._id

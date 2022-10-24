@@ -25,8 +25,7 @@
 class Organization < ApplicationRecord
   validates_uniqueness_of :name, allow_blank: false
   validate :enable_buy_budget_if_budget_mode
-  belongs_to :organization_owner, foreign_key: :organization_owner_id, class_name: 'OrganizationOwner',
-                                  optional: true
+  has_one :organization_owner, class_name: 'OrganizationOwner', dependent: :destroy
   has_many :organization_managers
   has_many :organization_credits
   has_many :organizations_users
@@ -87,7 +86,7 @@ class Organization < ApplicationRecord
       valid_credit_for_product_count ||= valid_credits_for(product).count
       return valid_credit_for_product_count.positive?
     end
-    return training_budget_total_cents >= product.price_cents if management_mode_budget?
+    return training_budget_total_cents >= product.price_without_tax_cents if management_mode_budget?
 
     raise 'unidentified management mode for organization'
   end

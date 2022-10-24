@@ -1,0 +1,30 @@
+<tr>
+  <table class="min-w-full divide-y divide-gray-300 border-t">
+    <tbody class="divide-y divide-gray-200 bg-white">
+      <tr>
+          <td class="whitespace-nowrap px-5 py-4 text-sm font-medium text-gray-900">
+            <div class="min-w-0 flex-1 flex items-center">
+              <div class="flex-shrink-0">
+                <%= image_tag(
+                 registration.product.decorate.image_cover_url_with_fallbacks(
+                   height: 256,
+                   quality: 'auto',
+                   crop: 'scale'
+                 ), class: "h-12 w-12 rounded group-hover:opacity-75") %>
+              </div>
+              <div class="min-w-0 flex-1 flex items-center">
+                <div class="min-w-0 flex-1 px-4 md:grid md:grid-cols-1">
+                  <p class="text-base font-medium bg-primary-as-text truncate">
+                    <%= registration.learning_item.yunoo_title %>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </td>
+          <td class="whitespace-nowrap px-5 py-4 text-sm text-right text-gray-500">
+              <%= I18n.t('views.registration.granted_on') %> <%= registration.created_at.strftime('%Y-%m-%d') %>
+          </td>
+      </tr>
+    </tbody>
+  </table>
+</tr>

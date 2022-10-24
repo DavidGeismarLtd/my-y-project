@@ -850,6 +850,13 @@ fr:
   callback_form_submission:
     success: 'Votre message a bien été envoyé à notre équipe, nous reviendrons vers vous rapidement'
   views:
+    registration:
+      granted_on: Inscrit le
+    collaborator_modal:
+      registrations: Inscriptions
+    collaborator_details:
+      registered_on: Crée le
+      email: Email
     layouts:
       organizations:
         recap_table:

@@ -1,0 +1,28 @@
+<% i18n_scope = 'views.search' %>
+<label for="desktop-search-candidate" class="sr-only">
+  <%= I18n.t('label', scope: i18n_scope) %>
+</label>
+<div class="flex rounded-md shadow-sm">
+  <%= content_tag(
+    :div,
+    data: {
+      controller: 'search',
+      search_target_id_value: 'collaborators-tab-table'
+    },
+    class: 'hidden md:block relative flex-grow focus-within:z-10') do %>
+      <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+        <%= svg_icon name: 'search', classes: "h-5 w-5 text-gray-400" %>
+      </div>
+      <%= text_field_tag(
+        'desktop-search-candidate',
+        nil,
+        id: 'desktop-search-candidate',
+        class: 'p-2 border focus:ring-indigo-500 focus:border-indigo-500 w-full rounded-none rounded-l-md pl-10 sm:text-sm border-gray-300',
+        placeholder: I18n.t('collaborators.placeholder', scope: i18n_scope),
+        data: {
+          action: 'input->search#filter',
+          search_target: 'query'
+        }
+      ) %>
+  <% end %>
+</div>
