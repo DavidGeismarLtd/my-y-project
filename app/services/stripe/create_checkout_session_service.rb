@@ -86,7 +86,7 @@ module Stripe
     end
 
     def payment_method_types
-      return %w[card sepa_debit] if shop.currency.downcase == 'eur'
+      return %w[card] if shop.currency.downcase == 'eur'
 
       %w[card]
     end
