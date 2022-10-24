@@ -18,6 +18,7 @@ class OrganizationDashboard < Administrate::BaseDashboard
     ),
     training_budget_total: Field::Number,
     collaborators_count: Field::Number,
+    tax_number: Field::String,
     organization_collaborators: Field::HasMany,
     grouped_organization_credits: GroupedOrganizationCreditsField,
     training_budget_transactions: HasManyWithLinkToField,
