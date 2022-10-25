@@ -1024,7 +1024,7 @@ en:
         access_course: Access course
         session_selectable_cta: OPEN SESSIONS
         callback_cta: Request details
-        description: In a few words
+        description: In summary
         prerequisites: Prerequisites
         goals: Goals
         view_more_course_modules: View more
