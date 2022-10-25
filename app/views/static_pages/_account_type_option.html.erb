@@ -2,9 +2,9 @@
   <div class="cursor-pointer border-b-4 border-black pb-8 flex justify-between">
     <div>
       <h2 class='mt-4 text-xl md:text-2xl'><%= title %></h2>
-      <p class='text-sm text-gray-500 mt-2' <%= data_editables editable if editable %>>
+      <div class='text-sm text-gray-500 mt-2' <%= data_editables editable if editable %>>
         <%= sanitize description %>
-      </p>
+      </div>
     </div>
     <div class='text-xl md:text-2xl mt-4'>
       <i class="fas fa-arrow-right"></i>
@@ -15,9 +15,9 @@
     <div class="cursor-pointer border-b-4 border-black pb-8 flex justify-between">
       <div>
         <h2 class='mt-4 text-xl md:text-2xl'><%= title %></h2>
-        <p class='text-sm text-gray-500 mt-2' <%= data_editables editable if editable %>>
+        <div class='text-sm text-gray-500 mt-2'>
           <%= sanitize description %>
-        </p>
+        </div>
       </div>
       <div class='text-xl md:text-2xl mt-4'>
         <i class="fas fa-arrow-right"></i>
