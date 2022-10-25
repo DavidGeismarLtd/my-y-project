@@ -1,14 +1,27 @@
-<% description = nil unless local_assigns[:description] %>
-<div class="cursor-pointer border-b-4 border-black pb-8 flex justify-between">
-  <div>
-    <h2 class='mt-4 text-xl md:text-2xl'><%= title %></h2>
-    <% if description.present? %>
-      <p class='text-sm text-gray-500 mt-2'>
-        <%= raw description %>
+<% if current_user&.admin? %>
+  <div class="cursor-pointer border-b-4 border-black pb-8 flex justify-between">
+    <div>
+      <h2 class='mt-4 text-xl md:text-2xl'><%= title %></h2>
+      <p class='text-sm text-gray-500 mt-2' <%= data_editables editable if editable %>>
+        <%= sanitize description %>
       </p>
-    <% end %>
+    </div>
+    <div class='text-xl md:text-2xl mt-4'>
+      <i class="fas fa-arrow-right"></i>
+    </div>
   </div>
-  <div class='text-xl md:text-2xl mt-4'>
-    <i class="fas fa-arrow-right"></i>
-  </div>
-</div>
+<% else %>
+  <%= link_to(link, class: 'hover:bg-gray-100') do %>
+    <div class="cursor-pointer border-b-4 border-black pb-8 flex justify-between">
+      <div>
+        <h2 class='mt-4 text-xl md:text-2xl'><%= title %></h2>
+        <p class='text-sm text-gray-500 mt-2' <%= data_editables editable if editable %>>
+          <%= sanitize description %>
+        </p>
+      </div>
+      <div class='text-xl md:text-2xl mt-4'>
+        <i class="fas fa-arrow-right"></i>
+      </div>
+    </div>
+  <% end %>
+<% end %>

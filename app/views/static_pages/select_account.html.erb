@@ -2,15 +2,32 @@
 <div class="h-full">
   <div class="flex flex-col mx-auto w-full lg:max-w-2xl py-12 md:py-24 px-2 md:px-0">
     <h1 class='text-2xl md:text-3xl text-center mb-2 md:mb-8'><%= I18n.t('views.select_account.select_account_type') %></h1>
-    <% account_types_options.each do |option| %>
-      <%= link_to(option.last, class: 'hover:bg-gray-100') do %>
-          <%= render(
-              'account_type_option',
-              title: I18n.t("views.select_account.#{option.first}.title"),
-              description: I18n.t("views.select_account.#{option.first}.description")
-            ) %>
-      <% end %>
-    <% end %>
+    <!-- individal account -->
+    <%= render(
+      'account_type_option',
+      title: I18n.t("views.select_account.individual_account.title"),
+      description: editables["individual_account_description"].value,
+      link: new_user_registration_path(checkout_type: params[:checkout_type]),
+      editable: editables["individual_account_description"]
+    ) %>
+
+    <!-- team account -->
+    <%= render(
+      'account_type_option',
+      title: I18n.t("views.select_account.team_account.title"),
+      description: editables["team_account_description"].value,
+      link: new_organization_path(checkout_type: params[:checkout_type]),
+      editable: editables["team_account_description"]
+    ) %>
+
+    <!-- already have account -->
+    <%= render(
+      'account_type_option',
+      title: I18n.t("views.select_account.already_have_account.title"),
+      description: I18n.t("views.select_account.already_have_account.description"),
+      link: new_session_path(resource_name),
+      editable: false
+    ) %>
   </div>
 
 </div>
