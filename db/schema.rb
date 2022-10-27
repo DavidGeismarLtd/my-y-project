@@ -382,6 +382,13 @@ ActiveRecord::Schema.define(version: 2022_11_16_155332) do
     t.index ["skill_id"], name: "index_learning_items_skills_on_skill_id"
   end
 
+  create_table "learning_paths", force: :cascade do |t|
+    t.jsonb "lms_data", default: "{}", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["lms_data"], name: "index_learning_paths_on_lms_data", using: :gin
+  end
+
   create_table "mobility_string_translations", force: :cascade do |t|
     t.string "locale", null: false
     t.string "key", null: false
