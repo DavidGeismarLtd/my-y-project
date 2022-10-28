@@ -24,15 +24,15 @@ module Organizations
     def call
       products_learning_items.each do |product_learning_item|
         create_organization_credits(
-          product_learning_item[:quantity],
-          product_learning_item[:product_id]
+          product_learning_item[:product_id],
+          product_learning_item[:quantity]
         )
       end
     end
 
     private
 
-    def create_organization_credits(quantity, product_id)
+    def create_organization_credits(product_id, quantity = 1)
       OrganizationCredit.insert_all(
         credits_params(
           product_id,

@@ -576,6 +576,10 @@ fr:
           attributes:
             email:
               already_confirmed: Votre email est déjà été confirmé, vous pouvez vous connectez
+        organization_owner:
+          attributes:
+            email:
+              already_confirmed: Votre email est déjà été confirmé, vous pouvez vous connectez
         registration:
           attributes:
             user_id:

@@ -423,6 +423,10 @@ pl:
           attributes:
             email:
               not_found: Email nie znaleziony
+        organization_owner:
+          attributes:
+            email:
+              already_confirmed: Twój email został już potwierdzony, możesz się zalogować.
         customer:
           attributes:
             email:

@@ -428,6 +428,10 @@ it:
           attributes:
             email:
               not_found: E-mail non trovata
+        organization_owner:
+          attributes:
+            email:
+              already_confirmed: La tua email è già stata confermata, puoi accedere.
         customer:
           attributes:
             email:

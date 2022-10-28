@@ -490,6 +490,10 @@ en:
           attributes:
             email:
               not_found: Email not found
+        organization_owner:
+          attributes:
+            email:
+              already_confirmed: Your email has already been confirmed, you can log in.
         customer:
           attributes:
             email:
