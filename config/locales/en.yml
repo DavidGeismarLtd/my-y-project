@@ -880,7 +880,7 @@ en:
       important_informations: Important
       enterprise_space: Access Dashboard
       about_training: You will follow your course on our e-learning platform. You can connect to your e-learning space by using your login and password that were sent to you by email, or
-        directly by clicking on the button "Pedagogical space" on your navigation panel.
+        directly by clicking on the button "My trainings" on your navigation panel.
       support: Support
       support_details: If you have any issues with your training, you can contact us via our <a href=%{contact_page_path}>contact page<a/>.
     cart:
@@ -895,8 +895,8 @@ en:
         empty_cart: Your cart is empty. Keep shopping to find a course!
         continue_sales: Keep shopping
         alert:
-          added_successfully: '%{item_name} successfully added to basket'
-          removed_successfully: '%{item_name} successfully removed from basket'
+          added_successfully: '%{item_name} successfully added to cart'
+          removed_successfully: '%{item_name} successfully removed from cart'
     header:
       search_input:
         placeholder: Search for courses
