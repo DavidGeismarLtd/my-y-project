@@ -40,10 +40,6 @@
 #  fk_rails_...  (stripe_revokation_event_id => stripe_events.id)
 #  fk_rails_...  (user_id => users.id)
 #
-# TODO question for Ben
-# should registration belongs_to organization_user
-# or is it ok to have belongs_to user
-# + belongs to organization
 class Registration < ApplicationRecord
   include Learnable
   acts_as_tenant(:account)

@@ -4,7 +4,6 @@
 #
 #  id                                :bigint           not null, primary key
 #  application_fee_amount            :integer
-#  locale                            :string
 #  stripe_checkout_session           :jsonb            not null
 #  stripe_payment_intent             :jsonb
 #  total_discount_cents              :integer          default(0), not null

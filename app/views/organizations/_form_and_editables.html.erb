@@ -37,22 +37,25 @@
     <h3 class="text-2xl font-medium text-color-primary">
       <%= I18n.t('views.organizations.new.title') %>
     </h3>
-    <div class="hidden md:block mt-6 text-base text-color-primary max-w-3xl">
-      <%= raw I18n.t("views.select_account.team_account.description") %></div>
+    <div class="hidden md:block mt-6 text-base text-color-primary max-w-3xl" <%= data_editables editables['description']  %>>
+      <%= sanitize editables['description'].value %></div>
     <dl class="mt-8 space-y-6">
-      <dd class="flex text-base text-color-primary flex items-center">
-        <!-- Heroicon name: outline/phone -->
-        <i class="fas fa-phone text-color-primary text-3xl"></i>
-        <div class="ml-3 text-color-primary" <%= data_editables editables['phone_number'] %>>
-          <%= sanitize editables['phone_number'].value %></div>
-      </dd>
-      <dd class="flex text-base text-color-primary flex items-center">
-        <!-- Heroicon name: outline/mail -->
-        <i class="fas fa-envelope-square text-3xl text-color-primary"></i>
-        <div class="ml-3 text-color-primary" <%= data_editables editables['email'] %>>
-          <%= sanitize editables['email'].value %>
-        </div>
-      </dd>
+      <% if current_tenant.support_phone_number %>
+        <dt><span class="sr-only">Phone number</span></dt>
+        <dd class="flex text-base text-color-primary flex items-center">
+          <!-- Heroicon name: outline/phone -->
+          <i class="fas fa-phone text-color-primary text-3xl"></i>
+          <div class="ml-3 text-color-primary"><%= current_tenant.support_phone_number %></div>
+        </dd>
+      <% end %>
+      <% if current_tenant.support_email %>
+        <dt><span class="sr-only text-color-primary">Email</span></dt>
+        <dd class="flex text-base text-color-primary flex items-center">
+          <!-- Heroicon name: outline/mail -->
+          <i class="fas fa-envelope-square text-3xl text-color-primary"></i>
+          <div class="ml-3 text-color-primary"><%= current_tenant.support_email %></div>
+        </dd>
+      <% end %>
     </dl>
   </div>
 

@@ -13,6 +13,8 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     learning_api_key: Field::Password,
     learning_company_id: Field::Password,
     learning_sso_secret: Field::Password,
+    support_email: Field::Email,
+    support_phone_number: Field::String,
     lms_base_url: Field::String,
     account_owner: Field::String,
     maintenance_mode: Field::Boolean,
@@ -52,6 +54,8 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     account_name
     account_subdomain
     email_recipient
+    support_email
+    support_phone_number
     maintenance_mode
     google_tag_manager_container_id
     default_locale
@@ -72,6 +76,8 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     lms_base_url
     learning_sso_secret
     email_recipient
+    support_email
+    support_phone_number
     maintenance_mode
     google_tag_manager_container_id
     backoffice_language

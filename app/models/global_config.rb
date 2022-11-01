@@ -21,6 +21,8 @@
 #  send_customer_confirmation_email :boolean          default(TRUE)
 #  stripe_account                   :jsonb            not null
 #  stripe_account_link              :jsonb            not null
+#  support_email                    :string
+#  support_phone_number             :string
 #  account_id                       :bigint           not null
 #  google_tag_manager_container_id  :string
 #

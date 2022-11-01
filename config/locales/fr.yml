@@ -248,6 +248,8 @@ fr:
       font_css_rule: Valeur règle css (font-family)
       font_href: Lien typo
     global_config:
+      support_email: Email de support
+      support_phone_number: Numéro de tel de support
       email_recipient: Email réceptionnaire des notifications
       active_fundings_filter: Filtres de financement visibles
       active_checkout_types_filter: Fitres de modèle économique visibles

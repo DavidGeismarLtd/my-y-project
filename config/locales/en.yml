@@ -188,6 +188,8 @@ en:
       font_css_rule: Css rule (font-family)
       font_href: Typo link
     global_config:
+      support_email: Support email
+      support_phone_number: Support phone number
       email_recipient: Recipient email for notifications
       active_fundings_filter: Visible fundings filters
       active_checkout_types_filter: Visible business models filters

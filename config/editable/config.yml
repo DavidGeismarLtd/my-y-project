@@ -154,12 +154,6 @@ pages:
       page_description_1:
         kind: text
         value: Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-      email:
-        kind: text
-        value: support@workcation.com
-      phone_number:
-        kind: text
-        value: +1 (555) 123-4567
   maintenance:
     description: Maintenance page
     meta_description: Maintence contact
@@ -180,15 +174,6 @@ pages:
       og_title: Page creation organization
       og_description: Page creation organization
       fields:
-        page_title_1:
+        description:
           kind: text
-          value: Compte Équipe
-        page_description_1:
-          kind: text
-          value: Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-        email:
-          kind: text
-          value: support@workcation.com
-        phone_number:
-          kind: text
-          value: +1 (555) 123-4567
+          value: Pourquoi créer un compte entreprise ? En tant que responsable d'équipe, un compte entreprise permet d'acheter plusieurs formations et d'attribuer chaque formation aux collaborateurs concernés. Comment inscrire votre équipe ? Toutes les formations achetées sont listées sur votre compte. Une fois que vous aurez renseigné les informations concernant les membres de votre équipe (nom, prénom, e-mail), ceux-ci recevront alors un e-mail pour pouvoir suivre les formations que vous leur avez attribuées.

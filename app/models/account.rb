@@ -85,7 +85,7 @@ class Account < ApplicationRecord
            :guest_checkout, :google_tag_manager_container_id, :send_customer_confirmation_email,
            :active_languages_filter, :active_skills_filter, :active_checkout_types_filter,
            :learning_company_id, :learning_sso_secret, :learning_api_key, :active_fundings_filter,
-           :email_recipient,
+           :email_recipient, :support_phone_number, :support_email,
            to: :global_config
 
   PLANS.each do |plan|

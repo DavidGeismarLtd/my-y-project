@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_10_17_184805) do
+ActiveRecord::Schema.define(version: 2022_11_01_113318) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -252,6 +252,8 @@ ActiveRecord::Schema.define(version: 2022_10_17_184805) do
     t.boolean "active_checkout_types_filter", default: true
     t.boolean "active_fundings_filter", default: false
     t.string "email_recipient"
+    t.string "support_email"
+    t.string "support_phone_number"
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
@@ -504,7 +506,6 @@ ActiveRecord::Schema.define(version: 2022_10_17_184805) do
     t.integer "total_tax_cents", default: 0, null: false
     t.integer "total_with_tax_and_discount_cents", default: 0, null: false
     t.bigint "organization_id"
-    t.string "locale"
     t.index ["account_id"], name: "index_payment_transactions_on_account_id"
     t.index ["organization_id"], name: "index_payment_transactions_on_organization_id"
     t.index ["shop_id"], name: "index_payment_transactions_on_shop_id"
