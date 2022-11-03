@@ -2,6 +2,12 @@
 
 # application controller
 class ApplicationController < ActionController::Base
+  SKIP_BEFORE_FILTERS_MODAL = %i[
+    verify_authenticity_token
+    check_admin_mode
+    set_datalayer_actions
+    set_global_editables
+  ].freeze
   include PunditRescue
   include Pundit::Authorization
   include TenantSetter
@@ -16,7 +22,7 @@ class ApplicationController < ActionController::Base
   before_action :set_datalayer_actions
   before_action :set_global_editables
   before_action :store_user_location!, if: :storable_location?
-  before_action :masquerade!
+  # before_action :masquerade!
   before_action :authenticate_user!, except: :switch_locale
   helper_method :skills, :languages
   helper :masquerades_url

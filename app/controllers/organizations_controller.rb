@@ -3,7 +3,7 @@ class OrganizationsController < ApplicationController
   include Organizations::RegisterCollaboratorJobs
   include Organizations::ProductSupport
   include CheckoutSupport
-  skip_before_action :verify_authenticity_token, only: %i[collaborator_registrations_modal program_sessions_details]
+  skip_before_action(*SKIP_BEFORE_FILTERS_MODAL, only: %i[collaborator_registrations_modal program_sessions_details])
   after_action :verify_authorized, except: %i[collaborator_registrations_modal program_sessions_details]
   helper_method(
     :organization,
