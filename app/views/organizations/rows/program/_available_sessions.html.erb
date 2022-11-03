@@ -1,19 +1,19 @@
 <% show_enroll_button = true if local_assigns[:show_enroll_button].nil? %>
+<% form = nil if local_assigns[:form].nil? %>
+
 <!--Open Content-->
-<div data-expand-target="expandable" class="sessions-for-program-<%= product.program.id %> transition-all ease-out duration-400 relative overflow-y-auto ml-20 max-h-0 sessions-wrapper">
-  <div class="min-w-full">
-    <div class="relative bg-white rounded-md -space-y-px">
-      <% learning_item&.sessions_with_future_end_date.available_seats.each do |program_session| %>
-        <%= render(
-          'organizations/rows/session',
-          program_session: program_session,
-          product: product,
-          program: product.program,
-          show_enroll_button: show_enroll_button,
-          button_type: button_type,
-          form: form
-          ) %>
-      <% end %>
-    </div>
+<div class="min-w-full">
+  <div class="relative bg-white rounded-md -space-y-px">
+    <% learning_item&.sessions_with_future_end_date.available_seats.each do |program_session| %>
+      <%= render(
+        'organizations/rows/session',
+        program_session: program_session,
+        product: product,
+        program: product.program,
+        show_enroll_button: show_enroll_button,
+        button_type: button_type,
+        form: form
+        ) %>
+    <% end %>
   </div>
 </div>

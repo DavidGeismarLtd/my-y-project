@@ -76,6 +76,7 @@ RSpec.describe IndividualLearners::CreateAndRegisterCustomerToLearningItemsServi
   end
 
   before do
+    allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
     mock_registration_service
     mock_lms_user_registration_service
     mock_find_group_automation_service

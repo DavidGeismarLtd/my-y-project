@@ -7,6 +7,7 @@
   collaborator: collaborator,
   product: product,
   credit_count: credit_count,
+  show_enroll_button: show_enroll_button
 ) %>
 <%= content_tag(:tbody, data: program_row_presenter.tr_data_attributes) do %>
   <%= content_tag(:tr, class: program_row_presenter.tr_class) do %>
@@ -51,16 +52,18 @@
   <% end %>
   <tr>
     <td colspan="4">
-      <%= render(
-          'organizations/rows/program/available_sessions',
-          product: product,
-          learning_item: learning_item,
-          form: form,
-          show_enroll_button: show_enroll_button,
-          button_type: row_button_type(organization, product),
-          collaborator: collaborator
-        )
-      %>
+      <div data-expand-target="expandable" class="sessions-for-program-<%= product.program.id %> transition-all ease-out duration-400 relative overflow-y-auto ml-20 max-h-0 sessions-wrapper">
+        <%# render(
+            'organizations/rows/program/available_sessions',
+            product: product,
+            learning_item: learning_item,
+            form: form,
+            show_enroll_button: show_enroll_button,
+            button_type: row_button_type(organization, product),
+            collaborator: collaborator
+          )
+        %>
+      </div>
     </td>
   </tr>
 <% end %>

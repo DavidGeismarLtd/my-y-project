@@ -1,8 +1,8 @@
 import { openModal } from 'packs/modal.js';
 import axios from 'axios'
 
-const displayRemoteModal = (event) => {
-  const dataset = event.target.dataset;
+const displayRemoteModal = (element) => {
+  const dataset = element.dataset;
   const modalBackground = document.getElementById('modal-background');
   modalBackground.classList.remove('hidden');
   const modal = openModal('modal-container');
@@ -68,7 +68,7 @@ document.addEventListener("DOMContentLoaded", () => {
   Array.from(remoteModals).forEach(function(element) {
     element.addEventListener("click", (event) => {
       event.preventDefault();
-      displayRemoteModal(event)
+      displayRemoteModal(element)
     })
   });
 

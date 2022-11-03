@@ -90,6 +90,7 @@ Rails.application.routes.draw do
   resources :customers, only: [:destroy, :edit, :update]
   resources :tickets, only: :create
   post '/cpf-request', to: 'tickets#create_cpf_request', as: :create_cpf_request
+  post '/program-sessions-details', to: 'organizations#program_sessions_details', as: :program_sessions_detail
   resources :organizations, only: [:new, :create, :show, :index] do
     scope module: :organizations do
       post 'enroll-collaborators-wizard/select-collaborators', to: 'enroll_collaborators_wizard#select_collaborators', as: :enroll_collaborators_wizard_select_collaborators
@@ -101,7 +102,9 @@ Rails.application.routes.draw do
     end
     post 'add-budget', to: 'organizations#add_budget', as: :add_budget
     post 'add-collaborators', to: 'collaborators#upload_list', as: :add_collaborators
-    resources :collaborators, only: %i[create]
+    resources :collaborators, only: %i[create] do
+      post 'registrations-modal', to: 'organizations#collaborator_registrations_modal', as: :registrations_modal
+    end
     resources :organizations_users, only: :destroy
   end
 

@@ -18,7 +18,7 @@ module MailerHelper
   end
 
   def account_owner_email
-    ActsAsTenant.current_tenant.account_owner.email
+    ActsAsTenant.current_tenant&.account_owner&.email
   end
 
   def email_recipient
