@@ -29,10 +29,13 @@
       '#',
       class: "bg-primary-as-text enroll-collaborator-to-learning-items",
       data: {
-        'modal-param-collaborator-id' => collaborator.id,
-        'modal-target-id' => 'enroll-collaborator-to-learning-items-modal',
-        'modal-param-organization-id' => params[:id],
-        'modal-remote-url' => organization_enroll_collaborator_wizard_select_learning_items_path(organization)
+        controller: 'remote-modal',
+        action: 'click->remote-modal#display',
+        remote_modal_url_value: organization_enroll_collaborator_wizard_select_learning_items_path(organization),
+        remote_modal_params_value: {
+          collaborator_id: collaborator.id,
+          organization_id: organization.id,
+        }
       }
     ) %>
     <%= link_to(

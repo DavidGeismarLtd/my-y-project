@@ -72,9 +72,13 @@ class ProductCtaComponent < ViewComponent::Base
 
     if product.should_display_sessions_selector? && (nil_user_or_customer? || user.admin?)
       return {
-        modal_param_program_id: learning_item.id,
-        modal_remote_url: sessions_modal_path,
-        modal_param_product_id: product.id
+        controller: 'remote-modal',
+        action: 'click->remote-modal#display',
+        remote_modal_url_value: sessions_modal_path,
+        remote_modal_params_value: {
+          program_id: learning_item.id,
+          product_id: product.id
+        }
       }
     end
 
