@@ -1,6 +1,7 @@
 module Organizations
   module Rows
     class ProgramPresenter
+      include Rails.application.routes.url_helpers
       attr_accessor(
         :learning_item,
         :form,
@@ -39,17 +40,21 @@ module Organizations
         return {} unless product&.program
 
         {
-          controller: 'expand expand-sessions',
-          expand_sessions_product_id_value: product.id,
-          expand_sessions_program_id_value: learning_item.id,
-          expand_session_sessions_loaded_value: false,
-          expand_sessions_organization_id_value: organization.id,
-          expand_sessions_button_type_value: row_button_type,
-          expand_sessions_show_enroll_button_value: show_enroll_button,
+          controller: 'expand remote-ui',
+          remote_ui_url_value: program_sessions_details_path,
+          remote_uri_loaded_value: false,
+          remote_ui_container_selector_value: ".sessions-for-program-#{product.program.id}",
+          remote_ui_params_value: {
+            product_id: product.id,
+            program_id: learning_item.id,
+            organization_id: organization.id,
+            button_type: row_button_type,
+            enroll_button: show_enroll_button
+          },
           expand_elements_to_expand_selector_value: ".sessions-for-program-#{learning_item.id}",
           expand_active_class_value: 'fa-rotate-90',
           expand_active_elements_selector_value: ".sessions-caret-#{learning_item.id}",
-          action: 'click->expand#expand click->expand-sessions#fetchSessionsRows toggle_all@window->expand#toggle'
+          action: 'click->expand#expand click->remote-ui#fetchUI toggle_all@window->expand#toggle'
         }
       end
 

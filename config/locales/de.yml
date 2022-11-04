@@ -793,6 +793,8 @@ de:
     success: Ihre Nachricht wurde erfolgreich versendet, wir werden uns in Kürze bei
       Ihnen melden
   views:
+    collaborator_registrations_modal:
+      title: Mitarbeiterdetails
     registration:
       granted_on: Inscrit le
     collaborator_modal:

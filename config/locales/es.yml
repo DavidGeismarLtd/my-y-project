@@ -796,6 +796,8 @@ es:
   callback_form_submission:
     success: Su mensaje fue enviado con éxito, le responderemos a la brevedad.
   views:
+    collaborator_registrations_modal:
+      title: Detalles del colaborador
     registration:
       granted_on: Inscrit le
     collaborator_modal:

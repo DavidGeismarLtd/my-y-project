@@ -780,6 +780,8 @@ pl:
   callback_form_submission:
     success: Twoja wiadomość została pomyślnie wysłana, wkrótce do Ciebie wrócimy
   views:
+    collaborator_registrations_modal:
+      title: Szczegóły współpracownika
     registration:
       granted_on: Inscrit le
     collaborator_modal:

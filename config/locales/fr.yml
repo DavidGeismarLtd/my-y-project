@@ -856,6 +856,8 @@ fr:
   callback_form_submission:
     success: 'Votre message a bien été envoyé à notre équipe, nous reviendrons vers vous rapidement'
   views:
+    collaborator_registrations_modal:
+      title: Détails du collaborateur
     registration:
       granted_on: Inscrit le
     collaborator_modal:
