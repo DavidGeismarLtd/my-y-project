@@ -6,7 +6,9 @@
         :td,
         class: "px-6 py-4 whitespace-nowrap",
         data: {
-          'modal-remote-url' => organization_collaborator_registrations_modal_path(organization, collaborator)
+          controller: 'remote-modal',
+          action: 'click->remote-modal#display',
+          remote_modal_url_value: organization_collaborator_registrations_modal_path(organization, collaborator)
         }
       ) do %>
       <div class="flex items-center cursor-pointer">

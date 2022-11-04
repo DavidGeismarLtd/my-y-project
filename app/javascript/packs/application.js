@@ -37,7 +37,6 @@ require('./buyMeOnScrollProgram');
 require('./datalayer');
 require('./modal');
 require('./cookieBanner')
-require('./remoteModal')
 require('./popup_collaborators');
 
 // const fireEvent = (eventName, details) => {

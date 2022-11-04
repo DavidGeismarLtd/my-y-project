@@ -1,5 +1,6 @@
 module Organizations
   class EnrollCollaboratorWizardController < ApplicationController
+    after_action :verify_authorized
     include Organizations::EnrollmentWizardSupport
     helper_method(
       :collaborator,
@@ -11,6 +12,7 @@ module Organizations
       :learning_items_products
     )
     def select_learning_items
+      authorize organization
       render(
         layout: '/organizations/enroll_collaborator_wizard/modal'
       )
@@ -22,6 +24,7 @@ module Organizations
     end
 
     def validate_assignations
+      authorize organization
       return head(:payment_required) unless enough_consideration_for_operation?
     end
 
