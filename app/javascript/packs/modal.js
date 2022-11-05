@@ -17,6 +17,7 @@ const spinnerTemplate = () => {
   </div>\
   `
 }
+
 const errorModalTemplate = () => {
   return `<div class="modal relative px-4 w-full max-w-2xl h-full md:h-auto">
         <div class="relative bg-white rounded-lg shadow dark:bg-gray-700">

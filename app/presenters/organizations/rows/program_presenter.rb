@@ -43,7 +43,6 @@ module Organizations
           controller: 'expand remote-ui',
           remote_ui_url_value: program_sessions_details_path,
           remote_uri_loaded_value: false,
-          remote_ui_container_selector_value: ".sessions-for-program-#{product.program.id}",
           remote_ui_params_value: {
             product_id: product.id,
             program_id: learning_item.id,
