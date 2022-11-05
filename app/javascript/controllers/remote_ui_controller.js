@@ -7,7 +7,7 @@ export default class extends Controller {
     containerSelector: String,
     url: String,
     params: Object,
-    reloadUi: { type: Boolean, default: true },
+    reloadUi: { type: Boolean, default: false },
     uiLoaded: { type: Boolean, default: false }
   }
 

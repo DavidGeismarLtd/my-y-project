@@ -22,6 +22,10 @@ class OrganizationPolicy < EnterpriseFeaturesPolicy
     user_admin_or_owns_organization?
   end
 
+  def validate_assignations?
+    user_admin_or_owns_organization?
+  end
+
   def collaborator_registrations_modal?
     user_admin_or_owns_organization?
   end
