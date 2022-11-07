@@ -18,6 +18,22 @@ class OrganizationPolicy < EnterpriseFeaturesPolicy
     super() && @user.admin?
   end
 
+  def program_sessions_details?
+    user_admin_or_owns_organization?
+  end
+
+  def validate_assignations?
+    user_admin_or_owns_organization?
+  end
+
+  def collaborator_registrations_modal?
+    user_admin_or_owns_organization?
+  end
+
+  def select_learning_items?
+    user_admin_or_owns_organization?
+  end
+
   def show?
     super() && user_admin_or_owns_organization?
   end

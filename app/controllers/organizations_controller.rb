@@ -3,6 +3,7 @@ class OrganizationsController < ApplicationController
   include Organizations::RegisterCollaboratorJobs
   include Organizations::ProductSupport
   include CheckoutSupport
+  skip_before_action(*SKIP_BEFORE_FILTERS_MODAL, only: %i[collaborator_registrations_modal program_sessions_details])
   after_action :verify_authorized
   helper_method(
     :organization,
@@ -55,8 +56,29 @@ class OrganizationsController < ApplicationController
   end
 
   def add_budget
-    authorize(organization)
+    authorize organization
     redirect_to_stripe_checkout
+  end
+
+  def program_sessions_details
+    authorize organization
+    @program = Program.find(params[:program_id])
+    @available_sessions = @program.sessions_with_future_end_date.available_seats
+    @button_type = params[:button_type]
+    @show_enroll_button = params[:show_enroll_button]
+    @form = true
+    @product = Product.find(params[:product_id])
+    render layout: false
+  end
+
+  def collaborator_registrations_modal
+    authorize organization
+    @collaborator = User.find(params[:collaborator_id])
+    @registrations = Registration.where(
+      user_id: @collaborator.id,
+      organization_id: params[:organization_id]
+    )
+    render layout: false
   end
 
   private

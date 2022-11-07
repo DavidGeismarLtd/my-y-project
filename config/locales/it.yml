@@ -793,6 +793,8 @@ it:
   callback_form_submission:
     success: Il tuo messaggio è stato inviato con successo, ti ricontatteremo a breve
   views:
+    collaborator_registrations_modal:
+      title: Dettagli del collaboratore
     registration:
       granted_on: Inscrit le
     collaborator_modal:

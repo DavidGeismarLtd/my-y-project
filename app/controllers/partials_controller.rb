@@ -1,7 +1,7 @@
 class PartialsController < ApplicationController
   helper_method :product, :learning_item
   # no problem because only post / no get
-  skip_before_action :verify_authenticity_token
+  skip_before_action(*SKIP_BEFORE_FILTERS_MODAL)
   skip_before_action :authenticate_user!
   layout false
 

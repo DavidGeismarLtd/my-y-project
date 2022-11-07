@@ -14,14 +14,6 @@ module OrganizationHelper
     end
   end
 
-  def row_button_type(organization, product)
-    # si credit/or budget -> enroll_button
-    # else buy_credits button
-    return 'enroll_button' if organization.can_spend_on_product(product)
-
-    return 'buy_credit' if organization.management_mode_buy?
-  end
-
   def credit_budget_info_on_product(organization, product)
     return nil if product.stripe_checkout_mode_free?
 

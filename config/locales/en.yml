@@ -708,6 +708,8 @@ en:
   callback_form_submission:
     success: Your message was successfully sent, we will come back to you shortly
   views:
+    collaborator_registrations_modal:
+      title: Collaborator Details
     registration:
       granted_on: Inscrit le
     collaborator_modal:
