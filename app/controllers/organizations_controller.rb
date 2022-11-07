@@ -66,7 +66,7 @@ class OrganizationsController < ApplicationController
     @available_sessions = @program.sessions_with_future_end_date.available_seats
     @button_type = params[:button_type]
     @show_enroll_button = params[:show_enroll_button]
-    @form = true
+    @form = params[:form]
     @product = Product.find(params[:product_id])
     render layout: false
   end

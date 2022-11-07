@@ -48,7 +48,8 @@ module Organizations
             program_id: learning_item.id,
             organization_id: organization.id,
             button_type: row_button_type,
-            enroll_button: show_enroll_button
+            show_enroll_button: show_enroll_button,
+            form: form.present?
           },
           expand_elements_to_expand_selector_value: ".sessions-for-program-#{learning_item.id}",
           expand_active_class_value: 'fa-rotate-90',
