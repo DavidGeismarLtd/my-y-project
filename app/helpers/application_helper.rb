@@ -55,10 +55,6 @@ module ApplicationHelper
     current_tenant.base_account?
   end
 
-  def app_styles
-    @app_styles ||= current_tenant&.app_style || default_app_styles
-  end
-
   def current_shop
     @shop
   end
@@ -67,14 +63,12 @@ module ApplicationHelper
     @app_config ||= current_tenant.global_config
   end
 
-  def default_app_styles; end
-
   def carousel_background_gradient_start
-    app_styles.background_gradient_start.present? ? app_styles.background_gradient_start : '#0575E6'
+    current_tenant.app_style.background_gradient_start.present? ? current_tenant.app_style.background_gradient_start : '#0575E6'
   end
 
   def carousel_background_gradient_end
-    app_styles.background_gradient_end.present? ? "#{app_styles.background_gradient_end}CC" : '#021b79CC'
+    current_tenant.app_style.background_gradient_end.present? ? "#{current_tenant.app_style.background_gradient_end}CC" : '#021b79CC'
   end
 
   def lms_test_account?

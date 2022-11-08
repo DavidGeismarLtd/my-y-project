@@ -31,7 +31,6 @@
 #  fk_rails_...  (account_id => accounts.id)
 #
 class AppStyle < ApplicationRecord
-  include AppStyleConfig
   acts_as_tenant(:account)
   belongs_to :account
   has_one_attached :app_logo, dependent: :detach

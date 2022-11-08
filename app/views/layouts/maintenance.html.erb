@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
-    <% if app_styles&.font_href.present? %>
-      <link href="<%= app_styles.font_href %>" rel="stylesheet">
+    <% if current_tenant.app_style.font_href.present? %>
+      <link href="<%= current_tenant.app_style.font_href %>" rel="stylesheet">
     <% else %>
       <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;300;400;500;700;800;900&display=swap" rel="stylesheet">
     <% end %>
-    <% if app_styles&.app_favicon&.attached? %>
-      <link rel="shortcut icon" href="<%= cloudinary_url(app_styles.app_favicon.key, secure: true) %>" />
+    <% if current_tenant.app_style.app_favicon&.attached? %>
+      <link rel="shortcut icon" href="<%= cloudinary_url(current_tenant.app_style.app_favicon.key, secure: true) %>" />
     <% else %>
       <%= favicon_link_tag 'favicon.svg' %>
     <% end %>
@@ -24,15 +24,6 @@
   </head>
 
   <body class='h-full'>
-    <style>
-      .light-bg-primary {
-        background: <%= hex_color_to_rgba(current_tenant&.app_style.btn_primary_background_color, 0.05) %>
-      }
-
-      .medium-bg-primary {
-        background: <%= hex_color_to_rgba(current_tenant&.app_style.btn_primary_background_color, 0.35) %>
-      }
-    </style>
     <%= render 'layouts/style_config' %>
     <div class='flex flex-col h-full'>
       <%= yield %>
