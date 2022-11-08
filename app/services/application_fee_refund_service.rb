@@ -1,5 +1,8 @@
 class ApplicationFeeRefundService < ApplicationService
   class UndefinedApplicationFeeIdError < StandardError; end
+
+  class NegativeRefundApplicationFeeAmountErrror < StandardError; end
+
   include StripeSupport
   attr_accessor :payment_transaction
 
@@ -10,7 +13,7 @@ class ApplicationFeeRefundService < ApplicationService
 
   def call
     partial_refund_application_fee!
-  rescue UndefinedApplicationFeeIdError => e
+  rescue UndefinedApplicationFeeIdError, NegativeRefundApplicationFeeAmountErrror => e
     Sentry.capture(e)
   end
 
@@ -50,6 +53,10 @@ class ApplicationFeeRefundService < ApplicationService
   # 675 - 555 = 120
   def stripe_partial_refund_application_fee_amount
     @stripe_partial_refund_application_fee_amount ||= stripe_perceived_application_fee_amount - actual_application_fee
+
+    return @stripe_partial_refund_application_fee_amount if @stripe_partial_refund_application_fee_amount.positive?
+
+    raise NegativeRefundApplicationFeeAmountErrror, negative_refund_application_fee_amount_error_message
   end
 
   #  6000 * 10/100 +75 = 675
@@ -99,6 +106,10 @@ class ApplicationFeeRefundService < ApplicationService
     return @stripe_application_fee_id unless @stripe_application_fee_id.blank?
 
     raise UndefinedApplicationFeeIdError, undefined_application_fee_error_message
+  end
+
+  def negative_refund_application_fee_amount_error_message
+    "A negative amount for refund application fee has been computed #{@stripe_partial_refund_application_fee_amount}, please check what is going on"
   end
 
   def undefined_application_fee_error_message
