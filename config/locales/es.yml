@@ -1196,6 +1196,18 @@ es:
         course_modules: Módulos del curso
         trainer: Entrenador
     users:
+      update:
+        success: Información personal actualizada con éxito
+      edit:
+        title: Informacion personal
+        form:
+          info: Al enviar este formulario, acepta que %{account_name} utilizará sus datos para contactarlo y ofrecerle nuestras ofertas de capacitación.<br/> <a class='font-bold' href=%{privacy_policy_url}>Obtenga más información sobre la administración de sus datos y su derechos.</a>
+          first_name: Nombre de pila
+          last_name: Nombre
+          phone_number: Teléfono
+          email: Correo electrónico
+          message: Mensaje
+          submit: Confirmar
       show:
         handle_subscriptions: '-> Administre sus suscripciones y facturas relacionadas'
         subscriptions: tus suscripciones
@@ -1212,19 +1224,6 @@ es:
         download_invoice: Descargar la factura N * %{invoice_number} emitida el %{invoice_date}
         access_catalog: Accede al catálogo de formación
         no_invoices: No tienes facturas en este momento.
-    customers:
-      update:
-        success: Información personal actualizada con éxito
-      edit:
-        title: Informacion personal
-        form:
-          info: Al enviar este formulario, acepta que %{account_name} utilizará sus datos para contactarlo y ofrecerle nuestras ofertas de capacitación.<br/> <a class='font-bold' href=%{privacy_policy_url}>Obtenga más información sobre la administración de sus datos y su derechos.</a>
-          first_name: Nombre de pila
-          last_name: Nombre
-          phone_number: Teléfono
-          email: Correo electrónico
-          message: Mensaje
-          submit: Confirmar
     contact:
       submit: Enviar
       optional: Opcional

@@ -87,7 +87,7 @@ Rails.application.routes.draw do
   get '/switch_locale/:locale', to: 'application#switch_locale', as: :switch_locale
   get '/sso', to: 'single_sign_on#create', as: :sso
   get '/stripe_account_links/generate', to: 'stripe_account_links#generate_link', as: :generate_stripe_account_link
-  resources :customers, only: [:destroy, :edit, :update]
+  resource :user, only: [:destroy, :edit, :update]
   resources :tickets, only: :create
   post '/cpf-request', to: 'tickets#create_cpf_request', as: :create_cpf_request
   post '/program-sessions-details', to: 'organizations#program_sessions_details', as: :program_sessions_details
@@ -135,7 +135,7 @@ Rails.application.routes.draw do
     end
     resources :invoices, only: [:index, :show]
     root to: 'products#index'
-    get '/profile', to: 'customers#show', as: :profile
+    get '/profile', to: 'users#show', as: :profile
     resources :groups, only: %i[index show]
     resources :products, only: %i[index show]
     post 'partials/sessions-modal', to: 'partials#sessions_modal', as: :sessions_modal

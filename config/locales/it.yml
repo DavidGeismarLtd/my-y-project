@@ -1192,6 +1192,18 @@ it:
         course_modules: Moduli del corso
         trainer: Allenatore
     users:
+      update:
+        success: Informazioni personali aggiornate con successo
+      edit:
+        title: Informazioni personali
+        form:
+          info: By submitting this form, you agree that your data may be used by %{account_name} to contact you and offer you our training offers.<br/> <a class='font-bold' href=%{privacy_policy_url}>Learn more about management of your data and your rights.</a>
+          first_name: First name
+          last_name: Name
+          phone_number: Phone
+          email: Email
+          message: Message
+          submit: Save
       show:
         handle_subscriptions: '-> Gestisci i tuoi abbonamenti e relative fatture'
         subscriptions: I tuoi abbonamenti
@@ -1209,18 +1221,6 @@ it:
         access_catalog: Accedi al catalogo della formazione
         no_invoices: Non hai fatture al momento.
     customers:
-      update:
-        success: Informazioni personali aggiornate con successo
-      edit:
-        title: Informazioni personali
-        form:
-          info: By submitting this form, you agree that your data may be used by %{account_name} to contact you and offer you our training offers.<br/> <a class='font-bold' href=%{privacy_policy_url}>Learn more about management of your data and your rights.</a>
-          first_name: First name
-          last_name: Name
-          phone_number: Phone
-          email: Email
-          message: Message
-          submit: Save
       form:
         info: Inviando questo modulo, accetti che i tuoi dati vengano utilizzati da %{account_name} per contattarti e offrirti le nostre offerte di formazione.<br/> <a class='font-bold' href=%{privacy_policy_url}>Ulteriori informazioni sulla gestione dei tuoi dati e dei tuoi diritti.</a>
         first_name: Nome

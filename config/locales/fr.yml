@@ -1253,7 +1253,7 @@ fr:
         goals: Objectifs
         course_modules: Contenu de la formation
         trainer: Le formateur
-    customers:
+    users:
       update:
         success: Informations personnelles ont été mises à jour
       edit:
@@ -1266,7 +1266,6 @@ fr:
           email: Email
           message: Message
           submit: Sauvegarder
-    users:
       show:
         handle_subscriptions: '-> Gérer vos abonnements et les factures liées'
         subscriptions: Vos abonnements

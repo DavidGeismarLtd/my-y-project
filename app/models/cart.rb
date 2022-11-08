@@ -8,6 +8,9 @@ class Cart
 
   def cart_items_attributes=(attributes = [])
     @cart_items ||= []
+
+    return if attributes.nil?
+
     if attributes.is_a?(Array)
       attributes.each do |cart_item_params|
         @cart_items.push(CartItem.new(cart_item_params))

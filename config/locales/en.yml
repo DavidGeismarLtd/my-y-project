@@ -1102,6 +1102,18 @@ en:
         course_modules: Course modules
         trainer: Trainer
     users:
+      update:
+        success: Personal Infos successfully updated
+      edit:
+        title: Personal informations
+        form:
+          info: By submitting this form, you agree that your data may be used by %{account_name} to contact you and offer you our training offers.<br/> <a class='font-bold' href=%{privacy_policy_url}>Learn more about management of your data and your rights.</a>
+          first_name: First name
+          last_name: Name
+          phone_number: Phone
+          email: Email
+          message: Message
+          submit: Save
       show:
         handle_subscriptions: '-> Manage your subscriptions and related invoices'
         subscriptions: Your subscriptions
@@ -1118,19 +1130,6 @@ en:
         download_invoice: Invoice N* %{invoice_number} emitted on %{invoice_date}
         access_catalog: Access our courses' catalog
         no_invoices: You don't have any invoices.
-    customers:
-      update:
-        success: Personal Infos successfully updated
-      edit:
-        title: Personal informations
-        form:
-          info: By submitting this form, you agree that your data may be used by %{account_name} to contact you and offer you our training offers.<br/> <a class='font-bold' href=%{privacy_policy_url}>Learn more about management of your data and your rights.</a>
-          first_name: First name
-          last_name: Name
-          phone_number: Phone
-          email: Email
-          message: Message
-          submit: Save
     contact:
       submit: Submit
       optional: Optional
