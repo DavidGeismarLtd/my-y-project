@@ -14,7 +14,7 @@ class ApplicationFeeRefundService < ApplicationService
   def call
     partial_refund_application_fee!
   rescue UndefinedApplicationFeeIdError, NegativeRefundApplicationFeeAmountErrror, Stripe::InvalidRequestError => e
-    Sentry.capture(e)
+    Sentry.capture_exception(e)
   end
 
   private
