@@ -203,7 +203,7 @@ module Stripe
 
     def subtotal
       cart_items.reduce(0) do |total, item|
-        total + (item[:product].price_without_tax_cents * 1)
+        total + (item[:product].price_without_tax_cents * item[:quantity].to_i)
       end
     end
   end
