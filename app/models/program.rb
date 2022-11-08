@@ -48,7 +48,6 @@ class Program < ApplicationRecord
   has_many :products, as: :learning_item, dependent: :destroy
   has_many :group_items, as: :item, dependent: :destroy
   has_many :groups, through: :group_items
-  has_many :tickets, dependent: :nullify
   has_many :sessions, dependent: :destroy
   has_many :registrations, through: :sessions
   has_many :courses_programs, dependent: :destroy

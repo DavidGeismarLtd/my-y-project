@@ -41,7 +41,9 @@ module Lms
 
     def synchronise_remote_resources!
       REMOTE_RESOURCES.each do |resource|
+        puts "----------------------------------syncrhonizing #{resource}-------------------------------------------------------"
         Synchronizer.new(self, resource).synchronize!
+        puts "----------------------------------finished sync #{resource}-------------------------------------------------------"
       end
     end
 
@@ -54,7 +56,9 @@ module Lms
       end
 
       def synchronize!
+        puts '----------------------------------destroying removed resources from LMS locally-------------------------------------------------------'
         absent_from_lms_scope.destroy_all
+        puts '----------------------------------finished destroying removed resources from LMS locally-------------------------------------------------------'
         remote_data.each do |lms_resource|
           Mobility.with_locale account.default_locale do
             create_or_update_resource(lms_resource)
