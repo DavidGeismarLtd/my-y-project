@@ -272,7 +272,7 @@ Add a human name
 ### creating a new demo<sub>account</sub>
 
 #### creating the account with the subdomain and the account owner email
-heroku run bundle exec rake accounts:create_account\["tip-academy","davidgeismar+tip-academy@yunoo.io","en","EUR"\] -a yunoo-b2c-staging
+heroku run bundle exec rake accounts:create_account\["all-in-shop","benoit.orieux@ns-conseil.com","fr","EUR"\] -a yunoo-b2c-prod
 
 rake accounts:create_demo_account\["greta-cdma","davidgeismar+greta-cdma@yunoo.io"\]
 #### associate stripe staging account on staging
