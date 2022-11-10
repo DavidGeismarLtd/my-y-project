@@ -48,6 +48,8 @@ class Account < ApplicationRecord
   has_one :global_config, dependent: :destroy
   has_one :app_style, dependent: :destroy
   has_many :products, dependent: :destroy
+  has_many :paths, dependent: :destroy
+  has_many :path_sessions, dependent: :destroy
   has_many :programs, dependent: :destroy
   has_many :courses, dependent: :destroy
   has_many :invoices, dependent: :destroy

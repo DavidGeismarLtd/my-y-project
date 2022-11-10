@@ -8,17 +8,15 @@ module Lms
       groups: 400,
       courses: 1800,
       programs: 400,
+      paths: 400,
+      path_sessions: 800,
       sessions: 700,
       custom_fields: 200
     }.freeze
 
     REMOTE_RESOURCES = %w[
-      course
-      skill
-      group
-      program
-      session
-      custom_field
+      paths
+      path_sessions
     ].freeze
     # FIXME, you should have only one limit error and have the class as data
     class ExceededProcessableRemoteSkillsLimit < StandardError; end
@@ -85,7 +83,11 @@ module Lms
       end
 
       def remote_data_ids
-        remote_data.map(&:_id)
+        binding.pry
+        attr_id = plural_resource_name == 'path_sessions' ? :sessionId : :_id
+        remote_data.map do |element|
+          element.send(attr_id)
+        end
       end
 
       def absent_from_lms_scope

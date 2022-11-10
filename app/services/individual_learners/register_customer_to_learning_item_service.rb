@@ -36,6 +36,17 @@ module IndividualLearners
 
     private
 
+    def create_registration!
+      registration.save!
+      if registration.learning_item.is_a?(Session) && registration.session.fully_booked_on_lms?
+        raise Registrations::FullyBookedSessionError.new(
+          registration: registration
+        )
+      end
+      update_organization_credit if valid_organization_credit
+      registration.add_user_to_learning_item_on_lms
+    end
+
     def send_registration_failure_email(error)
       RegistrationFailureMailer.with(
         registration: registration,
@@ -50,17 +61,6 @@ module IndividualLearners
         learning_item: learning_item,
         user: customer
       )
-    end
-
-    def create_registration!
-      registration.save!
-      if registration.learning_item.is_a?(Session) && registration.session.fully_booked_on_lms?
-        raise Registrations::FullyBookedSessionError.new(
-          registration: registration
-        )
-      end
-      update_organization_credit if valid_organization_credit
-      registration.add_user_to_learning_item_on_lms
     end
 
     def update_organization_credit

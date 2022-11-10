@@ -1,0 +1,28 @@
+# == Schema Information
+#
+# Table name: paths
+#
+#  id         :bigint           not null, primary key
+#  lms_data   :jsonb            not null
+#  lms_name   :string
+#  created_at :datetime         not null
+#  updated_at :datetime         not null
+#  account_id :bigint           not null
+#  lms_id     :string
+#
+# Indexes
+#
+#  index_paths_on_account_id  (account_id)
+#  index_paths_on_lms_data    (lms_data) USING gin
+#  index_paths_on_lms_id      (lms_id) UNIQUE
+#
+# Foreign Keys
+#
+#  fk_rails_...  (account_id => accounts.id)
+#
+class Path < ApplicationRecord
+  include Lms::Path
+  has_many :path_sessions, dependent: :destroy
+  acts_as_tenant(:account)
+  belongs_to :account
+end

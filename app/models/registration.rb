@@ -80,6 +80,13 @@ class Registration < ApplicationRecord
     )
   end
 
+  def add_user_to_path_session_on_lms
+    lms_client.add_user_to_path_session(
+      path_session._id,
+      ERB::Util.url_encode(user.lms_email)
+    )
+  end
+
   def revoke_access!
     remove_from_learning_item
     update(
@@ -94,6 +101,8 @@ class Registration < ApplicationRecord
       add_user_to_group_on_lms
     when 'Session'
       add_user_to_session_on_lms
+    when 'PathSession'
+      add_user_to_path_session_on_lms
     end
   end
 
