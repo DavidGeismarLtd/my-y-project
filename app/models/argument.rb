@@ -22,7 +22,6 @@
 class Argument < ApplicationRecord
   acts_as_tenant(:account)
   belongs_to :account
-  validates :description, presence: true
   translates :description, type: :string, fallback_proc: proc { ActsAsTenant&.current_tenant&.default_locale&.to_sym }
   localy_validates(
     :description,

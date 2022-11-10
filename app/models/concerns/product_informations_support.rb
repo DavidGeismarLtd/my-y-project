@@ -5,7 +5,6 @@ module ProductInformationsSupport
     has_one_attached :image_cover, dependent: :detach
     has_one_attached :og_image, dependent: :detach
     validates_with EmbeddedVideoValidator
-    validate :limit_arguments
     validates :ranking_percentage, numericality: {
       only_integer: true,
       greater_than_or_equal_to: 0,
@@ -37,15 +36,6 @@ module ProductInformationsSupport
         record.send("publication_status_#{locale_to_validate}") == 'published'
       }
     )
-  end
-
-  def limit_arguments
-    if arguments.count > 3
-      errors.add(
-        :max_arguments_limit,
-        'Vous ne pouvez pas avoir plus de 3 arguments de vente'
-      )
-    end
   end
 
   def youtube_main_video
