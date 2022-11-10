@@ -40,7 +40,7 @@
     <div class="hidden md:block mt-6 text-base text-color-primary max-w-3xl" <%= data_editables editables['description']  %>>
       <%= sanitize editables['description'].value %></div>
     <dl class="mt-8 space-y-6">
-      <% if current_tenant.support_phone_number %>
+      <% if current_tenant.support_phone_number.present? %>
         <dt><span class="sr-only">Phone number</span></dt>
         <dd class="flex text-base text-color-primary flex items-center">
           <!-- Heroicon name: outline/phone -->
@@ -48,7 +48,7 @@
           <div class="ml-3 text-color-primary"><%= current_tenant.support_phone_number %></div>
         </dd>
       <% end %>
-      <% if current_tenant.support_email %>
+      <% if current_tenant.support_email.present? %>
         <dt><span class="sr-only text-color-primary">Email</span></dt>
         <dd class="flex text-base text-color-primary flex items-center">
           <!-- Heroicon name: outline/mail -->
