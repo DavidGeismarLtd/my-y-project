@@ -33,20 +33,14 @@ class PathSessionDashboard < Administrate::BaseDashboard
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
-    program
-    hasUserLimit
-    userLimit
-    startDate
-    endDate
-    details
-    fully_booked
+    lms_name
   ].freeze
 
   # FORM_ATTRIBUTES
   # an array of attributes that will be displayed
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
-    details
+    lms_name
   ].freeze
   # COLLECTION_FILTERS
   # a hash that defines filters that can be used while searching via the search
@@ -64,6 +58,6 @@ class PathSessionDashboard < Administrate::BaseDashboard
   # across all pages of the admin dashboard.
 
   def display_resource(path_session)
-    "Session : #{path_session.lms_name} : #{Date.parse(session.startDate).strftime('%d/%m/%Y')} - #{Date.parse(session.endDate).strftime('%d/%m/%Y')}"
+    "Session : #{path_session.lms_name} : #{Date.parse(path_session.startDate).strftime('%d/%m/%Y')}"
   end
 end

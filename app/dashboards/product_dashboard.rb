@@ -13,7 +13,7 @@ class ProductDashboard < Administrate::BaseDashboard
   ATTRIBUTE_TYPES = {
     # cannot be made searchable ...
     learning_item: Field::Polymorphic.with_options(
-      classes: [Program, Group],
+      classes: [Program, Group, Path],
       order: "lms_data->'name' ASC".arel_sql
     ),
     products_sessions: Field::HasMany,

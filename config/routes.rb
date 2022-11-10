@@ -31,6 +31,8 @@ Rails.application.routes.draw do
       delete :image_cover, on: :member, action: :destroy_image_cover
     end
     resources :courses, except: [:create, :new, :destroy]
+    resources :paths, except: [:create, :new, :destroy]
+    resources :path_sessions, except: [:create, :new, :destroy]
     resources :groups, except: [:create, :new, :destroy]
     resources :skills, except: [:create, :new, :destroy]
     resources :products_sessions, except: :index

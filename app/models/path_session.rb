@@ -26,6 +26,7 @@
 #  fk_rails_...  (path_id => paths.id)
 #
 class PathSession < ApplicationRecord
+  store_accessor :lms_data, :_id, :startDate, :endDate, :hasUserLimit, :userLimit, :name
   include Lms::PathSession
   belongs_to :path
   acts_as_tenant(:account)
