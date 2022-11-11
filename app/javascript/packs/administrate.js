@@ -14,10 +14,14 @@ require("channels")
 // The next two lines you only need if you want ActionText support
 require("trix")
 require("@rails/actiontext")
+require("jquery")
+
 
 require("../administrate/index")
 
-import '@selectize/selectize'
-import {$} from 'jquery';
-debugger
-$("select").selectize({});
+import '@selectize/selectize/dist/js/selectize.min.js'
+import '@selectize/selectize/dist/css/selectize.css'
+
+$(function () {
+  $("select").selectize({});
+});
