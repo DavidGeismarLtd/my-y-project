@@ -16,8 +16,9 @@
             <label for="desktop-search-candidate" class="sr-only">Search</label>
             <div class="flex rounded-md shadow-sm">
               <%= render(
-                  'organizations/search_products',
-                  search_target_id: "products-tab-table"
+                  'organizations/tables/search_bar',
+                  target_id: 'products-tab-table',
+                  placeholder:  I18n.t('views.search.trainings.placeholder')
                 ) %>
             </div>
         </div>

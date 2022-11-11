@@ -1,6 +1,6 @@
 import { Controller } from '@hotwired/stimulus';
 export default class extends Controller {
-  static targets = ["query"]
+  static targets = ['query']
   static values = {
     targetId: String
   }

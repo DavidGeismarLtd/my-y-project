@@ -1,0 +1,27 @@
+
+<%= content_tag(
+  :div,
+  data: {
+    controller: 'search',
+    search_target_id_value: target_id
+  },
+  class: 'relative flex-grow focus-within:z-10'
+) do %>
+  <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+  <!-- Heroicon name: solid/search -->
+  <%= svg_icon(
+      name: "search",
+      classes: "h-5 w-5 text-gray-400",
+    ) %>
+  </div>
+  <%= text_field_tag(
+    'search',
+    nil,
+    placeholder: placeholder,
+    data: {
+      action: 'input->search#filter',
+      search_target: 'query'
+    },
+    class: 'p-2 border focus:ring-indigo-500 focus:border-indigo-500 w-full rounded-none rounded-l-md pl-10 sm:block sm:text-sm border-gray-300'
+  ) %>
+<% end %>
