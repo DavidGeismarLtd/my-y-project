@@ -1,5 +1,15 @@
-<% if collaborators.present? %>
-  <%= render('organizations/modals/collaborators_list', form: form, collaborators: collaborators) %>
-<% else %>
-  <%= render 'no_assignable_collaborators' %>
-<% end %>
+  <%= render(
+      layout: 'organizations/layouts/search_and_table',
+      locals: {
+      title: I18n.t('views.organizations.collaborator_list.title'),
+      search_placeholder: I18n.t('views.search.collaborators.placeholder') }
+    ) do %>
+      <%= render(
+          partial: 'organizations/enroll_collaborators_wizard/collaborators_table',
+          layout: 'organizations/layouts/table',
+          locals: {
+            collaborators: collaborators,
+            form: form
+          }
+        ) %>
+  <% end %>

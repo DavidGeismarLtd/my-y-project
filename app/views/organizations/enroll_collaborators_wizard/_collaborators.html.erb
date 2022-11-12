@@ -1,0 +1,5 @@
+<% if collaborators.present? %>
+  <%= render('organizations/enroll_collaborators_wizard/collaborators_list', form: form, collaborators: collaborators) %>
+<% else %>
+  <%= render 'no_assignable_collaborators' %>
+<% end %>

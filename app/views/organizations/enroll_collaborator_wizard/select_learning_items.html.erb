@@ -11,27 +11,27 @@
     ) do |form| %>
       <%= form.hidden_field "collaborator_id", value: collaborator.id %>
       <div class="px-6">
-        <div class="w-full" data-controller='table-search'>
+        <div class="w-full">
           <div class="mt-4">
             <%= render 'collaborator_details', collaborator: collaborator %>
           </div>
-          <div class="mt-4 w-full">
-            <%= render(
-                'organizations/tables/search_bar',
-                placeholder:  I18n.t('views.search.products.placeholder')
-              ) %>
-          </div>
           <%= render(
-              partial: 'organizations/tabs/products_available_for_registrations',
-              layout: 'organizations/layouts/table',
+              layout: 'organizations/layouts/search_and_table',
               locals: {
-                products: products_available_for_registrations,
-                collaborator: collaborator,
-                show_enroll_button: false,
-                form: form,
-                table_id: "learning_items_available_for_registrations_table"
-              }
-            ) %>
+                title: I18n.t('views.organizations.products.title'),
+                search_placeholder: I18n.t('views.search.products.placeholder') }
+            ) do %>
+              <%= render(
+                  partial: 'organizations/tabs/products_available_for_registrations',
+                  layout: 'organizations/layouts/table',
+                  locals: {
+                    products: products_available_for_registrations,
+                    collaborator: collaborator,
+                    show_enroll_button: false,
+                    form: form
+                  }
+                ) %>
+          <% end %>
         </div>
       </div>
       <%= render(

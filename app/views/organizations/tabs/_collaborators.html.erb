@@ -2,9 +2,7 @@
   <%= render(
     partial: 'organizations/tabs/collaborators_table',
     layout: 'organizations/layouts/table',
-    locals: {
-      table_id: 'collaborators-table',
-    }) %>
+  ) %>
 <% else %>
   <%= render 'organizations/tabs/no_collaborators' %>
 <% end %>

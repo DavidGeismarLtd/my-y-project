@@ -1,28 +1,17 @@
-<div data-tabs-target="panel" role="tabpanel" class="w-full p-6 hidden">
-  <%= content_tag(
+<%= content_tag(
     :div,
     data: {
-      controller: 'table-search'
+      tabs_target: 'panel'
     },
+    class: 'w-full p-6 hidden'
   ) do %>
-    <div class="flex items-center justify-between">
-      <h3 class="text-lg leading-6 font-medium text-gray-900">
-        <%= title %>
-      </h3>
-      <div class="mt-4 sm:mt-0 sm:ml-16 sm:flex-none">
-        <div class="mt-3 sm:mt-0 sm:ml-4">
-          <%= render(
-              'organizations/tables/search_bar',
-              placeholder: search_placeholder
-            ) %>
-        </div>
-      </div>
-    </div>
-    <hr class="border-b border-gray-200 block w-full mt-5">
-    <div class="w-full">
-      <div class="shadow overflow-hidden border-b border-gray-200 sm:rounded-lg">
-        <%= yield %>
-      </div>
-    </div>
+  <%= render(
+      layout: 'organizations/layouts/search_and_table',
+      locals: {
+        title: title,
+        search_placeholder: search_placeholder
+      }
+    ) do %>
+    <%= yield %>
   <% end %>
-</div>
+<% end %>
