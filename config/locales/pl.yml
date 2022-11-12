@@ -816,7 +816,7 @@ pl:
       label: Szukaj
       collaborators:
         placeholder: Wyszukaj współpracowników
-      trainings:
+      products:
         placeholder: Szukaj szkoleń
     organizations:
       new:
@@ -890,7 +890,7 @@ pl:
                 action: Akcja
               line:
                 register: Zarejestrować
-          trainings:
+          products:
             title: Twoje treningi
         rows:
           sessions: Sesje

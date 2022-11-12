@@ -1,26 +1,10 @@
-<div data-tabs-target="panel" role="tabpanel" aria-labelledby="collaborators-tab" class="w-full p-6 hidden">
-    <div class="flex items-center justify-between">
-      <h3 class="text-lg leading-6 font-medium text-gray-900">
-        <%= I18n.t('views.organizations.show.tab.collaborators.title') %>
-      </h3>
-      <div class="mt-4 sm:mt-0 sm:ml-16 sm:flex-none">
-        <div class="mt-3 sm:mt-0 sm:ml-4">
-          <%= render(
-              'organizations/tables/search_bar',
-              target_id: 'collaborators-tab-table',
-              placeholder:  I18n.t('views.search.collaborators.placeholder')
-            ) %>
-        </div>
-      </div>
-    </div>
-    <hr class="border-b border-gray-200 block w-full mt-5">
-    <div class="w-full">
-      <div class="shadow overflow-hidden border-b border-gray-200 sm:rounded-lg">
-        <% if organization.users.present? %>
-          <%= render 'organizations/tabs/collaborators_table' %>
-        <% else %>
-          <%= render 'organizations/tabs/no_collaborators' %>
-        <% end %>
-      </div>
-    </div>
-</div>
+<% if organization.users.present? %>
+  <%= render(
+    partial: 'organizations/tabs/collaborators_table',
+    layout: 'organizations/layouts/table',
+    locals: {
+      table_id: 'collaborators-table',
+    }) %>
+<% else %>
+  <%= render 'organizations/tabs/no_collaborators' %>
+<% end %>

@@ -744,7 +744,7 @@ en:
       label: Search
       collaborators:
         placeholder: Search collaborators
-      trainings:
+      products:
         placeholder: Search trainings
     organizations:
       new:
@@ -821,7 +821,7 @@ en:
                 action: Action
               line:
                 register: Register
-          trainings:
+          products:
             title: Your trainings
         rows:
           sessions: Sessions

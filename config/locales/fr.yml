@@ -892,7 +892,7 @@ fr:
       label: Rechercher
       collaborators:
         placeholder: Rechercher des collaborateurs
-      trainings:
+      products:
         placeholder: Rechercher des formations
     organizations:
       new:
@@ -968,7 +968,7 @@ fr:
                 action: Action
               line:
                 register: Inscrire
-          trainings:
+          products:
             title: Vos formations
         rows:
           sessions: sessions

@@ -11,38 +11,28 @@
     ) do |form| %>
       <%= form.hidden_field "collaborator_id", value: collaborator.id %>
       <div class="px-6">
-          <div class="w-full">
-            <div class="mt-4">
-              <%= render 'collaborator_details', collaborator: collaborator %>
-            </div>
-            <div class="mt-4">
-
-            <div class="mt-3 sm:mt-0 sm:ml-4 flex">
-                <%# render(
-                    partial: 'organizations/tabs/skill_filters',
-                    locals: {
-                      filters_target_id_value: "learning_items_available_for_registrations_table"
-                    }
-                  )%>
-                <%= render(
-                    'organizations/search_products',
-                    search_target_id: "learning_items_available_for_registrations_table"
-                  ) %>
-              </div>
-            </div>
-            <%= render(
-                partial: 'organizations/tabs/products_available_for_registrations',
-                layout: 'organizations/layouts/table',
-                locals: {
-                  products: products_available_for_registrations,
-                  collaborator: collaborator,
-                  show_enroll_button: false,
-                  form: form,
-                  table_id: "learning_items_available_for_registrations_table"
-                }
-              ) %>
-
+        <div class="w-full" data-controller='search'>
+          <div class="mt-4">
+            <%= render 'collaborator_details', collaborator: collaborator %>
           </div>
+          <div class="mt-4 w-full">
+            <%= render(
+                'organizations/tables/search_bar',
+                placeholder:  I18n.t('views.search.products.placeholder')
+              ) %>
+          </div>
+          <%= render(
+              partial: 'organizations/tabs/products_available_for_registrations',
+              layout: 'organizations/layouts/table',
+              locals: {
+                products: products_available_for_registrations,
+                collaborator: collaborator,
+                show_enroll_button: false,
+                form: form,
+                table_id: "learning_items_available_for_registrations_table"
+              }
+            ) %>
+        </div>
       </div>
       <%= render(
           'organizations/shared/modal_footer',

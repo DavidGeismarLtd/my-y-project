@@ -829,7 +829,7 @@ it:
       label: Ricerca
       collaborators:
         placeholder: Cerca collaboratori
-      trainings:
+      products:
         placeholder: Cerca corsi di formazione
     organizations:
       new:
@@ -903,7 +903,7 @@ it:
                 action: Azione
               line:
                 register: Registrati
-          trainings:
+          products:
             title: I tuoi allenamenti
         rows:
           sessions: Sessioni

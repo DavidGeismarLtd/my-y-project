@@ -829,7 +829,7 @@ de:
       label: Suche
       collaborators:
         placeholder: Mitarbeiter suchen
-      trainings:
+      products:
         placeholder: Schulungen suchen
     organizations:
       new:
@@ -903,7 +903,7 @@ de:
                 action: Aktion
               line:
                 register: Registrieren
-          trainings:
+          products:
             title: Ihre Schulungen
         rows:
           sessions: Sitzungen

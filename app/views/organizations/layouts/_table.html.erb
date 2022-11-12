@@ -2,9 +2,16 @@
   <div class="-my-2 -mx-4 overflow-x-auto sm:-mx-6 lg:-mx-8">
     <div class="inline-block min-w-full py-2 align-middle md:px-6 lg:px-8">
       <div class="overflow-y-auto max-h-100 relative shadow ring-1 ring-black ring-opacity-5 md:rounded-lg overflow-y-auto h-200">
-        <table class="min-w-full divide-y divide-gray-300 border-t" id='<%= table_id %>'>
+        <%= content_tag(
+          :table,
+          id: table_id,
+          class: 'min-w-full divide-y divide-gray-300 border-t',
+          data: {
+            target: 'search.table'
+          }
+        ) do %>
           <%= yield %>
-        </table>
+        <% end %>
       </div>
     </div>
   </div>

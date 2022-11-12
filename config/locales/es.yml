@@ -832,7 +832,7 @@ es:
       label: Búsqueda
       collaborators:
         placeholder: Buscar colaboradores
-      trainings:
+      products:
         placeholder: Buscar capacitaciones
     organizations:
       new:
@@ -906,7 +906,7 @@ es:
                 action: Acción
               line:
                 register: Registro
-          trainings:
+          products:
             title: tus entrenamientos
         rows:
           sessions: Sesiones
