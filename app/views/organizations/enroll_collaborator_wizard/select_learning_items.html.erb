@@ -11,7 +11,7 @@
     ) do |form| %>
       <%= form.hidden_field "collaborator_id", value: collaborator.id %>
       <div class="px-6">
-        <div class="w-full" data-controller='search'>
+        <div class="w-full" data-controller='table-search'>
           <div class="mt-4">
             <%= render 'collaborator_details', collaborator: collaborator %>
           </div>
