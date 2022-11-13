@@ -20,6 +20,6 @@
 </thead>
 <tbody class="divide-y divide-gray-200 bg-white">
   <% collaborators.each do |collaborator| %>
-    <%= render 'organizations/enroll_collaborators_wizard/collaborator_row', collaborator: collaborator, form: form %>
+    <%= render 'organizations/collaborators/row_with_form', collaborator: collaborator, form: form %>
   <% end %>
 </tbody>
