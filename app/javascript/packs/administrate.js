@@ -21,7 +21,8 @@ require("../administrate/index")
 
 import '@selectize/selectize/dist/js/selectize.min.js'
 import '@selectize/selectize/dist/css/selectize.css'
+import 'controllers/admin'
 
-$(function () {
-  $("select").selectize({});
-});
+document.addEventListener("DOMContentLoaded", function(){
+  window.selectize = $("select").selectize({});
+})
