@@ -74,7 +74,7 @@ class ProductCtaComponent < ViewComponent::Base
       return {
         controller: 'remote-modal',
         action: 'click->remote-modal#display',
-        remote_modal_url_value: sessions_modal_path,
+        remote_modal_url_value: sessions_modal_path(locale: I18n.locale),
         remote_modal_params_value: {
           program_id: learning_item.id,
           product_id: product.id
