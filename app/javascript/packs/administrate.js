@@ -24,5 +24,16 @@ import '@selectize/selectize/dist/css/selectize.css'
 import 'controllers/admin'
 
 document.addEventListener("DOMContentLoaded", function(){
-  window.selectize = $("select").selectize({});
+  var selectizeItems = $("select").selectize({});
+  var learningItemSelector = document.getElementById("product_learning_item_value");
+  var sessionIdsInput = document.getElementById('product_session_ids')
+  learningItemSelector.selectize.on('change', function(value){
+    if (value.includes('Program')){
+    } else if (value.includes('Group')) {
+      console.log('value is a Group')
+    } else if (value.includes('Path')) {
+      console.log('value is a Path')
+      sessionIdsInput.classList.add('hidden')
+    }
+  });
 })
