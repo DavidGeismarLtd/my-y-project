@@ -29,6 +29,8 @@ class ApplicationController < ActionController::Base
   helper_method :enterprise_features_available
 
   def after_sign_in_path_for(resource)
+    return products_path if stored_location_for(resource) == '/robots.txt'
+
     if resource.manager? || resource.account_owner? || resource.organization_owner?
       stored_location_for(resource) || '/admin'
     else
