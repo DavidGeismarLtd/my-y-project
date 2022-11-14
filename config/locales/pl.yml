@@ -819,6 +819,9 @@ pl:
       products:
         placeholder: Szukaj szkoleń
     organizations:
+      enroll_collaborator_wizard:
+        select_learning_items:
+          title: Wybierz jedną lub więcej sesji treningowych
       new:
         title: Utwórz konto firmowe
       enrollment_wizard:

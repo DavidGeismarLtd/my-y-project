@@ -832,6 +832,9 @@ it:
       products:
         placeholder: Cerca corsi di formazione
     organizations:
+      enroll_collaborator_wizard:
+        select_learning_items:
+          title: Seleziona una o più sessioni di formazione
       new:
         title: Crea un account aziendale
       enrollment_wizard:

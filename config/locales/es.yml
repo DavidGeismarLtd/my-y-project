@@ -835,6 +835,9 @@ es:
       products:
         placeholder: Buscar capacitaciones
     organizations:
+      enroll_collaborator_wizard:
+        select_learning_items:
+          title: Seleccione una o más sesiones de entrenamiento
       new:
         title: Crear una cuenta empresarial
       enrollment_wizard:

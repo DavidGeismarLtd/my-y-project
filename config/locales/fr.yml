@@ -895,6 +895,9 @@ fr:
       products:
         placeholder: Rechercher des formations
     organizations:
+      enroll_collaborator_wizard:
+        select_learning_items:
+          title: Séléctionner une ou plusieurs sessions de formation
       new:
         title: Créer un compte entreprise
       enrollment_wizard:

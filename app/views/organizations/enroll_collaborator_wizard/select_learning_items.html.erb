@@ -15,23 +15,25 @@
           <div class="mt-4">
             <%= render 'organizations/collaborators/details', collaborator: collaborator %>
           </div>
-          <%= render(
-              layout: 'organizations/layouts/search_and_table',
-              locals: {
-                title: I18n.t('views.organizations.products.title'),
-                search_placeholder: I18n.t('views.search.products.placeholder') }
-            ) do %>
-              <%= render(
-                  partial: 'organizations/tabs/products_available_for_registrations',
-                  layout: 'organizations/layouts/table',
-                  locals: {
-                    products: products_available_for_registrations,
-                    collaborator: collaborator,
-                    show_enroll_button: false,
-                    form: form
-                  }
-                ) %>
-          <% end %>
+          <div class="mt-4">
+            <%= render(
+                layout: 'organizations/layouts/search_and_table',
+                locals: {
+                  title: I18n.t('views.organizations.enroll_collaborator_wizard.select_learning_items.title'),
+                  search_placeholder: I18n.t('views.search.products.placeholder') }
+              ) do %>
+                <%= render(
+                    partial: 'organizations/tabs/products_available_for_registrations',
+                    layout: 'organizations/layouts/table',
+                    locals: {
+                      products: products_available_for_registrations,
+                      collaborator: collaborator,
+                      show_enroll_button: false,
+                      form: form
+                    }
+                  ) %>
+            <% end %>
+          </div>
         </div>
       </div>
       <%= render(

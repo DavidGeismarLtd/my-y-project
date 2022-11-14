@@ -747,6 +747,9 @@ en:
       products:
         placeholder: Search trainings
     organizations:
+      enroll_collaborator_wizard:
+        select_learning_items:
+          title: Select training sessions
       new:
         title: Create enterprise account
       enrollment_wizard:

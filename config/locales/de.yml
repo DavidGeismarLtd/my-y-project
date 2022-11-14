@@ -832,6 +832,9 @@ de:
       products:
         placeholder: Schulungen suchen
     organizations:
+      enroll_collaborator_wizard:
+        select_learning_items:
+          title: Wählen Sie eine oder mehrere Trainingseinheiten aus
       new:
         title: Erstellen Sie ein Unternehmenskonto
       enrollment_wizard:
