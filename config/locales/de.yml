@@ -832,6 +832,16 @@ de:
       products:
         placeholder: Schulungen suchen
     organizations:
+      collaborators:
+        table:
+          header:
+            collaborator: Mitarbeiter
+            action: Aktion
+          row:
+            remove_collaborator_from_organization:
+              confirm: Dies ist eine destruktive Aktion, alle Daten über den Mitarbeiter gehen verloren. Bist du dir sicher?
+              remove: Löschen
+            register: Registrieren
       enroll_collaborator_wizard:
         select_learning_items:
           title: Wählen Sie eine oder mehrere Trainingseinheiten aus
@@ -897,15 +907,6 @@ de:
               subtitle: Bitte fügen Sie Mitbearbeiter hinzu, um fortzufahren
               add_collaborator: Fügen Sie einen Mitarbeiter hinzu
               add_collaborators: Mitbearbeiter hinzufügen (csv)
-            table:
-              remove_collaborator_from_organization:
-                confirm: Dies ist eine destruktive Aktion, alle Daten über den Mitarbeiter gehen verloren. Bist du dir sicher?
-                remove: Löschen
-              header:
-                collaborator: Mitarbeiter
-                action: Aktion
-              line:
-                register: Registrieren
           products:
             title: Ihre Schulungen
         rows:

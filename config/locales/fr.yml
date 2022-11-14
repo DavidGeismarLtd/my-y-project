@@ -895,6 +895,16 @@ fr:
       products:
         placeholder: Rechercher des formations
     organizations:
+      collaborators:
+        table:
+          header:
+            collaborator: Collaborateur
+            action: Action
+          row:
+            remove_collaborator_from_organization:
+              confirm: Il s'agit d'une action destructrice, toutes les données concernant ce collaborateur seront perdues. Êtes-vous sûr ?
+              remove: Supprimer
+            register: Inscrire
       enroll_collaborator_wizard:
         select_learning_items:
           title: Séléctionner une ou plusieurs sessions de formation
@@ -962,15 +972,6 @@ fr:
               subtitle: Veuillez ajouter des collaborateurs pour continuer
               add_collaborator: Ajouter un collaborateur
               add_collaborators: Ajouter des collaborateurs (csv)
-            table:
-              remove_collaborator_from_organization:
-                confirm: Il s'agit d'une action destructrice, toutes les données concernant ce collaborateur seront perdues. Êtes-vous sûr ?
-                remove: Supprimer
-              header:
-                collaborator: Collaborateur
-                action: Action
-              line:
-                register: Inscrire
           products:
             title: Vos formations
         rows:

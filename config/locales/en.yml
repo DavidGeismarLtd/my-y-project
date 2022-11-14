@@ -747,6 +747,16 @@ en:
       products:
         placeholder: Search trainings
     organizations:
+      collaborators:
+        table:
+          header:
+            collaborator: Collaborator
+            action: Action
+          row:
+            remove_collaborator_from_organization:
+              confirm: This is a destructive action, all data about collaborator will be lost. Are you sure ?
+              remove: Remove
+            register: Register
       enroll_collaborator_wizard:
         select_learning_items:
           title: Select training sessions
@@ -815,15 +825,6 @@ en:
               subtitle: Please add collaborators to continue
               add_collaborator: Add a collaborator
               add_collaborators: Add collaborators (csv)
-            table:
-              remove_collaborator_from_organization:
-                confirm: This is a destructive action, all data about collaborator will be lost. Are you sure ?
-                remove: Remove
-              header:
-                collaborator: Collaborator
-                action: Action
-              line:
-                register: Register
           products:
             title: Your trainings
         rows:

@@ -819,6 +819,16 @@ pl:
       products:
         placeholder: Szukaj szkoleń
     organizations:
+      collaborators:
+        table:
+          header:
+            collaborator: Współpracownik
+            action: Akcja
+          row:
+            remove_collaborator_from_organization:
+              confirm: To destrukcyjna akcja, wszystkie dane o współpracowniku zostaną utracone. Jesteś pewny?
+              remove: Usunąć
+            register: Zarejestrować
       enroll_collaborator_wizard:
         select_learning_items:
           title: Wybierz jedną lub więcej sesji treningowych
@@ -884,15 +894,6 @@ pl:
               subtitle: Dodaj współpracowników, aby kontynuować
               add_collaborator: Dodaj współpracownika
               add_collaborators: Dodaj współpracowników (csv)
-            table:
-              remove_collaborator_from_organization:
-                confirm: To destrukcyjna akcja, wszystkie dane o współpracowniku zostaną utracone. Jesteś pewny?
-                remove: Usunąć
-              header:
-                collaborator: Współpracownik
-                action: Akcja
-              line:
-                register: Zarejestrować
           products:
             title: Twoje treningi
         rows:

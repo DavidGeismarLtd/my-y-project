@@ -835,6 +835,16 @@ es:
       products:
         placeholder: Buscar capacitaciones
     organizations:
+      collaborators:
+        table:
+          header:
+            collaborator: Colaborador
+            action: Acción
+          row:
+            remove_collaborator_from_organization:
+              confirm: Esta es una acción destructiva, todos los datos sobre el colaborador se perderán. ¿Está seguro?
+              remove: Borrar
+            register: Registro
       enroll_collaborator_wizard:
         select_learning_items:
           title: Seleccione una o más sesiones de entrenamiento
@@ -900,15 +910,6 @@ es:
               subtitle: Agregue colaboradores para continuar
               add_collaborator: Añadir un colaborador
               add_collaborators: Agregar colaboradores (csv)
-            table:
-              remove_collaborator_from_organization:
-                confirm: Esta es una acción destructiva, todos los datos sobre el colaborador se perderán. ¿Está seguro?
-                remove: Borrar
-              header:
-                collaborator: Colaborador
-                action: Acción
-              line:
-                register: Registro
           products:
             title: tus entrenamientos
         rows:

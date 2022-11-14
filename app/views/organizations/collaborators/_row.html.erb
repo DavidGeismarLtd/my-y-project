@@ -1,15 +1,37 @@
-<% i18n_scope = %i[views organizations show tab collaborators table] %>
+<% i18n_scope = %i[views organizations collaborators table row] %>
+<% with_actions = false if local_assigns[:with_actions].nil? %>
+<% with_details_modal = false if local_assigns[:with_details_modal].nil? %>
+<% form = false if local_assigns[:form].nil? %>
+
 <tr class='searchable'>
 
-    <!-- data-target-id="collaborator-modal-<%# collaborator.id %>" -->
+  <!-- data-target-id="collaborator-modal-<%# collaborator.id %>" -->
+  <% if form %>
+    <td class="relative w-12 px-6 sm:w-16 sm:px-8">
+      <div class="absolute inset-y-0 left-0"></div>
+      <%= form.check_box(
+            :collaborator_ids,
+            {
+              data: {
+                "checkbox-select-all-target": 'checkbox',
+                action: "change->enroll-collaborators#validate",
+              },
+              multiple: true,
+              class: "collaborator-checkbox absolute left-4 top-1/2 -mt-2 h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500 sm:left-6"
+            },
+            collaborator.id,
+            nil
+          ) %>
+    </td>
+  <% end %>
   <%= content_tag(
         :td,
         class: "px-6 py-4 whitespace-nowrap",
-        data: {
+        data: with_details_modal ? {
           controller: 'remote-modal',
           action: 'click->remote-modal#display',
           remote_modal_url_value: organization_collaborator_registrations_modal_path(organization, collaborator)
-        }
+        } : nil
       ) do %>
       <div class="flex items-center cursor-pointer">
         <div class="flex-shrink-0 h-10 w-10">
@@ -25,28 +47,30 @@
         </div>
       </div>
   <% end %>
-  <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-    <%= link_to(
-      I18n.t('line.register', scope: i18n_scope),
-      '#',
-      class: "bg-primary-as-text enroll-collaborator-to-learning-items",
-      data: {
-        controller: 'remote-modal',
-        action: 'click->remote-modal#display',
-        remote_modal_url_value: organization_enroll_collaborator_wizard_select_learning_items_path(organization),
-        remote_modal_params_value: {
-          collaborator_id: collaborator.id,
-          organization_id: organization.id,
+  <% if with_actions %>
+    <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+      <%= link_to(
+        I18n.t('register', scope: i18n_scope),
+        '#',
+        class: "bg-primary-as-text enroll-collaborator-to-learning-items",
+        data: {
+          controller: 'remote-modal',
+          action: 'click->remote-modal#display',
+          remote_modal_url_value: organization_enroll_collaborator_wizard_select_learning_items_path(organization),
+          remote_modal_params_value: {
+            collaborator_id: collaborator.id,
+            organization_id: organization.id,
+          }
         }
-      }
-    ) %>
-    <%= link_to(
-      I18n.t('remove_collaborator_from_organization.remove', scope: i18n_scope),
-      organization_organizations_user_path(organization, collaborator),
-      class: "ml-4 text-red-500 hover:text-indigo-900 enroll-collaborator-to-learning-items",
-      data: {
-        method: :delete,
-        confirm: I18n.t('remove_collaborator_from_organization.confirm', scope: i18n_scope)
-      }) %>
-  </td>
+      ) %>
+      <%= link_to(
+        I18n.t('remove_collaborator_from_organization.remove', scope: i18n_scope),
+        organization_organizations_user_path(organization, collaborator),
+        class: "ml-4 text-red-500 hover:text-indigo-900 enroll-collaborator-to-learning-items",
+        data: {
+          method: :delete,
+          confirm: I18n.t('remove_collaborator_from_organization.confirm', scope: i18n_scope)
+        }) %>
+    </td>
+  <% end %>
 </tr>

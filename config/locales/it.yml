@@ -832,6 +832,16 @@ it:
       products:
         placeholder: Cerca corsi di formazione
     organizations:
+      collaborators:
+        table:
+          header:
+            collaborator: Collaboratore
+            action: Azione
+          row:
+            remove_collaborator_from_organization:
+              confirm: Questa è un'azione distruttiva, tutti i dati sul collaboratore andranno persi. Sei sicuro?
+              remove: Cancellare
+            register: Registrati
       enroll_collaborator_wizard:
         select_learning_items:
           title: Seleziona una o più sessioni di formazione
@@ -897,15 +907,6 @@ it:
               subtitle: Aggiungi collaboratori per continuare
               add_collaborator: Aggiungi un collaboratore
               add_collaborators: Aggiungi collaboratori (csv)
-            table:
-              remove_collaborator_from_organization:
-                confirm: Questa è un'azione distruttiva, tutti i dati sul collaboratore andranno persi. Sei sicuro?
-                remove: Cancellare
-              header:
-                collaborator: Collaboratore
-                action: Azione
-              line:
-                register: Registrati
           products:
             title: I tuoi allenamenti
         rows:
