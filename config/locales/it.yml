@@ -842,9 +842,6 @@ it:
               confirm: Questa è un'azione distruttiva, tutti i dati sul collaboratore andranno persi. Sei sicuro?
               remove: Cancellare
             register: Registrati
-      enroll_collaborator_wizard:
-        select_learning_items:
-          title: Seleziona una o più sessioni di formazione
       new:
         title: Crea un account aziendale
       enrollment_wizard:
@@ -863,9 +860,13 @@ it:
         expected_credit_expenditure: Spenderai %{expected_credit_expenditure} crediti per %{product_title}
         free_transaction: Questa transazione è gratuita
       enroll_collaborator_wizard:
+        select_learning_items:
+          title: Seleziona una o più sessioni di formazione
         expected_budget_expenditure: Spenderai %{expected_budget_expenditure} per questa transazione
         expected_credit_expenditure: Spenderai 1 credito per %{product_title}
         expected_collaborators_enrolled: Invierai gli inviti per i seguenti collaboratori
+        expected_expenditure:
+          product_free_of_charge: Questa transazione è gratuita
       index:
         title: Vos Organisations
         table:

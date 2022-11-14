@@ -829,9 +829,6 @@ pl:
               confirm: To destrukcyjna akcja, wszystkie dane o współpracowniku zostaną utracone. Jesteś pewny?
               remove: Usunąć
             register: Zarejestrować
-      enroll_collaborator_wizard:
-        select_learning_items:
-          title: Wybierz jedną lub więcej sesji treningowych
       new:
         title: Utwórz konto firmowe
       enrollment_wizard:
@@ -850,9 +847,13 @@ pl:
         expected_credit_expenditure: Wydasz %{expected_credit_expenditure} kredytu na %{product_title}
         free_transaction: Ta transakcja jest bezpłatna
       enroll_collaborator_wizard:
+        select_learning_items:
+          title: Wybierz jedną lub więcej sesji treningowych
         expected_budget_expenditure: Wydasz %{expected_budget_expenditure} na tę transakcję
         expected_credit_expenditure: Wydasz 1 kredyt na %{product_title}
         expected_collaborators_enrolled: Wyślesz zaproszenia do następujących współpracowników
+        expected_expenditure:
+          product_free_of_charge: Ta transakcja jest bezpłatna
       index:
         title: Vos Organisations
         table:

@@ -845,9 +845,6 @@ es:
               confirm: Esta es una acción destructiva, todos los datos sobre el colaborador se perderán. ¿Está seguro?
               remove: Borrar
             register: Registro
-      enroll_collaborator_wizard:
-        select_learning_items:
-          title: Seleccione una o más sesiones de entrenamiento
       new:
         title: Crear una cuenta empresarial
       enrollment_wizard:
@@ -866,9 +863,13 @@ es:
         expected_credit_expenditure: Gastará %{expected_credit_expenditure} crédito(s) por %{product_title}
         free_transaction: Esta transacción es gratis
       enroll_collaborator_wizard:
+        select_learning_items:
+          title: Seleccione una o más sesiones de entrenamiento
         expected_budget_expenditure: Gastarás %{expected_budget_expenditure} en esta transacción
         expected_credit_expenditure: Gastarás 1 crédito por %{product_title}
         expected_collaborators_enrolled: Enviarás invitaciones para los siguientes colaboradores
+        expected_expenditure:
+          product_free_of_charge: Esta transacción es gratis
       index:
         title: Vos Organisations
         table:

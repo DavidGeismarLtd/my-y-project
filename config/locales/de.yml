@@ -842,9 +842,6 @@ de:
               confirm: Dies ist eine destruktive Aktion, alle Daten über den Mitarbeiter gehen verloren. Bist du dir sicher?
               remove: Löschen
             register: Registrieren
-      enroll_collaborator_wizard:
-        select_learning_items:
-          title: Wählen Sie eine oder mehrere Trainingseinheiten aus
       new:
         title: Erstellen Sie ein Unternehmenskonto
       enrollment_wizard:
@@ -863,9 +860,13 @@ de:
         expected_credit_expenditure: Sie werden %{expected_credit_expenditure} Credit(s) für %{product_title} ausgeben
         free_transaction: Diese Transaktion ist kostenlos
       enroll_collaborator_wizard:
+        select_learning_items:
+          title: Wählen Sie eine oder mehrere Trainingseinheiten aus
         expected_budget_expenditure: Sie werden %{expected_budget_expenditure} für diese Transaktion ausgeben
         expected_credit_expenditure: Sie geben 1 Guthaben für %{product_title} aus
         expected_collaborators_enrolled: Sie senden Einladungen für die folgenden Mitarbeiter
+        expected_expenditure:
+          product_free_of_charge: Diese Transaktion ist kostenlos
       index:
         title: Vos Organisations
         table:
