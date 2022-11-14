@@ -892,9 +892,19 @@ fr:
       label: Rechercher
       collaborators:
         placeholder: Rechercher des collaborateurs
-      trainings:
+      products:
         placeholder: Rechercher des formations
     organizations:
+      collaborators:
+        table:
+          header:
+            collaborator: Collaborateur
+            action: Action
+          row:
+            remove_collaborator_from_organization:
+              confirm: Il s'agit d'une action destructrice, toutes les données concernant ce collaborateur seront perdues. Êtes-vous sûr ?
+              remove: Supprimer
+            register: Inscrire
       new:
         title: Créer un compte entreprise
       enrollment_wizard:
@@ -913,9 +923,13 @@ fr:
         expected_credit_expenditure: Vous allez dépenser %{expected_credit_expenditure} crédit(s) pour %{product_title}
         free_transaction: Cette transaction est gratuite
       enroll_collaborator_wizard:
+        select_learning_items:
+          title: Séléctionner une ou plusieurs sessions de formation
         expected_budget_expenditure: Vous allez dépenser %{expected_budget_expenditure} pour cette transaction
         expected_credit_expenditure: Vous allez dépenser 1 crédit pour %{product_title}
         expected_collaborators_enrolled: Vous allez envoyer des invitations pour les collaborateurs suivants
+        expected_expenditure:
+          product_free_of_charge: Cette transaction est gratuite
       index:
         title: Vos Organisations
         table:
@@ -959,16 +973,7 @@ fr:
               subtitle: Veuillez ajouter des collaborateurs pour continuer
               add_collaborator: Ajouter un collaborateur
               add_collaborators: Ajouter des collaborateurs (csv)
-            table:
-              remove_collaborator_from_organization:
-                confirm: Il s'agit d'une action destructrice, toutes les données concernant ce collaborateur seront perdues. Êtes-vous sûr ?
-                remove: Supprimer
-              header:
-                collaborator: Collaborateur
-                action: Action
-              line:
-                register: Inscrire
-          trainings:
+          products:
             title: Vos formations
         rows:
           sessions: sessions

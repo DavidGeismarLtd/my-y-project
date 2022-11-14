@@ -829,9 +829,19 @@ de:
       label: Suche
       collaborators:
         placeholder: Mitarbeiter suchen
-      trainings:
+      products:
         placeholder: Schulungen suchen
     organizations:
+      collaborators:
+        table:
+          header:
+            collaborator: Mitarbeiter
+            action: Aktion
+          row:
+            remove_collaborator_from_organization:
+              confirm: Dies ist eine destruktive Aktion, alle Daten über den Mitarbeiter gehen verloren. Bist du dir sicher?
+              remove: Löschen
+            register: Registrieren
       new:
         title: Erstellen Sie ein Unternehmenskonto
       enrollment_wizard:
@@ -850,9 +860,13 @@ de:
         expected_credit_expenditure: Sie werden %{expected_credit_expenditure} Credit(s) für %{product_title} ausgeben
         free_transaction: Diese Transaktion ist kostenlos
       enroll_collaborator_wizard:
+        select_learning_items:
+          title: Wählen Sie eine oder mehrere Trainingseinheiten aus
         expected_budget_expenditure: Sie werden %{expected_budget_expenditure} für diese Transaktion ausgeben
         expected_credit_expenditure: Sie geben 1 Guthaben für %{product_title} aus
         expected_collaborators_enrolled: Sie senden Einladungen für die folgenden Mitarbeiter
+        expected_expenditure:
+          product_free_of_charge: Diese Transaktion ist kostenlos
       index:
         title: Vos Organisations
         table:
@@ -894,16 +908,7 @@ de:
               subtitle: Bitte fügen Sie Mitbearbeiter hinzu, um fortzufahren
               add_collaborator: Fügen Sie einen Mitarbeiter hinzu
               add_collaborators: Mitbearbeiter hinzufügen (csv)
-            table:
-              remove_collaborator_from_organization:
-                confirm: Dies ist eine destruktive Aktion, alle Daten über den Mitarbeiter gehen verloren. Bist du dir sicher?
-                remove: Löschen
-              header:
-                collaborator: Mitarbeiter
-                action: Aktion
-              line:
-                register: Registrieren
-          trainings:
+          products:
             title: Ihre Schulungen
         rows:
           sessions: Sitzungen

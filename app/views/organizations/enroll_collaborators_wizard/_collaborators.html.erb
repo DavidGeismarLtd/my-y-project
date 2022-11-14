@@ -1,0 +1,21 @@
+<% if collaborators.present? %>
+<div class="mt-4">
+  <%= render(
+      layout: 'organizations/layouts/search_and_table',
+      locals: {
+      title: I18n.t('views.organizations.collaborator_list.title'),
+      search_placeholder: I18n.t('views.search.collaborators.placeholder') }
+    ) do %>
+      <%= render(
+          partial: 'organizations/collaborators/table',
+          layout: 'organizations/layouts/table',
+          locals: {
+            collaborators: collaborators,
+            form: form
+          }
+        ) %>
+  <% end %>
+</div>
+<% else %>
+  <%= render 'no_assignable_collaborators' %>
+<% end %>

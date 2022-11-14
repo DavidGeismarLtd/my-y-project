@@ -6,7 +6,7 @@
     data: {
       controller: 'remote-modal',
       action: 'click->remote-modal#display',
-      remote_modal_url_value: organization_enroll_collaborators_wizard_select_collaborators_path(organization_id),
+      remote_modal_url_value: organization_enroll_collaborators_wizard_select_collaborators_path(organization_id, locale: I18n.locale),
       remote_modal_params_value: {
         organization_id: organization_id,
         product_id: product.id,

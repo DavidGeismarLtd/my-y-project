@@ -1,0 +1,17 @@
+<%= content_tag(
+    :div,
+    data: {
+      tabs_target: 'panel'
+    },
+    class: 'w-full p-6 hidden'
+  ) do %>
+  <%= render(
+      layout: 'organizations/layouts/search_and_table',
+      locals: {
+        title: title,
+        search_placeholder: search_placeholder
+      }
+    ) do %>
+    <%= yield %>
+  <% end %>
+<% end %>

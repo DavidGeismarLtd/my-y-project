@@ -744,9 +744,19 @@ en:
       label: Search
       collaborators:
         placeholder: Search collaborators
-      trainings:
+      products:
         placeholder: Search trainings
     organizations:
+      collaborators:
+        table:
+          header:
+            collaborator: Collaborator
+            action: Action
+          row:
+            remove_collaborator_from_organization:
+              confirm: This is a destructive action, all data about collaborator will be lost. Are you sure ?
+              remove: Remove
+            register: Register
       new:
         title: Create enterprise account
       enrollment_wizard:
@@ -765,9 +775,13 @@ en:
         expected_credit_expenditure: You will spend %{expected_credit_expenditure} credit(s) for %{product_title}
         free_transaction: This transaction is free
       enroll_collaborator_wizard:
+        select_learning_items:
+          title: Select training sessions
         expected_budget_expenditure: You will spend %{expected_budget_expenditure} for this transaction
         expected_credit_expenditure: You will spend 1 credit for %{product_title}
         expected_collaborators_enrolled: You will send invitations for the following collaborators
+        expected_expenditure:
+          product_free_of_charge: This transaction is free
       index:
         title: Organizations
         table:
@@ -812,16 +826,7 @@ en:
               subtitle: Please add collaborators to continue
               add_collaborator: Add a collaborator
               add_collaborators: Add collaborators (csv)
-            table:
-              remove_collaborator_from_organization:
-                confirm: This is a destructive action, all data about collaborator will be lost. Are you sure ?
-                remove: Remove
-              header:
-                collaborator: Collaborator
-                action: Action
-              line:
-                register: Register
-          trainings:
+          products:
             title: Your trainings
         rows:
           sessions: Sessions

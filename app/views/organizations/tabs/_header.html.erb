@@ -1,12 +1,14 @@
   <div class="block">
     <div class="border-b border-gray-200 pt-5">
       <nav class="relative flex" data-tabs-toggle="#tabContents" role="tablist">
-        <a href="#1" data-tabs-target="tab" data-action="click->tabs#change"
+        <% {
+          products: products_available_for_registrations.count,
+          collaborators: organization.users.count
+        }.each do |resource, count| %>
+         <a href="#1" data-tabs-target="tab" data-action="click->tabs#change"
             class="border-transparent text-gray-500 min-w-0 flex-1 overflow-hidden hover:bg-gray-50 focus:z-10 py-4 text-center border-b-2 font-medium text-sm"
-            role="tab" aria-controls="sessions"> <%= I18n.t('views.organizations.show.tab.trainings.title') %> (<%= products_available_for_registrations.count %>)</a>
-        <a href="#1" data-tabs-target="tab" data-action="click->tabs#change"
-            class="border-transparent text-gray-500 hover:text-gray-700 min-w-0 flex-1 overflow-hidden hover:bg-gray-50 py-4 focus:z-10 1 text-center border-b-2 font-medium text-sm"
-            role="tab" aria-controls="employees"> <%= I18n.t('views.organizations.show.tab.collaborators.title') %> (<%= organization.users.count %>) </a>
+            role="tab" aria-controls="sessions"> <%= I18n.t("views.organizations.show.tab.#{resource}.title") %> (<%= count %>)</a>
+        <% end %>
       </nav>
     </div>
   </div>
