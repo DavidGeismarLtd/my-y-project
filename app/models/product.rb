@@ -55,6 +55,7 @@ class Product < ApplicationRecord
   include SeoSupport
   include Learnable
   include StripeProductSupport
+  has_many :tickets, dependent: :nullify
   has_many :products_sessions, dependent: :destroy
   has_many :sessions, through: :products_sessions, dependent: :destroy
   has_many :invoice_items, dependent: :nullify
