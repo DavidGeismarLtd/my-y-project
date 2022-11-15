@@ -49,7 +49,6 @@ Rails.application.routes.draw do
     resources :training_budget_transactions, only: [:show, :new, :create]
     resources :organizations
     resources :collaborators, only: :show
-    resources :organization_credits, only: [:show]
     resources :registrations, except: [:index, :edit, :update]
     root to: 'customers#index'
     resources :customers, except: [:new, :create, :index, :destroy]
