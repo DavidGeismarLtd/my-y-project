@@ -18,16 +18,16 @@ class TicketDashboard < Administrate::BaseDashboard
     phone_number: Field::String,
     message: Field::Text,
     status: ImprovedSelectField.with_options(
-      collection: Ticket.present_status_select
+      collection: Ticket.present_statuses
     ),
     contact_level: ImprovedSelectField.with_options(
-      collection: Ticket.present_contact_level_select
+      collection: Ticket.present_contact_levels
     ),
     contact_kind: ImprovedSelectField.with_options(
-      collection: Ticket.present_contact_kind_select
+      collection: Ticket.present_contact_kinds
     ),
     kind: ImprovedSelectField.with_options(
-      collection: Ticket.present_kind_select
+      collection: Ticket.present_kinds
     ),
     customer: Field::BelongsTo,
     product: Field::BelongsTo,
@@ -35,7 +35,7 @@ class TicketDashboard < Administrate::BaseDashboard
     created_at: Field::DateTime,
     updated_at: Field::DateTime,
     learners_count: ImprovedSelectField.with_options(
-      collection: Ticket.present_learners_count_select
+      collection: Ticket.present_learners_counts
     )
   }.freeze
 

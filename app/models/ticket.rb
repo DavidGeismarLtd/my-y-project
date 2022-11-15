@@ -37,6 +37,13 @@ class Ticket < ApplicationRecord
   belongs_to :product, optional: true
   belongs_to :account
   belongs_to :customer, optional: true, foreign_key: 'user_id'
+  present_select_options(
+    :kind,
+    :contact_kind,
+    :contact_level,
+    :status,
+    :learners_count
+  )
   enum contact_level: {
     bep_cap: 'bep_cap',
     bac: 'bac',
@@ -70,45 +77,5 @@ class Ticket < ApplicationRecord
 
   def sent_at
     created_at.strftime('%d/%m/%Y at %H:%M:%S')
-  end
-
-  def self.present_kind_select
-    kinds.map do |k, _v|
-      Translator.new(k) do |k|
-        I18n.t "activerecord.attributes.ticket.kinds.#{k}"
-      end
-    end
-  end
-
-  def self.present_contact_kind_select
-    contact_kinds.map do |k, _v|
-      Translator.new(k) do |k|
-        I18n.t "activerecord.attributes.ticket.contact_kinds.#{k}"
-      end
-    end
-  end
-
-  def self.present_contact_level_select
-    contact_levels.map do |k, _v|
-      Translator.new(k) do |k|
-        I18n.t "activerecord.attributes.ticket.contact_levels.#{k}"
-      end
-    end
-  end
-
-  def self.present_status_select
-    statuses.map do |k, _v|
-      Translator.new(k) do |k|
-        I18n.t "activerecord.attributes.ticket.statuses.#{k}"
-      end
-    end
-  end
-
-  def self.present_learners_count_select
-    learners_counts.map do |k, _v|
-      Translator.new(k) do |k|
-        I18n.t "activerecord.attributes.ticket.learners_counts.#{k}"
-      end
-    end
   end
 end
