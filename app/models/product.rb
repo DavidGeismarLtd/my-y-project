@@ -35,17 +35,6 @@
 #  index_products_on_account_id  (account_id)
 #
 class Product < ApplicationRecord
-  attr_accessor :valid_credits_count
-
-  DEFAULT_IMG_COVER = 'https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg'
-  monetize :price_cents
-  monetize :price_without_tax_cents
-  validates :price_without_tax_cents, numericality: { greater_than: 50 }, allow_nil: true,
-                                      unless: :stripe_checkout_mode_free?
-  validates :price_cents, numericality: { greater_than: 50 }, allow_nil: true, unless: :stripe_checkout_mode_free?
-  acts_as_tenant(:account)
-  default_scope { order(order: :asc) }
-  belongs_to :account
   include ProductRepository
   include Argumentable
   include MoneyRails::ActionViewExtension
@@ -55,6 +44,28 @@ class Product < ApplicationRecord
   include SeoSupport
   include Learnable
   include StripeProductSupport
+  include PresentSelectOptionsSupport
+  DEFAULT_IMG_COVER = 'https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg'
+
+  attr_accessor :valid_credits_count
+
+  present_select_options(
+    :funding,
+    :sessions_selection_mode,
+    :display_price_kind,
+    :stripe_checkout_mode,
+    :price_recurring_interval,
+    :stripe_payment_mode,
+    :publication_status
+  )
+  monetize :price_cents
+  monetize :price_without_tax_cents
+  validates :price_without_tax_cents, numericality: { greater_than: 50 }, allow_nil: true,
+                                      unless: :stripe_checkout_mode_free?
+  validates :price_cents, numericality: { greater_than: 50 }, allow_nil: true, unless: :stripe_checkout_mode_free?
+  acts_as_tenant(:account)
+  default_scope { order(order: :asc) }
+  belongs_to :account
   has_many :tickets, dependent: :nullify
   has_many :products_sessions, dependent: :destroy
   has_many :sessions, through: :products_sessions, dependent: :destroy
@@ -155,54 +166,6 @@ class Product < ApplicationRecord
       product_cost = 0
       product_cost = product.price_without_tax_cents unless product.stripe_checkout_mode_free?
       total + product_cost
-    end
-  end
-
-  def self.present_fundings
-    fundings.map do |k, _v|
-      Translator.new(k) do |k|
-        I18n.t "activerecord.attributes.product.fundings.#{k}"
-      end
-    end
-  end
-
-  def self.present_sessions_selection_modes
-    sessions_selection_modes.map do |k, _v|
-      Translator.new(k) do |k|
-        I18n.t "activerecord.attributes.product.sessions_selection_modes.#{k}"
-      end
-    end
-  end
-
-  def self.present_display_price_kinds
-    display_price_kinds.map do |k, _v|
-      Translator.new(k) do |k|
-        I18n.t "activerecord.attributes.product.display_price_kinds.#{k}"
-      end
-    end
-  end
-
-  def self.present_stripe_checkout_modes_select
-    stripe_checkout_modes.map do |k, _v|
-      Translator.new(k) do |k|
-        I18n.t "activerecord.attributes.product.stripe_checkout_modes.#{k}"
-      end
-    end
-  end
-
-  def self.present_price_recurring_interval
-    price_recurring_intervals.map do |k, _v|
-      Translator.new(k) do |k|
-        I18n.t "activerecord.attributes.product.price_recurring_intervals.#{k}"
-      end
-    end
-  end
-
-  def self.present_stripe_payment_modes
-    stripe_payment_modes.map do |k, _v|
-      Translator.new(k) do |k|
-        I18n.t "activerecord.attributes.product.stripe_payment_modes.#{k}"
-      end
     end
   end
 

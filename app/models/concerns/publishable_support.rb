@@ -28,14 +28,4 @@ module PublishableSupport
       )
     end
   end
-
-  class_methods do
-    def present_publication_status_select
-      publication_statuses.map do |k, _v|
-        Translator.new(k) do |k|
-          I18n.t "activerecord.attributes.product.publication_statuses.#{k}"
-        end
-      end
-    end
-  end
 end

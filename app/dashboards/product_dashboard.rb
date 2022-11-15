@@ -54,7 +54,7 @@ class ProductDashboard < Administrate::BaseDashboard
       scope: -> { Product.i18n.publication_status_published }
     ),
     stripe_checkout_mode: ImprovedSelectField.with_options(
-      collection: Product.present_stripe_checkout_modes_select
+      collection: Product.present_stripe_checkout_modes
     ),
     meta_description: TextTranslatableField.with_options(searchable: false),
     headline: StringTranslatableField.with_options(searchable: false),
@@ -70,10 +70,10 @@ class ProductDashboard < Administrate::BaseDashboard
     main_video: StringTranslatableField.with_options(searchable: false),
     yunoo_title: StringTranslatableField.with_options(searchable: false),
     publication_status: ImprovedSelectField.with_options(
-      collection: Product.present_publication_status_select
+      collection: Product.present_publication_statuses
     ),
     price_recurring_interval: ImprovedSelectField.with_options(
-      collection: Product.present_price_recurring_interval
+      collection: Product.present_price_recurring_intervals
     ),
     stripe_payment_mode: ImprovedSelectField.with_options(
       collection: Product.present_stripe_payment_modes
