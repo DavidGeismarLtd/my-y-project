@@ -79,6 +79,6 @@ class SessionDashboard < Administrate::BaseDashboard
   # across all pages of the admin dashboard.
 
   def display_resource(session)
-    "Session : #{session.program.name} : #{Date.parse(session.start_date).strftime('%d/%m/%Y')} - #{Date.parse(session.end_date).strftime('%d/%m/%Y')}"
+    "Session : #{session.program.name} : #{session.start_date.strftime('%d/%m/%Y')} - #{session.end_date.strftime('%d/%m/%Y')}"
   end
 end

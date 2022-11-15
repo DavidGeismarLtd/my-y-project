@@ -111,7 +111,6 @@ Rails.application.routes.draw do
   resources :editable_fields, only: [:update]
   get '/sitemap.xml', to: 'sitemaps#show'
   get '/robots.txt', to: 'robots#show'
-  get '/payment_link/checkout/:id', to: 'payment_links#checkout', as: :payment_link_checkout
   resources :customer_portal_sessions, only: [:create]
   scope "(:locale)", locale: /#{Language::SUPPORTED.join('|')}/ do
     resource :cart

@@ -70,8 +70,6 @@ class Product < ApplicationRecord
   has_many :products_sessions, dependent: :destroy
   has_many :sessions, through: :products_sessions, dependent: :destroy
   has_many :invoice_items, dependent: :nullify
-  has_many :payment_links_products, dependent: :destroy
-  has_many :payment_links, through: :payment_links_products, dependent: :destroy
   has_many :frequently_asked_questions_products, dependent: :destroy
   has_many :frequently_asked_questions, through: :frequently_asked_questions_products
   has_many :registrations, dependent: :nullify
@@ -122,10 +120,6 @@ class Product < ApplicationRecord
                                                    }
                                                  )
                                              }
-
-  scope :with_session_future, lambda {
-                                joins(:session).with_session.where('(sessions.lms_data::jsonb->> ?) > ?', 'endDate', Time.now)
-                              }
 
   scope :for_sale, -> { where(deprecated: false) }
   scope :ordered_by_language, lambda { |lang|
