@@ -7,7 +7,7 @@ module PresentSelectOptionsSupport
         define_singleton_method "present_#{pluralized_select_field}" do
           send(pluralized_select_field).map do |k, _v|
             Translator.new(k) do |k|
-              I18n.t "activerecord.attributes.product.#{pluralized_select_field}.#{k}"
+              I18n.t "activerecord.attributes.#{to_s.underscore}.#{pluralized_select_field}.#{k}"
             end
           end
         end

@@ -46,6 +46,7 @@ class Organization < ApplicationRecord
   enum management_mode: { budget: 'budget', buy: 'buy' }, _prefix: :management_mode
   enum learners_count: { one: 'one', two_to_ten: 'two_to_ten', eleven_to_one_hundred: 'eleven_to_one_hundred',
                          more_than_one_hundred: 'more_than_one_hundred' }
+  present_select_options(:management_modes)
 
   def collaborators_without_registration_to_learning_item(learning_item)
     collaborators.left_joins(:registrations)
@@ -105,14 +106,6 @@ class Organization < ApplicationRecord
 
   def organization_owner_email
     organization_owner&.email
-  end
-
-  def self.present_management_modes
-    management_modes.map do |k, _v|
-      Translator.new(k) do |k|
-        I18n.t "activerecord.attributes.organization.management_modes.#{k}"
-      end
-    end
   end
 
   def enable_buy_budget_if_budget_mode

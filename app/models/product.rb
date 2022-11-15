@@ -44,7 +44,6 @@ class Product < ApplicationRecord
   include SeoSupport
   include Learnable
   include StripeProductSupport
-  include PresentSelectOptionsSupport
   DEFAULT_IMG_COVER = 'https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg'
 
   attr_accessor :valid_credits_count
