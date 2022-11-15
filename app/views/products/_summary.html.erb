@@ -19,8 +19,8 @@
               <% if learning_item && learning_item.is_a?(Session) %>
                 <p class="flex items-center text-sm text-gray-500">
                   <%= present_session_date_range(
-                        learning_item.startDate,
-                        learning_item.endDate
+                        learning_item.start_date,
+                        learning_item.end_date
                       ) %>
                 </p>
               <% end %>

@@ -286,8 +286,8 @@ en:
       program: Program
       hasUserLimit: Has user limit
       userLimit: User limit
-      startDate: Start date
-      endDate: End date
+      start_date: Start date
+      end_date: End date
       argument_ids: Arguments
     skill:
       order: Order
@@ -363,8 +363,6 @@ en:
       user_id: Learner
       user: Learner
       session_id: Session
-      session_start_date: Session start date
-      session_end_date: Session end date
       created_at: Date
     faq_item:
       answer: Answer

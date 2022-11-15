@@ -259,8 +259,8 @@ pl:
       program: Program
       hasUserLimit: Ma limit użytkowników
       userLimit: Limit użytkowników
-      startDate: Data rozpoczęcia
-      endDate: Data zakonczenia
+      start_date: Data rozpoczęcia
+      end_date: Data zakonczenia
       argument_ids: Argumenty
     frequently_asked_question:
       yunoo_title: Pytanie
@@ -337,8 +337,6 @@ pl:
       user_id: Uczeń
       user: Uczeń
       session_id: Sesja
-      session_start_date: Data rozpoczęcia sesji
-      session_end_date: Data zakończenia sesji
       created_at: Data
     faq_item:
       answer: Odpowiedź
@@ -584,8 +582,8 @@ pl:
         program: Program
         hasUserLimit: Ma limit użytkowników
         userLimit: Limit użytkowników
-        startDate: Data rozpoczęcia
-        endDate: Data zakonczenia
+        start_date: Data rozpoczęcia
+        end_date: Data zakonczenia
         argument_ids: Argumenty
       program:
         og_title: ORAZ tytuł
@@ -649,8 +647,6 @@ pl:
         user_id: Klient
         user: Klient
         session_id: Sesja
-        session_start_date: Data rozpoczęcia sesji
-        session_end_date: Data zakończenia sesji
       faq_item:
         answer: Odpowiedź
         question: Pytanie

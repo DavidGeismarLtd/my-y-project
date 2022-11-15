@@ -263,8 +263,8 @@ it:
       program: Programma
       hasUserLimit: Ha un limite di utenti
       userLimit: Limite utente
-      startDate: Data d'inizio
-      endDate: Data di fine
+      start_date: Data d'inizio
+      end_date: Data di fine
       argument_ids: argomenti
     frequently_asked_question:
       yunoo_title: Domanda
@@ -350,8 +350,6 @@ it:
       user_id: Studente
       user: Studente
       session_id: Sessione
-      session_start_date: Data di inizio della sessione
-      session_end_date: Data di fine della sessione
       created_at: Data
     faq_item:
       answer: Risposta
@@ -594,8 +592,8 @@ it:
         program: Programma
         hasUserLimit: Ha un limite di utenti
         userLimit: Limite utente
-        startDate: Data d'inizio
-        endDate: Data di fine
+        start_date: Data d'inizio
+        end_date: Data di fine
         argument_ids: argomenti
       program:
         og_title: AND titolo
@@ -660,8 +658,6 @@ it:
         user_id: Cliente
         user: Cliente
         session_id: Sessione
-        session_start_date: Data di inizio della sessione
-        session_end_date: Data di fine della sessione
       faq_item:
         answer: Risposta
         question: Domanda

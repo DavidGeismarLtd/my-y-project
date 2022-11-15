@@ -51,9 +51,7 @@ module Admin
           'programs.lms_title ilike ?',
           "%#{search_term}%"
         ).order(:program_id)
-        .order(
-          "sessions.lms_data ->'startDate'"
-        )
+        .order_by_start_date_asc
     end
 
     def scoped_resource
@@ -61,7 +59,7 @@ module Admin
         .includes([:program])
         .future_end_date
         .order(:program_id)
-        .order("lms_data ->'startDate'".arel_sql)
+        .order_by_start_date_asc
     end
 
     # def valid_action?(name, resource = resource_class)

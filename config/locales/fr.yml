@@ -348,8 +348,8 @@ fr:
       program: Parcours
       hasUserLimit: Limite d'apprenants
       userLimit: Nombre max d'apprenants
-      startDate: Date de début
-      endDate: Date de fin
+      start_date: Date de début
+      end_date: Date de fin
       argument_ids: Arguments
     frequently_asked_question:
       yunoo_title: Question
@@ -437,8 +437,6 @@ fr:
       user_id: Apprenant
       user: Apprenant
       session_id: Session
-      session_start_date: Début de session
-      session_end_date: Fin de session
       created_at: Date
     faq_item:
       answer: Réponse

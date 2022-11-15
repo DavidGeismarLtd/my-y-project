@@ -33,6 +33,7 @@ class Session < ApplicationRecord
   acts_as_tenant(:account)
   include Lms::Session
   include Argumentable
+  include DatetimeScopeSupport
   belongs_to :program
   belongs_to :account
   has_many :products, dependent: :destroy, as: :learning_item
@@ -49,12 +50,7 @@ class Session < ApplicationRecord
     allow_blank: true
   )
   store_accessor :lms_data, :_id, :startDate, :endDate, :hasUserLimit, :userLimit, :name
-  scope :ordered_by_start_date, -> { order("lms_data ->'startDate' ASC".arel_sql) }
-  scope :future_start_date, -> { where('(sessions.lms_data::jsonb->> ?) > ?', 'startDate', Time.now) }
-  scope :future_end_date, -> { where('(sessions.lms_data::jsonb->> ?) > ?', 'endDate', Time.now) }
-  scope :passed, -> { where('(sessions.lms_data::jsonb->> ?) < ?', 'startDate', Time.now) }
   scope :unlimited_user, -> { where('sessions.lms_data @> ?', '{"hasUserLimit": false}') }
-  scope :order_by_start_date_asc, -> { order(Arel.sql("lms_data->>'startDate'").asc) }
   scope :with_product, -> { includes(:arguments).joins(:product) }
   scope :available_seats, -> { where(fully_booked: false) }
   scope :fully_booked, -> { where(fully_booked: true) }
@@ -65,14 +61,14 @@ class Session < ApplicationRecord
 
   def yunoo_title
     <<~YUNOO_TITLE
-      Session - #{Date.parse(startDate).strftime('%d/%m/%Y')} \
-      - #{Date.parse(endDate).strftime('%d/%m/%Y')} \
+      Session - #{start_date.strftime('%d/%m/%Y')} \
+      - #{end_date.strftime('%d/%m/%Y')} \
       - #{program.name}
     YUNOO_TITLE
   end
 
   def open_for_new_registrations?
-    future_end_date? && (unlimited_user? || !full)
+    end_date.future? && (unlimited_user? || !full)
   end
 
   def all_group_automations
@@ -81,14 +77,6 @@ class Session < ApplicationRecord
 
   def lms_name
     name
-  end
-
-  def future_end_date?
-    Date.today < Date.parse(endDate)
-  end
-
-  def passed_end_date?
-    Date.today > Date.parse(endDate)
   end
 
   def unlimited_user?

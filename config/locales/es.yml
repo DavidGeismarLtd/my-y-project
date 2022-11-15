@@ -263,8 +263,8 @@ es:
       program: Programa
       hasUserLimit: Tiene límite de usuarios
       userLimit: Límite de usuarios
-      startDate: Fecha de inicio
-      endDate: Fecha final
+      start_date: Fecha de inicio
+      end_date: Fecha final
       argument_ids: Argumentos
     frequently_asked_question:
       yunoo_title: Pregunta
@@ -350,8 +350,6 @@ es:
       user_id: Aprendiz
       user: Aprendiz
       session_id: Sesión
-      session_start_date: Fecha de inicio de la sesión
-      session_end_date: Fecha de finalización de la sesión
       created_at: Date
     faq_item:
       answer: Respuesta
@@ -599,7 +597,7 @@ es:
         program: Programa
         hasUserLimit: Tiene límite de usuarios
         userLimit: Límite de usuarios
-        startDate: Fecha de inicio
+        start_date: Fecha de inicio
         endDate: Fecha final
         argument_ids: Argumentos
       program:
@@ -665,8 +663,6 @@ es:
         user_id: Cliente
         user: Cliente
         session_id: Sesión
-        session_start_date: Fecha de inicio de la sesión
-        session_end_date: Fecha de finalización de la sesión
       faq_item:
         answer: Respuesta
         question: Pregunta

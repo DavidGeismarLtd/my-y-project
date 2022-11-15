@@ -60,14 +60,6 @@ class Registration < ApplicationRecord
     conditions: -> { access_status_granted }
   }
 
-  def session_start_date
-    session&.startDate
-  end
-
-  def session_end_date
-    session&.endDate
-  end
-
   def program_presenter
     program&.yunoo_title
   end
