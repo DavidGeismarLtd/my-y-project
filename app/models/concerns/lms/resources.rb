@@ -83,7 +83,6 @@ module Lms
       end
 
       def remote_data_ids
-        binding.pry
         attr_id = plural_resource_name == 'path_sessions' ? :sessionId : :_id
         remote_data.map do |element|
           element.send(attr_id)

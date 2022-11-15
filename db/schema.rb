@@ -490,7 +490,9 @@ ActiveRecord::Schema.define(version: 2022_11_16_155332) do
     t.jsonb "lms_data", default: "{}", null: false
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
+    t.bigint "author_id"
     t.index ["account_id"], name: "index_paths_on_account_id"
+    t.index ["author_id"], name: "index_paths_on_author_id"
     t.index ["lms_data"], name: "index_paths_on_lms_data", using: :gin
     t.index ["lms_id"], name: "index_paths_on_lms_id", unique: true
   end
