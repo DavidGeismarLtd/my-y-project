@@ -32,6 +32,7 @@
 class Session < ApplicationRecord
   acts_as_tenant(:account)
   include Lms::Session
+  include SessionTimeSupport
   include Argumentable
   include DatetimeScopeSupport
   belongs_to :program

@@ -26,9 +26,18 @@
 #  fk_rails_...  (path_id => paths.id)
 #
 class PathSession < ApplicationRecord
+  include SessionTimeSupport
   store_accessor :lms_data, :_id, :startDate, :endDate, :hasUserLimit, :userLimit, :name
   include Lms::PathSession
   belongs_to :path
   acts_as_tenant(:account)
   belongs_to :account
+
+  def details
+    ''
+  end
+
+  def available_seats_count
+    nil
+  end
 end

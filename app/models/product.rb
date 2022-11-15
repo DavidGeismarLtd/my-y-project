@@ -86,6 +86,7 @@ class Product < ApplicationRecord
   has_many :program_learning_items_skills, lambda {
                                              where(visible: true)
                                            }, through: :program, source: :learning_items_skills
+  # has_many :path_skills, through:
   has_many :program_skills, through: :program_learning_items_skills, source: :skill
   has_many :group_learning_items_skills, -> { where(visible: true) }, through: :group, source: :learning_items_skills
   has_many :group_skills, through: :group_learning_items_skills, source: :skill
@@ -128,12 +129,54 @@ class Product < ApplicationRecord
                                 left_outer_joins(languages_products: :language).order(Arel.sql("languages.code = '#{lang}' DESC"))
                               }
 
+  def learning_item_global_id
+    case learning_item_type
+    when 'Program'
+      next_open_for_registrations_session&.to_global_id&.to_s
+    when 'Path'
+      available_path_sessions.first.to_global_id.to_s
+    when 'Group'
+      group.to_global_id.to_s
+    end
+  end
+
+  def available_sessions
+    return available_path_sessions if path
+
+    return available_classic_sessions if program
+
+    []
+  end
+
+  def available_classic_sessions
+    case sessions_selection_mode
+    when 'automatic_next_earliest_future_start_date' || 'display_sessions_with_future_start_date'
+      program.sessions.future_start_date.ordered_by_start_date.available_seats
+    when 'custom'
+      sessions.ordered_by_start_date.available_seats
+    else
+      program.sessions.future_end_date.ordered_by_start_date.available_seats
+    end
+  end
+
+  def available_path_sessions
+    case sessions_selection_mode
+    when 'automatic_next_earliest_future_start_date' || 'display_sessions_with_future_start_date'
+      path.path_sessions.future_start_date.ordered_by_start_date
+    when 'custom'
+      path_sessions.ordered_by_start_date
+    else
+      path.path_sessions.future_end_date.ordered_by_start_date
+    end
+  end
+
   def skills
     return group_skills if learning_item.is_a?(Group)
 
     return program_skills if learning_item.is_a?(Program)
 
-    return path_skills if learning_item.is_a?(Path)
+    []
+    # return path_skills if learning_item.is_a?(Path)
   end
 
   def should_display_sessions_selector?
@@ -179,8 +222,6 @@ class Product < ApplicationRecord
   def next_open_for_registrations_session
     @next_open_for_registrations_session ||= available_sessions&.first
   end
-
-  def learning_item_global_id; end
 
   def sessions_selection_mode_automatic?
     sessions_selection_mode_automatic_earliest_start_date_with_future_end_date? ||
