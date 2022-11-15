@@ -593,6 +593,17 @@ ActiveRecord::Schema.define(version: 2022_11_16_155332) do
     t.index ["account_id"], name: "index_products_on_account_id"
   end
 
+  create_table "products_path_sessions", force: :cascade do |t|
+    t.bigint "product_id"
+    t.bigint "path_session_id"
+    t.bigint "account_id"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["account_id"], name: "index_products_path_sessions_on_account_id"
+    t.index ["path_session_id"], name: "index_products_path_sessions_on_path_session_id"
+    t.index ["product_id"], name: "index_products_path_sessions_on_product_id"
+  end
+
   create_table "products_sessions", force: :cascade do |t|
     t.bigint "product_id"
     t.bigint "session_id"

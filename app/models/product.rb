@@ -67,6 +67,8 @@ class Product < ApplicationRecord
   validates :price_cents, numericality: { greater_than: 50 }, allow_nil: true, unless: :stripe_checkout_mode_free?
   default_scope { order(order: :asc) }
   has_many :tickets, dependent: :nullify
+  has_many :products_path_sessions, dependent: :destroy
+  has_many :path_sessions, through: :products_path_sessions, dependent: :destroy
   has_many :products_sessions, dependent: :destroy
   has_many :sessions, through: :products_sessions
   has_many :invoice_items, dependent: :nullify
@@ -130,16 +132,14 @@ class Product < ApplicationRecord
     return group_skills if learning_item.is_a?(Group)
 
     return program_skills if learning_item.is_a?(Program)
+
+    return path_skills if learning_item.is_a?(Path)
   end
 
   def should_display_sessions_selector?
     sessions_selection_mode_display_sessions_with_future_end_date? ||
       sessions_selection_mode_display_sessions_with_future_start_date? ||
       sessions_selection_mode_custom?
-  end
-
-  def automatic_session_selection
-    program && !allow_sessions_selection
   end
 
   # RAW SQL IF THIS DOESNT WORK
@@ -149,10 +149,6 @@ class Product < ApplicationRecord
       translatable_type: 'Product',
       translatable_id: id
     ).update(value: 'draft')
-  end
-
-  def categories_for_gtm
-    learning_item.categories_for_gtm
   end
 
   def self.sum_price_without_tax(products)
@@ -184,14 +180,7 @@ class Product < ApplicationRecord
     @next_open_for_registrations_session ||= available_sessions&.first
   end
 
-  def learning_item_global_id
-    case learning_item_type
-    when 'Program'
-      next_open_for_registrations_session&.to_global_id&.to_s
-    when 'Group'
-      group.to_global_id.to_s
-    end
-  end
+  def learning_item_global_id; end
 
   def sessions_selection_mode_automatic?
     sessions_selection_mode_automatic_earliest_start_date_with_future_end_date? ||
@@ -210,22 +199,5 @@ class Product < ApplicationRecord
     else
       'NOT APPLICABLE'
     end
-  end
-
-  def available_sessions
-    @available_sessions ||= case sessions_selection_mode
-                            when 'automatic_earliest_start_date_with_future_end_date'
-                              program.sessions.future_end_date.order_by_start_date_asc.available_seats
-                            when 'automatic_next_earliest_future_start_date'
-                              program.sessions.future_start_date.order_by_start_date_asc.available_seats
-                            when 'display_sessions_with_future_end_date'
-                              program.sessions.future_end_date.order_by_start_date_asc.available_seats
-                            when 'display_sessions_with_future_start_date'
-                              program.sessions.future_start_date.order_by_start_date_asc.available_seats
-                            when 'custom'
-                              sessions.order_by_start_date_asc.available_seats
-                            else
-                              program.sessions.future_end_date.order_by_start_date_asc.available_seats
-                            end
   end
 end

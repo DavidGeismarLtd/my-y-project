@@ -27,13 +27,17 @@ document.addEventListener("DOMContentLoaded", function(){
   var selectizeItems = $("select").selectize({});
   var learningItemSelector = document.getElementById("product_learning_item_value");
   var sessionIdsInput = document.getElementById('product_session_ids')
+  var pathIdsInput = document.getElementById('product_path_session_ids')
   learningItemSelector.selectize.on('change', function(value){
     if (value.includes('Program')){
+      pathIdsInput.parentElement.parentElement.classList.add('hidden')
+      sessionIdsInput.parentElement.parentElement.classList.remove('hidden')
     } else if (value.includes('Group')) {
       console.log('value is a Group')
     } else if (value.includes('Path')) {
       console.log('value is a Path')
-      sessionIdsInput.classList.add('hidden')
+      pathIdsInput.parentElement.parentElement.classList.remove('hidden')
+      sessionIdsInput.parentElement.parentElement.classList.add('hidden')
     }
   });
 })
