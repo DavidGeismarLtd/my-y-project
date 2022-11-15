@@ -45,7 +45,10 @@ module Lms
           account_id: account_id
         )
         if existing_session
-          existing_session.update_attribute('lms_data', lms_session)
+          existing_session.lms_data = lms_session
+          existing_session.start_date = lms_session.startDate
+          existing_session.end_date = lms_session.endDate
+          existing_session.save(validate: false)
         else
           create_from_360(lms_session, account_id)
         end
@@ -53,6 +56,8 @@ module Lms
 
       def create_from_360(lms_session, account_id)
         create(
+          start_date: lms_session.startDate,
+          end_date: lms_session.endDate,
           lms_id: lms_session._id,
           lms_data: lms_session,
           program_id: ::Program.find_by(
