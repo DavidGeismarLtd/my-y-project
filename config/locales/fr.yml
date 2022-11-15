@@ -221,16 +221,6 @@ fr:
     grouped_organization_credit:
       product: Produit
       organization_credits_count: Nombre de crédits
-    payment_link:
-      payment_link_url: lien de paiement
-      name: Nom
-      description: Description
-      locale: Langue
-      cancel_url: Url de retour (en cas d'annulation)
-      success_url: Url de succès (redirection après paiement)
-      cancel_url_with_default: Url de retour (en cas d'annulation)
-      success_url_with_default: Url de succès (redirection après paiement)
-      products: Produits associés
     app_style:
       tag_background_color: Couleur de fond des tags (à venir)
       tag_text_color: Couleur du texte des tags (à venir)
@@ -348,8 +338,8 @@ fr:
       program: Parcours
       hasUserLimit: Limite d'apprenants
       userLimit: Nombre max d'apprenants
-      startDate: Date de début
-      endDate: Date de fin
+      start_date: Date de début
+      end_date: Date de fin
       argument_ids: Arguments
     frequently_asked_question:
       yunoo_title: Question
@@ -437,8 +427,6 @@ fr:
       user_id: Apprenant
       user: Apprenant
       session_id: Session
-      session_start_date: Début de session
-      session_end_date: Fin de session
       created_at: Date
     faq_item:
       answer: Réponse
@@ -590,8 +578,6 @@ fr:
           attributes:
             email:
               not_found: n'existe pas
-        payment_link:
-          define_products_title_at_least_in_default_lang: "Merci de définir le titre de vous produits dans votre langue par défaut"
     models:
       organization:
         one: Organisation
@@ -608,9 +594,6 @@ fr:
       course:
         one: Module
         other: Modules
-      payment_link:
-        one: Lien de paiement
-        other: Liens de paiement
       shop:
         one: Boutique
         other: Boutiques

@@ -163,14 +163,6 @@ en:
     grouped_organization_credit:
       product: Product
       organization_credits_count: Number of credits
-    payment_link:
-      name: Nom
-      description: Description
-      locale: Langue
-      cancel_url: Url de retour (en cas d'annulation)
-      success_url: Url de succès (redirection après paiement)
-      products: Produits associés
-      payment_links_products: Produits associés
     app_style:
       tag_background_color: Tags background color (coming soon tag)
       tag_text_color: Tags text color (coming soon tag)
@@ -286,8 +278,8 @@ en:
       program: Program
       hasUserLimit: Has user limit
       userLimit: User limit
-      startDate: Start date
-      endDate: End date
+      start_date: Start date
+      end_date: End date
       argument_ids: Arguments
     skill:
       order: Order
@@ -363,8 +355,6 @@ en:
       user_id: Learner
       user: Learner
       session_id: Session
-      session_start_date: Session start date
-      session_end_date: Session end date
       created_at: Date
     faq_item:
       answer: Answer
@@ -504,8 +494,6 @@ en:
           attributes:
             email:
               not_found: Email not found
-        payment_link:
-          define_products_title_at_least_in_default_lang: "Merci de définir le titre de vous produits dans votre langue par défaut"
     models:
       courses_program:
         one: Course

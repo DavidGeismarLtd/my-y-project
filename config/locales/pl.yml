@@ -150,13 +150,6 @@ pl:
       last_name: Nazwisko menedżera
       first_name: Imię i nazwisko kierownika
       email: Adres e-mail administratora
-    payment_link:
-      name: Nom
-      description: Description
-      locale: Langue
-      cancel_url: Url de retour (en cas d'annulation)
-      success_url: Url de succès (redirection après paiement)
-      products: Produits associés
     app_style:
       tag_background_color: Kolor tła tagów (cena)
       tag_text_color: Kolor tekstu tagów (cena)
@@ -259,8 +252,8 @@ pl:
       program: Program
       hasUserLimit: Ma limit użytkowników
       userLimit: Limit użytkowników
-      startDate: Data rozpoczęcia
-      endDate: Data zakonczenia
+      start_date: Data rozpoczęcia
+      end_date: Data zakonczenia
       argument_ids: Argumenty
     frequently_asked_question:
       yunoo_title: Pytanie
@@ -337,8 +330,6 @@ pl:
       user_id: Uczeń
       user: Uczeń
       session_id: Sesja
-      session_start_date: Data rozpoczęcia sesji
-      session_end_date: Data zakończenia sesji
       created_at: Data
     faq_item:
       answer: Odpowiedź
@@ -431,8 +422,6 @@ pl:
           attributes:
             email:
               already_confirmed: Twój email został już potwierdzony, możesz się zalogować.
-        payment_link:
-          define_products_title_at_least_in_default_lang: "Merci de définir le titre de vous produits dans votre langue par défaut"
     models:
       frequently_asked_question:
         one: Często zadawane pytanie
@@ -584,8 +573,8 @@ pl:
         program: Program
         hasUserLimit: Ma limit użytkowników
         userLimit: Limit użytkowników
-        startDate: Data rozpoczęcia
-        endDate: Data zakonczenia
+        start_date: Data rozpoczęcia
+        end_date: Data zakonczenia
         argument_ids: Argumenty
       program:
         og_title: ORAZ tytuł
@@ -649,8 +638,6 @@ pl:
         user_id: Klient
         user: Klient
         session_id: Sesja
-        session_start_date: Data rozpoczęcia sesji
-        session_end_date: Data zakończenia sesji
       faq_item:
         answer: Odpowiedź
         question: Pytanie

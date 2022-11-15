@@ -70,8 +70,6 @@ class Product < ApplicationRecord
   has_many :products_sessions, dependent: :destroy
   has_many :sessions, through: :products_sessions, dependent: :destroy
   has_many :invoice_items, dependent: :nullify
-  has_many :payment_links_products, dependent: :destroy
-  has_many :payment_links, through: :payment_links_products, dependent: :destroy
   has_many :frequently_asked_questions_products, dependent: :destroy
   has_many :frequently_asked_questions, through: :frequently_asked_questions_products
   has_many :registrations, dependent: :nullify
@@ -122,10 +120,6 @@ class Product < ApplicationRecord
                                                    }
                                                  )
                                              }
-
-  scope :with_session_future, lambda {
-                                joins(:session).with_session.where('(sessions.lms_data::jsonb->> ?) > ?', 'endDate', Time.now)
-                              }
 
   scope :for_sale, -> { where(deprecated: false) }
   scope :ordered_by_language, lambda { |lang|
@@ -210,9 +204,9 @@ class Product < ApplicationRecord
       return I18n.t('activerecord.attributes.program.no_available_open_session') unless session
 
       "#{I18n.t('views.sessions.from')} \
-      #{Date.parse(session.startDate).strftime('%d/%m/%Y')} \
+      #{session.start_date.strftime('%d/%m/%Y')} \
        #{I18n.t('views.sessions.to')} \
-       #{Date.parse(session.endDate).strftime('%d/%m/%Y')}"
+       #{session.end_date.strftime('%d/%m/%Y')}"
     else
       'NOT APPLICABLE'
     end
@@ -221,17 +215,17 @@ class Product < ApplicationRecord
   def available_sessions
     @available_sessions ||= case sessions_selection_mode
                             when 'automatic_earliest_start_date_with_future_end_date'
-                              program.sessions.future_end_date.ordered_by_start_date.available_seats
+                              program.sessions.future_end_date.order_by_start_date_asc.available_seats
                             when 'automatic_next_earliest_future_start_date'
-                              program.sessions.future_start_date.ordered_by_start_date.available_seats
+                              program.sessions.future_start_date.order_by_start_date_asc.available_seats
                             when 'display_sessions_with_future_end_date'
-                              program.sessions.future_end_date.ordered_by_start_date.available_seats
+                              program.sessions.future_end_date.order_by_start_date_asc.available_seats
                             when 'display_sessions_with_future_start_date'
-                              program.sessions.future_start_date.ordered_by_start_date.available_seats
+                              program.sessions.future_start_date.order_by_start_date_asc.available_seats
                             when 'custom'
-                              sessions.ordered_by_start_date.available_seats
+                              sessions.order_by_start_date_asc.available_seats
                             else
-                              program.sessions.future_end_date.ordered_by_start_date.available_seats
+                              program.sessions.future_end_date.order_by_start_date_asc.available_seats
                             end
   end
 end

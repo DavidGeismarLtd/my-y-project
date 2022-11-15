@@ -56,12 +56,6 @@ class Program < ApplicationRecord
   has_many :sessions_with_future_start_date, lambda {
     future_start_date.includes(%i[program arguments])
   }, class_name: 'Session'
-  has_many :session_with_earliest_future_start_date, lambda {
-    future_start_date.order("lms_data ->'startDate' ASC".arel_sql)
-  }, class_name: 'Session'
-  has_many :session_with_earliest_future_end_date, lambda {
-    future_end_date.order("lms_data ->'endDate' ASC".arel_sql)
-  }, class_name: 'Session'
   has_many :future_end_date_session_ordered_by_price_asc, lambda {
                                                             future_end_date.with_product_by_price_asc
                                                           }, class_name: 'Session'

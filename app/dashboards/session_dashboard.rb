@@ -22,10 +22,10 @@ class SessionDashboard < Administrate::BaseDashboard
     userLimit: Field::Number.with_options(
       searchable: false
     ),
-    startDate: Field::Date.with_options(
+    start_date: Field::Date.with_options(
       searchable: false
     ),
-    endDate: Field::Date.with_options(
+    end_date: Field::Date.with_options(
       searchable: false
     ),
     fully_booked: Field::Boolean,
@@ -40,8 +40,8 @@ class SessionDashboard < Administrate::BaseDashboard
     program
     hasUserLimit
     userLimit
-    startDate
-    endDate
+    start_date
+    end_date
     fully_booked
   ].freeze
 
@@ -51,8 +51,8 @@ class SessionDashboard < Administrate::BaseDashboard
     program
     hasUserLimit
     userLimit
-    startDate
-    endDate
+    start_date
+    end_date
     details
     fully_booked
   ].freeze
@@ -79,6 +79,6 @@ class SessionDashboard < Administrate::BaseDashboard
   # across all pages of the admin dashboard.
 
   def display_resource(session)
-    "Session : #{session.program.name} : #{Date.parse(session.startDate).strftime('%d/%m/%Y')} - #{Date.parse(session.endDate).strftime('%d/%m/%Y')}"
+    "Session : #{session.program.name} : #{session.start_date.strftime('%d/%m/%Y')} - #{session.end_date.strftime('%d/%m/%Y')}"
   end
 end
