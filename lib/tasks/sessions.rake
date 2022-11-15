@@ -2,6 +2,15 @@
 
 # TODO: add logs
 namespace :sessions do
+  desc 'set start date end date'
+  task set_dates: :environment do
+    Session.find_each do |session|
+      session.update(
+        start_date: session.startDate,
+        end_date: session.endDate
+      )
+    end
+  end
   desc 'update full sessions'
   task update_sessions_availabibilities: :environment do
     Account.find_each do |account|
