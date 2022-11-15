@@ -44,6 +44,7 @@ class Product < ApplicationRecord
   include SeoSupport
   include Learnable
   include StripeProductSupport
+  include ProductGtmSupport
   DEFAULT_IMG_COVER = 'https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg'
 
   attr_accessor :valid_credits_count
@@ -168,14 +169,6 @@ class Product < ApplicationRecord
     end
   end
 
-  def yunoo_title_with_default
-    return yunoo_title if yunoo_title.present?
-
-    return learning_item.name if program || group
-
-    return session.program.name if session
-  end
-
   # Override again the to_param method to provide conditional support for friendly id
   def to_param
     # the expression (id && id.to_s) is the original active record implementation
@@ -240,30 +233,5 @@ class Product < ApplicationRecord
                             else
                               program.sessions.future_end_date.ordered_by_start_date.available_seats
                             end
-  end
-
-  def build_for_gtm
-    {
-      item_id: id,
-      item_name: yunoo_title,
-      currency: account.shop.currency,
-      price: price_cents,
-      item_category: categories_for_gtm,
-      quantity: 1
-    }
-  end
-
-  def build_free_product_for_gtm
-    [
-      {
-        item_id: id,
-        item_name: yunoo_title,
-        currency: account.shop.currency,
-        item_category: categories_for_gtm,
-        free: true,
-        price: 0,
-        quantity: 1
-      }
-    ]
   end
 end
