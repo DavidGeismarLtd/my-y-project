@@ -20,7 +20,7 @@ class ProductDashboard < Administrate::BaseDashboard
     sessions: Field::HasMany.with_options(
       scope: -> { Session.future_end_date }
     ),
-    groups_products: Field::HasMany,
+    group_items: Field::HasMany,
     groups: Field::HasMany,
     open_for_registrations_session_presenter: Field::String.with_options(searchable: false),
     image_cover: Field::ActiveStorage,
@@ -133,7 +133,7 @@ class ProductDashboard < Administrate::BaseDashboard
     open_for_registrations_session_presenter
     sessions_selection_mode
     products_sessions
-    groups_products
+    group_items
     stripe_live_product_id
     stripe_test_product_id
     stripe_live_price_id

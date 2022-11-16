@@ -35,6 +35,7 @@
 #  index_products_on_account_id  (account_id)
 #
 class Product < ApplicationRecord
+  include AssociatedGroupsSupport
   include ProductRepository
   include Argumentable
   include MoneyRails::ActionViewExtension
@@ -46,7 +47,7 @@ class Product < ApplicationRecord
   include StripeProductSupport
   include ProductGtmSupport
   include Tenantable
-  DEFAULT_IMG_COVER = 'https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg'
+  DEFAULT_IMG_COVER = 'https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg'.freeze
 
   attr_accessor :valid_credits_count
 
@@ -65,8 +66,6 @@ class Product < ApplicationRecord
                                       unless: :stripe_checkout_mode_free?
   validates :price_cents, numericality: { greater_than: 50 }, allow_nil: true, unless: :stripe_checkout_mode_free?
   default_scope { order(order: :asc) }
-  has_many :groups_products, dependent: :destroy
-  has_many :groups, through: :groups_products
   has_many :tickets, dependent: :nullify
   has_many :products_sessions, dependent: :destroy
   has_many :sessions, through: :products_sessions

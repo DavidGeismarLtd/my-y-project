@@ -7,10 +7,6 @@ class FindGroupAutomationsService < ApplicationService
   end
 
   def call
-    groups = []
-    products.each do |product|
-      groups.push(product.groups)
-    end
-    groups.flatten.uniq
+    products.map(&:groups).flatten.uniq
   end
 end

@@ -19,4 +19,14 @@ namespace :groups do
       end
     end
   end
+
+  task migrate_group_products_to_group_items: :environment do
+    GroupsProduct.find_each do |groups_product|
+      GroupItem.create(
+        group: groups_product.group,
+        item: groups_product.product,
+        account: groups_product.account
+      )
+    end
+  end
 end

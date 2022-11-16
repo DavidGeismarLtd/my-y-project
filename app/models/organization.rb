@@ -23,6 +23,7 @@
 #  index_organizations_on_organization_owner_id  (organization_owner_id)
 #
 class Organization < ApplicationRecord
+  included AssociatedGroupsSupport
   validates_uniqueness_of :name, allow_blank: false
   validate :enable_buy_budget_if_budget_mode
   has_one :organization_owner, class_name: 'OrganizationOwner', dependent: :destroy
@@ -38,8 +39,6 @@ class Organization < ApplicationRecord
                              where(type: 'Collaborator')
                            }, class_name: 'Collaborator', through: :organizations_users, source: :user
   has_many :training_budget_transactions
-  has_many :group_items, as: :item, dependent: :destroy
-  has_many :groups, through: :group_items
   accepts_nested_attributes_for :organization_owner
   belongs_to :account
   acts_as_tenant(:account)
