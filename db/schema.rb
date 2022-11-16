@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_11_16_122935) do
+ActiveRecord::Schema.define(version: 2022_11_16_155332) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -288,17 +288,6 @@ ActiveRecord::Schema.define(version: 2022_11_16_122935) do
     t.index ["account_id"], name: "index_groups_on_account_id"
     t.index ["lms_data"], name: "index_groups_on_lms_data", using: :gin
     t.index ["lms_id", "account_id"], name: "index_groups_on_lms_id_and_account_id", unique: true
-  end
-
-  create_table "groups_products", force: :cascade do |t|
-    t.bigint "group_id", null: false
-    t.bigint "product_id", null: false
-    t.bigint "account_id", null: false
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-    t.index ["account_id"], name: "index_groups_products_on_account_id"
-    t.index ["group_id"], name: "index_groups_products_on_group_id"
-    t.index ["product_id"], name: "index_groups_products_on_product_id"
   end
 
   create_table "import_jobs", force: :cascade do |t|
@@ -848,9 +837,6 @@ ActiveRecord::Schema.define(version: 2022_11_16_122935) do
   add_foreign_key "group_items", "accounts"
   add_foreign_key "group_items", "groups"
   add_foreign_key "groups", "accounts"
-  add_foreign_key "groups_products", "accounts"
-  add_foreign_key "groups_products", "groups"
-  add_foreign_key "groups_products", "products"
   add_foreign_key "import_jobs", "organizations"
   add_foreign_key "import_jobs", "users"
   add_foreign_key "invoice_items", "invoices"

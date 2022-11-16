@@ -8,35 +8,6 @@ module Admin
     #   send_foo_updated_email(requested_resource)
     # end
 
-    def create
-      resource = resource_class.new(resource_params)
-      authorize_resource(resource)
-
-      if resource.save
-        unless resource.user.learning_360_id
-          resource.user.find_or_create_on_360(resource.account.default_locale,
-                                              resource.session.all_group_automations)
-        end
-        resource.add_user_to_session_on_lms
-        resource.add_user_to_group_on_lms
-        redirect_to(
-          [namespace, resource],
-          notice: translate_with_resource('create.success')
-        )
-      else
-        render :new, locals: {
-          page: Administrate::Page::Form.new(
-            dashboard,
-            resource
-          )
-        }
-      end
-    end
-
-    def scoped_resource
-      super.order(created_at: :desc)
-    end
-
     # def valid_action?(name, resource = resource_class)
     #   %w[edit destroy new].exclude?(name.to_s) && super
     # end

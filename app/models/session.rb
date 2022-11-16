@@ -71,29 +71,12 @@ class Session < ApplicationRecord
     end_date.future? && (unlimited_user? || !full)
   end
 
-  def all_group_automations
-    (groups + program.groups).uniq
-  end
-
   def lms_name
     name
   end
 
   def unlimited_user?
     !hasUserLimit
-  end
-
-  # upon creation of user on 360 we can directly add him to the groups he's supposed to be part of
-  def group_items_params(group_items)
-    hash = {}
-    count = 0
-    group_items.uniq.compact.each do |group_item|
-      unless hash.values.include?(group_item.group._id)
-        count += 1
-        hash[count.to_s] = group_item.group._id
-      end
-    end
-    hash
   end
 
   def categories_for_gtm

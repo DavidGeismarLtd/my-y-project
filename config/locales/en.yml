@@ -445,7 +445,7 @@ en:
       headline: Headline
     group_item:
       present_group_name: Group name
-      item:  Item (Program/Organization...)
+      item:  Item (Product/Organization...)
   helpers:
     label:
        <<: *commons
