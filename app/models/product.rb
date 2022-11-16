@@ -45,6 +45,7 @@ class Product < ApplicationRecord
   include Learnable
   include StripeProductSupport
   include ProductGtmSupport
+  include Tenantable
   DEFAULT_IMG_COVER = 'https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg'
 
   attr_accessor :valid_credits_count
@@ -63,12 +64,12 @@ class Product < ApplicationRecord
   validates :price_without_tax_cents, numericality: { greater_than: 50 }, allow_nil: true,
                                       unless: :stripe_checkout_mode_free?
   validates :price_cents, numericality: { greater_than: 50 }, allow_nil: true, unless: :stripe_checkout_mode_free?
-  acts_as_tenant(:account)
   default_scope { order(order: :asc) }
-  belongs_to :account
+  has_many :groups_products, dependent: :destroy
+  has_many :groups, through: :groups_products
   has_many :tickets, dependent: :nullify
   has_many :products_sessions, dependent: :destroy
-  has_many :sessions, through: :products_sessions, dependent: :destroy
+  has_many :sessions, through: :products_sessions
   has_many :invoice_items, dependent: :nullify
   has_many :frequently_asked_questions_products, dependent: :destroy
   has_many :frequently_asked_questions, through: :frequently_asked_questions_products

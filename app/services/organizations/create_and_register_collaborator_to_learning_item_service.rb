@@ -42,7 +42,7 @@ module Organizations
     end
 
     def groups
-      @groups ||= FindGroupAutomationsService.call([learning_item])
+      @groups ||= FindGroupAutomationsService.call([product])
     end
   end
 end

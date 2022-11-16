@@ -38,6 +38,7 @@ Rails.application.routes.draw do
     resources :sessions, except: :index
     resources :courses_programs, except: :index
     resources :group_items, except: :index
+    resources :groups_products, except: :index
     resources :products
     resources :authors
     resources :arguments

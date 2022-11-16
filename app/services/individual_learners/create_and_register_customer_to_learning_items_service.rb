@@ -39,7 +39,11 @@ module IndividualLearners
     private
 
     def groups
-      @groups ||= FindGroupAutomationsService.call(learning_items)
+      @groups ||= FindGroupAutomationsService.call(products)
+    end
+
+    def products
+      Product.where(id: products_learning_items.pluck(:product_id))
     end
 
     def learning_items
