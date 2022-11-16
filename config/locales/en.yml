@@ -392,6 +392,7 @@ en:
       groups: Associated groups
       products_sessions: Selectable Sessions (if custom mode selected)
       group_items: Associated groups
+      path_sessions: Available Path sessions (if custom mode chosen)
       sessions_selection_modes:
         automatic_earliest_start_date_with_future_end_date: Automatic selection (earliest start date - passed or future - and future start date)
         automatic_next_earliest_future_start_date: Automatic selection (earliest future start date)
