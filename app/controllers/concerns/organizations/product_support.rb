@@ -18,6 +18,7 @@ module Organizations
     def products_published_in_current_locale
       @products_published_in_current_locale ||= Product
                                                 .published_in_current_locale
+                                                # .joins(program: :available_sessions_with_future_end_date)
                                                 .joins(path: :available_path_sessions_with_future_start_date)
                                                 .uniq
     end

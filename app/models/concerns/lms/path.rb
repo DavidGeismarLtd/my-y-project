@@ -4,28 +4,7 @@ require 'open-uri'
 module Lms
   # import/sync methods for learning_paths
   module Path
-    BASE_IMG_URL = 'https://app.360learning.com/api/medias/learning_path/template'
     extend ActiveSupport::Concern
-
-    def default_image_config
-      dimensions = default_image_dimensions
-      return {} unless dimensions
-
-      {
-        url: default_image_url,
-        width: dimensions[0],
-        height: dimensions[1]
-      }
-    end
-
-    def default_image_url
-      "#{BASE_IMG_URL}/#{lms_data['_id']}?company=#{account.learning_company_id}"
-    end
-
-    def default_image_dimensions
-      FastImage.size(default_image_url)
-    end
-
     class_methods do
       def create_or_update_from_360(lms_learning_path, account_id)
         existing_learning_path = find_by(
@@ -35,8 +14,7 @@ module Lms
         if existing_learning_path
           existing_learning_path.assign_attributes(
             lms_name: lms_learning_path.name,
-            lms_data: lms_learning_path,
-            default_lms_image: existing_learning_path.default_image_config
+            lms_data: lms_learning_path
           )
           existing_learning_path.save(validate: false)
         else
