@@ -77,6 +77,7 @@ document.addEventListener("DOMContentLoaded", function(){
 
   function showPaymentFields(){
     [priceWithoutTaxInput, priceWithTaxInput, priceRecurringIntervalInput, displayPriceInput].forEach(input => showField(input))
+    hideField(priceRecurringIntervalInput)
   }
 
   function showSubscriptionFields(){
@@ -84,7 +85,7 @@ document.addEventListener("DOMContentLoaded", function(){
   }
 
   function hidePaymentFields(){
-    [priceWithoutTaxInput, priceWithTaxInput, priceRecurringIntervalInput, displayPriceInput, priceRecurringIntervalInput].forEach(input => showField(input))
+    [paymentModeInput, priceWithoutTaxInput, priceWithTaxInput, priceRecurringIntervalInput, displayPriceInput, priceRecurringIntervalInput].forEach(input => hideField(input))
   }
 
   function hideField(input){
