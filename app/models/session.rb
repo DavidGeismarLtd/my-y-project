@@ -58,6 +58,4 @@ class Session < ApplicationRecord
   def unlimited_user?
     !hasUserLimit
   end
-
-  end
 end

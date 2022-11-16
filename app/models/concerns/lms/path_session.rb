@@ -45,9 +45,9 @@ module Lms
           account_id: account_id
         )
         if existing_path_session
-          existing_path_session.lms_data = lms_session
-          existing_path_session.start_date = lms_session.startDate
-          existing_path_session.end_date = lms_session.endDate
+          existing_path_session.lms_data = lms_path_session
+          existing_path_session.start_date = lms_path_session.startDate
+          existing_path_session.end_date = lms_path_session.endDate
           existing_path_session.save(validate: false)
         else
           create_from_360(lms_path_session, account_id)
@@ -56,8 +56,8 @@ module Lms
 
       def create_from_360(lms_path_session, account_id)
         create(
-          start_date: lms_session.startDate,
-          end_date: lms_session.endDate,
+          start_date: lms_path_session.startDate,
+          end_date: lms_path_session.respond_to?(:endDate) ? lms_path_session.endDate : nil,
           lms_id: lms_path_session.sessionId,
           lms_data: lms_path_session,
           lms_name: lms_path_session.sessionName,

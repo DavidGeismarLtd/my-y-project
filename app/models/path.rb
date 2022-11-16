@@ -26,4 +26,7 @@ class Path < ApplicationRecord
   include Lms::Path
   include PathProgramCommonSupport
   has_many :path_sessions, dependent: :destroy
+  has_many :available_path_sessions_with_future_start_date, lambda {
+    future_start_date
+  }, class_name: 'PathSession'
 end
