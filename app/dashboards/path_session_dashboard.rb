@@ -18,7 +18,8 @@ class PathSessionDashboard < Administrate::BaseDashboard
     ),
     end_date: Field::Date.with_options(
       searchable: false
-    )
+    ),
+    details: TextTranslatableField.with_options(searchable: false)
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -26,14 +27,18 @@ class PathSessionDashboard < Administrate::BaseDashboard
   # By default, it's limited to four items to reduce clutter on index pages.
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
-    end_date
+    lms_name
     start_date
+    end_date
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
     lms_name
+    start_date
+    end_date
+    details
   ].freeze
 
   # FORM_ATTRIBUTES
@@ -58,6 +63,6 @@ class PathSessionDashboard < Administrate::BaseDashboard
   # across all pages of the admin dashboard.
 
   def display_resource(path_session)
-    "Session : #{path_session.lms_name} : #{Date.parse(path_session.startDate).strftime('%d/%m/%Y')}"
+    "PathSession : #{path_session.lms_name} : #{path_session.start_date.strftime('%d/%m/%Y')} - #{path_session.end_date&.strftime('%d/%m/%Y')}"
   end
 end

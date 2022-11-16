@@ -589,6 +589,12 @@ fr:
             email:
               not_found: n'existe pas
     models:
+      path:
+        one: Chemin
+        other: Chemins
+      path_session:
+        one: Session de chemin
+        other: Sessions de chemin
       organization:
         one: Organisation
         other: Organisations
@@ -1103,6 +1109,7 @@ fr:
     sessions:
       available_seats: Encore %{available_seats_count} places disponibles
       unlimited_seats: Places illimitées
+      starting_from: À partir de
       from: Du
       to: au
     terms_and_conditions: Conditions Générales

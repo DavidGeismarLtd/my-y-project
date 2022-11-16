@@ -1019,6 +1019,7 @@ pl:
           login: Zaloguj sie
     sessions:
       unlimited_seats: nieograniczona liczba miejsc
+      starting_from: Z
       from: Z
       to: do
     terms_and_conditions: Zasady i warunki

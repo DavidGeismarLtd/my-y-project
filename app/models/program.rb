@@ -39,24 +39,13 @@ class Program < ApplicationRecord
   include ProgramSupport::ProductSupport
   include ProgramSupport::ProgramStatusSupport
   include Lms::Program
-  include SkillsSupport
-
-  acts_as_tenant(:account)
+  include PathProgramCommonSupport
   store_accessor :lms_data, :name, :elements, :_id
-  belongs_to :author, optional: true
-  belongs_to :account
-  has_many :products, as: :learning_item, dependent: :destroy
   has_many :sessions, dependent: :destroy
   has_many :registrations, through: :sessions
   has_many :courses_programs, dependent: :destroy
   has_many :courses, through: :courses_programs
 
-  has_many :sessions_with_future_start_date, lambda {
-    future_start_date.includes(%i[program arguments])
-  }, class_name: 'Session'
-  has_many :future_end_date_session_ordered_by_price_asc, lambda {
-                                                            future_end_date.with_product_by_price_asc
-                                                          }, class_name: 'Session'
   has_many :sessions_with_future_end_date, lambda {
     future_end_date.includes(%i[program arguments])
   }, class_name: 'Session'
@@ -67,7 +56,6 @@ class Program < ApplicationRecord
   validates_numericality_of :duration_in_hours, greater_than_or_equal_to: 0, allow_blank: true
   validates_numericality_of :duration_in_minutes, greater_than_or_equal_to: 0, less_than_or_equal_to: 60,
                                                   alow_blank: true
-  validates :lms_id, presence: true, uniqueness: { scope: :account_id }
 
   def visible_courses
     Course.joins(:courses_programs)
@@ -83,13 +71,8 @@ class Program < ApplicationRecord
     false
   end
 
+  # to change
   def yunoo_title
     lms_title
-  end
-
-  def categories_for_gtm
-    visible_learning_items_skills.map do |program_skill|
-      program_skill.skill.yunoo_name
-    end.join(', ')
   end
 end

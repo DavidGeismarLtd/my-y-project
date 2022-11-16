@@ -1031,6 +1031,7 @@ de:
           not_received_confirmation_email: Keine Bestätigungs-E-Mail erhalten?
           login: Anmeldung
     sessions:
+      starting_from: Starten der
       from: Von
       to: zu
     terms_and_conditions: Geschäftsbedingungen

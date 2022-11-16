@@ -151,22 +151,22 @@ class Product < ApplicationRecord
   def available_classic_sessions
     case sessions_selection_mode
     when 'automatic_next_earliest_future_start_date' || 'display_sessions_with_future_start_date'
-      program.sessions.future_start_date.ordered_by_start_date.available_seats
+      program.sessions.future_start_date.order_by_start_date_asc.available_seats
     when 'custom'
-      sessions.ordered_by_start_date.available_seats
+      sessions.order_by_start_date_asc.available_seats
     else
-      program.sessions.future_end_date.ordered_by_start_date.available_seats
+      program.sessions.future_end_date.order_by_start_date_asc.available_seats
     end
   end
 
   def available_path_sessions
     case sessions_selection_mode
     when 'automatic_next_earliest_future_start_date' || 'display_sessions_with_future_start_date'
-      path.path_sessions.future_start_date.ordered_by_start_date
+      path.path_sessions.future_start_date.order_by_start_date_asc
     when 'custom'
-      path_sessions.ordered_by_start_date
+      path_sessions.order_by_start_date_asc
     else
-      path.path_sessions.future_end_date.ordered_by_start_date
+      path.path_sessions.future_end_date.order_by_start_date_asc
     end
   end
 

@@ -23,10 +23,7 @@
 #  fk_rails_...  (account_id => accounts.id)
 #
 class Path < ApplicationRecord
-  include SkillsSupport
   include Lms::Path
+  include PathProgramCommonSupport
   has_many :path_sessions, dependent: :destroy
-  belongs_to :author, optional: true
-  acts_as_tenant(:account)
-  belongs_to :account
 end

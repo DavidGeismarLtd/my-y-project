@@ -1033,6 +1033,7 @@ it:
           login: Login
     sessions:
       unlimited_seats: posti illimitati
+      starting_from: A partire dal
       from: A partire dal
       to: a
     terms_and_conditions: Termini e Condizioni

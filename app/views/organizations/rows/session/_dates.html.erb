@@ -3,14 +3,7 @@
     <div>
       <p class='truncate'><%= program_session.lms_name %></p>
       <p class="text-xs font-medium text-indigo-500">
-        <%= I18n.t('views.sessions.from') %>
-        <span class="text-gray-800">
-          <%= session_formatted_date(program_session.start_date) %>
-        </span>
-        <%= I18n.t('views.sessions.to') %>
-        <span class="text-gray-800">
-          <%= session_formatted_date(program_session.end_date) %>
-        </span>
+        <%= render 'session/interval', session: program_session %>
       </p>
     </div>
   </div>

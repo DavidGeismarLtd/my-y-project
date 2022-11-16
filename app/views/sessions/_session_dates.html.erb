@@ -1,13 +1,6 @@
 <div>
   <p class="text-sm font-medium text-gray-400 mb-2">
-    <%= I18n.t('views.sessions.from') %>
-    <span class="text-gray-800">
-      <%= session_formatted_date(session.start_date) %>
-    </span>
-    <%= I18n.t('views.sessions.to') %>
-    <span class="text-gray-800">
-      <%= session_formatted_date(session.end_date) %>
-    </span>
+    <%= render 'sessions/session_interval', session: session %>
   </p>
 </div>
 <% if session.details.present? %>

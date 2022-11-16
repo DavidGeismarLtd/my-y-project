@@ -28,6 +28,7 @@ class PathDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
     lms_name
+    path_sessions
   ].freeze
 
   # FORM_ATTRIBUTES
@@ -51,6 +52,6 @@ class PathDashboard < Administrate::BaseDashboard
   # across all pages of the admin dashboard.
 
   def display_resource(path)
-    "Path : #{path.lms_name}"
+    "#{I18n.t('activerecord.models.path.one')} : #{path.lms_name}"
   end
 end
