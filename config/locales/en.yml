@@ -382,7 +382,8 @@ en:
       learner_full_name: Full name
     product:
       groups: Associated groups
-      groups_product: Associated groups
+      products_sessions: Selectable Sessions (if custom mode selected)
+      groups_products: Associated groups
       sessions_selection_modes:
         automatic_earliest_start_date_with_future_end_date: Automatic selection (earliest start date - passed or future - and future start date)
         automatic_next_earliest_future_start_date: Automatic selection (earliest future start date)
