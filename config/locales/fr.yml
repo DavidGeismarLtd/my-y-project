@@ -448,6 +448,8 @@ fr:
       learner_title: Titre de l'apprenant
       learner_full_name: Nom/Prénom
     product:
+      groups: Groupes Associés
+      groups_product: Groupes Associés
       open_for_registrations_session_presenter: Vos clients seront ajoutés à la session
       sessions_selection_mode: Mode de sélection des sessions à afficher
       products_sessions: Sessions à afficher (si mode personnalisable choisi)

@@ -22,8 +22,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     duration_in_minutes: Field::Number,
     created_at: Field::DateTime,
     updated_at: Field::DateTime,
-    group_items: Field::HasMany,
-    groups: Field::HasMany
+    group_items: Field::HasMany
   }.freeze
 
   COLLECTION_ATTRIBUTES = %i[
@@ -53,7 +52,6 @@ class ProgramDashboard < Administrate::BaseDashboard
     duration_in_hours
     duration_in_minutes
     author
-    groups
   ].freeze
 
   # COLLECTION_FILTERS
