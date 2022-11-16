@@ -14,7 +14,7 @@ class GroupItemDashboard < Administrate::BaseDashboard
     item: Field::Polymorphic.with_options(
       classes: [Program, Organization],
       order: {
-        program: 'lms_title ASC'.arel_sql,
+        program: 'lms_name ASC'.arel_sql,
         organization: 'name ASC'.arel_sql
       }
     ),

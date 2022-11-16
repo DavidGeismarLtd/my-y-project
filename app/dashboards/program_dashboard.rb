@@ -17,7 +17,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     courses_programs: Field::HasMany,
     learning_items_skills: Field::HasMany,
     sessions_with_future_end_date: Field::HasMany.with_options(sort_by: :id, class_name: 'Session'),
-    lms_title: Field::String.with_options(searchable: false),
+    lms_name: Field::String.with_options(searchable: false),
     duration_in_hours: Field::Number,
     duration_in_minutes: Field::Number,
     created_at: Field::DateTime,
@@ -25,14 +25,14 @@ class ProgramDashboard < Administrate::BaseDashboard
   }.freeze
 
   COLLECTION_ATTRIBUTES = %i[
-    lms_title
+    lms_name
     author
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
-    lms_title
+    lms_name
     duration_in_hours
     duration_in_minutes
     author
@@ -68,6 +68,6 @@ class ProgramDashboard < Administrate::BaseDashboard
   # across all pages of the admin dashboard.
   #
   def display_resource(program)
-    "#{I18n.t('activerecord.models.program.one')} : #{program.lms_title[0..100]}"
+    "#{I18n.t('activerecord.models.program.one')} : #{program.lms_name[0..100]}"
   end
 end

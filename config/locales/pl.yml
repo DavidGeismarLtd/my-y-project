@@ -269,7 +269,7 @@ pl:
       programs_skills: Umiejętności
       future_sessions: Przyszłe sesje
       default_lms_image: Domyślny obraz z LMS
-      lms_title: Tytuł LMS
+      lms_name: Tytuł LMS
       courses_programs: Kursy
       image_cover: Okładka obrazu
       upcoming_date: Nadchodząca data
@@ -584,7 +584,7 @@ pl:
         programs_skills: Umiejętności
         future_sessions: Przyszłe sesje
         default_lms_image: Domyślny obraz z LMS
-        lms_title: Tytuł LMS
+        lms_name: Tytuł LMS
         courses_programs: Kursy
         image_cover: Okładka obrazu
         present_session_subscription_mode: Tryb rejestracji

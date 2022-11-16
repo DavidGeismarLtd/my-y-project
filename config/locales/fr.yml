@@ -376,7 +376,7 @@ fr:
       no_available_open_session: Il n'y a aucune session qui correspond au mode choisi
       open_for_registrations_session_presenter: Vos clients seront ajoutés à la session
       default_lms_image: Image par défaut (LMS)
-      lms_title: Titre LMS
+      lms_name: Titre LMS
       courses_programs: Modules
       image_cover: Image de couverture
       upcoming_date: Date (à venir)

@@ -278,7 +278,7 @@ de:
       programs_skills: Fähigkeiten
       future_sessions: Zukünftige Sitzungen
       default_lms_image: Standardbild von LMS
-      lms_title: LMS-Titel
+      lms_name: LMS-Titel
       courses_programs: Kurse
       image_cover: Bildabdeckung
       upcoming_date: Kommendes Datum
@@ -592,7 +592,7 @@ de:
         programs_skills: Fähigkeiten
         future_sessions: Zukünftige Sitzungen
         default_lms_image: Standardbild von LMS
-        lms_title: LMS-Titel
+        lms_name: LMS-Titel
         courses_programs: Kurse
         image_cover: Bildabdeckung
         present_session_subscription_mode: Registrierungsmodus

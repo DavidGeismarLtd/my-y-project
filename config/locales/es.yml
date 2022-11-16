@@ -281,7 +281,7 @@ es:
       future_sessions: Sesiones futuras
       recommended_programs: Cursos recomendados
       default_lms_image: Imagen predeterminada de LMS
-      lms_title: Título de LMS
+      lms_name: Título de LMS
       courses_programs: Cursos
       image_cover: Portada de imagen
       upcoming_date: Próxima fecha
@@ -599,7 +599,7 @@ es:
         programs_skills: Habilidades
         future_sessions: Sesiones futuras
         default_lms_image: Imagen predeterminada de LMS
-        lms_title: Título de LMS
+        lms_name: Título de LMS
         courses_programs: Cursos
         image_cover: Portada de imagen
         present_session_subscription_mode: Modo de registro

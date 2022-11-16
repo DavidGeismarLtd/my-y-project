@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_11_16_155332) do
+ActiveRecord::Schema.define(version: 2022_11_16_201057) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -640,7 +640,7 @@ ActiveRecord::Schema.define(version: 2022_11_16_155332) do
     t.string "session_subscription_mode", default: "unique"
     t.bigint "account_id", null: false
     t.jsonb "default_lms_image", default: "{}", null: false
-    t.string "lms_title"
+    t.string "lms_name"
     t.integer "duration_in_minutes", default: 0
     t.boolean "best_seller_tag"
     t.integer "order"

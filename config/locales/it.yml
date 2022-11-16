@@ -279,7 +279,7 @@ it:
       future_sessions: Sessioni future
       default_lms_image: Immagine predefinita da LMS
       recommended_courses: Corsi consigliati
-      lms_title: Titolo LMS
+      lms_name: Titolo LMS
       courses_programs: Corsi
       image_cover: Immagine di copertina
       present_session_subscription_mode: Modalità di registrazione
@@ -594,7 +594,7 @@ it:
         programs_skills: Abilità
         future_sessions: Sessioni future
         default_lms_image: Immagine predefinita da LMS
-        lms_title: Titolo LMS
+        lms_name: Titolo LMS
         courses_programs: Corsi
         image_cover: Immagine di copertina
         present_session_subscription_mode: Modalità di registrazione

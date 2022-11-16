@@ -34,7 +34,7 @@ module Lms
         )
         if existing_learning_path
           existing_learning_path.assign_attributes(
-            lms_title: lms_learning_path.name,
+            lms_name: lms_learning_path.name,
             lms_data: lms_learning_path,
             default_lms_image: existing_learning_path.default_image_config
           )
