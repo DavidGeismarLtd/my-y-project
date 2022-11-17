@@ -21,8 +21,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     duration_in_hours: Field::Number,
     duration_in_minutes: Field::Number,
     created_at: Field::DateTime,
-    updated_at: Field::DateTime,
-    group_items: Field::HasMany
+    updated_at: Field::DateTime
   }.freeze
 
   COLLECTION_ATTRIBUTES = %i[
@@ -42,7 +41,6 @@ class ProgramDashboard < Administrate::BaseDashboard
     courses_programs
     learning_items_skills
     sessions_with_future_end_date
-    group_items
   ].freeze
 
   # FORM_ATTRIBUTES
