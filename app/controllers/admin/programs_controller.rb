@@ -4,33 +4,6 @@ module Admin
   # admin program controller
   class ProgramsController < Admin::ApplicationController
     before_action :setup_redirection, only: [:show]
-    def update
-      Mobility.with_locale @translation_locale do
-        # FIXME: assign_attributes creating many to many relation
-        # we need to use this hack because
-        # bug in rails assign_attributes creates associations before saving !
-        # https://github.com/rails/rails/issues/17368
-        # when we save afterward we get a validation error for recommended_programs...
-        group_ids_params = {
-          group_ids: resource_params['group_ids']
-        }
-        requested_resource.assign_attributes(resource_params.except(:group_ids))
-        if requested_resource.save && requested_resource.update(group_ids_params)
-
-          redirect_to(
-            [namespace, requested_resource],
-            notice: translate_with_resource('update.success')
-          )
-        else
-          render :edit, locals: {
-            page: Administrate::Page::Form.new(
-              dashboard,
-              requested_resource
-            )
-          }
-        end
-      end
-    end
 
     # The result of this lookup will be available as `requested_resource`
 
@@ -73,21 +46,6 @@ module Admin
     #   valid_actions = lms_test_account? ? %w[new] : %w[new destroy]
     #   valid_actions.exclude?(name.to_s) && super
     # end
-
-    def import_360
-      global_config = current_tenant.global_config
-      if global_config.learning_api_key.blank? || global_config.learning_company_id.blank?
-        flash[:error] = I18n.t(
-          'admin.programs.import.errors.no_creds'
-        )
-      else
-        ImportLmsResourcesJob.perform_later(
-          current_tenant.id
-        )
-        flash[:alert] = I18n.t('admin.programs.import.wait')
-      end
-      redirect_to admin_programs_path
-    end
 
     # TODO: should be searchable on search_term
     def scoped_resource_on_search_term(search_term)
