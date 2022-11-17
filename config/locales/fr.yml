@@ -197,8 +197,16 @@ fr:
       email: Email du responsable
       organization: Organisation
       organization_owner: Propriétaire du compte
+    organization_credit:
+      organization: Organisation
+      product: Produit
+      registration: Inscription
     organization:
       organization_owner: Responsable
+      valid_credits: Crédits disponibles
+      used_credits: Crédits utilisés
+      valid_grouped_organization_credits: Crédits disponibles (total)
+      used_grouped_organization_credits: Crédits utilisés (total)
       grouped_organization_credits: Crédits disponibles
       collaborators: Collaborateurs
       training_budget_transactions: Transactions (Budget)

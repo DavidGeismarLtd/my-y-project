@@ -70,7 +70,7 @@ class RegistrationDashboard < Administrate::BaseDashboard
   # Overwrite this method to customize how registrations are displayed
   # across all pages of the admin dashboard.
   #
-  # def display_resource(registration)
-  #   "Registration ##{registration.id}"
-  # end
+  def display_resource(registration)
+    "#{I18n.t('activerecord.models.registration.one')} #{registration.user.full_name} at #{registration.learning_item.yunoo_title}"
+  end
 end

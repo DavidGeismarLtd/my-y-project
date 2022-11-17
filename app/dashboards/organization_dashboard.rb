@@ -20,7 +20,10 @@ class OrganizationDashboard < Administrate::BaseDashboard
     collaborators_count: Field::Number,
     tax_number: Field::String,
     organization_collaborators: Field::HasMany,
-    grouped_organization_credits: GroupedOrganizationCreditsField,
+    valid_credits: Field::HasMany,
+    used_credits: Field::HasMany,
+    valid_grouped_organization_credits: GroupedOrganizationCreditsField,
+    used_grouped_organization_credits: GroupedOrganizationCreditsField,
     training_budget_transactions: HasManyWithLinkToField,
     create_collaborator_on_lms_from_import: Field::Boolean,
     allow_buy_budget: Field::Boolean,
@@ -58,7 +61,10 @@ class OrganizationDashboard < Administrate::BaseDashboard
     enable_collaborator_upload
     create_collaborator_on_lms_from_import
     organization_owner
-    grouped_organization_credits
+    valid_grouped_organization_credits
+    valid_credits
+    used_grouped_organization_credits
+    used_credits
     training_budget_total
     collaborators
     training_budget_transactions
