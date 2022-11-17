@@ -21,7 +21,7 @@
       <%= render(
           'organizations/rows/program/available_sessions_count',
           show_enroll_button: show_enroll_button,
-          program: product.program
+          learning_item: learning_item
         ) %>
       <%= render(
         'organizations/rows/product/credit_count',
@@ -53,7 +53,7 @@
       <%= content_tag(
         :div,
         nil,
-        class: "sessions-for-program-#{product.program.id} transition-all ease-out duration-400 relative overflow-y-auto ml-20 max-h-0 sessions-wrapper",
+        class: "transition-all ease-out duration-400 relative overflow-y-auto ml-20 max-h-0 sessions-wrapper",
         data: {
           remote_ui_target: 'container',
           expand_target: 'expandable'

@@ -7,9 +7,8 @@
     <% learning_item&.sessions_with_future_end_date.available_seats.each do |program_session| %>
       <%= render(
         'organizations/rows/session',
-        program_session: program_session,
+        session: program_session,
         product: product,
-        program: product.program,
         show_enroll_button: show_enroll_button,
         button_type: button_type,
         form: form

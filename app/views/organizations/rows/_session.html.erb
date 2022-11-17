@@ -1,40 +1,40 @@
-<div class="relative border-t p-4 flex flex-col cursor-pointer md:pl-4 md:pr-6 md:grid md:grid-cols-4 focus:outline-none">
-    <div class="flex items-center text-sm">
-      <% if form && organization.can_spend_on_product(product)%>
-        <%= check_box_tag(
-          'learning_item_global_product_ids[]',
-          "#{program_session.to_global_id}-#{product.id}",
-          false,
-          {
-            id:   "learning_item_global_product_ids_#{program_session.to_global_id}_#{product.id}",
-            class: "h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500",
-            data: {
-              action: "change->enroll-collaborator#validate"
-            }
-          },
-        ) %>
-      <% end %>
-      <%= render 'organizations/rows/session/dates', session: program_session %>
-    </div>
-    <%= render 'organizations/rows/session/arguments', program_session: program_session %>
-    <div class="flex items-center text-sm text-gray-500">
-      <%= render 'organizations/rows/collaborators_enrolled', learning_item: program_session, organization: organization %>
-    </div>
-    <% if button_type == 'enroll_button' && show_enroll_button %>
-      <div class="ml-auto py-3.5 pl-3 text-right">
-        <%= render(
-            'organizations/rows/product/enroll_collaborators_button',
-            product: product,
-            learning_item: program_session,
-            organization_id: organization.id
-          ) %>
-      </div>
-    <% elsif button_type == "buy_credit" %>
-      <div class="ml-auto py-3.5 pl-3 text-right">
-        <%= render(
-            'organizations/rows/buy_product_button',
-            product: product,
-          ) %>
-      </div>
+<!-- renders path session as well as normal sessions -->
+<div class="relative border-t p-4 flex flex-col cursor-pointer md:pl-4 md:pr-6 md:grid md:grid-cols-3 focus:outline-none">
+  <div class="flex items-center text-sm">
+    <% if form && organization.can_spend_on_product(product)%>
+      <%= check_box_tag(
+        'learning_item_global_product_ids[]',
+        "#{session.to_global_id}-#{product.id}",
+        false,
+        {
+          id:   "learning_item_global_product_ids_#{session.to_global_id}_#{product.id}",
+          class: "h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500",
+          data: {
+            action: "change->enroll-collaborator#validate"
+          }
+        },
+      ) %>
     <% end %>
+    <%= render 'organizations/rows/session/dates', session: session %>
+  </div>
+  <div class="flex items-center text-sm text-gray-500 justify-center">
+    <%= render 'organizations/rows/collaborators_enrolled', learning_item: session, organization: organization %>
+  </div>
+  <% if button_type == 'enroll_button' && show_enroll_button %>
+    <div class="ml-auto py-3.5 pl-3 text-right">
+      <%= render(
+          'organizations/rows/product/enroll_collaborators_button',
+          product: product,
+          learning_item: session,
+          organization_id: organization.id
+        ) %>
+    </div>
+  <% elsif button_type == "buy_credit" %>
+    <div class="ml-auto py-3.5 pl-3 text-right">
+      <%= render(
+          'organizations/rows/buy_product_button',
+          product: product,
+        ) %>
+    </div>
+  <% end %>
 </div>

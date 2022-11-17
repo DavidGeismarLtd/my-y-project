@@ -33,4 +33,8 @@ class Path < ApplicationRecord
   has_many :sessions_with_future_end_date, lambda {
     future_end_date
   }, class_name: 'PathSession'
+
+  def open_for_registrations_session
+    sessions_with_future_end_date
+  end
 end

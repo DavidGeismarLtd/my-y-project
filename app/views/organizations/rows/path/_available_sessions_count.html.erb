@@ -1,9 +1,0 @@
-<p class="mb-1 flex items-center text-sm text-gray-500">
-  <%= svg_icon(name: "session", classes: "h-5 w-5", stroke: 'black') %>
-  <% if path.sessions_with_future_end_date %>
-    <span class="truncate">
-      <%= path.sessions_with_future_end_date.count %>
-        <%= I18n.t('views.organizations.show.rows.sessions') %>
-    </span>
-  <% end %>
-</p>

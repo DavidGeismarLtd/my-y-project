@@ -1,8 +1,8 @@
 <p class="mb-1 flex items-center text-sm text-gray-500">
   <%= svg_icon(name: "session", classes: "h-5 w-5", stroke: 'black') %>
-  <% if program.sessions_with_future_end_date.available_seats %>
+  <% if learning_item.sessions_with_future_end_date.available_seats %>
     <span class="truncate">
-      <%= program.sessions_with_future_end_date.available_seats.count %>
+      <%= learning_item.sessions_with_future_end_date.available_seats.count %>
         <%= I18n.t('views.organizations.show.rows.sessions') %>
     </span>
   <% end %>
