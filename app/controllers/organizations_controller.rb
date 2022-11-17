@@ -62,8 +62,9 @@ class OrganizationsController < ApplicationController
 
   def program_sessions_details
     authorize organization
-    @program = Program.find(params[:program_id])
-    @available_sessions = @program.sessions_with_future_end_date.available_seats
+    # a learning_item that responds to the sessions interface
+    @sessionable_learning_item = GlobalID::Locator.locate(params[:learning_item_global_id])
+    @available_sessions = @sessionable_learning_item.sessions_with_future_end_date.available_seats
     @button_type = params[:button_type]
     @show_enroll_button = params[:show_enroll_button]
     @form = params[:form]

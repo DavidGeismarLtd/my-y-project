@@ -29,4 +29,8 @@ class Path < ApplicationRecord
   has_many :available_path_sessions_with_future_start_date, lambda {
     future_start_date
   }, class_name: 'PathSession'
+
+  has_many :sessions_with_future_end_date, lambda {
+    future_end_date
+  }, class_name: 'PathSession'
 end

@@ -45,13 +45,13 @@ module Organizations
           remote_uri_loaded_value: false,
           remote_ui_params_value: {
             product_id: product.id,
-            program_id: learning_item.id,
+            learning_item_global_id: learning_item.to_global_id.to_s,
             organization_id: organization.id,
             button_type: row_button_type,
             show_enroll_button: show_enroll_button,
             form: form.present?
           },
-          expand_elements_to_expand_selector_value: ".sessions-for-program-#{learning_item.id}",
+          # expand_elements_to_expand_selector_value: ".sessions-for-program-#{learning_item.id}",
           expand_active_class_value: 'fa-rotate-90',
           expand_active_elements_selector_value: ".sessions-caret-#{learning_item.id}",
           action: 'click->expand#expand click->remote-ui#fetchUI toggle_all@window->expand#toggle'

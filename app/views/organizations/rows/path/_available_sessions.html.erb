@@ -1,0 +1,19 @@
+<% show_enroll_button = true if local_assigns[:show_enroll_button].nil? %>
+<% form = nil if local_assigns[:form].nil? %>
+
+<!--Open Content-->
+<div class="min-w-full">
+  <div class="relative bg-white rounded-md -space-y-px">
+    <% learning_item&.sessions_with_future_end_date.each do |program_session| %>
+      <%= render(
+        'organizations/rows/path_session',
+        path_session: program_session,
+        product: product,
+        path: product.path,
+        show_enroll_button: show_enroll_button,
+        button_type: button_type,
+        form: form
+        ) %>
+    <% end %>
+  </div>
+</div>
