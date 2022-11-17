@@ -29,5 +29,5 @@ class PathSession < ApplicationRecord
   include SessionSupport
   include Lms::PathSession
   belongs_to :path
-  scope :available_seats, -> {}
+  scope :available_seats, -> { self }
 end
