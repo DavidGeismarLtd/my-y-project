@@ -3,7 +3,8 @@ class OrganizationsController < ApplicationController
   include Organizations::RegisterCollaboratorJobs
   include Organizations::ProductSupport
   include CheckoutSupport
-  skip_before_action(*SKIP_BEFORE_FILTERS_MODAL, only: %i[collaborator_registrations_modal program_sessions_details])
+  skip_before_action(*SKIP_BEFORE_FILTERS_MODAL,
+                     only: %i[collaborator_registrations_modal sessionable_sessions_details])
   after_action :verify_authorized
   helper_method(
     :organization,
@@ -60,7 +61,7 @@ class OrganizationsController < ApplicationController
     redirect_to_stripe_checkout
   end
 
-  def program_sessions_details
+  def sessionable_sessions_details
     authorize organization
     # a learning_item that responds to the sessions interface
     @sessionable = GlobalID::Locator.locate(params[:learning_item_global_id])

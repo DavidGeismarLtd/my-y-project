@@ -41,7 +41,7 @@ module Organizations
 
         {
           controller: 'expand remote-ui',
-          remote_ui_url_value: program_sessions_details_path(locale: I18n.locale),
+          remote_ui_url_value: sessionable_sessions_details_path(locale: I18n.locale),
           remote_uri_loaded_value: false,
           remote_ui_params_value: {
             product_id: product.id,
