@@ -3,7 +3,7 @@ module ProgramSupport
     extend ActiveSupport::Concern
 
     included do
-      has_many :sessions_with_future_end_date, -> { future_end_date }, class_name: 'Session'
+      has_many :future_end_date_sessions, -> { future_end_date }, class_name: 'Session'
     end
 
     def price

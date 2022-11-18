@@ -5,7 +5,7 @@ module ProgramSupport
     # or it is published but has no products associated directly
     # or via a future sessions
     def upcoming?
-      sessions_with_future_end_date.empty?
+      future_end_date_sessions.empty?
     end
   end
 end

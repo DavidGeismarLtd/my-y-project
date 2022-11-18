@@ -1,7 +1,7 @@
 <%= render(
-    "organizations/rows/#{@sessionable_learning_item.class.to_s.underscore}/available_sessions",
+    "organizations/rows/sessionable/available_sessions",
     product: @product,
-    learning_item: @sessionable_learning_item,
+    sessionable: @sessionable,
     show_enroll_button: @show_enroll_button,
     button_type: @button_type,
     form: @form

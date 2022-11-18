@@ -23,18 +23,12 @@
 #  fk_rails_...  (account_id => accounts.id)
 #
 class Path < ApplicationRecord
+  SESSION_CLASS = 'PathSession'
   include Lms::Path
-  include PathProgramCommonSupport
+  include SessionableSupport
   has_many :path_sessions, dependent: :destroy
-  has_many :available_path_sessions_with_future_start_date, lambda {
-    future_start_date
-  }, class_name: 'PathSession'
 
-  has_many :sessions_with_future_end_date, lambda {
-    future_end_date
-  }, class_name: 'PathSession'
-
-  def open_for_registrations_session
-    sessions_with_future_end_date
-  end
+  # def open_for_registrations_session
+  #   future_end_date_sessions
+  # end
 end

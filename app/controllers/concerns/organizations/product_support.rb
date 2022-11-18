@@ -17,10 +17,10 @@ module Organizations
 
     def products_published_in_current_locale
       @products_published_in_current_locale ||= Product
-                                                .joins(program: :available_sessions_with_future_end_date)
+                                                .joins(program: :available_sessions)
                                                 .published_in_current_locale.uniq +
                                                 Product
-                                                .joins(path: :available_path_sessions_with_future_start_date)
+                                                .joins(path: :available_sessions)
                                                 .published_in_current_locale.uniq
     end
 

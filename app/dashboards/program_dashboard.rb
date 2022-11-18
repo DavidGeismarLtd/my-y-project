@@ -16,7 +16,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     courses: Field::HasMany,
     courses_programs: Field::HasMany,
     learning_items_skills: Field::HasMany,
-    sessions_with_future_end_date: Field::HasMany.with_options(sort_by: :id, class_name: 'Session'),
+    future_end_date_sessions: Field::HasMany.with_options(sort_by: :id, class_name: 'Session'),
     lms_name: Field::String.with_options(searchable: false),
     duration_in_hours: Field::Number,
     duration_in_minutes: Field::Number,
@@ -40,7 +40,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     updated_at
     courses_programs
     learning_items_skills
-    sessions_with_future_end_date
+    future_end_date_sessions
   ].freeze
 
   # FORM_ATTRIBUTES

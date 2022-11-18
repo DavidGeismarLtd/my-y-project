@@ -362,7 +362,7 @@ fr:
       yunoo_title: Titre
     program:
       learning_items_skills: Compétences
-      sessions_with_future_end_date: Sessions futures
+      future_end_date_sessions: Sessions futures
       group_items: Groupes associés
       best_seller_tag: Tag Meilleure vente
       short_description: Courte description (Max 120 c)

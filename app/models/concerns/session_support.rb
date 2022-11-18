@@ -18,6 +18,10 @@ module SessionSupport
     validates :lms_id, presence: true, uniqueness: { scope: :account_id }
   end
 
+  def sessionable?
+    false
+  end
+
   def available_seats_count
     nil
   end

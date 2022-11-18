@@ -54,6 +54,10 @@ class Group < ApplicationRecord
     {}
   end
 
+  def sessions_container
+    false
+  end
+
   def title
     name
   end
