@@ -17,8 +17,22 @@ module Lms
             lms_data: lms_learning_path
           )
           existing_learning_path.save(validate: false)
+          create_path_skills(existing_learning_path, account_id)
         else
           create_from_360(lms_learning_path, account_id)
+        end
+      end
+
+      def create_path_skills(path, account_id)
+        path.lms_data['skillsId'].each do |skill_id|
+          LearningItemsSkill.create(
+            learning_item: path,
+            account_id: account_id,
+            skill: ::Skill.find_by(
+              lms_id: skill_id,
+              account_id: account_id
+            )
+          )
         end
       end
 
@@ -33,14 +47,14 @@ module Lms
         learning_path.save!
       end
 
-      def find_or_create_authors(lms_learning_path, account_id)
-        lms_learning_path.authorsMail.each do |author_email|
-          Author.find_or_create(
-            email: author_email,
-            account_id: account_id
-          )
-        end
-      end
+      # def find_or_create_author(lms_program, account_id)
+      #   author = Author.find_by_lms_id(lms_program.authorId)
+      #   return author if author
+      #
+      #   Author.new(email: lms_program.author, account_id: account_id).tap do |a|
+      #     a.save(validate: false)
+      #   end
+      # end
     end
   end
 end

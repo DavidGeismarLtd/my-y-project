@@ -12,7 +12,13 @@ class PathDashboard < Administrate::BaseDashboard
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
     id: Field::Number,
-    lms_name: Field::String,
+    lms_name: Field::String.with_options(searchable: false),
+    author: Field::BelongsTo.with_options(
+      searchable: true,
+      searchable_field: :email
+    ),
+    learning_items_skills: Field::HasMany,
+    future_end_date_sessions: Field::HasMany.with_options(sort_by: :id, class_name: 'PathSession'),
     path_sessions: Field::HasMany
   }.freeze
 
@@ -22,19 +28,24 @@ class PathDashboard < Administrate::BaseDashboard
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
     lms_name
+    author
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
     lms_name
-    path_sessions
+    author
+    lms_name
+    learning_items_skills
+    future_end_date_sessions
   ].freeze
 
   # FORM_ATTRIBUTES
   # an array of attributes that will be displayed
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
+    author
   ].freeze
   # COLLECTION_FILTERS
   # a hash that defines filters that can be used while searching via the search
