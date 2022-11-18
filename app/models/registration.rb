@@ -81,9 +81,9 @@ class Registration < ApplicationRecord
   end
 
   def add_user_to_path_session_on_lms
-    lms_client.add_user_to_path_session(
+    lms_client.add_users_to_path_session(
       path_session._id,
-      ERB::Util.url_encode(user.lms_email)
+      [ERB::Util.url_encode(user.lms_email)]
     )
   end
 

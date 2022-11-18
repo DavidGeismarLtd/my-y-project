@@ -229,11 +229,11 @@ class Product < ApplicationRecord
   end
 
   def open_for_registrations_session_presenter
-    if program && sessions_selection_mode_automatic?
+    if learning_item.sessionable? && sessions_selection_mode_automatic?
       session = next_open_for_registrations_session
       return I18n.t('activerecord.attributes.program.no_available_open_session') unless session
 
-      "#{I18n.t('views.sessions.from')} \
+      "#{I18n.t('activerecord.models.session.one')} - #{I18n.t('views.sessions.from')} \
       #{session.start_date.strftime('%d/%m/%Y')} \
        #{I18n.t('views.sessions.to')} \
        #{session.end_date.strftime('%d/%m/%Y')}"
