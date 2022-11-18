@@ -63,6 +63,6 @@ class PathSessionDashboard < Administrate::BaseDashboard
   # across all pages of the admin dashboard.
 
   def display_resource(path_session)
-    "PathSession : #{path_session.lms_name} : #{path_session.start_date.strftime('%d/%m/%Y')} - #{path_session.end_date&.strftime('%d/%m/%Y')}"
+    "#{I18n.t('activerecord.models.path_session.one')} : #{path_session.lms_name} : #{path_session.start_date.strftime('%d/%m/%Y')} - #{path_session.end_date&.strftime('%d/%m/%Y')}"
   end
 end

@@ -62,12 +62,11 @@ class CartCtaComponent < ViewComponent::Base
   end
 
   def upcoming_learning_item?
-    (learning_item.is_a?(Program) && product.available_sessions.blank?) ||
-      (learning_item.is_a?(Path) && product.available_path_sessions.blank?)
+    learning_item.sessionable? && product.available_sessions.blank?
   end
 
   def selectable_learning_item?
-    (learning_item.is_a?(Program) || learning_item.is_a?(Path)) && learning_item.selectable?
+    learning_item.sessionable? && learning_item.selectable?
   end
 
   def subscription_product?

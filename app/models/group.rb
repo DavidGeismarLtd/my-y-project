@@ -54,7 +54,7 @@ class Group < ApplicationRecord
     {}
   end
 
-  def sessions_container
+  def sessionable?
     false
   end
 
