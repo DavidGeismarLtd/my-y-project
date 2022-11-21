@@ -16,6 +16,7 @@ class CustomerDashboard < Administrate::BaseDashboard
     first_name: Field::String,
     last_name: Field::String,
     encrypted_password: Field::String,
+    payment_transactions: Field::HasMany,
     tax_number: Field::String,
     reset_password_token: Field::String,
     reset_password_sent_at: Field::DateTime,
@@ -45,11 +46,8 @@ class CustomerDashboard < Administrate::BaseDashboard
     first_name
     last_name
     tax_number
-    reset_password_sent_at
-    remember_created_at
     created_at
-    updated_at
-    invitation_sent_at
+    payment_transactions
   ].freeze
 
   # FORM_ATTRIBUTES
