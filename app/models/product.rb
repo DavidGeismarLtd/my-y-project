@@ -228,6 +228,10 @@ class Product < ApplicationRecord
       sessions_selection_mode_automatic_next_earliest_future_start_date?
   end
 
+  def categories_for_gtm
+    learning_item.categories_for_gtm
+  end
+
   def open_for_registrations_session_presenter
     if learning_item.sessionable? && sessions_selection_mode_automatic?
       session = next_open_for_registrations_session
