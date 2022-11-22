@@ -2,8 +2,10 @@
 <div>
   <div class="mx-auto w-full lg:w-500 p-8">
     <div class='text-bold text-2xl py-8 border-black border-b-2 text-center'>
-      <% if params[:checkout_type] %>
-        <%= raw I18n.t('views.devise.registrations.new.title_checkout_started_html') %>
+      <% if params[:checkout_type] && params[:checkout_mode]%>
+        <%= raw I18n.t("views.devise.registrations.new.title_checkout_started_html.#{params[:checkout_mode]}") %>
+      <% elsif params[:checkout_type] %>
+          <%= raw I18n.t('views.devise.registrations.new.title_checkout_started_html.default') %>
       <% else %>
         <%= I18n.t('views.devise.registrations.new.title') %>
       <% end %>

@@ -994,7 +994,10 @@ pl:
             label: Quel type de compte souhaitez vous créer ?
             individual_learner: Compte individuel (pour vous formez vous-même)
             team: Compte collectif (pour former votre équipe)
-          title_checkout_started_html: Aby sfinalizować zakup, <strong>Utwórz konto</strong>
+          title_checkout_started_html:
+            default: Aby sfinalizować zakup, <strong>Utwórz konto</strong>
+            payment: Aby sfinalizować zakup, <strong>Utwórz konto</strong>
+            free: Aby dokończyć rejestrację, <strong>Utwórz konto</strong>
           title: Utwórz konto
           first_name: Imię
           last_name: Nazwisko

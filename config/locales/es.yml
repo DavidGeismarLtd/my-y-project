@@ -1010,7 +1010,10 @@ es:
             label: Quel type de compte souhaitez vous créer ?
             individual_learner: Compte individuel (pour vous formez vous-même)
             team: Compte collectif (pour former votre équipe)
-          title_checkout_started_html: Para completar su compra, <strong>Cree una cuenta</strong>
+          title_checkout_started_html:
+            default: Para completar su compra, <strong>Cree una cuenta</strong>
+            payment: Para completar su compra, <strong>Cree una cuenta</strong>
+            free: Para completar su registro, <strong>Cree una cuenta</strong>
           title: Crea una cuenta
           first_name: Nombre de pila
           last_name: Apellido

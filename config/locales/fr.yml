@@ -1080,7 +1080,10 @@ fr:
           password_confirmation: Confirmation du mot de passe
       registrations:
         new:
-          title_checkout_started_html: 'Pour finaliser votre achat, veuillez <strong>Créer un compte</strong>'
+          title_checkout_started_html:
+            default: 'Pour finaliser votre achat, veuillez <strong>Créer un compte</strong>'
+            payment: 'Pour finaliser votre achat, veuillez <strong>Créer un compte</strong>'
+            free: 'Pour finaliser votre inscription, veuillez <strong>Créer un compte</strong>'
           title: Créer un compte
           first_name: Prénom
           last_name: Nom

@@ -943,7 +943,10 @@ en:
             label: What type of account do you want to create?
             individual_learner: Individual account (for you train yourself)
             team: Collective account (to train your team)
-          title_checkout_started_html: To complete your purchase, please <strong>Create an account</strong>
+          title_checkout_started_html:
+            default: To complete your purchase, please <strong>Create an account</strong>
+            free: To complete your registration, please <strong>Create an account</strong>
+            payment: To complete your purchase, please <strong>Create an account</strong>
           title: Create an account
           first_name: First name
           last_name: Last name

@@ -31,9 +31,13 @@ class DirectCheckoutsController < ApplicationController
   end
 
   def identify_user_path
-    return select_account_path(checkout_type: 'direct') if current_tenant.has_enterprise_features
+    return select_account_path(identify_user_path_params) if current_tenant.has_enterprise_features
 
-    new_user_registration_path(checkout_type: 'direct')
+    new_user_registration_path(identify_user_path_params)
+  end
+
+  def identify_user_path_params
+    { checkout_type: 'direct', checkout_mode: current_product.stripe_checkout_mode }
   end
 
   def subscribe_user_to_free_product_and_redirect_to_thank_you_page

@@ -1007,7 +1007,10 @@ de:
             label: Quel type de compte souhaitez vous créer ?
             individual_learner: Compte individuel (pour vous formez vous-même)
             team: Compte collectif (pour former votre équipe)
-          title_checkout_started_html: Um Ihren Einkauf abzuschließen, <strong>erstellen Sie bitte ein Konto</strong>
+          title_checkout_started_html:
+            default: Um Ihren Einkauf abzuschließen, <strong>erstellen Sie bitte ein Konto</strong>
+            payment: Um Ihren Einkauf abzuschließen, <strong>erstellen Sie bitte ein Konto</strong>
+            free: Um Ihre Registrierung abzuschließen, <strong>erstellen Sie bitte ein Konto</strong>
           title: Ein Konto erstellen
           first_name: Vorname
           last_name: Nachname

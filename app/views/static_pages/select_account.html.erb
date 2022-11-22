@@ -7,7 +7,7 @@
       'account_type_option',
       title: I18n.t("views.select_account.individual_account.title"),
       description: editables["individual_account_description"].value,
-      link: new_user_registration_path(checkout_type: params[:checkout_type]),
+      link: new_user_registration_path(checkout_type: params[:checkout_type], checkout_mode: params[:checkout_mode]),
       editable: editables["individual_account_description"]
     ) %>
 
