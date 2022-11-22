@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_11_22_093144) do
+ActiveRecord::Schema.define(version: 2022_11_22_171610) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -591,7 +591,7 @@ ActiveRecord::Schema.define(version: 2022_11_22_093144) do
     t.string "stripe_test_price_id"
     t.string "cpf_training_url"
     t.string "funding"
-    t.string "sessions_selection_mode"
+    t.string "sessions_selection_mode", default: "automatic_earliest_start_date_with_future_end_date"
     t.index ["account_id"], name: "index_products_on_account_id"
   end
 
