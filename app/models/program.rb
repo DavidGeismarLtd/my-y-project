@@ -36,6 +36,7 @@
 #  fk_rails_...  (author_id => authors.id)
 #
 class Program < ApplicationRecord
+  BASE_LMS_IMG_URL = 'https://app.360learning.com/api/medias/program/template'
   SESSION_CLASS = 'Session'
   include ProgramSupport::ProductSupport
   include ProgramSupport::ProgramStatusSupport

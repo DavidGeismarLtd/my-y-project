@@ -4,27 +4,8 @@ require 'open-uri'
 module Lms
   # import/sync methods for programs
   module Program
-    BASE_IMG_URL = 'https://app.360learning.com/api/medias/program/template'
     extend ActiveSupport::Concern
-
-    def default_image_config
-      dimensions = default_image_dimensions
-      return {} unless dimensions
-
-      {
-        url: default_image_url,
-        width: dimensions[0],
-        height: dimensions[1]
-      }
-    end
-
-    def default_image_url
-      "#{BASE_IMG_URL}/#{lms_data['_id']}?company=#{account.learning_company_id}"
-    end
-
-    def default_image_dimensions
-      FastImage.size(default_image_url)
-    end
+    include Lms::ImageProcessingSupport
 
     class_methods do
       def create_or_update_from_360(lms_program, account_id)

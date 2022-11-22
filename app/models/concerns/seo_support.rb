@@ -58,8 +58,7 @@ module SeoSupport
   def image_fallbacks
     return image_cover.service_url if image_cover.attached?
 
-    return "#{learning_item.default_lms_image['url']}&w=1200&h=630" if learning_item.default_lms_image.try(:[],
-                                                                                                           'url').present?
+    return "#{learning_item.default_lms_image['url']}&w=1200&h=630" if learning_item.default_lms_image['url'].present?
 
     Product::DEFAULT_IMG_COVER
   end
