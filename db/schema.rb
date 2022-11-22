@@ -11,7 +11,6 @@
 # It's strongly recommended that you check this file into your version control system.
 
 ActiveRecord::Schema.define(version: 2022_11_16_201057) do
-
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -760,6 +759,7 @@ ActiveRecord::Schema.define(version: 2022_11_16_201057) do
     t.jsonb "data", default: "{}", null: false
     t.index ["account_id"], name: "index_stripe_events_on_account_id"
     t.index ["data"], name: "index_stripe_events_on_data", using: :gin
+    t.index ["stripe_event_id"], name: "index_stripe_events_on_stripe_event_id", unique: true
   end
 
   create_table "test_models", force: :cascade do |t|

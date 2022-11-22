@@ -12,8 +12,9 @@
 #
 # Indexes
 #
-#  index_stripe_events_on_account_id  (account_id)
-#  index_stripe_events_on_data        (data) USING gin
+#  index_stripe_events_on_account_id       (account_id)
+#  index_stripe_events_on_data             (data) USING gin
+#  index_stripe_events_on_stripe_event_id  (stripe_event_id) UNIQUE
 #
 # Foreign Keys
 #

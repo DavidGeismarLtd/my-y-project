@@ -20,6 +20,8 @@ module StripeWebhooks
     def create
       return render status: 200, json: {} unless SUPPORTED_EVENTS.include?(payload[:type])
 
+      return render status: 200, json: { info: 'event_already_processed' } if stripe_event_exists?
+
       handle_event!
       render status: 200, json: {}
     rescue JSON::ParserError
@@ -28,17 +30,19 @@ module StripeWebhooks
       render status: 400, json: { error: 'Invalid signature' } and return
     rescue Stripe::UnexpectedEventTypeError
       render status: 200, json: {} and return
-    rescue Stripe::EventAlreadyProcessedError => e
-      Sentry.capture_exception(e)
-      render status: 200, json: {} and return
     end
 
     private
 
+    def stripe_event_exists?
+      ActsAsTenant.without_tenant do
+        StripeEvent.find_by(stripe_event_id: current_event['id'])
+      end
+    end
+
     def handle_event!
       # necessary cause webhook is posting on main_app which is scoped to tenant
       ActsAsTenant.without_tenant do
-        find_or_create_stripe_event!
         case current_event.type
         when SESSION_COMPLETED_EVENT_TYPE
           handle_checkout_session_completed
@@ -46,7 +50,7 @@ module StripeWebhooks
           handle_subscription_deleted
         end
 
-        @stripe_event.update(processed_at: Time.current)
+        stripe_event.update(processed_at: Time.current)
       end
     end
 
@@ -55,22 +59,23 @@ module StripeWebhooks
 
       RevokeRegistrationJob.perform_later(
         payload_object[:id],
-        @stripe_event.id
+        stripe_event.id
       )
     end
 
     def handle_checkout_session_completed
       Stripe::CheckoutSessionCompletedService.call(
         checkout_session: current_event.data.object,
-        stripe_event: @stripe_event,
+        stripe_event: stripe_event,
         account: account
       )
     end
 
-    def find_or_create_stripe_event!
-      @stripe_event ||= Stripe::FindOrCreateEventService.call(
-        webhook_event: current_event,
-        account: account
+    def stripe_event
+      @stripe_event ||= StripeEvent.create!(
+        account: account,
+        stripe_event_id: current_event.id,
+        data: current_event
       )
     end
 
