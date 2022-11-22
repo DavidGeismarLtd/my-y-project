@@ -9,7 +9,7 @@ FactoryBot.define do
     author { FactoryBot.build(:author, account: account) }
     session_subscription_mode { 'unique' }
     duration_in_hours { (5..50).to_a.sample }
-    lms_title { 'Super cool LMS title' }
+    lms_name { 'Super cool LMS title' }
 
     trait :published do
       publication_status { 'published' }

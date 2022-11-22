@@ -307,7 +307,7 @@ en:
       programs_skills: Skills
       future_sessions: Future Sessions
       default_lms_image: Default image from LMS
-      lms_title: LMS Title
+      lms_name: LMS Title
       courses_programs: Courses
       image_cover: Image Cover
       upcoming_date: Upcoming date
@@ -392,6 +392,7 @@ en:
       groups: Associated groups
       products_sessions: Selectable Sessions (if custom mode selected)
       group_items: Associated groups
+      path_sessions: Available Path sessions (if custom mode chosen)
       sessions_selection_modes:
         automatic_earliest_start_date_with_future_end_date: Automatic selection (earliest start date - passed or future - and future start date)
         automatic_next_earliest_future_start_date: Automatic selection (earliest future start date)
@@ -506,6 +507,12 @@ en:
             email:
               not_found: Email not found
     models:
+      path:
+        one: Path
+        other: Paths
+      path_session:
+        one: Path session
+        other: Paths session
       courses_program:
         one: Course
         other: Course
@@ -961,6 +968,7 @@ en:
           login: Login
     sessions:
       unlimited_seats: unlimited seats
+      starting_from: Starting from
       from: From
       to: to
     terms_and_conditions: Terms and conditions

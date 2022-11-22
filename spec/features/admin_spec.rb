@@ -89,7 +89,7 @@ RSpec.feature 'admin functionality' do
     def admin_visits_group_automation
       click_on 'Group Automations'
       expect(page).to have_content('Group Automations')
-      expect(page).to have_content(program.lms_title)
+      expect(page).to have_content(program.lms_name)
     end
 
     def admin_visits_products_page
@@ -98,7 +98,7 @@ RSpec.feature 'admin functionality' do
       expect(page).to have_content('Products')
       # NOTE: Why doesn't this work?
       # expect(page).to have_content(products.first.item.yunoo_title)
-      expect(page).to have_content(program.lms_title)
+      expect(page).to have_content(program.lms_name)
     end
 
     def admin_visits_facilitators_page

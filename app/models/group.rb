@@ -54,6 +54,10 @@ class Group < ApplicationRecord
     {}
   end
 
+  def sessionable?
+    false
+  end
+
   def title
     name
   end

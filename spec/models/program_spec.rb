@@ -11,7 +11,7 @@
 #  duration_in_hours                :integer          default(0)
 #  duration_in_minutes              :integer          default(0)
 #  lms_data                         :jsonb            not null
-#  lms_title                        :string
+#  lms_name                         :string
 #  only_show_in_available_languages :boolean          default(FALSE)
 #  order                            :integer
 #  publication_status               :string           default("draft")

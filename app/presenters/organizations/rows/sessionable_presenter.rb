@@ -1,9 +1,9 @@
 module Organizations
   module Rows
-    class ProgramPresenter
+    class SessionablePresenter
       include Rails.application.routes.url_helpers
       attr_accessor(
-        :learning_item,
+        :sessionable,
         :form,
         :collaborator,
         :product,
@@ -12,8 +12,8 @@ module Organizations
         :show_enroll_button
       )
 
-      def initialize(learning_item:, form:, collaborator:, product:, credit_count:, organization:, show_enroll_button:)
-        self.learning_item = learning_item
+      def initialize(sessionable:, form:, collaborator:, product:, credit_count:, organization:, show_enroll_button:)
+        self.sessionable = sessionable
         self.form = form
         self.collaborator = collaborator
         self.product = product
@@ -27,33 +27,32 @@ module Organizations
       end
 
       def check_box_value
-        "#{learning_item.open_for_registrations_session.to_global_id}-#{product.id}"
+        "#{sessionable.open_for_registrations_session.to_global_id}-#{product.id}"
       end
 
       def can_be_selected?
         form &&
           organization.can_spend_on_product(product, credit_count) &&
-          learning_item&.sessions_with_future_end_date.present?
+          sessionable&.future_end_date_sessions.present?
       end
 
       def tr_data_attributes
-        return {} unless product&.program
+        return {} unless sessionable.sessionable?
 
         {
           controller: 'expand remote-ui',
-          remote_ui_url_value: program_sessions_details_path(locale: I18n.locale),
+          remote_ui_url_value: sessionable_sessions_details_path(locale: I18n.locale),
           remote_uri_loaded_value: false,
           remote_ui_params_value: {
             product_id: product.id,
-            program_id: learning_item.id,
+            learning_item_global_id: sessionable.to_global_id.to_s,
             organization_id: organization.id,
             button_type: row_button_type,
             show_enroll_button: show_enroll_button,
             form: form.present?
           },
-          expand_elements_to_expand_selector_value: ".sessions-for-program-#{learning_item.id}",
+          # expand_elements_to_expand_selector_value: ".sessions-for-program-#{sessionable.id}",
           expand_active_class_value: 'fa-rotate-90',
-          expand_active_elements_selector_value: ".sessions-caret-#{learning_item.id}",
           action: 'click->expand#expand click->remote-ui#fetchUI toggle_all@window->expand#toggle'
         }
       end

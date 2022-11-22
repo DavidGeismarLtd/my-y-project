@@ -10,8 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_11_22_093144) do
-
+ActiveRecord::Schema.define(version: 2022_11_16_201057) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -467,6 +466,36 @@ ActiveRecord::Schema.define(version: 2022_11_22_093144) do
     t.index ["account_id"], name: "index_pages_on_account_id"
   end
 
+  create_table "path_sessions", force: :cascade do |t|
+    t.bigint "path_id", null: false
+    t.bigint "account_id", null: false
+    t.string "lms_id"
+    t.string "lms_name"
+    t.jsonb "lms_data", default: "{}", null: false
+    t.datetime "start_date"
+    t.datetime "end_date"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["account_id"], name: "index_path_sessions_on_account_id"
+    t.index ["lms_data"], name: "index_path_sessions_on_lms_data", using: :gin
+    t.index ["lms_id"], name: "index_path_sessions_on_lms_id", unique: true
+    t.index ["path_id"], name: "index_path_sessions_on_path_id"
+  end
+
+  create_table "paths", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "lms_name"
+    t.string "lms_id"
+    t.jsonb "lms_data", default: "{}", null: false
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.bigint "author_id"
+    t.index ["account_id"], name: "index_paths_on_account_id"
+    t.index ["author_id"], name: "index_paths_on_author_id"
+    t.index ["lms_data"], name: "index_paths_on_lms_data", using: :gin
+    t.index ["lms_id"], name: "index_paths_on_lms_id", unique: true
+  end
+
   create_table "payment_links", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.string "name"
@@ -565,6 +594,17 @@ ActiveRecord::Schema.define(version: 2022_11_22_093144) do
     t.index ["account_id"], name: "index_products_on_account_id"
   end
 
+  create_table "products_path_sessions", force: :cascade do |t|
+    t.bigint "product_id"
+    t.bigint "path_session_id"
+    t.bigint "account_id"
+    t.datetime "created_at", precision: 6, null: false
+    t.datetime "updated_at", precision: 6, null: false
+    t.index ["account_id"], name: "index_products_path_sessions_on_account_id"
+    t.index ["path_session_id"], name: "index_products_path_sessions_on_path_session_id"
+    t.index ["product_id"], name: "index_products_path_sessions_on_product_id"
+  end
+
   create_table "products_sessions", force: :cascade do |t|
     t.bigint "product_id"
     t.bigint "session_id"
@@ -599,7 +639,7 @@ ActiveRecord::Schema.define(version: 2022_11_22_093144) do
     t.string "session_subscription_mode", default: "unique"
     t.bigint "account_id", null: false
     t.jsonb "default_lms_image", default: "{}", null: false
-    t.string "lms_title"
+    t.string "lms_name"
     t.integer "duration_in_minutes", default: 0
     t.boolean "best_seller_tag"
     t.integer "order"
@@ -850,6 +890,9 @@ ActiveRecord::Schema.define(version: 2022_11_22_093144) do
   add_foreign_key "learning_items_skills", "accounts"
   add_foreign_key "learning_items_skills", "skills"
   add_foreign_key "organization_credits", "payment_transactions"
+  add_foreign_key "path_sessions", "accounts"
+  add_foreign_key "path_sessions", "paths"
+  add_foreign_key "paths", "accounts"
   add_foreign_key "payment_links", "accounts"
   add_foreign_key "payment_links_products", "accounts"
   add_foreign_key "payment_links_products", "payment_links"

@@ -1028,6 +1028,13 @@
     webpack-cli "^3.3.12"
     webpack-sources "^1.4.3"
 
+"@selectize/selectize@^0.14.0":
+  version "0.14.0"
+  resolved "https://registry.yarnpkg.com/@selectize/selectize/-/selectize-0.14.0.tgz#96c464dd7ad25b1ea5c5bc1e4b3fc52463946ec9"
+  integrity sha512-/CrMY4wrhQmkTNYwvhL3azsdmP9qi1BVlQK2oXhrLCA4GlyXSGX2bhHuPef+OOwhdPw0qmwzU4LqEcJeiY/bLQ==
+  optionalDependencies:
+    jquery-ui "^1.13.2"
+
 "@stimulus/core@^1.1.1":
   version "1.1.1"
   resolved "https://registry.yarnpkg.com/@stimulus/core/-/core-1.1.1.tgz#42b0cfe5b73ca492f41de64b77a03980bae92c82"
@@ -3273,6 +3280,11 @@ flag-icon-css@^4.1.5:
   resolved "https://registry.yarnpkg.com/flag-icon-css/-/flag-icon-css-4.1.5.tgz#e62bb9b06cb659bb89fcf15ecec44ad65bf26180"
   integrity sha512-n79GW+Seau2sBgT6UF4njkAIVYktGxp133+MPvs92pbqycuFxikfpb8MOCCT0u5niybkHHVXVab19a9xNqxm0g==
 
+flatpickr@^4.6.13:
+  version "4.6.13"
+  resolved "https://registry.yarnpkg.com/flatpickr/-/flatpickr-4.6.13.tgz#8a029548187fd6e0d670908471e43abe9ad18d94"
+  integrity sha512-97PMG/aywoYpB4IvbvUJi0RQi8vearvU0oov1WW3k0WZPBMrTQVqekSX5CjSG/M4Q3i6A/0FKXC7RyAoAUUSPw==
+
 flatted@^3.2.2:
   version "3.2.2"
   resolved "https://registry.npmjs.org/flatted/-/flatted-3.2.2.tgz"
@@ -4252,6 +4264,18 @@ jest-worker@^26.5.0:
     "@types/node" "*"
     merge-stream "^2.0.0"
     supports-color "^7.0.0"
+
+jquery-ui@^1.13.2:
+  version "1.13.2"
+  resolved "https://registry.yarnpkg.com/jquery-ui/-/jquery-ui-1.13.2.tgz#de03580ae6604773602f8d786ad1abfb75232034"
+  integrity sha512-wBZPnqWs5GaYJmo1Jj0k/mrSkzdQzKDwhXNtHKcBdAcKVxMM3KNYFq+iJ2i1rwiG53Z8M4mTn3Qxrm17uH1D4Q==
+  dependencies:
+    jquery ">=1.8.0 <4.0.0"
+
+"jquery@>=1.8.0 <4.0.0":
+  version "3.6.1"
+  resolved "https://registry.yarnpkg.com/jquery/-/jquery-3.6.1.tgz#fab0408f8b45fc19f956205773b62b292c147a16"
+  integrity sha512-opJeO4nCucVnsjiXOE+/PcCgYw9Gwpvs/a6B1LL/lQhwWwpbVEVYDZ1FokFr8PRc7ghYlrFPuyHuiiDNTQxmcw==
 
 js-tokens@^4.0.0:
   version "4.0.0"
@@ -7386,11 +7410,6 @@ tippy.js@^6.3.7:
   integrity sha512-E1d3oP2emgJ9dRQZdf3Kkn0qJgI6ZLpyS5z6ZkY1DF3kaQaBsGZsndEpHwx+eC+tYM41HaSNvNtLx8tU57FzTQ==
   dependencies:
     "@popperjs/core" "^2.9.0"
-
-tippy@^0.0.0:
-  version "0.0.0"
-  resolved "https://registry.yarnpkg.com/tippy/-/tippy-0.0.0.tgz#d6b656ca437caca67518e513e4a1b14beb7fc5d4"
-  integrity sha512-GOrE/mzoeL4t7Q2Bky+7efOZJKH3W95DZIUez+nUns37jHf8R9PEupuEx9F7HolxX+0fzzpKfas2N+LIlYHXAA==
 
 tmp@^0.2.1:
   version "0.2.1"

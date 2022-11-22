@@ -4,12 +4,11 @@
 <!--Open Content-->
 <div class="min-w-full">
   <div class="relative bg-white rounded-md -space-y-px">
-    <% learning_item&.sessions_with_future_end_date.available_seats.each do |program_session| %>
+    <% sessionable.available_sessions.each do |session| %>
       <%= render(
         'organizations/rows/session',
-        program_session: program_session,
+        session: session,
         product: product,
-        program: product.program,
         show_enroll_button: show_enroll_button,
         button_type: button_type,
         form: form

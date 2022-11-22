@@ -9,7 +9,7 @@
   )
 %>
 <!-- Static sidebar for desktop -->
-<div class="lg:grid lg:grid-cols-6">
+<div class="lg:grid lg:grid-cols-6 min-h-screen">
   <% if filters_present? %>
     <%= render 'filters_sidebar', skills: skills, languages: languages %>
   <% end %>

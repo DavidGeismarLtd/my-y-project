@@ -13,9 +13,11 @@ class ProductDashboard < Administrate::BaseDashboard
   ATTRIBUTE_TYPES = {
     # cannot be made searchable ...
     learning_item: Field::Polymorphic.with_options(
-      classes: [Program, Group],
+      classes: [Program, Group, Path],
       order: "lms_data->'name' ASC".arel_sql
     ),
+    path_sessions: Field::HasMany,
+    products_path_sessions: Field::HasMany,
     products_sessions: Field::HasMany,
     sessions: Field::HasMany.with_options(
       scope: -> { Session.future_end_date }
@@ -155,6 +157,7 @@ class ProductDashboard < Administrate::BaseDashboard
     learning_item
     sessions_selection_mode
     sessions
+    path_sessions
     groups
     publication_status
     funding

@@ -30,34 +30,14 @@
 #  fk_rails_...  (program_id => programs.id)
 #
 class Session < ApplicationRecord
-  acts_as_tenant(:account)
   include Lms::Session
-  include Argumentable
-  include DatetimeScopeSupport
+  include SessionSupport
   belongs_to :program
-  belongs_to :account
-  has_many :products, dependent: :destroy, as: :learning_item
-  has_many :group_items, as: :item, dependent: :destroy
-  has_many :groups, through: :group_items
-  has_many :arguments_argumentables, as: :argumentable
-  has_many :arguments, through: :arguments_argumentables
-  has_many :registrations, as: :learning_item, dependent: :destroy
-  # max 200 caracteres
-  translates :details, type: :text
-  localy_validates(
-    :details,
-    length: { minimum: 5, maximum: 200 },
-    allow_blank: true
-  )
-  store_accessor :lms_data, :_id, :startDate, :endDate, :hasUserLimit, :userLimit, :name
   scope :unlimited_user, -> { where('sessions.lms_data @> ?', '{"hasUserLimit": false}') }
-  scope :with_product, -> { includes(:arguments).joins(:product) }
   scope :available_seats, -> { where(fully_booked: false) }
   scope :fully_booked, -> { where(fully_booked: true) }
   scope :open_for_new_registrations, -> { future_start_date }
   delegate :image_cover, :description, :skills, to: :program
-
-  validates :lms_id, presence: true, uniqueness: { scope: :account_id }
 
   def yunoo_title
     <<~YUNOO_TITLE
@@ -77,9 +57,5 @@ class Session < ApplicationRecord
 
   def unlimited_user?
     !hasUserLimit
-  end
-
-  def categories_for_gtm
-    ''
   end
 end

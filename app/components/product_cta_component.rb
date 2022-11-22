@@ -133,6 +133,6 @@ class ProductCtaComponent < ViewComponent::Base
   end
 
   def upcoming_learning_item?
-    learning_item.is_a?(Program) && product.available_sessions.blank?
+    learning_item.sessionable? && product.available_sessions.empty?
   end
 end

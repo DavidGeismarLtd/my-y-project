@@ -362,7 +362,7 @@ fr:
       yunoo_title: Titre
     program:
       learning_items_skills: Compétences
-      sessions_with_future_end_date: Sessions futures
+      future_end_date_sessions: Sessions futures
       group_items: Groupes associés
       best_seller_tag: Tag Meilleure vente
       short_description: Courte description (Max 120 c)
@@ -376,7 +376,7 @@ fr:
       no_available_open_session: Il n'y a aucune session qui correspond au mode choisi
       open_for_registrations_session_presenter: Vos clients seront ajoutés à la session
       default_lms_image: Image par défaut (LMS)
-      lms_title: Titre LMS
+      lms_name: Titre LMS
       courses_programs: Modules
       image_cover: Image de couverture
       upcoming_date: Date (à venir)
@@ -458,6 +458,7 @@ fr:
     product:
       groups: Groupes Associés
       group_items: Groupes Associés
+      path_sessions: Sessions de chemin disponible (si mode personnalisable choisi)
       open_for_registrations_session_presenter: Vos clients seront ajoutés à la session
       sessions_selection_mode: Mode de sélection des sessions à afficher
       products_sessions: Sessions à afficher (si mode personnalisable choisi)
@@ -589,6 +590,12 @@ fr:
             email:
               not_found: n'existe pas
     models:
+      path:
+        one: Chemin
+        other: Chemins
+      path_session:
+        one: Session de chemin
+        other: Sessions de chemin
       organization:
         one: Organisation
         other: Organisations
@@ -1103,6 +1110,7 @@ fr:
     sessions:
       available_seats: Encore %{available_seats_count} places disponibles
       unlimited_seats: Places illimitées
+      starting_from: À partir de
       from: Du
       to: au
     terms_and_conditions: Conditions Générales

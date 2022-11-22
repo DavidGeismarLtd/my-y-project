@@ -68,15 +68,22 @@ class Registration < ApplicationRecord
   # {"status"=>"unable to invite user using this email"}
   def add_user_to_session_on_lms
     lms_client.add_user_to_session(
-      session._id,
+      session.lms_id,
       ERB::Util.url_encode(user.lms_email)
     )
   end
 
   def add_user_to_group_on_lms
     lms_client.add_user_to_group(
-      group._id,
+      group.lms_id,
       ERB::Util.url_encode(user.lms_email)
+    )
+  end
+
+  def add_user_to_path_session_on_lms
+    lms_client.add_users_to_path_session(
+      path_session.lms_id,
+      [user.lms_email]
     )
   end
 
@@ -94,6 +101,8 @@ class Registration < ApplicationRecord
       add_user_to_group_on_lms
     when 'Session'
       add_user_to_session_on_lms
+    when 'PathSession'
+      add_user_to_path_session_on_lms
     end
   end
 

@@ -278,7 +278,7 @@ de:
       programs_skills: Fähigkeiten
       future_sessions: Zukünftige Sitzungen
       default_lms_image: Standardbild von LMS
-      lms_title: LMS-Titel
+      lms_name: LMS-Titel
       courses_programs: Kurse
       image_cover: Bildabdeckung
       upcoming_date: Kommendes Datum
@@ -592,7 +592,7 @@ de:
         programs_skills: Fähigkeiten
         future_sessions: Zukünftige Sitzungen
         default_lms_image: Standardbild von LMS
-        lms_title: LMS-Titel
+        lms_name: LMS-Titel
         courses_programs: Kurse
         image_cover: Bildabdeckung
         present_session_subscription_mode: Registrierungsmodus
@@ -1031,6 +1031,7 @@ de:
           not_received_confirmation_email: Keine Bestätigungs-E-Mail erhalten?
           login: Anmeldung
     sessions:
+      starting_from: Starten der
       from: Von
       to: zu
     terms_and_conditions: Geschäftsbedingungen

@@ -3,7 +3,8 @@ class OrganizationsController < ApplicationController
   include Organizations::RegisterCollaboratorJobs
   include Organizations::ProductSupport
   include CheckoutSupport
-  skip_before_action(*SKIP_BEFORE_FILTERS_MODAL, only: %i[collaborator_registrations_modal program_sessions_details])
+  skip_before_action(*SKIP_BEFORE_FILTERS_MODAL,
+                     only: %i[collaborator_registrations_modal sessionable_sessions_details])
   after_action :verify_authorized
   helper_method(
     :organization,
@@ -60,10 +61,11 @@ class OrganizationsController < ApplicationController
     redirect_to_stripe_checkout
   end
 
-  def program_sessions_details
+  def sessionable_sessions_details
     authorize organization
-    @program = Program.find(params[:program_id])
-    @available_sessions = @program.sessions_with_future_end_date.available_seats
+    # a learning_item that responds to the sessions interface
+    @sessionable = GlobalID::Locator.locate(params[:learning_item_global_id])
+    @available_sessions = @sessionable.available_sessions
     @button_type = params[:button_type]
     @show_enroll_button = params[:show_enroll_button]
     @form = params[:form]

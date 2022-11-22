@@ -18,7 +18,7 @@ class OrganizationPolicy < EnterpriseFeaturesPolicy
     super() && @user.admin?
   end
 
-  def program_sessions_details?
+  def sessionable_sessions_details?
     user_admin_or_owns_organization?
   end
 
