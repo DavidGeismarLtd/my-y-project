@@ -23,7 +23,7 @@
 #  fk_rails_...  (account_id => accounts.id)
 #
 class Path < ApplicationRecord
-  SESSION_CLASS = 'PathSession'
+  SESSION_CLASS = 'PathSession'.freeze
   include Lms::Path
   include SessionableSupport
   has_many :path_sessions, dependent: :destroy
