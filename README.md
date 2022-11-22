@@ -121,6 +121,11 @@ echo "127.0.0.1	app.lvh.me" | sudo tee -a /etc/hosts
 
 <a id="orgd5f04ba"></a>
 
+# STAGING ENV
+
+staging env is connected to stripe staging platform account called YUNOO-STAGING
+demo staging account is connected to stripe connected-account-staging
+
 # MANAGING DATABASES
 
 
@@ -188,7 +193,7 @@ echo "127.0.0.1	app.lvh.me" | sudo tee -a /etc/hosts
 
 ALL account are created as LIVE ACCOUNT except
 - 360Learning connected standard stripe account for production demo platform which is a test account and is connected to the YUNOO stripe platform account
-- Connected-account-staging which is a test connected standard account connected to YUNOO-STAGING platform stripe account
+- yunoo-dev-livemode  which is a test connected standard account connected to YUNOO-STAGING platform stripe account
 - All Yunoo accounts on staging are connected to stripe platform account YUNOO-STAGING and they all are linked to the stripe connected account Connected-account-staging
 
 # OTHER
@@ -238,7 +243,7 @@ Tableau de bord > session de parcours > selectionner votre session > options ava
      --server https://acme-v02.api.letsencrypt.org/directory \
      --agree-tos \
      --manual-public-ip-logging-ok \
-     -d "*.yunoo-staging.com"
+     -d "*.yunoo.io"
 
 
 <a id="orge2c3e98"></a>

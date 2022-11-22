@@ -10,21 +10,3 @@
   </div>
 </div>
 <% end %>
-
-<script type="text/javascript">
-  document.getElementById('translation_locale').addEventListener('change', () => {
-    let selectedLocale = event.target.value
-    let url = new URL(event.target.form.action)
-    var search_params = url.searchParams;
-    const urlParams = new URLSearchParams(url.search);
-    if (urlParams.get('after_action_redirect')) {
-      let newAfterActionRedirectUrl = urlParams.get('after_action_redirect').replace(/(translation_locale=).*/,'$1' + selectedLocale)
-      search_params.set('after_action_redirect', newAfterActionRedirectUrl)
-    }
-
-    search_params.set('translation_locale', selectedLocale)
-    url.search = search_params.toString();
-    var new_url = url.toString();
-    window.location = new_url
-  })
-</script>
