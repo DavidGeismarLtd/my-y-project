@@ -10,9 +10,11 @@ module SingleSignOn
     def url
       case lms_learning_item.class.to_s
       when 'Session'
-        "#{lms_base_url}session/#{lms_learning_item._id}/home?&company=#{lms_company_id}&jwt=#{token}"
+        "#{lms_base_url}session/#{lms_learning_item.lms_id}/home?&company=#{lms_company_id}&jwt=#{token}"
       when 'Group'
-        "#{lms_base_url}group/#{lms_learning_item._id}?&company=#{lms_company_id}&jwt=#{token}"
+        "#{lms_base_url}group/#{lms_learning_item.lms_id}?&company=#{lms_company_id}&jwt=#{token}"
+      when 'PathSession'
+        "#{lms_base_url}paths/#{lms_learning_item.path.lms_id}/home?&company=#{lms_company_id}&jwt=#{token}"
       else
         "#{lms_base_url}search/learningItems?&learningitem=programSessions&learningitem=paths&sortOrder=mostRecent&company=#{lms_company_id}&jwt=#{token}"
       end
@@ -44,7 +46,7 @@ module SingleSignOn
     end
 
     def token
-      exp = Time.now.to_i + 4 * 3600
+      exp = Time.now.to_i + (4 * 3600)
       payload = {
         # compusory fields
         iat: DateTime.now.to_i,
