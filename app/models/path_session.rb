@@ -30,4 +30,13 @@ class PathSession < ApplicationRecord
   include Lms::PathSession
   belongs_to :path
   scope :available_seats, -> { self }
+
+  # TO DO extract in module and harmonize throughout application
+  def yunoo_title
+    <<~YUNOO_TITLE
+      Session - #{start_date.strftime('%d/%m/%Y')} \
+      - #{end_date&.strftime('%d/%m/%Y')} \
+      - #{path.lms_name}
+    YUNOO_TITLE
+  end
 end

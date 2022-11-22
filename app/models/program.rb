@@ -64,9 +64,4 @@ class Program < ApplicationRecord
   def fully_booked_on_lms?
     false
   end
-
-  # to change
-  def yunoo_title
-    lms_title
-  end
 end
