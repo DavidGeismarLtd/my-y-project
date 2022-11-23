@@ -3,6 +3,8 @@ module SessionableSupport
   include SkillsSupport
   include Tenantable
   included do
+    has_many :sessions, dependent: :destroy, class_name: self::SESSION_CLASS
+    has_many :registrations, through: :sessions
     validates :lms_id, presence: true, uniqueness: { scope: :account_id }
     belongs_to :author, optional: true
     has_many :products, as: :learning_item, dependent: :destroy

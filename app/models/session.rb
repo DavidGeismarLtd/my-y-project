@@ -33,29 +33,6 @@ class Session < ApplicationRecord
   include Lms::Session
   include SessionSupport
   belongs_to :program
-  scope :unlimited_user, -> { where('sessions.lms_data @> ?', '{"hasUserLimit": false}') }
   scope :available_seats, -> { where(fully_booked: false) }
   scope :fully_booked, -> { where(fully_booked: true) }
-  scope :open_for_new_registrations, -> { future_start_date }
-  delegate :image_cover, :description, :skills, to: :program
-
-  def yunoo_title
-    <<~YUNOO_TITLE
-      Session - #{start_date.strftime('%d/%m/%Y')} \
-      - #{end_date.strftime('%d/%m/%Y')} \
-      - #{program.name}
-    YUNOO_TITLE
-  end
-
-  def open_for_new_registrations?
-    end_date.future? && (unlimited_user? || !full)
-  end
-
-  def lms_name
-    name
-  end
-
-  def unlimited_user?
-    !hasUserLimit
-  end
 end

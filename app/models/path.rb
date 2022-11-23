@@ -28,7 +28,6 @@ class Path < ApplicationRecord
   SESSION_CLASS = 'PathSession'.freeze
   include Lms::Path
   include SessionableSupport
-  has_many :path_sessions, dependent: :destroy
 
   # def open_for_registrations_session
   #   future_end_date_sessions
