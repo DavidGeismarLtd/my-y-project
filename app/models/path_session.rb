@@ -30,8 +30,4 @@ class PathSession < ApplicationRecord
   include SessionSupport
   belongs_to :path
   scope :available_seats, -> { self }
-
-  def lms_name
-    sessionName
-  end
 end
