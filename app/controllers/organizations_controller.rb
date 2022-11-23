@@ -3,6 +3,7 @@ class OrganizationsController < ApplicationController
   include Organizations::RegisterCollaboratorJobs
   include Organizations::ProductSupport
   include CheckoutSupport
+  skip_before_action :authenticate_user!, only: %i[new create]
   skip_before_action(*SKIP_BEFORE_FILTERS_MODAL,
                      only: %i[collaborator_registrations_modal sessionable_sessions_details])
   after_action :verify_authorized
