@@ -110,6 +110,14 @@ class Product < ApplicationRecord
   }, _prefix: :sessions_selection_mode
   enum funding: { cpf: 'cpf' }, _prefix: :funding
 
+  scope :with_programs_with_future_end_date_sessions, -> { joins(program: :future_end_date_sessions) }
+  scope :with_paths_with_future_end_date_sessions, -> { joins(path: :future_end_date_sessions) }
+  scope :with_paths_and_programs_with_future_end_date_sessions, lambda {
+    where(id: Product.with_programs_with_future_end_date_sessions.pluck(:id))
+      .or(
+        Product.where(id: Product.with_paths_with_future_end_date_sessions.pluck(:id))
+      ).distinct
+  }
   scope :with_session, -> { where(item_type: 'Session') }
   scope :with_group, -> { where(item_type: 'Session') }
   scope :with_program, -> { where(item_type: 'Program') }
