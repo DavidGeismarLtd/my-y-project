@@ -92,10 +92,6 @@ module Admin
       end
     end
 
-    def scoped_resource
-      resource_class.includes(:account).for_sale
-    end
-
     def destroy_image_cover
       image_cover = requested_resource.image_cover
       image_cover.purge

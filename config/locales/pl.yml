@@ -357,7 +357,6 @@ pl:
         payment: À la carte
         subscription: Abonnement
       price: Cena (w jednostkach)
-      deprecated: Przestarzałe
       price_currency: Waluta
       price_in_euros: Cena £
     author:
@@ -650,7 +649,6 @@ pl:
         preview_video_url: Podgląd wideo (wbudowany adres URL youtube)
       product:
         price: Cena (w jednostkach)
-        deprecated: Przestarzałe
         price_currency: Waluta
         price_in_euros: Cena £
       author:

@@ -4,7 +4,6 @@
 #
 #  id                               :bigint           not null, primary key
 #  cpf_training_url                 :string
-#  deprecated                       :boolean          default(FALSE)
 #  display_price_kind               :string           default("price_without_tax")
 #  funding                          :string
 #  learning_item_type               :string
@@ -13,7 +12,6 @@
 #  price_cents                      :integer          default(0)
 #  price_recurring_interval         :string
 #  price_without_tax_cents          :integer
-#  publication_status               :string           default("draft")
 #  ranking_percentage               :integer
 #  sessions_selection_mode          :string           default("automatic_earliest_start_date_with_future_end_date")
 #  stripe_checkout_mode             :string           default("payment")

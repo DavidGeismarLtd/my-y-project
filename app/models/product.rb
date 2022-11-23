@@ -4,7 +4,6 @@
 #
 #  id                               :bigint           not null, primary key
 #  cpf_training_url                 :string
-#  deprecated                       :boolean          default(FALSE)
 #  display_price_kind               :string           default("price_without_tax")
 #  funding                          :string
 #  learning_item_type               :string
@@ -13,7 +12,6 @@
 #  price_cents                      :integer          default(0)
 #  price_recurring_interval         :string
 #  price_without_tax_cents          :integer
-#  publication_status               :string           default("draft")
 #  ranking_percentage               :integer
 #  sessions_selection_mode          :string           default("automatic_earliest_start_date_with_future_end_date")
 #  stripe_checkout_mode             :string           default("payment")
@@ -118,21 +116,7 @@ class Product < ApplicationRecord
         Product.where(id: Product.with_paths_with_future_end_date_sessions.pluck(:id))
       ).distinct
   }
-  scope :with_session, -> { where(item_type: 'Session') }
-  scope :with_group, -> { where(item_type: 'Session') }
-  scope :with_program, -> { where(item_type: 'Program') }
   scope :from_auto_sync_accounts, -> { joins(:account).where(account: { auto_sync: true }) }
-  scope :published_in_at_least_one_language, lambda {
-                                               joins(:string_translations)
-                                                 .where(
-                                                   string_translations: {
-                                                     key: 'publication_status',
-                                                     value: 'published'
-                                                   }
-                                                 )
-                                             }
-
-  scope :for_sale, -> { where(deprecated: false) }
   scope :ordered_by_language, lambda { |lang|
                                 left_outer_joins(languages_products: :language).order(Arel.sql("languages.code = '#{lang}' DESC"))
                               }

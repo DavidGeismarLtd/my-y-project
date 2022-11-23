@@ -367,7 +367,6 @@ it:
       prerequisites: Prerequisiti
       main_video: Video principale (youtube o vimeo)
       price: Prezzo (in unità)
-      deprecated: Deprecato
       price_currency: Moneta
       price_in_euros: Prezzo
     author:
@@ -661,7 +660,6 @@ it:
         preview_video_url: Anteprima video (URL incorporato youtube)
       product:
         price: Prezzo (in unità)
-        deprecated: Deprecato
         price_currency: Moneta
         price_in_euros: Prezzo
       author:

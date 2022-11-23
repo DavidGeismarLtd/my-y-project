@@ -370,7 +370,6 @@ es:
         payment: À la carte
         subscription: Abonnement
       price: Precio (en unidades)
-      deprecated: Obsoleto
       price_currency: Divisa
       price_in_euros: Precio
     author:
@@ -666,7 +665,6 @@ es:
         preview_video_url: Vista previa de video (URL incrustada de youtube)
       product:
         price: Precio (en unidades)
-        deprecated: Obsoleto
         price_currency: Divisa
         price_in_euros: Precio
       author:

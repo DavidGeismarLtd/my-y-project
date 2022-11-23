@@ -198,10 +198,6 @@ class ProductDashboard < Administrate::BaseDashboard
   #
   # For example to add an option to search for open resources by typing "open:"
   # in the search field:
-  # COLLECTION_FILTERS = {
-  #   for_sale: ->(resources) { resources.where(deprecated: false) },
-  #   deprecated: ->(resources) { resources.where(deprecated: true) }
-  # }.freeze
   COLLECTION_FILTERS = {}.freeze
 
   # Overwrite this method to customize how products are displayed
