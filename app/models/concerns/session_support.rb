@@ -18,24 +18,26 @@ module SessionSupport
     validates :lms_id, presence: true, uniqueness: { scope: :account_id }
   end
 
-  def yunoo_title
-    if start_date && end_date
-      <<~YUNOO_TITLE
-        Session - #{start_date.strftime('%d/%m/%Y')} \
-        - #{end_date.strftime('%d/%m/%Y')} \
-        - #{sessionable.name}
-      YUNOO_TITLE
-    elsif start_date
-      <<~YUNOO_TITLE
-        Session - #{I18n.t('views.sessions.starting_from')} #{start_date.strftime('%d/%m/%Y')} \
-        - #{sessionable.name}
-      YUNOO_TITLE
-    end
+  def sessionable
+    return program if is_a?(Session)
+
+    return path if is_a?(PathSession)
   end
 
-  # use a db column
-  def lms_name
-    name
+  def yunoo_title
+    <<~YUNOO_TITLE
+      #{I18n.t('activerecord.models.session.one')} \
+      - #{sessionable.lms_name} - #{lms_name} \
+      - #{dates_presenter}
+    YUNOO_TITLE
+  end
+
+  def dates_presenter
+    if start_date && end_date
+      "#{start_date.strftime('%d/%m/%Y')} - #{end_date.strftime('%d/%m/%Y')}"
+    elsif start_date
+      "#{I18n.t('views.sessions.starting_from')} #{start_date.strftime('%d/%m/%Y')}"
+    end
   end
 
   def sessionable?

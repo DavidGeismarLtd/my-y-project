@@ -45,7 +45,8 @@ module Lms
           account_id: account_id
         )
         if existing_path_session
-          existing_path_session.lms_data = lms_path_session
+          existing_path_session.lms_data = lms_path_session.sessionName
+          existing_path_session.lms_name = lms_path_session.sessionName
           existing_path_session.start_date = lms_path_session.startDate
           existing_path_session.end_date = lms_path_session.endDate
           existing_path_session.save(validate: false)

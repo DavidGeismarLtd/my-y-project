@@ -46,6 +46,7 @@ module Lms
         )
         if existing_session
           existing_session.lms_data = lms_session
+          existing_session.lms_name = lms_session.name
           existing_session.start_date = lms_session.startDate
           existing_session.end_date = lms_session.endDate
           existing_session.save(validate: false)
@@ -58,6 +59,7 @@ module Lms
         create(
           start_date: lms_session.startDate,
           end_date: lms_session.endDate,
+          lms_name: lms_session.name,
           lms_id: lms_session._id,
           lms_data: lms_session,
           program_id: ::Program.find_by(

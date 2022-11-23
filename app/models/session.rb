@@ -9,6 +9,7 @@
 #  end_date              :datetime
 #  fully_booked          :boolean          default(FALSE)
 #  lms_data              :jsonb            not null
+#  lms_name              :string
 #  start_date            :datetime
 #  created_at            :datetime         not null
 #  updated_at            :datetime         not null
