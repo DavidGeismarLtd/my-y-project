@@ -92,7 +92,7 @@ Rails.application.routes.draw do
   resource :user, only: [:destroy, :edit, :update]
   resources :tickets, only: :create
   post '/cpf-request', to: 'tickets#create_cpf_request', as: :create_cpf_request
-  post '/program-sessions-details', to: 'organizations#sessionable_sessions_details', as: :sessionable_sessions_details
+  post '/sessionable-sessions-details', to: 'organizations#sessionable_sessions_details', as: :sessionable_sessions_details
   resources :organizations, only: [:new, :create, :show, :index] do
     scope module: :organizations do
       post 'enroll-collaborators-wizard/select-collaborators', to: 'enroll_collaborators_wizard#select_collaborators', as: :enroll_collaborators_wizard_select_collaborators

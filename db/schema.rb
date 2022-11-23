@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_11_22_173314) do
+ActiveRecord::Schema.define(version: 2022_11_23_111845) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -717,6 +717,7 @@ ActiveRecord::Schema.define(version: 2022_11_22_173314) do
     t.string "lms_id"
     t.datetime "start_date"
     t.datetime "end_date"
+    t.string "lms_name"
     t.index ["account_id"], name: "index_sessions_on_account_id"
     t.index ["fully_booked"], name: "index_sessions_on_fully_booked"
     t.index ["lms_data"], name: "index_sessions_on_lms_data", using: :gin

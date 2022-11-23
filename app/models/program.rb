@@ -43,8 +43,6 @@ class Program < ApplicationRecord
   include Lms::Program
   include SessionableSupport
   store_accessor :lms_data, :name, :elements, :_id
-  has_many :sessions, dependent: :destroy
-  has_many :registrations, through: :sessions
   has_many :courses_programs, dependent: :destroy
   has_many :courses, through: :courses_programs
   validates_numericality_of :duration_in_hours, greater_than_or_equal_to: 0, allow_blank: true

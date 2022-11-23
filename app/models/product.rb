@@ -131,42 +131,23 @@ class Product < ApplicationRecord
 
   def learning_item_global_id
     case learning_item_type
-    when 'Program'
+    when 'Program', 'Path'
       next_open_for_registrations_session&.to_global_id&.to_s
-    when 'Path'
-      available_path_sessions.first.to_global_id.to_s
     when 'Group'
       group.to_global_id.to_s
     end
   end
 
   def available_sessions
-    return available_path_sessions if path
+    return [] unless learning_item.sessionable?
 
-    return available_classic_sessions if program
-
-    []
-  end
-
-  def available_classic_sessions
     case sessions_selection_mode
     when 'automatic_next_earliest_future_start_date' || 'display_sessions_with_future_start_date'
-      program.sessions.future_start_date.order_by_start_date_asc.available_seats
+      learning_item.sessions.future_start_date.order_by_start_date_asc.available_seats
     when 'custom'
       sessions.order_by_start_date_asc.available_seats
     else
-      program.sessions.future_end_date.order_by_start_date_asc.available_seats
-    end
-  end
-
-  def available_path_sessions
-    case sessions_selection_mode
-    when 'automatic_next_earliest_future_start_date' || 'display_sessions_with_future_start_date'
-      path.path_sessions.future_start_date.order_by_start_date_asc
-    when 'custom'
-      path_sessions.order_by_start_date_asc
-    else
-      path.path_sessions.future_end_date.order_by_start_date_asc
+      learning_item.sessions.future_end_date.order_by_start_date_asc.available_seats
     end
   end
 
@@ -234,13 +215,11 @@ class Product < ApplicationRecord
 
   def open_for_registrations_session_presenter
     if learning_item.sessionable? && sessions_selection_mode_automatic?
-      session = next_open_for_registrations_session
-      return I18n.t('activerecord.attributes.program.no_available_open_session') unless session
+      unless next_open_for_registrations_session
+        return I18n.t('activerecord.attributes.program.no_available_open_session')
+      end
 
-      "#{I18n.t('activerecord.models.session.one')} - #{I18n.t('views.sessions.from')} \
-      #{session.start_date.strftime('%d/%m/%Y')} \
-       #{I18n.t('views.sessions.to')} \
-       #{session.end_date.strftime('%d/%m/%Y')}"
+      next_open_for_registrations_session.yunoo_title
     else
       'NOT APPLICABLE'
     end

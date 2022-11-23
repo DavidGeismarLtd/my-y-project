@@ -11,6 +11,15 @@ namespace :sessions do
       )
     end
   end
+
+  desc 'add lms_name to sessions'
+  task add_lms_name: :environment do
+    Session.find_each do |session|
+      session.update!(
+        lms_name: session.lms_data['name']
+      )
+    end
+  end
   desc 'update full sessions'
   task update_sessions_availabibilities: :environment do
     Account.find_each do |account|

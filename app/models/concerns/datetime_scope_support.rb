@@ -8,7 +8,9 @@ module DatetimeScopeSupport
                                 where("#{self.class.to_s.split('::').first.underscore.pluralize}.start_date > ?", Time.now)
                               }
     scope :future_end_date, lambda {
-                              where("#{self.class.to_s.split('::').first.underscore.pluralize}.end_date > ?", Time.now)
+                              where("#{self.class.to_s.split('::').first.underscore.pluralize}.end_date" => nil).or(
+                                where("#{self.class.to_s.split('::').first.underscore.pluralize}.end_date > ?", Time.now)
+                              )
                             }
     scope :start_date_passed, lambda {
                                 where("#{self.class.to_s.split('::').first.underscore.pluralize}.start_date < ?", Time.now)

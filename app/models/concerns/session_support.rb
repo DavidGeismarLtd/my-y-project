@@ -7,7 +7,7 @@ module SessionSupport
     belongs_to :account
     has_many :products, dependent: :destroy, as: :learning_item
     has_many :registrations, as: :learning_item, dependent: :destroy
-    store_accessor :lms_data, :_id, :startDate, :endDate, :hasUserLimit, :userLimit, :name
+    store_accessor :lms_data, :_id, :startDate, :endDate, :hasUserLimit, :userLimit, :name, :sessionName
     # max 200 caracteres
     translates :details, type: :text
     localy_validates(
@@ -16,6 +16,28 @@ module SessionSupport
       allow_blank: true
     )
     validates :lms_id, presence: true, uniqueness: { scope: :account_id }
+  end
+
+  def sessionable
+    return program if is_a?(Session)
+
+    return path if is_a?(PathSession)
+  end
+
+  def yunoo_title
+    <<~YUNOO_TITLE
+      #{I18n.t('activerecord.models.session.one')} \
+      - #{sessionable.lms_name} - #{lms_name} \
+      - #{dates_presenter}
+    YUNOO_TITLE
+  end
+
+  def dates_presenter
+    if start_date && end_date
+      "#{start_date.strftime('%d/%m/%Y')} - #{end_date.strftime('%d/%m/%Y')}"
+    elsif start_date
+      "#{I18n.t('views.sessions.starting_from')} #{start_date.strftime('%d/%m/%Y')}"
+    end
   end
 
   def sessionable?
