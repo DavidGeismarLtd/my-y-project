@@ -1138,7 +1138,7 @@ es:
         access_course: Curso de acceso
         recommendation: Otro curso que te puede resultar interesante
         recommendations: Cursos de formación que te pueden interesar
-        session_selectable_cta: SESIONES ABIERTAS
+        session_selectable_cta: ELIGE UNA SESIÓN
         callback_cta: Pedir detalles
         description: En pocas palabras
         prerequisites: Requisitos previos
@@ -1185,7 +1185,7 @@ es:
         access_course: Curso de acceso
         recommendation: Otro curso que te puede resultar interesante
         recommendations: Cursos de formación que te pueden interesar
-        session_selectable_cta: SESIONES ABIERTAS
+        session_selectable_cta: ELIGE UNA SESIÓN
         callback_cta: Pedir detalles
         description: En pocas palabras
         goals: Objetivos

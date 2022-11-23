@@ -1045,7 +1045,7 @@ en:
         recommendation: Another course that you might find interesting
         recommendations: Other courses that you might find interesting
         access_course: Access course
-        session_selectable_cta: OPEN SESSIONS
+        session_selectable_cta: PICK A SESSION
         callback_cta: Request details
         description: In summary
         prerequisites: Prerequisites
@@ -1110,7 +1110,7 @@ en:
         recommendation: Another course that you might find interesting
         recommendations: Other courses that you might find interesting
         access_course: Access course
-        session_selectable_cta: OPEN SESSIONS
+        session_selectable_cta: PICK A SESSION
         callback_cta: Request details
         description: In a few words
         goals: Goals

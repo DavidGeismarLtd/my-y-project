@@ -1126,7 +1126,7 @@ pl:
         access_course: Kurs dostępu
         recommandation: Kolejny kurs, który może Cię zainteresować
         recommendations: Szkolenia, które mogą Cię zainteresować
-        session_selectable_cta: SESJE OTWARTE
+        session_selectable_cta: WYBIERZ SESJĘ
         callback_cta: Poproś o szczegóły
         prerequisites: Warunki wstępne
         description: W kilku słowach
@@ -1168,7 +1168,7 @@ pl:
         access_course: Kurs dostępu
         recommandation: Kolejny kurs, który może Cię zainteresować
         recommendations: Szkolenia, które mogą Cię zainteresować
-        session_selectable_cta: SESJE OTWARTE
+        session_selectable_cta: WYBIERZ SESJĘ
         callback_cta: Poproś o szczegóły
         description: W kilku słowach
         goals: Cele
