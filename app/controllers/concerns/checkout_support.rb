@@ -1,9 +1,6 @@
 module CheckoutSupport
   extend ActiveSupport::Concern
-  included do
-    include StripeSupport
-    skip_before_action :authenticate_user!
-  end
+  include StripeSupport
 
   def on_error_path
     return cart_path(I18n.locale) if params[:controller] == 'cart_checkouts'

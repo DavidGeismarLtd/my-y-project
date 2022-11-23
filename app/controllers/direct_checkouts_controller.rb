@@ -1,6 +1,7 @@
 # booking system
 #
 class DirectCheckoutsController < ApplicationController
+  skip_before_action :authenticate_user!
   include CheckoutSupport
   rescue_from Learning360::ApiResponseError, with: :handle_360_api_error
 
