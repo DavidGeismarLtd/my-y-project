@@ -23,7 +23,7 @@ Account.find_each do |account|
         # add /locale
         add root_path(locale: language.code), priority: 1, changefreq: 'daily'
         # Add all products:
-        account.products.publication_status_published.find_each do |product|
+        account.published_products_in_locale(language.code).each do |product|
           add product_path(product, locale: language.code), lastmod: product.updated_at, changefreq: 'daily', priority: 1
         end
         # Add all skills

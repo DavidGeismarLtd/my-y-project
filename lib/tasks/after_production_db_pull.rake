@@ -158,14 +158,12 @@ namespace :after_production_db_pull do
   desc 'Reset stripe products for development'
   task update_demo_products: :environment do
     demo = Account.find_by_name('Demo')
-    Mobility.with_locale demo.default_locale do
-      demo.products.publication_status_published.each do |product|
-        product.stripe_test_product_id = nil
-        product.stripe_live_product_id = nil
-        product.stripe_live_price_id = nil
-        product.stripe_test_price_id = nil
-        product.save(validate: false)
-      end
+    demo.published_products.each do |product|
+      product.stripe_test_product_id = nil
+      product.stripe_live_product_id = nil
+      product.stripe_live_price_id = nil
+      product.stripe_test_price_id = nil
+      product.save(validate: false)
     end
   end
 end

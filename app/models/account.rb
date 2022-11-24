@@ -41,7 +41,7 @@ class Account < ApplicationRecord
                         uniqueness: { scope: :domain }
   validates :name, presence: true, uniqueness: true
   validates :email, presence: true, format: Devise.email_regexp
-  enum status: { created: 'created', deployed: 'deployed' }
+  enum status: { created: 'created', deployed: 'deployed' }, _prefix: :status
   enum stripe_payment_mode: { test: 'test', live: 'live' }, _prefix: :stripe_payment_mode
   enum stripe_account_mode: { test: 'test', live: 'live' }, _prefix: :stripe_account_mode
   store_accessor :payment_config, :first_tier_percentage, :second_tier_percentage, :third_tier_percentage, :fixed_fee
@@ -77,6 +77,14 @@ class Account < ApplicationRecord
   has_many :users, dependent: :destroy
   has_many :customers, dependent: :destroy
   has_many :managers, dependent: :destroy
+  has_many :published_products, lambda {
+    joins(:string_translations).where(
+      string_translations: {
+        key: 'publication_status',
+        value: 'published'
+      }
+    ).distinct
+  }, class_name: 'Product'
   delegate :app_logo, to: :app_style
   has_one :billing_detail, dependent: :destroy
   scope :auto_sync, -> { where(auto_sync: true) }
@@ -92,6 +100,14 @@ class Account < ApplicationRecord
     define_method("is_#{plan}?") do
       active_plan.name == plan
     end
+  end
+
+  def published_products_in_locale(locale)
+    published_products.where(
+      string_translations: {
+        locale: locale
+      }
+    )
   end
 
   def has_enterprise_features
