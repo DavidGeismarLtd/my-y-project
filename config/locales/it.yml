@@ -194,7 +194,6 @@ it:
       account_owner: Titolare dell'account
       locale: Lingua
       lms_base_url: URL di base LMS
-      present_active_plan: Piano
       learning_api_key: Chiave API 360Learning
       learning_company_id: ID organizzazione 360Learning
       learning_sso_secret: SSO segreto
@@ -339,7 +338,6 @@ it:
       created_at: Data
     registration:
       learning_item: Classi
-      program_presenter: Programma
       user_id: Studente
       user: Studente
       session_id: Sessione
@@ -533,7 +531,6 @@ it:
         account_owner: Titolare dell'account
         locale: Lingua
         lms_base_url: URL di base LMS
-        present_active_plan: Piano
         learning_api_key: Chiave API 360Learning
         learning_company_id: ID organizzazione 360Learning
         learning_sso_secret: SSO segreto
@@ -644,7 +641,6 @@ it:
         first_name: Nome
         last_name: Cognome
       registration:
-        program_presenter: Programma
         user_id: Cliente
         user: Cliente
         session_id: Sessione

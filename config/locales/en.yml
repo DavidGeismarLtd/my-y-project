@@ -210,7 +210,6 @@ en:
       account_owner: Account owner
       locale: Language
       lms_base_url: LMS base url
-      present_active_plan: Plan
       learning_api_key: Api key 360Learning
       learning_company_id: Organisation Id 360Learning
       learning_sso_secret: Secret SSO
@@ -359,7 +358,6 @@ en:
       created_at: Date
     registration:
       learning_item: Training
-      program_presenter: Program
       user_id: Learner
       user: Learner
       session_id: Session

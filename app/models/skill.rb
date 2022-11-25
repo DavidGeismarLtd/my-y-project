@@ -28,29 +28,33 @@ class Skill < ApplicationRecord
   extend FriendlyId
   include Lms::Skill
   include SkillRepository
+  include Tenantable
+  # translations
   translates :yunoo_name, type: :string, fallback_proc: proc { ActsAsTenant.current_tenant&.default_locale&.to_sym }
-  acts_as_tenant(:account)
+  # custom acessor
   attr_accessor :skip_yunoo_name_validation
 
-  default_scope { order(order: :asc) }
+  # associations
   has_many :learning_items_skills, dependent: :destroy
   has_one_attached :image, dependent: :detach
+  # lms store accessors
   store_accessor :lms_data, :_id, :name, :author, :isMain
+  # validations
   validates_length_of :yunoo_name, maximum: 14, allow_blank: true, on: :update, unless: :skip_yunoo_name_validation
   validates :yunoo_name, uniqueness: { scope: :account_id }
   validates :lms_id, presence: true, uniqueness: { scope: :account_id }
+  # slug
   friendly_id :yunoo_name, use: :scoped, scope: :account_id
-  scope :most_used_in_published_programs, lambda { |limit, tenant|
-                                            where(
-                                              id: most_used_in_published_programs_ids(limit, tenant)
-                                            )
-                                          }
+  # scopes
+  default_scope { order(order: :asc) }
+
   scope :visible, lambda { |tenant|
                     where(
                       id: visible_ids(tenant)
                     )
                   }
 
+  # TODO: add lms_name to skills
   def self.find_by_name(name)
     where('(lms_data::jsonb->> ?) IN (?)', 'name', name)
   end
@@ -63,15 +67,5 @@ class Skill < ApplicationRecord
        WHERE programs.publication_status IN ( 'published') AND learning_items_skills.account_id = #{tenant.id} AND learning_items_skills.visible = 'true'
        GROUP BY skill_id ORDER BY count DESC".squish
     ).to_a.map { |record| record['skill_id'] }
-  end
-
-  def self.most_used_in_published_programs_ids(limit, tenant)
-    ActiveRecord::Base.connection.execute(
-      "SELECT programs_skills.skill_id,
-       count(*) FROM programs_skills INNER JOIN
-       programs ON programs_skills.program_id=programs.id
-       WHERE programs.publication_status IN ( 'published') AND programs_skills.account_id = #{tenant.id} AND programs_skills.visible = 'true'
-       GROUP BY skill_id ORDER BY count DESC".squish
-    ).to_a.first(limit).map { |record| record['skill_id'] }
   end
 end

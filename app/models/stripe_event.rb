@@ -21,9 +21,10 @@
 #  fk_rails_...  (account_id => accounts.id)
 #
 class StripeEvent < ApplicationRecord
-  acts_as_tenant(:account)
-  belongs_to :account
-  validates :stripe_event_id, uniqueness: true
+  include Tenantable
+  # associations
   has_one :payment_transaction
   has_one :registration
+  # validations
+  validates :stripe_event_id, uniqueness: true
 end

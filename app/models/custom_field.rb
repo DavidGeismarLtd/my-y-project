@@ -16,6 +16,5 @@
 #
 class CustomField < ApplicationRecord
   include Lms::CustomField
-  acts_as_tenant(:account)
-  belongs_to :account
+  include Tenantable
 end

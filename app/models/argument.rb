@@ -20,8 +20,7 @@
 #  fk_rails_...  (account_id => accounts.id)
 #
 class Argument < ApplicationRecord
-  acts_as_tenant(:account)
-  belongs_to :account
+  include Tenantable
   translates :description, type: :string, fallback_proc: proc { ActsAsTenant&.current_tenant&.default_locale&.to_sym }
   localy_validates(
     :description,

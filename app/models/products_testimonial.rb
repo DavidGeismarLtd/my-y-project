@@ -22,8 +22,7 @@
 #  fk_rails_...  (testimonial_id => testimonials.id)
 #
 class ProductsTestimonial < ApplicationRecord
+  include Tenantable
   belongs_to :product
   belongs_to :testimonial
-  acts_as_tenant(:account)
-  belongs_to :account
 end

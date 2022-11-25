@@ -33,10 +33,11 @@
 #  fk_rails_...  (user_id => users.id)
 #
 class Ticket < ApplicationRecord
-  acts_as_tenant(:account)
+  include Tenantable
+  # associations
   belongs_to :product, optional: true
-  belongs_to :account
   belongs_to :customer, optional: true, foreign_key: 'user_id'
+  # presenters for admin dashboard
   present_select_options(
     :kind,
     :contact_kind,
@@ -44,6 +45,7 @@ class Ticket < ApplicationRecord
     :status,
     :learners_count
   )
+  # enums
   enum contact_level: {
     bep_cap: 'bep_cap',
     bac: 'bac',
@@ -66,9 +68,11 @@ class Ticket < ApplicationRecord
   enum status: { to_do: 'to_do', doing: 'doing', done: 'done' }, _prefix: :status
   enum learners_count: { one: 'one', two_to_ten: 'two_to_ten', eleven_to_one_hundred: 'eleven_to_one_hundred',
                          more_than_one_hundred: 'more_than_one_hundred' }
+  # validations
   validates :contact_level, :contact_kind, presence: true, if: ->(ticket) { ticket.kind_cpf_request? }
   validates :first_name, :last_name, :email, presence: true
   validates_length_of :message, minimum: 5, maximum: 500, if: ->(ticket) { ticket.kind_generic_request? }
+  # scopes
   default_scope { order(created_at: :desc) }
 
   def full_name

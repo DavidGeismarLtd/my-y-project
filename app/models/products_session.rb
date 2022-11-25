@@ -16,8 +16,7 @@
 #  index_products_sessions_on_session_id  (session_id)
 #
 class ProductsSession < ApplicationRecord
-  acts_as_tenant(:account)
-  belongs_to :account
+  include Tenantable
   belongs_to :product
   belongs_to :session
 end

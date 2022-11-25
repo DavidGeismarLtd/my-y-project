@@ -20,8 +20,7 @@
 #  fk_rails_...  (product_id => products.id)
 #
 class FrequentlyAskedQuestionsProduct < ApplicationRecord
-  acts_as_tenant(:account)
-  belongs_to :account
+  include Tenantable
   belongs_to :frequently_asked_question
   belongs_to :product
 end

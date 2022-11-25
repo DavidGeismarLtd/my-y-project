@@ -124,19 +124,4 @@ class Organization < ApplicationRecord
       )
     end
   end
-
-  # def organization_accesses
-  #   ActiveRecord::Associations::CollectionProxy.new(
-  #     klass: OrganizationAccess,
-  #       organization_credits.group(:product_id, :status).count.map do |product_id_status, count|
-  #         product_id, status = *product_id_status
-  #         OrganizationAccess.new(
-  #           organization: self,
-  #           product: Product.find(product_id),
-  #           status: status,
-  #           count: count
-  #         )
-  #     end
-  #   )
-  # end
 end

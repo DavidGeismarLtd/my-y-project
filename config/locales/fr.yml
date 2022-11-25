@@ -267,7 +267,6 @@ fr:
       account_subdomain: Sous domaine
       account_owner: Propriétaire du compte
       lms_base_url: URL LMS
-      present_active_plan: Plan
       learning_api_key: Clef API 360Learning
       learning_company_id: Id d'organisation 360Learning
       learning_sso_secret: Secret SSO
@@ -431,7 +430,6 @@ fr:
       created_at: Date
     registration:
       learning_item: Formation
-      program_presenter: Parcours
       user_id: Apprenant
       user: Apprenant
       session_id: Session

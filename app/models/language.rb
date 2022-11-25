@@ -15,12 +15,7 @@
 #  index_languages_on_slug  (slug) UNIQUE
 #
 class Language < ApplicationRecord
-  extend FriendlyId
-  include LanguageRepository
-  has_many :global_configs_languages
-  has_many :languages_products, dependent: :destroy
-  has_many :products, through: :languages_products
-  has_many :global_configs, through: :global_configs_languages
+  # constants
   SUPPORTED = %w[fr en de es it pl]
   ASSOCIATED_COUNTRIES = {
     'fr' => 'fr',
@@ -38,7 +33,15 @@ class Language < ApplicationRecord
     'zh-CN' => 'cn'
 
   }
+  extend FriendlyId
+  include LanguageRepository
+  # associations
+  has_many :global_configs_languages
+  has_many :languages_products, dependent: :destroy
+  has_many :products, through: :languages_products
+  has_many :global_configs, through: :global_configs_languages
   has_many :programs, through: :languages_programs
+  # validations
   validates :code, presence: true, uniqueness: true
   validates :name, presence: true, uniqueness: true
   friendly_id :code, use: :slugged

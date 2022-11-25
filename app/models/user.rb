@@ -52,20 +52,26 @@
 #  index_users_on_reset_password_token               (reset_password_token) UNIQUE
 #
 class User < ApplicationRecord
-  attr_accessor :skip_password_validation  # virtual attribute to skip password validation while saving
-
-  has_one_attached :avatar, dependent: :detach
-  acts_as_tenant(:account)
+  include Tenantable
+  # devise
   devise(
     :invitable, :database_authenticatable, :registerable,
     :masqueradable,
     :recoverable, :validatable, :rememberable, :confirmable,
     request_keys: %i[subdomain domain]
   )
+  # omniauth
+  devise :omniauthable, omniauth_providers: %i[facebook google_oauth2]
+  # specific accessor
+  attr_accessor :skip_password_validation # virtual attribute to skip password validation while saving
+
+  # associations
+  has_one_attached :avatar, dependent: :detach
   has_many :organizations_users
   has_many :registrations, dependent: :destroy
   has_many :import_jobs, dependent: :destroy
-  scope :without_registrations, -> { where.missing(:registrations) }
+  has_many :tickets, dependent: :destroy
+  # scopes
   scope :with_registration_to_learning_item, lambda { |learning_item|
     joins(:registrations)
       .where(
@@ -73,24 +79,9 @@ class User < ApplicationRecord
         'registrations.learning_item_type': learning_item.class.to_s
       )
   }
-  scope :without_registration_to_learning_item, lambda { |learning_item|
-    where.not(
-      'registrations.learning_item_id': learning_item.id,
-      'registrations.learning_item_type': learning_item.class.to_s
-    )
-  }
-  has_many :tickets, dependent: :destroy
-  devise :omniauthable, omniauth_providers: %i[facebook google_oauth2]
-  belongs_to :account
 
   def full_name
     "#{first_name} #{last_name}"
-  end
-
-  def registrations_for_organization(organization)
-    registrations.where(
-      organization_id: organization.id
-    )
   end
 
   def self.from_omniauth(auth)

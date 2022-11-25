@@ -21,9 +21,10 @@
 #  fk_rails_...  (account_id => accounts.id)
 #
 class Shop < ApplicationRecord
-  acts_as_tenant(:account)
-  belongs_to :account
+  include Tenantable
+  # associations
   has_many :payment_transactions, dependent: :destroy
+  # validations
   validates :currency, presence: true
   validate :prevent_update_currency_after_first_transaction, on: :update
   # Check how to do that

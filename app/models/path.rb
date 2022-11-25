@@ -24,12 +24,8 @@
 #  fk_rails_...  (account_id => accounts.id)
 #
 class Path < ApplicationRecord
-  BASE_LMS_IMG_URL = 'https://app.360learning.com/api/medias/path'
+  BASE_LMS_IMG_URL = 'https://app.360learning.com/api/medias/path'.freeze
   SESSION_CLASS = 'PathSession'.freeze
   include Lms::Path
   include SessionableSupport
-
-  # def open_for_registrations_session
-  #   future_end_date_sessions
-  # end
 end

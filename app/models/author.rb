@@ -21,19 +21,20 @@
 #  fk_rails_...  (account_id => accounts.id)
 #
 class Author < ApplicationRecord
+  include Tenantable
+  # translations
   translates :bio, type: :text, fallback_proc: proc { ActsAsTenant.current_tenant&.default_locale&.to_sym }
   translates :headline, type: :string, fallback_proc: proc { ActsAsTenant.current_tenant&.default_locale&.to_sym }
-  acts_as_tenant(:account)
-  belongs_to :account
+  # associations
   has_one_attached :avatar, dependent: :detach
   has_many :programs, dependent: :nullify
+  # validations
   validates :first_name, :last_name, :bio, :email, presence: true
   validates_length_of :headline, maximum: 30, allow_blank: true
   validates :avatar, attached: true, content_type: %i[png jpg jpeg], size: {
     less_than: 1.megabytes,
     message: I18n.t('activerecord.errors.models.file_size_to_big')
   }
-  scope :az_sorted, -> { order(:last_name) }
   def full_name
     "#{first_name} #{last_name}"
   end

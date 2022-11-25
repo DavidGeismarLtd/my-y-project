@@ -49,12 +49,13 @@
 #  fk_rails_...  (user_id => users.id)
 #
 class Invoice < ApplicationRecord
+  include Tenantable
+  # associations
   has_one_attached :pdf_record, dependent: :detach
   has_many :invoice_items, dependent: :destroy
-  acts_as_tenant(:account)
-  belongs_to :account
   belongs_to :user
   belongs_to :payment_transaction
+  # money rails
   monetize :total_without_tax_cents, :total_with_tax_cents, :total_tax_cents, :total_discount_cents,
            :total_with_tax_and_discount_cents
 

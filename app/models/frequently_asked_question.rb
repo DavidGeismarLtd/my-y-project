@@ -16,14 +16,15 @@
 #  fk_rails_...  (account_id => accounts.id)
 #
 class FrequentlyAskedQuestion < ApplicationRecord
-  acts_as_tenant(:account)
-  belongs_to :account
+  include Tenantable
+  # translations
   translates :content, type: :text, fallback_proc: proc {
     ActsAsTenant.current_tenant&.default_locale&.to_sym
   }
   translates :yunoo_title, type: :string, fallback_proc: proc {
     ActsAsTenant.current_tenant&.default_locale&.to_sym
   }
+  # associations
   has_many :frequently_asked_questions_products, dependent: :destroy
   has_many :products, through: :frequently_asked_questions_products
 end

@@ -20,10 +20,12 @@
 #  fk_rails_...  (user_id => users.id)
 #
 class ImportJob < ApplicationRecord
+  # associations
   belongs_to :user
   belongs_to :organization
   has_one_attached :csv_file, dependent: :detach
 
+  # validations
   validate :correct_document_mime_type
 
   private

@@ -16,9 +16,9 @@
 #  index_training_budget_transactions_on_payment_transaction_id  (payment_transaction_id)
 #
 class TrainingBudgetTransaction < ApplicationRecord
+  include Tenantable
   monetize :total_cents
-  acts_as_tenant(:account)
-  belongs_to :account
+  # associations
   belongs_to :organization
   belongs_to :payment_transaction, optional: true
   has_one :registration

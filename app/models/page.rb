@@ -20,14 +20,16 @@
 #
 class Page < ApplicationRecord
   include TranslatableSupport
+  include Tenantable
+  # translations
   translates :meta_description, :og_description, type: :text, fallback_proc: proc {
                                                                                ActsAsTenant.current_tenant&.default_locale&.to_sym
                                                                              }
   translates :og_title, :seo_title, type: :string, fallback_proc: proc {
                                                                     ActsAsTenant.current_tenant&.default_locale&.to_sym
                                                                   }
-  acts_as_tenant(:account)
+  # associations
   has_many :editable_fields, dependent: :destroy
-  belongs_to :account
+  # validations
   validates :name, uniqueness: { scope: :account_id }
 end

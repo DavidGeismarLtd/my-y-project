@@ -190,7 +190,6 @@ pl:
       account_owner: Właściciel konta
       locale: Język
       lms_base_url: Podstawowy adres URL LMS
-      present_active_plan: Plan
       learning_api_key: Klucz API 360Nauka
       learning_company_id: Identyfikator organizacji 360Nauka
       learning_sso_secret: Tajne logowanie jednokrotne
@@ -326,7 +325,6 @@ pl:
       created_at: Data
     registration:
       learning_item: Klasy
-      program_presenter: Program
       user_id: Uczeń
       user: Uczeń
       session_id: Sesja
@@ -523,7 +521,6 @@ pl:
         account_owner: Właściciel konta
         locale: Język
         lms_base_url: Podstawowy adres URL LMS
-        present_active_plan: Plan
         learning_api_key: Klucz API 360Nauka
         learning_company_id: Identyfikator organizacji 360Nauka
         learning_sso_secret: Tajne logowanie jednokrotne
@@ -633,7 +630,6 @@ pl:
         first_name: Imię
         last_name: Nazwisko
       registration:
-        program_presenter: Program
         user_id: Klient
         user: Klient
         session_id: Sesja

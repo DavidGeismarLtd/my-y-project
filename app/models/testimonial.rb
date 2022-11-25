@@ -18,16 +18,19 @@
 #  fk_rails_...  (account_id => accounts.id)
 #
 class Testimonial < ApplicationRecord
+  include Tenantable
+  # associations
   has_many :products, through: :products_testimonials
-  acts_as_tenant(:account)
-  belongs_to :account
   has_one_attached :image, dependent: :detach
+
+  # translations
   translates :content, type: :text, fallback_proc: proc {
     ActsAsTenant.current_tenant&.default_locale&.to_sym
   }
   translates :learner_title, type: :string, fallback_proc: proc {
     ActsAsTenant.current_tenant&.default_locale&.to_sym
   }
+  # validations
   validates :human_id, presence: true
   validates_length_of :content, maximum: 196, allow_blank: false
   validates_length_of :learner_title, maximum: 50, allow_blank: false

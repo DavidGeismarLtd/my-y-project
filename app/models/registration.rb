@@ -42,9 +42,9 @@
 #
 class Registration < ApplicationRecord
   include Learnable
-  acts_as_tenant(:account)
+  include Tenantable
+  # associations
   belongs_to :user
-  belongs_to :account
   belongs_to :product, optional: true
   belongs_to :organization, optional: true
   belongs_to :payment_transaction, optional: true
@@ -53,16 +53,15 @@ class Registration < ApplicationRecord
 
   belongs_to :stripe_revokation_event, foreign_key: :stripe_revokation_event_id, class_name: 'StripeEvent',
                                        optional: true
+  # enums
   enum access_status: { granted: 'granted', revoked: 'revoked' }, _prefix: :access_status
-  scope :with_subcriptions, -> { where.not(stripe_subscription_id: nil) }
+  # validations
   validates :user_id, uniqueness: {
     scope: %i[learning_item_id learning_item_type access_status],
     conditions: -> { access_status_granted }
   }
-
-  def program_presenter
-    program&.yunoo_title
-  end
+  # scopes
+  scope :with_subcriptions, -> { where.not(stripe_subscription_id: nil) }
 
   # TODO: store the result of this call in db for debug
   # {"status"=>"unable to invite user using this email"}

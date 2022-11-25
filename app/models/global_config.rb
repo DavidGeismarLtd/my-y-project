@@ -37,22 +37,27 @@
 #  fk_rails_...  (account_id => accounts.id)
 #
 
+# TODO: this model should probably be deleted and all its fields and methods moved to account
 class GlobalConfig < ApplicationRecord
-  acts_as_tenant(:account)
+  include Tenantable
+  # associations
+  has_many :global_configs_languages, dependent: :destroy
+  has_many :languages, through: :global_configs_languages
+  # secrets
   encrypts :learning_company_id
   encrypts :learning_api_key
   encrypts :learning_sso_secret
+  # validations
   validates_format_of :lms_base_url, with: %r{.*/\z}, allow_blank: true
   validates_format_of :email_recipient, with: Devise.email_regexp, allow_blank: true
-  has_many :global_configs_languages, dependent: :destroy
-  has_many :languages, through: :global_configs_languages
-  belongs_to :account
+  validate :check_record, on: :create # please not that validate in this case is singular
+  # delegations
   delegate :active_plan, to: :account
 
   alias available_languages languages
 
   def lms_client
-    @client ||= Learning360::Client.new do |learning_client|
+    @lms_client ||= Learning360::Client.new do |learning_client|
       learning_client.api_key = learning_api_key
       learning_client.company_id = learning_company_id
     end.init!
@@ -60,10 +65,6 @@ class GlobalConfig < ApplicationRecord
 
   def available_languages_codes
     available_languages.pluck(:code)
-  end
-
-  def present_active_plan
-    active_plan.name.capitalize
   end
 
   def account_name

@@ -22,11 +22,13 @@
 #  fk_rails_...  (page_id => pages.id)
 #
 class EditableField < ApplicationRecord
-  acts_as_tenant(:account)
-  translates :value, type: :text, fallback_proc: proc { ActsAsTenant.current_tenant&.default_locale&.to_sym }
+  include Tenantable
+  # associations
   belongs_to :page
-  belongs_to :account
   has_one_attached :image, dependent: :detach
+  # translations
+  translates :value, type: :text, fallback_proc: proc { ActsAsTenant.current_tenant&.default_locale&.to_sym }
+  # validations
   validates :label, :kind, presence: true
   validates :label, uniqueness: { scope: :page_id }
 

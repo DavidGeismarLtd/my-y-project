@@ -24,11 +24,13 @@
 #
 class LearningItemsSkill < ApplicationRecord
   include Learnable
-  acts_as_tenant(:account)
-  belongs_to :account
+  include Tenantable
+  # associations
   belongs_to :skill
+  # validations
   validates :skill_id, uniqueness: { scope: %i[learning_item_id learning_item_type] }
   validate :max_visible_skills_per_programs
+  # scopes
   scope :visible, -> { includes(:skill).where(visible: true) }
 
   def max_visible_skills_per_programs

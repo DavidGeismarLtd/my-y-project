@@ -30,8 +30,8 @@
 #  fk_rails_...  (account_id => accounts.id)
 #
 class BillingDetail < ApplicationRecord
-  acts_as_tenant(:account)
-  belongs_to :account
+  include Tenantable
+  # validations
   validates :company_name, :line_1_address, :city, :country, :email, :postal_code, :company_number, :tax_number,
             presence: true, on: :update
   validates :current_increment, numericality: { greater_than_or_equal_to: 0 }, on: :update

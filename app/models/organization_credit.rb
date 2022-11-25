@@ -3,7 +3,6 @@
 # Table name: organization_credits
 #
 #  id                     :bigint           not null, primary key
-#  granted_at             :datetime
 #  status                 :string           default("valid")
 #  used_at                :datetime
 #  created_at             :datetime         not null
@@ -27,12 +26,13 @@
 #  fk_rails_...  (payment_transaction_id => payment_transactions.id)
 #
 class OrganizationCredit < ApplicationRecord
-  acts_as_tenant(:account)
-  belongs_to :account
+  include Tenantable
+  # asscociations
   belongs_to :organization
   belongs_to :product
   has_one :registration
   belongs_to :payment_transaction, optional: true
+  # enums
   enum status: { valid: 'valid', used: 'used' },
        _prefix: :status
 end

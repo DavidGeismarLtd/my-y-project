@@ -50,25 +50,8 @@
 #  index_users_on_reset_password_token               (reset_password_token) UNIQUE
 #
 class OrganizationOwner < User
-  # after_create :skip_confirmation!, if: -> { !account.global_config&.send_customer_confirmation_email }
-  # include Lms::User
-  # has_many :tickets, dependent: :nullify, foreign_key: 'user_id'
   include Lms::User
   has_many :payment_transactions, dependent: :nullify, foreign_key: 'user_id'
   has_many :invoices, dependent: :destroy, foreign_key: 'user_id'
   has_one :organization, foreign_key: 'organization_owner_id'
-  # has_many :programs, through: :registrations
-  # has_many :groups, through: :registrations
-
-  # def registration_for_product(product)
-  #   registrations.where(
-  #     product_id: product.id
-  #   ).first
-  # end
-
-  # def lms_email_alias
-  #   alias_key = "##{account.name.gsub(/[^0-9A-Za-z]/, '')&.downcase}"
-  #   email_parts = email.split('@')
-  #   "#{email_parts[0]}#{alias_key}@#{email_parts[1]}"
-  # end
 end

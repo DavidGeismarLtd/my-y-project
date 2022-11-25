@@ -36,6 +36,7 @@
 #
 
 class PaymentTransaction < ApplicationRecord
+  include Tenantable
   monetize(
     :total_with_tax_and_discount_cents,
     :total_with_tax_cents,
@@ -43,8 +44,6 @@ class PaymentTransaction < ApplicationRecord
     :total_tax_cents,
     :total_discount_cents
   )
-  acts_as_tenant(:account)
-  belongs_to :account
   belongs_to :shop
   belongs_to :user
   belongs_to :stripe_event
