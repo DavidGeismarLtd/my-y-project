@@ -26,8 +26,8 @@ Rails.application.routes.draw do
   end
 
   namespace :admin do
+    post '/import_360', to: 'application#import_360', as: :import_360
     resources :programs, except: [:create, :new, :destroy] do
-      post '/import_360', on: :collection, action: :import_360
       delete :image_cover, on: :member, action: :destroy_image_cover
     end
     resources :courses, except: [:create, :new, :destroy]

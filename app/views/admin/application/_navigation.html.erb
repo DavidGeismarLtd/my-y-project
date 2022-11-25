@@ -19,7 +19,7 @@ as defined by the routes in the `admin/` namespace
   <% if %w(Demo cmacgm).include?(@current_account.name) %>
     <%= link_to(
         t('admin.import_cta'),
-        import_360_admin_programs_path,
+        admin_import_360_path,
         method: :post,
         class: "button button--alt mb-1"
       )
