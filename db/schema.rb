@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_11_23_174348) do
+ActiveRecord::Schema.define(version: 2022_11_25_100246) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -628,22 +628,15 @@ ActiveRecord::Schema.define(version: 2022_11_23_174348) do
   end
 
   create_table "programs", force: :cascade do |t|
-    t.text "description"
     t.integer "duration_in_hours", default: 0
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.jsonb "lms_data", default: "{}", null: false
     t.bigint "author_id"
-    t.string "publication_status", default: "draft"
-    t.date "upcoming_date"
-    t.string "session_subscription_mode", default: "unique"
     t.bigint "account_id", null: false
     t.jsonb "default_lms_image", default: "{}", null: false
     t.string "lms_name"
     t.integer "duration_in_minutes", default: 0
-    t.boolean "best_seller_tag"
-    t.integer "order"
-    t.boolean "only_show_in_available_languages", default: false
     t.string "lms_id"
     t.index ["account_id"], name: "index_programs_on_account_id"
     t.index ["author_id"], name: "index_programs_on_author_id"
