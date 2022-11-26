@@ -48,24 +48,8 @@ class Skill < ApplicationRecord
   # scopes
   default_scope { order(order: :asc) }
 
-  scope :visible, lambda { |tenant|
-                    where(
-                      id: visible_ids(tenant)
-                    )
-                  }
-
   # TODO: add lms_name to skills
   def self.find_by_name(name)
     where('(lms_data::jsonb->> ?) IN (?)', 'name', name)
-  end
-
-  def self.visible_ids(tenant)
-    ActiveRecord::Base.connection.execute(
-      "SELECT learning_items_skills.skill_id,
-       count(*) FROM learning_items_skills INNER JOIN
-       programs ON learning_items_skills.learning_item_id=programs.id AND learning_items_skills.learning_item_type='Program'
-       WHERE programs.publication_status IN ( 'published') AND learning_items_skills.account_id = #{tenant.id} AND learning_items_skills.visible = 'true'
-       GROUP BY skill_id ORDER BY count DESC".squish
-    ).to_a.map { |record| record['skill_id'] }
   end
 end

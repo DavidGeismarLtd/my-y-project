@@ -27,7 +27,7 @@ Account.find_each do |account|
           add product_path(product, locale: language.code), lastmod: product.updated_at, changefreq: 'daily', priority: 1
         end
         # Add all skills
-        account.skills.visible(account).find_each do |skill|
+        account.skills.visible_in_published_products.find_each do |skill|
           add skill_products_path(skill, locale: language.code), lastmod: skill.updated_at, changefreq: 'daily', priority: 1
         end
       end
@@ -43,7 +43,7 @@ Account.find_each do |account|
       add product_path(product, locale: nil), lastmod: product.updated_at, changefreq: 'daily', priority: 1
     end
     # Add all skills
-    account.skills.visible(account).find_each do |skill|
+    account.skills.visible_in_published_products.find_each do |skill|
       add skill_products_path(skill, locale: nil), lastmod: skill.updated_at, changefreq: 'daily', priority: 1
     end
   end
