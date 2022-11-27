@@ -14,6 +14,7 @@ Account.find_each do |account|
     #
     # Defaults: :priority => 0.5, :changefreq => 'weekly',
     #           :lastmod => Time.now, :host => default_host
+    # adding paths prefixed with locale /fr, /it...
     if account.available_languages.count > 1
       account.available_languages.each do |language|
         add contact_path(locale: language.code), priority: 1, changefreq: 'weekly'
@@ -27,24 +28,28 @@ Account.find_each do |account|
           add product_path(product, locale: language.code), lastmod: product.updated_at, changefreq: 'daily', priority: 1
         end
         # Add all skills
-        account.skills.visible_in_published_products.find_each do |skill|
+        account.skills.visible_in_published_products(language.code).each do |skill|
           add skill_products_path(skill, locale: language.code), lastmod: skill.updated_at, changefreq: 'daily', priority: 1
         end
       end
     end
-    add contact_path(locale: nil), priority: 1, changefreq: 'weekly'
-    # Add '/products'
-    add products_path(locale: nil), priority: 1, changefreq: 'daily'
-    # Add /
-    add root_path(locale: nil), priority: 1, changefreq: 'daily'
 
-    # Add all products:
-    account.products.publication_status_published.find_each do |product|
-      add product_path(product, locale: nil), lastmod: product.updated_at, changefreq: 'daily', priority: 1
-    end
-    # Add all skills
-    account.skills.visible_in_published_products.find_each do |skill|
-      add skill_products_path(skill, locale: nil), lastmod: skill.updated_at, changefreq: 'daily', priority: 1
+      # adding defaults paths not prefixed with locale
+    Mobility.with_locale account.default_locale do
+      add contact_path(locale: nil), priority: 1, changefreq: 'weekly'
+      # Add '/products'
+      add products_path(locale: nil), priority: 1, changefreq: 'daily'
+      # Add /
+      add root_path(locale: nil), priority: 1, changefreq: 'daily'
+
+      # Add all products:
+      account.products.publication_status_published.each do |product|
+        add product_path(product, locale: nil), lastmod: product.updated_at, changefreq: 'daily', priority: 1
+      end
+      # Add all skills
+      account.skills.visible_in_published_products.each do |skill|
+        add skill_products_path(skill, locale: nil), lastmod: skill.updated_at, changefreq: 'daily', priority: 1
+      end
     end
   end
 end

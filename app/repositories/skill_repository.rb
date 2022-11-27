@@ -10,7 +10,7 @@ module SkillRepository
       AND mobility_string_translations.translatable_type = 'Product'"
 
   included do
-    scope :visible_in_published_products, lambda {
+    scope :visible_in_published_products, lambda { |locale = I18n.locale|
       includes(:string_translations)
         .joins(
           POLYMORPHIC_JOINS_RAW
@@ -21,7 +21,7 @@ module SkillRepository
             translatable_type: 'Product',
             key: 'publication_status',
             value: 'published',
-            locale: I18n.locale
+            locale: locale
           }
         ).uniq
     }
