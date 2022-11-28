@@ -23,9 +23,10 @@ module Organizations
 
     def call
       products_learning_items.each do |product_learning_item|
+        quantity = product_learning_item[:quantity].blank? ? 1 : product_learning_item[:quantity]
         create_organization_credits(
           product_learning_item[:product_id],
-          product_learning_item[:quantity]
+          quantity
         )
       end
     end
