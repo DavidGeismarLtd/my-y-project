@@ -14,6 +14,9 @@ class LmsUserCreationService < ApplicationService
     return if user.learning_360_id
 
     user.find_or_create_on_360(user_attributes)
+
+    AddFieldToUserService(account, user)
+  )
   end
 
   private
