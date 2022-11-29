@@ -45,6 +45,9 @@
             <%= link_to(
                   I18n.t('menu.pedagogical_space'),
                   pedagogical_space_path,
+                  data: {
+                    confirm: I18n.t("views.products.show.access_course.confirm_redirection")
+                  },
                   class: "btn btn-primary px-4 text-sm btn-sm max-w-xxs",
                   target: '_blank'
               )%>

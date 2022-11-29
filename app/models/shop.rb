@@ -39,6 +39,13 @@ class Shop < ApplicationRecord
     end
   end
 
+  def takes_commission?
+    payment_config['fixed_fee'].positive? ||
+      payment_config['first_tier_percentage'].positive? ||
+      payment_config['second_tier_percentage'].positive? ||
+      payment_config['third_tier_percentage'].positive?
+  end
+
   def update_revenue(amount_received, application_fee_amount)
     update(
       total_revenue: total_revenue + amount_received,

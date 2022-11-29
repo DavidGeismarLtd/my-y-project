@@ -24,7 +24,7 @@ class OrderFulfillment < ApplicationService
 
     create_invoice! if user.account.billing_detail.send_invoice_after_checkout
 
-    refund_partially_application_fee! if total_discount.positive?
+    refund_partially_application_fee! if should_refund_application_fee?
     # only organization_owner can buy
     user.organization_owner? ? create_organization_credits! : register_customer_to_learning_items!
   end
@@ -37,6 +37,10 @@ class OrderFulfillment < ApplicationService
     else
       user.update(tax_number: tax_number)
     end
+  end
+
+  def should_refund_application_fee?
+    total_discount.positive? && payment_transaction.shop.takes_commission?
   end
 
   def tax_number
