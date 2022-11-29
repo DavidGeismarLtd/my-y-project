@@ -1,5 +1,8 @@
 ---
 it:
+  direct_checkouts:
+    already_subscribed:
+      message: Ti sei già registrato a questo corso. Per accedervi clicca su 'Accedi al corso'.
   collaborators:
     remove_collaborator_from_organization:
       success: Collaboratore rimosso con successo dalla tua organizzazione
@@ -1128,7 +1131,9 @@ it:
         free_subscribe_cta: Registrati
         price_free: Gratis
         subscribe_cta: sottoscrivi
-        access_course: Accedi al corso
+        access_course:
+          cta_text: Accedi al corso
+          confirm_redirection: Stai per essere reindirizzato alla nostra piattaforma elearning.
         recommendation: Un altro corso che potresti trovare interessante
         recommendations: Corsi di formazione che potrebbero interessarti
         session_selectable_cta: SCEGLI UNA SEDUTA

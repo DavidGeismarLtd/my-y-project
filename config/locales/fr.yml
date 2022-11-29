@@ -1,4 +1,7 @@
 fr:
+  direct_checkouts:
+    already_subscribed:
+      message: Vous êtes déjà inscrit à ce cours. Pour y accéder cliquer sur 'Accéder au cours'.
   collaborators:
     remove_collaborator_from_organization:
       success: Le collaborateur a été supprimé de votre organisation
@@ -1203,7 +1206,9 @@ fr:
           buy_now_cta: Acheter dès maintenant
         recommendation: Une formation qui pourrait aussi vous intéresser
         recommendations: Des formations qui pourraient vous intéresser
-        access_course: Accéder au cours
+        access_course:
+          cta_text: Accéder au cours
+          confirm_redirection: Vous vous apprêtez à être redirigé sur notre plateforme d'elearning.
         buy_now_cta: Acheter dès maintenant
         subscribe_cta: S'abonner
         free_subscribe_cta: S'inscrire

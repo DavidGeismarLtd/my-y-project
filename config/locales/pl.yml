@@ -1,5 +1,8 @@
 ---
 pl:
+  direct_checkouts:
+    already_subscribed:
+      message: Zapisałeś się już na ten kurs. Aby uzyskać do niego dostęp, kliknij „Dostęp do kursu”.
   collaborators:
     remove_collaborator_from_organization:
       success: Współpracownik został pomyślnie usunięty z Twojej organizacji
@@ -1117,7 +1120,9 @@ pl:
           add_to_cart: Dodaj do koszyka
           buy_now_cta: Kup Teraz
         buy_now_cta: Kup Teraz
-        access_course: Kurs dostępu
+        access_course:
+          cta_text: Kurs dostępu
+          confirm_redirection: Za chwilę zostaniesz przekierowany na naszą platformę e-learningową.
         recommandation: Kolejny kurs, który może Cię zainteresować
         recommendations: Szkolenia, które mogą Cię zainteresować
         session_selectable_cta: WYBIERZ SESJĘ

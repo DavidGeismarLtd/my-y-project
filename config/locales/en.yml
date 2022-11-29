@@ -1,4 +1,7 @@
 en:
+  direct_checkouts:
+    already_subscribed:
+      message: You have already registered for this course. To access it click on 'Access the course'.
   collaborators:
     remove_collaborator_from_organization:
       success: Collaborator successfully removed from your organization
@@ -1041,7 +1044,9 @@ en:
         price_free: Free
         recommendation: Another course that you might find interesting
         recommendations: Other courses that you might find interesting
-        access_course: Access course
+        access_course:
+          cta_text: Access course
+          confirm_redirection: You are about to be redirected to our elearning platform.
         session_selectable_cta: PICK A SESSION
         callback_cta: Request details
         description: In summary

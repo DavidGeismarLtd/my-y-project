@@ -1,6 +1,9 @@
 
 ---
 es:
+  direct_checkouts:
+    already_subscribed:
+      message: Ya te has registrado en este curso. Para acceder haz clic en 'Acceder al curso'.
   collaborators:
     remove_collaborator_from_organization:
       success: Colaborador eliminado con éxito de su organización
@@ -1129,7 +1132,9 @@ es:
           add_to_cart: Añadir a la cesta
           buy_now_cta: Compra ahora
         buy_now_cta: Compra ahora
-        access_course: Curso de acceso
+        access_course:
+          cta_text: Curso de acceso
+          confirm_redirection: Está a punto de ser redirigido a nuestra plataforma de aprendizaje electrónico.
         recommendation: Otro curso que te puede resultar interesante
         recommendations: Cursos de formación que te pueden interesar
         session_selectable_cta: ELIGE UNA SESIÓN

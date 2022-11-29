@@ -2,7 +2,6 @@
 #
 class DirectCheckoutsController < ApplicationController
   skip_before_action :authenticate_user!
-  include LmsHelper
   include CheckoutSupport
   rescue_from Learning360::ApiResponseError, with: :handle_360_api_error
 
@@ -21,9 +20,8 @@ class DirectCheckoutsController < ApplicationController
 
       # checks if user already registered and automatically redirects him to lms if it s the case
       if user_registered_to_learning_item?
-        return redirect_to pedagogical_space_path(
-          lms_learning_item_global_id: current_learning_item_id.to_s
-        )
+        flash[:notice] = I18n.t('direct_checkouts.already_subscribed.message')
+        return redirect_to product_path(current_product)
       end
 
       return subscribe_user_to_free_product_and_redirect_to_thank_you_page if current_product.stripe_checkout_mode_free?

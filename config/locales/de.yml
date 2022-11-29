@@ -1,5 +1,8 @@
 ---
 de:
+  direct_checkouts:
+    already_subscribed:
+      message: Sie haben sich bereits für diesen Kurs angemeldet. Um darauf zuzugreifen, klicken Sie auf „Auf den Kurs zugreifen“.
   collaborators:
     remove_collaborator_from_organization:
       success: Mitbearbeiter erfolgreich aus Ihrer Organisation entfernt
@@ -1132,7 +1135,9 @@ de:
           add_to_cart: In den Warenkorb legen
           buy_now_cta: Kaufe jetzt
         buy_now_cta: Kaufe jetzt
-        access_course: Kurs zugreifen
+        access_course:
+          cta_text: Kurs zugreifen
+          confirm_redirection: Sie werden gleich zu unserer E-Learning-Plattform weitergeleitet.
         recommendation: Ein weiterer Kurs, den Sie vielleicht interessant finden könnten
         recommendations: Schulungen, die Sie interessieren könnten
         session_selectable_cta: WÄHLEN SIE EINE SITZUNG
