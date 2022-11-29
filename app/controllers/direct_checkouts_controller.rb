@@ -19,6 +19,13 @@ class DirectCheckoutsController < ApplicationController
         return handle_full_session_error_redirect
       end
 
+      # checks if user already registered and automatically redirects him to lms if it s the case
+      if user_registered_to_learning_item?
+        return redirect_to pedagogical_space_path(
+          lms_learning_item_global_id: current_learning_item_id.to_s
+        )
+      end
+
       return subscribe_user_to_free_product_and_redirect_to_thank_you_page if current_product.stripe_checkout_mode_free?
 
       update_session_and_redirect_to_stripe_checkout
@@ -43,17 +50,11 @@ class DirectCheckoutsController < ApplicationController
   end
 
   def subscribe_user_to_free_product_and_redirect_to_thank_you_page
-    if user_registered_to_free_product?
-      redirect_to pedagogical_space_path(
-        lms_learning_item_global_id: current_learning_item_id.to_s
-      )
-    else
-      subscribe_user_to_free_product
-      redirect_to thank_you_path(free_product_id: current_product.id)
-    end
+    subscribe_user_to_free_product
+    redirect_to thank_you_path(free_product_id: current_product.id)
   end
 
-  def user_registered_to_free_product?
+  def user_registered_to_learning_item?
     Registration.find_by(
       user: current_user,
       learning_item: current_learning_item
