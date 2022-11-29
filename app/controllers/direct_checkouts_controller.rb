@@ -2,6 +2,7 @@
 #
 class DirectCheckoutsController < ApplicationController
   skip_before_action :authenticate_user!
+  include LmsHelper
   include CheckoutSupport
   rescue_from Learning360::ApiResponseError, with: :handle_360_api_error
 
@@ -42,8 +43,21 @@ class DirectCheckoutsController < ApplicationController
   end
 
   def subscribe_user_to_free_product_and_redirect_to_thank_you_page
-    subscribe_user_to_free_product
-    redirect_to thank_you_path(free_product_id: current_product.id)
+    if user_registered_to_free_product?
+      redirect_to pedagogical_space_path(
+        lms_learning_item_global_id: current_learning_item_id.to_s
+      )
+    else
+      subscribe_user_to_free_product
+      redirect_to thank_you_path(free_product_id: current_product.id)
+    end
+  end
+
+  def user_registered_to_free_product?
+    Registration.find_by(
+      user: current_user,
+      learning_item: current_learning_item
+    )
   end
 
   def handle_full_session_error_redirect
