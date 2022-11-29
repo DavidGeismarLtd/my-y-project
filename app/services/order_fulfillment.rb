@@ -40,7 +40,7 @@ class OrderFulfillment < ApplicationService
   end
 
   def should_refund_application_fee?
-    total_discount.positive? && payment_transaction.shop.takes_commission?
+    total_discount.positive? && payment_transaction.stripe_checkout_session['payment_intent']['application_fee_amount'].positive?
   end
 
   def tax_number
