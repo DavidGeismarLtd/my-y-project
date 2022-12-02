@@ -57,10 +57,10 @@ document.addEventListener("DOMContentLoaded", () => {
       addFilterToCache(filter)
     }
   }
-  Array.from(filters).forEach(filter => {
-    filter.addEventListener('click', () => {
-      handleCache(filter)
-      filterProducts(filterCache)
-    })
-  })
+  // Array.from(filters).forEach(filter => {
+  //   filter.addEventListener('click', () => {
+  //     handleCache(filter)
+  //     filterProducts(filterCache)
+  //   })
+  // })
 })

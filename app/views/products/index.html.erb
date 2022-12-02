@@ -9,14 +9,22 @@
   )
 %>
 <!-- Static sidebar for desktop -->
-<div class="lg:grid lg:grid-cols-6 min-h-screen">
-  <% if filters_present? %>
-    <%= render 'filters_sidebar', skills: skills, languages: languages %>
-  <% end %>
-  <div class="<%= filters_present? ? 'lg:col-span-5' : 'lg:col-span-6' %> relative" id='hero-programs'>
+<%= content_tag(
+  :div,
+  class: "lg:grid lg:grid-cols-6 min-h-screen",
+  data: {
+    controller: 'filter-products',
+    filter_products_base_url_value: "/products"
+  }) do %>
+  <%= render 'filters_sidebar', skills: skills, languages: languages if filters_present? %>
+  <%= content_tag(
+      :div,
+      data: { target: 'filter-products.loaderContainer' },
+      class: "#{filters_present? ? 'lg:col-span-5' : 'lg:col-span-6'} relative"
+    ) do %>
     <%= render 'hero' %>
-    <div id="program-list">
+    <%= content_tag :div, data: { target: 'filter-products.collection' } do %>
       <%= render 'products/collection', products: products %>
-    </div>
-  </div>
-</div>
+    <% end %>
+  <% end %>
+<% end %>

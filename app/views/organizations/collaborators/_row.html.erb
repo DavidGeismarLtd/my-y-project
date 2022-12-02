@@ -30,7 +30,10 @@
         data: with_details_modal ? {
           controller: 'remote-modal',
           action: 'click->remote-modal#display',
-          remote_modal_url_value: organization_collaborator_registrations_modal_path(organization, collaborator, locale: I18n.locale)
+          remote_modal_url_value: organization_collaborator_registrations_modal_path(
+            organization, collaborator,
+            locale: I18n.locale
+          )
         } : nil
       ) do %>
       <div class="flex items-center cursor-pointer">
