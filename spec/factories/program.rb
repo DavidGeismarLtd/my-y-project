@@ -6,8 +6,7 @@ FactoryBot.define do
       account nil
     end
     sequence(:lms_id) { |n| "lms_id-#{n}" }
-    author { FactoryBot.build(:author, account: account) }
-    session_subscription_mode { 'unique' }
+    author { FactoryBot.build(:author, account:) }
     duration_in_hours { (5..50).to_a.sample }
     lms_name { 'Super cool LMS title' }
 
@@ -70,8 +69,8 @@ FactoryBot.define do
         create(
           :programs_skill,
           account: program.account,
-          program: program,
-          skill: skill
+          program:,
+          skill:
         )
       end
     end
@@ -81,7 +80,7 @@ FactoryBot.define do
         create(
           :session,
           account: program.account,
-          program: program,
+          program:,
           lms_data: {
             startDate: 1.day.from_now.iso8601(3),
             endDate: 1.month.from_now.iso8601(3)
@@ -90,7 +89,7 @@ FactoryBot.define do
         create(
           :session,
           account: program.account,
-          program: program,
+          program:,
           lms_data: {
             startDate: 2.day.from_now.iso8601(3),
             endDate: 2.month.from_now.iso8601(3)

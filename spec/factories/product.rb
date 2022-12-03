@@ -5,19 +5,19 @@ FactoryBot.define do
     # end
     association :account
     sequence(:yunoo_title) { |n| "Formation #{n}" }
-    learning_item { FactoryBot.build(:program, account: account) }
+    learning_item { FactoryBot.build(:program, account:) }
     price_cents { (2000..5000).to_a.sample * 100 }
     price_without_tax_cents { (2000..5000).to_a.sample * 100 }
     stripe_live_product_id { 'stripe_live_product_id' }
     stripe_test_product_id { 'stripe_test_product_id' }
     user_deactivation_period_in_days { 30 }
-    stripe_product_description { Faker::Lorem.sentences(number: 1) }
-    stripe_product_name { Faker::Lorem.words(number: 4) }
-    short_description { Faker::Lorem.sentences(number: 1) }
-    description { Faker::Lorem.paragraphs(number: 4).join(', ') }
-    prerequisites { Faker::Lorem.paragraphs(number: 4).join(', ') }
-    goals { Faker::Lorem.paragraphs(number: 4).join(', ') }
-    headline { Faker::Lorem.words(number: 2) }
+    stripe_product_description { FFaker::Lorem.sentences(1).first }
+    stripe_product_name { FFaker::Lorem.sentences(4).join }
+    short_description { FFaker::Lorem.sentences(1).first }
+    description { FFaker::Lorem.paragraphs(4).join(', ') }
+    prerequisites { FFaker::Lorem.paragraphs(4).join(', ') }
+    goals { FFaker::Lorem.paragraphs(4).join(', ') }
+    headline { FFaker::Lorem.words(2).join }
     publication_status { 'published' }
     trait :for_program do
       association :learning_item, factory: :program

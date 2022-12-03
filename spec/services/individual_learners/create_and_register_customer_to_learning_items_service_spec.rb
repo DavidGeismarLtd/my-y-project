@@ -2,43 +2,43 @@ require 'rails_helper'
 
 RSpec.describe IndividualLearners::CreateAndRegisterCustomerToLearningItemsService do
   let(:account) { create(:account, :with_global_config) }
-  let(:shop) { create(:shop, account: account) }
-  let(:customer) { create(:user, :customer, account: account) }
+  let(:shop) { create(:shop, account:) }
+  let(:customer) { create(:user, :customer, account:) }
   let(:locale) { 'fr' }
   let(:product) do
     create(
       :product,
-      learning_item: learning_item,
-      account: account
+      learning_item:,
+      account:
     )
   end
   let(:program) do
     create(
       :program,
       :with_future_start_date_sessions,
-      account: account
+      account:
     )
   end
   let(:learning_item) do
     program.sessions.first
   end
 
-  let(:stripe_event) { create(:stripe_event, account: account) }
+  let(:stripe_event) { create(:stripe_event, account:) }
 
   let(:payment_transaction) do
     create(
       :payment_transaction,
-      account: account,
-      stripe_event: stripe_event,
+      account:,
+      stripe_event:,
       user: customer,
-      shop: shop
+      shop:
     )
   end
 
   let(:products_learning_items) do
     [
       {
-        product: product.id,
+        product_id: product.id,
         learning_item_global_id: learning_item.to_global_id.to_s
       }
     ]
@@ -46,24 +46,24 @@ RSpec.describe IndividualLearners::CreateAndRegisterCustomerToLearningItemsServi
 
   subject do
     IndividualLearners::CreateAndRegisterCustomerToLearningItemsService.call(
-      customer: customer,
-      products_learning_items: products_learning_items,
-      payment_transaction: payment_transaction,
+      customer:,
+      products_learning_items:,
+      payment_transaction:,
       locale: 'fr'
     )
   end
 
   def mock_find_group_automation_service
     allow(FindGroupAutomationsService).to receive(:call).with(
-      [learning_item]
+      [product]
     ).and_return([])
   end
 
   def mock_registration_service
     allow(IndividualLearners::RegisterCustomerToLearningItemsService).to receive(:call).with(
-      customer: customer,
-      products_learning_items: products_learning_items,
-      payment_transaction: payment_transaction
+      customer:,
+      products_learning_items:,
+      payment_transaction:
     ).and_return(nil)
   end
 
@@ -93,9 +93,9 @@ RSpec.describe IndividualLearners::CreateAndRegisterCustomerToLearningItemsServi
 
   it 'calls RegisterCustomerToLearningItemService' do
     expect(IndividualLearners::RegisterCustomerToLearningItemsService).to receive(:call).with(
-      customer: customer,
-      products_learning_items: products_learning_items,
-      payment_transaction: payment_transaction
+      customer:,
+      products_learning_items:,
+      payment_transaction:
     ).and_return(nil)
     subject
   end
