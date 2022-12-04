@@ -9,7 +9,6 @@ RSpec.feature 'admin functionality' do
       :with_fr_language,
       :with_en_language,
       :with_active_premium_plan,
-      :with_global_config_en,
       :with_shop,
       subdomain: 'test-program'
     )
@@ -35,11 +34,11 @@ RSpec.feature 'admin functionality' do
   end
 
   describe 'admin loggin in' do
-    let!(:shop) { create(:shop, account: account) }
-    let!(:program) { create(:program, :with_product, account: account) }
+    let!(:shop) { create(:shop, account:) }
+    let!(:program) { create(:program, :with_product, account:) }
     let!(:products) { program.products }
-    let!(:group) { create(:group, account: account) }
-    let!(:group_item) { create(:group_item, account: account, group: group, item: program) }
+    let!(:group) { create(:group, account:) }
+    let!(:group_item) { create(:group_item, account:, group:, item: program) }
     let(:admin) do
       create(:manager, email: "admin@#{account.subdomain}.com")
     end
@@ -129,8 +128,8 @@ RSpec.feature 'admin functionality' do
     end
 
     def admin_visits_payment_transactions_page
-      click_on 'Payment Transactions'
-      expect(page).to have_content('Payment Transactions')
+      click_on 'Payments'
+      expect(page).to have_content('Payments')
     end
 
     def admin_visits_customers_page

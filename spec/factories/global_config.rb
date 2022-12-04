@@ -7,7 +7,7 @@ FactoryBot.define do
     send_customer_confirmation_email { false }
     stripe_account do
       {
-        'id' => 'acct_1IsyEcKKjaxwtHS6',
+        'id' => 'acct_1Lc8s1AR2BXLFdw0',
         'type' => 'standard',
         'email' => 'nisofiv877@irahada.com',
         'object' => 'account',

@@ -1,21 +1,10 @@
 require 'rails_helper'
+require_relative 'shared_context'
+
 RSpec.describe 'Cookie banner', type: :feature do
-  let(:account) do
-    create(
-      :account,
-      :with_active_premium_plan,
-      :with_global_config,
-      :with_fr_language,
-      :with_app_style,
-      :with_shop,
-      subdomain: 'test-program'
-    )
-  end
+  include_context 'features_context'
   before do
-    ENV['PLATFORM_SUBDOMAINS'] = 'app, www'
-    Capybara.app_host = 'http://test-program.lvh.me'
     create_page('catalogue', account)
-    create_page('all', account)
     visit '/'
     page.driver.browser.manage.delete_all_cookies
   end

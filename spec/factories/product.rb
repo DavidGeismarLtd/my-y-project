@@ -9,7 +9,9 @@ FactoryBot.define do
     price_cents { (2000..5000).to_a.sample * 100 }
     price_without_tax_cents { (2000..5000).to_a.sample * 100 }
     stripe_live_product_id { 'stripe_live_product_id' }
-    stripe_test_product_id { 'stripe_test_product_id' }
+    # true test products on staging stripe account
+    stripe_test_product_id { 'prod_MtDCZsqdup6rmp' }
+    stripe_test_price_id { 'price_1M9QlxAR2BXLFdw0iCX3ubNU' }
     sessions_selection_mode { 'automatic_earliest_start_date_with_future_end_date' }
     user_deactivation_period_in_days { 30 }
     stripe_product_description { FFaker::Lorem.sentences(1).first }

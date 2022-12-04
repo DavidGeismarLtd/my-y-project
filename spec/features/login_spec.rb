@@ -1,36 +1,21 @@
 require 'rails_helper'
+require_relative 'shared_context'
 
 RSpec.feature 'login functionality' do
-  let(:account) do
-    create(
-      :account,
-      :with_app_style,
-      :with_active_premium_plan,
-      :with_en_language,
-      :with_global_config_en,
-      :with_shop,
-      subdomain: 'test-product'
-    )
-  end
+  include_context 'features_context'
   before do
-    create_page('all', account)
     create_page('catalogue', account)
-    ActsAsTenant.current_tenant = account
-
-    Capybara.app_host = 'http://test-product.lvh.me'
-    ENV['PLATFORM_SUBDOMAINS'] = 'app, www'
   end
 
   describe 'customer logging in' do
     let(:user) do
       create(
         :user,
-        account: account,
+        account:,
         password: 'password123',
         password_confirmation: 'password123'
       )
     end
-
     scenario 'customer signs up' do
       visit new_user_session_path
 

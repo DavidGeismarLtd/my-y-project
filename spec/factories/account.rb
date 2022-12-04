@@ -3,7 +3,7 @@ FactoryBot.define do
     name { FFaker::Company.bs }
     stripe_payment_mode { 'test' }
     stripe_account_mode { 'live' }
-    subdomain { 'random' }
+    subdomain { 'subdomain' }
     auto_sync { true }
     domain { 'lvh.me' }
     email { FFaker::Internet.email }

@@ -42,30 +42,21 @@ RSpec.describe Stripe::CreatePriceService do
       it 'creates a stripe price with tax_behavior exclusive' do
         subject
         expect(Stripe::Price).to have_received(:create).exactly(2).times
-        expect(Stripe::Price).to have_received(:create).with(
-          {
-            unit_amount: 1000,
-            currency: 'EUR',
-            product: 'stripe_live_product_id',
-            tax_behavior: 'exclusive'
-          },
-          {
-            api_key: ENV.fetch('STRIPE_PLATFORM_SECRET_KEY', nil),
-            stripe_account: 'acct_1IsyEcKKjaxwtHS6'
-          }
-        )
-        expect(Stripe::Price).to have_received(:create).with(
-          {
-            unit_amount: 1000,
-            currency: 'EUR',
-            product: 'stripe_test_product_id',
-            tax_behavior: 'exclusive'
-          },
-          {
-            api_key: ENV.fetch('STRIPE_PLATFORM_TEST_SECRET_KEY', nil),
-            stripe_account: 'acct_1IsyEcKKjaxwtHS6'
-          }
-        )
+        %w[live test].each do |mode|
+          expect(Stripe::Price).to have_received(:create).with(
+            {
+              unit_amount: 1000,
+              currency: 'EUR',
+              product: "stripe_#{mode}_product_id",
+              tax_behavior: 'exclusive'
+            },
+            {
+              api_key: ENV.fetch(mode == 'live' ? 'STRIPE_PLATFORM_SECRET_KEY' : 'STRIPE_PLATFORM_TEST_SECRET_KEY',
+                                 nil),
+              stripe_account: 'acct_1IsyEcKKjaxwtHS6'
+            }
+          )
+        end
       end
 
       it 'updates the stripe_price_id column in product' do
@@ -87,37 +78,24 @@ RSpec.describe Stripe::CreatePriceService do
       it 'creates a stripe price with a recurring interval' do
         subject
         expect(Stripe::Price).to have_received(:create).exactly(2).times
-
-        expect(Stripe::Price).to have_received(:create).with(
-          {
-            unit_amount: 1000,
-            currency: 'EUR',
-            product: 'stripe_live_product_id',
-            tax_behavior: 'exclusive',
-            recurring: {
-              interval: 'month'
+        %w[live test].each do |mode|
+          expect(Stripe::Price).to have_received(:create).with(
+            {
+              unit_amount: 1000,
+              currency: 'EUR',
+              product: "stripe_#{mode}_product_id",
+              tax_behavior: 'exclusive',
+              recurring: {
+                interval: 'month'
+              }
+            },
+            {
+              api_key: ENV.fetch(mode == 'live' ? 'STRIPE_PLATFORM_SECRET_KEY' : 'STRIPE_PLATFORM_TEST_SECRET_KEY',
+                                 nil),
+              stripe_account: 'acct_1IsyEcKKjaxwtHS6'
             }
-          },
-          {
-            api_key: ENV.fetch('STRIPE_PLATFORM_SECRET_KEY', nil),
-            stripe_account: 'acct_1IsyEcKKjaxwtHS6'
-          }
-        )
-        expect(Stripe::Price).to have_received(:create).with(
-          {
-            unit_amount: 1000,
-            currency: 'EUR',
-            product: 'stripe_test_product_id',
-            tax_behavior: 'exclusive',
-            recurring: {
-              interval: 'month'
-            }
-          },
-          {
-            api_key: ENV.fetch('STRIPE_PLATFORM_TEST_SECRET_KEY', nil),
-            stripe_account: 'acct_1IsyEcKKjaxwtHS6'
-          }
-        )
+          )
+        end
       end
 
       it 'updates the stripe_price_id column in product' do
