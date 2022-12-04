@@ -5,42 +5,43 @@ RSpec.describe RevokeRegistrationService do
     let(:account) do
       create(:account, :with_global_config, :with_fr_language, :with_shop)
     end
-    let(:stripe_event) { create(:stripe_event, account: account) }
+    let(:stripe_event) { create(:stripe_event, account:) }
     let(:stripe_cancel_event) do
       create(
         :stripe_event,
         :cancelation_event,
-        account: account,
+        account:,
         stripe_event_id: 'subscription_id'
       )
     end
     let(:product) do
-      create(:product, account: account)
+      create(:product, account:)
     end
     let(:user) do
-      create(:user, account: account)
+      create(:user, account:)
     end
     let(:payment_transaction) do
-      create(:payment_transaction, account: account, user: user, shop: account.shop, stripe_event: stripe_event)
+      create(:payment_transaction, account:, user:, shop: account.shop, stripe_event:)
     end
     let(:registration) do
       create(
         :registration,
-        account: account,
-        payment_transaction: payment_transaction,
-        product: product,
-        user: user,
+        account:,
+        payment_transaction:,
+        product:,
+        user:,
         stripe_subscription_id: 'subscription_id',
-        learning_item_type: learning_item_type,
+        learning_item_type:,
         learning_item_id: learning_item.id
       )
     end
     before do
       I18n.locale = :fr
+      allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
     end
     context 'learning_item is a group' do
       let(:learning_item) do
-        create(:group, account: account)
+        create(:group, account:)
       end
       let(:learning_item_type) { 'Group' }
       before do
@@ -69,13 +70,13 @@ RSpec.describe RevokeRegistrationService do
 
     context 'learning item is a session' do
       let(:author) do
-        create(:author, account: account)
+        create(:author, account:)
       end
       let(:program) do
-        create(:program, account: account, author: author)
+        create(:program, account:, author:)
       end
       let(:learning_item) do
-        create(:session, account: account, program: program)
+        create(:session, account:, program:)
       end
       let(:learning_item_type) { 'Session' }
       before do
