@@ -9,10 +9,10 @@ RSpec.describe Organizations::CreateStripeCheckoutSessionForBudgetSupplementServ
       human_name: 'test account'
     )
   end
-  let(:shop) { create(:shop, account: account) }
-  let(:organization) { create(:organization, account: account) }
+  let(:shop) { create(:shop, account:) }
+  let(:organization) { create(:organization, account:) }
   let(:organization_id) { organization.id }
-  let(:organization_owner) { create(:organization_owner, account: account) }
+  let(:organization_owner) { create(:organization_owner, account:) }
   let(:organization_owner_id) { organization_owner.id }
   let(:requested_budget) { 1000 }
   let(:organization_id) { organization.id }
@@ -23,7 +23,7 @@ RSpec.describe Organizations::CreateStripeCheckoutSessionForBudgetSupplementServ
           currency: shop.currency,
           product_data: {
             name: I18n.t(
-              'partners.credits_checkout.product_denomination',
+              'checkout.organizations.add_budget',
               requested_budget: requested_budget.to_i * 100,
               account_name: 'test account'
             )
@@ -45,7 +45,7 @@ RSpec.describe Organizations::CreateStripeCheckoutSessionForBudgetSupplementServ
       },
       billing_address_collection: 'required',
       payment_method_types: ['card'],
-      line_items: line_items,
+      line_items:,
       mode: 'payment',
       success_url: thank_you_url(host: account.app_host),
       cancel_url: organization_url(organization_id,
@@ -53,7 +53,7 @@ RSpec.describe Organizations::CreateStripeCheckoutSessionForBudgetSupplementServ
       locale: 'fr',
       submit_type: 'pay',
       payment_intent_data: {
-        application_fee_amount: application_fee_amount
+        application_fee_amount:
       },
       tax_id_collection: {
         enabled: true
@@ -62,7 +62,7 @@ RSpec.describe Organizations::CreateStripeCheckoutSessionForBudgetSupplementServ
         user_id: organization_owner_id,
         account_id: account.id,
         kind: 'budget_addition',
-        organization_id: organization_id,
+        organization_id:,
         requested_budget: 100_000
       }
     }
@@ -70,9 +70,9 @@ RSpec.describe Organizations::CreateStripeCheckoutSessionForBudgetSupplementServ
   subject do
     Organizations::CreateStripeCheckoutSessionForBudgetSupplementService.call(
       user: organization_owner,
-      account: account,
-      organization_id: organization_id,
-      requested_budget: requested_budget
+      account:,
+      organization_id:,
+      requested_budget:
     )
   end
 
@@ -83,7 +83,10 @@ RSpec.describe Organizations::CreateStripeCheckoutSessionForBudgetSupplementServ
       Stripe::Checkout::Session
     ).to receive(:create).with(
       expected_stripe_params,
-      { stripe_account: 'acct_1IsyEcKKjaxwtHS6' }
+      {
+        api_key: ENV.fetch('STRIPE_PLATFORM_TEST_SECRET_KEY', nil),
+        stripe_account: 'acct_1IsyEcKKjaxwtHS6'
+      }
     )
     subject
   end
