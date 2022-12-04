@@ -2,9 +2,6 @@ $LOAD_PATH << '../lib'
 require 'support/database_cleaner'
 
 # Disable all http connections
-require 'webmock/rspec'
-WebMock.disable_net_connect!(net_http_connect_on_start: true)
-
 RSpec.configure do |config|
   config.filter_run_when_matching :focus
   config.example_status_persistence_file_path = 'failures.txt'

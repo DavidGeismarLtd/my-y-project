@@ -3,45 +3,37 @@ require 'spec_helper'
 
 describe 'products/show.html.erb' do
   let(:account) do
-    create(
-      :account,
-      :with_global_config,
-      :with_active_premium_plan,
-      :with_shop,
-      subdomain: 'test-0'
-    )
+    create(:account, :with_global_config)
   end
   let(:author) do
     create(
       :author,
-      account: account
+      account:
     )
   end
   let(:program) do
     create(
       :program,
       :with_future_start_date_sessions,
-      session_subscription_mode: session_subscription_mode || 'unique',
-      author: author,
-      account: account
+      author:,
+      account:
     )
   end
   let(:product) do
     create(
       :product,
-      stripe_checkout_mode: stripe_checkout_mode,
+      stripe_checkout_mode:,
+      sessions_selection_mode:,
       price: '120',
       price_recurring_interval: 'month',
       learning_item: program,
-      account: account
+      account:
     )
   end
   before do
+    I18n.locale = :fr
     ActsAsTenant.current_tenant = account
-    assign(
-      :ticket,
-      Ticket.new
-    )
+    assign(:ticket, Ticket.new)
     without_partial_double_verification do
       allow(view).to receive(:product).and_return(product.decorate)
     end
@@ -50,9 +42,9 @@ describe 'products/show.html.erb' do
   context 'One Time payment' do
     let(:stripe_checkout_mode) { 'payment' }
     context 'product published, with a program in session selectable mode' do
-      let(:session_subscription_mode) { 'selectable' }
+      let(:sessions_selection_mode) { 'display_sessions_with_future_end_date' }
       it 'renders the right ctas and text' do
-        expect(rendered).to have_css('#select-session-modal', count: 1)
+        expect(rendered).to have_text('Choisir une session')
       end
       it 'renders the righ price' do
         expect(rendered).to have_text('120')

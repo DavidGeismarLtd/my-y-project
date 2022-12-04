@@ -81,8 +81,6 @@ group :test do
   gem 'capybara'
   gem 'shoulda-matchers', '~> 4.0'
   gem 'timecop', '~> 0.9.2'
-  gem 'vcr'
-  gem 'webmock'
   gem 'rails-controller-testing'
 end
 
