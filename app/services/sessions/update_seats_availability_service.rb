@@ -12,11 +12,9 @@ module Sessions
       update_from_lms_session
       update_from_lms_learners
     rescue Learning360::ApiResponseError => e
-      if e.message == 'programSession_not_found'
-        session.destroy
-      else
-        raise e
-      end
+      raise e unless e.message == 'programSession_not_found'
+
+      session.destroy
     end
 
     protected
