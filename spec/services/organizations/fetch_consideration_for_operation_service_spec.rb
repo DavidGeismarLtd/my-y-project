@@ -22,13 +22,6 @@ RSpec.describe Organizations::FetchConsiderationForOperationService do
     )
   end
 
-  context 'with free product' do
-    let(:product) { create(:product, :free, account:) }
-    it 'returns {}' do
-      expect(subject).to eq({})
-    end
-  end
-
   context 'with organization managed with budget' do
     let(:organization_management_mode) { 'budget' }
     let!(:training_budget_transaction) do
@@ -38,6 +31,14 @@ RSpec.describe Organizations::FetchConsiderationForOperationService do
         account:,
         total_cents: training_budget_transaction_total_cents
       )
+    end
+
+    context 'with free product' do
+      let(:training_budget_transaction_total_cents) { 0 }
+      let(:product) { create(:product, :free, account:) }
+      it 'returns {}' do
+        expect(subject).to eq({})
+      end
     end
     context 'with enough training budget' do
       let(:product_without_tax_cents) { 100 }
@@ -51,7 +52,7 @@ RSpec.describe Organizations::FetchConsiderationForOperationService do
       end
     end
     context 'with unsufficient training budget' do
-      let(:product_price_cents) { 200 }
+      let(:product_without_tax_cents) { 200 }
       let(:training_budget_transaction_total_cents) { 100 }
       it 'raises InsufficientCreditOrBudgetErrorForOperation' do
         expect { subject }.to raise_error(
@@ -64,7 +65,7 @@ RSpec.describe Organizations::FetchConsiderationForOperationService do
 
   context 'with organization managed with buy' do
     let(:organization_management_mode) { 'buy' }
-    let(:product_price_cents) { 100 }
+    let(:product_without_tax_cents) { 100 }
     let(:shop) { create(:shop, account:) }
     let(:stripe_event) { create(:stripe_event, account:) }
     let(:payment_transaction) do
@@ -93,6 +94,12 @@ RSpec.describe Organizations::FetchConsiderationForOperationService do
       expect(subject).to eq({
                               organization_credit:
                             })
+    end
+    context 'with free product' do
+      let(:product) { create(:product, :free, account:) }
+      it 'returns {}' do
+        expect(subject).to eq({})
+      end
     end
   end
 end
