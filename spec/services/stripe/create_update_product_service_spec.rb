@@ -13,6 +13,7 @@ RSpec.describe Stripe::CreateUpdateProductService do
         :product,
         account:,
         stripe_live_product_id:,
+        stripe_test_product_id:,
         stripe_product_name: 'stripe_product_name',
         stripe_product_description: 'stripe_product_description'
       )
@@ -33,8 +34,60 @@ RSpec.describe Stripe::CreateUpdateProductService do
       )
     end
 
-    context 'create' do
+    context 'stripe_live_product_id -  nil' do
       let(:stripe_live_product_id) { nil }
+      let(:stripe_test_product_id) { 'stripe_test_product_id' }
+      it 'creates a stripe product with tax_behavior exclusive' do
+        expect(Stripe::Product).to receive(:create).with(
+          {
+            name: 'stripe_product_name',
+            description: 'stripe_product_description',
+            images: ['https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg'],
+            url: 'http://random.lvh.me/fr/products/formation-1'
+          },
+          {
+            api_key: ENV.fetch('STRIPE_PLATFORM_SECRET_KEY', nil),
+            stripe_account: 'acct_1IsyEcKKjaxwtHS6'
+          }
+        )
+        subject
+      end
+
+      it 'sets the stripe_live_product_id column in product' do
+        subject
+        expect(product.stripe_live_product_id).to eq('stripe_product_id')
+      end
+    end
+
+    context 'stripe_live_product_id - present' do
+      let(:stripe_live_product_id) { 'stripe_live_product_id' }
+      let(:stripe_test_product_id) { 'stripe_test_product_id' }
+      it 'updates the live product on stripe' do
+        expect(Stripe::Product).to receive(:update).with(
+          'stripe_product_id',
+          {
+            name: 'stripe_product_name',
+            description: 'stripe_product_description',
+            images: ['https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg'],
+            url: 'http://random.lvh.me/fr/products/formation-1'
+          },
+          {
+            api_key: ENV.fetch('STRIPE_PLATFORM_SECRET_KEY', nil),
+            stripe_account: 'acct_1IsyEcKKjaxwtHS6'
+          }
+        )
+        subject
+      end
+
+      it 'updates the stripe_live_product_id column in product' do
+        subject
+        expect(product.stripe_live_product_id).to eq('stripe_live_product_id')
+      end
+    end
+
+    context 'stripe_test_product_id -  nil' do
+      let(:stripe_live_product_id) { 'stripe_live_product_id' }
+      let(:stripe_test_product_id) { nil }
       it 'creates a stripe product with tax_behavior exclusive' do
         expect(Stripe::Product).to receive(:create).with(
           {
@@ -51,20 +104,18 @@ RSpec.describe Stripe::CreateUpdateProductService do
         subject
       end
 
-      it 'updates the stripe_live_product_id column in product' do
-        subject
-        expect(product.stripe_live_product_id).to eq('stripe_product_id')
-      end
-
-      it 'updates the stripe_test_product_id column in product' do
+      it 'sets the stripe_test_product_id column in product' do
         subject
         expect(product.stripe_test_product_id).to eq('stripe_product_id')
       end
     end
 
-    context 'update' do
-      let(:stripe_live_product_id) { 'stripe_product_id' }
-      it 'creates a stripe price with a recurring interval' do
+    # think about a better test for that
+    context 'stripe_test_product_id - present' do
+      let(:stripe_live_product_id) { 'stripe_live_product_id' }
+      let(:stripe_test_product_id) { 'stripe_product_id' }
+      it 'updates the test product on stripe' do
+        pending
         expect(Stripe::Product).to receive(:update).with(
           'stripe_product_id',
           {
@@ -73,14 +124,12 @@ RSpec.describe Stripe::CreateUpdateProductService do
             images: ['https://res.cloudinary.com/dockcyr0z/image/upload/scvqp7usqf1x02aahfs3711ticum.jpg'],
             url: 'http://random.lvh.me/fr/products/formation-1'
           },
-          { stripe_account: 'acct_1IsyEcKKjaxwtHS6' }
+          {
+            api_key: ENV.fetch('STRIPE_PLATFORM_TEST_SECRET_KEY', nil),
+            stripe_account: 'acct_1IsyEcKKjaxwtHS6'
+          }
         )
         subject
-      end
-
-      it 'updates the stripe_live_product_id column in product' do
-        subject
-        expect(product.stripe_live_product_id).to eq('stripe_product_id')
       end
 
       it 'updates the stripe_test_product_id column in product' do
