@@ -3,27 +3,28 @@ require 'rails_helper'
 RSpec.describe LmsUserCreationService do
   describe '.call' do
     let(:account) { create(:account, :with_global_config) }
-    let(:shop) { create(:shop, account: account) }
-    let(:customer) { create(:user, :customer, learning_360_id: learning_360_id, account: account) }
+    let(:shop) { create(:shop, account:) }
+    let(:customer) { create(:user, :customer, learning_360_id:, account:) }
     let(:locale) { :en }
-    let(:author) { create(:author, account: account) }
-    let(:program) { create(:program, account: account, author: author) }
+    let(:author) { create(:author, account:) }
+    let(:program) { create(:program, account:, author:) }
 
     subject do
       LmsUserCreationService.call(
         user: customer,
-        groups: groups,
-        locale: locale
+        groups:,
+        locale:
       )
     end
     before do
+      allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
       allow_any_instance_of(Customer).to receive(:find_or_create_on_360).and_return(nil)
     end
 
     context 'user already exists on 360Learning' do
       let(:learning_360_id) { '123' }
       context 'with groups' do
-        let(:group) { create(:group, account: account) }
+        let(:group) { create(:group, account:) }
         let(:groups) { [group] }
         it 'should call  add_to_groups_on_360 with groups' do
           expect_any_instance_of(Customer).to receive(:add_to_groups_on_360).with(groups)
@@ -43,7 +44,7 @@ RSpec.describe LmsUserCreationService do
     context 'user doesnt exist on 360Learning' do
       let(:learning_360_id) { nil }
       context 'with groups' do
-        let(:group) { create(:group, account: account) }
+        let(:group) { create(:group, account:) }
         let(:groups) { [group] }
         it 'should call find_or_create_on_360 with the associated groups' do
           expect_any_instance_of(Customer).to receive(:find_or_create_on_360).with(

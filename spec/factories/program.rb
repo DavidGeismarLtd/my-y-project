@@ -10,38 +10,6 @@ FactoryBot.define do
     duration_in_hours { (5..50).to_a.sample }
     lms_name { 'Super cool LMS title' }
 
-    trait :published do
-      publication_status { 'published' }
-    end
-
-    trait :draft do
-      publication_status { 'draft' }
-    end
-
-    trait :upcoming do
-      publication_status { 'upcoming' }
-    end
-
-    trait :unique do
-      session_subscription_mode { 'unique' }
-    end
-
-    trait :selectable do
-      session_subscription_mode { 'selectable' }
-    end
-
-    trait :premium_account do
-      association :account, :premium
-    end
-
-    trait :essential_account do
-      association :account, :essential
-    end
-
-    trait :basic_account do
-      association :account, :basic
-    end
-
     trait :with_product do
       after(:create) do |program|
         create(

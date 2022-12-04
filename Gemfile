@@ -1,6 +1,6 @@
 source 'https://rubygems.org'
 
-ruby '~> 2.7.3'
+ruby '3.1.2'
 
 gem 'rails', '6.1.4.1'
 gem 'pg', '>= 0.18', '< 2.0'
@@ -36,7 +36,7 @@ gem 'administrate-field-active_storage'
 gem 'administrate-field-trix'
 gem 'devise_invitable', '~> 2.0.0'
 gem 'devise_masquerade'
-gem 'faker', git: 'https://github.com/faker-ruby/faker.git', branch: 'master'
+gem 'ffaker'
 gem 'image_processing'
 gem 'pundit', '~> 2.2.0'
 gem "roo", "~> 2.9.0"

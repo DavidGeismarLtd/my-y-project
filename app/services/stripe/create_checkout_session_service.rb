@@ -60,7 +60,7 @@ module Stripe
     def base_stripe_params
       {
         billing_address_collection: 'required',
-        payment_method_types: payment_method_types,
+        payment_method_types:,
         line_items: stripe_line_items,
         mode: stripe_checkout_mode,
         success_url: success_url_with_default,
@@ -95,7 +95,7 @@ module Stripe
       {
         submit_type: 'pay',
         payment_intent_data: {
-          application_fee_amount: application_fee_amount
+          application_fee_amount:
         }
       }
     end
@@ -191,7 +191,6 @@ module Stripe
 
     def cancel_url_with_default
       return cancel_url if cancel_url.present?
-
       return cart_url(locale: I18n.locale, host: account.app_host) if checkout_type == :cart
 
       product_url(
