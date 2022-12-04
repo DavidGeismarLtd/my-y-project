@@ -3,29 +3,30 @@ require 'rails_helper'
 RSpec.describe Stripe::RefundProductService do
   describe '.call' do
     let(:account) { create(:account, :with_global_config, :with_fr_language) }
-    let(:shop) { create(:shop, account: account) }
-    let(:customer) { create(:user, :customer, account: account) }
-    let(:product) { create(:product, account: account, learning_item: learning_item) }
-    let(:stripe_event) { create(:stripe_event, account: account) }
-    let(:author) { create(:author, account: account) }
-    let(:program) { create(:program, author: author, account: account) }
-    let(:learning_item) { create(:session, account: account, program: program) }
+    let(:shop) { create(:shop, account:) }
+    let(:customer) { create(:user, :customer, account:) }
+    let(:product) { create(:product, account:, learning_item:) }
+    let(:stripe_event) { create(:stripe_event, account:) }
+    let(:author) { create(:author, account:) }
+    let(:program) { create(:program, author:, account:) }
+    let(:learning_item) { create(:session, account:, program:) }
     let(:payment_transaction) do
-      create(:payment_transaction, account: account, stripe_event: stripe_event, user: customer, shop: shop)
+      create(:payment_transaction, account:, stripe_event:, user: customer, shop:)
     end
     let(:user_locale) { :en }
-    let(:program) { create(:program, account: account) }
+    let(:program) { create(:program, account:) }
 
     subject do
       Stripe::RefundProductService.call(
         user: customer,
-        learning_item: learning_item,
-        payment_transaction: payment_transaction,
-        product: product
+        learning_item:,
+        payment_transaction:,
+        product:
       )
     end
     before do
       I18n.locale = :fr
+      allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
       allow_any_instance_of(Learning360::Client).to receive(:add_user_to_session).and_return(nil)
       allow_any_instance_of(Learning360::Client).to receive(:add_user_to_group).and_return(nil)
       allow(Stripe::Refund).to receive(:create).and_return({
