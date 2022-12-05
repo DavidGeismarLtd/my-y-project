@@ -95,7 +95,7 @@ RSpec.describe Product, type: :model do
         end
 
         I18n.with_locale(:fr) do
-          product.save!
+          product.save(validate: false)
           expect(product.slug).to eq('french-name')
         end
       end

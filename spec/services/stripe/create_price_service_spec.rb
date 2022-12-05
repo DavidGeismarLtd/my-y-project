@@ -42,7 +42,7 @@ RSpec.describe Stripe::CreatePriceService do
       it 'creates a stripe price with tax_behavior exclusive' do
         subject
         expect(Stripe::Price).to have_received(:create).exactly(2).times
-        %w[live test].each do |mode|
+        %w[test live].each do |mode|
           expect(Stripe::Price).to have_received(:create).with(
             {
               unit_amount: 1000,
@@ -78,7 +78,7 @@ RSpec.describe Stripe::CreatePriceService do
       it 'creates a stripe price with a recurring interval' do
         subject
         expect(Stripe::Price).to have_received(:create).exactly(2).times
-        %w[live test].each do |mode|
+        %w[test live].each do |mode|
           expect(Stripe::Price).to have_received(:create).with(
             {
               unit_amount: 1000,

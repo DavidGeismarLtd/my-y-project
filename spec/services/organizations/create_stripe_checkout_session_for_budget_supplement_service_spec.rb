@@ -85,7 +85,7 @@ RSpec.describe Organizations::CreateStripeCheckoutSessionForBudgetSupplementServ
       expected_stripe_params,
       {
         api_key: ENV.fetch('STRIPE_PLATFORM_TEST_SECRET_KEY', nil),
-        stripe_account: 'acct_1IsyEcKKjaxwtHS6'
+        stripe_account: 'acct_1Lc8s1AR2BXLFdw0'
       }
     )
     subject

@@ -27,7 +27,7 @@ RSpec.describe 'switch locale logic', type: :request do
   let(:current_url) do
     I18n.with_locale(:en) do
       product.publication_status = 'published'
-      product.save!
+      product.save(validate: false)
       "/en/products/#{product.slug}"
     end
   end

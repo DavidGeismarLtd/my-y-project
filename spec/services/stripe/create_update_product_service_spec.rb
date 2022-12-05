@@ -40,7 +40,7 @@ RSpec.describe Stripe::CreateUpdateProductService do
       it 'creates a test and live product on stripe' do
         subject
         expect(Stripe::Product).to have_received(:create).exactly(2).times
-        %w[STRIPE_PLATFORM_SECRET_KEY STRIPE_PLATFORM_TEST_SECRET_KEY].each do |env_key|
+        %w[STRIPE_PLATFORM_TEST_SECRET_KEY STRIPE_PLATFORM_SECRET_KEY].each do |env_key|
           expect(Stripe::Product).to have_received(:create).with(
             {
               name: 'stripe_product_name',
@@ -69,7 +69,7 @@ RSpec.describe Stripe::CreateUpdateProductService do
       it 'updates the live product on stripe' do
         subject
         expect(Stripe::Product).to have_received(:update).exactly(2).times
-        %w[live test].each do |mode|
+        %w[test live].each do |mode|
           expect(Stripe::Product).to have_received(:update).with(
             "stripe_#{mode}_product_id",
             {

@@ -38,8 +38,8 @@ RSpec.describe Stripe::CreateCheckoutSessionService do
 
   it 'has a success and a cancel url' do
     expect(Stripe::Checkout::Session).to receive(:create) do |args|
-      expect(args[:success_url]).to eq('http://random.lvh.me/fr/thank-you?checkout_session_id={CHECKOUT_SESSION_ID}')
-      expect(args[:cancel_url]).to eq('http://random.lvh.me/fr/products/formation-1')
+      expect(args[:success_url]).to eq('http://subdomain.lvh.me/fr/thank-you?checkout_session_id={CHECKOUT_SESSION_ID}')
+      expect(args[:cancel_url]).to eq('http://subdomain.lvh.me/fr/products/formation-1')
     end
     subject
   end

@@ -31,28 +31,22 @@ RSpec.describe 'buy a Product', type: :feature, js: true do
     )
   end
 
-  let(:locale) { :en }
-
   before do
-    allow(SessionHasAvailableSeatsService).to receive(:call).and_return(nil)
+    allow(SessionHasAvailableSeatsService).to receive(:call).and_return(true)
   end
 
   it 'adds to cart  automatic_earliest_start_date_with_future_end_date_product product', wip: true do
-    visit product_path(automatic_earliest_start_date_with_future_end_date_product.id, locale:)
+    visit product_path(automatic_earliest_start_date_with_future_end_date_product.id, locale: 'fr')
     find('.add-to-cart').click
-    tag = find(:css, '#cart-items-count')
-    expect(tag).to have_text('1', wait: 3)
-    find('#cart-items-count').click
-    click_on 'Payer'
-
-    expect(current_path).to eq('/sign_up')
+    tag = find('#cart-items-count')
+    expect(tag).to have_text('1')
   end
 
   it 'adds to cart a product with program in display_sessions_with_future_end_date_product mode' do
-    visit product_path(display_sessions_with_future_end_date_product.id, locale:)
-    find('button[data-target-id="select-session-modal"]').click
+    visit product_path(display_sessions_with_future_end_date_product.id, locale: 'fr')
+    find('.select-session-open').click
     find('.add-to-cart-selectable-session').click
-    tag = find(:css, '#cart-items-count')
-    expect(tag).to have_text('1', wait: 3)
+    tag = find('#cart-items-count')
+    expect(tag).to have_text('1')
   end
 end

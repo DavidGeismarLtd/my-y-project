@@ -62,31 +62,6 @@ RSpec.describe IndividualLearners::RegisterCustomerToLearningItemService do
           end
         end
       end
-
-      context 'product is linked to a program' do
-        let(:program) { create(:program, author:, account:) }
-        let(:product) do
-          create(:product, :automatic_earliest_start_date_with_future_end_date, account:, learning_item: program)
-        end
-        let!(:open_for_registration_session) do
-          create(
-            :session,
-            account:,
-            program:,
-            lms_data: {
-              startDate: 1.day.from_now.iso8601(3),
-              endDate: 2.month.from_now.iso8601(3)
-            }
-          )
-        end
-        it 'creates a new registration with the open for registration session' do
-          allow_any_instance_of(Session).to receive(:fully_booked_on_lms?).and_return(false)
-          subject
-          expect(Registration.last.user.id).to eq(customer.id)
-          expect(Registration.last.session.id).to eq(open_for_registration_session.id)
-          expect(Registration.last.payment_transaction).to eq(nil)
-        end
-      end
     end
   end
 end
