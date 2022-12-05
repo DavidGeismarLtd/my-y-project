@@ -25,7 +25,6 @@ class OrganizationsController < ApplicationController
       notify_tenant!
       sign_in @organization_form.organization_owner
       flash[:notice] = I18n.t('organizations_controller.create.success_message')
-      binding.pry
       redirect_to(
         after_sign_in_path_for(
           @organization_form.organization_owner

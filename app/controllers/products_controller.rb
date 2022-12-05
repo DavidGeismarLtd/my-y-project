@@ -13,13 +13,13 @@ class ProductsController < ApplicationController
     }
     @editables = EditableFieldsCollection.new(editables_config)
     respond_to do |format|
-      format.js { render partial: 'products/collection', locals: { products: products } }
+      format.js { render partial: 'products/collection', locals: { products: } }
       format.html
     end
   end
 
   def show
-    update_sessions_availabilities
+    update_sessions_availabilities if product.learning_item.sessionable?
 
     @current_cart_has_product = current_cart_has_product?
     @recommendations = product.recommended_products.decorate

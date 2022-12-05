@@ -1,41 +1,29 @@
 require 'rails_helper'
-
+require_relative 'shared_context'
 RSpec.describe ProductsController, type: :request do
-  before { ActsAsTenant.current_tenant = account }
-
-  let!(:account) do
-    create(
-      :account,
-      :with_active_premium_plan,
-      :with_global_config,
-      :with_fr_language,
-      :with_app_style,
-      :with_shop,
-      subdomain: 'app'
-    )
-  end
+  include_context 'requests_context'
   let(:author) do
     create(
       :author,
-      account: account
+      account:
     )
   end
-
-  let(:session_subscription_mode) { 'unique' }
-  let(:program) do
+  let(:learning_item) do
     create(
       :program,
-      account: account,
-      author: author,
-      session_subscription_mode: session_subscription_mode
+      account:,
+      author:
     )
   end
   let!(:product) do
     create(
       :product,
       :published,
-      learning_item: program,
-      account: account,
+      learning_item:,
+      account:,
+      publication_status_fr: 'published',
+      publication_status_en: 'published',
+      publication_status_it: 'published',
       yunoo_title_en: 'English name',
       yunoo_title_fr: 'French name',
       description_fr: 'Description en français',
@@ -49,7 +37,7 @@ RSpec.describe ProductsController, type: :request do
     create_page('catalogue', account)
   end
 
-  let(:fr_product_url) { product_url('fr', product, subdomain: 'app', domain: 'lvh.me', port: 3000) }
+  let(:fr_product_url) { product_url('fr', product, subdomain: 'subdomain', domain: 'lvh.me', port: 3000) }
   describe 'show' do
     context 'renders the page' do
       it 'renders the product yunoo title' do
@@ -72,52 +60,38 @@ RSpec.describe ProductsController, type: :request do
         expect(response.body).to include('Prérequis')
       end
     end
-    context 'when product is a program' do
-      context 'when program is in selectable mode' do
-        let(:session_subscription_mode) { 'selectable' }
-        it 'launches the Sessions::UpdateSessionsAvailabilityJob' do
-          expect(Sessions::UpdateSessionsAvailabilityJob).to receive(:perform_later).with(
-            program.id
-          )
-          get(fr_product_url)
-        end
-      end
-      context 'when program is not in selectable mode' do
-        it 'launches the Sessions::UpdateSessionsAvailabilityJob' do
-          expect(Sessions::UpdateSessionsAvailabilityJob).not_to receive(:perform_later).with(
-            program.id
-          )
-          get(fr_product_url)
-        end
+    context 'when product learning_item is a sessionable' do
+      it 'launches the Sessions::UpdateSessionsAvailabilityJob' do
+        expect(Sessions::UpdateSessionsAvailabilityJob).to receive(:perform_later).with(
+          learning_item.id
+        )
+        get(fr_product_url)
       end
     end
-    context 'when product is a group' do
+    context 'when product learning_item is a group' do
+      let(:learning_item) do
+        create(:group, account:)
+      end
       it 'doesnt launch the Sessions::UpdateSessionsAvailabilityJob' do
         expect(Sessions::UpdateSessionsAvailabilityJob).not_to receive(:perform_later)
         get(fr_product_url)
       end
     end
   end
-  #
-  # describe 'index' do
-  #   context 'In french' do
-  #
-  #   end
-  # end
 
   describe 'it renders a product', wip: true do
-    it 'english slug points in en points to program' do
-      get "http://app.lvh.me:3000/en/products/#{product.slug_en}"
+    it 'english slug points in en points to english product' do
+      get "http://subdomain.lvh.me:3000/en/products/#{product.slug_en}"
 
       expect(response.body).to include(product.yunoo_title)
     end
-    it 'french slug points to program' do
-      get "http://app.lvh.me:3000/fr/products/#{product.slug_fr}"
+    it 'french slug points to french product' do
+      get "http://subdomain.lvh.me:3000/fr/products/#{product.slug_fr}"
 
       expect(response.body).to include(product.yunoo_title)
     end
     it 'when no slug defined yet id points to program' do
-      get "http://app.lvh.me:3000/it/products/#{product.id}"
+      get "http://subdomain.lvh.me:3000/it/products/#{product.id}"
       expect(response.body).to include(product.yunoo_title_fr)
     end
   end
