@@ -1,24 +1,6 @@
 require 'rails_helper'
 
 RSpec.describe CartCheckoutsController, type: :request do
-  before { ActsAsTenant.current_tenant = account }
-
-  let!(:account) do
-    create(
-      :account,
-      :with_active_premium_plan,
-      :with_global_config,
-      :with_app_style,
-      :with_shop,
-      subdomain: 'app'
-    )
-  end
-
-  before do
-    I18n.locale = :en
-    create_page('all', account)
-  end
-
   context 'when no current_user', wip: true do
     it 'redirects to sign up page' do
       get 'http://app.lvh.me:3000/en/cart-checkout'
