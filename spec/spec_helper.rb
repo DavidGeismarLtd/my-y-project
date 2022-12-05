@@ -1,5 +1,7 @@
 $LOAD_PATH << '../lib'
 require 'support/database_cleaner'
+require 'simplecov'
+SimpleCov.start
 
 # Disable all http connections
 RSpec.configure do |config|

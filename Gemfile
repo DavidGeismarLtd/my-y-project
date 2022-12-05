@@ -78,6 +78,7 @@ group :development do
 end
 
 group :test do
+  gem 'simplecov'
   gem 'capybara'
   gem 'shoulda-matchers', '~> 4.0'
   gem 'timecop', '~> 0.9.2'
