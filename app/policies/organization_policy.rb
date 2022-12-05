@@ -6,6 +6,10 @@ class OrganizationPolicy < EnterpriseFeaturesPolicy
       (super() && @user.admin?)
   end
 
+  def create?
+    true
+  end
+
   def destroy?
     is_account_manager? || is_super_admin?
   end
