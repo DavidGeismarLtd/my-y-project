@@ -32,11 +32,6 @@ RSpec.describe ProductsController, type: :request do
     )
   end
 
-  before do
-    create_page('all', account)
-    create_page('catalogue', account)
-  end
-
   let(:fr_product_url) { product_url('fr', product, subdomain: 'subdomain', domain: 'lvh.me', port: 3000) }
   describe 'show' do
     context 'renders the page' do

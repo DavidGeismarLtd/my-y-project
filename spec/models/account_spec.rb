@@ -28,6 +28,6 @@ require 'rails_helper'
 
 RSpec.describe Account, type: :model do
   describe 'Associations' do
-    it { should have_one(:ownable_account).class_name('Account') }
+    it { should belong_to(:account_owner).class_name('AccountOwner').with_foreign_key('account_owner_id').optional }
   end
 end

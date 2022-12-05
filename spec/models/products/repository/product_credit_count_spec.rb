@@ -3,11 +3,12 @@ require 'rails_helper'
 RSpec.describe 'Product - ProductRepository', type: :model do
   let(:account) { create(:account) }
   let(:subject) { Product.product_credit_count(organization) }
-  let(:organization) { create(:organization, account: account) }
+  let(:organization) { create(:organization, account:) }
   let(:product) do
     create(
       :product,
-      account: account
+      :with_program_with_future_start_date_sessions,
+      account:
     )
   end
   describe '.product_credit_count' do
@@ -15,13 +16,16 @@ RSpec.describe 'Product - ProductRepository', type: :model do
       I18n.locale = :fr
     end
     context 'with 1 product published in the current locale' do
+      before do
+        product.publication_status_fr = 'published'
+        product.save!
+      end
       context 'with no valid organization credit' do
-        it 'does return the product as key and 0 as value' do
-          product.publication_status_fr = 'published'
-          product.save!
-          expect(subject).to eq(
-            { product => 0 }
-          )
+        it 'does return the product' do
+          expect(subject).to eq([product])
+        end
+        it 'returns the valid_credits_count for the product' do
+          expect(subject.first.valid_credits_count).to eq(0)
         end
       end
 
@@ -29,16 +33,17 @@ RSpec.describe 'Product - ProductRepository', type: :model do
         let!(:valid_organization_credit) do
           create(
             :organization_credit,
-            organization: organization,
-            account: account,
-            product: product,
+            organization:,
+            account:,
+            product:,
             status: 'valid'
           )
         end
-        it 'does return the published product as key and 1 as value' do
-          expect(subject).to eq(
-            { product => 1 }
-          )
+        it 'does return the product' do
+          expect(subject).to eq([product])
+        end
+        it 'returns the valid_credits_count for the product' do
+          expect(subject.first.valid_credits_count).to eq(1)
         end
       end
 
@@ -46,25 +51,26 @@ RSpec.describe 'Product - ProductRepository', type: :model do
         let!(:valid_organization_credit) do
           create(
             :organization_credit,
-            organization: organization,
-            account: account,
-            product: product,
+            organization:,
+            account:,
+            product:,
             status: 'valid'
           )
         end
         let!(:used_organization_credit) do
           create(
             :organization_credit,
-            organization: organization,
-            account: account,
-            product: product,
+            organization:,
+            account:,
+            product:,
             status: 'used'
           )
         end
-        it 'does return the published product as key and 1 as value' do
-          expect(subject).to eq(
-            { product => 1 }
-          )
+        it 'does return the product' do
+          expect(subject).to eq([product])
+        end
+        it 'returns the valid_credits_count for the product' do
+          expect(subject.first.valid_credits_count).to eq(1)
         end
       end
 
@@ -72,16 +78,15 @@ RSpec.describe 'Product - ProductRepository', type: :model do
         let(:product_published_in_en) do
           create(
             :product,
-            account: account
+            account:
           )
         end
-
-        it 'does return the published product as key and 1 as value' do
+        before do
           product_published_in_en.publication_status_en = 'published'
           product_published_in_en.save!
-          expect(subject).to eq(
-            { product => 1 }
-          )
+        end
+        it 'does not return the published product in the other locale' do
+          expect(subject).to eq([product])
         end
       end
     end

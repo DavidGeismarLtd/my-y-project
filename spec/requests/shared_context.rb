@@ -13,6 +13,7 @@ RSpec.shared_context 'requests_context', shared_context: :metadata do
   before do
     I18n.locale = :fr
     create_page('all', account)
+    create_page('catalogue', account)
     allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
   end
 end

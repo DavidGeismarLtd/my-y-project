@@ -25,34 +25,36 @@
 require 'rails_helper'
 
 RSpec.describe Shop, type: :model do
-  let!(:account) do
+  let(:account) do
     create(
       :account,
       :with_active_premium_plan,
-      :with_global_config,
-      subdomain: 'test-program'
+      :with_global_config
     )
   end
 
   let(:shop) do
     create(
       :shop,
-      account: account
+      account:
     )
   end
 
   let(:stripe_event_1) do
     create(
       :stripe_event,
-      account: account
+      account:
     )
   end
 
   let(:stripe_event_2) do
     create(
       :stripe_event,
-      account: account
+      account:
     )
+  end
+  before do
+    allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
   end
 
   describe 'current_month_summed_transactions' do
@@ -67,11 +69,11 @@ RSpec.describe Shop, type: :model do
       let!(:transaction1) do
         build(
           :payment_transaction,
-          amount: 150,
+          total_with_tax_cents: 150,
           created_at: Date.today,
           stripe_event: stripe_event_1,
-          account: account,
-          shop: shop
+          account:,
+          shop:
         ).save!
       end
 
@@ -79,10 +81,10 @@ RSpec.describe Shop, type: :model do
         build(
           :payment_transaction,
           stripe_event: stripe_event_2,
-          amount: 170,
+          total_with_tax_cents: 170,
           created_at: Date.today.beginning_of_month,
-          account: account,
-          shop: shop
+          account:,
+          shop:
         ).save!
       end
 

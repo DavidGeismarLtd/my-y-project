@@ -40,7 +40,7 @@ class OrganizationForm
   rescue StandardError => e
     if e.respond_to?(:record)
       e.record.errors.each do |error|
-        errors.add(error.attribute, error.type, error.options)
+        errors.add(error.attribute, error.type)
       end
     elsif e.is_a?(ActiveRecord::RecordNotUnique)
       errors.add(:email, :taken)
@@ -63,9 +63,9 @@ class OrganizationForm
 
   def organization_params
     {
-      name: name,
-      phone: phone,
-      learners_count: learners_count
+      name:,
+      phone:,
+      learners_count:
     }
   end
 
@@ -86,7 +86,7 @@ class OrganizationForm
 
   def create_organization_user
     OrganizationsUser.create!(
-      organization: organization,
+      organization:,
       user: organization_owner
     )
   end
@@ -100,10 +100,10 @@ class OrganizationForm
   def organization_owner_params
     {
       organization_id: organization&.id,
-      first_name: first_name,
-      last_name: last_name,
-      email: email,
-      password: password
+      first_name:,
+      last_name:,
+      email:,
+      password:
     }
   end
 end

@@ -8,7 +8,7 @@ RSpec.describe 'Product short_description', type: :model do
       global_config.save
     end
   end
-  let!(:account) { create(:account, global_config: global_config, subdomain: 'test-program') }
+  let!(:account) { create(:account, global_config:, subdomain: 'test-program') }
   let(:other_validated_translatables) do
     {
       headline_fr: 'str',
@@ -24,13 +24,13 @@ RSpec.describe 'Product short_description', type: :model do
     build(:product,
           :with_program,
           {
-            account: account,
-            publication_status: publication_status,
-            short_description_en: short_description_en,
-            short_description_fr: short_description_fr
+            account:,
+            publication_status:,
+            short_description_en:,
+            short_description_fr:
 
           }
-          .merge(translatables_in_locales_without_language)
+          # .merge(translatables_in_locales_without_language)
           .merge(other_validated_translatables))
   end
 
