@@ -18,13 +18,12 @@ RSpec.feature 'login functionality' do
     end
     scenario 'customer signs up' do
       visit new_user_session_path
-
-      fill_in 'Email', with: user.email
-      fill_in 'Password', with: 'password123'
-      click_button 'Login'
+      fill_in 'user_email', with: user.email
+      fill_in 'user_password', with: 'password123'
+      click_button 'Se connecter'
 
       expect(current_path).to eq('/')
-      expect(page).to have_content('Signed in successfully.')
+      expect(page).to have_content('vous êtes bien connecté')
     end
   end
 end

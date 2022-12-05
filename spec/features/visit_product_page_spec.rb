@@ -26,7 +26,7 @@ RSpec.describe 'Visit product page', type: :feature do
     end
 
     it 'displays the product price' do
-      expect(page).to have_content humanized_money_with_symbol(@product.price)
+      expect(page).to have_content humanized_money_with_symbol(@product.price_without_tax)
     end
 
     it 'displays the product description' do
