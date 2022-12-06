@@ -33,10 +33,10 @@ class Account < ApplicationRecord
     basic
   ].freeze
   MAIN_APP_NAME = 'main_app'
+  include Hostable
   include Lms::Resources
   include EditablePageSupport
-  belongs_to :account_owner, foreign_key: :account_owner_id, class_name: 'AccountOwner', inverse_of: 'ownable_account',
-                             optional: true
+  validates :domain, presence: true, format: /\A[a-zA-Z0-9]+[a-zA-Z0-9-._]*[a-zA-Z0-9]+\z/
   validates :subdomain, presence: true, format: /\A[a-zA-Z0-9]+[a-zA-Z0-9-._]*[a-zA-Z0-9]+\z/,
                         uniqueness: { scope: :domain }
   validates :name, presence: true, uniqueness: true
@@ -45,8 +45,12 @@ class Account < ApplicationRecord
   enum stripe_payment_mode: { test: 'test', live: 'live' }, _prefix: :stripe_payment_mode
   enum stripe_account_mode: { test: 'test', live: 'live' }, _prefix: :stripe_account_mode
   store_accessor :payment_config, :first_tier_percentage, :second_tier_percentage, :third_tier_percentage, :fixed_fee
+  belongs_to :account_owner, foreign_key: :account_owner_id, class_name: 'AccountOwner', inverse_of: 'ownable_account',
+                             optional: true
   has_one :global_config, dependent: :destroy
   has_one :app_style, dependent: :destroy
+  has_one :shop, dependent: :destroy
+  has_one :billing_detail, dependent: :destroy
   has_many :products, dependent: :destroy
   has_many :paths, dependent: :destroy
   has_many :path_sessions, dependent: :destroy
@@ -54,7 +58,6 @@ class Account < ApplicationRecord
   has_many :courses, dependent: :destroy
   has_many :invoices, dependent: :destroy
   has_many :custom_fields, dependent: :destroy
-  has_one :shop, dependent: :destroy
   has_many :authors, dependent: :destroy
   has_many :skills, dependent: :destroy
   has_many :arguments, dependent: :destroy
@@ -68,8 +71,8 @@ class Account < ApplicationRecord
   has_many :plans_subscriptions, dependent: :destroy
   has_many :testimonials, dependent: :destroy
   has_many :frequently_asked_questions, dependent: :destroy
-  has_many :app_options_subscriptions
-  has_many :app_options, through: :app_options_subscriptions, dependent: :destroy
+  has_many :app_options_subscriptions, dependent: :destroy
+  has_many :app_options, through: :app_options_subscriptions
   has_many :plans, through: :plans_subscriptions
   has_many :registrations, dependent: :destroy
   has_many :pages, dependent: :destroy
@@ -86,7 +89,6 @@ class Account < ApplicationRecord
     ).distinct
   }, class_name: 'Product'
   delegate :app_logo, to: :app_style
-  has_one :billing_detail, dependent: :destroy
   scope :auto_sync, -> { where(auto_sync: true) }
   delegate :lms_client, :stripe_account, :maintenance_mode, :maintenance_message, :languages,
            :available_languages_codes, :default_locale, :backoffice_language, :available_languages,
@@ -96,18 +98,11 @@ class Account < ApplicationRecord
            :email_recipient, :support_phone_number, :support_email,
            to: :global_config
 
+  # TODO: remove plans
   PLANS.each do |plan|
     define_method("is_#{plan}?") do
       active_plan.name == plan
     end
-  end
-
-  def published_products_in_locale(locale)
-    published_products.where(
-      string_translations: {
-        locale: locale
-      }
-    )
   end
 
   def has_enterprise_features
@@ -116,22 +111,6 @@ class Account < ApplicationRecord
 
   def account_owner_email
     account_owner.email
-  end
-
-  def full_domain_with_protocol
-    "https://#{subdomain}.#{domain}"
-  end
-
-  def full_domain
-    "#{subdomain}.#{domain}"
-  end
-
-  def app_host
-    "#{full_domain}#{app_port}"
-  end
-
-  def app_port
-    Rails.env.development? ? ':3000' : nil
   end
 
   def change_plan(plan_name)
@@ -153,8 +132,7 @@ class Account < ApplicationRecord
 
   def sso_active?
     global_config.learning_sso_secret.present? &&
-      global_config.lms_base_url.present? &&
-      is_premium?
+      global_config.lms_base_url.present?
   end
 
   def add_enterprise_option
@@ -164,11 +142,6 @@ class Account < ApplicationRecord
       app_option: enterprise_option
     )
   end
-
-  # def stripe_platform_secret_key
-  #   env_var = stripe_payment_mode_test? ? 'STRIPE_PLATFORM_TEST_SECRET_KEY' : 'STRIPE_PLATFORM_SECRET_KEY'
-  #   ENV.fetch(env_var)
-  # end
 
   def active_plan
     plans_subscriptions.active&.first&.plan

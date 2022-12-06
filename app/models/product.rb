@@ -66,7 +66,7 @@ class Product < ApplicationRecord
   default_scope { order(order: :asc) }
   has_many :tickets, dependent: :nullify
   has_many :products_path_sessions, dependent: :destroy
-  has_many :path_sessions, through: :products_path_sessions, dependent: :destroy
+  has_many :path_sessions, through: :products_path_sessions
   has_many :products_sessions, dependent: :destroy
   has_many :sessions, through: :products_sessions
   has_many :invoice_items, dependent: :nullify
@@ -78,7 +78,6 @@ class Product < ApplicationRecord
   has_many :products_testimonials, dependent: :destroy
   has_many :organization_credits, dependent: :destroy
   has_many :testimonials, through: :products_testimonials
-  has_one :program_through_session, through: :session, class_name: 'Program'
   has_one :author, through: :program
   # handles many to many recommandations
   has_many :program_learning_items_skills, lambda {

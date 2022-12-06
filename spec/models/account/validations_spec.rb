@@ -27,7 +27,7 @@
 require 'rails_helper'
 
 RSpec.describe Account, type: :model do
-  describe 'Associations' do
-    it { should belong_to(:account_owner).class_name('AccountOwner').with_foreign_key('account_owner_id').optional }
+  describe 'Methods' do
+    let(:account) { create(:account) }
   end
 end
