@@ -6,24 +6,25 @@ RSpec.describe OrderFulfillment do
     let(:billing_detail) do
       create(
         :billing_detail,
-        account: account,
-        send_invoice_after_checkout: send_invoice_after_checkout
+        account:,
+        send_invoice_after_checkout:
       )
     end
-    let(:shop) { create(:shop, account: account) }
-    let(:user) { create(:user, account: account) }
-    let(:stripe_event) { create(:stripe_event, account: account) }
+    let(:shop) { create(:shop, account:) }
+    let(:user) { create(:user, account:) }
+    let(:stripe_event) { create(:stripe_event, account:) }
     let(:payment_transaction) do
       create(
         :payment_transaction,
-        account: account,
-        user: user,
-        stripe_event: stripe_event,
-        shop: shop
+        account:,
+        user:,
+        stripe_event:,
+        shop:
       )
     end
 
     before do
+      allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
       allow(InvoiceCreationJob).to receive(:perform_later).and_return(nil)
       allow(IndividualLearners::CreateAndRegisterCustomerToLearningItemsService).to receive(:call).and_return(nil)
     end
@@ -32,7 +33,7 @@ RSpec.describe OrderFulfillment do
       let(:send_invoice_after_checkout) { false }
       it 'should not call InvoiceCreationJob' do
         billing_detail
-        OrderFulfillment.call(payment_transaction: payment_transaction, user: user)
+        OrderFulfillment.call(payment_transaction:, user:)
       end
     end
 
@@ -40,8 +41,8 @@ RSpec.describe OrderFulfillment do
       let(:send_invoice_after_checkout) { true }
       it 'should call InvoiceCreationJob' do
         billing_detail
-        expect(InvoiceCreationJob).to receive(:perform_later).with('acct_1IsyEcKKjaxwtHS6', payment_transaction.id)
-        OrderFulfillment.call(payment_transaction: payment_transaction, user: user)
+        expect(InvoiceCreationJob).to receive(:perform_later).with(payment_transaction.id)
+        OrderFulfillment.call(payment_transaction:, user:)
       end
     end
     context 'any time' do
@@ -54,9 +55,9 @@ RSpec.describe OrderFulfillment do
           customer: user,
           products_learning_items: [],
           locale: 'en',
-          payment_transaction: payment_transaction
+          payment_transaction:
         )
-        OrderFulfillment.call(payment_transaction: payment_transaction, user: user)
+        OrderFulfillment.call(payment_transaction:, user:)
       end
     end
   end

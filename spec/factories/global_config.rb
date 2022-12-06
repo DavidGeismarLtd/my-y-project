@@ -2,19 +2,18 @@ FactoryBot.define do
   factory :global_config do
     association :account
     learning_company_id { 'company_id' }
+    email_recipient { FFaker::Internet.email }
     lms_base_url { 'https://ecommerce-premium.360learning.com/' }
     send_customer_confirmation_email { false }
     stripe_account do
       {
-        'id' => 'acct_1IsyEcKKjaxwtHS6',
+        'id' => 'acct_1Lc8s1AR2BXLFdw0',
         'type' => 'standard',
         'email' => 'nisofiv877@irahada.com',
         'object' => 'account',
         'country' => 'FR',
         'created' => 1_617_021_153,
-        'metadata' => {
-
-        },
+        'metadata' => {},
         'settings' => {
           'payouts' => {
             'schedule' => {
@@ -52,16 +51,10 @@ FactoryBot.define do
             },
             'statement_descriptor_prefix' => nil
           },
-          'bacs_debit_payments' => {
-
-          },
-          'sepa_debit_payments' => {
-
-          }
+          'bacs_debit_payments' => {},
+          'sepa_debit_payments' => {}
         },
-        'capabilities' => {
-
-        },
+        'capabilities' => {},
         'requirements' => {
           'errors' => [],
           'past_due' => [

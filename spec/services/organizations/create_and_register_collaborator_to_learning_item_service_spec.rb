@@ -2,22 +2,22 @@ require 'rails_helper'
 
 RSpec.describe Organizations::CreateAndRegisterCollaboratorToLearningItemService do
   let(:account) { create(:account, :with_global_config) }
-  let(:organization) { create(:organization, account: account) }
-  let(:shop) { create(:shop, account: account) }
-  let(:collaborator) { create(:collaborator, account: account) }
+  let(:organization) { create(:organization, account:) }
+  let(:shop) { create(:shop, account:) }
+  let(:collaborator) { create(:collaborator, account:) }
   let(:locale) { 'fr' }
   let(:product) do
     create(
       :product,
-      learning_item: learning_item,
-      account: account
+      learning_item:,
+      account:
     )
   end
   let(:program) do
     create(
       :program,
       :with_future_start_date_sessions,
-      account: account
+      account:
     )
   end
   let(:learning_item) do
@@ -26,26 +26,26 @@ RSpec.describe Organizations::CreateAndRegisterCollaboratorToLearningItemService
 
   subject do
     Organizations::CreateAndRegisterCollaboratorToLearningItemService.call(
-      organization: organization,
-      collaborator: collaborator,
-      learning_item: learning_item,
-      product: product,
+      organization:,
+      collaborator:,
+      learning_item:,
+      product:,
       locale: 'fr'
     )
   end
 
   def mock_find_group_automation_service
     allow(FindGroupAutomationsService).to receive(:call).with(
-      [learning_item]
+      [product]
     ).and_return([])
   end
 
   def mock_registration_service
     allow(Organizations::RegisterCollaboratorToLearningItemService).to receive(:call).with(
-      collaborator: collaborator,
-      learning_item: learning_item,
-      product: product,
-      organization: organization
+      collaborator:,
+      learning_item:,
+      product:,
+      organization:
     ).and_return(nil)
   end
 
@@ -74,10 +74,10 @@ RSpec.describe Organizations::CreateAndRegisterCollaboratorToLearningItemService
 
   it 'calls RegisterCollaboratorToLearningItemService' do
     expect(Organizations::RegisterCollaboratorToLearningItemService).to receive(:call).with(
-      collaborator: collaborator,
-      learning_item: learning_item,
-      product: product,
-      organization: organization
+      collaborator:,
+      learning_item:,
+      product:,
+      organization:
     ).and_return(nil)
     subject
   end

@@ -36,71 +36,8 @@ RSpec.describe Program, type: :model do
       :account,
       :with_active_premium_plan,
       :with_global_config,
-      :with_shop,
-      subdomain: 'test-program'
+      :with_shop
     )
-  end
-
-  before do
-    allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
-  end
-
-  describe '#open_for_registrations_session' do
-    context 'when session_subscription_mode unique' do
-      it 'returns the min start date in the past as long as the end_date is in the future' do
-        program_with_sessions = create(:program, :unique, account: account)
-        create(
-          :session,
-          program: program_with_sessions,
-          account: account,
-          lms_data: {
-            '_id' => '123',
-            'startDate' => 1.month.ago.iso8601,
-            'endDate' => 1.month.from_now.iso8601
-          }
-        )
-        create(
-          :session,
-          program: program_with_sessions,
-          account: account,
-          lms_data: {
-            '_id' => '234',
-            'startDate' => 1.month.ago.iso8601,
-            'endDate' => 1.month.from_now.iso8601
-          }
-        )
-        open_session = program_with_sessions.open_for_registrations_session
-        expect(open_session._id).to eq '123'
-      end
-    end
-
-    context 'when session_subscription_mode selectable' do
-      it 'returns the min start date in the past as long as the end_date is in the future' do
-        program_with_sessions = create(:program, :selectable, account: account)
-        create(
-          :session,
-          program: program_with_sessions,
-          account: account,
-          lms_data: {
-            '_id' => '123',
-            'startDate' => 1.month.ago.iso8601,
-            'endDate' => 1.month.from_now.iso8601
-          }
-        )
-        create(
-          :session,
-          program: program_with_sessions,
-          account: account,
-          lms_data: {
-            '_id' => '234',
-            'startDate' => 1.month.ago.iso8601,
-            'endDate' => 1.month.from_now.iso8601
-          }
-        )
-        open_session = program_with_sessions.open_for_registrations_session
-        expect(open_session._id).to eq '123'
-      end
-    end
   end
   describe '.create_or_update_from_360' do
     let(:lms_program) do
@@ -120,33 +57,25 @@ RSpec.describe Program, type: :model do
 
     before do
       allow(FastImage).to receive(:size).and_return([266, 56])
-      existing_program
-      existing_author
-      Program.create_or_update_from_360(lms_program)
+      Program.create_or_update_from_360(lms_program, account.id)
     end
 
     context('with existing program') do
-      let(:existing_program) do
+      let!(:existing_program) do
         create(
           :program,
-          account: account,
+          account:,
           lms_data: {
             '_id' => '5f58f89755fcd368997fbcf9'
           }
         )
       end
-      let(:existing_author) { nil }
-
       it 'updates the program lms_data' do
         expect(Program.first.lms_data['name']).to eq "Parodontologie\n"
       end
     end
 
     context('without an existing author') do
-      let(:existing_program) do
-        nil
-      end
-      let(:existing_author) { nil }
       it 'creates the author' do
         expect(Author.first.email).to eq 'test_author@gmail.com'
       end
@@ -157,13 +86,11 @@ RSpec.describe Program, type: :model do
     end
 
     context('with an existing author') do
-      let(:existing_program) do
-        nil
-      end
-      let(:existing_author) do
+      let!(:existing_author) do
         create(
           :author,
-          email: 'test_author@gmail.com'
+          email: 'test_author@gmail.com',
+          account:
         )
       end
       it 'associates the author with the program' do

@@ -1,14 +1,15 @@
 FactoryBot.define do
   factory :user do
+    initialize_with { type.present? ? type.constantize.new : User.new }
     association :account
-    email = Faker::Internet.email
-    email { email }
-    lms_email { email }
-    first_name { Faker::Name.first_name }
-    last_name { Faker::Name.last_name }
+    email { FFaker::Internet.email }
+    lms_email { FFaker::Internet.email }
+    first_name { FFaker::Name.first_name }
+    last_name { FFaker::Name.last_name }
     password { '123456' }
     password_confirmation { '123456' }
     guest { false }
+    type { 'Customer' }
     trait :with_registrations do
       registrations { build_list :registration, 3 }
     end
@@ -19,12 +20,10 @@ FactoryBot.define do
 
     trait :collaborator do
       type { 'Collaborator' }
-      association :organization
     end
 
-    trait :organization_owner do
+    trait :organization_owner do |_organization = nil|
       type { 'OrganizationOwner' }
-      association :organization
     end
 
     trait :customer do

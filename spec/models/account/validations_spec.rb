@@ -27,7 +27,7 @@
 require 'rails_helper'
 
 RSpec.describe Account, type: :model do
-  describe 'Associations' do
-    it { should have_one(:ownable_account).class_name('Account') }
+  describe 'Methods' do
+    let(:account) { create(:account) }
   end
 end

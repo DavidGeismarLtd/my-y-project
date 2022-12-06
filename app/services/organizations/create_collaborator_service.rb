@@ -31,7 +31,7 @@ module Organizations
     def initialize(organization, raw_data)
       self.organization = organization
       self.account = organization.account
-      self.raw_data = raw_data
+      self.raw_data = raw_data.with_indifferent_access
       super()
     end
 
@@ -90,8 +90,9 @@ module Organizations
     end
 
     def collaborator
-      @collaborator ||= Collaborator.find_by(email: raw_data['email']) ||
-                        Collaborator.new(collaborator_params)
+      @collaborator ||= Collaborator.find_or_initialize_by(email: raw_data['email']) do |collaborator|
+        collaborator.assign_attributes(collaborator_params)
+      end
     end
 
     def collaborator_params

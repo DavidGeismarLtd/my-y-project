@@ -1,13 +1,14 @@
 require 'rails_helper'
 
 RSpec.describe OrganizationForm, type: :model do
-  let(:account) { create(:account) }
-
+  let(:account) { create(:account, :with_global_config) }
+  before do
+    allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
+  end
   describe '#save' do
     subject do
       build(:organization_form)
     end
-    before { ActsAsTenant.current_tenant = account }
     context 'when valid' do
       it 'returns true' do
         expect(subject.save).to eq(true)
@@ -29,14 +30,13 @@ RSpec.describe OrganizationForm, type: :model do
       end
     end
     context 'when invalid' do
-      let!(:organization) do
-        create(:organization, name: 'org', account: account)
-      end
       it 'returns false' do
+        create(:organization, name: 'org', account:)
         expect(subject.save).to eq(false)
       end
       context 'when name of organization is taken' do
         it 'adds an error to organization name' do
+          create(:organization, name: 'org', account:)
           subject.save
           expect(
             subject.errors.attribute_names.include?(:name)
@@ -44,10 +44,8 @@ RSpec.describe OrganizationForm, type: :model do
         end
       end
       context 'when name of organization_owner_email is taken' do
-        let!(:user) do
-          create(:user, email: 'dageismar@gmail.com', account: account)
-        end
         it 'adds an error to organization owner email' do
+          create(:user, email: 'dageismar@gmail.com', account:)
           subject.save
           expect(
             subject.errors.attribute_names.include?(:email)

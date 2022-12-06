@@ -2,31 +2,45 @@ require 'rails_helper'
 
 RSpec.shared_context 'stripe_create_checkout_session_service_context', shared_context: :metadata do
   let(:account) { create(:account, :with_global_config) }
-  let!(:shop) { create(:shop, account: account) }
-  let(:customer) { create(:user, :customer, learning_360_id: "some_random_id", account: account) }
+  let!(:shop) { create(:shop, account:) }
+  let(:customer) { create(:user, :customer, learning_360_id: 'some_random_id', account:) }
   let(:locale) { :en }
+  let(:program) { create(:program, account:, author:) }
+  let(:product) do
+    create(
+      :product,
+      account:,
+      stripe_test_price_id: 'price_1LXyZKKKjaxwtHS65iAm8zHx',
+      stripe_live_price_id: 'price_1LXyZKKKjaxwtHS65iAm8zHx',
+      stripe_checkout_mode:,
+      price_recurring_interval:,
+      price_without_tax_cents: 10_000,
+      learning_item: program
+    )
+  end
   let(:cart) do
     [{
-      learning_item_global_id: "some_global_id",
-      product_id: 'some_product_id'
+      learning_item_global_id: program.to_global_id.to_s,
+      product_id: product.id
     }]
   end
-  let(:author) { create(:author, account: account) }
-  let(:program) { create(:program, account: account, author: author) }
+  let(:author) { create(:author, account:) }
 
   subject do
     Stripe::CreateCheckoutSessionService.call(
       user: customer,
-      cart: cart,
-      checkout_type: checkout_type,
-      stripe_payment_mode: nil,
+      cart:,
+      checkout_type:,
+      stripe_payment_mode: 'test',
       cancel_url: nil,
       success_url: nil
     )
   end
 
   before do
-    allow(Stripe::FindOrCreateCustomerService).to receive(:call).and_return("some_customer_id")
+    I18n.locale = 'fr'
+    allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
+    allow(Stripe::FindOrCreateCustomerService).to receive(:call).and_return('some_customer_id')
     allow(Stripe::Checkout::Session).to receive(:create).and_return(nil)
   end
 end

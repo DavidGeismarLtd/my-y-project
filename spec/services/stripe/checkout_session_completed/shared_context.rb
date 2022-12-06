@@ -8,7 +8,7 @@ RSpec.shared_context 'checkout_session_completed_context', shared_context: :meta
   let(:shop) do
     create(
       :shop,
-      account: account,
+      account:,
       current_month_revenue: 100,
       total_revenue: 100
     )
@@ -31,16 +31,17 @@ RSpec.shared_context 'checkout_session_completed_context', shared_context: :meta
   end
 
   let(:stripe_event) do
-    create(:stripe_event, account: account)
+    create(:stripe_event, account:)
   end
 
   let(:customer) do
     create(
       :user,
-      account: account
+      account:
     )
   end
   before do
+    allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
     allow(OrderFulfillment).to receive(:call).and_return(nil)
     allow(Stripe::Checkout::Session).to receive(:retrieve).and_return(expanded_checkout_session)
   end
@@ -48,8 +49,8 @@ RSpec.shared_context 'checkout_session_completed_context', shared_context: :meta
   let(:subject) do
     Stripe::CheckoutSessionCompletedService.call(
       checkout_session: expanded_checkout_session,
-      stripe_event: stripe_event,
-      account: account
+      stripe_event:,
+      account:
     )
   end
 end

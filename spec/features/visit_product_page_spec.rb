@@ -1,49 +1,38 @@
 # frozen_string_literal: true
 
 require 'rails_helper'
+require Rails.root.join('spec', 'contexts', 'basic_account_context')
+require Rails.root.join('spec', 'contexts', 'features', 'base_context')
 
 RSpec.describe 'Visit product page', type: :feature do
-  before { ActsAsTenant.current_tenant = account }
-  let(:account) do
-    create(
-      :account,
-      :with_active_premium_plan,
-      :with_global_config,
-      :with_fr_language,
-      :with_app_style,
-      :with_shop,
-      subdomain: 'test-product'
-    )
-  end
+  include_context 'basic_account_context'
+  include_context 'features_base_context'
 
-  context 'when I visit a published prodyct with a program with upcoming sessions' do
+  context 'when I visit a published product with a program with upcoming sessions' do
     let(:program) do
       create(
         :program,
         :with_future_start_date_sessions,
-        account: account
+        account:
       )
     end
     before(:each) do
-      create_page('all', account)
-      create(:page, name: 'product', account: account)
+      create(:page, name: 'product', account:)
       @product = create(
         :product,
         :published,
         learning_item: program,
-        account: account
+        account:
       )
-      ENV['PLATFORM_SUBDOMAINS'] = 'app, www'
-      Capybara.app_host = 'http://test-product.lvh.me'
       visit "/products/#{@product.id}"
     end
 
     it 'displays the product price' do
-      expect(page).to have_content humanized_money_with_symbol(@product.price)
+      expect(page).to have_content humanized_money_with_symbol(@product.price_without_tax)
     end
 
-    it 'displays the program description' do
-      expect(page).to have_content @product.learning_item.description
+    it 'displays the product description' do
+      expect(page).to have_content @product.description
     end
 
     it 'displays the author of the product.learning_item' do
@@ -64,24 +53,21 @@ RSpec.describe 'Visit product page', type: :feature do
     let(:program) do
       create(
         :program,
-        account: account
+        account:
       )
     end
     before(:each) do
-      create_page('all', account)
-      create(:page, name: 'product')
       @product = create(
         :product,
         :draft,
         learning_item: program,
-        account: account
+        account:
       )
     end
 
     it 'returns a 404' do
       expect do
         visit "/products/#{@product.id}"
-
         expect(page).to have_content("Couldn't find program")
       end.to raise_error(ActiveRecord::RecordNotFound)
     end
@@ -91,18 +77,15 @@ RSpec.describe 'Visit product page', type: :feature do
     let(:program) do
       create(
         :program,
-        :selectable,
-        account: account
+        account:
       )
     end
     before(:each) do
-      create_page('all', account)
-      create(:page, name: 'product')
       @product = create(
         :product,
         :published,
         learning_item: program,
-        account: account
+        account:
       )
       visit "/products/#{@product.id}"
     end

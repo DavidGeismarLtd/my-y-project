@@ -37,7 +37,7 @@ RSpec.configure do |config|
   config.include(ActionDispatch::TestProcess::FixtureFile)
 end
 
-FactoryBot.find_definitions
+# FactoryBot.find_definitions
 FactoryBot::SyntaxRunner.class_eval do
   include ActionDispatch::TestProcess
   include ActiveSupport::Testing::FileFixtures

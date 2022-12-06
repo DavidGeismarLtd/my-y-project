@@ -126,6 +126,10 @@ echo "127.0.0.1	app.lvh.me" | sudo tee -a /etc/hosts
 staging env is connected to stripe staging platform account called YUNOO-STAGING
 demo staging account is connected to stripe connected-account-staging
 
+# MANAGING DEPENDENCIES
+
+- Pessimistic locking with pessimize https://hanamimastery.com/episodes/34-versioning-with-pessimize
+
 # MANAGING DATABASES
 
 

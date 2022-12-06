@@ -2,62 +2,49 @@ require_relative '../shared_context'
 RSpec.describe Stripe::CreateCheckoutSessionService do
   include_context 'stripe_create_checkout_session_service_context'
 
+  let(:stripe_checkout_mode) { 'payment' }
   let(:checkout_type) { 'cart' }
-  let(:program) do
-    create(
-      :program,
-      :with_future_start_date_sessions,
-      :unique,
-      account: account
-    )
-  end
+  let(:price_recurring_interval) { nil }
+
   let(:learning_item) do
-    program.open_for_registrations_session
+    product.next_open_for_registrations_session
   end
-  let(:product) do
-    create(
-      :product,
-      account: account,
-      stripe_price_id: 'price_1LXyZKKKjaxwtHS65iAm8zHx',
-      learning_item: program
-    )
-  end
-  let(:cart) do
-    [
-      {
-        learning_item_global_id: learning_item.to_global_id,
-        product_id: product.id
-      }
-    ]
-  end
+
+  # let(:cart) do
+  #   [
+  #     {
+  #       learning_item_global_id: learning_item.to_global_id,
+  #       product_id: product.id
+  #     }
+  #   ]
+  # end
+
   context 'general' do
     it 'calls Stripe::Checkout::Session#create with the correct line items' do
-      expect(Stripe::Checkout::Session).to receive(:create).with(hash_including(
-                                                                   line_items: [{
-                                                                     price: 'price_1LXyZKKKjaxwtHS65iAm8zHx',
-                                                                     quantity: 1
-                                                                   }]
-                                                                 ))
+      expect(Stripe::Checkout::Session).to receive(:create) do |args|
+        expect(args[:line_items]).to eq(
+          [{
+            price: 'price_1LXyZKKKjaxwtHS65iAm8zHx',
+            quantity: 1
+          }]
+        )
+      end
       subject
     end
 
     it 'allow_promotion_codes' do
-      expect(Stripe::Checkout::Session).to receive(:create).with(
-        a_hash_including(
-          allow_promotion_codes: true
-        )
-      )
+      expect(Stripe::Checkout::Session).to receive(:create) do |args|
+        expect(args[:allow_promotion_codes]).to eq(true)
+      end
       subject
     end
 
     it 'collects tax_id' do
-      expect(Stripe::Checkout::Session).to receive(:create).with(
-        a_hash_including(
-          tax_id_collection: {
-            enabled: true
-          }
+      expect(Stripe::Checkout::Session).to receive(:create) do |args|
+        expect(args[:tax_id_collection]).to eq(
+          { enabled: true }
         )
-      )
+      end
       subject
     end
 

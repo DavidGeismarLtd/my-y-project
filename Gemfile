@@ -1,89 +1,88 @@
 source 'https://rubygems.org'
 
-ruby '~> 2.7.3'
+ruby '3.1.2'
 
-gem 'rails', '6.1.4.1'
-gem 'pg', '>= 0.18', '< 2.0'
-gem 'puma', '~> 5.0'
-gem 'sass-rails', '>= 6'
-gem 'webpacker', '~> 5.0'
-gem 'jbuilder', '~> 2.7'
-gem 'rails-i18n', '~> 7.0.0'
-gem 'redis'
-gem 'mobility', '~> 1.2.5'
-gem 'cloudinary'
+gem 'rails', '~> 6.1.4.1'
+gem 'pg', '~> 1.4.5', '< 2.0'
+gem 'puma', '~> 5.6.5'
+gem 'sass-rails', '~> 6.0.0'
+gem 'webpacker', '~> 5.4.3'
+gem 'jbuilder', '~> 2.11.5'
+gem 'rails-i18n', '~> 7.0.6'
+gem 'redis', "~> 5.0.5"
+gem 'mobility', '~> 1.2.9'
+gem 'cloudinary', "~> 1.23.0"
 gem 'devise', github: 'heartcombo/devise'
-gem 'money-rails', '~>1.12'
-gem 'enumerize'
-gem 'httparty'
-gem 'draper'
-gem 'sidekiq'
+gem 'money-rails', '~> 1.15.0'
+gem 'enumerize', "~> 2.5.0"
+gem 'httparty', "~> 0.20.0"
+gem 'draper', "~> 4.0.2"
+gem 'sidekiq', "~> 7.0.2"
 gem 'learning_360', git: 'https://github.com/DavidGeismarLtd/learning_360.git', branch: 'master'
-gem 'jwt'
-gem 'sentry-rails'
-gem 'fastimage'
-gem 'administrate-field-jsonb'
-gem 'wicked_pdf'
-gem 'wkhtmltopdf-binary'
-gem 'sitemap_generator'
-gem 'bootsnap', '>= 1.4.2', require: false
-gem 'omniauth-google-oauth2'
-gem 'omniauth-facebook'
-gem 'omniauth-rails_csrf_protection'
-gem 'acts_as_list', '~> 1.0'
+gem 'jwt', "~> 2.5.0"
+gem 'sentry-rails', "~> 5.7.0"
+gem 'fastimage', "~> 2.2.6"
+gem 'administrate-field-jsonb', "~> 0.4.6"
+gem 'wicked_pdf', "~> 2.6.3"
+gem 'wkhtmltopdf-binary', "~> 0.12.6.6"
+gem 'sitemap_generator', "~> 6.3.0"
+gem 'bootsnap', '~> 1.15.0', require: false
+gem 'omniauth-google-oauth2', "~> 1.1.1"
+gem 'omniauth-facebook', "~> 9.0.0"
+gem 'omniauth-rails_csrf_protection', "~> 1.0.1"
+gem 'acts_as_list', '~> 1.0.4'
 gem 'administrate', '~> 0.18.0'
-gem 'administrate-field-active_storage'
-gem 'administrate-field-trix'
-gem 'devise_invitable', '~> 2.0.0'
-gem 'devise_masquerade'
-gem 'faker', git: 'https://github.com/faker-ruby/faker.git', branch: 'master'
-gem 'image_processing'
+gem 'administrate-field-active_storage', "~> 0.3.8"
+gem 'administrate-field-trix', "~> 0.0.3"
+gem 'devise_invitable', '~> 2.0.6'
+gem 'devise_masquerade', "~> 2.0.3"
+gem 'ffaker', "~> 2.21.0"
+gem 'image_processing', "~> 1.12.2"
 gem 'pundit', '~> 2.2.0'
 gem "roo", "~> 2.9.0"
-gem 'stripe'
-gem 'trix-rails', require: 'trix'
-gem 'gocardless_pro'
-gem 'acts_as_tenant'
-gem 'lockbox'
-gem 'active_storage_validations'
-gem 'countries'
-gem 'friendly_id', '~> 5.4.0'
-gem 'friendly_id-mobility'
-gem 'sidekiq-failures'
+gem 'stripe', "~> 8.0.0"
+gem 'trix-rails', "~> 2.4.0", require: 'trix'
+gem 'gocardless_pro', "~> 2.35.0"
+gem 'acts_as_tenant', "~> 0.5.3"
+gem 'lockbox', "~> 1.1.0"
+gem 'active_storage_validations', "~> 1.0.3"
+gem 'countries', "~> 5.2.0"
+gem 'friendly_id', '~> 5.4.2'
+gem 'friendly_id-mobility', "~> 1.0.3"
+gem 'sidekiq-failures', "~> 1.0.4"
 
-gem 'devise-guests'
-gem 'view_component'
-gem 'factory_bot'
+gem 'devise-guests', "~> 0.8.1"
+gem 'view_component', "~> 2.78.0"
+gem 'factory_bot', "~> 6.2.1"
 
 group :development, :test do
-  gem 'database_cleaner-active_record'
-  gem 'dotenv-rails'
-  gem 'pry-byebug'
-  gem 'rspec-rails'
-  gem 'selenium-webdriver'
-  gem 'annotate'
-  gem 'letter_opener'
-  gem 'active_record_query_trace'
+  gem 'database_cleaner-active_record', "~> 2.0.1"
+  gem 'dotenv-rails', "~> 2.8.1"
+  gem 'pry-byebug', "~> 3.10.1"
+  gem 'rspec-rails', "~> 6.0.1"
+  gem 'selenium-webdriver', "~> 4.7.1"
+  gem 'annotate', "~> 3.2.0"
+  gem 'letter_opener', "~> 1.8.1"
+  gem 'active_record_query_trace', "~> 1.8"
 end
 
 group :development do
-  gem 'listen', '~> 3.2'
-  gem 'web-console', '>= 3.3.0'
-  gem 'bullet'
-  gem 'better_errors', '~> 2.7'
-  gem 'binding_of_caller'
-  gem 'rubocop'
-  gem 'spring'
-  gem 'spring-watcher-listen', '~> 2.0.0'
+  gem 'listen', '~> 3.7.1'
+  gem 'web-console', '~> 4.2.0'
+  gem 'bullet', "~> 7.0.4"
+  gem 'better_errors', '~> 2.9.1'
+  gem 'binding_of_caller', "~> 1.0.0"
+  gem 'rubocop', "~> 1.39.0"
+  gem 'spring', "~> 2.1.1"
+  gem 'spring-watcher-listen', '~> 2.0.1'
 end
 
 group :test do
-  gem 'capybara'
-  gem 'shoulda-matchers', '~> 4.0'
-  gem 'timecop', '~> 0.9.2'
-  gem 'vcr'
-  gem 'webmock'
-  gem 'rails-controller-testing'
+  gem 'simplecov', "~> 0.21.2"
+  gem 'capybara', "~> 3.38.0"
+  gem 'shoulda-matchers', '~> 4.5.1'
+  gem 'timecop', '~> 0.9.6'
+  gem 'rails-controller-testing', "~> 1.0.5"
 end
 
 gem 'tzinfo-data', platforms: %i[mingw mswin x64_mingw jruby]

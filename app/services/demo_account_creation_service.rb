@@ -69,7 +69,7 @@ class DemoAccountCreationService
     ActiveRecord::Base.transaction do
       @account = Account.new(
         subdomain: @subdomain,
-        domain: ENV['APP_DOMAIN'],
+        domain: ENV.fetch('APP_DOMAIN', nil),
         email: @account_owner_email,
         name: @subdomain,
         human_name: @subdomain
@@ -92,10 +92,10 @@ class DemoAccountCreationService
     account_owner.save(validate: false)
     @account.update!(account_owner_id: account_owner.id)
     @account.create_global_config!(
-      learning_company_id: ENV['DEMO_LEARNING_COMPANY_ID'],
-      learning_api_key: ENV['DEMO_LEARNING_API_KEY'],
-      learning_sso_secret: ENV['DEMO_LEARNING_SSO_SECRET'],
-      lms_base_url: ENV['DEMO_LMS_BASE_URL'],
+      learning_company_id: ENV.fetch('DEMO_LEARNING_COMPANY_ID', nil),
+      learning_api_key: ENV.fetch('DEMO_LEARNING_API_KEY', nil),
+      learning_sso_secret: ENV.fetch('DEMO_LEARNING_SSO_SECRET', nil),
+      lms_base_url: ENV.fetch('DEMO_LMS_BASE_URL', nil),
       stripe_account: STAGING_STRIPE_ACCOUNT,
       default_locale: @default_language
     )
@@ -161,10 +161,10 @@ class DemoAccountCreationService
     @account.authors.each do |author|
       Mobility.with_locale @account.default_locale do
         author.update(
-          first_name: Faker::Name.first_name,
-          last_name: Faker::Name.last_name,
-          bio: Faker::Lorem.sentences(number: 1),
-          headline: Faker::Lorem.sentences(number: 1)
+          first_name: FFaker::Name.first_name,
+          last_name: FFaker::Name.last_name,
+          bio: FFaker::Lorem.sentences(1).first,
+          headline: FFaker::Lorem.sentences(1).first
         )
       end
     end

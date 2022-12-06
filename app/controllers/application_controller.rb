@@ -30,7 +30,7 @@ class ApplicationController < ActionController::Base
   def after_sign_in_path_for(resource)
     return products_path if session['user_return_to']&.include?('/robots')
 
-    if resource.manager? || resource.account_owner? || resource.organization_owner?
+    if resource.manager? || resource.account_owner?
       stored_location_for(resource) || '/admin'
     else
       super

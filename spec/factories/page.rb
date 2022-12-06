@@ -1,8 +1,8 @@
 FactoryBot.define do
   factory :page do
     association :account
-    name { Faker::Company.bs }
-    description { Faker::Company.bs }
-    kind { Faker::Company.bs }
+    name { FFaker::Company.bs }
+    description { FFaker::Company.bs }
+    kind { FFaker::Company.bs }
   end
 end

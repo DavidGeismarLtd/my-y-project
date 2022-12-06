@@ -106,14 +106,14 @@ unless Rails.env.production?
     )
     account.create_billing_detail!(
       send_invoice_after_checkout: true,
-      company_name: Faker::Company.bs,
-      company_number: Faker::Company.ein,
-      line_1_address: Faker::Address.street_address,
-      city: Faker::Address.city,
-      country: Faker::Address.country,
-      postal_code: Faker::Address.postcode,
-      email: Faker::Internet.email,
-      tax_number: Faker::Finance.vat_number
+      company_name: FFaker::Company.bs,
+      company_number: FFaker::Company.ein,
+      line_1_address: FFaker::Address.street_address,
+      city: FFaker::Address.city,
+      country: FFaker::Address.country,
+      postal_code: FFaker::Address.postcode,
+      email: FFaker::Internet.email,
+      tax_number: FFaker::Finance.vat_number
     )
     Sync360Service.call(account.id)
 
@@ -152,7 +152,7 @@ unless Rails.env.production?
 
   3.times do
     Argument.create(
-      description: Faker::Company.bs,
+      description: FFaker::Company.bs,
       icon: %w[clock chat check bookmark].sample
     )
   end
@@ -166,10 +166,10 @@ unless Rails.env.production?
       )
 
       Ticket.create!(
-        first_name: Faker::Name.first_name,
-        last_name: Faker::Name.last_name,
-        email: Faker::Internet.email,
-        message: Faker::Company.bs,
+        first_name: FFaker::Name.first_name,
+        last_name: FFaker::Name.last_name,
+        email: FFaker::Internet.email,
+        message: FFaker::Company.bs,
         program_id: program.id
       )
 

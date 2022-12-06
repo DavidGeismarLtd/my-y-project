@@ -44,10 +44,6 @@ module SessionSupport
     false
   end
 
-  def available_seats_count
-    nil
-  end
-
   def categories_for_gtm
     ''
   end

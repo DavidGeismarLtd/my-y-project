@@ -28,4 +28,8 @@ class Path < ApplicationRecord
   SESSION_CLASS = 'PathSession'.freeze
   include Lms::Path
   include SessionableSupport
+
+  def available_seats_count
+    nil
+  end
 end

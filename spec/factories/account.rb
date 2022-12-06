@@ -1,18 +1,18 @@
 FactoryBot.define do
   factory :account do
-    name { Faker::Company.bs }
+    name { FFaker::Company.bs }
     stripe_payment_mode { 'test' }
     stripe_account_mode { 'live' }
-    subdomain { 'random' }
+    subdomain { 'subdomain' }
     auto_sync { true }
     domain { 'lvh.me' }
-    email { Faker::Internet.email }
+    email { FFaker::Internet.email }
     trait :with_global_config_en do
       after(:create) do |account|
         create(
           :global_config,
           :en,
-          account: account,
+          account:,
           backoffice_language: 'en'
         )
       end
@@ -52,7 +52,7 @@ FactoryBot.define do
       after(:create) do |account|
         create(
           :global_config,
-          account: account
+          account:
         )
       end
     end
@@ -61,7 +61,7 @@ FactoryBot.define do
       after(:create) do |account|
         create(
           :billing_detail,
-          account: account
+          account:
         )
       end
     end
@@ -70,7 +70,7 @@ FactoryBot.define do
       after(:create) do |account|
         create(
           :shop,
-          account: account
+          account:
         )
       end
     end
@@ -79,7 +79,7 @@ FactoryBot.define do
       after(:create) do |account|
         create(
           :app_style,
-          account: account
+          account:
         )
       end
     end
@@ -88,21 +88,22 @@ FactoryBot.define do
       after(:create) do |account|
         create(
           :plans_subscription,
-          account: account,
+          account:,
           plan: create(:plan, :premium)
         )
       end
     end
 
-    trait :with_website do
+    trait :with_enterprise_features do
       after(:create) do |account|
         app_option = create(
-          :app_option
+          :app_option,
+          name: 'enterprise'
         )
         create(
           :app_options_subscription,
-          app_option: app_option,
-          account: account
+          app_option:,
+          account:
         )
       end
     end

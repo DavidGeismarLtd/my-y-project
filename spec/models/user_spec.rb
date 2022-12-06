@@ -52,10 +52,12 @@
 require 'rails_helper'
 
 RSpec.describe User do
-  before { I18n.locale = :en }
-  let!(:account) { create(:account, :with_global_config) }
-  let!(:user) { FactoryBot.create(:user, account: account) }
-  before { user.email = email }
+  let(:account) { create(:account, :with_global_config) }
+  let(:user) { create(:user, account:) }
+  before do
+    allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
+    user.email = email
+  end
 
   describe 'invalid emails' do
     let(:email) { 'invalid_email' }

@@ -4,8 +4,8 @@ require 'rails_helper'
 
 describe Sessions::UpdateSeatsAvailabilityService do
   let(:account) { create(:account, :with_global_config) }
-  let(:program) { create(:program, account: account) }
-  let(:session) { create(:session, program: program, account: account) }
+  let(:program) { create(:program, account:) }
+  let(:session) { create(:session, program:, account:) }
   let(:learners_from_lms) do
     [
       OpenStruct.new(
@@ -15,8 +15,8 @@ describe Sessions::UpdateSeatsAvailabilityService do
   end
   let(:session_from_lms) do
     OpenStruct.new(
-      hasUserLimit: hasUserLimit,
-      userLimit: userLimit
+      hasUserLimit:,
+      userLimit:
     )
   end
   context 'without errors' do
@@ -37,7 +37,7 @@ describe Sessions::UpdateSeatsAvailabilityService do
       end
 
       it 'should flag session db available seats as nil' do
-        expect(session.available_seats_count).to eq(nil)
+        expect(session.reload.available_seats_count).to eq(nil)
       end
     end
 

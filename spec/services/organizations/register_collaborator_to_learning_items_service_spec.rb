@@ -2,13 +2,13 @@ require 'rails_helper'
 
 RSpec.describe Organizations::RegisterCollaboratorToLearningItemsService do
   let(:account) { create(:account, :with_global_config) }
-  let(:organization) { create(:organization, account: account) }
-  let(:organization_owner) { create(:organization_owner, account: account) }
-  let(:collaborator) { create(:collaborator, account: account) }
-  let(:product1) { create(:product, account: account) }
-  let(:product2) { create(:product, account: account) }
-  let(:program1) { create(:program, account: account) }
-  let(:program2) { create(:program, account: account) }
+  let(:organization) { create(:organization, account:) }
+  let(:organization_owner) { create(:organization_owner, account:) }
+  let(:collaborator) { create(:collaborator, account:) }
+  let(:product1) { create(:product, account:) }
+  let(:product2) { create(:product, account:) }
+  let(:program1) { create(:program, account:) }
+  let(:program2) { create(:program, account:) }
   let(:learning_item_global_product_ids) do
     [
       "#{program1.to_global_id}-#{product1.id}"
@@ -16,10 +16,10 @@ RSpec.describe Organizations::RegisterCollaboratorToLearningItemsService do
   end
   subject do
     Organizations::RegisterCollaboratorToLearningItemsService.call(
-      organization: organization,
-      collaborator: collaborator,
-      organization_owner: organization_owner,
-      learning_item_global_product_ids: learning_item_global_product_ids
+      organization:,
+      collaborator:,
+      organization_owner:,
+      learning_item_global_product_ids:
     )
   end
 
@@ -29,8 +29,8 @@ RSpec.describe Organizations::RegisterCollaboratorToLearningItemsService do
         expect(
           Organizations::CreateAndRegisterCollaboratorToLearningItemService
         ).to receive(:call).with({
-                                   organization: organization,
-                                   collaborator: collaborator,
+                                   organization:,
+                                   collaborator:,
                                    product: product1,
                                    learning_item: program1
                                  }).once
@@ -75,8 +75,9 @@ RSpec.describe Organizations::RegisterCollaboratorToLearningItemsService do
         )
 
         expect(Organizations::RegisterCollaboratorsMailer).to receive(:with).with(
-          organization_owner: organization_owner,
-          errors: [error]
+          organization_owner:,
+          errors: [error],
+          successes: []
         )
         subject
       end

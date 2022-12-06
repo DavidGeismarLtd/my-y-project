@@ -2,38 +2,46 @@ require 'rails_helper'
 
 RSpec.describe Organizations::FetchConsiderationForOperationService do
   let(:account) { create(:account, :with_global_config) }
-  let(:product) { create(:product, account: account, price_cents: product_price_cents) }
-  let(:organization) { create(:organization, account: account) }
-  let(:collaborator) { create(:collaborator, account: account) }
-  let(:program) { create(:program, account: account) }
+  let(:product) { create(:product, account:, price_without_tax_cents: product_without_tax_cents) }
+  let(:organization) do
+    create(
+      :organization,
+      account:,
+      management_mode: organization_management_mode
+    )
+  end
+  let(:collaborator) { create(:collaborator, account:) }
+  let(:program) { create(:program, account:) }
 
   subject do
     Organizations::FetchConsiderationForOperationService.call(
-      organization: organization,
-      collaborator: collaborator,
-      product: product,
+      organization:,
+      collaborator:,
+      product:,
       learning_item: program
     )
   end
 
-  context 'with free product' do
-    let(:product) { create(:product, :free, account: account) }
-    it 'returns {}' do
-      expect(subject).to eq({})
-    end
-  end
-
-  context 'with organization with training budget' do
+  context 'with organization managed with budget' do
+    let(:organization_management_mode) { 'budget' }
     let!(:training_budget_transaction) do
       create(
         :training_budget_transaction,
-        organization: organization,
-        account: account,
+        organization:,
+        account:,
         total_cents: training_budget_transaction_total_cents
       )
     end
+
+    context 'with free product' do
+      let(:training_budget_transaction_total_cents) { 0 }
+      let(:product) { create(:product, :free, account:) }
+      it 'returns {}' do
+        expect(subject).to eq({})
+      end
+    end
     context 'with enough training budget' do
-      let(:product_price_cents) { 100 }
+      let(:product_without_tax_cents) { 100 }
       let(:training_budget_transaction_total_cents) { 200 }
       it 'returns a training budget negative training budget transaction' do
         result_training_budget_transaction = subject[:training_budget_transaction]
@@ -44,7 +52,7 @@ RSpec.describe Organizations::FetchConsiderationForOperationService do
       end
     end
     context 'with unsufficient training budget' do
-      let(:product_price_cents) { 200 }
+      let(:product_without_tax_cents) { 200 }
       let(:training_budget_transaction_total_cents) { 100 }
       it 'raises InsufficientCreditOrBudgetErrorForOperation' do
         expect { subject }.to raise_error(
@@ -55,26 +63,27 @@ RSpec.describe Organizations::FetchConsiderationForOperationService do
     end
   end
 
-  context 'with organization with valid credits' do
-    let(:product_price_cents) { 100 }
-    let(:shop) { create(:shop, account: account) }
-    let(:stripe_event) { create(:stripe_event, account: account) }
+  context 'with organization managed with buy' do
+    let(:organization_management_mode) { 'buy' }
+    let(:product_without_tax_cents) { 100 }
+    let(:shop) { create(:shop, account:) }
+    let(:stripe_event) { create(:stripe_event, account:) }
     let(:payment_transaction) do
       create(
         :payment_transaction,
-        account: account,
+        account:,
         user: collaborator,
-        shop: shop,
-        stripe_event: stripe_event
+        shop:,
+        stripe_event:
       )
     end
     let!(:organization_credit) do
       create(
         :organization_credit,
-        account: account,
-        organization: organization,
-        product: product,
-        payment_transaction: payment_transaction
+        account:,
+        organization:,
+        product:,
+        payment_transaction:
       )
     end
     it 'updates the valid credit to used' do
@@ -83,18 +92,14 @@ RSpec.describe Organizations::FetchConsiderationForOperationService do
     end
     it 'returns a used credit' do
       expect(subject).to eq({
-                              organization_credit: organization_credit
+                              organization_credit:
                             })
     end
-  end
-
-  context 'with organization with no credit and no budget' do
-    let(:product_price_cents) { 100 }
-    it 'raises InsufficientCreditOrBudgetErrorForOperation' do
-      expect { subject }.to raise_error(
-        Exceptions::InsufficientCreditOrBudgetErrorForOperation,
-        I18n.t('errors.unsufficient_credit_or_budget')
-      )
+    context 'with free product' do
+      let(:product) { create(:product, :free, account:) }
+      it 'returns {}' do
+        expect(subject).to eq({})
+      end
     end
   end
 end

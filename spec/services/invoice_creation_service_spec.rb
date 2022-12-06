@@ -13,8 +13,8 @@ RSpec.describe InvoiceCreationService do
     let(:billing_detail) do
       create(
         :billing_detail,
-        account: account,
-        current_increment: current_increment,
+        account:,
+        current_increment:,
         send_invoice_after_checkout: true,
         company_name: 'Ma petite entreprise',
         line_1_address: '10 rue du bac',
@@ -85,31 +85,42 @@ RSpec.describe InvoiceCreationService do
     let(:user) do
       create(
         :user,
-        account: account
+        account:
       )
     end
 
     let(:stripe_event) do
       create(
         :stripe_event,
-        account: account
+        account:
       )
     end
 
     let(:payment_transaction) do
       create(
         :payment_transaction,
-        account: account,
+        account:,
         shop: account.shop,
-        user: user,
-        stripe_event: stripe_event,
-        stripe_checkout_session: checkout_session
+        user:,
+        stripe_event:,
+        stripe_checkout_session: checkout_session,
+        total_without_tax_cents: 49_900,
+        total_with_tax_cents: 49_900,
+        total_tax_cents: 0
       )
       # expect(invoice.total_with_tax_and_discount_cents).to eq(49_900)
       # expect(invoice.total_with_tax_cents).to eq(49_900)
       # expect(invoice.total_without_tax_cents).to eq(49_900)
       # expect(invoice.total_discount_cents)
       # expect(invoice.total_tax_cents).to eq(0)
+    end
+
+    let!(:product) do
+      create(
+        :product,
+        account:,
+        stripe_test_product_id: 'prod_KaNHcwiBNxJtWO'
+      )
     end
 
     let(:line_items) do
@@ -132,7 +143,9 @@ RSpec.describe InvoiceCreationService do
             lookup_key: nil,
             metadata: {},
             nickname: nil,
-            product: 'prod_KaNHcwiBNxJtWO',
+            product: {
+              id: 'prod_KaNHcwiBNxJtWO'
+            },
             recurring: nil,
             tax_behavior: 'unspecified',
             tiers_mode: nil,
@@ -182,10 +195,10 @@ RSpec.describe InvoiceCreationService do
       }
     end
     subject do
+      allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
       allow(Stripe::Checkout::Session).to receive(:list_line_items).and_return(line_items)
       allow(Stripe::Customer).to receive(:retrieve).and_return(stripe_customer)
       InvoiceCreationService.call(
-        account.global_config.stripe_account['id'],
         payment_transaction.id
       )
     end
@@ -218,7 +231,6 @@ RSpec.describe InvoiceCreationService do
         expect(invoice.to_line_2).to eq('Parrs way')
         expect(invoice.to_postal_code).to eq('W69LH')
         expect(invoice.to_tax_number).to eq(nil)
-        expect(invoice.total_with_tax_and_discount_cents).to eq(49_900)
         expect(invoice.total_with_tax_cents).to eq(49_900)
         expect(invoice.total_without_tax_cents).to eq(49_900)
         expect(invoice.total_discount_cents)
@@ -239,7 +251,7 @@ RSpec.describe InvoiceCreationService do
         subject
         invoice_item = Invoice.last.invoice_items.first
         expect(invoice_item.description).to eq('Session - 02/09/2021 - 31/12/2021 - Developpement  Apprenez à programmer avec JavaScript')
-        expect(invoice_item.amount_subtotal_cents).to eq(4900)
+        expect(invoice_item.total_without_tax_cents).to eq(4900)
         expect(invoice_item.currency).to eq('eur')
         expect(invoice_item.quantity).to eq(1)
         expect(invoice_item.vat_rate).to eq(nil)
