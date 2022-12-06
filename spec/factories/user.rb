@@ -20,18 +20,10 @@ FactoryBot.define do
 
     trait :collaborator do
       type { 'Collaborator' }
-      association :organization
     end
 
-    trait :organization_owner do
+    trait :organization_owner do |_organization = nil|
       type { 'OrganizationOwner' }
-      after(:create) do |organization_owner|
-        create(
-          :organization,
-          organization_owner_id: organization_owner.id,
-          account: organization_owner.account
-        )
-      end
     end
 
     trait :customer do
