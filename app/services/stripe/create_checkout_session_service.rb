@@ -36,8 +36,8 @@ module Stripe
       Stripe::Checkout::Session.create(
         stripe_checkout_session_params.merge(stripe_customer_params),
         {
-          api_key: 'sk_test_51IswTfJY46QUBV72TkEO6Rb0CEViQ1zIjl7Gr9LSJPsHZwJMETMOujIVRi9jtMrhGZyfRJcQquGG9yYqzqaW2PgU00JhKvzxAm',
-          stripe_account: 'acct_1Lc8s1AR2BXLFdw0'
+          api_key: stripe_api_key,
+          stripe_account: account.stripe_account['id']
         }
       )
     end
