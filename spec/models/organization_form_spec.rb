@@ -30,14 +30,13 @@ RSpec.describe OrganizationForm, type: :model do
       end
     end
     context 'when invalid' do
-      let!(:organization) do
-        create(:organization, name: 'org', account:)
-      end
       it 'returns false' do
+        create(:organization, name: 'org', account:)
         expect(subject.save).to eq(false)
       end
       context 'when name of organization is taken' do
         it 'adds an error to organization name' do
+          create(:organization, name: 'org', account:)
           subject.save
           expect(
             subject.errors.attribute_names.include?(:name)
@@ -45,10 +44,8 @@ RSpec.describe OrganizationForm, type: :model do
         end
       end
       context 'when name of organization_owner_email is taken' do
-        let!(:user) do
-          create(:user, email: 'dageismar@gmail.com', account:)
-        end
         it 'adds an error to organization owner email' do
+          create(:user, email: 'dageismar@gmail.com', account:)
           subject.save
           expect(
             subject.errors.attribute_names.include?(:email)
