@@ -2,11 +2,11 @@ require 'rails_helper'
 require Rails.root.join('spec', 'contexts', 'account_with_enterprise_feature_context')
 require Rails.root.join('spec', 'contexts', 'features', 'base_context')
 
-RSpec.feature 'login functionality' do
+RSpec.feature 'organization : sign_up' do
   include_context 'account_with_enterprise_feature_context'
   include_context 'features_base_context'
 
-  describe 'customer logging in' do
+  describe 'sign up organization' do
     let(:user) do
       create(
         :user,

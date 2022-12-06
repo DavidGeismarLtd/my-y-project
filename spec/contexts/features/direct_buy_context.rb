@@ -1,14 +1,5 @@
 require 'rails_helper'
-require Rails.root.join('spec', 'contexts', 'basic_account_context')
-require Rails.root.join('spec', 'contexts', 'features', 'base_context')
-
 RSpec.shared_context 'direct_buy_context', shared_context: :metadata do
-  include_context 'basic_account_context'
-  include_context 'features_base_context'
-  let(:customer) do
-    create(:user, :customer, account:)
-  end
-
   let(:stripe_price_id) { 'price_1M9QlxAR2BXLFdw0iCX3ubNU' }
   let(:stripe_product_id) { 'prod_MtDCZaKFGS4Erv' }
   let(:stripe_checkout_mode) { 'payment' }
@@ -38,7 +29,6 @@ RSpec.shared_context 'direct_buy_context', shared_context: :metadata do
     allow_any_instance_of(Learning360::Client).to receive(:add_user_to_session).and_return(true)
     allow_any_instance_of(Learning360::Client).to receive(:update_user).and_return(true)
     allow_any_instance_of(Learning360::Client).to receive(:add_user_to_group).and_return(true)
-    sign_in customer
-    visit product_path(subdomain: 'subdomain', id: product.id)
+    visit "http://subdomain.lvh.me/fr/products/#{product.slug}"
   end
 end

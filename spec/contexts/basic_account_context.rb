@@ -14,5 +14,6 @@ RSpec.shared_context 'basic_account_context', shared_context: :metadata do
     create_page('all', account)
     create_page('catalogue', account)
     create_page('thank_you', account)
+    allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
   end
 end

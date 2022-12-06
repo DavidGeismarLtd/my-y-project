@@ -16,5 +16,6 @@ RSpec.shared_context 'account_with_enterprise_feature_context', shared_context: 
     create_page('catalogue', account)
     create_page('thank_you', account)
     create_page('organization_new', account)
+    allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
   end
 end
