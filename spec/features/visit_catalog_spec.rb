@@ -1,10 +1,12 @@
 # frozen_string_literal: true
 
 require 'rails_helper'
-require_relative 'shared_context'
+require Rails.root.join('spec', 'contexts', 'basic_account_context')
+require Rails.root.join('spec', 'contexts', 'features', 'base_context')
 
 RSpec.describe 'Visit catalog', type: :feature do
-  include_context 'features_context'
+  include_context 'basic_account_context'
+  include_context 'features_base_context'
   let(:learning_item) do
     create(
       :program,

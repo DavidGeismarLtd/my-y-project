@@ -1,0 +1,20 @@
+require 'rails_helper'
+
+RSpec.shared_context 'account_with_enterprise_feature_context', shared_context: :metadata do
+  let(:account) do
+    create(
+      :account,
+      :with_global_config,
+      :with_shop,
+      :with_app_style,
+      :with_enterprise_features
+    )
+  end
+
+  before do
+    create_page('all', account)
+    create_page('catalogue', account)
+    create_page('thank_you', account)
+    create_page('organization_new', account)
+  end
+end

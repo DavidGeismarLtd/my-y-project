@@ -94,10 +94,11 @@ FactoryBot.define do
       end
     end
 
-    trait :with_website do
+    trait :with_enterprise_features do
       after(:create) do |account|
         app_option = create(
-          :app_option
+          :app_option,
+          name: 'enterprise'
         )
         create(
           :app_options_subscription,

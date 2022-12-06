@@ -1,5 +1,5 @@
 require 'rails_helper'
-require_relative 'shared_context'
+require Rails.root.join('spec', 'contexts', 'features', 'direct_buy_context')
 
 RSpec.describe 'Direct Buy a free product', type: :feature, js: true do
   include_context 'direct_buy_context'

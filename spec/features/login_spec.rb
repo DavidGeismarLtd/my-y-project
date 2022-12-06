@@ -1,12 +1,10 @@
 require 'rails_helper'
-require_relative 'shared_context'
+require Rails.root.join('spec', 'contexts', 'basic_account_context')
+require Rails.root.join('spec', 'contexts', 'features', 'base_context')
 
 RSpec.feature 'login functionality' do
-  include_context 'features_context'
-  before do
-    create_page('catalogue', account)
-  end
-
+  include_context 'basic_account_context'
+  include_context 'features_base_context'
   describe 'customer logging in' do
     let(:user) do
       create(
