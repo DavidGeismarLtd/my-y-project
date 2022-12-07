@@ -1,6 +1,7 @@
 require 'administrate/field/belongs_to'
 require 'administrate/field/has_many'
 require 'administrate/field/polymorphic'
+require 'administrate/field/number'
 
 Administrate::Field::Polymorphic.class_eval do
   def associated_resource_grouped_options
@@ -34,4 +35,15 @@ Administrate::Field::HasMany.class_eval do
 
   alias_method :original_candidate_resources, :candidate_resources
   alias_method :candidate_resources, :candidate_resources_with_scope
+end
+
+Administrate::Field::Number.class_eval do
+  def prefix_with_proc
+    return options[:prefix].to_s if options[:prefix].is_a?(String)
+
+    return options[:prefix].call if options[:prefix].is_a?(Proc)
+  end
+
+  alias_method :original_prefix, :prefix
+  alias_method :prefix, :prefix_with_proc
 end

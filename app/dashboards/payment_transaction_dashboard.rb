@@ -14,24 +14,25 @@ class PaymentTransactionDashboard < Administrate::BaseDashboard
       searchable: true,
       searchable_fields: ['email']
     ),
-    registrations: Field::HasMany,
+    registrations: Field::HasMany.with_options(export: false),
     total_with_tax: Field::Number.with_options(
-      prefix: Utilities.shop_currency_symbol,
+      prefix: -> { Utilities.shop_currency_symbol },
       decimals: 2
     ),
     total_without_tax: Field::Number.with_options(
-      prefix: Utilities.shop_currency_symbol,
+      prefix: -> { Utilities.shop_currency_symbol },
       decimals: 2
     ),
+    # TO DO prefix is not dynamic based on the account
     total_tax: Field::Number.with_options(
-      prefix: Utilities.shop_currency_symbol,
+      prefix: -> { Utilities.shop_currency_symbol },
       decimals: 2
     ),
     total_discount: Field::Number.with_options(
-      prefix: Utilities.shop_currency_symbol,
+      prefix: -> { Utilities.shop_currency_symbol },
       decimals: 2
     ),
-    invoice: Field::HasOne,
+    invoice: Field::HasOne.with_options(export: false),
     created_at: Field::DateTime
   }.freeze
 
