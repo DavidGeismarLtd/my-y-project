@@ -18,7 +18,6 @@ module Admin
         if requested_resource.save(
           context: resource_params['publication_status'].to_sym
         ) && requested_resource.update(recommended_product_params)
-
           redirect_to(
             [namespace, requested_resource],
             notice: translate_with_resource('update.success')
@@ -45,12 +44,12 @@ module Admin
       resources = apply_collection_includes(resources)
       resources = order.apply(resources)
       resources = resources.page(params[:_page]).per(records_per_page)
-      page = Administrate::Page::Collection.new(dashboard, order: order)
+      page = Administrate::Page::Collection.new(dashboard, order:)
 
       render locals: {
-        resources: resources,
-        search_term: search_term,
-        page: page,
+        resources:,
+        search_term:,
+        page:,
         show_search_bar: show_search_bar?
       }
     end

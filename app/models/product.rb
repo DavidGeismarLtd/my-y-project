@@ -11,7 +11,7 @@
 #  order                            :integer
 #  price_cents                      :integer          default(0)
 #  price_recurring_interval         :string
-#  price_without_tax_cents          :integer
+#  price_without_tax_cents          :integer          default(0)
 #  ranking_percentage               :integer
 #  sessions_selection_mode          :string           default("automatic_earliest_start_date_with_future_end_date")
 #  stripe_checkout_mode             :string           default("payment")
@@ -60,9 +60,10 @@ class Product < ApplicationRecord
   )
   monetize :price_cents
   monetize :price_without_tax_cents
-  validates :price_without_tax_cents, numericality: { greater_than: 50 }, allow_nil: true,
-                                      unless: :stripe_checkout_mode_free?
-  validates :price_cents, numericality: { greater_than: 50 }, allow_nil: true, unless: :stripe_checkout_mode_free?
+
+  validates :price, numericality: { greater_than_or_equal_to: 0 }, if: :purchasable?
+  validates :price_without_tax, numericality: { greater_than: 0 }, if: :purchasable?
+
   default_scope { order(order: :asc) }
   has_many :tickets, dependent: :nullify
   has_many :products_path_sessions, dependent: :destroy
@@ -155,6 +156,10 @@ class Product < ApplicationRecord
     sessions_selection_mode_display_sessions_with_future_end_date? ||
       sessions_selection_mode_display_sessions_with_future_start_date? ||
       sessions_selection_mode_custom?
+  end
+
+  def purchasable?
+    %w[payment subscription].include?(stripe_checkout_mode)
   end
 
   # RAW SQL IF THIS DOESNT WORK
