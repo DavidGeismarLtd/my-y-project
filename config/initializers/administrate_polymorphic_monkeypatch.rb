@@ -39,9 +39,9 @@ end
 
 Administrate::Field::Number.class_eval do
   def prefix_with_proc
-    return options[:prefix].to_s if options[:prefix].is_a?(String)
-
     return options[:prefix].call if options[:prefix].is_a?(Proc)
+
+    original_prefix
   end
 
   alias_method :original_prefix, :prefix
