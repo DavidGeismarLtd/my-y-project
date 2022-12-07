@@ -18,13 +18,4 @@ module PublishableSupport
                      end.join(', ')))
     }
   end
-
-  def price_presence
-    return if price_without_tax_cents&.positive?
-
-    errors.add(
-      :base,
-      'Price without tax must be filled in payment or subscription mode'
-    )
-  end
 end
