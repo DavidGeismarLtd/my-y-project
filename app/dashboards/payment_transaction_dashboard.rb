@@ -14,6 +14,10 @@ class PaymentTransactionDashboard < Administrate::BaseDashboard
       searchable: true,
       searchable_fields: ['email']
     ),
+    organization: Field::BelongsTo.with_options(
+      searchable: true,
+      searchable_fields: ['name']
+    ),
     registrations: Field::HasMany.with_options(export: false),
     total_with_tax: Field::Number.with_options(
       prefix: -> { Utilities.shop_currency_symbol },
@@ -43,6 +47,7 @@ class PaymentTransactionDashboard < Administrate::BaseDashboard
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
     user
+    organization
     total_with_tax
     total_without_tax
     total_tax
@@ -54,6 +59,7 @@ class PaymentTransactionDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
     user
+    organization
     invoice
     registrations
     total_with_tax
