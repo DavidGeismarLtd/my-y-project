@@ -105,6 +105,14 @@ class Account < ApplicationRecord
     end
   end
 
+  def published_products_in_locale(locale)
+    published_products.where(
+      string_translations: {
+        locale:
+      }
+    )
+  end
+
   def has_enterprise_features
     app_options.pluck(:name).include?('enterprise')
   end
