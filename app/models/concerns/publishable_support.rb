@@ -6,7 +6,6 @@ module PublishableSupport
     enum publication_status: { published: 'published', draft: 'draft' },
          _prefix: :publication_status
     # TO uncomment after migration
-    validate :price_presence, if: -> { %w[payment subscription].include?(stripe_checkout_mode) }
     validates :price_recurring_interval, presence: true, if: -> { stripe_checkout_mode == 'subscription' }
     validates :publication_status, inclusion: { in: publication_statuses.keys }
     translates :publication_status, type: :string
@@ -21,11 +20,11 @@ module PublishableSupport
   end
 
   def price_presence
-    unless price_without_tax_cents&.positive?
-      errors.add(
-        :base,
-        'Price without tax must be filled in payment or subscription mode'
-      )
-    end
+    return if price_without_tax_cents&.positive?
+
+    errors.add(
+      :base,
+      'Price without tax must be filled in payment or subscription mode'
+    )
   end
 end
