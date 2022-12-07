@@ -56,6 +56,7 @@ Rails.application.routes.draw do
     root to: 'customers#index'
     resources :customers, except: [:new, :create, :index, :destroy]
     resources :payment_transactions, except: [:create, :new, :destroy] do
+      get :export, on: :collection
       get 'regenerate_invoice', action: :regenerate_invoice
     end
     resources :registrations, except: [:create, :new, :destroy, :update]
@@ -117,7 +118,7 @@ Rails.application.routes.draw do
   resources :customer_portal_sessions, only: [:create]
   scope "(:locale)", locale: /#{Language::SUPPORTED.join('|')}/ do
     resource :cart
-    # TODO SHOULD THAT BE MATCH ? get post ? 
+    # TODO SHOULD THAT BE MATCH ? get post ?
     match '/cart-checkout', to: 'cart_checkouts#create', via: %i[get post], as: :cart_checkouts
     match '/direct-checkout', to: 'direct_checkouts#create', via: %i[get post], as: :direct_checkouts
     devise_for(

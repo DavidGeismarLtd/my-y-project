@@ -35,7 +35,7 @@ class ApplicationPolicy
   end
 
   def index?
-    ((@user.manager? || @user.account_owner?) && @user.account == ActsAsTenant.current_tenant) || is_super_admin?
+    is_account_manager? || is_super_admin?
   end
 
   %i[customer? manager? account_owner? super_admin?].each do |role|

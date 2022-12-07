@@ -4,8 +4,8 @@ module PolicySupport
   # FIXME should be named current_account_mananger? to be accurate
   # or manager_of_current_account? to be even clearer
   def is_account_manager?
-    if @record.is_a?(Class)
-      @user && (@user.manager? || @user.account_owner?)
+    if @record.is_a?(Class) || @record.is_a?(Symbol)
+      (@user.manager? || @user.account_owner?) && @user.account == ActsAsTenant.current_tenant
     else
       @user && (@user.manager? || @user.account_owner?) && @user.account == @record.account
     end

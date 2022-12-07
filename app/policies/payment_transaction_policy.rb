@@ -5,6 +5,10 @@ class PaymentTransactionPolicy < ApplicationPolicy
     false
   end
 
+  def export?
+    is_account_manager?
+  end
+
   def create?
     false
   end
