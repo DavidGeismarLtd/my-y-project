@@ -9,8 +9,8 @@
 #  learning_item_type               :string
 #  only_show_in_available_languages :boolean          default(FALSE)
 #  order                            :integer
+#  price_cents                      :integer          default(0)
 #  price_recurring_interval         :string
-#  price_with_tax_cents             :integer          default(0)
 #  price_without_tax_cents          :integer          default(0)
 #  ranking_percentage               :integer
 #  sessions_selection_mode          :string           default("automatic_earliest_start_date_with_future_end_date")
@@ -58,10 +58,12 @@ class Product < ApplicationRecord
     :stripe_payment_mode,
     :publication_status
   )
-  monetize :price_cents, numericality: { greater_than_or_equal_to: 0 }
-  monetize :price_without_tax_cents, numericality: { greater_than_or_equal_to: 0 }
+  monetize :price_cents
+  monetize :price_without_tax_cents
 
-  validates :price_without_cents, numericality: { greater_than: 0 }, if: :purchasable?
+  validates :price, numericality: { greater_than_or_equal_to: 0 }, if: :purchasable?
+  validates :price_without_tax, numericality: { greater_than: 0 }, if: :purchasable?
+
   default_scope { order(order: :asc) }
   has_many :tickets, dependent: :nullify
   has_many :products_path_sessions, dependent: :destroy

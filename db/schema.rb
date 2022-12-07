@@ -571,7 +571,7 @@ ActiveRecord::Schema.define(version: 2022_12_07_002801) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.bigint "account_id"
-    t.integer "price_with_tax_cents", default: 0
+    t.integer "price_cents", default: 0
     t.integer "user_deactivation_period_in_days"
     t.string "stripe_checkout_mode", default: "payment"
     t.string "price_recurring_interval"
