@@ -1,14 +1,16 @@
-class AddFieldToUserService
+class AddFieldToUserService < ApplicationService
   attr_accessor :account, :payment_transaction, :user
+
   CUSTOM_FIELD_CONFIG = {
     prestashop: [{
       custom_field_id: '#customFieldToAddId',
-      retrieve_custom_field_value_proc: ->(context) { context[:payment_transaction].stripe_checkout_session["customer"]["address"]["country"] }
+      retrieve_custom_field_value_proc: lambda { |context|
+                                          context[:payment_transaction].stripe_checkout_session['customer']['address']['country']
+                                        }
     }]
   }
 
-
-  def initialize(account, payment_transaction, user)
+  def initialize(account:, payment_transaction:, user:)
     self.account = account
     self.payment_transaction = payment_transaction
     self.user = user
@@ -16,7 +18,9 @@ class AddFieldToUserService
   end
 
   def call
-    user.add_add_custom_fields_on_lms(custom_fields_params)
+    return unless account_config
+
+    user.add_custom_fields_on_lms(custom_fields_params)
   end
 
   private
@@ -24,21 +28,21 @@ class AddFieldToUserService
   def custom_fields_params
     account_config.map do |custom_field_config|
       {
-        'customFieldId' => account_config[:custom_field_id],
-        'value' => account_config[:retrieve_custom_field_value_proc].call(context)
+        'customFieldId' => custom_field_config[:custom_field_id],
+        'value' => custom_field_config[:retrieve_custom_field_value_proc].call(context)
       }
-    end
+    end.flatten
   end
 
   def context
     {
-      user: user,
-      payment_transaction: payment_transaction,
-      account: account
+      user:,
+      payment_transaction:,
+      account:
     }
   end
 
   def account_config
-    CUSTOM_FIELD_CONFIG[account.name]
+    @account_config ||= CUSTOM_FIELD_CONFIG.with_indifferent_access[account.name]
   end
 end

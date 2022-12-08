@@ -16,7 +16,6 @@ class LmsUserCreationService < ApplicationService
     user.find_or_create_on_360(user_attributes)
 
     AddFieldToUserService(account, user)
-  )
   end
 
   private
