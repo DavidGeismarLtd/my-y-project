@@ -1,14 +1,15 @@
 <% Product.fundings.each do |funding| %>
-  <% if Product.i18n.publication_status_published.where(funding: funding).present? %>
-    <div
-      id='funding-<%= funding.first %>'
-      data-value='<%= funding.first %>'
-      data-param='funding'
-      data-slug='<%= funding.first %>'
-      data-id='<%= funding.first %>'
-      class="<%= filter_active_klass(funding.first, params[:funding_ids]) %> bg-gray-100 cursor-pointer text-center filter rounded-full py-1 px-3 font-medium btn-primary bg-white text-black mb-2"
-      >
-      <%= I18n.t("views.products.filters.fundings.#{funding.first}") %>
-    </div>
-  <% end %>
+  <%= content_tag(
+    :div,
+    funding.first,
+    data: {
+      action: 'click->filter-products#filter',
+      target: 'filter-products.filter',
+      value: funding.first,
+      slug: funding.first,
+      param: 'funding',
+      id: funding.first,
+    },
+    class: "#{filter_active_klass(funding.first, params[:funding_ids])} filter bg-gray-100 cursor-pointer text-center rounded-full py-1 px-3 font-medium btn-primary bg-white text-black mb-2"
+  ) if Product.i18n.publication_status_published.where(funding: funding).present? %>
 <% end %>

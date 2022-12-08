@@ -6,12 +6,7 @@ export default class extends Controller {
   static values = {
     baseUrl: String
   }
-
-  connect(){
-    console.log('connected')
-    debugger
-  }
-
+  
   filter(event){
     if (this.loaderContainerTarget){ this._insertLoader() }
     let cache = this._filterCache();

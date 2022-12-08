@@ -1,18 +1,15 @@
 <% skills.each do |skill| %>
-  <% if skill.yunoo_name.present? %>
-    <%= content_tag(
-      :div,
-      data: {
-        action: 'click->filter-products#filter',
-        target: 'filter-products.filter',
-        value: skill.name,
-        slug: skill.slug,
-        param: 'skill',
-        id: skill.id,
-      },
-      class: "#{filter_active_klass(skill, params[:skill_ids])} bg-gray-100 cursor-pointer text-center filter rounded-full py-1 px-3 font-medium btn-primary bg-white text-black mb-2"
-    ) do %>
-      <%= skill.yunoo_name %>
-    <% end %>
-  <% end %>
+  <%= content_tag(
+    :div,
+    skill.yunoo_name,
+    data: {
+      action: 'click->filter-products#filter',
+      target: 'filter-products.filter',
+      value: skill.name,
+      slug: skill.slug,
+      param: 'skill',
+      id: skill.id,
+    },
+    class: "#{filter_active_klass(skill, params[:skill_ids])} filter bg-gray-100 cursor-pointer text-center rounded-full py-1 px-3 font-medium btn-primary bg-white text-black mb-2"
+  ) if skill.yunoo_name.present? %>
 <% end %>

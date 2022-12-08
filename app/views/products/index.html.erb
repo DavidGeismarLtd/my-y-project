@@ -14,7 +14,7 @@
   class: "lg:grid lg:grid-cols-6 min-h-screen",
   data: {
     controller: 'filter-products',
-    filter_products_base_url_value: "/products"
+    filter_products_base_url_value: products_path
   }) do %>
   <%= render 'filters_sidebar', skills: skills, languages: languages if filters_present? %>
   <%= content_tag(
