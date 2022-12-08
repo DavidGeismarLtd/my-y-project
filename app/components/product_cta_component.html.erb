@@ -1,11 +1,2 @@
-<% if should_render? %>
-  <div class="text-center">
-    <%= link_to(
-      cta_text,
-      cta_link,
-      class: html_klasses,
-      id: html_id,
-      data: data_attributes
-    ) %>
-  </div>
-<% end %>
+
+<%= link_to(cta_text, cta_link, class: html_klasses, id: html_id, data: data_attributes) if should_render? %>

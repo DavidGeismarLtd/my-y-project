@@ -53,6 +53,7 @@ module.exports = {
         100: '25rem',
       },
       maxWidth: {
+        xxxs: '10rem',
         xxs: '15rem',
         '3/4': '75%',
         '280': '280px',

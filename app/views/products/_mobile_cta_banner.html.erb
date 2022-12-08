@@ -2,15 +2,14 @@
   <div class="text-gray-200 text-2xl px-4">
     <%= product.price_format %>
   </div>
-  <div>
-
+  <div class='grow'>
     <%= render(
       ProductCtaComponent.new(
         product: product,
         learning_item: product.learning_item,
         user: current_user,
         current_cart_has_product: cart_has_product,
-        extra_html_klasses: 'm-4 text-xs p-2 w-min',
+        extra_html_klasses: 'm-4 text-xs p-2 w-full max-w-xxxs',
         html_id: 'buy-cta-mobile'
       )
     ) %>
