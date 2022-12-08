@@ -26,22 +26,22 @@ class Cart
     cart_items.map(&:serialize)
   end
 
-  def serialize_with_totals
+  def serialize_with_total_without_tax
     {
-      cart: cart_items.map(&:serialize_with_total),
-      total_cents: total_cents,
+      cart: cart_items.map(&:serialize_with_total_without_tax),
+      total_without_tax_cents:,
       currency: ActsAsTenant.current_tenant.shop.currency
     }
   end
 
-  def total_cents
+  def total_without_tax_cents
     @total ||= cart_items.reduce(0) do |total, item|
       total + (item.product.price_without_tax_cents * item.quantity.to_i)
     end
   end
 
-  def total
-    total_cents.to_f / 100.0
+  def total_without_tax
+    total_without_tax_cents.to_f / 100.0
   end
 
   def items_for_gtm

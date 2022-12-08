@@ -26,7 +26,7 @@ export default class extends Controller {
 
   updateFromServer(data){
     this.updateCartItems(data['cart'], data['currency'])
-    this.updateCartTotal(data['total_cents'], data['currency'])
+    this.updateCartTotal(data['total_without_tax_cents'], data['currency'])
   }
 
   updateCartTotal(totalCents, currency){
@@ -44,7 +44,7 @@ export default class extends Controller {
     const cartItem = document.querySelector(`[data-cart-item-product-id="${item['product_id']}"]`)
     const cartItemQuantity = cartItem.querySelector('[data-cart-item-target="quantity"]')
     cartItemQuantity.value = item['quantity']
-    cartItem.querySelector('[data-cart-item-target="totalPrice"]').textContent = this.priceWithCurrencyInUnits(item['total_cents'], currency);
+    cartItem.querySelector('[data-cart-item-target="totalPrice"]').textContent = this.priceWithCurrencyInUnits(item['total_without_tax_cents'], currency);
   }
 
   priceWithCurrencyInUnits(total_cents, currency){

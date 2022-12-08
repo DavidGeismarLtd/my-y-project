@@ -14,18 +14,18 @@ class CartItem
 
   def serialize
     {
-      product_id: product_id,
-      learning_item_global_id: learning_item_global_id,
-      quantity: quantity
+      product_id:,
+      learning_item_global_id:,
+      quantity:
     }
   end
 
-  def serialize_with_total
+  def serialize_with_total_without_tax
     {
-      product_id: product_id,
-      learning_item_global_id: learning_item_global_id,
-      quantity: quantity,
-      total_cents: total_cents
+      product_id:,
+      learning_item_global_id:,
+      quantity:,
+      total_without_tax_cents:
     }
   end
 
@@ -33,8 +33,8 @@ class CartItem
     product.price_cents.to_i * quantity.to_i
   end
 
-  def total
-    total_cents.to_f / 100.O
+  def total_without_tax_cents
+    product.price_without_tax_cents.to_i * quantity.to_i
   end
 
   def quantity

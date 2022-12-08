@@ -28,6 +28,8 @@ class ProductCtaComponent < ViewComponent::Base
   end
 
   def should_render?
+    return true if user.organization_owner?
+
     return false if current_cart_has_product && product.should_display_sessions_selector?
 
     true

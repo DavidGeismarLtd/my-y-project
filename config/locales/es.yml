@@ -48,6 +48,7 @@ es:
     organizations:
       add_budget: 'Compra de presupuesto de formación por un valor de:'
     errors:
+      cart_already_includes_item: Ce produit à déjà été ajouté au panier
       full_session: "%{session_details} ya no puede acomodar nuevos participantes. Elija otra sesión."
       stripe:
         api_error: Ha ocurrido un error, inténtalo de nuevo en unos momentos

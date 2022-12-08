@@ -35,7 +35,7 @@ class CartsController < ApplicationController
       cart_items_attributes: cart_params[:cart_items_attributes]
     )
     session["cart_#{current_tenant.id}"] = cart.serialize
-    render json: cart.serialize_with_totals
+    render json: cart.serialize_with_total_without_tax
   end
 
   def update

@@ -46,6 +46,7 @@ fr:
     organizations:
       add_budget: 'Achat budget de formation pour une valeur de :'
     errors:
+      cart_already_includes_item: Ce produit à déjà été ajouté au panier
       full_session: "%{session_details} ne peut plus acceuillir de nouveaux participants. Veuillez choisir une autre session."
       stripe:
         payment_mode_mismatch_error: Votre panier inclu des produits dans différents mode de paiement, si vous êtes l'administrateur du site, veuillez régler le problème
