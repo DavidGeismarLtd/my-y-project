@@ -25,6 +25,7 @@ Rails.application.routes.draw do
     get 'subscriptions/success', to: 'plans_subscriptions#success_redirect'
   end
 
+
   namespace :admin do
     post '/import_360', to: 'application#import_360', as: :import_360
     resources :programs, except: [:create, :new, :destroy] do
@@ -116,7 +117,14 @@ Rails.application.routes.draw do
   get '/sitemap.xml', to: 'sitemaps#show'
   get '/robots.txt', to: 'robots#show'
   resources :customer_portal_sessions, only: [:create]
+
+  STATIC_PAGES_PATHS = %w[select-account thank-you contact terms maintenance privacy-policy]
+
   scope "(:locale)", locale: /#{Language::SUPPORTED.join('|')}/ do
+    # static pages
+    STATIC_PAGES_PATHS.each do |static_page_path|
+        get "/#{static_page_path}", to: "static_pages##{static_page_path.gsub('-', '_')}", as: static_page_path.gsub('-', '_')
+    end
     resource :cart
     # TODO SHOULD THAT BE MATCH ? get post ?
     match '/cart-checkout', to: 'cart_checkouts#create', via: %i[get post], as: :cart_checkouts
@@ -142,11 +150,6 @@ Rails.application.routes.draw do
     resources :groups, only: %i[index show]
     resources :products, only: %i[index show]
     post 'partials/sessions-modal', to: 'partials#sessions_modal', as: :sessions_modal
-    get '/select-account', to: 'static_pages#select_account', as: :select_account
-    get '/thank-you', to: 'static_pages#thank_you', as: :thank_you
-    get '/contact', to: 'static_pages#contact', as: :contact
-    get '/terms', to: 'static_pages#terms', as: :terms
-    get '/maintenance', to: 'static_pages#maintenance', as: :maintenance
-    get '/privacy-policy', to: 'static_pages#privacy_policy'
+
   end
 end
