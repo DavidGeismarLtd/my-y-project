@@ -1,0 +1,45 @@
+namespace :admin do
+  post '/import_360', to: 'application#import_360', as: :import_360
+  resources :programs, except: [:create, :new, :destroy] do
+    delete :image_cover, on: :member, action: :destroy_image_cover
+  end
+  resources :courses, except: [:create, :new, :destroy]
+  resources :paths, except: [:create, :new, :destroy]
+  resources :path_sessions, except: [:index, :create, :new, :destroy]
+  resources :groups, except: [:create, :new, :destroy]
+  resources :skills, except: [:create, :new, :destroy]
+  resources :products_sessions, except: :index
+  resources :languages, except: :index
+  resources :sessions, except: :index
+  resources :courses_programs, except: :index
+  resources :group_items, except: :index
+  resources :products
+  resources :authors
+  resources :arguments
+  resources :organization_owners, only: :show
+  resources :testimonials
+  resources :frequently_asked_questions
+  resources :learning_items_skills, only: [:show, :edit, :update]
+  resources :tickets
+  resources :training_budget_transactions, only: [:show, :new, :create]
+  resources :organizations
+  resources :organization_credits, only: :show
+  resources :collaborators, only: :show
+  resources :registrations, except: [:index, :edit, :update]
+  root to: 'customers#index'
+  resources :customers, except: [:new, :create, :index, :destroy]
+  resources :payment_transactions, except: [:create, :new, :destroy] do
+    get :export, on: :collection
+    get 'regenerate_invoice', action: :regenerate_invoice
+  end
+  resources :registrations, except: [:create, :new, :destroy, :update]
+  resources :billing_details, except: [:create, :new, :destroy]
+  resources :managers
+  resources :pages, except: [:create, :new, :destroy]
+  resources :app_styles, except: [:create, :new, :destroy]
+  resources :global_configs, except: [:create, :new, :destroy]
+  resources :users
+  resources :accounts
+  resources :organization_owners, only: [:new, :create]
+  resources :invoices, except: [:index, :edit, :update, :destroy]
+end
