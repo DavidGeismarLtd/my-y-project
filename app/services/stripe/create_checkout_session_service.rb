@@ -1,3 +1,60 @@
+# TO DO
+# 1) Should we collect phone number here ?
+# https://stripe.com/docs/payments/checkout/phone-numbers
+# 2) Collect tax Ids
+# https://stripe.com/docs/tax/checkout/tax-ids
+# we are currently collecting but there is no way to make collection required yet :(
+# 3) Upsell subscriptions
+# https://stripe.com/docs/payments/checkout/upsells
+# Interesting but must be configured via the stripe dashboard for now
+# no way to do it programmatically
+# 4) Adjustable quantity
+# https://stripe.com/docs/payments/checkout/adjustable-quantity
+# interesting by just passing adjustable_quantity: {enabled: true, minimum: 1, maximum: 10},
+# to your line item you can let the user change the quantity on the stripe checkout page
+# in our case we could enable it for all enterprise checkout actually
+# however that would make the quantity param in metadata in the checkout session stale
+# and we would have to check for the stripe webhook for
+# line_items https://stripe.com/docs/api/checkout/sessions/line_items
+# This would become the source of truth for creating OrganizationCredits :
+# a) retrieve all line_items from the webhook payload
+# b) for each one of them find the local product using Product.find_by([live/test]_stripe_id: item['price']['product'])
+# c) create organization_credits in the following quantity item["quantity"]
+# 5) CrossSell
+# https://stripe.com/docs/payments/checkout/cross-sells
+# interesting but must be configured via the stripe dashboard for now
+# no way to do it programmatically
+# it means :
+# that we rely on the stripe admin to only configure upselling products that dont have a userLimit
+# (to be honest they can already do it and nothing will happen so let's handle it)
+# when receiving stripe webhook
+# create all registrations specified in the metadata hook
+# check line_items from the hook https://stripe.com/docs/api/checkout/sessions/line_items
+# if there's a diff between metadata_count and line_items_count it means we have cross_selled
+# for each extra item get the product using the  item['price']['product'] property
+# add the user to the next available session for this product and create the registration
+# 6) Panier abandonné
+# https://stripe.com/docs/payments/checkout/abandoned-carts
+# on s'en branle car on va le récupérer avant (au moment de la création de compte rajoutter une tickbox)
+# demander le consentement pour le contenu promotionnel
+#   consent_collection: {
+# promotions: 'auto',
+# },
+#
+#   after_expiration: {
+# recovery: {
+# enabled: true,
+# }
+# },
+#  this will activate the webhook for checkout.session.expired
+# with a property "url": "https://buy.stripe.com/r/live_asAb1724",
+# which is a copy of the old cart
+# we can then send an email to the customer so he can buy again
+# offrir un code promo dans le lien de cart abodonné
+
+# GOOD TO KNOW for customers
+# enable stripe checkout url on your own domain 10$ USD
+# https://stripe.com/docs/payments/checkout/custom-domains
 module Stripe
   class CreateCheckoutSessionService < ApplicationService
     include StripeSupport
