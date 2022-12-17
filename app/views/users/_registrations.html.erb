@@ -1,4 +1,12 @@
+<% show_price = true if local_assigns[:show_price].nil? %>
+
 <% if registrations.present? %>
+  <style media="screen">
+    .swiper-slide {
+      margin-bottom: 30px;
+    }
+
+  </style>
   <div class="md:px-12 relative"
     data-controller="swiper"
     data-action="resize@window->swiper#update"
@@ -11,6 +19,8 @@
             <%= render partial: 'components/small_card',
               locals: {
                 product: registration.product.decorate,
+                organization: registration.organization,
+                show_price: show_price,
                 cta_text: I18n.t('views.users.show.cta_text'),
                 cta_path: pedagogical_space_path(
                   lms_learning_item_global_id: registration.learning_item.to_global_id.to_s

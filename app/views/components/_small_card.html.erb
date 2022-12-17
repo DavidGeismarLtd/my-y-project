@@ -1,3 +1,5 @@
+<% show_price = true if local_assigns[:show_price].nil? %>
+
 <%= link_to(
     cta_path,
     target: cta_target,
@@ -29,7 +31,12 @@
            Finançable CPF
          </span>
         <% end %>
-       <% if product.stripe_checkout_mode_free? %>
+       <% if organization %>
+          <span class="absolute bottom-0 left-0 ml-6 mb-2 rounded text-xs p-2 font-bold bg-gray-100 text-black">
+            <%= organization.name %>
+          </span>
+        <% end %>
+       <% if product.stripe_checkout_mode_free? && show_price %>
          <span class="absolute bottom-0 left-0 ml-6 mb-2 rounded text-xs p-2 font-bold bg-gray-100 text-black">
            <%= I18n.t('views.small_card.free') %>
          </span>
@@ -64,9 +71,11 @@
       <!-- Duration and CTA -->
       <div class="mt-2 flex justify-between items-center">
         <%= render 'components/author', author: product.author if product.author %>
-        <div class= "btn btn-primary p-2 ml-auto">
-          <%= product.price_format %>
-        </div>
+        <% if show_price %>
+          <div class= "btn btn-primary p-2 ml-auto">
+            <%= product.price_format %>
+          </div>
+        <% end %>
       </div>
     </div>
   </div>
