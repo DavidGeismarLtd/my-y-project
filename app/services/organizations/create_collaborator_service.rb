@@ -62,7 +62,7 @@ module Organizations
       # creating collaborator on lms
       # and in organization (extract to service)
       ActiveRecord::Base.transaction do
-        organization.collaborators << collaborator
+        organization.users << collaborator
         # if collaborator already exists on 360Learning we stop here
         next if collaborator.learning_360_id
 
@@ -90,7 +90,7 @@ module Organizations
     end
 
     def collaborator
-      @collaborator ||= Collaborator.find_or_initialize_by(email: raw_data['email']) do |collaborator|
+      @collaborator ||= User.find_or_initialize_by(email: raw_data['email']) do |collaborator|
         collaborator.assign_attributes(collaborator_params)
       end
     end
