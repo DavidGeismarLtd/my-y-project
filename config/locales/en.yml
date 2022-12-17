@@ -859,9 +859,6 @@ en:
         day: da.
         week: we.
         month: mo.
-    small_card:
-      free: Free
-      best_seller_tag: Best seller
     maintenances:
       show:
         title: '%{account_name} is under maintenance !'

@@ -919,9 +919,6 @@ it:
         day: gio.
         week: set.
         month: me.
-    small_card:
-      free: Gratis
-      best_seller_tag: Best seller
     maintenances:
       show:
         title: "%{account_name} è in manutenzione!"

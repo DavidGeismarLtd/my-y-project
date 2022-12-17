@@ -110,4 +110,9 @@ Rails.application.configure do
   config.middleware.use CustomDomainCookie, '.lvh.me'
 
   config.session_store :cookie_store, key: 'yunoo_dev', :domain => '.lvh.me'
+
+  # view components
+  config.generators.test_framework = :rspec
+  config.view_component.generate_distinct_locale_files = true
+  config.view_component.generate.sidecar = true
 end

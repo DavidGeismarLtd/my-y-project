@@ -919,9 +919,6 @@ de:
         day: Tag.
         week: wo.
         month: mo.
-    small_card:
-      free: kostenlos
-      best_seller_tag: Best seller
     maintenances:
       show:
         title: "%{account_name} wird gewartet!"
