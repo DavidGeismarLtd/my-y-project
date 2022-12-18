@@ -1,36 +1,11 @@
-<% show_price = true if local_assigns[:show_price].nil? %>
-
 <% if registrations.present? %>
-  <!-- <style media="screen">
-    .swiper-slide {
-      margin-bottom: 30px;
-    }
-
-  </style> -->
-  <div class="md:px-12 relative"
-    data-controller="swiper"
-    data-action="resize@window->swiper#update"
-    data-swiper-responsive-slides-per-view="1/2/2/2/2"
-  >
-    <div class="flex swiper overflow-hidden" data-swiper-target="container">
-      <div class="swiper-wrapper">
-        <% registrations.each do |registration| %>
-          <div class="swiper-slide mx-4 my-2">
-            <%= render RegistrationComponent.new(registration: registration) %>
-          </div>
-        <% end %>
-      </div>
-    </div>
-
-    <div class="hidden md:block">
-      <div class="swiper-button-prev" data-swiper-target="buttonPrev"></div>
-      <div class="swiper-button-next" data-swiper-target="buttonNext"></div>
-    </div>
-
-    <div class="md:hidden flex justify-center w-full">
-      <div class="swiper-pagination flex" style="gap: 8px;" data-swiper-target="pagination"></div>
-    </div>
-  </div>
+  <%= render SwiperComponent.new do |c| %>
+    <% registrations.each do |registration| %>
+       <% c.with_slide do %>
+        <%= render RegistrationComponent.new(registration: registration)  %>
+      <% end %>
+    <% end %>
+  <% end %>
 <% else %>
   <p> <%= I18n.t('views.users.show.no_registrations') %> <strong class='bg-primary-as-text'> -> <%= link_to I18n.t('views.users.show.access_catalog'), products_path %></strong> </p>
 <% end %>
