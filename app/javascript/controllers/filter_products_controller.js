@@ -6,7 +6,7 @@ export default class extends Controller {
   static values = {
     baseUrl: String
   }
-  
+
   filter(event){
     if (this.loaderContainerTarget){ this._insertLoader() }
     let cache = this._filterCache();
@@ -15,8 +15,10 @@ export default class extends Controller {
     window.history.pushState({}, '', path);
     this._fetchFilteredProducts()
       .then(response => response.text())
-      .then(data => this._handleHtmlResponse(data))
-    if (this.loaderContainerTarget){ this._removeLoader() }
+      .then(data => {
+        this._handleHtmlResponse(data)
+        if (this.loaderContainerTarget){ this._removeLoader() }
+      })
   }
 
   _insertLoader(){
@@ -74,7 +76,7 @@ export default class extends Controller {
     }
     filter.classList.add('active')
   }
-  //
+
   _removeFilterFromCache(filter, cache){
     let cachedCategory = cache[`${filter.getAttribute('data-param')}_ids`]
     const index = cachedCategory.indexOf(filter.getAttribute('data-slug'));
