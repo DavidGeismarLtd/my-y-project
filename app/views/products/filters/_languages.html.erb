@@ -1,12 +1,16 @@
 <% languages.each do |available_language| %>
-  <div
-    id='language-<%= available_language.id %>'
-    class="<%= filter_active_klass(available_language, params[:language_ids]) %> bg-gray-100 cursor-pointer ml-2 filter rounded-full px-3 font-medium btn-primary bg-white text-2xl text-center mt-2"
-    data-id="<%=available_language.id%>"
-    data-slug="<%= available_language.slug %>"
-    data-param="language"
-   >
-    <span class="flag-icon flag-icon-<%= available_language.associated_country_code.downcase %>">
-    </span>
-  </div>
+  <%= content_tag(
+    :div,
+    class: "#{filter_active_klass(available_language, params[:language_ids])} filter bg-gray-100 cursor-pointer ml-2 rounded-full px-3 font-medium btn-primary bg-white text-2xl text-center mt-2",
+    data: {
+      action: 'click->filter-products#filter',
+      target: 'filter-products.filter',
+      id: available_language.id,
+      slug: available_language.slug,
+      param: 'language',
+      value: available_language.name
+    }
+  ) do %>
+    <%= content_tag :span, "", class: "flag-icon flag-icon-#{available_language.associated_country_code.downcase}" %>
+  <% end %>
 <% end %>

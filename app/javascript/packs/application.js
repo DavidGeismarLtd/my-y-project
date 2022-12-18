@@ -27,7 +27,6 @@ import Accordion from 'accordion-js';
 import 'accordion-js/dist/accordion.min.css';
 import 'controllers'
 require('./linkTargetBlankInRichText');
-require('./filterProducts');
 require('./dropdown');
 require('./mobileMenu');
 require('./langSwitch');

@@ -1,14 +1,15 @@
 <% Product.stripe_checkout_modes.each do |checkout_mode| %>
-  <% if Product.i18n.publication_status_published.where(stripe_checkout_mode: checkout_mode).present? %>
-    <div
-      id='stripe-checkout-mode-<%= checkout_mode.first %>'
-      data-value='<%= checkout_mode.first %>'
-      data-param='stripe_checkout_mode'
-      data-slug='<%= checkout_mode.first %>'
-      data-id='<%= checkout_mode.first %>'
-      class="<%= filter_active_klass(checkout_mode.first, params[:stripe_checkout_mode_ids]) %> bg-gray-100 cursor-pointer text-center filter rounded-full py-1 px-3 font-medium btn-primary bg-white text-black mb-2"
-      >
-      <%= I18n.t("views.products.filters.checkout_types.#{checkout_mode.first}") %>
-    </div>
-  <% end %>
+  <%= content_tag(
+    :div,
+    I18n.t("views.products.filters.checkout_types.#{checkout_mode.first}"),
+    data: {
+      action: 'click->filter-products#filter',
+      target: 'filter-products.filter',
+      value: checkout_mode.first,
+      slug: checkout_mode.first,
+      param: 'stripe_checkout_mode',
+      id: checkout_mode.first,
+    },
+    class: "#{filter_active_klass(checkout_mode.first, params[:stripe_checkout_mode_ids])} filter bg-gray-100 cursor-pointer text-center rounded-full py-1 px-3 font-medium btn-primary bg-white text-black mb-2"
+  ) if Product.i18n.publication_status_published.where(stripe_checkout_mode: checkout_mode).present? %>
 <% end %>
