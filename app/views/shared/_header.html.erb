@@ -60,8 +60,8 @@
             </div>
           <% end %>
           <% if current_user.present? %>
-            <div class="ml-4 relative">
-              <i class="fas fa-user text-2xl hover:bg-primary-as-text cursor-pointer py-2 dropdown" data-target-id="account-items"></i>
+            <div class="ml-4 relative" data-controller='reveal' data-reveal-hidden-class='hidden'>
+              <i class="fas fa-user text-2xl hover:bg-primary-as-text cursor-pointer py-2" data-action="click->reveal#toggle"></i>
               <%= render(
                 partial: 'shared/dropdown',
                 locals: {
