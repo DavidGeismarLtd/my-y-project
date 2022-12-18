@@ -45,4 +45,8 @@ module ProductInformationsSupport
   def vimeo_main_video
     main_video if main_video&.include?('vimeo')
   end
+
+  def short_yunoo_title
+    yunoo_title[0..69]
+  end
 end

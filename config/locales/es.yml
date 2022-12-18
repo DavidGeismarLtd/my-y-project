@@ -922,9 +922,6 @@ es:
         day: día.
         week: sem.
         month: me.
-    small_card:
-      free: curso gratis
-      best_seller_tag: Best seller
     maintenances:
       show:
         title: "¡ %{account_name} está en mantenimiento!"

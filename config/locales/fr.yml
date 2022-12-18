@@ -1000,9 +1000,6 @@ fr:
         day: jo.
         week: sem.
         month: mo.
-    small_card:
-      free: Gratuit
-      best_seller_tag: Meilleures ventes
     maintenances:
       show:
         title: '%{account_name} est en cours de maintenance !'

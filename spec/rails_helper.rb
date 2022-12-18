@@ -20,6 +20,9 @@ rescue ActiveRecord::PendingMigrationError => e
 end
 
 RSpec.configure do |config|
+  config.include Devise::Test::ControllerHelpers, type: :component
+  config.include ViewComponent::TestHelpers, type: :component
+  config.include Capybara::RSpecMatchers, type: :component
   config.include PagesSupport
   config.include FactoryBot::Syntax::Methods
   config.include Warden::Test::Helpers
@@ -35,6 +38,9 @@ RSpec.configure do |config|
   config.include(Shoulda::Matchers::ActiveModel, type: :model)
   config.include(Shoulda::Matchers::ActiveRecord, type: :model)
   config.include(ActionDispatch::TestProcess::FixtureFile)
+  config.before(:each, type: :component) do
+    @request = controller.request
+  end
 end
 
 # FactoryBot.find_definitions

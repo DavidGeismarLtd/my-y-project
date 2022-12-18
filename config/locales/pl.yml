@@ -906,9 +906,6 @@ pl:
         day: dz.
         week: tyd.
         month: mie.
-    small_card:
-      free: darmowy kurs
-      best_seller_tag: Best seller
     maintenances:
       show:
         title: "%{account_name} jest w trakcie konserwacji!"
