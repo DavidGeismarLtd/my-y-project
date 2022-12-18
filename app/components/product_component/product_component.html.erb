@@ -1,20 +1,7 @@
 <%= link_to(
     product_path(I18n.locale, product),
-    target: link_target,
     datalayer_js_event: 'click',
-    datalayer_params: {
-      event: 'select_item',
-      user_id: user&.id,
-      ecommerce: {
-        items: [{
-          item_id: product.id,
-          item_name: product.yunoo_title,
-          currency: currency,
-          price: product&.price_cents,
-          quantity: 1
-        }]
-      }
-    }.to_json
+    datalayer_params:
   ) do %>
   <div class="small-card">
     <!--IMAGE-->
@@ -29,12 +16,7 @@
            Finançable CPF
          </span>
         <% end %>
-       <% if organization %>
-          <span class="absolute bottom-0 left-0 ml-6 mb-2 rounded text-xs p-2 font-bold bg-gray-100 text-black">
-            <%= organization.name %>
-          </span>
-        <% end %>
-       <% if product.stripe_checkout_mode_free? && show_price %>
+       <% if product.stripe_checkout_mode_free? %>
          <span class="absolute bottom-0 left-0 ml-6 mb-2 rounded text-xs p-2 font-bold bg-gray-100 text-black">
            <%= t('.free') %>
          </span>
@@ -69,11 +51,9 @@
       <!-- Duration and CTA -->
       <div class="mt-2 flex justify-between items-center">
         <%= render 'components/author', author: product.author if product.author %>
-        <% if show_price %>
-          <div class= "btn btn-primary p-2 ml-auto">
-            <%= product.price_format %>
-          </div>
-        <% end %>
+        <div class= "btn btn-primary p-2 ml-auto">
+          <%= product.price_format %>
+        </div>
       </div>
     </div>
   </div>
