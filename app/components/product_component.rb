@@ -13,7 +13,7 @@ class ProductComponent < ViewComponent::Base
 
   def initialize(
     product:,
-    currency:,
+    currency: nil,
     user: nil,
     organization: nil,
     show_price: true,

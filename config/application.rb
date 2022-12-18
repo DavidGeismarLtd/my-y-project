@@ -33,6 +33,7 @@ module Yunoo
 
     # Don't generate system test files.
     config.datalayer_config = YAML.load_file(Rails.root.join('config', 'datalayer_config.yml')).with_indifferent_access
+    config.view_component.preview_paths << "#{Rails.root}/spec/components/previews"
     config.generators.system_tests = nil
 
     config.i18n.default_locale = :fr
