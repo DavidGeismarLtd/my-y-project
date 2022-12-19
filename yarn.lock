@@ -1262,11 +1262,6 @@ accepts@~1.3.4, accepts@~1.3.5, accepts@~1.3.7:
     mime-types "~2.1.24"
     negotiator "0.6.2"
 
-accordion-js@^3.3.0:
-  version "3.3.0"
-  resolved "https://registry.yarnpkg.com/accordion-js/-/accordion-js-3.3.0.tgz#5f9d915d3c13b1381f7e2b4d8668006a94a8c856"
-  integrity sha512-p3Flu2J4vACdxQlBIBvhbXQJopKGVIPb1CgTCbl7Hl+BwvPNpuoEAYyzVH6gSYcGFO1urlUkBBwER9wr29efXw==
-
 acorn-node@^1.6.1:
   version "1.8.2"
   resolved "https://registry.npmjs.org/acorn-node/-/acorn-node-1.8.2.tgz"

@@ -22,7 +22,6 @@ import 'flag-icon-css/css/flag-icons.min.css'
 import * as editor from './mediumEditor';
 import ContentEditable from './contentEditable';
 import LazyLoad from "vanilla-lazyload";
-import Accordion from 'accordion-js';
 import 'accordion-js/dist/accordion.min.css';
 import 'controllers'
 require('./linkTargetBlankInRichText');
