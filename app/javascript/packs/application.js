@@ -26,7 +26,6 @@ import 'controllers'
 require('./linkTargetBlankInRichText');
 require('./mobileMenu');
 require('./flash');
-require('./buyMeOnScrollProgram');
 require('./datalayer');
 require('./cookieBanner')
 
