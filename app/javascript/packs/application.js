@@ -29,7 +29,6 @@ import 'controllers'
 require('./linkTargetBlankInRichText');
 require('./mobileMenu');
 require('./langSwitch');
-require('./mobileMenu');
 require('./flash');
 require('./buyMeOnScrollProgram');
 require('./datalayer');
