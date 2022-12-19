@@ -77,6 +77,7 @@ Rails.application.routes.draw do
       controllers: {
         registrations: 'devise_users/registrations',
         sessions: 'devise_users/sessions',
+        passwords: 'devise_users/passwords'
       }
     )
     resources :languages, only: [:index, :show] do

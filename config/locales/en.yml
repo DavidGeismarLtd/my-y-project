@@ -90,6 +90,7 @@ en:
       select_plan: 'Please select a plan'
       stripe_creation: An error happened and your stripe account couldn't be created, please contact customer support
   devise:
+    collaborators_excluded: Collaborator accounts do not have access to the purchasing platform, please go to our Elearning platform
     registration:
       terms_of_use: Terms of Use
       and: and our

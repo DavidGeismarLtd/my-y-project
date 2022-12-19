@@ -86,6 +86,7 @@ it:
       stripe_creation: Si è verificato un errore e non è stato possibile creare il
         tuo account stripe, contatta l'assistenza clienti
   devise:
+    collaborators_excluded: Gli account dei collaboratori non hanno accesso alla piattaforma di acquisto, vai alla nostra piattaforma di elearning
     registration:
       terms_of_use: Condizioni d'uso
       and: e il nostro

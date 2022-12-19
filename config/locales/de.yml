@@ -87,6 +87,7 @@ de:
       stripe_creation: Ein Fehler ist aufgetreten und Ihr Stripe-Konto konnte nicht
         erstellt werden. Bitte wenden Sie sich an den Kundensupport
   devise:
+    collaborators_excluded: Mitarbeiterkonten haben keinen Zugriff auf die Einkaufsplattform, bitte gehen Sie zu unserer E-Learning-Plattform
     registration:
       terms_of_use: Nutzungsbedingungen
       and: und unser

@@ -85,6 +85,7 @@ pl:
       stripe_creation: Wystąpił błąd i nie można utworzyć konta Stripe, skontaktuj
         się z obsługą klienta
   devise:
+    collaborators_excluded: Konta współpracowników nie mają dostępu do platformy zakupowej, przejdź do naszej platformy e-learningowej
     registration:
       terms_of_use: Warunki korzystania
       and: i nasze

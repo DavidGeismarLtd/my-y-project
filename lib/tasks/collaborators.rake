@@ -18,4 +18,8 @@ namespace :collaborators do
       )
     end
   end
+
+  task reset_collaborators_with_password: :environment do
+    Collaborator.where.not(encrypted_password: "").update_all(encrypted_password: "")
+  end
 end

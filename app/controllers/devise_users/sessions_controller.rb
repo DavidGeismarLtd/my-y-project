@@ -10,9 +10,8 @@ class DeviseUsers::SessionsController < Devise::SessionsController
 
   def create
     if Collaborator.find_by(email: params[:user][:email])
-      flash[:notice] =
-        "Les comptes collaborateurs n'ont pas accès à la plateforme d'achat, veuillez vous rendre sur notre plateform de Elearning"
-      return redirect_to new_user_session_path
+      flash[:error] = I18n.t('devise.collaborators_excluded')
+      return redirect_to root_path
     end
     super
   end

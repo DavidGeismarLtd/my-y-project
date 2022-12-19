@@ -87,6 +87,7 @@ es:
       stripe_creation: Se produjo un error y no se pudo crear su cuenta de stripe,
         comuníquese con el servicio de atención al cliente
   devise:
+    collaborators_excluded: Las cuentas de los colaboradores no tienen acceso a la plataforma de compras, por favor diríjase a nuestra plataforma de Elearning
     registration:
       terms_of_use: Términos de Uso
       and: y nuestro
