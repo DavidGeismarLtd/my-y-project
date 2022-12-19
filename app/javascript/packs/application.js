@@ -22,7 +22,6 @@ import 'flag-icon-css/css/flag-icons.min.css'
 import * as editor from './mediumEditor';
 import ContentEditable from './contentEditable';
 import LazyLoad from "vanilla-lazyload";
-import './session_selectable';
 import Accordion from 'accordion-js';
 import 'accordion-js/dist/accordion.min.css';
 import 'controllers'
@@ -32,12 +31,7 @@ require('./langSwitch');
 require('./flash');
 require('./buyMeOnScrollProgram');
 require('./datalayer');
-require('./modal');
 require('./cookieBanner')
-// const fireEvent = (eventName, details) => {
-//   const myEvent = new CustomEvent(eventName, details);
-//   event.target.dispatchEvent(myEvent);
-// }
 
 document.addEventListener("DOMContentLoaded", function (event) {
 
