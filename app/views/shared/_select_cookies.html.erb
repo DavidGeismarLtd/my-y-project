@@ -5,7 +5,7 @@
       <div>
         <p class='mb-2'><%= I18n.t('cookie_banner.authorizing') %></p>
         <div><%= I18n.t('cookie_banner.required') %></div>
-        <% %w[performance features personnalization advertizing].each do |cookie_type| %>
+        <% %w[performance features personnalization advertising].each do |cookie_type| %>
           <div>
             <%= I18n.t("cookie_banner.#{cookie_type}") %>
             <%= check_box_tag cookie_type, cookie_type, false, data: { target: 'cookie-banner.customCookieSelection' } %>

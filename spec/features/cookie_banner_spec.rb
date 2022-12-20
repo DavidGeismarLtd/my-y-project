@@ -25,23 +25,23 @@ RSpec.describe 'Cookie banner', type: :feature do
     expect(page).to have_no_content('Nos partenaires et nous déposons des cookies et utilisons des informations non sensibles')
   end
 
-  it 'sets necessary as yunoo_cookie_preferences when default accept is clicked ' do
-    find('#accept-all-cookies').click
+  it 'sets all as yunoo_cookie_preferences when default accept is clicked ' do
+    find("button[data-action='click->cookie-banner#acceptAll']").click
     check_cookie_value('all')
   end
 
   it 'sets necessary as yunoo_cookie_preferences when Non merci is clicked ' do
     page.driver.browser.manage.delete_all_cookies
-    find('#no-cookie').click
+    find("button[data-action='click->cookie-banner#refuseAll']").click
     check_cookie_value('necessary')
   end
 
   it 'sets custom cookie pref as yunoo_cookie_preferences when know more button is clicked ' do
     page.driver.browser.manage.delete_all_cookies
-    find('#cookie-know-more-btn').click
+    find("button[data-action='click->cookie-banner#showCookieOptions']").click
     find("input[type='checkbox'][value='performance']").set(true)
     find("input[type='checkbox'][value='advertising']").set(true)
-    find('#set-custom-cookies').click
+    find("button[data-action='click->cookie-banner#setCustomCookies']").click
     check_cookie_value('performance,advertising')
   end
 end

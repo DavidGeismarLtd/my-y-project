@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+# A few registrations in the db don't have a product id
+# maybe we should display some info related to the learning item rather than the product
 # A card representing a registration
 class RegistrationComponent < ViewComponent::Base
   attr_accessor :registration, :product
