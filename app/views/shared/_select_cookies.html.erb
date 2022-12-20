@@ -1,0 +1,18 @@
+<div class="hidden" data-target='cookie-banner.cookieOptions'>
+  <div class="flex items-center justify-center flex-row">
+    <div class= "flex flex-col">
+      <div class='mb-2'><%= I18n.t('cookie_banner.accept_general') %></div>
+      <div>
+        <p class='mb-2'><%= I18n.t('cookie_banner.authorizing') %></p>
+        <div><%= I18n.t('cookie_banner.required') %></div>
+        <% %w[performance features personnalization advertizing].each do |cookie_type| %>
+          <div>
+            <%= I18n.t("cookie_banner.#{cookie_type}") %>
+            <%= check_box_tag cookie_type, cookie_type, false, data: { target: 'cookie-banner.customCookieSelection' } %>
+          </div>
+        <% end %>
+        <button class="large-tag accent-tag" data-action='click->cookie-banner#setCustomCookies'><%= I18n.t('cookie_banner.save') %></button>
+      </div>
+    </div>
+  </div>
+</div>

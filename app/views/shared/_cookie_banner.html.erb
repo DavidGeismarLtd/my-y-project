@@ -1,34 +1,14 @@
-<div id="cookie-banner" class='text-gray-900 bg-white fixed p-4 md:rounded z-50 w-full transition duration-500 md:max-w-lg md:items-center opacity-100 sm:bottom-0 sm:left-0 md:left-16 md:bottom-16'>
-  <div class="hidden" id="know-more-cookie">
-    <div class="flex items-center justify-center flex-row">
-      <div class= "flex flex-col">
-        <!-- <h5 class='text-2xl mb-2'>Bienvenue chez ecommerce.com !</h5> -->
-        <div class='mb-2'>
-          <%= I18n.t('cookie_banner.accept_general') %>
-        </div>
-        <div id="custom-select-cookies">
-          <p class='mb-2'>
-            <%= I18n.t('cookie_banner.authorizing') %>
-          </p>
-          <div><%= I18n.t('cookie_banner.required') %></div>
-          <div><%= I18n.t('cookie_banner.performance') %> <input type="checkbox" value="performance"></div>
-          <div><%= I18n.t('cookie_banner.features') %><input type="checkbox" value="functional"></div>
-          <div><%= I18n.t('cookie_banner.personnalization') %> <input type="checkbox" value="customization"></div>
-          <div class='mb-2'><%= I18n.t('cookie_banner.advertizing') %> <input type="checkbox" value="advertising"></div>
-          <button class="large-tag accent-tag" id='set-custom-cookies'><%= I18n.t('cookie_banner.save') %></button>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div id="base-cookie">
+<div data-controller='cookie-banner' data-target='cookie-banner.banner' class='text-gray-900 bg-white fixed p-4 md:rounded z-50 w-full transition duration-500 md:max-w-lg md:items-center opacity-100 sm:bottom-0 sm:left-0 md:left-16 md:bottom-16'>
+  <%= render 'shared/select_cookies' %>
+  <div data-target='cookie-banner.baseCookieChoice'>
     <div class="flex items-center justify-center flex-row ">
       <div class= "flex flex-col">
         <div class='mb-2'>
           <%= I18n.t('cookie_banner.accept_general') %>
         </div>
-        <button class="large-tag accent-tag" id='accept-all-cookies' style="max-width"><%= I18n.t('cookie_banner.accept') %></button>
-        <button type="button" name="button" class="large-tag btn-primary" id="cookie-know-more-btn"><%= I18n.t('cookie_banner.choose') %></button>
-        <button type="button" name="button" id="no-cookie"><%= I18n.t('cookie_banner.no_thanks') %></button>
+        <button class="large-tag accent-tag" data-action='click->cookie-banner#acceptAll'><%= I18n.t('cookie_banner.accept') %></button>
+        <button type="button" name="button" class="large-tag btn-primary" data-action='click->cookie-banner#showCookieOptions'><%= I18n.t('cookie_banner.choose') %></button>
+        <button type="button" name="button" data-action='click->cookie-banner#refuseAll'><%= I18n.t('cookie_banner.no_thanks') %></button>
       </div>
     </div>
   </div>

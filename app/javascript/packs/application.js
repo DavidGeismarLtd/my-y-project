@@ -27,7 +27,6 @@ require('./linkTargetBlankInRichText');
 require('./mobileMenu');
 require('./flash');
 require('./datalayer');
-require('./cookieBanner')
 
 document.addEventListener("DOMContentLoaded", function (event) {
 
