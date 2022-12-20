@@ -49,8 +49,6 @@ gem 'countries', "~> 5.2.0"
 gem 'friendly_id', '~> 5.4.2'
 gem 'friendly_id-mobility', "~> 1.0.3"
 gem 'sidekiq-failures', "~> 1.0.4"
-
-gem 'devise-guests', "~> 0.8.1"
 gem 'view_component', "~> 2.78.0"
 gem 'factory_bot', "~> 6.2.1"
 

@@ -9,7 +9,6 @@
 #  email                        :string           default(""), not null
 #  encrypted_password           :string           default(""), not null
 #  first_name                   :string
-#  guest                        :boolean          default(FALSE)
 #  invitation_accepted_at       :datetime
 #  invitation_created_at        :datetime
 #  invitation_limit             :integer
@@ -67,7 +66,7 @@ class Collaborator < User
 
   def registered_for_learning_item?(learning_item)
     registrations.where(
-      learning_item: learning_item
+      learning_item:
     ).present?
   end
 
@@ -93,7 +92,7 @@ class Collaborator < User
             collection: 'users',
             target_id: collaborator._id,
             value: custom_field_value,
-            custom_field_id: custom_field_id
+            custom_field_id:
           )
         end
       end

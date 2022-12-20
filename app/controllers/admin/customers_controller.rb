@@ -30,7 +30,7 @@ module Admin
     end
 
     def scoped_resource
-      resource_class.includes(:account).where(guest: false)
+      resource_class.includes(:account)
     end
 
     def valid_email(email)

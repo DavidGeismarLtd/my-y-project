@@ -160,8 +160,6 @@ GEM
       database_cleaner-core (~> 2.0.0)
     database_cleaner-core (2.0.1)
     debug_inspector (1.1.0)
-    devise-guests (0.8.1)
-      devise
     devise_invitable (2.0.6)
       actionmailer (>= 5.0)
       devise (>= 4.6)
@@ -545,7 +543,6 @@ DEPENDENCIES
   countries (~> 5.2.0)
   database_cleaner-active_record (~> 2.0.1)
   devise!
-  devise-guests (~> 0.8.1)
   devise_invitable (~> 2.0.6)
   devise_masquerade (~> 2.0.3)
   dotenv-rails (~> 2.8.1)

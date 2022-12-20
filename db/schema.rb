@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_12_07_002801) do
+ActiveRecord::Schema.define(version: 2022_12_20_154033) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -245,7 +245,6 @@ ActiveRecord::Schema.define(version: 2022_12_07_002801) do
     t.string "backoffice_language", default: "fr"
     t.string "default_locale", default: "fr"
     t.boolean "send_customer_confirmation_email", default: true
-    t.boolean "guest_checkout", default: false
     t.string "google_tag_manager_container_id"
     t.boolean "active_languages_filter", default: true
     t.boolean "active_skills_filter", default: true
@@ -832,7 +831,6 @@ ActiveRecord::Schema.define(version: 2022_12_07_002801) do
     t.string "provider"
     t.string "uid"
     t.string "type", default: "Customer"
-    t.boolean "guest", default: false
     t.bigint "organization_id"
     t.jsonb "lms_data", default: "{}", null: false
     t.string "title"

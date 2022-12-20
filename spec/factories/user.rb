@@ -8,14 +8,9 @@ FactoryBot.define do
     last_name { FFaker::Name.last_name }
     password { '123456' }
     password_confirmation { '123456' }
-    guest { false }
     type { 'Customer' }
     trait :with_registrations do
       registrations { build_list :registration, 3 }
-    end
-
-    trait :is_guest do
-      guest { true }
     end
 
     trait :collaborator do

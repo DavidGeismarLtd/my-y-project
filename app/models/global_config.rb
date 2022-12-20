@@ -12,7 +12,6 @@
 #  backoffice_language              :string           default("fr")
 #  default_locale                   :string           default("fr")
 #  email_recipient                  :string
-#  guest_checkout                   :boolean          default(FALSE)
 #  learning_api_key_ciphertext      :text
 #  learning_company_id_ciphertext   :text
 #  learning_sso_secret_ciphertext   :text
@@ -82,6 +81,6 @@ class GlobalConfig < ApplicationRecord
   private
 
   def check_record
-    errors[:base] << 'You can only have one active Global config' if GlobalConfig.exists?(account_id: account_id)
+    errors[:base] << 'You can only have one active Global config' if GlobalConfig.exists?(account_id:)
   end
 end

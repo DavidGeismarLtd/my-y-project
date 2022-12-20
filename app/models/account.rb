@@ -92,7 +92,7 @@ class Account < ApplicationRecord
   scope :auto_sync, -> { where(auto_sync: true) }
   delegate :lms_client, :stripe_account, :maintenance_mode, :maintenance_message, :languages,
            :available_languages_codes, :default_locale, :backoffice_language, :available_languages,
-           :guest_checkout, :google_tag_manager_container_id, :send_customer_confirmation_email,
+           :google_tag_manager_container_id, :send_customer_confirmation_email,
            :active_languages_filter, :active_skills_filter, :active_checkout_types_filter,
            :learning_company_id, :learning_sso_secret, :learning_api_key, :active_fundings_filter,
            :email_recipient, :support_phone_number, :support_email,

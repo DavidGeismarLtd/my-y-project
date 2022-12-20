@@ -170,16 +170,13 @@ module Stripe
     end
 
     def stripe_customer_params
-      unless @user.guest
-        return {
-          customer: find_or_create_stripe_customer,
-          customer_update: {
-            name: 'auto',
-            address: 'auto'
-          }
+      {
+        customer: find_or_create_stripe_customer,
+        customer_update: {
+          name: 'auto',
+          address: 'auto'
         }
-      end
-      {}
+      }
     end
 
     def find_or_create_stripe_customer
