@@ -31,7 +31,6 @@ gem 'bootsnap', '~> 1.15.0', require: false
 gem 'omniauth-google-oauth2', "~> 1.1.1"
 gem 'omniauth-facebook', "~> 9.0.0"
 gem 'omniauth-rails_csrf_protection', "~> 1.0.1"
-gem 'acts_as_list', '~> 1.0.4'
 gem 'administrate', '~> 0.18.0'
 gem 'administrate-field-active_storage', "~> 0.3.8"
 gem 'administrate-field-trix', "~> 0.0.3"
