@@ -20,7 +20,7 @@ class ProductComponent < ViewComponent::Base
       ecommerce: {
         items: items_params
       }
-    }.to_json
+    }
   end
 
   private

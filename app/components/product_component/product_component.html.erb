@@ -1,7 +1,11 @@
 <%= link_to(
     product_path(I18n.locale, product),
-    datalayer_js_event: 'click',
-    datalayer_params:
+    data: {
+      controller: 'datalayer',
+      action: 'click->datalayer#addEventToDatalayer',
+      datalayer_params_value: datalayer_params,
+      datalayer_target_url_value: product_path(I18n.locale, product)
+    }
   ) do %>
   <div class="small-card">
     <!--IMAGE-->

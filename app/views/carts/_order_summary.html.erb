@@ -15,16 +15,19 @@
 
   <div class="mt-6">
     <%= form.submit(
-          I18n.t('views.cart.show.checkout'),
-          class: 'btn btn-primary shadow-sm py-3 px-4 text-base ',
-          datalayer_js_event: 'click',
-          datalayer_params: {
+        I18n.t('views.cart.show.checkout'),
+        class: 'btn btn-primary shadow-sm py-3 px-4 text-base',
+        data: {
+          controller: 'datalayer',
+          action: 'click->datalayer#addEventToDatalayer',
+          datalayer_target_url_value: cart_checkouts_path,
+          datalayer_params_value: {
             event: 'begin_checkout',
             user_id: current_user&.id,
             ecommerce: {
               items: cart.items_for_gtm,
             }
-          }.to_json
-      )%>
+          }
+        }) %>
   </div>
 </section>

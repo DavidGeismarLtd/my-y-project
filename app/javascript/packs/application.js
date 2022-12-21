@@ -25,7 +25,6 @@ import LazyLoad from "vanilla-lazyload";
 import 'controllers'
 require('./linkTargetBlankInRichText');
 require('./flash');
-require('./datalayer');
 
 document.addEventListener("DOMContentLoaded", function (event) {
 
