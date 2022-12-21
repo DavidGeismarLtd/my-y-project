@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_12_20_154033) do
+ActiveRecord::Schema.define(version: 2022_12_21_121633) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -186,7 +186,6 @@ ActiveRecord::Schema.define(version: 2022_12_20_154033) do
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.integer "position"
-    t.string "yunoo_title"
     t.string "preview_video_url"
     t.bigint "account_id"
     t.boolean "visible", default: true

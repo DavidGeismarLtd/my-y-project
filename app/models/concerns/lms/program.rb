@@ -7,11 +7,17 @@ module Lms
     extend ActiveSupport::Concern
     include Lms::ImageProcessingSupport
 
+    def retrieve_from_lms
+      account
+        .lms_client
+        .get_template(_id)
+    end
+
     class_methods do
       def create_or_update_from_360(lms_program, account_id)
         existing_program = find_by(
           lms_id: lms_program._id,
-          account_id: account_id
+          account_id:
         )
         if existing_program
           existing_program.assign_attributes(
@@ -33,7 +39,7 @@ module Lms
           lms_name: lms_program.name,
           lms_data: lms_program,
           author_id: find_or_create_author(lms_program, account_id)&.id,
-          account_id: account_id
+          account_id:
         )
         program.default_lms_image = program.default_image_config
         program.save!(context: :import)
@@ -48,7 +54,7 @@ module Lms
 
           course = ::Course.find_by(
             lms_id: element['_id'],
-            account_id: account_id
+            account_id:
           )
           next unless course
 
@@ -64,7 +70,7 @@ module Lms
             position: index,
             course_id: course.id,
             program_id: program.id,
-            account_id: account_id
+            account_id:
           )
         end
       end
@@ -73,10 +79,10 @@ module Lms
         program.lms_data['skills'].each do |skill_id|
           LearningItemsSkill.create(
             learning_item: program,
-            account_id: account_id,
+            account_id:,
             skill: ::Skill.find_by(
               lms_id: skill_id,
-              account_id: account_id
+              account_id:
             )
           )
         end
@@ -86,7 +92,7 @@ module Lms
         author = Author.find_by_email(lms_program.author)
         return author if author
 
-        Author.new(email: lms_program.author, account_id: account_id).tap do |a|
+        Author.new(email: lms_program.author, account_id:).tap do |a|
           a.save(validate: false)
         end
       end
@@ -106,11 +112,11 @@ module Lms
 
       def destroy_diff_courses_program(program)
         course_ids = courses_program_to_destroy_course__ids(program)
-        if course_ids.present?
-          ::CoursesProgram
-            .find_by_program_and_course_ids(program.id, course_ids)
-            .destroy_all
-        end
+        return unless course_ids.present?
+
+        ::CoursesProgram
+          .find_by_program_and_course_ids(program.id, course_ids)
+          .destroy_all
       end
 
       def courses_program_to_destroy_course__ids(program)

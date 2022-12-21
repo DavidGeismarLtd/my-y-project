@@ -7,11 +7,17 @@ module Lms
     extend ActiveSupport::Concern
     include Lms::ImageProcessingSupport
 
+    def retrieve_from_lms
+      account
+        .lms_client
+        .get_path(_id)
+    end
+
     class_methods do
       def create_or_update_from_360(lms_learning_path, account_id)
         existing_learning_path = find_by(
           lms_id: lms_learning_path._id,
-          account_id: account_id
+          account_id:
         )
         if existing_learning_path
           existing_learning_path.assign_attributes(
@@ -30,10 +36,10 @@ module Lms
         path.lms_data['skillIds'].each do |skill_id|
           LearningItemsSkill.create(
             learning_item: path,
-            account_id: account_id,
+            account_id:,
             skill: ::Skill.find_by(
               lms_id: skill_id,
-              account_id: account_id
+              account_id:
             )
           )
         end
@@ -44,7 +50,7 @@ module Lms
           lms_id: lms_learning_path._id,
           lms_data: lms_learning_path,
           lms_name: lms_learning_path.name,
-          account_id: account_id
+          account_id:
         )
         learning_path.default_lms_image = learning_path.default_image_config
         learning_path.save!

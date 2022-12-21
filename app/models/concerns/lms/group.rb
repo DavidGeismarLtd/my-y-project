@@ -12,6 +12,12 @@ module Lms
       "#{lms_base_url}group/#{_id}/home"
     end
 
+    def retrieve_from_lms
+      account
+        .lms_client
+        .get_group(_id)
+    end
+
     class_methods do
       # upon creation of user on 360 we can directly add him to the groups he's supposed to be part of
       def params_for_lms(groups = [])
@@ -28,13 +34,13 @@ module Lms
           lms_group._id,
           lms_data: lms_group,
           lms_id: lms_group._id,
-          account_id: account_id
+          account_id:
         )
       end
 
       def find_by_lms_id_and_upsert(lms_id, attributes = {})
         group = find_by(
-          lms_id: lms_id,
+          lms_id:,
           account_id: attributes[:account_id]
         )
         return create!(attributes) unless group

@@ -6,7 +6,6 @@
 #  position          :integer
 #  preview_video_url :string
 #  visible           :boolean          default(TRUE)
-#  yunoo_title       :string
 #  created_at        :datetime         not null
 #  updated_at        :datetime         not null
 #  account_id        :bigint
@@ -41,7 +40,7 @@ class CoursesProgram < ApplicationRecord
 
   def self.find_by_program_and_course_ids(program_id, course_ids)
     joins(:course)
-      .where(program_id: program_id)
+      .where(program_id:)
       .where(
         "courses.lms_data->>'_id' IN (?)",
         course_ids

@@ -5,6 +5,12 @@ module Lms
   module User
     extend ActiveSupport::Concern
 
+    def retrieve_from_lms
+      account
+        .lms_client
+        .get_user(learning_360_id)
+    end
+
     def lms_client
       account.lms_client
     end
