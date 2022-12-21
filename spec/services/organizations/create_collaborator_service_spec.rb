@@ -47,17 +47,21 @@ RSpec.describe Organizations::CreateCollaboratorService do
     end
   end
 
-  # context "when there's a preexisting customer with that email" do
-  #   let(:create_collaborator_on_lms_from_import) { false }
-  #   before do
-  #     customer = build(:user, :customer, email: 'dageismar@gmail.com')
-  #     customer.skip_admin_notification = true
-  #   end
-  #   it 'adds the customer to the organization and doesnt switch it to a collaborator' do
-  #     expect { subject }.to change { User.count }.by(0)
-  #     expect { subject }.to change { OrganizationsUser.count }.by(1)
-  #   end
-  # end
+  context "when there's a preexisting customer with that email" do
+    let(:create_collaborator_on_lms_from_import) { false }
+    before do
+      customer = build(:user, :customer, account:, email: 'dageismar@gmail.com')
+      customer.skip_admin_notification = true
+      customer.save!
+    end
+    it 'doesnt create a new user' do
+      expect { subject }.to change { User.count }.by(0)
+    end
+
+    it 'adds the customer to the organization' do
+      expect { subject }.to change { OrganizationsUser.count }.by(1)
+    end
+  end
 
   context 'when collaborator does not exist' do
     context 'when create_collaborator_on_lms_from_import is false' do
@@ -82,7 +86,7 @@ RSpec.describe Organizations::CreateCollaboratorService do
     end
   end
 
-  context 'when collaborator exists in different organization' do
+  context 'when collaborator exists but not in this organization' do
     before do
       create(
         :collaborator,
@@ -92,7 +96,7 @@ RSpec.describe Organizations::CreateCollaboratorService do
     end
     context 'when create_collaborator_on_lms_from_import is false' do
       let(:create_collaborator_on_lms_from_import) { false }
-      it 'creates the collaborator in the database' do
+      it 'adds the collaborator to the organization' do
         expect { subject }.to change { OrganizationsUser.count }.by(1)
       end
     end
