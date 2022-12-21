@@ -40,7 +40,6 @@ class Language < ApplicationRecord
   has_many :languages_products, dependent: :destroy
   has_many :products, through: :languages_products
   has_many :global_configs, through: :global_configs_languages
-  has_many :programs, through: :languages_programs
   # validations
   validates :code, presence: true, uniqueness: true
   validates :name, presence: true, uniqueness: true

@@ -1,40 +1,42 @@
-<div id="mobile-menu" class="px-4 lg:hidden bg-white max-h-0 overflow-hidden flex flex-col text-black justify-between text-2xl px-2 transition-all duration-500 ease-out">
-  <div data-submenu-target='skills-mobile-menu' class="mobile-submenu-header text-xl h-12 border-gray-200 border-t border-b flex items-center justify-between cursor-pointer accordion-header" id='skills-mobile-menu-toggle'>
-    <%= I18n.t('menu.trainings').capitalize %>
-  </div>
-  <div class="mobile-submenu flex flex-col text-black max-h-0 overflow-hidden transition-all duration-500 ease-out" id='skills-mobile-menu'>
-    <% if current_tenant.active_fundings_filter %>
-      <% Product.fundings.each do |funding| %>
-        <% if Product.i18n.publication_status_published.where(funding: funding).present? %>
-          <%= link_to products_path(funding: funding.first), class: 'uppercase text-sm hover:font-bold active:bg-primary active:text-color-primary cursor-pointer border-gray-200 border-b px-6 py-2 uppercase' do %>
-            <%= I18n.t("menu.categories.funding.#{funding.first}") %>
+<div id="mobile-menu" class="px-4 hidden lg:hidden bg-white overflow-hidden flex flex-col text-black justify-between text-2xl px-2 transition-all duration-500 ease-out">
+  <div data-controller='accordion'>
+    <div data-action='click->accordion#expand' data-target='accordion.header' data-submenu-target='skills-mobile-menu' class="mobile-submenu-header text-xl h-12 border-gray-200 border-t border-b flex items-center justify-between cursor-pointer accordion-header" id='skills-mobile-menu-toggle'>
+      <%= I18n.t('menu.trainings').capitalize %>
+    </div>
+    <div data-target='accordion.expandable' class="mobile-submenu flex flex-col text-black max-h-0 overflow-hidden transition-all duration-500 ease-out" id='skills-mobile-menu'>
+      <% if current_tenant.active_fundings_filter %>
+        <% Product.fundings.each do |funding| %>
+          <% if Product.i18n.publication_status_published.where(funding: funding).present? %>
+            <%= link_to products_path(funding: funding.first), class: 'uppercase text-sm hover:font-bold active:bg-primary active:text-color-primary cursor-pointer border-gray-200 border-b px-6 py-2 uppercase' do %>
+              <%= I18n.t("menu.categories.funding.#{funding.first}") %>
+            <% end %>
           <% end %>
         <% end %>
       <% end %>
-    <% end %>
-    <% if current_tenant.active_checkout_types_filter %>
-      <% Product.stripe_checkout_modes.each do |checkout_mode| %>
-        <% if Product.i18n.publication_status_published.where(stripe_checkout_mode: checkout_mode.first).present? %>
-          <%= link_to products_path(stripe_checkout_mode: checkout_mode.first), class: 'uppercase text-sm hover:font-bold active:bg-primary active:text-color-primary cursor-pointer border-gray-200 border-b px-6 py-2 uppercase' do %>
-            <%= I18n.t("menu.categories.checkout_mode.#{checkout_mode.first}") %>
+      <% if current_tenant.active_checkout_types_filter %>
+        <% Product.stripe_checkout_modes.each do |checkout_mode| %>
+          <% if Product.i18n.publication_status_published.where(stripe_checkout_mode: checkout_mode.first).present? %>
+            <%= link_to products_path(stripe_checkout_mode: checkout_mode.first), class: 'uppercase text-sm hover:font-bold active:bg-primary active:text-color-primary cursor-pointer border-gray-200 border-b px-6 py-2 uppercase' do %>
+              <%= I18n.t("menu.categories.checkout_mode.#{checkout_mode.first}") %>
+            <% end %>
           <% end %>
         <% end %>
       <% end %>
-    <% end %>
-    <% if skills.present? && current_tenant.active_skills_filter%>
-      <% skills.each do |skill| %>
-         <%= link_to skill_products_path(skill.slug), class: 'uppercase text-sm hover:font-bold active:bg-primary active:text-color-primary cursor-pointer border-gray-200 border-b px-6 py-2 uppercase' do %>
-           <%= I18n.t('menu.categories.courses_in') %> <%= skill.yunoo_name %>
-         <% end %>
-      <% end %>
-    <% end %>
-    <% if languages.count.positive? && current_tenant.active_languages_filter %>
-      <% languages.each do |language| %>
-        <%= link_to language_products_path(language), class: 'uppercase text-sm hover:font-bold active:bg-primary active:text-color-primary cursor-pointer border-gray-200 border-b px-6 py-2 uppercase' do%>
-          <%= I18n.t('menu.categories.courses_in') %> <span class="ml-2 flag-icon flag-icon-<%= language.associated_country_code.downcase %>"></span>
+      <% if skills.present? && current_tenant.active_skills_filter%>
+        <% skills.each do |skill| %>
+           <%= link_to skill_products_path(skill.slug), class: 'uppercase text-sm hover:font-bold active:bg-primary active:text-color-primary cursor-pointer border-gray-200 border-b px-6 py-2 uppercase' do %>
+             <%= I18n.t('menu.categories.courses_in') %> <%= skill.yunoo_name %>
+           <% end %>
         <% end %>
       <% end %>
-    <% end %>
+      <% if languages.count.positive? && current_tenant.active_languages_filter %>
+        <% languages.each do |language| %>
+          <%= link_to language_products_path(language), class: 'uppercase text-sm hover:font-bold active:bg-primary active:text-color-primary cursor-pointer border-gray-200 border-b px-6 py-2 uppercase' do%>
+            <%= I18n.t('menu.categories.courses_in') %> <span class="ml-2 flag-icon flag-icon-<%= language.associated_country_code.downcase %>"></span>
+          <% end %>
+        <% end %>
+      <% end %>
+    </div>
   </div>
   <% if current_tenant.available_languages.count > 1 %>
     <%= render 'shared/mobile_lang_switch' %>

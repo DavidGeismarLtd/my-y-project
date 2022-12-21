@@ -24,7 +24,6 @@ import ContentEditable from './contentEditable';
 import LazyLoad from "vanilla-lazyload";
 import 'controllers'
 require('./linkTargetBlankInRichText');
-require('./mobileMenu');
 require('./flash');
 require('./datalayer');
 

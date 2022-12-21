@@ -19,7 +19,7 @@
             </div>
           <% end %>
         </div>
-        <div id="toggle-mobile-menu" class="lg:hidden cursor-pointer">
+        <div data-controller='mobile-menu' data-action='click->mobile-menu#toggleMobileMenu' class="lg:hidden cursor-pointer">
           <i class="fas fa-bars text-2xl"></i>
         </div>
       </div>

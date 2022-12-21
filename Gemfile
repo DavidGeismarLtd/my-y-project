@@ -64,6 +64,7 @@ group :development, :test do
 end
 
 group :development do
+  gem 'rails-erd'
   gem 'listen', '~> 3.7.1'
   gem 'web-console', '~> 4.2.0'
   gem 'bullet', "~> 7.0.4"

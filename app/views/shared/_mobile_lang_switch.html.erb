@@ -1,12 +1,14 @@
-<div data-submenu-target='site-lang-mobile-menu' class="mobile-submenu-header text-xl h-12 border-gray-200 border-t border-b flex items-center justify-between cursor-pointer accordion-header" id='skills-mobile-menu-toggle'>
-  <%= I18n.t('menu.site_languages').capitalize %>
-</div>
-<div class="mobile-submenu flex flex-col text-black max-h-0 overflow-hidden transition-all duration-500 ease-out" id='site-lang-mobile-menu'>
-  <div class="flex flex-col items-center justify-center w-full">
-    <% current_tenant.global_config.languages.each do |language| %>
-      <%= link_to switch_locale_path(language, current_path: request.path), class: "block w-full active:bg-primary text-center" do %>
-        <span class="w-full block flag-icon flag-icon-<%= language.associated_country_code.downcase %>"></span>
+<div data-controller='accordion'>
+  <div data-action='click->accordion#expand' data-target='accordion.header' class="text-xl h-12 border-gray-200 border-t border-b flex items-center justify-between cursor-pointer accordion-header" id='skills-mobile-menu-toggle'>
+    <%= I18n.t('menu.site_languages').capitalize %>
+  </div>
+  <div data-target='accordion.expandable' class="flex flex-col text-black max-h-0 overflow-hidden transition-all duration-500 ease-out" id='site-lang-mobile-menu'>
+    <div class="flex flex-col items-center justify-center w-full">
+      <% current_tenant.global_config.languages.each do |language| %>
+        <%= link_to switch_locale_path(language, current_path: request.path), class: "block w-full active:bg-primary text-center" do %>
+          <span class="w-full block flag-icon flag-icon-<%= language.associated_country_code.downcase %>"></span>
+        <% end %>
       <% end %>
-    <% end %>
+    </div>
   </div>
 </div>
