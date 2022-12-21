@@ -90,7 +90,7 @@ module Organizations
     end
 
     def collaborator
-      @collaborator ||= User.find_or_initialize_by(email: raw_data['email']) do |collaborator|
+      @collaborator ||= Collaborator.find_or_initialize_by(email: raw_data['email']) do |collaborator|
         collaborator.assign_attributes(collaborator_params)
       end
     end

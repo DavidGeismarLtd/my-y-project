@@ -5,8 +5,8 @@ RSpec.describe Organizations::CreateCollaboratorService do
   let(:organization) do
     create(
       :organization,
-      create_collaborator_on_lms_from_import: create_collaborator_on_lms_from_import,
-      account: account
+      create_collaborator_on_lms_from_import:,
+      account:
     )
   end
   let(:raw_data) do
@@ -25,27 +25,39 @@ RSpec.describe Organizations::CreateCollaboratorService do
 
   def mock_register_collaborator_service
     allow(IndividualLearners::RegisterCollaboratorToLearningItemService).to receive(:call).with(
-      product_learning_items: product_learning_items,
-      payment_transaction_id: payment_transaction_id
+      product_learning_items:,
+      payment_transaction_id:
     ).and_return(nil)
   end
 
   context 'when collaborator already in organization' do
     let(:create_collaborator_on_lms_from_import) { false }
     let(:collaborator) do
-      create(:collaborator, email: 'dageismar@gmail.com', account: account)
+      create(:collaborator, email: 'dageismar@gmail.com', account:)
     end
     let!(:collaborator_organization) do
       create(
         :organizations_user,
         user: collaborator,
-        organization: organization
+        organization:
       )
     end
     it 'raises an error' do
       expect { subject }.to raise_error(Organizations::ExistingCollabatorError)
     end
   end
+
+  # context "when there's a preexisting customer with that email" do
+  #   let(:create_collaborator_on_lms_from_import) { false }
+  #   before do
+  #     customer = build(:user, :customer, email: 'dageismar@gmail.com')
+  #     customer.skip_admin_notification = true
+  #   end
+  #   it 'adds the customer to the organization and doesnt switch it to a collaborator' do
+  #     expect { subject }.to change { User.count }.by(0)
+  #     expect { subject }.to change { OrganizationsUser.count }.by(1)
+  #   end
+  # end
 
   context 'when collaborator does not exist' do
     context 'when create_collaborator_on_lms_from_import is false' do
@@ -74,7 +86,7 @@ RSpec.describe Organizations::CreateCollaboratorService do
     before do
       create(
         :collaborator,
-        account: account,
+        account:,
         email: 'dageismar@gmail.com'
       )
     end

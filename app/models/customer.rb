@@ -50,6 +50,8 @@
 #
 class Customer < User
   include Lms::User
+  attr_accessor :skip_admin_notification
+
   # callbacks
   after_create :skip_confirmation!, if: -> { !account.global_config&.send_customer_confirmation_email }
   after_create :notify_admin
@@ -73,6 +75,8 @@ class Customer < User
   end
 
   def notify_admin
+    return if skip_admin_notification
+
     AccountNotificationsMailer.with(
       customer: self
     ).new_customer.deliver
