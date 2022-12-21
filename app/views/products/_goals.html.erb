@@ -1,7 +1,7 @@
 <div class="w-full flex flex-wrap light-bg-primary p-4 rounded-md">
   <div class="bullets w-full pb-8 lg:pb-0">
     <h3 class="heading3 mb-6"><%= I18n.t('views.programs.show.goals') %></h3>
-    <div class="richtext">
+    <div class="richtext" data-controller='rich-text'>
       <%= sanitize product.goals %>
     </div>
   </div>
