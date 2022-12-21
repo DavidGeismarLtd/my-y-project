@@ -73,18 +73,7 @@
           <%= I18n.t('banner.training_teams') %> <%= link_to I18n.t('banner.organization_account'), new_organization_path, class: 'underline' %>
         </div>
       <% end %>
-      <% if flash[:success] %>
-        <div id="flash" class="bg-green-500 text-gray-200 p-8 w-full"><%= flash[:success] %></div>
-      <% end %>
-      <% if flash[:error] %>
-        <div id="flash" class="bg-red-500 text-gray-200 p-8 w-full"><%= flash[:error] %></div>
-      <% end %>
-      <% if flash[:notice] %>
-        <div id="flash" class="bg-blue-500 text-gray-200 p-8 w-full"><%= flash[:notice] %></div>
-      <% end %>
-      <% if flash[:alert] %>
-        <div id="flash" class="bg-red-500 text-gray-200 p-8 w-full"><%= flash[:alert] %></div>
-      <% end %>
+      <%= render 'shared/flash', flash: flash %>
       <%= yield %>
       <%= render 'shared/cookie_banner' unless cookies[:'_yunoo-cookie-preferences'] %>
       <%= render 'shared/footer' %>
