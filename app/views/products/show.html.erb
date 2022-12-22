@@ -32,14 +32,16 @@
          <%= render 'main_video', product: product %>
        </div>
     <% end %>
-    <% if product.goals.present? %>
-      <div class="md:mb-4">
-       <%= render 'goals', product: product%>
+    <% { goals: 'light-bg-primary', description: nil }.each do |content_method, klasses| %>
+      <div class="md:mb-4 <%= klasses %>">
+        <%= render(
+            TitleDescriptionComponent.new(
+              title: I18n.t("views.products.show.#{content_method}"),
+              description: product.send(content_method)
+            )
+          )%>
       </div>
     <% end %>
-    <div class="md:mb-4">
-     <%= render 'description', product: product %>
-    </div>
     <% if product.learning_item.author %>
       <div class="md:mb-4">
        <%= render 'trainer_description', author: product.learning_item.author  %>

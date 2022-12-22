@@ -3,9 +3,12 @@ import { definitionsFromContext } from "@hotwired/stimulus-webpack-helpers"
 import Reveal from 'stimulus-reveal-controller'
 import CheckboxSelectAll from 'stimulus-checkbox-select-all'
 import { Tabs } from "tailwindcss-stimulus-components"
+import ReadMore from 'stimulus-read-more'
 window.Stimulus = Application.start()
 window.Stimulus.register('tabs', Tabs)
 window.Stimulus.register('reveal', Reveal)
 window.Stimulus.register('checkbox-select-all', CheckboxSelectAll)
+window.Stimulus.register('read-more', ReadMore)
+
 const context = require.context('.', true, /_controller\.js$/)
 Stimulus.load(definitionsFromContext(context))
