@@ -32,6 +32,6 @@ class Testimonial < ApplicationRecord
   }
   # validations
   validates :human_id, presence: true
-  validates_length_of :content, maximum: 196, allow_blank: false
+  validates_length_of :content, maximum: 220, allow_blank: false
   validates_length_of :learner_title, maximum: 50, allow_blank: false
 end
