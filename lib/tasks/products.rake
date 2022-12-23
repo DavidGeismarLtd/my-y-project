@@ -10,6 +10,23 @@ namespace :products do
     end
   end
 
+  desc 'remove all blank divs from text in product descriptions and details'
+  task clean_up_rich_text: :environment do
+    # trick to load the class translations
+    Product.first.text_translations
+    Mobility::Backends::ActiveRecord::KeyValue::TextTranslation.where(
+      key: ["description", "bio", "goals", "prerequisites"]
+    ).each do |translation|
+      if translation.translatable
+        translation.value = translation.value&.gsub(/<div>\s*(<br>\s*)*<\/div>\z|<div>\s*<\/div>\z/, "")
+        translation.save!
+      else
+        translation.destroy
+      end
+    end
+  end
+
+
   desc 'migrate product sessions_selection_mode'
   task migrate_sessions_selection: :environment do
     Product.find_each do |product|
@@ -73,6 +90,7 @@ namespace :products do
     end
     puts("total published = #{@published_counter}")
   end
+
   desc 'migrate products to live mode'
   task migrate_stripe_payment_mode_to_live: :environment do
     Account.stripe_payment_mode_live.find_each do |account_live|

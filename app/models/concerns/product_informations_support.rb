@@ -1,5 +1,6 @@
 module ProductInformationsSupport
   extend ActiveSupport::Concern
+  RICH_TEXT_FIELDS = %i[description goals prerequisites]
   included do
     has_one_attached :course_program_pdf, dependent: :detach
     has_one_attached :image_cover, dependent: :detach
@@ -36,7 +37,19 @@ module ProductInformationsSupport
         record.send("publication_status_#{locale_to_validate}") == 'published'
       }
     )
+    # before_save do
+    #   sanitize_rich_text_fields
+    # end
   end
+
+  # def sanitize_rich_text_fields
+  #   RICH_TEXT_FIELDS.each do |rt_field|
+  #     if send(rt_field).changed?
+  #       send("#{rt_field}=", send(rt_field).gsub(/<div>\s*(<br>\s*)*<\/div>\z|<div>\s*<\/div>\z/, ""))
+  #       send("#{rt_field}=", sanitize(send(rt_field))
+  #     end
+  #   end
+  # end
 
   def youtube_main_video
     main_video if main_video&.include?('youtube')
