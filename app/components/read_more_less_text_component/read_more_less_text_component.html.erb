@@ -1,0 +1,18 @@
+<%= content_tag(
+  :div,
+  data: {
+    controller: 'read-more',
+    read_more_more_text_value: t('.read_more'),
+    read_more_less_text_value: t('.read_less')
+  }
+) do %>
+<div class="richtext" data-controller='rich-text' data-read-more-target="content">
+  <%= sanitize text.truncate(500, separator: ' ') %>
+</div>
+  <% if text.size > 500 %>
+    <%= button_tag t('.read_more'), class: 'bg-primary-as-text font-bold mt-2', data: { action: "read-more#toggle" } %>
+    <template data-read-more-target="full">
+      <%= sanitize text %>
+    </template>
+  <% end %>
+<% end %>
