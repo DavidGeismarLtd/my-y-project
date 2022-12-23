@@ -7,4 +7,8 @@ class ReadMoreLessTextComponent < ViewComponent::Base
     self.text = text
     super()
   end
+
+  def render?
+    text.present?
+  end
 end
