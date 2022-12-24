@@ -370,4 +370,36 @@ bundle exec rake app_options:add_enterprise_features\["cmacgm"\]
 # STRIPE CHECKOUT SESSION
 - stripe_checkout_session["amount_total"] includes discount and tax
 - stripe_checkout_session["amount_subtotal"] doesnt include discount
--
+
+# HISTORY
+## Merge commits over squash commits
+https://betterprogramming.pub/why-i-prefer-regular-merge-commits-over-squash-commits-cadd22cff02c
+## Use conventional commits
+Conventional commits are a structured way to write commit messages that make it easier to automatically generate a changelog, understand the history of a project, and improve the automation of various tasks. These commits follow a specific syntax and structure, which allows tools to understand the purpose of each commit and classify it accordingly.
+
+The structure of a conventional commit is as follows:
+
+Copy code
+<type>[optional scope]: <description>
+
+[optional body]
+
+[optional footer]
+The type field is used to describe the purpose of the commit. Some common types include:
+
+feat: a new feature
+fix: a bug fix
+docs: documentation changes
+style: changes that do not affect the meaning of the code (such as formatting or whitespace changes)
+refactor: changes that neither fix a bug nor add a new feature
+perf: changes that improve performance
+test: adding or updating tests
+The optional scope field is used to specify the part of the codebase that the commit affects. For example, you might use scope to specify a module, a file, or a specific function.
+
+The description field is a brief summary of the changes made in the commit. It should be written in imperative tense (e.g., "Fix bug" rather than "Fixed bug" or "Fixes bug") and should not end in a period.
+
+The optional body field is used to provide more detailed information about the commit. It should be separated from the description by a blank line and should be used to explain the motivation for the change and the approach taken to implement it.
+
+The optional footer field is used to reference related issues or pull requests. For example, you might use footer to say "Fixes #123" to indicate that the commit resolves issue number 123.
+
+Conventional commits can be used with a variety of tools, such as commitlint and conventional-changelog, to automatically generate changelogs, automate version bumps, and more. They can also be useful for teams that want to establish a consistent style for writing commit messages and for projects that want to make it easier for contributors to understand the project's history and contribute to it.
