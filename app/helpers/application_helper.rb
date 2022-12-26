@@ -13,7 +13,7 @@ module ApplicationHelper
 
   def default_image
     if current_tenant.app_logo.attached?
-      current_tenant.app_logo.service_url
+      current_tenant.app_logo.url
     else
       'https://res.cloudinary.com/dockcyr0z/image/upload/v1637518913/yunoo_logo_dpogwy.png'
     end

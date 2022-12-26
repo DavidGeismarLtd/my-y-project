@@ -3,7 +3,7 @@
     <ul role="list" class="border border-gray-200 rounded-md divide-y divide-gray-200">
       <% invoices.each do |invoice| %>
         <% if invoice.pdf_record.attached? %>
-          <%= link_to invoice.pdf_record.service_url do %>
+          <%= link_to invoice.pdf_record.url do %>
             <li class="pl-3 pr-4 py-3 flex items-center justify-between text-sm">
               <div class  ="w-0 flex-1 flex items-center">
                 <!-- Heroicon name: solid/paper-clip -->
