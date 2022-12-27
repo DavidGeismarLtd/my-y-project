@@ -29,7 +29,11 @@ class FilterProductsService < ApplicationService
 
   def call
     apply_filters_on_scope(
-      Product.published_in_current_locale,
+      Product.includes(
+        { program: :author },
+        { program: { author: [{ avatar_attachment: :blob }, :string_translations] } },
+        { program_learning_items_skills: :program_skills }
+      ).published_in_current_locale,
       params,
       PRODUCT_FILTERS
     ).ordered_by_language(I18n.locale)
