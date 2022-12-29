@@ -15,7 +15,7 @@ RSpec.describe CartCheckoutsController, type: :request do
     let(:user) { create(:user, account:) }
     before do
       sign_in user
-      allow_any_instance_of(ActionDispatch::Request).to receive(:session) { { cart_1: [] } }
+      allow_any_instance_of(ActionDispatch::Request).to receive(:session) { OpenStruct.new(cart_1: [], enabled?: true) }
     end
 
     context 'with no stripe error' do
