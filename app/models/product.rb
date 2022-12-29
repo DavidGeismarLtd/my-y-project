@@ -130,7 +130,7 @@ class Product < ApplicationRecord
     left_outer_joins(languages_products: :language).order(Arel.sql("languages.code = '#{lang}' DESC"))
   }
 
-  def self.all_associations
+  def self.show_page_associations
     [
       { image_cover_attachment: :blob },
       { program: {
@@ -144,6 +144,20 @@ class Product < ApplicationRecord
       :string_translations,
       :languages_products,
       :languages
+    ]
+  end
+
+  def self.index_page_associations
+    [
+      { image_cover_attachment: :blob },
+      { program: {
+        author: { avatar_attachment: :blob }
+      } },
+      { author: :string_translations },
+      { program: { skills: :string_translations } },
+      { group: { skills: :string_translations } },
+      :languages,
+      :string_translations
     ]
   end
 
