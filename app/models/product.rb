@@ -130,6 +130,23 @@ class Product < ApplicationRecord
     left_outer_joins(languages_products: :language).order(Arel.sql("languages.code = '#{lang}' DESC"))
   }
 
+  def self.all_associations
+    [
+      { image_cover_attachment: :blob },
+      { program: {
+        author: { avatar_attachment: :blob }
+      } },
+      { author: :string_translations },
+      { program_skills: :string_translations },
+      { group_skills: :string_translations },
+      :learning_item,
+      :image_cover_attachment,
+      :string_translations,
+      :languages_products,
+      :languages
+    ]
+  end
+
   def learning_item_global_id
     case learning_item_type
     when 'Program', 'Path'

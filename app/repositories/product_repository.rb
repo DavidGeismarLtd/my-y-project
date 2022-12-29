@@ -6,20 +6,6 @@ module ProductRepository
     scope :published_in_current_locale, lambda {
       i18n
         .publication_status_published
-        .includes([
-                    { image_cover_attachment: :blob },
-                    { program: {
-                      author: { avatar_attachment: :blob }
-                    } },
-                    { author: :string_translations },
-                    { program_skills: :string_translations },
-                    { group_skills: :string_translations },
-                    :learning_item,
-                    :image_cover_attachment,
-                    :string_translations,
-                    :languages_products,
-                    :languages
-                  ])
         .where.not(learning_item_type: 'Session')
     }
 

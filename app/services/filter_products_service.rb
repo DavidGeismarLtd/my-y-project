@@ -32,7 +32,8 @@ class FilterProductsService < ApplicationService
       Product.includes(
         { program: :author },
         { program: { author: [{ avatar_attachment: :blob }, :string_translations] } },
-        { program_learning_items_skills: :program_skills }
+        :program_skills,
+        :group_skills
       ).published_in_current_locale,
       params,
       PRODUCT_FILTERS
