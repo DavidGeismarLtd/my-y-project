@@ -24,7 +24,7 @@ RSpec.describe PdfCreationService do
     end
     before do
       allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
-      PdfCreationService.call(invoice, 'invoices/show.html.erb')
+      PdfCreationService.call(invoice, 'invoices/show')
     end
 
     it 'creates a pdf and attaches it to the invoice' do

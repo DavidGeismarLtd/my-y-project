@@ -22,8 +22,8 @@ class InvoiceCreationService < ApplicationService
     create_invoice
     create_invoice_items
     MoneyRails.default_currency = shop&.currency || 'EUR'
-    PdfCreationService.call(invoice, 'invoices/show.html.erb')
-    OrderFulfillmentMailer.with(invoice: invoice).confirm.deliver
+    PdfCreationService.call(invoice, 'invoices/show')
+    OrderFulfillmentMailer.with(invoice:).confirm.deliver
   end
 
   private
@@ -65,7 +65,7 @@ class InvoiceCreationService < ApplicationService
       to_line_1: stripe_customer['address']['line1'],
       to_line_2: stripe_customer['address']['line2'],
       to_postal_code: stripe_customer['address']['postal_code'],
-      to_tax_number: to_tax_number,
+      to_tax_number:,
       total_without_tax_cents: payment_transaction.total_without_tax_cents,
       total_with_tax_cents: payment_transaction.total_with_tax_cents,
       total_tax_cents: payment_transaction.total_tax_cents,

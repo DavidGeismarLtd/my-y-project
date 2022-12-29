@@ -93,6 +93,10 @@ class Product < ApplicationRecord
                                              where(visible: true)
                                            }, through: :program, source: :learning_items_skills
   has_many :program_skills, through: :program_learning_items_skills, source: :skill
+
+  has_many :path_learning_items_skills, -> { where(visible: true) }, through: :path, source: :learning_items_skills
+  has_many :path_skills, through: :path_learning_items_skills, source: :skill
+
   has_many :group_learning_items_skills, -> { where(visible: true) }, through: :group, source: :learning_items_skills
   has_many :group_skills, through: :group_learning_items_skills, source: :skill
   has_many :path_skills, through: :path_learning_items_skills, source: :skill
@@ -137,13 +141,12 @@ class Product < ApplicationRecord
         author: { avatar_attachment: :blob }
       } },
       { author: :string_translations },
-      { program_skills: :string_translations },
-      { group_skills: :string_translations },
-      :learning_item,
-      :image_cover_attachment,
+      { program: { skills: :string_translations } },
+      { group: { skills: :string_translations } },
+      { path: { skills: :string_translations } },
+      :languages,
       :string_translations,
-      :languages_products,
-      :languages
+      :learning_item
     ]
   end
 
@@ -156,6 +159,7 @@ class Product < ApplicationRecord
       { author: :string_translations },
       { program: { skills: :string_translations } },
       { group: { skills: :string_translations } },
+      { path: { skills: :string_translations } },
       :languages,
       :string_translations
     ]

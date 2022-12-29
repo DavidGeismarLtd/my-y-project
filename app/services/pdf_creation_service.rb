@@ -42,7 +42,7 @@ class PdfCreationService < ApplicationService
       pdf: "File No. #{file.number}",
       page_size: 'A4',
       template: template_path,
-      layout: 'pdf.html',
+      layout: 'layouts/pdf',
       orientation: 'Portrait',
       lowquality: true,
       formats: :html,
@@ -50,7 +50,7 @@ class PdfCreationService < ApplicationService
       zoom: 1,
       dpi: 75,
       locals: {
-        file: file
+        file:
       }
     }
   end
