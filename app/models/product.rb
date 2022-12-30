@@ -137,10 +137,14 @@ class Product < ApplicationRecord
   def self.show_page_associations
     [
       { image_cover_attachment: :blob },
-      { program: {
-        author: { avatar_attachment: :blob }
-      } },
-      { author: :string_translations },
+      {
+        program: {
+          author: [
+            { avatar_attachment: :blob },
+            :string_translations
+          ]
+        }
+      },
       { program: { skills: :string_translations } },
       { group: { skills: :string_translations } },
       { path: { skills: :string_translations } },
@@ -153,10 +157,14 @@ class Product < ApplicationRecord
   def self.index_page_associations
     [
       { image_cover_attachment: :blob },
-      { program: {
-        author: { avatar_attachment: :blob }
-      } },
-      { author: :string_translations },
+      {
+        program: {
+          author: [
+            { avatar_attachment: :blob },
+            :string_translations
+          ]
+        }
+      },
       { program: { skills: :string_translations } },
       { group: { skills: :string_translations } },
       { path: { skills: :string_translations } },

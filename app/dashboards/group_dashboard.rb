@@ -9,6 +9,7 @@ class GroupDashboard < Administrate::BaseDashboard
   # Each different type represents an Administrate::Field object,
   # which determines how the attribute is displayed
   # on pages throughout the dashboard.
+  # TODO search breaks on name -> need to add it as a proper field
   ATTRIBUTE_TYPES = {
     name: Field::String,
     skills: Field::HasMany,
