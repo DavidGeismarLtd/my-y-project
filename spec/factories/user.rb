@@ -9,6 +9,7 @@ FactoryBot.define do
     password { '123456' }
     password_confirmation { '123456' }
     type { 'Customer' }
+    skip_password_validation { true }
     trait :with_registrations do
       registrations { build_list :registration, 3 }
     end

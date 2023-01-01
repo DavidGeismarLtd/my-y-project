@@ -2,7 +2,7 @@ require 'rails_helper'
 
 RSpec.describe LmsUserCreationService do
   describe '.call' do
-    let(:account) { create(:account, :with_global_config) }
+    let(:account) { create(:account, :with_global_config, name: 'prestashop') }
     let(:shop) { create(:shop, account:) }
     let(:customer) { create(:user, :customer, learning_360_id:, account:) }
     let(:locale) { :en }
@@ -17,6 +17,7 @@ RSpec.describe LmsUserCreationService do
       )
     end
     before do
+      allow(CustomActions::OnLmsUserCreation::Prestashop).to receive(:call).and_return(nil)
       allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
       allow_any_instance_of(Customer).to receive(:find_or_create_on_360).and_return(nil)
     end
@@ -64,6 +65,18 @@ RSpec.describe LmsUserCreationService do
           )
           subject
         end
+      end
+    end
+
+    context 'some specific actions should be performed for some account' do
+      let(:learning_360_id) { nil }
+      let(:groups) { [] }
+      it 'should call specific class for account actions' do
+        expect(CustomActions::OnLmsUserCreation::Prestashop).to receive(:call).with(
+          payment_transaction: nil,
+          user: customer
+        )
+        subject
       end
     end
   end

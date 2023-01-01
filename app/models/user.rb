@@ -67,6 +67,7 @@ class User < ApplicationRecord
   # associations
   has_one_attached :avatar, dependent: :detach
   has_many :organizations_users
+  has_many :organizations, through: :organizations_users
   has_many :registrations, dependent: :destroy
   has_many :import_jobs, dependent: :destroy
   has_many :tickets, dependent: :destroy
