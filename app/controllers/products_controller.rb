@@ -1,7 +1,7 @@
 class ProductsController < ApplicationController
   include DatalayerSupport
   include CartSupport
-  helper_method :product, :products
+  helper_method :product, :products, :categories
   skip_before_action :authenticate_user!, only: %i[show index filter_products]
   before_action :set_ticket, only: [:show]
 
@@ -44,6 +44,10 @@ class ProductsController < ApplicationController
                                     :languages,
                                     :frequently_asked_questions
                                   ]).find(params[:id]).decorate
+  end
+
+  def categories
+    @categories ||= Category.joins(:products)
   end
 
   def page

@@ -1,6 +1,18 @@
 <% if products.present?%>
   <div class="min-h-24 container mx-auto px-1 md:px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-     <%= render ProductComponent.with_collection(products) %>
+    <% if params[:order_by] == 'category' %>
+      <% categories.each do |category| %>
+        <h3><%= category.name %> </h3>
+        <%= render SwiperComponent.new do |c| %>
+          <% category.products.each do |product| %>
+            <% c.with_slide do %>
+             <%= render ProductComponent.new(product:) %>
+           <% end %>
+         <% end %>
+      <% end %>
+    <% else %>
+      <%= render ProductComponent.with_collection(products) %>
+    <% end %>
   </div>
 <% else %>
   <%= render 'no_products_available' %>

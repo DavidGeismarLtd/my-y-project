@@ -11,6 +11,8 @@ class ProductDashboard < Administrate::BaseDashboard
   # which determines how the attribute is displayed
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
+    categories_products: Field::HasMany,
+    categories: Field::HasMany,
     # cannot be made searchable ...
     learning_item: Field::Polymorphic.with_options(
       classes: [Program, Group, Path],
@@ -109,6 +111,7 @@ class ProductDashboard < Administrate::BaseDashboard
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
+    categories_products
     image_cover
     course_program_pdf
     funding
@@ -158,6 +161,7 @@ class ProductDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
+    categories
     learning_item
     sessions_selection_mode
     sessions
