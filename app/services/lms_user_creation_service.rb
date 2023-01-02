@@ -15,13 +15,18 @@ class LmsUserCreationService < ApplicationService
     return if user.learning_360_id
 
     user.find_or_create_on_360(user_attributes)
-
-    return unless CustomActions::OnLmsUserCreation.const_defined?(account.name.classify)
-
-    CustomActions::OnLmsUserCreation.const_get(account.name.classify).call(user:, payment_transaction:)
+    perform_custom_account_actions
   end
 
   private
+
+  def perform_custom_account_actions
+    return unless CustomActions::OnLmsUserCreation.const_defined?(account.name.classify)
+
+    CustomActions::OnLmsUserCreation.const_get(account.name.classify).call(user:, payment_transaction:)
+  rescue StandardError => e
+    Sentry.capture_exception(e)
+  end
 
   def user_attributes
     {

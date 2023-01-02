@@ -79,5 +79,17 @@ RSpec.describe LmsUserCreationService do
         subject
       end
     end
+
+    context 'even if specific account action raise it doesnt break the app but just notify sentry' do
+      let(:learning_360_id) { nil }
+      let(:groups) { [] }
+      before do
+        allow(CustomActions::OnLmsUserCreation::Prestashop).to receive(:call).and_raise('boom')
+      end
+      it 'should call specific class for account actions' do
+        expect(Sentry).to receive(:capture_exception)
+        subject
+      end
+    end
   end
 end
