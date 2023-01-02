@@ -25,7 +25,7 @@ module IndividualLearners
 
     def call
       LmsUserCreationService.call(
-        user:,
+        user: customer,
         groups:,
         locale:,
         payment_transaction:

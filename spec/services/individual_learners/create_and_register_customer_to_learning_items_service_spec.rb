@@ -69,6 +69,7 @@ RSpec.describe IndividualLearners::CreateAndRegisterCustomerToLearningItemsServi
 
   def mock_lms_user_registration_service
     allow(LmsUserCreationService).to receive(:call).with(
+      payment_transaction:,
       user: customer,
       locale: 'fr',
       groups: []
@@ -84,6 +85,7 @@ RSpec.describe IndividualLearners::CreateAndRegisterCustomerToLearningItemsServi
 
   it 'calls LmsUserCreationService' do
     expect(LmsUserCreationService).to receive(:call).with(
+      payment_transaction:,
       user: customer,
       locale: 'fr',
       groups: []
