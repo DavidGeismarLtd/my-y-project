@@ -22,7 +22,6 @@ module Organizations
     end
 
     def call
-      binding.pry
       products_learning_items.each do |product_learning_item|
         quantity = product_learning_item[:quantity].blank? ? 1 : product_learning_item[:quantity]
         create_organization_credits(
@@ -53,7 +52,7 @@ module Organizations
       {
         account_id: organization_owner.account.id,
         user_id: organization_owner.id,
-        product_id: product_id,
+        product_id:,
         payment_transaction_id: payment_transaction.id,
         organization_id: organization_owner.organization.id,
         created_at: Time.now,
