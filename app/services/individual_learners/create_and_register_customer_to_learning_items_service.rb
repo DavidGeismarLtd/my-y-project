@@ -25,14 +25,15 @@ module IndividualLearners
 
     def call
       LmsUserCreationService.call(
-        user: customer,
-        groups: groups,
-        locale: locale
+        user:,
+        groups:,
+        locale:,
+        payment_transaction:
       )
       RegisterCustomerToLearningItemsService.call(
-        customer: customer,
-        products_learning_items: products_learning_items,
-        payment_transaction: payment_transaction
+        customer:,
+        products_learning_items:,
+        payment_transaction:
       )
     end
 

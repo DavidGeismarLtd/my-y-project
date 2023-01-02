@@ -25,12 +25,12 @@ FactoryBot.define do
     shipping_rate { nil }
     total_details { { 'amount_tax' => 0, 'amount_discount' => 9261, 'amount_shipping' => 0 } }
     customer_email { nil }
-    payment_intent { build(:stripe_payment_intent) }
+    payment_intent { build(:stripe_payment_intent).to_h.as_json }
     payment_status { 'paid' }
     recovered_from { nil }
     amount_subtotal { 26_000 }
     after_expiration { nil }
-    customer_details { build(:stripe_customer_details) }
+    customer_details { build(:stripe_customer_details).to_h.as_json }
     shipping_options { [] }
     customer_creation { nil }
     tax_id_collection { { 'enabled' => true } }
