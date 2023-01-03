@@ -9,7 +9,7 @@ module CustomActions
       end
 
       def call
-        user.add_custom_fields_on_lms(custom_fields_request_params) if custom_fields_request_params.present?
+        user.add_custom_fields_on_lms(values: custom_fields_request_params) if custom_fields_request_params.present?
       end
 
       private
