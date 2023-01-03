@@ -21,7 +21,7 @@ class LmsUserCreationService < ApplicationService
   private
 
   def perform_custom_account_actions
-    return unless CustomActions::OnLmsUserCreation.const_defined?(account.name.classify)
+    return unless CustomActions::OnLmsUserCreation.const_defined?(account.name.underscore.classify)
 
     CustomActions::OnLmsUserCreation.const_get(account.name.classify).call(user:, payment_transaction:)
   rescue StandardError => e
