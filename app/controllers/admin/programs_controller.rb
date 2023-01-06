@@ -10,28 +10,6 @@ module Admin
     # Override this if you have certain roles that require a subset
     # this will be used to set the records shown on the `index` action.
     #
-
-    def index
-      authorize_resource(resource_class)
-      search_term = params[:search].to_s.strip
-      resources = if search_term.present?
-                    scoped_resource_on_search_term(search_term)
-                  else
-                    scoped_resource
-                  end
-      resources = apply_collection_includes(resources)
-      resources = order.apply(resources)
-      resources = resources.page(params[:_page]).per(records_per_page)
-      page = Administrate::Page::Collection.new(dashboard, order: order)
-
-      render locals: {
-        resources: resources,
-        search_term: search_term,
-        page: page,
-        show_search_bar: show_search_bar?
-      }
-    end
-
     # Override `resource_params` if you want to transform the submitted
     # data before it's persisted. For example, the following would turn all
     # empty values into nil values. It uses other APIs such as `resource_class`
@@ -46,26 +24,6 @@ module Admin
     #   valid_actions = lms_test_account? ? %w[new] : %w[new destroy]
     #   valid_actions.exclude?(name.to_s) && super
     # end
-
-    # TODO: should be searchable on search_term
-    def scoped_resource_on_search_term(search_term)
-      programs = scoped_resource.joins(:author)
-      programs.where(
-        ['authors.email ILIKE ?', "%#{search_term}%"]
-      ).or(
-        programs.where(
-          ['authors.first_name ILIKE ?', "%#{search_term}%"]
-        )
-      ).or(
-        programs.where(
-          ['authors.last_name ILIKE ?', "%#{search_term}%"]
-        )
-      ).or(
-        programs.where('lms_data ->> :key ILIKE :value',
-                       key: 'name', value: "%#{search_term}%")
-      )
-    end
-
     def setup_redirection
       params[:after_action_redirect] =
         admin_program_path(id: params[:id], translation_locale: params[:translation_locale])

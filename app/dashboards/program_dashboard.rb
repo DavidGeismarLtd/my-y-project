@@ -17,7 +17,7 @@ class ProgramDashboard < Administrate::BaseDashboard
     courses_programs: Field::HasMany,
     learning_items_skills: Field::HasMany,
     future_end_date_sessions: Field::HasMany.with_options(sort_by: :id, class_name: 'Session'),
-    lms_name: Field::String.with_options(searchable: false),
+    lms_name: Field::String,
     duration_in_hours: Field::Number,
     duration_in_minutes: Field::Number,
     created_at: Field::DateTime,
