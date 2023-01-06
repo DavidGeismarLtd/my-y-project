@@ -1,0 +1,5 @@
+<div class="relative border-t p-4 flex cursor-pointer focus:outline-none justify-evenly">
+  <div class="inline"><i class="fas fa-chart-line"></i> <%= I18n.t("views.registration_details.progress") %> : <%= @user_stats['progress'] %></div>
+  <div><i class="fas fa-user-clock"></i><%= I18n.t("views.registration_details.global_time") %> : <%= @user_stats['globalTime'] %></div>
+  <div><i class="fas fa-certificate"></i><%= I18n.t("views.registration_details.certifications") %> : <%= @user_stats['certifications'].join(' - ') %></div>
+</div>
