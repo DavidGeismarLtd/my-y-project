@@ -1,4 +1,4 @@
-class BaseAccountManagerPolicy
+class BaseAccountManagerPolicy < ApplicationPolicy
   include PolicySupport
   attr_reader :user, :record
 

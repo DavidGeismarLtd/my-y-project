@@ -1,0 +1,2 @@
+class CategoriesProductPolicy < BaseAccountManagerPolicy
+end

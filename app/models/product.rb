@@ -74,8 +74,8 @@ class Product < ApplicationRecord
   has_many :products_path_sessions, dependent: :destroy
   has_many :path_sessions, through: :products_path_sessions
   has_many :products_sessions, dependent: :destroy
-  has_many :products_categories, dependent: :destroy
-  has_many :categories, through: :products_categories
+  has_many :categories_products, dependent: :destroy
+  has_many :categories, through: :categories_products
   has_many :sessions, through: :products_sessions
   has_many :invoice_items, dependent: :nullify
   has_many :frequently_asked_questions_products, dependent: :destroy
