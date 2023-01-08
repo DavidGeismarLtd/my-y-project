@@ -47,7 +47,7 @@ class ProductsController < ApplicationController
   end
 
   def categories
-    @categories ||= Category.joins(:products)
+    @categories ||= Category.joins(:products).uniq
   end
 
   def page
