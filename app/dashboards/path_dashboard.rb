@@ -12,7 +12,7 @@ class PathDashboard < Administrate::BaseDashboard
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
     id: Field::Number,
-    lms_name: Field::String.with_options(searchable: false),
+    lms_name: Field::String.with_options(searchable: true),
     author: Field::BelongsTo.with_options(
       searchable: true,
       searchable_field: :email

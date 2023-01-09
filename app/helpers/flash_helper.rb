@@ -8,7 +8,7 @@ module FlashHelper
     when :notice
       'bg-blue-500'
     when :alert
-      'bg-orange-500'
+      'bg-red-500'
     end
   end
 end
