@@ -80,14 +80,18 @@ class Product < ApplicationRecord
   has_many :organization_credits, dependent: :destroy
   has_many :testimonials, through: :products_testimonials
   has_one :author, through: :program
-  # handles many to many recommandations
+  # START this should probably be refactored
+  has_many :path_learning_items_skills, lambda {
+    where(visible: true)
+  }, through: :path, source: :learning_items_skills
   has_many :program_learning_items_skills, lambda {
                                              where(visible: true)
                                            }, through: :program, source: :learning_items_skills
-  # has_many :path_skills, through:
   has_many :program_skills, through: :program_learning_items_skills, source: :skill
   has_many :group_learning_items_skills, -> { where(visible: true) }, through: :group, source: :learning_items_skills
   has_many :group_skills, through: :group_learning_items_skills, source: :skill
+  has_many :path_skills, through: :path_learning_items_skills, source: :skill
+  # END into the skillable module ?
   has_many :recommendable_products_recommended_products, foreign_key: :recommendable_product_id
   has_many :recommended_products, through: :recommendable_products_recommended_products
   enum stripe_checkout_mode: { payment: 'payment', subscription: 'subscription', free: 'free' },
@@ -147,6 +151,8 @@ class Product < ApplicationRecord
     return group_skills if learning_item.is_a?(Group)
 
     return program_skills if learning_item.is_a?(Program)
+
+    return path_skills if learning_item.is_a?(Path)
 
     []
     # return path_skills if learning_item.is_a?(Path)
