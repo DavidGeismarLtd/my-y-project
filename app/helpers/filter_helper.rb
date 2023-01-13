@@ -8,18 +8,18 @@ module FilterHelper
     }
   end
 
-  def filter_active_klass(filter, filter_ids)
-    return '' unless filter_ids.present?
+  def should_display_filter_menu?(filter_param)
+    params["#{filter_param}_ids"].present?
+  end
 
-    if filter.respond_to?(:slug)
-      return filter_ids.include?(filter.slug) ? 'active' : ''
-    end
+  def filter_checked?(filter, filter_ids)
+    return false unless filter_ids.present?
 
-    if filter.respond_to?(:id)
-      return filter_ids.include?(filter.id.to_s) ? 'active' : ''
-    end
+    return filter_ids.include?(filter.slug) if filter.respond_to?(:slug)
 
-    filter_ids.include?(filter) ? 'active' : ''
+    return filter_ids.include?(filter.id.to_s) if filter.respond_to?(:id)
+
+    filter_ids.include?(filter)
   end
 
   def filters_present?

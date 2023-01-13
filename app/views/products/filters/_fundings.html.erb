@@ -1,15 +1,8 @@
 <% Product.fundings.each do |funding| %>
-  <%= content_tag(
-    :div,
-    funding.first.upcase,
-    data: {
-      action: 'click->filter-products#filter',
-      target: 'filter-products.filter',
-      value: funding.first,
-      slug: funding.first,
-      param: 'funding',
-      id: funding.first,
-    },
-    class: "#{filter_active_klass(funding.first, params[:funding_ids])} filter bg-gray-100 cursor-pointer text-center rounded-full py-1 px-3 font-medium btn-primary bg-white text-black mb-2"
-  ) if Product.i18n.publication_status_published.where(funding: funding).present? %>
+  <% if Product.i18n.publication_status_published.where(funding: funding).present? %>
+   <div class="flex items-center">
+      <%= check_box_tag "funding_ids[]", funding.first.upcase, filter_checked?(funding.first, params[:funding_ids]), class: "h-4 w-4 rounded border-gray-300 bg-primary-as-text focus:bg-primary-as-text" %>
+      <label class="ml-3 text-sm text-gray-600"><%= funding.first %></label>
+    </div>
+  <% end %>
 <% end %>

@@ -1,39 +1,6 @@
 <% if products.present?%>
-  <div class="min-h-24 container mx-auto px-1 md:px-4 gap-4">
-    <% if params[:order_by] == 'category' %>
-        <div data-controller="tabs" data-tabs-active-tab="-mb-px border-l border-t border-r rounded-t">
-          <ul class="list-reset flex border-b relative">
-            <% categories.each do |category| %>
-              <li class="-mb-px mr-1 z-50" data-tabs-target="tab" data-action="click->tabs#change">
-                <a class="bg-white inline-block py-2 px-4 bg-primary-as-text hover:text-blue-700 font-semibold no-underline" href="#"><%= category.name %></a>
-              </li>
-            <% end%>
-          </ul>
-
-          <div class="hidden py-4 px-4 border-l border-b border-r" data-tabs-target="panel">
-            <%= render SwiperComponent.new(swiper_responsive_slides_per_view: "1/2/3/3/3") do |c| %>
-              <% categories[0].products.each do |product| %>
-                <% c.with_slide do %>
-                <%= render ProductComponent.new(product:) %>
-              <% end %>
-              <% end %>
-            <% end %>
-          </div>
-
-          <div class="hidden py-4 px-4 border-l border-b border-r" data-tabs-target="panel">
-            <%= render SwiperComponent.new(swiper_responsive_slides_per_view: "1/2/3/3/3") do |c| %>
-              <% categories[1].products.each do |product| %>
-                <% c.with_slide do %>
-                <%= render ProductComponent.new(product:) %>
-              <% end %>
-              <% end %>
-            <% end %>
-          </div>
-
-        </div>
-    <% else %>
-      <%= render ProductComponent.with_collection(products) %>
-    <% end %>
+  <div class="min-h-24 container mx-auto px-1 md:px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+     <%= render ProductComponent.with_collection(products) %>
   </div>
 <% else %>
   <%= render 'no_products_available' %>

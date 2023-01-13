@@ -2,17 +2,16 @@ import { Controller } from '@hotwired/stimulus';
 import LazyLoad from "vanilla-lazyload";
 const queryString = require('query-string');
 export default class extends Controller {
-  static targets = ["filter", "collection", "loaderContainer"]
+  static targets = ["form", "filter", "collection", "loaderContainer"]
   static values = {
     baseUrl: String
   }
 
   filter(event){
+    event.preventDefault()
     if (this.loaderContainerTarget){ this._insertLoader() }
-    let cache = this._filterCache();
-    this._handleCache(event.currentTarget, cache)
-    let path = `?${queryString.stringify(cache, { arrayFormat: 'bracket' })}`
-    window.history.pushState({}, '', path);
+   
+    window.history.pushState({}, '', this._formUrl());
     this._fetchFilteredProducts()
       .then(response => response.text())
       .then(data => {
@@ -31,58 +30,34 @@ export default class extends Controller {
       `
     );
   }
-  _buildQueryParams(){
-    const activeFilters = this.filterTargets.filter((filter) => filter.classList.contains('active'))
-  }
+
   _removeLoader(){
     this.loaderContainerTarget.classList.remove('h-screen', 'overflow-hidden')
     document.getElementById('body-filter').remove()
   }
 
   _fetchFilteredProducts(){
-    return fetch(
-      this._buildPath(),
-      { headers: {"X-Requested-With": "XMLHttpRequest" } }
-    )
+    return fetch(this._formUrl() , {
+      method: this.formTarget.method,
+      headers: {
+        "X-Requested-With": "XMLHttpRequest",
+        'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').content
+      }
+    })
   }
 
-  _buildPath(){
-    return `${this.baseUrlValue}?${queryString.stringify(this._filterCache(), { arrayFormat: 'bracket' })}`
+  _formUrl(){
+    const formData = new FormData(this.formTarget)
+    const params = new URLSearchParams();
+    for (const [key, value] of formData) {
+        params.append(key, value);
+    }
+    return this.formTarget.action + '?' + params.toString();
   }
 
   _handleHtmlResponse(data) {
     window.scrollTo(0,0);
     this.collectionTarget.innerHTML = data
     new LazyLoad({});
-  }
-
-  _filterCache(){
-    return queryString.parse(location.search, { arrayFormat: 'bracket' });
-  }
-
-  _handleCache(filter, cache){
-    if (filter.classList.contains('active')) {
-      this._removeFilterFromCache(filter, cache)
-    } else {
-      this._addFilterToCache(filter, cache)
-    }
-  }
-
-  _addFilterToCache(filter, cache){
-    if (cache[`${filter.getAttribute('data-param')}_ids`]) {
-      cache[`${filter.getAttribute('data-param')}_ids`].push(filter.getAttribute('data-slug'))
-    } else {
-      cache[`${filter.getAttribute('data-param')}_ids`] = [filter.getAttribute('data-slug')]
-    }
-    filter.classList.add('active')
-  }
-
-  _removeFilterFromCache(filter, cache){
-    let cachedCategory = cache[`${filter.getAttribute('data-param')}_ids`]
-    const index = cachedCategory.indexOf(filter.getAttribute('data-slug'));
-    if (index > -1) {
-      cachedCategory.splice(index, 1);
-    }
-    filter.classList.remove('active')
   }
 }

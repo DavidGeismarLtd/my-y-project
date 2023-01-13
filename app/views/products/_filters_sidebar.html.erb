@@ -1,18 +1,33 @@
-<div class="hidden lg:col-span-1 lg:flex lg:flex-col lg:px-12 lg:py-8 lg:shadow-lg">
-  <div class="sticky top-0">
-    <% filters_config.each do |filter_param, display_condition| %>
-        <% if display_condition %>
-          <div class="border-b border-gray-200 text-center">
-            <div class='text-xl font-bold pb-2'>
-              <%= I18n.t("views.products.index.filter_by_#{filter_param}") %>
-            </div>
+
+  <!-- Filters -->
+<%= form_with url: products_path, remote: true, method: :get, class: "hidden lg:block shadow-lg px-6", data: { target: "filter-products.form", action: "change->filter-products#filter" } do %>
+  <h3 class="sr-only">Categories</h3>
+  <% filters_config.each do |filter_param, display_condition| %>
+    <% if display_condition %>
+      <div class="border-b border-gray-200 py-6" data-controller='reveal' data-reveal-hidden-class='hidden'>
+        <h3 class="-my-3 flow-root">
+          <!-- Expand/collapse section button -->
+          <button data-action="click->reveal#toggle" type="button" class="flex w-full items-center justify-between bg-white py-3 text-sm text-gray-400 hover:text-gray-500" aria-controls="filter-section-0" aria-expanded="false">
+            <span class="font-medium text-gray-900"><%= I18n.t("views.products.index.filter_by_#{filter_param}") %></span>
+            <span class="ml-6 flex items-center">
+              <!--
+                Expand icon, show/hide based on section open state.
+
+                Heroicon name: mini/plus
+              -->
+              <svg  class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M10.75 4.75a.75.75 0 00-1.5 0v4.5h-4.5a.75.75 0 000 1.5h4.5v4.5a.75.75 0 001.5 0v-4.5h4.5a.75.75 0 000-1.5h-4.5v-4.5z" />
+              </svg>
+            </span>
+          </button>
+        </h3>
+        <!-- Filter section, show/hide based on section state. -->
+         <div class="pt-6 <%= should_display_filter_menu?(filter_param) ? '' : 'hidden' %>" id="filter-section-<%= filter_param %>" data-reveal-target="item">
+          <div class="space-y-4">
+             <%= render "products/filters/#{filter_param.to_s.pluralize}" %>
           </div>
-          <div class="max-h-96 overflow-y-auto mt-2">
-            <div class="flex flex-col">
-              <%= render "products/filters/#{filter_param.to_s.pluralize}" %>
-            </div>
-          </div>
-        <% end %>
+        </div>
+      </div>
     <% end %>
-  </div>
-</div>
+  <% end %>
+<% end %>

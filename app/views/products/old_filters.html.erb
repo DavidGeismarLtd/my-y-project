@@ -1,0 +1,18 @@
+<div class="hidden lg:col-span-1 lg:flex lg:flex-col lg:px-12 lg:py-8 lg:shadow-lg">
+  <div class="sticky top-0">
+    <% filters_config.each do |filter_param, display_condition| %>
+        <% if display_condition %>
+          <div class="border-b border-gray-200 text-center">
+            <div class='text-xl font-bold pb-2'>
+              <%= I18n.t("views.products.index.filter_by_#{filter_param}") %>
+            </div>
+          </div>
+          <div class="max-h-96 overflow-y-auto mt-2">
+            <div class="flex flex-col">
+              <%= render "products/filters/#{filter_param.to_s.pluralize}" %>
+            </div>
+          </div>
+        <% end %>
+    <% end %>
+  </div>
+</div>
