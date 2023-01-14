@@ -43,14 +43,6 @@ class Group < ApplicationRecord
     true
   end
 
-  def duration_in_hours
-    0
-  end
-
-  def duration_in_minutes
-    0
-  end
-
   def author
     nil
   end

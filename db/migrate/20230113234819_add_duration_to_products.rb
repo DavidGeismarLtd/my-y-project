@@ -10,5 +10,7 @@ class AddDurationToProducts < ActiveRecord::Migration[6.1]
         )
       end
     end
+    Course.where(duration_in_hours: nil).update_all(duration_in_hours: 0)
+    Course.where(duration_in_minutes: nil).update_all(duration_in_minutes: 0)
   end
 end

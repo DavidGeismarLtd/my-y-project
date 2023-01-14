@@ -35,9 +35,6 @@ class Program < ApplicationRecord
   has_many :courses_programs, dependent: :destroy
   has_many :courses, through: :courses_programs
   # has_many :visible_courses, ->(program) { Course.joins(:courses_programs).where(courses_programs: { visible: true, program_id: program.id }).distinct }, class_name: 'Course'
-  validates_numericality_of :duration_in_hours, greater_than_or_equal_to: 0, allow_blank: true
-  validates_numericality_of :duration_in_minutes, greater_than_or_equal_to: 0, less_than_or_equal_to: 60,
-                                                  alow_blank: true
 
   def visible_courses
     Course.joins(:courses_programs)
