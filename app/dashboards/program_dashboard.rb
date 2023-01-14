@@ -18,8 +18,6 @@ class ProgramDashboard < Administrate::BaseDashboard
     learning_items_skills: Field::HasMany,
     future_end_date_sessions: Field::HasMany.with_options(sort_by: :id, class_name: 'Session'),
     lms_name: Field::String,
-    duration_in_hours: Field::Number,
-    duration_in_minutes: Field::Number,
     created_at: Field::DateTime,
     updated_at: Field::DateTime
   }.freeze
@@ -33,8 +31,6 @@ class ProgramDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
     lms_name
-    duration_in_hours
-    duration_in_minutes
     author
     created_at
     updated_at
@@ -47,8 +43,6 @@ class ProgramDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
-    duration_in_hours
-    duration_in_minutes
     author
   ].freeze
 

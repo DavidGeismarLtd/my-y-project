@@ -588,6 +588,8 @@ ActiveRecord::Schema.define(version: 2023_01_14_180539) do
     t.string "cpf_training_url"
     t.string "funding"
     t.string "sessions_selection_mode", default: "automatic_earliest_start_date_with_future_end_date"
+    t.integer "duration_in_hours", default: 0
+    t.integer "duration_in_minutes", default: 0
     t.index ["account_id"], name: "index_products_on_account_id"
   end
 
@@ -625,7 +627,6 @@ ActiveRecord::Schema.define(version: 2023_01_14_180539) do
   end
 
   create_table "programs", force: :cascade do |t|
-    t.integer "duration_in_hours", default: 0
     t.datetime "created_at", precision: 6, null: false
     t.datetime "updated_at", precision: 6, null: false
     t.jsonb "lms_data", default: "{}", null: false
@@ -633,7 +634,6 @@ ActiveRecord::Schema.define(version: 2023_01_14_180539) do
     t.bigint "account_id", null: false
     t.jsonb "default_lms_image", default: "{}", null: false
     t.string "lms_name"
-    t.integer "duration_in_minutes", default: 0
     t.string "lms_id"
     t.index ["account_id"], name: "index_programs_on_account_id"
     t.index ["author_id"], name: "index_programs_on_author_id"
@@ -850,6 +850,10 @@ ActiveRecord::Schema.define(version: 2023_01_14_180539) do
   add_foreign_key "arguments", "accounts"
   add_foreign_key "authors", "accounts"
   add_foreign_key "billing_details", "accounts"
+  add_foreign_key "categories", "accounts"
+  add_foreign_key "categories_products", "accounts"
+  add_foreign_key "categories_products", "categories"
+  add_foreign_key "categories_products", "products"
   add_foreign_key "courses_programs", "courses"
   add_foreign_key "courses_programs", "programs"
   add_foreign_key "editable_fields", "accounts"

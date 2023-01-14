@@ -1,5 +1,5 @@
 <div class="w-full p-4">
-  <h2 class="heading3 mb-6"><%= I18n.t('views.products.show.course_modules') %> <%=  program_duration_presenter(program) %></h2>
+  <h2 class="heading3 mb-6"><%= I18n.t('views.products.show.course_modules') %> <%=  product.present_duration %></h2>
   <div class="tracking-wide text-gray-700 font-bold text-sm"><%= product.yunoo_title %></div>
   <%= content_tag(
     :div,

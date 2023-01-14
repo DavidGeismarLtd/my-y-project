@@ -4,17 +4,15 @@
 #
 # Table name: programs
 #
-#  id                  :bigint           not null, primary key
-#  default_lms_image   :jsonb            not null
-#  duration_in_hours   :integer          default(0)
-#  duration_in_minutes :integer          default(0)
-#  lms_data            :jsonb            not null
-#  lms_name            :string
-#  created_at          :datetime         not null
-#  updated_at          :datetime         not null
-#  account_id          :bigint           not null
-#  author_id           :bigint
-#  lms_id              :string
+#  id                :bigint           not null, primary key
+#  default_lms_image :jsonb            not null
+#  lms_data          :jsonb            not null
+#  lms_name          :string
+#  created_at        :datetime         not null
+#  updated_at        :datetime         not null
+#  account_id        :bigint           not null
+#  author_id         :bigint
+#  lms_id            :string
 #
 # Indexes
 #

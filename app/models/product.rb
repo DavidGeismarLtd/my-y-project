@@ -5,6 +5,8 @@
 #  id                               :bigint           not null, primary key
 #  cpf_training_url                 :string
 #  display_price_kind               :string           default("price_without_tax")
+#  duration_in_hours                :integer          default(0)
+#  duration_in_minutes              :integer          default(0)
 #  funding                          :string
 #  learning_item_type               :string
 #  only_show_in_available_languages :boolean          default(FALSE)
@@ -122,8 +124,8 @@ class Product < ApplicationRecord
   }
   scope :from_auto_sync_accounts, -> { joins(:account).where(account: { auto_sync: true }) }
   scope :ordered_by_language, lambda { |lang|
-                                left_outer_joins(languages_products: :language).order(Arel.sql("languages.code = '#{lang}' DESC"))
-                              }
+    left_outer_joins(languages_products: :language).order(Arel.sql("languages.code = '#{lang}' DESC"))
+  }
 
   def learning_item_global_id
     case learning_item_type
@@ -188,7 +190,7 @@ class Product < ApplicationRecord
   # Override again the to_param method to provide conditional support for friendly id
   def to_param
     # the expression (id && id.to_s) is the original active record implementation
-    ::FriendlyId::Disabler.disabled? ? (id && id.to_s) : super
+    ::FriendlyId::Disabler.disabled? ? id&.to_s : super
   end
 
   def self.published_available_languages_cached(tenant)

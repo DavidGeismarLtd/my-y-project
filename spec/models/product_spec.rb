@@ -5,6 +5,8 @@
 #  id                               :bigint           not null, primary key
 #  cpf_training_url                 :string
 #  display_price_kind               :string           default("price_without_tax")
+#  duration_in_hours                :integer          default(0)
+#  duration_in_minutes              :integer          default(0)
 #  funding                          :string
 #  learning_item_type               :string
 #  only_show_in_available_languages :boolean          default(FALSE)
