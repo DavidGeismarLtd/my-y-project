@@ -1087,6 +1087,8 @@ it:
             subtitle: Non abbiamo ancora nessun corso disponibile
             message: Torna presto a scoprire i nostri corsi...
       show:
+        duration:
+          content: di contenuti
         cpf_info:
           cta_text: Controlla i tuoi diritti CPF
           title: Questa formazione può essere finanziata dai tuoi diritti CPF

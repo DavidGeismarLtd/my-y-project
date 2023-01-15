@@ -1,22 +1,3 @@
 <div class='text-sm hidden xs:block'>
-  <% if product.duration_in_hours && product.duration_in_minutes %>
-    <% if product.duration_in_hours > 0 && product.duration_in_minutes > 0 %>
-      <span class='text-gray-400'><%= product.duration_in_hours %> <%= I18n.t("product_card.duration_unit.#{product.duration_unit_hours}") %></span>
-      <span class='text-gray-400'><%= product.duration_in_minutes %> <%= I18n.t("product_card.duration_unit.short_minutes") %></span>
-    <% elsif product.duration_in_hours > 0 %>
-      <span class="text-gray-400">
-        <%= product.duration_in_hours %>
-      </span>
-    <% elsif product.duration_in_minutes > 0 %>
-      <span class="text-gray-400">
-        <%= product.duration_in_minutes %>
-      </span>
-    <% end %>
-    <% unless product.duration_in_hours > 0 && product.duration_in_minutes > 0 %>
-        <span class='text-gray-400'>
-          <% unit = product.duration_in_hours.zero? ? product.duration_unit_minutes : product.duration_unit_hours %>
-          <%= I18n.t("product_card.duration_unit.#{unit}") %>
-        </span>
-    <% end %>
-  <% end %>
+   <span class='text-gray-400'><%= product.present_duration %></span>
 </div>

@@ -1088,6 +1088,8 @@ es:
             subtitle: Aún no tenemos ningún curso disponible
             message: Vuelve pronto para descubrir nuestros cursos ...
       show:
+        duration:
+          content: de contenido
         cpf_info:
           cta_text: Consulta tus derechos CPF
           title: Esta formación puede ser financiada por sus derechos CPF

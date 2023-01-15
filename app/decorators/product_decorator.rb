@@ -1,5 +1,6 @@
 # app/decorators/product_decorator.rb
 class ProductDecorator < Draper::Decorator
+  include ActionView::Helpers::DateHelper
   delegate_all
 
   def image_cover_url_with_fallbacks(options = {})
@@ -49,36 +50,10 @@ class ProductDecorator < Draper::Decorator
   end
 
   def present_duration
-    total_duration = "#{present_duration_in_hours} #{present_duration_in_minutes}"
-
-    "#{total_duration}" if total_duration.present?
-  end
-
-  def duration_unit_hours
-    return 'hours' if duration_in_hours > 1
-
-    return 'hour' if duration_in_hours == 1
-  end
-
-  def duration_unit_minutes
-    return 'minutes' if duration_in_minutes > 1
-
-    return 'minute' if duration_in_minutes == 1
+    distance_of_time_in_words(duration_in_hours.hours + duration_in_minutes.minutes)
   end
 
   private
-
-  def present_duration_in_minutes
-    return unless duration_in_minutes.positive?
-
-    I18n.t('views.products.show.program_duration.minutes', minutes: duration_in_minutes)
-  end
-
-  def present_duration_in_hours
-    return unless duration_in_hours.positive?
-
-    I18n.t('views.products.show.program_duration.hours', hours: duration_in_hours)
-  end
 
   def scaled_image_url(options)
     resize_img_params = scale_default_lms_image(options)

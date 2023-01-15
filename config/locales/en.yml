@@ -1001,7 +1001,7 @@ en:
           free: Free Courses
       show:
         duration:
-        content: of content
+          content: of content
         cpf_info:
           cta_text: Check your CPF rights
           title: This training can be financed by your CPF rights
