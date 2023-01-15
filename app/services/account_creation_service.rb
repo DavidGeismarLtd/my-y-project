@@ -17,7 +17,7 @@ class AccountCreationService
     ActiveRecord::Base.transaction do
       @account = Account.new(
         subdomain: @subdomain,
-        domain: ENV['APP_DOMAIN'],
+        domain: ENV.fetch('APP_DOMAIN', nil),
         email: @account_owner_email,
         name: @subdomain,
         human_name: @subdomain
@@ -36,13 +36,12 @@ class AccountCreationService
       email: @account_owner_email,
       account: @account
     )
-    account_owner.skip_confirmation!
     account_owner.save(validate: false)
     @account.update!(account_owner_id: account_owner.id)
     @account.create_global_config!(
       default_locale: @default_language,
-      stripe_account: stripe_account,
-      stripe_account_link: stripe_account_link
+      stripe_account:,
+      stripe_account_link:
     )
     GlobalConfigsLanguage.create(
       language: Language.find_by(code: @default_language),
@@ -78,7 +77,7 @@ class AccountCreationService
       refresh_url: generate_stripe_account_link_url(
         protocol: 'https',
         stripe_account_id: stripe_account['id'],
-        host: ENV['PLATFORM_ROOT_DOMAIN']
+        host: ENV.fetch('PLATFORM_ROOT_DOMAIN', nil)
       ),
       return_url: new_user_session_url(
         protocol: 'https',

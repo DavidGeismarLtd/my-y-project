@@ -42,6 +42,8 @@ Rails.application.configure do
   # ngrok http -region eu -hostname=yunoo.eu.ngrok.io 3000
   config.hosts << 'yunoo.eu.ngrok.io'
 
+  config.reconfirmable = false
+
   # Show full error reports.
   config.consider_all_requests_local = true
   config.action_controller.asset_host = 'http://localhost:3000'

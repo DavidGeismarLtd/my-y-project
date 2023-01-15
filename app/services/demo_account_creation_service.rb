@@ -88,7 +88,6 @@ class DemoAccountCreationService
       email: @account_owner_email,
       account: @account
     )
-    account_owner.skip_confirmation!
     account_owner.save(validate: false)
     @account.update!(account_owner_id: account_owner.id)
     @account.create_global_config!(
