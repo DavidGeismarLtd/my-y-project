@@ -459,6 +459,9 @@ fr:
       learner_title: Titre de l'apprenant
       learner_full_name: Nom/Prénom
     product:
+      image_cover: Image de couverture
+      duration_in_hours: Durée (heures)
+      duration_in_minutes: Durée (minutes)
       groups: Groupes Associés
       group_items: Groupes Associés
       path_sessions: Sessions de chemin disponible (si mode personnalisable choisi)
@@ -1161,6 +1164,8 @@ fr:
             subtitle: Il n'y a pas encore de formations disponibles
             message: Revenez nous voir plus tard pour découvrir les formations proposées.
       show:
+        duration:
+          content: de contenu
         cpf_info:
           cta_text: Vérifier vos droits CPF
           title: Cette formation est finançable par vos droits CPF

@@ -51,7 +51,7 @@ class ProductDecorator < Draper::Decorator
   def present_duration
     total_duration = "#{present_duration_in_hours} #{present_duration_in_minutes}"
 
-    "- #{total_duration}" if total_duration.present?
+    "#{total_duration}" if total_duration.present?
   end
 
   def duration_unit_hours
@@ -75,7 +75,7 @@ class ProductDecorator < Draper::Decorator
   end
 
   def present_duration_in_hours
-    return unless duration_in_minutes.positive?
+    return unless duration_in_hours.positive?
 
     I18n.t('views.products.show.program_duration.hours', hours: duration_in_hours)
   end
