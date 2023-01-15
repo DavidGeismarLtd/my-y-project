@@ -3,9 +3,6 @@
 # Table name: users
 #
 #  id                           :bigint           not null, primary key
-#  confirmation_sent_at         :datetime
-#  confirmation_token           :string
-#  confirmed_at                 :datetime
 #  email                        :string           default(""), not null
 #  encrypted_password           :string           default(""), not null
 #  first_name                   :string
@@ -40,7 +37,6 @@
 # Indexes
 #
 #  index_users_on_account_id                         (account_id)
-#  index_users_on_confirmation_token                 (confirmation_token) UNIQUE
 #  index_users_on_email_and_account_id               (email,account_id) UNIQUE
 #  index_users_on_invitation_token                   (invitation_token) UNIQUE
 #  index_users_on_invited_by_id                      (invited_by_id)
@@ -52,8 +48,6 @@ class Customer < User
   include Lms::User
   attr_accessor :skip_admin_notification
 
-  # callbacks
-  after_create :skip_confirmation!, if: -> { !account.global_config&.send_customer_confirmation_email }
   after_create :notify_admin
   # associations
   has_many :tickets, dependent: :nullify, foreign_key: 'user_id'

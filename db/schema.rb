@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2022_12_21_121633) do
+ActiveRecord::Schema.define(version: 2023_01_14_180539) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
@@ -821,9 +821,6 @@ ActiveRecord::Schema.define(version: 2022_12_21_121633) do
     t.string "invited_by_type"
     t.bigint "invited_by_id"
     t.integer "invitations_count", default: 0
-    t.string "confirmation_token"
-    t.datetime "confirmed_at"
-    t.datetime "confirmation_sent_at"
     t.bigint "account_id"
     t.string "learning_360_creation_status"
     t.string "lms_email"
@@ -836,7 +833,6 @@ ActiveRecord::Schema.define(version: 2022_12_21_121633) do
     t.string "stripe_test_id"
     t.string "tax_number"
     t.index ["account_id"], name: "index_users_on_account_id"
-    t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["email", "account_id"], name: "index_users_on_email_and_account_id", unique: true
     t.index ["invitation_token"], name: "index_users_on_invitation_token", unique: true
     t.index ["invited_by_id"], name: "index_users_on_invited_by_id"

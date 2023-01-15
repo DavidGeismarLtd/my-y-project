@@ -39,7 +39,7 @@ class PlansSubscriptionsController < ApplicationController
 
   def gcl_client
     @gcl_client ||= GoCardlessPro::Client.new(
-      access_token: ENV['GC_ACCESS_TOKEN'],
+      access_token: ENV.fetch('GC_ACCESS_TOKEN', nil),
       environment: :sandbox
     )
   end
@@ -64,12 +64,11 @@ class PlansSubscriptionsController < ApplicationController
       email: @account.email,
       account: @account
     )
-    account_owner.skip_confirmation!
     account_owner.save(validate: false)
     @account.update(account_owner_id: account_owner.id)
     @account.create_global_config!(
-      stripe_account: stripe_account,
-      stripe_account_link: stripe_account_link
+      stripe_account:,
+      stripe_account_link:
     )
     @account.create_app_style!
     @account.create_shop!(
@@ -103,10 +102,10 @@ class PlansSubscriptionsController < ApplicationController
       refresh_url: generate_stripe_account_link_url(
         protocol: 'https',
         stripe_account_id: stripe_account['id'],
-        domain: ENV['PLATFORM_ROOT_DOMAIN'],
+        domain: ENV.fetch('PLATFORM_ROOT_DOMAIN', nil),
         subdomain: nil
       ),
-      return_url: ENV['MARKETING_SITE'],
+      return_url: ENV.fetch('MARKETING_SITE', nil),
       type: 'account_onboarding'
     )
   end

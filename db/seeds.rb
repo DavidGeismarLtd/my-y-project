@@ -64,9 +64,7 @@ unless Rails.env.production?
       password: 'password',
       password_confirmation: 'password'
     )
-    account_owner.skip_confirmation!
     account_owner = AccountOwner.new(email: account.email, account_id: account.id)
-    account_owner.skip_confirmation!
     account_owner.save(validate: false)
     account.account_owner = account_owner
     account.save
@@ -123,7 +121,6 @@ unless Rails.env.production?
       password_confirmation: 'password',
       account_id: account.id
     )
-    admin.skip_confirmation!
     admin.save(validate: false)
 
     customer = Customer.new(
@@ -132,7 +129,6 @@ unless Rails.env.production?
       password_confirmation: 'password',
       account_id: account.id
     )
-    customer.skip_confirmation!
     customer.save!
     account.authors.first.update(
       first_name: 'David',
@@ -236,8 +232,6 @@ unless Rails.env.production?
     account_id: main_account.id,
     currency: 'EUR',
   )
-
-  super_admin.skip_confirmation!
 
   super_admin.save!
 
