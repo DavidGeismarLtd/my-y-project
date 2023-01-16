@@ -21,7 +21,7 @@ Bundler.require(*Rails.groups)
 module Yunoo
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.
-    config.load_defaults 6.0
+    config.load_defaults 7.0
     config.middleware.use Rack::Deflater
     config.eager_load_paths << Rails.root.join('lib')
 
