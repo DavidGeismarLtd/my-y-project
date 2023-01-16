@@ -26,7 +26,7 @@ module ProductRepository
     scope :product_credit_count, lambda { |organization|
       Product
         .select('products.*, COUNT(DISTINCT organization_credits.id)')
-        .with_paths_and_programs_with_future_end_date_sessions
+        .with_paths_or_programs_with_future_end_date_sessions
         .joins("LEFT OUTER JOIN organization_credits ON organization_credits.product_id = products.id AND organization_credits.organization_id = #{organization.id} AND organization_credits.status = 'valid'")
         .published_in_current_locale
         .group(:'products.id')
@@ -71,7 +71,7 @@ module ProductRepository
     }
 
     scope :filter_by_stripe_checkout_mode, lambda { |stripe_checkout_mode|
-      where(stripe_checkout_mode: stripe_checkout_mode)
+      where(stripe_checkout_mode:)
     }
 
     scope :filter_by_fundings, lambda { |fundings|
@@ -81,7 +81,7 @@ module ProductRepository
     }
 
     scope :filter_by_funding, lambda { |funding|
-      where(funding: funding)
+      where(funding:)
     }
 
     scope :filter_by_skill_ids, lambda { |skill_ids|
