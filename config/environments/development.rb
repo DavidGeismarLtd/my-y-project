@@ -39,6 +39,9 @@ Rails.application.configure do
   # Do not eager load code on boot.
   config.eager_load = false
 
+  config.reconfirmable = false
+
+
   # ngrok http -region eu -hostname=yunoo.eu.ngrok.io 3000
   config.hosts << 'yunoo.eu.ngrok.io'
 

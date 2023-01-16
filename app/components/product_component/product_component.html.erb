@@ -36,7 +36,7 @@
              <%= render partial: 'shared/tag', locals: { skill: skill, klasses: 'xxs:px-1 px-2 mb-1 active-tag text-xs whitespace-no-wrap', index: index } %>
           <% end %>
         </div>
-        <%= render 'components/duration', program: product.program if product.program && helpers.display_program_duration(product.program) %>
+        <%= render 'components/duration', product: product if product.duration? %>
       </div>
 
 

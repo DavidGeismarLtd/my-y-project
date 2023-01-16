@@ -392,6 +392,9 @@ en:
       name: Name
       learner_full_name: Full name
     product:
+      image_cover: Image cover
+      duration_in_hours: Duration (hours)
+      duration_in_minutes: Duration (minutes)
       groups: Associated groups
       products_sessions: Selectable Sessions (if custom mode selected)
       group_items: Associated groups
@@ -642,7 +645,7 @@ en:
     pedagogical_space: My trainings
     about: About
     help: Help
-  program_card:
+  product_card:
     cta_text: Find out more
     duration_unit:
       hours: hours
@@ -997,6 +1000,8 @@ en:
           subscription: Subscriptions
           free: Free Courses
       show:
+        duration:
+          content: of content
         cpf_info:
           cta_text: Check your CPF rights
           title: This training can be financed by your CPF rights

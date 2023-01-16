@@ -4,21 +4,19 @@
 class ProgramContentComponent < ViewComponent::Base
   attr_accessor(
     :title,
+    :product,
     :program
   )
 
-  def initialize(title:, program:)
+  def initialize(title:, product:, program:)
     self.program = program
+    self.product = product.decorate
     self.title = title
     super()
   end
 
   def ordered_courses
     @ordered_courses ||= program.courses_programs.visible.includes([:string_translations])&.order(:position)
-  end
-
-  def human_readable_program_duration
-    h.program_duration_presenter(program)
   end
 
   def render?

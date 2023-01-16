@@ -1,11 +1,12 @@
 <% if registrations.present? %>
-  <%= render SwiperComponent.new do |c| %>
-    <% registrations.each do |registration| %>
-       <% c.with_slide do %>
-        <%= render RegistrationComponent.new(registration: registration)  %>
-      <% end %>
+  <% registrations.each do |registration| %>
+    <%= link_to(pedagogical_space_path(lms_learning_item_global_id: registration.learning_item.to_global_id.to_s), target: "_blank",  data: { confirm: I18n.t("views.products.show.access_course.confirm_redirection") }) do %>
+      <%= render registration %>
     <% end %>
   <% end %>
 <% else %>
-  <p> <%= I18n.t('views.users.show.no_registrations') %> <strong class='bg-primary-as-text'> -> <%= link_to I18n.t('views.users.show.access_catalog'), products_path %></strong> </p>
+  <p> 
+    <%= I18n.t('views.users.show.no_registrations') %> 
+    <strong class='bg-primary-as-text'> -> <%= link_to I18n.t('views.users.show.access_catalog'), products_path %></strong>
+  </p>
 <% end %>

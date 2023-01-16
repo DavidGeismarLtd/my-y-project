@@ -7,7 +7,6 @@ FactoryBot.define do
     end
     sequence(:lms_id) { |n| "lms_id-#{n}" }
     author { FactoryBot.build(:author, account:) }
-    duration_in_hours { (5..50).to_a.sample }
     lms_name { 'Super cool LMS title' }
 
     trait :with_product do

@@ -7,6 +7,9 @@
       )
     ) %>
   </div>
+  <div class="flex items-center text-color-gradient-bg mb-3">
+    <div><i class="fas fa-clock"></i> <%=  product.present_duration %> <%= I18n.t("views.products.show.duration.content") %> </div>
+  </div>
 
   <div class="mb-4">
     <% if product.languages.present? %>
@@ -23,6 +26,7 @@
   <div class="text-color-gradient-bg text-4xl font-light mb-4 mt-4">
     <%= render 'price_with_tax_details' %>
   </div>
+
   <div class="text-color-gradient-bg">
     <div class='mb-4'>
       <%= render product.arguments %>

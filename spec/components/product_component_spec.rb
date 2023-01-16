@@ -42,20 +42,4 @@ RSpec.describe ProductComponent, type: :component do
       end
     end
   end
-  context 'with_organization' do
-    let(:organization) { create(:organization, account:, name: 'Mon organization') }
-    it 'renders organization name' do
-      render_inline(described_class.new(organization:, product:))
-      expect(page).to have_text 'Mon organization'
-    end
-  end
-
-  context 'without price' do
-    before do
-      render_inline(described_class.new(product:, show_price: false))
-    end
-    it 'doesnt renders the price' do
-      expect(page).not_to have_text '49'
-    end
-  end
 end

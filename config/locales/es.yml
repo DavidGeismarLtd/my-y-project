@@ -710,7 +710,7 @@ es:
     pedagogical_space: Mis entrenamientos
     about: Acerca de
     help: Ayudar
-  program_card:
+  product_card:
     cta_text: Saber más
     duration_unit:
       hours: horas
@@ -1088,6 +1088,8 @@ es:
             subtitle: Aún no tenemos ningún curso disponible
             message: Vuelve pronto para descubrir nuestros cursos ...
       show:
+        duration:
+          content: de contenido
         cpf_info:
           cta_text: Consulta tus derechos CPF
           title: Esta formación puede ser financiada por sus derechos CPF

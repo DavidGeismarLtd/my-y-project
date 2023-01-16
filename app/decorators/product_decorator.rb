@@ -1,40 +1,14 @@
-# app/decorators/program_decorator.rb
+# app/decorators/product_decorator.rb
 class ProductDecorator < Draper::Decorator
+  include ActionView::Helpers::DateHelper
   delegate_all
 
   def image_cover_url_with_fallbacks(options = {})
-    if image_cover.attached?
-      h.cl_image_path(image_cover.key, options)
-    elsif program && default_lms_image_valid?
-      resize_img_params = scale_default_lms_image(options)
-      base_url = program.default_lms_image['url'].to_s
-      base_url += "&w=#{resize_img_params[:width]}" if resize_img_params[:width]
-      base_url += "&h=#{resize_img_params[:height]}" if resize_img_params[:height]
-      base_url
-    else
-      Product::DEFAULT_IMG_COVER
-    end
-  end
+    return h.cl_image_path(image_cover.key, options) if image_cover.attached?
 
-  def scale_default_lms_image(options)
-    return unless program
+    return scaled_image_url(options) if program && default_lms_image_valid?
 
-    return options if options[:height] && options[:width]
-
-    if options[:height]
-      factor = options[:height].to_f / program.default_lms_image['height'].to_f
-      return {
-        height: options[:height],
-        width: program.default_lms_image['width'].to_f * factor
-      }
-    elsif options[:width]
-      factor = options[:width].to_f / program.default_lms_image['width'].to_f
-      return {
-        width: options[:width],
-        height: program.default_lms_image['height'].to_f * factor
-      }
-    end
-    {}
+    Product::DEFAULT_IMG_COVER
   end
 
   def default_lms_image_valid?
@@ -52,7 +26,10 @@ class ProductDecorator < Draper::Decorator
   end
 
   def price_format_for_subscription
-    "#{humanized_money_with_symbol(display_price)} / #{I18n.t("views.price_recurring_interval.short.#{price_recurring_interval}")}"
+    %(
+      #{humanized_money_with_symbol(display_price)} /
+      #{I18n.t("views.price_recurring_interval.short.#{price_recurring_interval}")}
+    )
   end
 
   def display_price
@@ -66,5 +43,51 @@ class ProductDecorator < Draper::Decorator
     return I18n.t('views.products.show.subscribe_cta') if stripe_checkout_mode_subscription?
 
     I18n.t('views.products.show.buy_now_cta')
+  end
+
+  def duration?
+    duration_in_hours.positive? || duration_in_minutes.positive?
+  end
+
+  def present_duration
+    distance_of_time_in_words(duration_in_hours.hours + duration_in_minutes.minutes)
+  end
+
+  private
+
+  def scaled_image_url(options)
+    resize_img_params = scale_default_lms_image(options)
+    base_url = program.default_lms_image['url'].to_s
+    base_url += "&w=#{resize_img_params[:width]}" if resize_img_params[:width]
+    base_url += "&h=#{resize_img_params[:height]}" if resize_img_params[:height]
+    base_url
+  end
+
+  def scale_default_lms_image(options)
+    return unless program
+
+    return options if options[:height] && options[:width]
+
+    return scaled_width_options(options) if options[:height]
+
+    return scaled_height_options(options) if options[:width]
+
+    {}
+  end
+
+  def scaled_height_options(options)
+    factor = options[:width].to_f / program.default_lms_image['width']
+    {
+      width: options[:width],
+      height: program.default_lms_image['height'].to_f * factor
+    }
+  end
+
+  def scaled_width_options(options)
+    factor = options[:height].to_f / program.default_lms_image['height']
+    {
+      height: options[:height],
+      width: program.default_lms_image['width'].to_f * factor
+    }
   end
 end
