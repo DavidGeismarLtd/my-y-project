@@ -1,4 +1,5 @@
 class CoursePresenter
+  include ActionView::Helpers::DateHelper
   def initialize(course:)
     @course = course
   end
@@ -18,13 +19,7 @@ class CoursePresenter
   end
 
   def total_duration
-    if @course.duration_in_hours > 0 && @course.duration_in_minutes > 0
-      "#{@course.duration_in_hours} #{I18n.t('product_card.duration_unit.short_hours')} #{@course.duration_in_minutes} #{I18n.t('product_card.duration_unit.short_minutes')}"
-    elsif @course.duration_in_hours > 0
-      "#{@course.duration_in_hours} #{I18n.t('product_card.duration_unit.short_hours')}"
-    elsif @course.duration_in_minutes > 0
-      "#{@course.duration_in_minutes} #{I18n.t('product_card.duration_unit.short_minutes')}"
-    end
+    distance_of_time_in_words(@course.duration_in_hours.hours + @course.duration_in_minutes.minutes)
   end
 
   def base_classes
