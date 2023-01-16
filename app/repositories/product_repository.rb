@@ -85,14 +85,14 @@ module ProductRepository
       # limiting the number of filtering items
       slugs = slugs.first(10)
       joins(
-        "JOIN learning_items_skills
-          ON products.learning_item_id = learning_items_skills.learning_item_id
-         JOIN skills
-          ON skills.id = learning_items_skills.skill_id
+        "JOIN learning_items_skills AS li_skills
+          ON products.learning_item_id = li_skills.learning_item_id
+         JOIN skills As sk
+          ON sk.id = li_skills.skill_id
         "
       )
-        .where('learning_items_skills.visible = (?)', true)
-        .where('skills.slug IN (?)', slugs)
+        .where('li_skills.visible = (?)', true)
+        .where('sk.slug IN (?)', slugs)
     }
 
     scope :filter_by_language_slugs, lambda { |language_slugs|
