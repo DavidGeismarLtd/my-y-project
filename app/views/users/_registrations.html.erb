@@ -1,5 +1,9 @@
 <% if registrations.present? %>
-  <%= render registrations %>
+  <% registrations.each do |registration| %>
+    <%= link_to(pedagogical_space_path(lms_learning_item_global_id: registration.learning_item.to_global_id.to_s), target: "_blank",  data: { confirm: I18n.t("views.products.show.access_course.confirm_redirection") }) do %>
+      <%= render registration %>
+    <% end %>
+  <% end %>
 <% else %>
   <p> 
     <%= I18n.t('views.users.show.no_registrations') %> 
