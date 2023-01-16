@@ -8,9 +8,9 @@ FactoryBot.define do
     status { 'complete' }
     consent { nil }
     currency { 'eur' }
-    customer { build(:stripe_customer) }
+    customer { build(:stripe_customer).to_h.as_json }
     livemode { true }
-    metadata { build(:stripe_metadata) }
+    metadata { build(:stripe_metadata).to_h.as_json }
     shipping { nil }
     cancel_url { 'https://catalog.prestashop-academy.com/en/cart' }
     expires_at { 1_659_705_196 }

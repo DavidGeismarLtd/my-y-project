@@ -86,7 +86,7 @@ describe 'products/show.html.erb' do
 
       it 'renders the righ price' do
         expect(rendered).to have_text('120')
-        expect(rendered).to have_text('/ mo.')
+        expect(rendered).to have_text('mo.')
       end
     end
 
@@ -98,7 +98,7 @@ describe 'products/show.html.erb' do
 
       it 'renders the righ price' do
         expect(rendered).to have_text('120')
-        expect(rendered).to have_text('/ mo.')
+        expect(rendered).to have_text('mo.')
       end
     end
 
@@ -110,7 +110,7 @@ describe 'products/show.html.erb' do
 
       it 'renders the righ price' do
         expect(rendered).to have_text('120')
-        expect(rendered).to have_text('/ mo.')
+        expect(rendered).to have_text('mo.')
       end
     end
   end

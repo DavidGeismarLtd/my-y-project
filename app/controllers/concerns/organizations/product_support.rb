@@ -17,7 +17,7 @@ module Organizations
 
     def products_published_in_current_locale
       @products_published_in_current_locale ||= Product
-                                                .with_paths_and_programs_with_future_end_date_sessions
+                                                .with_paths_or_programs_with_future_end_date_sessions
                                                 .published_in_current_locale
     end
 

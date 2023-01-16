@@ -43,9 +43,9 @@ class GlobalConfig < ApplicationRecord
   has_many :global_configs_languages, dependent: :destroy
   has_many :languages, through: :global_configs_languages
   # secrets
-  encrypts :learning_company_id
-  encrypts :learning_api_key
-  encrypts :learning_sso_secret
+  has_encrypted :learning_company_id
+  has_encrypted :learning_api_key
+  has_encrypted :learning_sso_secret
   # validations
   validates_format_of :lms_base_url, with: %r{.*/\z}, allow_blank: true
   validates_format_of :email_recipient, with: Devise.email_regexp, allow_blank: true

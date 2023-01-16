@@ -119,7 +119,7 @@ class Product < ApplicationRecord
 
   scope :with_programs_with_future_end_date_sessions, -> { joins(program: :future_end_date_sessions) }
   scope :with_paths_with_future_end_date_sessions, -> { joins(path: :future_end_date_sessions) }
-  scope :with_paths_and_programs_with_future_end_date_sessions, lambda {
+  scope :with_paths_or_programs_with_future_end_date_sessions, lambda {
     where(id: Product.with_programs_with_future_end_date_sessions.pluck(:id))
       .or(
         Product.where(id: Product.with_paths_with_future_end_date_sessions.pluck(:id))

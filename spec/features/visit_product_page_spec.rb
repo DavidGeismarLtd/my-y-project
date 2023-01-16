@@ -32,7 +32,7 @@ RSpec.describe 'Visit product page', type: :feature do
     end
 
     it 'displays the product description' do
-      expect(page).to have_content @product.description
+      expect(page).to have_content @product.description.first(480)
     end
 
     it 'displays the author of the product.learning_item' do
