@@ -13,6 +13,8 @@ module StripeWebhooks
       SESSION_COMPLETED_EVENT_TYPE,
       SUBSCRIPTION_DELETED_EVENT_TYPE
     ].freeze
+    skip_before_action :set_global_editables, raise: false
+    skip_before_action :set_datalayer_actions, raise: false
     skip_before_action :verify_authenticity_token, raise: false
     skip_before_action :authenticate_user!, raise: false
     skip_before_action :set_locale, raise: false
@@ -66,14 +68,14 @@ module StripeWebhooks
     def handle_checkout_session_completed
       Stripe::CheckoutSessionCompletedService.call(
         checkout_session: current_event.data.object,
-        stripe_event: stripe_event,
-        account: account
+        stripe_event:,
+        account:
       )
     end
 
     def stripe_event
       @stripe_event ||= StripeEvent.create!(
-        account: account,
+        account:,
         stripe_event_id: current_event.id,
         data: current_event
       )
@@ -86,8 +88,8 @@ module StripeWebhooks
     def current_event
       # Ensures that this is the Stripe Webhook that emited this event
       @current_event = Stripe::ConstructEventService.call(
-        request: request,
-        account: account
+        request:,
+        account:
       )
     end
 

@@ -15,6 +15,7 @@ FactoryBot.define do
     sessions_selection_mode { 'automatic_earliest_start_date_with_future_end_date' }
     user_deactivation_period_in_days { 30 }
     stripe_product_description { FFaker::Lorem.sentences(1).first }
+    price_recurring_interval { 'month' }
     stripe_product_name { FFaker::Lorem.sentences(1).join }
     short_description { FFaker::Lorem.sentences(1).first }
     description { FFaker::Lorem.paragraphs(4).join(', ') }

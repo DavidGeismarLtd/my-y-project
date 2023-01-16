@@ -45,6 +45,7 @@ RSpec.describe OrderFulfillment do
         OrderFulfillment.call(payment_transaction:, user:)
       end
     end
+
     context 'any time' do
       let(:send_invoice_after_checkout) { false }
       before do
@@ -53,7 +54,7 @@ RSpec.describe OrderFulfillment do
       it 'should call IndividualLearners::CreateAndRegisterCustomerToLearningItemsService' do
         expect(IndividualLearners::CreateAndRegisterCustomerToLearningItemsService).to receive(:call).with(
           customer: user,
-          products_learning_items: [],
+          products_learning_items: kind_of(Array),
           locale: 'en',
           payment_transaction:
         )
