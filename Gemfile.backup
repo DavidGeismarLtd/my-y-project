@@ -1,0 +1,85 @@
+source 'https://rubygems.org'
+
+ruby '3.1.2'
+
+gem 'rails', '~> 7.0.0'
+gem 'sprockets-rails'
+gem 'pg', '~> 1.4.5', '< 2.0'
+gem 'puma', '~> 5.6.5'
+gem 'sass-rails', '~> 6.0.0'
+gem 'webpacker', '~> 5.4.3'
+gem 'jbuilder', '~> 2.11.5'
+gem 'rails-i18n', '~> 7.0.6'
+gem 'redis', "~> 5.0.5"
+gem 'mobility', '~> 1.2.9'
+gem 'cloudinary', "~> 1.23.0"
+gem 'devise', github: 'heartcombo/devise'
+gem 'money-rails', '~> 1.15.0'
+gem 'enumerize', "~> 2.5.0"
+gem 'httparty', "~> 0.20.0"
+gem 'draper', "~> 4.0.2"
+gem 'sidekiq', "~> 7.0.2"
+gem 'administrate_exportable'
+gem 'learning_360', git: 'https://github.com/DavidGeismarLtd/learning_360.git', branch: 'master'
+gem 'jwt', "~> 2.5.0"
+gem 'sentry-rails', "~> 5.7.0"
+gem 'fastimage', "~> 2.2.6"
+gem 'administrate-field-jsonb', "~> 0.4.6"
+gem 'wicked_pdf', "~> 2.6.3"
+gem 'wkhtmltopdf-binary', "~> 0.12.6.6"
+gem 'sitemap_generator', "~> 6.3.0"
+gem 'bootsnap', '~> 1.15.0', require: false
+gem 'omniauth-google-oauth2', "~> 1.1.1"
+gem 'omniauth-facebook', "~> 9.0.0"
+gem 'omniauth-rails_csrf_protection', "~> 1.0.1"
+gem 'administrate', '~> 0.18.0'
+gem 'administrate-field-active_storage', "~> 0.3.8"
+gem 'administrate-field-trix', "~> 0.0.3"
+gem 'devise_invitable', '~> 2.0.6'
+gem 'devise_masquerade', "~> 2.0.3"
+gem 'ffaker', "~> 2.21.0"
+gem 'image_processing', "~> 1.12.2"
+gem 'pundit', '~> 2.2.0'
+gem 'stripe', "~> 8.0.0"
+gem 'trix-rails', "~> 2.4.0", require: 'trix'
+gem 'gocardless_pro', "~> 2.35.0"
+gem 'acts_as_tenant', "~> 0.5.3"
+gem 'lockbox', "~> 1.1.0"
+gem 'active_storage_validations', "~> 1.0.3"
+gem 'countries', "~> 5.2.0"
+gem 'friendly_id', '~> 5.4.2'
+gem 'friendly_id-mobility', "~> 1.0.3"
+gem 'sidekiq-failures', "~> 1.0.4"
+gem 'view_component', "~> 2.78.0"
+gem 'factory_bot', "~> 6.2.1"
+
+group :development, :test do
+  gem 'database_cleaner-active_record', "~> 2.0.1"
+  gem 'dotenv-rails', "~> 2.8.1"
+  gem 'pry-byebug', "~> 3.10.1"
+  gem 'rspec-rails', "~> 6.0.1"
+  gem 'selenium-webdriver', "~> 4.7.1"
+  gem 'annotate', "~> 3.2.0"
+  gem 'letter_opener', "~> 1.8.1"
+  gem 'active_record_query_trace', "~> 1.8"
+end
+
+group :development do
+  gem 'rails-erd'
+  gem 'listen', '~> 3.7.1'
+  gem 'web-console', '~> 4.2.0'
+  gem 'bullet', "~> 7.0.4"
+  gem 'better_errors', '~> 2.9.1'
+  gem 'binding_of_caller', "~> 1.0.0"
+  gem 'rubocop', "~> 1.39.0"
+end
+
+group :test do
+  gem 'simplecov', "~> 0.21.2"
+  gem 'capybara', "~> 3.38.0"
+  gem 'shoulda-matchers', '~> 4.5.1'
+  gem 'timecop', '~> 0.9.6'
+  gem 'rails-controller-testing', "~> 1.0.5"
+end
+
+gem 'tzinfo-data', platforms: %i[mingw mswin x64_mingw jruby]

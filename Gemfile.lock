@@ -600,6 +600,7 @@ DEPENDENCIES
   sidekiq-failures (~> 1.0.4)
   simplecov (~> 0.21.2)
   sitemap_generator (~> 6.3.0)
+  sprockets-rails
   stripe (~> 8.0.0)
   timecop (~> 0.9.6)
   trix-rails (~> 2.4.0)
