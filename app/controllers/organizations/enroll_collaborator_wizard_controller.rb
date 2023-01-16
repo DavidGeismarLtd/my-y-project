@@ -14,7 +14,7 @@ module Organizations
     def select_learning_items
       authorize organization
       render(
-        layout: '/organizations/enroll_collaborator_wizard/modal'
+        layout: 'organizations/enroll_collaborator_wizard/modal'
       )
     end
 
@@ -33,7 +33,7 @@ module Organizations
     def enough_consideration_for_operation?
       EnrollCollaboratorWizard::CheckConsiderationForOperationService.call(
         products: demanded_products_for_enrollment,
-        organization: organization
+        organization:
       )
     end
 
