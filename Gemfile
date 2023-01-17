@@ -2,7 +2,8 @@ source 'https://rubygems.org'
 
 ruby '~> 3.2.0'
 
-gem 'rails', '~> 6.1.4.1'
+gem 'rails', '~> 7.0.4'
+gem 'sprockets-rails', "~> 3.4.2"
 gem 'pg', '~> 1.4.5', '< 2.0'
 gem 'puma', '~> 5.6.5'
 gem 'sass-rails', '~> 6.0.0'
@@ -18,7 +19,7 @@ gem 'enumerize', "~> 2.5.0"
 gem 'httparty', "~> 0.20.0"
 gem 'draper', "~> 4.0.2"
 gem 'sidekiq', "~> 7.0.2"
-gem 'administrate_exportable'
+gem 'administrate_exportable', "~> 0.6.1"
 gem 'learning_360', git: 'https://github.com/DavidGeismarLtd/learning_360.git', branch: 'master'
 gem 'jwt', "~> 2.5.0"
 gem 'sentry-rails', "~> 5.7.0"
@@ -43,7 +44,7 @@ gem 'stripe', "~> 8.0.0"
 gem 'trix-rails', "~> 2.4.0", require: 'trix'
 gem 'gocardless_pro', "~> 2.35.0"
 gem 'acts_as_tenant', "~> 0.5.3"
-gem 'lockbox', "~> 1.1.0"
+gem 'lockbox', "~> 1.1.1"
 gem 'active_storage_validations', "~> 1.0.3"
 gem 'countries', "~> 5.2.0"
 gem 'friendly_id', '~> 5.4.2'
@@ -65,15 +66,13 @@ group :development, :test do
 end
 
 group :development do
-  gem 'rails-erd'
+  gem 'rails-erd', "~> 1.7.2"
   gem 'listen', '~> 3.7.1'
   gem 'web-console', '~> 4.2.0'
   gem 'bullet', "~> 7.0.4"
   gem 'better_errors', '~> 2.9.1'
   gem 'binding_of_caller', "~> 1.0.0"
   gem 'rubocop', "~> 1.39.0"
-  gem 'spring', "~> 2.1.1"
-  gem 'spring-watcher-listen', '~> 2.0.1'
 end
 
 group :test do

@@ -93,6 +93,10 @@ class Product < ApplicationRecord
                                              where(visible: true)
                                            }, through: :program, source: :learning_items_skills
   has_many :program_skills, through: :program_learning_items_skills, source: :skill
+
+  has_many :path_learning_items_skills, -> { where(visible: true) }, through: :path, source: :learning_items_skills
+  has_many :path_skills, through: :path_learning_items_skills, source: :skill
+
   has_many :group_learning_items_skills, -> { where(visible: true) }, through: :group, source: :learning_items_skills
   has_many :group_skills, through: :group_learning_items_skills, source: :skill
   has_many :path_skills, through: :path_learning_items_skills, source: :skill
@@ -129,6 +133,45 @@ class Product < ApplicationRecord
   scope :ordered_by_language, lambda { |lang|
     left_outer_joins(languages_products: :language).order(Arel.sql("languages.code = '#{lang}' DESC"))
   }
+
+  def self.show_page_associations
+    [
+      { image_cover_attachment: :blob },
+      {
+        program: {
+          author: [
+            { avatar_attachment: :blob },
+            :string_translations
+          ]
+        }
+      },
+      { program: { skills: :string_translations } },
+      { group: { skills: :string_translations } },
+      { path: { skills: :string_translations } },
+      :languages,
+      :string_translations,
+      :learning_item
+    ]
+  end
+
+  def self.index_page_associations
+    [
+      { image_cover_attachment: :blob },
+      {
+        program: {
+          author: [
+            { avatar_attachment: :blob },
+            :string_translations
+          ]
+        }
+      },
+      { program: { skills: :string_translations } },
+      { group: { skills: :string_translations } },
+      { path: { skills: :string_translations } },
+      :languages,
+      :string_translations
+    ]
+  end
 
   def learning_item_global_id
     case learning_item_type

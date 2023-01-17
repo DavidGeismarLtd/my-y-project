@@ -55,7 +55,7 @@ class ProductsController < ApplicationController
   end
 
   def products
-    @products ||= FilterProductsService.call(params)
+    @products ||= FilterProductsService.call(params).eager_load(Product.index_page_associations).decorate.uniq
   end
 
   def product_ids_in_cart

@@ -301,6 +301,7 @@ where pl is the target language
 ##### Google
 
 - go to https://console.cloud.google.com/apis/credentials?pli=1&authuser=1&project=yunoo-320312
+- Click Yunoo Prod (https://console.cloud.google.com/apis/credentials/oauthclient/292963385631-14dmqtncj5n4iged9vu2r1afediegurq.apps.googleusercontent.com?authuser=1&project=yunoo-320312)
 - click edit in OAuth 2.0 Client IDs section Yunoo prod project
 - In Authorized redirect URIs add https://subdomain.yunoo.io/auth/google_oauth2/callback
 

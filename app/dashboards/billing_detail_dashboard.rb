@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 require 'administrate/base_dashboard'
-
+# TODO: search fails column billing_details.next_invoice_number does not exist
 class BillingDetailDashboard < Administrate::BaseDashboard
   # ATTRIBUTE_TYPES
   # a hash that describes the type of each of the model's fields.

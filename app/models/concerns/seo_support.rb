@@ -50,13 +50,13 @@ module SeoSupport
   end
 
   def og_image_with_default
-    return og_image.service_url if og_image&.attached?
+    return og_image.url if og_image&.attached?
 
     image_fallbacks
   end
 
   def image_fallbacks
-    return image_cover.service_url if image_cover.attached?
+    return image_cover.url if image_cover.attached?
 
     return "#{learning_item.default_lms_image['url']}&w=1200&h=630" if learning_item.default_lms_image['url'].present?
 

@@ -1,15 +1,14 @@
 <!-- select collaborators Modal form -->
 <%= form_with(
-   html: {
-     data: {
-       type: 'html',
-       target: 'enroll-collaborators.selectCollaboratorsForm',
-       action: 'ajax:success->enroll-collaborators#resultSelectCollaborators ajax:error->enroll-collaborators#errorSelectCollaborators',
-     }
-   },
-   url: organization_enroll_collaborators_wizard_validate_assignations_path(
-     organization
-   )
+  html: {
+    data: {
+      type: 'html',
+      target: 'enroll-collaborators.selectCollaboratorsForm',
+      action: 'ajax:success->enroll-collaborators#resultSelectCollaborators ajax:error->enroll-collaborators#errorSelectCollaborators',
+    }
+  },
+  local: false,
+  url: organization_enroll_collaborators_wizard_validate_assignations_path(organization)
  ) do |form| %>
    <%= form.hidden_field(
      "learning_item_global_id",

@@ -6,20 +6,6 @@ module ProductRepository
     scope :published_in_current_locale, lambda {
       i18n
         .publication_status_published
-        .includes([
-                    { image_cover_attachment: :blob },
-                    { program: {
-                      author: { avatar_attachment: :blob }
-                    } },
-                    { author: :string_translations },
-                    { program_skills: :string_translations },
-                    { group_skills: :string_translations },
-                    :learning_item,
-                    :image_cover_attachment,
-                    :string_translations,
-                    :languages_products,
-                    :languages
-                  ])
         .where.not(learning_item_type: 'Session')
     }
 
@@ -99,14 +85,14 @@ module ProductRepository
       # limiting the number of filtering items
       slugs = slugs.first(10)
       joins(
-        "JOIN learning_items_skills
-          ON products.learning_item_id = learning_items_skills.learning_item_id
-         JOIN skills
-          ON skills.id = learning_items_skills.skill_id
+        "JOIN learning_items_skills AS li_skills
+          ON products.learning_item_id = li_skills.learning_item_id
+         JOIN skills As sk
+          ON sk.id = li_skills.skill_id
         "
       )
-        .where('learning_items_skills.visible = (?)', true)
-        .where('skills.slug IN (?)', slugs)
+        .where('li_skills.visible = (?)', true)
+        .where('sk.slug IN (?)', slugs)
     }
 
     scope :filter_by_language_slugs, lambda { |language_slugs|

@@ -33,7 +33,5 @@ class FilterProductsService < ApplicationService
       params,
       PRODUCT_FILTERS
     ).ordered_by_language(I18n.locale)
-      .decorate
-      .uniq
   end
 end
