@@ -23,8 +23,11 @@ By default, it renders:
     </title>
 
     <%= csp_meta_tag %>
+    <%# this loads through webpack JS from javascript/aministrate/webpack %>
     <%= javascript_pack_tag 'administrate', 'data-turbolinks-track': 'reload' %>
 
+    <%# renders every stylesheet from engines %>
+    <%# base application stylesheet, trix stylesheet... %>
     <%= render "stylesheet" %>
     <%= csrf_meta_tags %>
 

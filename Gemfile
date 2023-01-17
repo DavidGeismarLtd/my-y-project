@@ -24,7 +24,6 @@ gem 'learning_360', git: 'https://github.com/DavidGeismarLtd/learning_360.git', 
 gem 'jwt', "~> 2.5.0"
 gem 'sentry-rails', "~> 5.7.0"
 gem 'fastimage', "~> 2.2.6"
-gem 'administrate-field-jsonb', "~> 0.4.6"
 gem 'wicked_pdf', "~> 2.6.3"
 gem 'wkhtmltopdf-binary', "~> 0.12.6.6"
 gem 'sitemap_generator', "~> 6.3.0"
