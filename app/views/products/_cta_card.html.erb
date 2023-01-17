@@ -7,9 +7,11 @@
       )
     ) %>
   </div>
-  <div class="flex items-center text-color-gradient-bg mb-3">
-    <div><i class="fas fa-clock"></i> <%=  product.present_duration %> <%= I18n.t("views.products.show.duration.content") %> </div>
-  </div>
+  <% if product.duration? %>
+    <div class="flex items-center text-color-gradient-bg mb-3">
+      <div><i class="fas fa-clock"></i> <%=  product.present_duration %> <%= I18n.t("views.products.show.duration.content") %> </div>
+    </div>
+  <% end %>
 
   <div class="mb-4">
     <% if product.languages.present? %>
