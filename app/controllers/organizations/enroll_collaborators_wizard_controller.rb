@@ -11,7 +11,7 @@ module Organizations
     )
     def select_collaborators
       render(
-        layout: '/organizations/enroll_collaborators_wizard/modal'
+        layout: 'organizations/enroll_collaborators_wizard/modal'
       )
     end
 
@@ -29,8 +29,8 @@ module Organizations
     def enough_consideration_for_operation?
       EnrollCollaboratorsWizard::CheckConsiderationForOperationService.call(
         collaborator_ids: params[:collaborator_ids],
-        organization: organization,
-        product: product
+        organization:,
+        product:
       )
     end
 

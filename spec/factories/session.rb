@@ -4,6 +4,8 @@ FactoryBot.define do
     association :account
     sequence(:lms_id) { |n| "lms_id-#{n}" }
     lms_data { { '_id' => 'randomId' } }
+    start_date { 1.day.from_now }
+    end_date { 1.month.from_now }
     trait :with_group_item do
       after(:create) do |session|
         create(
@@ -49,6 +51,8 @@ FactoryBot.define do
     end
 
     trait :with_future_start_date_and_end_date do
+      start_date { 1.day.from_now }
+      end_date { 1.month.from_now }
       lms_data do
         {
           startDate: 1.day.from_now.iso8601(3),
@@ -58,6 +62,8 @@ FactoryBot.define do
     end
 
     trait :with_passed_start_date_and_future_end_date do
+      start_date { 1.day.ago }
+      end_date { 1.month.from_now }
       lms_data do
         {
           startDate: 1.day.ago.iso8601(3),
@@ -66,6 +72,8 @@ FactoryBot.define do
       end
     end
     trait :passed do
+      start_date { 1.month.ago }
+      end_date { 1.day.ago }
       lms_data do
         {
           startDate: 1.month.ago.iso8601(3),
@@ -75,6 +83,8 @@ FactoryBot.define do
     end
 
     trait :open_for_registrations do
+      start_date { 1.day.from_now }
+      end_date { 1.month.from_now }
       lms_data do
         {
           startDate: 1.day.from_now.iso8601(3),
@@ -84,6 +94,7 @@ FactoryBot.define do
     end
 
     trait(:ended) do
+      end_date { 1.day.ago }
       lms_data do
         { endDate: 1.day.ago }
       end

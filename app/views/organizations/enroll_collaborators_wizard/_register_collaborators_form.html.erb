@@ -1,12 +1,13 @@
 <!-- Modal form -->
 <%= form_with(
-   html: {
-     data: {
-       type: "html",
-       target: 'enroll-collaborators.registerCollaboratorsForm',
-       action: "ajax:success->enroll-collaborators#resultSubmitRegistrations",
-     }
-   },
+  local: false,
+  html: {
+    data: {
+      type: "html",
+      target: 'enroll-collaborators.registerCollaboratorsForm',
+      action: "ajax:success->enroll-collaborators#resultSubmitRegistrations",
+    }
+  },
    url: organization_enroll_collaborators_wizard_register_to_learning_item_path(
      organization
    )
