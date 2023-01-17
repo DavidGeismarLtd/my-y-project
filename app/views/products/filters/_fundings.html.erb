@@ -1,7 +1,7 @@
 <% Product.fundings.each do |funding| %>
   <%= content_tag(
     :div,
-    funding.first,
+    funding.first.upcase,
     data: {
       action: 'click->filter-products#filter',
       target: 'filter-products.filter',
