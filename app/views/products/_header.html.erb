@@ -1,5 +1,4 @@
 <div class="w-full">
-  <div class="md:rounded-lg md:overflow-hidden pb-64 relative">
-    <%= render 'header_image', product: product %>
+  <div class="md:rounded-lg md:overflow-hidden h-64 relative lazy bg-cover bg-center" data-bg="<%= product.image_cover_url_with_fallbacks(height: 256, crop: 'scale', quality: 'auto')%>">
   </div>
 </div>
