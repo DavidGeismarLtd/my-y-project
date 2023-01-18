@@ -156,20 +156,16 @@ class Product < ApplicationRecord
 
   def self.index_page_associations
     [
+      :string_translations,
       { image_cover_attachment: :blob },
-      {
-        program: {
-          author: [
-            { avatar_attachment: :blob },
-            :string_translations
-          ]
-        }
-      },
-      { program: { skills: :string_translations } },
-      { group: { skills: :string_translations } },
-      { path: { skills: :string_translations } },
       :languages,
-      :string_translations
+      :learning_item,
+      :program_skills,
+      :path_skills,
+      { author: [
+        { avatar_attachment: :blob },
+        :string_translations
+      ] }
     ]
   end
 
