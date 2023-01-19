@@ -95,6 +95,11 @@ module ProductRepository
         .where('sk.slug IN (?)', slugs)
     }
 
+    scope :filter_by_category_slug, lambda { |category_slug|
+      joins(categories_products: :category)
+        .where('categories.slug IN (?)', category_slug)
+    }
+
     scope :filter_by_language_slugs, lambda { |language_slugs|
       # limiting the number of filtering items
       language_slugs = language_slugs.first(10)

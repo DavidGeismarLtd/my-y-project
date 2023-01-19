@@ -11,7 +11,9 @@ class CategoryDashboard < Administrate::BaseDashboard
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
     id: Field::Number,
-    name: StringTranslatableField.with_options(searchable: false)
+    name: StringTranslatableField.with_options(searchable: false),
+    image: Field::ActiveStorage,
+    description: TextTranslatableField.with_options(searchable: false)
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -21,17 +23,22 @@ class CategoryDashboard < Administrate::BaseDashboard
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
     name
+    description
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
     name
+    description
+    image
   ].freeze
 
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
     name
+    description
+    image
   ].freeze
 
   # COLLECTION_FILTERS

@@ -83,6 +83,9 @@ Rails.application.routes.draw do
     resources :languages, only: [:index, :show] do
       resources :products, only: :index
     end
+    resources :categories, only: [:index] do
+      resources :products, only: :index
+    end
     resources :skills, only: [:index, :show] do
       resources :products, only: :index
     end
