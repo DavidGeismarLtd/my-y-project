@@ -25,9 +25,14 @@
 #  fk_rails_...  (account_id => accounts.id)
 #  fk_rails_...  (path_id => paths.id)
 #
-class PathSession < ApplicationRecord
-  include Lms::PathSession
-  include SessionSupport
-  belongs_to :path
-  scope :available_seats, -> { self }
+module ThreeSixtyLearning
+  class PathSession < ApplicationRecord
+    include Lms::ThreeSixtyLearning::PathSession
+    include SessionSupport
+
+    self.table_name = 'path_sessions'
+
+    belongs_to :path
+    scope :available_seats, -> { self }
+  end
 end

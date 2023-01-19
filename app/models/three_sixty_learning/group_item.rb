@@ -20,12 +20,17 @@
 #  fk_rails_...  (account_id => accounts.id)
 #  fk_rails_...  (group_id => groups.id)
 #
-class GroupItem < ApplicationRecord
-  include Tenantable
-  belongs_to :group
-  belongs_to :item, polymorphic: true
+module ThreeSixtyLearning
+  class GroupItem < ApplicationRecord
+    include Tenantable
 
-  def present_group_name
-    group.name
+    self.table_name = 'group_items'
+
+    belongs_to :group
+    belongs_to :item, polymorphic: true
+
+    def present_group_name
+      group.name
+    end
   end
 end

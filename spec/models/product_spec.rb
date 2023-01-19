@@ -116,7 +116,6 @@ RSpec.describe Product, type: :model do
         I18n.with_locale(:en) do
           expect(product.slug).to eq('english-name')
           product.update!(yunoo_title_en: 'New english name')
-
           expect(product.slug).to eq('new-english-name')
         end
 

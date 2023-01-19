@@ -1,18 +1,20 @@
 namespace :admin do
   post '/import_360', to: 'application#import_360', as: :import_360
-  resources :programs, except: [:create, :new, :destroy] do
-    delete :image_cover, on: :member, action: :destroy_image_cover
+  namespace :tree_sixty_learning do 
+    resources :programs, except: [:create, :new, :destroy] do
+      delete :image_cover, on: :member, action: :destroy_image_cover
+    end
+    resources :paths, except: [:create, :new, :destroy]
+    resources :path_sessions, except: [:index, :create, :new, :destroy]
+    resources :groups, except: [:create, :new, :destroy]
+    resources :skills, except: [:create, :new, :destroy]
+    resources :courses, except: [:create, :new, :destroy]
+    resources :sessions, except: :index
+    resources :group_items, except: :index
   end
-  resources :courses, except: [:create, :new, :destroy]
-  resources :paths, except: [:create, :new, :destroy]
-  resources :path_sessions, except: [:index, :create, :new, :destroy]
-  resources :groups, except: [:create, :new, :destroy]
-  resources :skills, except: [:create, :new, :destroy]
   resources :products_sessions, except: :index
   resources :languages, except: :index
-  resources :sessions, except: :index
   resources :courses_programs, except: :index
-  resources :group_items, except: :index
   resources :products
   resources :authors
   resources :arguments

@@ -16,13 +16,13 @@ module Organizations
     private
 
     def products_published_in_current_locale
-      @products_published_in_current_locale ||= Product
+      @products_published_in_current_locale ||= ::Product
                                                 .with_paths_or_programs_with_future_end_date_sessions
                                                 .published_in_current_locale
     end
 
     def product_credit_counts
-      @product_credit_counts ||= Product.product_credit_count(organization)
+      @product_credit_counts ||= ::Product.product_credit_count(organization)
     end
   end
 end

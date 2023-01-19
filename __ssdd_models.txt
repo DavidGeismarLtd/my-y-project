@@ -1,0 +1,11 @@
+Models:
+
+360Learning
+  -Program
+  -Path
+  -Session
+  -PathSession
+  -Skill
+  -Group
+  -CustomField
+  -Course

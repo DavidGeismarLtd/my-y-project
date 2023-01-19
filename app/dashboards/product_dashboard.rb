@@ -16,7 +16,7 @@ class ProductDashboard < Administrate::BaseDashboard
     categories: Field::HasMany,
     # cannot be made searchable ...
     learning_item: Field::Polymorphic.with_options(
-      classes: [Program, Group, Path],
+      classes: [ThreeSixtyLearning::Program, ThreeSixtyLearning::Group, ThreeSixtyLearning::Path],
       order: "lms_data->'name' ASC".arel_sql
     ),
     path_sessions: Field::HasMany,
@@ -26,7 +26,7 @@ class ProductDashboard < Administrate::BaseDashboard
     products_skills: Field::HasMany,
     skills: Field::HasMany,
     sessions: Field::HasMany.with_options(
-      scope: -> { Session.future_end_date }
+      scope: -> { ThreeSixtyLearning::Session.future_end_date }
     ),
     group_items: Field::HasMany,
     groups: Field::HasMany,

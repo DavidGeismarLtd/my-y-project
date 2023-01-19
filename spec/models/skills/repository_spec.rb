@@ -4,8 +4,8 @@ RSpec.describe 'Skill - SkillRepository', type: :model do
   let(:account) { create(:account, subdomain: 'my_random_subdomain') }
   let(:skill) { create(:skill, account:) }
   let(:program) { create(:program, account:) }
-  let(:subject) { Skill.visible_in_published_products }
-  let!(:product) do
+  let(:subject) { ThreeSixtyLearning::Skill.visible_in_published_products }
+  let!(:learning_items_skill) do
     create(
       :product,
       publication_status:,

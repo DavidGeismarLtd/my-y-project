@@ -13,7 +13,7 @@ module Admin
     # actions.
     #
     def find_resource(param)
-      Skill.find_by!(slug: param)
+      ThreeSixtyLearning::Skill.find_by!(slug: param)
     end
 
     # def accessible_action?(name, resource = resource_class)

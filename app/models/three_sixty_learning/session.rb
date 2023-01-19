@@ -30,10 +30,15 @@
 #  fk_rails_...  (account_id => accounts.id)
 #  fk_rails_...  (program_id => programs.id)
 #
-class Session < ApplicationRecord
-  include Lms::Session
-  include SessionSupport
-  belongs_to :program
-  scope :available_seats, -> { where(fully_booked: false) }
-  scope :fully_booked, -> { where(fully_booked: true) }
+module ThreeSixtyLearning
+  class Session < ApplicationRecord
+    include Lms::ThreeSixtyLearning::Session
+    include SessionSupport
+
+    self.table_name = 'sessions'
+
+    belongs_to :program
+    scope :available_seats, -> { where(fully_booked: false) }
+    scope :fully_booked, -> { where(fully_booked: true) }
+  end
 end

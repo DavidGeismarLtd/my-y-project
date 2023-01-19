@@ -12,7 +12,7 @@ class GroupItemDashboard < Administrate::BaseDashboard
   ATTRIBUTE_TYPES = {
     # cannot be made searchable ...
     item: Field::Polymorphic.with_options(
-      classes: [Program, Organization],
+      classes: [::ThreeSixtyLearning::Program, Organization],
       order: {
         program: 'lms_name ASC'.arel_sql,
         organization: 'name ASC'.arel_sql

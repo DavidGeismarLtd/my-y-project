@@ -1,8 +1,7 @@
 FactoryBot.define do
-  factory :custom_field do
+  factory :group, class: ThreeSixtyLearning::Group do
     association :account
-    name { 'random_name' }
-    lms_data { {} }
+    lms_data { '{}' }
     sequence(:lms_id) { |n| "lms_id-#{n}" }
   end
 end

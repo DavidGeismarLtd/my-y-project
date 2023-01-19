@@ -1,5 +1,5 @@
 FactoryBot.define do
-  factory :session do
+  factory :session, class: ThreeSixtyLearning::Session do
     association :program
     association :account
     sequence(:lms_id) { |n| "lms_id-#{n}" }

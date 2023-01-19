@@ -1,3 +1,4 @@
+# TODO: CHECK PATTERN DECORATOR VS PRESENTER in RAILS and in GENERAL
 module Organizations
   module Rows
     class SessionablePresenter
@@ -48,7 +49,7 @@ module Organizations
             learning_item_global_id: sessionable.to_global_id.to_s,
             organization_id: organization.id,
             button_type: row_button_type,
-            show_enroll_button: show_enroll_button,
+            show_enroll_button:,
             form: form.present?
           },
           # expand_elements_to_expand_selector_value: ".sessions-for-program-#{sessionable.id}",

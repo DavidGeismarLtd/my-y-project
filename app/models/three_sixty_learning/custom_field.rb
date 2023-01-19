@@ -14,7 +14,11 @@
 #  index_custom_fields_on_lms_id_and_account_id  (lms_id,account_id) UNIQUE
 #  index_custom_fields_on_name_and_account_id    (name,account_id) UNIQUE
 #
-class CustomField < ApplicationRecord
-  include Lms::CustomField
-  include Tenantable
+module ThreeSixtyLearning
+  class CustomField < ApplicationRecord
+    include Lms::ThreeSixtyLearning::CustomField
+    include Tenantable
+
+    self.table_name = 'custom_fields'
+  end
 end

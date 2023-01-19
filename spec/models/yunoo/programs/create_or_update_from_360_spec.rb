@@ -30,7 +30,7 @@
 #
 require 'rails_helper'
 
-RSpec.describe Program, type: :model do
+RSpec.describe ThreeSixtyLearning::Program, type: :model do
   let!(:account) do
     create(
       :account,
@@ -57,7 +57,7 @@ RSpec.describe Program, type: :model do
 
     before do
       allow(FastImage).to receive(:size).and_return([266, 56])
-      Program.create_or_update_from_360(lms_program, account.id)
+      ThreeSixtyLearning::Program.create_or_update_from_360(lms_program, account.id)
     end
 
     context('with existing program') do
@@ -71,7 +71,7 @@ RSpec.describe Program, type: :model do
         )
       end
       it 'updates the program lms_data' do
-        expect(Program.first.lms_data['name']).to eq "Parodontologie\n"
+        expect(ThreeSixtyLearning::Program.first.lms_data['name']).to eq "Parodontologie\n"
       end
     end
 
@@ -81,7 +81,7 @@ RSpec.describe Program, type: :model do
       end
 
       it 'associates the author with the program' do
-        expect(Program.first.author.id).to eq Author.first.id
+        expect(ThreeSixtyLearning::Program.first.author.id).to eq Author.first.id
       end
     end
 
@@ -94,7 +94,7 @@ RSpec.describe Program, type: :model do
         )
       end
       it 'associates the author with the program' do
-        expect(Program.first.author.email).to eq 'test_author@gmail.com'
+        expect(ThreeSixtyLearning::Program.first.author.email).to eq 'test_author@gmail.com'
       end
     end
   end

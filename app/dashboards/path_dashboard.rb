@@ -18,7 +18,7 @@ class PathDashboard < Administrate::BaseDashboard
       searchable_field: :email
     ),
     learning_items_skills: Field::HasMany,
-    future_end_date_sessions: Field::HasMany.with_options(sort_by: :id, class_name: 'PathSession'),
+    future_end_date_sessions: Field::HasMany.with_options(sort_by: :id, class_name: 'ThreeSixtyLearning::PathSession'),
     path_sessions: Field::HasMany
   }.freeze
 

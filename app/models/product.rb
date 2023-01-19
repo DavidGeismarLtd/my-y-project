@@ -79,7 +79,6 @@ class Product < ApplicationRecord
   default_scope { order(order: :asc) }
   has_many :tickets, dependent: :nullify
   has_many :products_path_sessions, dependent: :destroy
-  has_many :path_sessions, through: :products_path_sessions
   has_many :products_sessions, dependent: :destroy
   has_many :categories_products, dependent: :destroy
   has_many :categories, through: :categories_products
@@ -119,9 +118,9 @@ class Product < ApplicationRecord
   scope :with_programs_with_future_end_date_sessions, -> { joins(program: :future_end_date_sessions) }
   scope :with_paths_with_future_end_date_sessions, -> { joins(path: :future_end_date_sessions) }
   scope :with_paths_or_programs_with_future_end_date_sessions, lambda {
-    where(id: Product.with_programs_with_future_end_date_sessions.pluck(:id))
+    where(id: ::Product.with_programs_with_future_end_date_sessions.pluck(:id))
       .or(
-        Product.where(id: Product.with_paths_with_future_end_date_sessions.pluck(:id))
+        ::Product.where(id: ::Product.with_paths_with_future_end_date_sessions.pluck(:id))
       ).distinct
   }
   scope :from_auto_sync_accounts, -> { joins(:account).where(account: { auto_sync: true }) }

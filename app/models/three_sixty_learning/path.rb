@@ -23,13 +23,17 @@
 #
 #  fk_rails_...  (account_id => accounts.id)
 #
-class Path < ApplicationRecord
-  BASE_LMS_IMG_URL = 'https://app.360learning.com/api/medias/path'.freeze
-  SESSION_CLASS = 'PathSession'.freeze
-  include Lms::Path
-  include SessionableSupport
+module ThreeSixtyLearning
+  class Path < ApplicationRecord
+    BASE_LMS_IMG_URL = 'https://app.360learning.com/api/medias/path'.freeze
+    SESSION_CLASS = 'ThreeSixtyLearning::PathSession'.freeze
+    include Lms::ThreeSixtyLearning::Path
+    include SessionableSupport
 
-  def available_seats_count
-    nil
+    self.table_name = 'paths'
+
+    def available_seats_count
+      nil
+    end
   end
 end

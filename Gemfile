@@ -66,6 +66,7 @@ group :development, :test do
   gem 'annotate', "~> 3.2.0"
   gem 'letter_opener', "~> 1.8.1"
   gem 'active_record_query_trace', "~> 1.8"
+  gem 'awesome_print'
 end
 
 group :development do

@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 FactoryBot.define do
-  factory :program do
+  factory :program, class: ThreeSixtyLearning::Program do
     transient do
       account nil
     end

@@ -42,6 +42,7 @@ yarn-debug.log*
 .yarn-integrity
 .DS_Store
 .env*
+!.env.sample
 .env.local
 failure.txt
 

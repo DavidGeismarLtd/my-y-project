@@ -54,21 +54,22 @@ class Account < ApplicationRecord
   has_one :billing_detail, dependent: :destroy
   has_many :categories
   has_many :products, dependent: :destroy
-  has_many :paths, dependent: :destroy
-  has_many :path_sessions, dependent: :destroy
-  has_many :programs, dependent: :destroy
-  has_many :courses, dependent: :destroy
+  has_many :paths, class_name: ThreeSixtyLearning::Path.name, dependent: :destroy
+  has_many :path_sessions, class_name: ThreeSixtyLearning::PathSession.name, dependent: :destroy
+  has_many :programs, class_name: ThreeSixtyLearning::Program.name, class_name: ThreeSixtyLearning::Program.name,
+                      dependent: :destroy
+  has_many :courses, class_name: ThreeSixtyLearning::Course.name, dependent: :destroy
   has_many :invoices, dependent: :destroy
-  has_many :custom_fields, dependent: :destroy
+  has_many :custom_fields, class_name: ThreeSixtyLearning::CustomField.name, dependent: :destroy
   has_many :authors, dependent: :destroy
-  has_many :skills, dependent: :destroy
+  has_many :skills, class_name: ThreeSixtyLearning::Skill.name, dependent: :destroy
   has_many :arguments, dependent: :destroy
-  has_many :sessions, dependent: :destroy
-  has_many :group_items, dependent: :destroy
+  has_many :sessions, class_name: ThreeSixtyLearning::Session.name, dependent: :destroy
+  has_many :group_items, class_name: ThreeSixtyLearning::GroupItem.name, dependent: :destroy
   has_many :stripe_events, dependent: :destroy
   has_many :organization_credits, dependent: :destroy
   has_many :payment_transactions, dependent: :destroy
-  has_many :groups, dependent: :destroy
+  has_many :groups, class_name: ThreeSixtyLearning::Group.name, dependent: :destroy
   has_many :organizations, dependent: :destroy
   has_many :plans_subscriptions, dependent: :destroy
   has_many :testimonials, dependent: :destroy
