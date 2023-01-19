@@ -27,9 +27,17 @@ module SessionSupport
   def yunoo_title
     <<~YUNOO_TITLE
       #{I18n.t('activerecord.models.session.one')} \
-      - #{sessionable.lms_name} - #{lms_name} \
+      - #{lms_name.first(100)} \
       - #{dates_presenter}
     YUNOO_TITLE
+  end
+
+  def short_yunoo_title
+    <<~SHORT_YUNOO_TITLE
+      #{I18n.t('activerecord.models.session.one')} \
+      - #{lms_name} \
+      - #{dates_presenter}
+    SHORT_YUNOO_TITLE
   end
 
   def dates_presenter

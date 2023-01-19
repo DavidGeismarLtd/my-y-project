@@ -72,6 +72,13 @@ class Registration < ApplicationRecord
     )
   end
 
+  def get_user_stats
+    lms_client.get_user_program_session_stats(
+      session.lms_id,
+      ERB::Util.url_encode(user.lms_email)
+    )
+  end
+
   def add_user_to_group_on_lms
     lms_client.add_user_to_group(
       group.lms_id,

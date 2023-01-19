@@ -5,7 +5,7 @@ class OrganizationsController < ApplicationController
   include CheckoutSupport
   skip_before_action :authenticate_user!, only: %i[new create]
   skip_before_action(*SKIP_BEFORE_FILTERS_MODAL,
-                     only: %i[collaborator_registrations_modal sessionable_sessions_details])
+                     only: %i[collaborator_registrations_modal sessionable_sessions_details registration_details])
   after_action :verify_authorized
   helper_method(
     :organization,
@@ -82,6 +82,13 @@ class OrganizationsController < ApplicationController
       user_id: @collaborator.id,
       organization_id: params[:organization_id]
     )
+    render layout: false
+  end
+
+  def registration_details
+    @registration = Registration.find(params[:registration_id])
+    authorize @registration
+    @user_stats = @registration.get_user_stats
     render layout: false
   end
 

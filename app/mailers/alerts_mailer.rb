@@ -1,6 +1,4 @@
 class AlertsMailer < ApplicationMailer
-  include MailerHelper
-
   def product_linked_to_passed_session
     @account_owner = params[:account_owner]
     @product = params[:product]

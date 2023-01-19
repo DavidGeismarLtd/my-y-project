@@ -1,7 +1,19 @@
+<% user = nil if local_assigns[:user].nil? %>
 <tr>
   <table class="min-w-full divide-y divide-gray-300 border-t">
-    <tbody class="divide-y divide-gray-200 bg-white">
-      <tr>
+    <%= content_tag(
+        :tbody, 
+        class: "divide-y divide-gray-200 bg-white",
+        data:  user ? {
+          controller: 'expand remote-ui',
+          remote_ui_url_value: registration_details_path(registration),
+          remote_uri_loaded_value: false,
+          # expand_elements_to_expand_selector_value: ".sessions-for-program-#{sessionable.id}",
+          expand_active_class_value: 'fa-rotate-90',
+          action: 'click->expand#expand click->remote-ui#fetchUI toggle_all@window->expand#toggle'
+        } : nil
+      ) do %>
+      <tr class='<%= user ? "cursor-pointer" : nil %>'>
           <td class="whitespace-nowrap px-5 py-4 text-sm font-medium text-gray-900">
             <div class="min-w-0 flex-1 flex items-center">
               <div class="flex-shrink-0">
@@ -22,9 +34,31 @@
             </div>
           </td>
           <td class="whitespace-nowrap px-5 py-4 text-sm text-right text-gray-500">
-              <%= I18n.t('views.registration.granted_on') %> <%= registration.created_at.strftime('%Y-%m-%d') %>
+            <%= I18n.t('views.registration.granted_on') %> <%= l(registration.created_at, format: :short) %>
           </td>
+          <td>
+          </td>
+          <% if user %>
+            <td class='cursor-pointer text-right pr-4' colspan="2">
+              <%= render('organizations/rows/sessionable/expand_sessions_caret') %>
+            </td>
+          <% end %>
       </tr>
-    </tbody>
+      <% if user %>
+        <tr>
+          <td colspan="3">
+            <%= content_tag(
+              :div,
+              nil,
+              class: "transition-all ease-out duration-400 relative overflow-y-auto max-h-0 sessions-wrapper",
+              data: {
+                remote_ui_target: 'container',
+                expand_target: 'expandable'
+              }
+            ) %>
+          </td>
+        </tr>
+      <% end %>
+    <% end %>
   </table>
 </tr>

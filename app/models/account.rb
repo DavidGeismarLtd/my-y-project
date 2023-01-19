@@ -33,6 +33,7 @@ class Account < ApplicationRecord
     basic
   ].freeze
   MAIN_APP_NAME = 'main_app'
+  include MailerHelper
   include Hostable
   include Lms::Resources
   include EditablePageSupport

@@ -8,7 +8,7 @@ class RegistrationFailureMailer < ApplicationMailer
     @locale = @account.default_locale
     mail(
       from: 'noreply@yunoo.io',
-      to: account_recipient_email,
+      to: @account.email_delivery,
       subject: I18n.t(
         'mailers.registration_failure.subject',
         customer_email: @registration.user.email,

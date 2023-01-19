@@ -782,6 +782,10 @@ es:
   callback_form_submission:
     success: Su mensaje fue enviado con éxito, le responderemos a la brevedad.
   views:
+    registration_details:
+      progress: Progreso
+      global_time: Tiempo usado
+      certifications: certificaciones
     collaborator_registrations_modal:
       title: Detalles del colaborador
     registration:
