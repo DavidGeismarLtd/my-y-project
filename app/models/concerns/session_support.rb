@@ -24,27 +24,27 @@ module SessionSupport
     return path if is_a?(PathSession)
   end
 
-  def yunoo_title
-    <<~YUNOO_TITLE
-      #{I18n.t('activerecord.models.session.one')} \
-      - #{lms_name.first(100)} \
-      - #{dates_presenter}
-    YUNOO_TITLE
-  end
-
   def short_yunoo_title
     <<~SHORT_YUNOO_TITLE
       #{I18n.t('activerecord.models.session.one')} \
-      - #{lms_name} \
+      - #{sessionable.lms_name.truncate(50)} - #{lms_name.truncate(50)} \
       - #{dates_presenter}
     SHORT_YUNOO_TITLE
   end
 
+  def yunoo_title
+    <<~YUNOO_TITLE
+      #{I18n.t('activerecord.models.session.one')} \
+      - #{sessionable.lms_name} - #{lms_name} \
+      - #{dates_presenter}
+    YUNOO_TITLE
+  end
+
   def dates_presenter
     if start_date && end_date
-      "#{start_date.strftime('%d/%m/%Y')} - #{end_date.strftime('%d/%m/%Y')}"
+      "#{l(start_date, format: :short)} - #{l(end_dates, format: :short)}}"
     elsif start_date
-      "#{I18n.t('views.sessions.starting_from')} #{start_date.strftime('%d/%m/%Y')}"
+      "#{I18n.t('views.sessions.starting_from')} #{l(start_date, format: :short)}"
     end
   end
 

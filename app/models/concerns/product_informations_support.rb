@@ -60,6 +60,6 @@ module ProductInformationsSupport
   end
 
   def short_yunoo_title
-    yunoo_title[0..69]
+    yunoo_title.truncate(69)
   end
 end

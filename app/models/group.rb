@@ -47,6 +47,14 @@ class Group < ApplicationRecord
     nil
   end
 
+  def lms_name
+    name
+  end
+
+  def short_yunoo_title
+    name.truncate(69)
+  end
+
   def default_lms_image
     {}
   end
