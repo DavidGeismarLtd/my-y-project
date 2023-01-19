@@ -33,6 +33,7 @@ class Account < ApplicationRecord
     basic
   ].freeze
   MAIN_APP_NAME = 'main_app'
+  include MailerHelper
   include Hostable
   include Lms::Resources
   include EditablePageSupport
@@ -111,12 +112,6 @@ class Account < ApplicationRecord
         locale:
       }
     )
-  end
-
-  def email_delivery
-    return email_recipient if email_recipient.present?
-
-    account_owner.email
   end
 
   def has_enterprise_features
