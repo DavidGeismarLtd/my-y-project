@@ -11,7 +11,7 @@ module MailerHelper
     MAILER_FROM
   end
 
-  def account_recipient_email
+  def account_recipient_email(_account = nil)
     return email_recipient if email_recipient.present?
 
     account_owner_email

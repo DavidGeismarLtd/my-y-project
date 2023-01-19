@@ -512,6 +512,9 @@ en:
             email:
               not_found: Email not found
     models:
+      session:
+        one: Session
+        other: Sessions
       path:
         one: Path
         other: Paths
@@ -719,10 +722,14 @@ en:
   callback_form_submission:
     success: Your message was successfully sent, we will come back to you shortly
   views:
+    registration_details:
+      progress: Progress
+      global_time: Time spent
+      certifications: Certifications
     collaborator_registrations_modal:
       title: Collaborator Details
     registration:
-      granted_on: Inscrit le
+      granted_on: Registered on
     collaborator_modal:
       registrations: Inscriptions
     collaborator_details:

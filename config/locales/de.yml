@@ -779,6 +779,10 @@ de:
     success: Ihre Nachricht wurde erfolgreich versendet, wir werden uns in Kürze bei
       Ihnen melden
   views:
+    registration_details:
+      progress: Fortschritt
+      global_time: Zeitaufwand
+      certifications: Zertifizierungen
     collaborator_registrations_modal:
       title: Mitarbeiterdetails
     registration:

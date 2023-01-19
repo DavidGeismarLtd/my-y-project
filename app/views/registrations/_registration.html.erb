@@ -1,3 +1,4 @@
+<% user = nil if local_assigns[:user].nil? %>
 <tr>
   <table class="min-w-full divide-y divide-gray-300 border-t">
     <%= content_tag(
@@ -12,7 +13,7 @@
           action: 'click->expand#expand click->remote-ui#fetchUI toggle_all@window->expand#toggle'
         } : nil
       ) do %>
-      <tr>
+      <tr class='<%= user ? "cursor-pointer" : nil %>'>
           <td class="whitespace-nowrap px-5 py-4 text-sm font-medium text-gray-900">
             <div class="min-w-0 flex-1 flex items-center">
               <div class="flex-shrink-0">
@@ -33,7 +34,7 @@
             </div>
           </td>
           <td class="whitespace-nowrap px-5 py-4 text-sm text-right text-gray-500">
-            <%= I18n.t('views.registration.granted_on') %> <%= registration.created_at.strftime('%Y-%m-%d') %>
+            <%= I18n.t('views.registration.granted_on') %> <%= l(registration.created_at, format: :short) %>
           </td>
           <td>
           </td>

@@ -113,6 +113,12 @@ class Account < ApplicationRecord
     )
   end
 
+  def email_delivery
+    return email_recipient if email_recipient.present?
+
+    account_owner.email
+  end
+
   def has_enterprise_features
     app_options.pluck(:name).include?('enterprise')
   end
