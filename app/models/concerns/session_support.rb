@@ -2,6 +2,8 @@ module SessionSupport
   extend ActiveSupport::Concern
   include Argumentable
   include DatetimeScopeSupport
+  include ActionView::Helpers::DateHelper
+
   included do
     acts_as_tenant(:account)
     belongs_to :account
@@ -42,9 +44,9 @@ module SessionSupport
 
   def dates_presenter
     if start_date && end_date
-      "#{l(start_date, format: :short)} - #{l(end_dates, format: :short)}}"
+      "#{I18n.l(start_date, format: :short)} - #{I18n.l(end_date, format: :short)}}"
     elsif start_date
-      "#{I18n.t('views.sessions.starting_from')} #{l(start_date, format: :short)}"
+      "#{I18n.t('views.sessions.starting_from')} #{I18n.l(start_date, format: :short)}"
     end
   end
 
