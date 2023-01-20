@@ -9,6 +9,7 @@
           </div>
         <% end %>
         <%= link_to I18n.t('menu.contact_us'), contact_path, class: 'hidden lg:block ml-4 rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary' %>
+        <%= link_to "Catégories", categories_path, class: 'hidden lg:block ml-4 rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary' if CategoriesProduct.present? %>
       </div>
       <div class="lg:hidden flex items-center">
         <div class='mr-6'>

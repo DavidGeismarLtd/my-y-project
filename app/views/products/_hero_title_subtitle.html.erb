@@ -10,18 +10,23 @@
     <span class="flag-icon flag-icon-<%= @featured_language.associated_country_code.downcase %>">
     </span>
   </h1>
+<% elsif @featured_category %>
+  <h1 class="text-4xl lg:text-5xl font-bold my-12 leading-none text-color-gradient-bg mt-0 mb-4">
+    <%= @featured_category.name %>
+  </h1>
 <% elsif params[:stripe_checkout_mode] %>
   <h1 class="text-4xl lg:text-5xl font-bold my-12 leading-none text-color-gradient-bg mt-0 mb-4">
     <%= I18n.t(
           "views.products.index.featured_checkout_mode.#{params[:stripe_checkout_mode]}"
         ) %>
   </h1>
-  <% elsif params[:funding] %>
-    <h1 class="text-4xl lg:text-5xl font-bold my-12 leading-none text-color-gradient-bg mt-0 mb-4">
-      <%= I18n.t(
-            "views.products.index.featured_funding.#{params[:funding]}"
-          ) %>
-    </h1>
+
+<% elsif params[:funding] %>
+  <h1 class="text-4xl lg:text-5xl font-bold my-12 leading-none text-color-gradient-bg mt-0 mb-4">
+    <%= I18n.t(
+          "views.products.index.featured_funding.#{params[:funding]}"
+        ) %>
+  </h1>
 <% else %>
   <h1 id='hero-title' class="text-4xl lg:text-5xl font-bold my-12 leading-none text-color-gradient-bg mt-0 mb-4" <%= data_editables @editables['title']  %>>
     <%= sanitize @editables['title'].value %>

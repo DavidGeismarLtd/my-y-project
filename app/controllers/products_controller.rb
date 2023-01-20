@@ -8,6 +8,7 @@ class ProductsController < ApplicationController
   def index
     @featured_language = Language.friendly.find(params[:language_id]) if params[:language_id]
     @featured_skill = Skill.friendly.find(params[:skill_id]) if params[:skill_id]
+    @featured_category = Category.friendly.find(params[:category_id]) if params[:category_id]
     editables_config = {
       value: editable_fields
     }
