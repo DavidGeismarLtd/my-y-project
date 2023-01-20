@@ -11,6 +11,7 @@ class AccountNotificationsMailer < ApplicationMailer
 
   def new_organization
     @organization_owner = params[:organization_owner]
+    @account = params[:organization_owner].account
     mail(
       from: 'noreply@yunoo.io',
       to: @account.email_delivery,
