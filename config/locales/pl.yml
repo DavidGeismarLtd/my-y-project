@@ -1037,6 +1037,8 @@ pl:
         message: Wiadomość
         submit: Potwierdzać
     products:
+      search_bar:
+        placeholder: Wyszukaj szkolenie
       price:
         with_tax: z wliczonym podatkiem
         without_tax: bez podatku

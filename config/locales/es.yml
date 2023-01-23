@@ -1054,6 +1054,8 @@ es:
         message: Mensaje
         submit: Confirmar
     products:
+      search_bar:
+        placeholder: buscar un entrenamiento
       price:
         with_tax: impuesto incluido
         without_tax: sin impuestos

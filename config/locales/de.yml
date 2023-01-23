@@ -1050,6 +1050,8 @@ de:
         message: Nachricht
         submit: Bestätigen Sie
     products:
+      search_bar:
+        placeholder: Suchen Sie eine Schulung
       filters:
         title: Filter
         fundings:

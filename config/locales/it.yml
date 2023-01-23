@@ -1052,6 +1052,8 @@ it:
         message: Messaggio
         submit: Confermare
     products:
+      search_bar:
+        placeholder: Cerca una formazione
       price:
         with_tax: tasse incluse
         without_tax: tasse escluse

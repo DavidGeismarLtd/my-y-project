@@ -996,6 +996,8 @@ en:
         message: Message
         submit: Confirm
     products:
+      search_bar:
+        placeholder: Search a training
       price:
         with_tax: tax included
         without_tax: excluding tax

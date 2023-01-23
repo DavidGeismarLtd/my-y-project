@@ -1135,6 +1135,8 @@ fr:
         message: Message
         submit: Envoyer
     products:
+      search_bar:
+        placeholder: Rechercher une formation
       price:
         with_tax: TTC
         without_tax: Hors taxe

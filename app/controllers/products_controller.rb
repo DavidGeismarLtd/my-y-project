@@ -1,7 +1,7 @@
 class ProductsController < ApplicationController
   include DatalayerSupport
   include CartSupport
-  helper_method :product, :products, :categories
+  helper_method :product, :products, :categories, :paginated_products
   skip_before_action :authenticate_user!, only: %i[show index filter_products search]
   before_action :set_ticket, only: [:show]
 
@@ -62,10 +62,12 @@ class ProductsController < ApplicationController
     @editable_fields ||= page.editable_fields
   end
 
+  def paginated_products
+    @paginated_products ||= Kaminari.paginate_array(products).page(params[:page] || 1).per(10)
+  end
+
   def products
-    @products ||= Kaminari.paginate_array(
-      FilterProductsService.call(params).decorate.uniq
-    ).page(params[:page] || 1).per(10)
+    FilterProductsService.call(params).decorate.uniq
   end
 
   def product_ids_in_cart
