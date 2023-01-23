@@ -15,6 +15,7 @@
     "activestorage": "^5.2.4-3",
     "autoprefixer": "^9.8.8",
     "axios": "^0.21.1",
+    "el-transition": "^0.0.7",
     "flag-icon-css": "^4.1.5",
     "flatpickr": "^4.6.13",
     "medium-editor": "^5.23.3",

@@ -1057,6 +1057,7 @@ it:
         without_tax: tasse escluse
         starting_from: A partire dal
       filters:
+        title: Filtri
         fundings:
           cpf: CPF
         checkout_types:
@@ -1075,9 +1076,10 @@ it:
           subscription: Offerte di abbonamenti
           free: Corsi gratuiti
         filter_by_funding: Filtra per tipo di finanziamento
-        filter_by_checkout_type: filtra per offerte
+        filter_by_stripe_checkout_mode: filtra per offerte
         filter_by_language: Filtra per lingua
         filter_by_skill: Filtra per abilità
+        filter_by_category: Filtra per categoria
         featured_category: "%{category} corsi"
         featured_language: Corsi in
         admin:

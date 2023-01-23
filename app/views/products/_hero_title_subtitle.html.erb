@@ -27,6 +27,11 @@
           "views.products.index.featured_funding.#{params[:funding]}"
         ) %>
   </h1>
+<% elsif params[:query].present? %>
+    <h1 class="text-4xl lg:text-5xl font-bold my-12 leading-none text-color-gradient-bg mt-0 mb-4">
+    <%= products.count %> <%= "result".pluralize(products.count) %> for "<%= params[:query] %>"
+    </h1>
+<% elsif params[:query] %>
 <% else %>
   <h1 id='hero-title' class="text-4xl lg:text-5xl font-bold my-12 leading-none text-color-gradient-bg mt-0 mb-4" <%= data_editables @editables['title']  %>>
     <%= sanitize @editables['title'].value %>

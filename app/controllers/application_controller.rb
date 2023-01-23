@@ -118,6 +118,10 @@ class ApplicationController < ActionController::Base
     @skills ||= Skill.visible_in_published_products
   end
 
+  def categories
+    @categories ||= Category.in_published_products
+  end
+
   def languages
     @languages ||= Product.published_available_languages_cached(current_tenant)
   end

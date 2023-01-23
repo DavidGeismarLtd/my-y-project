@@ -9,7 +9,10 @@
           </div>
         <% end %>
         <%= link_to I18n.t('menu.contact_us'), contact_path, class: 'hidden lg:block ml-4 rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary' %>
-        <%= link_to "Catégories", categories_path, class: 'hidden lg:block ml-4 rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary' if CategoriesProduct.present? %>
+        <%= link_to "Catégories", categories_path, class: 'hidden lg:block ml-4 rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary' if current_tenant.categories.present? %>
+      </div>
+      <div class='lg:hidden' data-controller='reveal'  data-reveal-hidden-class='hidden'>
+        <%= render 'shared/search_bar_mobile' %>
       </div>
       <div class="lg:hidden flex items-center">
         <div class='mr-6'>
@@ -24,11 +27,8 @@
           <i class="fas fa-bars text-2xl"></i>
         </div>
       </div>
-      <div class='flex items-center'>
-        <div class="relative">
-          <svg class="pointer-events-none absolute top-3 right-3 h-6 w-6 fill-slate-400" xmlns="http://www.w3.org/2000/svg"><path d="M20.47 21.53a.75.75 0 1 0 1.06-1.06l-1.06 1.06Zm-9.97-4.28a6.75 6.75 0 0 1-6.75-6.75h-1.5a8.25 8.25 0 0 0 8.25 8.25v-1.5ZM3.75 10.5a6.75 6.75 0 0 1 6.75-6.75v-1.5a8.25 8.25 0 0 0-8.25 8.25h1.5Zm6.75-6.75a6.75 6.75 0 0 1 6.75 6.75h1.5a8.25 8.25 0 0 0-8.25-8.25v1.5Zm11.03 16.72-5.196-5.197-1.061 1.06 5.197 5.197 1.06-1.06Zm-4.28-9.97c0 1.864-.755 3.55-1.977 4.773l1.06 1.06A8.226 8.226 0 0 0 18.75 10.5h-1.5Zm-1.977 4.773A6.727 6.727 0 0 1 10.5 17.25v1.5a8.226 8.226 0 0 0 5.834-2.416l-1.061-1.061Z"></path></svg>
-          <input class="block w-full appearance-none bg-transparent py-2 pl-4 pr-12 text-base text-slate-900 placeholder:text-slate-600 focus:outline-none sm:text-sm sm:leading-6" placeholder="Find anything..." aria-label="Search components" id="headlessui-combobox-input-4" role="combobox" type="text" aria-expanded="false" data-headlessui-state="" value="" tabindex="0" style="caret-color: rgb(107, 114, 128);">
-        </div>
+      <div data-controller='search-bar' data-target='search-bar.container' class='hidden lg:flex items-center hover:flex-grow focus:flex-grow duration-150 ease-in-out'>
+        <%= render 'shared/search_bar' %>
       </div>
       <!-- only desktop -->
       <div class="hidden lg:flex justify-around items-center">

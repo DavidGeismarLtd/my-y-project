@@ -1,0 +1,12 @@
+<div class="relative w-full">
+  <%= svg_icon(name: 'magnifying_glass', classes: "pointer-events-none absolute top-2 right-1 h-6 w-6 fill-slate-400")%>
+  <%= form_with url: search_products_path, method: :get do %>
+    <%= text_field_tag :query,
+      params[:query],
+      class: "block w-full appearance-none bg-transparent py-2 pl-4 pr-12 text-base text-slate-900 placeholder:text-slate-600 focus:outline-none sm:text-sm sm:leading-6",
+      placeholder: "Find a product",
+      data: { action: 'focus->search-bar#grow blur->search-bar#shrink' }
+    %>
+              <%# <input class="block w-full appearance-none bg-transparent py-2 pl-4 pr-12 text-base text-slate-900 placeholder:text-slate-600 focus:outline-none sm:text-sm sm:leading-6" placeholder="Find anything..." aria-label="Search components" id="headlessui-combobox-input-4" role="combobox" type="text" aria-expanded="false" data-headlessui-state="" value="" tabindex="0" style="caret-color: rgb(107, 114, 128);"> %>
+  <% end %>
+</div>

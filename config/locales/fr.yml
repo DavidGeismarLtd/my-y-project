@@ -1139,6 +1139,7 @@ fr:
         with_tax: TTC
         without_tax: Hors taxe
       filters:
+        title: Filtres
         fundings:
           cpf: CPF
         checkout_types:
@@ -1147,9 +1148,10 @@ fr:
           free: Gratuit
       index:
         filter_by_funding: Filtrer par type de financement
-        filter_by_checkout_type: Filtrer par offres
+        filter_by_stripe_checkout_mode: Filtrer par offres
         filter_by_language: 'Filtrer par langues'
         filter_by_skill: 'Filtrer par compétences'
+        filter_by_category: Filter par catégories
         featured_category: 'Formations %{category}'
         featured_funding:
           cpf: Formations Finançables par le CPF

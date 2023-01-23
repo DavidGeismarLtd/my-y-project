@@ -9,6 +9,5 @@ window.Stimulus.register('tabs', Tabs)
 window.Stimulus.register('reveal', Reveal)
 window.Stimulus.register('checkbox-select-all', CheckboxSelectAll)
 window.Stimulus.register('read-more', ReadMore)
-
 const context = require.context('.', true, /_controller\.js$/)
 Stimulus.load(definitionsFromContext(context))

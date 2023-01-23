@@ -1,6 +1,6 @@
 <% languages.each do |available_language| %>
   <div class="flex items-center">
-    <%= check_box_tag "language_ids[]", available_language.slug, filter_checked?(available_language, params[:language_ids]), class: "h-4 w-4 rounded border-gray-300 bg-primary-as-text focus:bg-primary-as-text" %>
+    <%= f.check_box :language_ids, { multiple: true, class: "h-4 w-4 rounded border-gray-300 bg-primary-as-text focus:bg-primary-as-text", checked: filter_checked?(available_language, params[:language_ids])  }, available_language.slug, nil %>
     <label class="ml-3 text-sm text-gray-600"><%= available_language.name %></label>
   </div>
 <% end %>

@@ -33,4 +33,16 @@ class Category < ApplicationRecord
     less_than: 1.megabytes,
     message: I18n.t('activerecord.errors.models.file_size_to_big')
   }
+
+  scope :in_published_products, lambda { |locale = I18n.locale|
+    joins(categories_products: { product: :string_translations })
+      .where(
+        string_translations: {
+          translatable_type: 'Product',
+          key: 'publication_status',
+          value: 'published',
+          locale:
+        }
+      ).uniq
+  }
 end

@@ -3,6 +3,12 @@ module.exports = {
     require('@tailwindcss/forms'),
     require('@tailwindcss/aspect-ratio')
   ],
+  variants: {
+    extend: {
+      // ...
+     flexGrow: ['hover', 'focus'],
+    }
+  },
   theme: {
     container: {
       center: true,

@@ -60,6 +60,7 @@ class Product < ApplicationRecord
     :stripe_payment_mode,
     :publication_status
   )
+
   monetize :price_cents
   monetize :price_without_tax_cents
 

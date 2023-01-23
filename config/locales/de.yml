@@ -1051,6 +1051,7 @@ de:
         submit: Bestätigen Sie
     products:
       filters:
+        title: Filter
         fundings:
           cpf: CPF
         checkout_types:
@@ -1072,9 +1073,10 @@ de:
       upcoming_tag: Kommt bald
       index:
         filter_by_funding: Filtern Sie nach Art der Finanzierung
-        filter_by_checkout_type: Nach Angeboten filtern
+        filter_by_stripe_checkout_mode: Nach Angeboten filtern
         filter_by_language: Nach Sprache filtern
         filter_by_skill: Nach Fähigkeiten filtern
+        filter_by_category: Filtern Sie nach Kategorie
         featured_category: "%{category} Kurse"
         featured_language: Kurse in
         featured_funding:

@@ -2,7 +2,7 @@ class ProductsController < ApplicationController
   include DatalayerSupport
   include CartSupport
   helper_method :product, :products, :categories
-  skip_before_action :authenticate_user!, only: %i[show index filter_products]
+  skip_before_action :authenticate_user!, only: %i[show index filter_products search]
   before_action :set_ticket, only: [:show]
 
   def index
@@ -13,8 +13,11 @@ class ProductsController < ApplicationController
       value: editable_fields
     }
     @editables = EditableFieldsCollection.new(editables_config)
+  end
+
+  def search
     respond_to do |format|
-      format.js { render partial: 'products/collection', locals: { products: } }
+      format.js { render ProductComponent.with_collection(products) }
       format.html
     end
   end
@@ -60,7 +63,9 @@ class ProductsController < ApplicationController
   end
 
   def products
-    @products ||= FilterProductsService.call(params).includes(Product.index_page_associations).decorate.uniq
+    @products ||= Kaminari.paginate_array(
+      FilterProductsService.call(params).decorate.uniq
+    ).page(params[:page] || 1).per(10)
   end
 
   def product_ids_in_cart

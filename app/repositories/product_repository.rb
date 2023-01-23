@@ -1,5 +1,6 @@
 module ProductRepository
   include FriendlyId::ObjectUtils
+  include ::PgSearch::Model
   extend ActiveSupport::Concern
 
   included do
@@ -7,6 +8,25 @@ module ProductRepository
       i18n
         .publication_status_published
         .where.not(learning_item_type: 'Session')
+    }
+
+    pg_search_scope :search_in_all_string_translations,
+                    associated_against: {
+                      string_translations: [:value]
+                    },
+                    using: {
+                      tsearch: { prefix: true }
+                    }
+
+    scope :search_by_yunoo_title, lambda { |search_term, locale = I18n.locale|
+      includes(:string_translations)
+        .where(
+          string_translations: {
+            key: 'yunoo_title',
+            locale: locale.to_s
+          }
+        )
+        .search_in_all_string_translations(search_term)
     }
 
     scope :product_credit_count, lambda { |organization|

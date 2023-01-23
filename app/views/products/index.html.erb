@@ -15,15 +15,15 @@
     controller: 'filter-products',
     filter_products_base_url_value: products_path
   }) do %>
-  <%= render 'filters_sidebar', skills: skills, languages: languages if filters_present? %>
   <%= content_tag(
       :div,
       data: { target: 'filter-products.loaderContainer' },
-      class: "#{filters_present? ? 'lg:col-span-5' : 'lg:col-span-6'} relative"
+      class: "lg:col-span-6 relative"
     ) do %>
     <%= render 'hero' %>
-    <%= content_tag :div, data: { target: 'filter-products.collection' } do %>
-      <%= render 'products/collection', products: products %>
+    
+    <%= content_tag :div, data: { target: 'filter-products.collection' }, class: "min-h-24 container mx-auto px-1 md:px-4 grid grid-cols-1 md:grid-cols-3 gap-4" do %>
+      <%= render ProductComponent.with_collection(products) %>
     <% end %>
   <% end %>
 <% end %>
