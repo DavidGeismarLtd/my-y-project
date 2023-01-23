@@ -21,7 +21,7 @@
           </button>
         </h3>
         <!-- Filter section, show/hide based on section state. -->
-         <div class="pt-6 <%= should_display_filter_menu?(filter_param) ? '' : 'hidden' %>" id="filter-section-<%= filter_param %>" data-reveal-target="item">
+         <div class="pt-6 <%= should_display_filter_submenu?(filter_param) ? '' : 'hidden' %>" id="filter-section-<%= filter_param %>" data-reveal-target="item">
           <div class="space-y-4 px-2 ">
              <%= render "products/filters/#{filter_param.to_s.pluralize}", f: f %>
           </div>

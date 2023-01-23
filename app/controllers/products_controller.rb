@@ -15,12 +15,7 @@ class ProductsController < ApplicationController
     @editables = EditableFieldsCollection.new(editables_config)
   end
 
-  def search
-    respond_to do |format|
-      format.js { render ProductComponent.with_collection(products) }
-      format.html
-    end
-  end
+  def search; end
 
   def show
     update_sessions_availabilities if product.learning_item.sessionable?

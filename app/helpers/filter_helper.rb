@@ -16,7 +16,7 @@ module FilterHelper
       params[:language_ids]
   end
 
-  def should_display_filter_menu?(filter_param)
+  def should_display_filter_submenu?(filter_param)
     params["#{filter_param}_ids"].present?
   end
 
