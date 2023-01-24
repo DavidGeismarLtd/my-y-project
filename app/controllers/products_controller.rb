@@ -31,18 +31,12 @@ class ProductsController < ApplicationController
   end
 
   def product
-    @product ||= Product.friendly.visible
-                        .includes([
-                                    { image_cover_attachment: :blob },
-                                    { program: :author },
-                                    { program: { courses_programs: :course } },
-                                    { program: { author: [{ avatar_attachment: :blob }, :string_translations] } },
-                                    { arguments: :string_translations },
-                                    { program: :sessions },
-                                    :arguments,
-                                    :languages,
-                                    :frequently_asked_questions
-                                  ]).find(params[:id]).decorate
+    @product ||= Product
+                 .friendly
+                 .visible
+                 .includes(
+                   Product.show_page_associations
+                 ).find(params[:id]).decorate
   end
 
   def categories
@@ -62,7 +56,10 @@ class ProductsController < ApplicationController
   end
 
   def products
-    FilterProductsService.call(params).decorate.uniq
+    FilterProductsService
+      .call(params)
+      .includes(Product.index_page_associations)
+      .decorate.uniq
   end
 
   def product_ids_in_cart

@@ -1,15 +1,29 @@
-  <div data-action="click->reveal#toggle" class='cursor-pointer'>
-    <%= svg_icon name: 'magnifying_glass', classes: 'h-6 w-6' %>
-  </div>
-  <div data-controller='mobile-search-bar' data-target='mobile-search-bar.container'  data-reveal-target="item"  class="hidden fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24">
-    <div data-target='mobile-search-bar.backdrop'  class="fixed inset-0 filter blur-lg bg-slate-900/25 backdrop-blur transition-opacity opacity-100" style='background-color:  rgba(15, 23, 42, 0.25);  backdrop-filter: blur(8px) brightness(1.22) contrast(138%) grayscale(12%) hue-rotate(18deg);'></div>
-    <div class="relative w-full max-w-lg transform px-4 transition-all opacity-100 scale-100">
-      <div class="overflow-hidden rounded-lg bg-white shadow-md">
-        <div class="relative">
-            <%= form_with url: search_products_path, method: :get do |f|%>
-              <%= f.text_field :query, data: { target: 'mobile-search-bar.input' }, class: "block w-full appearance-none bg-transparent py-4 pl-4 pr-12 text-base text-slate-900 placeholder:text-slate-600 focus:outline-none sm:text-sm sm:leading-6", placeholder: I18n.t('views.products.search_bar.placeholder'), value: params[:query] %>
-              <%= svg_icon name: 'magnifying_glass', classes: "pointer-events-none absolute top-4 right-4 h-6 w-6 fill-slate-400" %>
-            <% end %>
+  <div data-controller='mobile-search-bar'>
+    <div data-action="click->mobile-search-bar#show" class='cursor-pointer'>
+      <%= svg_icon name: 'magnifying_glass', classes: 'h-6 w-6' %>
+    </div>
+    <div 
+      data-target='mobile-search-bar.container'
+      data-transition-enter="transition-opacity ease-linear duration-100"
+      data-transition-enter-start="opacity-0"
+      data-transition-enter-end="opacity-100"
+      data-transition-leave="transition-opacity ease-linear duration-100"
+      data-transition-leave-start="opacity-100"
+      data-transition-leave-end="opacity-0"
+      class="opacity-0 fixed hidden inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24">
+      <div 
+        data-target='mobile-search-bar.backdrop' 
+        class="fixed inset-0 filter blur-lg bg-slate-900/25 backdrop-blur transition-opacity opacity-100"
+        style='background-color:  rgba(15, 23, 42, 0.25);  backdrop-filter: blur(8px) brightness(1.22) contrast(138%) grayscale(12%) hue-rotate(18deg);'>
+      </div>
+      <div class="relative w-full max-w-lg transform px-4 transition-all opacity-100 scale-100">
+        <div class="overflow-hidden rounded-lg bg-white shadow-md">
+          <div class="relative">
+              <%= form_with url: search_products_path, method: :get do |f|%>
+                <%= f.text_field :query, data: { target: 'mobile-search-bar.input' }, class: "block w-full appearance-none bg-transparent py-4 pl-4 pr-12 text-base text-slate-900 placeholder:text-slate-600 focus:outline-none sm:text-sm sm:leading-6", placeholder: I18n.t('views.products.search_bar.placeholder'), value: params[:query], style: "border: 2px;" %>
+                <%= svg_icon name: 'magnifying_glass', classes: "pointer-events-none absolute top-4 right-4 h-6 w-6 fill-slate-400" %>
+              <% end %>
+          </div>
         </div>
       </div>
     </div>

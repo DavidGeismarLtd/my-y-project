@@ -162,7 +162,6 @@ class Product < ApplicationRecord
       :string_translations,
       { image_cover_attachment: :blob },
       :languages,
-      :learning_item,
       :program_skills,
       :path_skills,
       { author: [
