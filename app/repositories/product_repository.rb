@@ -18,6 +18,10 @@ module ProductRepository
                       tsearch: { prefix: true }
                     }
 
+    # TODO: we need to use uniq after this scope to filter out duplicates
+    # couldnt figure out how to include DISTNCT in this scope
+    # it always throws an error SELECT DISTINCT, ORDER BY expressions must appear in select list
+    # https://chat.openai.com/chat/98c48d77-0422-450f-865e-1a8c65ce7787
     scope :search_by_yunoo_title_or_short_description, lambda { |query, locale = I18n.locale|
       joins(:string_translations)
         .where(
