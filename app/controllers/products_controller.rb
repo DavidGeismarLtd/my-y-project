@@ -58,7 +58,7 @@ class ProductsController < ApplicationController
   def products
     FilterProductsService
       .call(params)
-      .includes(Product.index_page_associations)
+      .includes(:string_translations)
       .decorate.uniq
   end
 

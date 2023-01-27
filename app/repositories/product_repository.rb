@@ -18,15 +18,15 @@ module ProductRepository
                       tsearch: { prefix: true }
                     }
 
-    scope :search_by_yunoo_title, lambda { |search_term, locale = I18n.locale|
-      includes(:string_translations)
+    scope :search_by_yunoo_title_or_short_description, lambda { |query, locale = I18n.locale|
+      joins(:string_translations)
         .where(
           string_translations: {
-            key: 'yunoo_title',
-            locale: locale.to_s
+            key: %w[yunoo_title short_description],
+            locale:
           }
         )
-        .search_in_all_string_translations(search_term)
+        .search_in_all_string_translations(query)
     }
 
     scope :product_credit_count, lambda { |organization|

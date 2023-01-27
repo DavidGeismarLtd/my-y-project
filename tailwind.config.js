@@ -12,6 +12,13 @@ module.exports = {
   theme: {
     container: {
       center: true,
+      screens: {
+        sm: '640px',
+        md: '768px',
+        lg: '1024px',
+        xl: '1280px',
+        '2xl': '1280px',
+      },
     },
     extend: {
       transitionProperty: {
@@ -65,14 +72,6 @@ module.exports = {
         '3/4': '75%',
         '280': '280px',
       },
-    },
-    screens: {
-      xxs: '280px',
-      xs: '320px',
-      sm: '375px',
-      md: '768px',
-      lg: '1024px',
-      xl: '1280px',
     },
     fontFamily: {
       sans: [
