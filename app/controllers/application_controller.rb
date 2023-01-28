@@ -23,7 +23,7 @@ class ApplicationController < ActionController::Base
   before_action :set_global_editables
   before_action :store_user_location!, if: :storable_location?
   before_action :authenticate_user!, except: :switch_locale
-  helper_method :skills, :languages
+  helper_method :skills, :languages, :categories
   helper :masquerades_url
   helper_method :enterprise_features_available
 
