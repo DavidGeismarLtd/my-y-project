@@ -11,7 +11,6 @@ class CreateAcccountsTable < ActiveRecord::Migration[6.0]
     add_reference :products, :account, index: true
     add_reference :arguments, :account, index: true
     add_reference :authors, :account, index: true
-    add_reference :categories, :account, index: true
     add_reference :editable_fields, :account, index: true
     add_reference :faq_items, :account, index: true
     add_reference :global_configs, :account, index: true

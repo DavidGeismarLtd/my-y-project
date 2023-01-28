@@ -996,10 +996,16 @@ en:
         message: Message
         submit: Confirm
     products:
+      search_bar:
+        placeholder: Search a training
+      search:
+        result: '%{results_count} result for "%{query}"'
+        results: '%{results_count} results for "%{query}"'
       price:
         with_tax: tax included
         without_tax: excluding tax
       filters:
+        title: Filters
         fundings:
           cpf: CPF
         checkout_types:
@@ -1075,9 +1081,10 @@ en:
           subscription: Subscriptions deals
           free: Free courses
         filter_by_funding: Filter by funding type
-        filter_by_checkout_type: Filter by offers
+        filter_by_stripe_checkout_mode: Filter by offers
         filter_by_language: Filter by language
         filter_by_skill: Filter by skill
+        filter_by_category: Filter by category
         featured_category: '%{category} courses'
         featured_language: 'Courses in'
         admin:

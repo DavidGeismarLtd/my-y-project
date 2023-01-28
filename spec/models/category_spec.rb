@@ -1,0 +1,31 @@
+# == Schema Information
+#
+# Table name: categories
+#
+#  id          :bigint           not null, primary key
+#  description :text
+#  name        :string
+#  slug        :string
+#  created_at  :datetime         not null
+#  updated_at  :datetime         not null
+#  account_id  :bigint           not null
+#
+# Indexes
+#
+#  index_categories_on_account_id           (account_id)
+#  index_categories_on_slug_and_account_id  (slug,account_id) UNIQUE
+#
+# Foreign Keys
+#
+#  fk_rails_...  (account_id => accounts.id)
+#
+require 'rails_helper'
+
+RSpec.describe Category, type: :model do
+  describe 'Associations' do
+    it { should have_many(:categories_products).dependent(:destroy) }
+    it { should have_many(:products) }
+    it { should belong_to(:account) }
+    it { is_expected.to have_one_attached(:image) }
+  end
+end

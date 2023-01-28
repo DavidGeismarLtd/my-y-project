@@ -1054,11 +1054,17 @@ es:
         message: Mensaje
         submit: Confirmar
     products:
+      search_bar:
+        placeholder: buscar un entrenamiento
+      search:
+        result: '%{results_count} resultado para "%{query}"'
+        results: '%{results_count} resultados per "%{query}"'
       price:
         with_tax: impuesto incluido
         without_tax: sin impuestos
         starting_from: Desde
       filters:
+        title: filtros
         fundings:
           cpf: CPF
         checkout_types:
@@ -1070,9 +1076,11 @@ es:
       next_session_tag: 'Próxima sesión:'
       upcoming_tag: Próximamente
       index:
-        filter_by_checkout_type: filtrar por ofertas
+        filter_by_funding: Filtrar por financiación
+        filter_by_stripe_checkout_mode: filtrar por ofertas
         filter_by_language: Filtrar por idioma
         filter_by_skill: Filtrar por habilidad
+        filter_by_category: Filtrar por categoría
         featured_category: " %{category} cursos"
         featured_language: Cursos en
         featured_funding:

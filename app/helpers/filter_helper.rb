@@ -2,24 +2,32 @@ module FilterHelper
   def filters_config
     {
       funding: current_tenant.active_fundings_filter && Product.i18n.publication_status_published.where.not(funding: nil).present?,
-      checkout_type: current_tenant.active_checkout_types_filter,
+      stripe_checkout_mode: current_tenant.active_checkout_types_filter,
       skill: skills.present? && current_tenant.active_skills_filter,
-      language: languages.count.positive? && current_tenant.active_languages_filter
+      language: languages.count.positive? && current_tenant.active_languages_filter,
+      category: categories.present?
     }
   end
 
-  def filter_active_klass(filter, filter_ids)
-    return '' unless filter_ids.present?
+  def should_display_filters?
+    params[:stripe_checkout_mode_ids] ||
+      params[:skill_ids] ||
+      params[:categrory_ids] ||
+      params[:language_ids]
+  end
 
-    if filter.respond_to?(:slug)
-      return filter_ids.include?(filter.slug) ? 'active' : ''
-    end
+  def should_display_filter_submenu?(filter_param)
+    params["#{filter_param}_ids"].present?
+  end
 
-    if filter.respond_to?(:id)
-      return filter_ids.include?(filter.id.to_s) ? 'active' : ''
-    end
+  def filter_checked?(filter, filter_ids)
+    return false unless filter_ids.present?
 
-    filter_ids.include?(filter) ? 'active' : ''
+    return filter_ids.include?(filter.slug) if filter.respond_to?(:slug)
+
+    return filter_ids.include?(filter.id.to_s) if filter.respond_to?(:id)
+
+    filter_ids.include?(filter)
   end
 
   def filters_present?

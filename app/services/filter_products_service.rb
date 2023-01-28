@@ -2,7 +2,9 @@ class FilterProductsService < ApplicationService
   attr_accessor :params
 
   PRODUCT_FILTERS = {
+    query: :search_by_yunoo_title_or_short_description,
     skill_ids: :filter_by_skill_slugs,
+    category_id: :filter_by_category_slug,
     stripe_checkout_mode_ids: :filter_by_stripe_checkout_modes,
     stripe_checkout_mode: :filter_by_stripe_checkout_mode,
     language_id: :filter_by_language_slug,

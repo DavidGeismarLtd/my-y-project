@@ -22,7 +22,7 @@ import 'flag-icon-css/css/flag-icons.min.css'
 import * as editor from './mediumEditor';
 import ContentEditable from './contentEditable';
 import LazyLoad from "vanilla-lazyload";
-import 'controllers'
+
 
 document.addEventListener("DOMContentLoaded", function (event) {
 

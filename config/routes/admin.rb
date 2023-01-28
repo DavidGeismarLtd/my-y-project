@@ -19,6 +19,8 @@ namespace :admin do
   resources :organization_owners, only: :show
   resources :testimonials
   resources :frequently_asked_questions
+  resources :categories
+  resources :categories_products, except: :index
   resources :learning_items_skills, only: [:show, :edit, :update]
   resources :tickets
   resources :training_budget_transactions, only: [:show, :new, :create]

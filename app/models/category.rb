@@ -1,0 +1,48 @@
+# == Schema Information
+#
+# Table name: categories
+#
+#  id          :bigint           not null, primary key
+#  description :text
+#  name        :string
+#  slug        :string
+#  created_at  :datetime         not null
+#  updated_at  :datetime         not null
+#  account_id  :bigint           not null
+#
+# Indexes
+#
+#  index_categories_on_account_id           (account_id)
+#  index_categories_on_slug_and_account_id  (slug,account_id) UNIQUE
+#
+# Foreign Keys
+#
+#  fk_rails_...  (account_id => accounts.id)
+#
+class Category < ApplicationRecord
+  extend FriendlyId
+  include Tenantable
+  translates :name, type: :string
+  translates :description, type: :text
+  has_one_attached :image, dependent: :detach
+  has_many :categories_products, dependent: :destroy
+  has_many :products, through: :categories_products
+  # slug
+  friendly_id :name, use: :scoped, scope: :account_id
+  validates :image, content_type: %i[png jpg jpeg], size: {
+    less_than: 1.megabytes,
+    message: I18n.t('activerecord.errors.models.file_size_to_big')
+  }
+
+  scope :in_published_products, lambda { |locale = I18n.locale|
+    joins(categories_products: { product: :string_translations })
+      .where(
+        string_translations: {
+          translatable_type: 'Product',
+          key: 'publication_status',
+          value: 'published',
+          locale:
+        }
+      ).uniq
+  }
+end

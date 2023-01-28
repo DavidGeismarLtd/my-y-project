@@ -1,16 +1,12 @@
 <% languages.each do |available_language| %>
-  <%= content_tag(
-    :div,
-    class: "#{filter_active_klass(available_language, params[:language_ids])} filter bg-gray-100 cursor-pointer ml-2 rounded-full px-3 font-medium btn-primary bg-white text-2xl text-center mt-2",
-    data: {
-      action: 'click->filter-products#filter',
-      target: 'filter-products.filter',
-      id: available_language.id,
-      slug: available_language.slug,
-      param: 'language',
-      value: available_language.name
-    }
-  ) do %>
-    <%= content_tag :span, "", class: "flag-icon flag-icon-#{available_language.associated_country_code.downcase}" %>
-  <% end %>
+  <div class="flex items-center">
+    <%= f.check_box(
+      :language_ids, 
+      { 
+        multiple: true, 
+        class: "h-4 w-4 rounded border-gray-300 bg-primary-as-text focus:bg-primary-as-text", 
+        checked: filter_checked?(available_language, params[:language_ids])  
+      }, available_language.slug, nil) %>
+    <label class="ml-3 text-sm text-gray-600"><%= available_language.code %></label>
+  </div>
 <% end %>

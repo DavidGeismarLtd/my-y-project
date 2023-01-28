@@ -1,0 +1,82 @@
+require 'rails_helper'
+
+RSpec.describe 'Product - ProductRepository', type: :model do
+  let(:account) { create(:account, subdomain: 'my_random_subdomain') }
+  let(:program) { create(:program, account:) }
+  let!(:product1) do
+    create(
+      :product,
+      learning_item: program,
+      yunoo_title: 'My product', short_description: 'A great product', publication_status: 'published',
+      account:
+    )
+  end
+  let!(:product2) do
+    create(
+      :product,
+      learning_item: program,
+      account:,
+      yunoo_title: 'Another product', short_description: 'A not so great product', publication_status: 'published'
+    )
+  end
+  let!(:product3) do
+    create(
+      :product,
+      learning_item: program,
+      account:,
+      yunoo_title: 'My other product', short_description: 'A really great product'
+    )
+  end
+  describe '.search_by_yunoo_title_or_short_description' do
+    context 'with one result matching by short_description' do
+      before do
+        I18n.locale = :fr
+      end
+      context 'full word match' do
+        it 'returns the products ' do
+          expect(Product.search_by_yunoo_title_or_short_description('great').uniq.count).to eq(3)
+          expect(Product.search_by_yunoo_title_or_short_description('great').uniq).to eq([product1, product2, product3])
+        end
+      end
+
+      context 'partial word match' do
+        it 'returns the matching products products ' do
+          expect(Product.search_by_yunoo_title_or_short_description('gre').uniq.count).to eq(3)
+          expect(Product.search_by_yunoo_title_or_short_description('gre').uniq).to eq([product1, product2, product3])
+        end
+      end
+
+      context 'with another product matching in a different locale' do
+        before do
+          Mobility.with_locale(:en) do
+            product1.yunoo_title = 'Mon produit'
+            product1.short_description = 'Un grand produit'
+            product1.save(validate: false)
+
+            product2.yunoo_title = 'Un autre produit'
+            product2.short_description = 'Un produit pas si grand'
+            product2.save(validate: false)
+          end
+        end
+        it 'should only return the product matching in the correct locale ' do
+          expect(Product.search_by_yunoo_title_or_short_description('grand', :en).uniq.count).to eq(2)
+          expect(Product.search_by_yunoo_title_or_short_description('grand', :en).uniq).to eq([product1, product2])
+        end
+      end
+
+      context 'with a product matching on a translated attribute other than yunoo_title or short_description' do
+        before do
+          Mobility.with_locale(:fr) do
+            product3.short_description = 'Not matching'
+            product3.description = 'A great product'
+            product3.save(validate: false)
+          end
+        end
+        it 'should only return the product matching in the correct locale ' do
+          expect(Product.search_by_yunoo_title_or_short_description('great', :fr).uniq.count).to eq(2)
+          expect(Product.search_by_yunoo_title_or_short_description('great', :fr).uniq).to eq([product1, product2])
+        end
+      end
+    end
+  end
+end

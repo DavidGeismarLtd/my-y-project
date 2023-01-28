@@ -5,9 +5,10 @@
       action: 'click->datalayer#addEventToDatalayer',
       datalayer_params_value: datalayer_params,
       datalayer_target_url_value: product_path(I18n.locale, product)
-    }
+    },
+    class: 'shadow-lg hover:shadow-2xl rounded-lg w-full mb-8 bg-white overflow-hidden max-w-sm z-30 relative small-card '
   ) do %>
-  <div class="small-card">
+  <div class="shadow-lg hover:shadow-2xl rounded-lg ">
     <!--IMAGE-->
     <div class="bg-cover bg-center h-36 relative lazy" data-bg="<%= product.image_cover_url_with_fallbacks(height: 144, crop: 'scale', quality: 'auto')%>">
        <% if product.languages.present? %>
@@ -17,7 +18,7 @@
        <% end %>
        <% if product.funding_cpf? %>
          <span class="absolute top-0 right-0 rounded text-xs p-2 font-bold bg-green-500 text-white">
-           Finançable CPF
+          <%= t('.cpf_funding_available') %>
          </span>
         <% end %>
        <% if product.stripe_checkout_mode_free? %>
@@ -26,8 +27,6 @@
          </span>
         <% end %>
     </div>
-
-
     <!--Skills-->
     <div class="px-6 py-4">
       <div class="flex h-8 justify-between">

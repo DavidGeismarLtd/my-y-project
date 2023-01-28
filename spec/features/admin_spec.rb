@@ -51,6 +51,8 @@ RSpec.feature 'admin functionality' do
       admin_visits_products_page
       admin_visits_facilitators_page
       admin_visits_selling_points_page
+      admin_visits_categories_page
+      admin_visits_organizations_page
       admin_visits_skills_page
       admin_visits_requests_page
       admin_visits_admin_page
@@ -73,6 +75,11 @@ RSpec.feature 'admin functionality' do
       expect(page).to have_content('Signed in successfully.')
     end
 
+    def admin_visits_organizations_page
+      click_on 'Organizations'
+      expect(page).to have_content('Organizations')
+    end
+
     def admin_visits_programs_page
       click_on 'Programs'
       expect(page).to have_content('Programs')
@@ -89,6 +96,11 @@ RSpec.feature 'admin functionality' do
       click_on 'Group Automations'
       expect(page).to have_content('Group Automations')
       expect(page).to have_content(program.lms_name)
+    end
+
+    def admin_visits_categories_page
+      click_on 'Categories'
+      expect(page).to have_content('Categories')
     end
 
     def admin_visits_products_page

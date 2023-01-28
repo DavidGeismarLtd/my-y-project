@@ -60,6 +60,7 @@ class Product < ApplicationRecord
     :stripe_payment_mode,
     :publication_status
   )
+
   monetize :price_cents
   monetize :price_without_tax_cents
 
@@ -74,6 +75,8 @@ class Product < ApplicationRecord
   has_many :products_path_sessions, dependent: :destroy
   has_many :path_sessions, through: :products_path_sessions
   has_many :products_sessions, dependent: :destroy
+  has_many :categories_products, dependent: :destroy
+  has_many :categories, through: :categories_products
   has_many :sessions, through: :products_sessions
   has_many :invoice_items, dependent: :nullify
   has_many :frequently_asked_questions_products, dependent: :destroy
@@ -159,7 +162,6 @@ class Product < ApplicationRecord
       :string_translations,
       { image_cover_attachment: :blob },
       :languages,
-      :learning_item,
       :program_skills,
       :path_skills,
       { author: [

@@ -83,9 +83,13 @@ Rails.application.routes.draw do
     resources :languages, only: [:index, :show] do
       resources :products, only: :index
     end
+    resources :categories, only: [:index] do
+      resources :products, only: :index
+    end
     resources :skills, only: [:index, :show] do
       resources :products, only: :index
     end
+    get 'products/search', to: "products#search", as: :search_products
     resources :invoices, only: [:index, :show]
     root to: 'products#index'
     get '/profile', to: 'users#show', as: :profile

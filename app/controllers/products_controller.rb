@@ -1,22 +1,21 @@
 class ProductsController < ApplicationController
   include DatalayerSupport
   include CartSupport
-  helper_method :product, :products
-  skip_before_action :authenticate_user!, only: %i[show index filter_products]
+  helper_method :product, :products, :paginated_products
+  skip_before_action :authenticate_user!, only: %i[show index filter_products search]
   before_action :set_ticket, only: [:show]
 
   def index
     @featured_language = Language.friendly.find(params[:language_id]) if params[:language_id]
     @featured_skill = Skill.friendly.find(params[:skill_id]) if params[:skill_id]
+    @featured_category = Category.friendly.find(params[:category_id]) if params[:category_id]
     editables_config = {
       value: editable_fields
     }
     @editables = EditableFieldsCollection.new(editables_config)
-    respond_to do |format|
-      format.js { render partial: 'products/collection', locals: { products: } }
-      format.html
-    end
   end
+
+  def search; end
 
   def show
     update_sessions_availabilities if product.learning_item.sessionable?
@@ -32,18 +31,12 @@ class ProductsController < ApplicationController
   end
 
   def product
-    @product ||= Product.friendly.visible
-                        .includes([
-                                    { image_cover_attachment: :blob },
-                                    { program: :author },
-                                    { program: { courses_programs: :course } },
-                                    { program: { author: [{ avatar_attachment: :blob }, :string_translations] } },
-                                    { arguments: :string_translations },
-                                    { program: :sessions },
-                                    :arguments,
-                                    :languages,
-                                    :frequently_asked_questions
-                                  ]).find(params[:id]).decorate
+    @product ||= Product
+                 .friendly
+                 .visible
+                 .includes(
+                   Product.show_page_associations
+                 ).find(params[:id]).decorate
   end
 
   def page
@@ -54,8 +47,15 @@ class ProductsController < ApplicationController
     @editable_fields ||= page.editable_fields
   end
 
+  def paginated_products
+    @paginated_products ||= Kaminari.paginate_array(products).page(params[:page] || 1).per(10)
+  end
+
   def products
-    @products ||= FilterProductsService.call(params).includes(Product.index_page_associations).decorate.uniq
+    FilterProductsService
+      .call(params)
+      .includes(Product.index_page_associations)
+      .decorate.uniq
   end
 
   def product_ids_in_cart

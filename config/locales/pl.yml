@@ -1037,10 +1037,16 @@ pl:
         message: Wiadomość
         submit: Potwierdzać
     products:
+      search_bar:
+        placeholder: Wyszukaj szkolenie
+      search:
+        result: '%{results_count} wynik dla „%{query}”'
+        results: '%{results_count} wyniki dla „%{query}”'
       price:
         with_tax: z wliczonym podatkiem
         without_tax: bez podatku
       filters:
+        title: filtry
         fundings:
           cpf: CPF
         checkout_types:
@@ -1058,9 +1064,10 @@ pl:
       upcoming_tag: Wkrótce
       index:
         filter_by_funding: Filtruj według rodzaju finansowania
-        filter_by_checkout_type: Filtruj według ofert
+        filter_by_stripe_checkout_mode: Filtruj według ofert
         filter_by_language: Filtruj według języka
         filter_by_skill: Filtruj według umiejętności
+        filter_by_category: Filtruj według kategorii
         featured_category: "%{category} kursów"
         featured_language: Kursy w
         featured_funding:
