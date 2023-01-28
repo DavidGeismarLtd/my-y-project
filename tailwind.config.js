@@ -1,3 +1,5 @@
+const defaultTheme = require('tailwindcss/defaultTheme')
+
 module.exports = {
   plugins: [
     require('@tailwindcss/forms'),
@@ -10,6 +12,10 @@ module.exports = {
     }
   },
   theme: {
+    screens: {
+      'xs': '384px',
+      ...defaultTheme.screens,
+    },
     container: {
       center: true,
       screens: {
