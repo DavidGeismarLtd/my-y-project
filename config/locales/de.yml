@@ -1052,6 +1052,9 @@ de:
     products:
       search_bar:
         placeholder: Suchen Sie eine Schulung
+      search:
+        result: '%{results_count} Ergebnis für "%{query}"'
+        results: '%{results_count}  Ergebnisse für "%{query}"'
       filters:
         title: Filter
         fundings:

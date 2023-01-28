@@ -74,6 +74,15 @@ RSpec.describe ProductsController, type: :request do
     end
   end
 
+  describe 'search' do
+    context 'without search params' do
+      it 'renders the search page' do
+        get(search_products_url('fr'))
+        expect(response.body).to include('résultat pour')
+      end
+    end
+  end
+
   describe 'it renders a product', wip: true do
     it 'english slug points in en points to english product' do
       get "http://subdomain.lvh.me:3000/en/products/#{product.slug_en}"

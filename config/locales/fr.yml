@@ -1137,6 +1137,9 @@ fr:
     products:
       search_bar:
         placeholder: Rechercher une formation
+      search:
+        result: '%{results_count} résultat pour "%{query}"'
+        results: '%{results_count} résultats pour "%{query}"'
       price:
         with_tax: TTC
         without_tax: Hors taxe

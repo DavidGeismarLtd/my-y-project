@@ -1039,6 +1039,9 @@ pl:
     products:
       search_bar:
         placeholder: Wyszukaj szkolenie
+      search:
+        result: '%{results_count} wynik dla „%{query}”'
+        results: '%{results_count} wyniki dla „%{query}”'
       price:
         with_tax: z wliczonym podatkiem
         without_tax: bez podatku

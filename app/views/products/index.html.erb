@@ -22,7 +22,7 @@
     ) do %>
     <%= render 'hero' %>
     
-    <%= content_tag :div, data: { target: 'filter-products.collection' }, class: "min-h-24 container mx-auto px-1 md:px-4 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 justify-items-center align-items-stretch md:place-items-stretch" do %>
+    <%= content_tag :div, data: { target: 'filter-products.collection' }, class: "min-h-24 container mx-auto px-1 sm:px-O grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 justify-items-center align-items-stretch md:place-items-stretch" do %>
       <%= render ProductComponent.with_collection(products) %>
     <% end %>
   <% end %>

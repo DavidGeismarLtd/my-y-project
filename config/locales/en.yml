@@ -998,6 +998,9 @@ en:
     products:
       search_bar:
         placeholder: Search a training
+      search:
+        result: '%{results_count} result for "%{query}"'
+        results: '%{results_count} results for "%{query}"'
       price:
         with_tax: tax included
         without_tax: excluding tax

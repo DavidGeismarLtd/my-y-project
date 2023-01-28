@@ -1054,6 +1054,9 @@ it:
     products:
       search_bar:
         placeholder: Cerca una formazione
+      search:
+        result: '%{results_count} result for "%{query}"'
+        results: '%{results_count} risultato per "%{query}"'
       price:
         with_tax: tasse incluse
         without_tax: tasse escluse
