@@ -10,7 +10,7 @@
   ) do %>
   <div class="shadow-lg hover:shadow-2xl rounded-lg ">
     <div aria-hidden="true" class="aspect-w-5 aspect-h-2 overflow-hidden group-hover:opacity-75">
-      <%= cl_image_tag product.image_cover_url_with_fallbacks, class: "h-full w-full object-cover object-center lazy" %>
+      <%= cl_image_tag product.image_cover_url_with_fallbacks(aspect_ratio: "2.5", crop: "fill", gravity: "auto"), class: "h-full w-full object-cover object-center lazy" %>
     </div>
     <!--Skills-->
     <div class="px-6 py-4">

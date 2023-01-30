@@ -4,7 +4,7 @@
       <% @categories.each do |category| %>
         <%= link_to category_products_path(category), class: "group block"  do%>
           <div aria-hidden="true" class="aspect-w-6 aspect-h-2 overflow-hidden rounded-lg group-hover:opacity-75 ">
-            <%= cl_image_tag category.image.attached? ? category.image.url : Product::DEFAULT_IMG_COVER, class: "h-full w-full object-cover object-center lazy" %>
+            <%= cl_image_tag category.image.attached? ? cl_image_path(category.image.key, { aspect_ratio: "3", crop: "fill", gravity: "auto" }) : Product::DEFAULT_IMG_COVER, class: "h-full w-full object-cover object-center lazy" %>
           </div>
           <h3 class="mt-4 text-base font-semibold text-gray-900"><%= category.name %></h3>
           <p class="mt-2 text-sm text-gray-500"><%= category.description %></p>
