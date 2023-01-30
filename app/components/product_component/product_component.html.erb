@@ -9,23 +9,8 @@
     class: 'shadow-lg hover:shadow-2xl rounded-lg w-full mb-8 bg-white overflow-hidden max-w-sm z-30 relative small-card '
   ) do %>
   <div class="shadow-lg hover:shadow-2xl rounded-lg ">
-    <!--IMAGE-->
-    <div class="bg-cover bg-center h-36 relative lazy" data-bg="<%= product.image_cover_url_with_fallbacks(height: 144, crop: 'scale', quality: 'auto')%>">
-       <% if product.languages.present? %>
-         <span class='mr-6 text-xl mt-0 absolute bottom-0 right-0 mb-2'>
-           <%= render 'shared/available_languages', product: product %>
-         </span>
-       <% end %>
-       <% if product.funding_cpf? %>
-         <span class="absolute top-0 right-0 rounded text-xs p-2 font-bold bg-green-500 text-white">
-          <%= t('.cpf_funding_available') %>
-         </span>
-        <% end %>
-       <% if product.stripe_checkout_mode_free? %>
-         <span class="absolute bottom-0 left-0 ml-6 mb-2 rounded text-xs p-2 font-bold bg-gray-100 text-black">
-           <%= t('.free') %>
-         </span>
-        <% end %>
+    <div aria-hidden="true" class="aspect-w-5 aspect-h-2 overflow-hidden group-hover:opacity-75">
+      <%= cl_image_tag product.image_cover_url_with_fallbacks, class: "h-full w-full object-cover object-center lazy" %>
     </div>
     <!--Skills-->
     <div class="px-6 py-4">
