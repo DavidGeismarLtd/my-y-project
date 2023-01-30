@@ -34,6 +34,18 @@ class Category < ApplicationRecord
     message: I18n.t('activerecord.errors.models.file_size_to_big')
   }
 
+  localy_validates(
+    :name,
+    presence: true,
+    length: { maximum: 40 }
+  )
+
+  localy_validates(
+    :description,
+    presence: true,
+    length: { maximum: 170 }
+  )
+
   scope :in_published_products, lambda { |locale = I18n.locale|
     joins(categories_products: { product: :string_translations })
       .where(
