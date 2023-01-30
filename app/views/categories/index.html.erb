@@ -1,6 +1,6 @@
 <div class="bg-white">
   <div class="mx-auto max-w-xl py-16 px-4 sm:px-6 lg:max-w-7xl lg:px-8">
-    <div class="mt-5 space-y-12 lg:grid lg:grid-cols-3 lg:gap-x-8 lg:space-y-0">
+    <div class="mt-5 space-y-12 md:grid md:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:space-y-0">
       <% @categories.each do |category| %>
         <%= link_to category_products_path(category), class: "group block"  do%>
           <div aria-hidden="true" class="aspect-w-6 aspect-h-2 overflow-hidden rounded-lg group-hover:opacity-75 ">
