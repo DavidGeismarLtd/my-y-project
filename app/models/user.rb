@@ -81,7 +81,7 @@ class User < ApplicationRecord
   end
 
   def self.from_omniauth(auth)
-    logger.info "from_omniauth #{auth.info.email}"
+    logger.info "from_omniauth email: #{auth.info.email} provider: #{auth.provider} uid: #{auth.uid}"
     where(provider: auth.provider, uid: auth.uid).first_or_create! do |user|
       user.email = auth.info.email
       user.lms_email = auth.info.email
