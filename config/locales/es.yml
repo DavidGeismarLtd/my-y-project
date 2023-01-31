@@ -677,12 +677,13 @@ es:
         present_group_name: Nombre del grupo
         item: Nombre del programa o sesión
   menu:
+    categories: Categorías
     organization_space: área de la empresa
     admin:
       organizations: Organizations
     site_languages: Idioma del sitio web
     languages: Idiomas
-    categories:
+    submenus:
       funding:
         cpf: Courses funded by CPF
       checkout_mode:

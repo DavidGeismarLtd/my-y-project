@@ -661,11 +661,12 @@ pl:
         present_group_name: Nazwa grupy
         item: Nazwa programu lub sesji
   menu:
+    categories: Kategorie
     admin:
       organizations: Organizations
     site_languages: Język strony
     languages: Języki
-    categories:
+    submenus:
       funding:
         cpf: Courses funded by CPF
       checkout_mode:

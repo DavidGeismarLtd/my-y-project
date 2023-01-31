@@ -615,12 +615,13 @@ en:
     attributes:
        <<: *commons
   menu:
+    categories: Categories
     admin:
       organizations: Organizations
     organization_space: Dashboard
     site_languages: Website language
     languages: Languages
-    categories:
+    submenus:
       funding:
         cpf: Courses funded by CPF
       checkout_mode:

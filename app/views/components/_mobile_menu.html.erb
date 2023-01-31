@@ -8,7 +8,7 @@
         <% Product.fundings.each do |funding| %>
           <% if Product.i18n.publication_status_published.where(funding: funding).present? %>
             <%= link_to products_path(funding: funding.first), class: 'uppercase text-sm hover:font-bold active:bg-primary active:text-color-primary cursor-pointer border-gray-200 border-b px-6 py-2 uppercase' do %>
-              <%= I18n.t("menu.categories.funding.#{funding.first}") %>
+              <%= I18n.t("menu.submenus.funding.#{funding.first}") %>
             <% end %>
           <% end %>
         <% end %>
@@ -17,7 +17,7 @@
         <% Product.stripe_checkout_modes.each do |checkout_mode| %>
           <% if Product.i18n.publication_status_published.where(stripe_checkout_mode: checkout_mode.first).present? %>
             <%= link_to products_path(stripe_checkout_mode: checkout_mode.first), class: 'uppercase text-sm hover:font-bold active:bg-primary active:text-color-primary cursor-pointer border-gray-200 border-b px-6 py-2 uppercase' do %>
-              <%= I18n.t("menu.categories.checkout_mode.#{checkout_mode.first}") %>
+              <%= I18n.t("menu.submenus.checkout_mode.#{checkout_mode.first}") %>
             <% end %>
           <% end %>
         <% end %>
@@ -25,14 +25,14 @@
       <% if skills.present? && current_tenant.active_skills_filter%>
         <% skills.each do |skill| %>
            <%= link_to skill_products_path(skill.slug), class: 'uppercase text-sm hover:font-bold active:bg-primary active:text-color-primary cursor-pointer border-gray-200 border-b px-6 py-2 uppercase' do %>
-             <%= I18n.t('menu.categories.courses_in') %> <%= skill.yunoo_name %>
+             <%= I18n.t('menu.submenus.courses_in') %> <%= skill.yunoo_name %>
            <% end %>
         <% end %>
       <% end %>
       <% if languages.count.positive? && current_tenant.active_languages_filter %>
         <% languages.each do |language| %>
           <%= link_to language_products_path(language), class: 'uppercase text-sm hover:font-bold active:bg-primary active:text-color-primary cursor-pointer border-gray-200 border-b px-6 py-2 uppercase' do%>
-            <%= I18n.t('menu.categories.courses_in') %> <span class="ml-2 flag-icon flag-icon-<%= language.associated_country_code.downcase %>"></span>
+            <%= I18n.t('menu.submenus.courses_in') %> <span class="ml-2 flag-icon flag-icon-<%= language.associated_country_code.downcase %>"></span>
           <% end %>
         <% end %>
       <% end %>

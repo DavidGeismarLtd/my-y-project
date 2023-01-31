@@ -672,11 +672,12 @@ it:
         present_group_name: Nome del gruppo
         item: Nome del programma o della sessione
   menu:
+    categories: Categorie
     admin:
       organizations: Organizations
     site_languages: Lingua del sito web
     languages: Le lingue
-    categories:
+    submenus:
       funding:
         cpf: Courses funded by CPF
       checkout_mode:

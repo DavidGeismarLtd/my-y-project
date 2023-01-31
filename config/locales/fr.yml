@@ -704,11 +704,12 @@ fr:
     attributes:
        <<: *commons
   menu:
+    categories: Catégories
     admin:
       organizations: Organisations
     organization_space: Espace Entreprise
     site_languages: Langue du site
-    categories:
+    submenus:
       funding:
         cpf: Formations finançables CPF
       checkout_mode:

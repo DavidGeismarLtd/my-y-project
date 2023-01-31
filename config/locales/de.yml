@@ -670,11 +670,12 @@ de:
         present_group_name: Gruppenname
         item: Programm- oder Sitzungsname
   menu:
+    categories: Kategorien
     admin:
       organizations: Organizations
     site_languages: Website-Sprache
     languages: Sprachen
-    categories:
+    submenus:
       funding:
         cpf: Courses funded by CPF
       checkout_mode:
