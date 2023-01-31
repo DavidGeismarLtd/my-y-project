@@ -304,6 +304,7 @@ where pl is the target language
 - Click Yunoo Prod (https://console.cloud.google.com/apis/credentials/oauthclient/292963385631-14dmqtncj5n4iged9vu2r1afediegurq.apps.googleusercontent.com?authuser=1&project=yunoo-320312)
 - click edit in OAuth 2.0 Client IDs section Yunoo prod project
 - In Authorized redirect URIs add https://subdomain.yunoo.io/auth/google_oauth2/callback
+- if you are testing locally use https://console.cloud.google.com/apis/credentials?project=yunoo-test&authuser=1
 
 ##### Facebook
 - go to https://developers.facebook.com/apps/541923246948480/fb-login/settings/
