@@ -7,6 +7,6 @@
         class: "h-4 w-4 rounded border-gray-300 bg-primary-as-text focus:bg-primary-as-text", 
         checked: filter_checked?(available_language, params[:language_ids])  
       }, available_language.slug, nil) %>
-    <label class="ml-3 text-sm text-gray-600"><%= available_language.code %></label>
+    <label class="ml-3 text-md text-gray-600"><%= available_language.code %></label>
   </div>
 <% end %>

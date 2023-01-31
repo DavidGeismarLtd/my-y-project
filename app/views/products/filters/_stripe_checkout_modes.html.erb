@@ -2,7 +2,7 @@
   <%  if Product.i18n.publication_status_published.where(stripe_checkout_mode: checkout_mode).present? %>
    <div class="flex items-center">
       <%= f.check_box :stripe_checkout_mode_ids, { multiple: true, class: "h-4 w-4 rounded border-gray-300 bg-primary-as-text focus:bg-primary-as-text", checked: filter_checked?(checkout_mode.first, params[:stripe_checkout_mode_ids]) }, checkout_mode.first, nil%>
-      <label class="ml-3 text-sm text-gray-600"><%= I18n.t("activemodel.attributes.product.stripe_checkout_modes.#{checkout_mode.first}") %></label>
+      <label class="ml-3 text-md text-gray-600"><%= I18n.t("activemodel.attributes.product.stripe_checkout_modes.#{checkout_mode.first}") %></label>
     </div>
   <% end %>
 <% end %>
