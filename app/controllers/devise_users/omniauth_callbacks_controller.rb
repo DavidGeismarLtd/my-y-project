@@ -26,11 +26,8 @@ class DeviseUsers::OmniauthCallbacksController < Devise::OmniauthCallbacksContro
 
   def google_oauth2
     # You need to implement the method below in your model (e.g. app/models/user.rb)
-    logger.info "from_omniauth email: #{request.env['omniauth.auth'].info.email} provider: #{request.env['omniauth.auth'].provider} uid: #{request.env['omniauth.auth'].uid}"
     @user = User.from_omniauth(request.env['omniauth.auth'])
-    Rails.logger.debug @user.inspect
     if @user.persisted?
-      logger 'in redirection'
       sign_in_and_redirect @user, event: :authentication # this will throw if @user is not activated
       set_flash_message(:notice, :success, kind: 'Google') if is_navigational_format?
     elsif @user.errors.present?
