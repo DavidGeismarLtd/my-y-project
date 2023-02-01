@@ -17,7 +17,7 @@ module ProductInformationsSupport
       message: I18n.t('activerecord.errors.models.file_size_to_big')
     }
     validates :image_cover, content_type: %i[png jpg jpeg], size: {
-      less_than: 1.megabytes,
+      less_than: 2.megabytes,
       message: I18n.t('activerecord.errors.models.file_size_to_big')
     }
 

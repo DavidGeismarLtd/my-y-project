@@ -12,7 +12,6 @@ gem 'jbuilder', '~> 2.11.5'
 gem 'rails-i18n', '~> 7.0.6'
 gem 'redis', "~> 5.0.5"
 gem 'mobility', '~> 1.2.9'
-gem "ruby-vips"
 gem 'cloudinary', "~> 1.23.0"
 gem 'devise', github: 'heartcombo/devise'
 gem 'money-rails', '~> 1.15.0'
@@ -38,7 +37,6 @@ gem 'administrate-field-trix', "~> 0.0.3"
 gem 'devise_invitable', '~> 2.0.6'
 gem 'devise_masquerade', "~> 2.0.3"
 gem 'ffaker', "~> 2.21.0"
-gem 'image_processing', "~> 1.12.2"
 gem 'pundit', '~> 2.2.0'
 gem 'stripe', "~> 8.0.0"
 gem 'trix-rails', "~> 2.4.0", require: 'trix'
