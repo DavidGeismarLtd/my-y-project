@@ -1,9 +1,9 @@
-<div id="header" class="container px-4 md:px-0 flex items-center justify-between w-full py-8 border-b border-gray-200 h-12 lg:h-24 bg-white">
+<div id="header" class="px-4 md:px-16 flex items-center justify-between w-full py-8 border-b border-gray-200 h-12 lg:h-24 bg-white">
   <div class="flex items-center">
     <%= link_to root_path do %>
       <div id='logo-header'>
-        <%# logo(raw_transformation: 'h_66', class: 'hidden xl:block') %>
-        <%= logo(raw_transformation: 'h_46') %>
+        <%= logo(raw_transformation: 'h_66', class: 'hidden xl:block') %>
+        <%= logo(raw_transformation: 'h_46', class: 'xl:hidden') %>
       </div>
     <% end %>
     <%= link_to I18n.t('menu.contact_us'), contact_path, class: 'hidden lg:text-sm xl:text-base lg:block ml-4 rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary' %>
