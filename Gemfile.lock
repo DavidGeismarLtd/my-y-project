@@ -597,6 +597,7 @@ DEPENDENCIES
   redis (~> 5.0.5)
   rspec-rails (~> 6.0.1)
   rubocop (~> 1.39.0)
+  ruby-vips
   sass-rails (~> 6.0.0)
   selenium-webdriver (~> 4.7.1)
   sentry-rails (~> 5.7.0)

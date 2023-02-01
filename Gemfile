@@ -12,6 +12,7 @@ gem 'jbuilder', '~> 2.11.5'
 gem 'rails-i18n', '~> 7.0.6'
 gem 'redis', "~> 5.0.5"
 gem 'mobility', '~> 1.2.9'
+gem "ruby-vips"
 gem 'cloudinary', "~> 1.23.0"
 gem 'devise', github: 'heartcombo/devise'
 gem 'money-rails', '~> 1.15.0'
