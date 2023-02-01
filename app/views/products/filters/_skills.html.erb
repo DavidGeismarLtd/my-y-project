@@ -2,7 +2,7 @@
   <% if skill.yunoo_name.present? %>
     <div class="flex items-center">
       <%= f.check_box :skill_ids, { multiple: true,  class: "h-4 w-4 rounded border-gray-300 bg-primary-as-text focus:bg-primary-as-text", checked: filter_checked?(skill, params[:skill_ids]) }, skill.slug, nil  %>
-      <label for="filter-<%= skill.slug %>" class="ml-3 text-md text-gray-600"><%= skill.yunoo_name %></label>
+      <label for="filter-<%= skill.slug %>" class="ml-3 text-sm xl:text-base text-gray-600"><%= skill.yunoo_name %></label>
     </div>
   <% end %>
 <% end %>

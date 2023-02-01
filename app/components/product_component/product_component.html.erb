@@ -24,35 +24,31 @@
       <% end %>
     </div>
     <!--Skills-->
-    <div class="px-6 py-4">
-      <div class="flex h-8 justify-between">
-        <div class='flex'>
-          <% product.skills.each_with_index do |skill, index| %>
-              <%= render partial: 'shared/tag', locals: { skill: skill, klasses: 'xxs:px-1 px-2 mb-1 active-tag text-xs whitespace-no-wrap', index: index } %>
-          <% end %>
-        </div>
-        <%= render 'components/duration', product: product if product.duration? %>
+    <div class="flex justify-between px-6 pt-2">
+      <div class='flex'>
+        <% product.skills.each_with_index do |skill, index| %>
+            <%= render partial: 'shared/tag', locals: { skill: skill, klasses: 'xxs:px-1 px-2 mb-1 active-tag text-xs whitespace-no-wrap', index: index } %>
+        <% end %>
       </div>
-
-
-
+      <%= render 'components/duration', product: product if product.duration? %>
+    </div>
+    <div class='px-6 pt-2 flex flex-col h-full justify-evenly'>
       <!--TITLE-->
-      <div class="flex flex-col h-12">
-        <h2 class="text-md leading-tight sm:text-lg sm:leading-tight font-bold trunc trunc-2">
-          <%= product.yunoo_title[0..69] %>
-        </h2>
-      </div>
+      <h2 class="text-xl sm:text-lg xl:text-xl leading-tight sm:leading-tight font-bold">
+        <%= product.yunoo_title.truncate(69) %>
+      </h2>
+   
       <!-- description -->
-      <div class="md:h-16 text-xs sm:text-sm my-1 trunc trunc-3">
-        <%= product.short_description %>
+      <div class="text-base sm:text-sm xl:text-base">
+        <%= product.short_description&.truncate(100) %>
       </div>
+    </div>
 
-      <!-- Duration and CTA -->
-      <div class="mt-2 flex justify-between items-center">
-        <%= render 'components/author', author: product.author if product.author %>
-        <div class= "btn btn-primary p-2 ml-auto">
-          <%= product.price_format %>
-        </div>
+    <!-- author and CTA -->
+    <div class="mt-auto flex justify-between items-center px-6 py-4">
+      <%= render 'components/author', author: product.author if product.author %>
+      <div class= "btn btn-primary p-2 ml-auto">
+        <%= product.price_format %>
       </div>
     </div>
 <% end %>

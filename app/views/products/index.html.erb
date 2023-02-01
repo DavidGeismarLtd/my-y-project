@@ -8,22 +8,11 @@
     url_proc: -> (locale) { products_url(locale: locale) }
   )
 %>
-<%= content_tag(
-  :div,
-  class: "lg:grid lg:grid-cols-6 min-h-screen",
-  data: {
-    controller: 'filter-products',
-    filter_products_base_url_value: products_path
-  }) do %>
-  <%= content_tag(
-      :div,
-      data: { target: 'filter-products.loaderContainer' },
-      class: "lg:col-span-6 relative"
-    ) do %>
-    <%= render 'hero' %>
-    
-    <%= content_tag :div, data: { target: 'filter-products.collection' }, class: "min-h-24 container mx-auto px-2 sm:px-O grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 justify-items-center align-items-stretch md:place-items-stretch pb-5" do %>
-      <%= render ProductComponent.with_collection(products) %>
-    <% end %>
-  <% end %>
-<% end %>
+<div>
+
+  <%= render 'hero' %>
+  
+  <div class="min-h-24 px-4 gap-4 pb-5 sm:px-2 sm:px-O grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:max-w-7xl xl:mx-auto">
+    <%= render ProductComponent.with_collection(products) %>
+  </div>
+</div>
