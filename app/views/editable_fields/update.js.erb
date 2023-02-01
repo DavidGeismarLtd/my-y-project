@@ -1,6 +1,0 @@
-var target = document.querySelector('[data-editableroute="<%= editable_field_path @field %>"]');
-<% if @field.is_image? %>
-  target.querySelector('img').src = "<%= url_for_image @field %>"
-<% elsif @field.is_background_image? %>
-  target.setAttribute("style", "background-image: url('<%= url_for_image @field  %>')")
-<% end %>
