@@ -1,0 +1,8 @@
+  <% url = search_products_path if local_assigns[:url].nil? %>
+
+  <div class="flex items-center" data-controller='slide-over' data-reveal-hidden-class='hidden'>
+    <div class="absolute z-30 top-5 right-5">
+      <%= render 'products/filters/mobile/button', fill: 'white' %>
+    </div>
+    <%= render 'products/filters/mobile/sidebar', url: url %>
+  </div>

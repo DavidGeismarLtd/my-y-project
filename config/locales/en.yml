@@ -193,6 +193,8 @@ en:
       font_css_rule: Css rule (font-family)
       font_href: Typo link
     global_config:
+      enable_search: Activate search
+      show_filters_on_homepage: Show filters on homepage
       support_email: Support email
       support_phone_number: Support phone number
       email_recipient: Recipient email for notifications

@@ -1,13 +1,5 @@
 <section class="-mb-24 pb-32 pt-16 overflow-hidden relative mb-3 ">
-    <% if  should_render_filter? %>
-        <div class="flex items-center" data-controller='slide-over' data-reveal-hidden-class='hidden'>
-          <button data-action="slide-over#show" type="button" class="lg:hidden absolute z-30 top-5 right-5">
-            <span class="sr-only">Filters</span>
-            <%= svg_icon name: "mini_funnel", classes: "h-5 w-5"  %>
-          </button>
-          <%= render 'products/filters/mobile', url: products_path %>
-        </div>
-    <% end %>
+  <%= render 'products/filters/mobile/widget' if should_render_filter? %>
   <div class="container mx-0 px-4 sm:px-2 z-30 relative xl:max-w-7xl xl:mx-auto">
     <div class="mx-auto w-full md:mx-0 lg:w-3/4">
       <%= render 'hero_title_subtitle' %>
