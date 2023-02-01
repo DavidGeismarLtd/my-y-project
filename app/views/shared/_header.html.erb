@@ -9,9 +9,11 @@
     <%= link_to I18n.t('menu.contact_us'), contact_path, class: 'hidden lg:text-sm xl:text-base lg:block ml-4 rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary' %>
     <%= link_to  I18n.t('menu.categories'), categories_path, class: 'hidden lg:text-sm xl:text-base lg:block ml-4 rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary' if current_tenant.categories.present? %>
   </div>
-  <div class='xl:hidden' data-controller='reveal'  data-reveal-hidden-class='hidden'>
-    <%= render 'shared/search_bar_mobile' %>
-  </div>
+  <% if current_tenant.global_config.enable_search %>
+    <div class='xl:hidden' data-controller='reveal'  data-reveal-hidden-class='hidden'>
+      <%= render 'shared/search_bar_mobile' %>
+    </div>
+  <% end %>
   <div class="lg:hidden flex items-center">
     <div class='mr-6'>
       <%= link_to cart_path do %>
@@ -25,9 +27,11 @@
       <i class="fas fa-bars text-2xl"></i>
     </div>
   </div>
-  <div class='hidden xl:flex items-center flex-grow max-w-lg duration-150 ease-in-out'>
-    <%= render 'shared/search_bar' %>
-  </div>
+  <% if current_tenant.global_config.enable_search %>
+    <div class='hidden xl:flex items-center flex-grow max-w-lg duration-150 ease-in-out'>
+      <%= render 'shared/search_bar' %>
+    </div>
+  <% end %>se
   <!-- only desktop -->
   <div class="hidden lg:flex justify-around items-center">
     <% if current_user&.admin?%>

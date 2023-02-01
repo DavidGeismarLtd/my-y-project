@@ -12,12 +12,14 @@
 #  backoffice_language              :string           default("fr")
 #  default_locale                   :string           default("fr")
 #  email_recipient                  :string
+#  enable_search                    :boolean          default(FALSE)
 #  learning_api_key_ciphertext      :text
 #  learning_company_id_ciphertext   :text
 #  learning_sso_secret_ciphertext   :text
 #  lms_base_url                     :string
 #  maintenance_mode                 :boolean          default(FALSE)
 #  send_customer_confirmation_email :boolean          default(TRUE)
+#  show_filters_on_homepage         :boolean          default(FALSE)
 #  stripe_account                   :jsonb            not null
 #  stripe_account_link              :jsonb            not null
 #  support_email                    :string

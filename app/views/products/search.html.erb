@@ -1,4 +1,4 @@
-<div class="mx-auto px-4 md:px-0 container min-h-screen" data-controller='filter-products'>
+<div class="mx-auto px-4 md:px-0 container min-h-screen">
   <div class="flex items-baseline justify-between border-b border-gray-200 pt-12 pb-10">
     <h1 class="text-2xl md:text-3xl xl:text-4xl font-bold tracking-tight text-gray-900">
        <%= I18n.t(
@@ -12,13 +12,13 @@
         <span class="sr-only">Filters</span>
         <%= svg_icon name: "mini_funnel", classes: "h-5 w-5"  %>
       </button>
-      <%= render 'products/filters/mobile' %>
+      <%= render 'products/filters/mobile', url: search_products_path %>
     </div>
   </div>
   <div class="lg:grid lg:grid-cols-3 lg:gap-x-8">
     <aside class='lg:col-span-1 hidden lg:block'>
       <h2 class="sr-only">Filters</h2>
-      <%= render 'filters', skills: skills, languages: languages if filters_present? %>  
+      <%= render 'filters', url: search_products_path if filters_present? %>  
     </aside>
     <section class="py-3 lg:col-span-2 lg:py-6">
       <h2 id="product-heading" class="sr-only">Products</h2>

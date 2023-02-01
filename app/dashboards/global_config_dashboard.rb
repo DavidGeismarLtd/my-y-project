@@ -28,7 +28,9 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     active_languages_filter: Field::Boolean,
     active_skills_filter: Field::Boolean,
     active_checkout_types_filter: Field::Boolean,
-    active_fundings_filter: Field::Boolean
+    active_fundings_filter: Field::Boolean,
+    show_filters_on_homepage: Field::Boolean,
+    enable_search: Field::Boolean
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -65,6 +67,8 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     active_skills_filter
     active_checkout_types_filter
     active_fundings_filter
+    show_filters_on_homepage
+    enable_search
   ].freeze
 
   # FORM_ATTRIBUTES
@@ -86,6 +90,8 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     active_skills_filter
     active_checkout_types_filter
     active_fundings_filter
+    show_filters_on_homepage
+    enable_search
   ].freeze
 
   # COLLECTION_FILTERS
