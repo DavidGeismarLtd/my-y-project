@@ -20,7 +20,7 @@
       <h2 class="sr-only">Filters</h2>
       <%= render 'filters', skills: skills, languages: languages if filters_present? %>  
     </aside>
-    <section class="mt-6 lg:col-span-2 lg:mt-0">
+    <section class="py-3 lg:col-span-2 lg:py-6">
       <h2 id="product-heading" class="sr-only">Products</h2>
       <div class="min-h-24 mx-auto px-1 md:px-4 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2 pb-5">
         <%= render ProductComponent.with_collection(paginated_products) %>
