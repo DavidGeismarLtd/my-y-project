@@ -123,6 +123,14 @@ FactoryBot.define do
         )
       end
     end
+    trait :with_search do
+      enable_search { true }
+    end
+
+    trait :with_filters_on_homepage do
+      show_filters_on_homepage { true }
+    end
+
     trait :with_en_language do
       after(:create) do |gc|
         create(
