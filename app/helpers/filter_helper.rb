@@ -30,6 +30,10 @@ module FilterHelper
     filter_ids.include?(filter)
   end
 
+  def should_render_filter?
+    @should_render_filter ||= filters_present? && (current_tenant.global_config.show_filters_on_homepage || params[:display_filters])
+  end
+
   def filters_present?
     (current_tenant.active_skills_filter && skills.present?) ||
       (current_tenant.active_languages_filter && languages.count > 1)
