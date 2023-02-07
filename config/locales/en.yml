@@ -393,6 +393,9 @@ en:
       learner_title: Learner's Title
       name: Name
       learner_full_name: Full name
+    category:
+      name: Title
+      description: Description
     product:
       image_cover: Image cover
       duration_in_hours: Duration (hours)
@@ -590,6 +593,9 @@ en:
       billing_detail:
         one: Billing Details
         other: Billing Details
+      categories:
+        one: Category
+        other: Categories
       product:
         one: Product
         other: Products

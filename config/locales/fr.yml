@@ -460,7 +460,12 @@ fr:
       name: Nom
       learner_title: Titre de l'apprenant
       learner_full_name: Nom/Prénom
+    category:
+      name: Titre
+      description: Description
     product:
+      categories_products: Catégories
+      categories: Catégories
       image_cover: Image de couverture
       duration_in_hours: Durée (heures)
       duration_in_minutes: Durée (minutes)
@@ -673,6 +678,9 @@ fr:
       skill:
         one: Compétence
         other: Compétences
+      categories:
+        one: Catégorie
+        other: Catégories
       product:
         one: Produit
         other: Produits
