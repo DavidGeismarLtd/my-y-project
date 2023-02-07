@@ -9,6 +9,7 @@ resources :organizations, only: [:new, :create, :show, :index] do
   end
   post 'add-budget', to: 'organizations#add_budget', as: :add_budget
   post 'add-collaborators', to: 'collaborators#upload_list', as: :add_collaborators
+  post 'collaborators-enrolled-in-learning-item', to: 'collaborators#enrolled_in_learning_item', as: :collaborators_enrolled_in_learning_item
   resources :collaborators, only: %i[create] do
     post 'registrations-modal', to: 'organizations#collaborator_registrations_modal', as: :registrations_modal
   end

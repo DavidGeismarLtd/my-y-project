@@ -20,6 +20,12 @@ class CollaboratorsController < ApplicationController
     end
   end
 
+  def enrolled_in_learning_item
+    @learning_item ||= GlobalID::Locator.locate(params[:learning_item_global_id])
+
+    @registrations = registrations.where(learning_item:, organization: params[:organization_id])
+  end
+
   private
 
   def failed_upload_redirect
@@ -51,7 +57,7 @@ class CollaboratorsController < ApplicationController
   def import_collaborators_job
     @import_collaborators_job ||= current_user.import_jobs.build(
       csv_file: collaborators_import_params[:file],
-      organization: organization
+      organization:
     )
   end
 
