@@ -593,6 +593,9 @@ en:
       billing_detail:
         one: Billing Details
         other: Billing Details
+      categories_products:
+        one: Category
+        other: Categories
       categories:
         one: Category
         other: Categories

@@ -678,6 +678,9 @@ fr:
       skill:
         one: Compétence
         other: Compétences
+      categories_products:
+        one: Catégorie
+        other: Catégories
       categories:
         one: Catégorie
         other: Catégories
