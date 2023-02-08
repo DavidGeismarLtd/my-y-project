@@ -1,6 +1,7 @@
 require 'rails_helper'
 require 'spec_helper'
 
+# todo
 describe 'products/index.html.erb' do
   let(:account) do
     create(:account)
@@ -8,10 +9,15 @@ describe 'products/index.html.erb' do
 
   let!(:global_config) { create(:global_config, show_filters_on_homepage:, enable_search:, account:) }
   before do
-    I18n.locale = :fr
     allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
-    # allow(view).to receive(:skills).and_return([])
-    # allow(view).to receive(:languages).and_return([])
+    I18n.locale = :fr
+    # apply this to all view spec
+    view.class.class_eval do
+      include ViewMethodsMock
+    end
+    allow(view).to receive(:skills).and_return([])
+    allow(view).to receive(:languages).and_return([])
+    allow(view).to receive(:categories).and_return([])
     assign(:page, OpenStruct.new(seo_title: nil))
     assign(:editables, { 'title' => OpenStruct.new(value: ''), 'subtitle' => OpenStruct.new(value: '') })
     # render
