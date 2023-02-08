@@ -22,6 +22,10 @@ class OrganizationPolicy < EnterpriseFeaturesPolicy
     super() && @user.admin?
   end
 
+  def enrolled_in_learning_item?
+    user_admin_or_owns_organization?
+  end
+
   def sessionable_sessions_details?
     user_admin_or_owns_organization?
   end

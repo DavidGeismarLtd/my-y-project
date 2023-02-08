@@ -1,16 +1,15 @@
 <%= content_tag(
     :div, 
-    class: "mt-2 flex items-center text-sm text-gray-500"
+    class: "mt-2 flex items-center text-sm text-gray-500",
     data: {
-        controller: 'remote-modal',
-        action: 'click->remote-modal#display',
-        remote_modal_url_value: organization_collaborators_enrolled_in_learning_item_path(locale: I18n.locale),
-        remote_modal_params_value: {
-          learning_item_global_id: learning_item.to_global_id,
-        }
+      controller: 'remote-modal',
+      action: 'click->remote-modal#display',
+      remote_modal_url_value: organization_collaborators_enrolled_in_learning_item_path(organization, locale: I18n.locale),
+      remote_modal_params_value: {
+        learning_item_global_id: learning_item.to_global_id.to_s,
       }
-  )%>
-
+    }
+  ) do %>
   <%= svg_icon(name: 'fellow',classes: 'h-5 w-5 mr-1', stroke: 'black', fill: 'black') %>
   <%= content_tag(
     :span,
