@@ -30,8 +30,8 @@
         data: with_details_modal ? {
           controller: 'remote-modal',
           action: 'click->remote-modal#display',
-          remote_modal_url_value: organization_collaborator_registrations_modal_path(
-            organization, collaborator,
+          remote_modal_url_value: organization_registrations_for_user_path(
+            organization, collaborator.id,
             locale: I18n.locale
           )
         } : nil

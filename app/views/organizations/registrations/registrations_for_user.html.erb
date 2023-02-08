@@ -1,0 +1,2 @@
+<%= render 'organizations/tabs/collaborator_details', collaborator: @user %>
+<%= render('organizations/tabs/registrations_table', registrations: @registrations, user: @user) if @registrations.present? %>

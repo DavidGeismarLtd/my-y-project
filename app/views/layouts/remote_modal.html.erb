@@ -6,7 +6,7 @@
       <div class="flex justify-between items-start p-5 rounded-t">
         <div class="w-full-0">
             <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
-              <%= title %>
+              <%= modal_title %>
             </h3>
         </div>
         <i class="close-modal fas fa-times text-lg cursor-pointer"></i>
@@ -15,7 +15,7 @@
     <!-- Modal body -->
     <div class="px-6">
       <div class="w-full">
-        <%= yield(:modal_body) %> 
+        <%= yield %> 
     </div>
   </div>
 </div>

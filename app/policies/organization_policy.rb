@@ -34,7 +34,7 @@ class OrganizationPolicy < EnterpriseFeaturesPolicy
     user_admin_or_owns_organization?
   end
 
-  def collaborator_registrations_modal?
+  def registrations_for_user?
     user_admin_or_owns_organization?
   end
 
