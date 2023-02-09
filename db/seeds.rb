@@ -8,7 +8,10 @@ end
 unless Rails.env.production?
   include Rails.application.routes.url_helpers
   Rails.cache.clear
+  Shop.destroy_all
   GlobalConfig.destroy_all
+  BillingDetail.destroy_all
+  AppStyle.destroy_all
   Account.destroy_all
   User.destroy_all
   Plan.destroy_all
@@ -96,32 +99,29 @@ unless Rails.env.production?
   }
 
   # create_languages
-  Seed::CreateLanguagesService.call
+  # Seed::CreateLanguagesService.call
+  domain = Rails.env.preview? ? 'herokuapp.com' : 'lvh.me'
 
-  price = 100
-  accounts =  %w[demo]
-  # create class_method for fr and en
-  fr_language = Language.find_by_code('fr')
+  account_configs = %w[ demo ]
 
-  en_language = Language.find_by_code('en')
-  accounts.each do |account_name|
-    plan = Plan.create!(
-      price: price,
-      name: account_name
-    )
-
-    price += 100
-
-    domain = Rails.env.preview? ? 'herokuapp.com' : 'lvh.me'
+  account_configs.each do |account_name|
     subdomain = Rails.env.preview? ? ENV['HEROKU_APP_NAME'] : "#{account_name}"
 
-    account = Account.create!(
-      name: "#{account_name}",
+    account = FactoryBot.create(
+      :account,
+      :with_shop,
+      :with_organizations,
+      :with_billing_detail,
+      :with_app_style,
+      :with_page_and_fields,
+      name: account_name,
+      human_name: account_name,
       email: "davidgeismar@yunoo.io",
       domain: domain,
       subdomain: subdomain,
       stripe_account_mode: "test",
     )
+
     ActsAsTenant.current_tenant = account
     account_owner = AccountOwner.new(
       email: account.email, 
@@ -132,10 +132,11 @@ unless Rails.env.production?
     account_owner.save(validate: false)
     account.account_owner = account_owner
     account.save
-    ActsAsTenant.current_tenant = account
-    gc = GlobalConfig.new(
-      stripe_account: dev_livemode_stripe_account,
-      # stripe_account_link: account_link,
+    FactoryBot.create(
+      :global_config,
+      :with_search,
+      :multilingual,
+      :with_filters_on_homepage,
       account_id: account.id,
       learning_company_id: ENV['LEARNING_COMPANY_ID'],
       learning_api_key: ENV['LEARNING_API_KEY'],
@@ -144,32 +145,21 @@ unless Rails.env.production?
       backoffice_language: 'en',
       default_locale: 'en'
     )
-    gc.save!
-    gc.global_configs_languages.create!(
-      language_id: fr_language.id
-    )
-    gc.global_configs_languages.create!(
-      language_id: en_language.id
-    )
-    AppStyle.create!(
-      account_id: account.id
-    )
-    account.create_page_and_fields
-
-    Shop.create(
-      account_id: account.id,
-      currency: 'EUR',
-    )
-    PlansSubscription.create!(
-      account_id: account.id,
-      plan_id: plan.id
-    )
-
-    FactoryBot.create(
-      :billing_detail,
-      account:
-    )
+    
     Sync360Service.call(account.id)
+
+    account.programs.first(5).each do |program|
+      product = FactoryBot.create(
+        :product,
+        account: account,
+        stripe_live_product_id: nil,
+        stripe_test_product_id: nil,
+        stripe_test_price_id: nil,
+        stripe_live_price_id: nil,
+        learning_item: program
+      )
+     FactoryBot.create(:ticket, account: account, product: product)
+    end
     
     FactoryBot.create(
       :user,
@@ -191,7 +181,8 @@ unless Rails.env.production?
     account.sessions.each do |session|
       Registration.create(
         user_id: Customer.first.id,
-        learning_item: session
+        learning_item: session,
+        account: account
       )
     end
   end
@@ -204,71 +195,12 @@ unless Rails.env.production?
     )
   end
 
-  # TODO create a selectable with no product
-  Account.find_each do |account|
-    ActsAsTenant.current_tenant = account
-    account.programs.first(5).each do |program|
-      product = FactoryBot.create(
-        :product,
-        account: account,
-        stripe_live_product_id: nil,
-        stripe_test_product_id: nil,
-        stripe_test_price_id: nil,
-        stripe_live_price_id: nil,
-        learning_item: program
-      )
-     FactoryBot.create(:ticket, account: account, product: product)
-    end
-  end
 
-  main_account = Account.create!(
-     subdomain: "app",
-     domain: "lvh.me",
-     email: "davidgeismar@yunoo.io",
-     name: 'main_app'
+  FactoryBot.create(
+    :account,
+    :with_page_and_fields,
+    subdomain: 'app',
+    name: 'main_app',
+    human_name: 'main_app'
   )
-
-  main_account.create_global_config(
-    stripe_account: {
-      "id": ENV['STRIPE_STAGING_CONNECTED_ACCOUNT_ID']
-    },
-    # stripe_account_link: account_link,
-    account_id: main_account.id,
-    learning_company_id: ENV['LEARNING_COMPANY_ID'],
-    learning_api_key: ENV['LEARNING_API_KEY'],
-    learning_sso_secret: ENV['SSO_SECRET'],
-    lms_base_url: ENV['LMS_BASE_URL']
-  )
-
-  main_account.global_config.global_configs_languages.create!(
-    language_id: fr_language.id
-  )
-  main_account.global_config.global_configs_languages.create!(
-    language_id: en_language.id
-  )
-  ActsAsTenant.current_tenant = main_account
-
-  super_admin = AccountOwner.new(
-    email: 'davidgeismar@yunoo.io',
-    password: 'password',
-    password_confirmation: 'password',
-    account_id: main_account.id,
-  )
-
-  AppStyle.create!(
-    account_id: main_account.id
-  )
-
-  Shop.create!(
-    account_id: main_account.id,
-    currency: 'EUR',
-  )
-
-  super_admin.save!
-
-  main_account.account_owner = super_admin
-
-  main_account.save!
-
-  main_account.create_page_and_fields
 end

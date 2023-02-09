@@ -3,7 +3,7 @@ module AppStylesHelper
     if current_tenant.app_style&.app_logo&.attached?
       cl_image_tag(current_tenant.app_style.app_logo.key, options)
     else
-      svg_logo('platform_logo_with_brand_name')
+      cl_image_tag('logo_yunoo_orange_kkpo8a', options)
     end
   end
 
@@ -11,7 +11,7 @@ module AppStylesHelper
     if current_tenant.app_style&.app_logo_footer&.attached?
       cl_image_tag(current_tenant.app_style.app_logo_footer.key, options)
     else
-      svg_logo('platform_logo_with_brand_name_white')
+      cl_image_tag('logo_yunoo_blanc_iiqq6c', options)
     end
   end
 end

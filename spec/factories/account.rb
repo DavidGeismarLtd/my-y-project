@@ -57,10 +57,25 @@ FactoryBot.define do
       end
     end
 
+    trait :with_page_and_fields do
+      after(:create) do |account|
+        account.create_page_and_fields
+      end
+    end
+
     trait :with_billing_detail do
       after(:create) do |account|
         create(
           :billing_detail,
+          account:
+        )
+      end
+    end
+
+    trait :with_organizations do
+      after(:create) do |account|
+        create(
+          :organization,
           account:
         )
       end

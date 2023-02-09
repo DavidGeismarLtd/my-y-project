@@ -123,6 +123,22 @@ FactoryBot.define do
         )
       end
     end
+
+    trait :multilingual do
+      after(:create) do |gc|
+        create(
+          :global_configs_language,
+          language: create(:language, :fr),
+          global_config: gc
+        )
+        create(
+          :global_configs_language,
+          language: create(:language, :en),
+          global_config: gc
+        )
+      end
+    end
+
     trait :with_search do
       enable_search { true }
     end

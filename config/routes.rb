@@ -1,3 +1,6 @@
+# == Route Map
+#
+
 Rails.application.routes.draw do
   # redirects to marketing website if root_subdomai
   get '/terms-and-conditions', to: 'static_pages#platform_terms'
