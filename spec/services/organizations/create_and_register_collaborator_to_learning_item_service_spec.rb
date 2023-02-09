@@ -41,20 +41,20 @@ RSpec.describe Organizations::CreateAndRegisterCollaboratorToLearningItemService
   end
 
   def mock_registration_service
-    allow(Organizations::RegisterCollaboratorToLearningItemService).to receive(:call).with(
-      collaborator:,
-      learning_item:,
-      product:,
-      organization:
-    ).and_return(nil)
+    allow(Organizations::RegisterCollaboratorToLearningItemService).to receive(:call).with({
+                                                                                             collaborator:,
+                                                                                             learning_item:,
+                                                                                             product:,
+                                                                                             organization:
+                                                                                           }).and_return(nil)
   end
 
   def mock_lms_user_registration_service
-    allow(LmsUserCreationService).to receive(:call).with(
-      user: collaborator,
-      locale: 'fr',
-      groups: []
-    ).and_return(nil)
+    allow(LmsUserCreationService).to receive(:call).with({
+                                                           user: collaborator,
+                                                           locale: 'fr',
+                                                           groups: []
+                                                         }).and_return(nil)
   end
 
   before do
@@ -64,21 +64,21 @@ RSpec.describe Organizations::CreateAndRegisterCollaboratorToLearningItemService
   end
 
   it 'calls LmsUserCreationService' do
-    expect(LmsUserCreationService).to receive(:call).with(
-      user: collaborator,
-      locale: 'fr',
-      groups: []
-    ).and_return(nil)
+    expect(LmsUserCreationService).to receive(:call).with({
+                                                            user: collaborator,
+                                                            locale: 'fr',
+                                                            groups: []
+                                                          }).and_return(nil)
     subject
   end
 
   it 'calls RegisterCollaboratorToLearningItemService' do
-    expect(Organizations::RegisterCollaboratorToLearningItemService).to receive(:call).with(
-      collaborator:,
-      learning_item:,
-      product:,
-      organization:
-    ).and_return(nil)
+    expect(Organizations::RegisterCollaboratorToLearningItemService).to receive(:call).with({
+                                                                                              collaborator:,
+                                                                                              learning_item:,
+                                                                                              product:,
+                                                                                              organization:
+                                                                                            }).and_return(nil)
     subject
   end
 end

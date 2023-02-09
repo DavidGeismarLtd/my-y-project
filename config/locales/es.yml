@@ -787,8 +787,6 @@ es:
       progress: Progreso
       global_time: Tiempo usado
       certifications: certificaciones
-    collaborator_registrations_modal:
-      title: Detalles del colaborador
     registration:
       granted_on: Inscrit le
     collaborator_modal:
@@ -826,6 +824,11 @@ es:
       products:
         placeholder: Buscar capacitaciones
     organizations:
+      registrations:
+        registrations_for_learning_item:
+          title: Inscripciones para %{learning_item_title}
+        registrations_for_user:
+          title: Detalles del alumno
       collaborators:
         table:
           header:

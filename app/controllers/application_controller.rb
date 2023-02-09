@@ -2,12 +2,6 @@
 
 # application controller
 class ApplicationController < ActionController::Base
-  SKIP_BEFORE_FILTERS_MODAL = %i[
-    verify_authenticity_token
-    check_admin_mode
-    set_datalayer_actions
-    set_global_editables
-  ].freeze
   include PunditRescue
   include Pundit::Authorization
   include TenantSetter

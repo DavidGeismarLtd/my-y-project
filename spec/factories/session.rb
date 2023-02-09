@@ -4,6 +4,7 @@ FactoryBot.define do
     association :account
     sequence(:lms_id) { |n| "lms_id-#{n}" }
     lms_data { { '_id' => 'randomId' } }
+    lms_name { 'name of session from LMS' }
     start_date { 1.day.from_now }
     end_date { 1.month.from_now }
     trait :with_group_item do

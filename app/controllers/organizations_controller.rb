@@ -3,9 +3,9 @@ class OrganizationsController < ApplicationController
   include Organizations::RegisterCollaboratorJobs
   include Organizations::ProductSupport
   include CheckoutSupport
+  include ModalSupport
+  skip_for_modal_methods(%i[sessionable_sessions_details registration_details])
   skip_before_action :authenticate_user!, only: %i[new create]
-  skip_before_action(*SKIP_BEFORE_FILTERS_MODAL,
-                     only: %i[collaborator_registrations_modal sessionable_sessions_details registration_details])
   after_action :verify_authorized
   helper_method(
     :organization,
@@ -72,16 +72,6 @@ class OrganizationsController < ApplicationController
     @show_enroll_button = params[:show_enroll_button]
     @form = params[:form]
     @product = Product.find(params[:product_id])
-    render layout: false
-  end
-
-  def collaborator_registrations_modal
-    authorize organization
-    @collaborator = User.find(params[:collaborator_id])
-    @registrations = Registration.where(
-      user_id: @collaborator.id,
-      organization_id: params[:organization_id]
-    )
     render layout: false
   end
 

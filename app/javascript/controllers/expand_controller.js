@@ -19,8 +19,6 @@ export default class extends Controller {
     if (this.element.dataset.expanding == 'true') {
       delete this.element.dataset.expanding
       this._expand()
-    } else {
-      this._collapse()
     }
   }
 

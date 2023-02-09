@@ -22,6 +22,10 @@ class OrganizationPolicy < EnterpriseFeaturesPolicy
     super() && @user.admin?
   end
 
+  def registrations_for_learning_item?
+    user_admin_or_owns_organization?
+  end
+
   def sessionable_sessions_details?
     user_admin_or_owns_organization?
   end
@@ -30,7 +34,7 @@ class OrganizationPolicy < EnterpriseFeaturesPolicy
     user_admin_or_owns_organization?
   end
 
-  def collaborator_registrations_modal?
+  def registrations_for_user?
     user_admin_or_owns_organization?
   end
 

@@ -60,20 +60,20 @@ RSpec.describe IndividualLearners::CreateAndRegisterCustomerToLearningItemsServi
   end
 
   def mock_registration_service
-    allow(IndividualLearners::RegisterCustomerToLearningItemsService).to receive(:call).with(
-      customer:,
-      products_learning_items:,
-      payment_transaction:
-    ).and_return(nil)
+    allow(IndividualLearners::RegisterCustomerToLearningItemsService).to receive(:call).with({
+                                                                                               customer:,
+                                                                                               products_learning_items:,
+                                                                                               payment_transaction:
+                                                                                             }).and_return(nil)
   end
 
   def mock_lms_user_registration_service
-    allow(LmsUserCreationService).to receive(:call).with(
-      payment_transaction:,
-      user: customer,
-      locale: 'fr',
-      groups: []
-    ).and_return(nil)
+    allow(LmsUserCreationService).to receive(:call).with({
+                                                           payment_transaction:,
+                                                           user: customer,
+                                                           locale: 'fr',
+                                                           groups: []
+                                                         }).and_return(nil)
   end
 
   before do
@@ -84,21 +84,21 @@ RSpec.describe IndividualLearners::CreateAndRegisterCustomerToLearningItemsServi
   end
 
   it 'calls LmsUserCreationService' do
-    expect(LmsUserCreationService).to receive(:call).with(
-      payment_transaction:,
-      user: customer,
-      locale: 'fr',
-      groups: []
-    ).and_return(nil)
+    expect(LmsUserCreationService).to receive(:call).with({
+                                                            payment_transaction:,
+                                                            user: customer,
+                                                            locale: 'fr',
+                                                            groups: []
+                                                          }).and_return(nil)
     subject
   end
 
   it 'calls RegisterCustomerToLearningItemService' do
-    expect(IndividualLearners::RegisterCustomerToLearningItemsService).to receive(:call).with(
-      customer:,
-      products_learning_items:,
-      payment_transaction:
-    ).and_return(nil)
+    expect(IndividualLearners::RegisterCustomerToLearningItemsService).to receive(:call).with({
+                                                                                                customer:,
+                                                                                                products_learning_items:,
+                                                                                                payment_transaction:
+                                                                                              }).and_return(nil)
     subject
   end
 end

@@ -27,12 +27,12 @@ RSpec.describe IndividualLearners::RegisterCustomerToLearningItemService do
         end
         it 'calls Stripe RefundProductService' do
           expect(Stripe::RefundProductService).to receive(:call)
-            .with(
-              product:,
-              learning_item:,
-              user: customer,
-              payment_transaction:
-            )
+            .with({
+                    product:,
+                    learning_item:,
+                    user: customer,
+                    payment_transaction:
+                  })
           subject
         end
       end
@@ -54,10 +54,10 @@ RSpec.describe IndividualLearners::RegisterCustomerToLearningItemService do
           end
           it 'calls RegistrationFailureMailer' do
             expect(RegistrationFailureMailer).to receive(:with)
-              .with(
-                registration: an_instance_of(Registration),
-                failure_reason: 'program_session_finished'
-              )
+              .with({
+                      registration: an_instance_of(Registration),
+                      failure_reason: 'program_session_finished'
+                    })
             expect { subject }.to raise_error(Learning360::ApiResponseError, 'program_session_finished')
           end
         end

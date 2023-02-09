@@ -1,7 +1,9 @@
+# this should probably be in a sessions controller
 class PartialsController < ApplicationController
+  include ModalSupport
   helper_method :product, :learning_item
   # no problem because only post / no get
-  skip_before_action(*SKIP_BEFORE_FILTERS_MODAL)
+  skip_for_modal_methods(%i[sessions_modal])
   skip_before_action :authenticate_user!
   layout false
 

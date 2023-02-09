@@ -1,0 +1,8 @@
+<%= content_for :modal_title do %>
+  <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
+    <%= I18n.t('views.organizations.registrations.registrations_for_learning_item.title', learning_item_title: @learning_item.yunoo_title)  %>
+  </h3>
+<% end %>
+<%= content_for :modal_content do %>
+  <%= render @registrations, show_learner: true, show_product: false %> 
+<% end %>

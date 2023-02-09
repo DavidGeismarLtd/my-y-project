@@ -51,7 +51,7 @@ class CollaboratorsController < ApplicationController
   def import_collaborators_job
     @import_collaborators_job ||= current_user.import_jobs.build(
       csv_file: collaborators_import_params[:file],
-      organization: organization
+      organization:
     )
   end
 
