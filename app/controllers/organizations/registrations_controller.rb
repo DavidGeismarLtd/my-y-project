@@ -1,5 +1,6 @@
 module Organizations
   class RegistrationsController < ApplicationController
+    layout 'remote_modal'
     include ModalSupport
     skip_for_modal_methods(%i[registrations_for_user registrations_for_learning_item])
 
@@ -10,20 +11,18 @@ module Organizations
         user_id: @user.id,
         organization_id: params[:organization_id]
       )
-      render layout: 'remote_modal'
     end
 
     def registrations_for_learning_item
       authorize organization
       @learning_item ||= GlobalID::Locator.locate(params[:learning_item_global_id])
-      @registrations = Registration.where(learning_item: @learning_item, organization: params[:organization_id])
-      render layout: 'remote_modal'
+      @registrations = Registration.where(learning_item: @learning_item, organization_id: params[:organization_id])
     end
 
+    private
+
     def organization
-      @organization ||= Organization.includes(
-        users: :registrations
-      ).find(params[:id] || params[:organization_id])
+      @organization ||= Organization.find(params[:organization_id])
     end
   end
 end

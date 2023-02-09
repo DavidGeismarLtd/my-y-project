@@ -44,7 +44,7 @@ module SessionSupport
 
   def dates_presenter
     if start_date && end_date
-      "#{I18n.l(start_date, format: :short)} - #{I18n.l(end_date, format: :short)}}"
+      "#{I18n.l(start_date, format: :short)} - #{I18n.l(end_date, format: :short)}"
     elsif start_date
       "#{I18n.t('views.sessions.starting_from')} #{I18n.l(start_date, format: :short)}"
     end

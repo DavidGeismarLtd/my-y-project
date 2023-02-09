@@ -771,8 +771,6 @@ pl:
       progress: postęp
       global_time: Czas spędzony
       certifications: certyfikaty
-    collaborator_registrations_modal:
-      title: Szczegóły współpracownika
     registration:
       granted_on: Inscrit le
     collaborator_modal:
@@ -810,6 +808,11 @@ pl:
       products:
         placeholder: Szukaj szkoleń
     organizations:
+      registrations:
+        registrations_for_learning_item:
+          title: Inscriptions liées à %{learning_item_title}
+        registrations_for_user:
+          title: Détails %{user_full_name}
       collaborators:
         table:
           header:

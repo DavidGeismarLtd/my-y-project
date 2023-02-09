@@ -729,8 +729,6 @@ en:
       progress: Progress
       global_time: Time spent
       certifications: Certifications
-    collaborator_registrations_modal:
-      title: Collaborator Details
     registration:
       granted_on: Registered on
     collaborator_modal:
@@ -768,6 +766,11 @@ en:
       products:
         placeholder: Search trainings
     organizations:
+      registrations:
+        registrations_for_learning_item:
+          title: Inscriptions liées à %{learning_item_title}
+        registrations_for_user:
+          title: Détails %{user_full_name}
       collaborators:
         table:
           header:
