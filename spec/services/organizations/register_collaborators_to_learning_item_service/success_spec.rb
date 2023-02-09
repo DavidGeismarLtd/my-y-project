@@ -10,20 +10,20 @@ RSpec.describe Organizations::RegisterCollaboratorsToLearningItemService do
         expect(
           Organizations::CreateAndRegisterCollaboratorToLearningItemService
         ).to receive(:call).with({
-                                   organization: organization,
+                                   organization:,
                                    collaborator: collaborator1,
-                                   product: product,
+                                   product:,
                                    learning_item: program,
                                    locale: 'fr'
                                  }).once
         subject
       end
       it 'sends a recap email' do
-        expect(Organizations::RegisterCollaboratorsMailer).to receive(:with).with(
-          organization_owner: organization_owner,
-          errors: [],
-          successes: [an_instance_of(OpenStruct)]
-        )
+        expect(Organizations::RegisterCollaboratorsMailer).to receive(:with).with({
+                                                                                    organization_owner:,
+                                                                                    errors: [],
+                                                                                    successes: [an_instance_of(OpenStruct)]
+                                                                                  })
         subject
       end
     end
@@ -37,11 +37,13 @@ RSpec.describe Organizations::RegisterCollaboratorsToLearningItemService do
       end
 
       it 'sends a recap email' do
-        expect(Organizations::RegisterCollaboratorsMailer).to receive(:with).with(
-          organization_owner: organization_owner,
-          errors: [],
-          successes: [an_instance_of(OpenStruct), an_instance_of(OpenStruct)]
-        )
+        expect(Organizations::RegisterCollaboratorsMailer).to receive(:with).with({
+                                                                                    organization_owner:,
+                                                                                    errors: [],
+                                                                                    successes: [
+                                                                                      an_instance_of(OpenStruct), an_instance_of(OpenStruct)
+                                                                                    ]
+                                                                                  })
         subject
       end
     end

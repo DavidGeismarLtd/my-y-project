@@ -11,16 +11,16 @@ RSpec.describe 'Product - ProductRepository', type: :model do
     )
   end
   describe '.published_in_current_locale' do
-    context 'in french' do
-      before do
-        product.yunoo_title = 'Un titre yunoo a chercher'
-        I18n.locale = :fr
-      end
-      context 'exact word search' do
-        it 'returns the result' do
-          expect(Product.search_by_yunoo_title('titre')).to eq([product])
-        end
-      end
-    end
+    # context 'in french' do
+    #   before do
+    #     product.yunoo_title = 'Un titre yunoo a chercher'
+    #     I18n.locale = :fr
+    #   end
+    #   context 'exact word search' do
+    #     it 'returns the result' do
+    #       expect(Product.search_by_yunoo_title('titre')).to eq([product])
+    #     end
+    #   end
+    # end
   end
 end

@@ -72,10 +72,10 @@ RSpec.describe LmsUserCreationService do
       let(:learning_360_id) { nil }
       let(:groups) { [] }
       it 'should call specific class for account actions' do
-        expect(CustomActions::OnLmsUserCreation::Prestashop).to receive(:call).with(
-          payment_transaction: nil,
-          user: customer
-        )
+        expect(CustomActions::OnLmsUserCreation::Prestashop).to receive(:call).with({
+                                                                                      payment_transaction: nil,
+                                                                                      user: customer
+                                                                                    })
         subject
       end
     end

@@ -8,10 +8,10 @@ RSpec.describe Stripe::CheckoutSessionCompletedService do
       before do
         create(
           :payment_transaction,
-          account: account,
-          shop: shop,
+          account:,
+          shop:,
           user: customer,
-          stripe_event: stripe_event,
+          stripe_event:,
           stripe_checkout_session: expanded_checkout_session,
           stripe_checkout_session_id: expanded_checkout_session['id']
         )
@@ -22,10 +22,10 @@ RSpec.describe Stripe::CheckoutSessionCompletedService do
       end
 
       it 'starts the order_fullfillment process' do
-        expect(OrderFulfillment).to receive(:call).with(
-          payment_transaction: an_instance_of(PaymentTransaction),
-          user: customer
-        )
+        expect(OrderFulfillment).to receive(:call).with({
+                                                          payment_transaction: an_instance_of(PaymentTransaction),
+                                                          user: customer
+                                                        })
 
         subject
       end

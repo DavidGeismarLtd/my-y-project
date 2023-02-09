@@ -1,15 +1,15 @@
 RSpec.shared_context 'register_collaborator_to_learning_item_context', shared_context: :metadata do
   let(:account) { create(:account, :with_global_config) }
-  let(:organization) { create(:organization, account: account) }
-  let(:collaborator) { create(:collaborator, account: account) }
-  let(:product) { create(:product, account: account) }
-  let(:program) { create(:program, account: account) }
+  let(:organization) { create(:organization, account:) }
+  let(:collaborator) { create(:collaborator, account:) }
+  let(:product) { create(:product, account:) }
+  let(:program) { create(:program, account:) }
 
   subject do
     Organizations::RegisterCollaboratorToLearningItemService.call(
-      organization: organization,
-      collaborator: collaborator,
-      product: product,
+      organization:,
+      collaborator:,
+      product:,
       learning_item: program
     )
   end
@@ -19,13 +19,13 @@ RSpec.shared_context 'register_collaborator_to_learning_item_context', shared_co
   end
 
   def mock_consideration_for_operation_service(return_value)
-    allow(Organizations::FetchConsiderationForOperationService).to receive(:call).with(
-      product: product,
-      organization: organization,
-      learning_item: program,
-      collaborator: collaborator
-    ).and_return(
-      return_value
-    )
+    allow(Organizations::FetchConsiderationForOperationService).to receive(:call).with({
+                                                                                         product:,
+                                                                                         organization:,
+                                                                                         learning_item: program,
+                                                                                         collaborator:
+                                                                                       }).and_return(
+                                                                                         return_value
+                                                                                       )
   end
 end

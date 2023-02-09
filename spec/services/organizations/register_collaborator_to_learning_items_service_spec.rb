@@ -74,11 +74,11 @@ RSpec.describe Organizations::RegisterCollaboratorToLearningItemsService do
           )
         )
 
-        expect(Organizations::RegisterCollaboratorsMailer).to receive(:with).with(
-          organization_owner:,
-          errors: [error],
-          successes: []
-        )
+        expect(Organizations::RegisterCollaboratorsMailer).to receive(:with).with({
+                                                                                    organization_owner:,
+                                                                                    errors: [error],
+                                                                                    successes: []
+                                                                                  })
         subject
       end
     end

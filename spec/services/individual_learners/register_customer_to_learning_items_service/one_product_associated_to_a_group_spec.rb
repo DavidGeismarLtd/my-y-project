@@ -4,7 +4,7 @@ RSpec.describe IndividualLearners::RegisterCustomerToLearningItemsService do
   include_context 'register_customer_to_learning_items_context'
   describe '.call' do
     context 'with one product associated to a group' do
-      let(:product_group) { create(:product, learning_item: group, account: account) }
+      let(:product_group) { create(:product, learning_item: group, account:) }
       let(:products_learning_items) do
         [{
           product_id: product_group.id,
@@ -12,13 +12,13 @@ RSpec.describe IndividualLearners::RegisterCustomerToLearningItemsService do
         }]
       end
       it 'calls item registration service with the right group item_global_id' do
-        expect(IndividualLearners::RegisterCustomerToLearningItemService).to receive(:call).with(
-          learning_item: group,
-          customer: customer,
-          product: product_group,
-          payment_transaction: payment_transaction,
-          organization_credit: nil
-        )
+        expect(IndividualLearners::RegisterCustomerToLearningItemService).to receive(:call).with({
+                                                                                                   learning_item: group,
+                                                                                                   customer:,
+                                                                                                   product: product_group,
+                                                                                                   payment_transaction:,
+                                                                                                   organization_credit: nil
+                                                                                                 })
         subject
       end
     end
