@@ -810,9 +810,9 @@ pl:
     organizations:
       registrations:
         registrations_for_learning_item:
-          title: Inscriptions liées à %{learning_item_title}
+          title: Zapisy na %{learning_item_title}
         registrations_for_user:
-          title: Détails %{user_full_name}
+          title: Szczegóły ucznia
       collaborators:
         table:
           header:

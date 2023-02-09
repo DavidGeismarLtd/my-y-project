@@ -826,9 +826,9 @@ es:
     organizations:
       registrations:
         registrations_for_learning_item:
-          title: Inscriptions liées à %{learning_item_title}
+          title: Inscripciones para %{learning_item_title}
         registrations_for_user:
-          title: Détails %{user_full_name}
+          title: Detalles del alumno
       collaborators:
         table:
           header:

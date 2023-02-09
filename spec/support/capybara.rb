@@ -14,8 +14,8 @@ Capybara.register_driver :selenium_chrome_headless do |app|
 end
 
 # NOTE: This essentially means that we are running all the tests on chromedriver.
-Capybara.default_driver = :selenium_chrome
-Capybara.javascript_driver = :selenium_chrome
+Capybara.default_driver = :selenium_chrome_headless
+Capybara.javascript_driver = :selenium_chrome_headless
 
 Capybara.configure do |config|
   config.always_include_port = true
