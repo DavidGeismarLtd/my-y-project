@@ -1,5 +1,10 @@
 # frozen_string_literal: true
 
+# Load all factories from the factories directory
+Dir[Rails.root.join("spec/factories/**/*.rb")].each do |f|
+  require f
+end
+
 unless Rails.env.production?
   include Rails.application.routes.url_helpers
   Rails.cache.clear
@@ -10,28 +15,88 @@ unless Rails.env.production?
   AppOption.destroy_all
   Language.destroy_all
 
+  dev_livemode_stripe_account = {
+    id: 'acct_1Lc8s1AR2BXLFdw0',
+    object: 'account',
+    capabilities: {
+      afterpay_clearpay_payments: 'active',
+      bacs_debit_payments: 'active',
+      bancontact_payments: 'active',
+      card_payments: 'active',
+      cartes_bancaires_payments: 'pending',
+      eps_payments: 'active',
+      giropay_payments: 'active',
+      ideal_payments: 'active',
+      link_payments: 'active',
+      p24_payments: 'active',
+      sepa_debit_payments: 'active',
+      sofort_payments: 'active',
+      transfers: 'active'
+    },
+    charges_enabled: true,
+    country: 'GB',
+    default_currency: 'gbp',
+    details_submitted: true,
+    future_requirements: {
+      alternatives: [],
+      current_deadline: nil,
+      currently_due: [],
+      disabled_reason: nil,
+      errors: [],
+      eventually_due: [],
+      past_due: [],
+      pending_verification: []
+    },
+    payouts_enabled: true,
+    requirements: {
+      alternatives: [],
+      current_deadline: nil,
+      currently_due: [],
+      disabled_reason: nil,
+      errors: [],
+      eventually_due: [],
+      past_due: [],
+      pending_verification: []
+    },
+    settings: {
+      bacs_debit_payments: {
+        display_name: 'Stripe'
+      },
+      branding: {
+        icon: nil,
+        logo: nil,
+        primary_color: nil,
+        secondary_color: nil
+      },
+      card_issuing: {
+        tos_acceptance: {
+          date: nil,
+          ip: nil
+        }
+      },
+      card_payments: {
+        statement_descriptor_prefix: 'YUNOOLIVED',
+        statement_descriptor_prefix_kana: nil,
+        statement_descriptor_prefix_kanji: nil
+      },
+      dashboard: {
+        display_name: 'yunoo.io',
+        timezone: 'Etc/UTC'
+      },
+      payments: {
+        statement_descriptor: 'YUNOO LIVEMODE DEV',
+        statement_descriptor_kana: nil,
+        statement_descriptor_kanji: nil
+      },
+      sepa_debit_payments: {
 
-  data = {
-    "fr":    "French",
-    "en":    "English",
-    "de":    "German",
-    "es":    "Spanish",
-    "it":    "Italian",
-    "ru":    "Russian",
-    "pt":    "Portuguese",
-    "nl":    "Dutch",
-    "ja":    "Japanese",
-    "ko":    "Korean",
-    "tr": "Turkish",
-    "zh-CN": "Chinese",
+      }
+    },
+    type: 'standard'
   }
 
-  data.each do |key, value|
-    Language.create(
-      code: key,
-      name: value
-    )
-  end
+  # create_languages
+  Seed::CreateLanguagesService.call
 
   price = 100
   accounts =  %w[demo]
@@ -52,27 +117,24 @@ unless Rails.env.production?
 
     account = Account.create!(
       name: "#{account_name}",
-      email: "accountowner@#{account_name}.com",
+      email: "davidgeismar@yunoo.io",
       domain: domain,
       subdomain: subdomain,
       stripe_account_mode: "test",
     )
     ActsAsTenant.current_tenant = account
     account_owner = AccountOwner.new(
-      email: account.email,
+      email: account.email, 
       account_id: account.id,
       password: 'password',
       password_confirmation: 'password'
     )
-    account_owner = AccountOwner.new(email: account.email, account_id: account.id)
     account_owner.save(validate: false)
     account.account_owner = account_owner
     account.save
     ActsAsTenant.current_tenant = account
     gc = GlobalConfig.new(
-      stripe_account: {
-        "id": ENV['STRIPE_STAGING_CONNECTED_ACCOUNT_ID']
-      },
+      stripe_account: dev_livemode_stripe_account,
       # stripe_account_link: account_link,
       account_id: account.id,
       learning_company_id: ENV['LEARNING_COMPANY_ID'],
@@ -102,39 +164,28 @@ unless Rails.env.production?
       account_id: account.id,
       plan_id: plan.id
     )
-    account.create_billing_detail!(
-      send_invoice_after_checkout: true,
-      company_name: FFaker::Company.bs,
-      company_number: FFaker::Company.ein,
-      line_1_address: FFaker::Address.street_address,
-      city: FFaker::Address.city,
-      country: FFaker::Address.country,
-      postal_code: FFaker::Address.postcode,
-      email: FFaker::Internet.email,
-      tax_number: FFaker::Finance.vat_number
+
+    FactoryBot.create(
+      :billing_detail,
+      account:
     )
     Sync360Service.call(account.id)
-
-    admin = Manager.new(
-      email: "admin@#{account.name}.com",
+    
+    FactoryBot.create(
+      :user,
+      :manager,
+      email: "davidgeismar+manager@yunoo.io",
+      account: account,
       password: 'password',
       password_confirmation: 'password',
-      account_id: account.id
     )
-    admin.save(validate: false)
-
-    customer = Customer.new(
-      email: "customer@#{account.name}.com",
+    FactoryBot.create(
+      :user,
+      :customer,
+      email: "davidgeismar+customer@yunoo.io",
+      account: account,
       password: 'password',
       password_confirmation: 'password',
-      account_id: account.id
-    )
-    customer.save!
-    account.authors.first.update(
-      first_name: 'David',
-      last_name: 'GEISMAR',
-      headline: 'Formateur expert',
-      bio: 'Plus de 10 ans d exp dans la formation'
     )
 
     account.sessions.each do |session|
@@ -156,44 +207,24 @@ unless Rails.env.production?
   # TODO create a selectable with no product
   Account.find_each do |account|
     ActsAsTenant.current_tenant = account
-    account.programs.each do |program|
-      program.update!(
-        session_subscription_mode: %w[unique selectable].sample,
+    account.programs.first(5).each do |program|
+      product = FactoryBot.create(
+        :product,
+        account: account,
+        stripe_live_product_id: nil,
+        stripe_test_product_id: nil,
+        stripe_test_price_id: nil,
+        stripe_live_price_id: nil,
+        learning_item: program
       )
-
-      Ticket.create!(
-        first_name: FFaker::Name.first_name,
-        last_name: FFaker::Name.last_name,
-        email: FFaker::Internet.email,
-        message: FFaker::Company.bs,
-        program_id: program.id
-      )
-
-      GroupItem.create!(
-        group: Group.order('RANDOM()').first,
-        item_type: 'Program',
-        item_id: program.id
-      )
-
-      Product.create!(
-        learning_item: program,
-        price: [100, 250.5, 300].sample
-      )
-    end
-
-    account.sessions.limit(3).each do |session|
-      GroupItem.create!(
-        group: Group.order('RANDOM()').first,
-        item_type: 'Session',
-        item_id: session.id
-      )
+     FactoryBot.create(:ticket, account: account, product: product)
     end
   end
 
   main_account = Account.create!(
      subdomain: "app",
      domain: "lvh.me",
-     email: "david@superadmin.com",
+     email: "davidgeismar@yunoo.io",
      name: 'main_app'
   )
 
@@ -218,7 +249,7 @@ unless Rails.env.production?
   ActsAsTenant.current_tenant = main_account
 
   super_admin = AccountOwner.new(
-    email: 'david@superadmin.com',
+    email: 'davidgeismar@yunoo.io',
     password: 'password',
     password_confirmation: 'password',
     account_id: main_account.id,

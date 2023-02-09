@@ -18,6 +18,10 @@ FactoryBot.define do
       type { 'Collaborator' }
     end
 
+    trait :manager do
+      type { 'Manager' }
+    end
+
     trait :organization_owner do |_organization = nil|
       type { 'OrganizationOwner' }
     end
