@@ -64,6 +64,13 @@ RSpec.describe Stripe::CreateCheckoutSessionService do
     subject
   end
 
+  it 'doesnt allow stripe invoicing' do
+    expect(Stripe::Checkout::Session).to receive(:create) do |args|
+      expect(args[:invoice_creation]).to eq({ enabled: false })
+    end
+    subject
+  end
+
   it 'allows card and sepa debit' do
     expect(Stripe::Checkout::Session).to receive(:create) do |args|
       expect(args[:payment_method_types]).to eq(%w[card])

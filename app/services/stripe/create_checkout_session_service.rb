@@ -128,6 +128,7 @@ module Stripe
         tax_id_collection: {
           enabled: true
         },
+        invoice_creation: { enabled: account.stripe_invoicing },
         automatic_tax: {
           enabled: true
         }

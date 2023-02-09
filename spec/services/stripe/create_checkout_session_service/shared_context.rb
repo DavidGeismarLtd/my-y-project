@@ -1,7 +1,9 @@
 require 'rails_helper'
 
 RSpec.shared_context 'stripe_create_checkout_session_service_context', shared_context: :metadata do
-  let(:account) { create(:account, :with_global_config) }
+  let(:stripe_invoicing) { false }
+  let(:account) { create(:account) }
+  let!(:global_config) { create(:global_config, stripe_invoicing:, account:) }
   let!(:shop) { create(:shop, account:) }
   let(:customer) { create(:user, :customer, learning_360_id: 'some_random_id', account:) }
   let(:locale) { :en }

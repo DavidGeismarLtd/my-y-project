@@ -3,6 +3,8 @@ require 'rails_helper'
 RSpec.describe OrderFulfillment do
   describe '.call' do
     let(:account) { create(:account, :with_global_config) }
+    let(:stripe_invoicing) { false }
+    let!(:global_config) { create(:global_config, stripe_invoicing:, account:) }
     let(:billing_detail) do
       create(
         :billing_detail,
@@ -33,6 +35,17 @@ RSpec.describe OrderFulfillment do
       let(:send_invoice_after_checkout) { false }
       it 'should not call InvoiceCreationJob' do
         billing_detail
+        expect(InvoiceCreationJob).not_to receive(:perform_later)
+        OrderFulfillment.call(payment_transaction:, user:)
+      end
+    end
+
+    context 'Stripe invoicing is activated' do
+      let(:send_invoice_after_checkout) { true }
+      let(:stripe_invoicing) { true }
+      it 'should not call InvoiceCreationJob even if send_invoice_after_checkout is true' do
+        billing_detail
+        expect(InvoiceCreationJob).not_to receive(:perform_later)
         OrderFulfillment.call(payment_transaction:, user:)
       end
     end
