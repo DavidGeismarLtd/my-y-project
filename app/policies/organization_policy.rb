@@ -22,7 +22,7 @@ class OrganizationPolicy < EnterpriseFeaturesPolicy
     super() && @user.admin?
   end
 
-  def enrolled_in_learning_item?
+  def registrations_for_learning_item?
     user_admin_or_owns_organization?
   end
 

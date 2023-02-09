@@ -1,6 +1,4 @@
 class CollaboratorsController < ApplicationController
-  skip_for_modal_methods(%i[enrolled_in_learning_item])
-
   def create
     authorize :collaborator, :create?
     add_collaborator_to_organization!
@@ -20,13 +18,6 @@ class CollaboratorsController < ApplicationController
     else
       failed_upload_redirect
     end
-  end
-
-  def enrolled_in_learning_item
-    authorize organization
-    @learning_item ||= GlobalID::Locator.locate(params[:learning_item_global_id])
-    @registrations = Registration.where(learning_item: @learning_item, organization: params[:organization_id])
-    render_modal('organizations/collaborators/enrolled_in_learning_item')
   end
 
   private

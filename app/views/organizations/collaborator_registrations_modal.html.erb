@@ -1,4 +1,0 @@
-<%= render 'shared/remote_modal', title: I18n.t('organizations.enrolled_in_learning_item.title') do %>
-  <%= render 'organizations/tabs/collaborator_details', collaborator: @collaborator %>
-  <%= render('organizations/tabs/registrations_table', registrations: @registrations, user: @collaborator) if @registrations.present? %>
-<% end %>
