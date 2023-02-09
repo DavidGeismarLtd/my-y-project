@@ -19,7 +19,7 @@
       <% end %>
       <% if product.funding_cpf? %>
         <span class="absolute top-0 right-0 rounded text-xs p-2 font-bold bg-green-500 text-white z-10">
-          Finançable CPF
+           <%= t('.cpf_funding_available') %>
         </span>
       <% end %>
     </div>
@@ -46,7 +46,7 @@
 
     <!-- author and CTA -->
     <div class="mt-auto flex justify-between items-center px-6 py-4">
-      <%= render 'components/author', author: product.author if product.author %>
+      <%= render 'components/author', author: product.learning_item.author if product.learning_item.author %>
       <div class= "btn btn-primary p-2 ml-auto">
         <%= product.price_format %>
       </div>

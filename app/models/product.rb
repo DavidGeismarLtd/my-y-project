@@ -141,6 +141,14 @@ class Product < ApplicationRecord
     [
       { image_cover_attachment: :blob },
       {
+        path: {
+          author: [
+            { avatar_attachment: :blob },
+            :string_translations
+          ]
+        }
+      },
+      {
         program: {
           author: [
             { avatar_attachment: :blob },
