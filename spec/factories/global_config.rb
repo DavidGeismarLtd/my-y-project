@@ -113,6 +113,7 @@ FactoryBot.define do
         }
       }
     end
+    stripe_invoicing { false }
     stripe_account_link { 'premium' }
     trait :with_fr_language do
       after(:create) do |gc|

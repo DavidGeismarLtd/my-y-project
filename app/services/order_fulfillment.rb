@@ -22,7 +22,7 @@ class OrderFulfillment < ApplicationService
 
     update_tax_number if tax_number.present?
 
-    create_invoice! if user.account.billing_detail.send_invoice_after_checkout
+    create_invoice! if user.account.billing_detail.send_invoice_after_checkout && !user.account.stripe_invoicing
 
     refund_partially_application_fee! if should_refund_application_fee?
     # only organization_owner can buy
@@ -33,9 +33,9 @@ class OrderFulfillment < ApplicationService
 
   def update_tax_number
     if user.organization_owner?
-      user.organization.update(tax_number: tax_number)
+      user.organization.update(tax_number:)
     else
-      user.update(tax_number: tax_number)
+      user.update(tax_number:)
     end
   end
 
@@ -48,7 +48,7 @@ class OrderFulfillment < ApplicationService
   end
 
   def refund_partially_application_fee!
-    ApplicationFeeRefundService.call(payment_transaction: payment_transaction)
+    ApplicationFeeRefundService.call(payment_transaction:)
   end
 
   def total_discount
@@ -61,18 +61,18 @@ class OrderFulfillment < ApplicationService
   def register_customer_to_learning_items!
     IndividualLearners::CreateAndRegisterCustomerToLearningItemsService.call(
       customer: user,
-      products_learning_items: products_learning_items,
+      products_learning_items:,
       locale: user_locale,
-      payment_transaction: payment_transaction
+      payment_transaction:
     )
   end
 
   def create_organization_credits!
     Organizations::CreditsCreationService.call(
       organization_owner: user,
-      products_learning_items: products_learning_items,
+      products_learning_items:,
       locale: user_locale,
-      payment_transaction: payment_transaction
+      payment_transaction:
     )
   end
 
