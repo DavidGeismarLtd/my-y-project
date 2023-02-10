@@ -17,10 +17,6 @@ RSpec.describe Product, type: :model do
     it { should have_many(:organization_credits).dependent(:destroy) }
     it { should have_many(:testimonials) }
     it { should have_one(:author) }
-    it { should have_many(:program_learning_items_skills) }
-    it { should have_many(:program_skills) }
-    it { should have_many(:group_learning_items_skills) }
-    it { should have_many(:group_skills) }
     it { should have_many(:recommendable_products_recommended_products) }
     it { should have_many(:recommended_products) }
   end

@@ -29,18 +29,4 @@ class LearningItemsSkill < ApplicationRecord
   belongs_to :skill
   # validations
   validates :skill_id, uniqueness: { scope: %i[learning_item_id learning_item_type] }
-  validate :max_visible_skills_per_programs
-  # scopes
-  scope :visible, -> { includes(:skill).where(visible: true) }
-
-  def max_visible_skills_per_programs
-    if visible && learning_item.visible_learning_items_skills.count >= 2
-      errors.add(
-        :too_many_visible_skills,
-        I18n.t(
-          'activerecord.errors.models.programs_skill.too_many_visible_skills'
-        )
-      )
-    end
-  end
 end

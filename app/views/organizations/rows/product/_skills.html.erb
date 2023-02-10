@@ -1,5 +1,5 @@
 <div class="space-x-1 space-y-1">
-  <% product.skills.each do |skill| %>
+  <% product.skills.first(2).each do |skill| %>
     <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium text-gray-800 bg-gray-200">
       <%= skill.yunoo_name %>
     </span>

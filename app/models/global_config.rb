@@ -22,6 +22,7 @@
 #  show_filters_on_homepage         :boolean          default(FALSE)
 #  stripe_account                   :jsonb            not null
 #  stripe_account_link              :jsonb            not null
+#  stripe_invoicing                 :boolean          default(FALSE)
 #  support_email                    :string
 #  support_phone_number             :string
 #  account_id                       :bigint           not null

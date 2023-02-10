@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_02_07_110508) do
+ActiveRecord::Schema[7.0].define(version: 2023_02_10_111755) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -273,6 +273,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_07_110508) do
     t.string "support_phone_number"
     t.boolean "show_filters_on_homepage", default: false
     t.boolean "enable_search", default: false
+    t.boolean "stripe_invoicing", default: false
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
@@ -636,6 +637,13 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_07_110508) do
     t.index ["session_id"], name: "index_products_sessions_on_session_id"
   end
 
+  create_table "products_skills", force: :cascade do |t|
+    t.bigint "skill_id", null: false
+    t.bigint "product_id", null: false
+    t.index ["product_id"], name: "index_products_skills_on_product_id"
+    t.index ["skill_id"], name: "index_products_skills_on_skill_id"
+  end
+
   create_table "products_testimonials", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.bigint "product_id", null: false
@@ -912,6 +920,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_07_110508) do
   add_foreign_key "payment_transactions", "shops"
   add_foreign_key "plans_subscriptions", "accounts"
   add_foreign_key "plans_subscriptions", "plans"
+  add_foreign_key "products_skills", "products"
+  add_foreign_key "products_skills", "skills"
   add_foreign_key "products_testimonials", "accounts"
   add_foreign_key "products_testimonials", "products"
   add_foreign_key "products_testimonials", "testimonials"

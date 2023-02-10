@@ -20,7 +20,6 @@
 #  fk_rails_...  (account_id => accounts.id)
 #
 class Group < ApplicationRecord
-  include SkillsSupport
   include Lms::Group
   include Tenantable
   # associations
@@ -61,9 +60,5 @@ class Group < ApplicationRecord
 
   def sessionable?
     false
-  end
-
-  def categories_for_gtm
-    ''
   end
 end

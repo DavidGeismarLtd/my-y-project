@@ -21,7 +21,7 @@ namespace :admin do
   resources :frequently_asked_questions
   resources :categories
   resources :categories_products, except: [:index, :edit]
-  resources :learning_items_skills, only: [:show, :edit, :update]
+  resources :learning_items_skills, only: [:show]
   resources :tickets
   resources :training_budget_transactions, only: [:show, :new, :create]
   resources :organizations

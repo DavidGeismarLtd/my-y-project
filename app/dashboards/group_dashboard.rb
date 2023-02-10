@@ -12,7 +12,6 @@ class GroupDashboard < Administrate::BaseDashboard
   # TODO search breaks on name -> need to add it as a proper field
   ATTRIBUTE_TYPES = {
     name: Field::String,
-    skills: Field::HasMany,
     learning_items_skills: Field::HasMany
   }.freeze
 

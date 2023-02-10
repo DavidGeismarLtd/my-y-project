@@ -88,22 +88,8 @@ class Product < ApplicationRecord
   has_many :organization_credits, dependent: :destroy
   has_many :testimonials, through: :products_testimonials
   has_one :author, through: :program
-  # START this should probably be refactored
-  has_many :path_learning_items_skills, lambda {
-    where(visible: true)
-  }, through: :path, source: :learning_items_skills
-  has_many :program_learning_items_skills, lambda {
-                                             where(visible: true)
-                                           }, through: :program, source: :learning_items_skills
-  has_many :program_skills, through: :program_learning_items_skills, source: :skill
-
-  has_many :path_learning_items_skills, -> { where(visible: true) }, through: :path, source: :learning_items_skills
-  has_many :path_skills, through: :path_learning_items_skills, source: :skill
-
-  has_many :group_learning_items_skills, -> { where(visible: true) }, through: :group, source: :learning_items_skills
-  has_many :group_skills, through: :group_learning_items_skills, source: :skill
-  has_many :path_skills, through: :path_learning_items_skills, source: :skill
-  # END into the skillable module ?
+  has_many :products_skills, dependent: :destroy
+  has_many :skills, through: :products_skills
   has_many :recommendable_products_recommended_products, foreign_key: :recommendable_product_id
   has_many :recommended_products, through: :recommendable_products_recommended_products
   enum stripe_checkout_mode: { payment: 'payment', subscription: 'subscription', free: 'free' },
@@ -156,9 +142,7 @@ class Product < ApplicationRecord
           ]
         }
       },
-      { program: { skills: :string_translations } },
-      { group: { skills: :string_translations } },
-      { path: { skills: :string_translations } },
+      :skills,
       :languages,
       :string_translations,
       :learning_item
@@ -170,8 +154,7 @@ class Product < ApplicationRecord
       :string_translations,
       { image_cover_attachment: :blob },
       :languages,
-      :program_skills,
-      :path_skills,
+      :skills,
       { author: [
         { avatar_attachment: :blob },
         :string_translations
@@ -199,17 +182,6 @@ class Product < ApplicationRecord
     else
       learning_item.sessions.future_end_date.order_by_start_date_asc.available_seats
     end
-  end
-
-  def skills
-    return group_skills if learning_item.is_a?(Group)
-
-    return program_skills if learning_item.is_a?(Program)
-
-    return path_skills if learning_item.is_a?(Path)
-
-    []
-    # return path_skills if learning_item.is_a?(Path)
   end
 
   def should_display_sessions_selector?
@@ -266,7 +238,9 @@ class Product < ApplicationRecord
   end
 
   def categories_for_gtm
-    learning_item.categories_for_gtm
+    skill_names = skills.map { |skill| skill.yunoo_name }.join(', ')
+    category_names = categories.map { |category| category.name }.join(', ')
+    "#{skill_names}, #{category_names}"
   end
 
   def open_for_registrations_session_presenter

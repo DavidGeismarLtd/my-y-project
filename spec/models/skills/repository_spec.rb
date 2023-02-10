@@ -2,24 +2,22 @@ require 'rails_helper'
 
 RSpec.describe 'Skill - SkillRepository', type: :model do
   let(:account) { create(:account, subdomain: 'my_random_subdomain') }
-  let(:skill) { create(:skill, account: account) }
-  let(:program) { create(:program, account: account) }
+  let(:skill) { create(:skill, account:) }
+  let(:program) { create(:program, account:) }
   let(:subject) { Skill.visible_in_published_products }
-  let!(:learning_items_skill) do
-    create(
-      :learning_items_skill,
-      account: account,
-      learning_item: program,
-      skill: skill,
-      visible: skill_visibility
-    )
-  end
   let!(:product) do
     create(
       :product,
-      publication_status: publication_status,
+      publication_status:,
       learning_item: program,
-      account: account
+      account:
+    )
+  end
+  let!(:products_skill) do
+    create(
+      :products_skill,
+      product:,
+      skill:
     )
   end
 

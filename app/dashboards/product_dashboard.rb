@@ -21,6 +21,8 @@ class ProductDashboard < Administrate::BaseDashboard
     path_sessions: Field::HasMany,
     products_path_sessions: Field::HasMany,
     products_sessions: Field::HasMany,
+    products_skills: Field::HasMany,
+    skills: Field::HasMany,
     sessions: Field::HasMany.with_options(
       scope: -> { Session.future_end_date }
     ),
@@ -127,6 +129,7 @@ class ProductDashboard < Administrate::BaseDashboard
     stripe_product_description
     prerequisites
     goals
+    skills
     languages
     seo_title
     og_title
@@ -187,6 +190,7 @@ class ProductDashboard < Administrate::BaseDashboard
     stripe_product_description
     short_description
     goals
+    skills
     languages
     seo_title
     og_title
