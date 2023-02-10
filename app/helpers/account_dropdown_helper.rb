@@ -9,6 +9,7 @@ module AccountDropdownHelper
       items << { name: I18n.t('menu.logout'), path: destroy_user_session_path, method: :delete }
     else
       items << { name: I18n.t('menu.login'), path: new_user_session_path }
+      items << { name: I18n.t('menu.sign_up'), path: sign_up_path }
     end
     items
   end

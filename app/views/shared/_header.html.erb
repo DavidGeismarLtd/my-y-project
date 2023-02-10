@@ -7,7 +7,7 @@
       </div>
     <% end %>
     <%= link_to I18n.t('menu.contact_us'), contact_path, class: 'hidden lg:text-sm xl:text-base lg:block ml-4 rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary' %>
-    <%= link_to  I18n.t('menu.categories'), categories_path, class: 'hidden lg:text-sm xl:text-base lg:block ml-4 rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary' if current_tenant.categories.present? %>
+    <%= link_to  I18n.t('menu.categories'), categories_path, class: 'hidden lg:text-sm xl:text-base lg:block ml-4 rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary' if categories.present? %>
   </div>
   <% if current_tenant.global_config.enable_search %>
     <div class='xl:hidden' data-controller='reveal'  data-reveal-hidden-class='hidden'>
