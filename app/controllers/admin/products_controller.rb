@@ -18,6 +18,7 @@ module Admin
         if requested_resource.save(
           context: resource_params['publication_status'].to_sym
         ) && requested_resource.update(recommended_product_params)
+          requested_resource.touch
           redirect_to(
             [namespace, requested_resource],
             notice: translate_with_resource('update.success')
