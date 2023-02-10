@@ -35,6 +35,8 @@ class Skill < ApplicationRecord
   attr_accessor :skip_yunoo_name_validation
 
   # associations
+  has_many :products_skills, dependent: :destroy
+  has_many :products, through: :products_skills
   has_many :learning_items_skills, dependent: :destroy
   has_one_attached :image, dependent: :detach
   # lms store accessors

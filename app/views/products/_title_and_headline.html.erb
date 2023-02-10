@@ -1,7 +1,7 @@
 <div class="p-4 md:p-0">
   <div class='flex'>
-    <% product.learning_item.learning_items_skills.visible.each_with_index do |program_skill, index| %>
-      <%= render partial: 'shared/tag', locals: { skill: program_skill.skill, klasses: 'px-3 active-tag text-sm', index: index  } %>
+    <% product.skills.first(2).each_with_index do |skill, index| %>
+      <%= render partial: 'shared/tag', locals: { skill: skill, klasses: 'px-3 active-tag text-sm', index: index  } %>
     <% end %>
   </div>
   <h1 class="text-3xl md:text-4xl font-bold mt-1 mb-4"><%= product.yunoo_title&.strip %></h1>

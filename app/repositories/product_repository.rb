@@ -54,24 +54,13 @@ module ProductRepository
       end
     }
     scope :filter_by_skill_slug, lambda { |slug|
-      joins(
-        "JOIN learning_items_skills
-          ON products.learning_item_id = learning_items_skills.learning_item_id
-         JOIN skills
-          ON skills.id = learning_items_skills.skill_id
-        "
-      )
-        .where('learning_items_skills.visible = (?)', true)
+      joins(:skills)
         .where('skills.slug IN (?)', slug)
     }
 
     scope :filter_by_skill_id, lambda { |skill_id|
-      joins(
-        "JOIN learning_items_skills
-          ON products.learning_item_id = learning_items_skills.learning_item_id"
-      )
-        .where('learning_items_skills.skill_id = (?)', skill_id)
-        .where('learning_items_skills.visible = (?)', true)
+      joins(:skills)
+        .where(skills: { id: skill_id })
     }
 
     scope :filter_by_stripe_checkout_modes, lambda { |stripe_checkout_modes|
@@ -97,26 +86,15 @@ module ProductRepository
     scope :filter_by_skill_ids, lambda { |skill_ids|
       # limiting the number of filtering items
       skill_ids = skill_ids.first(10)
-      joins(
-        "JOIN learning_items_skills
-          ON products.learning_item_id = learning_items_skills.learning_item_id"
-      )
-        .where('learning_items_skills.skill_id IN (?)', skill_ids)
-        .where('learning_items_skills.visible = (?)', true)
+      joins(:skills)
+        .where('skills.id IN (?)', skill_ids)
     }
 
     scope :filter_by_skill_slugs, lambda { |slugs|
       # limiting the number of filtering items
       slugs = slugs.first(10)
-      joins(
-        "JOIN learning_items_skills AS li_skills
-          ON products.learning_item_id = li_skills.learning_item_id
-         JOIN skills As sk
-          ON sk.id = li_skills.skill_id
-        "
-      )
-        .where('li_skills.visible = (?)', true)
-        .where('sk.slug IN (?)', slugs)
+      joins(:skills)
+        .where('skills.slug IN (?)', slugs)
     }
 
     scope :filter_by_category_slug, lambda { |category_slug|

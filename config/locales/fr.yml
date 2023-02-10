@@ -463,7 +463,10 @@ fr:
     category:
       name: Titre
       description: Description
+    learning_items_skill:
+      skill: Nom
     product:
+      skills: Compétences
       categories_products: Catégories
       categories: Catégories
       image_cover: Image de couverture

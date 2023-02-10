@@ -26,10 +26,4 @@ module SessionableSupport
   def yunoo_title
     lms_name
   end
-
-  def categories_for_gtm
-    visible_learning_items_skills.map do |learning_item_skill|
-      learning_item_skill.skill.yunoo_name
-    end.join(', ')
-  end
 end

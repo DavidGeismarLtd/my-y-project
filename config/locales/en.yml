@@ -396,7 +396,10 @@ en:
     category:
       name: Title
       description: Description
+    learning_items_skill:
+      skill: Nom
     product:
+      skills: Skills
       image_cover: Image cover
       duration_in_hours: Duration (hours)
       duration_in_minutes: Duration (minutes)

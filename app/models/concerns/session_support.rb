@@ -53,8 +53,4 @@ module SessionSupport
   def sessionable?
     false
   end
-
-  def categories_for_gtm
-    ''
-  end
 end
