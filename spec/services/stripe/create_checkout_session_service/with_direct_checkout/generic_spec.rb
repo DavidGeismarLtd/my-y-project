@@ -66,7 +66,7 @@ RSpec.describe Stripe::CreateCheckoutSessionService do
 
   it 'doesnt allow stripe invoicing' do
     expect(Stripe::Checkout::Session).to receive(:create) do |args|
-      expect(args[:invoice_creation]).to eq({ enabled: false })
+      expect(args).not_to include(:invoice_creation)
     end
     subject
   end

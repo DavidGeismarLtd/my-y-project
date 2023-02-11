@@ -111,7 +111,11 @@ module Stripe
     def stripe_checkout_session_params
       return base_stripe_params.merge(subscription_params) if stripe_checkout_mode == 'subscription'
 
-      base_stripe_params.merge(payment_params) if stripe_checkout_mode == 'payment'
+      base_params = base_stripe_params.merge(payment_params) if stripe_checkout_mode == 'payment'
+
+      base_params = base_stripe_params.merge(stripe_invoicing_params) if stripe_invoicing_enabled?
+
+      base_params
     end
 
     def base_stripe_params
@@ -128,11 +132,18 @@ module Stripe
         tax_id_collection: {
           enabled: true
         },
-        invoice_creation: { enabled: account.stripe_invoicing },
         automatic_tax: {
           enabled: true
         }
       }
+    end
+
+    def stripe_invoicing_enabled?
+      account.stripe_invoicing && stripe_checkout_mode == 'payment'
+    end
+
+    def stripe_invoicing_params
+      { invoice_creation: { enabled: true } }
     end
 
     def subscription_params

@@ -27,6 +27,7 @@ class Author < ApplicationRecord
   translates :headline, type: :string, fallback_proc: proc { ActsAsTenant.current_tenant&.default_locale&.to_sym }
   # associations
   has_one_attached :avatar, dependent: :detach
+  has_many :products, dependent: :nullify
   has_many :programs, dependent: :nullify
   # validations
   validates :first_name, :last_name, :bio, :email, presence: true

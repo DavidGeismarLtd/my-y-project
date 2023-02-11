@@ -4,6 +4,7 @@ FactoryBot.define do
     #   account nil
     # end
     association :account
+    author { build(:author, account:) }
     sequence(:yunoo_title) { |n| "Formation #{n}" }
     learning_item { FactoryBot.build(:program, account:) }
     price_cents { (2000..5000).to_a.sample * 100 }

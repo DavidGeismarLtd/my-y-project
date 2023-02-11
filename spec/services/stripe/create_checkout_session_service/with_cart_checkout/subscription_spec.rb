@@ -18,5 +18,15 @@ RSpec.describe Stripe::CreateCheckoutSessionService do
       end
       subject
     end
+
+    context 'with stripe invoicing' do
+      let(:stripe_invoicing) { true }
+      it 'calls Stripe::Checkout::Session#create stripe invoicing false has it is not possible in subscription mode' do
+        expect(Stripe::Checkout::Session).to receive(:create) do |args|
+          expect(args).not_to include(:invoice_creation)
+        end
+        subject
+      end
+    end
   end
 end

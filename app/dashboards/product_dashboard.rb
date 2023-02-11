@@ -19,6 +19,7 @@ class ProductDashboard < Administrate::BaseDashboard
       order: "lms_data->'name' ASC".arel_sql
     ),
     path_sessions: Field::HasMany,
+    author: Field::BelongsTo,
     products_path_sessions: Field::HasMany,
     products_sessions: Field::HasMany,
     products_skills: Field::HasMany,
@@ -127,6 +128,7 @@ class ProductDashboard < Administrate::BaseDashboard
     short_description
     stripe_product_name
     stripe_product_description
+    author
     prerequisites
     goals
     skills
