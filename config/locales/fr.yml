@@ -524,6 +524,7 @@ fr:
         test: test
       price_without_tax_cents: Prix HT (en centimes)
       display_price_kind: Affichage prix
+      author_id: Auteur
       display_price_kinds:
         price_with_tax:  Prix TTC
         price_without_tax: Prix HT

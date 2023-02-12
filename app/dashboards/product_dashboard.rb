@@ -184,6 +184,7 @@ class ProductDashboard < Administrate::BaseDashboard
     image_cover
     course_program_pdf
     yunoo_title
+    author
     prerequisites
     headline
     main_video

@@ -399,6 +399,7 @@ en:
     learning_items_skill:
       skill: Nom
     product:
+      author_id: Author
       skills: Skills
       image_cover: Image cover
       duration_in_hours: Duration (hours)
