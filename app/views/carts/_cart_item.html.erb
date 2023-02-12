@@ -16,8 +16,8 @@
           </h3>
         </div>
         <div class="mt-1 flex text-sm">
-          <% if product.learning_item.author&.full_name.present? %>
-            <p class="text-gray-500"><%= I18n.t('views.cart.show.by_author') %> <%= product.learning_item.author.full_name %></p>
+          <% if product.author&.full_name.present? %>
+            <p class="text-gray-500"><%= I18n.t('views.cart.show.by_author') %> <%= product.author.full_name %></p>
           <% end %>
         </div>
         <p class="mt-1 text-sm font-medium text-gray-900" data-cart-item-target='totalPrice'><%= humanized_money_with_symbol(product.price_without_tax.to_f * quantity.to_f ) %></p>

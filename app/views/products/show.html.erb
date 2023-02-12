@@ -42,9 +42,9 @@
           )%>
       </div>
     <% end %>
-    <% if product.learning_item.author %>
+    <% if product.author %>
       <div class="md:mb-4">
-       <%= render 'trainer_description', author: product.learning_item.author  %>
+       <%= render 'trainer_description', author: product.author  %>
       </div>
     <% end %>
     <% if product.prerequisites.present? %>

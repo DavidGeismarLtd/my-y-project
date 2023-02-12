@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_02_09_180038) do
+ActiveRecord::Schema[7.0].define(version: 2023_02_10_140020) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -612,7 +612,9 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_09_180038) do
     t.string "sessions_selection_mode", default: "automatic_earliest_start_date_with_future_end_date"
     t.integer "duration_in_hours", default: 0
     t.integer "duration_in_minutes", default: 0
+    t.bigint "author_id"
     t.index ["account_id"], name: "index_products_on_account_id"
+    t.index ["author_id"], name: "index_products_on_author_id"
   end
 
   create_table "products_path_sessions", force: :cascade do |t|
@@ -920,6 +922,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_09_180038) do
   add_foreign_key "payment_transactions", "shops"
   add_foreign_key "plans_subscriptions", "accounts"
   add_foreign_key "plans_subscriptions", "plans"
+  add_foreign_key "products", "authors"
   add_foreign_key "products_skills", "products"
   add_foreign_key "products_skills", "skills"
   add_foreign_key "products_testimonials", "accounts"

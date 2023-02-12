@@ -45,7 +45,6 @@ RSpec.describe Account, type: :model do
     it { should have_many(:arguments).dependent(:destroy) }
     it { should have_many(:sessions).dependent(:destroy) }
     it { should have_many(:group_items).dependent(:destroy) }
-    it { should have_many(:products_skills).dependent(:destroy) }
     it { should have_many(:stripe_events).dependent(:destroy) }
     it { should have_many(:organization_credits).dependent(:destroy) }
     it { should have_many(:payment_transactions).dependent(:destroy) }

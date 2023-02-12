@@ -24,6 +24,7 @@
 #  created_at                       :datetime         not null
 #  updated_at                       :datetime         not null
 #  account_id                       :bigint
+#  author_id                        :bigint
 #  learning_item_id                 :integer
 #  stripe_live_price_id             :string
 #  stripe_live_product_id           :string
@@ -33,6 +34,11 @@
 # Indexes
 #
 #  index_products_on_account_id  (account_id)
+#  index_products_on_author_id   (author_id)
+#
+# Foreign Keys
+#
+#  fk_rails_...  (author_id => authors.id)
 #
 class Product < ApplicationRecord
   include AssociatedGroupsSupport
@@ -87,7 +93,7 @@ class Product < ApplicationRecord
   has_many :products_testimonials, dependent: :destroy
   has_many :organization_credits, dependent: :destroy
   has_many :testimonials, through: :products_testimonials
-  has_one :author, through: :program
+  belongs_to :author, optional: true
   has_many :products_skills, dependent: :destroy
   has_many :skills, through: :products_skills
   has_many :recommendable_products_recommended_products, foreign_key: :recommendable_product_id
@@ -127,20 +133,10 @@ class Product < ApplicationRecord
     [
       { image_cover_attachment: :blob },
       {
-        path: {
-          author: [
-            { avatar_attachment: :blob },
-            :string_translations
-          ]
-        }
-      },
-      {
-        program: {
-          author: [
-            { avatar_attachment: :blob },
-            :string_translations
-          ]
-        }
+        author: [
+          { avatar_attachment: :blob },
+          :string_translations
+        ]
       },
       :skills,
       :languages,
