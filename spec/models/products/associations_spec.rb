@@ -18,7 +18,7 @@ RSpec.describe Product, type: :model do
     it { should have_many(:products_testimonials).dependent(:destroy) }
     it { should have_many(:organization_credits).dependent(:destroy) }
     it { should have_many(:testimonials) }
-    it { should belong_to(:author) }
+    it { should belong_to(:author).optional }
     it { should have_many(:recommendable_products_recommended_products) }
     it { should have_many(:recommended_products) }
   end
