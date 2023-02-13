@@ -29,6 +29,7 @@ class Author < ApplicationRecord
   has_one_attached :avatar, dependent: :detach
   has_many :products, dependent: :nullify
   has_many :programs, dependent: :nullify
+  has_many :paths, dependent: :nullify
   # validations
   validates :first_name, :last_name, :bio, :email, presence: true
   validates_length_of :headline, maximum: 30, allow_blank: true
@@ -36,7 +37,16 @@ class Author < ApplicationRecord
     less_than: 1.megabytes,
     message: I18n.t('activerecord.errors.models.file_size_to_big')
   }
+
+  after_save :touch_products
+
   def full_name
     "#{first_name} #{last_name}"
+  end
+
+  private
+
+  def touch_products
+    products.update_all(updated_at: Time.now)
   end
 end

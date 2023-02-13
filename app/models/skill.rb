@@ -50,6 +50,14 @@ class Skill < ApplicationRecord
   # scopes
   default_scope { order(order: :asc) }
 
+  after_save :touch_products
+
+  private
+
+  def touch_products
+    products.update_all(updated_at: Time.now)
+  end
+
   # TODO: add lms_name to skills
   def self.find_by_name(name)
     where('(lms_data::jsonb->> ?) IN (?)', 'name', name)

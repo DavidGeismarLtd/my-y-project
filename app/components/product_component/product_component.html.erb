@@ -1,4 +1,4 @@
-<%# cache([product, I18n.locale]) do %>
+<%= cache([product, I18n.locale]) do %>
   <%= link_to(
       product_path(I18n.locale, product),
       data: {
@@ -38,7 +38,7 @@
         <h2 class="text-xl sm:text-lg xl:text-xl leading-tight sm:leading-tight font-bold">
           <%= product.yunoo_title.truncate(69) %>
         </h2>
-    
+
         <!-- description -->
         <div class="text-base sm:text-sm xl:text-base">
           <%= product.short_description&.truncate(100) %>
@@ -53,4 +53,4 @@
         </div>
       </div>
   <% end %>
-<%# end %>
+<% end %>
