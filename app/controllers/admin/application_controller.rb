@@ -15,7 +15,6 @@ module Admin
     include DomainIdentification
     include Administrate::Punditize
     include AdminLocaleHandler
-    include AdminRedirectionSupport
     before_action :set_translation_locale, only: %i[show edit update]
     helper 'admin/navigation'
     helper :masquerades_url

@@ -21,9 +21,9 @@ module SessionSupport
   end
 
   def sessionable
-    return program if is_a?(Session)
+    return program if is_a?(ThreeSixtyLearning::Session)
 
-    return path if is_a?(PathSession)
+    return path if is_a?(ThreeSixtyLearning::PathSession)
   end
 
   def short_yunoo_title

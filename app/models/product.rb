@@ -94,7 +94,7 @@ class Product < ApplicationRecord
   has_many :testimonials, through: :products_testimonials
   belongs_to :author, optional: true
   has_many :products_skills, dependent: :destroy
-  has_many :skills, through: :products_skills
+  has_many :skills, through: :products_skills, class_name: 'ThreeSixtyLearning::Skill'
   has_many :recommendable_products_recommended_products, foreign_key: :recommendable_product_id
   has_many :recommended_products, through: :recommendable_products_recommended_products
   enum stripe_checkout_mode: { payment: 'payment', subscription: 'subscription', free: 'free' },
@@ -141,8 +141,8 @@ class Product < ApplicationRecord
       },
       :skills,
       :languages,
-      :string_translations,
-      :learning_item
+      :string_translations
+      # :learning_item
     ]
   end
 

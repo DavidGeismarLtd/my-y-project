@@ -1,6 +1,6 @@
 namespace :admin do
   post '/import_360', to: 'application#import_360', as: :import_360
-  namespace :tree_sixty_learning do 
+  namespace :three_sixty_learning do 
     resources :programs, except: [:create, :new, :destroy] do
       delete :image_cover, on: :member, action: :destroy_image_cover
     end

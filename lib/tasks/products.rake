@@ -10,6 +10,17 @@ namespace :products do
     end
   end
 
+  desc 'update learning_items'
+  task update_learning_items: :environment do
+    Product.find_each do |product|
+      product.skip_sync_stripe = true
+      if product.learning_item_type
+        product.learning_item_type = "ThreeSixtyLearning::#{product.learning_item_type}"
+        product.save(validate: false)
+      end
+    end
+  end
+
   desc 'remove all blank divs from text in product descriptions and details'
   task clean_up_rich_text: :environment do
     # trick to load the class translations
