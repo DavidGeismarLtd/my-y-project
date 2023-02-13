@@ -22,15 +22,18 @@ module ProductRepository
     # couldnt figure out how to include DISTNCT in this scope
     # it always throws an error SELECT DISTINCT, ORDER BY expressions must appear in select list
     # https://chat.openai.com/chat/98c48d77-0422-450f-865e-1a8c65ce7787
-    scope :search_by_yunoo_title_or_short_description, lambda { |query, locale = I18n.locale|
-      joins(:string_translations)
-        .where(
-          string_translations: {
-            key: %w[yunoo_title short_description],
-            locale:
-          }
-        )
-        .search_in_all_string_translations(query)
+    scope :search_by_yunoo_title_or_short_description, lambda { |query, _locale = I18n.locale|
+      # TODO: reactivate this produces memory errors
+      # need to investigate why ????
+      # limit(10)
+      # joins(:string_translations)
+      #   .where(
+      #     string_translations: {
+      #       key: %w[yunoo_title short_description],
+      #       locale:
+      #     }
+      #   )
+      search_in_all_string_translations(query)
     }
 
     scope :product_credit_count, lambda { |organization|
