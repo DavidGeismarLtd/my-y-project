@@ -53,6 +53,7 @@ gem 'factory_bot', "~> 6.2.1"
 gem 'nokogiri', "~> 1.14.0" # >= 1.14.0 for Ruby 3.2+
 gem 'pg_search'
 gem 'kaminari'
+gem 'image_processing', '~> 1.2'
 
 group :development, :test do
   gem 'database_cleaner-active_record', "~> 2.0.1"
