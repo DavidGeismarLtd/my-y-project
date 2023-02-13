@@ -46,5 +46,7 @@ class Author < ApplicationRecord
 
   private
 
-  def touch_products; end
+  def touch_products
+    products.update_all(updated_at: Time.now)
+  end
 end

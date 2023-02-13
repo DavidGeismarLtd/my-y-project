@@ -53,4 +53,8 @@ module SessionSupport
   def sessionable?
     false
   end
+
+  # def available_seats_count
+  #   nil
+  # end
 end
