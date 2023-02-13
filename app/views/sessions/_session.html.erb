@@ -8,21 +8,27 @@
         ) %>
     </div>
     <div class="ml-3 font-medium md:ml-6 pl-1">
-      <%= session.name %>
+      <%= session.lms_name %>
       <div>
         <%= render 'sessions/dates', session: session %>
-        <div class="min-w-full my-2">
-          <span class="md:hidden inline-flex items-center px-2 py-0.5 rounded text-xs font-medium <%= available_seats_class(session) %>">
-            <%= available_seats_tag(session) %>
-          </span>
-        </div>
+         <%# at the moment path_session don't support seats coun %>
+        <% if session.is_a?(Session) %>
+          <div class="min-w-full my-2">
+            <span class="md:hidden inline-flex items-center px-2 py-0.5 rounded text-xs font-medium <%= available_seats_class(session) %>">
+              <%= available_seats_tag(session) %>
+            </span>
+          </div>
+        <% end %>
       </div>
     </div>
   </div>
   <div class="flex flex-col text-right text-sm text-black md:ml-auto pl-3">
     <span><%= product.price_format %></span>
-    <span class="md:inline-flex hidden items-center px-2 py-0.5 rounded text-xs font-medium <%= available_seats_class(session) %>">
-      <%= available_seats_tag(session) %>
-    </span>
+    <%# at the moment path_session don't support seats count %>
+    <% if session.is_a?(Session) %>
+      <span class="md:inline-flex hidden items-center px-2 py-0.5 rounded text-xs font-medium <%= available_seats_class(session) %>">
+        <%= available_seats_tag(session) %>
+      </span>
+    <% end %>
   </div>
 </label>

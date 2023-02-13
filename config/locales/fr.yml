@@ -1140,7 +1140,7 @@ fr:
     sessions:
       available_seats: Encore %{available_seats_count} places disponibles
       unlimited_seats: Places illimitées
-      starting_from: À partir de
+      starting_from: À partir du
       from: Du
       to: au
     terms_and_conditions: Conditions Générales
