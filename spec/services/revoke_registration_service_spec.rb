@@ -43,7 +43,7 @@ RSpec.describe RevokeRegistrationService do
       let(:learning_item) do
         create(:group, account:)
       end
-      let(:learning_item_type) { 'Group' }
+      let(:learning_item_type) { 'ThreeSixtyLearning::Group' }
       before do
         allow_any_instance_of(Learning360::Client).to receive(:remove_user_from_group).and_return(nil)
       end
@@ -78,7 +78,7 @@ RSpec.describe RevokeRegistrationService do
       let(:learning_item) do
         create(:session, account:, program:)
       end
-      let(:learning_item_type) { 'Session' }
+      let(:learning_item_type) { 'ThreeSixtyLearning::Session' }
       before do
         allow_any_instance_of(Learning360::Client).to receive(:remove_user_from_session).and_return(nil)
       end

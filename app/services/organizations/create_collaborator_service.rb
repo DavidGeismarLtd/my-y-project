@@ -143,7 +143,7 @@ module Organizations
 
     def valid_custom_fields_lms_params
       custom_fields.map do |key, value|
-        custom_field = CustomField.find_by(
+        custom_field = ThreeSixtyLearning::CustomField.find_by(
           account_id: account.id,
           name: key
         )

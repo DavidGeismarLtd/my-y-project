@@ -74,7 +74,7 @@ describe Sessions::UpdateSeatsAvailabilityService do
     it "should flag session db has available if there's available space on the lms" do
       expect do
         Sessions::UpdateSeatsAvailabilityService.call(session)
-      end.to change { Session.count }.from(1).to(0)
+      end.to change { ThreeSixtyLearning::Session.count }.from(1).to(0)
     end
   end
 end

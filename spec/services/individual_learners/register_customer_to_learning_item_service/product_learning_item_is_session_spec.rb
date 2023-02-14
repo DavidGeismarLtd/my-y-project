@@ -10,7 +10,7 @@ RSpec.describe IndividualLearners::RegisterCustomerToLearningItemService do
       let(:learning_item) { create(:session, account:, program:) }
       context 'session has availabilities' do
         before do
-          allow_any_instance_of(Session).to receive(:fully_booked_on_lms?).and_return(false)
+          allow_any_instance_of(ThreeSixtyLearning::Session).to receive(:fully_booked_on_lms?).and_return(false)
         end
         it 'creates a new registration' do
           subject
@@ -22,7 +22,7 @@ RSpec.describe IndividualLearners::RegisterCustomerToLearningItemService do
 
       context 'session is fully booked' do
         before do
-          allow_any_instance_of(Session).to receive(:fully_booked_on_lms?).and_return(true)
+          allow_any_instance_of(ThreeSixtyLearning::Session).to receive(:fully_booked_on_lms?).and_return(true)
           allow(Stripe::RefundProductService).to receive(:call).and_return(nil)
         end
         it 'calls Stripe RefundProductService' do
@@ -40,7 +40,7 @@ RSpec.describe IndividualLearners::RegisterCustomerToLearningItemService do
       context 'Learning360::ApiResponseError' do
         context 'program_session_finished' do
           before do
-            allow_any_instance_of(Session).to receive(:fully_booked_on_lms?).and_return(false)
+            allow_any_instance_of(ThreeSixtyLearning::Session).to receive(:fully_booked_on_lms?).and_return(false)
             allow_any_instance_of(Registration).to receive(:add_user_to_learning_item_on_lms).and_raise(
               Learning360::ApiResponseError, 'program_session_finished'
             )

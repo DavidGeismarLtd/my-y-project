@@ -8,7 +8,7 @@ describe Sync360Service do
     before do
       create(
         :group,
-        account: account,
+        account:,
         lms_id: '5f760c123b0aa8974e155335',
         lms_data: {
           _id: '5f760c123b0aa8974e155335',
@@ -17,7 +17,7 @@ describe Sync360Service do
       )
       create(
         :program,
-        account: account,
+        account:,
         lms_id: '5f760c123b0aa8974e155335',
         lms_data: {
           _id: '5f58f89755fcd368997fbcf9',
@@ -26,7 +26,7 @@ describe Sync360Service do
       )
       create(
         :skill,
-        account: account,
+        account:,
         lms_id: '5f760c123b0aa8974e155335',
         lms_data: {
           _id: '5f58f89755fcd368997fbcf9',
@@ -35,7 +35,7 @@ describe Sync360Service do
       )
       create(
         :course,
-        account: account,
+        account:,
         lms_id: '5f760c123b0aa8974e155335',
         lms_data: {
           _id: '5f58f89755fcd368997fbcf9',
@@ -52,25 +52,25 @@ describe Sync360Service do
       let(:lms_sessions) { [] }
       it 'removes the program archived on LMS in the current db' do
         expect { described_class.call(account.id) }.to change {
-          Program.count
+          ThreeSixtyLearning::Program.count
         }.from(1).to(0)
       end
 
       it 'removes the group archived on LMS in the current db' do
         expect { described_class.call(account.id) }.to change {
-          Group.count
+          ThreeSixtyLearning::Group.count
         }.from(1).to(0)
       end
 
       it 'removes the skill archived on LMS in the current db' do
         expect { described_class.call(account.id)  }.to change {
-          Skill.count
+          ThreeSixtyLearning::Skill.count
         }.from(1).to(0)
       end
 
       it 'removes the course archived on LMS in the current db' do
         expect { described_class.call(account.id) }.to change {
-          Course.count
+          ThreeSixtyLearning::Course.count
         }.from(1).to(0)
       end
     end
@@ -79,7 +79,7 @@ describe Sync360Service do
       before do
         create(
           :group,
-          account: account,
+          account:,
           lms_id: '5f7c123b0aa8974e155335',
           lms_data: {
             _id: '5f760c3b0aa8974e155335',
@@ -88,7 +88,7 @@ describe Sync360Service do
         )
         create(
           :program,
-          account: account,
+          account:,
           lms_id: '5f76023b0aa8974e155335',
           lms_data: {
             _id: '5f58f855fcd368997fbcf9',
@@ -97,7 +97,7 @@ describe Sync360Service do
         )
         create(
           :skill,
-          account: account,
+          account:,
           lms_id: '5f76023b0aa8974e155335',
           yunoo_name: 'randomskill',
           lms_data: {
@@ -107,7 +107,7 @@ describe Sync360Service do
         )
         create(
           :course,
-          account: account,
+          account:,
           lms_id: '5f760c120aa8974e155335',
 
           lms_data: {
@@ -118,25 +118,25 @@ describe Sync360Service do
       end
       it 'removes the program archived on LMS in the current db' do
         expect { described_class.call(account.id) }.to change {
-          Program.count
+          ThreeSixtyLearning::Program.count
         }.from(2).to(1)
       end
 
       it 'removes the group archived on LMS in the current db' do
         expect { described_class.call(account.id) }.to change {
-          Group.count
+          ThreeSixtyLearning::Group.count
         }.from(2).to(1)
       end
 
       it 'removes the skill archived on LMS in the current db' do
         expect { described_class.call(account.id)  }.to change {
-          Skill.count
+          ThreeSixtyLearning::Skill.count
         }.from(2).to(1)
       end
 
       it 'removes the course archived on LMS in the current db' do
         expect { described_class.call(account.id) }.to change {
-          Course.count
+          ThreeSixtyLearning::Course.count
         }.from(2).to(1)
       end
     end

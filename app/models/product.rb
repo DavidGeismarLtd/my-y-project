@@ -78,11 +78,15 @@ class Product < ApplicationRecord
 
   default_scope { order(order: :asc) }
   has_many :tickets, dependent: :nullify
+  # TODO: this should be better named to make a distinction
+  # between custom product display sessions or path sessions
+  # and learning_item association and session that can go through the learning_item association
   has_many :products_path_sessions, dependent: :destroy
   has_many :products_sessions, dependent: :destroy
+  has_many :sessions, through: :products_sessions, class_name: 'ThreeSixtyLearning::Session'
+  has_many :path_sessions, through: :products_path_sessions, class_name: 'ThreeSixtyLearning::PathSession'
   has_many :categories_products, dependent: :destroy
   has_many :categories, through: :categories_products
-  has_many :sessions, through: :products_sessions
   has_many :invoice_items, dependent: :nullify
   has_many :frequently_asked_questions_products, dependent: :destroy
   has_many :frequently_asked_questions, through: :frequently_asked_questions_products

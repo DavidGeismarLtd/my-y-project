@@ -19,6 +19,12 @@ namespace :products do
         product.save(validate: false)
       end
     end
+    LearningItemsSkill.find_each do |learning_item_skill|
+      if learning_item_skill.learning_item_type.present?
+        learning_item_skill.learning_item_type = "ThreeSixtyLearning::#{learning_item_skill.learning_item_type}"
+        learning_item_skill.save(validate: false)
+      end
+    end
   end
 
   desc 'remove all blank divs from text in product descriptions and details'

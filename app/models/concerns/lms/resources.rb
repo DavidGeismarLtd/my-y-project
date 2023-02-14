@@ -15,14 +15,14 @@ module Lms
     }.freeze
 
     REMOTE_RESOURCES = %w[
-      course
-      skill
-      group
-      program
-      session
-      custom_field
-      paths
-      path_sessions
+      three_sixty_learning/course
+      three_sixty_learning/skill
+      three_sixty_learning/group
+      three_sixty_learning/program
+      three_sixty_learning/session
+      three_sixty_learning/custom_field
+      three_sixty_learning/paths
+      three_sixty_learning/path_sessions
     ].freeze
     # FIXME, you should have only one limit error and have the class as data
     class ExceededProcessableRemoteSkillsLimit < StandardError; end
@@ -118,8 +118,10 @@ module Lms
         @resource_sym ||= plural_resource_name.to_sym
       end
 
+      # TODO: Associations should also be prefixed by three_sixty_learning
+      # example : has_many :three_sixty_learning_courses
       def plural_resource_name
-        @plural_resource_name ||= resource_name.pluralize
+        @plural_resource_name ||= resource_name.split('/').last.pluralize
       end
 
       attr_accessor :account, :resource_name, :items, :lms_client

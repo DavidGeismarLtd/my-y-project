@@ -10,7 +10,7 @@ RSpec.describe SessionHasAvailableSeatsService do
     end
     context 'learning_item is a group' do
       let(:learning_item) do
-        create(:group, account: account)
+        create(:group, account:)
       end
       it 'returns true' do
         expect(subject).to eq(true)
@@ -19,17 +19,17 @@ RSpec.describe SessionHasAvailableSeatsService do
 
     context 'learning item is a session' do
       let(:author) do
-        create(:author, account: account)
+        create(:author, account:)
       end
       let(:program) do
-        create(:program, account: account, author: author)
+        create(:program, account:, author:)
       end
       let(:learning_item) do
-        create(:session, account: account, program: program)
+        create(:session, account:, program:)
       end
       context 'session is not full' do
         before do
-          allow_any_instance_of(Session).to receive(:fully_booked_on_lms?).and_return(false)
+          allow_any_instance_of(ThreeSixtyLearning::Session).to receive(:fully_booked_on_lms?).and_return(false)
         end
         it 'returns true' do
           expect(subject).to eq(true)
@@ -37,7 +37,7 @@ RSpec.describe SessionHasAvailableSeatsService do
       end
       context 'session is full' do
         before do
-          allow_any_instance_of(Session).to receive(:fully_booked_on_lms?).and_return(true)
+          allow_any_instance_of(ThreeSixtyLearning::Session).to receive(:fully_booked_on_lms?).and_return(true)
         end
         it 'returns true' do
           expect(subject).to eq(false)
