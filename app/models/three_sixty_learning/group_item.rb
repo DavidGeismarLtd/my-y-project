@@ -26,7 +26,7 @@ module ThreeSixtyLearning
 
     self.table_name = 'group_items'
 
-    belongs_to :group
+    belongs_to :group, class_name: 'ThreeSixtyLearning::Group'
     belongs_to :item, polymorphic: true
 
     def present_group_name

@@ -31,7 +31,7 @@ class LmsUserCreationService < ApplicationService
   def user_attributes
     {
       lang: locale,
-      groups: Group.params_for_lms(groups)
+      groups: ThreeSixtyLearning::Group.params_for_lms(groups)
     }
   end
 end

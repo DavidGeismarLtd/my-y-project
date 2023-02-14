@@ -176,9 +176,9 @@ class Product < ApplicationRecord
 
   def learning_item_global_id
     case learning_item_type
-    when 'Program', 'Path'
+    when 'ThreeSixtyLearning::Program', 'ThreeSixtyLearning::Path'
       next_open_for_registrations_session&.to_global_id&.to_s
-    when 'Group'
+    when 'ThreeSixtyLearning::Group'
       group.to_global_id.to_s
     end
   end

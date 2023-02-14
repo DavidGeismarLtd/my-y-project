@@ -14,7 +14,7 @@ class DirectCheckoutsController < ApplicationController
       redirect_to identify_user_path
     when :ready_to_checkout
       # checks if the session is full
-      if current_learning_item.is_a?(Session) && !session_checkout_has_available_seats
+      if current_learning_item.is_a?(ThreeSixtyLearning::Session) && !session_checkout_has_available_seats
         return handle_full_session_error_redirect
       end
 
@@ -97,7 +97,7 @@ class DirectCheckoutsController < ApplicationController
     IndividualLearners::CreateAndRegisterCustomerToLearningItemsService.call(
       customer: current_user,
       locale: I18n.locale,
-      products_learning_items: products_learning_items,
+      products_learning_items:,
       payment_transaction: nil
     )
   end

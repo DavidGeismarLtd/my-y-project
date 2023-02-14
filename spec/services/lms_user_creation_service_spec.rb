@@ -50,7 +50,7 @@ RSpec.describe LmsUserCreationService do
         it 'should call find_or_create_on_360 with the associated groups' do
           expect_any_instance_of(Customer).to receive(:find_or_create_on_360).with(
             lang: locale,
-            groups: Group.params_for_lms(groups)
+            groups: ThreeSixtyLearning::Group.params_for_lms(groups)
           )
           subject
         end
@@ -61,7 +61,7 @@ RSpec.describe LmsUserCreationService do
         it 'should call find_or_create_on_360 without the associated groups' do
           expect_any_instance_of(Customer).to receive(:find_or_create_on_360).with(
             lang: locale,
-            groups: Group.params_for_lms(groups)
+            groups: ThreeSixtyLearning::Group.params_for_lms(groups)
           )
           subject
         end

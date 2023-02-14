@@ -38,9 +38,9 @@ module IndividualLearners
 
     def create_registration!
       registration.save!
-      if registration.learning_item.is_a?(Session) && registration.session.fully_booked_on_lms?
+      if registration.learning_item.is_a?(ThreeSixtyLearning::Session) && registration.session.fully_booked_on_lms?
         raise Registrations::FullyBookedSessionError.new(
-          registration: registration
+          registration:
         )
       end
       update_organization_credit if valid_organization_credit
@@ -49,16 +49,16 @@ module IndividualLearners
 
     def send_registration_failure_email(error)
       RegistrationFailureMailer.with(
-        registration: registration,
+        registration:,
         failure_reason: error.message
       ).recap.deliver
     end
 
     def refund_customer!
       Stripe::RefundProductService.call(
-        payment_transaction: payment_transaction,
-        product: product,
-        learning_item: learning_item,
+        payment_transaction:,
+        product:,
+        learning_item:,
         user: customer
       )
     end
@@ -110,8 +110,8 @@ module IndividualLearners
         account: customer.account,
         user: customer,
         learning_item: learning_item_for_registration,
-        organization_credit: organization_credit,
-        product: product
+        organization_credit:,
+        product:
       }
     end
 
