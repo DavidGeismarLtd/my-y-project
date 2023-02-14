@@ -147,7 +147,7 @@ class Product < ApplicationRecord
 
   def self.index_page_associations
     [
-      :string_translations,
+      # :string_translations,
       { image_cover_attachment: :blob },
       :languages,
       :skills,
