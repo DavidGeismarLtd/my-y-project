@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_02_10_140020) do
+ActiveRecord::Schema[7.0].define(version: 2023_02_14_160411) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -425,6 +425,18 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_10_140020) do
     t.datetime "updated_at", null: false
     t.index ["translatable_id", "translatable_type", "key"], name: "index_mobility_text_translations_on_translatable_attribute"
     t.index ["translatable_id", "translatable_type", "locale", "key"], name: "index_mobility_text_translations_on_keys", unique: true
+  end
+
+  create_table "moodle_courses", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "yunoo_title"
+    t.jsonb "lms_data", default: "{}", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "lms_id"
+    t.index ["account_id"], name: "index_moodle_courses_on_account_id"
+    t.index ["lms_data"], name: "index_moodle_courses_on_lms_data", using: :gin
+    t.index ["lms_id", "account_id"], name: "index_moodle_courses_on_lms_id_and_account_id"
   end
 
   create_table "organization_credits", force: :cascade do |t|
@@ -881,6 +893,10 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_10_140020) do
   add_foreign_key "arguments", "accounts"
   add_foreign_key "authors", "accounts"
   add_foreign_key "billing_details", "accounts"
+  add_foreign_key "categories", "accounts"
+  add_foreign_key "categories_products", "accounts"
+  add_foreign_key "categories_products", "categories"
+  add_foreign_key "categories_products", "products"
   add_foreign_key "courses_programs", "courses"
   add_foreign_key "courses_programs", "programs"
   add_foreign_key "editable_fields", "accounts"
@@ -906,6 +922,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_10_140020) do
   add_foreign_key "languages_products", "products"
   add_foreign_key "learning_items_skills", "accounts"
   add_foreign_key "learning_items_skills", "skills"
+  add_foreign_key "moodle_courses", "accounts"
   add_foreign_key "organization_credits", "payment_transactions"
   add_foreign_key "path_sessions", "accounts"
   add_foreign_key "path_sessions", "paths"

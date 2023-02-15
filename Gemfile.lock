@@ -283,7 +283,9 @@ GEM
       monetize (~> 1.9)
       money (~> 6.13)
       railties (>= 3.0)
-    msgpack (1.7.0)
+    moodle_rb (2.1.5)
+      httparty (>= 0.11.0)
+    msgpack (1.6.0)
     multi_xml (0.6.0)
     net-imap (0.3.4)
       date
@@ -592,6 +594,7 @@ DEPENDENCIES
   mobility (~> 1.2.9)
   mobility-ransack (~> 1.2.1)
   money-rails (~> 1.15.0)
+  moodle_rb
   nokogiri (~> 1.14.0)
   omniauth-facebook (~> 9.0.0)
   omniauth-google-oauth2 (~> 1.1.1)

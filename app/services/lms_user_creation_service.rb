@@ -10,12 +10,30 @@ class LmsUserCreationService < ApplicationService
   end
 
   def call
-    return user.add_to_groups_on_360(groups) if user.learning_360_id && groups.present?
+    if account.moodle_client
+      # MoodleService
+      moodle_user = account.moodle_client.users.create(
+        username: user.full_name,
+        # password: 'password',
+        firstname: user.first_name,
+        lastname: user.last_name,
+        email: user.email
+      )
+      user.update(
+        lms_data: moodle_user,
+        lms_id: moodle_user['id'],
+        lms_email: user.email,
+        lms_creation_status: 'success'
+      )
+    else
+      # threeSixtyLearning
+      return user.add_to_groups_on_360(groups) if user.learning_360_id && groups.present?
 
-    return if user.learning_360_id
+      return if user.learning_360_id
 
-    user.find_or_create_on_360(user_attributes)
-    perform_custom_account_actions
+      user.find_or_create_on_360(user_attributes)
+      perform_custom_account_actions
+    end
   end
 
   private

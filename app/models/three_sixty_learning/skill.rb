@@ -24,32 +24,6 @@
 #
 #  fk_rails_...  (account_id => accounts.id)
 #
-# == Schema Information
-#
-# Table name: skills
-#
-#  id         :bigint           not null, primary key
-#  lms_data   :jsonb            not null
-#  order      :integer
-#  slug       :string
-#  yunoo_name :string
-#  created_at :datetime         not null
-#  updated_at :datetime         not null
-#  account_id :bigint           not null
-#  lms_id     :string
-#
-# Indexes
-#
-#  index_skills_on_account_id                 (account_id)
-#  index_skills_on_lms_data                   (lms_data) USING gin
-#  index_skills_on_lms_id_and_account_id      (lms_id,account_id) UNIQUE
-#  index_skills_on_slug_and_account_id        (slug,account_id) UNIQUE
-#  index_skills_on_yunoo_name_and_account_id  (yunoo_name,account_id) UNIQUE
-#
-# Foreign Keys
-#
-#  fk_rails_...  (account_id => accounts.id)
-#
 module ThreeSixtyLearning
   class Skill < ApplicationRecord
     extend FriendlyId

@@ -2,11 +2,12 @@
 
 module IndividualLearners
   class RegisterCustomerToLearningItemsService < ApplicationService
-    attr_accessor :products_learning_items, :customer, :payment_transaction, :organization_credit
+    attr_accessor :products_learning_items, :customer, :payment_transaction, :organization_credit, :account
 
     # products {learning_item_global_id, product_id}
     def initialize(products_learning_items:, customer:, payment_transaction: nil, organization_credit: nil)
       self.customer = customer
+      self.account = account
       self.products_learning_items = products_learning_items
       self.payment_transaction = payment_transaction
       self.organization_credit = organization_credit
@@ -35,13 +36,34 @@ module IndividualLearners
     end
 
     def register_user_to_learning_item!(product, learning_item)
-      RegisterCustomerToLearningItemService.call(
-        customer: customer,
-        learning_item: learning_item,
-        product: product,
-        payment_transaction: payment_transaction,
-        organization_credit: organization_credit
-      )
+      if customer.account.moodle_client
+        # Moodle
+        binding.pry
+        moodle_enrolment = customer.account.moodle_client.enrolments.create(
+          user_id: customer.lms_id,
+          course_id: learning_item.lms_id
+        )
+        if moodle_enrolment
+          Registration.create({
+                                access_status: 'granted',
+                                granted_at: DateTime.now,
+                                account: customer.account,
+                                user: customer,
+                                learning_item:,
+                                product:
+                              })
+        end
+        binding.pry
+      else
+        # threeSixtyLearning
+        ThreeSixtyLearning::RegisterCustomerToLearningItemService.call(
+          customer:,
+          learning_item:,
+          product:,
+          payment_transaction:,
+          organization_credit:
+        )
+      end
     end
 
     def deactivation_date(product)

@@ -35,6 +35,7 @@ class Account < ApplicationRecord
   MAIN_APP_NAME = 'main_app'
   include MailerHelper
   include Hostable
+  include Lms::Moodle::Resources
   include Lms::Resources
   include EditablePageSupport
   validates :domain, presence: true, format: /\A[a-zA-Z0-9]+[a-zA-Z0-9-._]*[a-zA-Z0-9]+\z/
@@ -93,7 +94,7 @@ class Account < ApplicationRecord
   }, class_name: 'Product'
   delegate :app_logo, to: :app_style
   scope :auto_sync, -> { where(auto_sync: true) }
-  delegate :lms_client, :stripe_account, :maintenance_mode, :maintenance_message, :languages,
+  delegate :lms_client, :moodle_client, :stripe_account, :maintenance_mode, :maintenance_message, :languages,
            :available_languages_codes, :default_locale, :backoffice_language, :available_languages,
            :google_tag_manager_container_id, :send_customer_confirmation_email,
            :active_languages_filter, :active_skills_filter, :active_checkout_types_filter,

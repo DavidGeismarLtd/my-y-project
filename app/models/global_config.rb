@@ -67,6 +67,13 @@ class GlobalConfig < ApplicationRecord
     end.init!
   end
 
+  # service to enable
+  # core_course_get_courses
+  #
+  def moodle_client
+    MoodleRb.new('8e866ce2ed195575b1e11a77808ff28f', 'https://sandbox.moodledemo.net/')
+  end
+
   def available_languages_codes
     available_languages.pluck(:code)
   end

@@ -17,6 +17,7 @@ gem 'mobility-ransack', '~> 1.2.1'
 gem 'ransack', '3.2.1'
 gem 'devise', github: 'heartcombo/devise'
 gem 'money-rails', '~> 1.15.0'
+gem 'moodle_rb'
 gem 'enumerize', "~> 2.5.0"
 gem 'httparty', "~> 0.20.0"
 gem 'draper', "~> 4.0.2"

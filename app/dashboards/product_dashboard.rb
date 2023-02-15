@@ -16,18 +16,18 @@ class ProductDashboard < Administrate::BaseDashboard
     categories: Field::HasMany,
     # cannot be made searchable ...
     learning_item: Field::Polymorphic.with_options(
-      classes: [ThreeSixtyLearning::Program, ThreeSixtyLearning::Group, ThreeSixtyLearning::Path],
+      classes: [ThreeSixtyLearning::Program, ThreeSixtyLearning::Group, ThreeSixtyLearning::Path, Moodle::Course],
       order: "lms_data->'name' ASC".arel_sql
     ),
-    path_sessions: Field::HasMany,
+    path_sessions: Field::HasMany.with_options(class_name: 'ThreeSixtyLearning::PathSession'),
     author: Field::BelongsTo,
-    products_path_sessions: Field::HasMany,
-    products_sessions: Field::HasMany,
+    products_path_sessions: Field::HasMany.with_options(class_name: 'ThreeSixtyLearning::PathSession'),
     products_skills: Field::HasMany,
-    skills: Field::HasMany,
-    sessions: Field::HasMany.with_options(
-      scope: -> { ThreeSixtyLearning::Session.future_end_date }
-    ),
+    skills: Field::HasMany.with_options(class_name: 'ThreeSixtyLearning::Skill'),
+    # sessions: Field::HasMany.with_options(
+    #   class_name: 'ThreeSixtyLearning::Session',
+    #   scope: -> { ThreeSixtyLearning::Session.future_end_date },
+    # ),
     group_items: Field::HasMany,
     groups: Field::HasMany,
     open_for_registrations_session_presenter: Field::String.with_options(searchable: false),
@@ -153,7 +153,6 @@ class ProductDashboard < Administrate::BaseDashboard
     learning_item_type
     open_for_registrations_session_presenter
     sessions_selection_mode
-    products_sessions
     group_items
     stripe_live_product_id
     stripe_test_product_id
@@ -178,8 +177,6 @@ class ProductDashboard < Administrate::BaseDashboard
     categories
     learning_item
     sessions_selection_mode
-    sessions
-    path_sessions
     groups
     publication_status
     funding
