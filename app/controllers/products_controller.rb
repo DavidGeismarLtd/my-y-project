@@ -52,7 +52,6 @@ class ProductsController < ApplicationController
   end
 
   def products
-    # binding.pry
     FilterProductsService
       .call(params)
       .includes(Product.index_page_associations)
