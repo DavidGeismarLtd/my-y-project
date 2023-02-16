@@ -61,17 +61,7 @@ class GlobalConfig < ApplicationRecord
   alias available_languages languages
 
   def lms_client
-    @lms_client ||= Learning360::Client.new do |learning_client|
-      learning_client.api_key = learning_api_key
-      learning_client.company_id = learning_company_id
-    end.init!
-  end
-
-  # service to enable
-  # core_course_get_courses
-  #
-  def moodle_client
-    MoodleRb.new('8e866ce2ed195575b1e11a77808ff28f', 'https://sandbox.moodledemo.net/')
+    @lms_client ||= set_lms_client
   end
 
   def available_languages_codes
@@ -91,6 +81,23 @@ class GlobalConfig < ApplicationRecord
   end
 
   private
+
+  def set_lms_client
+    case account.lms_type
+    when 'moodle'
+      three_sixty_learning_client
+    when 'three_sixty_learning'
+      moodle_client
+    end
+  end
+
+  def thee_sixty_learning_client
+    LearningManagementSystems::Moodle::ClientService.call(global_config: self)
+  end
+
+  def moodle_client
+    LearningManagementSystems::ThreeSixtyLearning::ClientService.call(global_config: self)
+  end
 
   def check_record
     errors[:base] << 'You can only have one active Global config' if GlobalConfig.exists?(account_id:)

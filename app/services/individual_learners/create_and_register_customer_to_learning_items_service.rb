@@ -7,7 +7,8 @@ module IndividualLearners
       :customer,
       :products_learning_items,
       :locale,
-      :payment_transaction
+      :payment_transaction,
+      :account
     )
 
     def initialize(
@@ -17,6 +18,7 @@ module IndividualLearners
       locale: 'fr'
     )
       self.customer = customer
+      self.account = customer.account
       self.products_learning_items = products_learning_items
       self.locale = locale
       self.payment_transaction = payment_transaction
@@ -24,12 +26,13 @@ module IndividualLearners
     end
 
     def call
-      LmsUserCreationService.call(
-        user: customer,
-        groups:,
-        locale:,
-        payment_transaction:
-      )
+      create_user_on_lms
+      register_customer_to_learning_items
+    end
+
+    private
+
+    def register_customer_to_learning_items
       RegisterCustomerToLearningItemsService.call(
         customer:,
         products_learning_items:,
@@ -37,7 +40,19 @@ module IndividualLearners
       )
     end
 
-    private
+    def create_user_on_lms
+      case account.lms_type
+      when 'moodle'
+        LearningManagementSystems::Moodle::CreateUserService.call(user:)
+      when 'three_sixty_learning'
+        LearningManagementSystems::ThreeSixtyLearning::CreateUserService.call(
+          user: customer,
+          groups:,
+          locale:,
+          payment_transaction:
+        )
+      end
+    end
 
     def groups
       @groups ||= FindGroupAutomationsService.call(products)

@@ -9,6 +9,7 @@
 #  domain                                :string           default("yunoo.io")
 #  email                                 :string
 #  human_name                            :string
+#  lms_type                              :string
 #  name                                  :string
 #  sitemap_url                           :string
 #  status                                :string           default("created")
@@ -46,6 +47,7 @@ class Account < ApplicationRecord
   enum status: { created: 'created', deployed: 'deployed' }, _prefix: :status
   enum stripe_payment_mode: { test: 'test', live: 'live' }, _prefix: :stripe_payment_mode
   enum stripe_account_mode: { test: 'test', live: 'live' }, _prefix: :stripe_account_mode
+  enum lms_type: { three_sixty_learning: 'three_sixty_learning', moodle: 'moodle' }, _prefix: :lms_type
   store_accessor :payment_config, :first_tier_percentage, :second_tier_percentage, :third_tier_percentage, :fixed_fee
   belongs_to :account_owner, foreign_key: :account_owner_id, class_name: 'AccountOwner', inverse_of: 'ownable_account',
                              optional: true
@@ -155,6 +157,10 @@ class Account < ApplicationRecord
       account: self,
       app_option: enterprise_option
     )
+  end
+
+  def lms_class
+    LearningManagementSystems::lms_type.classify.constantize
   end
 
   def active_plan

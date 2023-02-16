@@ -3,7 +3,7 @@
 # Post successfull checkout
 # user is created on 360Learning
 # user is added to sessions and groups and 360Learning
-module IndividualLearners
+module LearningManagementSystems
   module Moodle
     class RegisterCustomerToLearningItemService < ApplicationService
       class FullyBookedSessionError < StandardError; end

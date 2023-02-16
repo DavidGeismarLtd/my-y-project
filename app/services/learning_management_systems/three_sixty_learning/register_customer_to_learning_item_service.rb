@@ -3,7 +3,7 @@
 # Post successfull checkout
 # user is created on 360Learning
 # user is added to sessions and groups and 360Learning
-module IndividualLearners
+module LearningManagementSystems
   module ThreeSixtyLearning
     class RegisterCustomerToLearningItemService < ApplicationService
       class FullyBookedSessionError < StandardError; end
@@ -39,7 +39,7 @@ module IndividualLearners
 
       def create_registration!
         registration.save!
-        if registration.learning_item.is_a?(ThreeSixtyLearning::Session) && registration.session.fully_booked_on_lms?
+        if registration.learning_item.is_a?(::ThreeSixtyLearning::Session) && registration.session.fully_booked_on_lms?
           raise Registrations::FullyBookedSessionError.new(
             registration:
           )
