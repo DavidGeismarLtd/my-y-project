@@ -91,7 +91,7 @@ module Stripe
 
     def call
       Stripe::Checkout::Session.create(
-        stripe_checkout_session_params.merge(stripe_customer_params),
+        stripe_checkout_session_params,
         {
           api_key: stripe_api_key,
           stripe_account: account.stripe_account['id']
@@ -109,13 +109,17 @@ module Stripe
     end
 
     def stripe_checkout_session_params
-      return base_stripe_params.merge(subscription_params) if stripe_checkout_mode == 'subscription'
+      params = base_stripe_params
 
-      base_params = base_stripe_params.merge(payment_params) if stripe_checkout_mode == 'payment'
+      params.merge!(subscription_params) if stripe_checkout_mode == 'subscription'
 
-      base_params = base_stripe_params.merge(stripe_invoicing_params) if stripe_invoicing_enabled?
+      params.merge!(payment_params) if stripe_checkout_mode == 'payment'
 
-      base_params
+      params.merge!(stripe_invoicing_params) if stripe_invoicing_enabled?
+
+      params.merge!(stripe_customer_params)
+
+      params
     end
 
     def base_stripe_params

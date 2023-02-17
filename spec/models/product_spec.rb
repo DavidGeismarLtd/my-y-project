@@ -24,6 +24,7 @@
 #  created_at                       :datetime         not null
 #  updated_at                       :datetime         not null
 #  account_id                       :bigint
+#  author_id                        :bigint
 #  learning_item_id                 :integer
 #  stripe_live_price_id             :string
 #  stripe_live_product_id           :string
@@ -33,6 +34,11 @@
 # Indexes
 #
 #  index_products_on_account_id  (account_id)
+#  index_products_on_author_id   (author_id)
+#
+# Foreign Keys
+#
+#  fk_rails_...  (author_id => authors.id)
 #
 require 'rails_helper'
 
