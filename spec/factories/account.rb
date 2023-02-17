@@ -18,6 +18,14 @@ FactoryBot.define do
       end
     end
 
+    trait :moodle do
+      lms_type { 'moodle' }
+    end
+
+    trait :three_sixty_learning do
+      lms_type { 'thee_sixty_learning' }
+    end
+
     trait :with_fr_language do
       after(:create) do |account|
         fr = create(
