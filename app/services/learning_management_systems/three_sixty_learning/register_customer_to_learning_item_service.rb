@@ -28,7 +28,6 @@ module LearningManagementSystems
         ActiveRecord::Base.transaction do
           create_registration!
         end
-        update_learner_deactivation_date_on_lms(product) if product.user_deactivation_period_in_days
       rescue Registrations::FullyBookedSessionError
         refund_customer!
       rescue Learning360::ApiResponseError => e
@@ -37,17 +36,6 @@ module LearningManagementSystems
       end
 
       private
-
-      def deactivation_date(product)
-        (Date.today + product.user_deactivation_period_in_days.days).strftime('%Y-%m-%d')
-      end
-
-      def update_learner_deactivation_date_on_lms(product)
-        customer.account.lms_client.update_user(
-          customer.lms_id,
-          toDeactivateAt: deactivation_date(product)
-        )
-      end
 
       def create_registration!
         registration.save!
