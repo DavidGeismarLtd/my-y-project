@@ -1,15 +1,16 @@
 module LearningManagementSystems
   module Moodle
     class CreateUserService < ApplicationService
-      attr_accessor :user, :groups, :locale, :payment_transaction, :account
+      attr_accessor :user, :account
 
       def initialize(user:)
+        self.account = user.account
         self.user = user
         super()
       end
 
       def call
-        moodle_user = account.moodle_client.users.create(
+        moodle_user = account.lms_client.users.create(
           username: user.full_name,
           # password: 'password',
           firstname: user.first_name,

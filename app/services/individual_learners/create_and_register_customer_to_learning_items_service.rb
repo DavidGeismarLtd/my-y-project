@@ -43,7 +43,7 @@ module IndividualLearners
     def create_user_on_lms
       case account.lms_type
       when 'moodle'
-        LearningManagementSystems::Moodle::CreateUserService.call(user:)
+        LearningManagementSystems::Moodle::CreateUserService.call(user: customer)
       when 'three_sixty_learning'
         LearningManagementSystems::ThreeSixtyLearning::CreateUserService.call(
           user: customer,

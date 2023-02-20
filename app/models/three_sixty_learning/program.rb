@@ -2,7 +2,7 @@
 
 # == Schema Information
 #
-# Table name: programs
+# Table name: three_sixty_learning_programs
 #
 #  id                :bigint           not null, primary key
 #  default_lms_image :jsonb            not null
@@ -16,10 +16,10 @@
 #
 # Indexes
 #
-#  index_programs_on_account_id             (account_id)
-#  index_programs_on_author_id              (author_id)
-#  index_programs_on_lms_data               (lms_data) USING gin
-#  index_programs_on_lms_id_and_account_id  (lms_id,account_id) UNIQUE
+#  index_three_sixty_learning_programs_on_account_id             (account_id)
+#  index_three_sixty_learning_programs_on_author_id              (author_id)
+#  index_three_sixty_learning_programs_on_lms_data               (lms_data) USING gin
+#  index_three_sixty_learning_programs_on_lms_id_and_account_id  (lms_id,account_id) UNIQUE
 #
 # Foreign Keys
 #
@@ -32,9 +32,6 @@ module ThreeSixtyLearning
     SESSION_CLASS = 'ThreeSixtyLearning::Session'
     include Lms::ThreeSixtyLearning::Program
     include SessionableSupport
-
-    self.table_name = 'programs'
-
     store_accessor :lms_data, :name, :elements, :_id
     has_many :courses_programs, dependent: :destroy
     has_many :courses, through: :courses_programs

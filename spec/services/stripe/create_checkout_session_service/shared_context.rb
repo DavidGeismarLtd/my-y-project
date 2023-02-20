@@ -5,7 +5,7 @@ RSpec.shared_context 'stripe_create_checkout_session_service_context', shared_co
   let(:account) { create(:account) }
   let!(:global_config) { create(:global_config, stripe_invoicing:, account:) }
   let!(:shop) { create(:shop, account:) }
-  let(:customer) { create(:user, :customer, learning_360_id: 'some_random_id', account:) }
+  let(:customer) { create(:user, :customer, lms_id: 'some_random_id', account:) }
   let(:locale) { :en }
   let(:program) { create(:program, account:, author:) }
   let(:product) do

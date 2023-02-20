@@ -1,16 +1,16 @@
 require 'rails_helper'
 
-RSpec.describe LmsUserCreationService do
+RSpec.describe LearningManagementSystems::ThreeSixtyLearning::CreateUserService do
   describe '.call' do
-    let(:account) { create(:account, :with_global_config, name: 'prestashop') }
+    let(:account) { create(:account, :with_global_config, name: 'prestashop', lms_type: 'three_sixty_learning') }
     let(:shop) { create(:shop, account:) }
-    let(:customer) { create(:user, :customer, learning_360_id:, account:) }
+    let(:customer) { create(:user, :customer, lms_id:, account:) }
     let(:locale) { :en }
     let(:author) { create(:author, account:) }
     let(:program) { create(:program, account:, author:) }
 
     subject do
-      LmsUserCreationService.call(
+      described_class.call(
         user: customer,
         groups:,
         locale:
@@ -23,7 +23,7 @@ RSpec.describe LmsUserCreationService do
     end
 
     context 'user already exists on 360Learning' do
-      let(:learning_360_id) { '123' }
+      let(:lms_id) { '123' }
       context 'with groups' do
         let(:group) { create(:group, account:) }
         let(:groups) { [group] }
@@ -43,14 +43,14 @@ RSpec.describe LmsUserCreationService do
     end
 
     context 'user doesnt exist on 360Learning' do
-      let(:learning_360_id) { nil }
+      let(:lms_id) { nil }
       context 'with groups' do
         let(:group) { create(:group, account:) }
         let(:groups) { [group] }
         it 'should call find_or_create_on_360 with the associated groups' do
           expect_any_instance_of(Customer).to receive(:find_or_create_on_360).with(
             lang: locale,
-            groups: ThreeSixtyLearning::Group.params_for_lms(groups)
+            groups: ::ThreeSixtyLearning::Group.params_for_lms(groups)
           )
           subject
         end
@@ -61,7 +61,7 @@ RSpec.describe LmsUserCreationService do
         it 'should call find_or_create_on_360 without the associated groups' do
           expect_any_instance_of(Customer).to receive(:find_or_create_on_360).with(
             lang: locale,
-            groups: ThreeSixtyLearning::Group.params_for_lms(groups)
+            groups: ::ThreeSixtyLearning::Group.params_for_lms(groups)
           )
           subject
         end
@@ -69,7 +69,7 @@ RSpec.describe LmsUserCreationService do
     end
 
     context 'some specific actions should be performed for some account' do
-      let(:learning_360_id) { nil }
+      let(:lms_id) { nil }
       let(:groups) { [] }
       it 'should call specific class for account actions' do
         expect(CustomActions::OnLmsUserCreation::Prestashop).to receive(:call).with({
@@ -81,7 +81,7 @@ RSpec.describe LmsUserCreationService do
     end
 
     context 'even if specific account action raise it doesnt break the app but just notify sentry' do
-      let(:learning_360_id) { nil }
+      let(:lms_id) { nil }
       let(:groups) { [] }
       before do
         allow(CustomActions::OnLmsUserCreation::Prestashop).to receive(:call).and_raise('boom')

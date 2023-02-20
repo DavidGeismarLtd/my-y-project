@@ -23,7 +23,6 @@
 module Moodle
   class Course < ApplicationRecord
     include Tenantable
-    self.table_name = 'moodle_courses'
     validates :lms_id, uniqueness: { scope: :account_id }
     # lms_data accessors
 

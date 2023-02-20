@@ -1,7 +1,8 @@
 require 'rails_helper'
 
 RSpec.describe IndividualLearners::CreateAndRegisterCustomerToLearningItemsService do
-  let(:account) { create(:account, :with_global_config) }
+  let(:account) { create(:account, :with_global_config, lms_type:) }
+  let(:lms_type) { 'three_sixty_learning' }
   let(:shop) { create(:shop, account:) }
   let(:customer) { create(:user, :customer, account:) }
   let(:locale) { 'fr' }
@@ -68,12 +69,19 @@ RSpec.describe IndividualLearners::CreateAndRegisterCustomerToLearningItemsServi
   end
 
   def mock_lms_user_registration_service
-    allow(LmsUserCreationService).to receive(:call).with({
-                                                           payment_transaction:,
-                                                           user: customer,
-                                                           locale: 'fr',
-                                                           groups: []
-                                                         }).and_return(nil)
+    case account.lms_type
+    when 'three_sixty_learning'
+      allow(LearningManagementSystems::ThreeSixtyLearning::CreateUserService).to receive(:call).with({
+                                                                                                       payment_transaction:,
+                                                                                                       user: customer,
+                                                                                                       locale: 'fr',
+                                                                                                       groups: []
+                                                                                                     }).and_return(nil)
+    when 'moodle'
+      allow(LearningManagementSystems::ThreeSixtyLearning::CreateUserService).to receive(:call).with({
+                                                                                                       user: customer
+                                                                                                     }).and_return(nil)
+    end
   end
 
   before do
@@ -82,15 +90,27 @@ RSpec.describe IndividualLearners::CreateAndRegisterCustomerToLearningItemsServi
     mock_lms_user_registration_service
     mock_find_group_automation_service
   end
+  context 'with a moodle account' do
+    let(:lms_type) { 'moodle' }
+    it 'calls Moodle::CreateUserService' do
+      expect(LearningManagementSystems::Moodle::CreateUserService).to receive(:call).with({
+                                                                                            user: customer
+                                                                                          }).and_return(nil)
+      subject
+    end
+  end
 
-  it 'calls LmsUserCreationService' do
-    expect(LmsUserCreationService).to receive(:call).with({
-                                                            payment_transaction:,
-                                                            user: customer,
-                                                            locale: 'fr',
-                                                            groups: []
-                                                          }).and_return(nil)
-    subject
+  context 'with a 360Learning account' do
+    let(:lms_type) { 'three_sixty_learning' }
+    it 'calls ThreeSixtyLearning::CreateUserService' do
+      expect(LearningManagementSystems::ThreeSixtyLearning::CreateUserService).to receive(:call).with({
+                                                                                                        payment_transaction:,
+                                                                                                        user: customer,
+                                                                                                        locale: 'fr',
+                                                                                                        groups: []
+                                                                                                      }).and_return(nil)
+      subject
+    end
   end
 
   it 'calls RegisterCustomerToLearningItemService' do

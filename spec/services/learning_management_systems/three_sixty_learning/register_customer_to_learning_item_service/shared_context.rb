@@ -1,6 +1,6 @@
 RSpec.shared_context 'lms_item_registration_shared_context', shared_context: :metadata do
   I18n.locale = :fr
-  let(:account) { create(:account, :with_global_config, :with_fr_language) }
+  let(:account) { create(:account, :with_global_config, :with_fr_language, lms_type: 'three_sixty_learning') }
   let(:shop) { create(:shop, account:) }
   let(:customer) { create(:user, :customer, account:) }
   let(:product) { create(:product, account:, learning_item:) }
@@ -10,7 +10,7 @@ RSpec.shared_context 'lms_item_registration_shared_context', shared_context: :me
   let(:program) { create(:program, account:) }
 
   subject do
-    IndividualLearners::RegisterCustomerToLearningItemService.call(
+    LearningManagementSystems::ThreeSixtyLearning::RegisterCustomerToLearningItemService.call(
       customer:,
       learning_item:,
       payment_transaction:,

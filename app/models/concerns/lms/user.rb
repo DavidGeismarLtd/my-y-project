@@ -8,7 +8,7 @@ module Lms
     def retrieve_from_lms
       account
         .lms_client
-        .get_user(learning_360_id)
+        .get_user(lms_id)
     end
 
     def lms_client
@@ -24,7 +24,7 @@ module Lms
       end
       response = lms_client.get_user(lms_email)
       update(
-        learning_360_id: response&._id
+        lms_id: response&._id
       )
     end
 
@@ -46,7 +46,7 @@ module Lms
       (lms_attributes[:values] || []).each do |custom_field|
         lms_client.add_custom_field_value(
           lms_attributes[:collection] || 'users',
-          lms_attributes[:target_id] || learning_360_id,
+          lms_attributes[:target_id] || lms_id,
           [custom_field]
         )
       end
@@ -72,8 +72,8 @@ module Lms
       )
       update(
         lms_email: lms_attributes[:email] || lms_attributes[:lms_email] || lms_email || email,
-        learning_360_creation_status: response&.status,
-        learning_360_id: response&._id
+        lms_creation_status: response&.status,
+        lms_id: response&._id
       )
     rescue Learning360::ApiResponseError => e
       raise e unless e.message == 'unavailableEmails'

@@ -5,11 +5,13 @@ module Organizations
       :collaborator,
       :product,
       :learning_item,
-      :locale
+      :locale,
+      :account
     )
 
     def initialize(organization:, collaborator:, product:, learning_item:, locale: 'fr')
       self.organization = organization
+      self.account = organization.account
       self.collaborator = collaborator
       self.product = product
       self.learning_item = learning_item
@@ -25,19 +27,24 @@ module Organizations
     private
 
     def create_collaborator!
-      ::LmsUserCreationService.call(
-        user: collaborator,
-        groups: groups,
-        locale: locale
-      )
+      case account.lms_type
+      when 'moodle'
+        LearningManagementSystems::Moodle::CreateUserService.call(user: collaborator)
+      when 'three_sixty_learning'
+        LearningManagementSystems::ThreeSixtyLearning::CreateUserService.call(
+          user: collaborator,
+          groups:,
+          locale:
+        )
+      end
     end
 
     def register_collaborator_to_learning_item!
       RegisterCollaboratorToLearningItemService.call(
-        learning_item: learning_item,
-        product: product,
-        collaborator: collaborator,
-        organization: organization
+        learning_item:,
+        product:,
+        collaborator:,
+        organization:
       )
     end
 

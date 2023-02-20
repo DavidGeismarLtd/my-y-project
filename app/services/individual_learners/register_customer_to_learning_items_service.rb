@@ -19,21 +19,10 @@ module IndividualLearners
         product = Product.find(product_learning_item[:product_id])
         learning_item = GlobalID::Locator.locate product_learning_item[:learning_item_global_id]
         register_user_to_learning_item!(product, learning_item)
-
-        next unless product.user_deactivation_period_in_days
-
-        update_learner_deactivation_date_on_lms(product)
       end
     end
 
     private
-
-    def update_learner_deactivation_date_on_lms(product)
-      customer.account.lms_client.update_user(
-        customer.learning_360_id,
-        toDeactivateAt: deactivation_date(product)
-      )
-    end
 
     def register_user_to_learning_item!(product, learning_item)
       case account.lms_type
@@ -51,7 +40,7 @@ module IndividualLearners
         product:,
         payment_transaction:,
         organization_credit:
-       )
+      )
     end
 
     def register_customer_to_learning_item_on_three_sixty(product, learning_item)
@@ -62,10 +51,6 @@ module IndividualLearners
         payment_transaction:,
         organization_credit:
       )
-    end
-
-    def deactivation_date(product)
-      (Date.today + product.user_deactivation_period_in_days.days).strftime('%Y-%m-%d')
     end
   end
 end

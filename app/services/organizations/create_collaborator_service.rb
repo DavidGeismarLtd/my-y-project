@@ -64,7 +64,7 @@ module Organizations
       ActiveRecord::Base.transaction do
         organization.users << collaborator
         # if collaborator already exists on 360Learning we stop here
-        next if collaborator.learning_360_id
+        next if collaborator.lms_id
 
         if organization.create_collaborator_on_lms_from_import
           collaborator.find_or_create_on_360(

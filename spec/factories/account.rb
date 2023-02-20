@@ -6,6 +6,7 @@ FactoryBot.define do
     subdomain { 'subdomain' }
     auto_sync { true }
     domain { 'lvh.me' }
+    lms_type { 'three_sixty_learning' }
     email { FFaker::Internet.email }
     trait :with_global_config_en do
       after(:create) do |account|

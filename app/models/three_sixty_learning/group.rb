@@ -1,6 +1,6 @@
 # == Schema Information
 #
-# Table name: groups
+# Table name: three_sixty_learning_groups
 #
 #  id         :bigint           not null, primary key
 #  lms_data   :jsonb            not null
@@ -11,9 +11,9 @@
 #
 # Indexes
 #
-#  index_groups_on_account_id             (account_id)
-#  index_groups_on_lms_data               (lms_data) USING gin
-#  index_groups_on_lms_id_and_account_id  (lms_id,account_id) UNIQUE
+#  index_three_sixty_learning_groups_on_account_id             (account_id)
+#  index_three_sixty_learning_groups_on_lms_data               (lms_data) USING gin
+#  index_three_sixty_learning_groups_on_lms_id_and_account_id  (lms_id,account_id) UNIQUE
 #
 # Foreign Keys
 #
@@ -24,9 +24,6 @@ module ThreeSixtyLearning
     include SkillsSupport
     include Lms::ThreeSixtyLearning::Group
     include Tenantable
-
-    self.table_name = 'groups'
-
     # associations
     has_many :group_items, dependent: :destroy
     has_many :products, as: :learning_item, dependent: :destroy

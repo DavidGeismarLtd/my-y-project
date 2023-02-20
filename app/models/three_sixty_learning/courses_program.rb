@@ -1,6 +1,6 @@
 # == Schema Information
 #
-# Table name: courses_programs
+# Table name: three_sixty_learning_courses_programs
 #
 #  id                :bigint           not null, primary key
 #  position          :integer
@@ -14,20 +14,18 @@
 #
 # Indexes
 #
-#  index_courses_programs_on_account_id  (account_id)
-#  index_courses_programs_on_course_id   (course_id)
-#  index_courses_programs_on_program_id  (program_id)
+#  index_360_courses_programs_on_account_id  (account_id)
+#  index_360_courses_programs_on_course_id   (course_id)
+#  index_360_courses_programs_on_program_id  (program_id)
 #
 # Foreign Keys
 #
-#  fk_rails_...  (course_id => courses.id)
-#  fk_rails_...  (program_id => programs.id)
+#  fk_rails_...  (course_id => three_sixty_learning_courses.id)
+#  fk_rails_...  (program_id => three_sixty_learning_programs.id)
 #
 module ThreeSixtyLearning
   class CoursesProgram < ApplicationRecord
     include Tenantable
-
-    self.table_name = 'courses_programs'
 
     # associations
     belongs_to :course

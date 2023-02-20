@@ -1,6 +1,6 @@
 # == Schema Information
 #
-# Table name: courses
+# Table name: three_sixty_learning_courses
 #
 #  id                  :bigint           not null, primary key
 #  duration_in_hours   :integer          default(0)
@@ -13,16 +13,14 @@
 #
 # Indexes
 #
-#  index_courses_on_account_id             (account_id)
-#  index_courses_on_lms_data               (lms_data) USING gin
-#  index_courses_on_lms_id_and_account_id  (lms_id,account_id) UNIQUE
+#  index_three_sixty_learning_courses_on_account_id             (account_id)
+#  index_three_sixty_learning_courses_on_lms_data               (lms_data) USING gin
+#  index_three_sixty_learning_courses_on_lms_id_and_account_id  (lms_id,account_id) UNIQUE
 #
 module ThreeSixtyLearning
   class Course < ApplicationRecord
     include Lms::ThreeSixtyLearning::Course
     include Tenantable
-
-    self.table_name = 'courses'
 
     # translations
     translates :preview_video_url, :yunoo_title, type: :string, fallback_proc: proc {

@@ -1,6 +1,6 @@
 # == Schema Information
 #
-# Table name: skills
+# Table name: three_sixty_learning_skills
 #
 #  id         :bigint           not null, primary key
 #  lms_data   :jsonb            not null
@@ -14,11 +14,11 @@
 #
 # Indexes
 #
-#  index_skills_on_account_id                 (account_id)
-#  index_skills_on_lms_data                   (lms_data) USING gin
-#  index_skills_on_lms_id_and_account_id      (lms_id,account_id) UNIQUE
-#  index_skills_on_slug_and_account_id        (slug,account_id) UNIQUE
-#  index_skills_on_yunoo_name_and_account_id  (yunoo_name,account_id) UNIQUE
+#  index_three_sixty_learning_skills_on_account_id                 (account_id)
+#  index_three_sixty_learning_skills_on_lms_data                   (lms_data) USING gin
+#  index_three_sixty_learning_skills_on_lms_id_and_account_id      (lms_id,account_id) UNIQUE
+#  index_three_sixty_learning_skills_on_slug_and_account_id        (slug,account_id) UNIQUE
+#  index_three_sixty_learning_skills_on_yunoo_name_and_account_id  (yunoo_name,account_id) UNIQUE
 #
 # Foreign Keys
 #
@@ -30,9 +30,6 @@ module ThreeSixtyLearning
     include Lms::ThreeSixtyLearning::Skill
     include SkillRepository
     include Tenantable
-
-    self.table_name = 'skills'
-
     # translations
     translates :yunoo_name, type: :string, fallback_proc: proc { ActsAsTenant.current_tenant&.default_locale&.to_sym }
     # custom acessor

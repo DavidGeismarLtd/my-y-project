@@ -2,6 +2,7 @@ module LearningManagementSystems
   module ThreeSixtyLearning
     class CreateUserService < ApplicationService
       attr_accessor :user, :groups, :locale, :payment_transaction, :account
+
       def initialize(user:, locale:, groups: [], payment_transaction: nil)
         self.user = user
         self.account = user.account
@@ -12,9 +13,9 @@ module LearningManagementSystems
 
       def call
         # threeSixtyLearning
-        return user.add_to_groups_on_360(groups) if user.learning_360_id && groups.present?
+        return user.add_to_groups_on_360(groups) if user.lms_id && groups.present?
 
-        return if user.learning_360_id
+        return if user.lms_id
 
         user.find_or_create_on_360(user_attributes)
         perform_custom_account_actions
@@ -38,4 +39,4 @@ module LearningManagementSystems
       end
     end
   end
-end 
+end

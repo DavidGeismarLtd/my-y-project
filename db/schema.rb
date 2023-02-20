@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_02_15_190525) do
+ActiveRecord::Schema[7.0].define(version: 2023_02_20_111004) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -187,43 +187,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_15_190525) do
     t.index ["product_id"], name: "index_categories_products_on_product_id"
   end
 
-  create_table "courses", force: :cascade do |t|
-    t.jsonb "lms_data", default: "{}", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.integer "duration_in_minutes", default: 0
-    t.integer "duration_in_hours", default: 0
-    t.bigint "account_id"
-    t.string "lms_id"
-    t.index ["account_id"], name: "index_courses_on_account_id"
-    t.index ["lms_data"], name: "index_courses_on_lms_data", using: :gin
-    t.index ["lms_id", "account_id"], name: "index_courses_on_lms_id_and_account_id", unique: true
-  end
-
-  create_table "courses_programs", force: :cascade do |t|
-    t.bigint "course_id", null: false
-    t.bigint "program_id", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.integer "position"
-    t.string "preview_video_url"
-    t.bigint "account_id"
-    t.boolean "visible", default: true
-    t.index ["account_id"], name: "index_courses_programs_on_account_id"
-    t.index ["course_id"], name: "index_courses_programs_on_course_id"
-    t.index ["program_id"], name: "index_courses_programs_on_program_id"
-  end
-
-  create_table "custom_fields", force: :cascade do |t|
-    t.bigint "account_id"
-    t.jsonb "lms_data", default: "{}", null: false
-    t.string "lms_id"
-    t.string "name"
-    t.index ["account_id"], name: "index_custom_fields_on_account_id"
-    t.index ["lms_id", "account_id"], name: "index_custom_fields_on_lms_id_and_account_id", unique: true
-    t.index ["name", "account_id"], name: "index_custom_fields_on_name_and_account_id", unique: true
-  end
-
   create_table "editable_fields", force: :cascade do |t|
     t.string "label"
     t.string "kind"
@@ -298,17 +261,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_15_190525) do
     t.datetime "updated_at", null: false
     t.index ["account_id"], name: "index_group_items_on_account_id"
     t.index ["group_id"], name: "index_group_items_on_group_id"
-  end
-
-  create_table "groups", force: :cascade do |t|
-    t.bigint "account_id", null: false
-    t.jsonb "lms_data", default: "{}", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.string "lms_id"
-    t.index ["account_id"], name: "index_groups_on_account_id"
-    t.index ["lms_data"], name: "index_groups_on_lms_data", using: :gin
-    t.index ["lms_id", "account_id"], name: "index_groups_on_lms_id_and_account_id", unique: true
   end
 
   create_table "import_jobs", force: :cascade do |t|
@@ -499,37 +451,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_15_190525) do
     t.index ["account_id"], name: "index_pages_on_account_id"
   end
 
-  create_table "path_sessions", force: :cascade do |t|
-    t.bigint "path_id", null: false
-    t.bigint "account_id", null: false
-    t.string "lms_id"
-    t.string "lms_name"
-    t.jsonb "lms_data", default: "{}", null: false
-    t.datetime "start_date", precision: nil
-    t.datetime "end_date", precision: nil
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["account_id"], name: "index_path_sessions_on_account_id"
-    t.index ["lms_data"], name: "index_path_sessions_on_lms_data", using: :gin
-    t.index ["lms_id"], name: "index_path_sessions_on_lms_id", unique: true
-    t.index ["path_id"], name: "index_path_sessions_on_path_id"
-  end
-
-  create_table "paths", force: :cascade do |t|
-    t.bigint "account_id", null: false
-    t.string "lms_name"
-    t.string "lms_id"
-    t.jsonb "lms_data", default: "{}", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.bigint "author_id"
-    t.jsonb "default_lms_image", default: "{}", null: false
-    t.index ["account_id"], name: "index_paths_on_account_id"
-    t.index ["author_id"], name: "index_paths_on_author_id"
-    t.index ["lms_data"], name: "index_paths_on_lms_data", using: :gin
-    t.index ["lms_id"], name: "index_paths_on_lms_id", unique: true
-  end
-
   create_table "payment_links", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.string "name"
@@ -670,21 +591,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_15_190525) do
     t.index ["testimonial_id"], name: "index_products_testimonials_on_testimonial_id"
   end
 
-  create_table "programs", force: :cascade do |t|
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.jsonb "lms_data", default: "{}", null: false
-    t.bigint "author_id"
-    t.bigint "account_id", null: false
-    t.jsonb "default_lms_image", default: "{}", null: false
-    t.string "lms_name"
-    t.string "lms_id"
-    t.index ["account_id"], name: "index_programs_on_account_id"
-    t.index ["author_id"], name: "index_programs_on_author_id"
-    t.index ["lms_data"], name: "index_programs_on_lms_data", using: :gin
-    t.index ["lms_id", "account_id"], name: "index_programs_on_lms_id_and_account_id", unique: true
-  end
-
   create_table "recommendable_products_recommended_products", force: :cascade do |t|
     t.integer "recommendable_product_id", null: false
     t.integer "recommended_product_id", null: false
@@ -738,25 +644,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_15_190525) do
     t.index ["user_id"], name: "index_registrations_on_user_id"
   end
 
-  create_table "sessions", force: :cascade do |t|
-    t.jsonb "lms_data", default: "{}", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.bigint "program_id", null: false
-    t.bigint "account_id", null: false
-    t.boolean "fully_booked", default: false
-    t.integer "available_seats_count"
-    t.string "lms_id"
-    t.datetime "start_date", precision: nil
-    t.datetime "end_date", precision: nil
-    t.string "lms_name"
-    t.index ["account_id"], name: "index_sessions_on_account_id"
-    t.index ["fully_booked"], name: "index_sessions_on_fully_booked"
-    t.index ["lms_data"], name: "index_sessions_on_lms_data", using: :gin
-    t.index ["lms_id", "account_id"], name: "index_sessions_on_lms_id_and_account_id", unique: true
-    t.index ["program_id"], name: "index_sessions_on_program_id"
-  end
-
   create_table "shops", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.string "currency"
@@ -767,22 +654,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_15_190525) do
     t.datetime "updated_at", null: false
     t.integer "total_application_fee_amount", default: 0
     t.index ["account_id"], name: "index_shops_on_account_id"
-  end
-
-  create_table "skills", force: :cascade do |t|
-    t.bigint "account_id", null: false
-    t.jsonb "lms_data", default: "{}", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.string "yunoo_name"
-    t.string "slug"
-    t.integer "order"
-    t.string "lms_id"
-    t.index ["account_id"], name: "index_skills_on_account_id"
-    t.index ["lms_data"], name: "index_skills_on_lms_data", using: :gin
-    t.index ["lms_id", "account_id"], name: "index_skills_on_lms_id_and_account_id", unique: true
-    t.index ["slug", "account_id"], name: "index_skills_on_slug_and_account_id", unique: true
-    t.index ["yunoo_name", "account_id"], name: "index_skills_on_yunoo_name_and_account_id", unique: true
   end
 
   create_table "stripe_events", force: :cascade do |t|
@@ -809,6 +680,135 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_15_190525) do
     t.datetime "updated_at", null: false
     t.string "human_id"
     t.index ["account_id"], name: "index_testimonials_on_account_id"
+  end
+
+  create_table "three_sixty_learning_courses", force: :cascade do |t|
+    t.jsonb "lms_data", default: "{}", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "duration_in_minutes", default: 0
+    t.integer "duration_in_hours", default: 0
+    t.bigint "account_id"
+    t.string "lms_id"
+    t.index ["account_id"], name: "index_three_sixty_learning_courses_on_account_id"
+    t.index ["lms_data"], name: "index_three_sixty_learning_courses_on_lms_data", using: :gin
+    t.index ["lms_id", "account_id"], name: "index_three_sixty_learning_courses_on_lms_id_and_account_id", unique: true
+  end
+
+  create_table "three_sixty_learning_courses_programs", force: :cascade do |t|
+    t.bigint "course_id", null: false
+    t.bigint "program_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "position"
+    t.string "preview_video_url"
+    t.bigint "account_id"
+    t.boolean "visible", default: true
+    t.index ["account_id"], name: "index_360_courses_programs_on_account_id"
+    t.index ["course_id"], name: "index_360_courses_programs_on_course_id"
+    t.index ["program_id"], name: "index_360_courses_programs_on_program_id"
+  end
+
+  create_table "three_sixty_learning_custom_fields", force: :cascade do |t|
+    t.bigint "account_id"
+    t.jsonb "lms_data", default: "{}", null: false
+    t.string "lms_id"
+    t.string "name"
+    t.index ["account_id"], name: "index_three_sixty_learning_custom_fields_on_account_id"
+    t.index ["lms_id", "account_id"], name: "index_360_custom_fields_on_lms_id_and_account_id", unique: true
+    t.index ["name", "account_id"], name: "index_three_sixty_learning_custom_fields_on_name_and_account_id", unique: true
+  end
+
+  create_table "three_sixty_learning_groups", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.jsonb "lms_data", default: "{}", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "lms_id"
+    t.index ["account_id"], name: "index_three_sixty_learning_groups_on_account_id"
+    t.index ["lms_data"], name: "index_three_sixty_learning_groups_on_lms_data", using: :gin
+    t.index ["lms_id", "account_id"], name: "index_three_sixty_learning_groups_on_lms_id_and_account_id", unique: true
+  end
+
+  create_table "three_sixty_learning_path_sessions", force: :cascade do |t|
+    t.bigint "path_id", null: false
+    t.bigint "account_id", null: false
+    t.string "lms_id"
+    t.string "lms_name"
+    t.jsonb "lms_data", default: "{}", null: false
+    t.datetime "start_date", precision: nil
+    t.datetime "end_date", precision: nil
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_three_sixty_learning_path_sessions_on_account_id"
+    t.index ["lms_data"], name: "index_three_sixty_learning_path_sessions_on_lms_data", using: :gin
+    t.index ["lms_id"], name: "index_three_sixty_learning_path_sessions_on_lms_id", unique: true
+    t.index ["path_id"], name: "index_three_sixty_learning_path_sessions_on_path_id"
+  end
+
+  create_table "three_sixty_learning_paths", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "lms_name"
+    t.string "lms_id"
+    t.jsonb "lms_data", default: "{}", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "author_id"
+    t.jsonb "default_lms_image", default: "{}", null: false
+    t.index ["account_id"], name: "index_three_sixty_learning_paths_on_account_id"
+    t.index ["author_id"], name: "index_three_sixty_learning_paths_on_author_id"
+    t.index ["lms_data"], name: "index_three_sixty_learning_paths_on_lms_data", using: :gin
+    t.index ["lms_id"], name: "index_three_sixty_learning_paths_on_lms_id", unique: true
+  end
+
+  create_table "three_sixty_learning_programs", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.jsonb "lms_data", default: "{}", null: false
+    t.bigint "author_id"
+    t.bigint "account_id", null: false
+    t.jsonb "default_lms_image", default: "{}", null: false
+    t.string "lms_name"
+    t.string "lms_id"
+    t.index ["account_id"], name: "index_three_sixty_learning_programs_on_account_id"
+    t.index ["author_id"], name: "index_three_sixty_learning_programs_on_author_id"
+    t.index ["lms_data"], name: "index_three_sixty_learning_programs_on_lms_data", using: :gin
+    t.index ["lms_id", "account_id"], name: "index_three_sixty_learning_programs_on_lms_id_and_account_id", unique: true
+  end
+
+  create_table "three_sixty_learning_sessions", force: :cascade do |t|
+    t.jsonb "lms_data", default: "{}", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "program_id", null: false
+    t.bigint "account_id", null: false
+    t.boolean "fully_booked", default: false
+    t.integer "available_seats_count"
+    t.string "lms_id"
+    t.datetime "start_date", precision: nil
+    t.datetime "end_date", precision: nil
+    t.string "lms_name"
+    t.index ["account_id"], name: "index_three_sixty_learning_sessions_on_account_id"
+    t.index ["fully_booked"], name: "index_three_sixty_learning_sessions_on_fully_booked"
+    t.index ["lms_data"], name: "index_three_sixty_learning_sessions_on_lms_data", using: :gin
+    t.index ["lms_id", "account_id"], name: "index_three_sixty_learning_sessions_on_lms_id_and_account_id", unique: true
+    t.index ["program_id"], name: "index_three_sixty_learning_sessions_on_program_id"
+  end
+
+  create_table "three_sixty_learning_skills", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.jsonb "lms_data", default: "{}", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "yunoo_name"
+    t.string "slug"
+    t.integer "order"
+    t.string "lms_id"
+    t.index ["account_id"], name: "index_three_sixty_learning_skills_on_account_id"
+    t.index ["lms_data"], name: "index_three_sixty_learning_skills_on_lms_data", using: :gin
+    t.index ["lms_id", "account_id"], name: "index_three_sixty_learning_skills_on_lms_id_and_account_id", unique: true
+    t.index ["slug", "account_id"], name: "index_three_sixty_learning_skills_on_slug_and_account_id", unique: true
+    t.index ["yunoo_name", "account_id"], name: "index_three_sixty_learning_skills_on_yunoo_name_and_account_id", unique: true
   end
 
   create_table "tickets", force: :cascade do |t|
@@ -856,7 +856,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_15_190525) do
     t.string "first_name"
     t.string "last_name"
     t.string "stripe_live_id"
-    t.string "learning_360_id"
+    t.string "lms_id"
     t.string "invitation_token"
     t.datetime "invitation_created_at", precision: nil
     t.datetime "invitation_sent_at", precision: nil
@@ -866,7 +866,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_15_190525) do
     t.bigint "invited_by_id"
     t.integer "invitations_count", default: 0
     t.bigint "account_id"
-    t.string "learning_360_creation_status"
+    t.string "lms_creation_status"
     t.string "lms_email"
     t.string "provider"
     t.string "uid"
@@ -881,6 +881,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_15_190525) do
     t.index ["invitation_token"], name: "index_users_on_invitation_token", unique: true
     t.index ["invited_by_id"], name: "index_users_on_invited_by_id"
     t.index ["invited_by_type", "invited_by_id"], name: "index_users_on_invited_by_type_and_invited_by_id"
+    t.index ["lms_id", "account_id"], name: "index_users_on_lms_id_and_account_id", unique: true
     t.index ["organization_id"], name: "index_users_on_organization_id"
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
@@ -898,8 +899,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_15_190525) do
   add_foreign_key "categories_products", "accounts"
   add_foreign_key "categories_products", "categories"
   add_foreign_key "categories_products", "products"
-  add_foreign_key "courses_programs", "courses"
-  add_foreign_key "courses_programs", "programs"
   add_foreign_key "editable_fields", "accounts"
   add_foreign_key "editable_fields", "pages"
   add_foreign_key "frequently_asked_questions", "accounts"
@@ -910,8 +909,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_15_190525) do
   add_foreign_key "global_configs_languages", "global_configs"
   add_foreign_key "global_configs_languages", "languages"
   add_foreign_key "group_items", "accounts"
-  add_foreign_key "group_items", "groups"
-  add_foreign_key "groups", "accounts"
+  add_foreign_key "group_items", "three_sixty_learning_groups", column: "group_id"
   add_foreign_key "import_jobs", "organizations"
   add_foreign_key "import_jobs", "users"
   add_foreign_key "invoice_items", "invoices"
@@ -922,12 +920,9 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_15_190525) do
   add_foreign_key "languages_products", "languages"
   add_foreign_key "languages_products", "products"
   add_foreign_key "learning_items_skills", "accounts"
-  add_foreign_key "learning_items_skills", "skills"
+  add_foreign_key "learning_items_skills", "three_sixty_learning_skills", column: "skill_id"
   add_foreign_key "moodle_courses", "accounts"
   add_foreign_key "organization_credits", "payment_transactions"
-  add_foreign_key "path_sessions", "accounts"
-  add_foreign_key "path_sessions", "paths"
-  add_foreign_key "paths", "accounts"
   add_foreign_key "payment_links", "accounts"
   add_foreign_key "payment_links_products", "accounts"
   add_foreign_key "payment_links_products", "payment_links"
@@ -938,12 +933,10 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_15_190525) do
   add_foreign_key "plans_subscriptions", "plans"
   add_foreign_key "products", "authors"
   add_foreign_key "products_skills", "products"
-  add_foreign_key "products_skills", "skills"
+  add_foreign_key "products_skills", "three_sixty_learning_skills", column: "skill_id"
   add_foreign_key "products_testimonials", "accounts"
   add_foreign_key "products_testimonials", "products"
   add_foreign_key "products_testimonials", "testimonials"
-  add_foreign_key "programs", "accounts"
-  add_foreign_key "programs", "authors"
   add_foreign_key "refunds", "accounts"
   add_foreign_key "refunds", "payment_transactions"
   add_foreign_key "refunds", "products"
@@ -951,12 +944,20 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_15_190525) do
   add_foreign_key "registrations", "accounts"
   add_foreign_key "registrations", "stripe_events", column: "stripe_revokation_event_id"
   add_foreign_key "registrations", "users"
-  add_foreign_key "sessions", "accounts"
-  add_foreign_key "sessions", "programs"
   add_foreign_key "shops", "accounts"
-  add_foreign_key "skills", "accounts"
   add_foreign_key "stripe_events", "accounts"
   add_foreign_key "testimonials", "accounts"
+  add_foreign_key "three_sixty_learning_courses_programs", "three_sixty_learning_courses", column: "course_id"
+  add_foreign_key "three_sixty_learning_courses_programs", "three_sixty_learning_programs", column: "program_id"
+  add_foreign_key "three_sixty_learning_groups", "accounts"
+  add_foreign_key "three_sixty_learning_path_sessions", "accounts"
+  add_foreign_key "three_sixty_learning_path_sessions", "three_sixty_learning_paths", column: "path_id"
+  add_foreign_key "three_sixty_learning_paths", "accounts"
+  add_foreign_key "three_sixty_learning_programs", "accounts"
+  add_foreign_key "three_sixty_learning_programs", "authors"
+  add_foreign_key "three_sixty_learning_sessions", "accounts"
+  add_foreign_key "three_sixty_learning_sessions", "three_sixty_learning_programs", column: "program_id"
+  add_foreign_key "three_sixty_learning_skills", "accounts"
   add_foreign_key "tickets", "products"
   add_foreign_key "tickets", "users"
 end

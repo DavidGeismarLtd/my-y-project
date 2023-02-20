@@ -1,6 +1,6 @@
 # == Schema Information
 #
-# Table name: paths
+# Table name: three_sixty_learning_paths
 #
 #  id                :bigint           not null, primary key
 #  default_lms_image :jsonb            not null
@@ -14,10 +14,10 @@
 #
 # Indexes
 #
-#  index_paths_on_account_id  (account_id)
-#  index_paths_on_author_id   (author_id)
-#  index_paths_on_lms_data    (lms_data) USING gin
-#  index_paths_on_lms_id      (lms_id) UNIQUE
+#  index_three_sixty_learning_paths_on_account_id  (account_id)
+#  index_three_sixty_learning_paths_on_author_id   (author_id)
+#  index_three_sixty_learning_paths_on_lms_data    (lms_data) USING gin
+#  index_three_sixty_learning_paths_on_lms_id      (lms_id) UNIQUE
 #
 # Foreign Keys
 #
@@ -29,8 +29,6 @@ module ThreeSixtyLearning
     SESSION_CLASS = 'ThreeSixtyLearning::PathSession'.freeze
     include Lms::ThreeSixtyLearning::Path
     include SessionableSupport
-
-    self.table_name = 'paths'
 
     def available_seats_count
       nil

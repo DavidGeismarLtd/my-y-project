@@ -96,7 +96,7 @@ class Account < ApplicationRecord
   }, class_name: 'Product'
   delegate :app_logo, to: :app_style
   scope :auto_sync, -> { where(auto_sync: true) }
-  delegate :lms_client, :moodle_client, :stripe_account, :maintenance_mode, :maintenance_message, :languages,
+  delegate :lms_client, :stripe_account, :maintenance_mode, :maintenance_message, :languages,
            :available_languages_codes, :default_locale, :backoffice_language, :available_languages,
            :google_tag_manager_container_id, :send_customer_confirmation_email,
            :active_languages_filter, :active_skills_filter, :active_checkout_types_filter,
@@ -160,7 +160,7 @@ class Account < ApplicationRecord
   end
 
   def lms_class
-    LearningManagementSystems::lms_type.classify.constantize
+    LearningManagementSystems.lms_type.classify.constantize
   end
 
   def active_plan

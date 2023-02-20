@@ -1,13 +1,13 @@
 require 'rails_helper'
 require_relative 'shared_context'
 
-RSpec.describe IndividualLearners::RegisterCustomerToLearningItemService do
+RSpec.describe LearningManagementSystems::ThreeSixtyLearning::RegisterCustomerToLearningItemService do
   include_context 'lms_item_registration_shared_context'
   describe '.call' do
     context 'with payment_transaction' do
-      let(:learning_item) { create(:group, account: account) }
+      let(:learning_item) { create(:group, account:) }
       let(:payment_transaction) do
-        create(:payment_transaction, account: account, stripe_event: stripe_event, user: customer, shop: shop)
+        create(:payment_transaction, account:, stripe_event:, user: customer, shop:)
       end
       it 'creates a new registration with a payment transaction' do
         subject

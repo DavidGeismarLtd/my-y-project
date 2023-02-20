@@ -1,7 +1,8 @@
 require 'rails_helper'
 
 RSpec.describe Organizations::CreateAndRegisterCollaboratorToLearningItemService do
-  let(:account) { create(:account, :with_global_config) }
+  let(:lms_type) { 'three_sixty_learning' }
+  let(:account) { create(:account, :with_global_config, lms_type:) }
   let(:organization) { create(:organization, account:) }
   let(:shop) { create(:shop, account:) }
   let(:collaborator) { create(:collaborator, account:) }
@@ -50,11 +51,18 @@ RSpec.describe Organizations::CreateAndRegisterCollaboratorToLearningItemService
   end
 
   def mock_lms_user_registration_service
-    allow(LmsUserCreationService).to receive(:call).with({
-                                                           user: collaborator,
-                                                           locale: 'fr',
-                                                           groups: []
-                                                         }).and_return(nil)
+    case account.lms_type
+    when 'three_sixty_learning'
+      allow(LearningManagementSystems::ThreeSixtyLearning::CreateUserService).to receive(:call).with({
+                                                                                                       user: collaborator,
+                                                                                                       locale: 'fr',
+                                                                                                       groups: []
+                                                                                                     }).and_return(nil)
+    when 'moodle'
+      allow(LearningManagementSystems::Moodle::CreateUserService).to receive(:call).with({
+                                                                                           user: collaborator
+                                                                                         }).and_return(nil)
+    end
   end
 
   before do
@@ -62,14 +70,26 @@ RSpec.describe Organizations::CreateAndRegisterCollaboratorToLearningItemService
     mock_lms_user_registration_service
     mock_find_group_automation_service
   end
+  context 'with 360learning account' do
+    let(:lms_type) { 'three_sixty_learning' }
+    it 'calls LmsUserCreationService' do
+      expect(LearningManagementSystems::ThreeSixtyLearning::CreateUserService).to receive(:call).with({
+                                                                                                        user: collaborator,
+                                                                                                        locale: 'fr',
+                                                                                                        groups: []
+                                                                                                      }).and_return(nil)
+      subject
+    end
+  end
 
-  it 'calls LmsUserCreationService' do
-    expect(LmsUserCreationService).to receive(:call).with({
-                                                            user: collaborator,
-                                                            locale: 'fr',
-                                                            groups: []
-                                                          }).and_return(nil)
-    subject
+  context 'with moodle account' do
+    let(:lms_type) { 'moodle' }
+    it 'calls LmsUserCreationService' do
+      expect(LearningManagementSystems::Moodle::CreateUserService).to receive(:call).with({
+                                                                                            user: collaborator
+                                                                                          }).and_return(nil)
+      subject
+    end
   end
 
   it 'calls RegisterCollaboratorToLearningItemService' do

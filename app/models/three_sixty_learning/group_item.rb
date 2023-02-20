@@ -18,7 +18,7 @@
 # Foreign Keys
 #
 #  fk_rails_...  (account_id => accounts.id)
-#  fk_rails_...  (group_id => groups.id)
+#  fk_rails_...  (group_id => three_sixty_learning_groups.id)
 #
 module ThreeSixtyLearning
   class GroupItem < ApplicationRecord

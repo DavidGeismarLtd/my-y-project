@@ -12,15 +12,31 @@ RSpec.describe IndividualLearners::RegisterCustomerToLearningItemsService do
         ]
       end
 
-      it 'calls item registration service once' do
-        expect(IndividualLearners::RegisterCustomerToLearningItemService).to receive(:call).once.with({
-                                                                                                        customer:,
-                                                                                                        learning_item: open_session_for_program,
-                                                                                                        product:,
-                                                                                                        payment_transaction:,
-                                                                                                        organization_credit: nil
-                                                                                                      })
-        subject
+      context 'with 360Learning account' do
+        let(:lms_type) { 'three_sixty_learning' }
+        it 'calls item registration service with the right group item_global_id' do
+          expect(LearningManagementSystems::ThreeSixtyLearning::RegisterCustomerToLearningItemService).to receive(:call).with({
+                                                                                                                                customer:,
+                                                                                                                                learning_item: open_session_for_program,
+                                                                                                                                product:,
+                                                                                                                                payment_transaction:,
+                                                                                                                                organization_credit: nil
+                                                                                                                              })
+          subject
+        end
+      end
+      context 'with moodle account' do
+        let(:lms_type) { 'moodle' }
+        it 'calls item registration service with the right group item_global_id' do
+          expect(LearningManagementSystems::Moodle::RegisterCustomerToLearningItemService).to receive(:call).with({
+                                                                                                                    customer:,
+                                                                                                                    learning_item: open_session_for_program,
+                                                                                                                    product:,
+                                                                                                                    payment_transaction:,
+                                                                                                                    organization_credit: nil
+                                                                                                                  })
+          subject
+        end
       end
     end
   end

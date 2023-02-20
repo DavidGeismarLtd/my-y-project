@@ -91,7 +91,7 @@ class GlobalConfig < ApplicationRecord
     end
   end
 
-  def thee_sixty_learning_client
+  def three_sixty_learning_client
     LearningManagementSystems::Moodle::ClientService.call(global_config: self)
   end
 

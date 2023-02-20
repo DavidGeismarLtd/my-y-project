@@ -1,7 +1,7 @@
 require 'rails_helper'
 require_relative 'shared_context'
 
-RSpec.describe IndividualLearners::RegisterCustomerToLearningItemService do
+RSpec.describe LearningManagementSystems::ThreeSixtyLearning::RegisterCustomerToLearningItemService do
   include_context 'lms_item_registration_shared_context'
   describe '.call' do
     context 'learning_item is a session' do

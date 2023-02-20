@@ -4,7 +4,7 @@
 #   describe '.call' do
 #     let(:account) { create(:account, :with_global_config, :with_fr_language) }
 #     let(:shop) { create(:shop, account: account) }
-#     let(:customer) { create(:user, learning_360_id: 'random_360_id', account: account) }
+#     let(:customer) { create(:user, lms_id: 'random_360_id', account: account) }
 #     let(:author) { create(:author, account: account) }
 #     let(:program) { create(:program, :unique, account: account, author: author) }
 #     let!(:open_session_for_program) do

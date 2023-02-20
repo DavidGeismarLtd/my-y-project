@@ -7,6 +7,7 @@ RSpec.shared_context 'sync_360_shared', shared_context: :metadata do
       :with_active_premium_plan,
       :with_global_config,
       :with_shop,
+      lms_type: 'three_sixty_learning',
       subdomain: 'test-program'
     )
   end
