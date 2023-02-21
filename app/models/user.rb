@@ -108,6 +108,10 @@ class User < ApplicationRecord
     where(email: warden_conditions[:email], account_id: account.id).first
   end
 
+  def moodle_username
+    "#{full_name.downcase.gsub(' ', '')}#{id}"
+  end
+
   def super_admin?
     admin? && account.name == Account::MAIN_APP_NAME
   end

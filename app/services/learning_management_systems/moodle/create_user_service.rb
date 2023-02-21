@@ -10,15 +10,19 @@ module LearningManagementSystems
       end
 
       def call
-        binding.pry
         moodle_user = account.lms_client.users.create(
-          username: user.full_name,
-          # password: 'password',
+          # should generate a unique username
+          username: user.moodle_username,
+          password: 'password',
           firstname: user.first_name,
           lastname: user.last_name,
           email: user.email
         )
-        binding.pry
+        #  :username => 'brucew',
+        # :password => 'password',
+        # :firstname => 'Bruce',
+        # :lastname => 'Wayne',
+        # :email => 'bruce@wayneenterprises.com'
         user.update(
           lms_data: moodle_user,
           lms_id: moodle_user['id'],

@@ -37,6 +37,7 @@ module LearningManagementSystems
       private
 
       def create_registration!
+        binding.pry
         registration.save!
         binding.pry
         registration.add_user_to_learning_item_on_lms
