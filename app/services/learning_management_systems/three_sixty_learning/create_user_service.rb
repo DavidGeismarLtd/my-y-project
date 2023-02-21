@@ -1,41 +1,63 @@
 module LearningManagementSystems
   module ThreeSixtyLearning
     class CreateUserService < ApplicationService
-      attr_accessor :user, :groups, :locale, :payment_transaction, :account
+      attr_accessor :user, :account
 
-      def initialize(user:, locale:, groups: [], payment_transaction: nil)
+      def initialize(user:)
         self.user = user
         self.account = user.account
-        self.groups = groups
-        self.locale = locale
         super()
       end
 
       def call
-        # threeSixtyLearning
-        return user.add_to_groups_on_360(groups) if user.lms_id && groups.present?
-
-        return if user.lms_id
-
-        user.find_or_create_on_360(user_attributes)
-        perform_custom_account_actions
+        create_on_three_sixty
       end
 
       private
 
-      def perform_custom_account_actions
-        return unless CustomActions::OnLmsUserCreation.const_defined?(account.name.underscore.classify)
+      def create_on_three_sixty(lms_attributes = {})
+        response = lms_client.create_or_invite_user(
+          create_or_invite_user_params(lms_attributes)
+        )
+        update(
+          lms_email: lms_attributes[:email] || lms_attributes[:lms_email] || user.lms_email || user.email,
+          lms_creation_status: response&.status,
+          lms_id: response&._id
+        )
+      rescue Learning360::ApiResponseError => e
+        raise e unless e.message == 'unavailableEmails'
 
-        CustomActions::OnLmsUserCreation.const_get(account.name.classify).call(user:, payment_transaction:)
-      rescue StandardError => e
-        Sentry.capture_exception(e)
+        create_on_three_sixty(
+          lms_attributes.merge!(mail: user.lms_email_alias)
+        )
       end
 
-      def user_attributes
-        {
-          lang: locale,
-          groups: ::ThreeSixtyLearning::Group.params_for_lms(groups)
+      def create_or_invite_user_params(lms_attributes = {})
+        base = {
+          mail: lms_attributes[:mail] || lms_attributes[:email] || user.lms_email,
+          firstName: lms_attributes[:firstName] || lms_attributes[:first_name] || user.first_name,
+          lastName: lms_attributes[:lastName] || lms_attributes[:last_name] || user.last_name,
+          sendCredentials: lms_attributes[:sendCredentials] || lms_attributes[:send_credentials] || true,
+          lang: lms_attributes[:lang] || lms_attributes[:language] || lms_attributes[:locale] || account.default_locale || 'fr',
+          phone: lms_attributes[:phone],
+          job: lms_attributes[:job] || lms_attributes[:title],
+          organization: lms_attributes[:organization],
+          custom: lms_attributes[:additional_information] || lms_attributes[:custom]
         }
+
+        if lms_attributes[:password].present?
+          base.merge!(
+            password: lms_attributes[:password]
+          )
+        end
+
+        if lms_attributes[:groups].present?
+          base.merge!(
+            groups: lms_attributes[:groups]
+          )
+        end
+
+        base
       end
     end
   end

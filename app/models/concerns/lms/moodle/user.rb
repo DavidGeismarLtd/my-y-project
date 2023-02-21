@@ -23,17 +23,18 @@ module LearningManagementSystems
           self.lms_email = email
           save(validate: false)
         end
-        response = lms_client.search(email: user.lms_email)
-        update(
-          lms_id: response['id']
-        )
+
+        if lms_id
+          response = lms_client.users.show(lms_id)
+        elsif response = lms_client.search(email: user.lms_email)
+          update(lms_id: response['id'])
+        end
+        response
       end
 
       def find_or_create_on_moodle(lms_attributes = {})
-        find_on_moodle
-      rescue  MoodleRb::MoodleError => e
-        # TODO: check correct error message
-        raise e unless e.message == 'user_not_found'
+        response = find_on_moodle
+        return response if response.present?
 
         create_on_moodle(lms_attributes)
       end
@@ -46,12 +47,6 @@ module LearningManagementSystems
           lms_email: response['email'],
           lms_creation_status: 'success',
           lms_id: response['id']
-        )
-      rescue Learning360::ApiResponseError => e
-        raise e unless e.message == 'unavailableEmails'
-
-        create_on_360(
-          lms_attributes.merge!(mail: lms_email_alias)
         )
       end
 

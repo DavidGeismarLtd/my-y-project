@@ -26,7 +26,8 @@ module IndividualLearners
     end
 
     def call
-      create_user_on_lms
+      find_or_create_user_on_lms
+      perform_custom_account_actions
       register_customer_to_learning_items
     end
 
@@ -40,12 +41,20 @@ module IndividualLearners
       )
     end
 
-    def create_user_on_lms
+    def perform_custom_account_actions
+      return unless CustomActions::OnLmsUserCreation.const_defined?(account.name.underscore.classify)
+
+      CustomActions::OnLmsUserCreation.const_get(account.name.classify).call(user:, payment_transaction:)
+    rescue StandardError => e
+      Sentry.capture_exception(e)
+    end
+
+    def find_or_create_user_on_lms
       case account.lms_type
       when 'moodle'
-        LearningManagementSystems::Moodle::CreateUserService.call(user: customer)
+        LearningManagementSystems::Moodle::FindOrCreateUserService.call(user: customer)
       when 'three_sixty_learning'
-        LearningManagementSystems::ThreeSixtyLearning::CreateUserService.call(
+        LearningManagementSystems::ThreeSixtyLearning::FindOrCreateUserService.call(
           user: customer,
           groups:,
           locale:,

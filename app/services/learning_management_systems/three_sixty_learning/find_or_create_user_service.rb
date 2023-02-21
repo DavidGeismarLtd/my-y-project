@@ -1,0 +1,53 @@
+module LearningManagementSystems
+  module ThreeSixtyLearning
+    class FindOrCreateUserService < ApplicationService
+      attr_accessor :user, :groups, :locale, :payment_transaction, :account
+
+      def initialize(user:, locale:, groups: [], payment_transaction: nil)
+        self.user = user
+        self.account = user.account
+        self.groups = groups
+        self.locale = locale
+        super()
+      end
+
+      def call
+        # threeSixtyLearning
+        add_user_to_groups if user.lms_id && groups.present?
+
+        return if user.lms_id
+
+        find_or_create_user_on_three_sixty
+      end
+
+      private
+
+      def find_or_create_user_on_three_sixty
+        find_user_on_three_sixty
+      rescue Learning360::ApiResponseError => e
+        raise e unless e.message == 'user_not_found'
+
+        create_on_360(user_attributes)
+      end
+
+      def find_user_on_three_sixty
+        FindUserService.call(user:)
+      end
+
+      def create_user_on_360
+        CreateUserService.call(user:, groups:)
+      end
+
+      def add_user_to_groups
+        AddUserToGroupsService.call(user:, groups:)
+      end
+
+      def user_attributes
+        {
+          lang: locale,
+          groups: ::ThreeSixtyLearning::Group.params_for_lms(groups)
+        }
+      end
+    end
+  end
+end
