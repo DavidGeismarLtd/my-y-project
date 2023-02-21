@@ -726,11 +726,16 @@ de:
       subject: Ihre Rechnung für Ihr Training mit %{account_name}
     order_fulfillment:
       confirm:
-        content_html: "<p>Ihre Zahlung war erfolgreich. Wir danken Ihnen für Ihr Vertrauen
-          in Ihre Ausbildung.</p><p> Sie haben Zugang zu unserer Schulungsplattform
-          erhalten, falls dies nicht der Fall ist, kontaktieren Sie uns bitte unter:
-          %{invoice_email}</p><p> Hier finden Sie eine Zusammenfassung Ihrer Bestellung
-          und Ihre Rechnung im Anhang:</p>"
+        customer:
+          content_html: "<p>Ihre Zahlung war erfolgreich. Wir danken Ihnen für Ihr Vertrauen
+            in Ihre Ausbildung.</p><p> Sie haben Zugang zu unserer Schulungsplattform
+            erhalten, falls dies nicht der Fall ist, kontaktieren Sie uns bitte unter:
+            %{invoice_email}</p><p> Hier finden Sie eine Zusammenfassung Ihrer Bestellung
+            und Ihre Rechnung im Anhang:</p>"
+        organization_owner:
+          content_html: "<p>Nous avons bien reçu votre paiement et vous remercions pour votre confiance.</p>
+            <p>Vous avez accès à votre espace entreprise, d'où vous pouvez administrer vos apprenants.</p>
+            <p>Voici le récapitulatif de vos achats ainsi que votre facture en pièce jointe :</p>"
     unlock_instructions:
       unlock: Mein Konto entsperren
       locked_reason: Dein Account wurde nach zu vielen Verbindungsversuchen gesperrt

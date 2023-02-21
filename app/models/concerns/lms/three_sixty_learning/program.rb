@@ -59,7 +59,7 @@ module Lms
             )
             next unless course
 
-            existing_course_program = ::CoursesProgram.find_by(
+            existing_course_program = ::ThreeSixtyLearning::CoursesProgram.find_by(
               course_id: course.id,
               program_id: program.id
             )

@@ -734,10 +734,15 @@ es:
       subject: La tua fattura per la tua formazione con %{account_name}
     order_fulfillment:
       confirm:
-        content_html: "<p>Su pago fue exitoso. Te agradecemos por confiar en nosotros
-          en tu formación.</p><p> Ha recibido acceso a nuestra plataforma de formación.
-          Si ese no es el caso, póngase en contacto con nosotros en: %{invoice_email}</p><p>
-          Encuentre un resumen de su pedido aquí y su factura adjunta:</p>"
+        customer:
+          content_html: "<p>Su pago fue exitoso. Te agradecemos por confiar en nosotros
+            en tu formación.</p><p> Ha recibido acceso a nuestra plataforma de formación.
+            Si ese no es el caso, póngase en contacto con nosotros en: %{invoice_email}</p><p>
+            Encuentre un resumen de su pedido aquí y su factura adjunta:</p>"
+        organization_owner:
+          content_html: "<p>Nous avons bien reçu votre paiement et vous remercions pour votre confiance.</p>
+            <p>Vous avez accès à votre espace entreprise, d'où vous pouvez administrer vos apprenants.</p>
+            <p>Voici le récapitulatif de vos achats ainsi que votre facture en pièce jointe :</p>"
     unlock_instructions:
       unlock: Desbloquear mi cuenta
       locked_reason: Su cuenta fue bloqueada después de demasiados intentos de conexión.

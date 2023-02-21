@@ -7,7 +7,7 @@ module LearningManagementSystems
   module Moodle
     class RegisterCustomerToLearningItemService < ApplicationService
       class FullyBookedSessionError < StandardError; end
-      attr_accessor :customer, :payment_transaction, :product, :learning_item, :organization_credit
+      attr_accessor :customer, :payment_transaction, :product, :learning_item, :organization_credit, :account
 
       def initialize(
         customer:,
@@ -17,6 +17,7 @@ module LearningManagementSystems
         organization_credit: nil
       )
         self.customer = customer
+        self.account = customer.account
         self.payment_transaction = payment_transaction
         self.organization_credit = organization_credit
         self.product = product
@@ -37,12 +38,7 @@ module LearningManagementSystems
 
       def create_registration!
         registration.save!
-
-        moodle_enrolment = customer.account.moodle_client.enrolments.create(
-          user_id: customer.lms_id,
-          course_id: learning_item.lms_id
-        )
-
+        binding.pry
         registration.add_user_to_learning_item_on_lms
       end
 

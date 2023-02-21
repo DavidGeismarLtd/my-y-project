@@ -732,11 +732,16 @@ it:
       subject: La tua fattura per la tua formazione con %{account_name}
     order_fulfillment:
       confirm:
-        content_html: "<p>Il tuo pagamento è andato a buon fine. Ti ringraziamo per
-          la fiducia che ci hai dato nella tua formazione.</p><p> Hai ricevuto l'accesso
-          alla nostra piattaforma di formazione, in caso contrario contattaci all'indirizzo
-          : %{invoice_email}</p><p> Trovi un riepilogo del tuo ordine qui e la tua
-          fattura allegata:</p>"
+        organization_owner:
+          content_html: "<p>Nous avons bien reçu votre paiement et vous remercions pour votre confiance.</p>
+            <p>Vous avez accès à votre espace entreprise, d'où vous pouvez administrer vos apprenants.</p>
+            <p>Voici le récapitulatif de vos achats ainsi que votre facture en pièce jointe :</p>"
+        customer:
+          content_html: "<p>Il tuo pagamento è andato a buon fine. Ti ringraziamo per
+            la fiducia che ci hai dato nella tua formazione.</p><p> Hai ricevuto l'accesso
+            alla nostra piattaforma di formazione, in caso contrario contattaci all'indirizzo
+            : %{invoice_email}</p><p> Trovi un riepilogo del tuo ordine qui e la tua
+            fattura allegata:</p>"
     unlock_instructions:
       unlock: Sblocca il mio account
       locked_reason: Il tuo account è stato bloccato dopo troppi tentativi di connessione

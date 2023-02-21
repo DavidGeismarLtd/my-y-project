@@ -2,7 +2,7 @@
 
 require_relative 'sync_360_service_context'
 require 'rails_helper'
-describe Sync360Service do
+describe SyncLmsService do
   include_context 'sync_360_shared'
   context 'resources exist already' do
     let!(:program) do

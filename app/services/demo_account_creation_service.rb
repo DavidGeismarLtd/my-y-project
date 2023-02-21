@@ -120,7 +120,7 @@ class DemoAccountCreationService
   def seed_account
     create_billing_detail
     create_manager
-    sync_with_360
+    sync_with_lms
     create_testimonials
     create_arguments
     create_faqs
@@ -203,7 +203,7 @@ class DemoAccountCreationService
     end
   end
 
-  def sync_with_360
-    Sync360Service.call(@account.id)
+  def sync_with_lms
+    SyncLmsService.call(@account.id)
   end
 end

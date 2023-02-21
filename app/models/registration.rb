@@ -93,6 +93,13 @@ class Registration < ApplicationRecord
     )
   end
 
+  def add_user_to_moodle_course
+    lms_client.enrolments.create(
+      user_id: customer.lms_id,
+      course_id: learning_item.lms_id
+    )
+  end
+
   def revoke_access!
     remove_from_learning_item
     update(
@@ -103,20 +110,22 @@ class Registration < ApplicationRecord
 
   def add_user_to_learning_item_on_lms
     case learning_item_type
-    when 'Group'
+    when 'ThreeSixtyLearning::Group'
       add_user_to_group_on_lms
-    when 'Session'
+    when 'ThreeSixtyLearning::Session'
       add_user_to_session_on_lms
-    when 'PathSession'
+    when 'ThreeSixtyLearning::PathSession'
       add_user_to_path_session_on_lms
+    when 'Moodle::Course'
+      add_user_to_moodle_course
     end
   end
 
   def remove_from_learning_item
     case learning_item_type
-    when 'Group'
+    when 'ThreeSixtyLearning::Group'
       remove_user_from_group
-    when 'Session'
+    when 'ThreeSixtyLearning::Session'
       remove_user_from_session
     end
   end

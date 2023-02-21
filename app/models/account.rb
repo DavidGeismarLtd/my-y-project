@@ -36,7 +36,6 @@ class Account < ApplicationRecord
   MAIN_APP_NAME = 'main_app'
   include MailerHelper
   include Hostable
-  include Lms::Moodle::Resources
   include Lms::Resources
   include EditablePageSupport
   validates :domain, presence: true, format: /\A[a-zA-Z0-9]+[a-zA-Z0-9-._]*[a-zA-Z0-9]+\z/

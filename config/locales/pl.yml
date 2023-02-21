@@ -717,10 +717,15 @@ pl:
       subject: Twoja faktura za szkolenie z %{account_name}
     order_fulfillment:
       confirm:
-        content_html: "<p>Twoja płatność się powiodła. Dziękujemy za zaufanie nam
-          w swoim szkoleniu.</p><p> Otrzymałeś dostęp do naszej platformy szkoleniowej,
-          jeśli tak nie jest, skontaktuj się z nami pod adresem: %{invoice_email}</p><p>
-          Tutaj znajdziesz podsumowanie swojego zamówienia i załączoną fakturę:</p>"
+        customer:
+          content_html: "<p>Twoja płatność się powiodła. Dziękujemy za zaufanie nam
+            w swoim szkoleniu.</p><p> Otrzymałeś dostęp do naszej platformy szkoleniowej,
+            jeśli tak nie jest, skontaktuj się z nami pod adresem: %{invoice_email}</p><p>
+            Tutaj znajdziesz podsumowanie swojego zamówienia i załączoną fakturę:</p>"
+        organization_owner:
+          content_html: "<p>Nous avons bien reçu votre paiement et vous remercions pour votre confiance.</p>
+            <p>Vous avez accès à votre espace entreprise, d'où vous pouvez administrer vos apprenants.</p>
+            <p>Voici le récapitulatif de vos achats ainsi que votre facture en pièce jointe :</p>"
     unlock_instructions:
       unlock: Odblokuj moje konto
       locked_reason: Twoje konto zostało zablokowane po zbyt wielu próbach połączenia

@@ -146,7 +146,7 @@ unless Rails.env.production?
       default_locale: 'en'
     )
 
-    Sync360Service.call(account.id)
+    SyncLmsService.call(account.id)
 
     account.programs.first(5).each do |program|
       product = FactoryBot.create(
