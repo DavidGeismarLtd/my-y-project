@@ -124,7 +124,7 @@ unless Rails.env.production?
 
     ActsAsTenant.current_tenant = account
     account_owner = AccountOwner.new(
-      email: account.email, 
+      email: account.email,
       account_id: account.id,
       password: 'password',
       password_confirmation: 'password'
@@ -138,14 +138,14 @@ unless Rails.env.production?
       :multilingual,
       :with_filters_on_homepage,
       account_id: account.id,
-      learning_company_id: ENV['LEARNING_COMPANY_ID'],
-      learning_api_key: ENV['LEARNING_API_KEY'],
-      learning_sso_secret: ENV['SSO_SECRET'],
-      lms_base_url: ENV['LMS_BASE_URL'],
+      learning_company_id: ENV['DEMO_LEARNING_COMPANY_ID'],
+      learning_api_key: ENV['DEMO_LEARNING_API_KEY'],
+      learning_sso_secret: ENV['DEMO_SSO_SECRET'],
+      lms_base_url: ENV['DEMO_LMS_BASE_URL'],
       backoffice_language: 'en',
       default_locale: 'en'
     )
-    
+
     Sync360Service.call(account.id)
 
     account.programs.first(5).each do |program|
@@ -160,7 +160,7 @@ unless Rails.env.production?
       )
      FactoryBot.create(:ticket, account: account, product: product)
     end
-    
+
     FactoryBot.create(
       :user,
       :manager,

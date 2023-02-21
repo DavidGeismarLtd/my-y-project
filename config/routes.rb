@@ -20,7 +20,6 @@ Rails.application.routes.draw do
       end
     end
     mount Sidekiq::Web, at: '/sidekiq'
-    # get '/', to: redirect(ENV['MARKETING_SITE'], status: 302)
     namespace :register do
       resources :accounts, only: %i[new create], path: ''
     end
