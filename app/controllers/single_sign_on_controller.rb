@@ -9,7 +9,7 @@ class SingleSignOnController < ApplicationController
   private
 
   def lms_learning_item_url
-    SingleSignOn::RedirectService.redirect_url(
+    SingleSignOn::RedirectService.call(
       current_user,
       params[:lms_learning_item_global_id]
     )
