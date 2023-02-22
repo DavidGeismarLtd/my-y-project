@@ -174,6 +174,8 @@ GEM
       globalid (>= 0.3.6)
       railties (>= 5.2.0)
     diff-lcs (1.5.0)
+    dnsimple (6.0.0)
+      httparty
     docile (1.4.0)
     domain_name (0.5.20190701)
       unf (>= 0.0.5, < 1.0.0)
@@ -191,6 +193,8 @@ GEM
     enumerize (2.5.0)
       activesupport (>= 3.2)
     erubi (1.12.0)
+    erubis (2.7.0)
+    excon (0.99.0)
     factory_bot (6.2.1)
       activesupport (>= 5.0.0)
     faraday (2.7.4)
@@ -210,6 +214,12 @@ GEM
     gocardless_pro (2.35.0)
       faraday (>= 2, < 3)
     hashie (5.0.0)
+    heroics (0.1.2)
+      erubis (~> 2.0)
+      excon
+      moneta
+      multi_json (>= 1.9.2)
+      webrick
     http-accept (1.7.0)
     http-cookie (1.0.5)
       domain_name (~> 0.5)
@@ -286,6 +296,7 @@ GEM
     moodle_rb (2.1.5)
       httparty (>= 0.11.0)
     msgpack (1.6.0)
+    multi_json (1.15.0)
     multi_xml (0.6.0)
     net-imap (0.3.4)
       date
@@ -337,7 +348,11 @@ GEM
     pg_search (2.3.6)
       activerecord (>= 5.2)
       activesupport (>= 5.2)
-    pry (0.14.2)
+    platform-api (3.5.0)
+      heroics (~> 0.1.1)
+      moneta (~> 1.0.0)
+      rate_throttle_client (~> 0.1.0)
+    pry (0.14.1)
       coderay (~> 1.1)
       method_source (~> 1.0)
     pry-byebug (3.10.1)
@@ -535,6 +550,7 @@ GEM
       rack-proxy (>= 0.6.1)
       railties (>= 5.2)
       semantic_range (>= 2.3.0)
+    webrick (1.8.1)
     websocket (1.2.9)
     websocket-driver (0.7.5)
       websocket-extensions (>= 0.1.0)
@@ -573,6 +589,7 @@ DEPENDENCIES
   devise!
   devise_invitable (~> 2.0.6)
   devise_masquerade (~> 2.0.3)
+  dnsimple (~> 6.0)
   dotenv-rails (~> 2.8.1)
   draper (~> 4.0.2)
   enumerize (~> 2.5.0)
@@ -601,6 +618,7 @@ DEPENDENCIES
   omniauth-rails_csrf_protection (~> 1.0.1)
   pg (~> 1.4.5, < 2.0)
   pg_search
+  platform-api
   pry-byebug (~> 3.10.1)
   puma (~> 5.6.5)
   pundit (~> 2.2.0)
