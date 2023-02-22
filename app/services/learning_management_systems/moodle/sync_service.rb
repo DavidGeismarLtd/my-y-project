@@ -29,7 +29,8 @@ module LearningManagementSystems
               lms_data: moodle_course,
               lms_id: moodle_course['id'],
               yunoo_title: moodle_course['displayname'],
-              account:
+              start_date: moodle_course['startdate'],
+              account: moodle_course['enddate']
             )
           end
         end
