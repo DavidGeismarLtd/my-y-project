@@ -3,6 +3,7 @@ namespace :heroku do
   task :review_app_setup do
     require 'dnsimple'
     require 'platform-api'
+    puts 'starting postdeploy script'
 
     yunoo_domain = 'yunoo-review-apps.shop'.freeze
 
