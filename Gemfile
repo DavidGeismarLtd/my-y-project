@@ -58,6 +58,11 @@ gem 'pg_search'
 gem 'kaminari'
 gem 'image_processing', '~> 1.2'
 
+group :review do
+  gem 'platform-api'
+  gem 'dnsimple', '~> 6.0'
+end
+
 group :development, :test do
   gem 'database_cleaner-active_record', "~> 2.0.1"
   gem 'dotenv-rails', "~> 2.8.1"

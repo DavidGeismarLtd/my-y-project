@@ -34,7 +34,7 @@
         }
       ],
       "scripts": {
-        "postdeploy": "bundle exec rake db:schema:load"
+        "postdeploy": "bundle exec rake heroku:review_app_setup"
       }
     },
     "test": {
