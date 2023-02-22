@@ -6,7 +6,7 @@
 #
 #  id                                    :bigint           not null, primary key
 #  auto_sync                             :boolean          default(FALSE)
-#  domain                                :string           default("yunoo.io")
+#  domain                                :string           default("lvh.me")
 #  email                                 :string
 #  human_name                            :string
 #  lms_type                              :string
