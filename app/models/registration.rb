@@ -73,10 +73,15 @@ class Registration < ApplicationRecord
   end
 
   def get_user_stats
-    lms_client.get_user_program_session_stats(
-      session.lms_id,
-      ERB::Util.url_encode(user.lms_email)
-    )
+    case account.lms_type
+    when 'three_sixty_learning'
+      lms_client.get_user_program_session_stats(
+        session.lms_id,
+        ERB::Util.url_encode(user.lms_email)
+      )
+    when 'moodle'
+      {}
+    end
   end
 
   def add_user_to_group_on_lms

@@ -27,19 +27,35 @@ module SessionSupport
   end
 
   def short_yunoo_title
-    <<~SHORT_YUNOO_TITLE
-      #{I18n.t('activerecord.models.session.one')} \
-      - #{sessionable.lms_name.truncate(50)} - #{lms_name.truncate(50)} \
-      - #{dates_presenter}
-    SHORT_YUNOO_TITLE
+    if sessionable
+      <<~SHORT_YUNOO_TITLE
+        #{I18n.t('activerecord.models.session.one')} \
+        - #{sessionable.lms_name.truncate(50)} - #{lms_name.truncate(50)} \
+        - #{dates_presenter}
+      SHORT_YUNOO_TITLE
+    else
+      <<~SHORT_YUNOO_TITLE
+        #{I18n.t('activerecord.models.session.one')} \
+        - #{lms_name.truncate(50)} \
+        - #{dates_presenter}
+      SHORT_YUNOO_TITLE
+    end
   end
 
   def yunoo_title
-    <<~YUNOO_TITLE
-      #{I18n.t('activerecord.models.session.one')} \
-      - #{sessionable.lms_name} - #{lms_name} \
-      - #{dates_presenter}
-    YUNOO_TITLE
+    if sessionable
+      <<~YUNOO_TITLE
+        #{I18n.t('activerecord.models.session.one')} \
+        - #{sessionable.lms_name} - #{lms_name} \
+        - #{dates_presenter}
+      YUNOO_TITLE
+    else
+      <<~YUNOO_TITLE
+        #{I18n.t('activerecord.models.session.one')} \
+        - #{lms_name} \
+        - #{dates_presenter}
+      YUNOO_TITLE
+    end
   end
 
   def dates_presenter

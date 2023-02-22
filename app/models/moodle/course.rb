@@ -24,26 +24,14 @@
 #
 module Moodle
   class Course < ApplicationRecord
-    # TODO: CHECK IF SESSION_SUPPORT SHOULD BE INCLUDED
-    include Tenantable
+    include SessionSupport
     validates :lms_id, uniqueness: { scope: :account_id }
     store_accessor :lms_data, :lang, :enddate, :summary, :idnumber, :shortname, :displayname, :startdate
     # lms_data accessors
 
-    scope :order_by_start_date_asc, lambda {
-                                      order('moodle_courses.start_date ASC')
-                                    }
-    scope :future_start_date, lambda {
-                                where('moodle_courses.start_date > ?', Time.now)
-                              }
-    scope :future_end_date, lambda {
-                              where('moodle_courses.end_date' => nil).or(
-                                where('moodle_courses.end_date > ?', Time.now)
-                              )
-                            }
-    scope :start_date_passed, lambda {
-                                where('moodle_courses.start_date < ?', Time.now)
-                              }
+    def lms_name
+      displayname
+    end
 
     def sessionable?
       false
