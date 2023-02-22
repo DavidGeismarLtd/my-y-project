@@ -27,15 +27,15 @@ module LearningManagementSystems
       rescue Learning360::ApiResponseError => e
         raise e unless e.message == 'user_not_found'
 
-        create_on_360(user_attributes)
+        create_on_three_sixty
       end
 
       def find_user_on_three_sixty
         FindUserService.call(user:)
       end
 
-      def create_user_on_360
-        CreateUserService.call(user:, groups:)
+      def create_user_on_three_sixty
+        CreateUserService.call(user:, attributes: user_attributes)
       end
 
       def add_user_to_groups

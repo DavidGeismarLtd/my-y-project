@@ -10,21 +10,19 @@ module LearningManagementSystems
       end
 
       def call
-        moodle_user = account.lms_client.users.create(
-          # should generate a unique username
-          username: user.moodle_username,
-          password: 'password',
-          firstname: user.first_name,
-          lastname: user.last_name,
-          email: user.email
-        )
-        user.update(
-          lms_data: moodle_user,
-          lms_id: moodle_user['id'],
-          lms_email: user.email,
-          lms_creation_status: 'success'
-        )
-        binding.pry
+        return user if find_user_on_moodle
+
+        create_user_on_moodle
+      end
+
+      private
+
+      def find_user_on_moodle
+        FindUserService.call(user:)
+      end
+
+      def create_user_on_moodle
+        CreateUserService.call(user:)
       end
     end
   end

@@ -6,7 +6,6 @@
 module LearningManagementSystems
   module Moodle
     class RegisterCustomerToLearningItemService < ApplicationService
-      class FullyBookedSessionError < StandardError; end
       attr_accessor :customer, :payment_transaction, :product, :learning_item, :organization_credit, :account
 
       def initialize(
@@ -37,9 +36,7 @@ module LearningManagementSystems
       private
 
       def create_registration!
-        binding.pry
         registration.save!
-        binding.pry
         registration.add_user_to_learning_item_on_lms
       end
 

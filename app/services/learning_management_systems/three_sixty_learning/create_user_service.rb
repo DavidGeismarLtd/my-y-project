@@ -1,25 +1,26 @@
 module LearningManagementSystems
   module ThreeSixtyLearning
     class CreateUserService < ApplicationService
-      attr_accessor :user, :account
+      attr_accessor :user, :account, :attributes
 
-      def initialize(user:)
+      def initialize(user:, attributes: {})
         self.user = user
         self.account = user.account
+        self.attributes
         super()
       end
 
       def call
-        create_on_three_sixty
+        create_on_three_sixty(attributes)
       end
 
       private
 
       def create_on_three_sixty(lms_attributes = {})
-        response = lms_client.create_or_invite_user(
+        response = account.lms_client.create_or_invite_user(
           create_or_invite_user_params(lms_attributes)
         )
-        update(
+        user.update(
           lms_email: lms_attributes[:email] || lms_attributes[:lms_email] || user.lms_email || user.email,
           lms_creation_status: response&.status,
           lms_id: response&._id
@@ -27,9 +28,11 @@ module LearningManagementSystems
       rescue Learning360::ApiResponseError => e
         raise e unless e.message == 'unavailableEmails'
 
-        create_on_three_sixty(
-          lms_attributes.merge!(mail: user.lms_email_alias)
-        )
+        create_on_three_sixty_with_alias(lms_attributes)
+      end
+
+      def create_on_three_sixty_with_alias(lms_attributes = {})
+        create_on_three_sixty(lms_attributes.merge!(mail: user.lms_email_alias))
       end
 
       def create_or_invite_user_params(lms_attributes = {})

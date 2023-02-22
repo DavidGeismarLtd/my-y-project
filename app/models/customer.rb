@@ -46,7 +46,6 @@
 #  index_users_on_reset_password_token               (reset_password_token) UNIQUE
 #
 class Customer < User
-  include Lms::User
   attr_accessor :skip_admin_notification
 
   after_create :notify_admin

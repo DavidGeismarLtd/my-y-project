@@ -95,7 +95,7 @@ class Registration < ApplicationRecord
 
   def add_user_to_moodle_course
     lms_client.enrolments.create(
-      user_id: customer.lms_id,
+      user_id: user.lms_id,
       course_id: learning_item.lms_id
     )
   end

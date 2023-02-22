@@ -182,8 +182,8 @@ class Product < ApplicationRecord
     case learning_item_type
     when 'ThreeSixtyLearning::Program', 'ThreeSixtyLearning::Path'
       next_open_for_registrations_session&.to_global_id&.to_s
-    when 'ThreeSixtyLearning::Group'
-      group.to_global_id.to_s
+    when 'ThreeSixtyLearning::Group', 'Moodle::Course'
+      learning_item.to_global_id.to_s
     end
   end
 

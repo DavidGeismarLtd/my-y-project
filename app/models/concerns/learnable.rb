@@ -3,6 +3,7 @@ module Learnable
   included do
     belongs_to :learning_item, polymorphic: true
     has_one :self_ref, class_name: name.split('::').last, foreign_key: :id
+    # prefix all those association with the LMS
     has_one :program, through: :self_ref, source: :learning_item, source_type: ThreeSixtyLearning::Program.name,
                       class_name: ThreeSixtyLearning::Program.name
     has_one :path, through: :self_ref, source: :learning_item, source_type: ThreeSixtyLearning::Path.name
@@ -12,5 +13,7 @@ module Learnable
                            source_type: ThreeSixtyLearning::PathSession.name, class_name: ThreeSixtyLearning::PathSession.name
     has_one :group, through: :self_ref, source: :learning_item, source_type: ThreeSixtyLearning::Group.name,
                     class_name: ThreeSixtyLearning::Group.name
+    has_one :moodle_course, through: :self_ref, source: :learning_item,
+                            source_type: Moodle::Course.name, class_name: Moodle::Course.name
   end
 end

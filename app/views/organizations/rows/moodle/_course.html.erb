@@ -1,0 +1,44 @@
+<% show_enroll_button = true if local_assigns[:show_enroll_button].nil? %>
+<% credit_count = nil if local_assigns[:credit_count].nil? %>
+
+<tr>
+  <% if form && organization.can_spend_on_product(product)%>
+    <td class="whitespace-nowrap px-3 py-4">
+      <%= form.check_box(
+        :learning_item_global_product_ids,
+        {
+          multiple: true,
+          class: "h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500",
+          data: {
+            action: "change->enroll-collaborator#validate"
+          },
+        },
+        "#{learning_item.to_global_id}-#{product.id}",
+        nil) %>
+    </td>
+  <% end %>
+  <td>
+    <%= render 'organizations/rows/product/title_and_image', product: product %>
+  </td>
+  <td class="whitespace-nowrap px-3 py-4 text-sm font-medium text-gray-900">
+    <div class="flex items-center text-sm text-gray-500">
+      <%= render 'organizations/rows/collaborators_enrolled', organization: organization, learning_item: learning_item %>
+    </div>
+  </td>
+  <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+    <%= render 'organizations/rows/product/credit_count', credit_count: credit_count, free: product.stripe_checkout_mode_free? %>
+  </td>
+  <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+    <%= render 'organizations/rows/product/skills', product: product %>
+  </td>
+  <% if show_enroll_button %>
+    <td class='px-2'>
+      <%= render 'organizations/rows/product/enroll_collaborators_button', product: product, learning_item: learning_item, organization_id: params[:id] %>
+    </td>
+  <% else %>
+    <%= render(
+        'organizations/rows/buy_product_button',
+        product: product,
+      ) %>
+  <% end %>
+</tr>
