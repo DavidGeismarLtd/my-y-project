@@ -13,6 +13,8 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     learning_api_key: Field::Password,
     learning_company_id: Field::Password,
     learning_sso_secret: Field::Password,
+    moodle_api_key: Field::Password,
+    moodle_lms_base_url: Field::String,
     support_email: Field::Email,
     support_phone_number: Field::String,
     lms_base_url: Field::String,
@@ -40,6 +42,8 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
     lms_base_url
+    moodle_lms_base_url
+    moodle_api_key
     account_owner
     account_name
     account_subdomain
@@ -51,6 +55,8 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
+    moodle_api_key
+    moodle_lms_base_url
     lms_base_url
     account_owner
     account_name
@@ -75,6 +81,8 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
+    moodle_api_key
+    moodle_lms_base_url
     learning_api_key
     learning_company_id
     lms_base_url

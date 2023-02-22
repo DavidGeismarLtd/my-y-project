@@ -18,6 +18,8 @@
 #  learning_sso_secret_ciphertext   :text
 #  lms_base_url                     :string
 #  maintenance_mode                 :boolean          default(FALSE)
+#  moodle_api_key_ciphertext        :text
+#  moodle_lms_base_url              :string
 #  send_customer_confirmation_email :boolean          default(TRUE)
 #  show_filters_on_homepage         :boolean          default(FALSE)
 #  stripe_account                   :jsonb            not null
@@ -49,6 +51,7 @@ class GlobalConfig < ApplicationRecord
   has_encrypted :learning_company_id
   has_encrypted :learning_api_key
   has_encrypted :learning_sso_secret
+  has_encrypted :moodle_api_key
   # validations
   validates_format_of :lms_base_url, with: %r{.*/\z}, allow_blank: true
   validates_format_of :email_recipient, with: Devise.email_regexp, allow_blank: true

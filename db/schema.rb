@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_02_22_160232) do
+ActiveRecord::Schema[7.0].define(version: 2023_02_22_181457) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -238,6 +238,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_22_160232) do
     t.boolean "show_filters_on_homepage", default: false
     t.boolean "enable_search", default: false
     t.boolean "stripe_invoicing", default: false
+    t.text "moodle_api_key_ciphertext"
+    t.string "moodle_lms_base_url"
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
