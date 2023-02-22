@@ -9,13 +9,13 @@
         {
           "plan": "heroku-postgresql:mini",
           "options": {
-            "version": "13.9"
+            "version": "13"
           }
         },
         {
           "plan": "heroku-redis:mini",
           "options": {
-            "version": "6.2.10"
+            "version": "6"
           }
         }
       ],
