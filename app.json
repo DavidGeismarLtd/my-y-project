@@ -7,13 +7,13 @@
       },
       "addons": [
         {
-          "plan": "heroku-postgresql:hobby-dev",
+          "plan": "heroku-postgresql:mini",
           "options": {
             "version": "13"
           }
         },
         {
-          "plan": "heroku-redis:hobby-dev",
+          "plan": "heroku-redis:mini",
           "options": {
             "version": "4"
           }
