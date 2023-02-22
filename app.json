@@ -3,8 +3,19 @@
     "review": {
       "env": {
         "POSTGRESQL_VERSION": "13",
-        "REDIS_VERSION": "4"
+        "REDIS_VERSION": "6"
       },
+      "buildpacks": [
+        {
+          "url": " heroku-community/apt"
+        },
+        {
+          "url": "heroku/ruby"
+        },
+        {
+          "url": "https://github.com/brandoncc/heroku-buildpack-vips"
+        }
+      ],
       "addons": [
         {
           "plan": "heroku-postgresql:mini",
