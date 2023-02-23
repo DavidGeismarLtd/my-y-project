@@ -59,10 +59,11 @@ class DemoAccountCreationService
     }
   }
   include Rails.application.routes.url_helpers
-  def initialize(subdomain, account_owner_email, default_locale)
+  def initialize(subdomain:, account_owner_email:, default_locale:, lms_type:)
     @subdomain = subdomain
     @account_owner_email = account_owner_email
     @default_language = default_locale
+    @lms_type = lms_type
   end
 
   def perform
@@ -72,7 +73,8 @@ class DemoAccountCreationService
         domain: ENV.fetch('APP_DOMAIN', nil),
         email: @account_owner_email,
         name: @subdomain,
-        human_name: @subdomain
+        human_name: @subdomain,
+        lms_type: @lms_type
       )
       @account.save!
       create_plan_subscription
@@ -94,6 +96,8 @@ class DemoAccountCreationService
       learning_company_id: ENV.fetch('DEMO_LEARNING_COMPANY_ID', nil),
       learning_api_key: ENV.fetch('DEMO_LEARNING_API_KEY', nil),
       learning_sso_secret: ENV.fetch('DEMO_LEARNING_SSO_SECRET', nil),
+      moodle_api_key: ENV.fetch('DEMO_MOODLE_API_KEY', nil),
+      moodle_lms_base_url: ENV.fetch('DEMO_MOODLE_LMS_BASE_URL', nil),
       lms_base_url: ENV.fetch('DEMO_LMS_BASE_URL', nil),
       stripe_account: STAGING_STRIPE_ACCOUNT,
       default_locale: @default_language
@@ -130,7 +134,7 @@ class DemoAccountCreationService
 
   def create_manager
     m = Manager.new(
-      email: "isabellemeunier+#{@subdomain}@yunoo.io",
+      email: "davigeismar+#{@subdomain}@yunoo.io",
       password: 'password',
       password_confirmation: 'password',
       account: @account

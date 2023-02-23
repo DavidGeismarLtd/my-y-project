@@ -88,9 +88,9 @@ namespace :accounts do
 
   task :create_demo_account, %i[subdomain account_owner_email default_language] => [:environment] do |_task, args|
     DemoAccountCreationService.new(
-      args[:subdomain],
-      args[:account_owner_email],
-      args[:default_language]
+      subdomain: args[:subdomain],
+      account_owner_email: args[:account_owner_email],
+      default_locale: args[:default_language]
     ).perform
   end
 

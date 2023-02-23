@@ -16,14 +16,14 @@ namespace :heroku do
     # pr_number = heroku_app_name.match(/.*(pr-\d+)/).captures.first
     subdomain = "*"
     type = { type: 'CNAME' }
-
     dnsimple_client = Dnsimple::Client.new access_token: ENV['DNSIMPLE_ACCESS_TOKEN']
     heroku_client = PlatformAPI.connect_oauth ENV['HEROKU_PLATFORM_TOKEN']
 
     # Configure Custom Domain in Heroku
     hostname = [subdomain, yunoo_domain].join('.')
-    heroku_client.domain.create(heroku_app_name, hostname: hostname)
+    heroku_client.domain.create(heroku_app_name, hostname: hostname, sni_endpoint: nil)
     heroku_domain = heroku_client.domain.info(heroku_app_name, hostname)["cname"]
+
 
     # Create CNAME record in DNSimple
     opts = type.merge({ name: subdomain, content: heroku_domain })
