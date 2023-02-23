@@ -88,34 +88,34 @@ namespace :accounts do
 
   # bundle exec rake accounts:create_demo_account
   task :create_demo_account, %i[subdomain account_owner_email default_locale lms_type enterprise_features] => [:environment] do |_task, args|
-    DemoAccountCreationService.new(
+    DemoAccountCreationService.call(
       subdomain: args[:subdomain],
       account_owner_email: args[:account_owner_email],
       default_locale: args[:default_language],
       lms_type: args[:lms_type],
       enterprise_features: args[:enterprise_features] == 'true'
-    ).perform
+    )
   end
 
   task :create_demo_accounts, %i[subdomains account_owner_email] => [:environment] do |_task, args|
     subdomains = args[:subdomains].split ' '
     subdomains.each do |subdomain|
-      DemoAccountCreationService.new(
+      DemoAccountCreationService.call(
         subdomain: subdomain,
         account_owner_email: "davidgeismar+#{subdomain}@yunoo.io",
-      ).perform
+      )
     end
   end
 
   task :create_account, %i[subdomain account_owner_email default_language currency lms_type enterprise_features] => [:environment] do |_task, args|
-    AccountCreationService.new(
+    AccountCreationService.call(
       subdomain: args[:subdomain],
       account_owner_email: args[:account_owner_email],
       default_language: args[:default_language],
       currency: args[:currency],
       lms_type: args[:lms_type],
       enterprise_features: args[:enterprise_features] == 'true'
-    ).perform
+    )
   end
 
   task migrate_lms_id: [:environment] do |_task, _args|

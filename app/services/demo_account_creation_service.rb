@@ -69,7 +69,7 @@ class DemoAccountCreationService < ApplicationService
     self.enterprise_features = enterprise_features
   end
 
-  def perform
+  def call
     ActiveRecord::Base.transaction do
       @account = Account.new(
         subdomain:,
