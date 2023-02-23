@@ -36,7 +36,7 @@ namespace :heroku do
     # On changes or redeploy of the review app, update the record to the new heroku domain
     elsif resp.total_entries == 1
       record_id = resp.data[0].id
-      client.zones.update_zone_record dnsimple_account_id, yunoo_domain, record_id, opts
+      dnsimple_client.zones.update_zone_record dnsimple_account_id, yunoo_domain, record_id, opts
     end
   end
 end
