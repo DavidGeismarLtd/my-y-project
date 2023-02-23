@@ -56,8 +56,6 @@ class GlobalConfig < ApplicationRecord
   validates_format_of :lms_base_url, with: %r{.*/\z}, allow_blank: true
   validates_format_of :email_recipient, with: Devise.email_regexp, allow_blank: true
   validate :check_record, on: :create # please not that validate in this case is singular
-  # delegations
-  delegate :active_plan, to: :account
 
   after_save :reset_cache
 

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_02_22_181457) do
+ActiveRecord::Schema[7.0].define(version: 2023_02_23_132957) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -501,27 +501,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_22_181457) do
     t.index ["user_id"], name: "index_payment_transactions_on_user_id"
   end
 
-  create_table "plans", force: :cascade do |t|
-    t.string "name"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.integer "price_cents", default: 0, null: false
-    t.string "price_currency", default: "USD", null: false
-  end
-
-  create_table "plans_subscriptions", force: :cascade do |t|
-    t.bigint "account_id", null: false
-    t.bigint "plan_id", null: false
-    t.string "gcl_mandate_id"
-    t.string "gcl_subscription_id"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.jsonb "gcl_links", default: {}
-    t.string "status", default: "active"
-    t.index ["account_id"], name: "index_plans_subscriptions_on_account_id"
-    t.index ["plan_id"], name: "index_plans_subscriptions_on_plan_id"
-  end
-
   create_table "products", force: :cascade do |t|
     t.string "learning_item_type"
     t.integer "learning_item_id"
@@ -932,8 +911,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_22_181457) do
   add_foreign_key "payment_links_products", "products"
   add_foreign_key "payment_transactions", "accounts"
   add_foreign_key "payment_transactions", "shops"
-  add_foreign_key "plans_subscriptions", "accounts"
-  add_foreign_key "plans_subscriptions", "plans"
   add_foreign_key "products", "authors"
   add_foreign_key "products_skills", "products"
   add_foreign_key "products_skills", "three_sixty_learning_skills", column: "skill_id"

@@ -73,12 +73,10 @@ class Account < ApplicationRecord
   has_many :payment_transactions, dependent: :destroy
   has_many :groups, class_name: ThreeSixtyLearning::Group.name, dependent: :destroy
   has_many :organizations, dependent: :destroy
-  has_many :plans_subscriptions, dependent: :destroy
   has_many :testimonials, dependent: :destroy
   has_many :frequently_asked_questions, dependent: :destroy
   has_many :app_options_subscriptions, dependent: :destroy
   has_many :app_options, through: :app_options_subscriptions
-  has_many :plans, through: :plans_subscriptions
   has_many :registrations, dependent: :destroy
   has_many :pages, dependent: :destroy
   has_many :editable_fields, dependent: :destroy
@@ -126,15 +124,6 @@ class Account < ApplicationRecord
 
   def account_owner_email
     account_owner.email
-  end
-
-  def change_plan(plan_name)
-    current = plans_subscriptions.active&.first
-    current.status = 'inactive'
-    new_plan = Plan.find_by(name: plan_name)
-    return unless new_plan
-
-    current.save if PlansSubscription.create!(plan_id: new_plan.id, account_id: id, status: 'active')
   end
 
   def base_account?

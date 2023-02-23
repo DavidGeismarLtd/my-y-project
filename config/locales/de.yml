@@ -81,11 +81,6 @@ de:
       show_resource: Zurück zu %{name}
     navigation:
       back_to_app: Zurück zum Katalog
-  register:
-    errors:
-      select_plan: Bitte wählen Sie einen Plan
-      stripe_creation: Ein Fehler ist aufgetreten und Ihr Stripe-Konto konnte nicht
-        erstellt werden. Bitte wenden Sie sich an den Kundensupport
   devise:
     collaborators_excluded: Mitarbeiterkonten haben keinen Zugriff auf die Einkaufsplattform, bitte gehen Sie zu unserer E-Learning-Plattform
     registration:

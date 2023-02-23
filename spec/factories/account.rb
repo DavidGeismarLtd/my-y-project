@@ -108,16 +108,6 @@ FactoryBot.define do
       end
     end
 
-    trait :with_active_premium_plan do
-      after(:create) do |account|
-        create(
-          :plans_subscription,
-          account:,
-          plan: create(:plan, :premium)
-        )
-      end
-    end
-
     trait :with_enterprise_features do
       after(:create) do |account|
         app_option = create(

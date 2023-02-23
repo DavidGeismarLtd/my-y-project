@@ -8,7 +8,7 @@
   require Rails.root.join('spec', 'factories', "#{resource}.rb")
 end
 
-class DemoAccountCreationService
+class DemoAccountCreationService < ApplicationService
   STAGING_STRIPE_ACCOUNT = {
     'id' => 'acct_1IsyEcKKjaxwtHS6',
     'type' => 'standard',
@@ -58,36 +58,44 @@ class DemoAccountCreationService
       'url' => '/v1/accounts/acct_1IsyEcKKjaxwtHS6/external_accounts', 'data' => [], 'object' => 'list', 'has_more' => false, 'total_count' => 0
     }
   }
+  attr_accessor :subdomain, :account_owner_email, :default_language, :lms_type, :enterprise_features
+
   include Rails.application.routes.url_helpers
-  def initialize(subdomain:, account_owner_email:, default_locale:, lms_type:)
-    @subdomain = subdomain
-    @account_owner_email = account_owner_email
-    @default_language = default_locale
-    @lms_type = lms_type
+  def initialize(subdomain:, account_owner_email:, default_locale:, lms_type:, enterprise_features:)
+    self.subdomain = subdomain
+    self.account_owner_email = account_owner_email
+    self.default_language = default_locale
+    self.lms_type = lms_type
+    self.enterprise_features = enterprise_features
   end
 
   def perform
     ActiveRecord::Base.transaction do
       @account = Account.new(
-        subdomain: @subdomain,
+        subdomain:,
         domain: ENV.fetch('APP_DOMAIN', nil),
-        email: @account_owner_email,
-        name: @subdomain,
-        human_name: @subdomain,
-        lms_type: @lms_type
+        email: account_owner_email,
+        name: subdomain,
+        human_name: subdomain,
+        lms_type:
       )
       @account.save!
-      create_plan_subscription
       create_account_dependencies
+      add_enterprise_features if enterprise_features
       seed_account
     end
   end
 
   private
 
+  def add_enterprise_features
+    enterprise_feature = AppOption.find_by_name('enterprise')
+    @account.create_app_option_subscriptions(app_option: enterprise_feature)
+  end
+
   def create_account_dependencies
     account_owner = AccountOwner.new(
-      email: @account_owner_email,
+      email: account_owner_email,
       account: @account
     )
     account_owner.save(validate: false)
@@ -115,12 +123,6 @@ class DemoAccountCreationService
     @account.update(status: 'deployed')
   end
 
-  def create_plan_subscription
-    @account.plans_subscriptions.create(
-      plan: Plan.find_by_name('premium')
-    )
-  end
-
   def seed_account
     create_billing_detail
     create_manager
@@ -134,7 +136,7 @@ class DemoAccountCreationService
 
   def create_manager
     m = Manager.new(
-      email: "davigeismar+#{@subdomain}@yunoo.io",
+      email: "davigeismar+#{subdomain}@yunoo.io",
       password: 'password',
       password_confirmation: 'password',
       account: @account

@@ -34,7 +34,6 @@ RSpec.describe ThreeSixtyLearning::Program, type: :model do
   let!(:account) do
     create(
       :account,
-      :with_active_premium_plan,
       :with_global_config,
       :with_shop
     )

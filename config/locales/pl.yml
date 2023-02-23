@@ -79,11 +79,6 @@ pl:
       show_resource: Powrót do %{name}
     navigation:
       back_to_app: Powrót do katalogu
-  register:
-    errors:
-      select_plan: Wybierz plan
-      stripe_creation: Wystąpił błąd i nie można utworzyć konta Stripe, skontaktuj
-        się z obsługą klienta
   devise:
     collaborators_excluded: Konta współpracowników nie mają dostępu do platformy zakupowej, przejdź do naszej platformy e-learningowej
     registration:

@@ -22,11 +22,6 @@ Rails.application.routes.draw do
       end
     end
     mount Sidekiq::Web, at: '/sidekiq'
-    namespace :register do
-      resources :accounts, only: %i[new create], path: ''
-    end
-
-    get 'subscriptions/success', to: 'plans_subscriptions#success_redirect'
   end
 
   draw(:admin)

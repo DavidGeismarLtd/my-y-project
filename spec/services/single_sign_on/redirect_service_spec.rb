@@ -7,13 +7,12 @@ describe SingleSignOn::RedirectService do
   let(:account) do
     create(
       :account,
-      :with_active_premium_plan,
       :with_global_config,
       :with_shop,
       subdomain: 'test-program'
     )
   end
-  let(:resource) { build(:user, account: account) }
+  let(:resource) { build(:user, account:) }
 
   subject do
     described_class.redirect_url(resource)

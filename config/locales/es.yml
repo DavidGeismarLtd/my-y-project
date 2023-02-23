@@ -81,11 +81,6 @@ es:
       show_resource: Volver a %{name}
     navigation:
       back_to_app: Volver al catalogo
-  register:
-    errors:
-      select_plan: Por favor seleccione un plan
-      stripe_creation: Se produjo un error y no se pudo crear su cuenta de stripe,
-        comuníquese con el servicio de atención al cliente
   devise:
     collaborators_excluded: Las cuentas de los colaboradores no tienen acceso a la plataforma de compras, por favor diríjase a nuestra plataforma de Elearning
     registration:

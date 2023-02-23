@@ -50,12 +50,10 @@ RSpec.describe Account, type: :model do
     it { should have_many(:payment_transactions).dependent(:destroy) }
     it { should have_many(:groups).dependent(:destroy) }
     it { should have_many(:organizations).dependent(:destroy) }
-    it { should have_many(:plans_subscriptions).dependent(:destroy) }
     it { should have_many(:testimonials).dependent(:destroy) }
     it { should have_many(:frequently_asked_questions).dependent(:destroy) }
     it { should have_many(:app_options_subscriptions).dependent(:destroy) }
     it { should have_many(:app_options) }
-    it { should have_many(:plans) }
     it { should have_many(:registrations).dependent(:destroy) }
     it { should have_many(:pages).dependent(:destroy) }
     it { should have_many(:editable_fields).dependent(:destroy) }

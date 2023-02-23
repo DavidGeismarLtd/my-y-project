@@ -75,10 +75,6 @@ fr:
   popup:
     confirm: Êtes vous sur ?
   user_not_authorized: Vous n'êtes pas autorisé à accéder à cette resource
-  register:
-    errors:
-      select_plan: 'Vous devez sélectionner un plan'
-      stripe_creation: "Une erreur s'est produite et votre compte stripe ne peut être créér. Merci de nous contacter pour régler le problème"
   devise:
     collaborators_excluded: Les comptes collaborateurs n'ont pas accès à la plateforme d'achat, veuillez vous rendre sur notre plateform d'Elearning
     registration:
