@@ -13,7 +13,7 @@ namespace :heroku do
     dnsimple_account_id = ENV['DNSIMPLE_ACCOUNT_ID']
 
     # Extract out "pr-<pull request ID>" from default name
-    pr_number = heroku_app_name.match(/.*(pr-\d+)/).captures.first
+    # pr_number = heroku_app_name.match(/.*(pr-\d+)/).captures.first
     subdomain = "*"
     type = { type: 'CNAME' }
 

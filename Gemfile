@@ -76,6 +76,7 @@ group :development, :test do
 end
 
 group :development do
+  gem 'database_consistency', require: false
   gem 'rails-erd', "~> 1.7.2"
   gem 'listen', '~> 3.7.1'
   gem 'web-console', '~> 4.2.0'

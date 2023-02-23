@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-module LearningManagementSystems
+module Lms
   module ThreeSixtyLearning
     # 360Learning api utilities
     module User

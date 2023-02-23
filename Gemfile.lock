@@ -164,6 +164,8 @@ GEM
       activerecord (>= 5.a)
       database_cleaner-core (~> 2.0.0)
     database_cleaner-core (2.0.1)
+    database_consistency (1.7.4)
+      activerecord (>= 3.2)
     date (3.3.3)
     debug_inspector (1.1.0)
     devise_invitable (2.0.7)
@@ -586,6 +588,7 @@ DEPENDENCIES
   cloudinary (~> 1.23.0)
   countries (~> 5.2.0)
   database_cleaner-active_record (~> 2.0.1)
+  database_consistency
   devise!
   devise_invitable (~> 2.0.6)
   devise_masquerade (~> 2.0.3)

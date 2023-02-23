@@ -1,7 +1,7 @@
 module LearningManagementSystems
   module ThreeSixtyLearning
-    class AddUserToGroupsService < ApplicationService
-      attr_accessor :user, :account, :groups
+    class AddCustomFieldsToUser < ApplicationService
+      attr_accessor :user, :account
 
       # returns user
       def initialize(user:)
