@@ -90,7 +90,7 @@ class DemoAccountCreationService < ApplicationService
 
   def add_enterprise_features
     enterprise_feature = AppOption.find_by_name('enterprise')
-    @account.create_app_option_subscriptions(app_option: enterprise_feature)
+    @account.app_options_subscriptions.create(app_option: enterprise_feature)
   end
 
   def create_account_dependencies
