@@ -36,5 +36,10 @@ module Moodle
     def sessionable?
       false
     end
+
+    # TODO: extract in concern for all productable ?
+    def default_lms_image
+      {}
+    end
   end
 end

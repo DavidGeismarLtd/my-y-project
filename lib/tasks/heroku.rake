@@ -21,7 +21,11 @@ namespace :heroku do
 
     # Configure Custom Domain in Heroku
     hostname = [subdomain, yunoo_domain].join('.')
-    heroku_client.domain.create(heroku_app_name, hostname: hostname, sni_endpoint: nil)
+    sni_endpoint = heroku_client.sni_endpoint.create(heroku_app_name, {
+      certificate_chain: ENV['SSL_CERTIFICATE_PUBLIC_KEY'],
+      private_key: ENV['SSL_CERTIFICATE_PRIVATE_KEY']
+    })
+    heroku_client.domain.create(heroku_app_name, hostname: hostname, sni_endpoint: sni_endpoint["id"])
     heroku_domain = heroku_client.domain.info(heroku_app_name, hostname)["cname"]
 
 
