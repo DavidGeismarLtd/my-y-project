@@ -22,7 +22,7 @@ class ApplicationFeeRefundService < ApplicationService
   def partial_refund_application_fee!
     ApplicationFeeRefund.create!(
       stripe_data: stripe_application_fee_refund,
-      payment_transaction: payment_transaction
+      payment_transaction:
     )
   end
 
@@ -30,18 +30,8 @@ class ApplicationFeeRefundService < ApplicationService
     @stripe_application_fee_refund ||= Stripe::ApplicationFee.create_refund(
       stripe_application_fee_id,
       stripe_application_fee_refund_params,
-      stripe_connected_account_header
+      stripe_headers(account:, checkout_session: payment_transaction.stripe_checkout_session)
     )
-  end
-
-  def stripe_connected_account_header
-    {
-      api_key: stripe_platform_secret_key(account, payment_mode)
-    }
-  end
-
-  def payment_mode
-    @payment_mode ||= payment_transaction.stripe_checkout_session['id'].starts_with?('cs_test') ? 'test' : 'live'
   end
 
   def stripe_application_fee_refund_params

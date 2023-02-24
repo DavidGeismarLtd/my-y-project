@@ -33,10 +33,7 @@ module Organizations
     def create_stripe_checkout_session!
       Stripe::Checkout::Session.create(
         stripe_params,
-        {
-          stripe_account: account.stripe_account['id'],
-          api_key: stripe_platform_secret_key(account)
-        }
+        stripe_headers(account:)
       )
     end
 
@@ -49,18 +46,18 @@ module Organizations
         },
         billing_address_collection: 'required',
         payment_method_types: ['card'],
-        line_items: line_items,
+        line_items:,
         mode: 'payment',
         success_url: thank_you_url(host: account.app_host),
         cancel_url: organization_url(organization_id,
                                      host: account.app_host),
         locale: account.default_locale,
         submit_type: 'pay',
-        payment_intent_data: payment_intent_data,
+        payment_intent_data:,
         tax_id_collection: {
           enabled: true
         },
-        metadata: metadata
+        metadata:
       }
     end
 
@@ -69,7 +66,7 @@ module Organizations
         user_id: user.id,
         account_id: account.id,
         kind: 'budget_addition',
-        organization_id: organization_id,
+        organization_id:,
         requested_budget: requested_budget.to_i * 100
       }
     end
@@ -86,7 +83,7 @@ module Organizations
     def line_items
       [
         {
-          price_data: price_data,
+          price_data:,
           quantity: 1
         }
       ]
@@ -95,7 +92,7 @@ module Organizations
     def price_data
       {
         currency: account.shop.currency,
-        product_data: product_data,
+        product_data:,
         unit_amount: requested_budget.to_i * 100
       }
     end

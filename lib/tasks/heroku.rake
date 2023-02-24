@@ -4,7 +4,6 @@ namespace :heroku do
     require 'dnsimple'
     require 'platform-api'
     puts 'starting postdeploy script'
-
     yunoo_domain = 'yunoo-review-apps.shop'.freeze
 
     # Environment variables are provided when specified in app.json

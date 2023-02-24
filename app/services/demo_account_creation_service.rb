@@ -10,92 +10,16 @@
 end
 
 class DemoAccountCreationService < ApplicationService
-  STRIPE_ACCOUNT = {
-    id: 'acct_1Lc8s1AR2BXLFdw0',
-    object: 'account',
-    capabilities: {
-      afterpay_clearpay_payments: 'active',
-      bacs_debit_payments: 'active',
-      bancontact_payments: 'active',
-      card_payments: 'active',
-      cartes_bancaires_payments: 'pending',
-      eps_payments: 'active',
-      giropay_payments: 'active',
-      ideal_payments: 'active',
-      link_payments: 'active',
-      p24_payments: 'active',
-      sepa_debit_payments: 'active',
-      sofort_payments: 'active',
-      transfers: 'active'
-    },
-    charges_enabled: true,
-    country: 'GB',
-    default_currency: 'gbp',
-    details_submitted: true,
-    future_requirements: {
-      alternatives: [],
-      current_deadline: nil,
-      currently_due: [],
-      disabled_reason: nil,
-      errors: [],
-      eventually_due: [],
-      past_due: [],
-      pending_verification: []
-    },
-    payouts_enabled: true,
-    requirements: {
-      alternatives: [],
-      current_deadline: nil,
-      currently_due: [],
-      disabled_reason: nil,
-      errors: [],
-      eventually_due: [],
-      past_due: [],
-      pending_verification: []
-    },
-    settings: {
-      bacs_debit_payments: {
-        display_name: 'Stripe'
-      },
-      branding: {
-        icon: nil,
-        logo: nil,
-        primary_color: nil,
-        secondary_color: nil
-      },
-      card_issuing: {
-        tos_acceptance: {
-          date: nil,
-          ip: nil
-        }
-      },
-      card_payments: {
-        statement_descriptor_prefix: 'YUNOOLIVED',
-        statement_descriptor_prefix_kana: nil,
-        statement_descriptor_prefix_kanji: nil
-      },
-      dashboard: {
-        display_name: 'yunoo.io',
-        timezone: 'Etc/UTC'
-      },
-      payments: {
-        statement_descriptor: 'YUNOO LIVEMODE DEV',
-        statement_descriptor_kana: nil,
-        statement_descriptor_kanji: nil
-      },
-      sepa_debit_payments: {}
-    },
-    type: 'standard'
-  }
-  attr_accessor :subdomain, :account_owner_email, :default_language, :lms_type, :enterprise_features
+  attr_accessor :subdomain, :account_owner_email, :default_language, :lms_type, :enterprise_features, :mode
 
   include Rails.application.routes.url_helpers
-  def initialize(subdomain:, account_owner_email:, default_locale:, lms_type:, enterprise_features:)
+  def initialize(subdomain:, account_owner_email:, default_locale:, lms_type:, enterprise_features:, mode: 'test')
     self.subdomain = subdomain
     self.account_owner_email = account_owner_email
     self.default_language = default_locale
     self.lms_type = lms_type
     self.enterprise_features = enterprise_features
+    self.mode = mode
   end
 
   def call
@@ -136,7 +60,7 @@ class DemoAccountCreationService < ApplicationService
       moodle_api_key: ENV.fetch('DEMO_MOODLE_API_KEY', nil),
       moodle_lms_base_url: ENV.fetch('DEMO_MOODLE_LMS_BASE_URL', nil),
       lms_base_url: ENV.fetch('DEMO_LMS_BASE_URL', nil),
-      stripe_account: STRIPE_ACCOUNT,
+      stripe_account: { id: stripe_account_id },
       default_locale: @default_language
     )
     GlobalConfigsLanguage.create(
@@ -150,6 +74,12 @@ class DemoAccountCreationService < ApplicationService
     @account.create_page_and_fields
     @account.account_owner.invite!
     @account.update(status: 'deployed')
+  end
+
+  def stripe_account_id
+    return ENV.fetch('DEMO_LIVE_CLIENT_STRIPE_ACCOUNT_ID') if mode == 'live'
+
+    ENV.fetch('DEMO_TEST_CLIENT_STRIPE_ACCOUNT_ID')
   end
 
   def seed_account

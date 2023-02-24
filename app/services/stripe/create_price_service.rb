@@ -24,10 +24,7 @@ module Stripe
     def create_stripe_price(mode)
       stripe_price = Stripe::Price.create(
         stripe_price_params(mode),
-        {
-          stripe_account: account.stripe_account['id'],
-          api_key: stripe_platform_secret_key(account, mode)
-        }
+        stripe_headers(account:, requested_mode: mode)
       )
       product.update_column("stripe_#{mode}_price_id", stripe_price.id)
     end
@@ -40,10 +37,10 @@ module Stripe
 
     def base_stripe_price_params(mode)
       {
-        unit_amount: unit_amount,
+        unit_amount:,
         currency: account.shop.currency,
         product: product.send("stripe_#{mode}_product_id"),
-        tax_behavior: tax_behavior
+        tax_behavior:
       }
     end
 

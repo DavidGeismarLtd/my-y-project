@@ -36,17 +36,17 @@ module Stripe
 
     def create_training_budget_transaction!
       TrainingBudgetTransaction.create!(
-        account: account,
-        organization_id: organization_id,
-        payment_transaction: payment_transaction,
+        account:,
+        organization_id:,
+        payment_transaction:,
         total_cents: requested_budget
       )
     end
 
     def fulfill_order!
       OrderFulfillment.call(
-        payment_transaction: payment_transaction,
-        user: user
+        payment_transaction:,
+        user:
       )
     end
 
@@ -103,10 +103,7 @@ module Stripe
       Rails.logger.info '-------------------------------------------------------------'
       @expanded_checkout_session ||= Stripe::Checkout::Session.retrieve(
         checkout_session_params,
-        {
-          stripe_account: account.stripe_account['id'],
-          api_key: stripe_platform_secret_key(account, payment_mode)
-        }
+        stripe_headers(account:, checkout_session:)
       )
     end
 
@@ -115,10 +112,6 @@ module Stripe
         id: checkout_session.id,
         expand: STRIPE_CHECKOUT_SESSION_EXPANDABLE_ITEMS
       }
-    end
-
-    def payment_mode
-      @payment_mode ||= checkout_session.id.starts_with?('cs_test') ? 'test' : 'live'
     end
   end
 end

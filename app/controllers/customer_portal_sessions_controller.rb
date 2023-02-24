@@ -1,18 +1,24 @@
 class CustomerPortalSessionsController < ApplicationController
   include StripeSupport
   def create
-    portal_session = Stripe::BillingPortal::Session.create({
-                                                             customer: stripe_customer_id,
-                                                             return_url: profile_url
-                                                           },
-                                                           {
-                                                             stripe_account: current_user.account.stripe_account['id'],
-                                                             api_key: stripe_platform_secret_key(current_user.account)
-                                                           })
-    redirect_to portal_session.url, allow_other_host: true
+    redirect_to stripe_portal_session.url, allow_other_host: true
   end
 
   private
+
+  def stripe_portal_session
+    Stripe::BillingPortal::Session.create(
+      stripe_billing_portals_params,
+      stripe_headers(account: current_user.account)
+    )
+  end
+
+  def stripe_billing_portals_params
+    {
+      customer: stripe_customer_id,
+      return_url: profile_url
+    }
+  end
 
   def stripe_customer_id
     return current_user.stripe_live_id if current_user.stripe_live_id

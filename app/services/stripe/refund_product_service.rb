@@ -35,11 +35,11 @@ module Stripe
     def create_refund_with_stripe!
       @refund ||= ::Refund.create!(
         account: user.account,
-        user: user,
-        product: product,
-        learning_item: learning_item,
-        payment_transaction: payment_transaction,
-        stripe_refund: stripe_refund
+        user:,
+        product:,
+        learning_item:,
+        payment_transaction:,
+        stripe_refund:
       )
     end
 
@@ -54,7 +54,7 @@ module Stripe
       Stripe::Refund.create({
                               payment_intent: stripe_payment_intent_id
                             },
-                            { stripe_account: account.stripe_account['id'] })
+                            stripe_headers(account:))
     end
   end
 end

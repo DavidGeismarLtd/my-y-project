@@ -152,7 +152,19 @@ class Account < ApplicationRecord
     LearningManagementSystems.lms_type.classify.constantize
   end
 
-  def active_plan
+  def stripe_platform_test_secret_key?
+    return true if stripe_account_mode_test?
+
+    stripe_payment_mode_test?
+  end
+
+  def stripe_platform_live_secret_key?
+    return false if stripe_account_mode_test?
+
+    stripe_payment_mode_live?
+  end
+
+   def active_plan
     plans_subscriptions.active&.first&.plan
   end
 
@@ -161,4 +173,5 @@ class Account < ApplicationRecord
   def reset_cache
     Rails.cache.delete_matched("*accounts/#{id}*")
   end
+
 end

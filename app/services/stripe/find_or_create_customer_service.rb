@@ -43,14 +43,14 @@ module Stripe
     def create_stripe_customer
       Stripe::Customer.create(
         stripe_customer_params,
-        stripe_account_header
+        stripe_headers(account:, requested_mode: stripe_mode)
       )
     end
 
     def retrieve_stripe_customer
       Stripe::Customer.retrieve(
         user.send("stripe_#{stripe_mode}_id"),
-        stripe_account_header
+        stripe_headers(account:, requested_mode: stripe_mode)
       )
     end
 
@@ -58,16 +58,6 @@ module Stripe
       {
         email: user.email,
         name: user.full_name
-      }
-    end
-
-    def stripe_account_header
-      {
-        stripe_account: account.stripe_account['id'],
-        api_key: stripe_platform_secret_key(
-          user.account,
-          stripe_mode
-        )
       }
     end
   end

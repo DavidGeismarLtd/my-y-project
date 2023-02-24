@@ -1,5 +1,4 @@
 module StripeProductSupport
-  include StripeSupport
   extend ActiveSupport::Concern
   included do
     attr_accessor :skip_sync_stripe

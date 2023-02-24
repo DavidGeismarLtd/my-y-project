@@ -51,10 +51,7 @@ namespace :invoices do
               line_items.data.discounts
             ]
           },
-          {
-            stripe_account: account.stripe_account['id'],
-            api_key: stripe_platform_secret_key(account, mode)
-          }
+          stripe_headers(account:, requested_mode: mode)
         )
         rescue Stripe::InvalidRequestError => e
           @failed_pts.push(pt.id)

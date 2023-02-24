@@ -36,10 +36,7 @@ module Stripe
     def create_stripe_product(mode)
       stripe_product = Stripe::Product.create(
         stripe_product_params,
-        {
-          stripe_account: account.stripe_account['id'],
-          api_key: stripe_platform_secret_key(account, mode)
-        }
+        stripe_headers(account:, requested_mode: mode)
       )
       product.update_column("stripe_#{mode}_product_id", stripe_product.id)
     end
@@ -48,10 +45,7 @@ module Stripe
       Stripe::Product.update(
         product.send("stripe_#{mode}_product_id"),
         stripe_product_params,
-        {
-          stripe_account: account.stripe_account['id'],
-          api_key: stripe_platform_secret_key(account, mode)
-        }
+        stripe_headers(account:, requested_mode: mode)
       )
     end
 

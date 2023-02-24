@@ -1,7 +1,5 @@
 module CheckoutSupport
   extend ActiveSupport::Concern
-  include StripeSupport
-
   def on_error_path
     return cart_path(I18n.locale) if params[:controller] == 'cart_checkouts'
 
@@ -38,9 +36,9 @@ module CheckoutSupport
   def checkout
     @checkout ||= CheckoutService.new(
       user: current_user,
-      checkout_type: checkout_type,
+      checkout_type:,
       shop: current_shop,
-      session: session
+      session:
     )
   end
 
