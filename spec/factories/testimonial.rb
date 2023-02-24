@@ -2,9 +2,9 @@ FactoryBot.define do
   factory :testimonial do
     association :account
     sequence(:human_id) { |n| "testimonial_#{n}" }
-    content { FFaker::Quote.matz[0..195] }
+    content { FFaker::Lorem.sentences(1).join }
     learner_full_name { FFaker::Name.name[0..20] }
-    learner_title { FFaker::Company.profession[0..40] }
+    learner_title { FFaker::Lorem.words(3).join }
     # image { FFaker::Avatar.image }
   end
 end

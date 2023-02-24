@@ -1,4 +1,5 @@
 %w[
+  author
   testimonial
   frequently_asked_question
   billing_detail
@@ -9,54 +10,82 @@
 end
 
 class DemoAccountCreationService < ApplicationService
-  STAGING_STRIPE_ACCOUNT = {
-    'id' => 'acct_1IsyEcKKjaxwtHS6',
-    'type' => 'standard',
-    'email' => 'dageismar+test-stripe-staging-7@gmail.com',
-    'object' => 'account',
-    'country' => 'FR',
-    'created' => 1_621_464_686,
-    'metadata' => {},
-    'settings' => {
-      'payouts' => {
-        'schedule' => {
-          'interval' => 'daily', 'delay_days' => 7
-        }, 'statement_descriptor' => nil, 'debit_negative_balances' => true
-      }, 'branding' => {
-        'icon' => nil, 'logo' => nil, 'primary_color' => nil, 'secondary_color' => nil
-      }, 'payments' => {
-        'statement_descriptor' => nil, 'statement_descriptor_kana' => nil, 'statement_descriptor_kanji' => nil
-      }, 'dashboard' => {
-        'timezone' => 'Etc/UTC', 'display_name' => nil
-      }, 'card_issuing' => {
-        'tos_acceptance' => {
-          'ip' => nil, 'date' => nil
+  STRIPE_ACCOUNT = {
+    id: 'acct_1Lc8s1AR2BXLFdw0',
+    object: 'account',
+    capabilities: {
+      afterpay_clearpay_payments: 'active',
+      bacs_debit_payments: 'active',
+      bancontact_payments: 'active',
+      card_payments: 'active',
+      cartes_bancaires_payments: 'pending',
+      eps_payments: 'active',
+      giropay_payments: 'active',
+      ideal_payments: 'active',
+      link_payments: 'active',
+      p24_payments: 'active',
+      sepa_debit_payments: 'active',
+      sofort_payments: 'active',
+      transfers: 'active'
+    },
+    charges_enabled: true,
+    country: 'GB',
+    default_currency: 'gbp',
+    details_submitted: true,
+    future_requirements: {
+      alternatives: [],
+      current_deadline: nil,
+      currently_due: [],
+      disabled_reason: nil,
+      errors: [],
+      eventually_due: [],
+      past_due: [],
+      pending_verification: []
+    },
+    payouts_enabled: true,
+    requirements: {
+      alternatives: [],
+      current_deadline: nil,
+      currently_due: [],
+      disabled_reason: nil,
+      errors: [],
+      eventually_due: [],
+      past_due: [],
+      pending_verification: []
+    },
+    settings: {
+      bacs_debit_payments: {
+        display_name: 'Stripe'
+      },
+      branding: {
+        icon: nil,
+        logo: nil,
+        primary_color: nil,
+        secondary_color: nil
+      },
+      card_issuing: {
+        tos_acceptance: {
+          date: nil,
+          ip: nil
         }
-      }, 'card_payments' => {
-        'decline_on' => {
-          'avs_failure' => false, 'cvc_failure' => true
-        }, 'statement_descriptor_prefix' => nil
-      }, 'bacs_debit_payments' => {}, 'sepa_debit_payments' => {}
+      },
+      card_payments: {
+        statement_descriptor_prefix: 'YUNOOLIVED',
+        statement_descriptor_prefix_kana: nil,
+        statement_descriptor_prefix_kanji: nil
+      },
+      dashboard: {
+        display_name: 'yunoo.io',
+        timezone: 'Etc/UTC'
+      },
+      payments: {
+        statement_descriptor: 'YUNOO LIVEMODE DEV',
+        statement_descriptor_kana: nil,
+        statement_descriptor_kanji: nil
+      },
+      sepa_debit_payments: {}
     },
-    'capabilities' => {},
-    'requirements' => {
-      'errors' => [], 'past_due' => ['external_account', 'tos_acceptance.date',
-                                     'tos_acceptance.ip'], 'currently_due' => ['business_profile.product_description', 'business_profile.support_phone', 'business_profile.url', 'email', 'external_account', 'tos_acceptance.date', 'tos_acceptance.ip'], 'eventually_due' => ['business_profile.product_description', 'business_profile.support_phone', 'business_profile.url', 'email', 'external_account', 'tos_acceptance.date', 'tos_acceptance.ip'], 'disabled_reason' => 'requirements.past_due', 'current_deadline' => nil, 'pending_verification' => []
-    },
-    'business_type' => nil,
-    'tos_acceptance' => {
-      'ip' => nil, 'date' => nil, 'user_agent' => nil
-    },
-    'charges_enabled' => false,
-    'payouts_enabled' => false,
-    'business_profile' => {
-      'mcc' => nil, 'url' => nil, 'name' => nil, 'support_url' => nil, 'support_email' => nil, 'support_phone' => nil, 'support_address' => nil, 'product_description' => nil
-    },
-    'default_currency' => 'eur',
-    'details_submitted' => false,
-    'external_accounts' => {
-      'url' => '/v1/accounts/acct_1IsyEcKKjaxwtHS6/external_accounts', 'data' => [], 'object' => 'list', 'has_more' => false, 'total_count' => 0
-    }
+    type: 'standard'
   }
   attr_accessor :subdomain, :account_owner_email, :default_language, :lms_type, :enterprise_features
 
@@ -107,7 +136,7 @@ class DemoAccountCreationService < ApplicationService
       moodle_api_key: ENV.fetch('DEMO_MOODLE_API_KEY', nil),
       moodle_lms_base_url: ENV.fetch('DEMO_MOODLE_LMS_BASE_URL', nil),
       lms_base_url: ENV.fetch('DEMO_LMS_BASE_URL', nil),
-      stripe_account: STAGING_STRIPE_ACCOUNT,
+      stripe_account: STRIPE_ACCOUNT,
       default_locale: @default_language
     )
     GlobalConfigsLanguage.create(
@@ -202,8 +231,12 @@ class DemoAccountCreationService < ApplicationService
         3,
         {
           account: @account,
-          learning_item: @account.programs.first,
-          publication_status: 'published'
+          learning_item: @account.moodle_courses.first,
+          publication_status: 'published',
+          stripe_live_product_id: nil,
+          stripe_test_product_id: nil,
+          stripe_test_price_id: nil,
+          stripe_live_price_id: nil
         }
       )
     end

@@ -1,7 +1,6 @@
 FactoryBot.define do
   factory :argument do
     association :account
-    description { FFaker::Lorem.sentences(4).join }
-    icon { Argument::ICONS.values.first }
+    description { FFaker::Lorem.words(3).join }
   end
 end

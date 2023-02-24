@@ -56,22 +56,23 @@ class Account < ApplicationRecord
   has_one :billing_detail, dependent: :destroy
   has_many :categories
   has_many :products, dependent: :destroy
-  has_many :paths, class_name: ThreeSixtyLearning::Path.name, dependent: :destroy
-  has_many :path_sessions, class_name: ThreeSixtyLearning::PathSession.name, dependent: :destroy
-  has_many :programs, class_name: ThreeSixtyLearning::Program.name, class_name: ThreeSixtyLearning::Program.name,
-                      dependent: :destroy
-  has_many :courses, class_name: ThreeSixtyLearning::Course.name, dependent: :destroy
   has_many :invoices, dependent: :destroy
-  has_many :custom_fields, class_name: ThreeSixtyLearning::CustomField.name, dependent: :destroy
   has_many :authors, dependent: :destroy
-  has_many :skills, class_name: ThreeSixtyLearning::Skill.name, dependent: :destroy
+  has_many :moodle_courses, class_name: Moodle::Course.name, dependent: :destroy
+  has_many :three_sixty_learning_courses, class_name: ThreeSixtyLearning::Course.name, dependent: :destroy
+  has_many :three_sixty_learningskills, class_name: ThreeSixtyLearning::Skill.name, dependent: :destroy
+  has_many :three_sixty_learning_sessions, class_name: ThreeSixtyLearning::Session.name, dependent: :destroy
+  has_many :three_sixty_learning_group_items, class_name: ThreeSixtyLearning::GroupItem.name, dependent: :destroy
+  has_many :three_sixty_learning_groups, class_name: ThreeSixtyLearning::Group.name, dependent: :destroy
+  has_many :three_sixty_learning_custom_fields, class_name: ThreeSixtyLearning::CustomField.name, dependent: :destroy
+  has_many :three_sixty_learning_paths, class_name: ThreeSixtyLearning::Path.name, dependent: :destroy
+  has_many :three_sixty_learning_path_sessions, class_name: ThreeSixtyLearning::PathSession.name, dependent: :destroy
+  has_many :three_sixty_learning_programs, class_name: ThreeSixtyLearning::Program.name, class_name: ThreeSixtyLearning::Program.name,
+                                           dependent: :destroy
   has_many :arguments, dependent: :destroy
-  has_many :sessions, class_name: ThreeSixtyLearning::Session.name, dependent: :destroy
-  has_many :group_items, class_name: ThreeSixtyLearning::GroupItem.name, dependent: :destroy
   has_many :stripe_events, dependent: :destroy
   has_many :organization_credits, dependent: :destroy
   has_many :payment_transactions, dependent: :destroy
-  has_many :groups, class_name: ThreeSixtyLearning::Group.name, dependent: :destroy
   has_many :organizations, dependent: :destroy
   has_many :testimonials, dependent: :destroy
   has_many :frequently_asked_questions, dependent: :destroy
