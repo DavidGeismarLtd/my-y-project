@@ -10,16 +10,15 @@
 end
 
 class DemoAccountCreationService < ApplicationService
-  attr_accessor :subdomain, :account_owner_email, :default_language, :lms_type, :enterprise_features, :mode
+  attr_accessor :subdomain, :account_owner_email, :default_language, :lms_type, :enterprise_features
 
   include Rails.application.routes.url_helpers
-  def initialize(subdomain:, account_owner_email:, default_locale:, lms_type:, enterprise_features:, mode: 'test')
+  def initialize(subdomain:, account_owner_email:, default_locale:, lms_type:, enterprise_features:)
     self.subdomain = subdomain
     self.account_owner_email = account_owner_email
     self.default_language = default_locale
     self.lms_type = lms_type
     self.enterprise_features = enterprise_features
-    self.mode = mode
   end
 
   def call
@@ -77,10 +76,14 @@ class DemoAccountCreationService < ApplicationService
   end
 
   def stripe_account_id
-    return ENV.fetch('DEMO_LIVE_CLIENT_STRIPE_ACCOUNT_ID') if mode == 'live'
+    return ENV.fetch('DEMO_LIVE_PROD_CLIENT_STRIPE_ACCOUNT_ID') if Rails.env.production?
 
-    ENV.fetch('DEMO_TEST_CLIENT_STRIPE_ACCOUNT_ID')
+    ENV.fetch('DEMO_LIVE_STAGING_CLIENT_STRIPE_ACCOUNT_ID')
   end
+
+  # def non_prod_env?
+  #   Rails.env.development? || Rails.env.staging? || Rails.env.preview?
+  # end
 
   def seed_account
     create_billing_detail

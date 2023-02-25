@@ -199,6 +199,7 @@ ALL account are created as LIVE ACCOUNT except
 - 360Learning connected standard stripe account for production demo platform which is a test account and is connected to the YUNOO stripe platform account
 - yunoo-dev-livemode  which is a test connected standard account connected to YUNOO-STAGING platform stripe account
 - All Yunoo accounts on staging are connected to stripe platform account YUNOO-STAGING and they all are linked to the stripe connected account Connected-account-staging
+- In development/stagin/preview apps we connect all accounts to the staging platform stripe account and the demo client live stripe staging account
 
 # OTHER
 
