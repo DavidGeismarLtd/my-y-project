@@ -136,8 +136,13 @@ class Account < ApplicationRecord
   end
 
   def sso_active?
-    global_config.learning_sso_secret.present? &&
-      global_config.lms_base_url.present?
+    case current_tennt.lms_type
+    when 'moodle'
+      false
+    when 'three_sixty_learning'
+      global_config.learning_sso_secret.present? &&
+        global_config.lms_base_url.present?
+    end
   end
 
   def add_enterprise_option
