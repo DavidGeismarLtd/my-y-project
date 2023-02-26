@@ -78,9 +78,7 @@ namespace :accounts do
     )
     Shop.create(
       account_id: main_account.id,
-      locale: 'fr',
       currency: 'EUR',
-      default: true
     )
     main_account.save
     main_account.create_page_and_fields
