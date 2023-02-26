@@ -92,7 +92,7 @@ module Stripe
     def call
       Stripe::Checkout::Session.create(
         stripe_checkout_session_params,
-        stripe_headers(account:, requested_payment_mode: stripe_payment_mode)
+        stripe_headers(account:, requested_mode: stripe_payment_mode)
       )
     end
 
