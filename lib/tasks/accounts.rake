@@ -87,14 +87,13 @@ namespace :accounts do
   end
 
   # bundle exec rake accounts:create_demo_account
-  task :create_demo_account, %i[subdomain account_owner_email default_locale lms_type enterprise_features mode] => [:environment] do |_task, args|
+  task :create_demo_account, %i[subdomain account_owner_email default_locale lms_type enterprise_features] => [:environment] do |_task, args|
     DemoAccountCreationService.call(
       subdomain: args[:subdomain],
       account_owner_email: args[:account_owner_email],
       default_locale: args[:default_language],
       lms_type: args[:lms_type],
-      enterprise_features: args[:enterprise_features] == 'true',
-      mode: args[:mode] || 'test'
+      enterprise_features: args[:enterprise_features] == 'true'
     )
   end
 
