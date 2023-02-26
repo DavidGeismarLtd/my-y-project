@@ -10,13 +10,13 @@
 end
 
 class DemoAccountCreationService < ApplicationService
-  attr_accessor :subdomain, :account_owner_email, :default_language, :lms_type, :enterprise_features
+  attr_accessor :subdomain, :account_owner_email, :default_locale, :lms_type, :enterprise_features
 
   include Rails.application.routes.url_helpers
   def initialize(subdomain:, account_owner_email:, default_locale:, lms_type:, enterprise_features:)
     self.subdomain = subdomain
     self.account_owner_email = account_owner_email
-    self.default_language = default_locale
+    self.default_locale = default_locale
     self.lms_type = lms_type
     self.enterprise_features = enterprise_features
   end
@@ -60,10 +60,10 @@ class DemoAccountCreationService < ApplicationService
       moodle_lms_base_url: ENV.fetch('DEMO_MOODLE_LMS_BASE_URL', nil),
       lms_base_url: ENV.fetch('DEMO_LMS_BASE_URL', nil),
       stripe_account: { id: stripe_account_id },
-      default_locale: @default_language
+      default_locale:
     )
     GlobalConfigsLanguage.create(
-      language: Language.find_by(code: @default_language),
+      language: Language.find_by(code: default_locale),
       global_config: @account.global_config
     )
     @account.create_app_style

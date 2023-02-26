@@ -67,7 +67,7 @@ class Account < ApplicationRecord
   has_many :three_sixty_learning_custom_fields, class_name: ThreeSixtyLearning::CustomField.name, dependent: :destroy
   has_many :three_sixty_learning_paths, class_name: ThreeSixtyLearning::Path.name, dependent: :destroy
   has_many :three_sixty_learning_path_sessions, class_name: ThreeSixtyLearning::PathSession.name, dependent: :destroy
-  has_many :three_sixty_learning_programs, class_name: ThreeSixtyLearning::Program.name, class_name: ThreeSixtyLearning::Program.name,
+  has_many :three_sixty_learning_programs, class_name: ThreeSixtyLearning::Program.name,
                                            dependent: :destroy
   has_many :arguments, dependent: :destroy
   has_many :stripe_events, dependent: :destroy

@@ -24,6 +24,8 @@ module Stripe
     end
 
     def webhook_env_var
+      # here it doesnt matter if the payment is in test mode
+      # the only thing that matter is if the account is test or not
       @webhook_env_var ||= account.stripe_account_mode_live? ? 'STRIPE_WEBHOOK_LIVE_SECRET' : 'STRIPE_WEBHOOK_TEST_SECRET'
     end
   end
