@@ -136,7 +136,7 @@ class Account < ApplicationRecord
   end
 
   def sso_active?
-    case current_tenant.lms_type
+    case lms_type
     when 'moodle'
       false
     when 'three_sixty_learning'
