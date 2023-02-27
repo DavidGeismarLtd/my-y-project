@@ -28,7 +28,7 @@ RSpec.describe OrderFulfillment do
     before do
       allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
       allow(InvoiceCreationJob).to receive(:perform_later).and_return(nil)
-      allow(IndividualLearners::CreateAndRegisterCustomerToLearningItemsService).to receive(:call).and_return(nil)
+      allow(IndividualLearners::CreateAndRegisterLearnerToLearningItemsService).to receive(:call).and_return(nil)
     end
 
     context 'Automatic invoicing is not activated' do
@@ -59,18 +59,23 @@ RSpec.describe OrderFulfillment do
       end
     end
 
+    context 'when total discount is positive and an application fee has been taken' do
+      it 'should refund part of the application fee' do
+        pending
+      end
+    end
     context 'any time' do
       let(:send_invoice_after_checkout) { false }
       before do
         billing_detail
       end
-      it 'should call IndividualLearners::CreateAndRegisterCustomerToLearningItemsService' do
-        expect(IndividualLearners::CreateAndRegisterCustomerToLearningItemsService).to receive(:call).with({
-                                                                                                             customer: user,
-                                                                                                             products_learning_items: kind_of(Array),
-                                                                                                             locale: 'en',
-                                                                                                             payment_transaction:
-                                                                                                           })
+      it 'should call IndividualLearners::CreateAndRegisterLearnerToLearningItemsService' do
+        expect(IndividualLearners::CreateAndRegisterLearnerToLearningItemsService).to receive(:call).with({
+                                                                                                            customer: user,
+                                                                                                            products_learning_items: kind_of(Array),
+                                                                                                            locale: 'en',
+                                                                                                            payment_transaction:
+                                                                                                          })
         OrderFulfillment.call(payment_transaction:, user:)
       end
     end

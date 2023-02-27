@@ -1,7 +1,7 @@
 require 'rails_helper'
 require_relative 'shared_context'
 
-RSpec.describe LearningManagementSystems::ThreeSixtyLearning::RegisterCustomerToLearningItemService do
+RSpec.describe LearningManagementSystems::ThreeSixtyLearning::RegisterLearnerToLearningItemService do
   include_context 'lms_item_registration_shared_context'
   describe '.call' do
     context 'with paid subscription' do
@@ -11,7 +11,7 @@ RSpec.describe LearningManagementSystems::ThreeSixtyLearning::RegisterCustomerTo
           :payment_transaction,
           account:,
           stripe_event:,
-          user: customer,
+          user: learner,
           shop:,
           stripe_checkout_session: {
             subscription: 'stripe_subscription_id'
@@ -20,7 +20,7 @@ RSpec.describe LearningManagementSystems::ThreeSixtyLearning::RegisterCustomerTo
       end
       it 'creates a new registration with a payment transaction and a stripe_subscription_id' do
         subject
-        expect(Registration.last.user.id).to eq(customer.id)
+        expect(Registration.last.user.id).to eq(learner.id)
         expect(Registration.last.group.id).to eq(learning_item.id)
         expect(Registration.last.stripe_subscription_id).to eq('stripe_subscription_id')
         expect(Registration.last.payment_transaction.id).to eq(payment_transaction.id)

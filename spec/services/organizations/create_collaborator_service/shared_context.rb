@@ -1,10 +1,11 @@
 RSpec.shared_context 'create_collaborator_context', shared_context: :metadata do
-  let(:account) { create(:account, :with_global_config) }
+  let(:lms_type) { 'three_sixty_learning' }
+  let(:account) { create(:account, :with_global_config, lms_type:) }
   let(:organization) do
     create(
       :organization,
-      create_collaborator_on_lms_from_import: create_collaborator_on_lms_from_import,
-      account: account
+      create_collaborator_on_lms_from_import:,
+      account:
     )
   end
   let(:raw_data) do
@@ -27,8 +28,8 @@ RSpec.shared_context 'create_collaborator_context', shared_context: :metadata do
 
   def mock_register_collaborator_service
     allow(IndividualLearners::RegisterCollaboratorToLearningItemService).to receive(:call).with(
-      product_learning_items: product_learning_items,
-      payment_transaction_id: payment_transaction_id
+      product_learning_items:,
+      payment_transaction_id:
     ).and_return(nil)
   end
 end

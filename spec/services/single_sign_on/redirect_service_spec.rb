@@ -3,30 +3,46 @@
 require 'rails_helper'
 
 describe SingleSignOn::RedirectService do
-  let(:global_config) { account.global_config }
   let(:account) do
     create(
       :account,
       :with_global_config,
       :with_shop,
-      subdomain: 'test-program'
+      subdomain: 'test-program',
+      lms_type:
     )
   end
-  let(:resource) { build(:user, account:) }
+  let(:user) { build(:user, account:) }
 
   subject do
-    described_class.redirect_url(resource)
+    described_class.call(user)
   end
 
-  it 'returns a redirect url ' do
-    expect(subject).to start_with(global_config.lms_base_url)
+  context 'with account three_sixty learning' do
+    let(:lms_type) { 'three_sixty_learning' }
+
+    it 'calls the threes sixty learning service' do
+      expect(SingleSignOn::ThreeSixtyLearning::RedirectService).to receive(:new).with(user)
+    end
   end
 
-  it 'with a jwt token' do
-    expect(subject).to match(/&jwt=/)
+  context 'with account moodle' do
+    let(:lms_type) { 'moodle' }
+
+    it 'calls the threes sixty learning service' do
+      expect(SingleSignOn::Moodle::RedirectService).to receive(:new).with(user)
+    end
   end
 
-  it 'should include company id' do
-    expect(subject).to match(global_config.learning_company_id)
-  end
+  # it 'returns a redirect url ' do
+  #   expect(subject).to start_with(global_config.lms_base_url)
+  # end
+  #
+  # it 'with a jwt token' do
+  #   expect(subject).to match(/&jwt=/)
+  # end
+  #
+  # it 'should include company id' do
+  #   expect(subject).to match(global_config.learning_company_id)
+  # end
 end

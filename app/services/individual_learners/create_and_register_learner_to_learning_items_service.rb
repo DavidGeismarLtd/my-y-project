@@ -2,9 +2,9 @@
 
 module IndividualLearners
   # products_learning_items = { product_id:, learning_item_id:}
-  class CreateAndRegisterCustomerToLearningItemsService < ApplicationService
+  class CreateAndRegisterLearnerToLearningItemsService < ApplicationService
     attr_accessor(
-      :customer,
+      :learner,
       :products_learning_items,
       :locale,
       :payment_transaction,
@@ -12,13 +12,13 @@ module IndividualLearners
     )
 
     def initialize(
-      customer:,
+      learner:,
       products_learning_items:,
       payment_transaction: nil,
       locale: 'fr'
     )
-      self.customer = customer
-      self.account = customer.account
+      self.learner = learner
+      self.account = learner.account
       self.products_learning_items = products_learning_items
       self.locale = locale
       self.payment_transaction = payment_transaction
@@ -34,8 +34,8 @@ module IndividualLearners
     private
 
     def register_customer_to_learning_items
-      RegisterCustomerToLearningItemsService.call(
-        customer:,
+      RegisterLearnerToLearningItemsService.call(
+        learner:,
         products_learning_items:,
         payment_transaction:
       )
@@ -44,7 +44,7 @@ module IndividualLearners
     def perform_custom_account_actions
       return unless CustomActions::OnLmsUserCreation.const_defined?(account.name.underscore.classify)
 
-      CustomActions::OnLmsUserCreation.const_get(account.name.classify).call(user:, payment_transaction:)
+      CustomActions::OnLmsUserCreation.const_get(account.name.classify).call(user: learner, payment_transaction:)
     rescue StandardError => e
       Sentry.capture_exception(e)
     end
@@ -52,10 +52,11 @@ module IndividualLearners
     def find_or_create_user_on_lms
       case account.lms_type
       when 'moodle'
-        LearningManagementSystems::Moodle::FindOrCreateUserService.call(user: customer)
+        binding.pry
+        LearningManagementSystems::Moodle::FindOrCreateUserService.call(user: learner)
       when 'three_sixty_learning'
         LearningManagementSystems::ThreeSixtyLearning::FindOrCreateUserService.call(
-          user: customer,
+          user: learner,
           groups:,
           locale:,
           payment_transaction:

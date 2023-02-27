@@ -15,7 +15,9 @@ describe SyncLmsService do
       setup_lms_calls_mocks
     end
     it 'raises an error' do
-      expect { described_class.call(account.id) }.to raise_error(Lms::Resources::ExceededProcessableRemoteProgramsLimit)
+      expect do
+        described_class.call(account.id)
+      end.to raise_error(LearningManagementSystems::ThreeSixtyLearning::SyncService::ExceededProcessableRemoteProgramsLimit)
     end
   end
 
@@ -30,7 +32,9 @@ describe SyncLmsService do
       setup_lms_calls_mocks
     end
     it 'raises an error' do
-      expect { described_class.call(account.id) }.to raise_error(Lms::Resources::ExceededProcessableRemoteSkillsLimit)
+      expect do
+        described_class.call(account.id)
+      end.to raise_error(LearningManagementSystems::ThreeSixtyLearning::SyncService::ExceededProcessableRemoteSkillsLimit)
     end
   end
 end

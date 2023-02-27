@@ -32,5 +32,9 @@ module ThreeSixtyLearning
 
     belongs_to :path
     scope :available_seats, -> { self }
+
+    def _id
+      sessionId
+    end
   end
 end

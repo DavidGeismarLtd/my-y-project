@@ -611,10 +611,10 @@ fr:
             email:
               not_found: n'existe pas
     models:
-      path:
+      three_sixty_learning/path:
         one: Chemin
         other: Chemins
-      path_session:
+      three_sixty_learning/path_session:
         one: Session de chemin
         other: Sessions de chemin
       organization:
@@ -629,7 +629,7 @@ fr:
       frequently_asked_question:
         one: Question fréquente
         other: Questions fréquentes
-      course:
+      three_sixty_learning/course:
         one: Module
         other: Modules
       shop:
@@ -638,10 +638,10 @@ fr:
       item:
         one: Session Ou Parcours
         other: Sessions ou Parcours
-      group:
+      three_sixty_learning/group:
         one: Groupe
         other: Groupes
-      group_item:
+      three_sixty_learning/group_item:
         one: Automatisation Groupe
         other: Automatisations Groupe
       administrator:
@@ -659,10 +659,10 @@ fr:
       customer:
         one: Client
         other: Clients
-      session:
+      three_sixty_learning/session:
         one: Session
         other: Sessions
-      program:
+      three_sixty_learning/program:
         one: Parcours
         other: Parcours
       app_style:
@@ -684,7 +684,7 @@ fr:
       programs_skill:
         one: Compétence
         other: Compétences
-      skill:
+      three_sixty_learning/skill:
         one: Compétence
         other: Compétences
       categories_products:

@@ -11,8 +11,8 @@ RSpec.describe ApplicationFeeRefundService do
     let(:shop) do
       create(
         :shop,
-        account: account,
-        current_month_revenue: current_month_revenue
+        account:,
+        current_month_revenue:
       )
     end
 
@@ -21,6 +21,8 @@ RSpec.describe ApplicationFeeRefundService do
         payment_transaction
       )
     end
-    it 'should call Stripe::ApplicationFee.create_refund with the right amount and application fee'
+    it 'should call Stripe::ApplicationFee.create_refund with the right amount and application fee' do
+      pending
+    end
   end
 end

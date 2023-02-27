@@ -32,7 +32,7 @@ module Stripe
 
       return unless checkout_session
 
-      checkout_session.id.starts_with?('cs_test') ? 'test' : 'live'
+      checkout_session['id'].starts_with?('cs_test') ? 'test' : 'live'
     end
   end
 end

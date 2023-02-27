@@ -23,7 +23,7 @@ FactoryBot.define do
     subscription { nil }
     automatic_tax { { 'status' => 'complete', 'enabled' => true } }
     shipping_rate { nil }
-    total_details { { 'amount_tax' => 0, 'amount_discount' => 9261, 'amount_shipping' => 0 } }
+    total_details { { 'amount_tax' => 0, 'amount_discount' => 0, 'amount_shipping' => 0 } }
     customer_email { nil }
     payment_intent { build(:stripe_payment_intent).to_h.as_json }
     payment_status { 'paid' }
@@ -44,6 +44,9 @@ FactoryBot.define do
     shipping_address_collection { nil }
     stripe_payment_intent do
       build(:stripe_payment_intent)
+    end
+    trait :with_discount do
+      total_details { { 'amount_tax' => 0, 'amount_discount' => 100, 'amount_shipping' => 0 } }
     end
   end
 end

@@ -1,7 +1,7 @@
 require 'rails_helper'
 require_relative 'shared_context'
-RSpec.describe IndividualLearners::RegisterCustomerToLearningItemsService do
-  include_context 'register_customer_to_learning_items_context'
+RSpec.describe IndividualLearners::RegisterLearnerToLearningItemsService do
+  include_context 'register_learner_to_learning_items_context'
   describe '.call' do
     context 'with two products' do
       let(:product_1) { create(:product, learning_item: program, account:) }
@@ -18,14 +18,14 @@ RSpec.describe IndividualLearners::RegisterCustomerToLearningItemsService do
       context 'with 360Learning account' do
         let(:lms_type) { 'three_sixty_learning' }
         it 'calls item registration service twice' do
-          expect(LearningManagementSystems::ThreeSixtyLearning::RegisterCustomerToLearningItemService).to receive(:call).twice
+          expect(LearningManagementSystems::ThreeSixtyLearning::RegisterLearnerToLearningItemService).to receive(:call).twice
           subject
         end
       end
       context 'with moodle account' do
         let(:lms_type) { 'moodle' }
         it 'calls item registration service twice' do
-          expect(LearningManagementSystems::Moodle::RegisterCustomerToLearningItemService).to receive(:call).twice
+          expect(LearningManagementSystems::Moodle::RegisterLearnerToLearningItemService).to receive(:call).twice
           subject
         end
       end

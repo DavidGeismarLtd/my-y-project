@@ -5,18 +5,18 @@
 # user is added to sessions and groups and 360Learning
 module LearningManagementSystems
   module ThreeSixtyLearning
-    class RegisterCustomerToLearningItemService < ApplicationService
+    class RegisterLearnerToLearningItemService < ApplicationService
       class FullyBookedSessionError < StandardError; end
-      attr_accessor :customer, :payment_transaction, :product, :learning_item, :organization_credit
+      attr_accessor :learner, :payment_transaction, :product, :learning_item, :organization_credit
 
       def initialize(
-        customer:,
+        learner:,
         learning_item:,
         product:,
         payment_transaction: nil,
         organization_credit: nil
       )
-        self.customer = customer
+        self.learner = learner
         self.payment_transaction = payment_transaction
         self.organization_credit = organization_credit
         self.product = product
@@ -29,7 +29,7 @@ module LearningManagementSystems
           create_registration!
         end
       rescue Registrations::FullyBookedSessionError
-        refund_customer!
+        refund_learner!
       rescue Learning360::ApiResponseError => e
         send_registration_failure_email(e)
         raise e
@@ -55,12 +55,12 @@ module LearningManagementSystems
         ).recap.deliver
       end
 
-      def refund_customer!
+      def refund_learner!
         Stripe::RefundProductService.call(
           payment_transaction:,
           product:,
           learning_item:,
-          user: customer
+          user: learner
         )
       end
 
@@ -108,8 +108,8 @@ module LearningManagementSystems
         {
           access_status: 'granted',
           granted_at: DateTime.now,
-          account: customer.account,
-          user: customer,
+          account: learner.account,
+          user: learner,
           learning_item: learning_item_for_registration,
           organization_credit:,
           product:

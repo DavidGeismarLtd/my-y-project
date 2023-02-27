@@ -1,8 +1,8 @@
-RSpec.shared_context 'register_customer_to_learning_items_context', shared_context: :metadata do
+RSpec.shared_context 'register_learner_to_learning_items_context', shared_context: :metadata do
   let(:account) { create(:account, :with_global_config, :with_fr_language, lms_type:) }
   let(:lms_type) { 'three_sixty_learning' }
   let(:shop) { create(:shop, account:) }
-  let(:customer) { create(:user, lms_id: 'random_360_id', account:) }
+  let(:learner) { create(:user, lms_id: 'random_360_id', account:) }
   let(:author) { create(:author, account:) }
   let(:program) { create(:program, account:, author:) }
   let!(:open_session_for_program) do
@@ -13,11 +13,11 @@ RSpec.shared_context 'register_customer_to_learning_items_context', shared_conte
   # let(:products_learning_items) { products_learning_items }
   let(:stripe_event) { create(:stripe_event, account:) }
   let(:payment_transaction) do
-    create(:payment_transaction, account:, stripe_event:, user: customer, shop:)
+    create(:payment_transaction, account:, stripe_event:, user: learner, shop:)
   end
   subject do
-    IndividualLearners::RegisterCustomerToLearningItemsService.call(
-      customer:,
+    IndividualLearners::RegisterLearnerToLearningItemsService.call(
+      learner:,
       products_learning_items:,
       payment_transaction:
     )

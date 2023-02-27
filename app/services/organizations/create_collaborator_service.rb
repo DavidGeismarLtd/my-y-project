@@ -52,10 +52,10 @@ module Organizations
     end
 
     def update_collaborator_details_on_lms!
-      # setting automatic automatic_deletion
-      update_automatic_deletion_on_lms if raw_data['automatic_deletion']
       # custom fields
-      create_user_custom_fields_on_lms if valid_custom_fields_lms_params.present?
+      return unless valid_custom_fields_lms_params.present? && account.lms_type == 'three_sixty_learning'
+
+      create_user_custom_fields_on_lms
     end
 
     def add_collaborator_to_organization!
@@ -66,26 +66,27 @@ module Organizations
         # if collaborator already exists on 360Learning we stop here
         next if collaborator.lms_id
 
-        if organization.create_collaborator_on_lms_from_import
-          collaborator.find_or_create_on_360(
-            user_params_on_lms
-          )
-        end
+        find_or_create_user_on_lms if organization.create_collaborator_on_lms_from_import
       end
     end
 
-    def update_automatic_deletion_on_lms
-      collaborator.update_on_lms(
-        toDeactivateAt: Date.parse(
-          raw_data['automatic_deletion']
-        ).strftime('%Y-%m-%d')
-      )
+    def find_or_create_user_on_lms
+      case account.lms_type
+      when 'moodle'
+        LearningManagementSystems::Moodle::FindOrCreateUserService.call(user: collaborator)
+      when 'three_sixty_learning'
+        LearningManagementSystems::ThreeSixtyLearning::FindOrCreateUserService.call(
+          user_params_for_three_sixty_learning_find_or_create # this should be extracted to a service
+        )
+      end
     end
 
     def create_user_custom_fields_on_lms
-      # revoir + create custom_fields locally
-      collaborator.add_custom_fields_on_lms(
-        values: valid_custom_fields_lms_params
+      LearningManagementSystems::ThreeSixtyLearning::AddCustomFieldsToUser.call(
+        user: collaborator,
+        attributes: {
+          values: valid_custom_fields_lms_params
+        }
       )
     end
 
@@ -106,7 +107,7 @@ module Organizations
       }
     end
 
-    def user_params_on_lms
+    def user_params_for_three_sixty_learning_find_or_create
       @user_params_on_lms = authorized_params
       @user_params_on_lms = merge_groups_from_organization_in_authorized_params! if organization.groups.present?
       # merge_group_id_in_authorized_params! if raw_data['group_id'].present?

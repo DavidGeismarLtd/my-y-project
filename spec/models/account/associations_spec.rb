@@ -34,17 +34,18 @@ RSpec.describe Account, type: :model do
     it { should have_one(:app_style).dependent(:destroy) }
     it { should have_one(:shop).dependent(:destroy) }
     it { should have_many(:products).dependent(:destroy) }
-    it { should have_many(:paths).dependent(:destroy) }
-    it { should have_many(:path_sessions).dependent(:destroy) }
-    it { should have_many(:programs).dependent(:destroy) }
-    it { should have_many(:courses).dependent(:destroy) }
+    it { should have_many(:three_sixty_learning_paths).dependent(:destroy) }
+    it { should have_many(:three_sixty_learning_path_sessions).dependent(:destroy) }
+    it { should have_many(:three_sixty_learning_programs).dependent(:destroy) }
+    it { should have_many(:three_sixty_learning_courses).dependent(:destroy) }
+    it { should have_many(:three_sixty_learning_group_items).dependent(:destroy) }
+    it { should have_many(:three_sixty_learning_sessions).dependent(:destroy) }
+    it { should have_many(:three_sixty_learning_skills).dependent(:destroy) }
+    it { should have_many(:three_sixty_learning_custom_fields).dependent(:destroy) }
+    it { should have_many(:moodle_courses).dependent(:destroy) }
     it { should have_many(:invoices).dependent(:destroy) }
-    it { should have_many(:custom_fields).dependent(:destroy) }
     it { should have_many(:authors).dependent(:destroy) }
-    it { should have_many(:skills) }
     it { should have_many(:arguments).dependent(:destroy) }
-    it { should have_many(:sessions).dependent(:destroy) }
-    it { should have_many(:group_items).dependent(:destroy) }
     it { should have_many(:stripe_events).dependent(:destroy) }
     it { should have_many(:organization_credits).dependent(:destroy) }
     it { should have_many(:payment_transactions).dependent(:destroy) }

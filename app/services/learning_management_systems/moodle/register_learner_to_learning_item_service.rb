@@ -5,18 +5,18 @@
 # user is added to sessions and groups and 360Learning
 module LearningManagementSystems
   module Moodle
-    class RegisterCustomerToLearningItemService < ApplicationService
-      attr_accessor :customer, :payment_transaction, :product, :learning_item, :organization_credit, :account
+    class RegisterLearnerToLearningItemService < ApplicationService
+      attr_accessor :learner, :payment_transaction, :product, :learning_item, :organization_credit, :account
 
       def initialize(
-        customer:,
+        learner:,
         learning_item:,
         product:,
         payment_transaction: nil,
         organization_credit: nil
       )
-        self.customer = customer
-        self.account = customer.account
+        self.learner = learner
+        self.account = learner.account
         self.payment_transaction = payment_transaction
         self.organization_credit = organization_credit
         self.product = product
@@ -69,8 +69,8 @@ module LearningManagementSystems
         {
           access_status: 'granted',
           granted_at: DateTime.now,
-          account: customer.account,
-          user: customer,
+          account: learner.account,
+          user: learner,
           learning_item:,
           product:
         }

@@ -60,7 +60,7 @@ class Account < ApplicationRecord
   has_many :authors, dependent: :destroy
   has_many :moodle_courses, class_name: Moodle::Course.name, dependent: :destroy
   has_many :three_sixty_learning_courses, class_name: ThreeSixtyLearning::Course.name, dependent: :destroy
-  has_many :three_sixty_learningskills, class_name: ThreeSixtyLearning::Skill.name, dependent: :destroy
+  has_many :three_sixty_learning_skills, class_name: ThreeSixtyLearning::Skill.name, dependent: :destroy
   has_many :three_sixty_learning_sessions, class_name: ThreeSixtyLearning::Session.name, dependent: :destroy
   has_many :three_sixty_learning_group_items, class_name: ThreeSixtyLearning::GroupItem.name, dependent: :destroy
   has_many :three_sixty_learning_groups, class_name: ThreeSixtyLearning::Group.name, dependent: :destroy

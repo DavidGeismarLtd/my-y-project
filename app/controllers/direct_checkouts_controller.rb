@@ -94,8 +94,8 @@ class DirectCheckoutsController < ApplicationController
   end
 
   def subscribe_user_to_free_product
-    IndividualLearners::CreateAndRegisterCustomerToLearningItemsService.call(
-      customer: current_user,
+    IndividualLearners::CreateAndRegisterLearnerToLearningItemsService.call(
+      learner: current_user,
       locale: I18n.locale,
       products_learning_items:,
       payment_transaction: nil

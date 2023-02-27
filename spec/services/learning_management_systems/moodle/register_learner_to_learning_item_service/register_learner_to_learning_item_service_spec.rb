@@ -1,7 +1,7 @@
 require 'rails_helper'
 require_relative 'shared_context'
 
-RSpec.describe LearningManagementSystems::Moodle::RegisterCustomerToLearningItemService do
+RSpec.describe LearningManagementSystems::Moodle::RegisterLearnerToLearningItemService do
   include_context 'lms_item_registration_shared_context'
   describe '.call' do
     let(:subject) do

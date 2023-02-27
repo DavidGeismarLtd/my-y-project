@@ -7,14 +7,14 @@ module LearningManagementSystems
       attr_accessor :account
 
       PROCESSABLE_REMOTE_ITEMS_LIMIT = {
-        skills: 400,
-        groups: 400,
-        courses: 1800,
-        programs: 400,
-        paths: 400,
-        path_sessions: 800,
-        sessions: 700,
-        custom_fields: 200
+        three_sixty_learning_skills: 400,
+        three_sixty_learning_groups: 400,
+        three_sixty_learning_courses: 1800,
+        three_sixty_learning_programs: 400,
+        three_sixty_learning_paths: 400,
+        three_sixty_learning_path_sessions: 800,
+        three_sixty_learning_sessions: 700,
+        three_sixty_learning_custom_fields: 200
       }.freeze
 
       REMOTE_RESOURCES = %w[
@@ -82,13 +82,13 @@ module LearningManagementSystems
         def remote_data
           return items if items
 
-          self.items = lms_client.send("retrieve_#{plural_resource_name}")
+          self.items = lms_client.send("retrieve_#{plural_resource_name}".gsub!('_three_sixty_learning', ''))
           raise_limit_reached! if items.count > PROCESSABLE_REMOTE_ITEMS_LIMIT[resource_sym]
           items
         end
 
         def remote_data_ids
-          attr_id = plural_resource_name == 'path_sessions' ? :sessionId : :_id
+          attr_id = plural_resource_name == 'three_sixty_learning_path_sessions' ? :sessionId : :_id
           remote_data.map do |element|
             element.send(attr_id)
           end
@@ -106,7 +106,9 @@ module LearningManagementSystems
 
         def raise_limit_reached!
           raise(
-            Account.const_get("ExceededProcessableRemote#{plural_resource_name.capitalize}Limit"),
+            "::LearningManagementSystems::ThreeSixtyLearning::SyncService::ExceededProcessableRemote#{plural_resource_name.gsub(
+              'three_sixty_learning_', ''
+            ).capitalize}Limit".constantize,
             "#{items.count} #{plural_resource_name} received"
           )
           # SHOULD BE
@@ -120,7 +122,7 @@ module LearningManagementSystems
         # TODO: Associations should also be prefixed by three_sixty_learning
         # example : has_many :three_sixty_learning_courses
         def plural_resource_name
-          @plural_resource_name ||= resource_name.split('/').last.pluralize
+          @plural_resource_name ||= resource_name.tr('/', '_').pluralize
         end
 
         attr_accessor :account, :resource_name, :items, :lms_client

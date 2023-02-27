@@ -9,7 +9,7 @@ module SessionSupport
     belongs_to :account
     has_many :products, dependent: :destroy, as: :learning_item
     has_many :registrations, as: :learning_item, dependent: :destroy
-    store_accessor :lms_data, :_id, :startDate, :endDate, :hasUserLimit, :userLimit, :name, :sessionName
+    store_accessor :lms_data, :_id, :startDate, :endDate, :hasUserLimit, :userLimit, :name, :sessionName, :sessionId
     # max 200 caracteres
     translates :details, type: :text
     localy_validates(

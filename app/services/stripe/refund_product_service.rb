@@ -50,7 +50,6 @@ module Stripe
     end
 
     def stripe_refund
-      Stripe.api_key = stripe_platform_secret_key(account)
       Stripe::Refund.create({
                               payment_intent: stripe_payment_intent_id
                             },
