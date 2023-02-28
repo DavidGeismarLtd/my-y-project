@@ -20,10 +20,10 @@ class FrequentlyAskedQuestion < ApplicationRecord
   # translations
   translates :content, type: :text, fallback_proc: proc {
     ActsAsTenant.current_tenant&.default_locale&.to_sym
-  }
+  }, ransack: false
   translates :yunoo_title, type: :string, fallback_proc: proc {
     ActsAsTenant.current_tenant&.default_locale&.to_sym
-  }
+  }, ransack: false
   # associations
   has_many :frequently_asked_questions_products, dependent: :destroy
   has_many :products, through: :frequently_asked_questions_products

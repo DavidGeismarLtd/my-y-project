@@ -27,7 +27,9 @@ class EditableField < ApplicationRecord
   belongs_to :page
   has_one_attached :image, dependent: :detach
   # translations
-  translates :value, type: :text, fallback_proc: proc { ActsAsTenant.current_tenant&.default_locale&.to_sym }
+  translates :value, type: :text, fallback_proc: proc {
+                                                   ActsAsTenant.current_tenant&.default_locale&.to_sym
+                                                 }, ransack: false
   # validations
   validates :label, :kind, presence: true
   validates :label, uniqueness: { scope: :page_id }

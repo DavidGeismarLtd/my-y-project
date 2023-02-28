@@ -23,8 +23,9 @@ module ProductInformationsSupport
 
     translates :yunoo_title, type: :string, fallback_proc: proc { ActsAsTenant.current_tenant&.default_locale&.to_sym }
     translates :description, :prerequisites, :goals, type: :text
-    translates :header_video, :headline, :short_description, type: :string
-    translates :main_video, type: :string
+    translates :short_description, type: :string
+    translates :header_video, :headline, type: :string, ransack: false
+    translates :main_video, type: :string, ransack: false
 
     localy_validates(
       :headline,

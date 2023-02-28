@@ -3,14 +3,14 @@ module SeoSupport
   SEO_TITLE_RECOMMENDED_CHAR_LIMIT = 60
   included do
     # no fallback_proc
-    translates :slug, type: :string
+    translates :slug, type: :string, ransack: false
 
     translates :meta_description, :og_description, type: :text, fallback_proc: proc {
       ActsAsTenant.current_tenant&.default_locale&.to_sym
-    }
+    }, ransack: false
     translates :seo_title, :og_title, :og_image, type: :string, fallback_proc: proc {
       ActsAsTenant.current_tenant&.default_locale&.to_sym
-    }
+    }, ransack: false
 
     extend FriendlyId
 

@@ -23,10 +23,10 @@ class Course < ApplicationRecord
   # translations
   translates :preview_video_url, :yunoo_title, type: :string, fallback_proc: proc {
                                                                                ActsAsTenant&.current_tenant&.default_locale&.to_sym
-                                                                             }
+                                                                             }, ransack: false
   translates :description, type: :text, fallback_proc: proc {
                                                          ActsAsTenant.current_tenant&.default_locale&.to_sym
-                                                       }
+                                                       }, ransack: false
   # validations
   validates_with EmbeddedVideoValidator
   validates :preview_video_url, format: { without: /\s/ }, allow_blank: true
