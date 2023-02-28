@@ -13,12 +13,14 @@ gem 'rails-i18n', '~> 7.0.6'
 gem 'redis', "~> 5.0.5"
 gem 'mobility', '~> 1.2.9'
 gem 'cloudinary', "~> 1.23.0"
+gem 'mobility-ransack', '~> 1.2.1'
 gem 'devise', github: 'heartcombo/devise'
 gem 'money-rails', '~> 1.15.0'
 gem 'enumerize', "~> 2.5.0"
 gem 'httparty', "~> 0.20.0"
 gem 'draper', "~> 4.0.2"
 gem 'sidekiq', "~> 7.0.2"
+gem 'mobility-ransack', '~> 1.2.1'
 gem 'administrate_exportable', "~> 0.6.1"
 gem 'learning_360', git: 'https://github.com/DavidGeismarLtd/learning_360.git', branch: 'master'
 gem 'jwt', "~> 2.5.0"

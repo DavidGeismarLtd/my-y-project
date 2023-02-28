@@ -21,7 +21,9 @@
 #
 class Argument < ApplicationRecord
   include Tenantable
-  translates :description, type: :string, fallback_proc: proc { ActsAsTenant&.current_tenant&.default_locale&.to_sym }
+  translates :description, type: :string, fallback_proc: proc {
+                                                           ActsAsTenant&.current_tenant&.default_locale&.to_sym
+                                                         }, ransack: false
   localy_validates(
     :description,
     presence: true,

@@ -20,8 +20,8 @@
 class Category < ApplicationRecord
   extend FriendlyId
   include Tenantable
-  translates :name, type: :string
-  translates :description, type: :text
+  translates :name, type: :string, ransack: false
+  translates :description, type: :text, ransack: false
   has_one_attached :image, dependent: :detach
   has_many :categories_products, dependent: :destroy
   has_many :products, through: :categories_products

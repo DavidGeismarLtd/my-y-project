@@ -52,15 +52,17 @@ RSpec.describe 'Product - ProductRepository', type: :model do
             product1.yunoo_title = 'Mon produit'
             product1.short_description = 'Un grand produit'
             product1.save(validate: false)
+          end
 
+          Mobility.with_locale(:fr) do
             product2.yunoo_title = 'Un autre produit'
             product2.short_description = 'Un produit pas si grand'
             product2.save(validate: false)
           end
         end
         it 'should only return the product matching in the correct locale ' do
-          expect(Product.search_by_yunoo_title_or_short_description('grand', :en).uniq.count).to eq(2)
-          expect(Product.search_by_yunoo_title_or_short_description('grand', :en).uniq).to eq([product1, product2])
+          expect(Product.search_by_yunoo_title_or_short_description('grand').uniq.count).to eq(1)
+          expect(Product.search_by_yunoo_title_or_short_description('grand').uniq).to eq([product2])
         end
       end
 
@@ -73,8 +75,8 @@ RSpec.describe 'Product - ProductRepository', type: :model do
           end
         end
         it 'should only return the product matching in the correct locale ' do
-          expect(Product.search_by_yunoo_title_or_short_description('great', :fr).uniq.count).to eq(2)
-          expect(Product.search_by_yunoo_title_or_short_description('great', :fr).uniq).to eq([product1, product2])
+          expect(Product.search_by_yunoo_title_or_short_description('great').uniq.count).to eq(2)
+          expect(Product.search_by_yunoo_title_or_short_description('great').uniq).to eq([product1, product2])
         end
       end
     end

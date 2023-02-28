@@ -8,7 +8,7 @@
 #
 class TestModel < ApplicationRecord
   extend Mobility
-  translates :slug, :name, type: :string
+  translates :slug, :name, type: :string, ransack: false
 
   extend FriendlyId
   friendly_id :name, use: :mobility
