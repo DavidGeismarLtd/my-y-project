@@ -119,6 +119,10 @@ class Account < ApplicationRecord
     )
   end
 
+  def yunoo_invoicing_active?
+    billing_detail.send_invoice_after_checkout && !stripe_invoicing
+  end
+
   def has_enterprise_features
     app_options.pluck(:name).include?('enterprise')
   end

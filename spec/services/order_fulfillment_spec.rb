@@ -4,13 +4,16 @@ RSpec.describe OrderFulfillment do
   describe '.call' do
     let(:account) { create(:account, :with_global_config) }
     let(:stripe_invoicing) { false }
-    let!(:global_config) { create(:global_config, stripe_invoicing:, account:) }
-    let(:billing_detail) do
+    let(:send_invoice_after_checkout) { false }
+    let!(:billing_detail) do
       create(
         :billing_detail,
         account:,
         send_invoice_after_checkout:
       )
+    end
+    let(:stripe_checkout_session) do
+      build(:stripe_checkout_session)
     end
     let(:shop) { create(:shop, account:) }
     let(:user) { create(:user, account:) }
@@ -21,6 +24,7 @@ RSpec.describe OrderFulfillment do
         account:,
         user:,
         stripe_event:,
+        stripe_checkout_session: stripe_checkout_session.to_h.as_json,
         shop:
       )
     end
@@ -31,12 +35,13 @@ RSpec.describe OrderFulfillment do
       allow(IndividualLearners::CreateAndRegisterLearnerToLearningItemsService).to receive(:call).and_return(nil)
     end
 
+    let(:subject) { OrderFulfillment.call(payment_transaction:, user:) }
+
     context 'Automatic invoicing is not activated' do
-      let(:send_invoice_after_checkout) { false }
       it 'should not call InvoiceCreationJob' do
         billing_detail
         expect(InvoiceCreationJob).not_to receive(:perform_later)
-        OrderFulfillment.call(payment_transaction:, user:)
+        subject
       end
     end
 
@@ -46,7 +51,7 @@ RSpec.describe OrderFulfillment do
       it 'should not call InvoiceCreationJob even if send_invoice_after_checkout is true' do
         billing_detail
         expect(InvoiceCreationJob).not_to receive(:perform_later)
-        OrderFulfillment.call(payment_transaction:, user:)
+        subject
       end
     end
 
@@ -55,17 +60,23 @@ RSpec.describe OrderFulfillment do
       it 'should call InvoiceCreationJob' do
         billing_detail
         expect(InvoiceCreationJob).to receive(:perform_later).with(payment_transaction.id)
-        OrderFulfillment.call(payment_transaction:, user:)
+        subject
       end
     end
 
     context 'when total discount is positive and an application fee has been taken' do
+      let(:stripe_checkout_session) do
+        build(
+          :stripe_checkout_session,
+          total_details: { 'amount_discount' => 50 }
+        )
+      end
       it 'should refund part of the application fee' do
-        pending
+        expect(ApplicationFeeRefundService).to receive(:call).with(payment_transaction:)
+        subject
       end
     end
     context 'any time' do
-      let(:send_invoice_after_checkout) { false }
       before do
         billing_detail
       end
@@ -76,7 +87,7 @@ RSpec.describe OrderFulfillment do
                                                                                                             locale: 'en',
                                                                                                             payment_transaction:
                                                                                                           })
-        OrderFulfillment.call(payment_transaction:, user:)
+        subject
       end
     end
   end

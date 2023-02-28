@@ -12,25 +12,29 @@ describe SingleSignOn::RedirectService do
       lms_type:
     )
   end
+
   let(:user) { build(:user, account:) }
 
   subject do
-    described_class.call(user)
+    described_class.call(user, learning_item.to_global_id.to_s)
   end
 
   context 'with account three_sixty learning' do
+    let(:learning_item) { create(:session, account:) }
     let(:lms_type) { 'three_sixty_learning' }
 
     it 'calls the threes sixty learning service' do
-      expect(SingleSignOn::ThreeSixtyLearning::RedirectService).to receive(:new).with(user)
+      expect(SingleSignOn::ThreeSixtyLearning::RedirectService).to receive(:call).with(user, learning_item)
+      subject
     end
   end
 
   context 'with account moodle' do
+    let(:learning_item) { create(:moodle_course, account:) }
     let(:lms_type) { 'moodle' }
-
     it 'calls the threes sixty learning service' do
-      expect(SingleSignOn::Moodle::RedirectService).to receive(:new).with(user)
+      expect(SingleSignOn::Moodle::RedirectService).to receive(:call).with(user, learning_item)
+      subject
     end
   end
 

@@ -3,17 +3,7 @@
 module SingleSignOn
   # generates the sso redirect url
   module Moodle
-    class RedirectService
-      def self.redirect_url(user, lms_learning_item)
-        new(user, lms_learning_item).url
-      end
-
-      def url
-        "#{lms_base_url}/login/index.php"
-      end
-
-      private
-
+    class RedirectService < ApplicationService
       attr_accessor :user, :lms_learning_item, :account
 
       def initialize(user, lms_learning_item)
@@ -21,6 +11,12 @@ module SingleSignOn
         self.account = user.account
         self.lms_learning_item = lms_learning_item
       end
+
+      def call
+        "#{lms_base_url}/login/index.php"
+      end
+
+      private
 
       def lms_base_url
         'https://yunoo.moodlecloud.com'
