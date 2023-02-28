@@ -12,7 +12,6 @@ module LearningManagementSystems
       def call
         return user if find_user_on_moodle
 
-        binding.pry
         create_user_on_moodle
       end
 
