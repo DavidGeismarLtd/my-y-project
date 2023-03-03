@@ -61,7 +61,7 @@ class OrderFulfillment < ApplicationService
 
   def register_customer_to_learning_items!
     IndividualLearners::CreateAndRegisterLearnerToLearningItemsService.call(
-      customer: user,
+      learner: user,
       products_learning_items:,
       locale: user_locale,
       payment_transaction:
