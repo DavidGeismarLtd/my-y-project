@@ -42,6 +42,8 @@
 #
 class Product < ApplicationRecord
   include AssociatedGroupsSupport
+  include ThreeSixtyLearning::ProductRepository
+  include Moodle::ProductRepository
   include ProductRepository
   include Argumentable
   include MoneyRails::ActionViewExtension

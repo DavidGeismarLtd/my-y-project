@@ -37,29 +37,21 @@ module ProductRepository
       ransack(yunoo_title_or_short_description_i_cont: query).result
     }
 
-    scope :product_credit_count, lambda { |organization|
-      Product
-        .select('products.*, COUNT(DISTINCT organization_credits.id)')
-        .with_paths_or_programs_with_future_end_date_sessions
-        .joins("LEFT OUTER JOIN organization_credits ON organization_credits.product_id = products.id AND organization_credits.organization_id = #{organization.id} AND organization_credits.status = 'valid'")
-        .published_in_current_locale
-        .group(:'products.id')
-        .map do |p|
-        p.valid_credits_count = p.count
-        p
+    scope :organization_products_published_in_current_locale, lambda {
+      case ActsAsTenant.current_tenant.lms_type
+      when 'three_sixty_learning'
+        ::Product.three_sixty_learning_organization_products_published_in_current_locale
+      when 'moodle'
+        ::Product.moodle_organization_products_published_in_current_locale
       end
     }
 
-    scope :product_credit_count_moodle, lambda { |organization|
-      Product
-        .select('products.*, COUNT(DISTINCT organization_credits.id)')
-        .joins(:moodle_course)
-        .joins("LEFT OUTER JOIN organization_credits ON organization_credits.product_id = products.id AND organization_credits.organization_id = #{organization.id} AND organization_credits.status = 'valid'")
-        .published_in_current_locale
-        .group(:'products.id')
-        .map do |p|
-        p.valid_credits_count = p.count
-        p
+    scope :product_credit_count, lambda { |organization|
+      case ActsAsTenant.current_tenant.lms_type
+      when 'three_sixty_learning'
+        three_sixty_learning_product_credit_count(organization)
+      when 'moodle'
+        moodle_product_credit_count(organization)
       end
     }
 
