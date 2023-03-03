@@ -52,7 +52,6 @@ module IndividualLearners
     def find_or_create_user_on_lms
       case account.lms_type
       when 'moodle'
-        binding.pry
         LearningManagementSystems::Moodle::FindOrCreateUserService.call(user: learner)
       when 'three_sixty_learning'
         LearningManagementSystems::ThreeSixtyLearning::FindOrCreateUserService.call(
