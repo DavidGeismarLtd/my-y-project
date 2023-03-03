@@ -67,8 +67,8 @@ class Product < ApplicationRecord
     :publication_status
   )
 
-  monetize :price_cents
-  monetize :price_without_tax_cents
+  monetize :price_cents, allow_nil: true
+  monetize :price_without_tax_cents, allow_nil: true
 
   validates :price, numericality: { greater_than_or_equal_to: 0 }, if: :purchasable?
   validates :price_without_tax, numericality: { greater_than: 0 }, if: :purchasable?
