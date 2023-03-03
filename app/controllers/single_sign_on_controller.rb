@@ -2,7 +2,7 @@
 class SingleSignOnController < ApplicationController
   skip_before_action :authenticate_user!, raise: false
   def create
-    return redirect_to lms_base_url if !current_user.lms_email || !current_tenant.sso_active?
+    return redirect_to(lms_base_url, allow_other_host: true) if !current_user.lms_email || !current_tenant.sso_active?
 
     redirect_to(lms_learning_item_url, allow_other_host: true)
   end
