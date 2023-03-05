@@ -617,6 +617,21 @@ fr:
       three_sixty_learning/path_session:
         one: Session de chemin
         other: Sessions de chemin
+      three_sixty_learning/group:
+        one: Groupe
+        other: Groupes
+      three_sixty_learning/group_item:
+        one: Automatisation Groupe
+        other: Automatisations Groupe
+      three_sixty_learning/session:
+        one: Session
+        other: Sessions
+      three_sixty_learning/program:
+        one: Parcours
+        other: Parcours
+      moodle/course:
+        one: Cours
+        other: Cours
       organization:
         one: Organisation
         other: Organisations
@@ -638,12 +653,6 @@ fr:
       item:
         one: Session Ou Parcours
         other: Sessions ou Parcours
-      three_sixty_learning/group:
-        one: Groupe
-        other: Groupes
-      three_sixty_learning/group_item:
-        one: Automatisation Groupe
-        other: Automatisations Groupe
       administrator:
         one: Administrateur
         other: Administrateurs
@@ -659,12 +668,6 @@ fr:
       customer:
         one: Client
         other: Clients
-      three_sixty_learning/session:
-        one: Session
-        other: Sessions
-      three_sixty_learning/program:
-        one: Parcours
-        other: Parcours
       app_style:
         one: Styles
         other: Styles

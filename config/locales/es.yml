@@ -444,24 +444,27 @@ es:
       programs_skill:
         one: Habilidad
         other: Habilidades
-      skill:
+      three_sixty_learning/skill:
         one: Habilidad
         other: Habilidades
-      group:
+      three_sixty_learning/group:
         one: Grupo
         other: Grupos
-      group_item:
+      three_sixty_learning/group_item:
         one: Automatización de grupo
         other: Automatizaciones de grupo
+      three_sixty_learning/program:
+        one: Programa
+        other: Programas
+      moodle/course:
+        one: Course
+        other: Courses
       manager:
         one: Administración
         other: Administradores
       user:
         one: Cliente
         other: Clientes
-      program:
-        one: Programa
-        other: Programas
       app_style:
         one: Configuraciones de diseño
         other: Configuraciones de diseño

@@ -528,15 +528,30 @@ en:
             email:
               not_found: Email not found
     models:
-      session:
+      three_sixty_learning/session:
         one: Session
         other: Sessions
-      path:
+      three_sixty_learning/path:
         one: Path
         other: Paths
-      path_session:
+      three_sixty_learning/path_session:
         one: Path session
         other: Paths session
+      three_sixty_learning/course:
+        one: Course
+        other: Courses
+      three_sixty_learning/skill:
+        one: Skill
+        other: Skills
+      three_sixty_learning/group:
+        one: Group
+        other: Groups
+      three_sixty_learning/group_item:
+        one: Group Automation
+        other: Group Automations
+      moodle/course:
+        one: Course
+        other: Courses
       courses_program:
         one: Course
         other: Course
@@ -549,9 +564,6 @@ en:
       frequently_asked_question:
         one: Frequently asked question
         other: Frequently asked questions
-      course:
-        one: Course
-        other: Courses
       billing_detail:
         one: Billing detail
         other: Billing detail
@@ -564,15 +576,6 @@ en:
       programs_skill:
         one: Compétence
         other: Compétences
-      skill:
-        one: Skill
-        other: Skills
-      group:
-        one: Group
-        other: Groups
-      group_item:
-        one: Group Automation
-        other: Group Automations
       manager:
         one: Admin
         other: Admins

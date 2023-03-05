@@ -432,24 +432,27 @@ pl:
       programs_skill:
         one: Umiejętność
         other: Umiejętności
-      skill:
+      three_sixty_learning/skill:
         one: Umiejętność
         other: Umiejętności
-      group:
+      three_sixty_learning/group:
         one: Grupa
         other: Grupy
-      group_item:
+      three_sixty_learning/group_item:
         one: Automatyzacja grupy
         other: Automatyzacje grupowe
+      three_sixty_learning/program:
+        one: Program
+        other: Programy
+      moodle/course:
+        one: Course
+        other: Courses
       manager:
         one: Administrator
         other: Administratorzy
       user:
         one: Klient
         other: Klienci
-      program:
-        one: Program
-        other: Programy
       app_style:
         one: Ustawienia projektowe
         other: Ustawienia projektowe
