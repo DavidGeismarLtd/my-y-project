@@ -11,10 +11,8 @@ module LearningManagementSystems
       end
 
       def call
-        raise 'no email or lms_email provided' if user.email.nil? && user.lms_email.nil?
-
         if user.lms_email.nil?
-          user.lms_email = email
+          user.lms_email = user.email
           user.save(validate: false)
         end
         response = account.lms_client.get_user(user.lms_email)
