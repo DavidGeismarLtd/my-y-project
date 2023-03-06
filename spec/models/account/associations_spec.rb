@@ -42,6 +42,7 @@ RSpec.describe Account, type: :model do
     it { should have_many(:three_sixty_learning_sessions).dependent(:destroy) }
     it { should have_many(:three_sixty_learning_skills).dependent(:destroy) }
     it { should have_many(:three_sixty_learning_custom_fields).dependent(:destroy) }
+    it { should have_many(:three_sixty_learning_groups).dependent(:destroy) }
     it { should have_many(:moodle_courses).dependent(:destroy) }
     it { should have_many(:invoices).dependent(:destroy) }
     it { should have_many(:authors).dependent(:destroy) }
@@ -49,7 +50,6 @@ RSpec.describe Account, type: :model do
     it { should have_many(:stripe_events).dependent(:destroy) }
     it { should have_many(:organization_credits).dependent(:destroy) }
     it { should have_many(:payment_transactions).dependent(:destroy) }
-    it { should have_many(:groups).dependent(:destroy) }
     it { should have_many(:organizations).dependent(:destroy) }
     it { should have_many(:testimonials).dependent(:destroy) }
     it { should have_many(:frequently_asked_questions).dependent(:destroy) }

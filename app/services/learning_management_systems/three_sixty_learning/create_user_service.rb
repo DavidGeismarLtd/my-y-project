@@ -6,7 +6,7 @@ module LearningManagementSystems
       def initialize(user:, attributes: {})
         self.user = user
         self.account = user.account
-        self.attributes
+        self.attributes = attributes
         super()
       end
 

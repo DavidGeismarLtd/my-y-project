@@ -59,7 +59,7 @@ RSpec.describe ApplicationFeeRefundService do
 
     it 'should raise an error if the application fee if the refund of the application fee is negative' do
       allow_any_instance_of(described_class).to receive(:actual_application_fee).and_return(70)
-      expect { subject }.to_raise(NegativeRefundApplicationFeeAmountErrror)
+      expect { subject }.to_raise(ApplicationFeeRefundService::NegativeRefundApplicationFeeAmountErrror)
     end
   end
 end

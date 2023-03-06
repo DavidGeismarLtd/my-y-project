@@ -24,7 +24,7 @@ FactoryBot.define do
     end
 
     trait :three_sixty_learning do
-      lms_type { 'thee_sixty_learning' }
+      lms_type { 'three_sixty_learning' }
     end
 
     trait :with_fr_language do

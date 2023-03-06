@@ -11,27 +11,33 @@ RSpec.describe LearningManagementSystems::ThreeSixtyLearning::CreateUserService 
     create(:user, :customer, account:)
   end
   before do
-    allow_any_instance_of(MoodleRb::Users).to receive(:create).and_return({
-                                                                            id: 'moodle_id',
-                                                                            first_name: 'David',
-                                                                            last_name: 'Geismar'
-                                                                          })
-
-    described_class.call(
-      user:
+    allow(account).to receive(:lms_client).and_return(
+      stub(create_or_invite_user: stub(status: 'user_created'))
     )
   end
 
   describe '.call' do
-    let(:account) { create(:account, :moodle) }
-    let(:global_config) { create(:global_config, account:) }
-    it 'updates the user' do
-      expect(user.reload.lms_creation_status).to eq('success')
-      expect(user.reload.lms_data).to eq({
-        id: 'moodle_id',
-        first_name: 'David',
-        last_name: 'Geismar'
-      }.as_json)
+    context 'without attributes' do
+      context 'when email is available' do
+        it 'should update the user with the lms_id and the response status' do
+          described_class.call(user:)
+          expect(user.reload.lms_id).to eq('lms_id')
+          expect(user.reload.lms_creation_status).to eq('success')
+        end
+      end
+
+      context 'when email is unavailable' do
+        it 'should create the user with an alias' do
+          expect(user.reload.lms_email).to eq('davidgeismar+testaccount@gmail.com')
+        end
+      end
+
+      context 'when lms call fails' do
+        it 'should not update lms_id nor lms_creation_status' do
+          expect(user.reload.lms_id).to eq(nil)
+          expect(user.lms_creation_status).to eq(nil)
+        end
+      end
     end
   end
 end

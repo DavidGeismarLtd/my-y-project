@@ -1,4 +1,4 @@
-RSpec.describe LearningManagementSystems::ThreeSixtyLearning::AddUserToGroups do
+RSpec.describe LearningManagementSystems::ThreeSixtyLearning::AddUserToGroupsService do
   let(:account) do
     create(:account, :three_sixty_learning, :with_global_config)
   end
