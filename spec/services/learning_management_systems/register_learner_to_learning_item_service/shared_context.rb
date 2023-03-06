@@ -10,7 +10,7 @@ RSpec.shared_context 'lms_item_registration_shared_context', shared_context: :me
   let(:program) { create(:program, account:) }
 
   subject do
-    LearningManagementSystems::ThreeSixtyLearning::RegisterLearnerToLearningItemService.call(
+    LearningManagementSystems::RegisterLearnerToLearningItemService.call(
       learner:,
       learning_item:,
       payment_transaction:,
@@ -21,5 +21,7 @@ RSpec.shared_context 'lms_item_registration_shared_context', shared_context: :me
     allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
     allow_any_instance_of(Learning360::Client).to receive(:add_user_to_session).and_return(nil)
     allow_any_instance_of(Learning360::Client).to receive(:add_user_to_group).and_return(nil)
+    moodle_enrolment = double(create: {})
+    allow_any_instance_of(MoodleRb).to receive(:enrolments).and_return(moodle_enrolment)
   end
 end

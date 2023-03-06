@@ -1,7 +1,7 @@
 require 'rails_helper'
 require_relative 'shared_context'
 
-RSpec.describe LearningManagementSystems::ThreeSixtyLearning::RegisterLearnerToLearningItemService do
+RSpec.describe LearningManagementSystems::RegisterLearnerToLearningItemService do
   include_context 'lms_item_registration_shared_context'
   describe '.call' do
     context 'learning_item is a session' do
@@ -37,6 +37,11 @@ RSpec.describe LearningManagementSystems::ThreeSixtyLearning::RegisterLearnerToL
         end
       end
 
+      context 'MoodleRb error' do
+        it 'sends a failure mailer' do
+          pending
+        end
+      end
       context 'Learning360::ApiResponseError' do
         context 'program_session_finished' do
           before do

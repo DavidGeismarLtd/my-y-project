@@ -25,26 +25,7 @@ module IndividualLearners
     private
 
     def register_user_to_learning_item!(product, learning_item)
-      case account.lms_type
-      when 'moodle'
-        register_learner_to_course_on_moodle(product, learning_item)
-      when 'three_sixty_learning'
-        register_learner_to_learning_item_on_three_sixty(product, learning_item)
-      end
-    end
-
-    def register_learner_to_course_on_moodle(product, learning_item)
-      LearningManagementSystems::Moodle::RegisterLearnerToLearningItemService.call(
-        learner:,
-        learning_item:,
-        product:,
-        payment_transaction:,
-        organization_credit:
-      )
-    end
-
-    def register_learner_to_learning_item_on_three_sixty(product, learning_item)
-      LearningManagementSystems::ThreeSixtyLearning::RegisterLearnerToLearningItemService.call(
+      LearningManagementSystems::RegisterLearnerToLearningItemService.call(
         learner:,
         learning_item:,
         product:,

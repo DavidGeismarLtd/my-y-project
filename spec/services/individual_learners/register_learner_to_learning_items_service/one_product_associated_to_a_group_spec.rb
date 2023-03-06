@@ -14,7 +14,7 @@ RSpec.describe IndividualLearners::RegisterLearnerToLearningItemsService do
       context 'with 360Learning account' do
         let(:lms_type) { 'three_sixty_learning' }
         it 'calls item registration service with the right group item_global_id' do
-          expect(LearningManagementSystems::ThreeSixtyLearning::RegisterLearnerToLearningItemService).to receive(:call).with({
+          expect(LearningManagementSystems::RegisterLearnerToLearningItemService).to receive(:call).with({
                                                                                                                                learning_item: group,
                                                                                                                                learner:,
                                                                                                                                product: product_group,

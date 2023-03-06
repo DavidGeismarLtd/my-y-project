@@ -23,7 +23,8 @@ module LearningManagementSystems
         user.update(
           lms_email: lms_attributes[:email] || lms_attributes[:lms_email] || user.lms_email || user.email,
           lms_creation_status: response&.status,
-          lms_id: response&._id
+          lms_id: response&._id,
+          lms_data: response
         )
       rescue Learning360::ApiResponseError => e
         raise e unless e.message == 'unavailableEmails'

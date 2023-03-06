@@ -23,10 +23,10 @@ class CheckoutService
 
   def stripe_session
     Stripe::CreateCheckoutSessionService.call(
-      user: user,
+      user:,
       cart: session["#{checkout_type}_#{account.id}"].map(&:symbolize_keys),
-      checkout_type: checkout_type,
-      stripe_payment_mode: stripe_payment_mode
+      checkout_type:,
+      stripe_payment_mode:
     )
   end
 
