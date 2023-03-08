@@ -37,8 +37,8 @@ module CheckoutSupport
     @checkout ||= CheckoutService.new(
       user: current_user,
       checkout_type:,
-      shop: current_shop,
-      session:
+      session:,
+      account: ActsAsTenant.current_tenant
     )
   end
 

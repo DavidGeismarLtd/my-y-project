@@ -8,7 +8,7 @@ module Stripe
       :stripe_mode
     )
 
-    def initialize(user, stripe_mode)
+    def initialize(user:, stripe_mode:)
       self.user = user
       self.account = user.account
       self.stripe_mode = stripe_mode

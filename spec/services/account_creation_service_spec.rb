@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe AccountCretionService do
+RSpec.describe AccountCreationService do
   describe '.call' do
     context 'basic account' do
       it 'should create a basic account with dependencies' do

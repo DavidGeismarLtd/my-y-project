@@ -2,16 +2,14 @@ class CheckoutService
   attr_accessor(
     :user,
     :checkout_type,
-    :shop,
     :session,
     :account
   )
 
-  def initialize(user:, checkout_type:, shop:, session:)
+  def initialize(user:, account:, checkout_type:, session:)
     self.user = user
     self.checkout_type = checkout_type
-    self.shop = shop
-    self.account = shop.account
+    self.account = account
     self.session = session
   end
 

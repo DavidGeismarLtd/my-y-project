@@ -82,7 +82,7 @@ RSpec.describe OrderFulfillment do
       end
       it 'should call IndividualLearners::CreateAndRegisterLearnerToLearningItemsService' do
         expect(IndividualLearners::CreateAndRegisterLearnerToLearningItemsService).to receive(:call).with({
-                                                                                                            customer: user,
+                                                                                                            learner: user,
                                                                                                             products_learning_items: kind_of(Array),
                                                                                                             locale: 'en',
                                                                                                             payment_transaction:

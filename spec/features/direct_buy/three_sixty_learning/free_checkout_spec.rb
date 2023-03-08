@@ -3,12 +3,14 @@ require Rails.root.join('spec', 'contexts', 'three_sixty_learning_account_contex
 require Rails.root.join('spec', 'contexts', 'features', 'with_pages_context')
 require Rails.root.join('spec', 'contexts', 'features', 'signed_in_customer_context')
 require Rails.root.join('spec', 'contexts', 'features', 'direct_buy_context')
-
-RSpec.describe 'Direct Buy a free product', type: :feature, js: true do
+require Rails.root.join('spec', 'contexts', 'features', 'three_sixty_learning', 'direct_buy_api_calls_context')
+RSpec.describe '360Learning::Direct Buy a free product', type: :feature, js: true do
   include_context 'with_pages_context'
   include_context 'three_sixty_learning_account_context'
   include_context 'signed_in_customer_context'
   include_context 'direct_buy_context'
+  include_context 'three_sixty_learning/direct_buy_context'
+
   let(:stripe_checkout_mode) { 'free' }
   context 'when learning item is a program' do
     let(:learning_item) { create(:program, :with_future_start_date_sessions, account:) }

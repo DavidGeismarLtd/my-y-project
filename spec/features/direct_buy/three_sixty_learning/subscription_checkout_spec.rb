@@ -3,12 +3,15 @@ require Rails.root.join('spec', 'contexts', 'three_sixty_learning_account_contex
 require Rails.root.join('spec', 'contexts', 'features', 'with_pages_context')
 require Rails.root.join('spec', 'contexts', 'features', 'signed_in_customer_context')
 require Rails.root.join('spec', 'contexts', 'features', 'direct_buy_context')
+require Rails.root.join('spec', 'contexts', 'features', 'three_sixty_learning', 'direct_buy_api_calls_context')
 
-RSpec.describe 'Direct Buy a product', type: :feature, js: true do
+RSpec.describe '360Learning::Direct Buy a product', type: :feature, js: true do
   include_context 'three_sixty_learning_account_context'
   include_context 'with_pages_context'
   include_context 'signed_in_customer_context'
   include_context 'direct_buy_context'
+  include_context 'three_sixty_learning/direct_buy_context'
+
   context 'subscription product' do
     let(:stripe_price_id) { 'price_1M9Qm0AR2BXLFdw0utlCUVyt' }
     let(:stripe_product_id) { 'prod_MtDCFHQ22jG2mV' }

@@ -19,8 +19,8 @@ module Organizations
 
     def stripe_customer
       Stripe::FindOrCreateCustomerService.call(
-        user,
-        account.stripe_payment_mode
+        user:,
+        stripe_mode: account.stripe_payment_mode
       )
     end
 

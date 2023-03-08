@@ -187,8 +187,8 @@ module Stripe
 
     def find_or_create_stripe_customer
       Stripe::FindOrCreateCustomerService.call(
-        user,
-        stripe_payment_mode
+        user:,
+        stripe_mode: stripe_payment_mode
       )
     end
 

@@ -1,7 +1,7 @@
 class ApplicationFeeRefundService < ApplicationService
   class UndefinedApplicationFeeIdError < StandardError; end
 
-  class NegativeRefundApplicationFeeAmountErrror < StandardError; end
+  class NegativeRefundApplicationFeeAmountError < StandardError; end
 
   include StripeSupport
   attr_accessor :payment_transaction
@@ -13,7 +13,7 @@ class ApplicationFeeRefundService < ApplicationService
 
   def call
     partial_refund_application_fee!
-  rescue UndefinedApplicationFeeIdError, NegativeRefundApplicationFeeAmountErrror, Stripe::InvalidRequestError => e
+  rescue UndefinedApplicationFeeIdError, NegativeRefundApplicationFeeAmountError, Stripe::InvalidRequestError => e
     Sentry.capture_exception(e)
   end
 
@@ -46,7 +46,7 @@ class ApplicationFeeRefundService < ApplicationService
 
     return @stripe_partial_refund_application_fee_amount if @stripe_partial_refund_application_fee_amount.positive?
 
-    raise NegativeRefundApplicationFeeAmountErrror, negative_refund_application_fee_amount_error_message
+    raise NegativeRefundApplicationFeeAmountError, negative_refund_application_fee_amount_error_message
   end
 
   #  6000 * 10/100 +75 = 675

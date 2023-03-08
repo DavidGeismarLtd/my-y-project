@@ -15,19 +15,9 @@ RSpec.describe IndividualLearners::RegisterLearnerToLearningItemsService do
           learning_item_global_id: open_session_for_program.to_global_id.to_s
         }]
       end
-      context 'with 360Learning account' do
-        let(:lms_type) { 'three_sixty_learning' }
-        it 'calls item registration service twice' do
-          expect(LearningManagementSystems::RegisterLearnerToLearningItemService).to receive(:call).twice
-          subject
-        end
-      end
-      context 'with moodle account' do
-        let(:lms_type) { 'moodle' }
-        it 'calls item registration service twice' do
-          expect(LearningManagementSystems::Moodle::RegisterLearnerToLearningItemService).to receive(:call).twice
-          subject
-        end
+      it 'calls item registration service twice' do
+        expect(LearningManagementSystems::RegisterLearnerToLearningItemService).to receive(:call).twice
+        subject
       end
     end
   end

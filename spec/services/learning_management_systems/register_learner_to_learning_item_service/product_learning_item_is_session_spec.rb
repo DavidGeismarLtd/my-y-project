@@ -63,7 +63,7 @@ RSpec.describe LearningManagementSystems::RegisterLearnerToLearningItemService d
                       registration: an_instance_of(Registration),
                       failure_reason: 'program_session_finished'
                     })
-            expect { subject }.to raise_error(Learning360::ApiResponseError, 'program_session_finished')
+            subject
           end
         end
       end

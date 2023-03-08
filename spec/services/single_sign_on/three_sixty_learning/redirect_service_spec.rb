@@ -3,7 +3,7 @@
 require 'rails_helper'
 
 describe SingleSignOn::RedirectService do
-  let(:account) do
+  let!(:account) do
     create(
       :account,
       :with_global_config,
@@ -21,21 +21,21 @@ describe SingleSignOn::RedirectService do
     let(:learning_item) { create(:session, account:) }
 
     it 'returns the right url' do
-      expect(subject).to eq()
+      expect(subject).to eq('something')
     end
   end
   context 'when learning item is a group' do
     let(:learning_item) { create(:session, account:) }
 
     it 'returns the right url' do
-      expect(subject).to eq()
+      expect(subject).to eq('something')
     end
   end
   context 'when learning item is a path session' do
     let(:learning_item) { create(:path_session, account:) }
 
     it 'returns the right url' do
-      expect(subject).to eq()
+      expect(subject).to eq('something')
     end
   end
 
@@ -43,6 +43,7 @@ describe SingleSignOn::RedirectService do
     let(:learning_item) { create(:session, account:) }
 
     it 'returns the right url' do
-      expect(subject).to eq()
+      expect(subject).to eq('something')
     end
   end
+end

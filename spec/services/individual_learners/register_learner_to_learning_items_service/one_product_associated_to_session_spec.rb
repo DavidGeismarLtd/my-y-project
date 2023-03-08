@@ -11,31 +11,15 @@ RSpec.describe IndividualLearners::RegisterLearnerToLearningItemsService do
           learning_item_global_id: session.to_global_id.to_s
         }]
       end
-      context 'with 360Learning account' do
-        let(:lms_type) { 'three_sixty_learning' }
-        it 'calls item registration service with the right group item_global_id' do
-          expect(LearningManagementSystems::RegisterLearnerToLearningItemService).to receive(:call).with({
-                                                                                                                               learning_item: session,
-                                                                                                                               learner:,
-                                                                                                                               product: product_session,
-                                                                                                                               payment_transaction:,
-                                                                                                                               organization_credit: nil
-                                                                                                                             })
-          subject
-        end
-      end
-      context 'with moodle account' do
-        let(:lms_type) { 'moodle' }
-        it 'calls item registration service with the right group item_global_id' do
-          expect(LearningManagementSystems::Moodle::RegisterLearnerToLearningItemService).to receive(:call).with({
-                                                                                                                   learning_item: session,
-                                                                                                                   learner:,
-                                                                                                                   product: product_session,
-                                                                                                                   payment_transaction:,
-                                                                                                                   organization_credit: nil
-                                                                                                                 })
-          subject
-        end
+      it 'calls item registration service with the right group item_global_id' do
+        expect(LearningManagementSystems::RegisterLearnerToLearningItemService).to receive(:call).with({
+                                                                                                         learning_item: session,
+                                                                                                         learner:,
+                                                                                                         product: product_session,
+                                                                                                         payment_transaction:,
+                                                                                                         organization_credit: nil
+                                                                                                       })
+        subject
       end
     end
   end
