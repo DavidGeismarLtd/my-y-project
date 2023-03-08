@@ -401,7 +401,10 @@ en:
     product:
       author_id: Author
       skills: Skills
-      image_cover: Image cover
+      image_cover: Default Image cover
+      image_cover_2x1: Image cover (2x1)
+      image_cover_3x1: Image cover (3x1)
+      image_cover_5x2: Image cover (5x2)
       duration_in_hours: Duration (hours)
       duration_in_minutes: Duration (minutes)
       groups: Associated groups

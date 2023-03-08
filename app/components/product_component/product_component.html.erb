@@ -11,7 +11,12 @@
     ) do %>
       <div class="relative">
         <div aria-hidden="true" class="overflow-hidden group-hover:opacity-75 aspect-w-5 aspect-h-2">
-          <%= cl_image_tag product.image_cover_url_with_fallbacks(aspect_ratio: "2.5", crop: "fill", gravity: "auto"), class: "h-full w-full object-cover object-center lazy" %>
+          <picture>
+            <% if product.image_cover_5x2.attached? %>
+              <source media="(min-width: 250px)" srcset="<%= cl_image_path(product.image_cover_5x2.key) %>">
+            <% end %>
+            <img src="<%= product.image_cover_url_with_fallbacks(aspect_ratio: "2.5", crop: "fill", gravity: "auto") %>"  class="h-full w-full object-cover object-center lazy">
+          </picture>
         </div>
         <% if product.languages.present? %>
           <span class='mr-6 text-xl mt-0 absolute bottom-0 right-0 mb-2 z-10'>

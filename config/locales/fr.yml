@@ -469,7 +469,10 @@ fr:
       skills: Compétences
       categories_products: Catégories
       categories: Catégories
-      image_cover: Image de couverture
+      image_cover: Image de couverture par défaut
+      image_cover_2x1: Image de couverture (2x1)
+      image_cover_3x1: Image de couverture (3x1)
+      image_cover_5x2: Image de couverture (5x2)
       duration_in_hours: Durée (heures)
       duration_in_minutes: Durée (minutes)
       groups: Groupes Associés

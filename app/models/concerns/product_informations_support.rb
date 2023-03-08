@@ -4,6 +4,9 @@ module ProductInformationsSupport
   included do
     has_one_attached :course_program_pdf, dependent: :detach
     has_one_attached :image_cover, dependent: :detach
+    has_one_attached :image_cover_3x1, dependent: :detach
+    has_one_attached :image_cover_2x1, dependent: :detach
+    has_one_attached :image_cover_5x2, dependent: :detach
     has_one_attached :og_image, dependent: :detach
     validates_with EmbeddedVideoValidator
     validates :ranking_percentage, numericality: {
@@ -20,6 +23,21 @@ module ProductInformationsSupport
       less_than: 2.megabytes,
       message: I18n.t('activerecord.errors.models.file_size_to_big')
     }
+
+    validates :image_cover_3x1, content_type: %i[png jpg jpeg], size: {
+      less_than: 2.megabytes,
+      message: I18n.t('activerecord.errors.models.file_size_to_big')
+    }, aspect_ratio: :is_3_1
+
+    validates :image_cover_2x1, content_type: %i[png jpg jpeg], size: {
+      less_than: 2.megabytes,
+      message: I18n.t('activerecord.errors.models.file_size_to_big')
+    }, aspect_ratio: :is_2_1
+
+    validates :image_cover_5x2, content_type: %i[png jpg jpeg], size: {
+      less_than: 2.megabytes,
+      message: I18n.t('activerecord.errors.models.file_size_to_big')
+    }, aspect_ratio: :is_5_2
 
     translates :yunoo_title, type: :string, fallback_proc: proc { ActsAsTenant.current_tenant&.default_locale&.to_sym }
     translates :description, :prerequisites, :goals, type: :text

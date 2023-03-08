@@ -31,6 +31,9 @@ class ProductDashboard < Administrate::BaseDashboard
     groups: Field::HasMany,
     open_for_registrations_session_presenter: Field::String.with_options(searchable: false),
     image_cover: Field::ActiveStorage,
+    image_cover_3x1: Field::ActiveStorage,
+    image_cover_2x1: Field::ActiveStorage,
+    image_cover_5x2: Field::ActiveStorage,
     course_program_pdf: Field::ActiveStorage,
     stripe_live_product_id: Field::String,
     stripe_test_product_id: Field::String,
@@ -116,6 +119,9 @@ class ProductDashboard < Administrate::BaseDashboard
   SHOW_PAGE_ATTRIBUTES = %i[
     categories_products
     image_cover
+    image_cover_3x1
+    image_cover_2x1
+    image_cover_5x2
     course_program_pdf
     funding
     cpf_training_url
@@ -182,6 +188,9 @@ class ProductDashboard < Administrate::BaseDashboard
     display_price_kind
     price_recurring_interval
     image_cover
+    image_cover_3x1
+    image_cover_2x1
+    image_cover_5x2
     course_program_pdf
     yunoo_title
     author
