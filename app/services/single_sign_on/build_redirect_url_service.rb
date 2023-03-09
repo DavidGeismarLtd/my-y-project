@@ -14,9 +14,9 @@ module SingleSignOn
     def call
       case account.lms_type
       when 'three_sixty_learning'
-        SingleSignOn::ThreeSixtyLearning::BuildRedirectUrlService.call(user, learning_item)
+        SingleSignOn::ThreeSixtyLearning::BuildRedirectUrlService.call(user:, learning_item:)
       when 'moodle'
-        SingleSignOn::Moodle::BuildRedirectUrlService.call(user, learning_item)
+        SingleSignOn::Moodle::BuildRedirectUrlService.call(user:, learning_item:)
       end
     end
   end

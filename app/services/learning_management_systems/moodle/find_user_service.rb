@@ -14,33 +14,32 @@ module LearningManagementSystems
       # if nothing is returned we search_by_email
       # if user is found we update the lms id
       def call
-        moodle_user = find_by_lms_id_on_moodle if user.lms_id
-
-        return user if moodle_user
-
-        find_by_email
+        find_moodle_user
+        user.update(lms_id: @moodle_user['id']) if @moodle_user && user.lms_id.nil?
+        @moodle_user
       end
 
       private
 
+      def find_moodle_user
+        @moodle_user = find_by_lms_id_on_moodle if user.lms_id
+
+        return @moodle_user if @moodle_user
+
+        @moodle_user = find_by_email
+      end
+
       def find_by_email
         results = find_user_by_email_on_moodle
-        return unless results.present?
+        return nil unless results.present?
 
-        moodle_user = results.first
-        update_user_lms_id(moodle_user)
+        results.first
       end
 
       def find_user_by_email_on_moodle
         account.lms_client.users.search({
                                           email: user.email
                                         })
-      end
-
-      def update_user_lms_id(moodle_user)
-        moodle_user = results.first
-        user.update(lms_id: moodle_user['id'])
-        user
       end
 
       def find_by_lms_id_on_moodle

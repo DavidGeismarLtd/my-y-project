@@ -19,7 +19,7 @@ RSpec.describe LearningManagementSystems::Moodle::FindUserService do
             users: double(show: { 'id' => 'random-id' })
           )
         )
-        expect(subject).to eq(user)
+        expect(subject).to eq({ 'id' => 'random-id' })
       end
     end
 
@@ -38,7 +38,7 @@ RSpec.describe LearningManagementSystems::Moodle::FindUserService do
         expect(user.reload.lms_id).to eq('random-id')
       end
       it 'should return the user' do
-        expect(subject).to eq(user)
+        expect(subject).to eq({ 'id' => 'random-id' })
       end
     end
     context 'when user doesnt have a lms_id and is not found by email' do

@@ -35,7 +35,7 @@ RSpec.describe Organizations::EnrollCollaboratorWizard::CheckConsiderationForOpe
     context 'organization is managed with credits' do
       let(:management_mode) { 'buy' }
       context 'with enough credit for the operation' do
-        let(:organization_credit) { create(:organization_credit, account:, product:, organization:) }
+        let!(:organization_credit) { create(:organization_credit, account:, product:, organization:) }
         it 'should return true' do
           expect(subject).to be(true)
         end
