@@ -142,6 +142,10 @@ class Registration < ApplicationRecord
     )
   end
 
+  def is_for_a_fully_booked_learning_item?
+    learning_item.is_a?(::ThreeSixtyLearning::Session) && session.fully_booked_on_lms?
+  end
+
   def remove_user_from_session
     lms_client.remove_user_from_session(
       session._id,

@@ -37,11 +37,6 @@ RSpec.describe LearningManagementSystems::RegisterLearnerToLearningItemService d
         end
       end
 
-      context 'MoodleRb error' do
-        it 'sends a failure mailer' do
-          pending
-        end
-      end
       context 'Learning360::ApiResponseError' do
         context 'program_session_finished' do
           before do
@@ -63,7 +58,7 @@ RSpec.describe LearningManagementSystems::RegisterLearnerToLearningItemService d
                       registration: an_instance_of(Registration),
                       failure_reason: 'program_session_finished'
                     })
-            subject
+            expect { subject }.to raise_error(Learning360::ApiResponseError, 'program_session_finished')
           end
         end
       end

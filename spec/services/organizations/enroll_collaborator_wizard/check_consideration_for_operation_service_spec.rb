@@ -6,7 +6,7 @@ RSpec.describe Organizations::EnrollCollaboratorWizard::CheckConsiderationForOpe
     let(:organization) do
       create(:organization, account:, management_mode:)
     end
-    let(:product) { create(:product, account:, price_without_tax: 100) }
+    let(:product) { create(:product, account:, price_without_tax_cents: 100, stripe_checkout_mode: 'payment') }
     let(:products) do
       [product]
     end

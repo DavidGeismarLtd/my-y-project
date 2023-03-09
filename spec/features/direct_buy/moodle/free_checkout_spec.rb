@@ -5,7 +5,7 @@ require Rails.root.join('spec', 'contexts', 'features', 'signed_in_customer_cont
 require Rails.root.join('spec', 'contexts', 'features', 'direct_buy_context')
 require Rails.root.join('spec', 'contexts', 'features', 'moodle', 'direct_buy_api_calls_context')
 
-RSpec.describe 'Moodle::Direct Buy a free product', type: :feature, js: true do
+RSpec.describe 'Moodle :: Direct Buy a free product', type: :feature, js: true do
   include_context 'moodle_account_context'
   include_context 'with_pages_context'
   include_context 'signed_in_customer_context'

@@ -28,9 +28,9 @@ module LearningManagementSystems
       ActiveRecord::Base.transaction do
         create_registration!
       end
-    rescue FullyBookedLearningItemError
+    rescue FullyBookedLearningItemError => e
       refund_learner!
-    rescue rescued_lms_api_errors => e
+    rescue *rescued_lms_api_errors => e
       send_registration_failure_email(e)
       raise e
     end
@@ -46,12 +46,13 @@ module LearningManagementSystems
 
     def create_registration!
       registration.save!
-      if registration.learning_item.is_a?(::ThreeSixtyLearning::Session) && registration.session.fully_booked_on_lms?
+      if registration.is_for_a_fully_booked_learning_item?
         raise FullyBookedLearningItemError.new(
           registration:
         )
       end
       update_organization_credit if valid_organization_credit
+      # binding.pry
       registration.add_user_to_learning_item_on_lms
     end
 

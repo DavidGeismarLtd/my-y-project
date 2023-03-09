@@ -1,6 +1,7 @@
 RSpec.shared_context 'lms_item_registration_shared_context', shared_context: :metadata do
   I18n.locale = :fr
-  let(:account) { create(:account, :with_global_config, :with_fr_language, lms_type: 'three_sixty_learning') }
+  let(:lms_type) { 'three_sixty_learning' }
+  let(:account) { create(:account, :with_global_config, :with_fr_language, lms_type:) }
   let(:shop) { create(:shop, account:) }
   let(:learner) { create(:user, :customer, account:, lms_id: 'random_360_id') }
   let(:product) { create(:product, account:, learning_item:) }
@@ -22,5 +23,6 @@ RSpec.shared_context 'lms_item_registration_shared_context', shared_context: :me
     allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
     allow_any_instance_of(Learning360::Client).to receive(:add_user_to_session).and_return(nil)
     allow_any_instance_of(Learning360::Client).to receive(:add_user_to_group).and_return(nil)
+    allow_any_instance_of(MoodleRb::Client).to receive(:enrolments).and_return(double(create: nil))
   end
 end

@@ -33,7 +33,7 @@ module LearningManagementSystems
       end
 
       def create_on_three_sixty_with_alias(lms_attributes = {})
-        create_on_three_sixty(lms_attributes.merge!(mail: user.lms_email_alias))
+        create_on_three_sixty(lms_attributes.merge!(email: user.lms_email_alias))
       end
 
       def create_or_invite_user_params(lms_attributes = {})

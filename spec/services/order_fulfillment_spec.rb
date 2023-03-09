@@ -2,8 +2,9 @@ require 'rails_helper'
 
 RSpec.describe OrderFulfillment do
   describe '.call' do
-    let(:account) { create(:account, :with_global_config) }
     let(:stripe_invoicing) { false }
+    let(:account) { create(:account) }
+    let!(:global_config) { create(:global_config, account:, stripe_invoicing:) }
     let(:send_invoice_after_checkout) { false }
     let!(:billing_detail) do
       create(
