@@ -33,11 +33,9 @@ module Stripe
     end
 
     def find_or_create_stripe_customer
-      if user.send("stripe_#{stripe_mode}_id").present?
-        retrieve_stripe_customer
-      else
-        create_stripe_customer
-      end
+      retrieve_stripe_customer if user.send("stripe_#{stripe_mode}_id").present?
+
+      create_stripe_customer
     end
 
     def create_stripe_customer

@@ -68,6 +68,16 @@ FactoryBot.define do
       stripe_checkout_mode { 'free' }
     end
 
+    trait :with_moodle_course do
+      after(:build) do |product|
+        moodle_course = create(
+          :moodle_course,
+          account: product.account
+        )
+        product.learning_item = moodle_course
+      end
+    end
+
     trait :with_program do
       after(:build) do |product|
         program = create(

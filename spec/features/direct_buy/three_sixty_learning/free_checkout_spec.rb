@@ -9,7 +9,7 @@ RSpec.describe '360Learning::Direct Buy a free product', type: :feature, js: tru
   include_context 'three_sixty_learning_account_context'
   include_context 'signed_in_customer_context'
   include_context 'direct_buy_context'
-  include_context 'three_sixty_learning/direct_buy_context'
+  include_context 'three_sixty_learning/direct_buy_api_calls_context'
 
   let(:stripe_checkout_mode) { 'free' }
   context 'when learning item is a program' do

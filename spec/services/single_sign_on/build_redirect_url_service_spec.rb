@@ -2,7 +2,7 @@
 
 require 'rails_helper'
 
-describe SingleSignOn::RedirectService do
+describe SingleSignOn::BuildRedirectUrlService do
   let(:account) do
     create(
       :account,
@@ -13,10 +13,10 @@ describe SingleSignOn::RedirectService do
     )
   end
 
-  let(:user) { build(:user, account:) }
+  let(:user) { create(:user, account:) }
 
   subject do
-    described_class.call(user, learning_item.to_global_id.to_s)
+    described_class.call(user:, learning_item_global_id: learning_item.to_global_id.to_s)
   end
 
   context 'with account three_sixty learning' do
@@ -24,7 +24,7 @@ describe SingleSignOn::RedirectService do
     let(:lms_type) { 'three_sixty_learning' }
 
     it 'calls the threes sixty learning service' do
-      expect(SingleSignOn::ThreeSixtyLearning::RedirectService).to receive(:call).with(user, learning_item)
+      expect(SingleSignOn::ThreeSixtyLearning::BuildRedirectUrlService).to receive(:call).with(user:, learning_item:)
       subject
     end
   end
@@ -33,7 +33,7 @@ describe SingleSignOn::RedirectService do
     let(:learning_item) { create(:moodle_course, account:) }
     let(:lms_type) { 'moodle' }
     it 'calls the threes sixty learning service' do
-      expect(SingleSignOn::Moodle::RedirectService).to receive(:call).with(user, learning_item)
+      expect(SingleSignOn::Moodle::BuildRedirectUrlService).to receive(:call).with(user:, learning_item:)
       subject
     end
   end

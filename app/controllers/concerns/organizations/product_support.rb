@@ -16,7 +16,7 @@ module Organizations
     private
 
     def products_published_in_current_locale
-      @products_published_in_current_locale ||= ::Product.organization_products_published_in_current_locale
+      @products_published_in_current_locale ||= ::Product.organization_products_published_in_current_locale(ActsAsTenant.current_tenant)
     end
 
     def product_credit_counts

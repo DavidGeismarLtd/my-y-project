@@ -8,13 +8,25 @@ RSpec.describe Stripe::FindOrCreateCustomerService do
     let(:stripe_test_id) { nil }
     let(:stripe_live_id) { nil }
     let(:user) do
-      create(:user, account:, stripe_test_id:, stripe_live_id:)
+      create(
+        :user,
+        account:,
+        email: 'remigaillard@gmail.com',
+        last_name: 'Gaillard',
+        first_name: 'Remi',
+        stripe_test_id:,
+        stripe_live_id:
+      )
     end
     let(:subject) do
       Stripe::FindOrCreateCustomerService.call(
         user:,
         stripe_mode:
       )
+    end
+
+    before do
+      allow(Stripe::Customer).to receive(:create).and_return(OpenStruct.new(id: 'some-customer-stripe-id'))
     end
 
     context 'does not have a stripe id' do
@@ -24,11 +36,16 @@ RSpec.describe Stripe::FindOrCreateCustomerService do
           expect(Stripe::Customer).to receive(:create).with({
                                                               email: 'remigaillard@gmail.com',
                                                               name: 'Remi Gaillard'
+                                                            },
+                                                            {
+                                                              api_key: ENV.fetch('STRIPE_PLATFORM_TEST_SECRET_KEY',
+                                                                                 nil),
+                                                              stripe_account: 'acct_1Lc8s1AR2BXLFdw0'
                                                             })
           subject
         end
         it 'updates the user stripe_test_id' do
-          expect { subject }.to change(user, :stripe_test_id).from(nil).to('some-stripe-id')
+          expect { subject }.to change(user, :stripe_test_id).from(nil).to('some-customer-stripe-id')
         end
       end
 
@@ -38,11 +55,15 @@ RSpec.describe Stripe::FindOrCreateCustomerService do
           expect(Stripe::Customer).to receive(:create).with({
                                                               email: 'remigaillard@gmail.com',
                                                               name: 'Remi Gaillard'
+                                                            },
+                                                            {
+                                                              api_key: ENV.fetch('STRIPE_PLATFORM_SECRET_KEY', nil),
+                                                              stripe_account: 'acct_1Lc8s1AR2BXLFdw0'
                                                             })
           subject
         end
         it 'updates the user stripe_live_id' do
-          expect { subject }.to change(user, :stripe_live_id).from(nil).to('some-stripe-id')
+          expect { subject }.to change(user, :stripe_live_id).from(nil).to('some-customer-stripe-id')
         end
       end
     end
@@ -51,9 +72,16 @@ RSpec.describe Stripe::FindOrCreateCustomerService do
       context 'in test mode' do
         let(:stripe_test_id) { 'some-test-stripe-id' }
         let(:stripe_mode) { 'test' }
+        before do
+          allow(Stripe::Customer).to receive(:retrieve).and_return(OpenStruct.new(id: stripe_test_id))
+        end
         it 'finds the customer on stripe' do
           expect(Stripe::Customer).to receive(:retrieve).with(
-            'some-test-stripe-id'
+            'some-test-stripe-id',
+            {
+              api_key: ENV.fetch('STRIPE_PLATFORM_TEST_SECRET_KEY', nil),
+              stripe_account: 'acct_1Lc8s1AR2BXLFdw0'
+            }
           )
           subject
         end
@@ -63,10 +91,18 @@ RSpec.describe Stripe::FindOrCreateCustomerService do
     context 'in live mode' do
       let(:stripe_live_id) { 'some-live-stripe-id' }
       let(:stripe_mode) { 'live' }
+      before do
+        allow(Stripe::Customer).to receive(:retrieve).and_return(OpenStruct.new(id: stripe_live_id))
+      end
       it 'finds the customer on stripe' do
         expect(Stripe::Customer).to receive(:retrieve).with(
-          'some-live-stripe-id'
+          'some-live-stripe-id',
+          {
+            api_key: ENV.fetch('STRIPE_PLATFORM_SECRET_KEY', nil),
+            stripe_account: 'acct_1Lc8s1AR2BXLFdw0'
+          }
         )
+        subject
       end
     end
   end

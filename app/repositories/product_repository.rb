@@ -37,8 +37,8 @@ module ProductRepository
       ransack(yunoo_title_or_short_description_i_cont: query).result
     }
 
-    scope :organization_products_published_in_current_locale, lambda {
-      case ActsAsTenant.current_tenant.lms_type
+    scope :organization_products_published_in_current_locale, lambda { |account|
+      case account.lms_type
       when 'three_sixty_learning'
         ::Product.three_sixty_learning_organization_products_published_in_current_locale
       when 'moodle'
@@ -47,7 +47,7 @@ module ProductRepository
     }
 
     scope :product_credit_count, lambda { |organization|
-      case ActsAsTenant.current_tenant.lms_type
+      case organization.account.lms_type
       when 'three_sixty_learning'
         three_sixty_learning_product_credit_count(organization)
       when 'moodle'

@@ -19,9 +19,9 @@ class SingleSignOnController < ApplicationController
   end
 
   def lms_learning_item_url
-    SingleSignOn::RedirectService.call(
-      current_user,
-      params[:lms_learning_item_global_id]
+    SingleSignOn::BuildRedirectUrlService.call(
+      user: current_user,
+      learning_item_global_id: params[:lms_learning_item_global_id]
     )
   end
 end

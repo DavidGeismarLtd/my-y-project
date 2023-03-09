@@ -7,44 +7,12 @@ FactoryBot.define do
     lms_name { 'name of session from LMS' }
     start_date { 1.day.from_now }
     end_date { 1.month.from_now }
+
     trait :with_group_item do
       after(:create) do |session|
         create(
           :group_item,
           account: session.account,
-          item_type: 'Session',
-          item_id: session.id
-        )
-      end
-    end
-
-    trait :with_group_item do
-      after(:create) do |session|
-        create(
-          :group_item,
-          account: session.accout,
-          item_type: 'Session',
-          item_id: session.id
-        )
-      end
-    end
-
-    trait :with_group_item do
-      after(:create) do |session|
-        create(
-          :group_item,
-          account: session.accout,
-          item_type: 'Session',
-          item_id: session.id
-        )
-      end
-    end
-
-    trait :with_group_item do
-      after(:create) do |session|
-        create(
-          :group_item,
-          account: session.accout,
           item_type: 'Session',
           item_id: session.id
         )
@@ -72,6 +40,7 @@ FactoryBot.define do
         }
       end
     end
+
     trait :passed do
       start_date { 1.month.ago }
       end_date { 1.day.ago }

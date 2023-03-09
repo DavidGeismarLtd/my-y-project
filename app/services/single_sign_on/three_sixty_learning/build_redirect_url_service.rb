@@ -3,22 +3,22 @@
 module SingleSignOn
   module ThreeSixtyLearning
     # generates the sso redirect url
-    class RedirectService < ApplicationService
-      attr_accessor :user, :lms_learning_item
+    class BuildRedirectUrlService < ApplicationService
+      attr_accessor :user, :learning_item
 
-      def initialize(user, lms_learning_item)
+      def initialize(user:, learning_item:)
         self.user = user
-        self.lms_learning_item = lms_learning_item
+        self.learning_item = learning_item
       end
 
       def call
-        case lms_learning_item.class.to_s
-        when 'Session'
-          "#{lms_base_url}session/#{lms_learning_item.lms_id}/home?&company=#{lms_company_id}&jwt=#{token}"
-        when 'Group'
-          "#{lms_base_url}group/#{lms_learning_item.lms_id}?&company=#{lms_company_id}&jwt=#{token}"
-        when 'PathSession'
-          "#{lms_base_url}paths/#{lms_learning_item.path.lms_id}/home?&company=#{lms_company_id}&jwt=#{token}"
+        case learning_item.class.to_s
+        when 'ThreeSixtyLearning::Session'
+          "#{lms_base_url}session/#{learning_item.lms_id}/home?&company=#{lms_company_id}&jwt=#{token}"
+        when 'ThreeSixtyLearning::Group'
+          "#{lms_base_url}group/#{learning_item.lms_id}?&company=#{lms_company_id}&jwt=#{token}"
+        when 'ThreeSixtyLearning::PathSession'
+          "#{lms_base_url}paths/#{learning_item.path.lms_id}/home?&company=#{lms_company_id}&jwt=#{token}"
         else
           "#{lms_base_url}search/learningItems?&learningitem=programSessions&learningitem=paths&sortOrder=mostRecent&company=#{lms_company_id}&jwt=#{token}"
         end
