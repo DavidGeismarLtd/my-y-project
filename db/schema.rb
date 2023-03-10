@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_03_03_103149) do
+ActiveRecord::Schema[7.0].define(version: 2023_03_09_175325) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -212,19 +212,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_03_03_103149) do
     t.index ["account_id"], name: "index_frequently_asked_questions_products_on_account_id"
     t.index ["frequently_asked_question_id"], name: "index_faqs_products_on_faq_id"
     t.index ["product_id"], name: "index_frequently_asked_questions_products_on_product_id"
-  end
-
-  create_table "friendly_id_slugs", force: :cascade do |t|
-    t.string "slug", null: false
-    t.integer "sluggable_id", null: false
-    t.string "sluggable_type", limit: 50
-    t.string "scope"
-    t.datetime "created_at"
-    t.string "locale"
-    t.index ["locale"], name: "index_friendly_id_slugs_on_locale"
-    t.index ["slug", "sluggable_type", "locale"], name: "index_friendly_id_slugs_on_slug_and_sluggable_type_and_locale"
-    t.index ["slug", "sluggable_type", "scope", "locale"], name: "index_friendly_id_slugs_unique", unique: true
-    t.index ["sluggable_type", "sluggable_id"], name: "index_friendly_id_slugs_on_sluggable_type_and_sluggable_id"
   end
 
   create_table "global_configs", force: :cascade do |t|
@@ -737,7 +724,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_03_03_103149) do
     t.datetime "updated_at", null: false
     t.index ["account_id"], name: "index_three_sixty_learning_path_sessions_on_account_id"
     t.index ["lms_data"], name: "index_three_sixty_learning_path_sessions_on_lms_data", using: :gin
-    t.index ["lms_id"], name: "index_three_sixty_learning_path_sessions_on_lms_id", unique: true
+    t.index ["lms_id", "account_id"], name: "index_360_path_sessions_on_lms_id_account_id", unique: true
     t.index ["path_id"], name: "index_three_sixty_learning_path_sessions_on_path_id"
   end
 
@@ -753,7 +740,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_03_03_103149) do
     t.index ["account_id"], name: "index_three_sixty_learning_paths_on_account_id"
     t.index ["author_id"], name: "index_three_sixty_learning_paths_on_author_id"
     t.index ["lms_data"], name: "index_three_sixty_learning_paths_on_lms_data", using: :gin
-    t.index ["lms_id"], name: "index_three_sixty_learning_paths_on_lms_id", unique: true
+    t.index ["lms_id", "account_id"], name: "index_three_sixty_learning_paths_on_lms_id_and_account_id", unique: true
   end
 
   create_table "three_sixty_learning_programs", force: :cascade do |t|

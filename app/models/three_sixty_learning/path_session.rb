@@ -15,9 +15,9 @@
 #
 # Indexes
 #
+#  index_360_path_sessions_on_lms_id_account_id            (lms_id,account_id) UNIQUE
 #  index_three_sixty_learning_path_sessions_on_account_id  (account_id)
 #  index_three_sixty_learning_path_sessions_on_lms_data    (lms_data) USING gin
-#  index_three_sixty_learning_path_sessions_on_lms_id      (lms_id) UNIQUE
 #  index_three_sixty_learning_path_sessions_on_path_id     (path_id)
 #
 # Foreign Keys

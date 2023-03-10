@@ -14,10 +14,10 @@
 #
 # Indexes
 #
-#  index_three_sixty_learning_paths_on_account_id  (account_id)
-#  index_three_sixty_learning_paths_on_author_id   (author_id)
-#  index_three_sixty_learning_paths_on_lms_data    (lms_data) USING gin
-#  index_three_sixty_learning_paths_on_lms_id      (lms_id) UNIQUE
+#  index_three_sixty_learning_paths_on_account_id             (account_id)
+#  index_three_sixty_learning_paths_on_author_id              (author_id)
+#  index_three_sixty_learning_paths_on_lms_data               (lms_data) USING gin
+#  index_three_sixty_learning_paths_on_lms_id_and_account_id  (lms_id,account_id) UNIQUE
 #
 # Foreign Keys
 #

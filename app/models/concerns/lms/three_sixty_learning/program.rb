@@ -67,7 +67,7 @@ module Lms
               existing_course_program.update(position: index)
               next
             end
-            ::CoursesProgram.create(
+            ::ThreeSixtyLearning::CoursesProgram.create(
               position: index,
               course_id: course.id,
               program_id: program.id,

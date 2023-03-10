@@ -42,4 +42,17 @@ namespace :heroku do
       dnsimple_client.zones.update_zone_record dnsimple_account_id, yunoo_domain, record_id, opts
     end
   end
+
+  desc 'seed one account for each lms_type'
+  task seed_accounts: :environment do
+    Account.lms_types.keys.each do |lms_type|
+      DemoAccountCreationService.call(
+        subdomain: "#{lms_type}-demo",
+        account_owner_email: "davidgeismar+#{lms_type}-demo@yunoo.io",
+        default_locale: "fr",
+        lms_type:,
+        enterprise_features: true
+      )
+    end
+  end
 end

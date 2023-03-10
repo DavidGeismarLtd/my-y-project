@@ -34,7 +34,7 @@
         }
       ],
       "scripts": {
-        "postdeploy": "bundle exec rake heroku:review_app_setup"
+        "postdeploy": "bundle exec rake heroku:review_app_setup heroku:seed_accounts"
       }
     },
     "test": {

@@ -164,7 +164,7 @@ class DemoAccountCreationService < ApplicationService
         3,
         {
           account: @account,
-          learning_item: @account.moodle_courses.first,
+          learning_item: get_learning_item,
           publication_status: 'published',
           stripe_live_product_id: nil,
           stripe_test_product_id: nil,
@@ -173,6 +173,14 @@ class DemoAccountCreationService < ApplicationService
         }
       )
     end
+  end
+
+  def get_learning_item
+    @account.moodle_courses.first if lms_type == 'moodle'
+
+    return unless lms_type == 'three_sixty_learning'
+
+    @account.three_sixty_learning_programs.first
   end
 
   def sync_with_lms

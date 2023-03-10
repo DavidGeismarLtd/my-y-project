@@ -1,5 +1,5 @@
 namespace :accounts do
-  desc 'create main account'
+  desc 'add languages'
 
   task :add_languages, %i[languages account_name] => [:environment] do |_task, args|
     account = Account.find_by_name(args[:account_name])

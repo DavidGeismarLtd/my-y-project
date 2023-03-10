@@ -5,7 +5,7 @@ Capybara.default_max_wait_time = 5
 Capybara.register_driver :selenium_chrome_headless do |app|
   Capybara::Selenium::Driver.load_selenium
   browser_options = ::Selenium::WebDriver::Chrome::Options.new.tap do |opts|
-    opts.args << '--headless'
+    # opts.args << '--headless'
     opts.args << '--window-size=1280,800'
     opts.args << '--disable-gpu' if Gem.win_platform?
     opts.args << '--disable-site-isolation-trials'
