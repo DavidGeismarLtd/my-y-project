@@ -85,6 +85,8 @@ class Product < ApplicationRecord
   # and learning_item association and session that can go through the learning_item association
   has_many :products_path_sessions, dependent: :destroy
   has_many :products_sessions, dependent: :destroy
+  has_many :products_skills, dependent: :destroy
+  has_many :skills, through: :products_skills, class_name: 'ThreeSixtyLearning::Skill'
   has_many :sessions, through: :products_sessions, class_name: 'ThreeSixtyLearning::Session'
   has_many :path_sessions, through: :products_path_sessions, class_name: 'ThreeSixtyLearning::PathSession'
   has_many :categories_products, dependent: :destroy
@@ -99,8 +101,6 @@ class Product < ApplicationRecord
   has_many :organization_credits, dependent: :destroy
   has_many :testimonials, through: :products_testimonials
   belongs_to :author, optional: true
-  has_many :products_skills, dependent: :destroy
-  has_many :skills, through: :products_skills, class_name: 'ThreeSixtyLearning::Skill'
   has_many :recommendable_products_recommended_products, foreign_key: :recommendable_product_id
   has_many :recommended_products, through: :recommendable_products_recommended_products
   enum stripe_checkout_mode: { payment: 'payment', subscription: 'subscription', free: 'free' },

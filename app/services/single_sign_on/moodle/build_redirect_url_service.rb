@@ -19,8 +19,7 @@ module SingleSignOn
       private
 
       def lms_base_url
-        'https://yunoo.moodlecloud.com'
-        # account.global_config.lms_base_url
+        account.global_config.moodle_lms_base_url
       end
     end
   end

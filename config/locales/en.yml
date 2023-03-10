@@ -215,10 +215,11 @@ en:
       account_subdomain: Account subdomain
       account_owner: Account owner
       locale: Language
-      lms_base_url: LMS base url
-      learning_api_key: Api key 360Learning
-      learning_company_id: Organisation Id 360Learning
-      learning_sso_secret: Secret SSO
+      moodle_lms_base_url: Moodle LMS base url
+      three_sixty_learning_base_url: 360Learning LMS base url
+      three_sixty_learning_api_key: Api key 360Learning
+      three_sixty_learning_company_id: Organisation Id 360Learning
+      three_sixty_learning_sso_secret: Secret SSO
     invoice:
       user: Customer
       pdf_record: PDF

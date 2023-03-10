@@ -1,13 +1,13 @@
 # frozen_string_literal: true
 
 module ThreeSixtyLearning
-  class SessionPolicy < ApplicationPolicy
+  class SessionPolicy < BasePolicy
     def edit?
-      is_account_manager? || is_super_admin?
+      super && is_account_manager?
     end
 
     def update?
-      is_account_manager? || is_super_admin?
+      super && is_account_manager?
     end
   end
 end

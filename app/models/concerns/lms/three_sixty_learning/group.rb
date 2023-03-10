@@ -6,7 +6,7 @@ module Lms
     module Group
       extend ActiveSupport::Concern
       def lms_access_url
-        tenant_lms_base_url = ActsAsTenant.current_tenant.global_config.lms_base_url
+        tenant_lms_base_url = ActsAsTenant.current_tenant.global_config.three_sixty_learning_base_url
         lms_base_url = 'https://app.360learning.com/'
         lms_base_url = tenant_lms_base_url if tenant_lms_base_url.present?
 

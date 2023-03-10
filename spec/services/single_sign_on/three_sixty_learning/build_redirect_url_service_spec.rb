@@ -22,7 +22,7 @@ describe SingleSignOn::ThreeSixtyLearning::BuildRedirectUrlService do
   end
 
   it 'returns a redirect url ' do
-    expect(subject).to start_with(account.global_config.lms_base_url)
+    expect(subject).to start_with(account.global_config.three_sixty_learning_base_url)
   end
 
   it 'with a jwt token' do

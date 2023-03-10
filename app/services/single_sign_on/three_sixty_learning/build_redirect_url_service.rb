@@ -27,7 +27,7 @@ module SingleSignOn
       private
 
       def lms_base_url
-        global_config.lms_base_url
+        global_config.three_sixty_learning_base_url
       end
 
       def lms_company_id

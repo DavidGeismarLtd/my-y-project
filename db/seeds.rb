@@ -138,10 +138,11 @@ unless Rails.env.production?
       :multilingual,
       :with_filters_on_homepage,
       account_id: account.id,
-      learning_company_id: ENV['DEMO_LEARNING_COMPANY_ID'],
-      learning_api_key: ENV['DEMO_LEARNING_API_KEY'],
-      learning_sso_secret: ENV['DEMO_SSO_SECRET'],
-      lms_base_url: ENV['DEMO_LMS_BASE_URL'],
+      three_sixty_learning_company_id: ENV['LEARNING_COMPANY_ID'],
+      three_sixty_learning_api_key: ENV['LEARNING_API_KEY'],
+      three_sixty_learning_sso_secret: ENV['SSO_SECRET'],
+      three_sixty_learning_base_url: ENV['THREE_SIXTY_LEARNING_LMS_BASE_URL'],
+      moodle_lms_base_url: ENV['MOODLE_LMS_BASE_URL'],
       backoffice_language: 'en',
       default_locale: 'en'
     )

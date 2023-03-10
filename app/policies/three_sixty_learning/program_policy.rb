@@ -1,17 +1,17 @@
 # frozen_string_literal: true
 
 module ThreeSixtyLearning
-  class ProgramPolicy < ApplicationPolicy
+  class ProgramPolicy < BasePolicy
     def edit?
-      is_account_manager? || is_super_admin?
+      super && is_account_manager?
     end
 
     def update?
-      is_account_manager? || is_super_admin?
+      super && is_account_manager?
     end
 
     def destroy_image_cover?
-      is_account_manager? || is_super_admin?
+      super && is_account_manager?
     end
   end
 end

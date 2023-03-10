@@ -18,7 +18,6 @@ class ApplicationController < ActionController::Base
   before_action :store_user_location!, if: :storable_location?
   before_action :authenticate_user!, except: :switch_locale
   helper_method :skills, :languages, :categories
-  helper :masquerades_url
   helper_method :enterprise_features_available
 
   def after_sign_in_path_for(resource)

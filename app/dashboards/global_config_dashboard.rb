@@ -10,14 +10,26 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   # which determines how the attribute is displayed
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
-    learning_api_key: Field::Password,
-    learning_company_id: Field::Password,
-    learning_sso_secret: Field::Password,
-    moodle_api_key: Field::Password,
-    moodle_lms_base_url: Field::String,
+    three_sixty_learning_api_key: Field::Password.with_options(
+      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
+    ),
+    three_sixty_learning_company_id: Field::Password.with_options(
+      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
+    ),
+    three_sixty_learning_sso_secret: Field::Password.with_options(
+      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
+    ),
+    three_sixty_learning_base_url: Field::String.with_options(
+      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
+    ),
+    moodle_api_key: Field::Password.with_options(
+      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_moodle? }
+    ),
+    moodle_lms_base_url: Field::String.with_options(
+      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_moodle? }
+    ),
     support_email: Field::Email,
     support_phone_number: Field::String,
-    lms_base_url: Field::String,
     account_owner: Field::String,
     maintenance_mode: Field::Boolean,
     send_customer_confirmation_email: Field::Boolean,
@@ -41,7 +53,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   # By default, it's limited to four items to reduce clutter on index pages.
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
-    lms_base_url
+    three_sixty_learning_base_url
     moodle_lms_base_url
     moodle_api_key
     account_owner
@@ -57,7 +69,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   SHOW_PAGE_ATTRIBUTES = %i[
     moodle_api_key
     moodle_lms_base_url
-    lms_base_url
+    three_sixty_learning_base_url
     account_owner
     account_name
     account_subdomain
@@ -83,10 +95,10 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   FORM_ATTRIBUTES = %i[
     moodle_api_key
     moodle_lms_base_url
-    learning_api_key
-    learning_company_id
-    lms_base_url
-    learning_sso_secret
+    three_sixty_learning_api_key
+    three_sixty_learning_company_id
+    three_sixty_learning_base_url
+    three_sixty_learning_sso_secret
     email_recipient
     support_email
     support_phone_number

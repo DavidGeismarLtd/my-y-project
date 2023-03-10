@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_03_09_175325) do
+ActiveRecord::Schema[7.0].define(version: 2023_03_10_084137) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -218,10 +218,10 @@ ActiveRecord::Schema[7.0].define(version: 2023_03_09_175325) do
     t.bigint "account_id", null: false
     t.jsonb "stripe_account", default: "{}", null: false
     t.jsonb "stripe_account_link", default: "{}", null: false
-    t.text "learning_api_key_ciphertext"
-    t.text "learning_company_id_ciphertext"
-    t.text "learning_sso_secret_ciphertext"
-    t.string "lms_base_url"
+    t.text "three_sixty_learning_api_key_ciphertext"
+    t.text "three_sixty_learning_company_id_ciphertext"
+    t.text "three_sixty_learning_sso_secret_ciphertext"
+    t.string "three_sixty_learning_base_url"
     t.boolean "maintenance_mode", default: false
     t.string "backoffice_language", default: "fr"
     t.string "default_locale", default: "fr"

@@ -189,10 +189,11 @@ pl:
       account_subdomain: Subdomena konta
       account_owner: Właściciel konta
       locale: Język
-      lms_base_url: Podstawowy adres URL LMS
-      learning_api_key: Klucz API 360Nauka
-      learning_company_id: Identyfikator organizacji 360Nauka
-      learning_sso_secret: Tajne logowanie jednokrotne
+      moodle_lms_base_url: Moodle Podstawowy adres URL LMS
+      three_sixty_learning_base_url: 360Learning Podstawowy adres URL LMS
+      three_sixty_learning_api_key: Klucz API 360Learning
+      three_sixty_learning_company_id: Identyfikator organizacji 360Learning
+      three_sixty_learning_sso_secret: Tajne logowanie jednokrotne
     invoice:
       user: Klient
       pdf_record: PDF
@@ -523,10 +524,11 @@ pl:
         account_subdomain: Subdomena konta
         account_owner: Właściciel konta
         locale: Język
-        lms_base_url: Podstawowy adres URL LMS
-        learning_api_key: Klucz API 360Nauka
-        learning_company_id: Identyfikator organizacji 360Nauka
-        learning_sso_secret: Tajne logowanie jednokrotne
+        moodle_lms_base_url: Moodle Podstawowy adres URL LMS
+        three_sixty_learning_base_url: 360Learning Podstawowy adres URL LMS
+        three_sixty_learning_api_key: Klucz API 360Learning
+        three_sixty_learning_company_id: Identyfikator organizacji 360Learning
+        three_sixty_learning_sso_secret: Tajne logowanie jednokrotne
       invoice:
         user: Klient
         pdf_record: PDF

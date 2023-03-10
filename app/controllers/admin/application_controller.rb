@@ -17,7 +17,7 @@ module Admin
     include AdminLocaleHandler
     before_action :set_translation_locale, only: %i[show edit update]
     helper 'admin/navigation'
-    helper :masquerades_url
+    helper_method :should_display_attribute?
 
     def scoped_resource
       resource_class.includes([:account])
@@ -43,6 +43,13 @@ module Admin
         flash[:alert] = I18n.t('admin.programs.import.wait')
       end
       redirect_to '/admin'
+    end
+
+    # whitelist approach
+    def should_display_attribute?(attribute)
+      return attribute.options[:display_attribute_if].call if attribute.options[:display_attribute_if]
+
+      true
     end
 
     protected

@@ -4,31 +4,31 @@
 #
 # Table name: global_configs
 #
-#  id                               :bigint           not null, primary key
-#  active_checkout_types_filter     :boolean          default(TRUE)
-#  active_fundings_filter           :boolean          default(FALSE)
-#  active_languages_filter          :boolean          default(TRUE)
-#  active_skills_filter             :boolean          default(TRUE)
-#  backoffice_language              :string           default("fr")
-#  default_locale                   :string           default("fr")
-#  email_recipient                  :string
-#  enable_search                    :boolean          default(FALSE)
-#  learning_api_key_ciphertext      :text
-#  learning_company_id_ciphertext   :text
-#  learning_sso_secret_ciphertext   :text
-#  lms_base_url                     :string
-#  maintenance_mode                 :boolean          default(FALSE)
-#  moodle_api_key_ciphertext        :text
-#  moodle_lms_base_url              :string
-#  send_customer_confirmation_email :boolean          default(TRUE)
-#  show_filters_on_homepage         :boolean          default(FALSE)
-#  stripe_account                   :jsonb            not null
-#  stripe_account_link              :jsonb            not null
-#  stripe_invoicing                 :boolean          default(FALSE)
-#  support_email                    :string
-#  support_phone_number             :string
-#  account_id                       :bigint           not null
-#  google_tag_manager_container_id  :string
+#  id                                         :bigint           not null, primary key
+#  active_checkout_types_filter               :boolean          default(TRUE)
+#  active_fundings_filter                     :boolean          default(FALSE)
+#  active_languages_filter                    :boolean          default(TRUE)
+#  active_skills_filter                       :boolean          default(TRUE)
+#  backoffice_language                        :string           default("fr")
+#  default_locale                             :string           default("fr")
+#  email_recipient                            :string
+#  enable_search                              :boolean          default(FALSE)
+#  maintenance_mode                           :boolean          default(FALSE)
+#  moodle_api_key_ciphertext                  :text
+#  moodle_lms_base_url                        :string
+#  send_customer_confirmation_email           :boolean          default(TRUE)
+#  show_filters_on_homepage                   :boolean          default(FALSE)
+#  stripe_account                             :jsonb            not null
+#  stripe_account_link                        :jsonb            not null
+#  stripe_invoicing                           :boolean          default(FALSE)
+#  support_email                              :string
+#  support_phone_number                       :string
+#  three_sixty_learning_api_key_ciphertext    :text
+#  three_sixty_learning_base_url              :string
+#  three_sixty_learning_company_id_ciphertext :text
+#  three_sixty_learning_sso_secret_ciphertext :text
+#  account_id                                 :bigint           not null
+#  google_tag_manager_container_id            :string
 #
 # Indexes
 #
@@ -48,9 +48,9 @@ class GlobalConfig < ApplicationRecord
   has_many :global_configs_languages, dependent: :destroy
   has_many :languages, through: :global_configs_languages
   # secrets
-  has_encrypted :learning_company_id
-  has_encrypted :learning_api_key
-  has_encrypted :learning_sso_secret
+  has_encrypted :three_sixty_learning_company_id, key_attribute: 'learning_company_id_ciphertext'
+  has_encrypted :three_sixty_learning_api_key, key_attribute: 'learning_api_key_ciphertext'
+  has_encrypted :three_sixty_learning_sso_secret, key_attribute: 'learning_sso_secret_ciphertext'
   has_encrypted :moodle_api_key
   # validations
   validates_format_of :lms_base_url, with: %r{.*/\z}, allow_blank: true

@@ -195,10 +195,11 @@ de:
       account_subdomain: Konto-Subdomain
       account_owner: Kontoinhaber
       locale: Sprache
-      lms_base_url: LMS-Basis-URL
-      learning_api_key: API-Schlüssel 360Learning
-      learning_company_id: Organisations-ID 360Learning
-      learning_sso_secret: Geheimes SSO
+      moodle_lms_base_url: Moodle LMS-Basis-URL
+      three_sixty_learning_base_url: 360Learning LMS-Basis-URL
+      three_sixty_learning_learning_api_key: API-Schlüssel 360Learning
+      three_sixty_learning_learning_company_id: Organisations-ID 360Learning
+      three_sixty_learning_learning_sso_secret: Geheimes SSO
     invoice:
       user: Kunde
       pdf_record: PDF
@@ -530,10 +531,11 @@ de:
         account_subdomain: Konto-Subdomain
         account_owner: Kontoinhaber
         locale: Sprache
-        lms_base_url: LMS-Basis-URL
-        learning_api_key: API-Schlüssel 360Learning
-        learning_company_id: Organisations-ID 360Learning
-        learning_sso_secret: Geheimes SSO
+        Moodle_lms_base_url: Moodle LMS-Basis-URL
+        three_sixty_learning_base_url: 360Learning LMS-Basis-URL
+        three_sixty_learning_api_key: API-Schlüssel 360Learning
+        three_sixty_learning_company_id: Organisations-ID 360Learning
+        three_sixty_learning_sso_secret: Geheimes SSO
       invoice:
         user: Kunde
         pdf_record: PDF
