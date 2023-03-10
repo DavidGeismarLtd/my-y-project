@@ -550,6 +550,9 @@ en:
       three_sixty_learning/group_item:
         one: Group Automation
         other: Group Automations
+      three_sixty_learning/program:
+        one: Program
+        other: Programs
       moodle/course:
         one: Course
         other: Courses
@@ -583,9 +586,6 @@ en:
       user:
         one: Customer
         other: Customers
-      program:
-        one: Program
-        other: Programs
       app_style:
         one: Design settings
         other: Design settings
