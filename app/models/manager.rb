@@ -47,13 +47,4 @@
 #  index_users_on_reset_password_token               (reset_password_token) UNIQUE
 #
 class Manager < User
-  validate :only_email_and_max_num_admins, on: [:create_via_admin_dashboard]
-  def only_email_and_max_num_admins
-    # removes all errors except the given keys.
-    # so if you want to check email and max_num_admins
-    errors.slice!(
-      :email,
-      :max_num_admins
-    )
-  end
 end

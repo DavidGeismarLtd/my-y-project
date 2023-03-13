@@ -9,13 +9,8 @@ module Admin
     def create
       resource = resource_class.new(resource_params)
       authorize_resource(resource)
-      if resource.valid?(:create_via_admin_dashboard) # validate email and max_num_admins
-        invite(resource)
-      else
-        render :new, locals: {
-          page: Administrate::Page::Form.new(dashboard, resource)
-        }
-      end
+      # TODO: add error if email is wrong
+      invite(resource)
     end
 
     def invite(resource)
