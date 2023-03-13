@@ -2,8 +2,8 @@
   <div class="flex items-center">
     <%= link_to root_path do %>
       <div id='logo-header'>
-        <%= logo(raw_transformation: 'h_66', class: 'hidden xl:block') %>
-        <%= logo(raw_transformation: 'h_46', class: 'xl:hidden') %>
+        <%= logo(raw_transformation: 'h_66', class: 'hidden xl:block', style: "height: 66px") %>
+        <%= logo(raw_transformation: 'h_46', class: 'xl:hidden', style: "height: 46px") %>
       </div>
     <% end %>
     <%= link_to I18n.t('menu.contact_us'), contact_path, class: 'hidden lg:text-sm xl:text-base lg:block ml-4 rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary' %>
