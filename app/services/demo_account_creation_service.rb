@@ -58,7 +58,7 @@ class DemoAccountCreationService < ApplicationService
       three_sixty_learning_sso_secret: ENV.fetch('DEMO_LEARNING_SSO_SECRET', nil),
       moodle_api_key: ENV.fetch('DEMO_MOODLE_API_KEY', nil),
       moodle_lms_base_url: ENV.fetch('DEMO_MOODLE_LMS_BASE_URL', nil),
-      lms_base_url: ENV.fetch('DEMO_LMS_BASE_URL', nil),
+      three_sixty_learning_lms_base_url: ENV.fetch('DEMO_LMS_BASE_URL', nil),
       stripe_account: { id: stripe_account_id },
       default_locale:
     )
