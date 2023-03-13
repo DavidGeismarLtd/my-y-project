@@ -53,9 +53,9 @@ class DemoAccountCreationService < ApplicationService
     account_owner.save(validate: false)
     @account.update!(account_owner_id: account_owner.id)
     @account.create_global_config!(
-      learning_company_id: ENV.fetch('DEMO_LEARNING_COMPANY_ID', nil),
-      learning_api_key: ENV.fetch('DEMO_LEARNING_API_KEY', nil),
-      learning_sso_secret: ENV.fetch('DEMO_LEARNING_SSO_SECRET', nil),
+      three_sixty_learning_company_id: ENV.fetch('DEMO_LEARNING_COMPANY_ID', nil),
+      three_sixty_learning_api_key: ENV.fetch('DEMO_LEARNING_API_KEY', nil),
+      three_sixty_learning_sso_secret: ENV.fetch('DEMO_LEARNING_SSO_SECRET', nil),
       moodle_api_key: ENV.fetch('DEMO_MOODLE_API_KEY', nil),
       moodle_lms_base_url: ENV.fetch('DEMO_MOODLE_LMS_BASE_URL', nil),
       lms_base_url: ENV.fetch('DEMO_LMS_BASE_URL', nil),
