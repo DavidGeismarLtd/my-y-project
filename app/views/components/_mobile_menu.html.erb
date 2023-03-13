@@ -25,7 +25,7 @@
       <% if skills.present? && current_tenant.active_skills_filter%>
         <% skills.each do |skill| %>
            <%= link_to skill_products_path(skill.slug), class: 'uppercase text-sm hover:font-bold active:bg-primary active:text-color-primary cursor-pointer border-gray-200 border-b px-6 py-2 uppercase' do %>
-             <%= I18n.t('menu.submenus.courses_in') %> <%= skill.yunoo_name %>
+             <%= I18n.t('menu.submenus.courses_in') %> <%= skill.yunoo_name.truncate(20) %>
            <% end %>
         <% end %>
       <% end %>

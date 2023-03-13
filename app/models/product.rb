@@ -234,7 +234,7 @@ class Product < ApplicationRecord
   end
 
   def categories_for_gtm
-    skill_names = skills.map { |skill| skill.yunoo_name }.join(', ')
+    skill_names = skills.map { |skill| skill.yunoo_name.truncate(20) }.join(', ')
     category_names = categories.map { |category| category.name }.join(', ')
     "#{skill_names}, #{category_names}"
   end
