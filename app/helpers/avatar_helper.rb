@@ -6,7 +6,7 @@ module AvatarHelper
   end
 
   def avatar_url(user)
-    return unless user&.avatar&.key
+    return image_url('user_icon.png') unless user&.avatar&.key
 
     cl_image_path(
       user&.avatar&.key,
