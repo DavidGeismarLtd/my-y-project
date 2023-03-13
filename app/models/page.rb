@@ -32,4 +32,17 @@ class Page < ApplicationRecord
   has_many :editable_fields, dependent: :destroy
   # validations
   validates :name, uniqueness: { scope: :account_id }
+
+  after_save :reset_cache
+
+  private
+
+  def reset_cache
+    cached_keys = ::Cache::Service.instance.cached_keys
+    keys_to_delete = cached_keys.keep_if do |k|
+      k.starts_with?("#{account_id}__") && k.include?("page__#{name}")
+    end
+    keys_to_delete.each { |k| Rails.cache.delete(k) }
+    Rails.cache.write(:yunoo_cache_keys, cached_keys - keys_to_delete, expires_in: 12.hours)
+  end
 end

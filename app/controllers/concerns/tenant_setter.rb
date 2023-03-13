@@ -8,7 +8,8 @@ module TenantSetter
     puts("------------------#{request.domain}-----------------------")
     puts("------------------#{subdomain}-----------------------")
 
-    @current_account = Rails.cache.fetch("current_account__#{request.domain}__#{subdomain}", expires_in: 12.hours) do
+    @current_account = ::Cache::Service.instance.fetch("current_account__#{request.domain}__#{subdomain}",
+                                                       expires_in: 12.hours) do
       Account.includes(
         :shop,
         { global_config: { global_configs_languages: :language } },

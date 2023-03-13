@@ -24,8 +24,8 @@ class FilterProductsService < ApplicationService
     (PRODUCT_FILTERS.keys & params.keys).count.positive?
   end
 
-  def self.build_cache_keys(domain, subdomain, params)
-    cache_key = "#{domain}__#{subdomain}__filter_product__"
+  def self.build_cache_keys(current_account_id, domain, subdomain, params)
+    cache_key = "#{current_account_id}__#{domain}__#{subdomain}__filter_product__"
     cache_key_entries = []
     PRODUCT_FILTERS.keys.each do |param_key|
       if params.has_key? param_key

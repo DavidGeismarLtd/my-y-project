@@ -66,10 +66,7 @@ class GlobalConfig < ApplicationRecord
   end
 
   def available_languages_codes
-    # cache_key = ::Cache::Service.instance.build_cache_key domain, subdomain, 'available_languages_codes'
-    # Rails.cache.fetch(cache_key, expires_in: 12.hours) do
     available_languages.pluck(:code)
-    # end
   end
 
   def account_name

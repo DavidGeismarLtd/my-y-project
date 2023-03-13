@@ -72,8 +72,9 @@ class ApplicationController < ActionController::Base
   def set_global_editables
     return if @global_editables
 
-    cache_key = ::Cache::Service.instance.build_cache_key(domain, subdomain, 'global_editables')
-    global_editables = Rails.cache.fetch(cache_key, expires_in: 12.hours) do
+    cache_key = ::Cache::Service.instance.build_cache_key(current_tenant.id, domain, subdomain, 'global_editables')
+
+    global_editables = ::Cache::Service.instance.fetch cache_key, expires_in: 12.hours do
       Page.find_by(name: 'all')
           .editable_fields
           .includes([:text_translations])
@@ -112,24 +113,23 @@ class ApplicationController < ActionController::Base
   end
 
   def skills
-    cache_key = ::Cache::Service.instance.build_cache_key(domain, subdomain, ['skills'])
-    cache_key = "#{current_tenant.domain}__#{subdomain}__#{@current_account.id}__#{I18n.locale}__skills"
-    @skills ||= Rails.cache.fetch(cache_key, expires_in: 12.hours) do
+    cache_key = ::Cache::Service.instance.build_cache_key(current_tenant.id, domain, subdomain, ['skills'])
+    @skills ||= ::Cache::Service.instance.fetch(cache_key, expires_in: 12.hours) do
       Skill.visible_in_published_products
     end
   end
 
   def categories
-    cache_key = "#{current_tenant.domain}__#{subdomain}__#{@current_account.id}__#{I18n.locale}__categories"
-    @categories ||= Rails.cache.fetch(cache_key, expires_in: 12.hours) do
+    cache_key = ::Cache::Service.instance.build_cache_key(current_tenant.id, domain, subdomain, ['categories'])
+    @categories ||= ::Cache::Service.instance.fetch(cache_key, expires_in: 12.hours) do
       Category.in_published_products
     end
   end
 
   def languages
-    cache_key = "#{current_tenant.domain}__#{subdomain}__#{@current_account.id}__#{I18n.locale}__languages"
-    @languages ||= Rails.cache.fetch(cache_key, expires_in: 12.hours) do
-      Product.published_available_languages_cached(current_tenant)
+    cache_key = ::Cache::Service.instance.build_cache_key(current_tenant.id, domain, subdomain, ['languages'])
+    @languages ||= ::Cache::Service.instance.fetch(cache_key, expires_in: 12.hours) do
+      Product.published_available_languages_cached(current_tenant) || []
     end
   end
 

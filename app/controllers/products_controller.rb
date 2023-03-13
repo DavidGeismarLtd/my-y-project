@@ -6,26 +6,26 @@ class ProductsController < ApplicationController
   before_action :set_ticket, only: [:show]
 
   def index
-    featured_language_cache_key = ::Cache::Service.instance.build_cache_key domain, subdomain, 'featured_language',
+    featured_language_cache_key = ::Cache::Service.instance.build_cache_key @current_account.id, domain, subdomain, 'featured_language',
                                                                             params[:language_id]
     if params[:language_id]
-      @featured_language = Rails.cache.fetch(featured_language_cache_key, expires_in: 12.hours) do
+      @featured_language = ::Cache::Service.instance.fetch(featured_language_cache_key, expires_in: 12.hours) do
         Language.friendly.find(params[:language_id])
       end
     end
 
-    featured_skill_cache_key = ::Cache::Service.instance.build_cache_key domain, subdomain, 'featured_skill',
+    featured_skill_cache_key = ::Cache::Service.instance.build_cache_key @current_account.id, domain, subdomain, 'featured_skill',
                                                                          params[:skill_id]
     if params[:skill_id]
-      @featured_skill = Rails.cache.fetch(featured_skill_cache_key, expires_in: 12.hours) do
+      @featured_skill = ::Cache::Service.instance.fetch(featured_skill_cache_key, expires_in: 12.hours) do
         Skill.friendly.find(params[:skill_id])
       end
     end
 
-    featured_category_cache_key = ::Cache::Service.instance.build_cache_key domain, subdomain, 'featured_category',
+    featured_category_cache_key = ::Cache::Service.instance.build_cache_key @current_account.id, domain, subdomain, 'featured_category',
                                                                             params[:skill_id]
     if params[:category_id]
-      @featured_category = Rails.cache.fetch(featured_category_cache_key, expires_in: 12.hours) do
+      @featured_category = ::Cache::Service.instance.fetch(featured_category_cache_key, expires_in: 12.hours) do
         Category.friendly.find(params[:category_id])
       end
     end
@@ -61,17 +61,18 @@ class ProductsController < ApplicationController
   end
 
   def page
-    cache_key = ::Cache::Service.instance.build_cache_key domain, subdomain, 'page', 'catalogue'
-    @page ||= Rails.cache.fetch(cache_key, expires_in: 12.hours) do
+    cache_key = ::Cache::Service.instance.build_cache_key @current_account.id, domain, subdomain, 'page', 'catalogue'
+    @page ||= ::Cache::Service.instance.fetch(cache_key, expires_in: 12.hours) do
       Page.includes(editable_fields: :text_translations).where(name: 'catalogue').to_a.first
     end
     @page
   end
 
   def editable_fields
-    cache_key = ::Cache::Service.instance.build_cache_key domain, subdomain, 'page', 'editable_fields'
+    cache_key = ::Cache::Service.instance.build_cache_key @current_account.id, domain, subdomain, 'page',
+                                                          'editable_fields'
     @page = page if @page.nil?
-    @editable_fields ||= Rails.cache.fetch(cache_key, expires_in: 12.hours) do
+    @editable_fields ||= ::Cache::Service.instance.fetch(cache_key, expires_in: 12.hours) do
       page.editable_fields
     end
   end
@@ -81,8 +82,8 @@ class ProductsController < ApplicationController
   end
 
   def products
-    cache_key = FilterProductsService.build_cache_keys domain, subdomain, params
-    Rails.cache.fetch(cache_key, expires_in: 12.hours) do
+    cache_key = FilterProductsService.build_cache_keys @current_account.id, domain, subdomain, params
+    ::Cache::Service.instance.fetch(cache_key, expires_in: 12.hours) do
       FilterProductsService
         .call(params)
         .includes(Product.index_page_associations)

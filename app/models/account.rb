@@ -100,6 +100,8 @@ class Account < ApplicationRecord
            :email_recipient, :support_phone_number, :support_email, :stripe_invoicing,
            to: :global_config
 
+  after_save :reset_cache
+
   # TODO: remove plans
   PLANS.each do |plan|
     define_method("is_#{plan}?") do
@@ -155,5 +157,18 @@ class Account < ApplicationRecord
 
   def active_plan
     plans_subscriptions.active&.first&.plan
+  end
+
+  private
+
+  def reset_cache
+    cached_keys = ::Cache::Service.instance.cached_keys
+    keys_to_delete = cached_keys.keep_if do |k|
+      k.starts_with?("#{id}__") || k.starts_with?("current_account__#{domain}")
+    end
+
+    Rails.cache.delete_matched("#{id}__*")
+    Rails.cache.delete_matched("current_account__#{domain}*")
+    Rails.cache.write(:yunoo_cache_keys, cached_keys - keys_to_delete, expires_in: 12.hours)
   end
 end

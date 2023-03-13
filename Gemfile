@@ -20,7 +20,6 @@ gem 'enumerize', "~> 2.5.0"
 gem 'httparty', "~> 0.20.0"
 gem 'draper', "~> 4.0.2"
 gem 'sidekiq', "~> 7.0.2"
-gem 'mobility-ransack', '~> 1.2.1'
 gem 'administrate_exportable', "~> 0.6.1"
 gem 'learning_360', git: 'https://github.com/DavidGeismarLtd/learning_360.git', branch: 'master'
 gem 'jwt', "~> 2.5.0"
@@ -84,6 +83,7 @@ group :test do
   gem 'shoulda-matchers', '~> 4.5.1'
   gem 'timecop', '~> 0.9.6'
   gem 'rails-controller-testing', "~> 1.0.5"
+  gem 'awesome_print'
 end
 
 gem 'tzinfo-data', platforms: %i[mingw mswin x64_mingw jruby]

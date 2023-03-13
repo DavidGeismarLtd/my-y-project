@@ -1,4 +1,4 @@
-<% cache([request.domain, request.subdomain, I18n.locale, current_user]) do %>
+<% cache([current_user, request.domain, request.subdomain, I18n.locale]) do %>
 <div id="header" class="px-4 md:px-16 flex items-center justify-between w-full py-8 border-b border-gray-200 h-12 lg:h-24 bg-white">
   <div class="flex items-center">
     <%= link_to root_path do %>

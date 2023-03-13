@@ -1,9 +1,9 @@
 <% content_for :alternate_links do %>
-  <% cache [request.domain, request.subdomain, I18n.locale] do %>
+  <% cache [account, request.domain, request.subdomain, I18n.locale] do %>
     <link rel="canonical" href="<%= url_proc.call(account.default_locale) %>"/>
     <% 
-    cache_key = ::Cache::Service.instance.build_cache_key request.domain, request.subdomain, 'available_languages'
-    available_languages = Rails.cache.fetch("#{account.domain}__available_languages__#{account.id})", expires_in: 12.hours) do
+    cache_key = ::Cache::Service.instance.build_cache_key account.id, request.domain, request.subdomain, 'available_languages'
+    available_languages = ::Cache::Service.instance.fetch(cache_key, expires_in: 12.hours) do
       account.available_languages
     end
     %>

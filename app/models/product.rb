@@ -214,14 +214,7 @@ class Product < ApplicationRecord
   end
 
   def self.published_available_languages_cached(tenant)
-    return Language.in_published_products(I18n.locale) unless tenant
-
-    data = Rails.cache.fetch(default_cache_key)
-    if data.blank?
-      data = Language.in_published_products(I18n.locale)
-      Rails.cache.write(default_cache_key, data)
-    end
-    data
+    Language.in_published_products(I18n.locale) unless tenant
   end
 
   def next_open_for_registrations_session
