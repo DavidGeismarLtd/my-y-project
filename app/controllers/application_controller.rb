@@ -72,16 +72,19 @@ class ApplicationController < ActionController::Base
   def set_global_editables
     return if @global_editables
 
-    global_editables = Page.find_by(name: 'all')
-                           .editable_fields
-                           .includes([:text_translations])
-                           .where
-                           .not(
-                             kind: %w[
-                               background_image
-                               image
-                             ]
-                           )
+    cache_key = ::Cache::Service.instance.build_cache_key(domain, subdomain, 'global_editables')
+    global_editables = Rails.cache.fetch(cache_key, expires_in: 12.hours) do
+      Page.find_by(name: 'all')
+          .editable_fields
+          .includes([:text_translations])
+          .where
+          .not(
+            kind: %w[
+              background_image
+              image
+            ]
+          ).to_a
+    end
 
     @global_editables = EditableFieldsCollection.new(
       value: global_editables
@@ -109,15 +112,25 @@ class ApplicationController < ActionController::Base
   end
 
   def skills
-    @skills ||= Skill.visible_in_published_products
+    cache_key = ::Cache::Service.instance.build_cache_key(domain, subdomain, ['skills'])
+    cache_key = "#{current_tenant.domain}__#{subdomain}__#{@current_account.id}__#{I18n.locale}__skills"
+    @skills ||= Rails.cache.fetch(cache_key, expires_in: 12.hours) do
+      Skill.visible_in_published_products
+    end
   end
 
   def categories
-    @categories ||= Category.in_published_products
+    cache_key = "#{current_tenant.domain}__#{subdomain}__#{@current_account.id}__#{I18n.locale}__categories"
+    @categories ||= Rails.cache.fetch(cache_key, expires_in: 12.hours) do
+      Category.in_published_products
+    end
   end
 
   def languages
-    @languages ||= Product.published_available_languages_cached(current_tenant)
+    cache_key = "#{current_tenant.domain}__#{subdomain}__#{@current_account.id}__#{I18n.locale}__languages"
+    @languages ||= Rails.cache.fetch(cache_key, expires_in: 12.hours) do
+      Product.published_available_languages_cached(current_tenant)
+    end
   end
 
   def check_admin_mode

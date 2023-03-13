@@ -1,9 +1,17 @@
 <% content_for :alternate_links do %>
-  <link rel="canonical" href="<%= url_proc.call(account.default_locale) %>"/>
-  <% if account.available_languages.count > 1 %>
-    <link rel="alternate" hreflang="x-default" href="<%= url_proc.call(account.default_locale) %>">
-    <% account.available_languages_codes.each do |lang_code| %>
-      <link rel="alternate" hreflang="<%= lang_code %>" href="<%= url_proc.call(lang_code) %>" />
+  <% cache [request.domain, request.subdomain, I18n.locale] do %>
+    <link rel="canonical" href="<%= url_proc.call(account.default_locale) %>"/>
+    <% 
+    cache_key = ::Cache::Service.instance.build_cache_key request.domain, request.subdomain, 'available_languages'
+    available_languages = Rails.cache.fetch("#{account.domain}__available_languages__#{account.id})", expires_in: 12.hours) do
+      account.available_languages
+    end
+    %>
+    <% if available_languages.count > 1 %>
+      <link rel="alternate" hreflang="x-default" href="<%= url_proc.call(account.default_locale) %>">
+      <% account.available_languages_codes.each do |lang_code| %>
+        <link rel="alternate" hreflang="<%= lang_code %>" href="<%= url_proc.call(lang_code) %>" />
+      <% end %>
     <% end %>
   <% end %>
 <% end %>

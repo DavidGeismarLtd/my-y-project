@@ -1,3 +1,4 @@
+require 'digest/sha1'
 class FilterProductsService < ApplicationService
   attr_accessor :params
 
@@ -17,6 +18,25 @@ class FilterProductsService < ApplicationService
   def initialize(params)
     self.params = params
     super()
+  end
+
+  def self.include_product_filter?(params)
+    (PRODUCT_FILTERS.keys & params.keys).count.positive?
+  end
+
+  def self.build_cache_keys(domain, subdomain, params)
+    cache_key = "#{domain}__#{subdomain}__filter_product__"
+    cache_key_entries = []
+    PRODUCT_FILTERS.keys.each do |param_key|
+      if params.has_key? param_key
+        if params[param_key].is_a? String
+          cache_key_entries.push "#{param_key}_#{params[param_key]}"
+        elsif cache_key_entries.push "#{param_key}_#{params[param_key].sort.map(&:to_s)}"
+        end
+      end
+    end
+    param_cache_key = cache_key_entries.empty? ? 'all' : cache_key_entries.join('__')
+    cache_key += Digest::SHA1.hexdigest(cache_key)
   end
 
   def apply_filters_on_scope(scope, params, filters)

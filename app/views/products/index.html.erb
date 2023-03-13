@@ -2,7 +2,7 @@
 <% description @page.meta_description %>
 <% og_title @page.og_title %>
 <% og_description @page.og_description %>
-<%= render(
+<% render(
     'shared/alternate_links',
     account: current_tenant,
     url_proc: -> (locale) { products_url(locale: locale) }

@@ -71,6 +71,7 @@ Rails.application.configure do
     }
   elsif Rails.root.join('tmp', 'caching-dev-data.txt').exist?
     config.action_controller.perform_caching = true
+    config.cache_store = :redis_cache_store, { url: ENV['REDIS_URL'] }
   else
     config.cache_store = :null_store
     config.action_controller.perform_caching = false

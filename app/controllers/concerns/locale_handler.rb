@@ -1,6 +1,7 @@
 # when using it, you should define a specific method `detect_locale`
 module LocaleHandler
   extend ActiveSupport::Concern
+
   included do
     before_action :set_locale, except: :switch_locale
   end
@@ -20,7 +21,12 @@ module LocaleHandler
   def is_multilingual_account?
     return false unless current_tenant
 
-    current_tenant.available_languages.count > 1
+    cache_key = "#{domain}__#{subdomain}__#{I18n.locale}__available_languages_count"
+    current_tenant__available_languages_count = Rails.cache.fetch(cache_key, expires_in: 12.hours) do
+      current_tenant.available_languages.count
+    end
+
+    current_tenant__available_languages_count > 1
   end
 
   def current_locale
@@ -50,6 +56,9 @@ module LocaleHandler
   end
 
   def accepted_locales
-    @accepted_locales ||= current_tenant.available_languages_codes
+    cache_key = "#{domain}__#{subdomain}__#{I18n.locale}__accepted_locales"
+    @accepted_locales ||= Rails.cache.fetch(cache_key, expires_in: 12.hours) do
+      current_tenant.available_languages_codes
+    end
   end
 end
