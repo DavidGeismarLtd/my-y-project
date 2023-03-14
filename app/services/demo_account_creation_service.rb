@@ -50,7 +50,9 @@ class DemoAccountCreationService < ApplicationService
   def create_account_dependencies
     account_owner = AccountOwner.new(
       email: account_owner_email,
-      account: @account
+      account: @account,
+      password: 'password',
+      password_confirmation: 'password'
     )
     account_owner.save(validate: false)
     @account.update!(account_owner_id: account_owner.id)
