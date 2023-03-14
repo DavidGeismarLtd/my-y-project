@@ -53,7 +53,8 @@ class GlobalConfig < ApplicationRecord
   has_encrypted :three_sixty_learning_sso_secret, key_attribute: 'learning_sso_secret_ciphertext'
   has_encrypted :moodle_api_key
   # validations
-  validates_format_of :lms_base_url, with: %r{.*/\z}, allow_blank: true
+  validates_format_of :moodle_lms_base_url, with: %r{.*/\z}, allow_blank: true
+  validates_format_of :three_sixty_learning_base_url, with: %r{.*/\z}, allow_blank: true
   validates_format_of :email_recipient, with: Devise.email_regexp, allow_blank: true
   validate :check_record, on: :create # please not that validate in this case is singular
 

@@ -28,7 +28,7 @@ as defined by the routes in the `admin/` namespace
   <% if %w(Demo orangecyberdefense).include?(@current_account.name) %>
     <%= link_to(
         t('admin.import_cta'),
-        admin_import_360_path,
+        admin_import_from_lms_path,
         method: :post,
         class: "button button--alt mb-1"
       )

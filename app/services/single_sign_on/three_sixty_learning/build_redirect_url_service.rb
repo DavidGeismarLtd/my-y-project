@@ -31,11 +31,11 @@ module SingleSignOn
       end
 
       def lms_company_id
-        global_config.learning_company_id
+        global_config.three_sixty_learning_company_id
       end
 
       def sso_secret
-        global_config.learning_sso_secret
+        global_config.three_sixty_learning_sso_secret
       end
 
       def global_config

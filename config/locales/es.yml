@@ -195,7 +195,7 @@ es:
       locale: Idioma
       moodle_lms_base_url: Moodle URL base de LMS
       three_sixty_learning_base_url: 360Learning URL base de LMS
-      three_sixty_learning_learning_api_key: Api key 360
+      three_sixty_learning_api_key: Api key 360
       three_sixty_learning_learning_company_id: ID de organización 360
       three_sixty_learning_learning_sso_secret: SSO secreto
     invoice:

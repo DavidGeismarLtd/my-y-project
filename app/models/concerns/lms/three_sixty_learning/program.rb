@@ -6,7 +6,7 @@ module Lms
     # import/sync methods for programs
     module Program
       extend ActiveSupport::Concern
-      include Lms::ImageProcessingSupport
+      include ImageProcessingSupport
 
       def retrieve_from_lms
         account

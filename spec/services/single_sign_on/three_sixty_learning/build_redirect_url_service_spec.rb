@@ -30,7 +30,7 @@ describe SingleSignOn::ThreeSixtyLearning::BuildRedirectUrlService do
   end
 
   it 'should include company id' do
-    expect(subject).to match(account.global_config.learning_company_id)
+    expect(subject).to match(account.global_config.three_sixty_learning_company_id)
   end
 
   context 'when learning item is a session' do

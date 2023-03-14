@@ -30,17 +30,16 @@ module Admin
     end
 
     # change to import_lms
-    def import_360
-      global_config = current_tenant.global_config
-      if global_config.learning_api_key.blank? || global_config.learning_company_id.blank?
-        flash[:error] = I18n.t(
-          'admin.programs.import.errors.no_creds'
-        )
-      else
+    def import_from_lms
+      if current_tenant.lms_credentials_present?
         ImportLmsResourcesJob.perform_now(
           current_tenant.id
         )
         flash[:alert] = I18n.t('admin.programs.import.wait')
+      else
+        flash[:error] = I18n.t(
+          'admin.programs.import.errors.no_creds'
+        )
       end
       redirect_to '/admin'
     end

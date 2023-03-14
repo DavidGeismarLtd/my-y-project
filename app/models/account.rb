@@ -139,6 +139,23 @@ class Account < ApplicationRecord
     ImportLmsResourcesJob.perform_later(id)
   end
 
+  def moodle_credentials_present?
+    moodle_api_key.present?
+  end
+
+  def three_sixty_credentials_present?
+    global_config.three_sixty_learning_api_key.present? && global_config.three_sixty_learning_company_id.present?
+  end
+
+  def lms_credentials_present?
+    case lms_type
+    when 'moodle'
+      moodle_credentials_present?
+    when 'three_sixty_learning'
+      three_sixty_credentials_present?
+    end
+  end
+
   def sso_active?
     case lms_type
     when 'moodle'
