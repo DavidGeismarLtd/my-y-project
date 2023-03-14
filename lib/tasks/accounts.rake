@@ -90,7 +90,7 @@ namespace :accounts do
       subdomain: args[:subdomain],
       account_owner_email: args[:account_owner_email],
       default_language: args[:default_language],
-      currency: args[:currency],
+      account_currency: args[:currency],
       lms_type: args[:lms_type],
       enterprise_features: args[:enterprise_features] == 'true'
     )

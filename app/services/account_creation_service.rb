@@ -1,6 +1,6 @@
 class AccountCreationService < ApplicationService
   include Rails.application.routes.url_helpers
-  attr_accessor :subdomain, :account_owner_email, :default_language, :lms_type, :enterprise_features
+  attr_accessor :subdomain, :account_owner_email, :default_language, :lms_type, :enterprise_features, :account_currency
 
   # should only specify if account has enterprise features or not
   def initialize(
