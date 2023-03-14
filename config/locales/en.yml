@@ -177,6 +177,9 @@ en:
       product: Product
       organization_credits_count: Number of credits
     app_style:
+      app_logo_footer: Logo desktop (footer)
+      app_logo: Logo desktop (header)
+      logo_1x1: Logo mobile (1x1)
       tag_background_color: Tags background color (coming soon tag)
       tag_text_color: Tags text color (coming soon tag)
       callback_modal_background: Background color contact modal
