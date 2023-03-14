@@ -58,8 +58,8 @@ namespace :accounts do
       subdomain: 'app',
       account_owner_email: 'david@superadmin.com',
       default_language: 'fr',
-      currency: 'EUR',
-      lms_type: 'three_sixty_learning',
+      account_currency: 'EUR',
+      lms_type: nil,
       enterprise_features: 'true'
     )
   end
