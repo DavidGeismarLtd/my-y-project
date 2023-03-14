@@ -396,15 +396,16 @@ en:
     category:
       name: Title
       description: Description
+      image: "Image (Recommended dimensions : 1185 x 396)"
     learning_items_skill:
       skill: Nom
     product:
       author_id: Author
       skills: Skills
       image_cover: Default Image cover
-      image_cover_2x1: Image cover (2x1)
-      image_cover_3x1: Image cover (3x1)
-      image_cover_5x2: Image cover (5x2)
+      image_cover_2x1: "Image cover (2x1)  (Recommended dimensions: 1920 x 960)"
+      image_cover_3x1: "Image cover (3x1)  (Recommended dimensions: 3057 x 1019)"
+      image_cover_5x2: "Image cover (5x2) (Recommended dimensions: 1821 x 728)"
       duration_in_hours: Duration (hours)
       duration_in_minutes: Duration (minutes)
       groups: Associated groups
