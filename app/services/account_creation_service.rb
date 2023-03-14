@@ -1,6 +1,14 @@
 class AccountCreationService < ApplicationService
   include Rails.application.routes.url_helpers
-  attr_accessor :subdomain, :account_owner_email, :default_language, :lms_type, :enterprise_features, :account_currency
+  attr_accessor(
+    :subdomain,
+    :account_owner_email,
+    :default_language,
+    :lms_type,
+    :enterprise_features,
+    :account_currency,
+    :with_stripe_account
+  )
 
   # should only specify if account has enterprise features or not
   def initialize(
@@ -9,8 +17,10 @@ class AccountCreationService < ApplicationService
     default_language:,
     account_currency:,
     lms_type:,
-    enterprise_features:
+    enterprise_features:,
+    with_stripe_account: true
   )
+    self.with_stripe_account = with_stripe_account
     self.subdomain = subdomain
     self.account_owner_email = account_owner_email
     self.default_language = default_language
@@ -49,7 +59,7 @@ class AccountCreationService < ApplicationService
     @account.create_global_config!(
       default_locale: default_language,
       stripe_account:,
-      stripe_account_link:
+      stripe_account_link: with_stripe_account ? stripe_account_link : nil
     )
     GlobalConfigsLanguage.create(
       language: Language.find_by(code: default_language),

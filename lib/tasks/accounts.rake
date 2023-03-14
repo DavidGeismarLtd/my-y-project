@@ -60,7 +60,8 @@ namespace :accounts do
       default_language: 'fr',
       account_currency: 'EUR',
       lms_type: nil,
-      enterprise_features: 'true'
+      enterprise_features: 'true',
+      with_stripe_account: false
     )
   end
 
