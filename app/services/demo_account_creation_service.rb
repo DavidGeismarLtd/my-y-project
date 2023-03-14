@@ -1,6 +1,8 @@
 %w[
   author
   testimonial
+  three_sixty_learning/program
+  account
   frequently_asked_question
   billing_detail
   product
@@ -176,11 +178,12 @@ class DemoAccountCreationService < ApplicationService
   end
 
   def get_learning_item
-    @account.moodle_courses.first if lms_type == 'moodle'
-
-    return unless lms_type == 'three_sixty_learning'
-
-    @account.three_sixty_learning_programs.first
+    case lms_type
+    when 'moodle'
+      @account.moodle_courses.first
+    when 'three_sixty_learning'
+      @account.three_sixty_learning_programs.first
+    end
   end
 
   def sync_with_lms
