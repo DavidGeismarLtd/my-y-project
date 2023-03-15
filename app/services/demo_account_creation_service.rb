@@ -43,7 +43,8 @@ class DemoAccountCreationService < ApplicationService
   private
 
   def add_enterprise_features
-    enterprise_feature = AppOption.find_by_name('enterprise')
+    enterprise_feature = AppOption.find_or_create_by(name: 'enterprise')
+
     @account.app_options_subscriptions.create(app_option: enterprise_feature)
   end
 
@@ -75,7 +76,6 @@ class DemoAccountCreationService < ApplicationService
       currency: 'EUR'
     )
     @account.create_page_and_fields
-    @account.account_owner.invite!
     @account.update(status: 'deployed')
   end
 

@@ -99,7 +99,7 @@ class Account < ApplicationRecord
            :google_tag_manager_container_id, :send_customer_confirmation_email,
            :active_languages_filter, :active_skills_filter, :active_checkout_types_filter,
            :three_sixty_learning_company_id, :three_sixty_learning_sso_secret, :three_sixty_learning_api_key, :active_fundings_filter,
-           :email_recipient, :support_phone_number, :support_email, :stripe_invoicing, :moodle_lms_base_url, :three_sixty_learning_base_url,
+           :email_recipient, :support_phone_number, :support_email, :stripe_invoicing, :moodle_lms_base_url, :three_sixty_learning_base_url, :moodle_api_key,
            to: :global_config
 
   after_save :reset_cache
