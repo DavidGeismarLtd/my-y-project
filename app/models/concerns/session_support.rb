@@ -29,13 +29,13 @@ module SessionSupport
   def short_yunoo_title
     if sessionable
       <<~SHORT_YUNOO_TITLE
-        #{I18n.t('activerecord.models.session.one')} \
+        #{I18n.t("activerecord.models.#{self.class.to_s.underscore}.one")} \
         - #{sessionable.lms_name.truncate(50)} - #{lms_name.truncate(50)} \
         - #{dates_presenter}
       SHORT_YUNOO_TITLE
     else
       <<~SHORT_YUNOO_TITLE
-        #{I18n.t('activerecord.models.session.one')} \
+        #{I18n.t("activerecord.models.#{self.class.to_s.underscore}.one")} \
         - #{lms_name.truncate(50)} \
         - #{dates_presenter}
       SHORT_YUNOO_TITLE
@@ -45,13 +45,13 @@ module SessionSupport
   def yunoo_title
     if sessionable
       <<~YUNOO_TITLE
-        #{I18n.t('activerecord.models.session.one')} \
+        #{I18n.t("activerecord.models.#{self.class.to_s.underscore}.one")} \
         - #{sessionable.lms_name} - #{lms_name} \
         - #{dates_presenter}
       YUNOO_TITLE
     else
       <<~YUNOO_TITLE
-        #{I18n.t('activerecord.models.session.one')} \
+        #{I18n.t("activerecord.models.#{self.class.to_s.underscore}.one")} \
         - #{lms_name} \
         - #{dates_presenter}
       YUNOO_TITLE
