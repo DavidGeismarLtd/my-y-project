@@ -161,7 +161,7 @@ class Account < ApplicationRecord
     when 'moodle'
       false
     when 'three_sixty_learning'
-      global_config.learning_sso_secret.present? &&
+      global_config.three_sixty_learning_sso_secret.present? &&
         global_config.lms_base_url.present?
     end
   end
