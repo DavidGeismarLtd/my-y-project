@@ -14,7 +14,7 @@ class SingleSignOnController < ApplicationController
     when 'moodle'
       current_tenant.moodle_lms_base_url
     when 'three_sixty_learning'
-      current_tenant.lms_base_url
+      current_tenant.three_sixty_learning_base_url
     end
   end
 

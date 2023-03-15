@@ -162,7 +162,7 @@ class Account < ApplicationRecord
       false
     when 'three_sixty_learning'
       global_config.three_sixty_learning_sso_secret.present? &&
-        global_config.lms_base_url.present?
+        global_config.three_sixty_learning_base_url.present?
     end
   end
 
