@@ -27,7 +27,7 @@ as defined by the routes in the `admin/` namespace
   <%= link_to(t('admin.logout'), destroy_user_session_path, method: :delete, class: "button button--alt mb-1") %>
   <% if %w(Demo orangecyberdefense).include?(@current_account.name) || Rails.env.preview? %>
     <%= link_to(
-        t('admin.import_cta'),
+        t('admin.import_cta', lms_name: t("learning_management_systems.#{@current_account.lms_type}"),
         admin_import_from_lms_path,
         method: :post,
         class: "button button--alt mb-1"

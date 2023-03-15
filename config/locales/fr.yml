@@ -1,4 +1,7 @@
 fr:
+  learning_management_systems:
+    moodle: Moodle
+    three_sixty_learning: "360Learning"
   direct_checkouts:
     already_subscribed:
       message: Vous êtes déjà inscrit à ce cours. Pour y accéder cliquer sur 'Accéder au cours'.
@@ -1355,7 +1358,7 @@ fr:
     select_version_language: Sélectionner la langue de traduction
     translatable_field: Champ traductible
     logout: Se déconnecter
-    import_cta: Import 360
+    import_cta: Import %{lms_name}
     boolean:
       false: Non
       true: Oui

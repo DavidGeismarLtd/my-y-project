@@ -19,7 +19,7 @@
 #  send_customer_confirmation_email           :boolean          default(TRUE)
 #  show_filters_on_homepage                   :boolean          default(FALSE)
 #  stripe_account                             :jsonb            not null
-#  stripe_account_link                        :jsonb            not null
+#  stripe_account_link                        :jsonb
 #  stripe_invoicing                           :boolean          default(FALSE)
 #  support_email                              :string
 #  support_phone_number                       :string
