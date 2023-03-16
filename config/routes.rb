@@ -10,7 +10,7 @@ Rails.application.routes.draw do
 
   constraints(Constraint::IsYunooPlatform.new) do
     require 'sidekiq/web'
-    if Rails.env.production? || Rails.env.staging?
+    if Rails.env.production? || Rails.env.staging? || Rails.env.preview?
       Sidekiq::Web.use Rack::Auth::Basic do |username, password|
         # Protect against timing attacks:
         # - See https://codahale.com/a-lesson-in-timing-attacks/
