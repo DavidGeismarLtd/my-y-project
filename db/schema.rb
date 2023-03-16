@@ -12,6 +12,7 @@
 
 ActiveRecord::Schema[7.0].define(version: 2023_03_14_192733) do
   # These are extensions that must be enabled in order to support this database
+  enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
 
   create_table "accounts", force: :cascade do |t|
@@ -21,7 +22,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_03_14_192733) do
     t.string "subdomain"
     t.integer "account_owner_id"
     t.string "email"
-    t.string "domain", default: "lvh.me"
+    t.string "domain", default: "yunoo-review-apps.shop"
     t.string "status", default: "created"
     t.string "stripe_payment_mode", default: "test"
     t.string "stripe_account_mode", default: "live"

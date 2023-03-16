@@ -15,6 +15,8 @@ Rails.application.configure do
   config.hosts << "all-in-shop.lvh.me"  
   config.hosts << "premium.lvh.me"
   config.hosts << "app.lvh.me"
+  config.hosts << "moodle_demo.lvh.me"
+  config.hosts << "three_sixty_learning_demo.lvh.me"
   config.hosts << "ecocert.lvh.me"
   config.hosts << "aftral.lvh.me"
   config.hosts << "asn.lvh.me"
