@@ -19,18 +19,33 @@ class ProductDashboard < Administrate::BaseDashboard
       classes: [ThreeSixtyLearning::Program, ThreeSixtyLearning::Group, ThreeSixtyLearning::Path, Moodle::Course],
       order: "lms_data->'name' ASC".arel_sql
     ),
-    path_sessions: Field::HasMany.with_options(class_name: 'ThreeSixtyLearning::PathSession'),
+    path_sessions: Field::HasMany.with_options(
+      class_name: 'ThreeSixtyLearning::PathSession',
+      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
+    ),
     author: Field::BelongsTo,
-    products_path_sessions: Field::HasMany.with_options(class_name: 'ThreeSixtyLearning::PathSession'),
-    products_skills: Field::HasMany,
-    skills: Field::HasMany.with_options(class_name: 'ThreeSixtyLearning::Skill'),
-    # sessions: Field::HasMany.with_options(
-    #   class_name: 'ThreeSixtyLearning::Session',
-    #   scope: -> { ThreeSixtyLearning::Session.future_end_date },
-    # ),
-    group_items: Field::HasMany,
-    groups: Field::HasMany,
-    open_for_registrations_session_presenter: Field::String.with_options(searchable: false),
+    products_path_sessions: Field::HasMany.with_options(
+      class_name: 'ThreeSixtyLearning::PathSession',
+      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
+    ),
+    products_skills: Field::HasMany.with_options(
+      class_name: 'ThreeSixtyLearning::PathSession',
+      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
+    ),
+    skills: Field::HasMany.with_options(
+      class_name: 'ThreeSixtyLearning::Skill',
+      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
+    ),
+    group_items: Field::HasMany.with_options(
+      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
+    ),
+    groups: Field::HasMany.with_options(
+      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
+    ),
+    open_for_registrations_session_presenter: Field::String.with_options(
+      searchable: false,
+      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
+    ),
     image_cover: Field::ActiveStorage,
     image_cover_3x1: Field::ActiveStorage,
     image_cover_2x1: Field::ActiveStorage,
@@ -49,6 +64,7 @@ class ProductDashboard < Administrate::BaseDashboard
     price_cents: Field::Number,
     sessions_selection_mode: ImprovedSelectField.with_options(
       collection: Product.present_sessions_selection_modes,
+      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? },
       include_blank: true
     ),
     display_price_kind: ImprovedSelectField.with_options(
