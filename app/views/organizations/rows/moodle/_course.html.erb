@@ -12,7 +12,7 @@
       <%= render('organizations/rows/product/title_and_image', product:) %>
     </td>
     <td>
-      <%= render 'organizations/rows/moodle/dates', course: learning_item %>
+      <%= render 'organizations/rows/collaborators_enrolled', learning_item:, organization: %>
     </td>
     <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
       <%= render('organizations/rows/product/pricing', product:) %>

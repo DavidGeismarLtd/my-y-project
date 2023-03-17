@@ -1,6 +1,6 @@
 <%= content_tag(
-    :div, 
-    class: "mt-2 flex items-center text-sm text-gray-500",
+    :div,
+    class: "mt-2 flex items-center text-sm text-gray-500 h-full cursor-pointer",
     data: {
       controller: 'remote-modal',
       action: 'click->remote-modal#display',
@@ -19,4 +19,3 @@
     <%= I18n.t('views.organizations.show.rows.collaborators_enrolled') %>
   <% end %>
 <% end %>
-
