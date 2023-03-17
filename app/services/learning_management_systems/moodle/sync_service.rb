@@ -6,9 +6,6 @@ module LearningManagementSystems
     class SyncService < ApplicationService
       attr_accessor :account
 
-      REMOTE_RESOURCES = %w[
-        moodle/course
-      ].freeze
       def initialize(account:)
         self.account = account
       end

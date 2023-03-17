@@ -90,7 +90,13 @@ class GlobalConfig < ApplicationRecord
       three_sixty_learning_client
     when 'three_sixty_learning'
       moodle_client
+    when 'rise_up'
+      rise_up_client
     end
+  end
+
+  def rise_up_client
+    LearningManagementSystems::RiseUp::ClientService.call(global_config: self)
   end
 
   def three_sixty_learning_client
