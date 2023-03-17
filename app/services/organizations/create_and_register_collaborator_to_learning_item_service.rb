@@ -29,9 +29,9 @@ module Organizations
     def create_collaborator!
       case account.lms_type
       when 'moodle'
-        LearningManagementSystems::Moodle::CreateUserService.call(user: collaborator)
+        LearningManagementSystems::Moodle::FindOrCreateUserService.call(user: collaborator)
       when 'three_sixty_learning'
-        LearningManagementSystems::ThreeSixtyLearning::CreateUserService.call(
+        LearningManagementSystems::ThreeSixtyLearning::FindOrCreateUserService.call(
           user: collaborator,
           groups:,
           locale:
