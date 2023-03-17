@@ -3,34 +3,22 @@
   <tr class='searchable'>
     <% if form && organization.can_spend_on_product(product)%>
       <td class="whitespace-nowrap px-3 py-4">
-        <%= form.check_box(
-          :learning_item_global_product_ids,
-          {
-            multiple: true,
-            class: "h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500",
-            data: {
-              action: "change->enroll-collaborator#validate"
-            },
-          },
-          "#{learning_item.to_global_id}-#{product.id}",
-          nil) %>
+        <%= render('organizations/rows/product/check_box_selector', product:, learning_item:, form:) %>
       </td>
     <% elsif form %>
-      <td></td>
+      <td class="whitespace-nowrap px-3 py-4"></td>
     <% end %>
     <td class="whitespace-nowrap px-3 py-4 text-sm font-medium text-gray-900">
-      <%= render(
-        'organizations/rows/product/title_and_image',
-        product: product) %>
+      <%= render('organizations/rows/product/title_and_image', product:) %>
     </td>
     <td>
       <%= render 'organizations/rows/moodle/dates', course: learning_item %>
     </td>
     <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-      <%= render('organizations/rows/product/pricing', product: product) %>
+      <%= render('organizations/rows/product/pricing', product:) %>
       <%= render(
         'organizations/rows/product/credit_count',
-        credit_count: credit_count,
+        credit_count:,
         free: product.stripe_checkout_mode_free?
       ) %>
     </td>
@@ -41,17 +29,14 @@
           <div class="ml-auto py-3.5 pl-3 text-right">
             <%= render(
                 'organizations/rows/product/enroll_collaborators_button',
-                product: product,
-                learning_item: learning_item,
+                product:,
+                learning_item:,
                 organization_id: organization.id
               ) %>
           </div>
         <% else %>
           <div class="ml-auto py-3.5 pl-3 text-right">
-            <%= render(
-                'organizations/rows/buy_product_button',
-                product: product,
-              ) %>
+            <%= render('organizations/rows/buy_product_button', product:) %>
           </div>
         <% end %>
       </td>
