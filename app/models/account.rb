@@ -163,12 +163,9 @@ class Account < ApplicationRecord
 
   def reset_cache
     cached_keys = ::Cache::Service.instance.cached_keys
-    keys_to_delete = cached_keys.keep_if do |k|
-      k.starts_with?("#{id}__") || k.starts_with?("current_account__#{domain}")
-    end
-
+    keys_to_delete = cached_keys.keep_if { |k| k.starts_with?("#{id}__") }
     Rails.cache.delete_matched("#{id}__*")
-    Rails.cache.delete_matched("current_account__#{domain}*")
+    Rails.cache.delete_matched("*accounts/#{id}*")
     Rails.cache.write(:yunoo_cache_keys, cached_keys - keys_to_delete, expires_in: 12.hours)
   end
 end

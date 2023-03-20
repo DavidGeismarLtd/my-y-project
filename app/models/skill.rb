@@ -51,6 +51,7 @@ class Skill < ApplicationRecord
   default_scope { order(order: :asc) }
 
   after_save :touch_products
+  after_save :reset_cache
 
   private
 
@@ -61,5 +62,13 @@ class Skill < ApplicationRecord
   # TODO: add lms_name to skills
   def self.find_by_name(name)
     where('(lms_data::jsonb->> ?) IN (?)', 'name', name)
+  end
+
+  def reset_cache
+    cached_keys = ::Cache::Service.instance.cached_keys
+    keys_to_delete = cached_keys.select { |k| k.starts_with?("#{account_id}__") && k.ends_with?('__skills') }
+    Rails.cache.delete_matched("#{account_id}__*__skills")
+    Rails.cache.delete_matched("*skills/#{id}*")
+    Rails.cache.write(:yunoo_cache_keys, cached_keys - keys_to_delete, expires_in: 12.hours)
   end
 end

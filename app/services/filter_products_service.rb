@@ -24,8 +24,8 @@ class FilterProductsService < ApplicationService
     (PRODUCT_FILTERS.keys & params.keys).count.positive?
   end
 
-  def self.build_cache_keys(current_account_id, domain, subdomain, params)
-    cache_key = "#{current_account_id}__#{domain}__#{subdomain}__filter_product__"
+  def self.build_cache_keys(current_account_id, params)
+    cache_key = ''
     cache_key_entries = []
     PRODUCT_FILTERS.keys.each do |param_key|
       if params.has_key? param_key
@@ -37,6 +37,7 @@ class FilterProductsService < ApplicationService
     end
     param_cache_key = cache_key_entries.empty? ? 'all' : cache_key_entries.join('__')
     cache_key += Digest::SHA1.hexdigest(cache_key)
+    cache_key = ::Cache::Service.instance.build_cache_key(current_account_id, 'filter_product', cache_key)
   end
 
   def apply_filters_on_scope(scope, params, filters)

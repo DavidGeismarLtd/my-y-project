@@ -45,7 +45,18 @@ class Language < ApplicationRecord
   validates :name, presence: true, uniqueness: true
   friendly_id :code, use: :slugged
 
+  after_save :reset_cache
+
   def associated_country_code
     ASSOCIATED_COUNTRIES[code]
+  end
+
+  private
+
+  def reset_cache
+    cached_keys = ::Cache::Service.instance.cached_keys
+    keys_to_delete = cached_keys.select { |k| k.include?('languages') }
+    Rails.cache.delete_matched('*languages*')
+    Rails.cache.write(:yunoo_cache_keys, cached_keys - keys_to_delete, expires_in: 12.hours)
   end
 end

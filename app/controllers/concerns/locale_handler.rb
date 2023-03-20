@@ -21,9 +21,7 @@ module LocaleHandler
   def is_multilingual_account?
     return false unless current_tenant
 
-    cache_key = ::Cache::Service.instance.build_cache_key(current_tenant.id, domain, subdomain,
-                                                          'available_languages_count')
-    # cache_key = "#{current_tenant.id}__#{domain}__#{subdomain}__#{I18n.locale}__available_languages_count"
+    cache_key = ::Cache::Service.instance.build_cache_key(current_tenant.id, 'available_languages_count')
     current_tenant__available_languages_count = ::Cache::Service.instance.fetch(cache_key, expires_in: 12.hours) do
       current_tenant.available_languages.count
     end
@@ -58,7 +56,7 @@ module LocaleHandler
   end
 
   def accepted_locales
-    cache_key = "#{current_tenant.id}__#{domain}__#{subdomain}__#{I18n.locale}__accepted_locales"
+    cache_key = ::Cache::Service.instance.build_cache_key(current_tenant.id, 'accepted_locales')
     @accepted_locales ||= ::Cache::Service.instance.fetch(cache_key, expires_in: 12.hours) do
       current_tenant.available_languages_codes
     end

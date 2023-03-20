@@ -39,7 +39,7 @@ class Page < ApplicationRecord
 
   def reset_cache
     cached_keys = ::Cache::Service.instance.cached_keys
-    keys_to_delete = cached_keys.keep_if do |k|
+    keys_to_delete = cached_keys.select do |k|
       k.starts_with?("#{account_id}__") && k.include?("page__#{name}")
     end
     keys_to_delete.each { |k| Rails.cache.delete(k) }

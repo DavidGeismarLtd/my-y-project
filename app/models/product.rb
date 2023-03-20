@@ -129,6 +129,8 @@ class Product < ApplicationRecord
     left_outer_joins(languages_products: :language).order(Arel.sql("languages.code = '#{lang}' DESC"))
   }
 
+  after_save :reset_cache
+
   def self.show_page_associations
     [
       { image_cover_attachment: :blob },
@@ -242,5 +244,15 @@ class Product < ApplicationRecord
     else
       'NOT APPLICABLE'
     end
+  end
+
+  private
+
+  def reset_cache
+    cached_keys = ::Cache::Service.instance.cached_keys
+    keys_to_delete = cached_keys.select { |k| k.starts_with?("#{account_id}__") && k.include?('__filter_product__') }
+    Rails.cache.delete_matched("#{account_id}__*__filter_product__*")
+    Rails.cache.delete_matched("*products/#{id}*")
+    Rails.cache.write(:yunoo_cache_keys, cached_keys - keys_to_delete, expires_in: 12.hours)
   end
 end

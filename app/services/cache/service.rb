@@ -2,8 +2,8 @@ module Cache
   class Service
     include Singleton
 
-    def build_cache_key(account_id, domain, subdomain, *params)
-      "#{account_id}__#{domain}__#{subdomain}__#{I18n.locale}__#{params.join('__')}"
+    def build_cache_key(account_id, *params)
+      "#{account_id}__#{I18n.locale}__#{params.join('__')}"
     end
 
     def fetch(key, options = nil)

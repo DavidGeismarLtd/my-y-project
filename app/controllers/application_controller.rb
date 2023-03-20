@@ -72,7 +72,7 @@ class ApplicationController < ActionController::Base
   def set_global_editables
     return if @global_editables
 
-    cache_key = ::Cache::Service.instance.build_cache_key(current_tenant.id, domain, subdomain, 'global_editables')
+    cache_key = ::Cache::Service.instance.build_cache_key(current_tenant.id, 'global_editables')
 
     global_editables = ::Cache::Service.instance.fetch cache_key, expires_in: 12.hours do
       Page.find_by(name: 'all')
@@ -113,21 +113,21 @@ class ApplicationController < ActionController::Base
   end
 
   def skills
-    cache_key = ::Cache::Service.instance.build_cache_key(current_tenant.id, domain, subdomain, ['skills'])
+    cache_key = ::Cache::Service.instance.build_cache_key(current_tenant.id, ['skills'])
     @skills ||= ::Cache::Service.instance.fetch(cache_key, expires_in: 12.hours) do
       Skill.visible_in_published_products
     end
   end
 
   def categories
-    cache_key = ::Cache::Service.instance.build_cache_key(current_tenant.id, domain, subdomain, ['categories'])
+    cache_key = ::Cache::Service.instance.build_cache_key(current_tenant.id, ['categories'])
     @categories ||= ::Cache::Service.instance.fetch(cache_key, expires_in: 12.hours) do
       Category.in_published_products
     end
   end
 
   def languages
-    cache_key = ::Cache::Service.instance.build_cache_key(current_tenant.id, domain, subdomain, ['languages'])
+    cache_key = ::Cache::Service.instance.build_cache_key(current_tenant.id, ['languages'])
     @languages ||= ::Cache::Service.instance.fetch(cache_key, expires_in: 12.hours) do
       Product.published_available_languages_cached(current_tenant) || []
     end
