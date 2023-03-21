@@ -24,7 +24,7 @@ class ProductsController < ApplicationController
 
     if params[:category_id]
       featured_category_cache_key = ::Cache::Service.instance.build_cache_key @current_account.id, 'featured_category',
-                                                                              params[:skill_id]
+                                                                              params[:category_id]
       @featured_category = ::Cache::Service.instance.fetch(featured_category_cache_key, expires_in: 12.hours) do
         Category.friendly.find(params[:category_id])
       end
