@@ -16,6 +16,10 @@
 #  maintenance_mode                           :boolean          default(FALSE)
 #  moodle_api_key_ciphertext                  :text
 #  moodle_lms_base_url                        :string
+#  rise_up_access_token_details               :jsonb
+#  rise_up_base_url                           :string
+#  rise_up_private_api_key_ciphertext         :text
+#  rise_up_public_api_key_ciphertext          :text
 #  send_customer_confirmation_email           :boolean          default(TRUE)
 #  show_filters_on_homepage                   :boolean          default(FALSE)
 #  stripe_account                             :jsonb            not null
@@ -52,6 +56,8 @@ class GlobalConfig < ApplicationRecord
   has_encrypted :three_sixty_learning_api_key, key_attribute: 'learning_api_key_ciphertext'
   has_encrypted :three_sixty_learning_sso_secret, key_attribute: 'learning_sso_secret_ciphertext'
   has_encrypted :moodle_api_key
+  has_encrypted :rise_up_public_api_key
+  has_encrypted :rise_up_private_api_key
   # validations
   validates_format_of :moodle_lms_base_url, with: %r{.*/\z}, allow_blank: true
   validates_format_of :three_sixty_learning_base_url, with: %r{.*/\z}, allow_blank: true

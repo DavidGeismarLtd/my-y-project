@@ -9,10 +9,18 @@ module LearningManagementSystems
       end
 
       def call
-        RiseUp::Client.new do |learning_client|
-          learning_client.api_key = global_config.three_sixty_learning_api_key
-          learning_client.company_id = global_config.three_sixty_learning_company_id
+        client = ::RiseUp::Client.new do |learning_client|
+          learning_client.public_key = global_config.rise_up_public_api_key
+          learning_client.private_key = global_config.rise_up_private_api_key
         end.init!
+
+        if global_config.rise_up_access_token_details.nil?
+          token_details = client.authenticate
+          global_config.update(
+            rise_up_access_token_details: token_details
+          )
+        end
+        client.access_token_details = global_config.access_token_details
       end
     end
   end
