@@ -25,7 +25,7 @@ module Cache
     end
 
     def cached_keys
-      Rails.cache.fetch(:yunoo_cache_keys)
+      Rails.cache.fetch(:yunoo_cache_keys) || []
     end
   end
 end
