@@ -28,8 +28,10 @@
 #
 module ThreeSixtyLearning
   class Program < ApplicationRecord
+    include LearningItemSupport
     BASE_LMS_IMG_URL = 'https://app.360learning.com/api/medias/program/template'
     SESSION_CLASS = 'ThreeSixtyLearning::Session'
+    SESSION_FOREIGN_KEY = 'program_id'
     include Lms::ThreeSixtyLearning::Program
     include SessionableSupport
     store_accessor :lms_data, :name, :elements, :_id

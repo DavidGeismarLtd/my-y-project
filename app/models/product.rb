@@ -83,12 +83,18 @@ class Product < ApplicationRecord
   # TODO: this should be better named to make a distinction
   # between custom product display sessions or path sessions
   # and learning_item association and session that can go through the learning_item association
-  has_many :products_path_sessions, dependent: :destroy
-  has_many :products_sessions, dependent: :destroy
+  has_many :products_rise_up_sessions, dependent: :destroy
+  has_many :rise_up_sessions, through: :products_rise_up_sessions, class_name: 'RiseUp::Session'
+  has_many :products_three_sixty_learning_sessions, dependent: :destroy
+  has_many :three_sixty_learning_sessions, through: :products_three_sixty_learning_sessions, source: 'session',
+                                           class_name: 'ThreeSixtyLearning::Session'
+  has_many :products_three_sixty_learning_path_sessions, dependent: :destroy
+  has_many :three_sixty_learning_path_sessions, through: :products_three_sixty_learning_path_sessions,
+                                                source: 'path_session', class_name: 'ThreeSixtyLearning::PathSession'
+
   has_many :products_skills, dependent: :destroy
   has_many :skills, through: :products_skills, class_name: 'ThreeSixtyLearning::Skill'
-  has_many :sessions, through: :products_sessions, class_name: 'ThreeSixtyLearning::Session'
-  has_many :path_sessions, through: :products_path_sessions, class_name: 'ThreeSixtyLearning::PathSession'
+
   has_many :categories_products, dependent: :destroy
   has_many :categories, through: :categories_products
   has_many :invoice_items, dependent: :nullify
@@ -184,7 +190,7 @@ class Product < ApplicationRecord
     case learning_item_type
     when 'ThreeSixtyLearning::Program', 'ThreeSixtyLearning::Path'
       next_open_for_registrations_session&.to_global_id&.to_s
-    when 'ThreeSixtyLearning::Group', 'Moodle::Course'
+    when 'ThreeSixtyLearning::Group', 'Moodle::Course', 'RiseUp::Training'
       learning_item.to_global_id.to_s
     end
   end

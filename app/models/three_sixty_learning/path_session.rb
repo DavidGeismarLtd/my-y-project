@@ -27,6 +27,7 @@
 #
 module ThreeSixtyLearning
   class PathSession < ApplicationRecord
+    include LearningItemSupport
     include Lms::ThreeSixtyLearning::PathSession
     include SessionSupport
 

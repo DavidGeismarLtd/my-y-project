@@ -21,6 +21,7 @@
 #
 module ThreeSixtyLearning
   class Group < ApplicationRecord
+    include LearningItemSupport
     include SkillsSupport
     include Lms::ThreeSixtyLearning::Group
     include Tenantable

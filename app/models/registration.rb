@@ -105,6 +105,32 @@ class Registration < ApplicationRecord
     )
   end
 
+  def add_user_to_rise_up_training
+    lms_client.create_training_subscription(
+      user.lms_id,
+      learning_item.lms_id,
+      {
+        sendemail: true
+      }
+    )
+  end
+
+  def add_user_to_rise_up_training_path
+    lms_client.create_training_path_subscription(
+      user.lms_id,
+      learning_item.lms_id
+    )
+  end
+
+  def add_user_to_rise_up_group
+    lms_client.register_users_to_group(
+      learning_item.lms_id,
+      [{
+        id: user.lms_id
+      }]
+    )
+  end
+
   def revoke_access!
     remove_from_learning_item
     update(
@@ -123,6 +149,12 @@ class Registration < ApplicationRecord
       add_user_to_path_session_on_lms
     when 'Moodle::Course'
       add_user_to_moodle_course
+    when 'RiseUp::Training'
+      add_user_to_rise_up_training
+    when 'RiseUp::Group'
+      add_user_to_rise_up_group
+    when 'RiseUp::TrainingPath'
+      add_user_to_rise_up_training_path
     end
   end
 

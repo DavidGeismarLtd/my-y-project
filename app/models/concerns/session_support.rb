@@ -18,6 +18,8 @@ module SessionSupport
       allow_blank: true
     )
     validates :lms_id, presence: true, uniqueness: { scope: :account_id }
+    scope :available_seats, -> { where(fully_booked: false) }
+    scope :fully_booked, -> { where(fully_booked: true) }
   end
 
   def sessionable

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_03_21_175931) do
+ActiveRecord::Schema[7.0].define(version: 2023_03_22_133750) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -394,6 +394,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_03_21_175931) do
     t.string "lms_id"
     t.datetime "start_date"
     t.datetime "end_date"
+    t.boolean "fully_booked", default: false
     t.index ["account_id"], name: "index_moodle_courses_on_account_id"
     t.index ["lms_data"], name: "index_moodle_courses_on_lms_data", using: :gin
     t.index ["lms_id", "account_id"], name: "index_moodle_courses_on_lms_id_and_account_id"
@@ -537,26 +538,15 @@ ActiveRecord::Schema[7.0].define(version: 2023_03_21_175931) do
     t.index ["author_id"], name: "index_products_on_author_id"
   end
 
-  create_table "products_path_sessions", force: :cascade do |t|
-    t.bigint "product_id"
-    t.bigint "path_session_id"
-    t.bigint "account_id"
+  create_table "products_rise_up_sessions", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "product_id", null: false
+    t.bigint "rise_up_session_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["account_id"], name: "index_products_path_sessions_on_account_id"
-    t.index ["path_session_id"], name: "index_products_path_sessions_on_path_session_id"
-    t.index ["product_id"], name: "index_products_path_sessions_on_product_id"
-  end
-
-  create_table "products_sessions", force: :cascade do |t|
-    t.bigint "product_id"
-    t.bigint "session_id"
-    t.bigint "account_id"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["account_id"], name: "index_products_sessions_on_account_id"
-    t.index ["product_id"], name: "index_products_sessions_on_product_id"
-    t.index ["session_id"], name: "index_products_sessions_on_session_id"
+    t.index ["account_id"], name: "index_products_rise_up_sessions_on_account_id"
+    t.index ["product_id"], name: "index_products_rise_up_sessions_on_product_id"
+    t.index ["rise_up_session_id"], name: "index_products_rise_up_sessions_on_rise_up_session_id"
   end
 
   create_table "products_skills", force: :cascade do |t|
@@ -575,6 +565,28 @@ ActiveRecord::Schema[7.0].define(version: 2023_03_21_175931) do
     t.index ["account_id"], name: "index_products_testimonials_on_account_id"
     t.index ["product_id"], name: "index_products_testimonials_on_product_id"
     t.index ["testimonial_id"], name: "index_products_testimonials_on_testimonial_id"
+  end
+
+  create_table "products_three_sixty_learning_path_sessions", force: :cascade do |t|
+    t.bigint "product_id"
+    t.bigint "path_session_id"
+    t.bigint "account_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_products_three_sixty_learning_path_sessions_on_account_id"
+    t.index ["path_session_id"], name: "index_products_360_path_sessions_on_path_session_id"
+    t.index ["product_id"], name: "index_products_three_sixty_learning_path_sessions_on_product_id"
+  end
+
+  create_table "products_three_sixty_learning_sessions", force: :cascade do |t|
+    t.bigint "product_id"
+    t.bigint "session_id"
+    t.bigint "account_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_products_three_sixty_learning_sessions_on_account_id"
+    t.index ["product_id"], name: "index_products_three_sixty_learning_sessions_on_product_id"
+    t.index ["session_id"], name: "index_products_360_sessions_on_session_id"
   end
 
   create_table "recommendable_products_recommended_products", force: :cascade do |t|
@@ -628,6 +640,86 @@ ActiveRecord::Schema[7.0].define(version: 2023_03_21_175931) do
     t.index ["stripe_revokation_event_id"], name: "index_registrations_on_stripe_revokation_event_id"
     t.index ["training_budget_transaction_id"], name: "index_registrations_on_training_budget_transaction_id"
     t.index ["user_id"], name: "index_registrations_on_user_id"
+  end
+
+  create_table "rise_up_custom_fields", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.jsonb "lms_data", default: "{}", null: false
+    t.string "lms_name"
+    t.string "lms_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_rise_up_custom_fields_on_account_id"
+    t.index ["lms_data"], name: "index_rise_up_custom_fields_on_lms_data", using: :gin
+    t.index ["lms_id", "account_id"], name: "index_rise_up_custom_fields_on_lms_id_and_account_id", unique: true
+  end
+
+  create_table "rise_up_groups", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.jsonb "lms_data", default: "{}", null: false
+    t.string "lms_name"
+    t.string "lms_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_rise_up_groups_on_account_id"
+    t.index ["lms_data"], name: "index_rise_up_groups_on_lms_data", using: :gin
+    t.index ["lms_id", "account_id"], name: "index_rise_up_groups_on_lms_id_and_account_id", unique: true
+  end
+
+  create_table "rise_up_modules", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "rise_up_training_id", null: false
+    t.jsonb "lms_data", default: "{}", null: false
+    t.string "lms_id", null: false
+    t.string "lms_name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_rise_up_modules_on_account_id"
+    t.index ["lms_data"], name: "index_rise_up_modules_on_lms_data", using: :gin
+    t.index ["lms_id", "account_id"], name: "index_rise_up_modules_on_lms_id_and_account_id", unique: true
+    t.index ["rise_up_training_id"], name: "index_rise_up_modules_on_rise_up_training_id"
+  end
+
+  create_table "rise_up_sessions", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "rise_up_training_id", null: false
+    t.jsonb "lms_data", default: "{}", null: false
+    t.string "lms_id", null: false
+    t.datetime "start_date"
+    t.datetime "end_date"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.boolean "fully_booked", default: false
+    t.index ["account_id"], name: "index_rise_up_sessions_on_account_id"
+    t.index ["lms_data"], name: "index_rise_up_sessions_on_lms_data", using: :gin
+    t.index ["lms_id", "account_id"], name: "index_rise_up_sessions_on_lms_id_and_account_id", unique: true
+    t.index ["rise_up_training_id"], name: "index_rise_up_sessions_on_rise_up_training_id"
+  end
+
+  create_table "rise_up_training_paths", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "yunoo_title"
+    t.string "lms_name"
+    t.jsonb "lms_data", default: "{}", null: false
+    t.string "lms_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_rise_up_training_paths_on_account_id"
+    t.index ["lms_data"], name: "index_rise_up_training_paths_on_lms_data", using: :gin
+    t.index ["lms_id", "account_id"], name: "index_rise_up_training_paths_on_lms_id_and_account_id", unique: true
+  end
+
+  create_table "rise_up_trainings", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "yunoo_title"
+    t.jsonb "lms_data", default: "{}", null: false
+    t.string "lms_id", null: false
+    t.string "lms_name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_rise_up_trainings_on_account_id"
+    t.index ["lms_data"], name: "index_rise_up_trainings_on_lms_data", using: :gin
+    t.index ["lms_id", "account_id"], name: "index_rise_up_trainings_on_lms_id_and_account_id", unique: true
   end
 
   create_table "shops", force: :cascade do |t|
@@ -916,6 +1008,9 @@ ActiveRecord::Schema[7.0].define(version: 2023_03_21_175931) do
   add_foreign_key "payment_transactions", "accounts"
   add_foreign_key "payment_transactions", "shops"
   add_foreign_key "products", "authors"
+  add_foreign_key "products_rise_up_sessions", "accounts"
+  add_foreign_key "products_rise_up_sessions", "products"
+  add_foreign_key "products_rise_up_sessions", "rise_up_sessions"
   add_foreign_key "products_skills", "products"
   add_foreign_key "products_skills", "three_sixty_learning_skills", column: "skill_id"
   add_foreign_key "products_testimonials", "accounts"
@@ -928,6 +1023,14 @@ ActiveRecord::Schema[7.0].define(version: 2023_03_21_175931) do
   add_foreign_key "registrations", "accounts"
   add_foreign_key "registrations", "stripe_events", column: "stripe_revokation_event_id"
   add_foreign_key "registrations", "users"
+  add_foreign_key "rise_up_custom_fields", "accounts"
+  add_foreign_key "rise_up_groups", "accounts"
+  add_foreign_key "rise_up_modules", "accounts"
+  add_foreign_key "rise_up_modules", "rise_up_trainings"
+  add_foreign_key "rise_up_sessions", "accounts"
+  add_foreign_key "rise_up_sessions", "rise_up_trainings"
+  add_foreign_key "rise_up_training_paths", "accounts"
+  add_foreign_key "rise_up_trainings", "accounts"
   add_foreign_key "shops", "accounts"
   add_foreign_key "stripe_events", "accounts"
   add_foreign_key "testimonials", "accounts"

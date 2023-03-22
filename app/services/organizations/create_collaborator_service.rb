@@ -78,6 +78,8 @@ module Organizations
         LearningManagementSystems::ThreeSixtyLearning::FindOrCreateUserService.call(
           user_params_for_three_sixty_learning_find_or_create # this should be extracted to a service
         )
+      when 'rise_up'
+        LearningManagementSystems::Moodle::FindOrCreateUserService.call(user: collaborator)
       end
     end
 

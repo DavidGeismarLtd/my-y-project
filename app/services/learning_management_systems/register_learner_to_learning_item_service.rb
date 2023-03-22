@@ -30,6 +30,10 @@ module LearningManagementSystems
       end
     rescue FullyBookedLearningItemError => e
       refund_learner!
+    rescue ::RiseUp::ExpiredTokenError => e
+      account.global_config.update(rise_up_access_token_details: nil)
+      LearningManagementSystems::RiseUp::ClientService.call(global_config: account.global_config)
+      call
     rescue *rescued_lms_api_errors => e
       send_registration_failure_email(e)
       raise e
@@ -39,8 +43,9 @@ module LearningManagementSystems
 
     def rescued_lms_api_errors
       [
-        Learning360::ApiResponseError,
-        MoodleRb::MoodleError
+        ::Learning360::ApiResponseError,
+        ::MoodleRb::MoodleError,
+        ::RiseUp::ApiResponseError
       ]
     end
 

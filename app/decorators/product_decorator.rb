@@ -6,7 +6,13 @@ class ProductDecorator < Draper::Decorator
   def image_cover_url_with_fallbacks(options = {})
     return h.cl_image_path(image_cover.key, options) if image_cover.attached?
 
-    return scaled_image_url(options) if program && default_lms_image_valid?
+    case learning_item.class.to_s.underscore.split('/').first
+    when 'three_sixty_learning'
+      return scaled_image_url(options) if program && default_lms_image_valid?
+    when 'rise_up'
+      return learning_item.banner if learning_item.banner
+      return learning_item.img if learning_item.img
+    end
 
     Product::DEFAULT_IMG_COVER
   end

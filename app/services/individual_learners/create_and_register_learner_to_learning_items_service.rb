@@ -60,11 +60,18 @@ module IndividualLearners
           locale:,
           payment_transaction:
         )
+      when 'rise_up'
+        LearningManagementSystems::RiseUp::FindOrCreateUserService.call(
+          user: learner
+        )
       end
     end
 
     def groups
-      @groups ||= FindGroupAutomationsService.call(products)
+      @groups ||= FindGroupAutomationsService.call(
+        products,
+        account
+      )
     end
 
     def products

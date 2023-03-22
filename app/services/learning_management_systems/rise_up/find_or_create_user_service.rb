@@ -10,18 +10,22 @@ module LearningManagementSystems
       end
 
       def call
-        return user if find_user_on_moodle
+        return user if find_user_on_riseup
 
-        create_user_on_moodle
+        create_user_on_riseup
+      rescue ::RiseUp::ExpiredTokenError => e
+        account.global_config.update(rise_up_access_token_details: nil)
+        LearningManagementSystems::RiseUp::ClientService.call(global_config: account.global_config)
+        call
       end
 
       private
 
-      def find_user_on_moodle
+      def find_user_on_riseup
         FindUserService.call(user:)
       end
 
-      def create_user_on_moodle
+      def create_user_on_riseup
         CreateUserService.call(user:)
       end
     end

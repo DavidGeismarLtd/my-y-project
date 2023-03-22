@@ -14,42 +14,28 @@ module LearningManagementSystems
       # Les mots de passe doivent comporter au moins 1 caractère(s) spéciaux tels que *, - ou #.
       # check if we should store moodle password in an encrypted way
       def call
-        moodle_user = account.lms_client.users.create(
+        rise_up_user = account.lms_client.create_user(
           # should generate a unique username
-          username: user.moodle_username,
-          password: generate_password,
-          firstname: user.first_name,
-          lastname: user.last_name,
-          email: user.email
+          "#{user.first_name}_#{user.last_name}",
+          {
+            email: user.email,
+            firstname: user.first_name,
+            lastname: user.last_name,
+            sendemail: true,
+            role: 'user',
+            sso: true
+          }
         )
         user.update(
-          lms_data: moodle_user,
-          lms_id: moodle_user['id'],
+          lms_data: rise_up_user,
+          lms_id: rise_up_user.id,
           lms_email: user.email,
           lms_creation_status: 'success'
         )
-      end
-
-      private
-
-      def generate_password(length = 10)
-        lowercase = ('a'..'z').to_a
-        uppercase = ('A'..'Z').to_a
-        numbers = ('0'..'9').to_a
-        special_chars = ['!', '@', '#', '$', '%', '^', '&', '*', '(', ')', '_', '+', '-', '=']
-
-        password = []
-        password << lowercase.sample
-        password << uppercase.sample
-        password << numbers.sample
-        password << special_chars.sample
-
-        (length - 4).times do
-          all_chars = lowercase + uppercase + numbers + special_chars
-          password << all_chars.sample
-        end
-
-        password.shuffle.join
+      rescue ::RiseUp::ExpiredTokenError => e
+        account.global_config.update(rise_up_access_token_details: nil)
+        LearningManagementSystems::RiseUp::ClientService.call(global_config: account.global_config)
+        call
       end
     end
   end

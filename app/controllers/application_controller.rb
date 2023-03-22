@@ -9,7 +9,7 @@ class ApplicationController < ActionController::Base
   include LocaleHandler
   include DomainIdentification
   include RedirectHelper
-  # rescue_from ::RiseUp::AuthTokenExpiredError, with: :authenticate_rise_up_client
+  include RiseUpApiRescue
 
   around_action :global_request_logging
   before_action :redirect_to_maintenance_path_if_maintenance_mode?, except: [:maintenance]
@@ -20,11 +20,6 @@ class ApplicationController < ActionController::Base
   before_action :authenticate_user!, except: :switch_locale
   helper_method :skills, :languages, :categories
   helper_method :enterprise_features_available
-
-  def authenticate_rise_up_client
-    current_tenant.global_config.update(rise_up_access_token_details: nil)
-    ClientService.call(global_config: current_tenant.global_config)
-  end
 
   def after_sign_in_path_for(resource)
     return products_path if session['user_return_to']&.include?('/robots')

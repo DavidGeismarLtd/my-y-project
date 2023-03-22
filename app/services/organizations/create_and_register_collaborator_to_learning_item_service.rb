@@ -36,6 +36,10 @@ module Organizations
           groups:,
           locale:
         )
+      when 'rise_up'
+        LearningManagementSystems::RiseUp::FindOrCreateUserService.call(
+          user: collaborator
+        )
       end
     end
 

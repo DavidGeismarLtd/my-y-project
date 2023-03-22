@@ -2,6 +2,7 @@ fr:
   learning_management_systems:
     moodle: Moodle
     three_sixty_learning: "360Learning"
+    rise_up: "Rise up"
   direct_checkouts:
     already_subscribed:
       message: Vous êtes déjà inscrit à ce cours. Pour y accéder cliquer sur 'Accéder au cours'.
@@ -615,6 +616,12 @@ fr:
             email:
               not_found: n'existe pas
     models:
+      rise_up/training:
+        one: Parcour Rise Up
+        other: Parcours Rise Up
+      rise_up/training_path:
+        one: Chemin Rise Up
+        other: Chemins Rise Up
       three_sixty_learning/path:
         one: Chemin
         other: Chemins

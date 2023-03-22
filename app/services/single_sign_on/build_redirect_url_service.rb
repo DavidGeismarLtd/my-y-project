@@ -17,6 +17,8 @@ module SingleSignOn
         SingleSignOn::ThreeSixtyLearning::BuildRedirectUrlService.call(user:, learning_item:)
       when 'moodle'
         SingleSignOn::Moodle::BuildRedirectUrlService.call(user:, learning_item:)
+      when 'rise_up'
+        SingleSignOn::RiseUp::BuildRedirectUrlService.call(user:, learning_item:)
       end
     end
   end

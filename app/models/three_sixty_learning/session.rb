@@ -32,10 +32,9 @@
 #
 module ThreeSixtyLearning
   class Session < ApplicationRecord
+    include LearningItemSupport
     include Lms::ThreeSixtyLearning::Session
     include SessionSupport
     belongs_to :program
-    scope :available_seats, -> { where(fully_booked: false) }
-    scope :fully_booked, -> { where(fully_booked: true) }
   end
 end

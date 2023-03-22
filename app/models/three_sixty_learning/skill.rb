@@ -26,6 +26,7 @@
 #
 module ThreeSixtyLearning
   class Skill < ApplicationRecord
+    include LearningItemSupport
     extend FriendlyId
     include Lms::ThreeSixtyLearning::Skill
     include SkillRepository

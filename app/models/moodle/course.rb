@@ -2,15 +2,16 @@
 #
 # Table name: moodle_courses
 #
-#  id          :bigint           not null, primary key
-#  end_date    :datetime
-#  lms_data    :jsonb            not null
-#  start_date  :datetime
-#  yunoo_title :string
-#  created_at  :datetime         not null
-#  updated_at  :datetime         not null
-#  account_id  :bigint           not null
-#  lms_id      :string
+#  id           :bigint           not null, primary key
+#  end_date     :datetime
+#  fully_booked :boolean          default(FALSE)
+#  lms_data     :jsonb            not null
+#  start_date   :datetime
+#  yunoo_title  :string
+#  created_at   :datetime         not null
+#  updated_at   :datetime         not null
+#  account_id   :bigint           not null
+#  lms_id       :string
 #
 # Indexes
 #
@@ -24,6 +25,7 @@
 #
 module Moodle
   class Course < ApplicationRecord
+    include LearningItemSupport
     include SessionSupport
     validates :lms_id, uniqueness: { scope: :account_id }
     store_accessor :lms_data, :lang, :enddate, :summary, :idnumber, :shortname, :displayname, :startdate

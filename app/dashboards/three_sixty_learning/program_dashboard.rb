@@ -62,7 +62,7 @@ module ThreeSixtyLearning
     # across all pages of the admin dashboard.
     #
     def display_resource(program)
-      "#{I18n.t('activerecord.models.program.one')} : #{program.lms_name[0..100]}"
+      "#{I18n.t('activerecord.models.three_sixty_learning/program.one')} : #{program.lms_name[0..100]}"
     end
   end
 end

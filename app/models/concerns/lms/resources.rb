@@ -15,6 +15,8 @@ module Lms
         LearningManagementSystems::Moodle::SyncService.call(account: self)
       when 'three_sixty_learning'
         LearningManagementSystems::ThreeSixtyLearning::SyncService.call(account: self)
+      when 'rise_up'
+        LearningManagementSystems::RiseUp::SyncService.call(account: self)
       end
     end
   end

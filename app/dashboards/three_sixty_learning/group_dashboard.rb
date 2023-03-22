@@ -50,7 +50,7 @@ module ThreeSixtyLearning
     # across all pages of the admin dashboard.
     #
     def display_resource(group)
-      "#{I18n.t('activerecord.models.group.one')}  : #{group.name}"
+      "#{I18n.t('activerecord.models.three_sixty_learning/group.one')}  : #{group.name}"
     end
   end
 end
