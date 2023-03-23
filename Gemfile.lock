@@ -1,17 +1,17 @@
 GIT
-  remote: git@github.com:DavidGeismarLtd/riseup.git
-  revision: b16cd63caccd141fe2f75dbd6568156d6221fe93
-  branch: master
-  specs:
-    rise_up (0.1.0)
-      httparty
-
-GIT
   remote: https://github.com/DavidGeismarLtd/learning_360.git
   revision: e6bd27ac7ed7c6ae869c00979d7d1e4b3ec6ad6f
   branch: master
   specs:
     learning_360 (0.1.0)
+      httparty
+
+GIT
+  remote: https://github.com/DavidGeismarLtd/riseup.git
+  revision: b16cd63caccd141fe2f75dbd6568156d6221fe93
+  branch: master
+  specs:
+    rise_up (0.1.0)
       httparty
 
 GIT
