@@ -21,14 +21,16 @@
   <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
     <%= render 'organizations/rows/product/skills', product: product %>
   </td>
-  <% if button_type == "enroll_button" && show_enroll_button %>
+  <% if organization.can_spend_on_product(product) && show_enroll_button %>
     <td class='px-2'>
       <%= render 'organizations/rows/product/enroll_collaborators_button', product: product, learning_item: learning_item, organization_id: params[:id] %>
     </td>
-  <% elsif button_type == "buy_credits" %>
-    <%= render(
-        'organizations/rows/buy_product_button',
-        product: product,
-      ) %>
+  <% else %>
+    <td>
+      <%= render(
+          'organizations/rows/buy_product_button',
+          product: product,
+        ) %>
+    </td>
   <% end %>
 </tr>

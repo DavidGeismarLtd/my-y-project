@@ -64,6 +64,9 @@ class DemoAccountCreationService < ApplicationService
       moodle_api_key: ENV.fetch('DEMO_MOODLE_API_KEY', nil),
       moodle_lms_base_url: ENV.fetch('DEMO_MOODLE_LMS_BASE_URL', nil),
       three_sixty_learning_base_url: ENV.fetch('DEMO_LMS_BASE_URL', nil),
+      rise_up_base_url: ENV.fetch('DEMO_RISE_UP_LMS_BASE_URL', nil),
+      rise_up_private_api_key: ENV.fetch('DEMO_RISE_UP_PRIVATE_API_KEY', nil),
+      rise_up_public_api_key: ENV.fetch('DEMO_RISE_UP_PUBLIC_API_KEY', nil),
       stripe_account: { id: stripe_account_id },
       default_locale:
     )
@@ -185,6 +188,8 @@ class DemoAccountCreationService < ApplicationService
       @account.moodle_courses.first
     when 'three_sixty_learning'
       @account.three_sixty_learning_programs.first
+    when 'rise_up'
+      @account.rise_up_trainings.first
     end
   end
 

@@ -622,6 +622,9 @@ fr:
       rise_up/training_path:
         one: Chemin Rise Up
         other: Chemins Rise Up
+      rise_up/session:
+        one: Session Rise Up
+        other: Sessions Rise Up
       three_sixty_learning/path:
         one: Chemin
         other: Chemins

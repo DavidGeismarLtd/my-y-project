@@ -44,6 +44,7 @@ class Product < ApplicationRecord
   include AssociatedGroupsSupport
   include ThreeSixtyLearning::ProductRepository
   include Moodle::ProductRepository
+  include RiseUp::ProductRepository
   include ProductRepository
   include Argumentable
   include MoneyRails::ActionViewExtension
@@ -141,6 +142,15 @@ class Product < ApplicationRecord
   }
 
   after_save :reset_cache
+  
+  def sessions
+    case account.lms_type
+    when 'rise_up'
+      rise_up_sessions
+    when 'three_sixty_learning'
+      three_sixty_learning_sessions
+    end
+  end
 
   def self.show_page_associations
     [

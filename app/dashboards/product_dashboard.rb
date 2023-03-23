@@ -92,7 +92,9 @@ class ProductDashboard < Administrate::BaseDashboard
     price_cents: Field::Number,
     sessions_selection_mode: ImprovedSelectField.with_options(
       collection: Product.present_sessions_selection_modes,
-      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? },
+      display_attribute_if: lambda {
+                              ActsAsTenant.current_tenant.lms_type_three_sixty_learning? || ActsAsTenant.current_tenant.lms_type_rise_up?
+                            },
       include_blank: true
     ),
     display_price_kind: ImprovedSelectField.with_options(

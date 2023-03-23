@@ -15,5 +15,7 @@ module Learnable
                     class_name: ThreeSixtyLearning::Group.name
     has_one :moodle_course, through: :self_ref, source: :learning_item,
                             source_type: Moodle::Course.name, class_name: Moodle::Course.name
+    has_one :rise_up_training, through: :self_ref, source: :learning_item,
+                               source_type: RiseUp::Training.name, class_name: RiseUp::Training.name
   end
 end

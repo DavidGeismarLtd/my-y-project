@@ -43,6 +43,8 @@ module ProductRepository
         ::Product.three_sixty_learning_organization_products_published_in_current_locale
       when 'moodle'
         ::Product.moodle_organization_products_published_in_current_locale
+      when 'rise_up'
+        ::Product.rise_up_organization_products_published_in_current_locale
       end
     }
 
@@ -52,6 +54,8 @@ module ProductRepository
         three_sixty_learning_product_credit_count(organization)
       when 'moodle'
         moodle_product_credit_count(organization)
+      when 'rise_up'
+        rise_up_product_credit_count(organization)
       end
     }
 

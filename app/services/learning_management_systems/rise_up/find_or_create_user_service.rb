@@ -14,6 +14,7 @@ module LearningManagementSystems
 
         create_user_on_riseup
       rescue ::RiseUp::ExpiredTokenError => e
+        binding.pry
         account.global_config.update(rise_up_access_token_details: nil)
         LearningManagementSystems::RiseUp::ClientService.call(global_config: account.global_config)
         call

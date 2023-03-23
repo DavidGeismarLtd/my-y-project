@@ -10,7 +10,7 @@
     <div class="ml-3 font-medium md:ml-6 pl-1">
       <%= session.lms_name %>
       <div>
-        <%= render 'three_sixty_learning/sessions/dates', session: session %>
+        <%= render 'rise_up/sessions/dates', session: session %>
          <%# at the moment path_session don't support seats coun %>
         <% if session.is_a?(ThreeSixtyLearning::Session) %>
           <div class="min-w-full my-2">
