@@ -412,6 +412,15 @@ You can see what keys are stored in the redis cache using :
     11) "56__fr__available_languages_count"
     ```
 
+## Cache spec debug
+- upgrade Chromedriver 
+```
+brew upgrade chromeDriver
+```
+- fix macOS authorization for executable chromedriver
+```
+xattr -d com.apple.quarantine $(which chromedriver)
+```
 
 
 # HISTORY

@@ -16,6 +16,10 @@ module Cache
       cached_data
     end
 
+    def views_cache_keys
+      Rails.cache.redis.keys('views*')
+    end
+
     def clear
       Rails.cache.clear
     end

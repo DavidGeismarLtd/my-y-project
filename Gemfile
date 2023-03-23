@@ -61,7 +61,7 @@ group :development, :test do
   gem 'dotenv-rails', "~> 2.8.1"
   gem 'pry-byebug', "~> 3.10.1"
   gem 'rspec-rails', "~> 6.0.1"
-  gem 'selenium-webdriver', "~> 4.7.1"
+  gem 'selenium-webdriver'
   gem 'annotate', "~> 3.2.0"
   gem 'letter_opener', "~> 1.8.1"
   gem 'active_record_query_trace', "~> 1.8"
