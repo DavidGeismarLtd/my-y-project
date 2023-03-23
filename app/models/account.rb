@@ -9,6 +9,7 @@
 #  domain                                :string           default("yunoo.io")
 #  email                                 :string
 #  human_name                            :string
+#  last_lms_sync_date                    :datetime
 #  lms_type                              :string
 #  name                                  :string
 #  sitemap_url                           :string
@@ -60,6 +61,8 @@ class Account < ApplicationRecord
   has_many :invoices, dependent: :destroy
   has_many :authors, dependent: :destroy
   has_many :moodle_courses, class_name: Moodle::Course.name, dependent: :destroy
+  has_many :rise_up_sessions, class_name: RiseUp::Session.name, dependent: :destroy
+  has_many :rise_up_training_paths, class_name: RiseUp::TrainingPath.name, dependent: :destroy
   has_many :rise_up_trainings, class_name: RiseUp::Training.name, dependent: :destroy
   has_many :three_sixty_learning_courses, class_name: ThreeSixtyLearning::Course.name, dependent: :destroy
   has_many :three_sixty_learning_skills, class_name: ThreeSixtyLearning::Skill.name, dependent: :destroy

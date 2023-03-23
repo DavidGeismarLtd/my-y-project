@@ -32,7 +32,7 @@ class Author < ApplicationRecord
   # associations
   has_one_attached :avatar, dependent: :detach
   has_many :products, dependent: :nullify
-  has_many :paths, dependent: :nullify
+  has_many :paths, dependent: :nullify, class_name: 'ThreeSixtyLearning::Path'
   has_many :programs, class_name: ThreeSixtyLearning::Program.name, dependent: :nullify
   # validations
   validates :first_name, :last_name, :bio, :email, presence: true

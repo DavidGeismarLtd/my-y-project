@@ -30,6 +30,7 @@ module RiseUp
     include Lms::RiseUp::Training
     include SessionableSupport
     store_accessor :lms_data, :title, :banner, :img
+    has_many :modules, class_name: 'RiseUp::Module', dependent: :destroy, foreign_key: 'rise_up_training_id'
 
     def short_yunoo_title
       <<~SHORT_YUNOO_TITLE

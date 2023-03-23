@@ -15,8 +15,10 @@
 #  index_products_three_sixty_learning_path_sessions_on_account_id  (account_id)
 #  index_products_three_sixty_learning_path_sessions_on_product_id  (product_id)
 #
-class ProductsPathSession < ApplicationRecord
-  include Tenantable
-  belongs_to :product
-  belongs_to :path_session
+module ThreeSixtyLearning
+  class ProductsPathSession < ApplicationRecord
+    include Tenantable
+    belongs_to :product
+    belongs_to :path_session
+  end
 end

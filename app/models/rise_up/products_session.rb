@@ -21,8 +21,10 @@
 #  fk_rails_...  (product_id => products.id)
 #  fk_rails_...  (rise_up_session_id => rise_up_sessions.id)
 #
-class ProductsSession < ApplicationRecord
-  include Tenantable
-  belongs_to :product
-  belongs_to :session, class_name: 'RiseUp::Session'
+module RiseUp
+  class ProductsSession < ApplicationRecord
+    include Tenantable
+    belongs_to :product
+    belongs_to :rise_up_session, class_name: 'RiseUp::Session'
+  end
 end

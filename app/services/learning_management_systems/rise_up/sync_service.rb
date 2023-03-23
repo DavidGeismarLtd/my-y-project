@@ -8,7 +8,6 @@ module LearningManagementSystems
 
       REMOTE_RESOURCES = %w[
         rise_up/training
-        rise_up/module
         rise_up/group
         rise_up/session
         rise_up/training_path
@@ -19,11 +18,13 @@ module LearningManagementSystems
       end
 
       def call
+        last_lms_sync_date = Time.now
         REMOTE_RESOURCES.each do |resource|
           puts "----------------------------------syncrhonizing #{resource}-------------------------------------------------------"
           RiseUpSynchronizer.new(account, resource).synchronize!
           puts "----------------------------------finished sync #{resource}-------------------------------------------------------"
         end
+        account.update(last_lms_sync_date:)
       end
 
       class RiseUpSynchronizer
@@ -38,15 +39,64 @@ module LearningManagementSystems
           # puts '----------------------------------destroying removed resources from LMS locally-------------------------------------------------------'
           # absent_from_lms_scope.destroy_all
           # puts '----------------------------------finished destroying removed resources from LMS locally-------------------------------------------------------'
-          remote_data.each do |lms_resource|
-            Mobility.with_locale account.default_locale do
-              create_or_update_resource(lms_resource)
-            end
-          end
+          updated_since_last_sync_remote_data.map(
+            &method(:create_or_update_resource_in_default_account_locale)
+          )
+          created_since_last_sync_remote_data.map(
+            &method(:create_or_update_resource_in_default_account_locale)
+          )
         rescue ::RiseUp::ExpiredTokenError => e
           account.global_config.update(rise_up_access_token_details: nil)
           ClientService.call(global_config: account.global_config)
           syncrhonize!
+        end
+
+        def create_or_update_resource_in_default_account_locale(lms_resource)
+          Mobility.with_locale account.default_locale do
+            create_or_update_resource(lms_resource)
+          end
+        end
+
+        def updated_since_last_sync_remote_data
+          return updated_since_last_sync_items if updated_since_last_sync_items
+
+          self.updated_since_last_sync_items = lms_client.send(
+            "retrieve_#{plural_resource_name}".gsub!('_rise_up', ''),
+            updated_since_last_sync_params
+          )
+          updated_since_last_sync_items
+        end
+
+        def created_since_last_sync_remote_data
+          return created_since_last_sync_items if created_since_last_sync_items
+
+          self.created_since_last_sync_items = lms_client.send(
+            "retrieve_#{plural_resource_name}".gsub!('_rise_up', ''),
+            created_since_last_sync_params
+          )
+          created_since_last_sync_items
+        end
+
+        def updated_since_last_sync_params
+          base_params = {}
+          formatted_last_sync_date = account.last_lms_sync_date&.strftime('%Y-%m-%d %H:%M:%S')
+          if account.last_lms_sync_date
+            base_params.merge!({
+                                 'modificationdate[gte]' => formatted_last_sync_date
+                               })
+          end
+          base_params
+        end
+
+        def created_since_last_sync_params
+          base_params = {}
+          formatted_last_sync_date = account.last_lms_sync_date&.strftime('%Y-%m-%d %H:%M:%S')
+          if account.last_lms_sync_date
+            base_params.merge!({
+                                 'creationdate[gte]' => formatted_last_sync_date
+                               })
+          end
+          base_params
         end
 
         def create_or_update_resource(lms_resource)
@@ -59,7 +109,7 @@ module LearningManagementSystems
             )
         end
 
-        def remote_data
+        def all_remote_data
           return items if items
 
           self.items = lms_client.send("retrieve_#{plural_resource_name}".gsub!('_rise_up', ''))
@@ -76,7 +126,8 @@ module LearningManagementSystems
           @plural_resource_name ||= resource_name.tr('/', '_').pluralize
         end
 
-        attr_accessor :account, :resource_name, :items, :lms_client
+        attr_accessor :account, :resource_name, :items, :lms_client, :updated_since_last_sync_items,
+                      :created_since_last_sync_items
       end
     end
   end
