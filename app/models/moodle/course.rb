@@ -2,16 +2,17 @@
 #
 # Table name: moodle_courses
 #
-#  id           :bigint           not null, primary key
-#  end_date     :datetime
-#  fully_booked :boolean          default(FALSE)
-#  lms_data     :jsonb            not null
-#  start_date   :datetime
-#  yunoo_title  :string
-#  created_at   :datetime         not null
-#  updated_at   :datetime         not null
-#  account_id   :bigint           not null
-#  lms_id       :string
+#  id                    :bigint           not null, primary key
+#  available_seats_count :integer
+#  end_date              :datetime
+#  fully_booked          :boolean          default(FALSE)
+#  lms_data              :jsonb            not null
+#  start_date            :datetime
+#  yunoo_title           :string
+#  created_at            :datetime         not null
+#  updated_at            :datetime         not null
+#  account_id            :bigint           not null
+#  lms_id                :string
 #
 # Indexes
 #

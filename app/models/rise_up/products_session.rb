@@ -21,8 +21,8 @@
 #  fk_rails_...  (product_id => products.id)
 #  fk_rails_...  (rise_up_session_id => rise_up_sessions.id)
 #
-class ProductsRiseUpSession < ApplicationRecord
+class ProductsSession < ApplicationRecord
   include Tenantable
   belongs_to :product
-  belongs_to :rise_up_session, class_name: 'RiseUp::Session'
+  belongs_to :session, class_name: 'RiseUp::Session'
 end

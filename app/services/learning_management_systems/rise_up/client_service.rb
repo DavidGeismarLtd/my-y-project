@@ -20,10 +20,8 @@ module LearningManagementSystems
             rise_up_access_token_details: token_details
           )
         end
-        binding.pry
         client.access_token_details = global_config.rise_up_access_token_details
         client.access_token = global_config.rise_up_access_token_details['access_token']
-        binding.pry
         client
       end
     end

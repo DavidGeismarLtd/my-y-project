@@ -7,10 +7,10 @@ module LearningManagementSystems
       attr_accessor :account
 
       REMOTE_RESOURCES = %w[
+        rise_up/training
         rise_up/module
         rise_up/group
         rise_up/session
-        rise_up/training
         rise_up/training_path
       ].freeze
 
@@ -24,10 +24,6 @@ module LearningManagementSystems
           RiseUpSynchronizer.new(account, resource).synchronize!
           puts "----------------------------------finished sync #{resource}-------------------------------------------------------"
         end
-      rescue ::RiseUp::ExpiredTokenError => e
-        account.global_config.update(rise_up_access_token_details: nil)
-        ClientService.call(global_config: account.global_config)
-        call
       end
 
       class RiseUpSynchronizer
@@ -47,6 +43,10 @@ module LearningManagementSystems
               create_or_update_resource(lms_resource)
             end
           end
+        rescue ::RiseUp::ExpiredTokenError => e
+          account.global_config.update(rise_up_access_token_details: nil)
+          ClientService.call(global_config: account.global_config)
+          syncrhonize!
         end
 
         def create_or_update_resource(lms_resource)

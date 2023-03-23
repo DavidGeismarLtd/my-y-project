@@ -2,16 +2,17 @@
 #
 # Table name: rise_up_sessions
 #
-#  id                  :bigint           not null, primary key
-#  end_date            :datetime
-#  fully_booked        :boolean          default(FALSE)
-#  lms_data            :jsonb            not null
-#  start_date          :datetime
-#  created_at          :datetime         not null
-#  updated_at          :datetime         not null
-#  account_id          :bigint           not null
-#  lms_id              :string           not null
-#  rise_up_training_id :bigint           not null
+#  id                    :bigint           not null, primary key
+#  available_seats_count :integer
+#  end_date              :datetime
+#  fully_booked          :boolean          default(FALSE)
+#  lms_data              :jsonb            not null
+#  start_date            :datetime
+#  created_at            :datetime         not null
+#  updated_at            :datetime         not null
+#  account_id            :bigint           not null
+#  lms_id                :string           not null
+#  rise_up_training_id   :bigint           not null
 #
 # Indexes
 #
@@ -31,6 +32,7 @@ module RiseUp
     # BASE_LMS_IMG_URL = 'https://app.360learning.com/api/medias/program/template'
     include Lms::RiseUp::Session
     include SessionSupport
+    store_accessor :lms_data, :seats
     validates :lms_id, presence: true, uniqueness: { scope: :account_id }
     belongs_to :training, foreign_key: 'rise_up_training_id', class_name: 'RiseUp::Training'
     # include SessionableSupport

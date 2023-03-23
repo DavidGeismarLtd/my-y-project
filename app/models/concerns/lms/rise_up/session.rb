@@ -38,6 +38,17 @@ module Lms
       # def available_seats_on_lms?
       #   !fully_booked_on_lms?
       # end
+      def retrieve_from_lms
+        account
+          .lms_client
+          .get_session(lms_id)
+      end
+
+      def learners_from_lms
+        account
+          .lms_client
+          .retrieve_program_session_users(_id)
+      end
 
       class_methods do
         def create_or_update_from_rise_up(lms_session, account_id)
