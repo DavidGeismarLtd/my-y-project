@@ -47,7 +47,7 @@ module Lms
       def learners_from_lms
         account
           .lms_client
-          .retrieve_program_session_users(_id)
+          .retrieve_session_subscriptions(id)
       end
 
       class_methods do

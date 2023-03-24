@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_03_23_150319) do
+ActiveRecord::Schema[7.0].define(version: 2023_03_24_155503) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -649,6 +649,15 @@ ActiveRecord::Schema[7.0].define(version: 2023_03_23_150319) do
     t.index ["rise_up_training_id"], name: "index_rise_up_modules_on_rise_up_training_id"
   end
 
+  create_table "rise_up_products_session_groups", force: :cascade do |t|
+    t.bigint "account_id"
+    t.bigint "product_id"
+    t.bigint "rise_up_session_group_id"
+    t.index ["account_id"], name: "index_rise_up_products_session_groups_on_account_id"
+    t.index ["product_id"], name: "index_rise_up_products_session_groups_on_product_id"
+    t.index ["rise_up_session_group_id"], name: "index_table_rise_up_products_session_groups_on_session_group_id"
+  end
+
   create_table "rise_up_products_sessions", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.bigint "product_id", null: false
@@ -658,6 +667,23 @@ ActiveRecord::Schema[7.0].define(version: 2023_03_23_150319) do
     t.index ["account_id"], name: "index_rise_up_products_sessions_on_account_id"
     t.index ["product_id"], name: "index_rise_up_products_sessions_on_product_id"
     t.index ["rise_up_session_id"], name: "index_rise_up_products_sessions_on_rise_up_session_id"
+  end
+
+  create_table "rise_up_session_groups", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "rise_up_training_id", null: false
+    t.jsonb "lms_data", default: "{}", null: false
+    t.string "lms_id", null: false
+    t.datetime "start_date"
+    t.datetime "end_date"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "available_seats_count"
+    t.boolean "fully_booked", default: false
+    t.index ["account_id"], name: "index_rise_up_session_groups_on_account_id"
+    t.index ["lms_data"], name: "index_rise_up_session_groups_on_lms_data", using: :gin
+    t.index ["lms_id", "account_id"], name: "index_rise_up_session_groups_on_lms_id_and_account_id", unique: true
+    t.index ["rise_up_training_id"], name: "index_rise_up_session_groups_on_rise_up_training_id"
   end
 
   create_table "rise_up_sessions", force: :cascade do |t|
@@ -675,6 +701,14 @@ ActiveRecord::Schema[7.0].define(version: 2023_03_23_150319) do
     t.index ["lms_data"], name: "index_rise_up_sessions_on_lms_data", using: :gin
     t.index ["lms_id", "account_id"], name: "index_rise_up_sessions_on_lms_id_and_account_id", unique: true
     t.index ["rise_up_training_id"], name: "index_rise_up_sessions_on_rise_up_training_id"
+  end
+
+  create_table "rise_up_sessions_session_groups", force: :cascade do |t|
+    t.bigint "rise_up_session_group_id"
+    t.bigint "rise_up_session_id"
+    t.index ["rise_up_session_group_id", "rise_up_session_id"], name: "index_ru_sessions_sess_groups_on_sess_group_id_and_sess_id", unique: true
+    t.index ["rise_up_session_group_id"], name: "index_rise_up_sessions_session_groups_on_session_group_id"
+    t.index ["rise_up_session_id"], name: "index_rise_up_sessions_session_groups_on_rise_up_session_id"
   end
 
   create_table "rise_up_training_paths", force: :cascade do |t|
@@ -1030,6 +1064,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_03_23_150319) do
   add_foreign_key "rise_up_products_sessions", "accounts"
   add_foreign_key "rise_up_products_sessions", "products"
   add_foreign_key "rise_up_products_sessions", "rise_up_sessions"
+  add_foreign_key "rise_up_session_groups", "accounts"
+  add_foreign_key "rise_up_session_groups", "rise_up_trainings"
   add_foreign_key "rise_up_sessions", "accounts"
   add_foreign_key "rise_up_sessions", "rise_up_trainings"
   add_foreign_key "rise_up_training_paths", "accounts"

@@ -1,6 +1,6 @@
 # == Schema Information
 #
-# Table name: products_three_sixty_learning_sessions
+# Table name: three_sixty_learning_products_sessions
 #
 #  id         :bigint           not null, primary key
 #  created_at :datetime         not null
@@ -12,8 +12,8 @@
 # Indexes
 #
 #  index_products_360_sessions_on_session_id                   (session_id)
-#  index_products_three_sixty_learning_sessions_on_account_id  (account_id)
-#  index_products_three_sixty_learning_sessions_on_product_id  (product_id)
+#  index_three_sixty_learning_products_sessions_on_account_id  (account_id)
+#  index_three_sixty_learning_products_sessions_on_product_id  (product_id)
 #
 module ThreeSixtyLearning
   class ProductsSession < ApplicationRecord

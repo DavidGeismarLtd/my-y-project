@@ -1,6 +1,6 @@
 # == Schema Information
 #
-# Table name: products_rise_up_sessions
+# Table name: rise_up_products_sessions
 #
 #  id                 :bigint           not null, primary key
 #  created_at         :datetime         not null
@@ -11,9 +11,9 @@
 #
 # Indexes
 #
-#  index_products_rise_up_sessions_on_account_id          (account_id)
-#  index_products_rise_up_sessions_on_product_id          (product_id)
-#  index_products_rise_up_sessions_on_rise_up_session_id  (rise_up_session_id)
+#  index_rise_up_products_sessions_on_account_id          (account_id)
+#  index_rise_up_products_sessions_on_product_id          (product_id)
+#  index_rise_up_products_sessions_on_rise_up_session_id  (rise_up_session_id)
 #
 # Foreign Keys
 #

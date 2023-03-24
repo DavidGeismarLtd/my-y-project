@@ -84,6 +84,9 @@ class Product < ApplicationRecord
   # TODO: this should be better named to make a distinction
   # between custom product display sessions or path sessions
   # and learning_item association and session that can go through the learning_item association
+  has_many :rise_up_products_session_groups, dependent: :destroy, class_name: 'RiseUp::ProductsSessionGroup'
+  has_many :rise_up_session_groups, through: :rise_up_products_session_groups, class_name: 'RiseUp::SessionGroup',
+                                    source: :session_group
   has_many :rise_up_products_sessions, dependent: :destroy, class_name: 'RiseUp::ProductsSession'
   has_many :rise_up_sessions, through: :rise_up_products_sessions, class_name: 'RiseUp::Session'
   has_many :three_sixty_learning_products_sessions, dependent: :destroy,
@@ -210,13 +213,11 @@ class Product < ApplicationRecord
   def available_sessions
     return [] unless learning_item.sessionable?
 
-    case sessions_selection_mode
-    when 'automatic_next_earliest_future_start_date' || 'display_sessions_with_future_start_date'
-      learning_item.sessions.future_start_date.order_by_start_date_asc.available_seats
-    when 'custom'
-      sessions.order_by_start_date_asc.available_seats
-    else
-      learning_item.sessions.future_end_date.order_by_start_date_asc.available_seats
+    case account.lms_type
+    when 'three_sixty_learning'
+      LearningManagementSystems::ThreeSixtyLearning::FetchAvailableSessionsForProduct.call(product: self)
+    when 'rise_up'
+      LearningManagementSystems::RiseUp::FetchAvailableSessionsForProduct.call(product: self)
     end
   end
 

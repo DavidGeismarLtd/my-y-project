@@ -31,12 +31,16 @@ class ProductDashboard < Administrate::BaseDashboard
       class_name: 'RiseUp::Session',
       display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_rise_up? }
     ),
+    rise_up_session_groups: Field::HasMany.with_options(
+      class_name: 'RiseUp::SessionGroup',
+      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_rise_up? }
+    ),
     rise_up_groups: Field::HasMany.with_options(
       class_name: 'RiseUp::Group',
       display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_rise_up? }
     ),
-    products_rise_up_sessions: Field::HasMany.with_options(
-      class_name: 'RiseUp::Session',
+    rise_up_products_session_groups: Field::HasMany.with_options(
+      class_name: 'RiseUp::SessionGroup',
       display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_rise_up? }
     ),
     three_sixty_learning_groups: Field::HasMany.with_options(
@@ -227,7 +231,7 @@ class ProductDashboard < Administrate::BaseDashboard
     three_sixty_learning_sessions
     three_sixty_learning_path_sessions
     three_sixty_learning_groups
-    rise_up_sessions
+    rise_up_session_groups
     rise_up_groups
     publication_status
     funding

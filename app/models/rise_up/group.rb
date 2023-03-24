@@ -27,6 +27,8 @@ module RiseUp
     include Lms::RiseUp::Group
     include Tenantable
     validates :lms_id, presence: true, uniqueness: { scope: :account_id }
+    has_many :sessions_session_groups, class_name: 'RiseUp::SessionsSessionGroup', dependent: :destroy
+    has_many :sessions, through: :sessions_session_groups, class_name: 'RiseUp::Session'
     # include SessionableSupport
   end
 end

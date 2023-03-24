@@ -9,8 +9,7 @@ module LearningManagementSystems
       REMOTE_RESOURCES = %w[
         rise_up/training
         rise_up/group
-        rise_up/session
-        rise_up/training_path
+        rise_up/session_group
       ].freeze
 
       def initialize(account:)
