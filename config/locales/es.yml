@@ -1061,6 +1061,9 @@ es:
       search_bar:
         placeholder: buscar un entrenamiento
       search:
+        without_query:
+          result: "%{results_count} resultado"
+          results: "%{results_count} resultados"
         result: '%{results_count} resultado para "%{query}"'
         results: '%{results_count} resultados per "%{query}"'
       price:

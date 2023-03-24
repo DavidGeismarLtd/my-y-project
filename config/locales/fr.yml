@@ -1164,6 +1164,9 @@ fr:
       search_bar:
         placeholder: Rechercher une formation
       search:
+        without_query:
+          result: "%{results_count} résultat"
+          results: "%{results_count} résultats"
         result: '%{results_count} résultat pour "%{query}"'
         results: '%{results_count} résultats pour "%{query}"'
       price:

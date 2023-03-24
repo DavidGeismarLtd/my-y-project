@@ -1025,6 +1025,9 @@ en:
       search_bar:
         placeholder: Search a training
       search:
+        without_query:
+          result: "%{results_count} result"
+          results: "%{results_count} results"
         result: '%{results_count} result for "%{query}"'
         results: '%{results_count} results for "%{query}"'
       price:

@@ -1057,6 +1057,9 @@ de:
       search_bar:
         placeholder: Suchen Sie eine Schulung
       search:
+        without_query:
+          result: "%{results_count} Ergebnis"
+          results: "%{results_count} Ergebnisse"
         result: '%{results_count} Ergebnis für "%{query}"'
         results: '%{results_count}  Ergebnisse für "%{query}"'
       filters:

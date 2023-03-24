@@ -1,11 +1,17 @@
 <div class="mx-auto px-4 md:px-0 container min-h-screen">
   <div class="flex items-baseline justify-between border-b border-gray-200 pt-12 pb-10">
     <h1 class="text-2xl md:text-3xl xl:text-4xl font-bold tracking-tight text-gray-900">
-       <%= I18n.t(
-          "views.products.search.#{"result".pluralize(paginated_products.total_count)}",
-           query: params[:query],
-           results_count: paginated_products.total_count
-          ) %>
+      <% if params[:query].present? %>
+         <%= I18n.t(
+            "views.products.search.#{"result".pluralize(paginated_products.total_count)}",
+             query: params[:query],
+             results_count: paginated_products.total_count
+            ) %>
+      <% else %>
+        <%= I18n.t(
+           "views.products.search.without_query.#{"result".pluralize(paginated_products.total_count)}",
+           results_count: paginated_products.total_count) %>
+      <% end %>
     </h1>
     <%= render 'products/filters/mobile/widget', url: search_products_path if should_render_filter? %>
   </div>
