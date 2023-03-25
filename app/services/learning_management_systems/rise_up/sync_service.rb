@@ -77,7 +77,9 @@ module LearningManagementSystems
         end
 
         def updated_since_last_sync_params
-          base_params = {}
+          base_params = {
+            idpartner: account.global_config.partner_rise_up_id
+          }
           formatted_last_sync_date = account.last_lms_sync_date&.strftime('%Y-%m-%d %H:%M:%S')
           if account.last_lms_sync_date
             base_params.merge!({
@@ -88,7 +90,9 @@ module LearningManagementSystems
         end
 
         def created_since_last_sync_params
-          base_params = {}
+          base_params = {
+            idpartner: account.global_config.partner_rise_up_id
+          }
           formatted_last_sync_date = account.last_lms_sync_date&.strftime('%Y-%m-%d %H:%M:%S')
           if account.last_lms_sync_date
             base_params.merge!({

@@ -122,6 +122,20 @@ class Registration < ApplicationRecord
     )
   end
 
+  def add_user_to_rise_up_session_group
+    lms_client.create_sessiong_group_subscription(
+      user.lms_id,
+      learning_item.lms_id
+    )
+    lms_client.create_training_subscription(
+      user.lms_id,
+      learning_item.training.lms_id,
+      {
+        sendemail: true
+      }
+    )
+  end
+
   def add_user_to_rise_up_group
     lms_client.register_users_to_group(
       learning_item.lms_id,

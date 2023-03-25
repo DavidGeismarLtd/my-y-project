@@ -12,7 +12,7 @@ module LearningManagementSystems
       def call
         update_from_lms_session
         update_from_lms_learners
-      rescue Learning360::ApiResponseError => e
+      rescue RiseUp::ApiResponseError => e
         raise e unless e.message == 'programSession_not_found'
 
         session.destroy

@@ -12,17 +12,7 @@ module SingleSignOn
       end
 
       def call
-        case learning_item.class.to_s
-        when 'RiseUp::Training'
-          lms_base_url
-        when 'RiseUp::TrainingPath'
-          lms_base_url
-        when 'RiseUp::Group'
-          lms_base_url
-        when 'RiseUp::Session'
-        else
-          lms_base_url
-        end
+        "#{lms_base_url}Training/view/#{learning_item.lms_id}?jwttoken=#{token}"
       end
 
       private
@@ -31,12 +21,8 @@ module SingleSignOn
         global_config.rise_up_base_url
       end
 
-      def lms_company_id
-        global_config.three_sixty_learning_company_id
-      end
-
       def sso_secret
-        global_config.three_sixty_learning_sso_secret
+        global_config.rise_up_sso_secret
       end
 
       def global_config
@@ -50,6 +36,9 @@ module SingleSignOn
           iat: DateTime.now.to_i,
           jti: user.id,
           email: user.lms_email,
+          firstname: user.first_name,
+          lastname: user.last_name,
+          username: user.lms_email,
           expiresIn: exp
         }
         JWT.encode payload, sso_secret, 'HS256', { typ: 'JWT' }

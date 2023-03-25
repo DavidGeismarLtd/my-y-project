@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_03_24_155503) do
+ActiveRecord::Schema[7.0].define(version: 2023_03_25_105106) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -244,6 +244,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_03_24_155503) do
     t.text "rise_up_private_api_key_ciphertext"
     t.string "rise_up_base_url"
     t.jsonb "rise_up_access_token_details"
+    t.string "rise_up_partner_id"
+    t.text "rise_up_sso_secret_ciphertext"
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin

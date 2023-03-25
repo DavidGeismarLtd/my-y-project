@@ -105,6 +105,7 @@ class Account < ApplicationRecord
            :active_languages_filter, :active_skills_filter, :active_checkout_types_filter,
            :three_sixty_learning_company_id, :three_sixty_learning_sso_secret, :three_sixty_learning_api_key, :active_fundings_filter,
            :email_recipient, :support_phone_number, :support_email, :stripe_invoicing, :moodle_lms_base_url, :three_sixty_learning_base_url, :moodle_api_key,
+           :rise_up_private_api_key, :rise_up_public_api_key, :rise_up_base_url, :rise_up_sso_secret,
            to: :global_config
 
   after_save :reset_cache
@@ -174,6 +175,9 @@ class Account < ApplicationRecord
     when 'three_sixty_learning'
       global_config.three_sixty_learning_sso_secret.present? &&
         global_config.three_sixty_learning_base_url.present?
+    when 'rise_up'
+      global_config.rise_up_sso_secret.present? &&
+        global_config.rise_up_base_url.present?
     end
   end
 

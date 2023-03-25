@@ -1,6 +1,7 @@
 module LearningManagementSystems
   module RiseUp
     class CreateUserService < ApplicationService
+      include ServiceWithRescue
       attr_accessor :user, :account
 
       def initialize(user:)
@@ -14,28 +15,42 @@ module LearningManagementSystems
       # Les mots de passe doivent comporter au moins 1 caractère(s) spéciaux tels que *, - ou #.
       # check if we should store moodle password in an encrypted way
       def call
-        rise_up_user = account.lms_client.create_user(
-          # should generate a unique username
-          "#{user.first_name}_#{user.last_name}",
-          {
-            email: user.email,
-            firstname: user.first_name,
-            lastname: user.last_name,
-            sendemail: true,
-            role: 'user',
-            sso: true
-          }
-        )
         user.update(
           lms_data: rise_up_user,
           lms_id: rise_up_user.id,
           lms_email: user.email,
           lms_creation_status: 'success'
         )
+      end
+
+      def rise_up_user
+        @rise_up_user ||= account.lms_client.create_user(
+          user.email,
+          rise_up_user_params
+        )
       rescue ::RiseUp::ExpiredTokenError => e
-        account.global_config.update(rise_up_access_token_details: nil)
-        LearningManagementSystems::RiseUp::ClientService.call(global_config: account.global_config)
-        call
+        handle_expired_token_error
+        rise_up_user
+      end
+
+      def rise_up_user_params
+        base_params = rise_up_user_base_params
+        if account.global_config.rise_up_partner_id.present?
+          base_params.merge!({ idpartner: account.global_config.rise_up_partner_id })
+        end
+
+        base_params
+      end
+
+      def rise_up_user_base_params
+        {
+          email: user.email,
+          firstname: user.first_name,
+          lastname: user.last_name,
+          sendemail: true,
+          role: 'user',
+          sso: true
+        }
       end
     end
   end

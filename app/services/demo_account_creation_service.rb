@@ -64,6 +64,7 @@ class DemoAccountCreationService < ApplicationService
       moodle_api_key: ENV.fetch('DEMO_MOODLE_API_KEY', nil),
       moodle_lms_base_url: ENV.fetch('DEMO_MOODLE_LMS_BASE_URL', nil),
       three_sixty_learning_base_url: ENV.fetch('DEMO_LMS_BASE_URL', nil),
+      rise_up_sso_secret: ENV.fetch('DEMO_RISE_UP_SSO_SECRET', nil),
       rise_up_base_url: ENV.fetch('DEMO_RISE_UP_LMS_BASE_URL', nil),
       rise_up_private_api_key: ENV.fetch('DEMO_RISE_UP_PRIVATE_API_KEY', nil),
       rise_up_public_api_key: ENV.fetch('DEMO_RISE_UP_PUBLIC_API_KEY', nil),

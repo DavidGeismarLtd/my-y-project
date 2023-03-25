@@ -25,8 +25,20 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     moodle_api_key: Field::Password.with_options(
       display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_moodle? }
     ),
+    rise_up_sso_secret: Field::Password.with_options(
+      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_rise_up? }
+    ),
+    rise_up_private_api_key: Field::Password.with_options(
+      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_rise_up? }
+    ),
+    rise_up_public_api_key: Field::Password.with_options(
+      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_rise_up? }
+    ),
     moodle_lms_base_url: Field::String.with_options(
       display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_moodle? }
+    ),
+    rise_up_partner_id: Field::String.with_options(
+      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_rise_up? }
     ),
     support_email: Field::Email,
     support_phone_number: Field::String,
@@ -99,6 +111,10 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     three_sixty_learning_company_id
     three_sixty_learning_base_url
     three_sixty_learning_sso_secret
+    rise_up_partner_id
+    rise_up_sso_secret
+    rise_up_private_api_key
+    rise_up_public_api_key
     email_recipient
     support_email
     support_phone_number

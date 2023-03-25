@@ -1,6 +1,7 @@
 module LearningManagementSystems
   module RiseUp
     class FindOrCreateUserService < ApplicationService
+      include ServiceWithRescue
       attr_accessor :user, :account
 
       def initialize(user:)
@@ -14,9 +15,7 @@ module LearningManagementSystems
 
         create_user_on_riseup
       rescue ::RiseUp::ExpiredTokenError => e
-        binding.pry
-        account.global_config.update(rise_up_access_token_details: nil)
-        LearningManagementSystems::RiseUp::ClientService.call(global_config: account.global_config)
+        handle_expired_token_error
         call
       end
 

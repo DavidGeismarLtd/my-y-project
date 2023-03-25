@@ -20,6 +20,7 @@
 #  rise_up_base_url                           :string
 #  rise_up_private_api_key_ciphertext         :text
 #  rise_up_public_api_key_ciphertext          :text
+#  rise_up_sso_secret_ciphertext              :text
 #  send_customer_confirmation_email           :boolean          default(TRUE)
 #  show_filters_on_homepage                   :boolean          default(FALSE)
 #  stripe_account                             :jsonb            not null
@@ -33,6 +34,7 @@
 #  three_sixty_learning_sso_secret_ciphertext :text
 #  account_id                                 :bigint           not null
 #  google_tag_manager_container_id            :string
+#  rise_up_partner_id                         :string
 #
 # Indexes
 #
@@ -58,6 +60,7 @@ class GlobalConfig < ApplicationRecord
   has_encrypted :moodle_api_key
   has_encrypted :rise_up_public_api_key
   has_encrypted :rise_up_private_api_key
+  has_encrypted :rise_up_sso_secret
   # validations
   validates_format_of :moodle_lms_base_url, with: %r{.*/\z}, allow_blank: true
   validates_format_of :three_sixty_learning_base_url, with: %r{.*/\z}, allow_blank: true
@@ -69,7 +72,9 @@ class GlobalConfig < ApplicationRecord
   alias available_languages languages
 
   def lms_client
-    @lms_client ||= set_lms_client
+    # cant memoize here because of rise up that needs
+    # to reinstantiate the client if token expired
+    set_lms_client
   end
 
   def available_languages_codes
