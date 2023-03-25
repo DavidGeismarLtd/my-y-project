@@ -65,9 +65,6 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   # By default, it's limited to four items to reduce clutter on index pages.
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
-    three_sixty_learning_base_url
-    moodle_lms_base_url
-    moodle_api_key
     account_owner
     account_name
     account_subdomain
