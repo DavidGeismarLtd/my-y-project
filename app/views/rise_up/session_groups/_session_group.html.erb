@@ -1,48 +1,30 @@
-<%= content_tag(
-    :div,
-    data: {
-      controller: 'expand',
-      expand_elements_to_expand_selector_value: ".sessions",
-      expand_active_class_value: 'fa-rotate-90',
-      action: 'click->expand#expand'
-    }) do %>
-    <label class="relative p-4 flex cursor-pointer md:px-4 focus:outline-none gap-y-2 hover:bg-indigo-100 focus:bg-indigo-100">
-      <div class="flex items-center text-sm">
-        <div class="h-4 w-4">
-          <%= radio_button_tag(
-              "checkout[learning_item_global_id]",
-              session_group.to_global_id.to_s,
-              class: 'text-indigo-600 border-gray-300 focus:ring-indigo-500'
-            ) %>
-        </div>
-        <div class="ml-3 font-medium md:ml-6 pl-1">
-          <%= session_group.lms_name %>
-          <div>
-            <p><%= session_group.sessions.count %> Session(s)</p>
-            <%= render 'rise_up/sessions/dates', session: session_group %>
-             <%# at the moment path_session don't support seats coun %>
+<label class="relative p-4 flex cursor-pointer md:px-4 focus:outline-none gap-y-2 hover:bg-indigo-100 focus:bg-indigo-100">
+  <div class="flex items-center text-sm">
+    <div class="h-4 w-4">
+      <%= radio_button_tag(
+          "checkout[learning_item_global_id]",
+          session_group.to_global_id.to_s,
+          class: 'text-indigo-600 border-gray-300 focus:ring-indigo-500'
+        ) %>
+    </div>
+    <div class="ml-3 font-medium md:ml-6 pl-1">
+      <%= session_group.lms_name %>
+      <div>
+        <%= render 'three_sixty_learning/sessions/dates', session: session_group %>
+         <%# at the moment path_session don't support seats coun %>
+          <div class="min-w-full my-2">
+            <span class="md:hidden inline-flex items-center px-2 py-0.5 rounded text-xs font-medium <%= available_seats_class(session_group) %>">
+              <%= available_seats_tag(session_group) %>
+            </span>
           </div>
-        </div>
       </div>
-      <div class="flex flex-col text-right text-sm text-black md:ml-auto pl-3">
-        <span><%= product.price_format %></span>
-        <span class="md:inline-flex hidden items-center px-2 py-0.5 rounded text-xs font-medium <%= available_seats_class(session_group) %>">
-          <%= available_seats_tag(session_group) %>
-        </span>
-      </div>
-      <div class='cursor-pointer pl-4'>
-        <i data-expand-target="caret"
-          class="sessions-caret fas fa-angle-right text-2xl text-black transition transition-all ease-in-out duration-300">
-        </i>
-      </div>
-    </label>
-    <%= content_tag(
-      :div,
-      class: "sessions transition-all ease-out duration-400 relative overflow-y-auto ml-20 max-h-0",
-      data: {
-        expand_target: 'expandable'
-      }
-    ) do %>
-      <%= render session_group.sessions %>
-    <% end %>
-<% end %>
+    </div>
+  </div>
+  <div class="flex flex-col text-right text-sm text-black md:ml-auto pl-3">
+    <span><%= product.price_format %></span>
+    <%# at the moment path_session don't support seats count %>
+    <span class="md:inline-flex hidden items-center px-2 py-0.5 rounded text-xs font-medium <%= available_seats_class(session_group) %>">
+      <%= available_seats_tag(session_group) %>
+    </span>
+  </div>
+</label>

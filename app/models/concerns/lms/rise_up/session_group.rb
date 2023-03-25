@@ -68,10 +68,11 @@ module Lms
             find_by_lms_id(lms_session_group.id)
           )
           # binding.pry
-          # existing_session_group.update(
-          #   start_date: existing_session_group.sessions.minimum(:start_date).start_date,
-          #   end_date: existing_session_group.sessions.maximum(:end_date).end_date
-          # )
+          session_group = find_by(lms_id: lms_session_group.id)
+          session_group.update(
+            start_date: existing_session_group.sessions.minimum(:start_date).start_date,
+            end_date: existing_session_group.sessions.maximum(:end_date).end_date
+          )
         end
 
         def create_or_update_sessions(sessions, account_id, existing_session_group)
@@ -89,6 +90,7 @@ module Lms
 
         def create_from_rise_up(lms_session_group, account_id)
           create(
+            available_seats_count: lms_session_group.seats,
             lms_id: lms_session_group.id,
             lms_data: lms_session_group,
             training: ::RiseUp::Training.find_by(

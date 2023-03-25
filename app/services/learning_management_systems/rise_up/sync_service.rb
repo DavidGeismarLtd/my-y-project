@@ -36,7 +36,7 @@ module LearningManagementSystems
 
         def synchronize!
           # puts '----------------------------------destroying removed resources from LMS locally-------------------------------------------------------'
-          # absent_from_lms_scope.destroy_all
+          absent_from_lms_scope.destroy_all
           # puts '----------------------------------finished destroying removed resources from LMS locally-------------------------------------------------------'
           updated_since_last_sync_remote_data.map(
             &method(:create_or_update_resource_in_default_account_locale)
@@ -77,7 +77,7 @@ module LearningManagementSystems
         end
 
         def updated_since_last_sync_params
-          base_params = {}
+          base_params = base_request_params
           if account.global_config.rise_up_partner_id.present?
             base_params.merge!({ idpartner: account.global_config.rise_up_partner_id })
           end
@@ -91,7 +91,7 @@ module LearningManagementSystems
         end
 
         def created_since_last_sync_params
-          base_params = {}
+          base_params = base_request_params
           if account.global_config.rise_up_partner_id.present?
             base_params.merge!({ idpartner: account.global_config.rise_up_partner_id })
           end
@@ -102,6 +102,10 @@ module LearningManagementSystems
                                })
           end
           base_params
+        end
+
+        def base_request_params
+          resource_name == 'rise_up/training' ? { state: 'validated' } : {}
         end
 
         def create_or_update_resource(lms_resource)
@@ -119,6 +123,18 @@ module LearningManagementSystems
 
           self.items = lms_client.send("retrieve_#{plural_resource_name}".gsub!('_rise_up', ''))
           items
+        end
+
+        def remote_data_ids
+          all_remote_data.map(&:id)
+        end
+
+        def absent_from_lms_scope
+          account.send(
+            plural_resource_name
+          ).where.not(
+            lms_id: remote_data_ids
+          )
         end
 
         def resource_sym

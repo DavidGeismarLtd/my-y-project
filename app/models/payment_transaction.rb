@@ -50,8 +50,8 @@ class PaymentTransaction < ApplicationRecord
   belongs_to :organization, optional: true
   has_one :invoice, dependent: :destroy
   has_many :registrations, dependent: :nullify
-  has_many :organization_credits
   has_one :refund, dependent: :destroy
+  has_many :organization_credits, dependent: :destroy
 
   def total_amount_with_tax
     ActionController::Base.helpers.humanized_money_with_symbol(stripe_checkout_session['amount_total'].to_i / 100)
