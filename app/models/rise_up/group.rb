@@ -22,13 +22,15 @@
 #
 module RiseUp
   class Group < ApplicationRecord
-    include LearningItemSupport
     # BASE_LMS_IMG_URL = 'https://app.360learning.com/api/medias/program/template'
+    include LearningItemSupport
     include Lms::RiseUp::Group
-    include Tenantable
-    validates :lms_id, presence: true, uniqueness: { scope: :account_id }
     has_many :sessions_session_groups, class_name: 'RiseUp::SessionsSessionGroup', dependent: :destroy
     has_many :sessions, through: :sessions_session_groups, class_name: 'RiseUp::Session'
     # include SessionableSupport
+
+    def sessionable?
+      false
+    end
   end
 end

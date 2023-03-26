@@ -28,6 +28,7 @@
 module RiseUp
   class Module < ApplicationRecord
     # BASE_LMS_IMG_URL = 'https://app.360learning.com/api/medias/program/template'
+    include LearningItemSupport
     include Lms::RiseUp::Module
     include Lms::ModuleSupport
     belongs_to :training, foreign_key: 'rise_up_training_id', class_name: 'RiseUp::Training'

@@ -29,8 +29,6 @@ module ThreeSixtyLearning
     has_many :group_items, dependent: :destroy
     has_many :products, as: :learning_item, dependent: :destroy
     has_many :registrations, as: :learning_item, dependent: :destroy
-    # validations
-    validates :lms_id, presence: true, uniqueness: { scope: :account_id }
     # lms accessors
     store_accessor :lms_data, :name, :_id, :parent, :public
     # aliases

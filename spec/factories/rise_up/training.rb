@@ -41,6 +41,29 @@ FactoryBot.define do
       end
     end
 
+    trait :with_future_start_date_session_groups do
+      after(:create) do |training|
+        create(
+          :rise_up_session_group,
+          account: training.account,
+          training:,
+          lms_data: {
+            startDate: 1.day.from_now.iso8601(3),
+            endDate: 1.month.from_now.iso8601(3)
+          }
+        )
+        create(
+          :rise_up_session_group,
+          account: training.account,
+          training:,
+          lms_data: {
+            startDate: 2.day.from_now.iso8601(3),
+            endDate: 2.month.from_now.iso8601(3)
+          }
+        )
+      end
+    end
+
     trait :with_future_start_date_sessions do
       after(:create) do |program|
         create(

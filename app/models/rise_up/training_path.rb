@@ -26,7 +26,6 @@ module RiseUp
     include LearningItemSupport
     # BASE_LMS_IMG_URL = 'https://app.360learning.com/api/medias/program/template'
     include Lms::RiseUp::TrainingPath
-    validates :lms_id, presence: true, uniqueness: { scope: :account_id }
     # include SessionableSupport
   end
 end

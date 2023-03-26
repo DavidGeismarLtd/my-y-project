@@ -1,5 +1,10 @@
 module LearningItemSupport
   extend ActiveSupport::Concern
+  included do
+    include Tenantable
+    validates :lms_id, presence: true, uniqueness: { scope: :account_id }
+  end
+
   LMS = %w[
     three_sixty_learning
     rise_up

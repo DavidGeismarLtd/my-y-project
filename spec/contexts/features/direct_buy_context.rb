@@ -4,10 +4,12 @@ RSpec.shared_context 'direct_buy_context', shared_context: :metadata do
   let(:stripe_product_id) { 'prod_MtDCZaKFGS4Erv' }
   let(:stripe_checkout_mode) { 'payment' }
   let(:price_recurring_interval) { 'month' }
+  let(:sessions_selection_mode) { 'automatic_next_earliest_future_start_date' }
   let(:product) do
     create(
       :product,
       :published,
+      sessions_selection_mode:,
       stripe_test_price_id: stripe_price_id,
       stripe_payment_mode: 'test',
       stripe_test_product_id: stripe_product_id,

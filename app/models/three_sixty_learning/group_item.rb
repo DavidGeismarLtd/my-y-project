@@ -22,7 +22,6 @@
 #
 module ThreeSixtyLearning
   class GroupItem < ApplicationRecord
-    include LearningItemSupport
     include Tenantable
 
     self.table_name = 'group_items'

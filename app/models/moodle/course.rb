@@ -28,7 +28,6 @@ module Moodle
   class Course < ApplicationRecord
     include LearningItemSupport
     include SessionSupport
-    validates :lms_id, uniqueness: { scope: :account_id }
     store_accessor :lms_data, :lang, :enddate, :summary, :idnumber, :shortname, :displayname, :startdate
     # lms_data accessors
 

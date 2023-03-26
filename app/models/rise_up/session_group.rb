@@ -7,6 +7,7 @@
 #  end_date              :datetime
 #  fully_booked          :boolean          default(FALSE)
 #  lms_data              :jsonb            not null
+#  lms_name              :string
 #  start_date            :datetime
 #  created_at            :datetime         not null
 #  updated_at            :datetime         not null
@@ -34,7 +35,6 @@ module RiseUp
     include Lms::RiseUp::SessionGroup
     # include SessionSupport
     store_accessor :lms_data, :seats
-    validates :lms_id, presence: true, uniqueness: { scope: :account_id }
     belongs_to :training, foreign_key: 'rise_up_training_id', class_name: 'RiseUp::Training'
     has_many :products_session_groups, foreign_key: 'rise_up_session_group_id'
     has_many :products, through: :products_session_groups, source: :session_group

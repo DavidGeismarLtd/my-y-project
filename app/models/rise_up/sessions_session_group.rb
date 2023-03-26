@@ -14,7 +14,6 @@
 #
 module RiseUp
   class SessionsSessionGroup < ApplicationRecord
-    include LearningItemSupport
     # BASE_LMS_IMG_URL = 'https://app.360learning.com/api/medias/program/template'
     # include SessionSupport
     belongs_to :session_group, foreign_key: 'rise_up_session_group_id', class_name: 'RiseUp::SessionGroup'

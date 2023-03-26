@@ -62,8 +62,10 @@ module SeoSupport
     when 'three_sixty_learning'
       return "#{learning_item.default_lms_image['url']}&w=1200&h=630" if learning_item.default_lms_image['url'].present?
     when 'rise_up'
-      return learning_item.banner if learning_item.banner
-      return learning_item.img if learning_item.img
+      if learning_item.is_a?(RiseUp::Training)
+        return learning_item.banner if learning_item.banner
+        return learning_item.img if learning_item.img
+      end
     end
     Product::DEFAULT_IMG_COVER
   end

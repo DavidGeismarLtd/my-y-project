@@ -91,6 +91,7 @@ module Lms
           create(
             available_seats_count: lms_session_group.seats,
             lms_id: lms_session_group.id,
+            lms_name: lms_session_group.title,
             lms_data: lms_session_group,
             training: ::RiseUp::Training.find_by(
               lms_id: lms_session_group.idtraining,

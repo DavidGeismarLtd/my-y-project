@@ -46,7 +46,6 @@ module ThreeSixtyLearning
     # validations
     validates_length_of :yunoo_name, maximum: 14, allow_blank: true, on: :update, unless: :skip_yunoo_name_validation
     validates :yunoo_name, uniqueness: { scope: :account_id }
-    validates :lms_id, presence: true, uniqueness: { scope: :account_id }
     # slug
     friendly_id :yunoo_name, use: :scoped, scope: :account_id
     # scopes

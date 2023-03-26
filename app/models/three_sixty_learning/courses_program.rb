@@ -25,7 +25,6 @@
 #
 module ThreeSixtyLearning
   class CoursesProgram < ApplicationRecord
-    include LearningItemSupport
     include Tenantable
 
     # associations

@@ -10,8 +10,10 @@ class ProductDecorator < Draper::Decorator
     when 'three_sixty_learning'
       return scaled_image_url(options) if program && default_lms_image_valid?
     when 'rise_up'
-      return learning_item.banner if learning_item.banner
-      return learning_item.img if learning_item.img
+      if learning_item.is_a?(RiseUp::Training)
+        return learning_item.banner if learning_item.banner
+        return learning_item.img if learning_item.img
+      end
     end
 
     Product::DEFAULT_IMG_COVER

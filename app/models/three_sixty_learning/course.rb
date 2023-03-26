@@ -19,6 +19,7 @@
 #
 module ThreeSixtyLearning
   class Course < ApplicationRecord
+    include LearningItemSupport
     include Lms::ThreeSixtyLearning::Course
     include Lms::ModuleSupport
     # associations

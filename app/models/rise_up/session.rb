@@ -33,7 +33,6 @@ module RiseUp
     include Lms::RiseUp::Session
     include SessionSupport
     store_accessor :lms_data, :seats
-    validates :lms_id, presence: true, uniqueness: { scope: :account_id }
     belongs_to :training, foreign_key: 'rise_up_training_id', class_name: 'RiseUp::Training'
     has_many :sessions_session_groups, class_name: 'RiseUp::SessionsSessionGroup', dependent: :destroy,
                                        foreign_key: 'rise_up_session_id'

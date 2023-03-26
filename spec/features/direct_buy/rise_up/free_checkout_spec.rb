@@ -21,14 +21,4 @@ RSpec.describe '360Learning::Direct Buy a free product', type: :feature, js: tru
       end
     end
   end
-  context 'when learning item is a SessionGroup' do
-    let(:training) { create(:rise_up_training, account:) }
-    let(:learning_item) { create(:rise_up_session_group, account:, training:) }
-    context 'When a signed in user is buying a product' do
-      it 'redirect to the thank you page' do
-        click_on "S'inscrire"
-        expect(page).to have_current_path("/thank-you?free_product_id=#{product.id}")
-      end
-    end
-  end
 end
