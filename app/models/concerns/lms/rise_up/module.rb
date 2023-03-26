@@ -13,10 +13,14 @@ module Lms
       # end
 
       class_methods do
+        # what about position and duration ?
+        # we get them from the rise up api
         def create_or_update_from_rise_up(lms_module, account_id)
           find_by_lms_id_and_upsert(
             lms_module.id,
             lms_data: lms_module,
+            yunoo_title: lms_module.title,
+            description: Nokogiri::HTML(lms_module.description).xpath('//text()').to_s.strip,
             account_id:,
             training: ::RiseUp::Training.find_by(
               lms_id: lms_module.idtraining,

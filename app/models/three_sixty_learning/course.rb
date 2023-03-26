@@ -19,21 +19,8 @@
 #
 module ThreeSixtyLearning
   class Course < ApplicationRecord
-    include LearningItemSupport
     include Lms::ThreeSixtyLearning::Course
-    include Tenantable
-
-    # translations
-    translates :preview_video_url, :yunoo_title, type: :string, fallback_proc: proc {
-      ActsAsTenant&.current_tenant&.default_locale&.to_sym
-    }
-    translates :description, type: :text, fallback_proc: proc {
-                                                           ActsAsTenant.current_tenant&.default_locale&.to_sym
-                                                         }
-    # validations
-    validates_with EmbeddedVideoValidator
-    validates :preview_video_url, format: { without: /\s/ }, allow_blank: true
-    validates :lms_id, uniqueness: { scope: :account_id }
+    include Lms::ModuleSupport
     # associations
     has_many :courses_programs, dependent: :destroy
     has_many :programs, through: :courses_programs

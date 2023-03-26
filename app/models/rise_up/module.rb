@@ -3,6 +3,8 @@
 # Table name: rise_up_modules
 #
 #  id                  :bigint           not null, primary key
+#  duration_in_hours   :integer          default(0)
+#  duration_in_minutes :integer          default(0)
 #  lms_data            :jsonb            not null
 #  lms_name            :string
 #  created_at          :datetime         not null
@@ -25,13 +27,10 @@
 #
 module RiseUp
   class Module < ApplicationRecord
-    include LearningItemSupport
     # BASE_LMS_IMG_URL = 'https://app.360learning.com/api/medias/program/template'
     include Lms::RiseUp::Module
-    include Tenantable
-    validates :lms_id, presence: true, uniqueness: { scope: :account_id }
+    include Lms::ModuleSupport
     belongs_to :training, foreign_key: 'rise_up_training_id', class_name: 'RiseUp::Training'
-    translates :yunoo_title, type: :string
     # include SessionableSupport
   end
 end

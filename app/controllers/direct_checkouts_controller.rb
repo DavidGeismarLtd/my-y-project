@@ -14,9 +14,7 @@ class DirectCheckoutsController < ApplicationController
       redirect_to identify_user_path
     when :ready_to_checkout
       # checks if the session is full
-      if current_learning_item.is_a?(ThreeSixtyLearning::Session) && !session_checkout_has_available_seats
-        return handle_full_session_error_redirect
-      end
+      return handle_full_session_error_redirect if is_fully_bookable_item? && !session_checkout_has_available_seats
 
       # checks if user already registered and automatically redirects him to lms if it s the case
       if user_registered_to_learning_item?
@@ -31,6 +29,11 @@ class DirectCheckoutsController < ApplicationController
   end
 
   private
+
+  def is_fully_bookable_item?
+    current_learning_item.is_a?(ThreeSixtyLearning::Session) ||
+      current_learning_item.is_a?(RiseUp::SessionGroup)
+  end
 
   def update_session_and_redirect_to_stripe_checkout
     session["direct_buy_#{current_tenant.id}"] = checkout_params.to_a

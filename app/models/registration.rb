@@ -123,7 +123,7 @@ class Registration < ApplicationRecord
   end
 
   def add_user_to_rise_up_session_group
-    lms_client.create_sessiong_group_subscription(
+    lms_client.create_session_group_subscription(
       user.lms_id,
       learning_item.lms_id
     )

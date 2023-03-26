@@ -23,6 +23,10 @@ FactoryBot.define do
       lms_type { 'moodle' }
     end
 
+    trait :rise_up do
+      lms_type { 'rise_up' }
+    end
+
     trait :three_sixty_learning do
       lms_type { 'three_sixty_learning' }
     end

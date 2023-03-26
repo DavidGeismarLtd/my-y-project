@@ -64,6 +64,7 @@ class Account < ApplicationRecord
   has_many :rise_up_groups, class_name: RiseUp::Group.name, dependent: :destroy
   has_many :rise_up_session_groups, class_name: RiseUp::SessionGroup.name, dependent: :destroy
   has_many :rise_up_sessions, class_name: RiseUp::Session.name, dependent: :destroy
+  has_many :rise_up_modules, class_name: RiseUp::Module.name, dependent: :destroy
   has_many :rise_up_training_paths, class_name: RiseUp::TrainingPath.name, dependent: :destroy
   has_many :rise_up_trainings, class_name: RiseUp::Training.name, dependent: :destroy
   has_many :three_sixty_learning_courses, class_name: ThreeSixtyLearning::Course.name, dependent: :destroy

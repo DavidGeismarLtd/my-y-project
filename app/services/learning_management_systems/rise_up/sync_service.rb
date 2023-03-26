@@ -8,6 +8,7 @@ module LearningManagementSystems
 
       REMOTE_RESOURCES = %w[
         rise_up/training
+        rise_up/module
         rise_up/group
         rise_up/session_group
       ].freeze
@@ -37,17 +38,25 @@ module LearningManagementSystems
         def synchronize!
           # puts '----------------------------------destroying removed resources from LMS locally-------------------------------------------------------'
           absent_from_lms_scope.destroy_all
-          # puts '----------------------------------finished destroying removed resources from LMS locally-------------------------------------------------------'
-          updated_since_last_sync_remote_data.map(
-            &method(:create_or_update_resource_in_default_account_locale)
-          )
-          created_since_last_sync_remote_data.map(
-            &method(:create_or_update_resource_in_default_account_locale)
-          )
+          if resource_name == 'rise_up/module'
+            all_remote_data.map(
+              &method(:create_or_update_resource_in_default_account_locale)
+            )
+          else
+            # puts '----------------------------------finished destroying removed resources from LMS locally-------------------------------------------------------'
+            updated_since_last_sync_remote_data.map(
+              &method(:create_or_update_resource_in_default_account_locale)
+            )
+            created_since_last_sync_remote_data.map(
+              &method(:create_or_update_resource_in_default_account_locale)
+            )
+          end
         rescue ::RiseUp::ExpiredTokenError => e
           account.global_config.update(rise_up_access_token_details: nil)
           ClientService.call(global_config: account.global_config)
-          syncrhonize!
+          # sometimes this goes into an infinite loop
+          # I dont know why...
+          # synchronize!
         end
 
         def create_or_update_resource_in_default_account_locale(lms_resource)
@@ -136,6 +145,12 @@ module LearningManagementSystems
             lms_id: remote_data_ids
           )
         end
+
+        #      curl https://reqbin.com/echo
+        # -H "Cache-Control: must-revalidate"
+        # -H "Pragma: no-cache"
+        # -H "Expires: 0"
+        # curl "https://api.riseup.ai/v3/modules?creationdate[gte]=2023-03-26 10:43:01" -H "Content-Type: application/json"  -H "Authorization: Bearer 9f5e3f4989c7fd2e29f7badbd38eed0da6c3ccf9"
 
         def resource_sym
           @resource_sym ||= plural_resource_name.to_sym

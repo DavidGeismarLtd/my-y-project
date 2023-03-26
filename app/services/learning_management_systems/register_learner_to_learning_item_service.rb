@@ -34,9 +34,9 @@ module LearningManagementSystems
       account.global_config.update(rise_up_access_token_details: nil)
       LearningManagementSystems::RiseUp::ClientService.call(global_config: account.global_config)
       call
-    rescue *rescued_lms_api_errors => e
-      send_registration_failure_email(e)
-      raise e
+      # rescue *rescued_lms_api_errors => e
+      #   send_registration_failure_email(e)
+      #   raise e
     end
 
     private

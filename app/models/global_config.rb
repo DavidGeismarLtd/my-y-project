@@ -64,6 +64,8 @@ class GlobalConfig < ApplicationRecord
   # validations
   validates_format_of :moodle_lms_base_url, with: %r{.*/\z}, allow_blank: true
   validates_format_of :three_sixty_learning_base_url, with: %r{.*/\z}, allow_blank: true
+  validates_format_of :rise_up_base_url, with: %r{.*/\z}, allow_blank: true
+
   validates_format_of :email_recipient, with: Devise.email_regexp, allow_blank: true
   validate :check_record, on: :create # please not that validate in this case is singular
 

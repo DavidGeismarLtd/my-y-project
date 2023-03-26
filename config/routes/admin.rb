@@ -1,5 +1,10 @@
 namespace :admin do
   post '/import-from-lms', to: 'application#import_from_lms', as: :import_from_lms
+  # namespace :rise_up do
+  #   resources :modules, except: [:create, :new, :destroy]
+  #   resources :trainings, except: [:create, :new, :destroy]
+  # end
+
   namespace :three_sixty_learning do
     resources :programs, except: [:create, :new, :destroy] do
       delete :image_cover, on: :member, action: :destroy_image_cover

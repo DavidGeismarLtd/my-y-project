@@ -14,30 +14,29 @@ module Lms
       #   "#{lms_base_url}session/#{_id}/home"
       # end
 
-      # def retrieve_from_lms
-      #   account
-      #     .lms_client
-      #     .get_session(_id)
-      # end
+      def retrieve_from_lms
+        account
+          .lms_client
+          .get_session_group(id)
+      end
 
-      # def learners_from_lms
-      #   account
-      #     .lms_client
-      #     .retrieve_program_session_users(_id)
-      # end
+      def learners_from_lms
+        account
+          .lms_client
+          .retrieve_session_group_subscriptions(idsessiongroup: id)
+      end
 
-      # def fully_booked_on_lms?
-      #   session_from_lms = retrieve_from_lms
-      #   return false unless session_from_lms.hasUserLimit
-      #
-      #   return false unless session_from_lms.userLimit
-      #
-      #   learners_from_lms.count >= session_from_lms.userLimit
-      # end
-      #
-      # def available_seats_on_lms?
-      #   !fully_booked_on_lms?
-      # end
+      def fully_booked_on_lms?
+        session_group_from_lms = retrieve_from_lms
+        return false unless session_group_from_lms.seats
+
+        learners_from_lms.count >= session_group_from_lms.seats
+      end
+
+      def available_seats_on_lms?
+        !fully_booked_on_lms?
+      end
+
       def retrieve_from_lms
         account
           .lms_client
