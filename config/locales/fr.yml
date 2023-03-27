@@ -437,6 +437,7 @@ fr:
       total_amount_discount: Total Remise
       created_at: Date
     registration:
+      payment_transactio_id: Id de l'Achat
       learning_item: Formation
       user_id: Apprenant
       user: Apprenant
