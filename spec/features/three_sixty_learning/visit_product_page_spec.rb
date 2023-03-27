@@ -1,0 +1,98 @@
+# frozen_string_literal: true
+
+require 'rails_helper'
+require Rails.root.join('spec', 'contexts', 'basic_account_context')
+require Rails.root.join('spec', 'contexts', 'features', 'base_context')
+
+RSpec.describe 'Visit product page', type: :feature do
+  include_context 'basic_account_context'
+  include_context 'features_base_context'
+
+  let(:lms_type) { 'three_sixty_learning' }
+  context 'when I visit a published product with a program with upcoming sessions' do
+    let(:program) do
+      create(
+        :program,
+        :with_future_start_date_sessions,
+        account:
+      )
+    end
+    before(:each) do
+      create(:page, name: 'product', account:)
+      @product = create(
+        :product,
+        :published,
+        learning_item: program,
+        account:
+      )
+      visit "/products/#{@product.id}"
+    end
+
+    it 'displays the product price' do
+      expect(page).to have_content humanized_money_with_symbol(@product.price_without_tax)
+    end
+
+    it 'displays the product description' do
+      expect(page).to have_content @product.description.first(450)
+    end
+
+    it 'displays the author of the product' do
+      expect(page).to have_content @product.author.full_name
+      expect(page).to have_content @product.author.bio
+    end
+
+    it 'has a buy CTA' do
+      expect(page).to have_css('a.btn', text: I18n.t('views.programs.show.buy_now_cta').upcase)
+    end
+
+    it 'has a callback form CTA' do
+      expect(page).to have_content(I18n.t('views.programs.show.callback_cta'))
+    end
+  end
+
+  context 'when I visit a draft product' do
+    let(:program) do
+      create(
+        :program,
+        account:
+      )
+    end
+    before(:each) do
+      @product = create(
+        :product,
+        :draft,
+        learning_item: program,
+        account:
+      )
+    end
+
+    it 'returns a 404' do
+      expect do
+        visit "/products/#{@product.id}"
+        expect(page).to have_content("Couldn't find program")
+      end.to raise_error(ActiveRecord::RecordNotFound)
+    end
+  end
+
+  context 'when I visit a product with a program with no upcoming sessions' do
+    let(:program) do
+      create(
+        :program,
+        account:
+      )
+    end
+    before(:each) do
+      @product = create(
+        :product,
+        :published,
+        learning_item: program,
+        account:
+      )
+      visit "/products/#{@product.id}"
+    end
+
+    it 'has a upcoming tag' do
+      expect(page).to have_content I18n.t('views.programs.upcoming_tag').upcase
+    end
+  end
+end

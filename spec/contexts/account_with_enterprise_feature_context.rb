@@ -1,13 +1,15 @@
 require 'rails_helper'
 
 RSpec.shared_context 'account_with_enterprise_feature_context', shared_context: :metadata do
+  let(:lms_type) { 'three_sixty_learning' }
   let(:account) do
     create(
       :account,
       :with_global_config,
       :with_shop,
       :with_app_style,
-      :with_enterprise_features
+      :with_enterprise_features,
+      lms_type:
     )
   end
 

@@ -10,4 +10,8 @@ RSpec.shared_context 'three_sixty_learning_account_context', shared_context: :me
       :with_app_style
     )
   end
+  
+  before do
+    allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
+  end
 end

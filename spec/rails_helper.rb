@@ -3,11 +3,13 @@ require 'devise'
 
 ENV['RAILS_ENV'] ||= 'test'
 
+
 require File.expand_path('../config/environment', __dir__)
 abort('The Rails environment is running in production mode!') if Rails.env.production?
 
 require 'rspec/rails'
 
+require Rails.root.join('spec', 'contexts', 'features', 'signed_in_organization_owner_context')
 Dir[Rails.root.join('spec', 'support', '**', '*.rb')]
   .sort
   .each { |f| require f }
@@ -20,6 +22,7 @@ rescue ActiveRecord::PendingMigrationError => e
 end
 
 RSpec.configure do |config|
+  config.include_context "signed_in_organization_owner_context", :signed_in_organization_owner_context
   config.include Devise::Test::ControllerHelpers, type: :component
   config.include ViewComponent::TestHelpers, type: :component
   config.include Capybara::RSpecMatchers, type: :component
