@@ -1,6 +1,12 @@
 require 'rails_helper'
 
-RSpec.describe 'Registration for users', type: :feature, js: true, signed_in_organization_owner_context: true do
+RSpec.describe(
+  '360Learning::Registration for users',
+  type: :feature,
+  js: true,
+  three_sixty_learning: true,
+  signed_in_organization_owner_context: true
+) do
   let(:lms_type) { 'three_sixty_learning' }
   let(:user) { create(:user, :collaborator, first_name: 'David', last_name: 'Geismar', account:) }
   let!(:organization_user) { create(:organizations_user, user:, organization:) }

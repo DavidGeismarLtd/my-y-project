@@ -1,7 +1,12 @@
 require 'rails_helper'
 
-RSpec.describe 'Collaborator enrollment', type: :feature, js: true, signed_in_organization_owner_context: true do
-  let(:lms_type) { 'rise_up' }
+RSpec.describe(
+  'RiseUp::Collaborator enrollment',
+  type: :feature,
+  js: true,
+  rise_up: true,
+  signed_in_organization_owner_context: true
+) do
   let(:user) { create(:user, :collaborator, first_name: 'David', last_name: 'Geismar', account:) }
   let!(:organization_user) { create(:organizations_user, user:, organization:) }
   before do
@@ -9,7 +14,7 @@ RSpec.describe 'Collaborator enrollment', type: :feature, js: true, signed_in_or
     visit organization_path(organization)
   end
   context 'with training with future sessions groups' do
-    let!(:product) { create(:product, :with_training_future_start_date_session_groups‡, account:) }
+    let!(:product) { create(:product, :with_training_with_future_start_date_session_groups, account:) }
     context 'with a buy mode organization' do
       context 'with enough credit' do
         before do
@@ -18,7 +23,7 @@ RSpec.describe 'Collaborator enrollment', type: :feature, js: true, signed_in_or
         it 'enrolls a collaborator' do
           click_on 'Vos collaborateurs (1)'
           click_on 'Inscrire'
-          find('.cursor-pointer').click
+          find('.cursor-pointer .sessions-caret').click
           check 'learning_item_global_product_ids[]', match: :first
           click_on 'Valider'
           accept_confirm do
@@ -48,7 +53,7 @@ RSpec.describe 'Collaborator enrollment', type: :feature, js: true, signed_in_or
   end
 
   context 'with training without future sessions groups' do
-    let!(:product) { create(:product, :with_future_start_date_session_groups, account:) }
+    let!(:product) { create(:product, :with_training_with_future_start_date_session_groups, account:) }
     context 'with a buy mode organization' do
       context 'with enough credit' do
         before do

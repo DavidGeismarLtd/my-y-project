@@ -5,10 +5,10 @@ RSpec.shared_context 'basic_account_context', shared_context: :metadata do
   let(:account) do
     create(
       :account,
-      lms_type:
       :with_global_config,
       :with_shop,
-      :with_app_style
+      :with_app_style,
+      lms_type:
     )
   end
 

@@ -37,7 +37,7 @@ module RiseUp
     def short_yunoo_title
       <<~SHORT_YUNOO_TITLE
         #{I18n.t('activerecord.models.rise_up/training.one')} \
-        - #{title.truncate(50)}
+        - #{lms_name.truncate(50)}
       SHORT_YUNOO_TITLE
     end
     # include SessionableSupport

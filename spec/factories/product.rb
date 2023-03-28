@@ -88,7 +88,7 @@ FactoryBot.define do
       end
     end
 
-    trait :with_training_future_start_date_session_groups‡ do
+    trait :with_training_with_future_start_date_session_groups do
       after(:build) do |product|
         training = create(
           :rise_up_training,

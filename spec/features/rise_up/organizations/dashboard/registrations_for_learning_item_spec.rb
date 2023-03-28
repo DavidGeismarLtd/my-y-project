@@ -1,16 +1,26 @@
 require 'rails_helper'
 
-RSpec.describe 'Registrations for learning item', type: :feature, js: true, signed_in_organization_owner_context: true do
-
-  let(:lms_type) { 'three_sixty_learning' }
+RSpec.describe(
+  'RiseUp::Registrations for learning item',
+  type: :feature,
+  js: true,
+  rise_up: true,
+  signed_in_organization_owner_context: true
+) do
   let(:user) { create(:user, :collaborator, first_name: 'David', last_name: 'Geismar', account:) }
   let!(:organization_user) { create(:organizations_user, user:, organization:) }
-  let!(:product) { create(:product, :with_program_with_future_start_date_sessions, account:) }
+  let!(:product) { create(:product, :with_training_with_future_start_date_session_groups, account:) }
 
   context 'with registrations' do
     before do
-      create(:registration, product:, learning_item: product.program.sessions.first, account:, organization:,
-                            user:)
+      create(
+        :registration,
+        product:,
+        learning_item: product.learning_item,
+        account:,
+        organization:,
+        user:
+      )
       visit organization_path(organization)
     end
     it 'shows the registrations for a learning_item' do

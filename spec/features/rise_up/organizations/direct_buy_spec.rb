@@ -1,11 +1,15 @@
 require 'rails_helper'
 require Rails.root.join('spec', 'contexts', 'features', 'direct_buy_context')
 
-RSpec.describe 'Direct Buy a product', type: :feature, js: true, signed_in_organization_owner_context: true do
+RSpec.describe(
+  'RiseUp::Direct Buy a product',
+  type: :feature,
+  js: true,
+  rise_up: true,
+  signed_in_organization_owner_context: true
+) do
   # first
   include_context 'direct_buy_context'
-
-  let(:lms_type) { 'three_sixty_learning' }
   context 'one time payment product' do
     context 'when learning item is a program' do
       let(:learning_item) { create(:program, :with_future_start_date_sessions, account:) }

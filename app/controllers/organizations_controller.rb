@@ -67,11 +67,11 @@ class OrganizationsController < ApplicationController
     authorize organization
     # a learning_item that responds to the sessions interface
     @sessionable = GlobalID::Locator.locate(params[:learning_item_global_id])
-    @available_sessions = @sessionable.available_sessions
     @button_type = params[:button_type]
     @show_enroll_button = params[:show_enroll_button]
     @form = params[:form]
     @product = Product.find(params[:product_id])
+    @available_sessions = @product.available_sessions
     render layout: false
   end
 

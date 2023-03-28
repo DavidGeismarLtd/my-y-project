@@ -7,6 +7,7 @@
 #  end_date              :datetime
 #  fully_booked          :boolean          default(FALSE)
 #  lms_data              :jsonb            not null
+#  lms_name              :string
 #  start_date            :datetime
 #  yunoo_title           :string
 #  created_at            :datetime         not null
@@ -30,10 +31,6 @@ module Moodle
     include SessionSupport
     store_accessor :lms_data, :lang, :enddate, :summary, :idnumber, :shortname, :displayname, :startdate
     # lms_data accessors
-
-    def lms_name
-      displayname
-    end
 
     def sessionable?
       false

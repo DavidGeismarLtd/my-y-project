@@ -1,10 +1,15 @@
 require 'rails_helper'
 
-RSpec.describe 'Collaborators enrollment', type: :feature, js: true, signed_in_organization_owner_context: true do
-  let(:lms_type) { 'three_sixty_learning' }
+RSpec.describe(
+  'Moodle::Collaborators enrollment',
+  type: :feature,
+  js: true,
+  moodle: true,
+  signed_in_organization_owner_context: true
+) do
   let(:user) { create(:user, :collaborator, first_name: 'David', last_name: 'Geismar', account:) }
   let!(:organization_user) { create(:organizations_user, user:, organization:) }
-  let!(:product) { create(:product, :with_program_with_future_start_date_sessions, account:) }
+  let!(:product) { create(:product, :with_moodle_course, account:) }
 
   context 'organization in credit mode' do
     context 'with enough credit' do

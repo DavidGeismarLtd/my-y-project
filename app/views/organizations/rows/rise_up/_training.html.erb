@@ -34,7 +34,7 @@
         <%= render 'organizations/rows/product/skills', product: product %>
       </div>
     </td>
-    <% if learning_item.available_sessions.count.positive? %>
+    <% if product.available_sessions.count.positive? %>
       <td class='cursor-pointer text-right pr-4' colspan="2">
         <%= render(
           'organizations/rows/sessionable/expand_sessions_caret',
@@ -61,7 +61,7 @@
       <% end %>
     <% end %>
   <% end %>
-  <% if learning_item.available_sessions.count.positive? %>
+  <% if product.available_sessions.count.positive? %>
     <tr>
       <td colspan="4">
         <%= content_tag(

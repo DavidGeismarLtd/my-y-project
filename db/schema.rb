@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_03_26_153002) do
+ActiveRecord::Schema[7.0].define(version: 2023_03_27_174618) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -399,6 +399,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_03_26_153002) do
     t.datetime "end_date"
     t.boolean "fully_booked", default: false
     t.integer "available_seats_count"
+    t.string "lms_name"
     t.index ["account_id"], name: "index_moodle_courses_on_account_id"
     t.index ["lms_data"], name: "index_moodle_courses_on_lms_data", using: :gin
     t.index ["lms_id", "account_id"], name: "index_moodle_courses_on_lms_id_and_account_id"

@@ -1,16 +1,13 @@
 require 'rails_helper'
-require Rails.root.join('spec', 'contexts', 'rise_up_account_context')
-require Rails.root.join('spec', 'contexts', 'features', 'with_pages_context')
-require Rails.root.join('spec', 'contexts', 'features', 'signed_in_customer_context')
-require Rails.root.join('spec', 'contexts', 'features', 'direct_buy_context')
-require Rails.root.join('spec', 'contexts', 'features', 'rise_up', 'direct_buy_api_calls_context')
-
-RSpec.describe 'RiseUp::Direct Buy a product', type: :feature, js: true do
-  include_context 'rise_up_account_context'
-  include_context 'with_pages_context'
-  include_context 'signed_in_customer_context'
-  include_context 'direct_buy_context'
-  include_context 'rise_up/direct_buy_api_calls_context'
+RSpec.describe(
+  'RiseUp::Direct Buy a product',
+  type: :feature,
+  js: true,
+  rise_up: true,
+  signed_in_customer_context: true,
+  features_base_context: true,
+  rise_up_direct_buy_context: true
+) do
   context 'one time payment product' do
     context 'when learning item is a training' do
       context 'without session groups' do

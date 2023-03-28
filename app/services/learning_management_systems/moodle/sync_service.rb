@@ -25,6 +25,7 @@ module LearningManagementSystems
             ::Moodle::Course.create(
               lms_data: moodle_course,
               lms_id: moodle_course['id'],
+              lms_name: moodle_course['displayname'],
               yunoo_title: moodle_course['displayname'],
               start_date: moodle_course['startdate'],
               end_date: moodle_course['enddate'],

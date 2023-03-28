@@ -1,16 +1,13 @@
 require 'rails_helper'
-require Rails.root.join('spec', 'contexts', 'moodle_account_context')
-require Rails.root.join('spec', 'contexts', 'features', 'with_pages_context')
-require Rails.root.join('spec', 'contexts', 'features', 'signed_in_customer_context')
-require Rails.root.join('spec', 'contexts', 'features', 'direct_buy_context')
-require Rails.root.join('spec', 'contexts', 'features', 'moodle', 'direct_buy_api_calls_context')
-
-RSpec.describe 'Moodle::Direct Buy a product', type: :feature, js: true do
-  include_context 'moodle_account_context'
-  include_context 'with_pages_context'
-  include_context 'signed_in_customer_context'
-  include_context 'direct_buy_context'
-  include_context 'moodle/direct_buy_api_calls_context'
+RSpec.describe(
+  'Moodle :: Direct Buy a free product',
+  type: :feature,
+  js: true,
+  moodle: true,
+  features_base_context: true,
+  signed_in_customer_context: true,
+  moodle_direct_buy_context: true
+) do
   context 'one time payment product' do
     context 'when learning item is a moodle course' do
       let(:learning_item) { create(:moodle_course, account:) }

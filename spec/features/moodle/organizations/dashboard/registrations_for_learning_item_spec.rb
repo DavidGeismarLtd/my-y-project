@@ -1,15 +1,19 @@
 require 'rails_helper'
 
-RSpec.describe 'Registrations for learning item', type: :feature, js: true, signed_in_organization_owner_context: true do
-
-  let(:lms_type) { 'three_sixty_learning' }
+RSpec.describe(
+  'Moodle::Registrations for learning item',
+  type: :feature,
+  js: true,
+  moodle: true,
+  signed_in_organization_owner_context: true
+) do
   let(:user) { create(:user, :collaborator, first_name: 'David', last_name: 'Geismar', account:) }
   let!(:organization_user) { create(:organizations_user, user:, organization:) }
-  let!(:product) { create(:product, :with_program_with_future_start_date_sessions, account:) }
+  let!(:product) { create(:product, :with_moodle_course, account:) }
 
   context 'with registrations' do
     before do
-      create(:registration, product:, learning_item: product.program.sessions.first, account:, organization:,
+      create(:registration, product:, learning_item: product.learning_item, account:, organization:,
                             user:)
       visit organization_path(organization)
     end
@@ -19,6 +23,11 @@ RSpec.describe 'Registrations for learning item', type: :feature, js: true, sign
       find('span', text: '1 Collaborateurs inscrits', match: :first).click
       expect(page).to have_content('Inscriptions liées à')
       expect(page).to have_selector('#modal-container table tr td', text: 'David Geismar', count: 1)
+    end
+  end
+
+  context 'without registrations' do
+    it 'does not show any registrations' do
     end
   end
 end
