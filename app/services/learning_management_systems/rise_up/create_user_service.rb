@@ -19,7 +19,7 @@ module LearningManagementSystems
           lms_data: rise_up_user,
           lms_id: rise_up_user.id,
           lms_email: user.email,
-          lms_creation_status: 'success'
+          lms_creation_status: 'user_created'
         )
       end
 
