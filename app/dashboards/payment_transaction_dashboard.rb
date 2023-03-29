@@ -10,10 +10,12 @@ class PaymentTransactionDashboard < Administrate::BaseDashboard
   # which determines how the attribute is displayed
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
+    id: Field::String,
     user: Field::BelongsTo.with_options(
       searchable: true,
       searchable_fields: ['email']
     ),
+    mode: Field::String,
     organization: Field::BelongsTo.with_options(
       searchable: true,
       searchable_fields: ['name']
@@ -23,6 +25,7 @@ class PaymentTransactionDashboard < Administrate::BaseDashboard
       prefix: -> { Utilities.shop_currency_symbol },
       decimals: 2
     ),
+    product_ids: Field::String,
     total_without_tax: Field::Number.with_options(
       prefix: -> { Utilities.shop_currency_symbol },
       decimals: 2
@@ -37,7 +40,7 @@ class PaymentTransactionDashboard < Administrate::BaseDashboard
       decimals: 2
     ),
     invoice: Field::HasOne.with_options(export: false),
-    created_at: Field::DateTime
+    created_at: Field::DateTime.with_options(transform_on_export: ->(field) { field.data.strftime('%d/%m/%Y') })
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -46,6 +49,8 @@ class PaymentTransactionDashboard < Administrate::BaseDashboard
   # By default, it's limited to four items to reduce clutter on index pages.
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
+    id
+    mode
     user
     organization
     total_with_tax
@@ -53,11 +58,13 @@ class PaymentTransactionDashboard < Administrate::BaseDashboard
     total_tax
     total_discount
     created_at
+    product_ids
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
+    mode
     user
     organization
     invoice

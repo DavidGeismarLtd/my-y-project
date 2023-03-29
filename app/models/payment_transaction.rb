@@ -82,6 +82,14 @@ class PaymentTransaction < ApplicationRecord
     end
   end
 
+  def mode
+    if stripe_checkout_session['id'].starts_with?('cs_live')
+      'live'
+    else
+      'test'
+    end
+  end
+
   def products
     Product.where(
       id: product_ids
@@ -89,7 +97,7 @@ class PaymentTransaction < ApplicationRecord
   end
 
   def product_ids
-    JSON.parse(stripe_checkout_session['metadata']['products']).pluck('product_id')
+    stripe_checkout_session['metadata']['product_ids'] || JSON.parse(stripe_checkout_session['metadata']['products']).pluck('product_id').join(', ')
   end
 
   def line_items
