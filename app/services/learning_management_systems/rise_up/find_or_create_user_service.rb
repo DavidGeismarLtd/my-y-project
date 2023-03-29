@@ -1,7 +1,7 @@
 module LearningManagementSystems
   module RiseUp
     class FindOrCreateUserService < ApplicationService
-      include ServiceWithRescue
+      include RiseUpApiRescue
       attr_accessor :user, :account
 
       def initialize(user:)
@@ -14,9 +14,6 @@ module LearningManagementSystems
         return user if find_user_on_riseup
 
         create_user_on_riseup
-      rescue ::RiseUp::ExpiredTokenError => e
-        handle_expired_token_error
-        call
       end
 
       private

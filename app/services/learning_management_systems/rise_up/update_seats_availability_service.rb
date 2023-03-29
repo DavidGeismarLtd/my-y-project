@@ -2,18 +2,22 @@
 module LearningManagementSystems
   module RiseUp
     class UpdateSeatsAvailabilityService < ApplicationService
-      attr_accessor :session
+      include RiseUpApiRescue
+      attr_accessor :session, :account
 
       def initialize(session)
         self.session = session
+        self.account = session.account
         super()
       end
 
       def call
-        update_from_lms_session
-        update_from_lms_learners
+        handle_rise_up_expired_token(account) do
+          update_from_lms_session
+          update_from_lms_learners
+        end
       rescue RiseUp::ApiResponseError => e
-        raise e unless e.message == 'programSession_not_found'
+        raise e unless e.message.include?('not_found')
 
         session.destroy
       end

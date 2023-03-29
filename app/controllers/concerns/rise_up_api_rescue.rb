@@ -1,14 +1,14 @@
 # when using it, you should define a specific method `detect_locale`
 module RiseUpApiRescue
   extend ActiveSupport::Concern
-  included do
-    rescue_from ::RiseUp::ExpiredTokenError, with: :authenticate_rise_up_client
-  end
+  RETRY_LIMIT = 3
 
-  protected
-
-  def authenticate_rise_up_client
-    current_tenant.global_config.update(rise_up_access_token_details: nil)
-    LearningManagementSystems::RiseUp::ClientService.call(global_config: current_tenant.global_config)
+  def handle_rise_up_expired_token(account, &block)
+    block.call
+  rescue ::RiseUp::ExpiredTokenError => e
+    account.global_config.update(rise_up_access_token_details: nil)
+    LearningManagementSystems::RiseUp::ClientService.call(global_config: account.global_config)
+    @retries = @retries ? @retries + 1 : 1
+    @retries > RETRY_LIMIT ? raise(e) : retry
   end
 end
