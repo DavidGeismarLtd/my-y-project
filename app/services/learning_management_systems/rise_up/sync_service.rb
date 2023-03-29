@@ -4,6 +4,7 @@ module LearningManagementSystems
   module RiseUp
     # import/sync methods for groups
     class SyncService < ApplicationService
+      include RiseUpApiRescue
       attr_accessor :account
 
       REMOTE_RESOURCES = %w[
@@ -22,7 +23,9 @@ module LearningManagementSystems
         last_lms_sync_date = Time.now
         REMOTE_RESOURCES.each do |resource|
           puts "----------------------------------syncrhonizing #{resource}-------------------------------------------------------"
-          RiseUpSynchronizer.new(account, resource).synchronize!
+          handle_rise_up_expired_token(account) do
+            RiseUpSynchronizer.new(account, resource).synchronize!
+          end
           puts "----------------------------------finished sync #{resource}-------------------------------------------------------"
         end
         account.update(last_lms_sync_date:)
