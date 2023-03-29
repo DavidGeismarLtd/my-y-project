@@ -2,7 +2,7 @@
   <div class="mx-auto max-w-xl py-16 px-4 sm:px-6 lg:max-w-7xl lg:px-8">
     <div class="lg:grid lg:grid-cols-3 lg:gap-4 place-items-start">
       <% @categories.each do |category| %>
-        <%= link_to category_products_path(category), class: "group block mt-5 md:mt-0"  do%>
+        <%= link_to category_products_path(category), class: "group block mt-5 md:mt-0 w-full"  do %>
           <div aria-hidden="true" class="aspect-w-6 aspect-h-2 overflow-hidden rounded-lg group-hover:opacity-75 ">
             <%= cl_image_tag category.image.attached? ? cl_image_path(category.image.key, { aspect_ratio: "3", crop: "fill", gravity: "auto" }) : Product::DEFAULT_IMG_COVER, class: "h-full w-full object-cover object-center lazy" %>
           </div>

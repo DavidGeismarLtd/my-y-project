@@ -10,7 +10,7 @@
 %>
 <div class="lg:grid lg:grid-cols-10 min-h-screen">
   <% if should_render_filters_on_homepage? %>
-    <aside class='lg:col-span-2 hidden lg:block'>
+    <aside class='lg:col-span-2 hidden lg:block shadow-md'>
       <h2 class="sr-only">Filters</h2>
       <%= render 'filters', url: products_path %>
     </aside>
