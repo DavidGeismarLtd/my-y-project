@@ -30,6 +30,10 @@ def spec_helper_silence_stdout(&)
   spec_helper_silence_stream($stdout, &)
 end
 
+def spec_helper_silence_stderr(&)
+  spec_helper_silence_stream($stderr, &)
+end
+
 # Back-end to #spec_helper_silence_stdout; silences arbitrary streams.
 #
 # +stream+:: The output stream to silence, e.g. <tt>$stdout</tt>
@@ -44,4 +48,20 @@ def spec_helper_silence_stream(stream)
 ensure
   stream.reopen(old_stream)
   old_stream.close
+end
+
+def spec_helper_silence
+  old_stdout_stream = $stdout.dup
+  $stdout.reopen(File::NULL)
+  $stdout.sync = true
+  old_sterr_stream = $stderr.dup
+  $stderr.reopen(File::NULL)
+  $stderr.sync = true
+
+  yield
+ensure
+  $stdout.reopen(old_stdout_stream)
+  old_stdout_stream.close
+  $stderr.reopen(old_sterr_stream)
+  old_sterr_stream.close
 end

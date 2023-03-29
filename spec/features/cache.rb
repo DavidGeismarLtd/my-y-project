@@ -16,12 +16,18 @@ RSpec.describe 'Cache', type: :feature do
       account:
     )
   end
+  let(:product) { create(:product, learning_item:, account:) }
+  let(:category) { create(:category, account:) }
+  let(:skill) { create(:skill, account:) }
+  let(:category_product) { create(:category_product, account:) }
+  let(:product_skill) { create(:products_skill, product:, skill:) }
+  # let(:page) { create(:page, account:) }
 
-  before(:all) do
+  before(:each) do
     Rails.cache.clear
   end
 
-  context 'Build cache' do
+  describe 'Build cache' do
     context 'first visit cache is clear' do
       it 'has an empty cache' do
         expect(::Cache::Service.instance.cached_keys).to eq([])
@@ -31,43 +37,76 @@ RSpec.describe 'Cache', type: :feature do
           visit products_path('fr')
         end
         cache_keys = ::Cache::Service.instance.cached_keys
-        current_user = ::Account.first
+        current_tenant = account
         expect(cache_keys).not_to eq([])
-        expect(cache_keys.select { |k| !k.starts_with?("#{current_user.id}__") }.count).to eq(0)
+        expect(cache_keys.select { |k| !k.starts_with?("//data/accounts/#{current_tenant.id}") }.count).not_to eq(0)
       end
     end
   end
 
-  context 'Clear cache' do
-    context 'first visit cache is clear' do
+  describe 'Clear cache' do
+    context 'cache by models' do
       it 'has an empty cache' do
         expect(::Cache::Service.instance.cached_keys).to eq([])
       end
-      it 'clears cache for account' do
+      it 'clears cache for accounts' do
         spec_helper_silence_stdout do
           visit products_path('fr')
         end
         expect(::Cache::Service.instance.cached_keys).not_to eq([])
-        current_user = ::Account.first
-        current_user.save!
+        current_tenant = account
+        current_tenant.save!
         expect(::Cache::Service.instance.cached_keys.select do |k|
-                 !k.starts_with?("#{current_user.id}__")
+                 k.include?("accounts/#{current_tenant.id}")
                end.count).to eq(0)
       end
-      # it 'clears cache for products' do
-      #   spec_helper_silence_stdout do
-      #     visit products_path('fr')
-      #   end
-      #   Rails.cache.delete_matched("#{account_id}__*__filter_product__*")
-      #   Rails.cache.delete_matched("*products/#{id}*")
-      #   # spec_helper_silence_stdout do
-      #   #   visit products_path('fr')
-      #   # end
-      #   # expect(::Cache::Service.instance.cached_keys).not_to eq([])
-      #   # current_user = ::Account.first
-      #   # current_user.save!
-      #   # expect(::Cache::Service.instance.cached_keys.select{|k| !k.starts_with?("#{current_user.id}__")}.count).to eq(0)
-      # end
+      it 'clears cache for products' do
+        spec_helper_silence do
+          product_id = product.id
+          visit products_path('fr')
+        end
+        expect(::Cache::Service.instance.cached_keys).not_to eq([])
+        product.save!
+        expect(::Cache::Service.instance.cached_keys.select do |k|
+          k.include?("products/#{product.id}")
+        end.count).to eq(0)
+      end
+      it 'clears cache for products/skills' do
+        spec_helper_silence do
+          product_id = product.id
+          skill_id = skill.id
+          visit products_path('fr')
+        end
+        expect(::Cache::Service.instance.cached_keys).not_to eq([])
+        skill.save!
+
+        expect(::Cache::Service.instance.cached_keys.select do |k|
+          k.include?("skills/#{skill.id}") || k.ends_with?('skills')
+        end.count).to eq(0)
+      end
+      it 'clears cache for products/category' do
+        spec_helper_silence do
+          product_id = product.id
+          category_id = category.id
+          visit products_path('fr')
+        end
+        expect(::Cache::Service.instance.cached_keys).not_to eq([])
+        category.save!
+        expect(::Cache::Service.instance.cached_keys.select do |k|
+          k.include?("categories/#{category.id}") || k.ends_with?('categories')
+        end.count).to eq(0)
+      end
+      it 'clears cache for pages' do
+        catalogue_page = Page.find_by(account:, name: 'catalogue')
+        spec_helper_silence do
+          visit products_path('fr')
+        end
+        expect(::Cache::Service.instance.cached_keys).not_to eq([])
+        catalogue_page.save!
+        expect(::Cache::Service.instance.cached_keys.select do |k|
+          k.include?("pages/#{catalogue_page.name}")
+        end.count).to eq(0)
+      end
     end
   end
 end

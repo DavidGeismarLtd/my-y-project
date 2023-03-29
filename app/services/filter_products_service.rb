@@ -30,13 +30,12 @@ class FilterProductsService < ApplicationService
     PRODUCT_FILTERS.keys.each do |param_key|
       if params.has_key? param_key
         if params[param_key].is_a? String
-          cache_key_entries.push "#{param_key}_#{params[param_key]}"
-        elsif cache_key_entries.push "#{param_key}_#{params[param_key].sort.map(&:to_s)}"
+          cache_key_entries.push "#{param_key}/#{params[param_key]}"
+        elsif cache_key_entries.push "#{param_key}/#{params[param_key].sort.map(&:to_s)}"
         end
       end
     end
-    param_cache_key = cache_key_entries.empty? ? 'all' : cache_key_entries.join('__')
-    cache_key += Digest::SHA1.hexdigest(cache_key)
+    param_cache_key = cache_key_entries.empty? ? 'all' : cache_key_entries.join('/')
     cache_key = ::Cache::Service.instance.build_cache_key(current_account_id, 'filter_product', cache_key)
   end
 

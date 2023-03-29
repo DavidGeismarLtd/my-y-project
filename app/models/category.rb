@@ -61,10 +61,7 @@ class Category < ApplicationRecord
   private
 
   def reset_cache
-    cached_keys = ::Cache::Service.instance.cached_keys
-    keys_to_delete = cached_keys.select { |k| k.starts_with?("#{account_id}__") && k.ends_with?('__categories') }
-    Rails.cache.delete_matched("#{account_id}__*__categories")
+    Rails.cache.delete_matched("*accounts/#{account_id}/*/categories")
     Rails.cache.delete_matched("*categories/#{id}*")
-    Rails.cache.write(:yunoo_cache_keys, cached_keys - keys_to_delete, expires_in: 12.hours)
   end
 end

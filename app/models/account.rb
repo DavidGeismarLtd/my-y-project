@@ -162,10 +162,6 @@ class Account < ApplicationRecord
   private
 
   def reset_cache
-    cached_keys = ::Cache::Service.instance.cached_keys
-    keys_to_delete = cached_keys.select { |k| k.starts_with?("#{id}__") }
-    Rails.cache.delete_matched("#{id}__*")
     Rails.cache.delete_matched("*accounts/#{id}*")
-    Rails.cache.write(:yunoo_cache_keys, cached_keys - keys_to_delete, expires_in: 12.hours)
   end
 end

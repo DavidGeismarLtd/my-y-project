@@ -61,7 +61,7 @@ class ProductsController < ApplicationController
   end
 
   def page
-    cache_key = ::Cache::Service.instance.build_cache_key @current_account.id, 'page', 'catalogue'
+    cache_key = ::Cache::Service.instance.build_cache_key @current_account.id, 'pages', 'catalogue'
     @page ||= ::Cache::Service.instance.fetch(cache_key, expires_in: 12.hours) do
       Page.includes(editable_fields: :text_translations).where(name: 'catalogue').first
     end
@@ -70,7 +70,7 @@ class ProductsController < ApplicationController
 
   def editable_fields
     @page = page if @page.nil?
-    cache_key = ::Cache::Service.instance.build_cache_key @current_account.id, 'page', @page.name, 'editable_fields'
+    cache_key = ::Cache::Service.instance.build_cache_key @current_account.id, 'pages', @page.name, 'editable_fields'
     @editable_fields ||= ::Cache::Service.instance.fetch(cache_key, expires_in: 12.hours) do
       page.editable_fields
     end

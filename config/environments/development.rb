@@ -63,7 +63,9 @@ Rails.application.configure do
   # Run rails dev:cache to toggle caching.
     # Enable/disable caching. By default caching is disabled.
   # Run rails dev:cache to toggle caching.
-  config.cache_store = :redis_cache_store, { url: ENV['REDIS_URL'] }
+  config.cache_store = :redis_cache_store, {
+    url: "#{ ENV['REDIS_URL'] }/0"
+  }
   if Rails.root.join('tmp', 'caching-dev.txt').exist?
     config.action_controller.perform_caching = true
     config.action_controller.enable_fragment_cache_logging = true

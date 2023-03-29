@@ -1,35 +1,40 @@
+# require 'rainbow/refinement'
+
+# using Rainbow
+
 module Cache
   class Service
     include Singleton
 
     def build_cache_key(account_id, *params)
-      "#{account_id}__#{I18n.locale}__#{params.join('__')}"
+      "data/accounts/#{account_id}/#{I18n.locale}/#{params.join('/')}"
     end
 
     def fetch(key, options = nil)
-      cache_keys = Rails.cache.fetch(:yunoo_cache_keys) || []
-      cache_keys.push(key) unless cache_keys.include?(key)
-      cached_data = Rails.cache.fetch(key, options) do
+      puts "Fetching KEY `#{key}`" # .green
+      Rails.cache.fetch(key, options) do
+        puts "Building cache for KEY `#{key}`" # .green
         yield if block_given?
       end
-      Rails.cache.write(:yunoo_cache_keys, cache_keys, expires_in: 12.hours)
-      cached_data
-    end
-
-    def views_cache_keys
-      Rails.cache.redis.keys('views*')
     end
 
     def clear
       Rails.cache.clear
+      puts 'Cache cleared' # .green
     end
 
-    def drop_key
-      Rails.cache.clear
+    def delete(keys)
+      if keys.is_a? String
+        Rails.cache.delete keys
+      elsif keys.is_a? Array
+        Rails.cache.delete_multi keys
+      else
+        throw new Exception 'Argument must be an instance of String or Array'
+      end
     end
 
     def cached_keys
-      Rails.cache.fetch(:yunoo_cache_keys) || []
+      Rails.cache.redis.keys('*') || []
     end
   end
 end
