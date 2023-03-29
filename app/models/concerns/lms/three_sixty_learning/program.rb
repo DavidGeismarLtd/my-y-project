@@ -81,7 +81,7 @@ module Lms
             LearningItemsSkill.create(
               learning_item: program,
               account_id:,
-              skill: ::ThreeSixtyLearning::Skill.find_by(
+              skill: ::Skill.find_by(
                 lms_id: skill_id,
                 account_id:
               )

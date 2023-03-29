@@ -64,7 +64,7 @@ describe SyncLmsService do
 
       it 'removes the skill archived on LMS in the current db' do
         expect { described_class.call(account.id)  }.to change {
-          ThreeSixtyLearning::Skill.count
+          Skill.count
         }.from(1).to(0)
       end
 
@@ -130,7 +130,7 @@ describe SyncLmsService do
 
       it 'removes the skill archived on LMS in the current db' do
         expect { described_class.call(account.id)  }.to change {
-          ThreeSixtyLearning::Skill.count
+          Skill.count
         }.from(2).to(1)
       end
 

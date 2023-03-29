@@ -99,7 +99,7 @@ class Product < ApplicationRecord
                                                 source: 'path_session', class_name: 'ThreeSixtyLearning::PathSession'
 
   has_many :products_skills, dependent: :destroy
-  has_many :skills, through: :products_skills, class_name: 'ThreeSixtyLearning::Skill'
+  has_many :skills, through: :products_skills, class_name: 'Skill'
 
   has_many :categories_products, dependent: :destroy
   has_many :categories, through: :categories_products

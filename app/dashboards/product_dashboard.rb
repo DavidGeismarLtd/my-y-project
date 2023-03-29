@@ -64,7 +64,7 @@ class ProductDashboard < Administrate::BaseDashboard
       display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
     ),
     skills: Field::HasMany.with_options(
-      class_name: 'ThreeSixtyLearning::Skill',
+      class_name: 'Skill',
       display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
     ),
     author: Field::BelongsTo,

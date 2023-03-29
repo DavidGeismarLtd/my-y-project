@@ -1,5 +1,5 @@
 FactoryBot.define do
-  factory :skill, class: ThreeSixtyLearning::Skill do
+  factory :skill, class: Skill do
     association :account
     lms_data { {} }
     sequence(:lms_id) { |n| "lms_id-#{n}" }
