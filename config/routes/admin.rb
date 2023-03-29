@@ -12,11 +12,11 @@ namespace :admin do
     resources :paths, except: [:create, :new, :destroy]
     resources :path_sessions, except: [:index, :create, :new, :destroy]
     resources :groups, except: [:create, :new, :destroy]
-    resources :skills, except: [:create, :new, :destroy]
     resources :courses, except: [:create, :new, :destroy]
     resources :sessions, except: :index
     resources :group_items, except: :index
   end
+  resources :skills
   resources :products_sessions, except: :index
   resources :languages, except: :index
   resources :courses_programs, except: :index

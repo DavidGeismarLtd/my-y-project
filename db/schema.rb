@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_03_27_174618) do
+ActiveRecord::Schema[7.0].define(version: 2023_03_29_113839) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -172,6 +172,9 @@ ActiveRecord::Schema[7.0].define(version: 2023_03_27_174618) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "slug"
+    t.string "lms_source"
+    t.jsonb "lms_data", default: "{}", null: false
+    t.string "lms_id"
     t.index ["account_id"], name: "index_categories_on_account_id"
     t.index ["slug", "account_id"], name: "index_categories_on_slug_and_account_id", unique: true
   end
@@ -755,6 +758,21 @@ ActiveRecord::Schema[7.0].define(version: 2023_03_27_174618) do
     t.index ["account_id"], name: "index_shops_on_account_id"
   end
 
+  create_table "skills", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.jsonb "lms_data", default: "{}", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "slug"
+    t.integer "order"
+    t.string "lms_id"
+    t.string "lms_source"
+    t.index ["account_id"], name: "index_skills_on_account_id"
+    t.index ["lms_data"], name: "index_skills_on_lms_data", using: :gin
+    t.index ["lms_id", "account_id"], name: "index_skills_on_lms_id_and_account_id", unique: true
+    t.index ["slug", "account_id"], name: "index_skills_on_slug_and_account_id", unique: true
+  end
+
   create_table "stripe_events", force: :cascade do |t|
     t.string "stripe_event_id"
     t.datetime "processed_at", precision: nil
@@ -916,22 +934,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_03_27_174618) do
     t.index ["program_id"], name: "index_three_sixty_learning_sessions_on_program_id"
   end
 
-  create_table "three_sixty_learning_skills", force: :cascade do |t|
-    t.bigint "account_id", null: false
-    t.jsonb "lms_data", default: "{}", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.string "yunoo_name"
-    t.string "slug"
-    t.integer "order"
-    t.string "lms_id"
-    t.index ["account_id"], name: "index_three_sixty_learning_skills_on_account_id"
-    t.index ["lms_data"], name: "index_three_sixty_learning_skills_on_lms_data", using: :gin
-    t.index ["lms_id", "account_id"], name: "index_three_sixty_learning_skills_on_lms_id_and_account_id", unique: true
-    t.index ["slug", "account_id"], name: "index_three_sixty_learning_skills_on_slug_and_account_id", unique: true
-    t.index ["yunoo_name", "account_id"], name: "index_three_sixty_learning_skills_on_yunoo_name_and_account_id", unique: true
-  end
-
   create_table "tickets", force: :cascade do |t|
     t.string "first_name"
     t.string "last_name"
@@ -1041,7 +1043,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_03_27_174618) do
   add_foreign_key "languages_products", "languages"
   add_foreign_key "languages_products", "products"
   add_foreign_key "learning_items_skills", "accounts"
-  add_foreign_key "learning_items_skills", "three_sixty_learning_skills", column: "skill_id"
+  add_foreign_key "learning_items_skills", "skills"
   add_foreign_key "moodle_courses", "accounts"
   add_foreign_key "organization_credits", "payment_transactions"
   add_foreign_key "payment_links", "accounts"
@@ -1052,7 +1054,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_03_27_174618) do
   add_foreign_key "payment_transactions", "shops"
   add_foreign_key "products", "authors"
   add_foreign_key "products_skills", "products"
-  add_foreign_key "products_skills", "three_sixty_learning_skills", column: "skill_id"
+  add_foreign_key "products_skills", "skills"
   add_foreign_key "products_testimonials", "accounts"
   add_foreign_key "products_testimonials", "products"
   add_foreign_key "products_testimonials", "testimonials"
@@ -1077,6 +1079,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_03_27_174618) do
   add_foreign_key "rise_up_training_paths", "accounts"
   add_foreign_key "rise_up_trainings", "accounts"
   add_foreign_key "shops", "accounts"
+  add_foreign_key "skills", "accounts"
   add_foreign_key "stripe_events", "accounts"
   add_foreign_key "testimonials", "accounts"
   add_foreign_key "three_sixty_learning_courses_programs", "three_sixty_learning_courses", column: "course_id"
@@ -1089,7 +1092,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_03_27_174618) do
   add_foreign_key "three_sixty_learning_programs", "authors"
   add_foreign_key "three_sixty_learning_sessions", "accounts"
   add_foreign_key "three_sixty_learning_sessions", "three_sixty_learning_programs", column: "program_id"
-  add_foreign_key "three_sixty_learning_skills", "accounts"
   add_foreign_key "tickets", "products"
   add_foreign_key "tickets", "users"
 end

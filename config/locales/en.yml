@@ -544,7 +544,7 @@ en:
       three_sixty_learning/course:
         one: Course
         other: Courses
-      three_sixty_learning/skill:
+      skill:
         one: Skill
         other: Skills
       three_sixty_learning/group:

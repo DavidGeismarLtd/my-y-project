@@ -7,7 +7,7 @@ module LearningManagementSystems
       attr_accessor :account
 
       REMOTE_RESOURCES = %w[
-        rise_up/skill
+        skill
         rise_up/training
         rise_up/module
         rise_up/group
@@ -44,14 +44,7 @@ module LearningManagementSystems
             all_remote_data.map(
               &method(:create_or_update_resource_in_default_account_locale)
             )
-          when 'rise_up/skill'
-            updated_since_last_sync_remote_data.each do |_rise_up_skill|
-              Skill.create(
-                lms_data.rise_up_skill
-              )
-            end
-          else
-            # puts '----------------------------------finished destroying removed resources from LMS locally-------------------------------------------------------'
+          else # puts '----------------------------------finished destroying removed resources from LMS locally-------------------------------------------------------'
             updated_since_last_sync_remote_data.map(
               &method(:create_or_update_resource_in_default_account_locale)
             )
@@ -77,7 +70,7 @@ module LearningManagementSystems
           return updated_since_last_sync_items if updated_since_last_sync_items
 
           self.updated_since_last_sync_items = lms_client.send(
-            "retrieve_#{plural_resource_name}".gsub!('_rise_up', ''),
+            retrieve_from_rise_up_method,
             updated_since_last_sync_params
           )
           updated_since_last_sync_items
@@ -87,7 +80,7 @@ module LearningManagementSystems
           return created_since_last_sync_items if created_since_last_sync_items
 
           self.created_since_last_sync_items = lms_client.send(
-            "retrieve_#{plural_resource_name}".gsub!('_rise_up', ''),
+            retrieve_from_rise_up_method,
             created_since_last_sync_params
           )
           created_since_last_sync_items
@@ -121,6 +114,10 @@ module LearningManagementSystems
           base_params
         end
 
+        def retrieve_from_rise_up_method
+          "retrieve_#{plural_resource_name}".gsub('_rise_up', '')
+        end
+
         def base_request_params
           resource_name == 'rise_up/training' ? { state: 'validated' } : {}
         end
@@ -138,7 +135,7 @@ module LearningManagementSystems
         def all_remote_data
           return items if items
 
-          self.items = lms_client.send("retrieve_#{plural_resource_name}".gsub!('_rise_up', ''))
+          self.items = lms_client.send("retrieve_#{plural_resource_name}".gsub('_rise_up', ''))
           items
         end
 

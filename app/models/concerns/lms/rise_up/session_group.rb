@@ -67,10 +67,10 @@ module Lms
             find_by_lms_id(lms_session_group.id)
           )
           # binding.pry
-          session_group = find_by(lms_id: lms_session_group.id)
-          session_group.update(
-            start_date: existing_session_group.sessions.minimum(:start_date).start_date,
-            end_date: existing_session_group.sessions.maximum(:end_date).end_date
+          existing_session_group = find_by(lms_id: lms_session_group.id)
+          existing_session_group.update(
+            start_date: existing_session_group.sessions.minimum(:start_date),
+            end_date: existing_session_group.sessions.maximum(:end_date)
           )
         end
 

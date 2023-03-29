@@ -438,7 +438,7 @@ de:
       programs_skill:
         one: Fähigkeit
         other: Fähigkeiten
-      three_sixty_learning/skill:
+      skill:
         one: Fähigkeit
         other: Fähigkeiten
       three_sixty_learning/group:

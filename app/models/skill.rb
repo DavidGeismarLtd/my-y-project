@@ -4,9 +4,9 @@
 #
 #  id         :bigint           not null, primary key
 #  lms_data   :jsonb            not null
+#  lms_source :string
 #  order      :integer
 #  slug       :string
-#  yunoo_name :string
 #  created_at :datetime         not null
 #  updated_at :datetime         not null
 #  account_id :bigint           not null
@@ -14,11 +14,10 @@
 #
 # Indexes
 #
-#  index_skills_on_account_id                 (account_id)
-#  index_skills_on_lms_data                   (lms_data) USING gin
-#  index_skills_on_lms_id_and_account_id      (lms_id,account_id) UNIQUE
-#  index_skills_on_slug_and_account_id        (slug,account_id) UNIQUE
-#  index_skills_on_yunoo_name_and_account_id  (yunoo_name,account_id) UNIQUE
+#  index_skills_on_account_id             (account_id)
+#  index_skills_on_lms_data               (lms_data) USING gin
+#  index_skills_on_lms_id_and_account_id  (lms_id,account_id) UNIQUE
+#  index_skills_on_slug_and_account_id    (slug,account_id) UNIQUE
 #
 # Foreign Keys
 #
@@ -27,14 +26,15 @@
 class Skill < ApplicationRecord
   include Tenantable
   extend FriendlyId
-  include Lms::Skill
+  include Lms::RiseUp::Skill
+  include Lms::ThreeSixtyLearning::Skill
   include SkillRepository
   # translations
   translates :yunoo_name, type: :string, fallback_proc: proc { ActsAsTenant.current_tenant&.default_locale&.to_sym }
   # custom acessor
   attr_accessor :skip_yunoo_name_validation
 
-  validates :lms_id, uniqueness: { scope: :account_id }
+  validates :lms_id, uniqueness: { scope: :account_id }, allow_blank: true
   # associations
   has_many :products_skills, dependent: :destroy
   has_many :products, through: :products_skills
@@ -55,6 +55,22 @@ class Skill < ApplicationRecord
 
   after_save :touch_products
   after_save :reset_cache
+
+  def self.find_by_lms_id_and_upsert(lms_id, attributes = {})
+    skill = find_by(
+      lms_id:,
+      account_id: attributes[:account_id]
+    )
+    unless skill
+      # we only update yunoo_name on create
+      return create(
+        attributes
+      )
+    end
+    skill.skip_yunoo_name_validation = true
+    skill.update!(attributes.except(:yunoo_name))
+    skill
+  end
 
   private
 

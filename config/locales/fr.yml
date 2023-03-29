@@ -701,7 +701,7 @@ fr:
       programs_skill:
         one: Compétence
         other: Compétences
-      three_sixty_learning/skill:
+      skill:
         one: Compétence
         other: Compétences
       categories_products:

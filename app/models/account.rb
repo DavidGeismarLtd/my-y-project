@@ -60,6 +60,9 @@ class Account < ApplicationRecord
   has_many :products, dependent: :destroy
   has_many :invoices, dependent: :destroy
   has_many :authors, dependent: :destroy
+  has_many :skills, dependent: :destroy
+  has_many :rise_up_skills, -> { where(lms_source: 'rise_up') }, class_name: 'Skill'
+  has_many :three_sixty_learning_skills, -> { where(lms_source: 'three_sixty_learning') }, class_name: 'Skill'
   has_many :moodle_courses, class_name: Moodle::Course.name, dependent: :destroy
   has_many :rise_up_groups, class_name: RiseUp::Group.name, dependent: :destroy
   has_many :rise_up_session_groups, class_name: RiseUp::SessionGroup.name, dependent: :destroy
@@ -68,7 +71,6 @@ class Account < ApplicationRecord
   has_many :rise_up_training_paths, class_name: RiseUp::TrainingPath.name, dependent: :destroy
   has_many :rise_up_trainings, class_name: RiseUp::Training.name, dependent: :destroy
   has_many :three_sixty_learning_courses, class_name: ThreeSixtyLearning::Course.name, dependent: :destroy
-  has_many :three_sixty_learning_skills, class_name: Skill.name, dependent: :destroy
   has_many :three_sixty_learning_sessions, class_name: ThreeSixtyLearning::Session.name, dependent: :destroy
   has_many :three_sixty_learning_group_items, class_name: ThreeSixtyLearning::GroupItem.name, dependent: :destroy
   has_many :three_sixty_learning_groups, class_name: ThreeSixtyLearning::Group.name, dependent: :destroy

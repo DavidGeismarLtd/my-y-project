@@ -20,7 +20,7 @@
 # Foreign Keys
 #
 #  fk_rails_...  (account_id => accounts.id)
-#  fk_rails_...  (skill_id => three_sixty_learning_skills.id)
+#  fk_rails_...  (skill_id => skills.id)
 #
 class LearningItemsSkill < ApplicationRecord
   include Learnable

@@ -433,7 +433,7 @@ pl:
       programs_skill:
         one: Umiejętność
         other: Umiejętności
-      three_sixty_learning/skill:
+      skill:
         one: Umiejętność
         other: Umiejętności
       three_sixty_learning/group:

@@ -1,7 +1,7 @@
 module SkillRepository
   extend ActiveSupport::Concern
   POLYMORPHIC_JOINS_RAW = "JOIN products_skills
-      ON products_skills.skill_id = three_sixty_learning_skills.id
+      ON products_skills.skill_id = skills.id
      JOIN products
       ON products.id = products_skills.product_id
      JOIN mobility_string_translations

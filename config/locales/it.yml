@@ -446,7 +446,7 @@ it:
       programs_skill:
         one: Abilità
         other: Abilità
-      three_sixty_learning/skill:
+      skill:
         one: Abilità
         other: Abilità
       three_sixty_learning/group:

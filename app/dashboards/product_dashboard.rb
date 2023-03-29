@@ -59,14 +59,8 @@ class ProductDashboard < Administrate::BaseDashboard
       class_name: 'ThreeSixtyLearning::PathSession',
       display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
     ),
-    products_skills: Field::HasMany.with_options(
-      class_name: 'ThreeSixtyLearning::PathSession',
-      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
-    ),
-    skills: Field::HasMany.with_options(
-      class_name: 'Skill',
-      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
-    ),
+    products_skills: Field::HasMany,
+    skills: Field::HasMany,
     author: Field::BelongsTo,
     three_sixty_learning_group_items: Field::HasMany.with_options(
       display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }

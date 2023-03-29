@@ -14,7 +14,7 @@
 # Foreign Keys
 #
 #  fk_rails_...  (product_id => products.id)
-#  fk_rails_...  (skill_id => three_sixty_learning_skills.id)
+#  fk_rails_...  (skill_id => skills.id)
 #
 class ProductsSkill < ApplicationRecord
   belongs_to :product, touch: true

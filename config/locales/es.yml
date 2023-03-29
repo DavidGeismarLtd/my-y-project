@@ -445,7 +445,7 @@ es:
       programs_skill:
         one: Habilidad
         other: Habilidades
-      three_sixty_learning/skill:
+      skill:
         one: Habilidad
         other: Habilidades
       three_sixty_learning/group:
