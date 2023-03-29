@@ -1,6 +1,7 @@
 # require 'rails_helper'
 #
 # RSpec.describe LearningManagementSystems::RiseUp::AddUserToGroupsService do
+# TODO
 #   let(:account) do
 #     create(:account, :rise_up, :with_global_config)
 #   end

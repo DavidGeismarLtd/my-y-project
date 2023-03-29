@@ -37,6 +37,8 @@ module Organizations
 
     def call
       create_collaborator!
+      return unless account.lms_type_three_sixty_learning?
+
       update_collaborator_details_on_lms! if organization.create_collaborator_on_lms_from_import
     end
 
