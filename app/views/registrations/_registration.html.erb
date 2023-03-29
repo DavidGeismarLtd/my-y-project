@@ -4,7 +4,7 @@
 <tr>
   <table class="min-w-full divide-y divide-gray-300 border-t">
     <%= content_tag(
-        :tbody, 
+        :tbody,
         class: "divide-y divide-gray-200 bg-white",
         data: {
           controller: 'expand remote-ui',
@@ -30,7 +30,7 @@
               <div class="min-w-0 flex-1 flex items-center">
                 <div class="min-w-0 flex-1 px-4 md:grid md:grid-cols-1">
                   <p class="text-base font-medium bg-primary-as-text truncate">
-                    <%= registration.learning_item.short_yunoo_title %>
+                    <%= registration.learning_item.short_yunoo_title.strip %>
                   </p>
                 </div>
               </div>

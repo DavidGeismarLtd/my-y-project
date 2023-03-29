@@ -83,7 +83,6 @@ class Category < ApplicationRecord
   end
   
   def self.find_by_lms_id_and_upsert(lms_id, attributes = {})
-    binding.pry
     category = find_by(
       lms_id:,
       account_id: attributes[:account_id]

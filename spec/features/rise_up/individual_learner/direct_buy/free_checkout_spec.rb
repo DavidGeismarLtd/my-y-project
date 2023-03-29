@@ -12,7 +12,7 @@ RSpec.describe(
   context 'when learning item is a training' do
     let(:learning_item) { create(:rise_up_training, account:) }
     context 'When a signed in subscribing ot a free product' do
-      it 'ends up on the stripe checkout page for the one time payment product' do
+      it 'ends up on the thank you page' do
         click_on "S'inscrire"
         expect(page).to have_current_path("/thank-you?free_product_id=#{product.id}")
       end

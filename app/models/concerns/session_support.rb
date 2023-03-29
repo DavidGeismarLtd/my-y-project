@@ -5,8 +5,6 @@ module SessionSupport
   include ActionView::Helpers::DateHelper
 
   included do
-    acts_as_tenant(:account)
-    belongs_to :account
     has_many :products, dependent: :destroy, as: :learning_item
     has_many :registrations, as: :learning_item, dependent: :destroy
     store_accessor :lms_data, :_id, :startDate, :endDate, :hasUserLimit, :userLimit, :name, :sessionName, :sessionId

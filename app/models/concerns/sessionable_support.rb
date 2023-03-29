@@ -1,7 +1,6 @@
 module SessionableSupport
   extend ActiveSupport::Concern
   include SkillsSupport
-  include Tenantable
   included do
     has_many :sessions, dependent: :destroy, class_name: self::SESSION_CLASS, foreign_key: self::SESSION_FOREIGN_KEY
     has_many :registrations, through: :sessions

@@ -18,6 +18,5 @@ module ThreeSixtyLearning
   class CustomField < ApplicationRecord
     include LearningItemSupport
     include Lms::ThreeSixtyLearning::CustomField
-    include Tenantable
   end
 end

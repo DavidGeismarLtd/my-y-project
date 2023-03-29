@@ -24,7 +24,6 @@ module ThreeSixtyLearning
     include LearningItemSupport
     include SkillsSupport
     include Lms::ThreeSixtyLearning::Group
-    include Tenantable
     # associations
     has_many :group_items, dependent: :destroy
     has_many :products, as: :learning_item, dependent: :destroy

@@ -4,7 +4,7 @@
 <!--Open Content-->
 <div class="min-w-full">
   <div class="relative bg-white rounded-md -space-y-px">
-    <% sessionable.available_sessions.each do |session| %>
+    <% product.available_sessions.each do |session| %>
       <%= render(
         'organizations/rows/session',
         session: session,

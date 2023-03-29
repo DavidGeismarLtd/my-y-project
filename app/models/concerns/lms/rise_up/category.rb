@@ -7,7 +7,6 @@ module Lms
       extend ActiveSupport::Concern
       class_methods do
         def create_or_update_from_rise_up(lms_category, account_id)
-          binding.pry
           find_by_lms_id_and_upsert(
             lms_category.id,
             lms_data: lms_category,
