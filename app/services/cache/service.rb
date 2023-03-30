@@ -7,7 +7,9 @@ module Cache
     include Singleton
 
     def build_cache_key(account_id, *params)
-      "data/accounts/#{account_id}/#{I18n.locale}/#{params.join('/')}"
+      key = "data/accounts/#{account_id}/#{I18n.locale}/#{params.join('/')}"
+      puts "Building KEY `#{key}`"
+      key
     end
 
     def fetch(key, options = nil)

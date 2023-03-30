@@ -5,7 +5,7 @@ class FilterProductsService < ApplicationService
   PRODUCT_FILTERS = {
     query: :search_by_yunoo_title_or_short_description,
     skill_ids: :filter_by_skill_slugs,
-    category_id: :filter_by_category_slug,
+    category_ids: :filter_by_category_slug,
     stripe_checkout_mode_ids: :filter_by_stripe_checkout_modes,
     stripe_checkout_mode: :filter_by_stripe_checkout_mode,
     language_id: :filter_by_language_slug,
@@ -27,6 +27,7 @@ class FilterProductsService < ApplicationService
   def self.build_cache_keys(current_account_id, params)
     cache_key = ''
     cache_key_entries = []
+
     PRODUCT_FILTERS.keys.each do |param_key|
       if params.has_key? param_key
         if params[param_key].is_a? String
@@ -35,12 +36,14 @@ class FilterProductsService < ApplicationService
         end
       end
     end
-    param_cache_key = cache_key_entries.empty? ? 'all' : cache_key_entries.join('/')
-    cache_key = ::Cache::Service.instance.build_cache_key(current_account_id, 'filter_product', cache_key)
+    cache_key = cache_key_entries.empty? ? 'all' : cache_key_entries.join('/')
+    ::Cache::Service.instance.build_cache_key(current_account_id, 'filter_product', cache_key)
   end
 
   def apply_filters_on_scope(scope, params, filters)
+    # binding.pry
     filters.each do |key, filter|
+      # binding.pry
       datum = params[key]
       # For some reason this is necessary on social media campaigns
       # that sends back ActionController::Parameters {"0"=>"management"} permitted: false

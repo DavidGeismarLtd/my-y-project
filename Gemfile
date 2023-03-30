@@ -14,6 +14,7 @@ gem 'redis', "~> 5.0.5"
 gem 'mobility', '~> 1.2.9'
 gem 'cloudinary', "~> 1.23.0"
 gem 'mobility-ransack', '~> 1.2.1'
+gem 'ransack', '3.2.1'
 gem 'devise', github: 'heartcombo/devise'
 gem 'money-rails', '~> 1.15.0'
 gem 'enumerize', "~> 2.5.0"

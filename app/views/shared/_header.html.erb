@@ -1,4 +1,4 @@
-<% cache([current_user, I18n.locale]) do %>
+<% cache([current_tenant, current_user, I18n.locale, session["cart_#{current_tenant.id}"]]) do %>
 <div id="header" class="px-4 md:px-16 flex items-center justify-between w-full py-8 border-b border-gray-200 h-12 lg:h-24 bg-white">
   <div class="flex items-center">
     <%= link_to root_path do %>

@@ -54,10 +54,9 @@ RSpec.describe 'Cache', type: :feature do
           visit products_path('fr')
         end
         expect(::Cache::Service.instance.cached_keys).not_to eq([])
-        current_tenant = account
-        current_tenant.save!
+        account.save!
         expect(::Cache::Service.instance.cached_keys.select do |k|
-                 k.include?("accounts/#{current_tenant.id}")
+                 k.include?("accounts/#{account.id}")
                end.count).to eq(0)
       end
       it 'clears cache for products' do

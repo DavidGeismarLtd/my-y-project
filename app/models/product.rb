@@ -160,6 +160,21 @@ class Product < ApplicationRecord
     ]
   end
 
+  # Ransack 4
+  # def self.ransackable_scopes(auth_object = nil)
+  #   %i(search_by_yunoo_title_or_short_description)
+  # end
+
+  # def self.ransackable_associations(auth_object = nil)
+  #   %i(:product)
+  # end
+
+  # def self.ransackable_attributes(auth_object = nil)
+  #   #["account_id", "author_id", "cpf_training_url", "created_at", "description", "display_price_kind", "duration_in_hours", "duration_in_minutes", "funding", "goals", "id", "learning_item_id", "learning_item_type", "only_show_in_available_languages", "order", "prerequisites", "price_cents", "price_recurring_interval", "price_without_tax_cents", "publication_status", "ranking_percentage", "sessions_selection_mode", "short_description", "stripe_checkout_mode", "stripe_live_price_id", "stripe_live_product_id", "stripe_payment_mode", "stripe_product_description", "stripe_product_name", "stripe_test_price_id", "stripe_test_product_id", "updated_at", "user_deactivation_period_in_days", "yunoo_title"]
+  #   #[:yunoo_title_or_short_description, :yunoo_title, :short_description]
+  #   [:yunoo_title, :short_description]
+  # end
+
   def learning_item_global_id
     case learning_item_type
     when 'Program', 'Path'
@@ -251,5 +266,6 @@ class Product < ApplicationRecord
   def reset_cache
     Rails.cache.delete_matched("#{account_id}__*__filter_product__*")
     Rails.cache.delete_matched("*products/#{id}*")
+    Rails.cache.delete_matched("*product_id=#{id}/*")
   end
 end
