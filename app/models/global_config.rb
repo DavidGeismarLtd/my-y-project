@@ -90,6 +90,6 @@ class GlobalConfig < ApplicationRecord
   end
 
   def reset_cache
-    account.touch
+    account.save
   end
 end

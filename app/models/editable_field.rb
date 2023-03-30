@@ -30,6 +30,7 @@ class EditableField < ApplicationRecord
   translates :value, type: :text, fallback_proc: proc {
                                                    ActsAsTenant.current_tenant&.default_locale&.to_sym
                                                  }, ransack: false
+  after_save :reset_cache
   # validations
   validates :label, :kind, presence: true
   validates :label, uniqueness: { scope: :page_id }
@@ -52,5 +53,11 @@ class EditableField < ApplicationRecord
 
   def is_text?
     kind == 'text'
+  end
+
+  private
+
+  def reset_cache
+    page.save
   end
 end

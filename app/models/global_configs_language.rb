@@ -28,6 +28,6 @@ class GlobalConfigsLanguage < ApplicationRecord
   private
 
   def reset_cache
-    global_config.touch
+    global_config.save
   end
 end
