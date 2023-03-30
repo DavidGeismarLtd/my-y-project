@@ -27,7 +27,6 @@
 #  fk_rails_...  (user_id => users.id)
 #
 class Refund < ApplicationRecord
-  include Learnable
   include Tenantable
   belongs_to :user
   belongs_to :product, optional: true
