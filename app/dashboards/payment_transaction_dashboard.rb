@@ -18,7 +18,8 @@ class PaymentTransactionDashboard < Administrate::BaseDashboard
     mode: Field::String,
     organization: Field::BelongsTo.with_options(
       searchable: true,
-      searchable_fields: ['name']
+      searchable_fields: ['name'],
+      transform_on_export: ->(field) { field.data&.name }
     ),
     registrations: Field::HasMany.with_options(export: false),
     total_with_tax: Field::Number.with_options(
@@ -39,6 +40,9 @@ class PaymentTransactionDashboard < Administrate::BaseDashboard
       prefix: -> { Utilities.shop_currency_symbol },
       decimals: 2
     ),
+    lms_learning_item_names: Field::String,
+    stripe_charge_ids: Field::String,
+    discount_coupons: Field::String,
     invoice: Field::HasOne.with_options(export: false),
     created_at: Field::DateTime.with_options(transform_on_export: ->(field) { field.data.strftime('%d/%m/%Y') })
   }.freeze
