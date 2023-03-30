@@ -428,6 +428,9 @@ fr:
       order: Ordre
       yunoo_name: Titre yunoo
     payment_transaction:
+      stripe_charge_ids: Ids Stripe asscociés
+      discount_coupons: Code Promos
+      lms_learning_item_names: Formations (Titre LMS)
       invoice: Facture
       user: Client
       registrations: Inscriptions

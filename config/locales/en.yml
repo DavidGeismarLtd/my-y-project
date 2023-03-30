@@ -359,6 +359,9 @@ en:
       first_name: First name
       last_name: Last name
     payment_transaction:
+      stripe_charge_ids: Stripe charge Ids
+      discount_coupons: Discount coupons
+      lms_learning_item_names: Trainings (LMS title)
       user: Client
       registrations: Registrations
       total_amount_with_tax: Total Price
