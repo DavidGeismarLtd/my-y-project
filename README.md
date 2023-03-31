@@ -385,9 +385,13 @@ bundle exec rake app_options:add_enterprise_features\["cmacgm"\]
     - drop_key (to clear a specific cache key)
     - cached_keys which return an array of all the manualy added cache entries (for development or debug purposes)
 
+
 ## Cache debug
 You can see what keys are stored in the redis cache using :
 
+- Get all the keys Rails.cache.redis.keys
+- Get keys that match pattern Rails.cache.redis("prefix*")
+-
 -   ::Cache::Service.instance.cached_keys (manual entries only, not counting the `cache` view helper which is managed by Rails)
 - With redis-cli :
     ```
@@ -413,7 +417,7 @@ You can see what keys are stored in the redis cache using :
     ```
 
 ## Cache spec debug
-- upgrade Chromedriver 
+- upgrade Chromedriver
 ```
 brew upgrade chromeDriver
 ```
