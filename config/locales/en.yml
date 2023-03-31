@@ -177,6 +177,9 @@ en:
       product: Product
       organization_credits_count: Number of credits
     app_style:
+      app_logo_footer: Logo desktop (footer)
+      app_logo: Logo desktop (header)
+      logo_1x1: Logo mobile (1x1)
       tag_background_color: Tags background color (coming soon tag)
       tag_text_color: Tags text color (coming soon tag)
       callback_modal_background: Background color contact modal
@@ -356,6 +359,9 @@ en:
       first_name: First name
       last_name: Last name
     payment_transaction:
+      stripe_charge_ids: Stripe charge Ids
+      discount_coupons: Discount coupons
+      lms_learning_item_names: Trainings (LMS title)
       user: Client
       registrations: Registrations
       total_amount_with_tax: Total Price
@@ -396,15 +402,16 @@ en:
     category:
       name: Title
       description: Description
+      image: "Image (Recommended dimensions : 1185 x 396)"
     learning_items_skill:
       skill: Nom
     product:
       author_id: Author
       skills: Skills
       image_cover: Default Image cover
-      image_cover_2x1: Image cover (2x1)
-      image_cover_3x1: Image cover (3x1)
-      image_cover_5x2: Image cover (5x2)
+      image_cover_2x1: "Image cover (2x1)  (Recommended dimensions: 1920 x 960)"
+      image_cover_3x1: "Image cover (3x1)  (Recommended dimensions: 3057 x 1019)"
+      image_cover_5x2: "Image cover (5x2) (Recommended dimensions: 1821 x 728)"
       duration_in_hours: Duration (hours)
       duration_in_minutes: Duration (minutes)
       groups: Associated groups
@@ -1021,6 +1028,9 @@ en:
       search_bar:
         placeholder: Search a training
       search:
+        without_query:
+          result: "%{results_count} result"
+          results: "%{results_count} results"
         result: '%{results_count} result for "%{query}"'
         results: '%{results_count} results for "%{query}"'
       price:

@@ -1044,6 +1044,9 @@ pl:
       search_bar:
         placeholder: Wyszukaj szkolenie
       search:
+        without_query:
+          result: "%{results_count} wynik"
+          results: "%{results_count} wyniki"
         result: '%{results_count} wynik dla „%{query}”'
         results: '%{results_count} wyniki dla „%{query}”'
       price:

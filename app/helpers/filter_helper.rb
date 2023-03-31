@@ -30,8 +30,12 @@ module FilterHelper
     filter_ids.include?(filter)
   end
 
+  def should_render_filters_on_homepage?
+    @should_render_filter ||= should_render_filter? && current_tenant.global_config.show_filters_on_homepage
+  end
+
   def should_render_filter?
-    @should_render_filter ||= filters_present? && (current_tenant.global_config.show_filters_on_homepage || params[:display_filters])
+    @should_render_filter ||= filters_present? || params[:display_filters]
   end
 
   def filters_present?

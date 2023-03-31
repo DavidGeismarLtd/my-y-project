@@ -1059,8 +1059,11 @@ it:
       search_bar:
         placeholder: Cerca una formazione
       search:
-        result: '%{results_count} result for "%{query}"'
-        results: '%{results_count} risultato per "%{query}"'
+        without_query:
+          result: "%{results_count} risultatop"
+          results: "%{results_count} risultati"
+        result: '%{results_count} risultato per "%{query}"'
+        results: '%{results_count} risultati per "%{query}"'
       price:
         with_tax: tasse incluse
         without_tax: tasse escluse

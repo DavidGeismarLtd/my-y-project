@@ -9,15 +9,15 @@
   )
 %>
 <div class="lg:grid lg:grid-cols-10 min-h-screen">
-  <% if should_render_filter? %>
-    <aside class='lg:col-span-2 hidden lg:block'>
+  <% if should_render_filters_on_homepage? %>
+    <aside class='lg:col-span-2 hidden lg:block shadow-md'>
       <h2 class="sr-only">Filters</h2>
-      <%= render 'filters', url: products_path %>  
+      <%= render 'filters', url: products_path %>
     </aside>
   <% end %>
-  <div class="<%= should_render_filter? ? 'lg:col-span-8' : 'lg:col-span-10' %> relative">
+  <div class="<%= should_render_filters_on_homepage? ? 'lg:col-span-8' : 'lg:col-span-10' %> relative">
     <%= render 'hero' %>
-    
+
     <div class= "px-4 gap-4 pb-5 sm:px-2 sm:px-O grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:max-w-7xl xl:mx-auto">
       <% cache([current_tenant.id, products, I18n.locale]) do %>
       <%= render ProductComponent.with_collection(products) %>

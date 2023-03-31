@@ -6,7 +6,15 @@ namespace :payment_transactions do
       account.id
     )
   end
-  
+
+  desc 'fix payment transactions without organization id'
+  task fix_payment_transactions_without_organization_id: :environment do
+    PaymentTransaction.joins(:user).where(user: { type: 'OrganizationOwner'}, organization_id: nil).each do |pt|
+      pt.organization = pt.user.organization
+      pt.save
+    end
+  end
+
   desc 'fix payment transaction without users'
   # after this we can just delete the remaining payment_transactions
   task fix_payment_transactions_without_users: :environment do

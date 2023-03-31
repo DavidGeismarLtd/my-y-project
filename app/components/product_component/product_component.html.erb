@@ -15,7 +15,7 @@
             <% if product.image_cover_5x2.attached? %>
               <source media="(min-width: 250px)" srcset="<%= cl_image_path(product.image_cover_5x2.key) %>">
             <% end %>
-            <img src="<%= product.image_cover_url_with_fallbacks(aspect_ratio: "2.5", crop: "fill", gravity: "auto") %>"  class="h-full w-full object-cover object-center lazy">
+            <img src="<%= product.image_cover_url_with_fallbacks(aspect_ratio: "2.5", crop: "fill") %>"  class="h-full w-full object-cover object-center lazy">
           </picture>
         </div>
         <% if product.languages.present? %>

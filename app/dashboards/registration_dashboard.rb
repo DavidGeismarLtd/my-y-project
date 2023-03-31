@@ -18,6 +18,7 @@ class RegistrationDashboard < Administrate::BaseDashboard
     learning_item: Field::Polymorphic.with_options(
       classes: [Session, Group]
     ),
+    payment_transaction_id: Field::String,
     organization: Field::BelongsTo.with_options(
       searchable: true,
       searchable_fields: ['name']

@@ -51,6 +51,7 @@ class PaymentTransaction < ApplicationRecord
   has_one :invoice, dependent: :destroy
   has_many :registrations, dependent: :nullify
   has_many :organization_credits
+  has_one :refund, dependent: :destroy
 
   def total_amount_with_tax
     ActionController::Base.helpers.humanized_money_with_symbol(stripe_checkout_session['amount_total'].to_i / 100)
@@ -82,6 +83,41 @@ class PaymentTransaction < ApplicationRecord
     end
   end
 
+  def discount_coupons
+    return unless stripe_checkout_session['line_items']
+
+    stripe_checkout_session['line_items']['data'].map do |line_item|
+      next unless line_item['discounts']
+
+      line_item['discounts'].map do |discount|
+        coupon = discount['discount'].try(:[], 'coupon')
+        "name: #{coupon['name']}, duration : #{coupon['duration']}, id: #{coupon['id']}" if coupon
+      end
+    end.join(', ')
+  end
+
+  def lms_learning_item_names
+    registrations.map do |registration|
+      registration.learning_item.lms_name
+    end.join(', ')
+  end
+
+  def stripe_charge_ids
+    return unless stripe_payment_intent['charges']
+
+    stripe_payment_intent['charges']['data'].map do |charge|
+      charge['id']
+    end.join(', ')
+  end
+
+  def mode
+    if stripe_checkout_session['id'].starts_with?('cs_live')
+      'live'
+    else
+      'test'
+    end
+  end
+
   def products
     Product.where(
       id: product_ids
@@ -89,7 +125,7 @@ class PaymentTransaction < ApplicationRecord
   end
 
   def product_ids
-    JSON.parse(stripe_checkout_session['metadata']['products']).pluck('product_id')
+    stripe_checkout_session['metadata']['product_ids'] || JSON.parse(stripe_checkout_session['metadata']['products']).pluck('product_id').join(', ')
   end
 
   def line_items

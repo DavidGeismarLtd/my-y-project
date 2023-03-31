@@ -28,9 +28,9 @@ class Category < ApplicationRecord
   # slug
   friendly_id :name, use: :scoped, scope: :account_id
   validates :image, content_type: %i[png jpg jpeg], size: {
-    less_than: 1.megabytes,
+    less_than: 2.megabytes,
     message: I18n.t('activerecord.errors.models.file_size_to_big')
-  }
+  }, aspect_ratio: :is_3_1
 
   localy_validates(
     :name,

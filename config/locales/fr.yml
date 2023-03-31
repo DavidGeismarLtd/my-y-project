@@ -235,6 +235,7 @@ fr:
       product: Produit
       organization_credits_count: Nombre de crédits
     app_style:
+      logo_1x1: Logo mobile (1x1)
       tag_background_color: Couleur de fond des tags (à venir)
       tag_text_color: Couleur du texte des tags (à venir)
       callback_modal_background: Couleur de fond Popup contact
@@ -427,6 +428,9 @@ fr:
       order: Ordre
       yunoo_name: Titre yunoo
     payment_transaction:
+      stripe_charge_ids: Ids Stripe asscociés
+      discount_coupons: Code Promos
+      lms_learning_item_names: Formations (Titre LMS)
       invoice: Facture
       user: Client
       registrations: Inscriptions
@@ -436,6 +440,7 @@ fr:
       total_amount_discount: Total Remise
       created_at: Date
     registration:
+      payment_transactio_id: Id de l'Achat
       learning_item: Formation
       user_id: Apprenant
       user: Apprenant
@@ -463,6 +468,7 @@ fr:
     category:
       name: Titre
       description: Description
+      image: "Image (Dimensions recommendées : 1185 x 396)"
     learning_items_skill:
       skill: Nom
     product:
@@ -470,9 +476,9 @@ fr:
       categories_products: Catégories
       categories: Catégories
       image_cover: Image de couverture par défaut
-      image_cover_2x1: Image de couverture (2x1)
-      image_cover_3x1: Image de couverture (3x1)
-      image_cover_5x2: Image de couverture (5x2)
+      image_cover_2x1: "Image de couverture (2x1) (Dimensions recommendées : 1920 x 960)"
+      image_cover_3x1: "Image de couverture (3x1) (Dimensions recommendées : 3057 x 1019)"
+      image_cover_5x2: "Image de couverture (5x2) (Dimensions recommendées : 1821 x 728)"
       duration_in_hours: Durée (heures)
       duration_in_minutes: Durée (minutes)
       groups: Groupes Associés
@@ -1162,6 +1168,9 @@ fr:
       search_bar:
         placeholder: Rechercher une formation
       search:
+        without_query:
+          result: "%{results_count} résultat"
+          results: "%{results_count} résultats"
         result: '%{results_count} résultat pour "%{query}"'
         results: '%{results_count} résultats pour "%{query}"'
       price:

@@ -27,7 +27,9 @@ namespace :admin do
   resources :organizations
   resources :organization_credits, only: :show
   resources :collaborators, only: :show
-  resources :registrations, except: [:index, :edit, :update]
+  resources :registrations, except: [:index, :edit, :update] do
+    get :export, on: :collection
+  end
   root to: 'customers#index'
   resources :customers, except: [:new, :create, :index, :destroy]
   resources :payment_transactions, except: [:create, :new, :destroy] do

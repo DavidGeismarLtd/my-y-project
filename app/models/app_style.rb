@@ -35,18 +35,28 @@ class AppStyle < ApplicationRecord
   belongs_to :account
   has_one_attached :app_logo, dependent: :detach
   has_one_attached :app_logo_footer, dependent: :detach
+  has_one_attached :logo_1x1, dependent: :detach
   has_one_attached :app_favicon, dependent: :detach
-  validate :correct_app_logo_mime_type
   validate :check_record, on: :create # please not that validate in this case is singular
+  validates :logo_1x1, content_type: %i[svg png], size: {
+    less_than: 2.megabytes,
+    message: I18n.t('activerecord.errors.models.file_size_to_big')
+  }, aspect_ratio: :is_1_1
+
+  validates :app_logo_footer, content_type: %i[svg png], size: {
+    less_than: 2.megabytes,
+    message: I18n.t('activerecord.errors.models.file_size_to_big')
+  }
+
+  validates :app_logo, content_type: %i[svg png], size: {
+    less_than: 2.megabytes,
+    message: I18n.t('activerecord.errors.models.file_size_to_big')
+  }
 
   private
 
-  def correct_app_logo_mime_type
-    errors.add(:app_logo, 'Must be a SVG or a PNG file') if app_logo.attached? && app_logo.content_type.in?(%w[svg png])
-  end
-
   def check_record
     logger.debug "set_account account: #{account_id}"
-    errors[:base] << 'Seulement un seul style possible' if AppStyle.exists?(account_id: account_id)
+    errors[:base] << 'Seulement un seul style possible' if AppStyle.exists?(account_id:)
   end
 end
