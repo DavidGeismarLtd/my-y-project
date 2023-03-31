@@ -22,4 +22,12 @@ class GlobalConfigsLanguage < ApplicationRecord
   belongs_to :language
   belongs_to :global_config
   validates :language_id, uniqueness: { scope: :global_config_id }
+
+  after_save :reset_cache
+
+  private
+
+  def reset_cache
+    global_config.save
+  end
 end

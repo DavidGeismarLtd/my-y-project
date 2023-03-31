@@ -14,13 +14,13 @@ gem 'redis', "~> 5.0.5"
 gem 'mobility', '~> 1.2.9'
 gem 'cloudinary', "~> 1.23.0"
 gem 'mobility-ransack', '~> 1.2.1'
+gem 'ransack', '3.2.1'
 gem 'devise', github: 'heartcombo/devise'
 gem 'money-rails', '~> 1.15.0'
 gem 'enumerize', "~> 2.5.0"
 gem 'httparty', "~> 0.20.0"
 gem 'draper', "~> 4.0.2"
 gem 'sidekiq', "~> 7.0.2"
-gem 'mobility-ransack', '~> 1.2.1'
 gem 'administrate_exportable', "~> 0.6.1"
 gem 'learning_360', git: 'https://github.com/DavidGeismarLtd/learning_360.git', branch: 'master'
 gem 'jwt', "~> 2.5.0"
@@ -62,7 +62,7 @@ group :development, :test do
   gem 'dotenv-rails', "~> 2.8.1"
   gem 'pry-byebug', "~> 3.10.1"
   gem 'rspec-rails', "~> 6.0.1"
-  gem 'selenium-webdriver', "~> 4.7.1"
+  gem 'selenium-webdriver'
   gem 'annotate', "~> 3.2.0"
   gem 'letter_opener', "~> 1.8.1"
   gem 'active_record_query_trace', "~> 1.8"
@@ -84,6 +84,7 @@ group :test do
   gem 'shoulda-matchers', '~> 4.5.1'
   gem 'timecop', '~> 0.9.6'
   gem 'rails-controller-testing', "~> 1.0.5"
+  gem 'awesome_print'
 end
 
 gem 'tzinfo-data', platforms: %i[mingw mswin x64_mingw jruby]

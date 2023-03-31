@@ -50,6 +50,7 @@ class Skill < ApplicationRecord
   default_scope { order(order: :asc) }
 
   after_save :touch_products
+  after_save :reset_cache
 
   private
 
@@ -60,5 +61,10 @@ class Skill < ApplicationRecord
   # TODO: add lms_name to skills
   def self.find_by_name(name)
     where('(lms_data::jsonb->> ?) IN (?)', 'name', name)
+  end
+
+  def reset_cache
+    Rails.cache.delete_matched("*accounts/#{account_id}/*/skills")
+    Rails.cache.delete_matched("*skills/#{id}*")
   end
 end

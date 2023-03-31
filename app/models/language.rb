@@ -45,7 +45,15 @@ class Language < ApplicationRecord
   validates :name, presence: true, uniqueness: true
   friendly_id :code, use: :slugged
 
+  after_save :reset_cache
+
   def associated_country_code
     ASSOCIATED_COUNTRIES[code]
+  end
+
+  private
+
+  def reset_cache
+    Rails.cache.delete_matched('*languages/*')
   end
 end

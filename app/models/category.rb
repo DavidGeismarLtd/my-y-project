@@ -55,4 +55,13 @@ class Category < ApplicationRecord
         }
       ).uniq
   }
+
+  after_save :reset_cache
+
+  private
+
+  def reset_cache
+    Rails.cache.delete_matched("*accounts/#{account_id}/*/categories")
+    Rails.cache.delete_matched("*categories/#{id}*")
+  end
 end

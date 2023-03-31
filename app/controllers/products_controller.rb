@@ -6,9 +6,30 @@ class ProductsController < ApplicationController
   before_action :set_ticket, only: [:show]
 
   def index
-    @featured_language = Language.friendly.find(params[:language_id]) if params[:language_id]
-    @featured_skill = Skill.friendly.find(params[:skill_id]) if params[:skill_id]
-    @featured_category = Category.friendly.find(params[:category_id]) if params[:category_id]
+    if params[:language_id]
+      featured_language_cache_key = ::Cache::Service.instance.build_cache_key @current_account.id, 'featured_language',
+                                                                              params[:language_id]
+      @featured_language = ::Cache::Service.instance.fetch(featured_language_cache_key, expires_in: 12.hours) do
+        Language.friendly.find(params[:language_id])
+      end
+    end
+
+    if params[:skill_id]
+      featured_skill_cache_key = ::Cache::Service.instance.build_cache_key @current_account.id, 'featured_skill',
+                                                                           params[:skill_id]
+      @featured_skill = ::Cache::Service.instance.fetch(featured_skill_cache_key, expires_in: 12.hours) do
+        Skill.friendly.find(params[:skill_id])
+      end
+    end
+
+    if params[:category_id]
+      featured_category_cache_key = ::Cache::Service.instance.build_cache_key @current_account.id, 'featured_category',
+                                                                              params[:category_id]
+      @featured_category = ::Cache::Service.instance.fetch(featured_category_cache_key, expires_in: 12.hours) do
+        Category.friendly.find(params[:category_id])
+      end
+    end
+
     editables_config = {
       value: editable_fields
     }
@@ -40,11 +61,19 @@ class ProductsController < ApplicationController
   end
 
   def page
-    @page ||= Page.includes(editable_fields: :text_translations).find_by_name('catalogue')
+    cache_key = ::Cache::Service.instance.build_cache_key @current_account.id, 'pages', 'catalogue'
+    @page ||= ::Cache::Service.instance.fetch(cache_key, expires_in: 12.hours) do
+      Page.includes(editable_fields: :text_translations).where(name: 'catalogue').first
+    end
+    @page
   end
 
   def editable_fields
-    @editable_fields ||= page.editable_fields
+    @page = page if @page.nil?
+    cache_key = ::Cache::Service.instance.build_cache_key @current_account.id, 'pages', @page.name, 'editable_fields'
+    @editable_fields ||= ::Cache::Service.instance.fetch(cache_key, expires_in: 12.hours) do
+      page.editable_fields
+    end
   end
 
   def paginated_products
@@ -52,10 +81,13 @@ class ProductsController < ApplicationController
   end
 
   def products
-    FilterProductsService
-      .call(params)
-      .includes(Product.index_page_associations)
-      .decorate.uniq
+    cache_key = FilterProductsService.build_cache_keys @current_account.id, params
+    ::Cache::Service.instance.fetch(cache_key, expires_in: 6.hours) do
+      FilterProductsService
+        .call(params)
+        .includes(Product.index_page_associations)
+        .decorate.uniq.to_a
+    end
   end
 
   def product_ids_in_cart

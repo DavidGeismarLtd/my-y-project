@@ -32,4 +32,12 @@ class Page < ApplicationRecord
   has_many :editable_fields, dependent: :destroy
   # validations
   validates :name, uniqueness: { scope: :account_id }
+
+  after_save :reset_cache
+
+  private
+
+  def reset_cache
+    Rails.cache.delete_matched("*pages/#{name}*")
+  end
 end

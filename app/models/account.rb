@@ -100,6 +100,8 @@ class Account < ApplicationRecord
            :email_recipient, :support_phone_number, :support_email, :stripe_invoicing,
            to: :global_config
 
+  after_save :reset_cache
+
   # TODO: remove plans
   PLANS.each do |plan|
     define_method("is_#{plan}?") do
@@ -155,5 +157,11 @@ class Account < ApplicationRecord
 
   def active_plan
     plans_subscriptions.active&.first&.plan
+  end
+
+  private
+
+  def reset_cache
+    Rails.cache.delete_matched("*accounts/#{id}*")
   end
 end

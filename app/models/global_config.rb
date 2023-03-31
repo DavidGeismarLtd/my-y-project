@@ -56,6 +56,8 @@ class GlobalConfig < ApplicationRecord
   # delegations
   delegate :active_plan, to: :account
 
+  after_save :reset_cache
+
   alias available_languages languages
 
   def lms_client
@@ -85,5 +87,9 @@ class GlobalConfig < ApplicationRecord
 
   def check_record
     errors[:base] << 'You can only have one active Global config' if GlobalConfig.exists?(account_id:)
+  end
+
+  def reset_cache
+    account.save
   end
 end
