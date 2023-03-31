@@ -45,13 +45,10 @@ class FilterProductsService < ApplicationService
   end
 
   def apply_filters_on_scope(scope, params, filters)
-    # binding.pry
     filters.each do |key, filter|
-      # binding.pry
       datum = params[key]
       # For some reason this is necessary on social media campaigns
       # that sends back ActionController::Parameters {"0"=>"management"} permitted: false
-      # binding.pry
       datum = datum.values if datum.is_a?(ActionController::Parameters)
       next unless datum.present?
 
