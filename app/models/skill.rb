@@ -64,7 +64,15 @@ class Skill < ApplicationRecord
   end
 
   def reset_cache
-    Rails.cache.delete_matched("*accounts/#{account_id}/*/skills")
     Rails.cache.delete_matched("*skills/#{id}*")
+    Rails.cache.delete_matched("*skills/#{slug}*")
+    Rails.cache.delete_matched("*skill_id/*#{id}*")
+    Rails.cache.delete_matched("*skill_ids/*#{id}*")
+    Rails.cache.delete_matched("*skill_id/*#{slug}*")
+    Rails.cache.delete_matched("*skill_ids/*#{slug}*")
+    Rails.cache.delete_matched("*featured_skill/#{id}*")
+    Rails.cache.delete_matched("*featured_skill/#{slug}*")
+    Rails.cache.delete_matched("*accounts/#{account_id}/*/skills")
+    Rails.cache.delete_matched("#{account_id}/*filter_product/all")
   end
 end

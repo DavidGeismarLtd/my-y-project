@@ -82,7 +82,7 @@ class ProductsController < ApplicationController
 
   def products
     cache_key = FilterProductsService.build_cache_keys @current_account.id, params
-    ::Cache::Service.instance.fetch(cache_key, expires_in: 6.hours) do
+    @products ||= ::Cache::Service.instance.fetch(cache_key, expires_in: 6.hours) do
       FilterProductsService
         .call(params)
         .includes(Product.index_page_associations)
