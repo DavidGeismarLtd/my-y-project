@@ -33,7 +33,10 @@ class FilterProductsService < ApplicationService
       if params.has_key? param_key
         if params[param_key].is_a? String
           cache_key_entries.push "#{param_key}/#{params[param_key]}"
-        elsif cache_key_entries.push "#{param_key}/#{params[param_key].sort.map(&:to_s)}"
+        elsif params[param_key].is_a?(ActionController::Parameters)
+          cache_key_entries.push "#{param_key}/#{params[param_key].values.sort.map(&:to_s)}"
+        else
+          cache_key_entries.push "#{param_key}/#{params[param_key].sort.map(&:to_s)}"
         end
       end
     end
