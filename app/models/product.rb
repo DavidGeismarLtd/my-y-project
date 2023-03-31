@@ -264,8 +264,8 @@ class Product < ApplicationRecord
   private
 
   def reset_cache
-    Rails.cache.delete_matched("#{account_id}__*__filter_product__*")
     Rails.cache.delete_matched("*products/#{id}*")
     Rails.cache.delete_matched("*product_id=#{id}/*")
+    Rails.cache.delete_matched("#{account_id}/*filter_product/all")
   end
 end

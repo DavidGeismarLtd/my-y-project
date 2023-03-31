@@ -61,7 +61,15 @@ class Category < ApplicationRecord
   private
 
   def reset_cache
-    Rails.cache.delete_matched("*accounts/#{account_id}/*/categories")
+    Rails.cache.delete_matched("*category_id/*#{id}*")
+    Rails.cache.delete_matched("*category_id/*#{slug}*")
+    Rails.cache.delete_matched("*category_ids/*#{id}*")
+    Rails.cache.delete_matched("*category_ids/*#{slug}*")
+    Rails.cache.delete_matched("*featured_category/#{id}*")
+    Rails.cache.delete_matched("*featured_category/#{slug}*")
     Rails.cache.delete_matched("*categories/#{id}*")
+    Rails.cache.delete_matched("*categories/#{slug}*")
+    Rails.cache.delete_matched("*accounts/#{account_id}/*/categories")
+    Rails.cache.delete_matched("#{account_id}/*filter_product/all")
   end
 end
