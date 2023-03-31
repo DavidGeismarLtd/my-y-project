@@ -370,8 +370,8 @@ es:
       main_video: Vídeo principal (youtube o vimeo)
       stripe_checkout_modes:
         free: gratis
-        payment: À la carte
-        subscription: Abonnement
+        payment: A la carta
+        subscription: Suscripción
       price: Precio (en unidades)
       price_currency: Divisa
       price_in_euros: Precio

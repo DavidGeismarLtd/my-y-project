@@ -364,6 +364,10 @@ it:
       name: Id
       learner_full_name: Nome e cognome
     product:
+      stripe_checkout_modes:
+        payment: Alla carta
+        subscription: Sottoscrizione
+        free: Gratuito
       funding: Type de financement
       cpf_training_url: URL de la formation sur site CPF
       course_program_pdf: Programma di formazione (PDF)
