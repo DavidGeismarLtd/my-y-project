@@ -15,6 +15,15 @@ namespace :payment_transactions do
     end
   end
 
+  desc 'add mode to PTs'
+  # after this we can just delete the remaining payment_transactions
+  task add_mode: :environment do
+    PaymentTransaction.find_each do |pt|
+      pt.mode = pt.stripe_checkout_session['id'].start_with?('cs_live') ? 'live' : 'test'
+      pt.save(validate: false)
+    end
+  end
+
   desc 'fix payment transaction without users'
   # after this we can just delete the remaining payment_transactions
   task fix_payment_transactions_without_users: :environment do

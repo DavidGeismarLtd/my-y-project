@@ -81,7 +81,12 @@ module Stripe
         pt.stripe_payment_intent = expanded_checkout_session.payment_intent
         pt.stripe_checkout_session = expanded_checkout_session
         pt.stripe_event = stripe_event
+        pt.mode = payment_transaction_mode
       end
+    end
+
+    def payment_transaction_mode
+      expanded_checkout_session['id'].start_with?('cs_live') ? 'live' : 'test'
     end
 
     def user

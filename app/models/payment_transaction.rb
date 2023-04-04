@@ -4,6 +4,7 @@
 #
 #  id                                :bigint           not null, primary key
 #  application_fee_amount            :integer
+#  mode                              :string
 #  stripe_checkout_session           :jsonb            not null
 #  stripe_payment_intent             :jsonb
 #  total_discount_cents              :integer          default(0), not null
@@ -52,6 +53,12 @@ class PaymentTransaction < ApplicationRecord
   has_many :registrations, dependent: :nullify
   has_one :refund, dependent: :destroy
   has_many :organization_credits, dependent: :destroy
+  enum mode: { test: 'test', live: 'live' }, _prefix: :mode
+  scope :live, -> { where(mode: 'live') }
+
+  def self.avg_total_with_tax
+    live.pluck(:total_with_tax_cents).reduce(:+) / live.count
+  end
 
   def total_amount_with_tax
     ActionController::Base.helpers.humanized_money_with_symbol(stripe_checkout_session['amount_total'].to_i / 100)

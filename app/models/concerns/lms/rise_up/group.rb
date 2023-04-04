@@ -34,12 +34,8 @@ module Lms
           find_by_lms_id_and_upsert(
             lms_group.id,
             lms_data: lms_group,
-            lms_id: lms_group._id,
-            account_id:,
-            training_id: ::RiseUp::Training.find_by(
-              lms_id: lms_session.idtraining,
-              account_id:
-            )
+            lms_id: lms_group.id,
+            account_id:
           )
         end
 

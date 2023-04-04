@@ -41,6 +41,7 @@ module LearningManagementSystems
 
         def synchronize!
           # puts '----------------------------------destroying removed resources from LMS locally-------------------------------------------------------'
+          # binding.pry
           absent_from_lms_scope.destroy_all
           case resource_name
           when 'rise_up/module'
@@ -154,7 +155,7 @@ module LearningManagementSystems
           )
         end
 
-        #      curl https://reqbin.com/echo
+        #  curl https://reqbin.com/echo
         # -H "Cache-Control: must-revalidate"
         # -H "Pragma: no-cache"
         # -H "Expires: 0"

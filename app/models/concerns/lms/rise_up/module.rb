@@ -22,10 +22,10 @@ module Lms
             yunoo_title: lms_module.title,
             description: Nokogiri::HTML(lms_module.description).xpath('//text()').to_s.strip,
             account_id:,
-            training: ::RiseUp::Training.find_by(
+            rise_up_training_id: ::RiseUp::Training.find_by(
               lms_id: lms_module.idtraining,
               account_id:
-            )
+            ).id
           )
         end
 
@@ -36,8 +36,11 @@ module Lms
             lms_id:,
             account_id: attributes[:account_id]
           )
-          unless local_module
-            return create!(
+          if local_module
+            local_module.update!(attributes)
+            local_module
+          else
+            create!(
               attributes.merge(
                 yunoo_title: attributes[:lms_data].title,
                 account_id: attributes[:account_id],
@@ -45,9 +48,6 @@ module Lms
               )
             )
           end
-
-          local_module.update!(attributes)
-          local_module
         end
       end
     end
