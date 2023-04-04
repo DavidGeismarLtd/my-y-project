@@ -9,6 +9,7 @@ module LearningManagementSystems
 
       REMOTE_RESOURCES = %w[
         skill
+        category
         rise_up/training
         rise_up/module
         rise_up/group

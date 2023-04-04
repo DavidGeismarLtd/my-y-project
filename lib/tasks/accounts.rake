@@ -14,11 +14,11 @@ namespace :accounts do
     end
   end
 
-  desc 'checks if session is finished and cannot be accessed for programs selectable mode unique' do
-    task check_session_finished: :environment do
-      UnpublishProductswithPassedSessionsService.call
-    end
+  desc 'resets all accounts last_lms_sync_date'
+  task reset_last_lms_sync_date: :environment do
+    Account.update_all(last_lms_sync_date: nil)
   end
+
 
   desc 'add language if empty available languages'
   task add_default_language: :environment do

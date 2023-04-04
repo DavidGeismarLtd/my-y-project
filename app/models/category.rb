@@ -89,11 +89,10 @@ class Category < ApplicationRecord
     )
     unless category
       # we only update yunoo_name on create
-      return create(
-        attributes
-      )
+      return new(attributes).save(validate: false)
     end
-    category.update!(attributes.except(:name))
-    category
+
+    category.assign_attributes(attributes.except(:name))
+    category.save(validate: false)
   end
 end
