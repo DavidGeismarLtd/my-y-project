@@ -616,8 +616,14 @@ fr:
             email:
               not_found: n'existe pas
     models:
+      rise_up/session_group:
+        one: Rise Up Groupe de sessions
+        other: Rise Up Groupes de sessions
+      rise_up/group:
+        one: Rise Up Groupe
+        other: Rise Up Groupes
       rise_up/training:
-        one: Parcour Rise Up
+        one: Parcours Rise Up
         other: Parcours Rise Up
       rise_up/training_path:
         one: Chemin Rise Up
