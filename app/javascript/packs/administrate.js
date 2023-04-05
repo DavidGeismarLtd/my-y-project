@@ -28,9 +28,12 @@ document.addEventListener("DOMContentLoaded", function(){
   var localeSelector =  document.getElementById('translation_locale')
   var translateForm = document.getElementById('set-resource-translation-version-form')
   // locale handler
-  localeSelector.selectize.on('change', value => reloadWithLocale(value));
+  if (translateForm) {
+    localeSelector.selectize.on('change', value => reloadWithLocale(value));
+  }
 
   var learningItemSelector = document.getElementById("product_learning_item_value");
+  var riseUpSessionGroups =  document.getElementById('product_rise_up_session_group_ids')
   var sessionIdsInput = document.getElementById('product_session_ids')
   var pathIdsInput = document.getElementById('product_path_session_ids')
   var checkoutModeSelector = document.getElementById('product_stripe_checkout_mode')
@@ -80,6 +83,8 @@ document.addEventListener("DOMContentLoaded", function(){
       console.log('value is a Path')
       pathIdsInput.parentElement.parentElement.classList.remove('hidden')
       sessionIdsInput.parentElement.parentElement.classList.add('hidden')
+    } else if (value.includes('Training')) {
+      riseUpSessionGroups.parentElement.parentElement.classList.remove('hidden')
     }
   }
   function handleDisplayFieldsPaymentMode(value){

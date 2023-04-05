@@ -12,13 +12,16 @@ module LearningManagementSystems
       end
 
       def call
+        binding.pry
         sessions_to_update.each(&method(:update_session_availability))
       end
 
       protected
 
       def sessions_to_update
-        return product.sessions if product.sessions_selection_mode_custom? && product.sessions.present?
+        if product.sessions_selection_mode_custom? && product.rise_up_session_groups.present?
+          return product.rise_up_session_groups
+        end
 
         return product.rise_up_training.sessions.future_end_date if product&.rise_up_training
 

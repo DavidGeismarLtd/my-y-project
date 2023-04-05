@@ -89,7 +89,7 @@ class Category < ApplicationRecord
     )
     unless category
       # we only update yunoo_name on create
-      return new(attributes).save(validate: false)
+      return new(attributes.merge(lms_id:)).save(validate: false)
     end
 
     category.assign_attributes(attributes.except(:name))

@@ -16,7 +16,7 @@ module LearningManagementSystems
           update_from_lms_session
           update_from_lms_learners
         end
-      rescue RiseUp::ApiResponseError => e
+      rescue ::RiseUp::ApiResponseError => e
         raise e unless e.message.include?('not_found')
 
         session.destroy

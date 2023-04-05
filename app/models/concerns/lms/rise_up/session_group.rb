@@ -37,18 +37,6 @@ module Lms
         !fully_booked_on_lms?
       end
 
-      def retrieve_from_lms
-        account
-          .lms_client
-          .get_session_group(lms_id)
-      end
-
-      def learners_from_lms
-        account
-          .lms_client
-          .retrieve_session_group_subscriptions(id)
-      end
-
       class_methods do
         def create_or_update_from_rise_up(lms_session_group, account_id)
           existing_session_group = find_by(

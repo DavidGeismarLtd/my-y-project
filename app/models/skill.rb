@@ -61,15 +61,16 @@ class Skill < ApplicationRecord
       lms_id:,
       account_id: attributes[:account_id]
     )
-    unless skill
+    if skill
+      skill.skip_yunoo_name_validation = true
+      skill.update!(attributes.except(:yunoo_name))
+      skill
       # we only update yunoo_name on create
-      return create(
-        attributes
+    else
+      create(
+        attributes.merge(lms_id:)
       )
     end
-    skill.skip_yunoo_name_validation = true
-    skill.update!(attributes.except(:yunoo_name))
-    skill
   end
 
   private

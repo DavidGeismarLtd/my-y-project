@@ -10,10 +10,11 @@ module Sessions
         LearningManagementSystems::ThreeSixtyLearning::UpdateSessionsAvailabilityService.call(
           product_id
         )
-        # when 'rise_up'
-        #   LearningManagementSystems::RiseUp::UpdateSessionsAvailabilityService.call(
-        #     product_id
-        #   )
+        # TODO
+      when 'rise_up'
+        LearningManagementSystems::RiseUp::UpdateSessionsAvailabilityService.call(
+          product_id
+        )
       end
     end
   end

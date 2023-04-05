@@ -8,7 +8,6 @@ module LearningManagementSystems
       attr_accessor :account
 
       REMOTE_RESOURCES = %w[
-        skill
         category
         rise_up/training
         rise_up/module

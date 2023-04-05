@@ -48,7 +48,7 @@ class ProductsController < ApplicationController
   private
 
   def update_sessions_availabilities
-    Sessions::UpdateSessionsAvailabilityJob.perform_later(product.id, current_tenant.id)
+    Sessions::UpdateSessionsAvailabilityJob.perform_now(product.id, current_tenant.id)
   end
 
   def product

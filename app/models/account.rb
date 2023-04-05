@@ -6,7 +6,7 @@
 #
 #  id                                    :bigint           not null, primary key
 #  auto_sync                             :boolean          default(FALSE)
-#  domain                                :string           default("yunoo.io")
+#  domain                                :string           default("yunoo-review-apps.shop")
 #  email                                 :string
 #  human_name                            :string
 #  last_lms_sync_date                    :datetime

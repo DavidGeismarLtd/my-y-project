@@ -18,6 +18,7 @@ Rails.application.configure do
   config.hosts << "moodle_demo.lvh.me"
   config.hosts << "handle_rise_up_expired_token.lvh.me"
   config.hosts << "riseup-demo.lvh.me"
+  config.hosts << "rise_up_demo.lvh.me"
   config.hosts << "three_sixty_learning_demo.lvh.me"
   config.hosts << "ecocert.lvh.me"
   config.hosts << "aftral.lvh.me"
