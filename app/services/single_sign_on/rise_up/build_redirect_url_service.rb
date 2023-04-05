@@ -12,10 +12,16 @@ module SingleSignOn
       end
 
       def call
-        "#{lms_base_url}Training/view/#{learning_item.lms_id}?jwttoken=#{token}"
+        "#{lms_base_url}Training/view/#{learning_item_id}?jwttoken=#{token}"
       end
 
       private
+
+      def learning_item_id
+        return learning_item.training.lms_id if learning_item.is_a?(::RiseUp::SessionGroup)
+
+        learning_item.lms_id
+      end
 
       def lms_base_url
         global_config.rise_up_base_url

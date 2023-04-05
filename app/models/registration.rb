@@ -127,13 +127,6 @@ class Registration < ApplicationRecord
       user.lms_id,
       learning_item.lms_id
     )
-    lms_client.create_training_subscription(
-      user.lms_id,
-      learning_item.training.lms_id,
-      {
-        sendemail: true
-      }
-    )
   end
 
   def add_user_to_rise_up_group
@@ -167,6 +160,8 @@ class Registration < ApplicationRecord
       add_user_to_rise_up_training
     when 'RiseUp::Group'
       add_user_to_rise_up_group
+    when 'RiseUp::SessionGroup'
+      add_user_to_rise_up_session_group
     when 'RiseUp::TrainingPath'
       add_user_to_rise_up_training_path
     end

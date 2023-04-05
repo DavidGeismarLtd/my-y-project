@@ -12,7 +12,6 @@ module LearningManagementSystems
       end
 
       def call
-        binding.pry
         sessions_to_update.each(&method(:update_session_availability))
       end
 

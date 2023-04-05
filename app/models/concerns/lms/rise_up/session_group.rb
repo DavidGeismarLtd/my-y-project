@@ -17,13 +17,13 @@ module Lms
       def retrieve_from_lms
         account
           .lms_client
-          .get_session_group(id)
+          .get_session_group(lms_id)
       end
 
       def learners_from_lms
         account
           .lms_client
-          .retrieve_session_group_subscriptions(idsessiongroup: id)
+          .retrieve_session_group_subscriptions(idsessiongroup: lms_id)
       end
 
       def fully_booked_on_lms?
