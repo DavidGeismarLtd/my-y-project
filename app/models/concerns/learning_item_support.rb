@@ -12,7 +12,7 @@ module LearningItemSupport
   ]
 
   LMS.each do |lms|
-    define_method("is_#{lms}") do
+    define_method("is_#{lms}?") do
       self.class.to_s.underscore.starts_with?(lms)
     end
   end

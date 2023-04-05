@@ -158,6 +158,13 @@ class Product < ApplicationRecord
     end
   end
 
+  # in three_sixty_learning we need a session to add the user
+  def has_registrable_learning_item?
+    return product.available_sessions.present? if learning_item.sessionable? && learning_item.is_three_sixty_learning?
+
+    learning_item.present?
+  end
+
   def self.show_page_associations
     [
       { image_cover_attachment: :blob },
