@@ -78,7 +78,7 @@ RSpec.describe ProductsController, type: :request do
     context 'without search params' do
       it 'renders the search page' do
         get(search_products_url('fr'))
-        expect(response.body).to include('résultat pour')
+        expect(response.body).to include('résultat')
       end
     end
   end

@@ -76,6 +76,7 @@ class CartsController < ApplicationController
   end
 
   def add_item_to_session
+    session["cart_#{current_tenant.id}"] ||= []
     session["cart_#{current_tenant.id}"].push(
       checkout_params
     )
