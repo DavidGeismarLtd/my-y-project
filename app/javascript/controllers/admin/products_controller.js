@@ -1,49 +1,68 @@
 import { Controller } from '@hotwired/stimulus';
 import Rails from '@rails/ujs';
 export default class extends Controller {
-  static targets = ["total", "form"]
+  static targets = [
+    "sessionsSelectionMode",
+    "riseUpSessionGroups",
+    "funding",
+    "cpfTrainingUrl",
+    "priceWithoutTaxCents",
+    "priceCents",
+    "displayPriceKind",
+    "priceRecurringInterval"
+  ]
   static values = {
     currency: String,
   }
 
   connect() {
+    debugger
     document.addEventListener("DOMContentLoaded", function(){
 
-      this.threeSixtyLearningSessions = document.getElementById("product_three_sixty_learning_session_ids");
-      this.hideField(this.threeSixtyLearningSessions)
+      // this.threeSixtyLearningSessions = document.getElementById("product_three_sixty_learning_session_ids");
+      // this.hideField(this.threeSixtyLearningSessions)
 
-      this.riseUpSessionGroups = document.getElementById("product_rise_up_session_group_ids");
-      this.hideField(this.riseUpSessionGroups)
-      this.threeSixtyLearningSessionPaths = document.getElementById("product_three_sixty_learning_path_session_ids");
-      this.hideField(this.threeSixtyLearningSessionPaths)
-      this.sessionSelectionMode = document.getElementById("product_sessions_selection_mode");
-      this.hideField(this.sessionSelectionMode)
-      this.learningItemSelector = document.getElementById("product_learning_item_value");
-      this.riseUpSessionGroups =  document.getElementById('product_rise_up_session_group_ids')
-      this.sessionIdsInput = document.getElementById('product_session_ids')
-      this.pathIdsInput = document.getElementById('product_path_session_ids')
-      this.checkoutModeSelector = document.getElementById('product_stripe_checkout_mode')
-      this.priceWithoutTaxInput = document.getElementById('product_price_without_tax_cents')
-      this.priceWithTaxInput = document.getElementById('product_price_cents')
-      this.paymentModeInput = document.getElementById('product_stripe_payment_mode')
-      this.displayPriceInput = document.getElementById('product_display_price_kind')
-      this.productFundingInput = document.getElementById('product_funding')
-      this.cpfLinkInput = document.getElementById('product_cpf_training_url')
-      this.priceRecurringIntervalInput = document.getElementById('product_price_recurring_interval')
-      this.learningItemSelector.selectize.on('change', this.handleDisplayFieldsLearningItemSelector);
-      this.checkoutModeSelector.selectize.on('change', this.handleDisplayFieldsPaymentMode);
-      this.productFundingInput.selectize.on('change', this.handleDisplayFieldsProductFunding)
-      this.handleDisplayFieldsProductFunding(productFundingInput.value)
+      // this.riseUpSessionGroups = document.getElementById("product_rise_up_session_group_ids");
+      // this.hideField(this.riseUpSessionGroups)
+      // this.threeSixtyLearningSessionPaths = document.getElementById("product_three_sixty_learning_path_session_ids");
+      // this.hideField(this.threeSixtyLearningSessionPaths)
+      // this.sessionSelectionMode = document.getElementById("product_sessions_selection_mode");
+      // this.hideField(this.sessionSelectionMode)
+      // this.learningItemSelector = document.getElementById("product_learning_item_value");
+      // this.riseUpSessionGroups =  document.getElementById('product_rise_up_session_group_ids')
+      // this.sessionIdsInput = document.getElementById('product_session_ids')
+      // this.pathIdsInput = document.getElementById('product_path_session_ids')
+      // this.checkoutModeSelector = document.getElementById('product_stripe_checkout_mode')
+      // this.priceWithoutTaxInput = document.getElementById('product_price_without_tax_cents')
+      // this.priceWithTaxInput = document.getElementById('product_price_cents')
+      // this.paymentModeInput = document.getElementById('product_stripe_payment_mode')
+      // this.displayPriceInput = document.getElementById('product_display_price_kind')
+      // this.cpfLinkInput = document.getElementById('product_cpf_training_url')
+      // this.priceRecurringIntervalInput = document.getElementById('product_price_recurring_interval')
+      // this.learningItemSelector.selectize.on('change', this.handleDisplayFieldsLearningItemSelector);
+      // this.checkoutModeSelector.selectize.on('change', this.handleDisplayFieldsPaymentMode);
+      // this.productFundingInput = document.getElementById('product_funding')
+      // this.productFundingInput.selectize.on('change', this.handleDisplayFieldsProductFunding)
+      // this.handleDisplayFieldsProductFunding(productFundingInput.value)
+      // shows or hide cpf link based on the type of product funding selected
+      this.handleFundingUI()
       this.handleDisplayFieldsPaymentMode(checkoutModeSelector.value)
       this.handleDisplayFieldsLearningItemSelector(learningItemSelector.value)
     })
   }
 
+  handleFundingUI(){
+    this.cpfTrainingUrlTarget.classList.add('hidden')
+    this.productFundingInput = document.getElementById('product_funding')
+    this.productFundingInput.selectize.on('change', this.handleDisplayFieldsProductFunding)
+    this.handleDisplayFieldsProductFunding(productFundingInput.value)
+  }
+  
   handleDisplayFieldsProductFunding(value){
     if (value == 'cpf') {
-      cpfLinkInput.parentElement.parentElement.classList.remove('hidden')
+      this.cpfTrainingUrlTarget.remove('hidden')
     } else {
-      cpfLinkInput.parentElement.parentElement.classList.add('hidden')
+      this.cpfTrainingUrlTarget.add('hidden')
     }
   }
 

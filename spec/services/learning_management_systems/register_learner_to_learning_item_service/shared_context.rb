@@ -24,5 +24,8 @@ RSpec.shared_context 'lms_item_registration_shared_context', shared_context: :me
     allow_any_instance_of(Learning360::Client).to receive(:add_user_to_session).and_return(nil)
     allow_any_instance_of(Learning360::Client).to receive(:add_user_to_group).and_return(nil)
     allow_any_instance_of(MoodleRb::Client).to receive(:enrolments).and_return(double(create: nil))
+    allow_any_instance_of(RiseUp::Client).to receive(:register_users_to_group).and_return(nil)
+    allow_any_instance_of(RiseUp::Client).to receive(:create_session_group_subscription).and_return(nil)
+    allow_any_instance_of(RiseUp::Client).to receive(:create_training_subscription).and_return(nil)
   end
 end

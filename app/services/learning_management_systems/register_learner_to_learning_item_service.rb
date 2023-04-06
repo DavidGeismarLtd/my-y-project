@@ -5,6 +5,7 @@
 # thus this is a generic service working for all LMSs
 module LearningManagementSystems
   class RegisterLearnerToLearningItemService < ApplicationService
+    include RiseUpApiRescue
     class FullyBookedLearningItemError < StandardError; end
     attr_accessor :learner, :payment_transaction, :product, :learning_item, :organization_credit, :account
 
@@ -30,13 +31,9 @@ module LearningManagementSystems
       end
     rescue FullyBookedLearningItemError => e
       refund_learner!
-    rescue ::RiseUp::ExpiredTokenError => e
-      account.global_config.update(rise_up_access_token_details: nil)
-      LearningManagementSystems::RiseUp::ClientService.call(global_config: account.global_config)
-      call
-      # rescue *rescued_lms_api_errors => e
-      #   send_registration_failure_email(e)
-      #   raise e
+    rescue *rescued_lms_api_errors => e
+      send_registration_failure_email(e)
+      raise e
     end
 
     private
@@ -57,8 +54,11 @@ module LearningManagementSystems
         )
       end
       update_organization_credit if valid_organization_credit
-      # binding.pry
-      registration.add_user_to_learning_item_on_lms
+      # TODO: this is not necessarily a riseup call
+      # handle_rise_up_expired_token(account) should be handled by the rise_up gem
+      handle_rise_up_expired_token(account) do
+        registration.add_user_to_learning_item_on_lms
+      end
     end
 
     def send_registration_failure_email(error)
