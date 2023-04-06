@@ -289,7 +289,7 @@ rake accounts:create_demo_account\["moodle-demo","davidgeismar+moodle-demo@yunoo
 heroku run bundle exec rake staging_server:associate_stripe_staging_account\["greta-cdma"\] -a yunoo-b2c-staging
 
 ### adding languages to an account
-rake accounts:add_languages\["fr it es pl","prestashop"\]
+rake accounts:add_languages\["fr it es pl","rise_up-demo"\]
 
 ### create demo accounts
 rake accounts:create_demo_accounts\["centre-inffo"\]

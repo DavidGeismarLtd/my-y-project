@@ -99,6 +99,12 @@ unless Rails.env.production?
   }
 
   # create_languages
+  %w[fr en de es it pl].each do |locale|
+    Language.create(
+      name: locale,
+      code: locale,
+    )
+  end
   # Seed::CreateLanguagesService.call
   domain = Rails.env.preview? ? 'herokuapp.com' : 'lvh.me'
 
