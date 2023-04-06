@@ -129,7 +129,7 @@ class ApplicationController < ActionController::Base
   def languages
     cache_key = ::Cache::Service.instance.build_cache_key(current_tenant.id, ['languages'])
     @languages ||= ::Cache::Service.instance.fetch(cache_key, expires_in: 12.hours) do
-      Product.published_available_languages_cached(current_tenant) || []
+      Language.in_published_products(I18n.locale)
     end
   end
 

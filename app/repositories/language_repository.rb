@@ -15,7 +15,7 @@ module LanguageRepository
                })
         .where(
           mobility_string_translations: {
-            locale: locale,
+            locale:,
             translatable_type: 'Product',
             key: 'publication_status',
             value: 'published'

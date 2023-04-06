@@ -230,10 +230,6 @@ class Product < ApplicationRecord
     ::FriendlyId::Disabler.disabled? ? id&.to_s : super
   end
 
-  def self.published_available_languages_cached(tenant)
-    Language.in_published_products(I18n.locale) unless tenant
-  end
-
   def next_open_for_registrations_session
     @next_open_for_registrations_session ||= available_sessions&.first
   end
