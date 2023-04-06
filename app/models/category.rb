@@ -13,8 +13,9 @@
 #
 # Indexes
 #
-#  index_categories_on_account_id           (account_id)
-#  index_categories_on_slug_and_account_id  (slug,account_id) UNIQUE
+#  index_categories_on_account_id             (account_id)
+#  index_categories_on_account_id_and_lms_id  (account_id,lms_id) UNIQUE WHERE (lms_id IS NOT NULL)
+#  index_categories_on_slug_and_account_id    (slug,account_id) UNIQUE
 #
 # Foreign Keys
 #
@@ -81,7 +82,7 @@ class Category < ApplicationRecord
     Rails.cache.delete_matched("*accounts/#{account_id}/*/categories")
     Rails.cache.delete_matched("#{account_id}/*filter_product/all")
   end
-  
+
   def self.find_by_lms_id_and_upsert(lms_id, attributes = {})
     category = find_by(
       lms_id:,

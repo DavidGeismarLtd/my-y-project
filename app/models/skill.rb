@@ -16,7 +16,7 @@
 #
 #  index_skills_on_account_id             (account_id)
 #  index_skills_on_lms_data               (lms_data) USING gin
-#  index_skills_on_lms_id_and_account_id  (lms_id,account_id) UNIQUE
+#  index_skills_on_lms_id_and_account_id  (lms_id,account_id) UNIQUE WHERE (lms_id IS NOT NULL)
 #  index_skills_on_slug_and_account_id    (slug,account_id) UNIQUE
 #
 # Foreign Keys

@@ -19,7 +19,6 @@ RSpec.describe(
       end
       it 'enrolls a collaborator' do
         click_on 'Vos formations (1)'
-        first(:css, 'table > tbody').click
         find_button('Inscrire', match: :first).click
         check 'collaborator_ids[]', match: :first
         click_on 'Valider'

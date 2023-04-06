@@ -149,7 +149,7 @@ class Product < ApplicationRecord
   }
 
   after_save :reset_cache
-  
+
   def sessions
     case account.lms_type
     when 'rise_up'
@@ -161,7 +161,7 @@ class Product < ApplicationRecord
 
   # in three_sixty_learning we need a session to add the user
   def has_registrable_learning_item?
-    return product.available_sessions.present? if learning_item.sessionable? && learning_item.is_three_sixty_learning?
+    return available_sessions.present? if learning_item.sessionable? && learning_item.is_three_sixty_learning?
 
     learning_item.present?
   end

@@ -2,11 +2,12 @@ module LearningManagementSystems
   module RiseUp
     class FindOrCreateUserService < ApplicationService
       include RiseUpApiRescue
-      attr_accessor :user, :account
+      attr_accessor :user, :account, :groups
 
       def initialize(user:, groups:)
         self.account = user.account
         self.user = user
+        self.groups = groups
         super()
       end
 

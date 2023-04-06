@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_04_05_092444) do
+ActiveRecord::Schema[7.0].define(version: 2023_04_06_151220) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -175,6 +175,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_04_05_092444) do
     t.string "lms_source"
     t.jsonb "lms_data", default: "{}", null: false
     t.string "lms_id"
+    t.index ["account_id", "lms_id"], name: "index_categories_on_account_id_and_lms_id", unique: true, where: "(lms_id IS NOT NULL)"
     t.index ["account_id"], name: "index_categories_on_account_id"
     t.index ["slug", "account_id"], name: "index_categories_on_slug_and_account_id", unique: true
   end
@@ -770,7 +771,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_04_05_092444) do
     t.string "lms_source"
     t.index ["account_id"], name: "index_skills_on_account_id"
     t.index ["lms_data"], name: "index_skills_on_lms_data", using: :gin
-    t.index ["lms_id", "account_id"], name: "index_skills_on_lms_id_and_account_id", unique: true
+    t.index ["lms_id", "account_id"], name: "index_skills_on_lms_id_and_account_id", unique: true, where: "(lms_id IS NOT NULL)"
     t.index ["slug", "account_id"], name: "index_skills_on_slug_and_account_id", unique: true
   end
 

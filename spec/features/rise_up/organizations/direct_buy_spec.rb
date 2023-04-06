@@ -11,8 +11,8 @@ RSpec.describe(
   # first
   include_context 'direct_buy_context'
   context 'one time payment product' do
-    context 'when learning item is a program' do
-      let(:learning_item) { create(:program, :with_future_start_date_sessions, account:) }
+    context 'when learning item is a training' do
+      let(:learning_item) { create(:rise_up_training, :with_future_start_date_session_groups, account:) }
       context 'When a signed in organization_owner is buying a product' do
         it 'ends up on the stripe checkout page for the one time payment product' do
           click_on 'Former vos collaborateurs'
@@ -24,7 +24,7 @@ RSpec.describe(
       end
     end
     context 'when learning item is a group' do
-      let(:learning_item) { create(:group, account:) }
+      let(:learning_item) { create(:rise_up_group, account:) }
       context 'When a signed in organization_owner is buying a product' do
         it 'ends up on the stripe checkout page for the one time payment product' do
           click_on 'Former vos collaborateurs'

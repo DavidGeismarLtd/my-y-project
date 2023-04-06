@@ -1,5 +1,5 @@
 require 'rails_helper'
-require_relative 'shared_context'
+require_relative '../shared_context'
 
 RSpec.describe LearningManagementSystems::RegisterLearnerToLearningItemService do
   include_context 'lms_item_registration_shared_context'

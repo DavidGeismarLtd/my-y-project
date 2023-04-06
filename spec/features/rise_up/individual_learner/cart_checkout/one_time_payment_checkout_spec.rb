@@ -35,6 +35,38 @@ RSpec.describe(
             end
           end
         end
+        context 'with session groups in in session selectable mode' do
+          let(:sessions_selection_mode) { 'display_sessions_with_future_start_date' }
+          let(:learning_item) { create(:rise_up_training, :with_future_start_date_session_groups, account:) }
+          context 'When a signed in user is buying a product' do
+            it 'shows the sessions modal' do
+              click_on 'CHOISIR UNE SESSION'
+              expect(page).to have_content('Veuillez selectionner une session')
+            end
+            it 'shows the success message' do
+              click_on 'CHOISIR UNE SESSION'
+              click_on 'Ajouter au panier'
+              expect(page).to have_content('Formation 1 a bien été ajouté au panier')
+            end
+            it 'shows the product info on the cart recap page' do
+              click_on 'CHOISIR UNE SESSION'
+              click_on 'Ajouter au panier'
+              click_on 'Accéder au panier'
+              expect(page).to have_content('€20')
+              expect(page).to have_content('Formation 1')
+            end
+
+            it 'performs the checkout correctly' do
+              click_on 'CHOISIR UNE SESSION'
+              click_on 'Ajouter au panier'
+              click_on 'Accéder au panier'
+              click_on 'Payer'
+              expect(current_url).to match('checkout')
+              expect(page).to have_content('20,00 €')
+              expect(page).to have_content('Mon parcours de formation programmation')
+            end
+          end
+        end
       end
     end
   end
