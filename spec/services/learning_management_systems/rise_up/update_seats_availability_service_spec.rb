@@ -2,7 +2,7 @@
 
 require 'rails_helper'
 
-describe Sessions::UpdateSeatsAvailabilityService do
+describe LearningManagementSystems::RiseUp::UpdateSeatsAvailabilityService do
   let(:account) { create(:account, :with_global_config) }
   let(:program) { create(:program, account:) }
   let(:session) { create(:session, program:, account:) }
@@ -27,7 +27,7 @@ describe Sessions::UpdateSeatsAvailabilityService do
       allow(session).to receive(:learners_from_lms).and_return(
         learners_from_lms
       )
-      Sessions::UpdateSeatsAvailabilityService.call(session)
+      LearningManagementSystems::RiseUp::UpdateSeatsAvailabilityService.call(session)
     end
     context 'lms session has no user limit', :no_user_limit do
       let(:hasUserLimit) { false }
