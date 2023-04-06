@@ -1,7 +1,7 @@
 <%= render 'select_translation_locale' %>
 
 <% Mobility.with_locale(@translation_locale) do %>
-  <%= form_for([namespace, page.resource], html: { class: "form" }) do |f| %>
+  <%= form_for([namespace, page.resource], html: { class: "form", data: { controller: 'products' }}) do |f| %>
     <%= hidden_field_tag :translation_locale, @translation_locale %>
     <% if page.resource.errors.any? %>
       <div id="error_explanation">
@@ -22,7 +22,7 @@
     <% end %>
     <% page.attributes.each do |attribute| -%>
       <% if should_display_attribute?(attribute) %>
-        <div class="field-unit field-unit--<%= attribute.html_class %> field-unit--<%= requireness(attribute) %>">
+        <div data-products-target="<%= attribute.name %>" class="field-unit field-unit--<%= attribute.html_class %> field-unit--<%= requireness(attribute) %>">
           <%= render_field attribute, f: f %>
         </div>
       <% end %>
@@ -30,33 +30,10 @@
       <div class="form-actions">
         <%= f.submit %>
       </div>
-    <% end %>
+  <% end %>
 <% end %>
 <style media="screen">
   .hidden {
     display: none
   }
 </style>
-<script type="text/javascript">
-  // var checkoutModeSelect = document.getElementById('product_stripe_checkout_mode')
-  // var productCheckoutMode = checkoutModeSelect.value
-  // var showCheckoutModesFields = function(selectValue){
-  //   if (selectValue== 'payment') {
-  //     document.getElementById('product_price').closest('.field-unit').classList.remove('hidden')
-  //     document.getElementById('product_price_recurring_interval').closest('.field-unit').classList.add('hidden')
-  //   } else if (selectValue == 'subscription') {
-  //     document.getElementById('product_price').closest('.field-unit').classList.remove('hidden')
-  //     document.getElementById('product_price_recurring_interval').closest('.field-unit').classList.remove('hidden')
-  //   } else if (selectValue == 'free') {
-  //     document.getElementById('product_price_recurring_interval').closest('.field-unit').classList.add('hidden')
-  //     document.getElementById('product_price').closest('.field-unit').classList.add('hidden')
-  //   }
-  // }
-  // showCheckoutModesFields(productCheckoutMode)
-  // checkoutModeSelect.addEventListener('change', () => {
-  //   showCheckoutModesFields(event.target.value)
-  // })
-
-  var learningItemSelector = document.getElementById("product_learning_item_value");
-  learningItemSelector.addEventListener('change', console.log('change'))
-</script>

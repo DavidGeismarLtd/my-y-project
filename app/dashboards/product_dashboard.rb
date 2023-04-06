@@ -93,7 +93,7 @@ class ProductDashboard < Administrate::BaseDashboard
       display_attribute_if: lambda {
                               ActsAsTenant.current_tenant.lms_type_three_sixty_learning? || ActsAsTenant.current_tenant.lms_type_rise_up?
                             },
-      include_blank: true
+      include_blank: 'Not applicable'
     ),
     display_price_kind: ImprovedSelectField.with_options(
       collection: Product.present_display_price_kinds

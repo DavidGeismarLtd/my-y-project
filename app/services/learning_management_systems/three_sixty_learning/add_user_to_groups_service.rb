@@ -14,7 +14,7 @@ module LearningManagementSystems
         return if groups.blank?
 
         groups.each do |group|
-          lms_client.add_user_to_group(
+          account.lms_client.add_user_to_group(
             group._id,
             lms_email,
             {}

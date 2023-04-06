@@ -15,7 +15,7 @@
 #  price_recurring_interval         :string
 #  price_without_tax_cents          :integer          default(0)
 #  ranking_percentage               :integer
-#  sessions_selection_mode          :string           default("automatic_earliest_start_date_with_future_end_date")
+#  sessions_selection_mode          :string
 #  stripe_checkout_mode             :string           default("payment")
 #  stripe_payment_mode              :string           default("test")
 #  stripe_product_description       :string
@@ -73,6 +73,7 @@ class Product < ApplicationRecord
   monetize :price_cents, allow_nil: true
   monetize :price_without_tax_cents, allow_nil: true
 
+  validates :sessions_selection_mode, presence: true, if: :session_selection_mode_applicable?
   validates :price, numericality: { greater_than_or_equal_to: 0 }, if: :purchasable?
   validates :price_without_tax, numericality: { greater_than: 0 }, if: :purchasable?
   validates_numericality_of :duration_in_hours, greater_than_or_equal_to: 0, allow_blank: true
@@ -241,6 +242,15 @@ class Product < ApplicationRecord
 
   def purchasable?
     %w[payment subscription].include?(stripe_checkout_mode)
+  end
+
+  def session_selection_mode_applicable?
+    case account.lms_type?
+    when 'three_sixty_learning'
+      learning_item.sessionable?
+    else
+      false
+    end
   end
 
   # RAW SQL IF THIS DOESNT WORK

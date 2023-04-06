@@ -57,12 +57,12 @@ module IndividualLearners
         LearningManagementSystems::ThreeSixtyLearning::FindOrCreateUserService.call(
           user: learner,
           groups:,
-          locale:,
-          payment_transaction:
+          locale:
         )
       when 'rise_up'
         LearningManagementSystems::RiseUp::FindOrCreateUserService.call(
-          user: learner
+          user: learner,
+          groups:
         )
       end
     end

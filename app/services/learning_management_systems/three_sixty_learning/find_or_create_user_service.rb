@@ -1,9 +1,9 @@
 module LearningManagementSystems
   module ThreeSixtyLearning
     class FindOrCreateUserService < ApplicationService
-      attr_accessor :user, :groups, :locale, :payment_transaction, :account
+      attr_accessor :user, :groups, :locale, :account
 
-      def initialize(user:, locale:, groups: [], payment_transaction: nil)
+      def initialize(user:, locale:, groups: [])
         self.user = user
         self.account = user.account
         self.groups = groups
@@ -12,7 +12,6 @@ module LearningManagementSystems
       end
 
       def call
-        # threeSixtyLearning
         add_user_to_groups if user.lms_id && groups.present?
 
         return if user.lms_id

@@ -2,11 +2,12 @@ module LearningManagementSystems
   module RiseUp
     class CreateUserService < ApplicationService
       include RiseUpApiRescue
-      attr_accessor :user, :account
+      attr_accessor :user, :account, :groups
 
-      def initialize(user:)
+      def initialize(user:, groups:)
         self.account = user.account
         self.user = user
+        self.groups
         super()
       end
 
@@ -23,6 +24,7 @@ module LearningManagementSystems
         )
       end
 
+      # TODO: check how to add user to groups on create
       def rise_up_user
         @rise_up_user ||= handle_rise_up_expired_token(account) do
           account.lms_client.create_user(
