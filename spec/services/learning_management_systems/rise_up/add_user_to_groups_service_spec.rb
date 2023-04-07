@@ -1,55 +1,42 @@
-# require 'rails_helper'
-#
-# RSpec.describe LearningManagementSystems::RiseUp::AddUserToGroupsService do
-# TODO
-#   let(:account) do
-#     create(:account, :rise_up, :with_global_config)
-#   end
-#   let(:user) do
-#     create(:user, :customer, account:, lms_id:)
-#   end
-#   subject { described_class.call(user:) }
-#
-#   # describe '.call' do
-#   #   context 'when user has a lms_id set' do
-#   #     let(:lms_id) { "1234" }
-#   #
-#   #     it 'should return the user' do
-#   #       allow(account).to receive(:lms_client).and_return(
-#   #         double(
-#   #           users: double(show: { 'id' => 'random-id' })
-#   #         )
-#   #       )
-#   #       expect(subject).to eq(user)
-#   #     end
-#   #   end
-#   #
-#   #   context 'when user doesnt have a lms_id but is found by email' do
-#   #     let(:lms_id) { nil }
-#   #     before do
-#   #       allow(account).to receive(:lms_client).and_return(
-#   #         double(users: double(show: nil ))
-#   #       )
-#   #       allow(account).to receive(:lms_client).and_return(
-#   #         double(users: double(search: [{ 'id' => 'random-id'}]))
-#   #       )
-#   #     end
-#   #     it 'should update the user lms_id' do
-#   #       subject
-#   #       expect(user.reload.lms_id).to eq('random-id')
-#   #     end
-#   #     it 'should return the user' do
-#   #       expect(subject).to eq(user)
-#   #     end
-#   #   end
-#   #   context 'when user doesnt have a lms_id and is not found by email' do
-#   #     let(:lms_id) { nil }
-#   #     it 'should update the user lms_id' do
-#   #       allow(account).to receive(:lms_client).and_return(double(users: double(show: nil )))
-#   #       allow(account).to receive(:lms_client).and_return(double(users: double(search: nil)))
-#   #
-#   #       expect(subject).to eq(nil)
-#   #     end
-#   #   end
-#   # end
-# end
+require 'rails_helper'
+
+RSpec.describe LearningManagementSystems::RiseUp::AddUserToGroupsService do
+  let(:account) do
+    create(:account, :rise_up, :with_global_config)
+  end
+  let(:user) do
+    create(:user, :customer, account:, lms_id: 'user-1')
+  end
+  subject { described_class.call(user:, groups:) }
+
+  describe '.call' do
+    context 'with no groups' do
+      let(:groups) { [] }
+      it 'should return the nil' do
+        expect(subject).to eq(nil)
+      end
+    end
+
+    context 'with 1 group' do
+      let(:groups) do
+        [
+          create(:rise_up_group, lms_id: 'group-1', account:)
+        ]
+      end
+      before do
+        allow_any_instance_of(RiseUp::Client).to receive(:register_users_to_group)
+      end
+      it 'should rexevie register_users_to_group one time' do
+        expect_any_instance_of(RiseUp::Client).to receive(:register_users_to_group).once.with(
+          'group-1',
+          [
+            {
+              id: 'user-1'
+            }
+          ]
+        )
+        subject
+      end
+    end
+  end
+end

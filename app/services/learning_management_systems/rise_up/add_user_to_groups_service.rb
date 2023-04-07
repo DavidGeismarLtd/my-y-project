@@ -5,6 +5,7 @@ module LearningManagementSystems
 
       # returns user
       def initialize(user:, groups:)
+        self.user = user
         self.account = user.account
         self.groups = groups
         super()
@@ -18,7 +19,7 @@ module LearningManagementSystems
             group.lms_id,
             [
               {
-                id: user.id
+                id: user.lms_id
               }
             ]
           )
