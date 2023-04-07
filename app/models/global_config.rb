@@ -76,6 +76,7 @@ class GlobalConfig < ApplicationRecord
   def lms_client
     # cant memoize here because of rise up that needs
     # to reinstantiate the client if token expired
+    # Is there a better way to do this? @Benoit
     set_lms_client
   end
 

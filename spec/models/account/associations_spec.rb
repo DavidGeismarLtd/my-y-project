@@ -40,7 +40,7 @@ RSpec.describe Account, type: :model do
     it { should have_many(:three_sixty_learning_courses).dependent(:destroy) }
     it { should have_many(:three_sixty_learning_group_items).dependent(:destroy) }
     it { should have_many(:three_sixty_learning_sessions).dependent(:destroy) }
-    it { should have_many(:three_sixty_learning_skills).dependent(:destroy) }
+    it { should have_many(:skills).dependent(:destroy) }
     it { should have_many(:three_sixty_learning_custom_fields).dependent(:destroy) }
     it { should have_many(:three_sixty_learning_groups).dependent(:destroy) }
     it { should have_many(:moodle_courses).dependent(:destroy) }

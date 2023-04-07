@@ -91,8 +91,7 @@ RSpec.describe Organizations::CreateAndRegisterCollaboratorToLearningItemService
     let(:lms_type) { 'rise_up' }
     it 'calls RiseUp::FindOrCreateUserServices' do
       expect(LearningManagementSystems::RiseUp::FindOrCreateUserService).to receive(:call).with({
-                                                                                                  user: collaborator,
-                                                                                                  groups: []
+                                                                                                  user: collaborator
                                                                                                 }).and_return(nil)
       subject
     end
