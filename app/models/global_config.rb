@@ -99,26 +99,7 @@ class GlobalConfig < ApplicationRecord
   private
 
   def set_lms_client
-    case account.lms_type
-    when 'moodle'
-      three_sixty_learning_client
-    when 'three_sixty_learning'
-      moodle_client
-    when 'rise_up'
-      rise_up_client
-    end
-  end
-
-  def rise_up_client
-    LearningManagementSystems::RiseUp::ClientService.call(global_config: self)
-  end
-
-  def three_sixty_learning_client
-    LearningManagementSystems::Moodle::ClientService.call(global_config: self)
-  end
-
-  def moodle_client
-    LearningManagementSystems::ThreeSixtyLearning::ClientService.call(global_config: self)
+    LmsType.namespace_for(account.lms_type)::ClientService.call(global_config: self)
   end
 
   def check_record

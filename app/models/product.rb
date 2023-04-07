@@ -226,12 +226,7 @@ class Product < ApplicationRecord
   def available_sessions
     return [] unless learning_item.sessionable?
 
-    case account.lms_type
-    when 'three_sixty_learning'
-      LearningManagementSystems::ThreeSixtyLearning::FetchAvailableSessionsForProduct.call(product: self)
-    when 'rise_up'
-      LearningManagementSystems::RiseUp::FetchAvailableSessionsForProduct.call(product: self)
-    end
+    LmsType.namespace_for(account.lms_type)::FetchAvailableSessionsForProduct.call(product: self)
   end
 
   def should_display_sessions_selector?

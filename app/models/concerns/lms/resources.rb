@@ -10,14 +10,7 @@ module Lms
     end
 
     def synchronise_remote_resources!
-      case lms_type
-      when 'moodle'
-        LearningManagementSystems::Moodle::SyncService.call(account: self)
-      when 'three_sixty_learning'
-        LearningManagementSystems::ThreeSixtyLearning::SyncService.call(account: self)
-      when 'rise_up'
-        LearningManagementSystems::RiseUp::SyncService.call(account: self)
-      end
+      LmsType.namespace_for(account.lms_type)::SyncService.call(account: self)
     end
   end
 end

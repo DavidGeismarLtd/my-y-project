@@ -5,17 +5,7 @@ module Sessions
 
     def perform(product_id, account_id)
       account = Account.find(account_id)
-      case account.lms_type
-      when 'three_sixty_learning'
-        LearningManagementSystems::ThreeSixtyLearning::UpdateSessionsAvailabilityService.call(
-          product_id
-        )
-        # TODO
-      when 'rise_up'
-        LearningManagementSystems::RiseUp::UpdateSessionsAvailabilityService.call(
-          product_id
-        )
-      end
+      LmsType.namespace_for(account.lms_type)::UpdateSessionsAvailabilityService.call(product_id)
     end
   end
 end
