@@ -30,7 +30,12 @@ class OrganizationDashboard < Administrate::BaseDashboard
     enable_collaborator_upload: Field::Boolean,
     collaborators: Field::HasMany,
     group_items: Field::HasMany,
-    groups: Field::HasMany,
+    rise_up_groups: Field::HasMany.with_options(display_attribute_if: lambda {
+                                                                        ActsAsTenant.current_tenant.lms_type_rise_up?
+                                                                      }),
+    three_sixty_learning_groups: Field::HasMany.with_options(display_attribute_if: lambda {
+                                                                                     ActsAsTenant.current_tenant.lms_type_three_sixty_learning?
+                                                                                   }),
     payment_transactions: Field::HasMany,
     registrations: Field::HasMany,
     management_mode: ImprovedSelectField.with_options(
@@ -84,7 +89,8 @@ class OrganizationDashboard < Administrate::BaseDashboard
     allow_buy_budget
     enable_collaborator_upload
     create_collaborator_on_lms_from_import
-    groups
+    rise_up_groups
+    three_sixty_learning_groups
   ].freeze
 
   # COLLECTION_FILTERS

@@ -21,9 +21,11 @@
       </div>
     <% end %>
     <% page.attributes.each do |attribute| -%>
-      <div class="field-unit field-unit--<%= attribute.html_class %> field-unit--<%= requireness(attribute) %>">
-        <%= render_field attribute, f: f %>
-      </div>
+      <% if should_display_attribute?(attribute) %>
+        <div class="field-unit field-unit--<%= attribute.html_class %> field-unit--<%= requireness(attribute) %>">
+          <%= render_field attribute, f: f %>
+        </div>
+      <% end %>
     <% end %>
       <div class="field-unit field-unit--boolean field-unit--optional">
         <div class="field-unit__label">
