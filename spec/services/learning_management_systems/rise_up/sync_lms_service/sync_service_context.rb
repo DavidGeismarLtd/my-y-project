@@ -73,6 +73,17 @@ RSpec.shared_context 'sync_rise_up_shared', shared_context: :metadata do
     ]
   end
 
+  let(:rise_up_training_categories) do
+    [
+      RiseUp::ApiResource::TrainingCategory.new(
+        id: 39_810,
+        name: 'Gestion de la plateforme',
+        description: nil,
+        creationdate: '2019-06-21 17:09:18',
+        modificationdate: '2019-06-21 17:09:18'
+      )
+    ]
+  end
   let(:rise_up_groups) do
     [
       RiseUp::ApiResource::Group.new(
@@ -125,6 +136,7 @@ RSpec.shared_context 'sync_rise_up_shared', shared_context: :metadata do
 
   def setup_lms_calls_mocks
     {
+      retrieve_categories: rise_up_training_categories,
       retrieve_skills: rise_up_skills,
       retrieve_trainings: rise_up_trainings,
       retrieve_groups: rise_up_groups,

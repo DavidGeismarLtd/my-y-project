@@ -1,9 +1,10 @@
 require 'rails_helper'
 
+# TODO: remove user from groups for moodle and rise_up
 RSpec.describe RevokeRegistrationService do
   describe '.call' do
     let(:account) do
-      create(:account, :with_global_config, :with_fr_language, :with_shop)
+      create(:account, :with_global_config, :with_fr_language, :with_shop, lms_type:)
     end
     let(:stripe_event) { create(:stripe_event, account:) }
     let(:stripe_cancel_event) do
@@ -39,67 +40,161 @@ RSpec.describe RevokeRegistrationService do
       I18n.locale = :fr
       allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
     end
-    context 'learning_item is a group' do
-      let(:learning_item) do
-        create(:group, account:)
+    context 'three_sixty_learning' do
+      let(:lms_type) { 'three_sixty_learning' }
+      context 'learning_item is a group' do
+        let(:learning_item) do
+          create(:group, account:)
+        end
+        let(:learning_item_type) { 'ThreeSixtyLearning::Group' }
+        before do
+          allow_any_instance_of(Learning360::Client).to receive(:remove_user_from_group).and_return(nil)
+        end
+        it 'revoke access to the group' do
+          expect_any_instance_of(Registration).to receive(:revoke_access!).and_return(nil)
+          registration
+          described_class.call(
+            'subscription_id',
+            stripe_cancel_event.id
+          )
+        end
+        it 'should update the registration' do
+          registration
+          described_class.call(
+            'subscription_id',
+            stripe_cancel_event.id
+          )
+          registration.reload
+          expect(registration.stripe_revokation_event_id).to eq stripe_cancel_event.id
+          expect(registration.access_status).to eq('revoked')
+          expect(registration.revoked_at).to be_truthy
+        end
       end
-      let(:learning_item_type) { 'ThreeSixtyLearning::Group' }
-      before do
-        allow_any_instance_of(Learning360::Client).to receive(:remove_user_from_group).and_return(nil)
-      end
-      it 'revoke access to the group' do
-        expect_any_instance_of(Registration).to receive(:revoke_access!).and_return(nil)
-        registration
-        described_class.call(
-          'subscription_id',
-          stripe_cancel_event.id
-        )
-      end
-      it 'should update the registration' do
-        registration
-        described_class.call(
-          'subscription_id',
-          stripe_cancel_event.id
-        )
-        registration.reload
-        expect(registration.stripe_revokation_event_id).to eq stripe_cancel_event.id
-        expect(registration.access_status).to eq('revoked')
-        expect(registration.revoked_at).to be_truthy
+
+      context 'learning item is a session' do
+        let(:author) do
+          create(:author, account:)
+        end
+        let(:program) do
+          create(:program, account:, author:)
+        end
+        let(:learning_item) do
+          create(:session, account:, program:)
+        end
+        let(:learning_item_type) { 'ThreeSixtyLearning::Session' }
+        before do
+          allow_any_instance_of(Learning360::Client).to receive(:remove_user_from_session).and_return(nil)
+        end
+        it 'revoke access to the session' do
+          expect_any_instance_of(Registration).to receive(:revoke_access!).and_return(nil)
+          registration
+          described_class.call(
+            'subscription_id',
+            stripe_cancel_event.id
+          )
+        end
+        it 'should update the registration' do
+          registration
+          described_class.call(
+            'subscription_id',
+            stripe_cancel_event.id
+          )
+          registration.reload
+          expect(registration.stripe_revokation_event_id).to eq stripe_cancel_event.id
+          expect(registration.access_status).to eq('revoked')
+          expect(registration.revoked_at).to be_truthy
+        end
       end
     end
 
-    context 'learning item is a session' do
-      let(:author) do
-        create(:author, account:)
+    context 'rise_up' do
+      let(:lms_type) { 'rise_up' }
+
+      context 'learning_item is a rise_up group' do
+        let(:learning_item) do
+          create(:rise_up_group, account:)
+        end
+        let(:learning_item_type) { 'RiseUp::Group' }
+        before do
+          allow_any_instance_of(RiseUp::Client).to receive(:remove_user_from_rise_up_group).and_return(nil)
+        end
+        it 'revoke access to the group' do
+          expect_any_instance_of(Registration).to receive(:revoke_access!).and_return(nil)
+          registration
+          described_class.call(
+            'subscription_id',
+            stripe_cancel_event.id
+          )
+        end
+        it 'should update the registration' do
+          registration
+          described_class.call(
+            'subscription_id',
+            stripe_cancel_event.id
+          )
+          registration.reload
+          expect(registration.stripe_revokation_event_id).to eq stripe_cancel_event.id
+          expect(registration.access_status).to eq('revoked')
+          expect(registration.revoked_at).to be_truthy
+        end
       end
-      let(:program) do
-        create(:program, account:, author:)
+
+      context 'learning item is a training' do
+        let(:rise_up_training) do
+          create(:rise_up_training, account:)
+        end
+        let(:learning_item_type) { 'RiseUp::Training' }
+        before do
+          allow_any_instance_of(RiseUp::Client).to receive(:remove_user_from_rise_up_training).and_return(nil)
+        end
+        it 'revoke access to the session' do
+          expect_any_instance_of(Registration).to receive(:revoke_access!).and_return(nil)
+          registration
+          described_class.call(
+            'subscription_id',
+            stripe_cancel_event.id
+          )
+        end
+        it 'should update the registration' do
+          registration
+          described_class.call(
+            'subscription_id',
+            stripe_cancel_event.id
+          )
+          registration.reload
+          expect(registration.stripe_revokation_event_id).to eq stripe_cancel_event.id
+          expect(registration.access_status).to eq('revoked')
+          expect(registration.revoked_at).to be_truthy
+        end
       end
-      let(:learning_item) do
-        create(:session, account:, program:)
-      end
-      let(:learning_item_type) { 'ThreeSixtyLearning::Session' }
-      before do
-        allow_any_instance_of(Learning360::Client).to receive(:remove_user_from_session).and_return(nil)
-      end
-      it 'revoke access to the session' do
-        expect_any_instance_of(Registration).to receive(:revoke_access!).and_return(nil)
-        registration
-        described_class.call(
-          'subscription_id',
-          stripe_cancel_event.id
-        )
-      end
-      it 'should update the registration' do
-        registration
-        described_class.call(
-          'subscription_id',
-          stripe_cancel_event.id
-        )
-        registration.reload
-        expect(registration.stripe_revokation_event_id).to eq stripe_cancel_event.id
-        expect(registration.access_status).to eq('revoked')
-        expect(registration.revoked_at).to be_truthy
+
+      context 'learning item is a session_group' do
+        let(:rise_up_session_group) do
+          create(:rise_up_session_group, account:)
+        end
+        let(:learning_item_type) { 'RiseUp::Training' }
+        before do
+          allow_any_instance_of(RiseUp::Client).to receive(:remove_user_from_rise_up_session_group).and_return(nil)
+        end
+        it 'revoke access to the session' do
+          expect_any_instance_of(Registration).to receive(:revoke_access!).and_return(nil)
+          registration
+          described_class.call(
+            'subscription_id',
+            stripe_cancel_event.id
+          )
+        end
+        it 'should update the registration' do
+          registration
+          described_class.call(
+            'subscription_id',
+            stripe_cancel_event.id
+          )
+          registration.reload
+          expect(registration.stripe_revokation_event_id).to eq stripe_cancel_event.id
+          expect(registration.access_status).to eq('revoked')
+          expect(registration.revoked_at).to be_truthy
+        end
       end
     end
   end

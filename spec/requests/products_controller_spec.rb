@@ -11,6 +11,7 @@ RSpec.describe ProductsController, type: :request do
   let(:learning_item) do
     create(
       :program,
+      :with_future_start_date_sessions,
       account:,
       author:
     )
@@ -55,10 +56,11 @@ RSpec.describe ProductsController, type: :request do
         expect(response.body).to include('Prérequis')
       end
     end
-    context 'when product learning_item is a sessionable' do
+    context 'when product learning_item has available sessions' do
       it 'launches the Sessions::UpdateSessionsAvailabilityJob' do
         expect(Sessions::UpdateSessionsAvailabilityJob).to receive(:perform_later).with(
-          learning_item.id
+          learning_item.id,
+          account.id
         )
         get(fr_product_url)
       end

@@ -66,7 +66,6 @@ describe 'products/show.html.erb' do
     end
 
     context 'product published, with a group' do
-      let(:sessions_selection_mode) { nil }
       it 'renders the right ctas and text' do
         expect(rendered).to have_text('Acheter dès maintenant')
         expect(rendered).to have_text('Ajouter au panier')

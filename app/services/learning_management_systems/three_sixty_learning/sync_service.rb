@@ -7,7 +7,7 @@ module LearningManagementSystems
       attr_accessor :account
 
       PROCESSABLE_REMOTE_ITEMS_LIMIT = {
-        three_sixty_learning_skills: 400,
+        skills: 400,
         three_sixty_learning_groups: 400,
         three_sixty_learning_courses: 1800,
         three_sixty_learning_programs: 400,
@@ -82,7 +82,8 @@ module LearningManagementSystems
         def remote_data
           return items if items
 
-          self.items = lms_client.send("retrieve_#{plural_resource_name}".gsub!('_three_sixty_learning', ''))
+          self.items = lms_client.send("retrieve_#{plural_resource_name}".gsub('_three_sixty_learning', ''))
+
           raise_limit_reached! if items.count > PROCESSABLE_REMOTE_ITEMS_LIMIT[resource_sym]
           items
         end

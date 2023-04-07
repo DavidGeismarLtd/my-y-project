@@ -38,5 +38,35 @@ RSpec.describe LearningManagementSystems::RiseUp::AddUserToGroupsService do
         subject
       end
     end
+    context 'with 2 group' do
+      let(:groups) do
+        [
+          create(:rise_up_group, lms_id: 'group-1', account:),
+          create(:rise_up_group, lms_id: 'group-2', account:)
+        ]
+      end
+      before do
+        allow_any_instance_of(RiseUp::Client).to receive(:register_users_to_group)
+      end
+      it 'should rexevie register_users_to_group two times' do
+        allow_any_instance_of(RiseUp::Client).to receive(:register_users_to_group).with(
+          'group-1',
+          [
+            {
+              id: 'user-1'
+            }
+          ]
+        )
+        allow_any_instance_of(RiseUp::Client).to receive(:register_users_to_group).with(
+          'group-2',
+          [
+            {
+              id: 'user-1'
+            }
+          ]
+        )
+        subject
+      end
+    end
   end
 end

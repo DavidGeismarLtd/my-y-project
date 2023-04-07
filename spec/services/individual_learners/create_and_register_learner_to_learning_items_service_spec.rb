@@ -56,7 +56,7 @@ RSpec.describe IndividualLearners::CreateAndRegisterLearnerToLearningItemsServic
 
   def mock_find_group_automation_service
     allow(FindGroupAutomationsService).to receive(:call).with(
-      [product]
+      [product], account
     ).and_return([])
   end
 
@@ -72,15 +72,19 @@ RSpec.describe IndividualLearners::CreateAndRegisterLearnerToLearningItemsServic
     case account.lms_type
     when 'three_sixty_learning'
       allow(LearningManagementSystems::ThreeSixtyLearning::FindOrCreateUserService).to receive(:call).with({
-                                                                                                             payment_transaction:,
                                                                                                              user: learner,
                                                                                                              locale: 'fr',
                                                                                                              groups: []
                                                                                                            }).and_return(nil)
     when 'moodle'
-      allow(LearningManagementSystems::ThreeSixtyLearning::FindOrCreateUserService).to receive(:call).with({
-                                                                                                             user: learner
-                                                                                                           }).and_return(nil)
+      allow(LearningManagementSystems::Moodle::FindOrCreateUserService).to receive(:call).with({
+                                                                                                 user: learner
+                                                                                               }).and_return(nil)
+    when 'rise_up'
+      allow(LearningManagementSystems::RiseUp::FindOrCreateUserService).to receive(:call).with({
+                                                                                                 user: learner,
+                                                                                                 groups: []
+                                                                                               }).and_return(nil)
     end
   end
 
@@ -101,10 +105,20 @@ RSpec.describe IndividualLearners::CreateAndRegisterLearnerToLearningItemsServic
   end
 
   context 'with a 360Learning account' do
+    let(:lms_type) { 'rise_up' }
+    it 'calls ThreeSixtyLearning::FindOrCreateUserService' do
+      expect(LearningManagementSystems::RiseUp::FindOrCreateUserService).to receive(:call).with({
+                                                                                                  user: learner,
+                                                                                                  groups: []
+                                                                                                }).and_return(nil)
+      subject
+    end
+  end
+
+  context 'with a 360Learning account' do
     let(:lms_type) { 'three_sixty_learning' }
     it 'calls ThreeSixtyLearning::FindOrCreateUserService' do
       expect(LearningManagementSystems::ThreeSixtyLearning::FindOrCreateUserService).to receive(:call).with({
-                                                                                                              payment_transaction:,
                                                                                                               user: learner,
                                                                                                               locale: 'fr',
                                                                                                               groups: []

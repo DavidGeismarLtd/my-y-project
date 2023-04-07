@@ -22,6 +22,7 @@
 #  fk_rails_...  (account_id => accounts.id)
 #
 class Category < ApplicationRecord
+  include Lms::RiseUp::Category
   extend FriendlyId
   include Tenantable
   translates :name, type: :string, ransack: false

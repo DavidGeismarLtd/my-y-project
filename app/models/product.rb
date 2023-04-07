@@ -245,7 +245,7 @@ class Product < ApplicationRecord
   end
 
   def session_selection_mode_applicable?
-    case account.lms_type?
+    case account.lms_type
     when 'three_sixty_learning'
       learning_item.sessionable?
     else

@@ -4,7 +4,7 @@ module LearningManagementSystems
       include RiseUpApiRescue
       attr_accessor :user, :account, :groups
 
-      def initialize(user:, groups:)
+      def initialize(user:, groups: [])
         self.account = user.account
         self.user = user
         self.groups = groups

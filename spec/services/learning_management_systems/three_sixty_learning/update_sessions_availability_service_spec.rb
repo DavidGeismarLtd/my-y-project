@@ -3,13 +3,15 @@ require 'rails_helper'
 RSpec.describe LearningManagementSystems::ThreeSixtyLearning::UpdateSessionsAvailabilityService do
   describe '.call' do
     let(:account) { create(:account, :with_global_config, lms_type: 'three_sixty_learning') }
+    let(:program) { create(:program, :with_future_start_date_sessions, account:) }
+    let(:product) { create(:product, account:, session_selection_mode: 'display_sessions_with_future_start_date') }
 
     let(:subject) do
-      described_class.call(account:, product:)
+      described_class.call(product.id)
     end
 
     it 'should call UpdateSeatsAvailabilityService n times with each sessions' do
-      expect(UpdateSeatsAvailabilityService).to receive(:call).exactly(3).times
+      expect(LearningManagementSystems::ThreeSixtyLearning::UpdateSeatsAvailabilityService).to receive(:call).exactly(3).times
     end
   end
 end

@@ -173,7 +173,25 @@ class Registration < ApplicationRecord
       remove_user_from_group
     when 'ThreeSixtyLearning::Session'
       remove_user_from_session
+    when 'RiseUp::Training'
+      remove_user_from_rise_up_training
+    when 'RiseUp::Group'
+      remove_user_from_rise_up_group
+    when 'RiseUp::SessionGroup'
+      remove_user_from_rise_up_session_group
     end
+  end
+
+  def remove_user_from_rise_up_session_group
+    raise 'Not implemented'
+  end
+
+  def remove_user_from_rise_up_group
+    raise 'Not implemented'
+  end
+
+  def remove_user_from_rise_up_training
+    raise 'Not implemented'
   end
 
   def remove_user_from_group

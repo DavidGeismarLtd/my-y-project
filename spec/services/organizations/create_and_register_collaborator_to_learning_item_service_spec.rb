@@ -53,15 +53,20 @@ RSpec.describe Organizations::CreateAndRegisterCollaboratorToLearningItemService
   def mock_lms_user_registration_service
     case account.lms_type
     when 'three_sixty_learning'
-      allow(LearningManagementSystems::ThreeSixtyLearning::CreateUserService).to receive(:call).with({
-                                                                                                       user: collaborator,
-                                                                                                       locale: 'fr',
-                                                                                                       groups: []
-                                                                                                     }).and_return(nil)
+      allow(LearningManagementSystems::ThreeSixtyLearning::FindOrCreateUserService).to receive(:call).with({
+                                                                                                             user: collaborator,
+                                                                                                             locale: 'fr',
+                                                                                                             groups: []
+                                                                                                           }).and_return(nil)
     when 'moodle'
-      allow(LearningManagementSystems::Moodle::CreateUserService).to receive(:call).with({
-                                                                                           user: collaborator
-                                                                                         }).and_return(nil)
+      allow(LearningManagementSystems::Moodle::FindOrCreateUserService).to receive(:call).with({
+                                                                                                 user: collaborator
+                                                                                               }).and_return(nil)
+    when 'rise_up'
+      allow(LearningManagementSystems::RiseUp::FindOrCreateUserService).to receive(:call).with({
+                                                                                                 user: collaborator,
+                                                                                                 groups: []
+                                                                                               }).and_return(nil)
     end
   end
 
@@ -72,22 +77,33 @@ RSpec.describe Organizations::CreateAndRegisterCollaboratorToLearningItemService
   end
   context 'with 360learning account' do
     let(:lms_type) { 'three_sixty_learning' }
-    it 'calls LmsUserCreationService' do
-      expect(LearningManagementSystems::ThreeSixtyLearning::CreateUserService).to receive(:call).with({
-                                                                                                        user: collaborator,
-                                                                                                        locale: 'fr',
-                                                                                                        groups: []
-                                                                                                      }).and_return(nil)
+    it 'calls ThreeSixtyLearning::FindOrCreateUserService' do
+      expect(LearningManagementSystems::ThreeSixtyLearning::FindOrCreateUserService).to receive(:call).with({
+                                                                                                              user: collaborator,
+                                                                                                              locale: 'fr',
+                                                                                                              groups: []
+                                                                                                            }).and_return(nil)
+      subject
+    end
+  end
+
+  context 'with rise_up account' do
+    let(:lms_type) { 'rise_up' }
+    it 'calls RiseUp::FindOrCreateUserServices' do
+      expect(LearningManagementSystems::RiseUp::FindOrCreateUserService).to receive(:call).with({
+                                                                                                  user: collaborator,
+                                                                                                  groups: []
+                                                                                                }).and_return(nil)
       subject
     end
   end
 
   context 'with moodle account' do
     let(:lms_type) { 'moodle' }
-    it 'calls LmsUserCreationService' do
-      expect(LearningManagementSystems::Moodle::CreateUserService).to receive(:call).with({
-                                                                                            user: collaborator
-                                                                                          }).and_return(nil)
+    it 'calls Moodle::FindOrCreateUserServices' do
+      expect(LearningManagementSystems::Moodle::FindOrCreateUserService).to receive(:call).with({
+                                                                                                  user: collaborator
+                                                                                                }).and_return(nil)
       subject
     end
   end
