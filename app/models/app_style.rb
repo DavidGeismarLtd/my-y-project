@@ -52,8 +52,13 @@ class AppStyle < ApplicationRecord
     less_than: 2.megabytes,
     message: I18n.t('activerecord.errors.models.file_size_to_big')
   }
+  after_save :reset_cache
 
   private
+
+  def reset_cache
+    Rails.cache.delete_matched(".*accounts/#{account_id}.*views.*")
+  end
 
   def check_record
     logger.debug "set_account account: #{account_id}"
