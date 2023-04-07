@@ -33,13 +33,13 @@ module SessionSupport
       <<~SHORT_YUNOO_TITLE
         #{I18n.t("activerecord.models.#{self.class.to_s.underscore}.one")} \
         - #{sessionable.lms_name.truncate(50)} - #{lms_name.truncate(50)} \
-        - #{dates_presenter}
+        #{dates_presenter}
       SHORT_YUNOO_TITLE
     else
       <<~SHORT_YUNOO_TITLE
         #{I18n.t("activerecord.models.#{self.class.to_s.underscore}.one")} \
         - #{lms_name.truncate(50)} \
-        - #{dates_presenter}
+        #{dates_presenter}
       SHORT_YUNOO_TITLE
     end
   end

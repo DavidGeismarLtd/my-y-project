@@ -4,7 +4,10 @@ RSpec.describe LearningManagementSystems::RiseUp::UpdateSessionsAvailabilityServ
   describe '.call' do
     let(:account) { create(:account, :with_global_config, lms_type: 'rise_up') }
     let(:rise_up_training) { create(:rise_up_training, :with_future_start_date_session_groups, account:) }
-    let(:product) { create(:product, account:, sessions_selection_mode: 'display_sessions_with_future_start_date') }
+    let(:product) do
+      create(:product, account:, learning_item: rise_up_training,
+                       sessions_selection_mode: 'display_sessions_with_future_start_date')
+    end
 
     let(:subject) do
       described_class.call(product.id)
