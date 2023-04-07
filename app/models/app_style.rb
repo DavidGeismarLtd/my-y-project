@@ -57,7 +57,7 @@ class AppStyle < ApplicationRecord
   private
 
   def reset_cache
-    Rails.cache.delete_matched(".*accounts/#{account_id}.*views.*")
+    Rails.cache.delete_matched("*views**accounts/#{account_id}")
   end
 
   def check_record
