@@ -4,7 +4,10 @@ RSpec.describe LearningManagementSystems::ThreeSixtyLearning::UpdateSessionsAvai
   describe '.call' do
     let(:account) { create(:account, :with_global_config, lms_type: 'three_sixty_learning') }
     let(:program) { create(:program, :with_future_start_date_sessions, account:) }
-    let(:product) { create(:product, account:, sessions_selection_mode: 'display_sessions_with_future_start_date') }
+    let(:product) do
+      create(:product, account:, learning_item: program,
+                       sessions_selection_mode: 'display_sessions_with_future_start_date')
+    end
 
     let(:subject) do
       described_class.call(product.id)
