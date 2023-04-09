@@ -73,7 +73,7 @@ module LearningManagementSystems
           resource_name
             .classify
             .constantize
-            .create_or_update_from_360(
+            .upsert_from_360(
               lms_resource,
               account.id
             )

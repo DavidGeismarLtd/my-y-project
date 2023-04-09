@@ -13,31 +13,17 @@ module Lms
       end
 
       class_methods do
-        def create_or_update_from_360(lms_course, account_id)
-          find_by_lms_id_and_upsert(
-            lms_course._id,
+        def upsert_from_360(lms_course, account_id)
+          base_attributes = {
             lms_data: lms_course,
-            account_id:
-          )
-        end
-
-        def find_by_lms_id_and_upsert(lms_id, attributes = {})
-          course = find_by(
-            lms_id:,
-            account_id: attributes[:account_id]
-          )
-          unless course
-            return create!(
-              attributes.merge(
-                yunoo_title: attributes[:lms_data].name,
-                account_id: attributes[:account_id],
-                lms_id:
-              )
-            )
+            lms_id: lms_course._id
+          }
+          existing_course = find_by(lms_id: lms_course._id, account_id:)
+          if existing_course
+            existing_course.update!(base_atttributes)
+          else
+            create(base_attributes.merge(yunoo_title: lms_course.name))
           end
-
-          course.update!(attributes)
-          course
         end
       end
     end

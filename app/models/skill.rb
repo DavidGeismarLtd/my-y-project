@@ -56,23 +56,6 @@ class Skill < ApplicationRecord
   after_save :touch_products
   after_save :reset_cache
 
-  def self.find_by_lms_id_and_upsert(lms_id, attributes = {})
-    skill = find_by(
-      lms_id:,
-      account_id: attributes[:account_id]
-    )
-    if skill
-      skill.skip_yunoo_name_validation = true
-      skill.update!(attributes.except(:yunoo_name))
-      skill
-      # we only update yunoo_name on create
-    else
-      create(
-        attributes.merge(lms_id:)
-      )
-    end
-  end
-
   private
 
   def touch_products

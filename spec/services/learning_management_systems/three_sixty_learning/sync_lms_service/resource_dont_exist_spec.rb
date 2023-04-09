@@ -33,11 +33,5 @@ describe SyncLmsService do
     it 'creates the groups' do
       expect(ThreeSixtyLearning::Group.first.lms_data['_id']).to eq '5f760c123b0aa8974e155335'
     end
-
-    it 'associates the group with the right Program' do
-      pending 'not sure this logic is still implemented'
-      group_program = ThreeSixtyLearning::Group.first.program
-      expect(group_program.lms_data['_id']).to eq '5f58f89755fcd368997fbcf9'
-    end
   end
 end

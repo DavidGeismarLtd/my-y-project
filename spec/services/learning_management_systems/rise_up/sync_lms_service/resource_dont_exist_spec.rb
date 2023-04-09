@@ -25,7 +25,7 @@ describe SyncLmsService do
     # it 'associates a skill to a learning item' do
     # end
 
-    it 'associates modules to programs' do
+    it 'associates modules to trainings' do
     end
 
     # it 'creates an author' do

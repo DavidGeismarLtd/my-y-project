@@ -10,7 +10,7 @@ module Lms
     end
 
     def synchronise_remote_resources!
-      LmsType.namespace_for(account.lms_type)::SyncService.call(account: self)
+      LmsType.namespace_for(lms_type)::SyncService.call(account: self)
     end
   end
 end

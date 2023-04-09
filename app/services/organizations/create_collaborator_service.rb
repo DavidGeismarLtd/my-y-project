@@ -86,12 +86,20 @@ module Organizations
     end
 
     def create_user_custom_fields_on_lms
-      LearningManagementSystems::ThreeSixtyLearning::AddCustomFieldsToUser.call(
-        user: collaborator,
-        attributes: {
-          values: valid_custom_fields_lms_params
-        }
-      )
+      case account.lms_type
+      when 'three_sixty_learning'
+        LearningManagementSystems::ThreeSixtyLearning::AddCustomFieldsToUser.call(
+          user: collaborator,
+          attributes: {
+            values: valid_custom_fields_lms_params
+          }
+        )
+      when 'rise_up'
+        LearningManagementSystems::ThreeSixtyLearning::AddCustomFieldsToUser.call(
+          user: collaborator,
+          custom_fields: custom_fields_for_rise_up
+        )
+      end
     end
 
     def collaborator

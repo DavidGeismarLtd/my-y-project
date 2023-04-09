@@ -6,14 +6,17 @@ module Lms
     module Category
       extend ActiveSupport::Concern
       class_methods do
-        def create_or_update_from_rise_up(lms_category, account_id)
-          find_by_lms_id_and_upsert(
-            lms_category.id,
-            lms_data: lms_category,
+        def upsert_from_rise_up(lms_category, account_id)
+          category = find_by(lms_id:, account_id:)
+          base_attributes = {
+            lms_id: lms_category.id,
             account_id:,
-            name: lms_category.name,
             lms_source: 'rise_up'
-          )
+          }
+          return new(base_attributes.merge(name: lms_category.name)).save(validate: false) unless category
+
+          category.assign_attributes(base_attributes)
+          category.save(validate: false)
         end
       end
     end

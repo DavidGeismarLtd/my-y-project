@@ -30,24 +30,15 @@ module Lms
           end
         end
 
-        def create_or_update_from_360(lms_group, account_id)
-          find_by_lms_id_and_upsert(
-            lms_group._id,
-            lms_data: lms_group,
-            lms_id: lms_group._id,
-            account_id:
+        def upsert_from_360(lms_group, account_id)
+          upsert(
+            {
+              lms_id: lms_group._id,
+              lms_data: lms_group,
+              account_id:
+            },
+            unique_by: %i[lms_id account_id]
           )
-        end
-
-        def find_by_lms_id_and_upsert(lms_id, attributes = {})
-          group = find_by(
-            lms_id:,
-            account_id: attributes[:account_id]
-          )
-          return create!(attributes) unless group
-
-          group.update!(attributes)
-          group
         end
       end
     end

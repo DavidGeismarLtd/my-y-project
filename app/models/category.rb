@@ -83,18 +83,4 @@ class Category < ApplicationRecord
     Rails.cache.delete_matched("*accounts/#{account_id}/*/categories")
     Rails.cache.delete_matched("#{account_id}/*filter_product/all")
   end
-
-  def self.find_by_lms_id_and_upsert(lms_id, attributes = {})
-    category = find_by(
-      lms_id:,
-      account_id: attributes[:account_id]
-    )
-    unless category
-      # we only update yunoo_name on create
-      return new(attributes.merge(lms_id:)).save(validate: false)
-    end
-
-    category.assign_attributes(attributes.except(:name))
-    category.save(validate: false)
-  end
 end

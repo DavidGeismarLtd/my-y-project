@@ -15,7 +15,7 @@ module Lms
       end
 
       class_methods do
-        def create_or_update_from_360(lms_learning_path, account_id)
+        def upsert_from_360(lms_learning_path, account_id)
           existing_learning_path = find_by(
             lms_id: lms_learning_path._id,
             account_id:
@@ -57,15 +57,6 @@ module Lms
           learning_path.save!
           create_path_skills(learning_path, account_id)
         end
-
-        # def find_or_create_author(lms_program, account_id)
-        #   author = Author.find_by_lms_id(lms_program.authorId)
-        #   return author if author
-        #
-        #   Author.new(email: lms_program.author, account_id: account_id).tap do |a|
-        #     a.save(validate: false)
-        #   end
-        # end
       end
     end
   end

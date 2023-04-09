@@ -15,7 +15,7 @@ module Lms
       end
 
       class_methods do
-        def create_or_update_from_360(lms_program, account_id)
+        def upsert_from_360(lms_program, account_id)
           existing_program = find_by(
             lms_id: lms_program._id,
             account_id:

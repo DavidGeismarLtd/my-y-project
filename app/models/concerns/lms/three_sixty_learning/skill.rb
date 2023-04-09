@@ -13,14 +13,19 @@ module Lms
       end
 
       class_methods do
-        def create_or_update_from_360(lms_skill, account_id)
-          find_by_lms_id_and_upsert(
-            lms_skill._id,
+        def upsert_from_360(lms_skill, account_id)
+          base_attributes = {
             lms_data: lms_skill,
+            lms_id: lms_skill._id,
             account_id:,
-            yunoo_name: lms_skill.name,
             lms_source: 'three_sixty_learning'
-          )
+          }
+          existing_skill = find_by(lms_id: lms_skill._id, account_id:)
+          if existing_skill
+            existing_skill.update!(base_attributes)
+          else
+            create(base_attributes.merge(yunoo_name: lms_skill.name))
+          end
         end
       end
     end

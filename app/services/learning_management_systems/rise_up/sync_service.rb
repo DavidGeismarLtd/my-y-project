@@ -47,14 +47,14 @@ module LearningManagementSystems
           case resource_name
           when 'rise_up/module'
             all_remote_data.map(
-              &method(:create_or_update_resource_in_default_account_locale)
+              &method(:upsert_resource_in_default_account_locale)
             )
           else # puts '----------------------------------finished destroying removed resources from LMS locally-------------------------------------------------------'
             updated_since_last_sync_remote_data.map(
-              &method(:create_or_update_resource_in_default_account_locale)
+              &method(:upsert_resource_in_default_account_locale)
             )
             created_since_last_sync_remote_data.map(
-              &method(:create_or_update_resource_in_default_account_locale)
+              &method(:upsert_resource_in_default_account_locale)
             )
           end
         rescue ::RiseUp::ExpiredTokenError => e
@@ -65,9 +65,9 @@ module LearningManagementSystems
           # synchronize!
         end
 
-        def create_or_update_resource_in_default_account_locale(lms_resource)
+        def upsert_resource_in_default_account_locale(lms_resource)
           Mobility.with_locale account.default_locale do
-            create_or_update_resource(lms_resource)
+            upsert_resource(lms_resource)
           end
         end
 
@@ -127,11 +127,11 @@ module LearningManagementSystems
           resource_name == 'rise_up/training' ? { state: 'validated' } : {}
         end
 
-        def create_or_update_resource(lms_resource)
+        def upsert_resource(lms_resource)
           resource_name
             .classify
             .constantize
-            .create_or_update_from_rise_up(
+            .upsert_from_rise_up(
               lms_resource,
               account.id
             )

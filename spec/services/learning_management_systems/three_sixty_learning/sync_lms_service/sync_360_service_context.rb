@@ -120,7 +120,7 @@ RSpec.shared_context 'sync_360_shared', shared_context: :metadata do
         authorId: '625e787cffdd8a6837b58449',
         skillIds: [],
         modifiedAt: '2022-10-20T06:53:05.900Z',
-        sessionIds: ['6346aa8d84b97b7e4abdfb7a'],
+        sessionIds: ['63860a4223f83890304ba723'],
         sourceLang: 'en',
         defaultLang: 'en',
         translationsLangs: []
@@ -134,7 +134,7 @@ RSpec.shared_context 'sync_360_shared', shared_context: :metadata do
         lang: 'fr',
         steps: [{ '_id' => '638609bfb0bb1485fb1e8aea', 'type' => 'classroom' }],
         linear: true,
-        pathId: '638609c376ae5c02991bf203',
+        pathId: '62a9708e88e49fd38d8d099b',
         skills: [],
         endDate: '2023-01-17T22:00:00.000Z',
         pathName: 'Face-to-Face Training - Developers',
