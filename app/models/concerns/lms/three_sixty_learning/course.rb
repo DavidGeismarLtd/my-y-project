@@ -20,7 +20,7 @@ module Lms
           }
           existing_course = find_by(lms_id: lms_course._id, account_id:)
           if existing_course
-            existing_course.update!(base_atttributes)
+            existing_course.update!(base_attributes)
           else
             create(base_attributes.merge(yunoo_title: lms_course.name))
           end
