@@ -224,7 +224,7 @@ class Product < ApplicationRecord
   end
 
   def available_sessions
-    return [] unless learning_item.sessionable?
+    return [] unless learning_item.sessionable? || account.lms_type_moodle?
 
     LmsType.namespace_for(account.lms_type)::FetchAvailableSessionsForProduct.call(product: self)
   end
