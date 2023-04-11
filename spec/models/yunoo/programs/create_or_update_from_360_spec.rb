@@ -38,7 +38,7 @@ RSpec.describe ThreeSixtyLearning::Program, type: :model do
       :with_shop
     )
   end
-  describe '.create_or_update_from_360' do
+  describe '.upsert_from_360' do
     let(:lms_program) do
       Learning360::ProgramTemplate.new(
         {
@@ -56,7 +56,7 @@ RSpec.describe ThreeSixtyLearning::Program, type: :model do
 
     before do
       allow(FastImage).to receive(:size).and_return([266, 56])
-      ThreeSixtyLearning::Program.create_or_update_from_360(lms_program, account.id)
+      ThreeSixtyLearning::Program.upsert_from_360(lms_program, account.id)
     end
 
     context('with existing program') do

@@ -17,7 +17,7 @@ module Lms
             ).id,
             account_id:
           }
-          existing_module = find_by(lms_id: lms_module.id, account_id:)
+          existing_module = find_by(lms_id: lms_module.id.to_s, account_id:)
           if existing_module
             existing_module.update!(base_attributes)
           else

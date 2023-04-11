@@ -20,7 +20,7 @@ module Lms
             account_id:,
             lms_source: 'rise_up'
           }
-          existing_skill = find_by(lms_id: lms_skill.id, account_id:)
+          existing_skill = find_by(lms_id: lms_skill.id.to_s, account_id:)
           if existing_skill
             existing_skill.update!(base_attributes)
           else

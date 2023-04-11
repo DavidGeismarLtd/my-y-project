@@ -25,10 +25,10 @@ module Lms
               end_date: lms_session.enddate,
               lms_id: lms_session.id,
               lms_data: lms_session,
-              training: ::RiseUp::Training.find_by(
-                lms_id: lms_session.idtraining,
+              rise_up_training_id: ::RiseUp::Training.find_by(
+                lms_id: lms_session.idtraining.to_s,
                 account_id:
-              ),
+              ).id,
               account_id:
             },
             unique_by: %i[lms_id account_id]
