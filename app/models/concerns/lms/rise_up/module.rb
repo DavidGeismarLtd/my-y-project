@@ -19,7 +19,7 @@ module Lms
           }
           existing_module = find_by(lms_id: lms_module.id, account_id:)
           if existing_module
-            existing_module.update!(base_atttributes)
+            existing_module.update!(base_attributes)
           else
             create(base_attributes.merge(yunoo_title: lms_module.title))
           end

@@ -12,15 +12,17 @@
 end
 
 class DemoAccountCreationService < ApplicationService
-  attr_accessor :subdomain, :account_owner_email, :default_locale, :lms_type, :enterprise_features
+  attr_accessor :subdomain, :account_owner_email, :default_locale, :lms_type, :enterprise_features, :with_lms_sync
 
   include Rails.application.routes.url_helpers
-  def initialize(subdomain:, account_owner_email:, default_locale:, lms_type:, enterprise_features:)
+  def initialize(subdomain:, account_owner_email:, default_locale:, lms_type:, enterprise_features:,
+                 with_lms_sync: true)
     self.subdomain = subdomain
     self.account_owner_email = account_owner_email
     self.default_locale = default_locale
     self.lms_type = lms_type
     self.enterprise_features = enterprise_features
+    self.with_lms_sync = with_lms_sync
   end
 
   def call
@@ -96,11 +98,11 @@ class DemoAccountCreationService < ApplicationService
   def seed_account
     create_billing_detail
     create_manager
-    sync_with_lms
+    sync_with_lms if with_lms_sync
     create_testimonials
     create_arguments
     create_faqs
-    create_published_products
+    create_published_products if with_lms_sync
     update_authors
   end
 
