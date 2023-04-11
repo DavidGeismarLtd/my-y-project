@@ -11,8 +11,7 @@ module ThreeSixtyLearning
     # on pages throughout the dashboard.
     # TODO search breaks on name -> need to add it as a proper field
     ATTRIBUTE_TYPES = {
-      name: Field::String,
-      learning_items_skills: Field::HasMany
+      name: Field::String
     }.freeze
 
     # COLLECTION_ATTRIBUTES
@@ -28,15 +27,12 @@ module ThreeSixtyLearning
     # an array of attributes that will be displayed on the model's show page.
     SHOW_PAGE_ATTRIBUTES = %i[
       name
-      learning_items_skills
     ].freeze
 
     # FORM_ATTRIBUTES
     # an array of attributes that will be displayed
     # on the model's form (`new` and `edit`) pages.
-    FORM_ATTRIBUTES = %i[
-      skills
-    ].freeze
+    FORM_ATTRIBUTES = %i[].freeze
 
     # COLLECTION_FILTERS
     # a hash that defines filters that can be used while searching via the search
