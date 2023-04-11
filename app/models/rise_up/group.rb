@@ -26,6 +26,7 @@ module RiseUp
     include LearningItemSupport
     include Lms::RiseUp::Group
     # include SessionableSupport
+    store_accessor :lms_data, :name
 
     def sessionable?
       false

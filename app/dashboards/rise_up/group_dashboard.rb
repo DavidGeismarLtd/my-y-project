@@ -48,7 +48,7 @@ module RiseUp
     # Overwrite this method to customize how programs are displayed
     # across all pages of the admin dashboard.
 
-    def display_resource(_session)
+    def display_resource(group)
       "#{I18n.t('activerecord.models.rise_up/group.one')}  : #{group.name}"
     end
   end
