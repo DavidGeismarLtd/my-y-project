@@ -17,7 +17,7 @@ module Lms
           existing_category = find_by(lms_id: lms_category.id.to_s, account_id:)
 
           if existing_category
-            category.update_columns(base_attributes)
+            existing_category.update_columns(base_attributes)
           else
             new(base_attributes.merge(name: lms_category.name)).save(validate: false)
           end
