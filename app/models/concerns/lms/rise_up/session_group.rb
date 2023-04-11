@@ -33,8 +33,8 @@ module Lms
           existing_session_group.lms_data = lms_session_group
           existing_session_group.available_seats_count = lms_session_group.seats
           existing_session_group.lms_name = lms_session_group.title
-          existing_session_group.training = RiseUp::Training.find_by(lms_id: lms_session_group.idtraining,
-                                                                     account_id:)
+          existing_session_group.training = ::RiseUp::Training.find_by(lms_id: lms_session_group.idtraining,
+                                                                       account_id:)
           existing_session_group.save!
 
           upsert_sessions(lms_session_group.sessions, account_id, existing_session_group)
@@ -47,10 +47,10 @@ module Lms
 
         def upsert_sessions(sessions, account_id, existing_session_group)
           sessions.each do |session|
-            RiseUp::Session.upsert_from_rise_up(RiseUp::ApiResource::Session.new(session), account_id)
-            RiseUp::SessionsSessionGroup.create(
+            ::RiseUp::Session.upsert_from_rise_up(::RiseUp::ApiResource::Session.new(session), account_id)
+            ::RiseUp::SessionsSessionGroup.create(
               session_group: existing_session_group,
-              session: RiseUp::Session.find_by_lms_id(session['id'])
+              session: ::RiseUp::Session.find_by_lms_id(session['id'])
             )
           end
         end
