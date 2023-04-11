@@ -70,6 +70,7 @@ describe 'products/show.html.erb' do
       end
 
       context 'with a group' do
+        let(:sessions_selection_mode) { nil }
         let(:learning_item) do
           create(
             :group,
@@ -87,6 +88,7 @@ describe 'products/show.html.erb' do
     end
 
     context 'Subscription' do
+      let(:sessions_selection_mode) { nil }
       let(:stripe_checkout_mode) { 'subscription' }
       let(:learning_item) do
         create(
@@ -94,7 +96,7 @@ describe 'products/show.html.erb' do
           account:
         )
       end
-      it 'renders the session display_sessions_with_future_end_date cta' do
+      it "renders the session s'abonner cta" do
         expect(rendered).to have_text("S'abonner")
       end
 
@@ -162,6 +164,7 @@ describe 'products/show.html.erb' do
   context 'Moodle' do
     let(:lms_type) { 'moodle' }
     let(:learning_item) { create(:moodle_course, account:) }
+    let(:sessions_selection_mode) { nil }
     context 'One time Payment' do
       let(:stripe_checkout_mode) { 'payment' }
       it 'renders the right ctas and text' do
@@ -199,6 +202,7 @@ describe 'products/show.html.erb' do
           )
         end
         context 'without session groups' do
+          let(:sessions_selection_mode) { nil }
           it 'renders the right ctas and text' do
             expect(rendered).to have_text('Acheter dès maintenant')
             expect(rendered).to have_text('Ajouter au panier')
@@ -246,10 +250,10 @@ describe 'products/show.html.erb' do
         let(:learning_item) do
           create(
             :rise_up_group,
-            :with_future_start_date_session_groups,
             account:
           )
         end
+        let(:sessions_selection_mode) { nil }
         it 'renders the right ctas and text' do
           expect(rendered).to have_text('Acheter dès maintenant')
           expect(rendered).to have_text('Ajouter au panier')
@@ -271,9 +275,9 @@ describe 'products/show.html.erb' do
           )
         end
         context 'without session groups' do
+          let(:sessions_selection_mode) { nil }
           it 'renders the right ctas and text' do
-            expect(rendered).to have_text('Acheter dès maintenant')
-            expect(rendered).to have_text('Ajouter au panier')
+            expect(rendered).to have_text("S'inscrire")
           end
 
           it 'renders the righ price' do
@@ -317,7 +321,6 @@ describe 'products/show.html.erb' do
         let(:learning_item) do
           create(
             :rise_up_group,
-            :with_future_start_date_session_groups,
             account:
           )
           it 'renders the right ctas and text' do
