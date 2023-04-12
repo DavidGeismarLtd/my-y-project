@@ -1133,6 +1133,7 @@ pl:
           minutes: '%{minutes} min'
         indicative_price: Cena może się różnić w zależności od sesji
         select_session:
+          no_available_sessions: Brak dostępnych sesji w tej chwili
           label: Proszę wybrać sesję
           price: Cena £
           advantages: Promocje

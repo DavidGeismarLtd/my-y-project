@@ -1148,6 +1148,7 @@ de:
           minutes: '%{minutes} min'
         indicative_price: Der Preis kann je nach Sitzung variieren
         select_session:
+          no_available_sessions: Momentan sind keine Sitzungen verfügbar
           label: Bitte wählen Sie eine Sitzung
           price: Preis
           advantages: Sonderangebote

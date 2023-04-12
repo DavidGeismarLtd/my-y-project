@@ -1150,6 +1150,7 @@ it:
           advantages: Speciali
           add_to_cart: Aggiungi al carrello
           buy_now_cta: Acquista ora
+          no_available_sessions: Nessuna sessione disponibile al momento
         buy_now_cta: Acquista ora
         free_subscribe_cta: Registrati
         price_free: Gratis

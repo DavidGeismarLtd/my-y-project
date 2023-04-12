@@ -1146,6 +1146,7 @@ es:
           minutes: '%{minutes} min'
         indicative_price: El precio puede variar según la sesión.
         select_session:
+          no_available_sessions: No hay sesiones disponibles en este momento
           label: Por favor elija una sesión
           price: Precio
           advantages: Especiales
