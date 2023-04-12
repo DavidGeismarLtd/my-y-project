@@ -11,7 +11,6 @@ RSpec.feature 'admin functionality' do
     let!(:admin) do
       create(:manager, email: "admin@#{account.subdomain}.com", account:)
     end
-
     scenario 'admin logs in' do
       admin_can_login
       admin_visits_programs_page

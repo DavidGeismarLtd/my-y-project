@@ -2,6 +2,7 @@ en:
   learning_management_systems:
     moodle: Moodle
     three_sixty_learning: "360Learning"
+    rise_up: RiseUp
   direct_checkouts:
     already_subscribed:
       message: You have already registered for this course. To access it click on 'Access the course'.
@@ -406,6 +407,10 @@ en:
     learning_items_skill:
       skill: Nom
     product:
+      argument_ids: Selling points
+      author: Facilitator
+      publication_status: Publication Status
+      categories: Categories
       author_id: Author
       skills: Skills
       image_cover: Default Image cover
@@ -453,6 +458,7 @@ en:
       price_in_euros: Price
       headline: Headline
       order: Order
+      price_recurring_interval: Billing interval
       price_recurring_intervals:
         day: Dayly
         week: Weekly

@@ -93,7 +93,7 @@ RSpec.describe StripeWebhooks::EventsController, type: :request do
 
   describe 'it posts a successfull checkout to stripe events' do
     it 'renders a 200' do
-      post 'http://app.lvh.me:3000/stripe_webhooks/events', params: stripe_event
+      post 'http://app.lvh.me:3000/stripe_webhooks/events', params: stripe_event.to_json, headers: { 'Content-Type' => 'application/json' }
       expect(JSON.parse(response.body)['error']).to eq('Invalid payload')
     end
   end
