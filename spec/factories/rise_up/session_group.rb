@@ -1,6 +1,6 @@
 FactoryBot.define do
   factory :rise_up_session_group, class: RiseUp::SessionGroup do
-    association :training, factoty: :rise_up_training
+    association :training, factory: :rise_up_training
     association :account
     sequence(:lms_id) { |n| "lms_id-#{n}" }
     lms_data { { '_id' => 'randomId' } }

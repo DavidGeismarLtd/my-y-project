@@ -116,7 +116,7 @@ RSpec.describe RevokeRegistrationService do
         end
         let(:learning_item_type) { 'RiseUp::Group' }
         before do
-          allow_any_instance_of(RiseUp::Client).to receive(:remove_user_from_rise_up_group).and_return(nil)
+          allow_any_instance_of(RiseUp::Client).to receive(:unregister_users_to_group).and_return(nil)
         end
         it 'revoke access to the group' do
           expect_any_instance_of(Registration).to receive(:revoke_access!).and_return(nil)
@@ -140,12 +140,12 @@ RSpec.describe RevokeRegistrationService do
       end
 
       context 'learning item is a training' do
-        let(:rise_up_training) do
+        let(:learning_item) do
           create(:rise_up_training, account:)
         end
         let(:learning_item_type) { 'RiseUp::Training' }
         before do
-          allow_any_instance_of(RiseUp::Client).to receive(:remove_user_from_rise_up_training).and_return(nil)
+          allow_any_instance_of(RiseUp::Client).to receive(:delete_training_subscription).and_return(nil)
         end
         it 'revoke access to the session' do
           expect_any_instance_of(Registration).to receive(:revoke_access!).and_return(nil)
@@ -169,12 +169,12 @@ RSpec.describe RevokeRegistrationService do
       end
 
       context 'learning item is a session_group' do
-        let(:rise_up_session_group) do
-          create(:rise_up_session_group, account:)
+        let(:learning_item) do
+          create(:rise_up_session_group, account:, rise_up_training: create(:rise_up_training, account:))
         end
-        let(:learning_item_type) { 'RiseUp::Training' }
+        let(:learning_item_type) { 'RiseUp::SessionGroup' }
         before do
-          allow_any_instance_of(RiseUp::Client).to receive(:remove_user_from_rise_up_session_group).and_return(nil)
+          allow_any_instance_of(RiseUp::Client).to receive(:delete_session_group_subscription).and_return(nil)
         end
         it 'revoke access to the session' do
           expect_any_instance_of(Registration).to receive(:revoke_access!).and_return(nil)
