@@ -792,6 +792,10 @@ es:
       progress: Progreso
       global_time: Tiempo usado
       certifications: certificaciones
+      score: Puntaje
+      status: Estado
+      completed_at: Completado en
+      result: Resultado
     registration:
       granted_on: Inscrit le
     collaborator_modal:

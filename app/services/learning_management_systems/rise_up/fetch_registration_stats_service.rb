@@ -1,19 +1,20 @@
 module LearningManagementSystems
   module RiseUp
     class FetchRegistrationStatsService < ApplicationService
-      attr_accessor :registration, :learning_item
+      include RiseUpApiRescue
+      attr_accessor :registration, :account
 
       # returns user
       def initialize(registration:)
         self.registration = registration
-        self.learning_item = registration.learning_item
+        self.account = registration.account
         super()
       end
 
       def call
         fetch_training_subscription
-        case learning_item.class
-        when RiseUp::Training, RiseUp::SessionGroup
+        case registration.learning_item_type
+        when 'RiseUp::Training', 'RiseUp::SessionGroup'
           if @training_subscription
             {
               progress: @training_subscription.progress,
@@ -23,7 +24,7 @@ module LearningManagementSystems
           else
             {}
           end
-        when RiseUp::Group
+        when 'RiseUp::Group'
           {}
         end
       end
@@ -31,17 +32,19 @@ module LearningManagementSystems
       private
 
       def fetch_training_subscription
-        @training_subscription ||= case learning_item.type
-                                   when RiseUp::Training
-                                     lms_client.retrieve_training_subscription(
-                                       registration.lms_id
-                                     )
-                                   when RiseUp::SessionGroup
-                                     lms_client.retrieve_training_subscriptions({
-                                                                                  iduser: registration.user.lms_id,
-                                                                                  idtraining: registration.rise_up_session_group.training.lms_id
-                                                                                })&.first
-                                   end
+        @training_subscription ||= handle_rise_up_expired_token(account) do
+          case registration.learning_item_type
+          when 'RiseUp::Training'
+            account.lms_client.retrieve_training_subscription(
+              registration.lms_id
+            )
+          when 'RiseUp::SessionGroup'
+            account.lms_client.retrieve_training_subscriptions({
+                                                                 iduser: registration.user.lms_id,
+                                                                 idtraining: registration.rise_up_session_group.training.lms_id
+                                                               })&.first
+          end
+        end
       end
     end
   end

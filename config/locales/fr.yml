@@ -913,6 +913,10 @@ fr:
       progress: Avancement
       global_time: Temps passé
       certifications: Certifications
+      score: Score
+      status: Statut
+      completed_at: Terminé le
+      result: Résultat
     registration:
       granted_on: Inscrit le
     collaborator_modal:

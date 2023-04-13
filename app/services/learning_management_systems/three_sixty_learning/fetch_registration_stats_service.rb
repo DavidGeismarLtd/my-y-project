@@ -1,17 +1,17 @@
 module LearningManagementSystems
   module ThreeSixtyLearning
     class FetchRegistrationStatsService < ApplicationService
-      attr_accessor :registration, :learning_item
+      attr_accessor :registration, :account
 
       def initialize(registration:)
         self.registration = registration
-        self.learning_item = registration.learning_item
+        self.account = registration.account
         super()
       end
 
       def call
         fetch_registration_stats
-        case learning_item.type
+        case registration.learning_item_type
         when 'ThreeSixtyLearning::Session'
           {
             progress: @registration_stats['progress'],
@@ -35,18 +35,26 @@ module LearningManagementSystems
       private
 
       def fetch_registration_stats
-        @registration_stats ||= case learning_item.class
-                                when ThreeSixtyLearning::Session
-                                  lms_client.get_user_program_session_stats(
-                                    session.lms_id,
-                                    ERB::Util.url_encode(user.lms_email)
-                                  )
-                                when ThreeSixtyLearning::PathSession
-                                  lms_client.get_user_path_session_stats(
-                                    path_session.lms_id,
-                                    ERB::Util.url_encode(user.lms_email)
-                                  )
+        @registration_stats ||= case registration.learning_item_type
+                                when 'ThreeSixtyLearning::Session'
+                                  fetch_user_program_session_stats
+                                when 'ThreeSixtyLearning::PathSession'
+                                  fetch_user_path_session_stats
                                 end
+      end
+
+      def fetch_user_path_session_stats
+        account.lms_client.get_user_path_session_stats(
+          registration.learning_item.lms_id,
+          ERB::Util.url_encode(user.lms_email)
+        )
+      end
+
+      def fetch_user_program_session_stats
+        account.lms_client.get_user_program_session_stats(
+          registration.learning_item.lms_id,
+          ERB::Util.url_encode(user.lms_email)
+        )
       end
     end
   end

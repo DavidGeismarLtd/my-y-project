@@ -767,6 +767,10 @@ en:
       progress: Progress
       global_time: Time spent
       certifications: Certifications
+      score: Score
+      status: Status
+      completed_at: Completed at
+      result: Result
     registration:
       granted_on: Registered on
     collaborator_modal:

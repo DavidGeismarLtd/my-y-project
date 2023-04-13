@@ -793,6 +793,10 @@ it:
       progress: Progresso
       global_time: Tempo impiegato
       certifications: Certificazioni
+      score: punto
+      status: Stato
+      completed_at: Completato alle
+      result: Risultato
     registration:
       granted_on: Inscrit le
     collaborator_modal:
