@@ -78,7 +78,7 @@ class OrganizationsController < ApplicationController
   def registration_details
     @registration = Registration.find(params[:registration_id])
     authorize @registration
-    @registration_stats = LmsType.namespace_for(current_tenant.lms_type)::FetchRegistrationStatsService.call(registration: @registration)
+    @registration_stats = @registration.get_user_stats
     render partial: "organizations/registrations/stats/#{@registration.learning_item.class.to_s.underscore}",
            layout: false
   end

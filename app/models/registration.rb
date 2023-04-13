@@ -77,31 +77,7 @@ class Registration < ApplicationRecord
   end
 
   def get_user_stats
-    case account.lms_type
-    when 'three_sixty_learning'
-      response = lms_client.get_user_program_session_stats(
-        session.lms_id,
-        ERB::Util.url_encode(user.lms_email)
-      )
-      {
-        progress: response['progress'],
-        total_time: response['globalTime'],
-        certifications: response['certifications']
-      }
-    when 'rise_up'
-      if learning_item.is_a?(RiseUp::Training)
-        response = lms_client.retrieve_training_subscription(
-          registration.lms_id
-        )
-        {
-          progress: registration.lms_data['progress'],
-          score: registration.lms_data['score'],
-          total_time: registration.lms_data['totaltime']
-        }
-      end
-    when 'moodle'
-      {}
-    end
+    LmsType.namespace_for(account.lms_type)::FetchRegistrationStatsService.call(registration: self)
   end
 
   def add_user_to_group_on_lms
