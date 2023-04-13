@@ -467,6 +467,7 @@ en:
         free: Free
         payment: One time payment
         subscription: Subscription
+      publication_status: Publication Status
       publication_statuses:
         published: Published
         draft: Draft

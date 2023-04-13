@@ -262,6 +262,7 @@ class Product < ApplicationRecord
   def reset_cache
     Rails.cache.delete_matched("*products/#{id}*")
     Rails.cache.delete_matched("*product_id=#{id}/*")
-    Rails.cache.delete_matched("#{account_id}/*filter_product/all")
+    # The double asterisk (**) is used to match any sequence of characters, including slashes ("/").
+    Rails.cache.delete_matched("#{account_id}/**/filter_product/all")
   end
 end
