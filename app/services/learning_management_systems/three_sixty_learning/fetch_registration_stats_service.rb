@@ -35,13 +35,13 @@ module LearningManagementSystems
       private
 
       def fetch_registration_stats
-        @registration_stats ||= case learning_item.type
-                                when 'ThreeSixtyLearning::Session'
+        @registration_stats ||= case learning_item.class
+                                when ThreeSixtyLearning::Session
                                   lms_client.get_user_program_session_stats(
                                     session.lms_id,
                                     ERB::Util.url_encode(user.lms_email)
                                   )
-                                when 'ThreeSixtyLearning::PathSession'
+                                when ThreeSixtyLearning::PathSession
                                   lms_client.get_user_path_session_stats(
                                     path_session.lms_id,
                                     ERB::Util.url_encode(user.lms_email)

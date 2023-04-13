@@ -17,6 +17,8 @@ module Learnable
                             source_type: Moodle::Course.name, class_name: Moodle::Course.name
     has_one :rise_up_training, through: :self_ref, source: :learning_item,
                                source_type: RiseUp::Training.name, class_name: RiseUp::Training.name
+    has_one :rise_up_session_group, through: :self_ref, source: :learning_item,
+                                    source_type: RiseUp::SessionGroup.name, class_name: RiseUp::SessionGroup.name
     has_one :rise_up_group, through: :self_ref, source: :learning_item,
                             source_type: RiseUp::Group.name, class_name: RiseUp::Group.name
   end
