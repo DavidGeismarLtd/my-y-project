@@ -63,7 +63,8 @@ namespace :heroku do
         account_owner_email: "davidgeismar+#{lms_type}-demo@yunoo.io",
         default_locale: "fr",
         lms_type:,
-        enterprise_features: true
+        enterprise_features: true,
+        with_lms_sync: true
       )
     end
   end
