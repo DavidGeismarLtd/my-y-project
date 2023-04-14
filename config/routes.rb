@@ -4,7 +4,9 @@
 Rails.application.routes.draw do
   # redirects to marketing website if root_subdomai
   get '/terms-and-conditions', to: 'static_pages#platform_terms'
-
+  constraints host: 'formations.thetribe.io' do
+    get '.well-known/pki-validation/39DAEA487B1F813B42A7C73B8A968D4D.txt', to: proc { [200, {}, [File.read(Rails.root.join('ssls', 'the_tribe.txt'))]] }
+  end
 
   constraints(Constraint::IsYunooPlatform.new) do
     require 'sidekiq/web'
