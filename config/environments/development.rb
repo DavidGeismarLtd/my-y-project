@@ -12,6 +12,7 @@ Rails.application.configure do
   end
   # Settings specified here will take precedence over those in config/application.rb.
   config.hosts << "all_in_shop.lvh.me"
+  config.hosts << "all-in-shop.lvh.me"  
   config.hosts << "premium.lvh.me"
   config.hosts << "app.lvh.me"
   config.hosts << "ecocert.lvh.me"
