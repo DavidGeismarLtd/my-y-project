@@ -169,8 +169,11 @@ RSpec.describe RevokeRegistrationService do
       end
 
       context 'learning item is a session_group' do
+        let(:rise_up_training) do
+          create(:rise_up_training, account:)
+        end
         let(:learning_item) do
-          create(:rise_up_session_group, account:, rise_up_training: create(:rise_up_training, account:))
+          create(:rise_up_session_group, account:, training: rise_up_training)
         end
         let(:learning_item_type) { 'RiseUp::SessionGroup' }
         before do

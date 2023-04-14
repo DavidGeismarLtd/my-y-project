@@ -182,7 +182,7 @@ class Registration < ApplicationRecord
   end
 
   def remove_user_from_rise_up_session_group
-    lms_client.delete_session_group_susbcription(lms_id)
+    lms_client.delete_session_group_subscription(lms_id)
   end
 
   def remove_user_from_rise_up_group

@@ -10,6 +10,9 @@ RSpec.describe StripeWebhooks::EventsController, type: :request do
       created: 1_647_164_120,
       data: {
         object: {
+          metadata: {
+            account_id: account.id
+          },
           id: 'cs_test_b1J5LX6N8Kw4LjzcbHLz1AP3jbhqFJwhOgBdAMSFlsH9kgUNTktCEiPc8d',
           object: 'checkout.session',
           after_expiration: nil,
@@ -92,9 +95,13 @@ RSpec.describe StripeWebhooks::EventsController, type: :request do
   end
 
   describe 'it posts a successfull checkout to stripe events' do
+    before do
+      allow(Stripe::ConstructEventService).to receive(:call).and_return(stripe_event)
+      allow(Stripe::CheckoutSessionCompletedService).to receive(:call).and_return(true)
+    end
     it 'renders a 200' do
       post 'http://app.lvh.me:3000/stripe_webhooks/events', params: stripe_event.to_json, headers: { 'Content-Type' => 'application/json' }
-      expect(JSON.parse(response.body)['error']).to eq('Invalid payload')
+      expect(response).to have_http_status(:success)
     end
   end
 end
