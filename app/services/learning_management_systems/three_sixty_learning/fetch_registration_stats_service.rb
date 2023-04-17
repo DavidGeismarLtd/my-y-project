@@ -1,11 +1,13 @@
 module LearningManagementSystems
   module ThreeSixtyLearning
     class FetchRegistrationStatsService < ApplicationService
-      attr_accessor :registration, :account
+      attr_accessor :registration, :account, :user, :learning_item
 
       def initialize(registration:)
         self.registration = registration
         self.account = registration.account
+        self.user = registration.user
+        self.learning_item = registration.learning_item
         super()
       end
 
@@ -45,14 +47,14 @@ module LearningManagementSystems
 
       def fetch_user_path_session_stats
         account.lms_client.get_user_path_session_stats(
-          registration.learning_item.lms_id,
+          learning_item.lms_id,
           ERB::Util.url_encode(user.lms_email)
         )
       end
 
       def fetch_user_program_session_stats
         account.lms_client.get_user_program_session_stats(
-          registration.learning_item.lms_id,
+          learning_item.lms_id,
           ERB::Util.url_encode(user.lms_email)
         )
       end

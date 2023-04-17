@@ -22,18 +22,18 @@ export default class extends Controller {
     // shows or hide cpf link based on the type of product funding selected
     this.handleFundingUI()
     this.handleCheckoutTypeUI()
-    this.handleSessionSelectionModeUI()
     this.handleCustomSessionsSelectionFieldsUI()
+    this.handleSessionSelectionModeUI()
   }
 
-  
+
 
   handleFundingUI(){
     this.productFundingInput = document.getElementById('product_funding')
     this.productFundingInput.selectize.on('change', () => this.handleDisplayFieldsProductFunding())
     this.handleDisplayFieldsProductFunding()
   }
-  
+
   // shows or hide cpf link based on the type of product funding selected
   handleDisplayFieldsProductFunding(){
     if (this.productFundingInput.value == 'cpf') {
@@ -63,6 +63,7 @@ export default class extends Controller {
   }
 
   handleCustomSessionsSelectionFieldsUI(){
+    this.learningItemSelector = document.getElementById('product_learning_item_value')
     this.sessionSelectionMode = document.getElementById("product_sessions_selection_mode");
     this.sessionSelectionMode.selectize.on('change', () => this.handleDisplaySelectSessionsFields())
     this.learningItemSelector.selectize.on('change', () => this.handleDisplaySelectSessionsFields())
@@ -73,12 +74,12 @@ export default class extends Controller {
     if (this.threeSixtyLearningProgramCustomSelectionSessions()) {
       this.threeSixtyLearningSessionsTarget.classList.remove('hidden')
       this.threeSixtyLearningSessionPathsTarget.classList.add('hidden')
-    } 
+    }
     else if (this.threeSixtyLearningPathCustomSelectionSessions()) {
       this.threeSixtyLearningSessionsTarget.classList.add('hidden')
       this.threeSixtyLearningSessionPathsTarget.classList.remove('hidden')
-    } 
-    else if (this.riseUpTrainingCustomSelectionSessions()) { 
+    }
+    else if (this.riseUpTrainingCustomSelectionSessions()) {
       this.riseUpSessionGroupsTarget.classList.remove('hidden')
     } else {
       if (this.lmsTypeValue == 'ThreeSixtyLearning') {
@@ -105,16 +106,16 @@ export default class extends Controller {
 
   handleSessionSelectionModeUI() {
     // this.sessionsSelectionModeTarget.classList.add('hidden')
-    this.learningItemSelector = document.getElementById('product_learning_item_value')
     this.learningItemSelector.selectize.on('change', () => this.handleDisplayFieldsSessionSelectionMode())
     this.handleDisplayFieldsSessionSelectionMode()
   }
 
   handleDisplayFieldsSessionSelectionMode(){
-    let value = this.learningItemSelector.value  
-    if (value.includes('ThreeSixtyLearning::Program') || value.includes('ThreeSixtyLearning::Group') || value.includes('ThreeSixtyLearning::Path') || value.includes('RiseUp::Training')) {
+    let value = this.learningItemSelector.value
+    if (value.includes('ThreeSixtyLearning::Program') || value.includes('ThreeSixtyLearning::Path') || value.includes('RiseUp::Training')) {
       this.sessionsSelectionModeTarget.classList.remove('hidden')
     } else {
+      this.sessionSelectionMode.selectize.setValue("")
       this.sessionsSelectionModeTarget.classList.add('hidden')
     }
   }

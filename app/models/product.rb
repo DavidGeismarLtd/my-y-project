@@ -73,7 +73,15 @@ class Product < ApplicationRecord
   monetize :price_cents, allow_nil: true
   monetize :price_without_tax_cents, allow_nil: true
 
-  validates :sessions_selection_mode, presence: true, if: :session_selection_mode_applicable?
+  validates :sessions_selection_mode,
+            inclusion: { in: [nil, 'automatic_earliest_start_date_with_future_end_date',
+                              'automatic_next_earliest_future_start_date', 'display_sessions_with_future_end_date', 'display_sessions_with_future_start_date', 'custom'] }
+  validates_with Moodle::SessionsSelectionModeValidator, if: -> { account.lms_type == 'moodle' }
+  validates_with ThreeSixtyLearning::SessionsSelectionModeValidator, if: lambda {
+                                                                           account.lms_type == 'three_sixty_learning'
+                                                                         }
+  validates_with RiseUp::SessionsSelectionModeValidator, if: -> { account.lms_type == 'rise_up' }
+
   validates :price, numericality: { greater_than_or_equal_to: 0 }, if: :purchasable?
   validates :price_without_tax, numericality: { greater_than: 0 }, if: :purchasable?
   validates_numericality_of :duration_in_hours, greater_than_or_equal_to: 0, allow_blank: true

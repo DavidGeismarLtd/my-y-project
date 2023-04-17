@@ -59,6 +59,8 @@ fr:
         live_key_for_test_user_mismatch: Vous utilisez un utilisateur de test mais ce compte est désormais live.
         cart_total_max_amount_exceeded: Vos achats ne peuvent être suppérieur à 10.000€
   errors:
+    invalid_sessions_selection_mode: "Veuillez sélectionner 'non applicable' pour mode de selection des sessions"
+    missing_sessions_selection_mode: "Veuillez sélectionner une valeur pour mode de sélection des sessions"
     unsufficient_credit_or_budget: Vous ne disposez pas de crédits ou budget suffisant pour réaliser cette opération.
     messages:
       not_saved: Nous n'avons pas pu enregistrer votre compte
@@ -491,6 +493,7 @@ fr:
       sessions_selection_mode: Mode de sélection des sessions à afficher
       products_sessions: Sessions à afficher (si mode personnalisable choisi)
       sessions_selection_modes:
+        not_applicable: 'Non applicable'
         automatic_earliest_start_date_with_future_end_date: Selection automatique de la session avec la date de début la plus tôt (passée ou future) et une date de fin future.
         automatic_next_earliest_future_start_date: Selection automatique de la session avec la date de fin future la plus tôt
         display_sessions_with_future_end_date: Afficher toutes les sessions avec une date de fin future
