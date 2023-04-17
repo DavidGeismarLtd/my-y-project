@@ -279,6 +279,6 @@ class ProductDashboard < Administrate::BaseDashboard
   # across all pages of the admin dashboard.
   #
   def display_resource(product)
-    "#{product.yunoo_title} (#{humanized_money_with_symbol(product.price)})"
+    "#{product.yunoo_title.truncate(69)}"
   end
 end
