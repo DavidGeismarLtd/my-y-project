@@ -169,30 +169,8 @@ class DemoAccountCreationService < ApplicationService
 
   def create_published_products
     Mobility.with_locale @account.default_locale do
-      FactoryBot.create_list(
-        :product,
-        3,
-        {
-          account: @account,
-          learning_item: get_learning_item,
-          publication_status: 'published',
-          stripe_live_product_id: nil,
-          stripe_test_product_id: nil,
-          stripe_test_price_id: nil,
-          stripe_live_price_id: nil
-        }
-      )
-    end
-  end
-
-  def get_learning_item
-    case lms_type
-    when 'moodle'
-      @account.moodle_courses.first
-    when 'three_sixty_learning'
-      @account.three_sixty_learning_programs.first
-    when 'rise_up'
-      @account.rise_up_trainings.first
+      service = "Seed::#{lms_type.upcase}::CreateProductsService".constantize
+      service.call(account: @account)
     end
   end
 
