@@ -45,6 +45,7 @@ class CartItem
     @learning_item ||= GlobalID::Locator.locate(item[:learning_item_global_id])
   end
 
+  # TO DO check for this
   def learning_item_relates_to_product
     return if product_learning_item == learning_item
 

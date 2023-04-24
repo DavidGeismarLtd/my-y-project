@@ -9,13 +9,6 @@ RSpec.describe 'Visit catalog', type: :feature do
   include_context 'features_base_context'
 
   let(:lms_type) { 'three_sixty_learning' }
-  let(:learning_item) do
-    create(
-      :program,
-      account:
-    )
-  end
-
   context 'in french' do
     context 'with published products in french' do
       it 'displays 5 products' do
@@ -23,7 +16,7 @@ RSpec.describe 'Visit catalog', type: :feature do
           :product,
           5,
           :published,
-          learning_item:,
+          sessions_selection_mode: 'automatic_next_earliest_future_start_date',
           account:
         )
         visit products_path('fr')
@@ -37,7 +30,6 @@ RSpec.describe 'Visit catalog', type: :feature do
           :product,
           5,
           :draft,
-          learning_item:,
           account:
         )
         visit products_path('fr')
@@ -49,7 +41,6 @@ RSpec.describe 'Visit catalog', type: :feature do
       let(:product_published_in_english) do
         create(
           :product,
-          learning_item:,
           account:
         )
       end
@@ -63,7 +54,6 @@ RSpec.describe 'Visit catalog', type: :feature do
           :product,
           4,
           :published,
-          learning_item:,
           account:
         )
         visit products_path('fr')

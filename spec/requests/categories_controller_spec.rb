@@ -1,6 +1,6 @@
 require 'rails_helper'
 require_relative 'shared_context'
-RSpec.describe ProductsController, type: :request do
+RSpec.describe CategoriesController, type: :request do
   include_context 'requests_context'
 
   let!(:category) do
@@ -30,6 +30,7 @@ RSpec.describe ProductsController, type: :request do
   let(:product) do
     create(
       :product,
+      sessions_selection_mode: 'automatic_next_earliest_future_start_date',
       account:,
       learning_item:
     )

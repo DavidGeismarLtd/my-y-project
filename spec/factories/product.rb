@@ -6,7 +6,7 @@ FactoryBot.define do
     association :account
     author { build(:author, account:) }
     sequence(:yunoo_title) { |n| "Formation #{n}" }
-    learning_item { FactoryBot.build(:program, account:) }
+    learning_item { nil }
     price_cents { (2000..5000).to_a.sample * 100 }
     price_without_tax_cents { (2000..5000).to_a.sample * 100 }
     stripe_live_product_id { 'stripe_live_product_id' }

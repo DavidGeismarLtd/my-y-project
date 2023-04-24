@@ -47,7 +47,7 @@ RSpec.describe Product, type: :model do
 
   describe 'unpublish!' do
     let(:product) do
-      create(:product, :with_program, account:).tap do |product|
+      create(:product, account:).tap do |product|
         product.publication_status_en = 'published'
         product.save!
       end
@@ -62,7 +62,7 @@ RSpec.describe Product, type: :model do
   describe '#yunoo_title' do
     context 'the title is translatable' do
       let(:product) do
-        create(:product, :with_program, account:).tap do |product|
+        create(:product, account:).tap do |product|
           product.yunoo_title_en = 'English name'
           product.yunoo_title_fr = 'French name'
           product.save!
@@ -84,8 +84,8 @@ RSpec.describe Product, type: :model do
   end
   describe 'translatable slugs' do
     let(:product) do
-      create(:product, :with_program, account:, yunoo_title_en: 'English name',
-                                      yunoo_title_fr: 'French name')
+      create(:product, account:, yunoo_title_en: 'English name',
+                       yunoo_title_fr: 'French name')
     end
 
     describe 'slug generation on creation' do

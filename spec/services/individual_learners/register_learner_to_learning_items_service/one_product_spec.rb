@@ -4,7 +4,10 @@ RSpec.describe IndividualLearners::RegisterLearnerToLearningItemsService do
   include_context 'register_learner_to_learning_items_context'
   describe '.call' do
     context 'with one product' do
-      let(:product) { create(:product, learning_item: program, account:) }
+      let(:product) do
+        create(:product, learning_item: program, account:,
+                         sessions_selection_mode: 'automatic_next_earliest_future_start_date')
+      end
       let(:products_learning_items) do
         [
           product_id: product.id,

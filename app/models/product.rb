@@ -169,6 +169,8 @@ class Product < ApplicationRecord
 
   # in three_sixty_learning we need a session to add the user
   def has_registrable_learning_item?
+    return false if learning_item.nil?
+
     return available_sessions.present? if learning_item.sessionable? && learning_item.is_three_sixty_learning?
 
     learning_item.present?
@@ -232,6 +234,8 @@ class Product < ApplicationRecord
   end
 
   def available_sessions
+    return [] if learning_item.nil?
+
     return [] if !learning_item.sessionable? || account.lms_type_moodle?
 
     LmsType.namespace_for(account.lms_type)::FetchAvailableSessionsForProduct.call(product: self)
@@ -295,7 +299,7 @@ class Product < ApplicationRecord
   end
 
   def open_for_registrations_session_presenter
-    if learning_item.sessionable? && sessions_selection_mode_automatic?
+    if learning_item&.sessionable? && sessions_selection_mode_automatic?
       unless next_open_for_registrations_session
         return I18n.t('activerecord.attributes.program.no_available_open_session')
       end

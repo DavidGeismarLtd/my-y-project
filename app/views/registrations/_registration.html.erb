@@ -30,7 +30,11 @@
               <div class="min-w-0 flex-1 flex items-center">
                 <div class="min-w-0 flex-1 px-4 md:grid md:grid-cols-1">
                   <p class="text-base font-medium bg-primary-as-text truncate">
-                    <%= registration.learning_item.short_yunoo_title.strip %>
+                    <% if registration.learning_item %>
+                      <%= registration.learning_item.short_yunoo_title.strip %>
+                    <% else %>
+                      <%= registration.product.yunoo_title %>
+                    <% end %>
                   </p>
                 </div>
               </div>
@@ -47,23 +51,27 @@
           </td>
           <td>
           </td>
+        <% if registration.learning_item %>
           <td class='cursor-pointer text-right pr-4' colspan="2">
             <%= render('organizations/rows/sessionable/expand_sessions_caret') %>
           </td>
+        <% end %>
       </tr>
-      <tr>
-        <td colspan="3">
-          <%= content_tag(
-            :div,
-            nil,
-            class: "transition-all ease-out duration-400 relative overflow-y-auto max-h-0 sessions-wrapper",
-            data: {
-              remote_ui_target: 'container',
-              expand_target: 'expandable'
-            }
-          ) %>
-        </td>
-      </tr>
+      <% if registration.learning_item %>
+        <tr>
+          <td colspan="3">
+            <%= content_tag(
+              :div,
+              nil,
+              class: "transition-all ease-out duration-400 relative overflow-y-auto max-h-0 sessions-wrapper",
+              data: {
+                remote_ui_target: 'container',
+                expand_target: 'expandable'
+              }
+            ) %>
+          </td>
+        </tr>
+      <% end %>
     <% end %>
   </table>
 </tr>

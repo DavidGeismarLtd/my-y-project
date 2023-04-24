@@ -6,15 +6,15 @@ RSpec.describe 'Product - ProductRepository', type: :model do
   let!(:product1) do
     create(
       :product,
-      learning_item: program,
-      yunoo_title: 'My product', short_description: 'A great product', publication_status: 'published',
+      yunoo_title: 'My product',
+      short_description: 'A great product',
+      publication_status: 'published',
       account:
     )
   end
   let!(:product2) do
     create(
       :product,
-      learning_item: program,
       account:,
       yunoo_title: 'Another product', short_description: 'A not so great product', publication_status: 'published'
     )
@@ -22,7 +22,6 @@ RSpec.describe 'Product - ProductRepository', type: :model do
   let!(:product3) do
     create(
       :product,
-      learning_item: program,
       account:,
       yunoo_title: 'My other product', short_description: 'A really great product'
     )

@@ -1,5 +1,6 @@
 RSpec.shared_context 'register_learner_to_learning_items_context', shared_context: :metadata do
-  let(:account) { create(:account, :with_global_config, :with_fr_language) }
+  let(:lms_type) { 'three_sixty_learning' }
+  let(:account) { create(:account, :with_global_config, :with_fr_language, lms_type:) }
   let(:shop) { create(:shop, account:) }
   let(:learner) { create(:user, lms_id: 'random_360_id', account:) }
   let(:author) { create(:author, account:) }

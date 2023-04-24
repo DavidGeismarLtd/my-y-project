@@ -5,35 +5,10 @@ module ProductRepository
 
   included do
     scope :published_in_current_locale, lambda {
-      i18n
-        .publication_status_published
-        .where.not(learning_item_type: 'Session')
+      i18n.publication_status_published
     }
 
-    # Product.search_in_all_string_translations
-    # pg_search_scope :search_in_all_string_translations,
-    #                 associated_against: {
-    #                   string_translations: [:value]
-    #                 },
-    #                 using: {
-    #                   tsearch: { prefix: true }
-    #                 }
-
-    # TODO: we need to use uniq after this scope to filter out duplicates
-    # couldnt figure out how to include DISTNCT in this scope
-    # it always throws an error SELECT DISTINCT, ORDER BY expressions must appear in select list
-    # https://chat.openai.com/chat/98c48d77-0422-450f-865e-1a8c65ce7787
     scope :search_by_yunoo_title_or_short_description, lambda { |query|
-      # TODO: reactivate this produces memory errors
-      # need to investigate why ????
-      # limit(10)
-      # joins(:string_translations)
-      #   .where(
-      #     string_translations: {
-      #       key: %w[yunoo_title short_description],
-      #       locale:
-      #     }
-      #   )
       ransack(yunoo_title_or_short_description_i_cont: query).result
     }
 

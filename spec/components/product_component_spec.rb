@@ -5,10 +5,9 @@ RSpec.describe ProductComponent, type: :component do
   let(:author) do
     create(:author, account:, first_name: 'Marie', last_name: 'France', headline_fr: 'Ux Designer')
   end
-  let(:learning_item) { create(:program, account:, author:) }
   let(:product) do
-    create(:product, :three_sixty_learning, learning_item:, account:, yunoo_title_fr: 'My product name', author:,
-                                            short_description_fr: 'Ma description short', price_without_tax_cents: 49_000)
+    create(:product, account:, yunoo_title_fr: 'My product name', author:,
+                     short_description_fr: 'Ma description short', price_without_tax_cents: 49_000)
   end
 
   before do

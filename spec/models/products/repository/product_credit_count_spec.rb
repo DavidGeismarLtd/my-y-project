@@ -14,6 +14,7 @@ RSpec.describe 'Product - ProductRepository', type: :model do
         create(
           :product,
           :with_program_with_future_start_date_sessions,
+          sessions_selection_mode: 'automatic_next_earliest_future_start_date',
           account:
         )
       end

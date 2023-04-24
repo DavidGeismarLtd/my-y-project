@@ -13,14 +13,13 @@ RSpec.describe(
 
   context 'one time payment product' do
     context 'when learning item is a program' do
+      let(:sessions_selection_mode) { 'automatic_earliest_start_date_with_future_end_date' }
       let(:learning_item) { create(:program, :with_future_start_date_sessions, account:) }
       context 'When a signed in organization_owner is buying a product' do
         it 'ends up on the stripe checkout page for the one time payment product' do
           click_on 'Former vos collaborateurs'
           click_on 'Acheter dès maintenant'
-          expect(current_url).to match('checkout')
-          expect(page).to have_content('20,00 €')
-          expect(page).to have_content('Mon parcours de formation programmation')
+          run_one_time_payment_expectations
         end
       end
     end
@@ -30,9 +29,7 @@ RSpec.describe(
         it 'ends up on the stripe checkout page for the one time payment product' do
           click_on 'Former vos collaborateurs'
           click_on 'Acheter dès maintenant'
-          expect(current_url).to match('checkout')
-          expect(page).to have_content('20,00 €')
-          expect(page).to have_content('Mon parcours de formation programmation')
+          run_one_time_payment_expectations
         end
       end
     end

@@ -22,6 +22,7 @@ RSpec.describe 'Visit product page', type: :feature do
       @product = create(
         :product,
         :published,
+        sessions_selection_mode: 'automatic_next_earliest_future_start_date',
         learning_item: program,
         account:
       )
@@ -62,6 +63,7 @@ RSpec.describe 'Visit product page', type: :feature do
         :product,
         :draft,
         learning_item: program,
+        sessions_selection_mode: 'automatic_next_earliest_future_start_date',
         account:
       )
     end
@@ -85,6 +87,7 @@ RSpec.describe 'Visit product page', type: :feature do
       @product = create(
         :product,
         :published,
+        sessions_selection_mode: 'automatic_next_earliest_future_start_date',
         learning_item: program,
         account:
       )

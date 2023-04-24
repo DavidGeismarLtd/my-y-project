@@ -9,7 +9,10 @@ RSpec.describe(
 ) do
   let(:user) { create(:user, :collaborator, first_name: 'David', last_name: 'Geismar', account:) }
   let!(:organization_user) { create(:organizations_user, user:, organization:) }
-  let!(:product) { create(:product, :with_program_with_future_start_date_sessions, account:) }
+  let!(:product) do
+    create(:product, :with_program_with_future_start_date_sessions,
+           sessions_selection_mode: 'automatic_next_earliest_future_start_date', account:)
+  end
 
   context 'with registrations' do
     before do

@@ -1,6 +1,6 @@
 require 'rails_helper'
 RSpec.describe(
-  '360Learning::Direct Buy a free product',
+  '360Learning::Direct Buy a Subscription product',
   type: :feature,
   js: true,
   three_sixty_learning: true,
@@ -13,14 +13,22 @@ RSpec.describe(
     let(:stripe_product_id) { 'prod_MtDCFHQ22jG2mV' }
     let(:stripe_checkout_mode) { 'subscription' }
     context 'when learning item is a program' do
+      let(:sessions_selection_mode) { 'automatic_earliest_start_date_with_future_end_date' }
       let(:learning_item) { create(:program, :with_future_start_date_sessions, account:) }
       context 'When a signed in user is buying a product' do
         it 'ends up on the stripe checkout page for the subscription product' do
           click_on "S'abonner"
-          expect(current_url).to match('checkout')
-          expect(page).to have_content('0,99 €')
-          expect(page).to have_content('Facturé tous les mois')
-          expect(page).to have_content('Abonnement Formations Gold')
+          run_subscription_expectation
+        end
+      end
+    end
+    context 'when learning item is a path' do
+      let(:sessions_selection_mode) { 'automatic_earliest_start_date_with_future_end_date' }
+      let(:learning_item) { create(:path, :with_future_start_date_sessions, account:) }
+      context 'When a signed in user is buying a product' do
+        it 'ends up on the stripe checkout page for the subscription product' do
+          click_on "S'abonner"
+          run_subscription_expectation
         end
       end
     end
@@ -29,10 +37,7 @@ RSpec.describe(
       context 'When a signed in user is buying a product' do
         it 'ends up on the stripe checkout page for the subscription product' do
           click_on "S'abonner"
-          expect(current_url).to match('checkout')
-          expect(page).to have_content('0,99 €')
-          expect(page).to have_content('Facturé tous les mois')
-          expect(page).to have_content('Abonnement Formations Gold')
+          run_subscription_expectation
         end
       end
     end

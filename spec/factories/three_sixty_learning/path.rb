@@ -43,20 +43,20 @@ FactoryBot.define do
     end
 
     trait :with_future_start_date_sessions do
-      after(:create) do |program|
+      after(:create) do |path|
         create(
-          :session,
-          account: program.account,
-          program:,
+          :path_session,
+          account: path.account,
+          path:,
           lms_data: {
             startDate: 1.day.from_now.iso8601(3),
             endDate: 1.month.from_now.iso8601(3)
           }
         )
         create(
-          :session,
-          account: program.account,
-          program:,
+          :path_session,
+          account: path.account,
+          path:,
           lms_data: {
             startDate: 2.day.from_now.iso8601(3),
             endDate: 2.month.from_now.iso8601(3)

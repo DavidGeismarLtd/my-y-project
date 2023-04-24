@@ -4,7 +4,7 @@ RSpec.shared_context 'direct_buy_context', shared_context: :metadata do
   let(:stripe_product_id) { 'prod_MtDCZaKFGS4Erv' }
   let(:stripe_checkout_mode) { 'payment' }
   let(:price_recurring_interval) { 'month' }
-  let(:sessions_selection_mode) { 'automatic_next_earliest_future_start_date' }
+  let(:sessions_selection_mode) { nil }
   let(:product) do
     create(
       :product,
@@ -21,6 +21,19 @@ RSpec.shared_context 'direct_buy_context', shared_context: :metadata do
       learning_item:,
       account:
     )
+  end
+
+  def run_one_time_payment_expectations
+    expect(current_url).to match('checkout')
+    expect(page).to have_content('20,00 €')
+    expect(page).to have_content('Mon parcours de formation programmation')
+  end
+
+  def run_subscription_expectation
+    expect(current_url).to match('checkout')
+    expect(page).to have_content('0,99 €')
+    expect(page).to have_content('Facturé tous les mois')
+    expect(page).to have_content('Abonnement Formations Gold')
   end
 
   before do

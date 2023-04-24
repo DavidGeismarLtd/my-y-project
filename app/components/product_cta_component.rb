@@ -137,6 +137,8 @@ class ProductCtaComponent < ViewComponent::Base
   end
 
   def upcoming_learning_item?
+    return false if learning_item.nil?
+
     case account.lms_type
     when 'three_sixty_learning'
       learning_item.sessionable? && product.available_sessions.empty?

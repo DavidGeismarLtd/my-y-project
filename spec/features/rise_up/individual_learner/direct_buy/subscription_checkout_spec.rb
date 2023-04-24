@@ -18,10 +18,7 @@ RSpec.describe(
       context 'When a signed in user is buying a product' do
         it 'ends up on the stripe checkout page for the subscription product' do
           click_on "S'abonner"
-          expect(current_url).to match('checkout')
-          expect(page).to have_content('0,99 €')
-          expect(page).to have_content('Facturé tous les mois')
-          expect(page).to have_content('Abonnement Formations Gold')
+          run_subscription_expectation
         end
       end
     end
@@ -30,10 +27,7 @@ RSpec.describe(
       context 'When a signed in user is buying a product' do
         it 'ends up on the stripe checkout page for the subscription product' do
           click_on "S'abonner"
-          expect(current_url).to match('checkout')
-          expect(page).to have_content('0,99 €')
-          expect(page).to have_content('Facturé tous les mois')
-          expect(page).to have_content('Abonnement Formations Gold')
+          run_subscription_expectation
         end
       end
     end

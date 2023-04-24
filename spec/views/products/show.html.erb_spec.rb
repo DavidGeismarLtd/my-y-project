@@ -11,7 +11,8 @@ describe 'products/show.html.erb' do
       account:
     )
   end
-  let(:sessions_selection_mode) { 'display_sessions_with_future_end_date' }
+  let(:learning_item) { nil }
+  let(:sessions_selection_mode) { nil }
 
   let(:product) do
     create(
@@ -33,11 +34,11 @@ describe 'products/show.html.erb' do
     end
     render
   end
-  context 'three sixty learning' do
+  context '360Learning' do
     let(:lms_type) { 'three_sixty_learning' }
-    context 'One Time payment' do
+    context '- One Time payment' do
       let(:stripe_checkout_mode) { 'payment' }
-      context 'with learning_item as a program' do
+      context '- when learning_item is a program' do
         let(:learning_item) do
           create(
             :program,
@@ -46,7 +47,7 @@ describe 'products/show.html.erb' do
             account:
           )
         end
-        context 'display_sessions_with_future_end_date' do
+        context '- when sessions_selection_mode is display_sessions_with_future_end_date' do
           let(:sessions_selection_mode) { 'display_sessions_with_future_end_date' }
           it 'renders the right ctas and text' do
             expect(rendered).to have_text('CHOISIR UNE SESSION')
@@ -56,7 +57,7 @@ describe 'products/show.html.erb' do
           end
         end
 
-        context 'automatic_earliest_start_date_with_future_end_date' do
+        context '- when sessions_selection_mode is automatic_earliest_start_date_with_future_end_date' do
           let(:sessions_selection_mode) { 'automatic_earliest_start_date_with_future_end_date' }
           it 'renders the right ctas and text' do
             expect(rendered).to have_text('Acheter dès maintenant')
@@ -69,7 +70,7 @@ describe 'products/show.html.erb' do
         end
       end
 
-      context 'with a group' do
+      context '- when learning item is a group' do
         let(:sessions_selection_mode) { nil }
         let(:learning_item) do
           create(
@@ -87,7 +88,7 @@ describe 'products/show.html.erb' do
       end
     end
 
-    context 'Subscription' do
+    context '- Subscription' do
       let(:sessions_selection_mode) { nil }
       let(:stripe_checkout_mode) { 'subscription' }
       let(:learning_item) do
@@ -106,9 +107,9 @@ describe 'products/show.html.erb' do
       end
     end
 
-    context 'Free product' do
+    context '- Free product' do
       let(:stripe_checkout_mode) { 'free' }
-      context 'with a program' do
+      context '- when learning item is a program' do
         let(:learning_item) do
           create(
             :program,
@@ -117,7 +118,7 @@ describe 'products/show.html.erb' do
             account:
           )
         end
-        context 'display_sessions_with_future_end_date' do
+        context '- when sessions_selection_mode is display_sessions_with_future_end_date' do
           let(:sessions_selection_mode) { 'display_sessions_with_future_end_date' }
           it 'renders the session display_sessions_with_future_end_date cta' do
             expect(rendered).to have_text('CHOISIR UNE SESSION')
@@ -127,7 +128,7 @@ describe 'products/show.html.erb' do
             expect(rendered).to have_text('Gratuit')
           end
         end
-        context 'automatic_earliest_start_date_with_future_end_date mode' do
+        context '- when sessions_selection_mode is automatic_earliest_start_date_with_future_end_date mode' do
           let(:sessions_selection_mode) { 'automatic_earliest_start_date_with_future_end_date' }
 
           it 'renders the right ctas and text' do
@@ -138,24 +139,21 @@ describe 'products/show.html.erb' do
             expect(rendered).to have_text('Gratuit')
           end
         end
-        context 'group' do
-          let(:learning_item) do
-            create(
-              :group,
-              account:
-            )
-          end
+      end
+      context 'when learning item is a group' do
+        let(:sessions_selection_mode) { nil }
+        let(:learning_item) do
+          create(
+            :group,
+            account:
+          )
+        end
+        it 'renders the right ctas and text' do
+          expect(rendered).to have_text("S'inscrire")
+        end
 
-          context 'automatic_earliest_start_date_with_future_end_date' do
-            let(:sessions_selection_mode) { 'automatic_earliest_start_date_with_future_end_date' }
-            it 'renders the right ctas and text' do
-              expect(rendered).to have_text("S'inscrire")
-            end
-
-            it 'renders the righ price' do
-              expect(rendered).to have_text('Gratuit')
-            end
-          end
+        it 'renders the righ price' do
+          expect(rendered).to have_text('Gratuit')
         end
       end
     end

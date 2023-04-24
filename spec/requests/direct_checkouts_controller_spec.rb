@@ -31,6 +31,7 @@ RSpec.describe DirectCheckoutsController, type: :request do
   let!(:product) do
     create(
       :product,
+      sessions_selection_mode: 'automatic_next_earliest_future_start_date',
       learning_item: program,
       account:,
       stripe_checkout_mode:

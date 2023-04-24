@@ -8,10 +8,9 @@ RSpec.describe 'Product - :youtube_main_video', type: :model do
   let(:product) do
     create(
       :product,
-      :with_program,
       price_cents: 1000,
-      account: account,
-      main_video: main_video
+      account:,
+      main_video:
     )
   end
 

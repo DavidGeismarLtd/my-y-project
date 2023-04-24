@@ -5,19 +5,11 @@ RSpec.describe 'switch locale logic', type: :request do
   let(:author) do
     create(:author, account:)
   end
-  let(:program) do
-    create(
-      :program,
-      author:,
-      account:
-    )
-  end
 
   let!(:product) do
     create(
       :product,
       :published,
-      learning_item: program,
       account:,
       yunoo_title_en: 'English name',
       yunoo_title_fr: 'French name'
