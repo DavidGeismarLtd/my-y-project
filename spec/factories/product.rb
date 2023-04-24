@@ -14,7 +14,7 @@ FactoryBot.define do
     stripe_test_product_id { 'prod_MtDCZsqdup6rmp' }
     stripe_test_price_id { 'price_1M9QlxAR2BXLFdw0iCX3ubNU' }
     stripe_live_price_id { nil }
-    sessions_selection_mode { 'automatic_earliest_start_date_with_future_end_date' }
+    sessions_selection_mode { nil }
     user_deactivation_period_in_days { 30 }
     stripe_product_description { FFaker::Lorem.sentences(1).first }
     price_recurring_interval { 'month' }
