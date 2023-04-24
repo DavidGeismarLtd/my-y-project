@@ -11,7 +11,7 @@ class ApplicationController < ActionController::Base
   include RedirectHelper
 
   around_action :global_request_logging
-  before_action :check_admin_mode
+  before_action :redirect_to_maintenance_path_if_maintenance_mode?, except: [:maintenance]
   before_action :set_currency
   before_action :set_datalayer_actions
   before_action :set_global_editables
@@ -133,10 +133,12 @@ class ApplicationController < ActionController::Base
     end
   end
 
-  def check_admin_mode
-    if !%w[sessions maintenances].include?(controller_name) && !current_user&.admin? && current_tenant.maintenance_mode
-      redirect_to under_maintenance_path
-    end
+  def redirect_to_maintenance_path_if_maintenance_mode?
+    return redirect_to maintenance_path if should_redirect_to_maintenance_path?
+  end
+
+  def should_redirect_to_maintenance_path?
+    !%w[sessions maintenances].include?(controller_name) && !current_user&.admin? && current_tenant.maintenance_mode
   end
 
   def query_arr(options = {})

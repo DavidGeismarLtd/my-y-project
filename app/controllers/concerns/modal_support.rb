@@ -2,7 +2,7 @@ module ModalSupport
   extend ActiveSupport::Concern
   SKIP_BEFORE_FILTERS_MODAL = %i[
     verify_authenticity_token
-    check_admin_mode
+    redirect_to_maintenance_path_if_maintenance_mode?
     set_datalayer_actions
     set_global_editables
   ].freeze

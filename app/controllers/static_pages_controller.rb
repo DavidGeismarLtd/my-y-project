@@ -9,7 +9,6 @@ class StaticPagesController < ApplicationController
     maintenance
     contact
   ].freeze
-
   skip_before_action :authenticate_user!
   helper_method :page, :editables, :products_for_gtm, :event_type_for_gtm
   include CartSupport
