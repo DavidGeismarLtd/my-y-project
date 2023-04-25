@@ -28,12 +28,12 @@ module StripeWebhooks
 
       handle_event!
       render status: 200, json: {}
-      # rescue JSON::ParserError
-      #   render status: 400, json: { error: 'Invalid payload' } and return
-      # rescue Stripe::SignatureVerificationError
-      #   render status: 400, json: { error: 'Invalid signature' } and return
-      # rescue Stripe::UnexpectedEventTypeError
-      #   render status: 200, json: {} and return
+    rescue JSON::ParserError
+      render status: 400, json: { error: 'Invalid payload' } and return
+    rescue Stripe::SignatureVerificationError
+      render status: 400, json: { error: 'Invalid signature' } and return
+    rescue Stripe::UnexpectedEventTypeError
+      render status: 200, json: {} and return
     end
 
     private
