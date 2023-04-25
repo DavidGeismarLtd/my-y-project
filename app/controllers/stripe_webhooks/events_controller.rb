@@ -9,9 +9,15 @@ module StripeWebhooks
   class EventsController < ApplicationController
     SESSION_COMPLETED_EVENT_TYPE = 'checkout.session.completed'
     SUBSCRIPTION_DELETED_EVENT_TYPE = 'customer.subscription.deleted'
+    SUBSCRIPTION_CREATED_EVENT_TYPE = 'customer.subscription.created'
+    SUBSCRIPTION_UPDATED_EVENT_TYPE = 'customer.subscription.updated'
+    INVOICE_PAID_EVENT_TYPE = 'invoice.paid'
     SUPPORTED_EVENTS = [
       SESSION_COMPLETED_EVENT_TYPE,
-      SUBSCRIPTION_DELETED_EVENT_TYPE
+      SUBSCRIPTION_DELETED_EVENT_TYPE,
+      INVOICE_PAID_EVENT_TYPE,
+      SUBSCRIPTION_CREATED_EVENT_TYPE,
+      SUBSCRIPTION_UPDATED_EVENT_TYPE
     ].freeze
     skip_before_action :set_global_editables, raise: false
     skip_before_action :set_datalayer_actions, raise: false
@@ -22,7 +28,7 @@ module StripeWebhooks
     skip_before_action :set_current_tenant_by_subdomain_and_domain, raise: false
 
     def create
-      return render status: 200, json: {} unless SUPPORTED_EVENTS.include?(payload[:type])
+      return render status: 200, json: { info: 'unsupported_event' } unless SUPPORTED_EVENTS.include?(payload[:type])
 
       return render status: 200, json: { info: 'event_already_processed' } if stripe_event_exists?
 
@@ -52,13 +58,45 @@ module StripeWebhooks
           handle_checkout_session_completed
         when SUBSCRIPTION_DELETED_EVENT_TYPE
           handle_subscription_deleted
+        when SUBSCRIPTION_CREATED_EVENT_TYPE
+          handle_subscription_created
+        when INVOICE_PAID_EVENT_TYPE
+          handle_paid_invoice
+        when SUBSCRIPTION_UPDATED_EVENT_TYPE
+          handle_subscription_updated
         end
 
         stripe_event.update(processed_at: Time.current)
       end
     end
 
+    def handle_subscription_created
+      binding.pry
+      # maybe create a subscription here to store the object from stripe
+      # link it to the right registration
+    end
+
+    def handle_paid_invoice
+      binding.pry
+    end
+
+    def handle_subscription_updated
+      return unless payload_object[:object] == 'subscription'
+
+      binding.pry
+
+      if payload_object[:canceled_at]
+        RevokeRegistrationJob.perform(
+          payload_object[:id],
+          stripe_event.id
+        )
+      else
+        ReactivateSubscriptionService.call
+      end
+    end
+
     def handle_subscription_deleted
+      binding.pry
       return unless payload_object[:object] == 'subscription' && payload_object[:canceled_at]
 
       RevokeRegistrationJob.perform_later(
@@ -68,6 +106,7 @@ module StripeWebhooks
     end
 
     def handle_checkout_session_completed
+      binding.pry
       Stripe::CheckoutSessionCompletedService.call(
         checkout_session: current_event.data.object,
         stripe_event:,
@@ -84,14 +123,22 @@ module StripeWebhooks
     end
 
     def account
-      @account ||= Account.find(payload_object[:metadata][:account_id])
+      @account ||= Account.find(account_id)
+    end
+
+    def account_id
+      return payload_object[:metadata][:account_id] if payload_object[:metadata][:account_id]
+
+      return unless payload[:data][:object][:customer]
+
+      Customer.where('stripe_live_id = ? OR stripe_test_id = ?', payload[:data][:object][:customer],
+                     payload[:data][:object][:customer]).first.account_id
     end
 
     def current_event
       # Ensures that this is the Stripe Webhook that emited this event
       @current_event = Stripe::ConstructEventService.call(
-        request:,
-        account:
+        request:
       )
     end
 

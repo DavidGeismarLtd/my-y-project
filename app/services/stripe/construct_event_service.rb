@@ -1,11 +1,10 @@
 # ensures that it is the stripe webhook that emitted the event
 module Stripe
   class ConstructEventService < ApplicationService
-    attr_accessor :request, :account
+    attr_accessor :request
 
-    def initialize(request:, account:)
+    def initialize(request:)
       self.request = request
-      self.account = account
       super()
     end
 
@@ -24,9 +23,8 @@ module Stripe
     end
 
     def webhook_env_var
-      # here it doesnt matter if the payment is in test mode
-      # the only thing that matter is if the account is test or not
-      @webhook_env_var ||= account.stripe_account_mode_live? ? 'STRIPE_WEBHOOK_LIVE_SECRET' : 'STRIPE_WEBHOOK_TEST_SECRET'
+      'STRIPE_WEBHOOK_LIVE_SECRET'
+      # @webhook_env_var ||= account.stripe_account_mode_live? ? 'STRIPE_WEBHOOK_LIVE_SECRET' : 'STRIPE_WEBHOOK_TEST_SECRET'
     end
   end
 end

@@ -94,6 +94,10 @@ class Registration < ApplicationRecord
     )
   end
 
+  def reactivate_access!
+    add_user_to_learning_item_on_lms
+  end
+
   def add_user_to_moodle_course
     lms_client.enrolments.create(
       user_id: user.lms_id,
