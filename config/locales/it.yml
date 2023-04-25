@@ -80,11 +80,6 @@ it:
       show_resource: Torna a %{name}
     navigation:
       back_to_app: Torna al catalogo
-  register:
-    errors:
-      select_plan: Seleziona un piano
-      stripe_creation: Si è verificato un errore e non è stato possibile creare il
-        tuo account stripe, contatta l'assistenza clienti
   devise:
     collaborators_excluded: Gli account dei collaboratori non hanno accesso alla piattaforma di acquisto, vai alla nostra piattaforma di elearning
     registration:
@@ -198,10 +193,11 @@ it:
       account_subdomain: Sottodominio dell'account
       account_owner: Titolare dell'account
       locale: Lingua
-      lms_base_url: URL di base LMS
-      learning_api_key: Chiave API 360Learning
-      learning_company_id: ID organizzazione 360Learning
-      learning_sso_secret: SSO segreto
+      moodle_lms_base_url: Moodle URL di base LMS
+      three_sixty_learning_base_url: 360Learning URL di base LMS
+      three_sixty_learning_api_key: Chiave API 360Learning
+      three_sixty_learning_company_id: ID organizzazione 360Learning
+      three_sixty_learning_sso_secret: SSO segreto
     invoice:
       user: Cliente
       pdf_record: PDF
@@ -453,21 +449,24 @@ it:
       skill:
         one: Abilità
         other: Abilità
-      group:
+      three_sixty_learning/group:
         one: Gruppo
         other: Gruppi
-      group_item:
+      three_sixty_learning/group_item:
         one: Automazione di gruppo
         other: Automazioni di gruppo
+      three_sixty_learning/program:
+        one: Programma
+        other: Programmi
+      moodle/course:
+        one: Course
+        other: Courses
       manager:
         one: amministratore
         other: Amministratori
       user:
         one: Cliente
         other: Clienti
-      program:
-        one: Programma
-        other: Programmi
       app_style:
         one: Impostazioni di progettazione
         other: Impostazioni di progettazione
@@ -539,10 +538,11 @@ it:
         account_subdomain: Sottodominio dell'account
         account_owner: Titolare dell'account
         locale: Lingua
-        lms_base_url: URL di base LMS
-        learning_api_key: Chiave API 360Learning
-        learning_company_id: ID organizzazione 360Learning
-        learning_sso_secret: SSO segreto
+        moodle_lms_base_url: Moodle URL di base LMS
+        three_sixty_learning_base_url: 360Learning URL di base LMS
+        three_sixty_learning_api_key: Chiave API 360Learning
+        three_sixty_learning_company_id: ID organizzazione 360Learning
+        three_sixty_learning_sso_secret: SSO segreto
       invoice:
         user: Cliente
         pdf_record: PDF
@@ -732,11 +732,16 @@ it:
       subject: La tua fattura per la tua formazione con %{account_name}
     order_fulfillment:
       confirm:
-        content_html: "<p>Il tuo pagamento è andato a buon fine. Ti ringraziamo per
-          la fiducia che ci hai dato nella tua formazione.</p><p> Hai ricevuto l'accesso
-          alla nostra piattaforma di formazione, in caso contrario contattaci all'indirizzo
-          : %{invoice_email}</p><p> Trovi un riepilogo del tuo ordine qui e la tua
-          fattura allegata:</p>"
+        organization_owner:
+          content_html: "<p>Nous avons bien reçu votre paiement et vous remercions pour votre confiance.</p>
+            <p>Vous avez accès à votre espace entreprise, d'où vous pouvez administrer vos apprenants.</p>
+            <p>Voici le récapitulatif de vos achats ainsi que votre facture en pièce jointe :</p>"
+        customer:
+          content_html: "<p>Il tuo pagamento è andato a buon fine. Ti ringraziamo per
+            la fiducia che ci hai dato nella tua formazione.</p><p> Hai ricevuto l'accesso
+            alla nostra piattaforma di formazione, in caso contrario contattaci all'indirizzo
+            : %{invoice_email}</p><p> Trovi un riepilogo del tuo ordine qui e la tua
+            fattura allegata:</p>"
     unlock_instructions:
       unlock: Sblocca il mio account
       locked_reason: Il tuo account è stato bloccato dopo troppi tentativi di connessione
@@ -788,6 +793,10 @@ it:
       progress: Progresso
       global_time: Tempo impiegato
       certifications: Certificazioni
+      score: punto
+      status: Stato
+      completed_at: Completato alle
+      result: Risultato
     registration:
       granted_on: Inscrit le
     collaborator_modal:

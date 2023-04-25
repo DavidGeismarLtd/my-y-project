@@ -9,6 +9,7 @@ class ApplicationController < ActionController::Base
   include LocaleHandler
   include DomainIdentification
   include RedirectHelper
+  # include RiseUpApiRescue
 
   around_action :global_request_logging
   before_action :redirect_to_maintenance_path_if_maintenance_mode?, except: [:maintenance]
@@ -18,7 +19,6 @@ class ApplicationController < ActionController::Base
   before_action :store_user_location!, if: :storable_location?
   before_action :authenticate_user!, except: :switch_locale
   helper_method :skills, :languages, :categories
-  helper :masquerades_url
   helper_method :enterprise_features_available
 
   def after_sign_in_path_for(resource)

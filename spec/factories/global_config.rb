@@ -1,9 +1,11 @@
 FactoryBot.define do
   factory :global_config do
     association :account
-    learning_company_id { 'company_id' }
+    three_sixty_learning_company_id { 'company_id' }
     email_recipient { FFaker::Internet.email }
-    lms_base_url { 'https://ecommerce-premium.360learning.com/' }
+    three_sixty_learning_base_url { 'https://ecommerce-premium.360learning.com/' }
+    moodle_lms_base_url { 'https://yunoo.moodle.com/' }
+    rise_up_base_url { 'https://yunoo.riseup.ai/' }
     send_customer_confirmation_email { false }
     stripe_account do
       {

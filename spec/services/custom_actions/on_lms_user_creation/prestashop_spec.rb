@@ -12,7 +12,7 @@ RSpec.describe CustomActions::OnLmsUserCreation::Prestashop do
     let(:user) { create(:user, account:) }
     before do
       allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
-      allow(user).to receive(:add_custom_fields_on_lms).with(anything).and_return(nil)
+      allow(LearningManagementSystems::ThreeSixtyLearning::AddCustomFieldsToUser).to receive(:call).with(anything).and_return(nil)
     end
     context 'when payment_transaction' do
       let(:stripe_address) { build(:stripe_address, country: 'FR').to_h.as_json }
@@ -20,14 +20,17 @@ RSpec.describe CustomActions::OnLmsUserCreation::Prestashop do
       let(:stripe_checkout_session) { build(:stripe_checkout_session, customer_details:).to_h.as_json }
       let(:payment_transaction) { create(:payment_transaction, account:, user:, stripe_checkout_session:) }
       it 'sends a request to 360Learning to create a new custom field' do
-        expect(user).to receive(:add_custom_fields_on_lms).with({
-                                                                  values: [
-                                                                    {
-                                                                      'customFieldId' => '635fba48d112c8c20bf33165',
-                                                                      'value' => 'FR'
-                                                                    }
-                                                                  ]
-                                                                })
+        expect(LearningManagementSystems::ThreeSixtyLearning::AddCustomFieldsToUser).to receive(:call).with(
+          user:,
+          attributes: {
+            values: [
+              {
+                'customFieldId' => '635fba48d112c8c20bf33165',
+                'value' => 'FR'
+              }
+            ]
+          }
+        )
         subject
       end
     end
@@ -36,14 +39,15 @@ RSpec.describe CustomActions::OnLmsUserCreation::Prestashop do
       let(:organization) { create(:organization, account:, name: 'Agence du test') }
       let!(:organizations_user) { create(:organizations_user, user:, organization:) }
       it 'sends a request to 360Learning to create a new custom fields with the organziation name' do
-        expect(user).to receive(:add_custom_fields_on_lms).with({
-                                                                  values: [
-                                                                    {
-                                                                      'customFieldId' => '63ad4383113224a7ae404ddc',
-                                                                      'value' => 'Agence du test'
-                                                                    }
-                                                                  ]
-                                                                })
+        expect(LearningManagementSystems::ThreeSixtyLearning::AddCustomFieldsToUser).to receive(:call).with(user:,
+                                                                                                            attributes: {
+                                                                                                              values: [
+                                                                                                                {
+                                                                                                                  'customFieldId' => '63ad4383113224a7ae404ddc',
+                                                                                                                  'value' => 'Agence du test'
+                                                                                                                }
+                                                                                                              ]
+                                                                                                            })
         subject
       end
     end
@@ -51,7 +55,7 @@ RSpec.describe CustomActions::OnLmsUserCreation::Prestashop do
     context 'without payment_transaction and without organization' do
       let(:payment_transaction) { nil }
       it 'does not send a request to 360Learning' do
-        expect(user).not_to receive(:add_custom_fields_on_lms)
+        expect(LearningManagementSystems::ThreeSixtyLearning::AddCustomFieldsToUser).not_to receive(:call)
         subject
       end
     end

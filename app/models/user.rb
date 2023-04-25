@@ -4,37 +4,37 @@
 #
 # Table name: users
 #
-#  id                           :bigint           not null, primary key
-#  email                        :string           default(""), not null
-#  encrypted_password           :string           default(""), not null
-#  first_name                   :string
-#  invitation_accepted_at       :datetime
-#  invitation_created_at        :datetime
-#  invitation_limit             :integer
-#  invitation_sent_at           :datetime
-#  invitation_token             :string
-#  invitations_count            :integer          default(0)
-#  invited_by_type              :string
-#  last_name                    :string
-#  learning_360_creation_status :string
-#  lms_data                     :jsonb            not null
-#  lms_email                    :string
-#  provider                     :string
-#  remember_created_at          :datetime
-#  reset_password_sent_at       :datetime
-#  reset_password_token         :string
-#  tax_number                   :string
-#  title                        :string
-#  type                         :string           default("Customer")
-#  uid                          :string
-#  created_at                   :datetime         not null
-#  updated_at                   :datetime         not null
-#  account_id                   :bigint
-#  invited_by_id                :bigint
-#  learning_360_id              :string
-#  organization_id              :bigint
-#  stripe_live_id               :string
-#  stripe_test_id               :string
+#  id                     :bigint           not null, primary key
+#  email                  :string           default(""), not null
+#  encrypted_password     :string           default(""), not null
+#  first_name             :string
+#  invitation_accepted_at :datetime
+#  invitation_created_at  :datetime
+#  invitation_limit       :integer
+#  invitation_sent_at     :datetime
+#  invitation_token       :string
+#  invitations_count      :integer          default(0)
+#  invited_by_type        :string
+#  last_name              :string
+#  lms_creation_status    :string
+#  lms_data               :jsonb            not null
+#  lms_email              :string
+#  provider               :string
+#  remember_created_at    :datetime
+#  reset_password_sent_at :datetime
+#  reset_password_token   :string
+#  tax_number             :string
+#  title                  :string
+#  type                   :string           default("Customer")
+#  uid                    :string
+#  created_at             :datetime         not null
+#  updated_at             :datetime         not null
+#  account_id             :bigint
+#  invited_by_id          :bigint
+#  lms_id                 :string
+#  organization_id        :bigint
+#  stripe_live_id         :string
+#  stripe_test_id         :string
 #
 # Indexes
 #
@@ -43,6 +43,7 @@
 #  index_users_on_invitation_token                   (invitation_token) UNIQUE
 #  index_users_on_invited_by_id                      (invited_by_id)
 #  index_users_on_invited_by_type_and_invited_by_id  (invited_by_type,invited_by_id)
+#  index_users_on_lms_id_and_account_id              (lms_id,account_id) UNIQUE
 #  index_users_on_organization_id                    (organization_id)
 #  index_users_on_reset_password_token               (reset_password_token) UNIQUE
 #
@@ -105,6 +106,10 @@ class User < ApplicationRecord
       domain: warden_conditions[:domain]
     )
     where(email: warden_conditions[:email], account_id: account.id).first
+  end
+
+  def moodle_username
+    "#{full_name.downcase.gsub(' ', '')}#{id}"
   end
 
   def super_admin?

@@ -2,16 +2,14 @@ class CheckoutService
   attr_accessor(
     :user,
     :checkout_type,
-    :shop,
     :session,
     :account
   )
 
-  def initialize(user:, checkout_type:, shop:, session:)
+  def initialize(user:, account:, checkout_type:, session:)
     self.user = user
     self.checkout_type = checkout_type
-    self.shop = shop
-    self.account = shop.account
+    self.account = account
     self.session = session
   end
 
@@ -23,10 +21,10 @@ class CheckoutService
 
   def stripe_session
     Stripe::CreateCheckoutSessionService.call(
-      user: user,
+      user:,
       cart: session["#{checkout_type}_#{account.id}"].map(&:symbolize_keys),
-      checkout_type: checkout_type,
-      stripe_payment_mode: stripe_payment_mode
+      checkout_type:,
+      stripe_payment_mode:
     )
   end
 

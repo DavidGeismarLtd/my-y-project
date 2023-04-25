@@ -79,11 +79,6 @@ pl:
       show_resource: Powrót do %{name}
     navigation:
       back_to_app: Powrót do katalogu
-  register:
-    errors:
-      select_plan: Wybierz plan
-      stripe_creation: Wystąpił błąd i nie można utworzyć konta Stripe, skontaktuj
-        się z obsługą klienta
   devise:
     collaborators_excluded: Konta współpracowników nie mają dostępu do platformy zakupowej, przejdź do naszej platformy e-learningowej
     registration:
@@ -194,10 +189,11 @@ pl:
       account_subdomain: Subdomena konta
       account_owner: Właściciel konta
       locale: Język
-      lms_base_url: Podstawowy adres URL LMS
-      learning_api_key: Klucz API 360Nauka
-      learning_company_id: Identyfikator organizacji 360Nauka
-      learning_sso_secret: Tajne logowanie jednokrotne
+      moodle_lms_base_url: Moodle Podstawowy adres URL LMS
+      three_sixty_learning_base_url: 360Learning Podstawowy adres URL LMS
+      three_sixty_learning_api_key: Klucz API 360Learning
+      three_sixty_learning_company_id: Identyfikator organizacji 360Learning
+      three_sixty_learning_sso_secret: Tajne logowanie jednokrotne
     invoice:
       user: Klient
       pdf_record: PDF
@@ -440,21 +436,24 @@ pl:
       skill:
         one: Umiejętność
         other: Umiejętności
-      group:
+      three_sixty_learning/group:
         one: Grupa
         other: Grupy
-      group_item:
+      three_sixty_learning/group_item:
         one: Automatyzacja grupy
         other: Automatyzacje grupowe
+      three_sixty_learning/program:
+        one: Program
+        other: Programy
+      moodle/course:
+        one: Course
+        other: Courses
       manager:
         one: Administrator
         other: Administratorzy
       user:
         one: Klient
         other: Klienci
-      program:
-        one: Program
-        other: Programy
       app_style:
         one: Ustawienia projektowe
         other: Ustawienia projektowe
@@ -525,10 +524,11 @@ pl:
         account_subdomain: Subdomena konta
         account_owner: Właściciel konta
         locale: Język
-        lms_base_url: Podstawowy adres URL LMS
-        learning_api_key: Klucz API 360Nauka
-        learning_company_id: Identyfikator organizacji 360Nauka
-        learning_sso_secret: Tajne logowanie jednokrotne
+        moodle_lms_base_url: Moodle Podstawowy adres URL LMS
+        three_sixty_learning_base_url: 360Learning Podstawowy adres URL LMS
+        three_sixty_learning_api_key: Klucz API 360Learning
+        three_sixty_learning_company_id: Identyfikator organizacji 360Learning
+        three_sixty_learning_sso_secret: Tajne logowanie jednokrotne
       invoice:
         user: Klient
         pdf_record: PDF
@@ -717,10 +717,15 @@ pl:
       subject: Twoja faktura za szkolenie z %{account_name}
     order_fulfillment:
       confirm:
-        content_html: "<p>Twoja płatność się powiodła. Dziękujemy za zaufanie nam
-          w swoim szkoleniu.</p><p> Otrzymałeś dostęp do naszej platformy szkoleniowej,
-          jeśli tak nie jest, skontaktuj się z nami pod adresem: %{invoice_email}</p><p>
-          Tutaj znajdziesz podsumowanie swojego zamówienia i załączoną fakturę:</p>"
+        customer:
+          content_html: "<p>Twoja płatność się powiodła. Dziękujemy za zaufanie nam
+            w swoim szkoleniu.</p><p> Otrzymałeś dostęp do naszej platformy szkoleniowej,
+            jeśli tak nie jest, skontaktuj się z nami pod adresem: %{invoice_email}</p><p>
+            Tutaj znajdziesz podsumowanie swojego zamówienia i załączoną fakturę:</p>"
+        organization_owner:
+          content_html: "<p>Nous avons bien reçu votre paiement et vous remercions pour votre confiance.</p>
+            <p>Vous avez accès à votre espace entreprise, d'où vous pouvez administrer vos apprenants.</p>
+            <p>Voici le récapitulatif de vos achats ainsi que votre facture en pièce jointe :</p>"
     unlock_instructions:
       unlock: Odblokuj moje konto
       locked_reason: Twoje konto zostało zablokowane po zbyt wielu próbach połączenia
@@ -771,6 +776,10 @@ pl:
       progress: postęp
       global_time: Czas spędzony
       certifications: certyfikaty
+      score: Wynik
+      status: Status
+      completed_at: zakończone o godz
+      result: Wynik
     registration:
       granted_on: Inscrit le
     collaborator_modal:

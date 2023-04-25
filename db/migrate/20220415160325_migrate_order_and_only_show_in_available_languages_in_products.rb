@@ -1,16 +1,16 @@
 class MigrateOrderAndOnlyShowInAvailableLanguagesInProducts < ActiveRecord::Migration[6.1]
   def change
-    Program.find_each do |program|
-      product = Product.find_by(
-        learning_item_type: 'Program',
-        learning_item_id: program.id,
-        deprecated: false
-      )
-      product.update_columns(
-        order: program.order,
-        only_show_in_available_languages: program.only_show_in_available_languages
-      ) if product
-    end
+    # Program.find_each do |program|
+    #   product = Product.find_by(
+    #     learning_item_type: 'Program',
+    #     learning_item_id: program.id,
+    #     deprecated: false
+    #   )
+    #   product.update_columns(
+    #     order: program.order,
+    #     only_show_in_available_languages: program.only_show_in_available_languages
+    #   ) if product
+    # end
   end
 end
 

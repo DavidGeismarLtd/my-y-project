@@ -7,7 +7,8 @@ class ProductCtaComponent < ViewComponent::Base
     :current_cart_has_product,
     :extra_html_klasses,
     :html_id,
-    :user
+    :user,
+    :account
   )
 
   def initialize(
@@ -24,6 +25,7 @@ class ProductCtaComponent < ViewComponent::Base
     self.html_id = html_id
     self.user = user
     self.product = product
+    self.account = product.account
     super()
   end
 
@@ -135,6 +137,13 @@ class ProductCtaComponent < ViewComponent::Base
   end
 
   def upcoming_learning_item?
-    learning_item.sessionable? && product.available_sessions.empty?
+    return false if learning_item.nil?
+
+    case account.lms_type
+    when 'three_sixty_learning'
+      learning_item.sessionable? && product.available_sessions.empty?
+    else
+      false
+    end
   end
 end

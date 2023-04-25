@@ -85,6 +85,10 @@ input[type=file][data-direct-upload-url][disabled] {
   display: none;
 }
 
+.swiper-slide {
+  height: auto!important;
+}
+
 .swiper-slide .small-card {
   margin: auto;
 }

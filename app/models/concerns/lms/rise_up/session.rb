@@ -1,0 +1,40 @@
+# frozen_string_literal: true
+
+module Lms
+  module RiseUp
+    # import/sync methods for programs
+    module Session
+      extend ActiveSupport::Concern
+      def retrieve_from_lms
+        account
+          .lms_client
+          .get_session(lms_id)
+      end
+
+      def learners_from_lms
+        account
+          .lms_client
+          .retrieve_session_subscriptions(id)
+      end
+
+      class_methods do
+        def upsert_from_rise_up(lms_session, account_id)
+          upsert(
+            {
+              start_date: lms_session.startdate,
+              end_date: lms_session.enddate,
+              lms_id: lms_session.id,
+              lms_data: lms_session,
+              rise_up_training_id: ::RiseUp::Training.find_by(
+                lms_id: lms_session.idtraining.to_s,
+                account_id:
+              ).id,
+              account_id:
+            },
+            unique_by: %i[lms_id account_id]
+          )
+        end
+      end
+    end
+  end
+end

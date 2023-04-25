@@ -18,5 +18,5 @@
 #
 class ProductsSkill < ApplicationRecord
   belongs_to :product, touch: true
-  belongs_to :skill
+  belongs_to :skill, class_name: 'Skill'
 end

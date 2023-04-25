@@ -3,10 +3,9 @@ module Sessions
     queue_as :default
     sidekiq_options retry: false
 
-    def perform(product_id)
-      Sessions::UpdateSessionsAvailabilityService.call(
-        product_id
-      )
+    def perform(product_id, account_id)
+      account = Account.find(account_id)
+      LmsType.namespace_for(account.lms_type)::UpdateSessionsAvailabilityService.call(product_id)
     end
   end
 end

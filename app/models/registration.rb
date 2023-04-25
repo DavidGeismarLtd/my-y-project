@@ -7,11 +7,13 @@
 #  closed_at                      :datetime
 #  granted_at                     :datetime
 #  learning_item_type             :string
+#  lms_data                       :jsonb            not null
 #  revoked_at                     :datetime
 #  created_at                     :datetime
 #  updated_at                     :datetime
 #  account_id                     :bigint           not null
 #  learning_item_id               :bigint
+#  lms_id                         :string
 #  organization_credit_id         :bigint
 #  organization_id                :bigint
 #  payment_transaction_id         :bigint
@@ -24,6 +26,7 @@
 # Indexes
 #
 #  index_registrations_on_account_id                      (account_id)
+#  index_registrations_on_account_id_and_lms_id           (account_id,lms_id) UNIQUE WHERE (lms_id IS NOT NULL)
 #  index_registrations_on_learning_item                   (learning_item_type,learning_item_id)
 #  index_registrations_on_organization_credit_id          (organization_credit_id)
 #  index_registrations_on_organization_id                 (organization_id)
@@ -60,6 +63,7 @@ class Registration < ApplicationRecord
     scope: %i[learning_item_id learning_item_type access_status],
     conditions: -> { access_status_granted }
   }
+  validates :lms_id, uniqueness: { scope: :account_id }, allow_blank: true
   # scopes
   scope :with_subcriptions, -> { where.not(stripe_subscription_id: nil) }
 
@@ -73,10 +77,7 @@ class Registration < ApplicationRecord
   end
 
   def get_user_stats
-    lms_client.get_user_program_session_stats(
-      session.lms_id,
-      ERB::Util.url_encode(user.lms_email)
-    )
+    LmsType.namespace_for(account.lms_type)::FetchRegistrationStatsService.call(registration: self)
   end
 
   def add_user_to_group_on_lms
@@ -93,6 +94,49 @@ class Registration < ApplicationRecord
     )
   end
 
+  def add_user_to_moodle_course
+    lms_client.enrolments.create(
+      user_id: user.lms_id,
+      course_id: learning_item.lms_id
+    )
+  end
+
+  def add_user_to_rise_up_training
+    response = lms_client.create_training_subscription(
+      user.lms_id,
+      learning_item.lms_id,
+      {
+        sendemail: true
+      }
+    )
+    update(lms_data: response, lms_id: response.id)
+  end
+
+  def add_user_to_rise_up_training_path
+    response = lms_client.create_training_path_subscription(
+      user.lms_id,
+      learning_item.lms_id
+    )
+    update(lms_data: response, lms_id: response.id)
+  end
+
+  def add_user_to_rise_up_session_group
+    response = lms_client.create_session_group_subscription(
+      user.lms_id,
+      learning_item.lms_id
+    )
+    update(lms_data: response, lms_id: response.id)
+  end
+
+  def add_user_to_rise_up_group
+    lms_client.register_users_to_group(
+      learning_item.lms_id,
+      [{
+        id: user.lms_id
+      }]
+    )
+  end
+
   def revoke_access!
     remove_from_learning_item
     update(
@@ -103,29 +147,66 @@ class Registration < ApplicationRecord
 
   def add_user_to_learning_item_on_lms
     case learning_item_type
-    when 'Group'
+    when 'ThreeSixtyLearning::Group'
       add_user_to_group_on_lms
-    when 'Session'
+    when 'ThreeSixtyLearning::Session'
       add_user_to_session_on_lms
-    when 'PathSession'
+    when 'ThreeSixtyLearning::PathSession'
       add_user_to_path_session_on_lms
+    when 'Moodle::Course'
+      add_user_to_moodle_course
+    when 'RiseUp::Training'
+      add_user_to_rise_up_training
+    when 'RiseUp::Group'
+      add_user_to_rise_up_group
+    when 'RiseUp::SessionGroup'
+      add_user_to_rise_up_session_group
+    when 'RiseUp::TrainingPath'
+      add_user_to_rise_up_training_path
     end
   end
 
   def remove_from_learning_item
     case learning_item_type
-    when 'Group'
+    when 'ThreeSixtyLearning::Group'
       remove_user_from_group
-    when 'Session'
+    when 'ThreeSixtyLearning::Session'
       remove_user_from_session
+    when 'RiseUp::Training'
+      remove_user_from_rise_up_training
+    when 'RiseUp::Group'
+      remove_user_from_rise_up_group
+    when 'RiseUp::SessionGroup'
+      remove_user_from_rise_up_session_group
     end
+  end
+
+  def remove_user_from_rise_up_session_group
+    lms_client.delete_session_group_subscription(lms_id)
+  end
+
+  def remove_user_from_rise_up_group
+    lms_client.unregister_users_to_group(
+      rise_up_group.lms_id,
+      [
+        { id: user.lms_id }
+      ]
+    )
+  end
+
+  def remove_user_from_rise_up_training
+    lms_client.delete_training_subscription(lms_id)
   end
 
   def remove_user_from_group
     lms_client.remove_user_from_group(
-      group._id,
+      group.lms_id,
       ERB::Util.url_encode(user.email)
     )
+  end
+
+  def is_for_a_fully_booked_learning_item?
+    learning_item.is_a?(::ThreeSixtyLearning::Session) && session.fully_booked_on_lms?
   end
 
   def remove_user_from_session

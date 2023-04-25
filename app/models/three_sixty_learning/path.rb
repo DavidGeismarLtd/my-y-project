@@ -1,0 +1,39 @@
+# == Schema Information
+#
+# Table name: three_sixty_learning_paths
+#
+#  id                :bigint           not null, primary key
+#  default_lms_image :jsonb            not null
+#  lms_data          :jsonb            not null
+#  lms_name          :string
+#  created_at        :datetime         not null
+#  updated_at        :datetime         not null
+#  account_id        :bigint           not null
+#  author_id         :bigint
+#  lms_id            :string
+#
+# Indexes
+#
+#  index_three_sixty_learning_paths_on_account_id             (account_id)
+#  index_three_sixty_learning_paths_on_author_id              (author_id)
+#  index_three_sixty_learning_paths_on_lms_data               (lms_data) USING gin
+#  index_three_sixty_learning_paths_on_lms_id_and_account_id  (lms_id,account_id) UNIQUE
+#
+# Foreign Keys
+#
+#  fk_rails_...  (account_id => accounts.id)
+#
+module ThreeSixtyLearning
+  class Path < ApplicationRecord
+    include LearningItemSupport
+    BASE_LMS_IMG_URL = 'https://app.360learning.com/api/medias/path'.freeze
+    SESSION_CLASS = 'ThreeSixtyLearning::PathSession'.freeze
+    SESSION_FOREIGN_KEY = 'path_id'
+    include Lms::ThreeSixtyLearning::Path
+    include SessionableSupport
+
+    def available_seats_count
+      nil
+    end
+  end
+end

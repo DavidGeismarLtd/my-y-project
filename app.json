@@ -3,24 +3,38 @@
     "review": {
       "env": {
         "POSTGRESQL_VERSION": "13",
-        "REDIS_VERSION": "4"
+        "REDIS_VERSION": "6"
       },
+      "buildpacks": [
+        {
+          "url": "heroku-community/apt"
+        },
+        {
+          "url": "heroku/nodejs"
+        },
+        {
+          "url": "heroku/ruby"
+        },
+        {
+          "url": "https://github.com/brandoncc/heroku-buildpack-vips"
+        }
+      ],
       "addons": [
         {
-          "plan": "heroku-postgresql:hobby-dev",
+          "plan": "heroku-postgresql:mini",
           "options": {
             "version": "13"
           }
         },
         {
-          "plan": "heroku-redis:hobby-dev",
+          "plan": "heroku-redis:mini",
           "options": {
-            "version": "4"
+            "version": "6"
           }
         }
       ],
       "scripts": {
-        "postdeploy": "bundle exec rake db:schema:load db:seed"
+        "postdeploy": "bundle exec rake heroku:review_app_setup heroku:seed_accounts accounts:create_main_account"
       }
     },
     "test": {

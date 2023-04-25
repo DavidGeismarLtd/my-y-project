@@ -13,23 +13,32 @@ as defined by the routes in the `admin/` namespace
   }
 </style>
 
+<%#
+# Navigation
+
+This partial is used to display the navigation in Administrate.
+By default, the navigation contains navigation links
+for all resources in the admin dashboard,
+as defined by the routes in the `admin/` namespace
+%>
+
 <nav class="navigation" role="navigation">
   <%= link_to(t("administrate.navigation.back_to_app"), root_url, class: "button button--alt mb-1") if defined?(root_url) %>
   <%= link_to(t('admin.logout'), destroy_user_session_path, method: :delete, class: "button button--alt mb-1") %>
-  <% if %w(Demo orangecyberdefense).include?(@current_account.name) %>
+  <%# if %w(Demo orangecyberdefense).include?(@current_account.name) || Rails.env.preview? %>
     <%= link_to(
-        t('admin.import_cta'),
-        admin_import_360_path,
+        t('admin.import_cta', lms_name: t("learning_management_systems.#{@current_account.lms_type}")),
+        admin_import_from_lms_path,
         method: :post,
         class: "button button--alt mb-1"
       )
     %>
-  <% end %>
+  <%# end %>
   <% Administrate::Namespace.new(namespace).resources_with_index_route.each do |resource| %>
     <%= link_to(
       display_resource_name(resource),
       resource_index_route(resource),
       class: "navigation__link navigation__link--#{nav_link_state(resource)}"
-    ) if allow_resource_link?(resource) %>
+    ) if accessible_action?(model_from_resource(resource), :index)  %>
   <% end %>
 </nav>

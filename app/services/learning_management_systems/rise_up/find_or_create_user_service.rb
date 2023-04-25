@@ -1,0 +1,40 @@
+module LearningManagementSystems
+  module RiseUp
+    class FindOrCreateUserService < ApplicationService
+      include RiseUpApiRescue
+      attr_accessor :user, :account, :groups
+
+      def initialize(user:, groups: [])
+        self.account = user.account
+        self.user = user
+        self.groups = groups
+        super()
+      end
+
+      # TODO: check how to add user to groups
+      def call
+        find_user_on_riseup
+
+        create_user_on_riseup unless @rise_up_user
+
+        add_user_to_groups if groups.present?
+
+        user
+      end
+
+      private
+
+      def add_user_to_groups
+        AddUserToGroupsService.call(user:, groups:)
+      end
+
+      def find_user_on_riseup
+        @rise_up_user ||= FindUserService.call(user:)
+      end
+
+      def create_user_on_riseup
+        CreateUserService.call(user:)
+      end
+    end
+  end
+end

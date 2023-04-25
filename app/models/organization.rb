@@ -64,7 +64,7 @@ class Organization < ApplicationRecord
 
   def collaborator_registrations_for(learning_item)
     registrations.where(
-      learning_item: learning_item
+      learning_item:
     )
   end
 
@@ -81,7 +81,7 @@ class Organization < ApplicationRecord
   end
 
   def valid_credits_for(product)
-    valid_credits.where(product: product)
+    valid_credits.where(product:)
   end
 
   def training_budget_total_cents
@@ -117,11 +117,11 @@ class Organization < ApplicationRecord
   end
 
   def enable_buy_budget_if_budget_mode
-    if allow_buy_budget && management_mode_buy?
-      errors.add(
-        :allow_buy_budget,
-        'You can only allow organization to buy budget if you are in "budget" management mode'
-      )
-    end
+    return unless allow_buy_budget && management_mode_buy?
+
+    errors.add(
+      :allow_buy_budget,
+      'You can only allow organization to buy budget if you are in "budget" management mode'
+    )
   end
 end

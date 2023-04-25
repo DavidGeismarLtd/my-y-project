@@ -26,7 +26,7 @@ class LearningItemsSkill < ApplicationRecord
   include Learnable
   include Tenantable
   # associations
-  belongs_to :skill
+  belongs_to :skill, class_name: Skill.name
   # validations
   validates :skill_id, uniqueness: { scope: %i[learning_item_id learning_item_type] }
 end

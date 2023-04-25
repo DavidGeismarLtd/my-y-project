@@ -6,9 +6,11 @@
 #
 #  id                                    :bigint           not null, primary key
 #  auto_sync                             :boolean          default(FALSE)
-#  domain                                :string           default("yunoo.io")
+#  domain                                :string           default("yunoo-review-apps.shop")
 #  email                                 :string
 #  human_name                            :string
+#  last_lms_sync_date                    :datetime
+#  lms_type                              :string
 #  name                                  :string
 #  sitemap_url                           :string
 #  status                                :string           default("created")
@@ -45,6 +47,8 @@ class Account < ApplicationRecord
   enum status: { created: 'created', deployed: 'deployed' }, _prefix: :status
   enum stripe_payment_mode: { test: 'test', live: 'live' }, _prefix: :stripe_payment_mode
   enum stripe_account_mode: { test: 'test', live: 'live' }, _prefix: :stripe_account_mode
+  enum lms_type: { three_sixty_learning: 'three_sixty_learning', moodle: 'moodle', rise_up: 'rise_up' },
+       _prefix: :lms_type
   store_accessor :payment_config, :first_tier_percentage, :second_tier_percentage, :third_tier_percentage, :fixed_fee
   belongs_to :account_owner, foreign_key: :account_owner_id, class_name: 'AccountOwner', inverse_of: 'ownable_account',
                              optional: true
@@ -54,28 +58,36 @@ class Account < ApplicationRecord
   has_one :billing_detail, dependent: :destroy
   has_many :categories
   has_many :products, dependent: :destroy
-  has_many :paths, dependent: :destroy
-  has_many :path_sessions, dependent: :destroy
-  has_many :programs, dependent: :destroy
-  has_many :courses, dependent: :destroy
   has_many :invoices, dependent: :destroy
-  has_many :custom_fields, dependent: :destroy
   has_many :authors, dependent: :destroy
   has_many :skills, dependent: :destroy
+  has_many :rise_up_skills, -> { where(lms_source: 'rise_up') }, class_name: 'Skill'
+  has_many :three_sixty_learning_skills, -> { where(lms_source: 'three_sixty_learning') }, class_name: 'Skill'
+  has_many :moodle_courses, class_name: Moodle::Course.name, dependent: :destroy
+  has_many :rise_up_groups, class_name: RiseUp::Group.name, dependent: :destroy
+  has_many :rise_up_session_groups, class_name: RiseUp::SessionGroup.name, dependent: :destroy
+  has_many :rise_up_sessions, class_name: RiseUp::Session.name, dependent: :destroy
+  has_many :rise_up_modules, class_name: RiseUp::Module.name, dependent: :destroy
+  has_many :rise_up_training_paths, class_name: RiseUp::TrainingPath.name, dependent: :destroy
+  has_many :rise_up_trainings, class_name: RiseUp::Training.name, dependent: :destroy
+  has_many :three_sixty_learning_courses, class_name: ThreeSixtyLearning::Course.name, dependent: :destroy
+  has_many :three_sixty_learning_sessions, class_name: ThreeSixtyLearning::Session.name, dependent: :destroy
+  has_many :three_sixty_learning_group_items, class_name: ThreeSixtyLearning::GroupItem.name, dependent: :destroy
+  has_many :three_sixty_learning_groups, class_name: ThreeSixtyLearning::Group.name, dependent: :destroy
+  has_many :three_sixty_learning_custom_fields, class_name: ThreeSixtyLearning::CustomField.name, dependent: :destroy
+  has_many :three_sixty_learning_paths, class_name: ThreeSixtyLearning::Path.name, dependent: :destroy
+  has_many :three_sixty_learning_path_sessions, class_name: ThreeSixtyLearning::PathSession.name, dependent: :destroy
+  has_many :three_sixty_learning_programs, class_name: ThreeSixtyLearning::Program.name,
+                                           dependent: :destroy
   has_many :arguments, dependent: :destroy
-  has_many :sessions, dependent: :destroy
-  has_many :group_items, dependent: :destroy
   has_many :stripe_events, dependent: :destroy
   has_many :organization_credits, dependent: :destroy
   has_many :payment_transactions, dependent: :destroy
-  has_many :groups, dependent: :destroy
   has_many :organizations, dependent: :destroy
-  has_many :plans_subscriptions, dependent: :destroy
   has_many :testimonials, dependent: :destroy
   has_many :frequently_asked_questions, dependent: :destroy
   has_many :app_options_subscriptions, dependent: :destroy
   has_many :app_options, through: :app_options_subscriptions
-  has_many :plans, through: :plans_subscriptions
   has_many :registrations, dependent: :destroy
   has_many :pages, dependent: :destroy
   has_many :editable_fields, dependent: :destroy
@@ -96,8 +108,9 @@ class Account < ApplicationRecord
            :available_languages_codes, :default_locale, :backoffice_language, :available_languages,
            :google_tag_manager_container_id, :send_customer_confirmation_email,
            :active_languages_filter, :active_skills_filter, :active_checkout_types_filter,
-           :learning_company_id, :learning_sso_secret, :learning_api_key, :active_fundings_filter,
-           :email_recipient, :support_phone_number, :support_email, :stripe_invoicing,
+           :three_sixty_learning_company_id, :three_sixty_learning_sso_secret, :three_sixty_learning_api_key, :active_fundings_filter,
+           :email_recipient, :support_phone_number, :support_email, :stripe_invoicing, :moodle_lms_base_url, :three_sixty_learning_base_url, :moodle_api_key,
+           :rise_up_private_api_key, :rise_up_public_api_key, :rise_up_base_url, :rise_up_sso_secret,
            to: :global_config
 
   after_save :reset_cache
@@ -117,21 +130,16 @@ class Account < ApplicationRecord
     )
   end
 
+  def yunoo_invoicing_active?
+    billing_detail.send_invoice_after_checkout && !stripe_invoicing
+  end
+
   def has_enterprise_features
     app_options.pluck(:name).include?('enterprise')
   end
 
   def account_owner_email
     account_owner.email
-  end
-
-  def change_plan(plan_name)
-    current = plans_subscriptions.active&.first
-    current.status = 'inactive'
-    new_plan = Plan.find_by(name: plan_name)
-    return unless new_plan
-
-    current.save if PlansSubscription.create!(plan_id: new_plan.id, account_id: id, status: 'active')
   end
 
   def base_account?
@@ -142,9 +150,40 @@ class Account < ApplicationRecord
     ImportLmsResourcesJob.perform_later(id)
   end
 
+  def moodle_credentials_present?
+    moodle_api_key.present?
+  end
+
+  def three_sixty_credentials_present?
+    global_config.three_sixty_learning_api_key.present? && global_config.three_sixty_learning_company_id.present?
+  end
+
+  def rise_up_credentials_present?
+    global_config.rise_up_public_api_key.present? && global_config.rise_up_private_api_key.present?
+  end
+
+  def lms_credentials_present?
+    case lms_type
+    when 'moodle'
+      moodle_credentials_present?
+    when 'three_sixty_learning'
+      three_sixty_credentials_present?
+    when 'rise_up'
+      rise_up_credentials_present?
+    end
+  end
+
   def sso_active?
-    global_config.learning_sso_secret.present? &&
-      global_config.lms_base_url.present?
+    case lms_type
+    when 'moodle'
+      false
+    when 'three_sixty_learning'
+      global_config.three_sixty_learning_sso_secret.present? &&
+        global_config.three_sixty_learning_base_url.present?
+    when 'rise_up'
+      global_config.rise_up_sso_secret.present? &&
+        global_config.rise_up_base_url.present?
+    end
   end
 
   def add_enterprise_option
@@ -155,7 +194,23 @@ class Account < ApplicationRecord
     )
   end
 
-  def active_plan
+  def lms_class
+    LearningManagementSystems.lms_type.classify.constantize
+  end
+
+  def stripe_platform_test_secret_key?
+    return true if stripe_account_mode_test?
+
+    stripe_payment_mode_test?
+  end
+
+  def stripe_platform_live_secret_key?
+    return false if stripe_account_mode_test?
+
+    stripe_payment_mode_live?
+  end
+
+   def active_plan
     plans_subscriptions.active&.first&.plan
   end
 
@@ -164,4 +219,5 @@ class Account < ApplicationRecord
   def reset_cache
     Rails.cache.delete_matched("*accounts/#{id}*")
   end
+
 end

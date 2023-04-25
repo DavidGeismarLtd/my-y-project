@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 class ManagerPolicy < ApplicationPolicy
-  include MasqueradeSharedPolicy
   def new?
     is_account_manager? || is_super_admin?
   end

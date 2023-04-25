@@ -3,21 +3,26 @@
 # Table name: categories
 #
 #  id         :bigint           not null, primary key
+#  lms_data   :jsonb            not null
+#  lms_source :string
 #  slug       :string
 #  created_at :datetime         not null
 #  updated_at :datetime         not null
 #  account_id :bigint           not null
+#  lms_id     :string
 #
 # Indexes
 #
-#  index_categories_on_account_id           (account_id)
-#  index_categories_on_slug_and_account_id  (slug,account_id) UNIQUE
+#  index_categories_on_account_id             (account_id)
+#  index_categories_on_account_id_and_lms_id  (account_id,lms_id) UNIQUE WHERE (lms_id IS NOT NULL)
+#  index_categories_on_slug_and_account_id    (slug,account_id) UNIQUE
 #
 # Foreign Keys
 #
 #  fk_rails_...  (account_id => accounts.id)
 #
 class Category < ApplicationRecord
+  include Lms::RiseUp::Category
   extend FriendlyId
   include Tenantable
   translates :name, type: :string, ransack: false
@@ -27,10 +32,16 @@ class Category < ApplicationRecord
   has_many :products, through: :categories_products
   # slug
   friendly_id :name, use: :scoped, scope: :account_id
+
+  enum lms_source: { rise_up: 'rise_up', three_sixty_learning: 'three_sixty_learning', moodle: 'moodle' },
+       _prefix: :lms_source
+
   validates :image, content_type: %i[png jpg jpeg], size: {
     less_than: 2.megabytes,
     message: I18n.t('activerecord.errors.models.file_size_to_big')
   }, aspect_ratio: :is_3_1
+
+  validates :lms_id, uniqueness: { scope: :account_id }, allow_blank: true
 
   localy_validates(
     :name,

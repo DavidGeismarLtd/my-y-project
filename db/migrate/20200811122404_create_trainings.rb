@@ -7,7 +7,7 @@ class CreateTrainings < ActiveRecord::Migration[6.0]
       t.integer :price_in_cents
       t.integer :duration_in_hours
       t.references :trainer, null: false, foreign_key: true
-      t.references :category, null: false, foreign_key: true
+      # t.references :category, null: false, foreign_key: true
 
       t.timestamps
     end

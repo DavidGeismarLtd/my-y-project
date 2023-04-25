@@ -1,0 +1,25 @@
+# frozen_string_literal: true
+
+module SingleSignOn
+  # generates the sso redirect url
+  class BuildRedirectUrlService < ApplicationService
+    attr_accessor :user, :learning_item, :account
+
+    def initialize(user:, learning_item_global_id: nil)
+      self.user = user
+      self.account = user.account
+      self.learning_item = GlobalID::Locator.locate learning_item_global_id
+    end
+
+    def call
+      case account.lms_type
+      when 'three_sixty_learning'
+        SingleSignOn::ThreeSixtyLearning::BuildRedirectUrlService.call(user:, learning_item:)
+      when 'moodle'
+        SingleSignOn::Moodle::BuildRedirectUrlService.call(user:, learning_item:)
+      when 'rise_up'
+        SingleSignOn::RiseUp::BuildRedirectUrlService.call(user:, learning_item:)
+      end
+    end
+  end
+end

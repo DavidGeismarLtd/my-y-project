@@ -23,7 +23,7 @@
           subdomain: @resource.ownable_account.subdomain
         )
       ) %>
-  <% if @resource.ownable_account.global_config&.stripe_account_link["url"] %>
+  <% if @resource.ownable_account.global_config&.stripe_account_link.try(:[], "url") %>
     <p>
       <%= I18n.t(
             "mailers.invitation_instructions.account_owner.confirm_stripe"

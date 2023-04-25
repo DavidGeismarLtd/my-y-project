@@ -22,7 +22,6 @@ RSpec.describe 'Product short_description', type: :model do
 
   let(:product) do
     build(:product,
-          :with_program,
           {
             account:,
             publication_status:,

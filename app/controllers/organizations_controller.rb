@@ -67,19 +67,20 @@ class OrganizationsController < ApplicationController
     authorize organization
     # a learning_item that responds to the sessions interface
     @sessionable = GlobalID::Locator.locate(params[:learning_item_global_id])
-    @available_sessions = @sessionable.available_sessions
     @button_type = params[:button_type]
     @show_enroll_button = params[:show_enroll_button]
     @form = params[:form]
     @product = Product.find(params[:product_id])
+    @available_sessions = @product.available_sessions
     render layout: false
   end
 
   def registration_details
     @registration = Registration.find(params[:registration_id])
     authorize @registration
-    @user_stats = @registration.get_user_stats
-    render layout: false
+    @registration_stats = @registration.get_user_stats
+    render partial: "organizations/registrations/stats/#{@registration.learning_item.class.to_s.underscore}",
+           layout: false
   end
 
   private

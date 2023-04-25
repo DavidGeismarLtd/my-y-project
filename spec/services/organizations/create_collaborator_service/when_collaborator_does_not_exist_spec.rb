@@ -12,17 +12,34 @@ RSpec.describe Organizations::CreateCollaboratorService do
       end
     end
     context 'when create_collaborator_on_lms_from_import is true' do
-      before do
-        allow_any_instance_of(Collaborator).to receive(:find_or_create_on_360).and_return(nil)
-        allow_any_instance_of(Learning360::Client).to receive(:add_custom_field_value).and_return(nil)
-        allow_any_instance_of(Learning360::Client).to receive(:update_user).and_return(nil)
-      end
       let(:create_collaborator_on_lms_from_import) { true }
-      it 'creates the collaborator on lms' do
-        expect_any_instance_of(Collaborator).to receive(:find_or_create_on_360).with(
-          raw_data
-        )
-        subject
+      context 'when account is three_sixty_learning' do
+        before do
+          allow_any_instance_of(LearningManagementSystems::ThreeSixtyLearning::FindOrCreateUserService).to receive(:call).with(
+            raw_data
+          )
+        end
+        let(:lms_type) { 'three_sixty_learning' }
+        it 'creates the collaborator on three sixty learning' do
+          expect(LearningManagementSystems::ThreeSixtyLearning::FindOrCreateUserService).to receive(:call).with(
+            raw_data
+          )
+          subject
+        end
+      end
+      context 'when account is moodle' do
+        before do
+          allow_any_instance_of(LearningManagementSystems::Moodle::FindOrCreateUserService).to receive(:call).with(
+            user: an_instance_of(Collaborator)
+          )
+        end
+        let(:lms_type) { 'moodle' }
+        it 'creates the collaborator on moodle' do
+          expect(LearningManagementSystems::Moodle::FindOrCreateUserService).to receive(:call).with(
+            user: an_instance_of(Collaborator)
+          )
+          subject
+        end
       end
     end
   end

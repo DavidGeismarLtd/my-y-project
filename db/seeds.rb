@@ -99,6 +99,12 @@ unless Rails.env.production?
   }
 
   # create_languages
+  %w[fr en de es it pl].each do |locale|
+    Language.create(
+      name: locale,
+      code: locale,
+    )
+  end
   # Seed::CreateLanguagesService.call
   domain = Rails.env.preview? ? 'herokuapp.com' : 'lvh.me'
 
@@ -138,15 +144,16 @@ unless Rails.env.production?
       :multilingual,
       :with_filters_on_homepage,
       account_id: account.id,
-      learning_company_id: ENV['DEMO_LEARNING_COMPANY_ID'],
-      learning_api_key: ENV['DEMO_LEARNING_API_KEY'],
-      learning_sso_secret: ENV['DEMO_SSO_SECRET'],
-      lms_base_url: ENV['DEMO_LMS_BASE_URL'],
+      three_sixty_learning_company_id: ENV['LEARNING_COMPANY_ID'],
+      three_sixty_learning_api_key: ENV['LEARNING_API_KEY'],
+      three_sixty_learning_sso_secret: ENV['SSO_SECRET'],
+      three_sixty_learning_base_url: ENV['THREE_SIXTY_LEARNING_LMS_BASE_URL'],
+      moodle_lms_base_url: ENV['MOODLE_LMS_BASE_URL'],
       backoffice_language: 'en',
       default_locale: 'en'
     )
 
-    Sync360Service.call(account.id)
+    SyncLmsService.call(account.id)
 
     account.programs.first(5).each do |program|
       product = FactoryBot.create(

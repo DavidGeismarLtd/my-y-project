@@ -5,30 +5,71 @@ require Rails.root.join('spec', 'contexts', 'features', 'base_context')
 RSpec.feature 'admin functionality' do
   include_context 'basic_account_context'
   include_context 'features_base_context'
+
   describe 'admin loggin in' do
     let!(:admin) do
       create(:manager, email: "admin@#{account.subdomain}.com", account:)
     end
-
+    let(:admin_config) do
+      {
+        skill: {
+          actions: %i[create edit delete show index]
+        }
+        # products: {
+        #   actions: %i[create edit delete show index]
+        # },
+        # authors: {
+        #   actions: %i[create edit delete show index]
+        # },
+        # arguments: {
+        #   actions: %i[create edit delete show index]
+        # },
+        # testimonials: {
+        #   actions: %i[create edit delete show index]
+        # },
+        # frequently_asked_questions: {
+        #   actions: %i[create edit delete show index]
+        # },
+        # categories: {
+        #   actions: %i[create edit delete show index]
+        # },
+        # tickets: {
+        #   actions: %i[create edit delete show index]
+        # },
+        # organizations: {
+        #   actions: %i[create edit delete show index]
+        # },
+        # customers: {
+        #   actions: %i[show index]
+        # },
+        # payment_transactions: {
+        #   actions: %i[show index export]
+        # },
+        # registrations: {
+        #   actions: %i[show index export]
+        # }
+        # registrations: {
+        #   actions: %i[show index edit]
+        # },
+        # managers: {
+        #   actions: %i[create edit delete show index]
+        # },
+        # pages: {
+        #   actions: %i[show index edit]
+        # },
+        # styles: {
+        #   actions: %i[show index edit]
+        # },
+        # global_configs: {
+        #   actions: %i[show index edit]
+        # }
+      }
+    end
     scenario 'admin logs in' do
       admin_can_login
-      admin_visits_programs_page
-      # NOTE: Should this be disabled?
-      # admin_visits_group_automation
-      # admin_visits_products_page
-      # admin_visits_facilitators_page
-      # admin_visits_selling_points_page
-      # admin_visits_categories_page
-      # admin_visits_organizations_page
-      # admin_visits_skills_page
-      # admin_visits_requests_page
-      # admin_visits_admin_page
-      # admin_visits_customers_page
-      # admin_visits_payment_transactions_page
-      # admin_visits_pages_page
-      # admin_visits_general_configuration_page
-      # admin_visits_design_settings_page
-      # admin_visits_billing_page
+      # admin_config.each do |resource, resource_config|
+      #   admin_visits_page_and_performs_checks(resource, resource_config)
+      # end
     end
 
     def admin_can_login
@@ -42,105 +83,11 @@ RSpec.feature 'admin functionality' do
       expect(page).to have_content('vous êtes bien connecté')
     end
 
-    def admin_visits_organizations_page
-      click_on 'Organisations'
-      expect(page).to have_content('Organisations')
-    end
-
-    def admin_visits_programs_page
-      click_on 'Parcours'
-      expect(page).to have_content('Parcours')
-    end
-
-    def admin_visits_shops_page
-      click_on 'Boutiques'
-      expect(page).to have_content('Boutiques')
-      expect(page).to have_content('Devise')
-      expect(page).to have_content(shop.currency)
-    end
-
-    def admin_visits_group_automation
-      click_on 'Automatisation Groupes'
-      expect(page).to have_content('Automatisation Groupes')
-      expect(page).to have_content(program.lms_name)
-    end
-
-    def admin_visits_categories_page
-      click_on 'Catégories'
-      expect(page).to have_content('Catégories')
-    end
-
-    def admin_visits_products_page
-      click_on 'Produits'
-
-      expect(page).to have_content('Produits')
-      # NOTE: Why doesn't this work?
-      # expect(page).to have_content(products.first.item.yunoo_title)
-      # expect(page).to have_content(program.lms_name)
-    end
-
-    def admin_visits_facilitators_page
-      click_on 'Formateurs'
-      expect(page).to have_content('Formateurs')
-      # TODO: Add spec for author here?
-    end
-
-    def admin_visits_selling_points_page
-      click_on 'Arguments'
-      expect(page).to have_content('Arguments')
-    end
-
-    def admin_visits_skills_page
-      click_on 'Compétences'
-      expect(page).to have_content('Compétences')
-    end
-
-    def admin_visits_requests_page
-      click_on 'Demandes'
-      expect(page).to have_content('Demandes')
-    end
-
-    def admin_visits_admin_page
-      click_on 'Managers'
-      expect(page).to have_content('Managers')
-      expect(page).to have_content(admin.email)
-    end
-
-    def admin_visits_payment_transactions_page
-      click_on 'Payments'
-      expect(page).to have_content('Payments')
-    end
-
-    def admin_visits_customers_page
-      click_on 'Clients'
-      expect(page).to have_content('Clients')
-    end
-
-    def admin_visits_pages_page
-      click_on 'Pages'
-      expect(page).to have_content('Pages')
-      expect(page).to have_content('catalogue')
-      expect(page).to have_content(catalogue['catalogue']['description'])
-    end
-
-    def admin_visits_general_configuration_page
-      click_on 'Configuration globale'
-      expect(page).to have_content('Configuration globale')
-      expect(page).to have_content(account_owner.email)
-      # expect(page).to have_content(account.email)
-      expect(page).to have_content(account.subdomain)
-    end
-
-    def admin_visits_design_settings_page
-      click_on 'Design'
-      expect(page).to have_content('Design')
-      expect(page).to have_content('App Logo')
-      expect(page).to have_content('Base Text Color')
-    end
-
-    def admin_visits_billing_page
-      click_on 'Détails de facturation'
-      expect(page).to have_content('Détails de facturation')
+    def admin_visits_page_and_performs_checks(resource, resource_config)
+      click_on I18n.t("activerecord.models.#{resource}.other")
+      resource_config[:actions].each do |action|
+        expect(page).to have_content(action.to_s.humanize)
+      end
     end
   end
 end

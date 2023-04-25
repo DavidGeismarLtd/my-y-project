@@ -92,21 +92,11 @@ module Stripe
     def call
       Stripe::Checkout::Session.create(
         stripe_checkout_session_params,
-        {
-          api_key: stripe_api_key,
-          stripe_account: account.stripe_account['id']
-        }
+        stripe_headers(account:, requested_mode: stripe_payment_mode)
       )
     end
 
     private
-
-    def stripe_api_key
-      stripe_platform_secret_key(
-        user.account,
-        stripe_payment_mode
-      )
-    end
 
     def stripe_checkout_session_params
       params = base_stripe_params
@@ -197,8 +187,8 @@ module Stripe
 
     def find_or_create_stripe_customer
       Stripe::FindOrCreateCustomerService.call(
-        user,
-        stripe_payment_mode
+        user:,
+        stripe_mode: stripe_payment_mode
       )
     end
 

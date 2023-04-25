@@ -23,7 +23,7 @@ module Admin
     #   authorize_resource(resource)
     #
     #   if resource.save
-    #     unless resource.user.learning_360_id
+    #     unless resource.user.lms_id
     #       resource.user.find_or_create_on_360(resource.account.default_locale,
     #                                           resource.session.all_group_automations)
     #     end

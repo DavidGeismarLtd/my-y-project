@@ -62,7 +62,7 @@ class CartCtaComponent < ViewComponent::Base
   end
 
   def upcoming_learning_item?
-    learning_item.sessionable? && product.available_sessions.blank?
+    !product.has_registrable_learning_item?
   end
 
   def selectable_learning_item?

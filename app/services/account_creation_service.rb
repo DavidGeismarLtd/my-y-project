@@ -1,31 +1,49 @@
-class AccountCreationService
+class AccountCreationService < ApplicationService
   include Rails.application.routes.url_helpers
-  def initialize(
-    subdomain,
-    account_owner_email,
-    default_language,
-    account_currency
+  attr_accessor(
+    :subdomain,
+    :account_owner_email,
+    :default_language,
+    :lms_type,
+    :enterprise_features,
+    :account_currency,
+    :with_stripe_account
   )
-    @subdomain = subdomain
-    @account_owner_email = account_owner_email
-    @default_language = default_language
-    @account_currency = account_currency
+
+  # should only specify if account has enterprise features or not
+  def initialize(
+    subdomain:,
+    account_owner_email:,
+    default_language:,
+    account_currency:,
+    lms_type:,
+    enterprise_features:,
+    with_stripe_account: true
+  )
+    self.with_stripe_account = with_stripe_account
+    self.subdomain = subdomain
+    self.account_owner_email = account_owner_email
+    self.default_language = default_language
+    self.account_currency = account_currency
+    self.lms_type = lms_type
+    self.enterprise_features = enterprise_features
   end
 
-  def perform
-    I18n.locale = @default_language
+  def call
+    I18n.locale = default_language
     ActiveRecord::Base.transaction do
       @account = Account.new(
-        subdomain: @subdomain,
+        subdomain:,
         domain: ENV.fetch('APP_DOMAIN', nil),
-        email: @account_owner_email,
-        name: @subdomain,
-        human_name: @subdomain
+        email: account_owner_email,
+        name: subdomain,
+        human_name: subdomain,
+        lms_type:
       )
 
       @account.save!
-      create_plan_subscription
       create_account_dependencies
+      add_enterprise_features if enterprise_features
     end
   end
 
@@ -33,18 +51,18 @@ class AccountCreationService
 
   def create_account_dependencies
     account_owner = AccountOwner.new(
-      email: @account_owner_email,
+      email: account_owner_email,
       account: @account
     )
     account_owner.save(validate: false)
     @account.update!(account_owner_id: account_owner.id)
     @account.create_global_config!(
-      default_locale: @default_language,
+      default_locale: default_language,
       stripe_account:,
-      stripe_account_link:
+      stripe_account_link: with_stripe_account ? stripe_account_link : nil
     )
     GlobalConfigsLanguage.create(
-      language: Language.find_by(code: @default_language),
+      language: Language.find_by(code: default_language),
       global_config: @account.global_config
     )
     @account.create_app_style!
@@ -57,10 +75,9 @@ class AccountCreationService
     @account.update(status: 'deployed')
   end
 
-  def create_plan_subscription
-    @account.plans_subscriptions.create(
-      plan: Plan.find_by_name('premium')
-    )
+  def add_enterprise_features
+    enterprise_feature = AppOption.find_by_name('enterprise')
+    @account.app_options_subscriptions.create(app_option: enterprise_feature)
   end
 
   def stripe_account

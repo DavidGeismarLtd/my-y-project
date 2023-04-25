@@ -17,11 +17,13 @@ gem 'mobility-ransack', '~> 1.2.1'
 gem 'ransack', '3.2.1'
 gem 'devise', github: 'heartcombo/devise'
 gem 'money-rails', '~> 1.15.0'
+gem 'moodle_rb'
 gem 'enumerize', "~> 2.5.0"
 gem 'httparty', "~> 0.20.0"
 gem 'draper', "~> 4.0.2"
 gem 'sidekiq', "~> 7.0.2"
 gem 'administrate_exportable', "~> 0.6.1"
+gem 'rise_up', git: 'https://github.com/DavidGeismarLtd/riseup.git', branch: 'master'
 gem 'learning_360', git: 'https://github.com/DavidGeismarLtd/learning_360.git', branch: 'master'
 gem 'jwt', "~> 2.5.0"
 gem 'sentry-rails', "~> 5.7.0"
@@ -57,6 +59,11 @@ gem 'pg_search'
 gem 'kaminari'
 gem 'image_processing', '~> 1.2'
 
+group :review do
+  gem 'platform-api'
+  gem 'dnsimple', '~> 6.0'
+end
+
 group :development, :test do
   gem 'database_cleaner-active_record', "~> 2.0.1"
   gem 'dotenv-rails', "~> 2.8.1"
@@ -66,9 +73,11 @@ group :development, :test do
   gem 'annotate', "~> 3.2.0"
   gem 'letter_opener', "~> 1.8.1"
   gem 'active_record_query_trace', "~> 1.8"
+  gem 'awesome_print'
 end
 
 group :development do
+  gem 'database_consistency', require: false
   gem 'rails-erd', "~> 1.7.2"
   gem 'listen', '~> 3.7.1'
   gem 'web-console', '~> 4.2.0'

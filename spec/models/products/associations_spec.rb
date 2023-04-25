@@ -2,11 +2,15 @@ require 'rails_helper'
 
 RSpec.describe Product, type: :model do
   describe 'Associations' do
+    let(:account) { create(:account, lms_type: 'three_sixty_learning') }
+    subject { create(:product, account:) }
+
     it { should have_many(:tickets).dependent(:nullify) }
-    it { should have_many(:products_path_sessions).dependent(:destroy) }
-    it { should have_many(:path_sessions) }
-    it { should have_many(:products_sessions).dependent(:destroy) }
-    it { should have_many(:sessions) }
+    it { should have_many(:three_sixty_learning_products_path_sessions).dependent(:destroy) }
+    it { should have_many(:three_sixty_learning_path_sessions) }
+    it { should have_many(:three_sixty_learning_products_sessions).dependent(:destroy) }
+    it { should have_many(:three_sixty_learning_sessions) }
+    it { should have_many(:rise_up_products_session_groups).dependent(:destroy) }
     it { should have_many(:invoice_items).dependent(:nullify) }
     it { should have_many(:frequently_asked_questions_products).dependent(:destroy) }
     it { should have_many(:frequently_asked_questions) }

@@ -7,6 +7,7 @@ module PublishableSupport
          _prefix: :publication_status
     # TO uncomment after migration
     validates :price_recurring_interval, presence: true, if: -> { stripe_checkout_mode == 'subscription' }
+    # TODO: is this validation working ? as publication status is translated !???
     validates :publication_status, inclusion: { in: publication_statuses.keys }
     translates :publication_status, type: :string
     # temporary TOREMOVE

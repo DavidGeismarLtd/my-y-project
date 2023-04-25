@@ -2,10 +2,10 @@ require 'rails_helper'
 
 RSpec.shared_context 'stripe_create_checkout_session_service_context', shared_context: :metadata do
   let(:stripe_invoicing) { false }
-  let(:account) { create(:account) }
+  let(:account) { create(:account, lms_type: 'three_sixty_learning') }
   let!(:global_config) { create(:global_config, stripe_invoicing:, account:) }
   let!(:shop) { create(:shop, account:) }
-  let(:customer) { create(:user, :customer, learning_360_id: 'some_random_id', account:) }
+  let(:customer) { create(:user, :customer, lms_id: 'some_random_id', account:) }
   let(:locale) { :en }
   let(:program) { create(:program, account:, author:) }
   let(:product) do
@@ -17,6 +17,7 @@ RSpec.shared_context 'stripe_create_checkout_session_service_context', shared_co
       stripe_checkout_mode:,
       price_recurring_interval:,
       price_without_tax_cents: 10_000,
+      sessions_selection_mode: 'automatic_next_earliest_future_start_date',
       learning_item: program
     )
   end

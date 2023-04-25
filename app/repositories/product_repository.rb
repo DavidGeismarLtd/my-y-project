@@ -5,48 +5,32 @@ module ProductRepository
 
   included do
     scope :published_in_current_locale, lambda {
-      i18n
-        .publication_status_published
-        .where.not(learning_item_type: 'Session')
+      i18n.publication_status_published
     }
 
-    # Product.search_in_all_string_translations
-    # pg_search_scope :search_in_all_string_translations,
-    #                 associated_against: {
-    #                   string_translations: [:value]
-    #                 },
-    #                 using: {
-    #                   tsearch: { prefix: true }
-    #                 }
-
-    # TODO: we need to use uniq after this scope to filter out duplicates
-    # couldnt figure out how to include DISTNCT in this scope
-    # it always throws an error SELECT DISTINCT, ORDER BY expressions must appear in select list
-    # https://chat.openai.com/chat/98c48d77-0422-450f-865e-1a8c65ce7787
     scope :search_by_yunoo_title_or_short_description, lambda { |query|
-      # TODO: reactivate this produces memory errors
-      # need to investigate why ????
-      # limit(10)
-      # joins(:string_translations)
-      #   .where(
-      #     string_translations: {
-      #       key: %w[yunoo_title short_description],
-      #       locale:
-      #     }
-      #   )
       ransack(yunoo_title_or_short_description_i_cont: query).result
     }
 
+    scope :organization_products_published_in_current_locale, lambda { |account|
+      case account.lms_type
+      when 'three_sixty_learning'
+        ::Product.three_sixty_learning_organization_products_published_in_current_locale
+      when 'moodle'
+        ::Product.moodle_organization_products_published_in_current_locale
+      when 'rise_up'
+        ::Product.rise_up_organization_products_published_in_current_locale
+      end
+    }
+
     scope :product_credit_count, lambda { |organization|
-      Product
-        .select('products.*, COUNT(DISTINCT organization_credits.id)')
-        .with_paths_or_programs_with_future_end_date_sessions
-        .joins("LEFT OUTER JOIN organization_credits ON organization_credits.product_id = products.id AND organization_credits.organization_id = #{organization.id} AND organization_credits.status = 'valid'")
-        .published_in_current_locale
-        .group(:'products.id')
-        .map do |p|
-        p.valid_credits_count = p.count
-        p
+      case organization.account.lms_type
+      when 'three_sixty_learning'
+        three_sixty_learning_product_credit_count(organization)
+      when 'moodle'
+        moodle_product_credit_count(organization)
+      when 'rise_up'
+        rise_up_product_credit_count(organization)
       end
     }
 

@@ -39,7 +39,7 @@ class ProductsController < ApplicationController
   def search; end
 
   def show
-    update_sessions_availabilities if product.learning_item.sessionable?
+    update_sessions_availabilities if product.available_sessions.present?
 
     @current_cart_has_product = current_cart_has_product?
     @recommendations = product.recommended_products.decorate
@@ -48,7 +48,7 @@ class ProductsController < ApplicationController
   private
 
   def update_sessions_availabilities
-    Sessions::UpdateSessionsAvailabilityJob.perform_later(product.id)
+    Sessions::UpdateSessionsAvailabilityJob.perform_later(product.id, current_tenant.id)
   end
 
   def product

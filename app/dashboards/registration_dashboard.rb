@@ -16,7 +16,7 @@ class RegistrationDashboard < Administrate::BaseDashboard
     ),
     product: Field::BelongsTo,
     learning_item: Field::Polymorphic.with_options(
-      classes: [Session, Group]
+      classes: [ThreeSixtyLearning::Session, ThreeSixtyLearning::Group]
     ),
     payment_transaction_id: Field::String,
     organization: Field::BelongsTo.with_options(

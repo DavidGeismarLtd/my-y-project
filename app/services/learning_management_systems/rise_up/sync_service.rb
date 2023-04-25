@@ -1,0 +1,180 @@
+# frozen_string_literal: true
+
+module LearningManagementSystems
+  module RiseUp
+    # import/sync methods for groups
+    class SyncService < ApplicationService
+      include RiseUpApiRescue
+      attr_accessor :account
+
+      REMOTE_RESOURCES = %w[
+        category
+        skill
+        rise_up/training
+        rise_up/module
+        rise_up/group
+        rise_up/session_group
+      ].freeze
+
+      def initialize(account:)
+        self.account = account
+      end
+
+      def call
+        last_lms_sync_date = Time.now
+        REMOTE_RESOURCES.each do |resource|
+          puts "----------------------------------syncrhonizing #{resource}-------------------------------------------------------"
+          handle_rise_up_expired_token(account) do
+            RiseUpSynchronizer.new(account, resource).synchronize!
+          end
+          puts "----------------------------------finished sync #{resource}-------------------------------------------------------"
+        end
+        account.update(last_lms_sync_date:)
+      end
+
+      class RiseUpSynchronizer
+        def initialize(account, resource_name)
+          # model is the account
+          self.account = account
+          self.lms_client = account.lms_client
+          self.resource_name = resource_name
+        end
+
+        def synchronize!
+          # puts '----------------------------------destroying removed resources from LMS locally-------------------------------------------------------'
+          # binding.pry
+          absent_from_lms_scope.destroy_all
+          case resource_name
+          when 'rise_up/module'
+            all_remote_data.map(
+              &method(:upsert_resource_in_default_account_locale)
+            )
+          else # puts '----------------------------------finished destroying removed resources from LMS locally-------------------------------------------------------'
+            updated_since_last_sync_remote_data.map(
+              &method(:upsert_resource_in_default_account_locale)
+            )
+            created_since_last_sync_remote_data.map(
+              &method(:upsert_resource_in_default_account_locale)
+            )
+          end
+        rescue ::RiseUp::ExpiredTokenError => e
+          account.global_config.update(rise_up_access_token_details: nil)
+          ClientService.call(global_config: account.global_config)
+          # sometimes this goes into an infinite loop
+          # I dont know why...
+          # synchronize!
+        end
+
+        def upsert_resource_in_default_account_locale(lms_resource)
+          Mobility.with_locale account.default_locale do
+            upsert_resource(lms_resource)
+          end
+        end
+
+        def updated_since_last_sync_remote_data
+          return updated_since_last_sync_items if updated_since_last_sync_items
+
+          self.updated_since_last_sync_items = lms_client.send(
+            retrieve_from_rise_up_method,
+            updated_since_last_sync_params
+          )
+          updated_since_last_sync_items
+        end
+
+        def created_since_last_sync_remote_data
+          return created_since_last_sync_items if created_since_last_sync_items
+
+          self.created_since_last_sync_items = lms_client.send(
+            retrieve_from_rise_up_method,
+            created_since_last_sync_params
+          )
+          created_since_last_sync_items
+        end
+
+        def updated_since_last_sync_params
+          base_params = base_request_params
+          if account.global_config.rise_up_partner_id.present?
+            base_params.merge!({ idpartner: account.global_config.rise_up_partner_id })
+          end
+          formatted_last_sync_date = account.last_lms_sync_date&.strftime('%Y-%m-%d %H:%M:%S')
+          if account.last_lms_sync_date
+            base_params.merge!({
+                                 'modificationdate[gte]' => formatted_last_sync_date
+                               })
+          end
+          base_params
+        end
+
+        def created_since_last_sync_params
+          base_params = base_request_params
+          if account.global_config.rise_up_partner_id.present?
+            base_params.merge!({ idpartner: account.global_config.rise_up_partner_id })
+          end
+          formatted_last_sync_date = account.last_lms_sync_date&.strftime('%Y-%m-%d %H:%M:%S')
+          if account.last_lms_sync_date
+            base_params.merge!({
+                                 'creationdate[gte]' => formatted_last_sync_date
+                               })
+          end
+          base_params
+        end
+
+        def retrieve_from_rise_up_method
+          "retrieve_#{plural_resource_name}".gsub('_rise_up', '')
+        end
+
+        def base_request_params
+          resource_name == 'rise_up/training' ? { state: 'validated' } : {}
+        end
+
+        def upsert_resource(lms_resource)
+          resource_name
+            .classify
+            .constantize
+            .upsert_from_rise_up(
+              lms_resource,
+              account.id
+            )
+        end
+
+        def all_remote_data
+          return items if items
+
+          self.items = lms_client.send("retrieve_#{plural_resource_name}".gsub('_rise_up', ''))
+          items
+        end
+
+        def remote_data_ids
+          all_remote_data.map(&:id)
+        end
+
+        def absent_from_lms_scope
+          account.send(
+            plural_resource_name
+          ).where.not(
+            lms_id: remote_data_ids
+          )
+        end
+
+        #  curl https://reqbin.com/echo
+        # -H "Cache-Control: must-revalidate"
+        # -H "Pragma: no-cache"
+        # -H "Expires: 0"
+        # curl "https://api.riseup.ai/v3/modules?creationdate[gte]=2023-03-26 10:43:01" -H "Content-Type: application/json"  -H "Authorization: Bearer 9f5e3f4989c7fd2e29f7badbd38eed0da6c3ccf9"
+
+        def resource_sym
+          @resource_sym ||= plural_resource_name.to_sym
+        end
+
+        # TODO: Associations should also be prefixed by three_sixty_learning
+        # example : has_many :three_sixty_learning_courses
+        def plural_resource_name
+          @plural_resource_name ||= resource_name.tr('/', '_').pluralize
+        end
+
+        attr_accessor :account, :resource_name, :items, :lms_client, :updated_since_last_sync_items,
+                      :created_since_last_sync_items
+      end
+    end
+  end
+end

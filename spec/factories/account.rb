@@ -6,6 +6,7 @@ FactoryBot.define do
     subdomain { 'subdomain' }
     auto_sync { true }
     domain { 'lvh.me' }
+    lms_type { %w[moodle three_sixty_learning].sample }
     email { FFaker::Internet.email }
     trait :with_global_config_en do
       after(:create) do |account|
@@ -16,6 +17,18 @@ FactoryBot.define do
           backoffice_language: 'en'
         )
       end
+    end
+
+    trait :moodle do
+      lms_type { 'moodle' }
+    end
+
+    trait :rise_up do
+      lms_type { 'rise_up' }
+    end
+
+    trait :three_sixty_learning do
+      lms_type { 'three_sixty_learning' }
     end
 
     trait :with_fr_language do
@@ -95,16 +108,6 @@ FactoryBot.define do
         create(
           :app_style,
           account:
-        )
-      end
-    end
-
-    trait :with_active_premium_plan do
-      after(:create) do |account|
-        create(
-          :plans_subscription,
-          account:,
-          plan: create(:plan, :premium)
         )
       end
     end

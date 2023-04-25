@@ -4,9 +4,9 @@
 #
 #  id         :bigint           not null, primary key
 #  lms_data   :jsonb            not null
+#  lms_source :string
 #  order      :integer
 #  slug       :string
-#  yunoo_name :string
 #  created_at :datetime         not null
 #  updated_at :datetime         not null
 #  account_id :bigint           not null
@@ -14,26 +14,27 @@
 #
 # Indexes
 #
-#  index_skills_on_account_id                 (account_id)
-#  index_skills_on_lms_data                   (lms_data) USING gin
-#  index_skills_on_lms_id_and_account_id      (lms_id,account_id) UNIQUE
-#  index_skills_on_slug_and_account_id        (slug,account_id) UNIQUE
-#  index_skills_on_yunoo_name_and_account_id  (yunoo_name,account_id) UNIQUE
+#  index_skills_on_account_id             (account_id)
+#  index_skills_on_lms_data               (lms_data) USING gin
+#  index_skills_on_lms_id_and_account_id  (lms_id,account_id) UNIQUE WHERE (lms_id IS NOT NULL)
+#  index_skills_on_slug_and_account_id    (slug,account_id) UNIQUE
 #
 # Foreign Keys
 #
 #  fk_rails_...  (account_id => accounts.id)
 #
 class Skill < ApplicationRecord
-  extend FriendlyId
-  include Lms::Skill
-  include SkillRepository
   include Tenantable
+  extend FriendlyId
+  include Lms::RiseUp::Skill
+  include Lms::ThreeSixtyLearning::Skill
+  include SkillRepository
   # translations
   translates :yunoo_name, type: :string, fallback_proc: proc { ActsAsTenant.current_tenant&.default_locale&.to_sym }
   # custom acessor
   attr_accessor :skip_yunoo_name_validation
 
+  validates :lms_id, uniqueness: { scope: :account_id }, allow_blank: true
   # associations
   has_many :products_skills, dependent: :destroy
   has_many :products, through: :products_skills
@@ -42,12 +43,15 @@ class Skill < ApplicationRecord
   # lms store accessors
   store_accessor :lms_data, :_id, :name, :author, :isMain
   # validations
+  validates_length_of :yunoo_name, maximum: 14, allow_blank: true, on: :update, unless: :skip_yunoo_name_validation
   validates :yunoo_name, uniqueness: { scope: :account_id }
-  validates :lms_id, presence: true, uniqueness: { scope: :account_id }
   # slug
   friendly_id :yunoo_name, use: :scoped, scope: :account_id
   # scopes
   default_scope { order(order: :asc) }
+
+  enum lms_source: { rise_up: 'rise_up', three_sixty_learning: 'three_sixty_learning', moodle: 'moodle' },
+       _prefix: :lms_source
 
   after_save :touch_products
   after_save :reset_cache

@@ -16,21 +16,62 @@ class ProductDashboard < Administrate::BaseDashboard
     categories: Field::HasMany,
     # cannot be made searchable ...
     learning_item: Field::Polymorphic.with_options(
-      classes: [Program, Group, Path],
+      classes: [
+        ThreeSixtyLearning::Program,
+        ThreeSixtyLearning::Group,
+        ThreeSixtyLearning::Path,
+        Moodle::Course,
+        RiseUp::Training,
+        RiseUp::Group,
+        RiseUp::TrainingPath
+      ],
       order: "lms_data->'name' ASC".arel_sql
     ),
-    path_sessions: Field::HasMany,
-    author: Field::BelongsTo,
-    products_path_sessions: Field::HasMany,
-    products_sessions: Field::HasMany,
+    rise_up_sessions: Field::HasMany.with_options(
+      class_name: 'RiseUp::Session',
+      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_rise_up? }
+    ),
+    rise_up_session_groups: Field::HasMany.with_options(
+      class_name: 'RiseUp::SessionGroup',
+      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_rise_up? }
+    ),
+    rise_up_groups: Field::HasMany.with_options(
+      class_name: 'RiseUp::Group',
+      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_rise_up? }
+    ),
+    rise_up_products_session_groups: Field::HasMany.with_options(
+      class_name: 'RiseUp::SessionGroup',
+      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_rise_up? }
+    ),
+    three_sixty_learning_groups: Field::HasMany.with_options(
+      class_name: 'ThreeSixtyLearning::Group',
+      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
+    ),
+    three_sixty_learning_sessions: Field::HasMany.with_options(
+      class_name: 'ThreeSixtyLearning::Session',
+      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
+    ),
+    three_sixty_learning_path_sessions: Field::HasMany.with_options(
+      class_name: 'ThreeSixtyLearning::PathSession',
+      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
+    ),
+    products_three_sixty_learning_path_sessions: Field::HasMany.with_options(
+      class_name: 'ThreeSixtyLearning::PathSession',
+      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
+    ),
     products_skills: Field::HasMany,
     skills: Field::HasMany,
-    sessions: Field::HasMany.with_options(
-      scope: -> { Session.future_end_date }
+    author: Field::BelongsTo,
+    three_sixty_learning_group_items: Field::HasMany.with_options(
+      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
     ),
-    group_items: Field::HasMany,
-    groups: Field::HasMany,
-    open_for_registrations_session_presenter: Field::String.with_options(searchable: false),
+    rise_up_group_items: Field::HasMany.with_options(
+      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_rise_up? }
+    ),
+    open_for_registrations_session_presenter: Field::String.with_options(
+      searchable: false,
+      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
+    ),
     image_cover: Field::ActiveStorage,
     image_cover_3x1: Field::ActiveStorage,
     image_cover_2x1: Field::ActiveStorage,
@@ -49,7 +90,10 @@ class ProductDashboard < Administrate::BaseDashboard
     price_cents: Field::Number,
     sessions_selection_mode: ImprovedSelectField.with_options(
       collection: Product.present_sessions_selection_modes,
-      include_blank: true
+      display_attribute_if: lambda {
+                              ActsAsTenant.current_tenant.lms_type_three_sixty_learning? || ActsAsTenant.current_tenant.lms_type_rise_up?
+                            },
+      include_blank: I18n.t('activerecord.attributes.product.sessions_selection_modes.not_applicable')
     ),
     display_price_kind: ImprovedSelectField.with_options(
       collection: Product.present_display_price_kinds
@@ -153,8 +197,8 @@ class ProductDashboard < Administrate::BaseDashboard
     learning_item_type
     open_for_registrations_session_presenter
     sessions_selection_mode
-    products_sessions
-    group_items
+    three_sixty_learning_group_items
+    rise_up_group_items
     stripe_live_product_id
     stripe_test_product_id
     stripe_live_price_id
@@ -178,9 +222,11 @@ class ProductDashboard < Administrate::BaseDashboard
     categories
     learning_item
     sessions_selection_mode
-    sessions
-    path_sessions
-    groups
+    three_sixty_learning_sessions
+    three_sixty_learning_path_sessions
+    three_sixty_learning_groups
+    rise_up_session_groups
+    rise_up_groups
     publication_status
     funding
     cpf_training_url
@@ -233,6 +279,6 @@ class ProductDashboard < Administrate::BaseDashboard
   # across all pages of the admin dashboard.
   #
   def display_resource(product)
-    "#{product.yunoo_title} (#{humanized_money_with_symbol(product.price)})"
+    "#{product.yunoo_title.truncate(69)}"
   end
 end

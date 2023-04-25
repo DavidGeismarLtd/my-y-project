@@ -1,0 +1,23 @@
+# frozen_string_literal: true
+
+module Lms
+  module RiseUp
+    # import/sync methods for groups
+    module Group
+      extend ActiveSupport::Concern
+
+      class_methods do
+        def upsert_from_rise_up(lms_group, account_id)
+          upsert(
+            {
+              lms_id: lms_group.id,
+              lms_data: lms_group,
+              account_id:
+            },
+            unique_by: %i[lms_id account_id]
+          )
+        end
+      end
+    end
+  end
+end

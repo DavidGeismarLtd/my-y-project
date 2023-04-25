@@ -15,7 +15,7 @@
 #  price_recurring_interval         :string
 #  price_without_tax_cents          :integer          default(0)
 #  ranking_percentage               :integer
-#  sessions_selection_mode          :string           default("automatic_earliest_start_date_with_future_end_date")
+#  sessions_selection_mode          :string
 #  stripe_checkout_mode             :string           default("payment")
 #  stripe_payment_mode              :string           default("test")
 #  stripe_product_description       :string
@@ -47,7 +47,7 @@ RSpec.describe Product, type: :model do
 
   describe 'unpublish!' do
     let(:product) do
-      create(:product, :with_program, account:).tap do |product|
+      create(:product, account:).tap do |product|
         product.publication_status_en = 'published'
         product.save!
       end
@@ -62,7 +62,7 @@ RSpec.describe Product, type: :model do
   describe '#yunoo_title' do
     context 'the title is translatable' do
       let(:product) do
-        create(:product, :with_program, account:).tap do |product|
+        create(:product, account:).tap do |product|
           product.yunoo_title_en = 'English name'
           product.yunoo_title_fr = 'French name'
           product.save!
@@ -84,8 +84,8 @@ RSpec.describe Product, type: :model do
   end
   describe 'translatable slugs' do
     let(:product) do
-      create(:product, :with_program, account:, yunoo_title_en: 'English name',
-                                      yunoo_title_fr: 'French name')
+      create(:product, account:, yunoo_title_en: 'English name',
+                       yunoo_title_fr: 'French name')
     end
 
     describe 'slug generation on creation' do
@@ -116,7 +116,6 @@ RSpec.describe Product, type: :model do
         I18n.with_locale(:en) do
           expect(product.slug).to eq('english-name')
           product.update!(yunoo_title_en: 'New english name')
-
           expect(product.slug).to eq('new-english-name')
         end
 

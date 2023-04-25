@@ -55,6 +55,5 @@ class Language < ApplicationRecord
 
   def reset_cache
     Rails.cache.delete_matched('*languages/*')
-    Rails.cache.delete_matched("#{account_id}/*filter_product/all")
   end
 end

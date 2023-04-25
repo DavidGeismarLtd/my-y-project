@@ -16,4 +16,14 @@ namespace :registrations do
       created_at: DateTime.new(2001,2,3)
     )
   end
+
+  desc 'update learning_items'
+  task update_learning_items: :environment do
+    Registration.find_each do |registration|
+      if registration.learning_item_type
+        registration.learning_item_type = "ThreeSixtyLearning::#{registration.learning_item_type}"
+        registration.save(validate: false)
+      end
+    end
+  end
 end

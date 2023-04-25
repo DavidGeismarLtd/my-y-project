@@ -15,10 +15,9 @@ module Admin
     include DomainIdentification
     include Administrate::Punditize
     include AdminLocaleHandler
-    include AdminRedirectionSupport
     before_action :set_translation_locale, only: %i[show edit update]
     helper 'admin/navigation'
-    helper :masquerades_url
+    helper_method :should_display_attribute?
 
     def scoped_resource
       resource_class.includes([:account])
@@ -30,19 +29,26 @@ module Admin
       end
     end
 
-    def import_360
-      global_config = current_tenant.global_config
-      if global_config.learning_api_key.blank? || global_config.learning_company_id.blank?
-        flash[:error] = I18n.t(
-          'admin.programs.import.errors.no_creds'
-        )
-      else
-        ImportLmsResourcesJob.perform_later(
+    # change to import_lms
+    def import_from_lms
+      if current_tenant.lms_credentials_present?
+        ImportLmsResourcesJob.perform_now(
           current_tenant.id
         )
         flash[:alert] = I18n.t('admin.programs.import.wait')
+      else
+        flash[:error] = I18n.t(
+          'admin.programs.import.errors.no_creds'
+        )
       end
       redirect_to '/admin'
+    end
+
+    # whitelist approach
+    def should_display_attribute?(attribute)
+      return attribute.options[:display_attribute_if].call if attribute.options[:display_attribute_if]
+
+      true
     end
 
     protected

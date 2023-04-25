@@ -1,5 +1,5 @@
 namespace :accounts do
-  desc 'create main account'
+  desc 'add languages'
 
   task :add_languages, %i[languages account_name] => [:environment] do |_task, args|
     account = Account.find_by_name(args[:account_name])
@@ -14,11 +14,11 @@ namespace :accounts do
     end
   end
 
-  desc 'checks if session is finished and cannot be accessed for programs selectable mode unique' do
-    task check_session_finished: :environment do
-      UnpublishProductswithPassedSessionsService.call
-    end
+  desc 'resets all accounts last_lms_sync_date'
+  task reset_last_lms_sync_date: :environment do
+    Account.update_all(last_lms_sync_date: nil)
   end
+
 
   desc 'add language if empty available languages'
   task add_default_language: :environment do
@@ -54,63 +54,47 @@ namespace :accounts do
   end
 
   task create_main_account: :environment do
-    Account.create!(
+    AccountCreationService.call(
       subdomain: 'app',
-      domain: ENV['APP_DOMAIN'],
-      email: 'david@superadmin.com',
-      name: 'main_app'
+      account_owner_email: 'david@superadmin.com',
+      default_language: 'fr',
+      account_currency: 'EUR',
+      lms_type: nil,
+      enterprise_features: 'true',
+      with_stripe_account: false
     )
-
-    main_account = Account.find_by_name('main_app')
-
-    super_admin = AccountOwner.create!(
-      {
-        email: 'david@superadmin.com',
-        password: 'password',
-        password_confirmation: 'password',
-        account_id: main_account.id
-      }
-    )
-
-    main_account.account_owner = super_admin
-    AppStyle.create!(
-      account_id: main_account.id
-    )
-    Shop.create(
-      account_id: main_account.id,
-      locale: 'fr',
-      currency: 'EUR',
-      default: true
-    )
-    main_account.save
-    main_account.create_page_and_fields
   end
 
-  task :create_demo_account, %i[subdomain account_owner_email default_language] => [:environment] do |_task, args|
-    DemoAccountCreationService.new(
-      args[:subdomain],
-      args[:account_owner_email],
-      args[:default_language]
-    ).perform
+  # bundle exec rake accounts:create_demo_account
+  task :create_demo_account, %i[subdomain account_owner_email default_locale lms_type enterprise_features] => [:environment] do |_task, args|
+    DemoAccountCreationService.call(
+      subdomain: args[:subdomain],
+      account_owner_email: args[:account_owner_email],
+      default_locale: args[:default_language],
+      lms_type: args[:lms_type],
+      enterprise_features: args[:enterprise_features] == 'true'
+    )
   end
 
   task :create_demo_accounts, %i[subdomains account_owner_email] => [:environment] do |_task, args|
     subdomains = args[:subdomains].split ' '
     subdomains.each do |subdomain|
-      DemoAccountCreationService.new(
-        subdomain,
-        "davidgeismar+#{subdomain}@yunoo.io"
-      ).perform
+      DemoAccountCreationService.call(
+        subdomain: subdomain,
+        account_owner_email: "davidgeismar+#{subdomain}@yunoo.io",
+      )
     end
   end
 
-  task :create_account, %i[subdomain account_owner_email default_language currency] => [:environment] do |_task, args|
-    AccountCreationService.new(
-      args[:subdomain],
-      args[:account_owner_email],
-      args[:default_language],
-      args[:currency]
-    ).perform
+  task :create_account, %i[subdomain account_owner_email default_language currency lms_type enterprise_features] => [:environment] do |_task, args|
+    AccountCreationService.call(
+      subdomain: args[:subdomain],
+      account_owner_email: args[:account_owner_email],
+      default_language: args[:default_language],
+      account_currency: args[:currency],
+      lms_type: args[:lms_type],
+      enterprise_features: args[:enterprise_features] == 'true'
+    )
   end
 
   task migrate_lms_id: [:environment] do |_task, _args|

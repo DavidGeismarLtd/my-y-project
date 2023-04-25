@@ -1,84 +1,55 @@
 import { Controller } from '@hotwired/stimulus';
 import Rails from '@rails/ujs';
 export default class extends Controller {
-  static targets = ["total", "form"]
+  static targets = [
+    "sessionsSelectionMode",
+    "riseUpSessionGroups",
+    "funding",
+    "cpfTrainingUrl",
+    "priceWithoutTaxCents",
+    "priceCents",
+    "displayPriceKind",
+    "priceRecurringInterval",
+    "riseUpSessionGroups",
+    "threeSixtyLearningSessions",
+    "threeSixtyLearningSessionPaths",
+  ]
   static values = {
-    currency: String,
+    lmsType: String,
   }
 
   connect() {
-    document.addEventListener("DOMContentLoaded", function(){
-
-      this.threeSixtyLearningSessions = document.getElementById("product_three_sixty_learning_session_ids");
-      this.hideField(this.threeSixtyLearningSessions)
-
-      this.riseUpSessionGroups = document.getElementById("product_rise_up_session_group_ids");
-      this.hideField(this.riseUpSessionGroups)
-      this.threeSixtyLearningSessionPaths = document.getElementById("product_three_sixty_learning_path_session_ids");
-      this.hideField(this.threeSixtyLearningSessionPaths)
-      this.sessionSelectionMode = document.getElementById("product_sessions_selection_mode");
-      this.hideField(this.sessionSelectionMode)
-      this.learningItemSelector = document.getElementById("product_learning_item_value");
-      this.riseUpSessionGroups =  document.getElementById('product_rise_up_session_group_ids')
-      this.sessionIdsInput = document.getElementById('product_session_ids')
-      this.pathIdsInput = document.getElementById('product_path_session_ids')
-      this.checkoutModeSelector = document.getElementById('product_stripe_checkout_mode')
-      this.priceWithoutTaxInput = document.getElementById('product_price_without_tax_cents')
-      this.priceWithTaxInput = document.getElementById('product_price_cents')
-      this.paymentModeInput = document.getElementById('product_stripe_payment_mode')
-      this.displayPriceInput = document.getElementById('product_display_price_kind')
-      this.productFundingInput = document.getElementById('product_funding')
-      this.cpfLinkInput = document.getElementById('product_cpf_training_url')
-      this.priceRecurringIntervalInput = document.getElementById('product_price_recurring_interval')
-      this.learningItemSelector.selectize.on('change', this.handleDisplayFieldsLearningItemSelector);
-      this.checkoutModeSelector.selectize.on('change', this.handleDisplayFieldsPaymentMode);
-      this.productFundingInput.selectize.on('change', this.handleDisplayFieldsProductFunding)
-      this.handleDisplayFieldsProductFunding(productFundingInput.value)
-      this.handleDisplayFieldsPaymentMode(checkoutModeSelector.value)
-      this.handleDisplayFieldsLearningItemSelector(learningItemSelector.value)
-    })
+    // shows or hide cpf link based on the type of product funding selected
+    this.handleFundingUI()
+    this.handleCheckoutTypeUI()
+    this.handleCustomSessionsSelectionFieldsUI()
+    this.handleSessionSelectionModeUI()
   }
 
-  handleDisplayFieldsProductFunding(value){
-    if (value == 'cpf') {
-      cpfLinkInput.parentElement.parentElement.classList.remove('hidden')
+
+
+  handleFundingUI(){
+    this.productFundingInput = document.getElementById('product_funding')
+    this.productFundingInput.selectize.on('change', () => this.handleDisplayFieldsProductFunding())
+    this.handleDisplayFieldsProductFunding()
+  }
+
+  // shows or hide cpf link based on the type of product funding selected
+  handleDisplayFieldsProductFunding(){
+    if (this.productFundingInput.value == 'cpf') {
+      this.cpfTrainingUrlTarget.classList.remove('hidden')
     } else {
-      cpfLinkInput.parentElement.parentElement.classList.add('hidden')
+      this.cpfTrainingUrlTarget.classList.add('hidden')
     }
   }
 
-  handleDisplaySelectSessionsFields() {
-    if (this.learningItemSelector.value == 'ThreeSixtyLearning::Program' && this.sessionSelectionMode.value == 'custom') {
-      this.threeSixtyLearningSessions.parentElement.parentElement.remove('hidden')
-    } else if  (this.learningItemSelector.value == 'ThreeSixtyLearning::Path' && this.sessionSelectionMode.value == 'custom') {
-      this.threeSixtyLearningSessionPaths.parentElement.parentElement.remove('hidden')
-      this.threeSixtyLearningSessions.parentElement.parentElement.add('hidden')
-    } else if (this.learningItemSelector.value == 'RiseUp::Training' && this.sessionSelectionMode.value == 'custom') {
-      riseUpSessionGroups.parentElement.parentElement.remove('hidden')
-    } else {
+  handleCheckoutTypeUI(){
+    this.checkoutTypeSelector = document.getElementById('product_stripe_checkout_mode')
+    this.checkoutTypeSelector.selectize.on('change', () => this.handleDisplayFieldsCheckoutType());
+  }
 
-    }
-  }
-  handleDisplayFieldsLearningItemSelector(){
-    let value = this.learningItemSelector.value
-    if (value.includes('Program')){
-      this.sessionSelectionMode.parentElement.parentElement.classList.remove('hidden')
-      this.pathIdsInput.parentElement.parentElement.classList.add('hidden')
-      this.sessionIdsInput.parentElement.parentElement.classList.remove('hidden')
-    } else if (value.includes('Group')) {
-      console.log('value is a Group')
-      this.sessionSelectionMode.parentElement.parentElement.classList.add('hidden')
-    } else if (value.includes('Path')) {
-      console.log('value is a Path')
-      this.sessionSelectionMode.parentElement.parentElement.classList.remove('hidden')
-      this.pathIdsInput.parentElement.parentElement.classList.remove('hidden')
-      this.sessionIdsInput.parentElement.parentElement.classList.add('hidden')
-    } else if (value.includes('Training')) {
-      this.sessionSelectionMode.parentElement.parentElement.classList.remove('hidden')
-    }
-  }
-  handleDisplayFieldsPaymentMode(){
-    let value = this.checkoutModeSelector.value
+  handleDisplayFieldsCheckoutType(){
+    let value = this.checkoutTypeSelector.value
     if (value == 'payment'){
       console.log('value is payment')
       this.showPaymentFields()
@@ -91,24 +62,82 @@ export default class extends Controller {
     }
   }
 
+  handleCustomSessionsSelectionFieldsUI(){
+    this.learningItemSelector = document.getElementById('product_learning_item_value')
+    this.sessionSelectionMode = document.getElementById("product_sessions_selection_mode");
+    this.sessionSelectionMode.selectize.on('change', () => this.handleDisplaySelectSessionsFields())
+    this.learningItemSelector.selectize.on('change', () => this.handleDisplaySelectSessionsFields())
+    this.handleDisplaySelectSessionsFields()
+  }
+
+  handleDisplaySelectSessionsFields() {
+    if (this.threeSixtyLearningProgramCustomSelectionSessions()) {
+      this.threeSixtyLearningSessionsTarget.classList.remove('hidden')
+      this.threeSixtyLearningSessionPathsTarget.classList.add('hidden')
+    }
+    else if (this.threeSixtyLearningPathCustomSelectionSessions()) {
+      this.threeSixtyLearningSessionsTarget.classList.add('hidden')
+      this.threeSixtyLearningSessionPathsTarget.classList.remove('hidden')
+    }
+    else if (this.riseUpTrainingCustomSelectionSessions()) {
+      this.riseUpSessionGroupsTarget.classList.remove('hidden')
+    } else {
+      if (this.lmsTypeValue == 'ThreeSixtyLearning') {
+        this.threeSixtyLearningSessionsTarget.classList.add('hidden')
+        this.threeSixtyLearningSessionPathsTarget.classList.add('hidden')
+      }
+      if (this.lmsTypeValue == 'RiseUp') {
+        this.riseUpSessionGroupsTarget.classList.add('hidden')
+      }
+    }
+  }
+
+  riseUpTrainingCustomSelectionSessions(){
+    return this.learningItemSelector.value.includes('RiseUp::Training') && this.sessionSelectionMode.value == 'custom'
+  }
+
+  threeSixtyLearningPathCustomSelectionSessions(){
+    return this.learningItemSelector.value.includes('ThreeSixtyLearning::Path') && this.sessionSelectionMode.value == 'custom'
+  }
+
+  threeSixtyLearningProgramCustomSelectionSessions(){
+    return this.learningItemSelector.value.includes('ThreeSixtyLearning::Program') && this.sessionSelectionMode.value == 'custom'
+  }
+
+  handleSessionSelectionModeUI() {
+    // this.sessionsSelectionModeTarget.classList.add('hidden')
+    this.learningItemSelector.selectize.on('change', () => this.handleDisplayFieldsSessionSelectionMode())
+    this.handleDisplayFieldsSessionSelectionMode()
+  }
+
+  handleDisplayFieldsSessionSelectionMode(){
+    let value = this.learningItemSelector.value
+    if (value.includes('ThreeSixtyLearning::Program') || value.includes('ThreeSixtyLearning::Path') || value.includes('RiseUp::Training')) {
+      this.sessionsSelectionModeTarget.classList.remove('hidden')
+    } else {
+      this.sessionSelectionMode.selectize.setValue("")
+      this.sessionsSelectionModeTarget.classList.add('hidden')
+    }
+  }
+
+  paymentFields(){
+    return [this.priceWithoutTaxCentsTarget, this.priceCentsTarget, this.displayPriceKindTarget]
+  }
+  subscriptionFields(){
+    return [this.priceRecurringIntervalTarget]
+  }
   showPaymentFields(){
-    [this.priceWithoutTaxInput, this.priceWithTaxInput, this.priceRecurringIntervalInput, this.displayPriceInput].forEach(input => this.showField(input))
-    hideField(this.priceRecurringIntervalInput)
+    this.paymentFields().forEach(target => target.classList.remove('hidden'))
+    this.priceRecurringIntervalTarget.classList.add('hidden')
   }
 
   showSubscriptionFields(){
-    [this.priceWithoutTaxInput, this.priceWithTaxInput, this.priceRecurringIntervalInput, this.displayPriceInput].forEach(input => this.showField(input))
+    // concat payment fields and subscription fields
+    this.paymentFields().concat(this.subscriptionFields()).forEach(target => target.classList.remove('hidden'))
   }
 
   hidePaymentFields(){
-    [this.paymentModeInput, this.priceWithoutTaxInput, this.priceWithTaxInput, this.priceRecurringIntervalInput, this.displayPriceInput, this.priceRecurringIntervalInput].forEach(input => this.hideField(input))
-  }
-
-  hideField(input){
-    input.parentElement.parentElement.classList.add('hidden')
-  }
-  showField(input){
-    input.parentElement.parentElement.classList.remove('hidden')
+    this.paymentFields().forEach(target => target.classList.add('hidden'))
   }
 
 }

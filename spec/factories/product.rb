@@ -6,14 +6,15 @@ FactoryBot.define do
     association :account
     author { build(:author, account:) }
     sequence(:yunoo_title) { |n| "Formation #{n}" }
-    learning_item { FactoryBot.build(:program, account:) }
+    learning_item { nil }
     price_cents { (2000..5000).to_a.sample * 100 }
     price_without_tax_cents { (2000..5000).to_a.sample * 100 }
     stripe_live_product_id { 'stripe_live_product_id' }
     # true test products on staging stripe account
     stripe_test_product_id { 'prod_MtDCZsqdup6rmp' }
     stripe_test_price_id { 'price_1M9QlxAR2BXLFdw0iCX3ubNU' }
-    sessions_selection_mode { 'automatic_earliest_start_date_with_future_end_date' }
+    stripe_live_price_id { nil }
+    sessions_selection_mode { nil }
     user_deactivation_period_in_days { 30 }
     stripe_product_description { FFaker::Lorem.sentences(1).first }
     price_recurring_interval { 'month' }
@@ -67,6 +68,16 @@ FactoryBot.define do
       stripe_checkout_mode { 'free' }
     end
 
+    trait :with_moodle_course do
+      after(:build) do |product|
+        moodle_course = create(
+          :moodle_course,
+          account: product.account
+        )
+        product.learning_item = moodle_course
+      end
+    end
+
     trait :with_program do
       after(:build) do |product|
         program = create(
@@ -74,6 +85,17 @@ FactoryBot.define do
           account: product.account
         )
         product.learning_item = program
+      end
+    end
+
+    trait :with_training_with_future_start_date_session_groups do
+      after(:build) do |product|
+        training = create(
+          :rise_up_training,
+          :with_future_start_date_session_groups,
+          account: product.account
+        )
+        product.learning_item = training
       end
     end
 

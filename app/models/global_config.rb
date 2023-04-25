@@ -4,29 +4,37 @@
 #
 # Table name: global_configs
 #
-#  id                               :bigint           not null, primary key
-#  active_checkout_types_filter     :boolean          default(TRUE)
-#  active_fundings_filter           :boolean          default(FALSE)
-#  active_languages_filter          :boolean          default(TRUE)
-#  active_skills_filter             :boolean          default(TRUE)
-#  backoffice_language              :string           default("fr")
-#  default_locale                   :string           default("fr")
-#  email_recipient                  :string
-#  enable_search                    :boolean          default(FALSE)
-#  learning_api_key_ciphertext      :text
-#  learning_company_id_ciphertext   :text
-#  learning_sso_secret_ciphertext   :text
-#  lms_base_url                     :string
-#  maintenance_mode                 :boolean          default(FALSE)
-#  send_customer_confirmation_email :boolean          default(TRUE)
-#  show_filters_on_homepage         :boolean          default(FALSE)
-#  stripe_account                   :jsonb            not null
-#  stripe_account_link              :jsonb            not null
-#  stripe_invoicing                 :boolean          default(FALSE)
-#  support_email                    :string
-#  support_phone_number             :string
-#  account_id                       :bigint           not null
-#  google_tag_manager_container_id  :string
+#  id                                         :bigint           not null, primary key
+#  active_checkout_types_filter               :boolean          default(TRUE)
+#  active_fundings_filter                     :boolean          default(FALSE)
+#  active_languages_filter                    :boolean          default(TRUE)
+#  active_skills_filter                       :boolean          default(TRUE)
+#  backoffice_language                        :string           default("fr")
+#  default_locale                             :string           default("fr")
+#  email_recipient                            :string
+#  enable_search                              :boolean          default(FALSE)
+#  maintenance_mode                           :boolean          default(FALSE)
+#  moodle_api_key_ciphertext                  :text
+#  moodle_lms_base_url                        :string
+#  rise_up_access_token_details               :jsonb
+#  rise_up_base_url                           :string
+#  rise_up_private_api_key_ciphertext         :text
+#  rise_up_public_api_key_ciphertext          :text
+#  rise_up_sso_secret_ciphertext              :text
+#  send_customer_confirmation_email           :boolean          default(TRUE)
+#  show_filters_on_homepage                   :boolean          default(FALSE)
+#  stripe_account                             :jsonb            not null
+#  stripe_account_link                        :jsonb
+#  stripe_invoicing                           :boolean          default(FALSE)
+#  support_email                              :string
+#  support_phone_number                       :string
+#  three_sixty_learning_api_key_ciphertext    :text
+#  three_sixty_learning_base_url              :string
+#  three_sixty_learning_company_id_ciphertext :text
+#  three_sixty_learning_sso_secret_ciphertext :text
+#  account_id                                 :bigint           not null
+#  google_tag_manager_container_id            :string
+#  rise_up_partner_id                         :string
 #
 # Indexes
 #
@@ -46,25 +54,30 @@ class GlobalConfig < ApplicationRecord
   has_many :global_configs_languages, dependent: :destroy
   has_many :languages, through: :global_configs_languages
   # secrets
-  has_encrypted :learning_company_id
-  has_encrypted :learning_api_key
-  has_encrypted :learning_sso_secret
+  has_encrypted :three_sixty_learning_company_id, key_attribute: 'learning_company_id_ciphertext'
+  has_encrypted :three_sixty_learning_api_key, key_attribute: 'learning_api_key_ciphertext'
+  has_encrypted :three_sixty_learning_sso_secret, key_attribute: 'learning_sso_secret_ciphertext'
+  has_encrypted :moodle_api_key
+  has_encrypted :rise_up_public_api_key
+  has_encrypted :rise_up_private_api_key
+  has_encrypted :rise_up_sso_secret
   # validations
-  validates_format_of :lms_base_url, with: %r{.*/\z}, allow_blank: true
+  validates_format_of :moodle_lms_base_url, with: %r{.*/\z}, allow_blank: true
+  validates_format_of :three_sixty_learning_base_url, with: %r{.*/\z}, allow_blank: true
+  validates_format_of :rise_up_base_url, with: %r{.*/\z}, allow_blank: true
+
   validates_format_of :email_recipient, with: Devise.email_regexp, allow_blank: true
   validate :check_record, on: :create # please not that validate in this case is singular
-  # delegations
-  delegate :active_plan, to: :account
 
   after_save :reset_cache
 
   alias available_languages languages
 
   def lms_client
-    @lms_client ||= Learning360::Client.new do |learning_client|
-      learning_client.api_key = learning_api_key
-      learning_client.company_id = learning_company_id
-    end.init!
+    # cant memoize here because of rise up that needs
+    # to reinstantiate the client if token expired
+    # Is there a better way to do this? @Benoit
+    set_lms_client
   end
 
   def available_languages_codes
@@ -84,6 +97,10 @@ class GlobalConfig < ApplicationRecord
   end
 
   private
+
+  def set_lms_client
+    LmsType.namespace_for(account.lms_type)::ClientService.call(global_config: self)
+  end
 
   def check_record
     errors[:base] << 'You can only have one active Global config' if GlobalConfig.exists?(account_id:)

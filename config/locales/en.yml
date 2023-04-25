@@ -1,4 +1,8 @@
 en:
+  learning_management_systems:
+    moodle: Moodle
+    three_sixty_learning: "360Learning"
+    rise_up: RiseUp
   direct_checkouts:
     already_subscribed:
       message: You have already registered for this course. To access it click on 'Access the course'.
@@ -60,6 +64,8 @@ en:
         live_key_for_test_user_mismatch: You are using a test user but this account is now live.
         cart_total_max_amount_exceeded: Your purchases cannot exceed €10,000
   errors:
+    invalid_sessions_selection_mode: "Please select 'not applicable' for Sessions Selection Mode"
+    missing_sessions_selection_mode: "Please select a value for Sessions Selection Mode"
     messages:
       not_saved: We were unable to register your account
   languages:
@@ -85,10 +91,6 @@ en:
       show_resource: Back to %{name}
     navigation:
       back_to_app: Back to catalog
-  register:
-    errors:
-      select_plan: 'Please select a plan'
-      stripe_creation: An error happened and your stripe account couldn't be created, please contact customer support
   devise:
     collaborators_excluded: Collaborator accounts do not have access to the purchasing platform, please go to our Elearning platform
     registration:
@@ -219,10 +221,11 @@ en:
       account_subdomain: Account subdomain
       account_owner: Account owner
       locale: Language
-      lms_base_url: LMS base url
-      learning_api_key: Api key 360Learning
-      learning_company_id: Organisation Id 360Learning
-      learning_sso_secret: Secret SSO
+      moodle_lms_base_url: Moodle LMS base url
+      three_sixty_learning_base_url: 360Learning LMS base url
+      three_sixty_learning_api_key: Api key 360Learning
+      three_sixty_learning_company_id: Organisation Id 360Learning
+      three_sixty_learning_sso_secret: Secret SSO
     invoice:
       user: Customer
       pdf_record: PDF
@@ -406,6 +409,10 @@ en:
     learning_items_skill:
       skill: Nom
     product:
+      argument_ids: Selling points
+      author: Facilitator
+      publication_status: Publication Status
+      categories: Categories
       author_id: Author
       skills: Skills
       image_cover: Default Image cover
@@ -419,6 +426,7 @@ en:
       group_items: Associated groups
       path_sessions: Available Path sessions (if custom mode chosen)
       sessions_selection_modes:
+        not_applicable: 'Not applicable'
         automatic_earliest_start_date_with_future_end_date: Automatic selection (earliest start date - passed or future - and future start date)
         automatic_next_earliest_future_start_date: Automatic selection (earliest future start date)
         display_sessions_with_future_end_date: Display sessions with a future end date
@@ -453,6 +461,7 @@ en:
       price_in_euros: Price
       headline: Headline
       order: Order
+      price_recurring_interval: Billing interval
       price_recurring_intervals:
         day: Dayly
         week: Weekly
@@ -532,15 +541,33 @@ en:
             email:
               not_found: Email not found
     models:
-      session:
+      three_sixty_learning/session:
         one: Session
         other: Sessions
-      path:
+      three_sixty_learning/path:
         one: Path
         other: Paths
-      path_session:
+      three_sixty_learning/path_session:
         one: Path session
         other: Paths session
+      three_sixty_learning/course:
+        one: Course
+        other: Courses
+      skill:
+        one: Skill
+        other: Skills
+      three_sixty_learning/group:
+        one: Group
+        other: Groups
+      three_sixty_learning/group_item:
+        one: Group Automation
+        other: Group Automations
+      three_sixty_learning/program:
+        one: Program
+        other: Programs
+      moodle/course:
+        one: Course
+        other: Courses
       courses_program:
         one: Course
         other: Course
@@ -553,9 +580,6 @@ en:
       frequently_asked_question:
         one: Frequently asked question
         other: Frequently asked questions
-      course:
-        one: Course
-        other: Courses
       billing_detail:
         one: Billing detail
         other: Billing detail
@@ -568,24 +592,12 @@ en:
       programs_skill:
         one: Compétence
         other: Compétences
-      skill:
-        one: Skill
-        other: Skills
-      group:
-        one: Group
-        other: Groups
-      group_item:
-        one: Group Automation
-        other: Group Automations
       manager:
         one: Admin
         other: Admins
       user:
         one: Customer
         other: Customers
-      program:
-        one: Program
-        other: Programs
       app_style:
         one: Design settings
         other: Design settings
@@ -705,9 +717,14 @@ en:
             <p>For your records, this is the stripe checkout session id : %{stripe_checkout_session_id}"
     order_fulfillment:
       confirm:
-        content_html: "<p>Your payment was successfull. We thank you for trusting us in your training.</p>
-          <p>You have received access to our training platform, if that's not the case please contact us at : %{invoice_email}</p>
-          <p>Please find a recap of your order here and your invoice attached:</p>"
+        customer:
+          content_html: "<p>Your payment was successfull. We thank you for trusting us in your training.</p>
+            <p>You have received access to our training platform, if that's not the case please contact us at : %{invoice_email}</p>
+            <p>Please find a recap of your order here and your invoice attached:</p>"
+        organization_owner:
+          content_html: "<p>Nous avons bien reçu votre paiement et vous remercions pour votre confiance.</p>
+            <p>Vous avez accès à votre espace entreprise, d'où vous pouvez administrer vos apprenants.</p>
+            <p>Voici le récapitulatif de vos achats ainsi que votre facture en pièce jointe :</p>"
     unlock_instructions:
       unlock: 'Unlock my account'
       locked_reason: Your account was blocked after too many connection attempts
@@ -753,6 +770,10 @@ en:
       progress: Progress
       global_time: Time spent
       certifications: Certifications
+      score: Score
+      status: Status
+      completed_at: Completed at
+      result: Result
     registration:
       granted_on: Registered on
     collaborator_modal:
@@ -1213,7 +1234,7 @@ en:
     select_version_language: Select version language
     translatable_field: Translatable field
     logout: Logout
-    import_cta: Import 360
+    import_cta: Import %{lms_name}
     boolean:
       false: "False"
       true: "True"

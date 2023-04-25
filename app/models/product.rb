@@ -15,7 +15,7 @@
 #  price_recurring_interval         :string
 #  price_without_tax_cents          :integer          default(0)
 #  ranking_percentage               :integer
-#  sessions_selection_mode          :string           default("automatic_earliest_start_date_with_future_end_date")
+#  sessions_selection_mode          :string
 #  stripe_checkout_mode             :string           default("payment")
 #  stripe_payment_mode              :string           default("test")
 #  stripe_product_description       :string
@@ -42,6 +42,9 @@
 #
 class Product < ApplicationRecord
   include AssociatedGroupsSupport
+  include ThreeSixtyLearning::ProductRepository
+  include Moodle::ProductRepository
+  include RiseUp::ProductRepository
   include ProductRepository
   include Argumentable
   include MoneyRails::ActionViewExtension
@@ -70,6 +73,15 @@ class Product < ApplicationRecord
   monetize :price_cents, allow_nil: true
   monetize :price_without_tax_cents, allow_nil: true
 
+  validates :sessions_selection_mode,
+            inclusion: { in: [nil, 'automatic_earliest_start_date_with_future_end_date',
+                              'automatic_next_earliest_future_start_date', 'display_sessions_with_future_end_date', 'display_sessions_with_future_start_date', 'custom'] }
+  validates_with Moodle::SessionsSelectionModeValidator, if: -> { account.lms_type == 'moodle' }
+  validates_with ThreeSixtyLearning::SessionsSelectionModeValidator, if: lambda {
+                                                                           account.lms_type == 'three_sixty_learning'
+                                                                         }
+  validates_with RiseUp::SessionsSelectionModeValidator, if: -> { account.lms_type == 'rise_up' }
+
   validates :price, numericality: { greater_than_or_equal_to: 0 }, if: :purchasable?
   validates :price_without_tax, numericality: { greater_than: 0 }, if: :purchasable?
   validates_numericality_of :duration_in_hours, greater_than_or_equal_to: 0, allow_blank: true
@@ -78,12 +90,29 @@ class Product < ApplicationRecord
 
   default_scope { order(order: :asc) }
   has_many :tickets, dependent: :nullify
-  has_many :products_path_sessions, dependent: :destroy
-  has_many :path_sessions, through: :products_path_sessions
-  has_many :products_sessions, dependent: :destroy
+  # TODO: this should be better named to make a distinction
+  # between custom product display sessions or path sessions
+  # and learning_item association and session that can go through the learning_item association
+  has_many :rise_up_products_session_groups, dependent: :destroy, class_name: 'RiseUp::ProductsSessionGroup'
+  has_many :rise_up_session_groups, through: :rise_up_products_session_groups, class_name: 'RiseUp::SessionGroup',
+                                    source: :session_group
+  has_many :rise_up_products_sessions, dependent: :destroy, class_name: 'RiseUp::ProductsSession'
+  has_many :rise_up_session_groups, through: :rise_up_products_session_groups, class_name: 'RiseUp::SessionGroup',
+                                    source: :session_group
+  has_many :three_sixty_learning_products_sessions, dependent: :destroy,
+                                                    class_name: 'ThreeSixtyLearning::ProductsSession'
+  has_many :three_sixty_learning_sessions, through: :three_sixty_learning_products_sessions, source: 'session',
+                                           class_name: 'ThreeSixtyLearning::Session'
+  has_many :three_sixty_learning_products_path_sessions, dependent: :destroy,
+                                                         class_name: 'ThreeSixtyLearning::ProductsPathSession'
+  has_many :three_sixty_learning_path_sessions, through: :three_sixty_learning_products_path_sessions,
+                                                source: 'path_session', class_name: 'ThreeSixtyLearning::PathSession'
+
+  has_many :products_skills, dependent: :destroy
+  has_many :skills, through: :products_skills, class_name: 'Skill'
+
   has_many :categories_products, dependent: :destroy
   has_many :categories, through: :categories_products
-  has_many :sessions, through: :products_sessions
   has_many :invoice_items, dependent: :nullify
   has_many :frequently_asked_questions_products, dependent: :destroy
   has_many :frequently_asked_questions, through: :frequently_asked_questions_products
@@ -94,8 +123,6 @@ class Product < ApplicationRecord
   has_many :organization_credits, dependent: :destroy
   has_many :testimonials, through: :products_testimonials
   belongs_to :author, optional: true
-  has_many :products_skills, dependent: :destroy
-  has_many :skills, through: :products_skills
   has_many :recommendable_products_recommended_products, foreign_key: :recommendable_product_id
   has_many :recommended_products, through: :recommendable_products_recommended_products
   enum stripe_checkout_mode: { payment: 'payment', subscription: 'subscription', free: 'free' },
@@ -119,9 +146,9 @@ class Product < ApplicationRecord
   scope :with_programs_with_future_end_date_sessions, -> { joins(program: :future_end_date_sessions) }
   scope :with_paths_with_future_end_date_sessions, -> { joins(path: :future_end_date_sessions) }
   scope :with_paths_or_programs_with_future_end_date_sessions, lambda {
-    where(id: Product.with_programs_with_future_end_date_sessions.pluck(:id))
+    where(id: ::Product.with_programs_with_future_end_date_sessions.pluck(:id))
       .or(
-        Product.where(id: Product.with_paths_with_future_end_date_sessions.pluck(:id))
+        ::Product.where(id: ::Product.with_paths_with_future_end_date_sessions.pluck(:id))
       ).distinct
   }
   scope :from_auto_sync_accounts, -> { joins(:account).where(account: { auto_sync: true }) }
@@ -130,6 +157,24 @@ class Product < ApplicationRecord
   }
 
   after_save :reset_cache
+
+  def sessions
+    case account.lms_type
+    when 'rise_up'
+      rise_up_sessions
+    when 'three_sixty_learning'
+      three_sixty_learning_sessions
+    end
+  end
+
+  # in three_sixty_learning we need a session to add the user
+  def has_registrable_learning_item?
+    return false if learning_item.nil?
+
+    return available_sessions.present? if learning_item.sessionable? && learning_item.is_three_sixty_learning?
+
+    learning_item.present?
+  end
 
   def self.show_page_associations
     [
@@ -142,8 +187,8 @@ class Product < ApplicationRecord
       },
       :skills,
       :languages,
-      :string_translations,
-      :learning_item
+      :string_translations
+      # :learning_item
     ]
   end
 
@@ -160,41 +205,40 @@ class Product < ApplicationRecord
     ]
   end
 
-  # Ransack 4
-  # def self.ransackable_scopes(auth_object = nil)
-  #   %i(search_by_yunoo_title_or_short_description)
-  # end
+  def self.published_in_any_language
+    unscope(:order).joins(:string_translations).where(
+      string_translations: {
+        key: 'publication_status',
+        value: 'published'
+      }
+    ).distinct
+  end
 
-  # def self.ransackable_associations(auth_object = nil)
-  #   %i(:product)
-  # end
-
-  # def self.ransackable_attributes(auth_object = nil)
-  #   #["account_id", "author_id", "cpf_training_url", "created_at", "description", "display_price_kind", "duration_in_hours", "duration_in_minutes", "funding", "goals", "id", "learning_item_id", "learning_item_type", "only_show_in_available_languages", "order", "prerequisites", "price_cents", "price_recurring_interval", "price_without_tax_cents", "publication_status", "ranking_percentage", "sessions_selection_mode", "short_description", "stripe_checkout_mode", "stripe_live_price_id", "stripe_live_product_id", "stripe_payment_mode", "stripe_product_description", "stripe_product_name", "stripe_test_price_id", "stripe_test_product_id", "updated_at", "user_deactivation_period_in_days", "yunoo_title"]
-  #   #[:yunoo_title_or_short_description, :yunoo_title, :short_description]
-  #   [:yunoo_title, :short_description]
-  # end
+  def self.avg_product_price_listed
+    published_in_any_language.pluck(:price_without_tax_cents).compact.reduce(:+) / published_in_any_language.pluck(:price_without_tax_cents).compact.count
+  end
 
   def learning_item_global_id
     case learning_item_type
-    when 'Program', 'Path'
+    when 'ThreeSixtyLearning::Program', 'ThreeSixtyLearning::Path'
       next_open_for_registrations_session&.to_global_id&.to_s
-    when 'Group'
-      group.to_global_id.to_s
+    when 'ThreeSixtyLearning::Group', 'Moodle::Course'
+      learning_item.to_global_id.to_s
+    when 'RiseUp::Training'
+      if next_open_for_registrations_session
+        next_open_for_registrations_session&.to_global_id&.to_s
+      else
+        learning_item.to_global_id.to_s
+      end
     end
   end
 
   def available_sessions
-    return [] unless learning_item.sessionable?
+    return [] if learning_item.nil?
 
-    case sessions_selection_mode
-    when 'automatic_next_earliest_future_start_date' || 'display_sessions_with_future_start_date'
-      learning_item.sessions.future_start_date.order_by_start_date_asc.available_seats
-    when 'custom'
-      sessions.order_by_start_date_asc.available_seats
-    else
-      learning_item.sessions.future_end_date.order_by_start_date_asc.available_seats
-    end
+    return [] if !learning_item.sessionable? || account.lms_type_moodle?
+
+    LmsType.namespace_for(account.lms_type)::FetchAvailableSessionsForProduct.call(product: self)
   end
 
   def should_display_sessions_selector?
@@ -205,6 +249,15 @@ class Product < ApplicationRecord
 
   def purchasable?
     %w[payment subscription].include?(stripe_checkout_mode)
+  end
+
+  def session_selection_mode_applicable?
+    case account&.lms_type
+    when 'three_sixty_learning'
+      learning_item.sessionable?
+    else
+      false
+    end
   end
 
   # RAW SQL IF THIS DOESNT WORK
@@ -246,7 +299,7 @@ class Product < ApplicationRecord
   end
 
   def open_for_registrations_session_presenter
-    if learning_item.sessionable? && sessions_selection_mode_automatic?
+    if learning_item&.sessionable? && sessions_selection_mode_automatic?
       unless next_open_for_registrations_session
         return I18n.t('activerecord.attributes.program.no_available_open_session')
       end

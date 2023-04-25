@@ -9,7 +9,10 @@ module CustomActions
       end
 
       def call
-        user.add_custom_fields_on_lms(values: custom_fields_request_params) if custom_fields_request_params.present?
+        return unless custom_fields_request_params.present?
+
+        LearningManagementSystems::ThreeSixtyLearning::AddCustomFieldsToUser.call(user:,
+                                                                                  attributes: { values: custom_fields_request_params })
       end
 
       private

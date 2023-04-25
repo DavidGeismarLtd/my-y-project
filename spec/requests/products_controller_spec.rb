@@ -8,18 +8,16 @@ RSpec.describe ProductsController, type: :request do
       account:
     )
   end
-  let(:learning_item) do
-    create(
-      :program,
-      account:,
-      author:
-    )
-  end
+  let(:learning_item) { nil }
+
+  let(:sessions_selection_mode) { nil }
+
   let!(:product) do
     create(
       :product,
       :published,
       learning_item:,
+      sessions_selection_mode:,
       account:,
       publication_status_fr: 'published',
       publication_status_en: 'published',
@@ -55,10 +53,20 @@ RSpec.describe ProductsController, type: :request do
         expect(response.body).to include('Prérequis')
       end
     end
-    context 'when product learning_item is a sessionable' do
+    context 'when product learning_item has available sessions' do
+      let(:learning_item) do
+        create(
+          :program,
+          :with_future_start_date_sessions,
+          account:,
+          author:
+        )
+      end
+      let(:sessions_selection_mode) { 'automatic_next_earliest_future_start_date' }
       it 'launches the Sessions::UpdateSessionsAvailabilityJob' do
         expect(Sessions::UpdateSessionsAvailabilityJob).to receive(:perform_later).with(
-          learning_item.id
+          learning_item.id,
+          account.id
         )
         get(fr_product_url)
       end

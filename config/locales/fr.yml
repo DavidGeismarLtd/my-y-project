@@ -1,4 +1,8 @@
 fr:
+  learning_management_systems:
+    moodle: Moodle
+    three_sixty_learning: "360Learning"
+    rise_up: "Rise up"
   direct_checkouts:
     already_subscribed:
       message: Vous êtes déjà inscrit à ce cours. Pour y accéder cliquer sur 'Accéder au cours'.
@@ -55,6 +59,8 @@ fr:
         live_key_for_test_user_mismatch: Vous utilisez un utilisateur de test mais ce compte est désormais live.
         cart_total_max_amount_exceeded: Vos achats ne peuvent être suppérieur à 10.000€
   errors:
+    invalid_sessions_selection_mode: "Veuillez sélectionner 'non applicable' pour mode de selection des sessions"
+    missing_sessions_selection_mode: "Veuillez sélectionner une valeur pour mode de sélection des sessions"
     unsufficient_credit_or_budget: Vous ne disposez pas de crédits ou budget suffisant pour réaliser cette opération.
     messages:
       not_saved: Nous n'avons pas pu enregistrer votre compte
@@ -75,10 +81,6 @@ fr:
   popup:
     confirm: Êtes vous sur ?
   user_not_authorized: Vous n'êtes pas autorisé à accéder à cette resource
-  register:
-    errors:
-      select_plan: 'Vous devez sélectionner un plan'
-      stripe_creation: "Une erreur s'est produite et votre compte stripe ne peut être créér. Merci de nous contacter pour régler le problème"
   devise:
     collaborators_excluded: Les comptes collaborateurs n'ont pas accès à la plateforme d'achat, veuillez vous rendre sur notre plateform d'Elearning
     registration:
@@ -274,10 +276,11 @@ fr:
       account_name: Nom du compte
       account_subdomain: Sous domaine
       account_owner: Propriétaire du compte
-      lms_base_url: URL LMS
-      learning_api_key: Clef API 360Learning
-      learning_company_id: Id d'organisation 360Learning
-      learning_sso_secret: Secret SSO
+      moodle_lms_base_url: Moodle URL LMS
+      three_sixty_learning_base_url: 360Learning URL LMS
+      three_sixty_learning_api_key: Clef API 360Learning
+      three_sixty_learning_company_id: Id d'organisation 360Learning
+      three_sixty_learning_sso_secret: Secret SSO
       locale: Langue du site
     argument:
       description: Description
@@ -472,6 +475,8 @@ fr:
     learning_items_skill:
       skill: Nom
     product:
+      rise_up_session_groups: Groupes de sessions associées
+      rise_up_groups: Groupes Associés
       skills: Compétences
       categories_products: Catégories
       categories: Catégories
@@ -488,6 +493,7 @@ fr:
       sessions_selection_mode: Mode de sélection des sessions à afficher
       products_sessions: Sessions à afficher (si mode personnalisable choisi)
       sessions_selection_modes:
+        not_applicable: 'Non applicable'
         automatic_earliest_start_date_with_future_end_date: Selection automatique de la session avec la date de début la plus tôt (passée ou future) et une date de fin future.
         automatic_next_earliest_future_start_date: Selection automatique de la session avec la date de fin future la plus tôt
         display_sessions_with_future_end_date: Afficher toutes les sessions avec une date de fin future
@@ -615,12 +621,42 @@ fr:
             email:
               not_found: n'existe pas
     models:
-      path:
+      rise_up/session_group:
+        one: Rise Up Groupe de sessions
+        other: Rise Up Groupes de sessions
+      rise_up/group:
+        one: Rise Up Groupe
+        other: Rise Up Groupes
+      rise_up/training:
+        one: Parcours Rise Up
+        other: Parcours Rise Up
+      rise_up/training_path:
+        one: Chemin Rise Up
+        other: Chemins Rise Up
+      rise_up/session:
+        one: Session Rise Up
+        other: Sessions Rise Up
+      three_sixty_learning/path:
         one: Chemin
         other: Chemins
-      path_session:
+      three_sixty_learning/path_session:
         one: Session de chemin
         other: Sessions de chemin
+      three_sixty_learning/group:
+        one: Groupe
+        other: Groupes
+      three_sixty_learning/group_item:
+        one: Automatisation Groupe
+        other: Automatisations Groupe
+      three_sixty_learning/session:
+        one: Session
+        other: Sessions
+      three_sixty_learning/program:
+        one: Parcours
+        other: Parcours
+      moodle/course:
+        one: Cours
+        other: Cours
       organization:
         one: Organisation
         other: Organisations
@@ -633,7 +669,7 @@ fr:
       frequently_asked_question:
         one: Question fréquente
         other: Questions fréquentes
-      course:
+      three_sixty_learning/course:
         one: Module
         other: Modules
       shop:
@@ -642,12 +678,6 @@ fr:
       item:
         one: Session Ou Parcours
         other: Sessions ou Parcours
-      group:
-        one: Groupe
-        other: Groupes
-      group_item:
-        one: Automatisation Groupe
-        other: Automatisations Groupe
       administrator:
         one: Administrateur
         other: Administrateurs
@@ -663,12 +693,6 @@ fr:
       customer:
         one: Client
         other: Clients
-      session:
-        one: Session
-        other: Sessions
-      program:
-        one: Parcours
-        other: Parcours
       app_style:
         one: Styles
         other: Styles
@@ -892,6 +916,10 @@ fr:
       progress: Avancement
       global_time: Temps passé
       certifications: Certifications
+      score: Score
+      status: Statut
+      completed_at: Terminé le
+      result: Résultat
     registration:
       granted_on: Inscrit le
     collaborator_modal:
@@ -1355,7 +1383,7 @@ fr:
     select_version_language: Sélectionner la langue de traduction
     translatable_field: Champ traductible
     logout: Se déconnecter
-    import_cta: Import 360
+    import_cta: Import %{lms_name}
     boolean:
       false: Non
       true: Oui

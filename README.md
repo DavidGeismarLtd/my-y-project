@@ -123,7 +123,7 @@ echo "127.0.0.1	app.lvh.me" | sudo tee -a /etc/hosts
 
 # STAGING ENV
 
-staging env is connected to stripe staging platform account called YUNOO-STAGING
+staging env  is connected to stripe staging platform account called YUNOO-STAGING
 demo staging account is connected to stripe connected-account-staging
 
 # MANAGING DEPENDENCIES
@@ -199,6 +199,7 @@ ALL account are created as LIVE ACCOUNT except
 - 360Learning connected standard stripe account for production demo platform which is a test account and is connected to the YUNOO stripe platform account
 - yunoo-dev-livemode  which is a test connected standard account connected to YUNOO-STAGING platform stripe account
 - All Yunoo accounts on staging are connected to stripe platform account YUNOO-STAGING and they all are linked to the stripe connected account Connected-account-staging
+- In development/stagin/preview apps we connect all accounts to the staging platform stripe account and the demo client live stripe staging account
 
 # OTHER
 
@@ -247,7 +248,7 @@ Tableau de bord > session de parcours > selectionner votre session > options ava
      --server https://acme-v02.api.letsencrypt.org/directory \
      --agree-tos \
      --manual-public-ip-logging-ok \
-     -d "*.yunoo.io"
+     -d "*.yunoo-review-apps.shop"
 
 
 <a id="orge2c3e98"></a>
@@ -283,12 +284,12 @@ Add a human name
 #### creating the account with the subdomain and the account owner email
 heroku run bundle exec rake accounts:create_account\["orangecyberdefense","davidgeismar+orangecyberdefense@yunoo.io","fr","EUR"\] -a yunoo-b2c-prod
 
-rake accounts:create_demo_account\["greta-cdma","davidgeismar+greta-cdma@yunoo.io"\]
+rake accounts:create_demo_account\["moodle-demo","davidgeismar+moodle-demo@yunoo.io","fr","moodle", "true"\] -a yunoo-b2c-pi-moodle-api-zagtol
 #### associate stripe staging account on staging
 heroku run bundle exec rake staging_server:associate_stripe_staging_account\["greta-cdma"\] -a yunoo-b2c-staging
 
 ### adding languages to an account
-rake accounts:add_languages\["fr it es pl","prestashop"\]
+rake accounts:add_languages\["fr it es pl","rise_up-demo"\]
 
 ### create demo accounts
 rake accounts:create_demo_accounts\["centre-inffo"\]

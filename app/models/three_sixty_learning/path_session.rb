@@ -1,0 +1,41 @@
+# == Schema Information
+#
+# Table name: three_sixty_learning_path_sessions
+#
+#  id         :bigint           not null, primary key
+#  end_date   :datetime
+#  lms_data   :jsonb            not null
+#  lms_name   :string
+#  start_date :datetime
+#  created_at :datetime         not null
+#  updated_at :datetime         not null
+#  account_id :bigint           not null
+#  lms_id     :string
+#  path_id    :bigint           not null
+#
+# Indexes
+#
+#  index_360_path_sessions_on_lms_id_account_id            (lms_id,account_id) UNIQUE
+#  index_three_sixty_learning_path_sessions_on_account_id  (account_id)
+#  index_three_sixty_learning_path_sessions_on_lms_data    (lms_data) USING gin
+#  index_three_sixty_learning_path_sessions_on_path_id     (path_id)
+#
+# Foreign Keys
+#
+#  fk_rails_...  (account_id => accounts.id)
+#  fk_rails_...  (path_id => three_sixty_learning_paths.id)
+#
+module ThreeSixtyLearning
+  class PathSession < ApplicationRecord
+    include LearningItemSupport
+    include Lms::ThreeSixtyLearning::PathSession
+    include SessionSupport
+
+    belongs_to :path
+    scope :available_seats, -> { self }
+
+    def _id
+      sessionId
+    end
+  end
+end

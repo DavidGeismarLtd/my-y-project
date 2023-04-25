@@ -4,20 +4,19 @@ require 'rails_helper'
 
 RSpec.describe EditableFieldsCollection do
   def create_editable_fields(account)
-    build(:editable_field, :with_text, label: 'field_with_text', account: account).save!
-    build(:editable_field, :with_image, label: 'field_with_image', account: account).save!
+    build(:editable_field, :with_text, label: 'field_with_text', account:).save!
+    build(:editable_field, :with_image, label: 'field_with_image', account:).save!
   end
 
   let!(:account) do
     create(
       :account,
-      :with_active_premium_plan,
       :with_global_config,
       :with_shop,
       subdomain: 'test-program'
     )
   end
-  let(:author) { create(:author, account: account) }
+  let(:author) { create(:author, account:) }
 
   before do
     ActsAsTenant.current_tenant = account

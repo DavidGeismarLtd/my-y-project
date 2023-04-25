@@ -2,30 +2,30 @@ require 'rails_helper'
 
 RSpec.describe Organizations::CreditsCreationService do
   let(:account) { create(:account, :with_global_config) }
-  let(:organization) { create(:organization, account: account) }
-  let(:organization_owner) { create(:organization_owner, organization: organization, account: account) }
-  let(:product1) { create(:product, account: account) }
-  let(:product2) { create(:product, account: account) }
-  let(:program1) { create(:program, account: account) }
-  let(:program2) { create(:program, account: account) }
-  let(:shop) { create(:shop, account: account) }
-  let(:stripe_event) { create(:stripe_event, account: account) }
+  let(:organization) { create(:organization, account:) }
+  let(:organization_owner) { create(:organization_owner, organization:, account:) }
+  let(:product1) { create(:product, account:) }
+  let(:product2) { create(:product, account:) }
+  let(:program1) { create(:program, account:) }
+  let(:program2) { create(:program, account:) }
+  let(:shop) { create(:shop, account:) }
+  let(:stripe_event) { create(:stripe_event, account:) }
   let(:payment_transaction) do
     create(
       :payment_transaction,
-      account: account,
+      account:,
       user: organization_owner,
-      shop: shop,
-      stripe_event: stripe_event
+      shop:,
+      stripe_event:
     )
   end
   let(:locale) { 'fr' }
   subject do
     Organizations::CreditsCreationService.call(
-      organization_owner: organization_owner,
-      products_learning_items: products_learning_items,
-      locale: locale,
-      payment_transaction: payment_transaction
+      organization_owner:,
+      products_learning_items:,
+      locale:,
+      payment_transaction:
     )
   end
   context 'with one product_learning_item quantity 1' do

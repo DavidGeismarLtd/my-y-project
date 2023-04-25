@@ -10,12 +10,38 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   # which determines how the attribute is displayed
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
-    learning_api_key: Field::Password,
-    learning_company_id: Field::Password,
-    learning_sso_secret: Field::Password,
+    three_sixty_learning_api_key: Field::Password.with_options(
+      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
+    ),
+    three_sixty_learning_company_id: Field::Password.with_options(
+      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
+    ),
+    three_sixty_learning_sso_secret: Field::Password.with_options(
+      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
+    ),
+    three_sixty_learning_base_url: Field::String.with_options(
+      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
+    ),
+    moodle_api_key: Field::Password.with_options(
+      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_moodle? }
+    ),
+    rise_up_sso_secret: Field::Password.with_options(
+      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_rise_up? }
+    ),
+    rise_up_private_api_key: Field::Password.with_options(
+      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_rise_up? }
+    ),
+    rise_up_public_api_key: Field::Password.with_options(
+      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_rise_up? }
+    ),
+    moodle_lms_base_url: Field::String.with_options(
+      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_moodle? }
+    ),
+    rise_up_partner_id: Field::String.with_options(
+      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_rise_up? }
+    ),
     support_email: Field::Email,
     support_phone_number: Field::String,
-    lms_base_url: Field::String,
     account_owner: Field::String,
     maintenance_mode: Field::Boolean,
     send_customer_confirmation_email: Field::Boolean,
@@ -39,7 +65,6 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   # By default, it's limited to four items to reduce clutter on index pages.
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
-    lms_base_url
     account_owner
     account_name
     account_subdomain
@@ -51,7 +76,9 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
-    lms_base_url
+    moodle_api_key
+    moodle_lms_base_url
+    three_sixty_learning_base_url
     account_owner
     account_name
     account_subdomain
@@ -75,10 +102,16 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
-    learning_api_key
-    learning_company_id
-    lms_base_url
-    learning_sso_secret
+    moodle_api_key
+    moodle_lms_base_url
+    three_sixty_learning_api_key
+    three_sixty_learning_company_id
+    three_sixty_learning_base_url
+    three_sixty_learning_sso_secret
+    rise_up_partner_id
+    rise_up_sso_secret
+    rise_up_private_api_key
+    rise_up_public_api_key
     email_recipient
     support_email
     support_phone_number
