@@ -169,7 +169,7 @@ class DemoAccountCreationService < ApplicationService
 
   def create_published_products
     Mobility.with_locale @account.default_locale do
-      service = "Seed::#{lms_type.upcase}::CreateProductsService".constantize
+      service = "Seed::#{lms_type.classify}::CreateProductsService".constantize
       service.call(account: @account)
     end
   end

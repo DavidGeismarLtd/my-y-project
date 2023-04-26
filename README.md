@@ -201,6 +201,12 @@ ALL account are created as LIVE ACCOUNT except
 - All Yunoo accounts on staging are connected to stripe platform account YUNOO-STAGING and they all are linked to the stripe connected account Connected-account-staging
 - In development/stagin/preview apps we connect all accounts to the staging platform stripe account and the demo client live stripe staging account
 
+### Subscriptions
+
+Configure the behavior of subscriptions in Stripe here : https://dashboard.stripe.com/settings/billing/automatic
+
+### Payment methods
+Users can manage the payment methods they want to accept from stripe checkout using : https://dashboard.stripe.com/settings/payment_methods
 # OTHER
 
 

@@ -6,7 +6,7 @@
 #
 #  id                                    :bigint           not null, primary key
 #  auto_sync                             :boolean          default(FALSE)
-#  domain                                :string           default("yunoo-review-apps.shop")
+#  domain                                :string           default("yunoo.io")
 #  email                                 :string
 #  human_name                            :string
 #  last_lms_sync_date                    :datetime
@@ -210,7 +210,7 @@ class Account < ApplicationRecord
     stripe_payment_mode_live?
   end
 
-   def active_plan
+  def active_plan
     plans_subscriptions.active&.first&.plan
   end
 
@@ -219,5 +219,4 @@ class Account < ApplicationRecord
   def reset_cache
     Rails.cache.delete_matched("*accounts/#{id}*")
   end
-
 end
