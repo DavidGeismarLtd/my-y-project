@@ -31,8 +31,6 @@ class Skill < ApplicationRecord
   include SkillRepository
   # translations
   translates :yunoo_name, type: :string, fallback_proc: proc { ActsAsTenant.current_tenant&.default_locale&.to_sym }
-  # custom acessor
-  attr_accessor :skip_yunoo_name_validation
 
   validates :lms_id, uniqueness: { scope: :account_id }, allow_blank: true
   # associations
@@ -43,7 +41,7 @@ class Skill < ApplicationRecord
   # lms store accessors
   store_accessor :lms_data, :_id, :name, :author, :isMain
   # validations
-  validates_length_of :yunoo_name, maximum: 14, allow_blank: true, on: :update, unless: :skip_yunoo_name_validation
+  # TODO weird because yunoo_name is translated, maybe locally_validate ?
   validates :yunoo_name, uniqueness: { scope: :account_id }
   # slug
   friendly_id :yunoo_name, use: :scoped, scope: :account_id

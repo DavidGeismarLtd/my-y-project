@@ -486,9 +486,9 @@ fr:
       image_cover_5x2: "Image de couverture (5x2) (Dimensions recommendées : 1821 x 728)"
       duration_in_hours: Durée (heures)
       duration_in_minutes: Durée (minutes)
-      groups: Groupes Associés
+      three_sixty_learning_groups: Groupes Associés
       group_items: Groupes Associés
-      path_sessions: Sessions de chemin disponible (si mode personnalisable choisi)
+      three_sixty_learning_path_sessions: Sessions de chemin disponible (si mode personnalisable choisi)
       open_for_registrations_session_presenter: Vos clients seront ajoutés à la session
       sessions_selection_mode: Mode de sélection des sessions à afficher
       products_sessions: Sessions à afficher (si mode personnalisable choisi)
