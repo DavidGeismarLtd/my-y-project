@@ -14,6 +14,9 @@ module Seed
         [group, training_with_session_groups, training_without_session_groups].each do |learning_item|
           (Product.sessions_selection_modes.keys << nil).each do |sessions_selection_mode|
             Product.stripe_checkout_modes.keys.each do |stripe_checkout_mode|
+              puts '----------------------------------------------------------------------------'
+              puts generate_short_description(learning_item, sessions_selection_mode, stripe_checkout_mode)
+              puts '----------------------------------------------------------------------------'
               product = FactoryBot.build(
                 :product,
                 account:,
@@ -54,7 +57,7 @@ module Seed
       end
 
       def training_without_session_groups
-        @training_without_session_groups ||= account.rise_up_trainings.left_outer_joins(:session_groups).where(session_groups: { id: nil })
+        @training_without_session_groups ||= account.rise_up_trainings.left_outer_joins(:session_groups).where(session_groups: { id: nil }).first
       end
 
       def training_with_session_groups
