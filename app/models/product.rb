@@ -242,9 +242,12 @@ class Product < ApplicationRecord
   end
 
   def should_display_sessions_selector?
-    sessions_selection_mode_display_sessions_with_future_end_date? ||
-      sessions_selection_mode_display_sessions_with_future_start_date? ||
-      sessions_selection_mode_custom?
+    display_sessions_sessions_selection_mode? && learning_item&.sessionable?
+  end
+
+  def display_sessions_sessions_selection_mode?
+    %w[display_sessions_with_future_end_date display_sessions_with_future_start_date
+       custom].include?(sessions_selection_mode)
   end
 
   def purchasable?
