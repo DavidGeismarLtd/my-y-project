@@ -18,6 +18,8 @@ module LearningManagementSystems
       protected
 
       def update_session_availability(session)
+        return if session.is_a?(ThreeSixtyLearning::PathSession)
+
         UpdateSeatsAvailabilityService.call(
           session
         )

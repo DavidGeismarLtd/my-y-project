@@ -15,9 +15,10 @@ module Lms
       end
 
       def retrieve_from_lms
-        account
-          .lms_client
-          .get_path_session(sessionId)
+        raise 'Not implemented yet'
+        # account
+        #   .lms_client
+        #   .get_path_session(sessionId)
       end
 
       class_methods do
