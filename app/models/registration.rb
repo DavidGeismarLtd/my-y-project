@@ -9,6 +9,7 @@
 #  learning_item_type             :string
 #  lms_data                       :jsonb            not null
 #  revoked_at                     :datetime
+#  stripe_subscription_status     :string
 #  created_at                     :datetime
 #  updated_at                     :datetime
 #  account_id                     :bigint           not null
@@ -18,6 +19,7 @@
 #  organization_id                :bigint
 #  payment_transaction_id         :bigint
 #  product_id                     :bigint
+#  stripe_events_id               :bigint
 #  stripe_revokation_event_id     :bigint
 #  stripe_subscription_id         :string
 #  training_budget_transaction_id :bigint
@@ -32,6 +34,7 @@
 #  index_registrations_on_organization_id                 (organization_id)
 #  index_registrations_on_payment_transaction_id          (payment_transaction_id)
 #  index_registrations_on_product_id                      (product_id)
+#  index_registrations_on_stripe_events_id                (stripe_events_id)
 #  index_registrations_on_stripe_revokation_event_id      (stripe_revokation_event_id)
 #  index_registrations_on_training_budget_transaction_id  (training_budget_transaction_id)
 #  index_registrations_on_user_and_learning_item          (learning_item_type,learning_item_id,user_id) UNIQUE
@@ -40,7 +43,7 @@
 # Foreign Keys
 #
 #  fk_rails_...  (account_id => accounts.id)
-#  fk_rails_...  (stripe_revokation_event_id => stripe_events.id)
+#  fk_rails_...  (stripe_events_id => stripe_events.id)
 #  fk_rails_...  (user_id => users.id)
 #
 class Registration < ApplicationRecord
@@ -53,9 +56,7 @@ class Registration < ApplicationRecord
   belongs_to :payment_transaction, optional: true
   belongs_to :organization_credit, optional: true
   belongs_to :training_budget_transaction, optional: true
-
-  belongs_to :stripe_revokation_event, foreign_key: :stripe_revokation_event_id, class_name: 'StripeEvent',
-                                       optional: true
+  has_many :stripe_events
   # enums
   enum access_status: { granted: 'granted', revoked: 'revoked' }, _prefix: :access_status
   # validations
@@ -146,6 +147,13 @@ class Registration < ApplicationRecord
     update(
       access_status: 'revoked',
       revoked_at: Time.now
+    )
+  end
+
+  def grant_access!
+    add_user_to_learning_item_on_lms
+    update(
+      access_status: 'granted'
     )
   end
 

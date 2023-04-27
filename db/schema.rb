@@ -615,6 +615,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_05_053219) do
     t.bigint "organization_id"
     t.jsonb "lms_data", default: "{}", null: false
     t.string "lms_id"
+    t.bigint "stripe_events_id"
+    t.string "stripe_subscription_status"
     t.index ["account_id", "lms_id"], name: "index_registrations_on_account_id_and_lms_id", unique: true, where: "(lms_id IS NOT NULL)"
     t.index ["account_id"], name: "index_registrations_on_account_id"
     t.index ["learning_item_type", "learning_item_id", "user_id"], name: "index_registrations_on_user_and_learning_item", unique: true
@@ -623,6 +625,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_05_053219) do
     t.index ["organization_id"], name: "index_registrations_on_organization_id"
     t.index ["payment_transaction_id"], name: "index_registrations_on_payment_transaction_id"
     t.index ["product_id"], name: "index_registrations_on_product_id"
+    t.index ["stripe_events_id"], name: "index_registrations_on_stripe_events_id"
     t.index ["stripe_revokation_event_id"], name: "index_registrations_on_stripe_revokation_event_id"
     t.index ["training_budget_transaction_id"], name: "index_registrations_on_training_budget_transaction_id"
     t.index ["user_id"], name: "index_registrations_on_user_id"
@@ -1074,7 +1077,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_05_053219) do
   add_foreign_key "refunds", "products"
   add_foreign_key "refunds", "users"
   add_foreign_key "registrations", "accounts"
-  add_foreign_key "registrations", "stripe_events", column: "stripe_revokation_event_id"
+  add_foreign_key "registrations", "stripe_events", column: "stripe_events_id"
   add_foreign_key "registrations", "users"
   add_foreign_key "rise_up_custom_fields", "accounts"
   add_foreign_key "rise_up_groups", "accounts"

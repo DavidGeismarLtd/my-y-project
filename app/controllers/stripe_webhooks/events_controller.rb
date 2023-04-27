@@ -11,13 +11,17 @@ module StripeWebhooks
     SUBSCRIPTION_DELETED_EVENT_TYPE = 'customer.subscription.deleted'
     SUBSCRIPTION_CREATED_EVENT_TYPE = 'customer.subscription.created'
     SUBSCRIPTION_UPDATED_EVENT_TYPE = 'customer.subscription.updated'
+    SUBSCRIPTION_RESUMED_EVENT_TYPE = 'customer.subscription.resumed'
+    SUBSCRIPTION_PAUSED_EVENT_TYPE = 'customer.subscription.paused'
     INVOICE_PAID_EVENT_TYPE = 'invoice.paid'
     SUPPORTED_EVENTS = [
       SESSION_COMPLETED_EVENT_TYPE,
       SUBSCRIPTION_DELETED_EVENT_TYPE,
       INVOICE_PAID_EVENT_TYPE,
       SUBSCRIPTION_CREATED_EVENT_TYPE,
-      SUBSCRIPTION_UPDATED_EVENT_TYPE
+      SUBSCRIPTION_UPDATED_EVENT_TYPE,
+      SUBSCRIPTION_RESUMED_EVENT_TYPE,
+      SUBSCRIPTION_PAUSED_EVENT_TYPE
     ].freeze
     skip_before_action :set_global_editables, raise: false
     skip_before_action :set_datalayer_actions, raise: false
@@ -59,11 +63,17 @@ module StripeWebhooks
         when SUBSCRIPTION_DELETED_EVENT_TYPE
           handle_subscription_deleted
         when SUBSCRIPTION_CREATED_EVENT_TYPE
+          # This event type we might not need to handle because
+          # we already open access with session_completed
           handle_subscription_created
         when INVOICE_PAID_EVENT_TYPE
           handle_paid_invoice
         when SUBSCRIPTION_UPDATED_EVENT_TYPE
           handle_subscription_updated
+        when SUBSCRIPTION_PAUSED_EVENT_TYPE
+          handle_subscription_paused
+        when SUBSCRIPTION_RESUMED_EVENT_TYPE
+          handle_subscription_resumed
         end
 
         stripe_event.update(processed_at: Time.current)
@@ -71,9 +81,29 @@ module StripeWebhooks
     end
 
     def handle_subscription_created
-      binding.pry
       # maybe create a subscription here to store the object from stripe
       # link it to the right registration
+      # find the registration by stripe_subscription_id
+      registration = Registration.find_by(stripe_subscription_id: payload_object[:id])
+      registration.update(stripe_subscription_status: payload_object[:status])
+      stripe_event.update(registration_id: registration.id)
+      # update stripe event with registraiton id
+      # update registration with current subscription status
+    end
+
+    def handle_subscription_paused
+      binding.pry
+      registration = Registration.find_by(stripe_subscription_id: payload_object[:id])
+      registration.update(stripe_subscription_status: payload_object[:status])
+      stripe_event.update(registration_id: registration.id)
+      registration.revoke_access!
+    end
+
+    def handle_subscription_resumed
+      registration = Registration.find_by(stripe_subscription_id: payload_object[:id])
+      registration.update(stripe_subscription_status: payload_object[:status])
+      stripe_event.update(registration_id: registration.id)
+      registration.revoke_access!
     end
 
     def handle_paid_invoice

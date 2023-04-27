@@ -27,4 +27,5 @@ class StripeEvent < ApplicationRecord
   has_one :registration
   # validations
   validates :stripe_event_id, uniqueness: true
+  belongs_to :registration, optional: true
 end
