@@ -207,6 +207,9 @@ Configure the behavior of subscriptions in Stripe here : https://dashboard.strip
 
 ### Payment methods
 Users can manage the payment methods they want to accept from stripe checkout using : https://dashboard.stripe.com/settings/payment_methods
+
+### Checkout Settings
+https://dashboard.stripe.com/settings/checkout
 # OTHER
 
 
