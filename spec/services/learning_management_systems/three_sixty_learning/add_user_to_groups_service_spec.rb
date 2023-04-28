@@ -7,6 +7,8 @@ RSpec.describe LearningManagementSystems::ThreeSixtyLearning::AddUserToGroupsSer
   end
   subject { described_class.call(user:) }
 
+  # TODO: reactivate
+
   # describe '.call' do
   #   context 'when user has a lms_id set' do
   #     let(:lms_id) { "1234" }

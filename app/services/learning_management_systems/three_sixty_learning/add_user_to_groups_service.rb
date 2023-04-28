@@ -6,6 +6,7 @@ module LearningManagementSystems
       # returns user
       def initialize(user:, groups:)
         self.account = user.account
+        self.user = user
         self.groups = groups
         super()
       end
@@ -16,7 +17,7 @@ module LearningManagementSystems
         groups.each do |group|
           account.lms_client.add_user_to_group(
             group._id,
-            lms_email,
+            user.lms_email,
             {}
           )
         end
