@@ -1,13 +1,14 @@
 module LearningManagementSystems
   module ThreeSixtyLearning
     class FindOrCreateUserService < ApplicationService
-      attr_accessor :user, :groups, :locale, :account
+      attr_accessor :user, :groups, :locale, :account, :attributes
 
-      def initialize(user:, locale:, groups: [])
+      def initialize(user:, locale:, groups: [], attributes: {})
         self.user = user
         self.account = user.account
         self.groups = groups
         self.locale = locale
+        self.attributes = attributes
         super()
       end
 
@@ -34,14 +35,14 @@ module LearningManagementSystems
       end
 
       def create_user_on_three_sixty
-        CreateUserService.call(user:, attributes: user_attributes)
+        CreateUserService.call(user:, attributes: attributes.merge!(base_attributes))
       end
 
       def add_user_to_groups
         AddUserToGroupsService.call(user:, groups:)
       end
 
-      def user_attributes
+      def base_attributes
         {
           lang: locale,
           groups: ::ThreeSixtyLearning::Group.params_for_lms(groups)

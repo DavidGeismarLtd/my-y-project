@@ -78,7 +78,10 @@ module Organizations
         ::LearningManagementSystems::Moodle::FindOrCreateUserService.call(user: collaborator)
       when 'three_sixty_learning'
         ::LearningManagementSystems::ThreeSixtyLearning::FindOrCreateUserService.call(
-          user_params_for_three_sixty_learning_find_or_create # this should be extracted to a service
+          user: collaborator,
+          groups: organization.groups,
+          locale: account.default_locale,
+          attributes: user_params_for_three_sixty_learning_find_or_create
         )
       when 'rise_up'
         ::LearningManagementSystems::Moodle::FindOrCreateUserService.call(user: collaborator)
@@ -121,16 +124,9 @@ module Organizations
 
     def user_params_for_three_sixty_learning_find_or_create
       @user_params_on_lms = authorized_params
-      @user_params_on_lms = merge_groups_from_organization_in_authorized_params! if organization.groups.present?
       # merge_group_id_in_authorized_params! if raw_data['group_id'].present?
       # @user_params_on_lms = merge_label_in_authorized_params! if raw_data['label'].present?
       @user_params_on_lms
-    end
-
-    def merge_groups_from_organization_in_authorized_params!
-      @user_params_on_lms.merge!(
-        groups: ::ThreeSixtyLearning::Group.params_for_lms(organization.groups)
-      )
     end
 
     # def merge_group_id_in_authorized_params!

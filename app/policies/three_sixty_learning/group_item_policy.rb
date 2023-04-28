@@ -1,3 +1,4 @@
+# TODO: add Riseup policies !
 module ThreeSixtyLearning
   class GroupItemPolicy < BasePolicy
     def new?

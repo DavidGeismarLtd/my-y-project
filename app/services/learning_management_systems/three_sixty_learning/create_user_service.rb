@@ -1,3 +1,10 @@
+# frozen_string_literal: true
+
+# this service is used to create a user on 360Learning
+# it takes an existing user and an optional hash of attributes that will override data from user if present
+# (useful to add 360Learning specific attributes)
+# if the email is unavailable (ApiResponseError unavailableEmails) that means that the user already exists
+# in 360Learning on another account so we try to create the user with an alias email (email_alias)
 module LearningManagementSystems
   module ThreeSixtyLearning
     class CreateUserService < ApplicationService
