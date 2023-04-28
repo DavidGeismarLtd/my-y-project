@@ -37,7 +37,7 @@ RSpec.describe Organizations::CreateAndRegisterCollaboratorToLearningItemService
 
   def mock_find_group_automation_service
     allow(FindGroupAutomationsService).to receive(:call).with(
-      [product]
+      [product], account
     ).and_return([])
   end
 

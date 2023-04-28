@@ -53,7 +53,7 @@ module Organizations
     end
 
     def groups
-      @groups ||= FindGroupAutomationsService.call([product])
+      @groups ||= FindGroupAutomationsService.call([product], account)
     end
   end
 end

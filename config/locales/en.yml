@@ -154,6 +154,8 @@ en:
       organization: Organisation
       organization_owner: Propriétaire du compte
     organization:
+      three_sixty_learning_groups: Associated Groups
+      rise_up_groups: Associated Groups
       three_sixty_learning_group_items: Associated Groups
       rise_up_group_items: Associated Groups
       collaborators_count: Collaborators count

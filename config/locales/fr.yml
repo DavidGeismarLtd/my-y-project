@@ -209,6 +209,8 @@ fr:
       product: Produit
       registration: Inscription
     organization:
+      three_sixty_learning_groups: Groupes associés
+      rise_up_groups: Groupes associés
       three_sixty_learning_group_items: Groupes Associés
       rise_up_group_items: Groupes Associés
       organization_owner: Responsable
