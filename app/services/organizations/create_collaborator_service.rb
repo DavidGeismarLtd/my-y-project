@@ -75,27 +75,27 @@ module Organizations
     def find_or_create_user_on_lms
       case account.lms_type
       when 'moodle'
-        LearningManagementSystems::Moodle::FindOrCreateUserService.call(user: collaborator)
+        ::LearningManagementSystems::Moodle::FindOrCreateUserService.call(user: collaborator)
       when 'three_sixty_learning'
-        LearningManagementSystems::ThreeSixtyLearning::FindOrCreateUserService.call(
+        ::LearningManagementSystems::ThreeSixtyLearning::FindOrCreateUserService.call(
           user_params_for_three_sixty_learning_find_or_create # this should be extracted to a service
         )
       when 'rise_up'
-        LearningManagementSystems::Moodle::FindOrCreateUserService.call(user: collaborator)
+        ::LearningManagementSystems::Moodle::FindOrCreateUserService.call(user: collaborator)
       end
     end
 
     def create_user_custom_fields_on_lms
       case account.lms_type
       when 'three_sixty_learning'
-        LearningManagementSystems::ThreeSixtyLearning::AddCustomFieldsToUser.call(
+        ::LearningManagementSystems::ThreeSixtyLearning::AddCustomFieldsToUser.call(
           user: collaborator,
           attributes: {
             values: valid_custom_fields_lms_params
           }
         )
       when 'rise_up'
-        LearningManagementSystems::ThreeSixtyLearning::AddCustomFieldsToUser.call(
+        ::LearningManagementSystems::ThreeSixtyLearning::AddCustomFieldsToUser.call(
           user: collaborator,
           custom_fields: custom_fields_for_rise_up
         )
@@ -129,7 +129,7 @@ module Organizations
 
     def merge_groups_from_organization_in_authorized_params!
       @user_params_on_lms.merge!(
-        groups: Group.params_for_lms(organization.groups)
+        groups: ::ThreeSixtyLearning::Group.params_for_lms(organization.groups)
       )
     end
 
