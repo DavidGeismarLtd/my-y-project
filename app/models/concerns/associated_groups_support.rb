@@ -8,6 +8,15 @@ module AssociatedGroupsSupport
     has_many :rise_up_groups, through: :rise_up_group_items, source: :group
   end
 
+  def group_items
+    case account.lms_type
+    when 'three_sixty_learning'
+      three_sixty_learning_group_items
+    when 'rise_up'
+      rise_up_group_items
+    end
+  end
+
   def groups
     case account.lms_type
     when 'three_sixty_learning'

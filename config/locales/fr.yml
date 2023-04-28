@@ -209,6 +209,8 @@ fr:
       product: Produit
       registration: Inscription
     organization:
+      three_sixty_learning_group_items: Groupes Associés
+      rise_up_group_items: Groupes Associés
       organization_owner: Responsable
       valid_credits: Crédits disponibles
       used_credits: Crédits utilisés
