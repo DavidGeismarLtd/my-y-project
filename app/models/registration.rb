@@ -19,7 +19,6 @@
 #  organization_id                :bigint
 #  payment_transaction_id         :bigint
 #  product_id                     :bigint
-#  stripe_events_id               :bigint
 #  stripe_revokation_event_id     :bigint
 #  stripe_subscription_id         :string
 #  training_budget_transaction_id :bigint
@@ -34,7 +33,6 @@
 #  index_registrations_on_organization_id                 (organization_id)
 #  index_registrations_on_payment_transaction_id          (payment_transaction_id)
 #  index_registrations_on_product_id                      (product_id)
-#  index_registrations_on_stripe_events_id                (stripe_events_id)
 #  index_registrations_on_stripe_revokation_event_id      (stripe_revokation_event_id)
 #  index_registrations_on_training_budget_transaction_id  (training_budget_transaction_id)
 #  index_registrations_on_user_and_learning_item          (learning_item_type,learning_item_id,user_id) UNIQUE
@@ -43,7 +41,6 @@
 # Foreign Keys
 #
 #  fk_rails_...  (account_id => accounts.id)
-#  fk_rails_...  (stripe_events_id => stripe_events.id)
 #  fk_rails_...  (user_id => users.id)
 #
 class Registration < ApplicationRecord

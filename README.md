@@ -202,6 +202,7 @@ ALL account are created as LIVE ACCOUNT except
 - In development/stagin/preview apps we connect all accounts to the staging platform stripe account and the demo client live stripe staging account
 
 ### Subscriptions
+https://stripe.com/docs/billing/subscriptions/webhooks#state-changes
 
 Configure the behavior of subscriptions in Stripe here : https://dashboard.stripe.com/settings/billing/automatic
 
