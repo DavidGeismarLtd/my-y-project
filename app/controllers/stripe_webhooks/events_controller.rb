@@ -5,7 +5,13 @@ module Stripe
 end
 
 module StripeWebhooks
-  # controller receiving stripe events from webhook
+  # controller receiving stripe events from webhoo
+  # Order in which events are received:
+  # 1. checkout.session.completed
+  # 2. customer.subscription.created
+  # 3. invoice.paid
+  # 4. customer.subscription.updated
+
   class EventsController < ApplicationController
     SESSION_COMPLETED_EVENT_TYPE = 'checkout.session.completed'
     SUBSCRIPTION_DELETED_EVENT_TYPE = 'customer.subscription.deleted'
@@ -85,8 +91,8 @@ module StripeWebhooks
       # link it to the right registration
       # find the registration by stripe_subscription_id
       binding.pry
-      registration = Registration.find_by(stripe_subscription_id: payload_object[:id])
-      registration.update(stripe_subscription_status: payload_object[:status])
+      registrations = Registration.where(stripe_subscription_id: payload_object[:id])
+      registrations.update_all(stripe_subscription_status: payload_object[:status])
       stripe_event.update(registration_id: registration.id)
       # update stripe event with registraiton id
       # update registration with current subscription status
@@ -101,7 +107,6 @@ module StripeWebhooks
     end
 
     def handle_subscription_resumed
-      binding.pry
       registration = Registration.find_by(stripe_subscription_id: payload_object[:id])
       registration.update(stripe_subscription_status: payload_object[:status])
       stripe_event.update(registration_id: registration.id)
@@ -109,7 +114,6 @@ module StripeWebhooks
     end
 
     def handle_paid_invoice
-      binding.pry
       return unless payload_object[:subscription]
 
       registration = Registration.find_by(stripe_subscription_id: payload_object[:subscription])
@@ -117,43 +121,50 @@ module StripeWebhooks
     end
 
     # https://stripe.com/docs/billing/subscriptions/webhooks#state-changes
+    # when a subscriber cancels their subscription, the subscription will remain active until the end of the billing period
+    # we will receive an event customer.subscription.updated with status active
+    # the event will include cancel_at which is the timestamp when the subscription will be canceled
+    # canceled_at which is the timestamp when the subscription was canceled
+
     def handle_subscription_updated
-      binding.pry
       registration = Registration.find_by(stripe_subscription_id: payload_object[:subscription])
-      case payload_object[:status]
-      when 'trialing'
-        # The subscription is currently in a trial period and it’s safe to provision your product for your customer. The subscription transitions automatically to active when the first payment is made.
-        registration.grant_access!
-      when 'active'
-        # The subscription is in good standing and the most recent payment is successful. It’s safe to provision your product for your customer.
-        registration.grant_access!
-      when 'incomplete'
-        # I dont think we should do anything here
-        # A successful payment needs to be made within 23 hours to activate the subscription.
-        # Or the payment requires action, like customer authentication.
-        # Read more about payments that require action.
-        # Subscriptions can also be incomplete if there’s a pending payment. In that case, the invoice status would be open_payment_pending and the PaymentIntent status would be processing.
-      when 'incomplete_expired'
-        # The initial payment on the subscription failed and no successful payment was made within 23 hours of creating the subscription.
-        # These subscriptions don’t bill customers.
-        # This status exists so you can track customers that failed to activate their subscriptions.
-      when 'past_due'
-        # When a subscription changes to past_due, notify the customer directly and ask them to update their payment details.
-        # Stripe offers several features that help automate this process-read more about revenue recovery.
-        # Payment on the latest finalized invoice either failed or wasn’t attempted.
-        # The subscription continues to create invoices. Your subscription settings determine the subscription’s next state. If the invoice is still unpaid after all Smart Retries have been attempted, you can configure the subscription to move to canceled, unpaid, or leave it as past_due. To move the subscription to active, pay the most recent invoice before its due date.
-      when 'canceled'
-        # The subscription has been canceled. During cancellation, automatic collection for all unpaid invoices is disabled (auto_advance=false). This is a terminal state that can’t be updated.
-      when 'unpaid'
-        # The latest invoice hasn’t been paid but the subscription remains in place. The latest invoice remains open and invoices continue to be generated but payments aren’t attempted. You should revoke access to your product when the subscription is unpaid since payments were already attempted and retried when it was past_due. To move the subscription to active, pay the most recent invoice before its due date.
-        registration.revoke_access!
-      end
-      registration.update(stripe_subscription_status: payload_object[:status])
-      stripe_event.update(registration_id: registration.id)
+      # case payload_object[:status]
+      # when 'trialing'
+      #   # The subscription is currently in a trial period and it’s safe to provision your product for your customer. The subscription transitions automatically to active when the first payment is made.
+      #   registration.grant_access!
+      # when 'active'
+      #   binding.pry
+      #   # The subscription is in good standing and the most recent payment is successful. It’s safe to provision your product for your customer.
+      #   registration.grant_access!
+      # when 'incomplete'
+      #   # I dont think we should do anything here
+      #   # A successful payment needs to be made within 23 hours to activate the subscription.
+      #   # Or the payment requires action, like customer authentication.
+      #   # Read more about payments that require action.
+      #   # Subscriptions can also be incomplete if there’s a pending payment. In that case, the invoice status would be open_payment_pending and the PaymentIntent status would be processing.
+      # when 'incomplete_expired'
+      #   # The initial payment on the subscription failed and no successful payment was made within 23 hours of creating the subscription.
+      #   # These subscriptions don’t bill customers.
+      #   # This status exists so you can track customers that failed to activate their subscriptions.
+      # when 'past_due'
+      #   # When a subscription changes to past_due, notify the customer directly and ask them to update their payment details.
+      #   # Stripe offers several features that help automate this process-read more about revenue recovery.
+      #   # Payment on the latest finalized invoice either failed or wasn’t attempted.
+      #   # The subscription continues to create invoices. Your subscription settings determine the subscription’s next state. If the invoice is still unpaid after all Smart Retries have been attempted, you can configure the subscription to move to canceled, unpaid, or leave it as past_due. To move the subscription to active, pay the most recent invoice before its due date.
+      # when 'canceled'
+      #   registration.revoke_access!
+      #   # The subscription has been canceled. During cancellation, automatic collection for all unpaid invoices is disabled (auto_advance=false). This is a terminal state that can’t be updated.
+      # when 'unpaid'
+      #   # The latest invoice hasn’t been paid but the subscription remains in place. The latest invoice remains open and invoices continue to be generated but payments aren’t attempted. You should revoke access to your product when the subscription is unpaid since payments were already attempted and retried when it was past_due. To move the subscription to active, pay the most recent invoice before its due date.
+      #   registration.revoke_access!
+      # end
+      # binding.pry
+      registration.update!(stripe_subscription_status: payload_object[:status])
+      stripe_event.update!(registration_id: registration.id)
     end
 
     def handle_subscription_deleted
-      binding.pry
+      # binding.pry
       registration = Registration.find_by(stripe_subscription_id: payload_object[:id])
       registration.update(stripe_subscription_status: payload_object[:status])
       stripe_event.update(registration_id: registration.id)
@@ -161,7 +172,6 @@ module StripeWebhooks
     end
 
     def handle_checkout_session_completed
-      binding.pry
       Stripe::CheckoutSessionCompletedService.call(
         checkout_session: current_event.data.object,
         stripe_event:,

@@ -8,20 +8,23 @@ module IndividualLearners
       :products_learning_items,
       :locale,
       :payment_transaction,
-      :account
+      :account,
+      :subscription
     )
 
     def initialize(
       learner:,
       products_learning_items:,
       payment_transaction: nil,
-      locale: 'fr'
+      locale: 'fr',
+      subscription: nil
     )
       self.learner = learner
       self.account = learner.account
       self.products_learning_items = products_learning_items
       self.locale = locale
       self.payment_transaction = payment_transaction
+      self.subscription = subscription
       super()
     end
 
@@ -37,7 +40,8 @@ module IndividualLearners
       RegisterLearnerToLearningItemsService.call(
         learner:,
         products_learning_items:,
-        payment_transaction:
+        payment_transaction:,
+        subscription:
       )
     end
 

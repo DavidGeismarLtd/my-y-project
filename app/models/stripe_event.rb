@@ -27,8 +27,7 @@ class StripeEvent < ApplicationRecord
   include Tenantable
   # associations
   has_one :payment_transaction
-  has_one :registration
+  belongs_to :subscription
   # validations
   validates :stripe_event_id, uniqueness: true
-  belongs_to :registration, optional: true
 end

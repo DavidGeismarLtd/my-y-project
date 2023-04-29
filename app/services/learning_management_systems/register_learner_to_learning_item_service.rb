@@ -7,14 +7,16 @@ module LearningManagementSystems
   class RegisterLearnerToLearningItemService < ApplicationService
     include RiseUpApiRescue
     class FullyBookedLearningItemError < StandardError; end
-    attr_accessor :learner, :payment_transaction, :product, :learning_item, :organization_credit, :account
+    attr_accessor :learner, :payment_transaction, :product, :learning_item, :organization_credit, :account,
+                  :subscription
 
     def initialize(
       learner:,
       learning_item:,
       product:,
       payment_transaction: nil,
-      organization_credit: nil
+      organization_credit: nil,
+      subscription: nil
     )
       self.learner = learner
       self.account = learner.account
@@ -22,6 +24,7 @@ module LearningManagementSystems
       self.organization_credit = organization_credit
       self.product = product
       self.learning_item = learning_item
+      self.subscription = subscription
       super()
     end
 
@@ -97,7 +100,7 @@ module LearningManagementSystems
     def registration_params
       @registration_params = base_registration_params
       merge_payment_transaction_params! if payment_transaction
-      merge_subscription_params! if paid_subscription?
+      merge_subscription_params! if subscription
       @registration_params
     end
 
@@ -109,12 +112,8 @@ module LearningManagementSystems
 
     def merge_subscription_params!
       @registration_params.merge!(
-        stripe_subscription_id: payment_transaction.stripe_checkout_session['subscription']
+        subscription_id: subscription.id
       )
-    end
-
-    def paid_subscription?
-      payment_transaction && payment_transaction.stripe_checkout_session['subscription']
     end
 
     def base_registration_params
