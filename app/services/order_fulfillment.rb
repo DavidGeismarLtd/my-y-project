@@ -84,7 +84,10 @@ class OrderFulfillment < ApplicationService
   end
 
   def products_learning_items
-    @products_learning_items ||= JSON.parse(stripe_metadata['products']).map(&:with_indifferent_access)
+    @products_learning_items ||= Stripe::ReconcileProductsLearningItemsService.call(
+      JSON.parse(stripe_metadata['products']).map(&:with_indifferent_access),
+      payment_transaction.stripe_checkout_session['line_items']['data']
+    )
   end
 
   def user_locale

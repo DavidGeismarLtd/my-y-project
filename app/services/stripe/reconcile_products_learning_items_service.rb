@@ -1,0 +1,23 @@
+module Stripe
+  class ReconcileProductsLearningItemsService < ApplicationService
+    attr_accessor :metadata, :checkout_session_data
+
+    def initialize(metadata, checkout_session_data)
+      self.metadata = metadata
+      self.checkout_session_data = checkout_session_data
+      super()
+    end
+
+    def call
+      reconciled_products_learning_items = []
+      # fetch quantity from checkout_session_data based on stripe_price_id
+      # from metadata
+      metadata.each do |product_learning_item|
+        stripe_price_id = product_learning_item[:stripe_price_id]
+        quantity = checkout_session_data.find { |line_item| line_item['price']['id'] == stripe_price_id }['quantity']
+        reconciled_products_learning_items << product_learning_item.merge(quantity:)
+      end
+      reconciled_products_learning_items
+    end
+  end
+end
