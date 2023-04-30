@@ -106,7 +106,6 @@ FactoryBot.define do
     setup_future_usage { nil }
     cancellation_reason { nil }
     confirmation_method { 'automatic' }
-    payment_method_types { %w[card sepa_debit] }
     statement_descriptor { nil }
     application_fee_amount { 2470 }
     payment_method_options do

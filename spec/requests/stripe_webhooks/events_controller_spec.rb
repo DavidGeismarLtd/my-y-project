@@ -45,10 +45,6 @@ RSpec.describe StripeWebhooks::EventsController, type: :request do
           payment_intent: 'pi_3KcnpOKKjaxwtHS61iX8IuQF',
           payment_link: nil,
           payment_method_options: {},
-          payment_method_types: %w[
-            card
-            sepa_debit
-          ],
           payment_status: 'paid',
           phone_number_collection: {
             enabled: false

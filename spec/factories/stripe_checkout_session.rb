@@ -36,7 +36,6 @@ FactoryBot.define do
     tax_id_collection { { 'enabled' => true } }
     consent_collection { nil }
     client_reference_id { nil }
-    payment_method_types { %w[card sepa_debit] }
     allow_promotion_codes { true }
     payment_method_options { {} }
     phone_number_collection { { 'enabled' => false } }
