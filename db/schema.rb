@@ -799,6 +799,24 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_05_053219) do
     t.index ["stripe_event_id"], name: "index_stripe_events_on_stripe_event_id", unique: true
   end
 
+  create_table "subscriptions", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "stripe_id", null: false
+    t.jsonb "stripe_data", default: "{}", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "user_id"
+    t.datetime "current_period_start"
+    t.datetime "current_period_end"
+    t.datetime "canceled_at"
+    t.datetime "cancel_at"
+    t.datetime "start_date"
+    t.string "status"
+    t.index ["account_id"], name: "index_subscriptions_on_account_id"
+    t.index ["stripe_id"], name: "index_subscriptions_on_stripe_id", unique: true
+    t.index ["user_id"], name: "index_subscriptions_on_user_id"
+  end
+
   create_table "test_models", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -1095,6 +1113,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_05_053219) do
   add_foreign_key "skills", "accounts"
   add_foreign_key "stripe_events", "accounts"
   add_foreign_key "stripe_events", "registrations"
+  add_foreign_key "subscriptions", "accounts"
+  add_foreign_key "subscriptions", "users"
   add_foreign_key "testimonials", "accounts"
   add_foreign_key "three_sixty_learning_courses_programs", "three_sixty_learning_courses", column: "course_id"
   add_foreign_key "three_sixty_learning_courses_programs", "three_sixty_learning_programs", column: "program_id"

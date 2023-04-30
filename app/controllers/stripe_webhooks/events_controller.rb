@@ -172,6 +172,7 @@ module StripeWebhooks
     end
 
     def handle_checkout_session_completed
+      binding.pry
       Stripe::CheckoutSessionCompletedService.call(
         checkout_session: current_event.data.object,
         stripe_event:,

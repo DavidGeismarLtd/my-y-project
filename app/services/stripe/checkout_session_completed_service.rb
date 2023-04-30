@@ -8,6 +8,7 @@ module Stripe
     STRIPE_CHECKOUT_SESSION_EXPANDABLE_ITEMS = %w[
       line_items.data.price.product
       customer
+      subscription
       payment_intent
       line_items.data.discounts
     ].freeze
