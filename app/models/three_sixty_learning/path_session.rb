@@ -11,7 +11,7 @@
 #  updated_at :datetime         not null
 #  account_id :bigint           not null
 #  lms_id     :string
-#  path_id    :bigint           not null
+#  path_id    :bigint
 #
 # Indexes
 #
@@ -31,7 +31,7 @@ module ThreeSixtyLearning
     include Lms::ThreeSixtyLearning::PathSession
     include SessionSupport
 
-    belongs_to :path
+    belongs_to :path, optional: true
     scope :available_seats, -> { self }
 
     def lms_name

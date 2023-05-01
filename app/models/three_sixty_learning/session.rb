@@ -15,7 +15,7 @@
 #  updated_at            :datetime         not null
 #  account_id            :bigint           not null
 #  lms_id                :string
-#  program_id            :bigint           not null
+#  program_id            :bigint
 #
 # Indexes
 #
@@ -35,6 +35,6 @@ module ThreeSixtyLearning
     include LearningItemSupport
     include Lms::ThreeSixtyLearning::Session
     include SessionSupport
-    belongs_to :program
+    belongs_to :program, optional: true
   end
 end
