@@ -32,6 +32,7 @@ class Subscription < ApplicationRecord
   # associations
   has_many :stripe_events, dependent: :destroy
   has_many :registrations, dependent: :nullify
+  belongs_to :user
   # validations
   validates :stripe_id, presence: true, uniqueness: true
 end

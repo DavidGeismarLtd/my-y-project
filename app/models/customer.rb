@@ -62,6 +62,13 @@ class Customer < User
     ).first
   end
 
+  def registration_granted_for_product(product)
+    registrations.where(
+      product_id: product.id,
+      access_status: 'granted'
+    ).first
+  end
+
   def lms_email_alias
     alias_key = "##{account.name.gsub(/[^0-9A-Za-z]/, '')&.downcase}"
     email_parts = email.split('@')

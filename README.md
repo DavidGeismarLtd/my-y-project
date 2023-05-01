@@ -206,6 +206,12 @@ https://stripe.com/docs/billing/subscriptions/webhooks#state-changes
 
 Configure the behavior of subscriptions in Stripe here : https://dashboard.stripe.com/settings/billing/automatic
 
+#### Test clocks
+https://stripe.com/docs/billing/testing/test-clocks
+
+#### Customer Portals
+https://stripe.com/docs/customer-management#limitations
+
 ### Payment methods
 Users can manage the payment methods they want to accept from stripe checkout using : https://dashboard.stripe.com/settings/payment_methods
 

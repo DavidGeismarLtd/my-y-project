@@ -146,7 +146,8 @@ module Stripe
     def subscription_params
       {
         subscription_data: {
-          application_fee_percent: 7.5
+          application_fee_percent: 7.5,
+          metadata: stripe_metadata
         }
       }
     end

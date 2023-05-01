@@ -616,6 +616,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_05_053219) do
     t.jsonb "lms_data", default: "{}", null: false
     t.string "lms_id"
     t.string "stripe_subscription_status"
+    t.bigint "subscription_id"
     t.index ["account_id", "lms_id"], name: "index_registrations_on_account_id_and_lms_id", unique: true, where: "(lms_id IS NOT NULL)"
     t.index ["account_id"], name: "index_registrations_on_account_id"
     t.index ["learning_item_type", "learning_item_id", "user_id"], name: "index_registrations_on_user_and_learning_item", unique: true
@@ -625,6 +626,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_05_053219) do
     t.index ["payment_transaction_id"], name: "index_registrations_on_payment_transaction_id"
     t.index ["product_id"], name: "index_registrations_on_product_id"
     t.index ["stripe_revokation_event_id"], name: "index_registrations_on_stripe_revokation_event_id"
+    t.index ["subscription_id"], name: "index_registrations_on_subscription_id"
     t.index ["training_budget_transaction_id"], name: "index_registrations_on_training_budget_transaction_id"
     t.index ["user_id"], name: "index_registrations_on_user_id"
   end
@@ -793,10 +795,12 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_05_053219) do
     t.bigint "account_id", null: false
     t.jsonb "data", default: "{}", null: false
     t.bigint "registration_id"
+    t.bigint "subscription_id"
     t.index ["account_id"], name: "index_stripe_events_on_account_id"
     t.index ["data"], name: "index_stripe_events_on_data", using: :gin
     t.index ["registration_id"], name: "index_stripe_events_on_registration_id"
     t.index ["stripe_event_id"], name: "index_stripe_events_on_stripe_event_id", unique: true
+    t.index ["subscription_id"], name: "index_stripe_events_on_subscription_id"
   end
 
   create_table "subscriptions", force: :cascade do |t|
@@ -1095,6 +1099,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_05_053219) do
   add_foreign_key "refunds", "products"
   add_foreign_key "refunds", "users"
   add_foreign_key "registrations", "accounts"
+  add_foreign_key "registrations", "subscriptions"
   add_foreign_key "registrations", "users"
   add_foreign_key "rise_up_custom_fields", "accounts"
   add_foreign_key "rise_up_groups", "accounts"
@@ -1113,6 +1118,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_05_053219) do
   add_foreign_key "skills", "accounts"
   add_foreign_key "stripe_events", "accounts"
   add_foreign_key "stripe_events", "registrations"
+  add_foreign_key "stripe_events", "subscriptions"
   add_foreign_key "subscriptions", "accounts"
   add_foreign_key "subscriptions", "users"
   add_foreign_key "testimonials", "accounts"

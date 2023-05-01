@@ -90,34 +90,42 @@ module StripeWebhooks
       # maybe create a subscription here to store the object from stripe
       # link it to the right registration
       # find the registration by stripe_subscription_id
-      binding.pry
-      registrations = Registration.where(stripe_subscription_id: payload_object[:id])
-      registrations.update_all(stripe_subscription_status: payload_object[:status])
-      stripe_event.update(registration_id: registration.id)
+      subscription = Subscription.find_by(stripe_id: payload_object[:id])
+      return unless subscription
+
+      subscription.update(status: payload_object[:status])
+      stripe_event.update(subscription_id: subscription.id)
+
       # update stripe event with registraiton id
       # update registration with current subscription status
     end
 
     def handle_subscription_paused
-      binding.pry
-      registration = Registration.find_by(stripe_subscription_id: payload_object[:id])
-      registration.update(stripe_subscription_status: payload_object[:status])
-      stripe_event.update(registration_id: registration.id)
-      registration.revoke_access!
+      subscription = Subscription.find_by(stripe_id: payload_object[:id])
+      return unless subscription
+
+      subscription.update(status: payload_object[:status])
+      stripe_event.update(subscription_id: subscription.id)
+      subscription.registrations.map(&:revoke_access!)
     end
 
     def handle_subscription_resumed
-      registration = Registration.find_by(stripe_subscription_id: payload_object[:id])
-      registration.update(stripe_subscription_status: payload_object[:status])
-      stripe_event.update(registration_id: registration.id)
-      registration.grant_access!
+      subscription = Subscription.find_by(stripe_id: payload_object[:id])
+      return unless subscription
+
+      subscription.update(status: payload_object[:status])
+      stripe_event.update(subscription_id: subscription.id)
+      subscription.registrations.map(&:grant_access!)
     end
 
     def handle_paid_invoice
       return unless payload_object[:subscription]
 
-      registration = Registration.find_by(stripe_subscription_id: payload_object[:subscription])
-      stripe_event.update(registration_id: registration.id)
+      subscription = Subscription.find_by(stripe_id: payload_object[:id])
+      return unless subscription
+
+      subscription.update(status: payload_object[:status])
+      stripe_event.update(subscription_id: subscription.id)
     end
 
     # https://stripe.com/docs/billing/subscriptions/webhooks#state-changes
@@ -127,7 +135,16 @@ module StripeWebhooks
     # canceled_at which is the timestamp when the subscription was canceled
 
     def handle_subscription_updated
-      registration = Registration.find_by(stripe_subscription_id: payload_object[:subscription])
+      subscription = Subscription.find_by(stripe_id: payload_object[:id])
+      return unless subscription
+
+      subscription.update(
+        status: payload_object[:status],
+        cancel_at: payload_object[:cancel_at],
+        canceled_at: payload_object[:canceled_at]
+      )
+      stripe_event.update(subscription_id: subscription.id)
+
       # case payload_object[:status]
       # when 'trialing'
       #   # The subscription is currently in a trial period and it’s safe to provision your product for your customer. The subscription transitions automatically to active when the first payment is made.
@@ -159,20 +176,18 @@ module StripeWebhooks
       #   registration.revoke_access!
       # end
       # binding.pry
-      registration.update!(stripe_subscription_status: payload_object[:status])
-      stripe_event.update!(registration_id: registration.id)
     end
 
     def handle_subscription_deleted
-      # binding.pry
-      registration = Registration.find_by(stripe_subscription_id: payload_object[:id])
-      registration.update(stripe_subscription_status: payload_object[:status])
-      stripe_event.update(registration_id: registration.id)
-      registration.revoke_access!
+      subscription = Subscription.find_by(stripe_id: payload_object[:id])
+      return unless subscription
+
+      subscription.update(status: payload_object[:status])
+      stripe_event.update(subscription_id: subscription.id)
+      subscription.registrations.map(&:revoke_access!)
     end
 
     def handle_checkout_session_completed
-      binding.pry
       Stripe::CheckoutSessionCompletedService.call(
         checkout_session: current_event.data.object,
         stripe_event:,

@@ -35,17 +35,15 @@ class OrderFulfillment < ApplicationService
   private
 
   def create_subscription
-    binding.pry
-    @subscription = Subscription.create(
+    @subscription = Subscription.create!(
+      user:,
       account:,
       stripe_id: payment_transaction.stripe_checkout_session['subscription']['id'],
       stripe_data: payment_transaction.stripe_checkout_session['subscription'],
-      current_period_start: payment_transaction.stripe_checkout_session['subscription']['current_period_start'],
-      current_period_end: payment_transaction.stripe_checkout_session['subscription']['current_period_end'],
+      current_period_start: Time.at(payment_transaction.stripe_checkout_session['subscription']['current_period_start']),
+      current_period_end: Time.at(payment_transaction.stripe_checkout_session['subscription']['current_period_end']),
       status: payment_transaction.stripe_checkout_session['subscription']['status'],
-      canceled_at: payment_transaction.stripe_checkout_session['subscription']['canceled_at'],
-      cancel_at: payment_transaction.stripe_checkout_session['subscription']['cancel_at'],
-      start_date: payment_transaction.stripe_checkout_session['subscription']['start_date']
+      start_date: Time.at(payment_transaction.stripe_checkout_session['subscription']['start_date'])
     )
   end
 

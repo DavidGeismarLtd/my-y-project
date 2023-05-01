@@ -1,4 +1,4 @@
-<% if current_user&.customer? && current_user&.registration_for_product(product) %>
+<% if current_user&.customer? && current_user&.registration_granted_for_product(product) %>
     <%= link_to(
         I18n.t("views.products.show.access_course.cta_text"),
         pedagogical_space_path(
