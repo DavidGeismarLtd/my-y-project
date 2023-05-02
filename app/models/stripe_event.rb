@@ -31,6 +31,8 @@ class StripeEvent < ApplicationRecord
   # associations
   has_one :payment_transaction
   belongs_to :subscription, optional: true
+  has_many :access_histories, dependent: :destroy
+  has_many :registrations, through: :access_histories
   # validations
   validates :stripe_event_id, uniqueness: true
 end

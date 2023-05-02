@@ -37,7 +37,7 @@
 #  index_registrations_on_stripe_revokation_event_id      (stripe_revokation_event_id)
 #  index_registrations_on_subscription_id                 (subscription_id)
 #  index_registrations_on_training_budget_transaction_id  (training_budget_transaction_id)
-#  index_registrations_on_user_and_learning_item          (learning_item_type,learning_item_id,user_id) UNIQUE
+#  index_registrations_on_user_and_item_and_status        (user_id,learning_item_type,learning_item_id,access_status) UNIQUE
 #  index_registrations_on_user_id                         (user_id)
 #
 # Foreign Keys
@@ -57,6 +57,7 @@ class Registration < ApplicationRecord
   belongs_to :organization_credit, optional: true
   belongs_to :training_budget_transaction, optional: true
   has_many :stripe_events
+  has_many :access_histories, dependent: :destroy
   belongs_to :subscription, optional: true
   # enums
   enum access_status: { granted: 'granted', revoked: 'revoked' }, _prefix: :access_status
@@ -108,54 +109,75 @@ class Registration < ApplicationRecord
   end
 
   def add_user_to_rise_up_training
-    response = lms_client.create_training_subscription(
-      user.lms_id,
-      learning_item.lms_id,
-      {
-        sendemail: true
-      }
-    )
+    handle_rise_up_expired_token(account) do
+      response = lms_client.create_training_subscription(
+        user.lms_id,
+        learning_item.lms_id,
+        {
+          sendemail: true
+        }
+      )
+    end
     update(lms_data: response, lms_id: response.id)
   end
 
   def add_user_to_rise_up_training_path
-    response = lms_client.create_training_path_subscription(
-      user.lms_id,
-      learning_item.lms_id
-    )
+    handle_rise_up_expired_token(account) do
+      response = lms_client.create_training_path_subscription(
+        user.lms_id,
+        learning_item.lms_id
+      )
+    end
     update(lms_data: response, lms_id: response.id)
   end
 
   def add_user_to_rise_up_session_group
-    response = lms_client.create_session_group_subscription(
-      user.lms_id,
-      learning_item.lms_id
-    )
+    handle_rise_up_expired_token(account) do
+      response = lms_client.create_session_group_subscription(
+        user.lms_id,
+        learning_item.lms_id
+      )
+    end
     update(lms_data: response, lms_id: response.id)
   end
 
   def add_user_to_rise_up_group
-    lms_client.register_users_to_group(
-      learning_item.lms_id,
-      [{
-        id: user.lms_id
-      }]
-    )
+    handle_rise_up_expired_token(account) do
+      lms_client.register_users_to_group(
+        learning_item.lms_id,
+        [{
+          id: user.lms_id
+        }]
+      )
+    end
+    update(lms_data: response, lms_id: response.id)
   end
 
-  def revoke_access!
-    remove_from_learning_item
-    update(
-      access_status: 'revoked',
-      revoked_at: Time.now
-    )
+  def revoke_access!(stripe_event: nil)
+    ActiveRecord::Base.transaction do
+      remove_from_learning_item
+      access_histories.create(
+        status: 'revoked',
+        stripe_event:
+      )
+      update(
+        access_status: 'revoked',
+        revoked_at: Time.now
+      )
+    end
   end
 
-  def grant_access!
-    add_user_to_learning_item_on_lms
-    update(
-      access_status: 'granted'
-    )
+  def grant_access!(stripe_event: nil)
+    ActiveRecord::Base.transaction do
+      add_user_to_learning_item_on_lms
+      access_histories.create(
+        status: 'granted',
+        stripe_event:
+      )
+      update(
+        access_status: 'granted'
+      )
+    end
   end
 
   def add_user_to_learning_item_on_lms

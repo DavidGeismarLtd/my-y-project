@@ -141,7 +141,9 @@ module StripeWebhooks
       subscription.update(
         status: payload_object[:status],
         cancel_at: payload_object[:cancel_at],
-        canceled_at: payload_object[:canceled_at]
+        canceled_at: payload_object[:canceled_at],
+        current_period_end: payload_object[:current_period_end],
+        current_period_start: payload_object[:current_period_start]
       )
       stripe_event.update(subscription_id: subscription.id)
 
