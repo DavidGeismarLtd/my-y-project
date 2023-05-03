@@ -63,6 +63,7 @@ module LearningManagementSystems
           absent_from_lms_scope.destroy_all
           puts '----------------------------------finished destroying removed resources from LMS locally-------------------------------------------------------'
           remote_data.each do |lms_resource|
+            puts "----------------------------------creating/updating #{lms_resource}-------------------------------------------------------"
             Mobility.with_locale account.default_locale do
               create_or_update_resource(lms_resource)
             end

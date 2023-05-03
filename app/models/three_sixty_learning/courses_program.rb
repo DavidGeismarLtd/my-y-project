@@ -28,8 +28,8 @@ module ThreeSixtyLearning
     include Tenantable
 
     # associations
-    belongs_to :course
-    belongs_to :program
+    belongs_to :course, class_name: 'ThreeSixtyLearning::Course', foreign_key: 'course_id'
+    belongs_to :program, class_name: 'ThreeSixtyLearning::Program', foreign_key: 'program_id'
     # validations
     validates :course_id, uniqueness: { scope: :program_id }
     # translations
@@ -44,7 +44,7 @@ module ThreeSixtyLearning
       joins(:course)
         .where(program_id:)
         .where(
-          "courses.lms_data->>'_id' IN (?)",
+          "three_sixty_learning_courses.lms_data->>'_id' IN (?)",
           course_ids
         )
     end

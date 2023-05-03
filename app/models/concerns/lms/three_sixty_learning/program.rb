@@ -27,8 +27,12 @@ module Lms
               default_lms_image: existing_program.default_image_config
             )
             existing_program.save(validate: false)
+            puts "--------Creating courses program for existing program #{existing_program.id}----------"
             create_courses_program(existing_program, account_id)
+            puts "--------Finished Creating courses program for existing program #{existing_program.id}----------"
+            puts "--------Creating program skills for existing program #{existing_program.id}----------"
             create_programs_skills(existing_program, account_id)
+            puts "--------Finished Creating skills program for existing program #{existing_program.id}----------"
           else
             create_from_360(lms_program, account_id)
           end
@@ -44,8 +48,12 @@ module Lms
           )
           program.default_lms_image = program.default_image_config
           program.save!(context: :import)
+          puts "--------Creating courses program for program #{lms_program._id}----------"
           create_courses_program(program, account_id)
+          puts "--------Finished Creating courses program for program #{lms_program._id}----------"
+          puts "--------Creating  program skills for program #{lms_program._id}----------"
           create_programs_skills(program, account_id)
+          puts "-------- Finished Creating  program skills for program #{lms_program._id}----------"
         end
 
         def create_courses_program(program, account_id)
@@ -112,12 +120,14 @@ module Lms
         private
 
         def destroy_diff_courses_program(program)
+          puts "--------destroying diff courses program for program #{program.lms_id}----------"
           course_ids = courses_program_to_destroy_course__ids(program)
           return unless course_ids.present?
 
-          ::CoursesProgram
+          ::ThreeSixtyLearning::CoursesProgram
             .find_by_program_and_course_ids(program.id, course_ids)
             .destroy_all
+          puts "--------finished destroying diff courses program for program #{program.lms_id}----------"
         end
 
         def courses_program_to_destroy_course__ids(program)

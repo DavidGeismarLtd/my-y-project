@@ -42,7 +42,6 @@ module LearningManagementSystems
 
         def synchronize!
           # puts '----------------------------------destroying removed resources from LMS locally-------------------------------------------------------'
-          # binding.pry
           absent_from_lms_scope.destroy_all
           case resource_name
           when 'rise_up/module'

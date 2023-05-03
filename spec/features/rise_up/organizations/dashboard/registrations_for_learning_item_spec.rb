@@ -26,7 +26,6 @@ RSpec.describe(
     it 'shows the registrations for a learning_item' do
       click_on 'Vos formations (1)'
       first(:css, 'table > tbody').click
-      # binding.pry
       find('span', text: '1 Collaborateurs inscrits', match: :first).click
       expect(page).to have_content('Inscriptions liées à')
       expect(page).to have_selector('#modal-container table tr td', text: 'David Geismar', count: 1)
