@@ -9,6 +9,7 @@
       },
       class: 'h-full flex flex-col shadow-lg hover:shadow-2xl rounded-lg w-full bg-white overflow-hidden z-30 relative small-card'
     ) do %>
+    <% if product.display_image %>
       <div class="relative">
         <div aria-hidden="true" class="overflow-hidden group-hover:opacity-75 aspect-w-5 aspect-h-2">
           <picture>
@@ -29,6 +30,7 @@
           </span>
         <% end %>
       </div>
+    <% end %>
       <!--Skills-->
       <div class="flex justify-between px-6 pt-2">
         <div class='flex'>

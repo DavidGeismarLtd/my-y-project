@@ -72,6 +72,7 @@ class ProductDashboard < Administrate::BaseDashboard
       searchable: false,
       display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
     ),
+    display_image: Field::Boolean,
     image_cover: Field::ActiveStorage,
     image_cover_3x1: Field::ActiveStorage,
     image_cover_2x1: Field::ActiveStorage,
@@ -165,6 +166,7 @@ class ProductDashboard < Administrate::BaseDashboard
   SHOW_PAGE_ATTRIBUTES = %i[
     id
     categories_products
+    display_image
     image_cover
     image_cover_3x1
     image_cover_2x1
@@ -236,6 +238,7 @@ class ProductDashboard < Administrate::BaseDashboard
     price_cents
     display_price_kind
     price_recurring_interval
+    display_image
     image_cover
     image_cover_3x1
     image_cover_2x1

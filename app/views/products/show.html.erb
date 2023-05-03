@@ -2,7 +2,11 @@
 <% description product.meta_description_with_default %>
 <% og_title product.og_title_with_default %>
 <% og_description product.og_description_with_default %>
-<% og_image product.og_image_with_default %>
+
+<% if product.display_image %>
+  <% og_image product.og_image_with_default %>
+<% end %>
+
 <% og_type 'article' %>
 <%= render(
     'shared/alternate_links',
@@ -18,9 +22,11 @@
   <div class="lg:grid grid-cols-3 gap-4">
    <!-- Contenu de la formation ---->
    <div class="col-span-2">
-     <div class="md:mb-4">
-       <%= render 'header', product: product %>
-     </div>
+      <% if product.display_image %>
+      <div class="md:mb-4">
+        <%= render 'header', product: product %>
+      </div>
+      <% end %>
      <div class="md:mb-4">
        <%= render 'title_and_headline', product: product %>
      </div>

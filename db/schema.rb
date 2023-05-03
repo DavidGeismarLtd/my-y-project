@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_04_12_203915) do
+ActiveRecord::Schema[7.0].define(version: 2023_05_03_070237) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -544,6 +544,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_04_12_203915) do
     t.integer "duration_in_hours", default: 0
     t.integer "duration_in_minutes", default: 0
     t.bigint "author_id"
+    t.boolean "display_image", default: true
     t.index ["account_id"], name: "index_products_on_account_id"
     t.index ["author_id"], name: "index_products_on_author_id"
   end
@@ -853,7 +854,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_04_12_203915) do
   end
 
   create_table "three_sixty_learning_path_sessions", force: :cascade do |t|
-    t.bigint "path_id", null: false
+    t.bigint "path_id"
     t.bigint "account_id", null: false
     t.string "lms_id"
     t.string "lms_name"
@@ -924,7 +925,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_04_12_203915) do
     t.jsonb "lms_data", default: "{}", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.bigint "program_id", null: false
+    t.bigint "program_id"
     t.bigint "account_id", null: false
     t.boolean "fully_booked", default: false
     t.integer "available_seats_count"
