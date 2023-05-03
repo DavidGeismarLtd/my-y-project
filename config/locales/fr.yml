@@ -479,6 +479,7 @@ fr:
     learning_items_skill:
       skill: Nom
     product:
+      display_image: Afficher l'image
       rise_up_session_groups: Groupes de sessions associées
       rise_up_groups: Groupes Associés
       skills: Compétences

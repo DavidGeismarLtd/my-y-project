@@ -413,6 +413,7 @@ en:
     learning_items_skill:
       skill: Nom
     product:
+      display_image: Display Image
       argument_ids: Selling points
       author: Facilitator
       publication_status: Publication Status

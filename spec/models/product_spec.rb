@@ -4,6 +4,7 @@
 #
 #  id                               :bigint           not null, primary key
 #  cpf_training_url                 :string
+#  display_image                    :boolean          default(TRUE)
 #  display_price_kind               :string           default("price_without_tax")
 #  duration_in_hours                :integer          default(0)
 #  duration_in_minutes              :integer          default(0)
