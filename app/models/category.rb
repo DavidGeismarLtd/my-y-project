@@ -2,14 +2,15 @@
 #
 # Table name: categories
 #
-#  id         :bigint           not null, primary key
-#  lms_data   :jsonb            not null
-#  lms_source :string
-#  slug       :string
-#  created_at :datetime         not null
-#  updated_at :datetime         not null
-#  account_id :bigint           not null
-#  lms_id     :string
+#  id            :bigint           not null, primary key
+#  display_image :boolean          default(TRUE)
+#  lms_data      :jsonb            not null
+#  lms_source    :string
+#  slug          :string
+#  created_at    :datetime         not null
+#  updated_at    :datetime         not null
+#  account_id    :bigint           not null
+#  lms_id        :string
 #
 # Indexes
 #

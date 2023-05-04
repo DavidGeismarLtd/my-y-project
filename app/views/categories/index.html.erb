@@ -3,9 +3,11 @@
     <div class="lg:grid lg:grid-cols-3 lg:gap-4 place-items-start">
       <% @categories.each do |category| %>
         <%= link_to category_products_path(category), class: "group block mt-5 md:mt-0 w-full"  do %>
-          <div aria-hidden="true" class="aspect-w-6 aspect-h-2 overflow-hidden rounded-lg group-hover:opacity-75 ">
-            <img data-src="<%= category.image.attached? ? cl_image_path(category.image.key, { aspect_ratio: "3", crop: "fill", gravity: "auto" }) : Product::DEFAULT_IMG_COVER %>" class= "fade-in-img h-full w-full object-cover object-center lazy">
-          </div>
+          <% if category.display_image%>
+            <div aria-hidden="true" class="aspect-w-6 aspect-h-2 overflow-hidden rounded-lg group-hover:opacity-75 ">
+              <img data-src="<%= category.image.attached? ? cl_image_path(category.image.key, { aspect_ratio: "3", crop: "fill", gravity: "auto" }) : Product::DEFAULT_IMG_COVER %>" class= "fade-in-img h-full w-full object-cover object-center lazy">
+            </div>
+          <% end %>
           <h3 class="mt-4 text-base font-semibold text-gray-900"><%= category.name.truncate(40) %></h3>
           <p class="mt-2 text-sm text-gray-500"><%= category.description.truncate(170) %></p>
         <% end %>

@@ -13,6 +13,7 @@ class CategoryDashboard < Administrate::BaseDashboard
     id: Field::Number,
     name: StringTranslatableField.with_options(searchable: false),
     image: Field::ActiveStorage,
+    display_image: Field::Boolean,
     description: TextTranslatableField.with_options(searchable: false)
   }.freeze
 
@@ -31,6 +32,7 @@ class CategoryDashboard < Administrate::BaseDashboard
   SHOW_PAGE_ATTRIBUTES = %i[
     name
     description
+    display_image
     image
   ].freeze
 
@@ -38,6 +40,7 @@ class CategoryDashboard < Administrate::BaseDashboard
   FORM_ATTRIBUTES = %i[
     name
     description
+    display_image
     image
   ].freeze
 
