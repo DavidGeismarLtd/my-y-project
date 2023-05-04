@@ -10,10 +10,20 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_05_03_070237) do
+ActiveRecord::Schema[7.0].define(version: 2023_05_04_132513) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
+
+  create_table "access_histories", force: :cascade do |t|
+    t.bigint "registration_id", null: false
+    t.bigint "stripe_event_id"
+    t.string "status", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["registration_id"], name: "index_access_histories_on_registration_id"
+    t.index ["stripe_event_id"], name: "index_access_histories_on_stripe_event_id"
+  end
 
   create_table "accounts", force: :cascade do |t|
     t.string "name"
@@ -112,6 +122,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_03_070237) do
     t.string "tag_text_color", default: "#140027"
     t.string "btn_tertiary_background_color", default: "#E61C1A"
     t.string "btn_tertiary_text_color", default: "#FFFFFF"
+    t.string "callback_modal_text_color", default: "#FFFFFF"
     t.index ["account_id"], name: "index_app_styles_on_account_id"
   end
 
@@ -175,6 +186,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_03_070237) do
     t.string "lms_source"
     t.jsonb "lms_data", default: "{}", null: false
     t.string "lms_id"
+    t.boolean "display_image", default: true
     t.index ["account_id", "lms_id"], name: "index_categories_on_account_id_and_lms_id", unique: true, where: "(lms_id IS NOT NULL)"
     t.index ["account_id"], name: "index_categories_on_account_id"
     t.index ["slug", "account_id"], name: "index_categories_on_slug_and_account_id", unique: true
@@ -610,6 +622,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_03_070237) do
     t.bigint "organization_id"
     t.jsonb "lms_data", default: "{}", null: false
     t.string "lms_id"
+    t.string "stripe_subscription_status"
+    t.bigint "subscription_id"
     t.index ["account_id", "lms_id"], name: "index_registrations_on_account_id_and_lms_id", unique: true, where: "(lms_id IS NOT NULL)"
     t.index ["account_id"], name: "index_registrations_on_account_id"
     t.index ["learning_item_type", "learning_item_id", "user_id"], name: "index_registrations_on_user_and_learning_item", unique: true
@@ -619,6 +633,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_03_070237) do
     t.index ["payment_transaction_id"], name: "index_registrations_on_payment_transaction_id"
     t.index ["product_id"], name: "index_registrations_on_product_id"
     t.index ["stripe_revokation_event_id"], name: "index_registrations_on_stripe_revokation_event_id"
+    t.index ["subscription_id"], name: "index_registrations_on_subscription_id"
     t.index ["training_budget_transaction_id"], name: "index_registrations_on_training_budget_transaction_id"
     t.index ["user_id"], name: "index_registrations_on_user_id"
   end
@@ -786,9 +801,31 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_03_070237) do
     t.datetime "updated_at", null: false
     t.bigint "account_id", null: false
     t.jsonb "data", default: "{}", null: false
+    t.bigint "registration_id"
+    t.bigint "subscription_id"
     t.index ["account_id"], name: "index_stripe_events_on_account_id"
     t.index ["data"], name: "index_stripe_events_on_data", using: :gin
+    t.index ["registration_id"], name: "index_stripe_events_on_registration_id"
     t.index ["stripe_event_id"], name: "index_stripe_events_on_stripe_event_id", unique: true
+    t.index ["subscription_id"], name: "index_stripe_events_on_subscription_id"
+  end
+
+  create_table "subscriptions", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "stripe_id", null: false
+    t.jsonb "stripe_data", default: "{}", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "user_id"
+    t.datetime "current_period_start"
+    t.datetime "current_period_end"
+    t.datetime "canceled_at"
+    t.datetime "cancel_at"
+    t.datetime "start_date"
+    t.string "status"
+    t.index ["account_id"], name: "index_subscriptions_on_account_id"
+    t.index ["stripe_id"], name: "index_subscriptions_on_stripe_id", unique: true
+    t.index ["user_id"], name: "index_subscriptions_on_user_id"
   end
 
   create_table "test_models", force: :cascade do |t|
@@ -1015,6 +1052,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_03_070237) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
+  add_foreign_key "access_histories", "registrations"
+  add_foreign_key "access_histories", "stripe_events"
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "app_options_subscriptions", "accounts"
@@ -1069,7 +1108,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_03_070237) do
   add_foreign_key "refunds", "products"
   add_foreign_key "refunds", "users"
   add_foreign_key "registrations", "accounts"
-  add_foreign_key "registrations", "stripe_events", column: "stripe_revokation_event_id"
+  add_foreign_key "registrations", "subscriptions"
   add_foreign_key "registrations", "users"
   add_foreign_key "rise_up_custom_fields", "accounts"
   add_foreign_key "rise_up_groups", "accounts"
@@ -1087,6 +1126,10 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_03_070237) do
   add_foreign_key "shops", "accounts"
   add_foreign_key "skills", "accounts"
   add_foreign_key "stripe_events", "accounts"
+  add_foreign_key "stripe_events", "registrations"
+  add_foreign_key "stripe_events", "subscriptions"
+  add_foreign_key "subscriptions", "accounts"
+  add_foreign_key "subscriptions", "users"
   add_foreign_key "testimonials", "accounts"
   add_foreign_key "three_sixty_learning_courses_programs", "three_sixty_learning_courses", column: "course_id"
   add_foreign_key "three_sixty_learning_courses_programs", "three_sixty_learning_programs", column: "program_id"

@@ -15,6 +15,7 @@ class AppStyleDashboard < Administrate::BaseDashboard
     app_logo_footer: Field::ActiveStorage,
     app_favicon: Field::ActiveStorage,
     callback_modal_background: ColorField,
+    callback_modal_text_color: ColorField,
     background_gradient_start: ColorField,
     background_gradient_end: ColorField,
     font_href: Field::String,
@@ -57,6 +58,7 @@ class AppStyleDashboard < Administrate::BaseDashboard
     app_logo_footer
     app_favicon
     callback_modal_background
+    callback_modal_text_color
     background_gradient_start
     background_gradient_end
     btn_primary_background_color

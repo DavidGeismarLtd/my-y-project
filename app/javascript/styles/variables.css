@@ -4,6 +4,7 @@
   --btn-secondary-background-color: #140027;
   --btn-secondary-text-color: #FFFFFF;
   --callback-modal-background: #0575e6;
+  --callback-modal-background: #FFFFFF;
   --base-text-color: #140027;
   --text-color-on-gradient: #FFFFFF;
   --gradient-from-color: #0575E6;
@@ -104,6 +105,10 @@
 
 .callback-modal-background-color {
   background: var(--callback-modal-background);
+}
+
+.callback-modal-text-color {
+  color: var(--callback-modal-text-color);
 }
 
 .accent-tag {

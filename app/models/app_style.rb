@@ -13,6 +13,7 @@
 #  btn_tertiary_background_color  :string           default("#E61C1A")
 #  btn_tertiary_text_color        :string           default("#FFFFFF")
 #  callback_modal_background      :string           default("#0575e6")
+#  callback_modal_text_color      :string           default("#FFFFFF")
 #  font_css_rule                  :string           default("'Raleway', sans-serif;")
 #  font_href                      :string           default("https://fonts.googleapis.com/css2?family=Raleway:wght@200;300;400;500;700;800;900&display=swap")
 #  tag_background_color           :string           default("#FFD029")
