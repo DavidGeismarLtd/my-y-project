@@ -1,10 +1,10 @@
-<%= render layout: 'shared/modal', locals: { modal_id: "product-callback-modal", modal_layout_klasses: 'text-color-gradient-bg bg-opacity-75 bg-black' } do %>
+<%= render layout: 'shared/modal', locals: { modal_id: "product-callback-modal", modal_layout_klasses: 'callback-modal-text-color bg-opacity-75 bg-black' } do %>
   <div class="w-full md:mx-auto flex flex-col max-w-md callback-modal-background-color p-8 md:p-12 rounded-md relative">
     <div class= "absolute cursor-pointer close-modal top-0 right-0 p-1">
-      <i class="fas fa-times text-2xl text-color-gradient-bg"></i>
+      <i class="fas fa-times text-2xl callback-modal-text-color"></i>
     </div>
-    <h2 class="heading3 mb-2 text-color-gradient-bg"><%= I18n.t('views.callback_modal.title') %></h2>
-    <p class='mb-2 md:mb-4 text-color-gradient-bg'><%= I18n.t('views.callback_modal.subtitle') %></p>
+    <h2 class="heading3 mb-2 callback-modal-text-color"><%= I18n.t('views.callback_modal.title') %></h2>
+    <p class='mb-2 md:mb-4 callback-modal-text-color'><%= I18n.t('views.callback_modal.subtitle') %></p>
     <%= form_with local: true, model: ticket, class: "mb-2 md:mb-4 text-center text-black" do |f| %>
       <%= f.text_field :last_name, placeholder: I18n.t('views.callback_modal.form.last_name'), required: true, class: "form-field text-black" %>
       <%= f.text_field :first_name, placeholder: I18n.t('views.callback_modal.form.first_name'), required: true, class: "form-field text-black" %>
@@ -15,6 +15,6 @@
       <%= f.hidden_field :kind, value: 'generic_request' %>
       <%= f.submit I18n.t('views.callback_modal.form.submit'), class: 'btn btn-primary' %>
     <% end %>
-    <span class='text-color-gradient-bg text-xs'><%= raw I18n.t('views.callback_modal.form.info', privacy_policy_url: privacy_policy_url, account_name: current_tenant.human_name) %></span>
+    <span class='callback-modal-text-color text-xs'><%= raw I18n.t('views.callback_modal.form.info', privacy_policy_url: privacy_policy_url, account_name: current_tenant.human_name) %></span>
   </div>
 <% end %>
