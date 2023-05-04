@@ -82,6 +82,7 @@ class AppStyleDashboard < Administrate::BaseDashboard
     app_logo_footer
     app_favicon
     callback_modal_background
+    callback_modal_text_color
     background_gradient_start
     background_gradient_end
     btn_primary_background_color
