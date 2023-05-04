@@ -106,7 +106,7 @@ module StripeWebhooks
 
       subscription.update(status: payload_object[:status])
       stripe_event.update(subscription_id: subscription.id)
-      subscription.registrations.map(&:revoke_access!)
+      RevokeRegistrationsFromSubscriptionJob.perform(subscription.id)
     end
 
     def handle_subscription_resumed
@@ -115,7 +115,7 @@ module StripeWebhooks
 
       subscription.update(status: payload_object[:status])
       stripe_event.update(subscription_id: subscription.id)
-      subscription.registrations.map(&:grant_access!)
+      GrantAccessRegistrationsFromSubscriptionJob.perform(subscription.id)
     end
 
     def handle_paid_invoice

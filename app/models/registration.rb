@@ -72,8 +72,8 @@ class Registration < ApplicationRecord
   scope :with_subcriptions, -> { where.not(stripe_subscription_id: nil) }
 
   def only_one_granted_user_learning_item
-    if status == 'granted' && self.class.where(user_id:, learning_item_id:,
-                                               learning_item_type:, status: 'granted').exists?
+    if access_status == 'granted' && self.class.where(user_id:, learning_item_id:,
+                                                      learning_item_type:, access_status: 'granted').exists?
       errors.add(:status, 'Only one user learning item can have a status of granted at a time.')
     end
   end
