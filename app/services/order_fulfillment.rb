@@ -35,6 +35,7 @@ class OrderFulfillment < ApplicationService
   private
 
   def create_subscription
+    # current_period_start is nil ?
     @subscription = Subscription.create!(
       user:,
       account:,
@@ -45,6 +46,7 @@ class OrderFulfillment < ApplicationService
       status: payment_transaction.stripe_checkout_session['subscription']['status'],
       start_date: Time.at(payment_transaction.stripe_checkout_session['subscription']['start_date'])
     )
+    payment_transaction.stripe_event.update(subscription: @subscription)
   end
 
   def update_tax_number

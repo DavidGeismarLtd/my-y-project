@@ -17,10 +17,12 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_05_053219) do
 
   create_table "access_histories", force: :cascade do |t|
     t.bigint "registration_id", null: false
+    t.bigint "stripe_event_id"
     t.string "status", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["registration_id"], name: "index_access_histories_on_registration_id"
+    t.index ["stripe_event_id"], name: "index_access_histories_on_stripe_event_id"
   end
 
   create_table "accounts", force: :cascade do |t|
@@ -627,6 +629,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_05_053219) do
     t.bigint "subscription_id"
     t.index ["account_id", "lms_id"], name: "index_registrations_on_account_id_and_lms_id", unique: true, where: "(lms_id IS NOT NULL)"
     t.index ["account_id"], name: "index_registrations_on_account_id"
+    t.index ["learning_item_type", "learning_item_id", "user_id"], name: "index_registrations_on_user_and_learning_item", unique: true
     t.index ["learning_item_type", "learning_item_id"], name: "index_registrations_on_learning_item"
     t.index ["organization_credit_id"], name: "index_registrations_on_organization_credit_id"
     t.index ["organization_id"], name: "index_registrations_on_organization_id"
@@ -635,7 +638,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_05_053219) do
     t.index ["stripe_revokation_event_id"], name: "index_registrations_on_stripe_revokation_event_id"
     t.index ["subscription_id"], name: "index_registrations_on_subscription_id"
     t.index ["training_budget_transaction_id"], name: "index_registrations_on_training_budget_transaction_id"
-    t.index ["user_id", "learning_item_type", "learning_item_id", "access_status"], name: "index_registrations_on_user_and_item_and_status", unique: true
     t.index ["user_id"], name: "index_registrations_on_user_id"
   end
 
@@ -1054,6 +1056,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_05_053219) do
   end
 
   add_foreign_key "access_histories", "registrations"
+  add_foreign_key "access_histories", "stripe_events"
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "app_options_subscriptions", "accounts"

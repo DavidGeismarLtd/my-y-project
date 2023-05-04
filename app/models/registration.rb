@@ -37,7 +37,7 @@
 #  index_registrations_on_stripe_revokation_event_id      (stripe_revokation_event_id)
 #  index_registrations_on_subscription_id                 (subscription_id)
 #  index_registrations_on_training_budget_transaction_id  (training_budget_transaction_id)
-#  index_registrations_on_user_and_item_and_status        (user_id,learning_item_type,learning_item_id,access_status) UNIQUE
+#  index_registrations_on_user_and_learning_item          (learning_item_type,learning_item_id,user_id) UNIQUE
 #  index_registrations_on_user_id                         (user_id)
 #
 # Foreign Keys
@@ -67,8 +67,16 @@ class Registration < ApplicationRecord
     conditions: -> { access_status_granted }
   }
   validates :lms_id, uniqueness: { scope: :account_id }, allow_blank: true
+  validate :only_one_granted_user_learning_item
   # scopes
   scope :with_subcriptions, -> { where.not(stripe_subscription_id: nil) }
+
+  def only_one_granted_user_learning_item
+    if status == 'granted' && self.class.where(user_id:, learning_item_id:,
+                                               learning_item_type:, status: 'granted').exists?
+      errors.add(:status, 'Only one user learning item can have a status of granted at a time.')
+    end
+  end
 
   # TODO: store the result of this call in db for debug
   # {"status"=>"unable to invite user using this email"}
@@ -156,7 +164,7 @@ class Registration < ApplicationRecord
   def revoke_access!(stripe_event: nil)
     ActiveRecord::Base.transaction do
       remove_from_learning_item
-      access_histories.create(
+      access_histories.create!(
         status: 'revoked',
         stripe_event:
       )
@@ -170,7 +178,7 @@ class Registration < ApplicationRecord
   def grant_access!(stripe_event: nil)
     ActiveRecord::Base.transaction do
       add_user_to_learning_item_on_lms
-      access_histories.create(
+      access_histories.create!(
         status: 'granted',
         stripe_event:
       )

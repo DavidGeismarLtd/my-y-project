@@ -36,6 +36,7 @@ namespace :admin do
   resources :organizations
   resources :organization_credits, only: :show
   resources :collaborators, only: :show
+  resources :stripe_events, only: [:index, :show]
   resources :registrations, except: [:index, :edit, :update] do
     get :export, on: :collection
   end

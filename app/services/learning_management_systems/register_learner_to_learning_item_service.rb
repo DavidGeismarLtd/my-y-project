@@ -57,7 +57,7 @@ module LearningManagementSystems
         )
       end
       update_organization_credit if valid_organization_credit
-      registration.grant_access!
+      registration.grant_access!(stripe_event: payment_transaction&.stripe_event)
     end
 
     def send_registration_failure_email(error)

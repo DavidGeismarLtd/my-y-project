@@ -138,12 +138,13 @@ module StripeWebhooks
       subscription = Subscription.find_by(stripe_id: payload_object[:id])
       return unless subscription
 
+      binding.pry
       subscription.update(
         status: payload_object[:status],
-        cancel_at: payload_object[:cancel_at],
-        canceled_at: payload_object[:canceled_at],
-        current_period_end: payload_object[:current_period_end],
-        current_period_start: payload_object[:current_period_start]
+        cancel_at: Time.at(payload_object[:cancel_at]),
+        canceled_at: Time.at(payload_object[:canceled_at]),
+        current_period_end: Time.at(payload_object[:current_period_end]),
+        current_period_start: Time.at(payload_object[:current_period_start])
       )
       stripe_event.update(subscription_id: subscription.id)
 
@@ -186,7 +187,9 @@ module StripeWebhooks
 
       subscription.update(status: payload_object[:status])
       stripe_event.update(subscription_id: subscription.id)
-      subscription.registrations.map(&:revoke_access!)
+      subscription.registrations.map do |registration|
+        registration.revoke_access!(stripe_event:)
+      end
     end
 
     def handle_checkout_session_completed

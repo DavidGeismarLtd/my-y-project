@@ -18,7 +18,9 @@ class SubscriptionDashboard < Administrate::BaseDashboard
     canceled_at: Field::DateTime,
     status: Field::String,
     user: Field::BelongsTo,
-    registrations: Field::HasMany
+    registrations: Field::HasMany,
+    stripe_events: Field::HasMany,
+    access_histories: Field::HasMany
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -35,6 +37,8 @@ class SubscriptionDashboard < Administrate::BaseDashboard
     status
     user
     registrations
+    stripe_events
+    access_histories
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
@@ -48,6 +52,8 @@ class SubscriptionDashboard < Administrate::BaseDashboard
     status
     user
     registrations
+    stripe_events
+    access_histories
   ].freeze
 
   # FORM_ATTRIBUTES
