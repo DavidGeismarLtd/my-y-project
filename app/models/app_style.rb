@@ -41,7 +41,7 @@ class AppStyle < ApplicationRecord
   validates :logo_1x1, content_type: %i[svg png], size: {
     less_than: 2.megabytes,
     message: I18n.t('activerecord.errors.models.file_size_to_big')
-  }, aspect_ratio: :is_1_1
+  }
 
   validates :app_logo_footer, content_type: %i[svg png], size: {
     less_than: 2.megabytes,

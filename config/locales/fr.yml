@@ -241,7 +241,7 @@ fr:
       product: Produit
       organization_credits_count: Nombre de crédits
     app_style:
-      logo_1x1: Logo mobile (1x1)
+      logo_1x1: Logo mobile
       tag_background_color: Couleur de fond des tags (à venir)
       tag_text_color: Couleur du texte des tags (à venir)
       callback_modal_background: Couleur de fond Popup contact
