@@ -14,7 +14,9 @@ module Stripe
       # from metadata
       metadata.each do |product_learning_item|
         stripe_price_id = product_learning_item[:stripe_price_id]
-        quantity = checkout_session_data.find { |line_item| line_item['price']['id'] == stripe_price_id }['quantity']
+        quantity = checkout_session_data.find do |line_item|
+          line_item['price']['id'] == stripe_price_id
+        end.try(:[], 'quantity') || 1
         reconciled_products_learning_items << product_learning_item.merge(quantity:)
       end
       reconciled_products_learning_items

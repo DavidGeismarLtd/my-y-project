@@ -14,7 +14,7 @@ FactoryBot.define do
     shipping { nil }
     cancel_url { 'https://catalog.prestashop-academy.com/en/cart' }
     expires_at { 1_659_705_196 }
-    line_items { build(:stripe_line_items) }
+    line_items { build(:stripe_line_items).to_h.as_json }
     submit_type { 'pay' }
     success_url { 'https://catalog.prestashop-academy.com/en/thank-you?checkout_session_id={CHECKOUT_SESSION_ID}' }
     amount_total { 16_739 }
