@@ -16,7 +16,9 @@ class AuthorDashboard < Administrate::BaseDashboard
     email: Field::String,
     headline: StringTranslatableField.with_options(searchable: false),
     bio: TrixTranslatableField.with_options(searchable: false),
-    avatar: Field::ActiveStorage
+    avatar: Field::ActiveStorage,
+    twitter_url: Field::String,
+    linkedin_url: Field::String
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -29,6 +31,8 @@ class AuthorDashboard < Administrate::BaseDashboard
     first_name
     last_name
     email
+    twitter_url
+    linkedin_url
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
@@ -40,6 +44,8 @@ class AuthorDashboard < Administrate::BaseDashboard
     email
     headline
     bio
+    twitter_url
+    linkedin_url
   ].freeze
 
   # FORM_ATTRIBUTES
@@ -52,6 +58,8 @@ class AuthorDashboard < Administrate::BaseDashboard
     email
     headline
     bio
+    twitter_url
+    linkedin_url
   ].freeze
 
   # COLLECTION_FILTERS

@@ -1,4 +1,17 @@
 pages:
+  authors:
+    description: La page d'index de tous les auteurs
+    meta_description: ''
+    seo_title: ''
+    og_title: ''
+    og_description: ''
+    fields:
+      title: 
+        kind: text
+        value: Nos formateurs
+      subtitle: 
+        kind: text
+        value: Les meilleurs, toutes catégories confondues.
   select_account:
     description: Page de selection d'un type de compte
     meta_description: Selectionner le type de compte que vous souhaitez créer

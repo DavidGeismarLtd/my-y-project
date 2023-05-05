@@ -1,0 +1,23 @@
+<div class="bg-white py-24 sm:py-32">
+  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+    <div class="mx-auto max-w-2xl lg:mx-0">
+      <h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl"  <%= data_editables @editables['title']  %>> <%= sanitize @editables['title'].value %></h2>
+      <p class="mt-6 text-lg leading-8 text-gray-600" <%= data_editables @editables['subtitle']  %>>
+        <%= sanitize @editables['subtitle'].value %>
+      </p>
+    </div>
+    <ul role="list" class="mx-auto mt-20 grid max-w-2xl grid-cols-2 gap-x-8 gap-y-16 text-center sm:grid-cols-3 md:grid-cols-4 lg:mx-0 lg:max-w-none lg:grid-cols-5 xl:grid-cols-6">
+      <% @authors.each do |author|  %>
+        <%= link_to author_path(author) do %>
+
+          <li>
+            <%= image_tag avatar_url(author), class: "mx-auto h-24 w-24 rounded-full" %>
+            <h3 class="mt-6 text-base font-semibold leading-7 tracking-tight text-gray-900"><%= author.full_name %></h3>
+            <p class="text-sm leading-6 text-gray-600"><%= author.headline %></p>
+          </li>
+        <% end %>
+      <% end %>
+      <!-- More people... -->
+    </ul>
+  </div>
+</div>

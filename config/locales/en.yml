@@ -203,6 +203,7 @@ en:
       font_css_rule: Css rule (font-family)
       font_href: Typo link
     global_config:
+      activate_authors_module: Activate authors module
       enable_search: Activate search
       show_filters_on_homepage: Show filters on homepage
       support_email: Support email
@@ -659,6 +660,7 @@ en:
     attributes:
        <<: *commons
   menu:
+    authors: Our facilitators
     categories: Categories
     admin:
       organizations: Organizations
@@ -772,6 +774,9 @@ en:
   callback_form_submission:
     success: Your message was successfully sent, we will come back to you shortly
   views:
+    authors:
+      show:
+        discover_trainings: Discover his trainings
     registration_details:
       progress: Progress
       global_time: Time spent

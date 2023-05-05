@@ -82,6 +82,7 @@ Rails.application.routes.draw do
         passwords: 'devise_users/passwords'
       }
     )
+    resources :authors, only: [:index, :show]
     resources :languages, only: [:index, :show] do
       resources :products, only: :index
     end

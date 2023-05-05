@@ -50,6 +50,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     default_locale: Field::Select.with_options(collection: %w[fr en]),
     account_subdomain: Field::String,
     backoffice_language: Field::Select.with_options(collection: %w[fr en]),
+    activate_authors_module: Field::Boolean,
     google_tag_manager_container_id: Field::String,
     active_languages_filter: Field::Boolean,
     active_skills_filter: Field::Boolean,
@@ -90,6 +91,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     default_locale
     backoffice_language
     send_customer_confirmation_email
+    activate_authors_module
     active_languages_filter
     active_skills_filter
     active_checkout_types_filter
@@ -119,6 +121,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     google_tag_manager_container_id
     backoffice_language
     send_customer_confirmation_email
+    activate_authors_module
     active_languages_filter
     active_skills_filter
     active_checkout_types_filter

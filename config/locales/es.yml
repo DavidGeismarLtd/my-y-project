@@ -677,6 +677,7 @@ es:
         present_group_name: Nombre del grupo
         item: Nombre del programa o sesión
   menu:
+    authors: Nuestros facilitadores
     categories: Categorías
     organization_space: área de la empresa
     admin:
@@ -788,6 +789,9 @@ es:
   callback_form_submission:
     success: Su mensaje fue enviado con éxito, le responderemos a la brevedad.
   views:
+    authors:
+      show:
+        discover_trainings: Descubre sus entrenamientos
     registration_details:
       progress: Progreso
       global_time: Tiempo usado

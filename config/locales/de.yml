@@ -670,6 +670,7 @@ de:
         present_group_name: Gruppenname
         item: Programm- oder Sitzungsname
   menu:
+    authors: Unsere Moderatoren
     categories: Kategorien
     admin:
       organizations: Organizations
@@ -785,6 +786,9 @@ de:
     success: Ihre Nachricht wurde erfolgreich versendet, wir werden uns in Kürze bei
       Ihnen melden
   views:
+    authors:
+      show:
+        discover_trainings: Entdecken Sie seine Trainings
     registration_details:
       progress: Fortschritt
       global_time: Zeitaufwand
