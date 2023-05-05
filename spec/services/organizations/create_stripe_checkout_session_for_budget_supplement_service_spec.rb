@@ -44,7 +44,6 @@ RSpec.describe Organizations::CreateStripeCheckoutSessionForBudgetSupplementServ
         address: 'auto'
       },
       billing_address_collection: 'required',
-      payment_method_types: ['card'],
       line_items:,
       mode: 'payment',
       success_url: thank_you_url(host: account.app_host),

@@ -5,7 +5,8 @@ RSpec.shared_context 'stripe_create_checkout_session_service_context', shared_co
   let(:account) { create(:account, lms_type: 'three_sixty_learning') }
   let!(:global_config) { create(:global_config, stripe_invoicing:, account:) }
   let!(:shop) { create(:shop, account:) }
-  let(:customer) { create(:user, :customer, lms_id: 'some_random_id', account:) }
+  let(:user_type) { :customer }
+  let(:user) { create(:user, user_type, lms_id: 'some_random_id', account:) }
   let(:locale) { :en }
   let(:program) { create(:program, account:, author:) }
   let(:product) do
@@ -27,11 +28,19 @@ RSpec.shared_context 'stripe_create_checkout_session_service_context', shared_co
       product_id: product.id
     }]
   end
+
+  let(:cart_with_stripe_prices) do
+    [{
+      learning_item_global_id: program.to_global_id.to_s,
+      product_id: product.id,
+      stripe_price_id: 'price_1LXyZKKKjaxwtHS65iAm8zHx'
+    }]
+  end
   let(:author) { create(:author, account:) }
 
   subject do
     Stripe::CreateCheckoutSessionService.call(
-      user: customer,
+      user:,
       cart:,
       checkout_type:,
       stripe_payment_mode: 'test',

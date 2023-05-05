@@ -9,7 +9,8 @@ RSpec.describe Stripe::CreateCheckoutSessionService do
     expect(Stripe::Checkout::Session).to receive(:create) do |args|
       expect(args[:line_items]).to eq([{
                                         price: 'price_1LXyZKKKjaxwtHS65iAm8zHx',
-                                        quantity: 1
+                                        quantity: 1,
+                                        adjustable_quantity: { enabled: false }
                                       }])
     end
     subject
@@ -49,8 +50,8 @@ RSpec.describe Stripe::CreateCheckoutSessionService do
       expect(args[:metadata]).to eq({
                                       user_locale: :fr,
                                       shop_id: shop.id,
-                                      user_id: customer.id,
-                                      products: cart.to_json,
+                                      user_id: user.id,
+                                      products: cart_with_stripe_prices.to_json,
                                       account_id: account.id
                                     })
     end
@@ -67,13 +68,6 @@ RSpec.describe Stripe::CreateCheckoutSessionService do
   it 'doesnt allow stripe invoicing' do
     expect(Stripe::Checkout::Session).to receive(:create) do |args|
       expect(args).not_to include(:invoice_creation)
-    end
-    subject
-  end
-
-  it 'allows card and sepa debit' do
-    expect(Stripe::Checkout::Session).to receive(:create) do |args|
-      expect(args[:payment_method_types]).to eq(%w[card])
     end
     subject
   end

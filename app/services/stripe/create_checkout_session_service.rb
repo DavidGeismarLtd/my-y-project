@@ -131,6 +131,10 @@ module Stripe
       }
     end
 
+    def adjustable_quantity
+      { enabled: user.organization_owner? }
+    end
+
     def stripe_invoicing_enabled?
       account.stripe_invoicing && stripe_checkout_mode == 'payment'
     end
@@ -204,7 +208,8 @@ module Stripe
     def build_stripe_item(item)
       {
         price: item[:product].send("stripe_#{stripe_payment_mode}_price_id"),
-        quantity: item[:quantity]
+        quantity: item[:quantity],
+        adjustable_quantity:
       }
     end
 
@@ -212,12 +217,20 @@ module Stripe
       @stripe_metadata ||= base_stripe_metadata.merge(organization_metadata)
     end
 
+    def cart_with_stripe_prices
+      @cart_with_stripe_prices ||= cart.map do |item|
+        item.merge(
+          stripe_price_id: ::Product.find(item[:product_id]).send("stripe_#{stripe_payment_mode}_price_id")
+        )
+      end
+    end
+
     def base_stripe_metadata
       {
         user_locale: I18n.locale,
         shop_id: shop.id,
         user_id: user.id,
-        products: cart.to_json,
+        products: cart_with_stripe_prices.to_json,
         account_id: account.id
       }
     end

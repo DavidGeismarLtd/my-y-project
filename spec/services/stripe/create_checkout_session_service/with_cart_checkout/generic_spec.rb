@@ -25,7 +25,8 @@ RSpec.describe Stripe::CreateCheckoutSessionService do
         expect(args[:line_items]).to eq(
           [{
             price: 'price_1LXyZKKKjaxwtHS65iAm8zHx',
-            quantity: 1
+            quantity: 1,
+            adjustable_quantity: { enabled: false }
           }]
         )
       end

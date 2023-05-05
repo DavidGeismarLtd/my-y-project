@@ -1,0 +1,39 @@
+require 'rails_helper'
+
+RSpec.describe Stripe::ReconcileProductsLearningItemsService do
+  describe '.call' do
+    let(:metadata) do
+      [{
+        product_id: 'some_product_id',
+        learning_item_global_id: 'some_global_id',
+        stripe_price_id: 'some_price_id',
+        quantity: 1
+      }]
+    end
+    let(:checkout_session_data) do
+      [{
+        'price' => {
+          'id' => 'some_price_id'
+        },
+        'quantity' => 4
+      }]
+    end
+    subject do
+      Stripe::ReconcileProductsLearningItemsService.call(
+        metadata,
+        checkout_session_data
+      )
+    end
+
+    context 'with quantity in checkout session data different from quantity in metadat' do
+      it 'returns the reconciled products learning items with the right quantity' do
+        expect(subject).to eq([{
+                                product_id: 'some_product_id',
+                                learning_item_global_id: 'some_global_id',
+                                stripe_price_id: 'some_price_id',
+                                quantity: 4
+                              }])
+      end
+    end
+  end
+end

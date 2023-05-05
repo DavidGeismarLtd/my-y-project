@@ -77,11 +77,14 @@ RSpec.describe Organizations::CreateCollaboratorService do
         let(:lms_type) { 'three_sixty_learning' }
         before do
           allow_any_instance_of(LearningManagementSystems::ThreeSixtyLearning::FindOrCreateUserService).to receive(:call)
-            .with(raw_data)
+            .with(attributes: raw_data)
         end
         it 'creates the collaborator on three_sixty_learning' do
           expect(LearningManagementSystems::ThreeSixtyLearning::FindOrCreateUserService).to receive(:call).with(
-            raw_data
+            attributes: raw_data,
+            user: anything,
+            locale: 'fr',
+            groups: anything
           )
           subject
         end
