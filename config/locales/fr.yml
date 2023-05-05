@@ -427,6 +427,10 @@ fr:
       first_name: Prénom
       last_name: Nom de famille
     user:
+      created_at: Créé le
+      payment_transactions: Achats
+      registrations: Inscriptions
+      tax_number: Numéro de TVA
       email: email
       password: Mot de passe
       password_confirmation: Confirmation du mot de passe
@@ -480,6 +484,16 @@ fr:
       image: "Image (Dimensions recommendées : 1185 x 396)"
     learning_items_skill:
       skill: Nom
+    subscription:
+      canceled_at: Date d'annulation
+      current_period_end: Fin de la période courante
+      current_period_start: Début de la période courante
+      cancel_at: Termine le
+      status: Statut
+      user: Acheteur
+      registrations: Inscriptions
+      access_histories: Historiques
+      stripe_events: Evennements Stripe
     product:
       display_image: Afficher l'image
       rise_up_session_groups: Groupes de sessions associées
@@ -628,6 +642,9 @@ fr:
             email:
               not_found: n'existe pas
     models:
+      subscription:
+        one: Abonnement
+        other: Abonnements
       rise_up/session_group:
         one: Rise Up Groupe de sessions
         other: Rise Up Groupes de sessions

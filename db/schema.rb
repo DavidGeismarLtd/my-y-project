@@ -629,7 +629,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_05_053219) do
     t.bigint "subscription_id"
     t.index ["account_id", "lms_id"], name: "index_registrations_on_account_id_and_lms_id", unique: true, where: "(lms_id IS NOT NULL)"
     t.index ["account_id"], name: "index_registrations_on_account_id"
-    t.index ["learning_item_type", "learning_item_id", "user_id"], name: "index_registrations_on_user_and_learning_item", unique: true
     t.index ["learning_item_type", "learning_item_id"], name: "index_registrations_on_learning_item"
     t.index ["organization_credit_id"], name: "index_registrations_on_organization_credit_id"
     t.index ["organization_id"], name: "index_registrations_on_organization_id"
@@ -638,6 +637,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_05_053219) do
     t.index ["stripe_revokation_event_id"], name: "index_registrations_on_stripe_revokation_event_id"
     t.index ["subscription_id"], name: "index_registrations_on_subscription_id"
     t.index ["training_budget_transaction_id"], name: "index_registrations_on_training_budget_transaction_id"
+    t.index ["user_id", "learning_item_type", "learning_item_id"], name: "index_registrations_on_user_and_learning_item"
     t.index ["user_id"], name: "index_registrations_on_user_id"
   end
 

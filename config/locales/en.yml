@@ -414,6 +414,15 @@ en:
       image: "Image (Recommended dimensions : 1185 x 396)"
     learning_items_skill:
       skill: Nom
+    subscription:
+      canceled_at: Canceled at
+      current_period_end: Current period end
+      current_period_start: Current period start
+      cancel_at: Cancel at
+      status: Status
+      user: Buyer
+      registrations: Registrations
+      access_histories: Access histories
     product:
       display_image: Display Image
       argument_ids: Selling points
@@ -548,6 +557,9 @@ en:
             email:
               not_found: Email not found
     models:
+      subscription:
+        one: Subscription
+        other: Subscriptions
       three_sixty_learning/session:
         one: Session
         other: Sessions

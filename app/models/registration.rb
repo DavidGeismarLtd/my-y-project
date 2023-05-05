@@ -37,7 +37,7 @@
 #  index_registrations_on_stripe_revokation_event_id      (stripe_revokation_event_id)
 #  index_registrations_on_subscription_id                 (subscription_id)
 #  index_registrations_on_training_budget_transaction_id  (training_budget_transaction_id)
-#  index_registrations_on_user_and_learning_item          (learning_item_type,learning_item_id,user_id) UNIQUE
+#  index_registrations_on_user_and_learning_item          (user_id,learning_item_type,learning_item_id)
 #  index_registrations_on_user_id                         (user_id)
 #
 # Foreign Keys

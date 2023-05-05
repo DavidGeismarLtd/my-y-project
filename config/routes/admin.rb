@@ -17,7 +17,6 @@ namespace :admin do
     resources :group_items, except: :index
   end
   resources :skills
-  resources :access_histories, only: :index
   resources :subscriptions, except: [:new, :create, :edit, :update]
   resources :products_sessions, except: :index
   resources :languages, except: :index

@@ -138,13 +138,12 @@ module StripeWebhooks
       subscription = Subscription.find_by(stripe_id: payload_object[:id])
       return unless subscription
 
-      binding.pry
       subscription.update(
         status: payload_object[:status],
-        cancel_at: Time.at(payload_object[:cancel_at]),
-        canceled_at: Time.at(payload_object[:canceled_at]),
-        current_period_end: Time.at(payload_object[:current_period_end]),
-        current_period_start: Time.at(payload_object[:current_period_start])
+        cancel_at: payload_object[:cancel_at] ? Time.at(payload_object[:cancel_at]) : nil,
+        canceled_at: payload_object[:canceled_at] ? Time.at(payload_object[:canceled_at]) : nil,
+        current_period_end: payload_object[:current_period_end] ? Time.at(payload_object[:current_period_end]) : nil,
+        current_period_start: payload_object[:current_period_start] ? Time.at(payload_object[:current_period_start]) : nil
       )
       stripe_event.update(subscription_id: subscription.id)
 
