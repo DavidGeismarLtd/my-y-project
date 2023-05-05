@@ -39,7 +39,7 @@
     <div class="w-full p-4 col-span-2">
       <h3 class="heading3 mb-6"><%= I18n.t('views.authors.show.discover_trainings') %></h3>
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2"> 
-        <% @author.products.each do |product| %>
+        <% @author.products.published_in_current_locale.each do |product| %>
             <%= render ProductComponent.new(product:) %>
         <% end %>
       </div>
