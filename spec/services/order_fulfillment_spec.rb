@@ -65,6 +65,12 @@ RSpec.describe OrderFulfillment do
       end
     end
 
+    context 'when subscription is present' do
+      let(:stripe_checkout_session) do
+        build(:stripe_checkout_session, :with_subscription)
+      end
+    end
+
     context 'when total discount is positive and an application fee has been taken' do
       let(:stripe_checkout_session) do
         build(

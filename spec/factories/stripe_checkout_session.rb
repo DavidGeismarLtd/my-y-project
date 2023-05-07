@@ -44,6 +44,9 @@ FactoryBot.define do
     stripe_payment_intent do
       build(:stripe_payment_intent)
     end
+    trait :with_subscription do
+      subscription { 1.hour.from_now }
+    end
     trait :with_discount do
       total_details { { 'amount_tax' => 0, 'amount_discount' => 100, 'amount_shipping' => 0 } }
     end
