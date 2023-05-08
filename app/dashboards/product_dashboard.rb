@@ -282,6 +282,6 @@ class ProductDashboard < Administrate::BaseDashboard
   # across all pages of the admin dashboard.
   #
   def display_resource(product)
-    "#{product.yunoo_title.truncate(69)}"
+    product.yunoo_title
   end
 end

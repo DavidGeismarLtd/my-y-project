@@ -51,6 +51,7 @@ class PaymentTransaction < ApplicationRecord
   belongs_to :organization, optional: true
   has_one :invoice, dependent: :destroy
   has_many :registrations, dependent: :nullify
+  has_one :subscription, dependent: :nullify
   has_one :refund, dependent: :destroy
   has_many :organization_credits, dependent: :destroy
   enum mode: { test: 'test', live: 'live' }, _prefix: :mode

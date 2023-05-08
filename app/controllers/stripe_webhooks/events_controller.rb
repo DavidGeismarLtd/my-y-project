@@ -26,8 +26,8 @@ module StripeWebhooks
       INVOICE_PAID_EVENT_TYPE,
       SUBSCRIPTION_CREATED_EVENT_TYPE,
       SUBSCRIPTION_UPDATED_EVENT_TYPE,
-      SUBSCRIPTION_RESUMED_EVENT_TYPE,
-      SUBSCRIPTION_PAUSED_EVENT_TYPE
+      SUBSCRIPTION_RESUMED_EVENT_TYPE
+      # SUBSCRIPTION_PAUSED_EVENT_TYPE
     ].freeze
     skip_before_action :set_global_editables, raise: false
     skip_before_action :set_datalayer_actions, raise: false
@@ -101,12 +101,13 @@ module StripeWebhooks
     end
 
     def handle_subscription_paused
+      # we dont support this out of the box
       subscription = Subscription.find_by(stripe_id: payload_object[:id])
       return unless subscription
 
       subscription.update(status: payload_object[:status])
       stripe_event.update(subscription_id: subscription.id)
-      RevokeRegistrationsFromSubscriptionJob.perform(subscription.id)
+      RevokeAccessRegistrationsFromSubscriptionJob.perform_later(subscription.id, stripe_event.id)
     end
 
     def handle_subscription_resumed
@@ -115,7 +116,7 @@ module StripeWebhooks
 
       subscription.update(status: payload_object[:status])
       stripe_event.update(subscription_id: subscription.id)
-      GrantAccessRegistrationsFromSubscriptionJob.perform(subscription.id)
+      GrantAccessRegistrationsFromSubscriptionJob.perform_later(subscription.id)
     end
 
     def handle_paid_invoice
@@ -186,9 +187,7 @@ module StripeWebhooks
 
       subscription.update(status: payload_object[:status])
       stripe_event.update(subscription_id: subscription.id)
-      subscription.registrations.map do |registration|
-        registration.revoke_access!(stripe_event:)
-      end
+      RevokeAccessRegistrationsFromSubscriptionJob.perform_later(subscription.id, stripe_event.id)
     end
 
     def handle_checkout_session_completed

@@ -777,6 +777,7 @@ pl:
       show:
         discover_trainings: Poznaj jego szkolenia
     registration_details:
+      no_data: Brak dostępnych danych
       progress: postęp
       global_time: Czas spędzony
       certifications: certyfikaty

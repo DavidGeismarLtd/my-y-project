@@ -793,6 +793,7 @@ es:
       show:
         discover_trainings: Descubre sus entrenamientos
     registration_details:
+      no_data: Datos no disponibles
       progress: Progreso
       global_time: Tiempo usado
       certifications: certificaciones

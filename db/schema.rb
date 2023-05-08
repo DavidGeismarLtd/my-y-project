@@ -10,8 +10,9 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_05_04_144931) do
+ActiveRecord::Schema[7.0].define(version: 2023_05_08_144736) do
   # These are extensions that must be enabled in order to support this database
+  enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
 
   create_table "access_histories", force: :cascade do |t|
@@ -31,7 +32,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_04_144931) do
     t.string "subdomain"
     t.integer "account_owner_id"
     t.string "email"
-    t.string "domain", default: "lvh.me"
+    t.string "domain", default: "yunoo.io"
     t.string "status", default: "created"
     t.string "stripe_payment_mode", default: "test"
     t.string "stripe_account_mode", default: "live"
@@ -89,7 +90,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_04_144931) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "price_cents", default: 0, null: false
-    t.string "price_currency", default: "USD", null: false
+    t.string "price_currency", default: "EUR", null: false
   end
 
   create_table "app_options_subscriptions", force: :cascade do |t|
@@ -121,6 +122,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_04_144931) do
     t.string "tag_text_color", default: "#140027"
     t.string "btn_tertiary_background_color", default: "#E61C1A"
     t.string "btn_tertiary_text_color", default: "#FFFFFF"
+    t.string "callback_modal_text_color", default: "#FFFFFF"
     t.index ["account_id"], name: "index_app_styles_on_account_id"
   end
 
@@ -152,8 +154,10 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_04_144931) do
     t.string "last_name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.string "email", default: "pedagogie@yunoo.com"
+    t.string "email", default: "pedagogie@ecommerce-premium.com"
     t.bigint "account_id", null: false
+    t.string "twitter_url"
+    t.string "linkedin_url"
     t.index ["account_id"], name: "index_authors_on_account_id"
   end
 
@@ -184,6 +188,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_04_144931) do
     t.string "lms_source"
     t.jsonb "lms_data", default: "{}", null: false
     t.string "lms_id"
+    t.boolean "display_image", default: true
     t.index ["account_id", "lms_id"], name: "index_categories_on_account_id_and_lms_id", unique: true, where: "(lms_id IS NOT NULL)"
     t.index ["account_id"], name: "index_categories_on_account_id"
     t.index ["slug", "account_id"], name: "index_categories_on_slug_and_account_id", unique: true
@@ -236,8 +241,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_04_144931) do
     t.text "three_sixty_learning_company_id_ciphertext"
     t.text "three_sixty_learning_sso_secret_ciphertext"
     t.string "three_sixty_learning_base_url"
-    t.string "backoffice_language", default: "fr"
     t.boolean "maintenance_mode", default: false
+    t.string "backoffice_language", default: "fr"
     t.string "default_locale", default: "fr"
     t.boolean "send_customer_confirmation_email", default: true
     t.string "google_tag_manager_container_id"
@@ -259,6 +264,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_04_144931) do
     t.jsonb "rise_up_access_token_details"
     t.string "rise_up_partner_id"
     t.text "rise_up_sso_secret_ciphertext"
+    t.boolean "activate_authors_module", default: false
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
@@ -340,7 +346,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_04_144931) do
     t.string "from_company_number"
     t.integer "total_discount_cents"
     t.integer "total_with_tax_and_discount_cents", default: 0, null: false
-    t.string "total_with_tax_and_discount_currency", default: "USD", null: false
+    t.string "total_with_tax_and_discount_currency", default: "EUR", null: false
     t.index ["account_id"], name: "index_invoices_on_account_id"
     t.index ["payment_transaction_id"], name: "index_invoices_on_payment_transaction_id", unique: true
     t.index ["user_id"], name: "index_invoices_on_user_id"
@@ -428,10 +434,15 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_04_144931) do
     t.datetime "updated_at", null: false
     t.datetime "used_at", precision: nil
     t.bigint "account_id"
+    t.bigint "subscription_id"
+    t.bigint "cancelation_event_id"
+    t.datetime "canceled_at"
     t.index ["account_id"], name: "index_organization_credits_on_account_id"
+    t.index ["cancelation_event_id"], name: "index_organization_credits_on_cancelation_event_id"
     t.index ["organization_id"], name: "index_organization_credits_on_organization_id"
     t.index ["payment_transaction_id"], name: "index_organization_credits_on_payment_transaction_id"
     t.index ["product_id"], name: "index_organization_credits_on_product_id"
+    t.index ["subscription_id"], name: "index_organization_credits_on_subscription_id"
     t.index ["user_id"], name: "index_organization_credits_on_user_id"
   end
 
@@ -542,9 +553,9 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_04_144931) do
     t.string "stripe_product_name"
     t.string "stripe_product_description"
     t.integer "ranking_percentage"
-    t.string "display_price_kind", default: "price_without_tax"
     t.integer "price_without_tax_cents", default: 0
     t.string "stripe_payment_mode", default: "test"
+    t.string "display_price_kind", default: "price_without_tax"
     t.string "stripe_test_product_id"
     t.string "stripe_test_price_id"
     t.string "cpf_training_url"
@@ -553,6 +564,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_04_144931) do
     t.integer "duration_in_hours", default: 0
     t.integer "duration_in_minutes", default: 0
     t.bigint "author_id"
+    t.boolean "display_image", default: true
     t.index ["account_id"], name: "index_products_on_account_id"
     t.index ["author_id"], name: "index_products_on_author_id"
   end
@@ -819,7 +831,9 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_04_144931) do
     t.datetime "cancel_at"
     t.datetime "start_date"
     t.string "status"
+    t.bigint "payment_transaction_id"
     t.index ["account_id"], name: "index_subscriptions_on_account_id"
+    t.index ["payment_transaction_id"], name: "index_subscriptions_on_payment_transaction_id"
     t.index ["stripe_id"], name: "index_subscriptions_on_stripe_id", unique: true
     t.index ["user_id"], name: "index_subscriptions_on_user_id"
   end
@@ -887,7 +901,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_04_144931) do
   end
 
   create_table "three_sixty_learning_path_sessions", force: :cascade do |t|
-    t.bigint "path_id", null: false
+    t.bigint "path_id"
     t.bigint "account_id", null: false
     t.string "lms_id"
     t.string "lms_name"
@@ -958,7 +972,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_04_144931) do
     t.jsonb "lms_data", default: "{}", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.bigint "program_id", null: false
+    t.bigint "program_id"
     t.bigint "account_id", null: false
     t.boolean "fully_booked", default: false
     t.integer "available_seats_count"
@@ -1001,7 +1015,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_04_144931) do
     t.bigint "organization_id"
     t.bigint "payment_transaction_id"
     t.integer "total_cents", default: 0, null: false
-    t.string "total_currency", default: "USD", null: false
+    t.string "total_currency", default: "EUR", null: false
     t.index ["account_id"], name: "index_training_budget_transactions_on_account_id"
     t.index ["organization_id"], name: "index_training_budget_transactions_on_organization_id"
     t.index ["payment_transaction_id"], name: "index_training_budget_transactions_on_payment_transaction_id"
@@ -1087,6 +1101,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_04_144931) do
   add_foreign_key "learning_items_skills", "skills"
   add_foreign_key "moodle_courses", "accounts"
   add_foreign_key "organization_credits", "payment_transactions"
+  add_foreign_key "organization_credits", "stripe_events", column: "cancelation_event_id"
+  add_foreign_key "organization_credits", "subscriptions"
   add_foreign_key "payment_links", "accounts"
   add_foreign_key "payment_links_products", "accounts"
   add_foreign_key "payment_links_products", "payment_links"
@@ -1125,6 +1141,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_04_144931) do
   add_foreign_key "stripe_events", "registrations"
   add_foreign_key "stripe_events", "subscriptions"
   add_foreign_key "subscriptions", "accounts"
+  add_foreign_key "subscriptions", "payment_transactions"
   add_foreign_key "subscriptions", "users"
   add_foreign_key "testimonials", "accounts"
   add_foreign_key "three_sixty_learning_courses_programs", "three_sixty_learning_courses", column: "course_id"

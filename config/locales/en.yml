@@ -790,6 +790,7 @@ en:
       show:
         discover_trainings: Discover his trainings
     registration_details:
+      no_data: No data available
       progress: Progress
       global_time: Time spent
       certifications: Certifications

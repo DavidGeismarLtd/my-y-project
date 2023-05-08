@@ -44,7 +44,8 @@ class OrderFulfillment < ApplicationService
       current_period_start: Time.at(payment_transaction.stripe_checkout_session['subscription']['current_period_start']),
       current_period_end: Time.at(payment_transaction.stripe_checkout_session['subscription']['current_period_end']),
       status: payment_transaction.stripe_checkout_session['subscription']['status'],
-      start_date: Time.at(payment_transaction.stripe_checkout_session['subscription']['start_date'])
+      start_date: Time.at(payment_transaction.stripe_checkout_session['subscription']['start_date']),
+      payment_transaction:
     )
     payment_transaction.stripe_event.update(subscription: @subscription)
   end
@@ -91,7 +92,8 @@ class OrderFulfillment < ApplicationService
       organization_owner: user,
       products_learning_items:,
       locale: user_locale,
-      payment_transaction:
+      payment_transaction:,
+      subscription: @subscription
     )
   end
 

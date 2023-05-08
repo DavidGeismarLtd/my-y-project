@@ -794,6 +794,7 @@ it:
       show:
         discover_trainings: Scopri i suoi allenamenti
     registration_details:
+      no_data: Nessun dato disponibile
       progress: Progresso
       global_time: Tempo impiegato
       certifications: Certificazioni
