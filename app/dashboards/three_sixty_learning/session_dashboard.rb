@@ -80,7 +80,7 @@ module ThreeSixtyLearning
     # across all pages of the admin dashboard.
 
     def display_resource(session)
-      "#{I18n.t('activerecord.models.three_sixty_learning/session.one')} : #{session.program.name} : #{session.start_date.strftime('%d/%m/%Y')} - #{session.end_date.strftime('%d/%m/%Y')}"
+      "#{I18n.t('activerecord.models.three_sixty_learning/session.one')} : #{session.short_yunoo_title}"
     end
   end
 end
