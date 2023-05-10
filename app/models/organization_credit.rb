@@ -42,6 +42,6 @@ class OrganizationCredit < ApplicationRecord
   belongs_to :subscription, optional: true
   belongs_to :cancelation_event, class_name: 'StripeEvent', optional: true
   # enums
-  enum status: { valid: 'valid', used: 'used', canceled: 'canceled' },
+  enum status: { valid: 'valid', used: 'used', canceled: 'canceled', paused: 'paused' },
        _prefix: :status
 end
