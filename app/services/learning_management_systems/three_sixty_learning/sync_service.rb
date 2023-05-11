@@ -6,17 +6,6 @@ module LearningManagementSystems
     class SyncService < ApplicationService
       attr_accessor :account
 
-      PROCESSABLE_REMOTE_ITEMS_LIMIT = {
-        skills: 400,
-        three_sixty_learning_groups: 400,
-        three_sixty_learning_courses: 1800,
-        three_sixty_learning_programs: 400,
-        three_sixty_learning_paths: 400,
-        three_sixty_learning_path_sessions: 800,
-        three_sixty_learning_sessions: 700,
-        three_sixty_learning_custom_fields: 200
-      }.freeze
-
       REMOTE_RESOURCES = %w[
         three_sixty_learning/course
         skill
@@ -85,7 +74,6 @@ module LearningManagementSystems
 
           self.items = lms_client.send("retrieve_#{plural_resource_name}".gsub('_three_sixty_learning', ''))
 
-          raise_limit_reached! if items.count > PROCESSABLE_REMOTE_ITEMS_LIMIT[resource_sym]
           items
         end
 
@@ -105,17 +93,6 @@ module LearningManagementSystems
         end
 
         protected
-
-        def raise_limit_reached!
-          raise(
-            "::LearningManagementSystems::ThreeSixtyLearning::SyncService::ExceededProcessableRemote#{plural_resource_name.gsub(
-              'three_sixty_learning_', ''
-            ).capitalize}Limit".constantize,
-            "#{items.count} #{plural_resource_name} received"
-          )
-          # SHOULD BE
-          # ExceededProcessableRemoteLimit.new(plural_resource_name, count: items.count).raise
-        end
 
         def resource_sym
           @resource_sym ||= plural_resource_name.to_sym
