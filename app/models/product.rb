@@ -164,7 +164,10 @@ class Product < ApplicationRecord
     when 'rise_up'
       rise_up_sessions
     when 'three_sixty_learning'
-      three_sixty_learning_sessions
+      return three_sixty_learning_sessions if learning_item.is_a?(ThreeSixtyLearning::Program)
+      return three_sixty_learning_path_sessions if learning_item.is_a?(ThreeSixtyLearning::Path)
+
+      []
     end
   end
 

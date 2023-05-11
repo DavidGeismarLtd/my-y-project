@@ -1,0 +1,15 @@
+<% if path_session.start_date && path_session.end_date %>
+  <%= I18n.t('views.sessions.from') %>
+  <span class="text-gray-800">
+    <%= session_formatted_date(path_session.start_date) %>
+  </span>
+  <%= I18n.t('views.sessions.to') %>
+  <span class="text-gray-800">
+    <%= session_formatted_date(path_session.end_date) %>
+  </span>
+<% elsif path_session.start_date %>
+  <%= I18n.t('views.sessions.starting_from') %>
+  <span class="text-gray-800">
+    <%= session_formatted_date(path_session.start_date) %>
+  </span>
+<% end %>
