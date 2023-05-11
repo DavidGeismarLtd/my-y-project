@@ -92,7 +92,8 @@ RSpec.describe OrderFulfillment do
                                                                                                             learner: user,
                                                                                                             products_learning_items: kind_of(Array),
                                                                                                             locale: 'en',
-                                                                                                            payment_transaction:
+                                                                                                            payment_transaction:,
+                                                                                                            subscription: nil
                                                                                                           })
         subject
       end

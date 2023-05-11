@@ -9,7 +9,6 @@ class ApplicationController < ActionController::Base
   include LocaleHandler
   include DomainIdentification
   include RedirectHelper
-  # include RiseUpApiRescue
 
   around_action :global_request_logging
   before_action :redirect_to_maintenance_path_if_maintenance_mode?, except: [:maintenance]

@@ -5,7 +5,6 @@
 # thus this is a generic service working for all LMSs
 module LearningManagementSystems
   class RegisterLearnerToLearningItemService < ApplicationService
-    include RiseUpApiRescue
     class FullyBookedLearningItemError < StandardError; end
     attr_accessor :learner, :payment_transaction, :product, :learning_item, :organization_credit, :account,
                   :subscription

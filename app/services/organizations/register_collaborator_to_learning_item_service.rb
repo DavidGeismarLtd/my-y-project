@@ -34,7 +34,7 @@ module Organizations
       registration.access_status = 'granted'
       registration.granted_at = DateTime.now
       registration.save!
-      registration.add_user_to_learning_item_on_lms
+      registration.grant_access!
     end
 
     def registration

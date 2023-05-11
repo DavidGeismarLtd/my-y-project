@@ -88,6 +88,7 @@ RSpec.describe 'Product - ProductRepository', type: :model do
             )
           end
           before do
+            product_published_in_en.publication_status_fr = 'draft'
             product_published_in_en.publication_status_en = 'published'
             product_published_in_en.save!
           end

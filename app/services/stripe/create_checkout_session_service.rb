@@ -146,7 +146,7 @@ module Stripe
     def subscription_params
       {
         subscription_data: {
-          application_fee_percent: 7.5,
+          application_fee_percent: shop.payment_config["first_tier_percentage"],
           metadata: stripe_metadata
         }
       }

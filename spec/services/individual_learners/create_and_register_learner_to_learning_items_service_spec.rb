@@ -50,7 +50,8 @@ RSpec.describe IndividualLearners::CreateAndRegisterLearnerToLearningItemsServic
       learner:,
       products_learning_items:,
       payment_transaction:,
-      locale: 'fr'
+      locale: 'fr',
+      subscription: nil
     )
   end
 
@@ -64,7 +65,8 @@ RSpec.describe IndividualLearners::CreateAndRegisterLearnerToLearningItemsServic
     allow(IndividualLearners::RegisterLearnerToLearningItemsService).to receive(:call).with({
                                                                                               learner:,
                                                                                               products_learning_items:,
-                                                                                              payment_transaction:
+                                                                                              payment_transaction:,
+                                                                                              subscription: nil
                                                                                             }).and_return(nil)
   end
 
@@ -152,7 +154,8 @@ RSpec.describe IndividualLearners::CreateAndRegisterLearnerToLearningItemsServic
     expect(IndividualLearners::RegisterLearnerToLearningItemsService).to receive(:call).with({
                                                                                                learner:,
                                                                                                products_learning_items:,
-                                                                                               payment_transaction:
+                                                                                               payment_transaction:,
+                                                                                               subscription: nil
                                                                                              }).and_return(nil)
     subject
   end
