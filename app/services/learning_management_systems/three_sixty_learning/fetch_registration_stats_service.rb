@@ -1,6 +1,7 @@
 module LearningManagementSystems
   module ThreeSixtyLearning
     class FetchRegistrationStatsService < ApplicationService
+      include ActionView::Helpers::DateHelper
       attr_accessor :registration, :account, :user, :learning_item
 
       def initialize(registration:)
@@ -17,13 +18,13 @@ module LearningManagementSystems
         when 'ThreeSixtyLearning::Session'
           {
             progress: @registration_stats['progress'],
-            total_time: @registration_stats['globalTime'],
+            total_time: human_readable_duration(@registration_stats['globalTime']),
             certifications: @registration_stats['certifications']
           }
         when 'ThreeSixtyLearning::PathSession'
           {
             progress: @registration_stats['progress'],
-            total_time: @registration_stats['globalTime'],
+            total_time: human_readable_duration(@registration_stats['globalTime']),
             score: @registration_stats['score'],
             status: @registration_stats['status'],
             completed_at: @registration_stats['completedAt'],
@@ -35,6 +36,15 @@ module LearningManagementSystems
       end
 
       private
+
+      def human_readable_duration(duration_in_milliseconds)
+        if duration_in_milliseconds
+          return distance_of_time_in_words(0, duration_in_milliseconds / 1000.0,
+                                           include_seconds: true)
+        end
+
+        0
+      end
 
       def fetch_registration_stats
         @registration_stats ||= case registration.learning_item_type

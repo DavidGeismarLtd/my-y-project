@@ -55,22 +55,24 @@
             </div>
           </div>
           <!-- Modal footer -->
-          <div class="inline-block min-w-full py-4 px-2 align-middle md:px-5">
-            <% if product.stripe_checkout_mode_payment? %>
+          <% if product.available_sessions.present? %>
+            <div class="inline-block min-w-full py-4 px-2 align-middle md:px-5">
+              <% if product.stripe_checkout_mode_payment? %>
+                <%= submit_tag(
+                      I18n.t('ctas.cart.add'),
+                      class: 'btn btn-secondary mb-2 w-full add-to-cart-selectable-session focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center',
+                      id: 'select-session-submit-add-cart',
+                      formaction: add_to_cart_path,
+                      method: :get
+                    ) %>
+              <% end %>
               <%= submit_tag(
-                    I18n.t('ctas.cart.add'),
-                    class: 'btn btn-secondary mb-2 w-full add-to-cart-selectable-session focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center',
-                    id: 'select-session-submit-add-cart',
-                    formaction: add_to_cart_path,
-                    method: :get
+                    product.buy_cta_text,
+                    class: 'btn btn-primary w-full mb-2 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center',
+                    id: 'select-session-submit-buy-now'
                   ) %>
-            <% end %>
-            <%= submit_tag(
-                  product.buy_cta_text,
-                  class: 'btn btn-primary w-full mb-2 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center',
-                  id: 'select-session-submit-buy-now'
-                ) %>
-          </div>
+            </div>
+          <% end %>
         <% end %>
     </div>
 </div>
