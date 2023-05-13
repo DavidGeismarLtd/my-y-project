@@ -92,9 +92,11 @@ module StripeWebhooks
       # link it to the right registration
       # find the registration by stripe_subscription_id
       subscription = Subscription.find_by(stripe_id: payload_object[:id])
+
       return unless subscription
 
       subscription.update(status: payload_object[:status])
+
       stripe_event.update(subscription_id: subscription.id)
 
       # update stripe event with registraiton id
@@ -216,12 +218,12 @@ module StripeWebhooks
     end
 
     def account_id
-      return payload_object[:metadata][:account_id] if payload_object[:metadata][:account_id]
-
-      return unless payload[:data][:object][:customer]
-
-      Customer.where('stripe_live_id = ? OR stripe_test_id = ?', payload[:data][:object][:customer],
-                     payload[:data][:object][:customer]).first.account_id
+      case current_event.type
+      when SUBSCRIPTION_UPDATED_EVENT_TYPE, SUBSCRIPTION_CREATED_EVENT_TYPE, SESSION_COMPLETED_EVENT_TYPE, SUBSCRIPTION_DELETED_EVENT_TYPE
+        payload_object[:metadata][:account_id]
+      when INVOICE_PAID_EVENT_TYPE
+        payload_object[:lines][:data]&.first&.[](:account_id)
+      end
     end
 
     def current_event

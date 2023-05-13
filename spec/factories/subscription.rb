@@ -1,8 +1,8 @@
 FactoryBot.define do
   factory :subscription do
     association :account
-    association :payment_transaction
-    association :user
+    payment_transaction { create(:payment_transaction, account:) }
+    user { create(:user, account:) }
     cancel_at { nil }
     canceled_at { nil }
     current_period_end { nil }
