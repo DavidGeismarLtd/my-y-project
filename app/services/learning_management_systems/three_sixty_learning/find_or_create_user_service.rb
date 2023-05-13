@@ -13,7 +13,7 @@ module LearningManagementSystems
       end
 
       def call
-        add_user_to_groups if user.lms_id && groups.present?
+        add_user_to_groups if user.lms_id && all_groups.present?
 
         return if user.lms_id
 
@@ -21,6 +21,16 @@ module LearningManagementSystems
       end
 
       private
+
+      def all_groups
+        return (groups + [group_from_attributes]).uniq if group_from_attributes
+
+        groups
+      end
+
+      def group_from_attributes
+        ThreeSixtyLearning::Group.find_by_lms_id(attributes[:group_id])
+      end
 
       def find_or_create_user_on_three_sixty
         find_user_on_three_sixty
@@ -45,7 +55,7 @@ module LearningManagementSystems
       def base_attributes
         {
           lang: locale,
-          groups: ::ThreeSixtyLearning::Group.params_for_lms(groups)
+          groups: ::ThreeSixtyLearning::Group.params_for_lms(all_groups)
         }
       end
     end

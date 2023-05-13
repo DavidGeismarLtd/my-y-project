@@ -71,6 +71,7 @@ RSpec.describe Organizations::CreateCollaboratorService do
         expect { subject }.to change { Collaborator.count }.by(1)
       end
     end
+
     context 'when create_collaborator_on_lms_from_import is true' do
       let(:create_collaborator_on_lms_from_import) { true }
       context 'when three_sixty_learning' do
