@@ -1026,6 +1026,7 @@ de:
             individual_learner: Compte individuel (pour vous formez vous-même)
             team: Compte collectif (pour former votre équipe)
           title_checkout_started_html:
+            subscription: Um Ihren Einkauf abzuschließen, <strong>erstellen Sie bitte ein Konto</strong>
             default: Um Ihren Einkauf abzuschließen, <strong>erstellen Sie bitte ein Konto</strong>
             payment: Um Ihren Einkauf abzuschließen, <strong>erstellen Sie bitte ein Konto</strong>
             free: Um Ihre Registrierung abzuschließen, <strong>erstellen Sie bitte ein Konto</strong>

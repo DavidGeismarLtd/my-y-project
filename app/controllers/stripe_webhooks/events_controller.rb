@@ -101,25 +101,25 @@ module StripeWebhooks
       # update registration with current subscription status
     end
 
-    def handle_subscription_paused
-      # we dont support this out of the box
-      subscription = Subscription.find_by(stripe_id: payload_object[:id])
-      return unless subscription
+    # def handle_subscription_paused
+    #   # we dont support this out of the box
+    #   subscription = Subscription.find_by(stripe_id: payload_object[:id])
+    #   return unless subscription
 
-      subscription.update(status: payload_object[:status])
-      stripe_event.update(subscription_id: subscription.id)
-      RevokeAccessRegistrationsFromSubscriptionJob.perform_later(subscription.id, stripe_event.id)
-    end
+    #   subscription.update(status: payload_object[:status])
+    #   stripe_event.update(subscription_id: subscription.id)
+    #   RevokeAccessRegistrationsFromSubscriptionJob.perform_later(subscription.id, stripe_event.id)
+    # end
 
     # we dont support this out of the box
-    def handle_subscription_resumed
-      subscription = Subscription.find_by(stripe_id: payload_object[:id])
-      return unless subscription
+    # def handle_subscription_resumed
+    #   subscription = Subscription.find_by(stripe_id: payload_object[:id])
+    #   return unless subscription
 
-      subscription.update(status: payload_object[:status])
-      stripe_event.update(subscription_id: subscription.id)
-      GrantAccessRegistrationsFromSubscriptionJob.perform_later(subscription.id, stripe_event.id)
-    end
+    #   subscription.update(status: payload_object[:status])
+    #   stripe_event.update(subscription_id: subscription.id)
+    #   GrantAccessRegistrationsFromSubscriptionJob.perform_later(subscription.id, stripe_event.id)
+    # end
 
     def handle_paid_invoice
       return unless payload_object[:subscription]
@@ -141,14 +141,7 @@ module StripeWebhooks
       subscription = Subscription.find_by(stripe_id: payload_object[:id])
       return unless subscription
 
-      subscription.update(
-        status: payload_object[:status],
-        cancel_at: payload_object[:cancel_at] ? Time.at(payload_object[:cancel_at]) : nil,
-        canceled_at: payload_object[:canceled_at] ? Time.at(payload_object[:canceled_at]) : nil,
-        current_period_end: payload_object[:current_period_end] ? Time.at(payload_object[:current_period_end]) : nil,
-        current_period_start: payload_object[:current_period_start] ? Time.at(payload_object[:current_period_start]) : nil
-      )
-      stripe_event.update(subscription_id: subscription.id)
+      update_subscription(subscription)
 
       # case payload_object[:status]
       # when 'trialing'
@@ -187,9 +180,8 @@ module StripeWebhooks
       subscription = Subscription.find_by(stripe_id: payload_object[:id])
       return unless subscription
 
-      subscription.update(status: payload_object[:status])
-      stripe_event.update(subscription_id: subscription.id)
-      RevokeAccessRegistrationsFromSubscriptionJob.perform_later(subscription.id, stripe_event.id)
+      update_subscription(subscription)
+      Subscriptions::HandleCancelationJob.perform_later(subscription.id, stripe_event.id)
     end
 
     def handle_checkout_session_completed
@@ -210,6 +202,17 @@ module StripeWebhooks
 
     def account
       @account ||= Account.find(account_id)
+    end
+
+    def update_subscription(subscription)
+      subscription.update(
+        status: payload_object[:status],
+        cancel_at: payload_object[:cancel_at] ? Time.at(payload_object[:cancel_at]) : nil,
+        canceled_at: payload_object[:canceled_at] ? Time.at(payload_object[:canceled_at]) : nil,
+        current_period_end: payload_object[:current_period_end] ? Time.at(payload_object[:current_period_end]) : nil,
+        current_period_start: payload_object[:current_period_start] ? Time.at(payload_object[:current_period_start]) : nil
+      )
+      stripe_event.update(subscription_id: subscription.id)
     end
 
     def account_id

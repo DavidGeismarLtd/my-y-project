@@ -74,9 +74,12 @@ class Registration < ApplicationRecord
 
   def only_one_granted_user_learning_item
     candidate_id = self.class.find_by(user_id:, learning_item_id:, learning_item_type:, access_status: 'granted')&.id
-    if access_status == 'granted' && candidate_id != id
-      errors.add(:status, 'Only one user learning item can have a status of granted at a time.')
-    end
+
+    return if candidate_id.nil?
+
+    return unless access_status == 'granted' && candidate_id != id
+
+    errors.add(:status, 'Only one user learning item can have a status of granted at a time.')
   end
 
   def get_user_stats
@@ -85,28 +88,28 @@ class Registration < ApplicationRecord
 
   def revoke_access!(stripe_event: nil)
     ActiveRecord::Base.transaction do
-      remove_from_learning_item
       access_histories.create!(
         status: 'revoked',
         stripe_event:
       )
-      update(
+      update!(
         access_status: 'revoked',
         revoked_at: Time.now
       )
+      remove_from_learning_item
     end
   end
 
   def grant_access!(stripe_event: nil)
     ActiveRecord::Base.transaction do
-      add_user_to_learning_item_on_lms
       access_histories.create!(
         status: 'granted',
         stripe_event:
       )
-      update(
+      update!(
         access_status: 'granted'
       )
+      add_user_to_learning_item_on_lms
     end
   end
 
@@ -216,12 +219,12 @@ class Registration < ApplicationRecord
   def add_user_to_rise_up_training
     response = handle_rise_up_expired_token(account) do
       lms_client.create_training_subscription(
-          user.lms_id,
-          learning_item.lms_id,
-          {
-            sendemail: true
-          }
-        )
+        user.lms_id,
+        learning_item.lms_id,
+        {
+          sendemail: true
+        }
+      )
     end
     update!(lms_data: response, lms_id: response.id)
   end
@@ -237,7 +240,7 @@ class Registration < ApplicationRecord
   end
 
   def add_user_to_rise_up_session_group
-    response =  handle_rise_up_expired_token(account) do
+    response = handle_rise_up_expired_token(account) do
       lms_client.create_session_group_subscription(
         user.lms_id,
         learning_item.lms_id
@@ -257,7 +260,6 @@ class Registration < ApplicationRecord
     end
     update(lms_data: response, lms_id: response.id)
   end
-
 
   def lms_client
     user.account.lms_client

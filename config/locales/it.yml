@@ -1031,6 +1031,7 @@ it:
             individual_learner: Compte individuel (pour vous formez vous-même)
             team: Compte collectif (pour former votre équipe)
           title_checkout_started_html:
+            subscription: Per completare l'acquisto, <strong>Crea un account</strong>
             default: Per completare l'acquisto, <strong>Crea un account</strong>
             payment: Per completare l'acquisto, <strong>Crea un account</strong>
             free: Per completare la registrazione, <strong>Crea un account</strong>

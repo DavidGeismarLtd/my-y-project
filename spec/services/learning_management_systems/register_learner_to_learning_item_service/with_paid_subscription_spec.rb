@@ -26,7 +26,6 @@ RSpec.describe LearningManagementSystems::RegisterLearnerToLearningItemService d
         expect(Registration.last.user.id).to eq(learner.id)
         expect(Registration.last.group.id).to eq(learning_item.id)
         expect(Registration.last.subscription).to eq(subscription)
-        ex
         expect(Registration.last.payment_transaction.id).to eq(payment_transaction.id)
       end
     end

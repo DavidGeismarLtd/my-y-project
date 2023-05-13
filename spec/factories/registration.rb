@@ -1,6 +1,9 @@
 FactoryBot.define do
   factory :registration do
-    association :user
+    association :account
+    subscription { nil }
+    user { create(:user, account:) }
+    access_status { nil }
     trait :open do
       after(:build) do |registration|
         registration.session = create(
@@ -10,6 +13,9 @@ FactoryBot.define do
       end
     end
 
+    trait :with_subscription do
+      subscription { create(:subscription, account:) }
+    end
     trait :closed do
       closed_at { 1.hour.from_now }
     end

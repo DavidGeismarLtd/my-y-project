@@ -1013,6 +1013,7 @@ pl:
             individual_learner: Compte individuel (pour vous formez vous-même)
             team: Compte collectif (pour former votre équipe)
           title_checkout_started_html:
+            subscription: Aby sfinalizować zakup, <strong>Utwórz konto</strong>
             default: Aby sfinalizować zakup, <strong>Utwórz konto</strong>
             payment: Aby sfinalizować zakup, <strong>Utwórz konto</strong>
             free: Aby dokończyć rejestrację, <strong>Utwórz konto</strong>

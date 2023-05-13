@@ -14,5 +14,14 @@ FactoryBot.define do
       # TODO
       {}
     end
+    trait :with_registrations do
+      transient do
+        registrations_count { 2 }
+      end
+
+      after(:create) do |subscription, evaluator|
+        create_list(:registration, evaluator.registrations_count, subscription:, account: subscription.account)
+      end
+    end
   end
 end
