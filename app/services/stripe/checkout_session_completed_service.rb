@@ -22,9 +22,7 @@ module Stripe
     end
 
     def call
-      update_shop_revenue unless PaymentTransaction.find_by(
-        stripe_checkout_session_id: expanded_checkout_session['id']
-      ) || expanded_checkout_session.mode == 'subscription'
+      update_shop_revenue if should_update_shop_revenue?
       if checkout_kind == 'budget_addition'
         create_training_budget_transaction!
       else
@@ -34,6 +32,14 @@ module Stripe
     end
 
     private
+
+    def should_update_shop_revenue?
+      PaymentTransaction.find_by(
+        stripe_checkout_session_id: expanded_checkout_session['id']
+      ).nil? &&
+        expanded_checkout_session.livemode &&
+        expanded_checkout_session.mode != 'subscription'
+    end
 
     def create_training_budget_transaction!
       TrainingBudgetTransaction.create!(

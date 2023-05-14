@@ -210,6 +210,10 @@ class Account < ApplicationRecord
     stripe_payment_mode_live?
   end
 
+  def demo?
+    ['Demo'].include?(name)
+  end
+
   def active_plan
     plans_subscriptions.active&.first&.plan
   end

@@ -126,11 +126,16 @@ module StripeWebhooks
     def handle_paid_invoice
       return unless payload_object[:subscription]
 
-      subscription = Subscription.find_by(stripe_id: payload_object[:id])
+      subscription = Subscription.find_by(stripe_id: payload_object[:subscription])
       return unless subscription
 
       subscription.update(status: payload_object[:status])
       stripe_event.update(subscription_id: subscription.id)
+
+      return unless current_event.livemode
+
+      account.shop.update(payload_object[:amount_paid],
+                          payload_object[:application_fee_amount])
     end
 
     # https://stripe.com/docs/billing/subscriptions/webhooks#state-changes
