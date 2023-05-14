@@ -89,6 +89,87 @@ RSpec.describe Organizations::CreateCollaboratorService do
           )
           subject
         end
+
+        context 'when organization is linked to a group' do
+          let(:group) { create(:group, account:) }
+          let!(:organization_group) do
+            create(
+              :group_item,
+              item: organization,
+              account:,
+              group:
+            )
+          end
+          it 'calls service with group' do
+            expect(LearningManagementSystems::ThreeSixtyLearning::FindOrCreateUserService).to receive(:call).with(
+              attributes: raw_data,
+              user: anything,
+              locale: 'fr',
+              groups: [group]
+            )
+            subject
+          end
+        end
+
+        context 'when authorized params include group_id' do
+          let(:group) { create(:group, account:, lms_id: 'random-id', lms_data: { _id: 'random_id' }) }
+          let(:raw_data) do
+            {
+              email: 'dageismar@gmail.com',
+              first_name: 'David',
+              last_name: 'GEISMAR',
+              group_id: group.lms_id
+            }
+          end
+          it 'calls service with group' do
+            expect(LearningManagementSystems::ThreeSixtyLearning::FindOrCreateUserService).to receive(:call).with(
+              attributes: raw_data,
+              user: anything,
+              locale: 'fr',
+              groups: [group]
+            )
+            subject
+          end
+        end
+
+        context 'when authorized params include group_id and organization has group' do
+          let(:authorized_param_group) do
+            create(:group, account:, lms_id: 'authorize-param-group-id', lms_data: { _id: 'authorize-param-group-id' })
+          end
+          let!(:organization_group) do
+            create(
+              :group,
+              account:,
+              lms_id: 'organization-group-id',
+              lms_data: { _id: 'organization-group-id' }
+            )
+          end
+          let!(:group_item) do
+            create(
+              :group_item,
+              item: organization,
+              account:,
+              group: organization_group
+            )
+          end
+          let(:raw_data) do
+            {
+              email: 'dageismar@gmail.com',
+              first_name: 'David',
+              last_name: 'GEISMAR',
+              group_id: authorized_param_group.lms_id
+            }
+          end
+          it 'calls service with group' do
+            expect(LearningManagementSystems::ThreeSixtyLearning::FindOrCreateUserService).to receive(:call).with(
+              attributes: raw_data,
+              user: anything,
+              locale: 'fr',
+              groups: [organization_group, authorized_param_group]
+            )
+            subject
+          end
+        end
       end
 
       context 'when moodle' do

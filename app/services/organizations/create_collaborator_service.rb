@@ -79,13 +79,23 @@ module Organizations
       when 'three_sixty_learning'
         ::LearningManagementSystems::ThreeSixtyLearning::FindOrCreateUserService.call(
           user: collaborator,
-          groups: organization.groups,
+          groups: all_groups,
           locale: account.default_locale,
           attributes: user_params_for_three_sixty_learning_find_or_create
         )
       when 'rise_up'
         ::LearningManagementSystems::Moodle::FindOrCreateUserService.call(user: collaborator)
       end
+    end
+
+    def all_groups
+      return (organization.groups + [group_from_authorized_params]).uniq.compact if authorized_params[:group_id]
+
+      organization.groups
+    end
+
+    def group_from_authorized_params
+      ThreeSixtyLearning::Group.find_by_lms_id(authorized_params[:group_id])
     end
 
     def create_user_custom_fields_on_lms

@@ -22,16 +22,6 @@ module LearningManagementSystems
 
       private
 
-      def all_groups
-        return (groups + [group_from_attributes]).uniq if group_from_attributes
-
-        groups
-      end
-
-      def group_from_attributes
-        ThreeSixtyLearning::Group.find_by_lms_id(attributes[:group_id])
-      end
-
       def find_or_create_user_on_three_sixty
         find_user_on_three_sixty
       rescue Learning360::ApiResponseError => e
@@ -55,7 +45,7 @@ module LearningManagementSystems
       def base_attributes
         {
           lang: locale,
-          groups: ::ThreeSixtyLearning::Group.params_for_lms(all_groups)
+          groups: ::ThreeSixtyLearning::Group.params_for_lms(groups)
         }
       end
     end

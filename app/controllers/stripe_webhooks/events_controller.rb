@@ -222,7 +222,7 @@ module StripeWebhooks
       when SUBSCRIPTION_UPDATED_EVENT_TYPE, SUBSCRIPTION_CREATED_EVENT_TYPE, SESSION_COMPLETED_EVENT_TYPE, SUBSCRIPTION_DELETED_EVENT_TYPE
         payload_object[:metadata][:account_id]
       when INVOICE_PAID_EVENT_TYPE
-        payload_object[:lines][:data]&.first&.[](:account_id)
+        payload_object[:lines][:data].first[:metadata][:account_id]
       end
     end
 
