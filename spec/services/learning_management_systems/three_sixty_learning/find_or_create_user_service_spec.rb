@@ -59,15 +59,17 @@ RSpec.describe LearningManagementSystems::ThreeSixtyLearning::FindOrCreateUserSe
       context 'with groups' do
         let(:group) { create(:group, account:) }
         let(:groups) { [group] }
-        it 'should call CreateUserService with the associated groups' do
-          expect(LearningManagementSystems::ThreeSixtyLearning::CreateUserService).to receive(:call).with(
-            user:,
-            attributes: {
-              lang: locale,
-              groups: ::ThreeSixtyLearning::Group.params_for_lms(groups)
-            }
-          )
-          subject
+        context 'with groups explicitely passed' do
+          it 'should call CreateUserService with the associated groups' do
+            expect(LearningManagementSystems::ThreeSixtyLearning::CreateUserService).to receive(:call).with(
+              user:,
+              attributes: {
+                lang: locale,
+                groups: ::ThreeSixtyLearning::Group.params_for_lms(groups)
+              }
+            )
+            subject
+          end
         end
       end
 

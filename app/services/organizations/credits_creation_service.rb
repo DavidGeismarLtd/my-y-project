@@ -4,7 +4,8 @@ module Organizations
       :organization_owner,
       :products_learning_items,
       :locale,
-      :payment_transaction
+      :payment_transaction,
+      :subscription
     )
 
     # products_learning_items [{product_id:, learning_item_global_id, quantity:}]
@@ -12,12 +13,14 @@ module Organizations
       organization_owner:,
       products_learning_items:,
       locale:,
-      payment_transaction:
+      payment_transaction:,
+      subscription: nil
     )
       self.organization_owner = organization_owner
       self.products_learning_items = products_learning_items
       self.locale = locale
       self.payment_transaction = payment_transaction
+      self.subscription = subscription
       super()
     end
 
@@ -56,7 +59,8 @@ module Organizations
         payment_transaction_id: payment_transaction.id,
         organization_id: organization_owner.organization.id,
         created_at: Time.now,
-        updated_at: Time.now
+        updated_at: Time.now,
+        subscription_id: subscription&.id
       }
     end
   end

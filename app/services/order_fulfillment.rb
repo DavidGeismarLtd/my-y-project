@@ -26,11 +26,29 @@ class OrderFulfillment < ApplicationService
     create_invoice! if account.yunoo_invoicing_active?
 
     refund_partially_application_fee! if should_refund_application_fee?
+
+    create_subscription if payment_transaction.stripe_checkout_session['subscription']
     # only organization_owner can buy
     user.organization_owner? ? create_organization_credits! : register_customer_to_learning_items!
   end
 
   private
+
+  def create_subscription
+    # current_period_start is nil ?
+    @subscription = Subscription.create!(
+      user:,
+      account:,
+      stripe_id: payment_transaction.stripe_checkout_session['subscription']['id'],
+      stripe_data: payment_transaction.stripe_checkout_session['subscription'],
+      current_period_start: Time.at(payment_transaction.stripe_checkout_session['subscription']['current_period_start']),
+      current_period_end: Time.at(payment_transaction.stripe_checkout_session['subscription']['current_period_end']),
+      status: payment_transaction.stripe_checkout_session['subscription']['status'],
+      start_date: Time.at(payment_transaction.stripe_checkout_session['subscription']['start_date']),
+      payment_transaction:
+    )
+    payment_transaction.stripe_event.update(subscription: @subscription)
+  end
 
   def update_tax_number
     if user.organization_owner?
@@ -64,7 +82,8 @@ class OrderFulfillment < ApplicationService
       learner: user,
       products_learning_items:,
       locale: user_locale,
-      payment_transaction:
+      payment_transaction:,
+      subscription: @subscription
     )
   end
 
@@ -73,7 +92,8 @@ class OrderFulfillment < ApplicationService
       organization_owner: user,
       products_learning_items:,
       locale: user_locale,
-      payment_transaction:
+      payment_transaction:,
+      subscription: @subscription
     )
   end
 

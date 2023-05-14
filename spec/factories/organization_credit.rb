@@ -1,8 +1,9 @@
 FactoryBot.define do
   factory :organization_credit do
-    association :organization
     association :account
-    association :product
+    organization { create(:organization, account:) }
+    product { create(:product, account:) }
+    subscription { create(:subscription, account:) }
     status { 'valid' }
 
     trait :used do

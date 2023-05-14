@@ -137,10 +137,6 @@ fr:
         confirmed: "Votre compte a été confirmé. Vous êtes maintenant connecté."
       send_instructions: "Vous allez recevoir un courriel avec des instructions pour confirmer votre compte."
       confirmed: "Votre compte a été confirmé. Vous êtes maintenant connecté."
-    registrations:
-      signed_up: "Votre inscription est enregistrée. Si elle est activé, un courriel de confirmation vous a été envoyé."
-      updated: "Votre mise à jour a été prise en compte."
-      destroyed: "Bye! Votre compte est annulé. Nous souhaitons vous revoir bientôt."
     unlocks:
       send_instructions: "Vous allez recevoir un courriel avec des instructions pour déverrouiller votre compte."
       unlocked: "Votre compte est déverrouillé. Vous êtes maintenant connecté."
@@ -170,6 +166,9 @@ fr:
         administrator:
           subject: "Vous avez été invité à rejoindre %{account_name} en tant qu'admin"
     registrations:
+      signed_up: "Votre inscription est enregistrée. Si elle est activé, un courriel de confirmation vous a été envoyé."
+      updated: "Votre mise à jour a été prise en compte."
+      destroyed: "Bye! Votre compte est annulé. Nous souhaitons vous revoir bientôt."
       edit:
         edit: "Modifier"
         # For "leave blank if you don't want to change it"
@@ -427,6 +426,10 @@ fr:
       first_name: Prénom
       last_name: Nom de famille
     user:
+      created_at: Créé le
+      payment_transactions: Achats
+      registrations: Inscriptions
+      tax_number: Numéro de TVA
       email: email
       password: Mot de passe
       password_confirmation: Confirmation du mot de passe
@@ -480,6 +483,16 @@ fr:
       image: "Image (Dimensions recommendées : 1185 x 396)"
     learning_items_skill:
       skill: Nom
+    subscription:
+      canceled_at: Date d'annulation
+      current_period_end: Fin de la période courante
+      current_period_start: Début de la période courante
+      cancel_at: Termine le
+      status: Statut
+      user: Acheteur
+      registrations: Inscriptions
+      access_histories: Historiques
+      stripe_events: Evennements Stripe
     product:
       display_image: Afficher l'image
       rise_up_session_groups: Groupes de sessions associées
@@ -628,6 +641,9 @@ fr:
             email:
               not_found: n'existe pas
     models:
+      subscription:
+        one: Abonnement
+        other: Abonnements
       rise_up/session_group:
         one: Rise Up Groupe de sessions
         other: Rise Up Groupes de sessions
@@ -921,6 +937,7 @@ fr:
     success: 'Votre message a bien été envoyé à notre équipe, nous reviendrons vers vous rapidement'
   views:
     registration_details:
+      no_data: Pas de données disponibles
       progress: Avancement
       global_time: Temps passé
       certifications: Certifications
@@ -1156,6 +1173,7 @@ fr:
       registrations:
         new:
           title_checkout_started_html:
+            subscription: 'Pour finaliser votre achat, veuillez <strong>Créer un compte</strong>'
             default: 'Pour finaliser votre achat, veuillez <strong>Créer un compte</strong>'
             payment: 'Pour finaliser votre achat, veuillez <strong>Créer un compte</strong>'
             free: 'Pour finaliser votre inscription, veuillez <strong>Créer un compte</strong>'

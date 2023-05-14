@@ -17,7 +17,7 @@ class DirectCheckoutsController < ApplicationController
       return handle_full_session_error_redirect if is_fully_bookable_item? && !session_checkout_has_available_seats
 
       # checks if user already registered and automatically redirects him to lms if it s the case
-      if user_registered_to_learning_item?
+      if current_user&.customer? && user_has_access_to_learning_item?
         flash[:notice] = I18n.t('direct_checkouts.already_subscribed.message')
         return redirect_to product_path(current_product)
       end
@@ -55,10 +55,11 @@ class DirectCheckoutsController < ApplicationController
     redirect_to thank_you_path(free_product_id: current_product.id)
   end
 
-  def user_registered_to_learning_item?
+  def user_has_access_to_learning_item?
     Registration.find_by(
       user: current_user,
-      learning_item: current_learning_item
+      learning_item: current_learning_item,
+      access_status: 'granted'
     )
   end
 

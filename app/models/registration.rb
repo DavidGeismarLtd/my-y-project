@@ -9,6 +9,7 @@
 #  learning_item_type             :string
 #  lms_data                       :jsonb            not null
 #  revoked_at                     :datetime
+#  stripe_subscription_status     :string
 #  created_at                     :datetime
 #  updated_at                     :datetime
 #  account_id                     :bigint           not null
@@ -20,6 +21,7 @@
 #  product_id                     :bigint
 #  stripe_revokation_event_id     :bigint
 #  stripe_subscription_id         :string
+#  subscription_id                :bigint
 #  training_budget_transaction_id :bigint
 #  user_id                        :bigint           not null
 #
@@ -33,19 +35,21 @@
 #  index_registrations_on_payment_transaction_id          (payment_transaction_id)
 #  index_registrations_on_product_id                      (product_id)
 #  index_registrations_on_stripe_revokation_event_id      (stripe_revokation_event_id)
+#  index_registrations_on_subscription_id                 (subscription_id)
 #  index_registrations_on_training_budget_transaction_id  (training_budget_transaction_id)
-#  index_registrations_on_user_and_learning_item          (learning_item_type,learning_item_id,user_id) UNIQUE
+#  index_registrations_on_user_and_learning_item          (user_id,learning_item_type,learning_item_id)
 #  index_registrations_on_user_id                         (user_id)
 #
 # Foreign Keys
 #
 #  fk_rails_...  (account_id => accounts.id)
-#  fk_rails_...  (stripe_revokation_event_id => stripe_events.id)
+#  fk_rails_...  (subscription_id => subscriptions.id)
 #  fk_rails_...  (user_id => users.id)
 #
 class Registration < ApplicationRecord
   include Learnable
   include Tenantable
+  include Lms::RiseUp::ApiRescue
   # associations
   belongs_to :user
   belongs_to :product, optional: true
@@ -53,9 +57,9 @@ class Registration < ApplicationRecord
   belongs_to :payment_transaction, optional: true
   belongs_to :organization_credit, optional: true
   belongs_to :training_budget_transaction, optional: true
-
-  belongs_to :stripe_revokation_event, foreign_key: :stripe_revokation_event_id, class_name: 'StripeEvent',
-                                       optional: true
+  has_many :stripe_events
+  has_many :access_histories, dependent: :destroy
+  belongs_to :subscription, optional: true
   # enums
   enum access_status: { granted: 'granted', revoked: 'revoked' }, _prefix: :access_status
   # validations
@@ -64,114 +68,63 @@ class Registration < ApplicationRecord
     conditions: -> { access_status_granted }
   }
   validates :lms_id, uniqueness: { scope: :account_id }, allow_blank: true
+  validate :only_one_granted_user_learning_item
   # scopes
   scope :with_subcriptions, -> { where.not(stripe_subscription_id: nil) }
 
-  # TODO: store the result of this call in db for debug
-  # {"status"=>"unable to invite user using this email"}
-  def add_user_to_session_on_lms
-    lms_client.add_user_to_session(
-      session.lms_id,
-      ERB::Util.url_encode(user.lms_email)
-    )
+  def only_one_granted_user_learning_item
+    candidate_id = self.class.find_by(user_id:, learning_item_id:, learning_item_type:, access_status: 'granted')&.id
+
+    return if candidate_id.nil?
+
+    return unless access_status == 'granted' && candidate_id != id
+
+    errors.add(:status, 'Only one user learning item can have a status of granted at a time.')
   end
 
   def get_user_stats
     LmsType.namespace_for(account.lms_type)::FetchRegistrationStatsService.call(registration: self)
   end
 
-  def add_user_to_group_on_lms
-    lms_client.add_user_to_group(
-      group.lms_id,
-      ERB::Util.url_encode(user.lms_email)
-    )
-  end
-
-  def add_user_to_path_session_on_lms
-    lms_client.add_users_to_path_session(
-      path_session.lms_id,
-      [user.lms_email]
-    )
-  end
-
-  def add_user_to_moodle_course
-    lms_client.enrolments.create(
-      user_id: user.lms_id,
-      course_id: learning_item.lms_id
-    )
-  end
-
-  def add_user_to_rise_up_training
-    response = lms_client.create_training_subscription(
-      user.lms_id,
-      learning_item.lms_id,
-      {
-        sendemail: true
-      }
-    )
-    update(lms_data: response, lms_id: response.id)
-  end
-
-  def add_user_to_rise_up_training_path
-    response = lms_client.create_training_path_subscription(
-      user.lms_id,
-      learning_item.lms_id
-    )
-    update(lms_data: response, lms_id: response.id)
-  end
-
-  def add_user_to_rise_up_session_group
-    response = lms_client.create_session_group_subscription(
-      user.lms_id,
-      learning_item.lms_id
-    )
-    update(lms_data: response, lms_id: response.id)
-  end
-
-  def add_user_to_rise_up_group
-    lms_client.register_users_to_group(
-      learning_item.lms_id,
-      [{
-        id: user.lms_id
-      }]
-    )
-  end
-
-  def revoke_access!
-    remove_from_learning_item
-    update(
-      access_status: 'revoked',
-      revoked_at: Time.now
-    )
-  end
-
-  def add_user_to_learning_item_on_lms
-    case learning_item_type
-    when 'ThreeSixtyLearning::Group'
-      add_user_to_group_on_lms
-    when 'ThreeSixtyLearning::Session'
-      add_user_to_session_on_lms
-    when 'ThreeSixtyLearning::PathSession'
-      add_user_to_path_session_on_lms
-    when 'Moodle::Course'
-      add_user_to_moodle_course
-    when 'RiseUp::Training'
-      add_user_to_rise_up_training
-    when 'RiseUp::Group'
-      add_user_to_rise_up_group
-    when 'RiseUp::SessionGroup'
-      add_user_to_rise_up_session_group
-    when 'RiseUp::TrainingPath'
-      add_user_to_rise_up_training_path
+  def revoke_access!(stripe_event: nil)
+    ActiveRecord::Base.transaction do
+      access_histories.create!(
+        status: 'revoked',
+        stripe_event:
+      )
+      update!(
+        access_status: 'revoked',
+        revoked_at: Time.now
+      )
+      remove_from_learning_item
     end
   end
+
+  def grant_access!(stripe_event: nil)
+    ActiveRecord::Base.transaction do
+      access_histories.create!(
+        status: 'granted',
+        stripe_event:
+      )
+      update!(
+        access_status: 'granted'
+      )
+      add_user_to_learning_item_on_lms
+    end
+  end
+
+  def is_for_a_fully_booked_learning_item?
+    learning_item.is_a?(::ThreeSixtyLearning::Session) && session.fully_booked_on_lms?
+  end
+
+  private
 
   def remove_from_learning_item
     case learning_item_type
     when 'ThreeSixtyLearning::Group'
-      remove_user_from_group
+      remove_user_from_three_sixty_learning_group
     when 'ThreeSixtyLearning::Session'
-      remove_user_from_session
+      remove_user_from_three_sixty_learning_session
     when 'RiseUp::Training'
       remove_user_from_rise_up_training
     when 'RiseUp::Group'
@@ -198,25 +151,115 @@ class Registration < ApplicationRecord
     lms_client.delete_training_subscription(lms_id)
   end
 
-  def remove_user_from_group
+  def remove_user_from_three_sixty_learning_group
     lms_client.remove_user_from_group(
       group.lms_id,
       ERB::Util.url_encode(user.email)
     )
   end
 
-  def is_for_a_fully_booked_learning_item?
-    learning_item.is_a?(::ThreeSixtyLearning::Session) && session.fully_booked_on_lms?
-  end
-
-  def remove_user_from_session
+  def remove_user_from_three_sixty_learning_session
     lms_client.remove_user_from_session(
       session._id,
       ERB::Util.url_encode(user.email)
     )
   end
 
-  private
+  def add_user_to_learning_item_on_lms
+    case learning_item_type
+    when 'ThreeSixtyLearning::Group'
+      add_user_to_three_sixty_learning_group
+    when 'ThreeSixtyLearning::Session'
+      add_user_to_three_sixty_learning_session
+    when 'ThreeSixtyLearning::PathSession'
+      add_user_to_three_sixty_learning_path_session
+    when 'Moodle::Course'
+      add_user_to_moodle_course
+    when 'RiseUp::Training'
+      add_user_to_rise_up_training
+    when 'RiseUp::Group'
+      add_user_to_rise_up_group
+    when 'RiseUp::SessionGroup'
+      add_user_to_rise_up_session_group
+    when 'RiseUp::TrainingPath'
+      add_user_to_rise_up_training_path
+    end
+  end
+
+  # TODO: store the result of this call in db for debug
+  # {"status"=>"unable to invite user using this email"}
+  def add_user_to_three_sixty_learning_session
+    lms_client.add_user_to_session(
+      session.lms_id,
+      ERB::Util.url_encode(user.lms_email)
+    )
+  end
+
+  def add_user_to_three_sixty_learning_group
+    lms_client.add_user_to_group(
+      group.lms_id,
+      ERB::Util.url_encode(user.lms_email)
+    )
+  end
+
+  def add_user_to_three_sixty_learning_path_session
+    lms_client.add_users_to_path_session(
+      path_session.lms_id,
+      [user.lms_email]
+    )
+  end
+
+  def add_user_to_moodle_course
+    lms_client.enrolments.create(
+      user_id: user.lms_id,
+      course_id: learning_item.lms_id
+    )
+  end
+
+  def add_user_to_rise_up_training
+    response = handle_rise_up_expired_token(account) do
+      lms_client.create_training_subscription(
+        user.lms_id,
+        learning_item.lms_id,
+        {
+          sendemail: true
+        }
+      )
+    end
+    update!(lms_data: response, lms_id: response.id)
+  end
+
+  def add_user_to_rise_up_training_path
+    response = handle_rise_up_expired_token(account) do
+      lms_client.create_training_path_subscription(
+        user.lms_id,
+        learning_item.lms_id
+      )
+    end
+    update(lms_data: response, lms_id: response.id)
+  end
+
+  def add_user_to_rise_up_session_group
+    response = handle_rise_up_expired_token(account) do
+      lms_client.create_session_group_subscription(
+        user.lms_id,
+        learning_item.lms_id
+      )
+    end
+    update(lms_data: response, lms_id: response.id)
+  end
+
+  def add_user_to_rise_up_group
+    response = handle_rise_up_expired_token(account) do
+      lms_client.register_users_to_group(
+        learning_item.lms_id,
+        [{
+          id: user.lms_id
+        }]
+      )
+    end
+    update(lms_data: response, lms_id: response.id)
+  end
 
   def lms_client
     user.account.lms_client

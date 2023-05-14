@@ -21,7 +21,8 @@ RSpec.describe IndividualLearners::RegisterLearnerToLearningItemsService do
                                                                                                          learning_item: open_session_for_program,
                                                                                                          product:,
                                                                                                          payment_transaction:,
-                                                                                                         organization_credit: nil
+                                                                                                         organization_credit: nil,
+                                                                                                         subscription: nil
                                                                                                        })
         subject
       end

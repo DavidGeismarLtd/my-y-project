@@ -29,13 +29,15 @@
             <%= current_user.email %>
           </dd>
         </div>
-        <div class="bg-white px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
-          <dt class="text-sm font-medium text-gray-500">
-            <%= I18n.t('views.users.show.invoices') %>
-          </dt>
-          <%# TODO reactivate %>
-          <%= render 'invoices', invoices: current_user.invoices unless current_tenant.stripe_invoicing %>
-        </div>
+        <% unless current_tenant.stripe_invoicing%>
+          <div class="bg-white px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+            <dt class="text-sm font-medium text-gray-500">
+              <%= I18n.t('views.users.show.invoices') %>
+            </dt>
+            <%# TODO reactivate %>
+            <%= render 'invoices', invoices: current_user.invoices %>
+          </div>
+        <% end %>
         <% if current_user.registrations.with_subcriptions.present? || current_tenant.stripe_invoicing  %>
           <div class="bg-white px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
             <dt class="text-sm font-medium text-gray-500">

@@ -17,7 +17,8 @@ RSpec.describe IndividualLearners::RegisterLearnerToLearningItemsService do
                                                                                                          learner:,
                                                                                                          product: product_session,
                                                                                                          payment_transaction:,
-                                                                                                         organization_credit: nil
+                                                                                                         organization_credit: nil,
+                                                                                                         subscription: nil
                                                                                                        })
         subject
       end

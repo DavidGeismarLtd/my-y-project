@@ -8,11 +8,5 @@ module Admin
 
       authorized_action?(classified_attr.constantize.new, :new)
     end
-
-    def allow_resource_link?(_resource)
-      # return false if SIDEBAR_ONLY_SUPER_ADMIN.include?(resource) && !current_user.super_admin?
-
-      true
-    end
   end
 end

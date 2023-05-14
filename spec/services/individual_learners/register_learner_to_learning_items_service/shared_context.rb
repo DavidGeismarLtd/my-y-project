@@ -19,7 +19,7 @@ RSpec.shared_context 'register_learner_to_learning_items_context', shared_contex
     IndividualLearners::RegisterLearnerToLearningItemsService.call(
       learner:,
       products_learning_items:,
-      payment_transaction:
+      payment_transaction:,
     )
   end
   before do

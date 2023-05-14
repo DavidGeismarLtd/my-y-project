@@ -44,6 +44,40 @@ FactoryBot.define do
     stripe_payment_intent do
       build(:stripe_payment_intent)
     end
+    trait :with_subscription do
+      subscription do
+        {
+          'id' => 'sub_1N5UJlAR2BXLFdw0ka2bVp5N',
+          'plan' => {
+            'id' => 'price_1N5U9jAR2BXLFdw0ggY6PKNs',
+            'active' => true,
+            'amount' => 2000,
+            'object' => 'plan',
+            'created' => 1_683_552_671,
+            'product' => 'prod_NrCYAxvxLkUMAx',
+            'currency' => 'eur',
+            'interval' => 'month',
+            'livemode' => false,
+            'metadata' => {},
+            'nickname' => nil,
+            'tiers_mode' => nil,
+            'usage_type' => 'licensed',
+            'amount_decimal' => '2000',
+            'billing_scheme' => 'per_unit',
+            'interval_count' => 1,
+            'aggregate_usage' => nil,
+            'transform_usage' => nil,
+            'trial_period_days' => nil
+          },
+          'current_period_start' => 1_683_553_293,
+          'pending_setup_intent' => nil,
+          'default_payment_method' => 'pm_1N5UJkAR2BXLFdw0VV7eEMh3',
+          'application_fee_percent' => 7.5,
+          'pending_invoice_item_interval' => nil,
+          'next_pending_invoice_item_invoice' => nil
+        }
+      end
+    end
     trait :with_discount do
       total_details { { 'amount_tax' => 0, 'amount_discount' => 100, 'amount_shipping' => 0 } }
     end

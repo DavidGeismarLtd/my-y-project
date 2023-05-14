@@ -5,16 +5,17 @@
 # thus this is a generic service working for all LMSs
 module LearningManagementSystems
   class RegisterLearnerToLearningItemService < ApplicationService
-    include RiseUpApiRescue
     class FullyBookedLearningItemError < StandardError; end
-    attr_accessor :learner, :payment_transaction, :product, :learning_item, :organization_credit, :account
+    attr_accessor :learner, :payment_transaction, :product, :learning_item, :organization_credit, :account,
+                  :subscription
 
     def initialize(
       learner:,
       learning_item:,
       product:,
       payment_transaction: nil,
-      organization_credit: nil
+      organization_credit: nil,
+      subscription: nil
     )
       self.learner = learner
       self.account = learner.account
@@ -22,6 +23,7 @@ module LearningManagementSystems
       self.organization_credit = organization_credit
       self.product = product
       self.learning_item = learning_item
+      self.subscription = subscription
       super()
     end
 
@@ -54,11 +56,7 @@ module LearningManagementSystems
         )
       end
       update_organization_credit if valid_organization_credit
-      # TODO: this is not necessarily a riseup call
-      # handle_rise_up_expired_token(account) should be handled by the rise_up gem
-      handle_rise_up_expired_token(account) do
-        registration.add_user_to_learning_item_on_lms
-      end
+      registration.grant_access!(stripe_event: payment_transaction&.stripe_event)
     end
 
     def send_registration_failure_email(error)
@@ -97,7 +95,7 @@ module LearningManagementSystems
     def registration_params
       @registration_params = base_registration_params
       merge_payment_transaction_params! if payment_transaction
-      merge_subscription_params! if paid_subscription?
+      merge_subscription_params! if subscription
       @registration_params
     end
 
@@ -109,12 +107,8 @@ module LearningManagementSystems
 
     def merge_subscription_params!
       @registration_params.merge!(
-        stripe_subscription_id: payment_transaction.stripe_checkout_session['subscription']
+        subscription_id: subscription.id
       )
-    end
-
-    def paid_subscription?
-      payment_transaction && payment_transaction.stripe_checkout_session['subscription']
     end
 
     def base_registration_params

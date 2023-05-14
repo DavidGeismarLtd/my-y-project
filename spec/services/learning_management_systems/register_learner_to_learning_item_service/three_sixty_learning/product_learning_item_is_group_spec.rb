@@ -12,6 +12,13 @@ RSpec.describe LearningManagementSystems::RegisterLearnerToLearningItemService d
         expect(Registration.last.group.id).to eq(learning_item.id)
         expect(Registration.last.payment_transaction).to eq(nil)
       end
+      context 'with a subscription' do
+        let(:subscription) { create(:subscription, account:) }
+        it 'creates a new registration associated to the subscription' do
+          subject
+          expect(Registration.last.subscription.id).to eq(subscription.id)
+        end
+      end
     end
   end
 end

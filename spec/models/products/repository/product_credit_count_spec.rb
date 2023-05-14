@@ -1,7 +1,7 @@
 require 'rails_helper'
 
 RSpec.describe 'Product - ProductRepository', type: :model do
-  let(:account) { create(:account, lms_type:) }
+  let(:account) { create(:account, :with_global_config, lms_type:) }
   let(:subject) { Product.product_credit_count(organization) }
   let(:organization) { create(:organization, account:) }
 
@@ -68,7 +68,8 @@ RSpec.describe 'Product - ProductRepository', type: :model do
               organization:,
               account:,
               product:,
-              status: 'used'
+              status: 'used',
+              subscription: nil
             )
           end
 
@@ -88,6 +89,7 @@ RSpec.describe 'Product - ProductRepository', type: :model do
             )
           end
           before do
+            product_published_in_en.publication_status_fr = 'draft'
             product_published_in_en.publication_status_en = 'published'
             product_published_in_en.save!
           end
@@ -156,7 +158,8 @@ RSpec.describe 'Product - ProductRepository', type: :model do
               organization:,
               account:,
               product:,
-              status: 'used'
+              status: 'used',
+              subscription: nil
             )
           end
 

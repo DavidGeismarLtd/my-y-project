@@ -793,6 +793,7 @@ es:
       show:
         discover_trainings: Descubre sus entrenamientos
     registration_details:
+      no_data: Datos no disponibles
       progress: Progreso
       global_time: Tiempo usado
       certifications: certificaciones
@@ -1028,6 +1029,7 @@ es:
             individual_learner: Compte individuel (pour vous formez vous-même)
             team: Compte collectif (pour former votre équipe)
           title_checkout_started_html:
+            subscription: Para completar su compra, <strong>Cree una cuenta</strong>
             default: Para completar su compra, <strong>Cree una cuenta</strong>
             payment: Para completar su compra, <strong>Cree una cuenta</strong>
             free: Para completar su registro, <strong>Cree una cuenta</strong>

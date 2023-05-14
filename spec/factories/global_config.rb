@@ -7,6 +7,9 @@ FactoryBot.define do
     moodle_lms_base_url { 'https://yunoo.moodle.com/' }
     rise_up_base_url { 'https://yunoo.riseup.ai/' }
     send_customer_confirmation_email { false }
+    rise_up_access_token_details { nil }
+
+
     stripe_account do
       {
         'id' => 'acct_1Lc8s1AR2BXLFdw0',
@@ -117,6 +120,14 @@ FactoryBot.define do
     end
     stripe_invoicing { false }
     stripe_account_link { 'premium' }
+
+    trait :rise_up_access_token_details do
+      rise_up_access_token_details do
+        {
+          'access_token' => 'random_access_token'
+        }
+      end
+    end
     trait :with_fr_language do
       after(:create) do |gc|
         create(

@@ -2,15 +2,18 @@
 
 module IndividualLearners
   class RegisterLearnerToLearningItemsService < ApplicationService
-    attr_accessor :products_learning_items, :learner, :payment_transaction, :organization_credit, :account
+    attr_accessor :products_learning_items, :learner, :payment_transaction, :organization_credit, :account,
+                  :subscription
 
     # products {learning_item_global_id, product_id}
-    def initialize(products_learning_items:, learner:, payment_transaction: nil, organization_credit: nil)
+    def initialize(products_learning_items:, learner:, payment_transaction: nil, organization_credit: nil,
+                   subscription: nil)
       self.learner = learner
       self.account = learner.account
       self.products_learning_items = products_learning_items
       self.payment_transaction = payment_transaction
       self.organization_credit = organization_credit
+      self.subscription = subscription
       super()
     end
 
@@ -30,7 +33,8 @@ module IndividualLearners
         learning_item:,
         product:,
         payment_transaction:,
-        organization_credit:
+        organization_credit:,
+        subscription:
       )
     end
   end

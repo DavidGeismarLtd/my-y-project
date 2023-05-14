@@ -23,6 +23,7 @@ class RegistrationDashboard < Administrate::BaseDashboard
       searchable: true,
       searchable_fields: ['name']
     ),
+    access_histories: Field::HasMany,
     id: Field::Number,
     created_at: Field::DateTime
   }.freeze
@@ -45,6 +46,7 @@ class RegistrationDashboard < Administrate::BaseDashboard
     user
     product
     learning_item
+    access_histories
     created_at
   ].freeze
 
