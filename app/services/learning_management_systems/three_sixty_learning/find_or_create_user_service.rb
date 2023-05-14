@@ -13,7 +13,7 @@ module LearningManagementSystems
       end
 
       def call
-        add_user_to_groups if user.lms_id && all_groups.present?
+        add_user_to_groups if user.lms_id && groups.present?
 
         return if user.lms_id
 

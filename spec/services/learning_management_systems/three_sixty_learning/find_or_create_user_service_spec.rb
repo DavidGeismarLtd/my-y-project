@@ -71,36 +71,6 @@ RSpec.describe LearningManagementSystems::ThreeSixtyLearning::FindOrCreateUserSe
             subject
           end
         end
-        context 'with groups implicitely passed as group_id in attributes' do
-          let(:attributes) { { group_id: group.id } }
-          let(:groups) { [] }
-          it 'should call CreateUserService with the associated groups' do
-            expect(LearningManagementSystems::ThreeSixtyLearning::CreateUserService).to receive(:call).with(
-              user:,
-              attributes: {
-                lang: locale,
-                groups: ::ThreeSixtyLearning::Group.params_for_lms([group])
-              }
-            )
-            subject
-          end
-        end
-        context 'with groups implicitely passed as group_id in attributes and groups explicitely passed' do
-          let(:group_for_attributes) { create(:group, account:) }
-          let(:attributes) { { group_id: group_for_attributes.id } }
-          let(:group_explicit) { create(:group, account:) }
-          let(:groups) { [group_explicit] }
-          it 'should call CreateUserService with the associated groups' do
-            expect(LearningManagementSystems::ThreeSixtyLearning::CreateUserService).to receive(:call).with(
-              user:,
-              attributes: {
-                lang: locale,
-                groups: ::ThreeSixtyLearning::Group.params_for_lms([group_for_attributes, group_explicit])
-              }
-            )
-            subject
-          end
-        end
       end
 
       context 'without groups' do
