@@ -424,6 +424,11 @@ en:
       registrations: Registrations
       access_histories: Access histories
     product:
+      frequently_asked_questions: Frequently asked questions
+      rise_up_groups: Associated LMS groups
+      three_sixty_learning_groups: Associated LMS groups
+      group_items: Associated LMS groups
+      yunoo_title: Yunoo title
       display_image: Display Image
       argument_ids: Selling points
       author: Facilitator

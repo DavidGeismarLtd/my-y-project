@@ -12,7 +12,7 @@ export default class extends Controller {
     "priceRecurringInterval",
     "riseUpSessionGroups",
     "threeSixtyLearningSessions",
-    "threeSixtyLearningSessionPaths",
+    "threeSixtyLearningPathSessions"
   ]
   static values = {
     lmsType: String,
@@ -45,6 +45,7 @@ export default class extends Controller {
 
   handleCheckoutTypeUI(){
     this.checkoutTypeSelector = document.getElementById('product_stripe_checkout_mode')
+    this.handleDisplayFieldsCheckoutType()
     this.checkoutTypeSelector.selectize.on('change', () => this.handleDisplayFieldsCheckoutType());
   }
 
@@ -53,6 +54,7 @@ export default class extends Controller {
     if (value == 'payment'){
       console.log('value is payment')
       this.showPaymentFields()
+      this.hideSubscriptionFields()
     } else if (value == 'subscription') {
       console.log('subscription')
       this.showSubscriptionFields()
@@ -73,18 +75,18 @@ export default class extends Controller {
   handleDisplaySelectSessionsFields() {
     if (this.threeSixtyLearningProgramCustomSelectionSessions()) {
       this.threeSixtyLearningSessionsTarget.classList.remove('hidden')
-      this.threeSixtyLearningSessionPathsTarget.classList.add('hidden')
+      this.threeSixtyLearningPathSessionsTarget.classList.add('hidden')
     }
     else if (this.threeSixtyLearningPathCustomSelectionSessions()) {
       this.threeSixtyLearningSessionsTarget.classList.add('hidden')
-      this.threeSixtyLearningSessionPathsTarget.classList.remove('hidden')
+      this.threeSixtyLearningPathSessionsTarget.classList.remove('hidden')
     }
     else if (this.riseUpTrainingCustomSelectionSessions()) {
       this.riseUpSessionGroupsTarget.classList.remove('hidden')
     } else {
       if (this.lmsTypeValue == 'ThreeSixtyLearning') {
         this.threeSixtyLearningSessionsTarget.classList.add('hidden')
-        this.threeSixtyLearningSessionPathsTarget.classList.add('hidden')
+        this.threeSixtyLearningPathSessionsTarget.classList.add('hidden')
       }
       if (this.lmsTypeValue == 'RiseUp') {
         this.riseUpSessionGroupsTarget.classList.add('hidden')
@@ -138,6 +140,10 @@ export default class extends Controller {
 
   hidePaymentFields(){
     this.paymentFields().forEach(target => target.classList.add('hidden'))
+  }
+
+  hideSubscriptionFields(){
+    this.subscriptionFields().forEach(target => target.classList.add('hidden'))
   }
 
 }
