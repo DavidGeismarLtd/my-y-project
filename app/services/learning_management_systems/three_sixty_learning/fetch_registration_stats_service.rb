@@ -56,7 +56,7 @@ module LearningManagementSystems
       end
 
       def fetch_user_path_session_stats
-        account.lms_client.get_user_path_session_stats(
+        account.lms_client.retrieve_user_path_session_stats(
           learning_item.lms_id,
           ERB::Util.url_encode(user.lms_email)
         )
