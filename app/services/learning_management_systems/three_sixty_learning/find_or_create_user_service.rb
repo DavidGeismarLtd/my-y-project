@@ -3,7 +3,7 @@ module LearningManagementSystems
     class FindOrCreateUserService < ApplicationService
       attr_accessor :user, :groups, :locale, :account, :attributes
 
-      def initialize(user:, locale:, groups: [], attributes: {})
+      def initialize(user:, locale: 'fr', groups: [], attributes: {})
         self.user = user
         self.account = user.account
         self.groups = groups

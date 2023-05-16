@@ -13,12 +13,12 @@ class Collaborator
 
     def save
       process!
-      if errors.present?
-        ::Organizations::ImportCollaboratorsMailer.with(
-          organization_owner: organization.organization_owner,
-          errors: errors
-        ).errors.deliver
-      end
+      return unless errors.present?
+
+      ::Organizations::ImportCollaboratorsMailer.with(
+        organization_owner: organization.organization_owner,
+        errors:
+      ).errors.deliver
     end
 
     def process!
@@ -44,7 +44,7 @@ class Collaborator
     def csv_file
       # create data sample
       # keep searching
-      # URI.open('/Users/davidgeismar/Downloads/employees_3_csv_v2.csv')
+      # file = URI.open('/Users/davidgeismar/Downloads/combat_stress_with_custom_fields_new_test.csv')
       file = URI.open(import_job.csv_file.url)
       # removes BOM from excel file
       # https://stackoverflow.com/questions/5011504/is-there-a-way-to-remove-the-bom-from-a-utf-8-encoded-file
