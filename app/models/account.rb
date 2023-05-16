@@ -211,7 +211,7 @@ class Account < ApplicationRecord
   end
 
   def demo?
-    ['Demo'].include?(name)
+    %w[Demo riseup-demo].include?(name)
   end
 
   def active_plan
