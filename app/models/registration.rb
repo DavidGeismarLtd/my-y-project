@@ -258,7 +258,9 @@ class Registration < ApplicationRecord
         }]
       )
     end
-    update(lms_data: response, lms_id: response.id)
+    # returns [#<RiseUp::ApiResource::User:0x000000010eab1f58 @id=3018375>]:Array:
+    # no need to update the lms_data and lms_id in this case
+    # update(lms_data: response, lms_id: response.id)
   end
 
   def lms_client

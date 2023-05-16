@@ -31,5 +31,9 @@ module RiseUp
     def sessionable?
       false
     end
+
+    def short_yunoo_title
+      name.truncate(69)
+    end
   end
 end
