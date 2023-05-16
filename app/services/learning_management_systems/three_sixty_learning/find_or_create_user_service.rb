@@ -35,11 +35,17 @@ module LearningManagementSystems
       end
 
       def create_user_on_three_sixty
+        puts '-----------------create_user_on_three_sixty-----------------'
         CreateUserService.call(user:, attributes: attributes.merge!(base_attributes))
+        puts '-----------------end create_user_on_three_sixty-----------------'
       end
 
       def add_user_to_groups
+        puts '-----------------add_user_to_groups-----------------'
+        puts "-------------------- user: #{user.inspect} -------------------"
+        puts "--------------------groups: #{groups.inspect}------------------"
         AddUserToGroupsService.call(user:, groups:)
+        puts '-----------------end add_user_to_groups-----------------'
       end
 
       def base_attributes

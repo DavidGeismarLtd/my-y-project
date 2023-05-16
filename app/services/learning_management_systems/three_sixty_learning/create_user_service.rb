@@ -62,6 +62,15 @@ module LearningManagementSystems
           )
         end
 
+        if lms_attributes[:group_id].present?
+          group = ::ThreeSixtyLearning::Group.find_by(lms_id: lms_attributes[:group_id])
+          if group
+            base.merge!(
+              groups: ::ThreeSixtyLearning::Group.params_for_lms([group])
+            )
+          end
+        end
+
         if lms_attributes[:groups].present?
           base.merge!(
             groups: lms_attributes[:groups]
