@@ -89,7 +89,11 @@ module Organizations
     end
 
     def all_groups
-      return (organization.groups + [group_from_authorized_params]).uniq.compact if authorized_params[:group_id]
+      if authorized_params[:group_id] && organization.groups.present?
+        return (organization.groups + [group_from_authorized_params]).uniq.compact
+      end
+
+      return groups_from_authorized_params if authorized_params[:group_id].present?
 
       organization.groups
     end
