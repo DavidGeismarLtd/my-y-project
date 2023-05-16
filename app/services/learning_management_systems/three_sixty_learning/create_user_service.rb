@@ -48,7 +48,7 @@ module LearningManagementSystems
           mail: lms_attributes[:mail] || lms_attributes[:email] || user.lms_email || user.email,
           firstName: lms_attributes[:firstName] || lms_attributes[:first_name] || user.first_name,
           lastName: lms_attributes[:lastName] || lms_attributes[:last_name] || user.last_name,
-          sendCredentials: lms_attributes[:sendCredentials].downcase || lms_attributes[:send_credentials].downcase || true,
+          sendCredentials: lms_attributes[:sendCredentials]&.downcase || lms_attributes[:send_credentials]&.downcase || true,
           lang: lms_attributes[:lang] || lms_attributes[:language] || lms_attributes[:locale] || account.default_locale || 'fr',
           phone: lms_attributes[:phone],
           job: lms_attributes[:job] || lms_attributes[:title],

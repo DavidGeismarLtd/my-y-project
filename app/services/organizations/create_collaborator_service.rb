@@ -93,7 +93,7 @@ module Organizations
         return (organization.groups + [group_from_authorized_params]).uniq.compact
       end
 
-      return groups_from_authorized_params if authorized_params[:group_id].present?
+      return [group_from_authorized_params] if authorized_params[:group_id].present?
 
       organization.groups
     end
