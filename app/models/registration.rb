@@ -205,7 +205,9 @@ class Registration < ApplicationRecord
   def add_user_to_three_sixty_learning_path_session
     lms_client.add_users_to_path_session(
       path_session.lms_id,
-      [user.lms_email]
+      {
+        userIds: [user.lms_id]
+      }
     )
   end
 
