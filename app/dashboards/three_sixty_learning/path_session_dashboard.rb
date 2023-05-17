@@ -13,6 +13,7 @@ module ThreeSixtyLearning
     ATTRIBUTE_TYPES = {
       id: Field::Number,
       lms_name: Field::String,
+      lms_id: Field::String,
       start_date: Field::Date.with_options(
         searchable: false
       ),
@@ -30,6 +31,7 @@ module ThreeSixtyLearning
       lms_name
       start_date
       end_date
+      lms_id
     ].freeze
 
     # SHOW_PAGE_ATTRIBUTES
@@ -39,6 +41,7 @@ module ThreeSixtyLearning
       start_date
       end_date
       details
+      lms_id
     ].freeze
 
     # FORM_ATTRIBUTES
