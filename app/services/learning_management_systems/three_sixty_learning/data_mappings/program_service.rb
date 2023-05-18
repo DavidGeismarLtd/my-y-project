@@ -14,7 +14,7 @@ module LearningManagementSystems
             yunoo_title: lms_program['name'],
             description: Nokogiri::HTML(lms_program['description']).text,
             author_id: Author.find_by(email: lms_program['author'])&.id,
-            skill_ids: lms_program['skills'].map { |skill| Skill.find_by(lms_id: skill['_id'])&.id }
+            skill_ids: lms_program['skills'].map { |lms_skill_id| Skill.find_by(lms_id: lms_skill_id)&.id }.compact
           }
         end
       end

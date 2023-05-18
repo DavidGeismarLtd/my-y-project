@@ -23,7 +23,10 @@ export default class extends Controller {
 
   connect() {
     // shows or hide cpf link based on the type of product funding selected
-    this.handleLearningItem()
+    // if the current url path is /admin/products/new
+    if (window.location.pathname == '/admin/products/new') {
+      this.handleLearningItem()
+    }
     this.handleFundingUI()
     this.handleCheckoutTypeUI()
     this.handleCustomSessionsSelectionFieldsUI()
@@ -33,12 +36,18 @@ export default class extends Controller {
 
   handleLearningItem(){
     this.learningItemSelector = document.getElementById('product_learning_item_value')
-    this.learningItemSelector.selectize.on('change', () => this.handlePrefillInputs())
+    this.learningItemSelector.selectize.on('change', (value) => {
+      if (value == "") {
+        return
+      }
+      this.handlePrefillInputs()
+    })
   }
 
   handlePrefillInputs(){
+
     // alert "do you want to prefill inputs?" if yes, then prefill
-    var userResponse = confirm('do you want to prefill inputs?');
+    var userResponse = confirm('do you want to prefill inputs with data from LMS?');
     if (userResponse) {
       // get the learning item value
       let learningItemValue = this.learningItemSelector.value
@@ -46,6 +55,8 @@ export default class extends Controller {
         return
       }
       console.log(learningItemValue)
+      console.log(learningItemValue)
+
       // fetch the learning item data
       Rails.ajax({
         url: `/admin/learning_items/data-json`,
@@ -65,6 +76,7 @@ export default class extends Controller {
   }
 
   prefillInputs(data){
+    console.log(data)
     if (data['yunoo_title']) {
       document.getElementById('product_yunoo_title').value = data['yunoo_title']
     }

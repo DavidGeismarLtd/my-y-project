@@ -38,7 +38,6 @@ module Admin
       when 'Moodle::Course'
         LearningManagementSystems::Moodle::DataMappings::CourseService.call(learning_item:)
       when 'RiseUp::Training'
-        binding.pry
         LearningManagementSystems::RiseUp::DataMappings::TrainingService.call(learning_item:)
       when 'RiseUp::Group'
         LearningManagementSystems::RiseUp::DataMappings::GroupService.call(learning_item:)
