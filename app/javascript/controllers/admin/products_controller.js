@@ -1,5 +1,6 @@
 import { Controller } from '@hotwired/stimulus';
 import Rails from '@rails/ujs';
+
 export default class extends Controller {
   static targets = [
     "yunooTitle",
@@ -19,8 +20,9 @@ export default class extends Controller {
   ]
   static values = {
     lmsType: String,
+    translations: Object
   }
-
+  
   connect() {
     // shows or hide cpf link based on the type of product funding selected
     // if the current url path is /admin/products/new
@@ -45,9 +47,8 @@ export default class extends Controller {
   }
 
   handlePrefillInputs(){
-
     // alert "do you want to prefill inputs?" if yes, then prefill
-    var userResponse = confirm('do you want to prefill inputs with data from LMS?');
+    var userResponse = confirm(this.translationsValue['new']['prefill_inputs'])
     if (userResponse) {
       // get the learning item value
       let learningItemValue = this.learningItemSelector.value
@@ -85,7 +86,6 @@ export default class extends Controller {
     }
     if (data['author_id']) {
       // selectize the author automatically
-      debugger
       document.getElementById('product_author_id').selectize.setValue(data['author_id'])
     }
     if (data['skill_ids']){

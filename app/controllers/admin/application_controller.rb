@@ -17,6 +17,7 @@ module Admin
     include AdminLocaleHandler
     before_action :set_translation_locale, only: %i[show edit update]
     helper 'admin/navigation'
+    helper 'admin/translations'
     helper_method :should_display_attribute?
 
     def scoped_resource

@@ -1256,6 +1256,9 @@ en:
       optional: Optional
       max_chars: Max. %{max} characters
   admin:
+    products:
+      new:
+        prefill_inputs: Do you want to prefill the form with the data from your LMS ?
     payment_transactions:
       regenerate_invoice:
         cta: Regenerate invoice
