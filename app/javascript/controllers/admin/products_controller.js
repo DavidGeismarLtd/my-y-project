@@ -2,6 +2,8 @@ import { Controller } from '@hotwired/stimulus';
 import Rails from '@rails/ujs';
 export default class extends Controller {
   static targets = [
+    "yunooTitle",
+    "description",
     "sessionsSelectionMode",
     "riseUpSessionGroups",
     "funding",
@@ -12,7 +14,8 @@ export default class extends Controller {
     "priceRecurringInterval",
     "riseUpSessionGroups",
     "threeSixtyLearningSessions",
-    "threeSixtyLearningPathSessions"
+    "threeSixtyLearningPathSessions",
+    "learningItem"
   ]
   static values = {
     lmsType: String,
@@ -20,6 +23,7 @@ export default class extends Controller {
 
   connect() {
     // shows or hide cpf link based on the type of product funding selected
+    this.handleLearningItem()
     this.handleFundingUI()
     this.handleCheckoutTypeUI()
     this.handleCustomSessionsSelectionFieldsUI()
@@ -27,7 +31,68 @@ export default class extends Controller {
   }
 
 
+  handleLearningItem(){
+    this.learningItemSelector = document.getElementById('product_learning_item_value')
+    this.learningItemSelector.selectize.on('change', () => this.handlePrefillInputs())
+  }
 
+  handlePrefillInputs(){
+    // alert "do you want to prefill inputs?" if yes, then prefill
+    var userResponse = confirm('do you want to prefill inputs?');
+    if (userResponse) {
+      // get the learning item value
+      let learningItemValue = this.learningItemSelector.value
+      if (learningItemValue == "") {
+        return
+      }
+      console.log(learningItemValue)
+      // fetch the learning item data
+      Rails.ajax({
+        url: `/admin/learning_items/data-json`,
+        type: 'POST',
+        data: `learning_item_global_id=${learningItemValue}`,
+        success: (data) => {
+          console.log(data)
+          // prefill the inputs
+          this.prefillInputs(data)
+        },
+        error: (data) => {
+          console.log(data)
+        }
+      })
+    } else {
+    }
+  }
+
+  prefillInputs(data){
+    if (data['yunoo_title']) {
+      document.getElementById('product_yunoo_title').value = data['yunoo_title']
+    }
+    if (data['description']) {
+      document.getElementById('product_description').value = data['description']
+    }
+    if (data['author_id']) {
+      // selectize the author automatically
+      debugger
+      document.getElementById('product_author_id').selectize.setValue(data['author_id'])
+    }
+    if (data['skill_ids']){
+      // selectize the skills automatically
+      document.getElementById('product_skill_ids').selectize.setValue(data['skill_ids'])
+    }
+    if (data['available_language_ids']) {
+      document.getElementById('product_language_ids').selectize.setValue(data['available_language_ids'])
+    }
+    if (data['language']){
+      // should switch language if necessary
+    }
+    if (data['duration_in_minutes']){
+      // should set the duration in minutes
+    }
+    if (data['category_ids']){
+      document.getElementById('product_category_ids').selectize.setValue(data['category_ids'])
+    }
+  }
   handleFundingUI(){
     this.productFundingInput = document.getElementById('product_funding')
     this.productFundingInput.selectize.on('change', () => this.handleDisplayFieldsProductFunding())
