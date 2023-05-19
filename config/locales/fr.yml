@@ -1405,7 +1405,7 @@ fr:
   admin:
     products:
       new:
-        prefill_inputs: Voulez vous préremplir les champs avec les données importée depuis le LMS ?
+        prefill_inputs: Voulez-vous préremplir les champs (titre, description, compétences, auteur, catégories) avec les données importées depuis le LMS ?
     payment_transactions:
       regenerate_invoice:
         cta: Regénérer la facture

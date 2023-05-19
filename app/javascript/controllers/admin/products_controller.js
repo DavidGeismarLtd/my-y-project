@@ -77,7 +77,6 @@ export default class extends Controller {
   }
 
   prefillInputs(data){
-    console.log(data)
     if (data['yunoo_title']) {
       document.getElementById('product_yunoo_title').value = data['yunoo_title']
     }
