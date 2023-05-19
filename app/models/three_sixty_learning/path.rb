@@ -32,6 +32,8 @@ module ThreeSixtyLearning
     include Lms::ThreeSixtyLearning::Path
     include SessionableSupport
 
+    store_accessor :lms_data, :steps
+
     def available_seats_count
       nil
     end

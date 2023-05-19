@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_05_19_181134) do
+ActiveRecord::Schema[7.0].define(version: 2023_05_19_204944) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -158,7 +158,9 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_19_181134) do
     t.bigint "account_id", null: false
     t.string "twitter_url"
     t.string "linkedin_url"
+    t.string "slug"
     t.index ["account_id"], name: "index_authors_on_account_id"
+    t.index ["slug", "account_id"], name: "index_authors_on_slug_and_account_id", unique: true
   end
 
   create_table "billing_details", force: :cascade do |t|
@@ -852,6 +854,26 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_19_181134) do
     t.index ["account_id"], name: "index_testimonials_on_account_id"
   end
 
+  create_table "three_sixty_learning_assessments", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "title", null: false
+    t.string "lms_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_three_sixty_learning_assessments_on_account_id"
+    t.index ["lms_id", "account_id"], name: "index_three_sixty_learning_assessments_on_lms_id_and_account_id", unique: true
+  end
+
+  create_table "three_sixty_learning_classrooms", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "title", null: false
+    t.string "lms_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_three_sixty_learning_classrooms_on_account_id"
+    t.index ["lms_id", "account_id"], name: "index_three_sixty_learning_classrooms_on_lms_id_and_account_id", unique: true
+  end
+
   create_table "three_sixty_learning_courses", force: :cascade do |t|
     t.jsonb "lms_data", default: "{}", null: false
     t.datetime "created_at", null: false
@@ -984,6 +1006,16 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_19_181134) do
     t.index ["lms_data"], name: "index_three_sixty_learning_sessions_on_lms_data", using: :gin
     t.index ["lms_id", "account_id"], name: "index_three_sixty_learning_sessions_on_lms_id_and_account_id", unique: true
     t.index ["program_id"], name: "index_three_sixty_learning_sessions_on_program_id"
+  end
+
+  create_table "three_sixty_learning_steps", force: :cascade do |t|
+    t.bigint "path_id"
+    t.string "stepable_type"
+    t.bigint "stepable_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["path_id"], name: "index_tsls_on_path_id"
+    t.index ["stepable_type", "stepable_id"], name: "index_three_sixty_learning_steps_on_stepable"
   end
 
   create_table "tickets", force: :cascade do |t|
@@ -1143,6 +1175,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_19_181134) do
   add_foreign_key "subscriptions", "payment_transactions"
   add_foreign_key "subscriptions", "users"
   add_foreign_key "testimonials", "accounts"
+  add_foreign_key "three_sixty_learning_assessments", "accounts"
+  add_foreign_key "three_sixty_learning_classrooms", "accounts"
   add_foreign_key "three_sixty_learning_courses_programs", "three_sixty_learning_courses", column: "course_id"
   add_foreign_key "three_sixty_learning_courses_programs", "three_sixty_learning_programs", column: "program_id"
   add_foreign_key "three_sixty_learning_groups", "accounts"
@@ -1153,6 +1187,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_19_181134) do
   add_foreign_key "three_sixty_learning_programs", "authors"
   add_foreign_key "three_sixty_learning_sessions", "accounts"
   add_foreign_key "three_sixty_learning_sessions", "three_sixty_learning_programs", column: "program_id"
+  add_foreign_key "three_sixty_learning_steps", "three_sixty_learning_paths", column: "path_id"
   add_foreign_key "tickets", "products"
   add_foreign_key "tickets", "users"
 end

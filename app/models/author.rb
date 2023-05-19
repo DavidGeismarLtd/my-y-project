@@ -9,6 +9,7 @@
 #  first_name   :string
 #  last_name    :string
 #  linkedin_url :string
+#  slug         :string
 #  twitter_url  :string
 #  created_at   :datetime         not null
 #  updated_at   :datetime         not null
@@ -16,13 +17,15 @@
 #
 # Indexes
 #
-#  index_authors_on_account_id  (account_id)
+#  index_authors_on_account_id           (account_id)
+#  index_authors_on_slug_and_account_id  (slug,account_id) UNIQUE
 #
 # Foreign Keys
 #
 #  fk_rails_...  (account_id => accounts.id)
 #
 class Author < ApplicationRecord
+  extend FriendlyId
   include Tenantable
   # translations
   translates :bio, type: :text, fallback_proc: proc {
@@ -43,6 +46,8 @@ class Author < ApplicationRecord
     less_than: 1.megabytes,
     message: I18n.t('activerecord.errors.models.file_size_to_big')
   }
+  # slug
+  friendly_id :full_name, use: :scoped, scope: :account_id
 
   after_save :touch_products
 

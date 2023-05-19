@@ -64,6 +64,10 @@
       </div>
     <% elsif product.rise_up_training %>
       <%= render 'training_content', training: product.rise_up_training %>
+    <% elsif product.path && product.path.steps.present? %>
+      <div class="md:mb-4">
+        <%= render 'path_content', path: product.path %>
+      </div>
     <% end %>
     <% if product.testimonials.present?  %>
       <div class="md:mb-4">
