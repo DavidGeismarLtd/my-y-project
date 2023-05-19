@@ -16,11 +16,11 @@ class CoursePresenter
   end
 
   def duration?
-    @course.duration_in_hours > 0 || @course.duration_in_minutes > 0
+    @course.duration_in_minutes > 0
   end
 
   def total_duration
-    distance_of_time_in_words(@course.duration_in_hours.hours + @course.duration_in_minutes.minutes)
+    distance_of_time_in_words(@course.duration_in_minutes.minutes)
   end
 
   def base_classes

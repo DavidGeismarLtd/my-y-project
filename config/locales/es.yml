@@ -264,7 +264,6 @@ es:
       content: Respuesta
     course:
       duration_in_minutes: Duración en minutos
-      duration_in_hours: Duración en horas
       preview_video_url: Vista previa de vídeo
       description: Descripción
       yunoo_title: Título
@@ -293,7 +292,6 @@ es:
       yunoo_title: Título de Yunoo
       headline: Titular
       description: Descripción
-      duration_in_hours: Duración (en horas)
       created_at: Creado en
       updated_at: Actualizado en
       author_id: Autor
@@ -614,7 +612,6 @@ es:
         yunoo_title: Título de Yunoo
         headline: Titular
         description: Descripción
-        duration_in_hours: Duración (en horas)
         created_at: Creado en
         updated_at: Actualizado en
         author_id: Autor

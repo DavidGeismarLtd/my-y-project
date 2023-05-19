@@ -281,7 +281,6 @@ pl:
       yunoo_title: Tytuł Yunoo
       headline: Nagłówek
       description: Opis
-      duration_in_hours: Czas trwania (w godzinach)
       created_at: Utworzono w
       updated_at: Zaktualizowano w
       author_id: Autor
@@ -599,7 +598,6 @@ pl:
         yunoo_title: Tytuł Yunoo
         headline: Nagłówek
         description: Opis
-        duration_in_hours: Czas trwania (w godzinach)
         created_at: Utworzono w
         updated_at: Zaktualizowano w
         author_id: Autor

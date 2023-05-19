@@ -13,7 +13,6 @@ module ThreeSixtyLearning
       id: Field::Number,
       yunoo_title: StringTranslatableField.with_options(searchable: false),
       description: TextTranslatableField.with_options(searchable: false),
-      duration_in_hours: Field::Number,
       duration_in_minutes: Field::Number,
       programs: Field::HasMany
     }.freeze
@@ -25,7 +24,6 @@ module ThreeSixtyLearning
     # Feel free to add, remove, or rearrange items.
     COLLECTION_ATTRIBUTES = %i[
       yunoo_title
-      duration_in_hours
       duration_in_minutes
     ].freeze
 
@@ -33,7 +31,6 @@ module ThreeSixtyLearning
     # an array of attributes that will be displayed on the model's show page.
     SHOW_PAGE_ATTRIBUTES = %i[
       yunoo_title
-      duration_in_hours
       duration_in_minutes
       description
     ].freeze
@@ -43,7 +40,6 @@ module ThreeSixtyLearning
     # on the model's form (`new` and `edit`) pages.
     FORM_ATTRIBUTES = %i[
       yunoo_title
-      duration_in_hours
       duration_in_minutes
       description
     ].freeze

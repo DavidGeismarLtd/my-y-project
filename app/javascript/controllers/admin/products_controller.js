@@ -111,6 +111,7 @@ export default class extends Controller {
       // should switch language if necessary
     }
     if (data['duration_in_minutes']){
+        document.getElementById('product_duration_in_minutes').value = data['duration_in_minutes']
       // should set the duration in minutes
     }
     if (data['category_ids']){

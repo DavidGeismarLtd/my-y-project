@@ -30,7 +30,7 @@ module LearningManagementSystems
         end
 
         def duration_in_minutes
-          lms_training['eduration']
+          lms_training['eduduration']
         end
 
         def category_ids

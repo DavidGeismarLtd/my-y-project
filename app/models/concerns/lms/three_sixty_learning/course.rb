@@ -14,15 +14,17 @@ module Lms
 
       class_methods do
         def upsert_from_360(lms_course, account_id)
+          duration_in_minutes = lms_course.courseDuration || 0
           base_attributes = {
             lms_data: lms_course,
-            lms_id: lms_course._id
+            lms_id: lms_course._id,
+            duration_in_minutes:
           }
           existing_course = find_by(lms_id: lms_course._id, account_id:)
           if existing_course
             existing_course.update!(base_attributes)
           else
-            create(base_attributes.merge(yunoo_title: lms_course.name))
+            create(base_attributes.merge(yunoo_title: lms_course.name, duration_in_minutes:))
           end
         end
       end

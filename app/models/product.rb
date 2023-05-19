@@ -6,7 +6,6 @@
 #  cpf_training_url                 :string
 #  display_image                    :boolean          default(TRUE)
 #  display_price_kind               :string           default("price_without_tax")
-#  duration_in_hours                :integer          default(0)
 #  duration_in_minutes              :integer          default(0)
 #  funding                          :string
 #  learning_item_type               :string
@@ -19,6 +18,7 @@
 #  sessions_selection_mode          :string
 #  stripe_checkout_mode             :string           default("payment")
 #  stripe_payment_mode              :string           default("test")
+#  stripe_price_behavior            :string           default("exclusive")
 #  stripe_product_description       :string
 #  stripe_product_name              :string
 #  user_deactivation_period_in_days :integer
@@ -85,7 +85,6 @@ class Product < ApplicationRecord
 
   validates :price, numericality: { greater_than_or_equal_to: 0 }, if: :purchasable?
   validates :price_without_tax, numericality: { greater_than: 0 }, if: :purchasable?
-  validates_numericality_of :duration_in_hours, greater_than_or_equal_to: 0, allow_blank: true
   validates_numericality_of :duration_in_minutes, greater_than_or_equal_to: 0, less_than_or_equal_to: 60,
                                                   alow_blank: true
 

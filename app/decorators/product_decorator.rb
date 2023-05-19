@@ -54,11 +54,11 @@ class ProductDecorator < Draper::Decorator
   end
 
   def duration?
-    duration_in_hours.positive? || duration_in_minutes.positive?
+    duration_in_minutes.positive?
   end
 
   def present_duration
-    distance_of_time_in_words(duration_in_hours.hours + duration_in_minutes.minutes)
+    distance_of_time_in_words(duration_in_minutes.minutes)
   end
 
   private

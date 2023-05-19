@@ -137,7 +137,6 @@ class ProductDashboard < Administrate::BaseDashboard
       collection: Product.present_stripe_payment_modes
     ),
     order: Field::Number,
-    duration_in_hours: Field::Number,
     duration_in_minutes: Field::Number,
     # user_deactivation_period_in_days: Field::Number,
     created_at: Field::DateTime,
@@ -213,7 +212,6 @@ class ProductDashboard < Administrate::BaseDashboard
     display_price_kind
     publication_status
     ranking_percentage
-    duration_in_hours
     duration_in_minutes
   ].freeze
 
@@ -266,7 +264,6 @@ class ProductDashboard < Administrate::BaseDashboard
     argument_ids
     order
     ranking_percentage
-    duration_in_hours
     duration_in_minutes
   ].freeze
 

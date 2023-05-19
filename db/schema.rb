@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_05_08_144736) do
+ActiveRecord::Schema[7.0].define(version: 2023_05_19_181134) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -561,10 +561,10 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_08_144736) do
     t.string "cpf_training_url"
     t.string "funding"
     t.string "sessions_selection_mode"
-    t.integer "duration_in_hours", default: 0
     t.integer "duration_in_minutes", default: 0
     t.bigint "author_id"
     t.boolean "display_image", default: true
+    t.string "stripe_price_behavior", default: "exclusive"
     t.index ["account_id"], name: "index_products_on_account_id"
     t.index ["author_id"], name: "index_products_on_author_id"
   end
@@ -857,7 +857,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_08_144736) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "duration_in_minutes", default: 0
-    t.integer "duration_in_hours", default: 0
     t.bigint "account_id"
     t.string "lms_id"
     t.index ["account_id"], name: "index_three_sixty_learning_courses_on_account_id"

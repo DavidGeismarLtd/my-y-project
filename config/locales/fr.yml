@@ -371,7 +371,6 @@ fr:
       email: Email
     course:
       duration_in_minutes: Durée en minutes
-      duration_in_hours: Durée en heures
       preview_video_url: Vidéo de preview
       description: Description
       yunoo_title: Titre
@@ -403,7 +402,6 @@ fr:
       yunoo_title: Titre Yunoo
       headline: Accroche
       description: Description
-      duration_in_hours: Durée (en H)
       dpc_number: Numéro DPC
       created_at: Date de création
       updated_at: Date d'édition
@@ -506,7 +504,6 @@ fr:
       image_cover_2x1: "Image de couverture (2x1) (Dimensions recommendées : 1920 x 960)"
       image_cover_3x1: "Image de couverture (3x1) (Dimensions recommendées : 3057 x 1019)"
       image_cover_5x2: "Image de couverture (5x2) (Dimensions recommendées : 1821 x 728)"
-      duration_in_hours: Durée (heures)
       duration_in_minutes: Durée (minutes)
       three_sixty_learning_path_sessions: Sessions de chemin disponible (si mode personnalisable choisi)
       open_for_registrations_session_presenter: Vos clients seront ajoutés à la session

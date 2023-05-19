@@ -290,7 +290,6 @@ de:
       yunoo_title: Yunoo-Titel
       headline: Überschrift
       description: Beschreibung
-      duration_in_hours: Dauer (in Stunden)
       created_at: Hergestellt in
       updated_at: Aktualisiert am
       author_id: Auto
@@ -607,7 +606,6 @@ de:
         yunoo_title: Yunoo-Titel
         headline: Überschrift
         description: Beschreibung
-        duration_in_hours: Dauer (in Stunden)
         created_at: Hergestellt in
         updated_at: Aktualisiert am
         author_id: Autor

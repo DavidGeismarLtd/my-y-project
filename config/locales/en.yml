@@ -337,7 +337,6 @@ en:
       yunoo_title: Yunoo Title
       headline: Headline
       description: Description
-      duration_in_hours: Duration (in hours)
       created_at: Created at
       updated_at: Updated at
       author_id: Author
@@ -391,7 +390,6 @@ en:
       position: Position
     course:
       duration_in_minutes: Duration in minutes
-      duration_in_hours: Duration in hours
       preview_video_url: Preview video
       description: Description
       yunoo_title: Title
@@ -441,7 +439,6 @@ en:
       image_cover_2x1: "Image cover (2x1)  (Recommended dimensions: 1920 x 960)"
       image_cover_3x1: "Image cover (3x1)  (Recommended dimensions: 3057 x 1019)"
       image_cover_5x2: "Image cover (5x2) (Recommended dimensions: 1821 x 728)"
-      duration_in_hours: Duration (hours)
       duration_in_minutes: Duration (minutes)
       groups: Associated groups
       products_sessions: Selectable Sessions (if custom mode selected)
@@ -775,7 +772,7 @@ en:
       account_owner:
         confirm_stripe: "To start selling courses online, you must create your stripe account by clicking this link "
       administrator:
-        content_html: "<p>You were invited to join %{account_name} as an admin.</p><p>As an admin, you can :</p><ul><li>Edit website contents</li><li>Import courses from 360</li><li>Handle product and prices</li><li>And a lot more !</li></ul><p>To start using your account, please accpept this invitation %{accept_invitation_link}.</p>"
+        content_html: "<p>You were invited to join %{account_name} as an admin.</p><p>As an admin, you can :</p><ul><li>Edit website contents</li><li>Import courses from 360</li><li>Handle product and prices</li><li>And a lot more !</li></ul><p>To start using your account, please accept this invitation %{accept_invitation_link}.</p>"
         congrats_html:  "<p>Congratulation for your subscription to Yunoo.</p><p> Your website is accessible at the following url : %{site_url}</p>"
       user:
         content_html: <p>You're invited to create an account on %{account_name} to access your course.</p>
