@@ -1,5 +1,4 @@
 class RegistrationFailureMailer < ApplicationMailer
-  include MailerHelper
   def recap
     @registration = params[:registration]
     @failure_reason = params[:failure_reason]

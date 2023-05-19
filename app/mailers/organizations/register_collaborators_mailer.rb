@@ -1,6 +1,5 @@
 module Organizations
   class RegisterCollaboratorsMailer < ApplicationMailer
-    include MailerHelper
     def recap
       @errors = params[:errors]
       @successes = params[:successes]

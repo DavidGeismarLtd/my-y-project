@@ -1,6 +1,5 @@
 module Organizations
   class ImportCollaboratorsMailer < ApplicationMailer
-    include MailerHelper
     def errors
       @errors = params[:errors]
       @organization_owner = params[:organization_owner]

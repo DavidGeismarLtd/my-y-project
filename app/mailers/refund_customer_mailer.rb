@@ -1,5 +1,4 @@
 class RefundCustomerMailer < ApplicationMailer
-  include MailerHelper
   def recap
     @payment_transaction = params[:refund].payment_transaction
     @customer = params[:refund].user

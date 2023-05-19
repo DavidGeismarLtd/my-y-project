@@ -1,7 +1,6 @@
 module Devise
   class CustomMailer < Mailer
     layout 'mailer'
-    helper MailerHelper
 
     def subject_for(key)
       return super unless %w[invitation_instructions confirmation_instructions].include?(key.to_s)
