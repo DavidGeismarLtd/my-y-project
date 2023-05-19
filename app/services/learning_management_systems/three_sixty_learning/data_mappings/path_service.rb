@@ -14,15 +14,36 @@ module LearningManagementSystems
         # what's the diff between sourceLang and defaultLang?
         def call
           {
-            yunoo_title: lms_path['name'],
-            description: lms_path['description'],
-            # author_id: Author.find_by(email: lms_path['authorId'])&.lms_id,
-            language_id: Language.find_by(code: lms_path['defaultLang'])&.id,
-            skill_ids: lms_path['skillIds'].map { |lms_skill_id| Skill.find_by(lms_id: lms_skill_id)&.id },
-            available_language_ids: lms_path['translationsLangs'].map do |lms_lang_code|
-                                      Language.find_by(code: lms_lang_code)&.id
-                                    end.compact
+            yunoo_title:,
+            description:,
+            language_id:,
+            skill_ids:,
+            available_language_ids:
           }
+        end
+
+        private
+
+        def yunoo_title
+          lms_path['name']
+        end
+
+        def description
+          lms_path['description']
+        end
+
+        def language_id
+          Language.find_by(code: lms_path['defaultLang'])&.id
+        end
+
+        def skill_ids
+          lms_path['skillIds'].map { |lms_skill_id| Skill.find_by(lms_id: lms_skill_id)&.id }
+        end
+
+        def available_language_ids
+          lms_path['translationsLangs'].map do |lms_lang_code|
+            Language.find_by(code: lms_lang_code)&.id
+          end.compact
         end
       end
     end

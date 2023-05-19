@@ -476,3 +476,44 @@ The optional body field is used to provide more detailed information about the c
 The optional footer field is used to reference related issues or pull requests. For example, you might use footer to say "Fixes #123" to indicate that the commit resolves issue number 123.
 
 Conventional commits can be used with a variety of tools, such as commitlint and conventional-changelog, to automatically generate changelogs, automate version bumps, and more. They can also be useful for teams that want to establish a consistent style for writing commit messages and for projects that want to make it easier for contributors to understand the project's history and contribute to it.
+
+
+# Features
+
+## Prefill with data from LMS
+### Description
+Upon selection of a lms_learning_item in the product dashboard, we give the user the option to prefill the product form with data from the LMS.
+For this we operate a mapping between the LMS attributes and our own.
+The mappings are described in `LearningManagementSystems::{LmsName}::DataMappings`class.
+
+### 360Learning
+#### Demo
+
+
+#### Group
+
+##### Prefilled attributes
+    - Name from LMS which fills the Yunoo title
+
+#### Path
+    - **title** from LMS which fills **Yunoo title**
+    - **description** from LMS which fills **Description**
+    - **skillIds** from LMS which fills **Skills**
+    - **translationsLangs** from LMS fills **available_languages**
+
+#### Program
+    - **name** from LMS which fills **Yunoo title**
+    - **description** from LMS which fills **Description**
+    - **skills** from LMS which fills **Skills**
+    - **author** from LMS fills **author**
+
+### RiseUp
+
+#### Group
+
+#### Training
+    - **title** from LMS which fills **Yunoo title**
+    - **description** from LMS which fills **Description**
+    - **skills** from LMS which fills **Skills**
+    - **eduration** from LMS fills **duration_in_minutes**
+    - **categories** from LMS fills **category_ids**

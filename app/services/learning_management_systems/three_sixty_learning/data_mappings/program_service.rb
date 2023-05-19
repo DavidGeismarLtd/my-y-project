@@ -11,11 +11,29 @@ module LearningManagementSystems
 
         def call
           {
-            yunoo_title: lms_program['name'],
-            description: Nokogiri::HTML(lms_program['description']).text,
-            author_id: Author.find_by(email: lms_program['author'])&.id,
-            skill_ids: lms_program['skills'].map { |lms_skill_id| Skill.find_by(lms_id: lms_skill_id)&.id }.compact
+            yunoo_title:,
+            description:,
+            author_id:,
+            skill_ids:
           }
+        end
+
+        private
+
+        def yunoo_title
+          lms_program['name']
+        end
+
+        def description
+          Nokogiri::HTML(lms_program['description']).text
+        end
+
+        def author_id
+          Author.find_by(email: lms_program['author'])&.id
+        end
+
+        def skill_ids
+          lms_program['skills'].map { |lms_skill_id| Skill.find_by(lms_id: lms_skill_id)&.id }.compact
         end
       end
     end
