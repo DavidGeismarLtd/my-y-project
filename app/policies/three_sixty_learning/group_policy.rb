@@ -6,6 +6,10 @@ module ThreeSixtyLearning
       super && is_account_manager?
     end
 
+    def show?
+      super && is_account_manager?
+    end
+
     def update?
       super && is_account_manager?
     end

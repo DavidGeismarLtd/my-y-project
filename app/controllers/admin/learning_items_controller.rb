@@ -22,6 +22,7 @@ module Admin
 
     def data_json
       learning_item = GlobalID::Locator.locate(params[:learning_item_global_id])
+      authorize learning_item, :show?
       render json: data_mapping_for(learning_item)
     end
 

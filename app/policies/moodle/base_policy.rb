@@ -11,7 +11,7 @@ module Moodle
       index?
     ].each do |method|
       define_method(method) do
-        ActsAsTenant.current_tenant.lms_type_moodle?
+        is_account_manager? && ActsAsTenant.current_tenant.lms_type_moodle?
       end
     end
   end

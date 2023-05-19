@@ -11,7 +11,7 @@ module ThreeSixtyLearning
       index?
     ].each do |method|
       define_method(method) do
-        ActsAsTenant.current_tenant.lms_type_three_sixty_learning?
+        is_account_manager? && ActsAsTenant.current_tenant.lms_type_three_sixty_learning?
       end
     end
   end
