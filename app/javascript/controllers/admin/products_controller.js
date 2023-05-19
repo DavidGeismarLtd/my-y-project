@@ -79,20 +79,33 @@ export default class extends Controller {
   prefillInputs(data){
     if (data['yunoo_title']) {
       document.getElementById('product_yunoo_title').value = data['yunoo_title']
+    } else {
+      document.getElementById('product_yunoo_title').value = ""
     }
     if (data['description']) {
       document.getElementById('product_description').value = data['description']
+    } else {
+      document.getElementById('product_description').value = ""
     }
     if (data['author_id']) {
       // selectize the author automatically
       document.getElementById('product_author_id').selectize.setValue(data['author_id'])
+    } else { 
+      // reset the author
+      document.getElementById('product_author_id').selectize.setValue([])
     }
     if (data['skill_ids']){
       // selectize the skills automatically
       document.getElementById('product_skill_ids').selectize.setValue(data['skill_ids'])
+    } else {
+      // reset the skills
+      document.getElementById('product_skill_ids').selectize.setValue([])
     }
     if (data['available_language_ids']) {
       document.getElementById('product_language_ids').selectize.setValue(data['available_language_ids'])
+    } else {
+      // reset the language ids
+      document.getElementById('product_language_ids').selectize.setValue([])
     }
     if (data['language']){
       // should switch language if necessary
@@ -102,6 +115,9 @@ export default class extends Controller {
     }
     if (data['category_ids']){
       document.getElementById('product_category_ids').selectize.setValue(data['category_ids'])
+    } else {
+      // reset the category ids
+      document.getElementById('product_category_ids').selectize.setValue([])
     }
   }
   handleFundingUI(){
