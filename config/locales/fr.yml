@@ -1403,6 +1403,9 @@ fr:
       optional: Optionnel
       max_chars: Max. %{max} caractères
   admin:
+    products:
+      new:
+        prefill_inputs: Voulez-vous préremplir les champs (titre, description, compétences, auteur, catégories) avec les données importées depuis le LMS ?
     payment_transactions:
       regenerate_invoice:
         cta: Regénérer la facture

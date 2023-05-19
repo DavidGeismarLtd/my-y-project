@@ -44,6 +44,7 @@ namespace :admin do
     get :export, on: :collection
     get 'regenerate_invoice', action: :regenerate_invoice
   end
+  post '/learning_items/data-json', to: 'learning_items#data_json', as: :learning_item_data_json
   resources :registrations, except: [:create, :new, :destroy, :update]
   resources :billing_details, except: [:create, :new, :destroy]
   resources :managers
