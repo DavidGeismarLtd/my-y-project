@@ -9,18 +9,46 @@ module LearningManagementSystems
           super()
         end
 
+        # TODO: who is the author of the training?
+        # idUser Id user of the creator of the training.
+        # or creators 	Id user of the creators.
         def call
           {
-            yunoo_title: lms_training['title'],
-            description: Nokogiri::HTML(lms_training['description']).text,
-            author_id: Author.find_by(email: lms_training['author'])&.id,
-            skill_ids: lms_training['skills'].map { |skill| Skill.find_by(lms_id: skill['_id'])&.id },
-            language: lms_training['language'],
-            category_ids: lms_training['categories'].map do |category_id|
-                            Category.find_by(lms_id: category_id)&.id
-                          end.compact,
-            duration_in_minutes: lms_training['eduration']
+            yunoo_title:,
+            description:,
+            skill_ids:,
+            language_id:,
+            category_ids:,
+            duration_in_minutes:
           }
+        end
+
+        private
+
+        def yunoo_title
+          lms_training['title']
+        end
+
+        def duration_in_minutes
+          lms_training['eduration']
+        end
+
+        def category_ids
+          lms_training['categories']&.map do |lms_category_id|
+            Category.find_by(lms_id: lms_category_id)&.id
+          end&.compact
+        end
+
+        def language_id
+          Language.find_by(code: lms_training['language']&.split('-')&.first)&.id
+        end
+
+        def description
+          Nokogiri::HTML(lms_training['description']).text
+        end
+
+        def skill_ids
+          lms_training['skills']&.map { |lms_skill_id| Skill.find_by(lms_id: lms_skill_id)&.id }&.compact
         end
       end
     end
