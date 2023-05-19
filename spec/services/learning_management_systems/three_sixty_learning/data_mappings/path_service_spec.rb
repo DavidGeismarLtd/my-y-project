@@ -1,9 +1,43 @@
-RSpec.describe LearningManagementSystems::ThreeSixtyLearning::DataMappings::ProgramService do
+require 'rails_helper'
+
+RSpec.describe ::LearningManagementSystems::ThreeSixtyLearning::DataMappings::PathService do
   describe '.call' do
     let(:account) { create(:account, :moodle) }
-    let(:program) { create(:program, account:) }
-    it 'returns a hash' do
-      expect(described_class.call(program)).to eq({})
+    let(:path) do
+      create(:path, account:,
+                    lms_data: { name: 'Path 1', description: 'some path', skillIds: [], translationsLangs: [] })
+    end
+    it 'without author, skills, or language ids' do
+      expect(described_class.call(learning_item: path)).to eq({
+                                                                yunoo_title: 'Path 1',
+                                                                description: 'some path',
+                                                                skill_ids: [],
+                                                                available_language_ids: []
+                                                              })
+    end
+
+    context 'with a skill' do
+      let!(:skill) { create(:skill, account:, lms_id: '1234') }
+      let(:program) do
+        create(:program, account:,
+                         lms_data: { name: 'Path 1', desription: 'some program', skillIds: ['1234'], translationsLangs: [] })
+      end
+
+      it 'returns the skill id' do
+        expect(described_class.call(learning_item: program)[:skill_ids]).to eq([skill.id])
+      end
+    end
+
+    context 'with translationLangs' do
+      let!(:language) { create(:language, code: 'fr') }
+      let(:path) do
+        create(:path, account:,
+                      lms_data: { name: 'Path 1', desription: 'some program', translationsLangs: ['fr'], skillIds: [] })
+      end
+
+      it 'returns the language id' do
+        expect(described_class.call(learning_item: path)[:available_language_ids]).to eq([language.id])
+      end
     end
   end
 end

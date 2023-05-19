@@ -9,13 +9,17 @@ module LearningManagementSystems
           super()
         end
 
+        # at the moment three sixty learning path cannot be sink with authors
+        # TODO during sync add fetch author from lms and add column lms_id to author
         def call
           {
             yunoo_title: lms_path['name'],
             description: lms_path['description'],
-            author_id: Author.find_by(email: lms_path['authorId'])&.lms_id,
-            skill_ids: lms_path['skillIds'].map { |skill| Skill.find_by(lms_id: skill._id)&.id },
-            available_language_ids: lms_path['translationsLangs'].map { |lang| Language.find_by(code: lang['code']) }
+            # author_id: Author.find_by(email: lms_path['authorId'])&.lms_id,
+            skill_ids: lms_path['skillIds'].map { |lms_skill_id| Skill.find_by(lms_id: lms_skill_id)&.id },
+            available_language_ids: lms_path['translationsLangs'].map do |lms_lang_code|
+                                      Language.find_by(code: lms_lang_code)&.id
+                                    end.compact
           }
         end
       end

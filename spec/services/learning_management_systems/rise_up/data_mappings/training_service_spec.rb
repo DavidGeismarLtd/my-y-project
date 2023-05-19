@@ -1,3 +1,5 @@
+require 'rails_helper'
+
 RSpec.describe LearningManagementSystems::RiseUp::DataMappings::TrainingService do
   describe '.call' do
     let(:account) { create(:account, :moodle) }
