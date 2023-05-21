@@ -1,4 +1,4 @@
 # frozen_string_literal: true
 
-class TicketPolicy < BaseAccountManagerPolicy
+class TicketPolicy < AdministrationPolicy
 end

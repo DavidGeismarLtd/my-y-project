@@ -489,6 +489,12 @@ The mappings are described in `LearningManagementSystems::{LmsName}::DataMapping
 ### 360Learning
 #### Demo
 
+##### EN
+
+
+##### FR
+https://www.loom.com/share/c6b01fe7c09345ac8c27149716ffbba5?focus_title=1&muted=1&from_recorder=1
+
 
 #### Group
 

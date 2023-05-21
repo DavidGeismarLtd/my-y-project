@@ -1,4 +1,4 @@
 # frozen_string_literal: true
 
-class TestimonialPolicy < BaseAccountManagerPolicy
+class TestimonialPolicy < AdministrationPolicy
 end

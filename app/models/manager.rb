@@ -48,4 +48,10 @@
 #  index_users_on_reset_password_token               (reset_password_token) UNIQUE
 #
 class Manager < User
+  def has_acl_for(requested_resource, action)
+    access_control_list
+      .with_indifferent_access
+      .fetch(requested_resource, nil)
+      .fetch(action, nil)
+  end
 end
