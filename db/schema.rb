@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_05_19_204944) do
+ActiveRecord::Schema[7.0].define(version: 2023_05_21_151039) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -180,6 +180,33 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_19_204944) do
     t.string "invoice_prefix"
     t.integer "current_increment", default: 0
     t.index ["account_id"], name: "index_billing_details_on_account_id"
+  end
+
+  create_table "catalogues", force: :cascade do |t|
+    t.string "name"
+    t.string "slug"
+    t.bigint "account_id", null: false
+    t.bigint "organization_id"
+    t.boolean "public", default: true
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_catalogues_on_account_id"
+    t.index ["organization_id"], name: "index_catalogues_on_organization_id"
+    t.index ["slug", "account_id"], name: "index_catalogues_on_slug_and_account_id", unique: true
+  end
+
+  create_table "catalogues_products", id: false, force: :cascade do |t|
+    t.bigint "catalogue_id"
+    t.bigint "product_id"
+    t.index ["catalogue_id"], name: "index_catalogues_products_on_catalogue_id"
+    t.index ["product_id"], name: "index_catalogues_products_on_product_id"
+  end
+
+  create_table "catalogues_users", id: false, force: :cascade do |t|
+    t.bigint "catalogue_id"
+    t.bigint "user_id"
+    t.index ["catalogue_id"], name: "index_catalogues_users_on_catalogue_id"
+    t.index ["user_id"], name: "index_catalogues_users_on_user_id"
   end
 
   create_table "categories", force: :cascade do |t|
@@ -1083,6 +1110,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_19_204944) do
     t.string "title"
     t.string "stripe_test_id"
     t.string "tax_number"
+    t.jsonb "access_control_list", default: {"page"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "skill"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "author"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "ticket"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "manager"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "product"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "request"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "argument"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "category"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "customer"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "app_style"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "testimonial"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "organization"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "registration"=>{"show"=>true, "index"=>true, "export"=>true}, "subscription"=>{"show"=>true, "index"=>true}, "global_config"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "billing_detail"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "payment_transaction"=>{"edit"=>true, "show"=>true, "export"=>true}, "frequently_asked_question"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "three_sixty_learning/path"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "three_sixty_learning/group"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "three_sixty_learning/course"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "training_budget_transaction"=>{"new"=>true, "show"=>true, "index"=>true, "create"=>true}, "three_sixty_learning/program"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "three_sixty_learning/session"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}}
     t.index ["account_id"], name: "index_users_on_account_id"
     t.index ["email", "account_id"], name: "index_users_on_email_and_account_id", unique: true
     t.index ["invitation_token"], name: "index_users_on_invitation_token", unique: true
@@ -1104,6 +1132,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_19_204944) do
   add_foreign_key "arguments", "accounts"
   add_foreign_key "authors", "accounts"
   add_foreign_key "billing_details", "accounts"
+  add_foreign_key "catalogues", "accounts"
+  add_foreign_key "catalogues", "organizations"
   add_foreign_key "categories", "accounts"
   add_foreign_key "categories_products", "accounts"
   add_foreign_key "categories_products", "categories"

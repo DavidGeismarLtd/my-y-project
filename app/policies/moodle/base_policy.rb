@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Moodle
-  class BasePolicy < ApplicationPolicy
+  class BasePolicy < AdministrationOnlyUpdatablePolicy
     %w[
       new?
       create?
@@ -11,7 +11,7 @@ module Moodle
       index?
     ].each do |method|
       define_method(method) do
-        is_account_manager? && ActsAsTenant.current_tenant.lms_type_moodle?
+        super() && ActsAsTenant.current_tenant.lms_type_moodle?
       end
     end
   end

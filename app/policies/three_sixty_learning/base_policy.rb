@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module ThreeSixtyLearning
-  class BasePolicy < ApplicationPolicy
+  class BasePolicy < AdministrationOnlyUpdatablePolicy
     %w[
       new?
       create?
@@ -11,7 +11,7 @@ module ThreeSixtyLearning
       index?
     ].each do |method|
       define_method(method) do
-        is_account_manager? && ActsAsTenant.current_tenant.lms_type_three_sixty_learning?
+        super() && ActsAsTenant.current_tenant.lms_type_three_sixty_learning?
       end
     end
   end

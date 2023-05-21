@@ -1,4 +1,4 @@
 # frozen_string_literal: true
 
-class GlobalConfigPolicy < AdministrationPolicy
+class GlobalConfigPolicy < AdministrationOnlyUpdatablePolicy
 end

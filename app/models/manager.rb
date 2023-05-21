@@ -5,6 +5,7 @@
 # Table name: users
 #
 #  id                     :bigint           not null, primary key
+#  access_control_list    :jsonb
 #  email                  :string           default(""), not null
 #  encrypted_password     :string           default(""), not null
 #  first_name             :string
@@ -49,9 +50,9 @@
 #
 class Manager < User
   def has_acl_for(requested_resource, action)
-    access_control_list
-      .with_indifferent_access
-      .fetch(requested_resource, nil)
-      .fetch(action, nil)
+    JSON.parse(access_control_list)
+        .with_indifferent_access
+        .fetch(requested_resource, nil)
+        .fetch(action, nil)
   end
 end
