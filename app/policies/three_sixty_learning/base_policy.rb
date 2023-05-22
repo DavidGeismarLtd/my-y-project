@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module ThreeSixtyLearning
-  class BasePolicy < AdministrationOnlyUpdatablePolicy
+  class BasePolicy < AdministrationOnlyUpdatableWithoutAclCheckPolicy
     %w[
       new?
       create?
