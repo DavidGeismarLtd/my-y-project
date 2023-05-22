@@ -1,4 +1,4 @@
-class AccessControlListTemplate
+class AccessControlListTemplates
   def self.account_owner_level
     {
       "three_sixty_learning/path": { edit: true, show: true, update: true, index: true},
