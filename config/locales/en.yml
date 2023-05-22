@@ -426,6 +426,8 @@ en:
       frequently_asked_questions: Frequently asked questions
       rise_up_groups: Associated LMS groups
       three_sixty_learning_groups: Associated LMS groups
+      three_sixty_learning_sessions: Selectable sessions (if custom mode chosen in previous step)
+      three_sixty_learning_path_sessions: Selectable path sessions (if custom mode chosen in previous step)
       group_items: Associated LMS groups
       yunoo_title: Yunoo title
       display_image: Display Image

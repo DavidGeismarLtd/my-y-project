@@ -496,6 +496,8 @@ fr:
       rise_up_session_groups: Groupes de sessions associées
       rise_up_groups: Groupes Associés
       three_sixty_learning_groups: Groupes Associés
+      three_sixty_learning_sessions: Sessions sélectionnables (si mode personnalisable choisi)
+      three_sixty_learning_path_sessions: Sessions de chemin sélectionnables (si mode personnalisable choisi)
       group_items: Groupes Associés
       skills: Compétences
       categories_products: Catégories
@@ -505,7 +507,6 @@ fr:
       image_cover_3x1: "Image de couverture (3x1) (Dimensions recommendées : 3057 x 1019)"
       image_cover_5x2: "Image de couverture (5x2) (Dimensions recommendées : 1821 x 728)"
       duration_in_minutes: Durée (minutes)
-      three_sixty_learning_path_sessions: Sessions de chemin disponible (si mode personnalisable choisi)
       open_for_registrations_session_presenter: Vos clients seront ajoutés à la session
       sessions_selection_mode: Mode de sélection des sessions à afficher
       products_sessions: Sessions à afficher (si mode personnalisable choisi)
