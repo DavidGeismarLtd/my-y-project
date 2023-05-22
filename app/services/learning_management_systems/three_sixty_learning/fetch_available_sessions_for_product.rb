@@ -17,8 +17,10 @@ module LearningManagementSystems
           learning_item.sessions.future_start_date.order_by_start_date_asc.available_seats
         when 'custom'
           product.sessions.order_by_start_date_asc.available_seats
-        else
+        when 'display_sessions_with_future_end_date'
           learning_item.sessions.future_end_date.order_by_start_date_asc.available_seats
+        when 'display_sessions_with_future_start_date'
+          learning_item.sessions.future_start_date.order_by_start_date_asc.available_seats
         end
       end
     end
