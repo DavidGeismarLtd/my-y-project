@@ -20,7 +20,7 @@ describe SingleSignOn::BuildRedirectUrlService do
   end
 
   context 'with account three_sixty learning' do
-    let(:learning_item) { create(:session, account:) }
+    let(:learning_item) { create(:three_sixty_learning_session, account:) }
     let(:lms_type) { 'three_sixty_learning' }
 
     it 'calls the threes sixty learning service' do

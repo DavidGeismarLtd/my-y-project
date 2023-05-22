@@ -12,7 +12,7 @@ RSpec.describe 'Visit product page', type: :feature do
   context 'when I visit a published product with a program with upcoming sessions' do
     let(:program) do
       create(
-        :program,
+        :three_sixty_learning_program,
         :with_future_start_date_sessions,
         account:
       )
@@ -54,7 +54,7 @@ RSpec.describe 'Visit product page', type: :feature do
   context 'when I visit a draft product' do
     let(:program) do
       create(
-        :program,
+        :three_sixty_learning_program,
         account:
       )
     end
@@ -79,7 +79,7 @@ RSpec.describe 'Visit product page', type: :feature do
   context 'when I visit a product with a program with no upcoming sessions' do
     let(:program) do
       create(
-        :program,
+        :three_sixty_learning_program,
         account:
       )
     end

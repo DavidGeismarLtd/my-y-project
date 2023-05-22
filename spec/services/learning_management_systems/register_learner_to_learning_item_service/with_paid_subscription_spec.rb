@@ -5,7 +5,7 @@ RSpec.describe LearningManagementSystems::RegisterLearnerToLearningItemService d
   include_context 'lms_item_registration_shared_context'
   describe '.call' do
     context 'with paid subscription' do
-      let(:learning_item) { create(:group, account:) }
+      let(:learning_item) { create(:three_sixty_learning_group, account:) }
       let(:payment_transaction) do
         create(
           :payment_transaction,

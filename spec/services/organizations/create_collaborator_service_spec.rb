@@ -91,10 +91,10 @@ RSpec.describe Organizations::CreateCollaboratorService do
         end
 
         context 'when organization is linked to a group' do
-          let(:group) { create(:group, account:) }
+          let(:group) { create(:three_sixty_learning_group, account:) }
           let!(:organization_group) do
             create(
-              :group_item,
+              :three_sixty_learning_group_item,
               item: organization,
               account:,
               group:
@@ -112,7 +112,9 @@ RSpec.describe Organizations::CreateCollaboratorService do
         end
 
         context 'when authorized params include group_id' do
-          let(:group) { create(:group, account:, lms_id: 'random-id', lms_data: { _id: 'random_id' }) }
+          let(:group) do
+            create(:three_sixty_learning_group, account:, lms_id: 'random-id', lms_data: { _id: 'random_id' })
+          end
           let(:raw_data) do
             {
               email: 'dageismar@gmail.com',
@@ -134,11 +136,12 @@ RSpec.describe Organizations::CreateCollaboratorService do
 
         context 'when authorized params include group_id and organization has group' do
           let(:authorized_param_group) do
-            create(:group, account:, lms_id: 'authorize-param-group-id', lms_data: { _id: 'authorize-param-group-id' })
+            create(:three_sixty_learning_group, account:, lms_id: 'authorize-param-group-id',
+                                                lms_data: { _id: 'authorize-param-group-id' })
           end
           let!(:organization_group) do
             create(
-              :group,
+              :three_sixty_learning_group,
               account:,
               lms_id: 'organization-group-id',
               lms_data: { _id: 'organization-group-id' }
@@ -146,7 +149,7 @@ RSpec.describe Organizations::CreateCollaboratorService do
           end
           let!(:group_item) do
             create(
-              :group_item,
+              :three_sixty_learning_group_item,
               item: organization,
               account:,
               group: organization_group

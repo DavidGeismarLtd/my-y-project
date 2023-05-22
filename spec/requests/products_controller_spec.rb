@@ -56,7 +56,7 @@ RSpec.describe ProductsController, type: :request do
     context 'when product learning_item has available sessions' do
       let(:learning_item) do
         create(
-          :program,
+          :three_sixty_learning_program,
           :with_future_start_date_sessions,
           account:,
           author:
@@ -73,7 +73,7 @@ RSpec.describe ProductsController, type: :request do
     end
     context 'when product learning_item is a group' do
       let(:learning_item) do
-        create(:group, account:)
+        create(:three_sixty_learning_group, account:)
       end
       it 'doesnt launch the Sessions::UpdateSessionsAvailabilityJob' do
         expect(Sessions::UpdateSessionsAvailabilityJob).not_to receive(:perform_later)

@@ -15,7 +15,7 @@ RSpec.describe IndividualLearners::CreateAndRegisterLearnerToLearningItemsServic
   end
   let(:program) do
     create(
-      :program,
+      :three_sixty_learning_program,
       :with_future_start_date_sessions,
       account:
     )

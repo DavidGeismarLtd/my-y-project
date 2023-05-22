@@ -3,7 +3,7 @@ RSpec.shared_context 'register_collaborator_to_learning_item_context', shared_co
   let(:organization) { create(:organization, account:) }
   let(:collaborator) { create(:collaborator, account:) }
   let(:product) { create(:product, account:) }
-  let(:program) { create(:program, account:) }
+  let(:program) { create(:three_sixty_learning_program, account:) }
 
   subject do
     Organizations::RegisterCollaboratorToLearningItemService.call(

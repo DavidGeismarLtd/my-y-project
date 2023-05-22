@@ -21,7 +21,7 @@ RSpec.describe CategoriesController, type: :request do
 
   let(:learning_item) do
     create(
-      :program,
+      :three_sixty_learning_program,
       account:,
       author:
     )

@@ -70,8 +70,6 @@ class User < ApplicationRecord
   has_many :import_jobs, dependent: :destroy
   has_many :tickets, dependent: :destroy
 
-  # validations
-  validate :validate_access_control
   # scopes
   scope :with_registration_to_learning_item, lambda { |learning_item|
     joins(:registrations)
@@ -148,43 +146,5 @@ class User < ApplicationRecord
     return false if skip_password_validation
 
     super
-  end
-
-  def validate_access_control
-    hash_access_control_list = JSON.parse(access_control_list)
-    unless hash_access_control_list.is_a?(Hash)
-      errors.add(:access_control_list, 'must be a hash')
-      return
-    end
-
-    ::AccessControlListTemplates.account_owner_level.each do |key, value_hash|
-      unless hash_access_control_list.key?(key.to_s)
-        errors.add(:access_control_list, "must have key '#{key}'")
-        return
-      end
-      value_hash.each do |inner_key, _|
-        unless hash_access_control_list[key.to_s].key?(inner_key.to_s)
-          errors.add(:access_control_list, "must have key '#{inner_key}' under '#{key}'")
-          next
-        end
-
-        unless [true, false].include?(hash_access_control_list[key.to_s][inner_key.to_s])
-          errors.add(:access_control_list, "value for '#{inner_key}' under '#{key}' must be true or false")
-        end
-      end
-      hash_access_control_list.each do |key, value_hash|
-        unless ::AccessControlListTemplates.account_owner_level.key?(key.to_sym)
-          errors.add(:access_control_policy, "has extra key '#{key}'")
-          return
-        end
-        # Check for extra keys within each model's hash
-        value_hash.each do |inner_key, _|
-          unless ::AccessControlListTemplates.account_owner_level[key.to_sym].key?(inner_key.to_sym)
-            errors.add(:access_control_policy, "has extra key '#{inner_key}' under '#{key}'")
-            return
-          end
-        end
-      end
-    end
   end
 end

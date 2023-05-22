@@ -11,7 +11,7 @@ RSpec.describe Organizations::FetchConsiderationForOperationService do
     )
   end
   let(:collaborator) { create(:collaborator, account:) }
-  let(:program) { create(:program, account:) }
+  let(:program) { create(:three_sixty_learning_program, account:) }
 
   subject do
     Organizations::FetchConsiderationForOperationService.call(

@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Moodle
-  class BasePolicy < AdministrationOnlyUpdatableWithoutAclCheckPolicy
+  class BasePolicy < AdministrationOnlyUpdatablePolicy
     %w[
       new?
       create?

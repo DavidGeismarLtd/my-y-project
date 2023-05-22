@@ -1,6 +1,11 @@
 class AccessControlListTemplates
   def self.account_owner_level
     {
+      "three_sixty_learning/path": { edit: true, show: true, update: true, index: true},
+      "three_sixty_learning/group":{ edit: true, show: true, update: true, index: true},
+      "three_sixty_learning/course":{ edit: true, show: true, update: true, index: true},
+      "three_sixty_learning/program": { edit: true, show: true, update: true, index: true},
+      "three_sixty_learning/session":{ edit: true, show: true, update: true, index: true},
       page:{ edit: true, show: true, update: true, index: true},
       subscription: {index: true, show: true},
       skill: { new: true, create: true, destroy: true, edit: true, update: true, show: true, index: true },

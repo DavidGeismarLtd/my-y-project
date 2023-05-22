@@ -8,7 +8,7 @@ RSpec.shared_context 'stripe_create_checkout_session_service_context', shared_co
   let(:user_type) { :customer }
   let(:user) { create(:user, user_type, lms_id: 'some_random_id', account:) }
   let(:locale) { :en }
-  let(:program) { create(:program, account:, author:) }
+  let(:program) { create(:three_sixty_learning_program, account:, author:) }
   let(:product) do
     create(
       :product,

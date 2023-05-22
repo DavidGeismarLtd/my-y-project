@@ -10,7 +10,7 @@ RSpec.describe SessionHasAvailableSeatsService do
     end
     context 'learning_item is a group' do
       let(:learning_item) do
-        create(:group, account:)
+        create(:three_sixty_learning_group, account:)
       end
       it 'returns true' do
         expect(subject).to eq(true)
@@ -22,10 +22,10 @@ RSpec.describe SessionHasAvailableSeatsService do
         create(:author, account:)
       end
       let(:program) do
-        create(:program, account:, author:)
+        create(:three_sixty_learning_program, account:, author:)
       end
       let(:learning_item) do
-        create(:session, account:, program:)
+        create(:three_sixty_learning_session, account:, program:)
       end
       context 'session is not full' do
         before do

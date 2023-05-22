@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 FactoryBot.define do
-  factory :path, class: ThreeSixtyLearning::Path do
+  factory :three_sixty_learning_path, class: ThreeSixtyLearning::Path do
     transient do
       account nil
     end
@@ -45,7 +45,7 @@ FactoryBot.define do
     trait :with_future_start_date_sessions do
       after(:create) do |path|
         create(
-          :path_session,
+          :three_sixty_learning_path_session,
           account: path.account,
           path:,
           lms_data: {
@@ -54,7 +54,7 @@ FactoryBot.define do
           }
         )
         create(
-          :path_session,
+          :three_sixty_learning_path_session,
           account: path.account,
           path:,
           lms_data: {

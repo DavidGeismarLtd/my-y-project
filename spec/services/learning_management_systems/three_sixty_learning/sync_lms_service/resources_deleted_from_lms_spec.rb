@@ -7,7 +7,7 @@ describe SyncLmsService do
   context 'resources deleted from LMS' do
     before do
       create(
-        :group,
+        :three_sixty_learning_group,
         account:,
         lms_id: '5f760c123b0aa8974e155335',
         lms_data: {
@@ -16,7 +16,7 @@ describe SyncLmsService do
         }
       )
       create(
-        :program,
+        :three_sixty_learning_program,
         account:,
         lms_id: '5f760c123b0aa8974e155335',
         lms_data: {
@@ -33,15 +33,12 @@ describe SyncLmsService do
           name: 'some skill'
         }
       )
-      create(
-        :course,
-        account:,
-        lms_id: '5f760c123b0aa8974e155335',
-        lms_data: {
-          _id: '5f58f89755fcd368997fbcf9',
-          name: 'some skill'
-        }
-      )
+      create(:three_sixty_learning_course, account:,
+                                           lms_id: '5f760c123b0aa8974e155335',
+                                           lms_data: {
+                                             _id: '5f58f89755fcd368997fbcf9',
+                                             name: 'some skill'
+                                           })
       setup_lms_calls_mocks
     end
     context 'resources were deleted from LMS but still exist in database' do
@@ -78,7 +75,7 @@ describe SyncLmsService do
     context 'with some resources deleted from LMS but some still there' do
       before do
         create(
-          :group,
+          :three_sixty_learning_group,
           account:,
           lms_id: '5f7c123b0aa8974e155335',
           lms_data: {
@@ -87,7 +84,7 @@ describe SyncLmsService do
           }
         )
         create(
-          :program,
+          :three_sixty_learning_program,
           account:,
           lms_id: '5f76023b0aa8974e155335',
           lms_data: {
@@ -105,16 +102,13 @@ describe SyncLmsService do
             name: 'some ill'
           }
         )
-        create(
-          :course,
-          account:,
-          lms_id: '5f760c120aa8974e155335',
+        create(:three_sixty_learning_course, account:,
+                                             lms_id: '5f760c120aa8974e155335',
 
-          lms_data: {
-            _id: '5f58f895fcd368997fbcf9',
-            name: 'some course'
-          }
-        )
+                                             lms_data: {
+                                               _id: '5f58f895fcd368997fbcf9',
+                                               name: 'some course'
+                                             })
       end
       it 'removes the program archived on LMS in the current db' do
         expect { described_class.call(account.id) }.to change {

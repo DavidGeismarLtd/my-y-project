@@ -14,7 +14,7 @@ describe SyncLmsService do
     context 'program' do
       let(:resource) do
         create(
-          :program,
+          :three_sixty_learning_program,
           account:,
           lms_id: '5f58f89755fcd368997fbcf9',
           lms_data: {

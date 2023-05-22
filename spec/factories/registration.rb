@@ -7,7 +7,7 @@ FactoryBot.define do
     trait :open do
       after(:build) do |registration|
         registration.session = create(
-          :session,
+          :three_sixty_learning_session,
           :open_for_registrations
         )
       end

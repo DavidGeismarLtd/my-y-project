@@ -3,7 +3,7 @@ require 'rails_helper'
 RSpec.describe User, type: :model do
   describe 'validations' do
     let(:account) { create(:account) }
-    subject(:user) { build(:user, account:, access_control_list:) }
+    subject(:user) { build(:user, :manager, account:, access_control_list:) }
 
     let(:valid_access_control_list) do
       # Provide a valid access control list here
