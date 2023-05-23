@@ -422,6 +422,9 @@ en:
       user: Buyer
       registrations: Registrations
       access_histories: Access histories
+    manager:
+      email: Email
+      access_control_list: Permissions
     product:
       frequently_asked_questions: Frequently asked questions
       rise_up_groups: Associated LMS groups
