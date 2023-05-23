@@ -1,4 +1,4 @@
 # frozen_string_literal: true
 
-class EditableFieldPolicy < AdministrationOnlyUpdatablePolicy
+class EditableFieldPolicy < AdministrationOnlyUpdatableWithoutAclCheckPolicy
 end

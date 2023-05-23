@@ -15,6 +15,9 @@ module Admin
     #   authorize(current_tenant)
     #   super
     # end
+    def show_search_bar?
+      false
+    end
 
     # Override this method to specify custom lookup behavior.
     # This will be used to set the resource for the `show`, `edit`, and `update`

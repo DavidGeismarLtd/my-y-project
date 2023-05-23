@@ -488,7 +488,6 @@ The mappings are described in `LearningManagementSystems::{LmsName}::DataMapping
 
 ### 360Learning
 #### Demo
-
 ##### EN
 
 
@@ -525,6 +524,11 @@ https://www.loom.com/share/c6b01fe7c09345ac8c27149716ffbba5?focus_title=1&muted=
     - **categories** from LMS fills **category_ids**
 
 ## Access Control List
+
+### Demo
+#### FR
+https://www.loom.com/share/b02e08006d3d42eb86c7b08d104ae5da
+
 
 ## AccountOwner
 They have access to everything within their account
