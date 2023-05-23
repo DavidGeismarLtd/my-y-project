@@ -1,8 +1,10 @@
 # frozen_string_literal: true
 
 # will se later
-class CollaboratorPolicy < EnterpriseFeaturesPolicy
+class CollaboratorPolicy < ApplicationPolicy
   def create?
-    super() && (@user.admin? || @user.organization_owner?)
+    return false unless enterprise_features_activated_for_tenant
+
+    user_admin_with_access_or_owns_organization?(:administrate)
   end
 end

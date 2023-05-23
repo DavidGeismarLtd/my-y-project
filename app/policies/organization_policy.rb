@@ -1,65 +1,104 @@
 # frozen_string_literal: true
 
-class OrganizationPolicy < EnterpriseFeaturesPolicy
+class OrganizationPolicy < ApplicationPolicy
   def new?
-    (super() && @user.nil?) ||
-      (super() && @user.admin?)
+    return false unless enterprise_features_activated_for_tenant
+
+    return true if @user.nil?
+
+    current_account_owner_or_manager_has_access_to?(:new)
+  end
+
+  def administer?
+    return false unless enterprise_features_activated_for_tenant
+
+    current_account_owner_or_manager_has_access_to?(:administer)
   end
 
   def create?
-    true
+    return false unless enterprise_features_activated_for_tenant
+
+    return true if @user.nil?
+
+    current_account_owner_or_manager_has_access_to?(:create)
+  end
+
+  def edit?
+    return false unless enterprise_features_activated_for_tenant
+
+    current_account_owner_or_manager_has_access_to?(:create)
   end
 
   def destroy?
-    is_account_manager? || is_super_admin?
+    return false unless enterprise_features_activated_for_tenant
+
+    user_admin_with_access_or_owns_organization?(:destroy)
   end
 
   def update?
-    super() || @user.admin?
+    return false unless enterprise_features_activated_for_tenant
+
+    user_admin_with_access_or_owns_organization?(:update)
   end
 
   def index?
-    super() && @user.admin?
+    return false unless enterprise_features_activated_for_tenant
+
+    current_account_owner_or_manager_has_access_to?(:index)
   end
 
   def registrations_for_learning_item?
-    user_admin_or_owns_organization?
+    return false unless enterprise_features_activated_for_tenant
+
+    user_admin_with_access_or_owns_organization?(:administrate)
   end
 
   def sessionable_sessions_details?
-    user_admin_or_owns_organization?
+    return false unless enterprise_features_activated_for_tenant
+
+    user_admin_with_access_or_owns_organization?(:administrate)
   end
 
   def validate_assignations?
-    user_admin_or_owns_organization?
+    return false unless enterprise_features_activated_for_tenant
+
+    user_admin_with_access_or_owns_organization?(:administrate)
   end
 
   def registrations_for_user?
-    user_admin_or_owns_organization?
+    return false unless enterprise_features_activated_for_tenant
+
+    user_admin_with_access_or_owns_organization?(:administrate)
   end
 
   def select_learning_items?
-    user_admin_or_owns_organization?
+    return false unless enterprise_features_activated_for_tenant
+
+    user_admin_with_access_or_owns_organization?(:administrate)
   end
 
   def show?
-    super() && user_admin_or_owns_organization?
+    return false unless enterprise_features_activated_for_tenant
+
+    user_admin_with_access_or_owns_organization?(:show)
   end
 
   def upload_list?
-    enterprise_features_activated_for_tenant && user_admin_or_owns_organization?
+    return false unless enterprise_features_activated_for_tenant
+
+    user_admin_with_access_or_owns_organization?(:administrate)
   end
 
   def add_budget?
-    enterprise_features_activated_for_tenant && user_admin_or_owns_organization?
+    return false unless enterprise_features_activated_for_tenant
+
+    user_admin_with_access_or_owns_organization?(:administrate)
   end
 
   def register_to_learning_item?
-    enterprise_features_activated_for_tenant && user_admin_or_owns_organization?
-  end
+    return false unless enterprise_features_activated_for_tenant
 
-  def register_to_learning_items?
-    enterprise_features_activated_for_tenant && user_admin_or_owns_organization?
+    user_admin_with_access_or_owns_organization?(:administrate)
   end
 
   class Scope < OrganizationPolicy

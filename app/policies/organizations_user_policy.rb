@@ -1,14 +1,9 @@
 # frozen_string_literal: true
 
-class OrganizationsUserPolicy < EnterpriseFeaturesPolicy
+class OrganizationsUserPolicy < ApplicationPolicy
   def destroy?
-    enterprise_features_activated_for_tenant &&
-      user_admin_or_owns_organization?
-  end
+    return false unless enterprise_features_activated_for_tenant
 
-  def user_admin_or_owns_organization?
-    (@user.admin? ||
-      (@user.organization_owner? && @user.organization == record.organization)
-    )
+    user_admin_with_access_or_owns_organization?(:administrate)
   end
 end

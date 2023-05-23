@@ -73,7 +73,7 @@ to display a collection of resources in an HTML table.
             <% end -%>
           </td>
         <% end %>
-        <% if collection_presenter.resource_name == 'organization' %>
+        <% if collection_presenter.resource_name == 'organization' && authorized_action?(resource, :administer) %>
           <td>
             <%= link_to t("admin.actions.administer"), organization_path(resource) %>
           </td>

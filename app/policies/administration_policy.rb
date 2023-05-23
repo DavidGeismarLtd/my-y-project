@@ -11,13 +11,7 @@ class AdministrationPolicy < ApplicationPolicy
     define_method("#{method}?") do
       return true if current_account_owner?
 
-      current_account_owner_or_manager? && user.has_acl_for(requested_resource, method)
+      current_account_owner_or_manager_has_access_to?(method)
     end
-  end
-
-  private
-
-  def requested_resource
-    self.class.to_s.underscore.gsub('_policy', '')
   end
 end

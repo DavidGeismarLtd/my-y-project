@@ -13,7 +13,7 @@ class AccessControlListTemplates
       customer: { edit: true, show: true, update: true, index: true},
       app_style: { edit: true, show: true, update: true, index: true},
       testimonial: { new: true, create: true, destroy: true, edit: true, update: true, show: true, index: true },
-      organization: { new: true, create: true, destroy: true, edit: true, update: true, show: true, index: true },
+      organization: { new: true, create: true, destroy: true, edit: true, update: true, show: true, index: true, administer: true },
       registration: { show: true, index: true, export: true },
       global_config: { edit: true, show: true, update: true, index: true },
       billing_detail: { edit: true, show: true, update: true, index: true },

@@ -533,5 +533,7 @@ They have access to everything within their account
 Their Access is controlled via the access_control_list jsonb field
 
 ## Customers
+No impact
 
 ## Collaborators
+No impact

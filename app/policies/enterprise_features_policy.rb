@@ -2,33 +2,9 @@
 
 # To check
 class EnterpriseFeaturesPolicy < ApplicationPolicy
-  def new?
-    enterprise_features_activated_for_tenant
-  end
-
-  def create?
-    enterprise_features_activated_for_tenant
-  end
-
-  def edit?
-    enterprise_features_activated_for_tenant
-  end
-
-  def index?
-    enterprise_features_activated_for_tenant
-  end
-
-  def show?
-    enterprise_features_activated_for_tenant
-  end
-
-  def enterprise_features_activated_for_tenant
-    ActsAsTenant.current_tenant.has_enterprise_features
-  end
-
-  def user_admin_or_owns_organization?
-    (@user.admin? ||
-      (@user.organization_owner? && @user.organization == record)
-    )
+  %i[new create edit show update destroy index export].each do |method|
+    define_method("#{method}?") do
+      return false unless enterprise_features_activated_for_tenant
+    end
   end
 end
