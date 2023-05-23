@@ -11,11 +11,11 @@ describe SingleSignOn::ThreeSixtyLearning::BuildRedirectUrlService do
     )
   end
 
-  let(:program) { create(:program, account:) }
+  let(:program) { create(:three_sixty_learning_program, account:) }
 
-  let(:path) { create(:path, account:) }
+  let(:path) { create(:three_sixty_learning_path, account:) }
   let(:user) { create(:user, account:) }
-  let(:learning_item) { create(:session, account:, program:) }
+  let(:learning_item) { create(:three_sixty_learning_session, account:, program:) }
 
   subject do
     described_class.call(user:, learning_item:)
@@ -39,14 +39,14 @@ describe SingleSignOn::ThreeSixtyLearning::BuildRedirectUrlService do
     end
   end
   context 'when learning item is a group' do
-    let(:learning_item) { create(:group, account:) }
+    let(:learning_item) { create(:three_sixty_learning_group, account:) }
 
     it 'returns the right url' do
       expect(subject).to match('group')
     end
   end
   context 'when learning item is a path session' do
-    let(:learning_item) { create(:path_session, account:, path:) }
+    let(:learning_item) { create(:three_sixty_learning_path_session, account:, path:) }
 
     it 'returns the right url' do
       expect(subject).to match('paths')
@@ -54,7 +54,7 @@ describe SingleSignOn::ThreeSixtyLearning::BuildRedirectUrlService do
   end
 
   context 'when learning item is something else' do
-    let(:learning_item) { create(:program, account:) }
+    let(:learning_item) { create(:three_sixty_learning_program, account:) }
 
     it 'returns the right url' do
       expect(subject).to match('learningItems')

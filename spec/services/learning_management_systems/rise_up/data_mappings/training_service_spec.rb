@@ -5,7 +5,7 @@ RSpec.describe LearningManagementSystems::RiseUp::DataMappings::TrainingService 
     let(:account) { create(:account, :moodle) }
     let(:rise_up_training) do
       create(:rise_up_training, account:,
-                                lms_data: { title: 'Some training', description: 'Some description', eduration: 100, skills: [], categories: [] })
+                                lms_data: { title: 'Some training', description: 'Some description', eduduration: 100, skills: [], categories: [] })
     end
     it 'returns a hash with base info' do
       expect(described_class.call(learning_item: rise_up_training)).to eq({
@@ -22,7 +22,7 @@ RSpec.describe LearningManagementSystems::RiseUp::DataMappings::TrainingService 
       let(:author) { create(:author, account:, email: 'random@author.com') }
       let(:rise_up_training) do
         create(:rise_up_training, account:,
-                                  lms_data: { title: 'Some training', description: 'Some description', eduration: 100, skills: [], categories: [] })
+                                  lms_data: { title: 'Some training', description: 'Some description', eduduration: 100, skills: [], categories: [] })
       end
       it 'returns a hash with author_id' do
         expect(described_class.call(learning_item: rise_up_training)).to eq({
@@ -40,7 +40,7 @@ RSpec.describe LearningManagementSystems::RiseUp::DataMappings::TrainingService 
       let(:skill) { create(:skill, account:, lms_id: 'some_skill_id') }
       let(:rise_up_training) do
         create(:rise_up_training, account:,
-                                  lms_data: { title: 'Some training', description: 'Some description', eduration: 100, skills: [skill.lms_id], categories: [] })
+                                  lms_data: { title: 'Some training', description: 'Some description', eduduration: 100, skills: [skill.lms_id], categories: [] })
       end
       it 'returns a hash with skill_ids' do
         expect(described_class.call(learning_item: rise_up_training)).to eq({
@@ -59,7 +59,7 @@ RSpec.describe LearningManagementSystems::RiseUp::DataMappings::TrainingService 
       let(:language) { create(:language, code: 'en') }
       let(:rise_up_training) do
         create(:rise_up_training, account:,
-                                  lms_data: { title: 'Some training', description: 'Some description', eduration: 100, language: language.code, skills: [], categories: [] })
+                                  lms_data: { title: 'Some training', description: 'Some description', eduduration: 100, language: language.code, skills: [], categories: [] })
       end
       it 'returns a hash with language_id' do
         expect(described_class.call(learning_item: rise_up_training)).to eq({
@@ -77,7 +77,7 @@ RSpec.describe LearningManagementSystems::RiseUp::DataMappings::TrainingService 
       let(:category) { create(:category, account:, lms_id: 'some_category_id') }
       let(:rise_up_training) do
         create(:rise_up_training, account:,
-                                  lms_data: { title: 'Some training', description: 'Some description', eduration: 100, categories: [category.lms_id], skills: [] })
+                                  lms_data: { title: 'Some training', description: 'Some description', eduduration: 100, categories: [category.lms_id], skills: [] })
       end
       it 'returns a hash with category_ids' do
         expect(described_class.call(learning_item: rise_up_training)).to eq({

@@ -1,4 +1,4 @@
 # frozen_string_literal: true
 
-class ArgumentPolicy < BaseAccountManagerPolicy
+class ArgumentPolicy < AdministrationPolicy
 end

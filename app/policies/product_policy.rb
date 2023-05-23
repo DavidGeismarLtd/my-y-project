@@ -1,4 +1,4 @@
 # frozen_string_literal: true
 
-class ProductPolicy < BaseAccountManagerPolicy
+class ProductPolicy < AdministrationPolicy
 end

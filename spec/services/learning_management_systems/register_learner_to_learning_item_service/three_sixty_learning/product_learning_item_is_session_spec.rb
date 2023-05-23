@@ -6,8 +6,8 @@ RSpec.describe LearningManagementSystems::RegisterLearnerToLearningItemService d
   describe '.call' do
     context 'learning_item is a session' do
       let(:author) { create(:author, account:) }
-      let(:program) { create(:program, author:, account:) }
-      let(:learning_item) { create(:session, account:, program:) }
+      let(:program) { create(:three_sixty_learning_program, author:, account:) }
+      let(:learning_item) { create(:three_sixty_learning_session, account:, program:) }
       context 'session has availabilities' do
         before do
           allow_any_instance_of(ThreeSixtyLearning::Session).to receive(:fully_booked_on_lms?).and_return(false)

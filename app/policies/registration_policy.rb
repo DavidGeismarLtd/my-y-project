@@ -2,10 +2,10 @@
 
 class RegistrationPolicy < ApplicationPolicy
   def registration_details?
-    true
+    @user.organization.id == record.organization.id
   end
 
   def export?
-    is_account_manager? || is_super_admin?
+    is_current_account_owner_or_manager?
   end
 end

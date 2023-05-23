@@ -62,7 +62,7 @@ RSpec.describe ThreeSixtyLearning::Program, type: :model do
     context('with existing program') do
       let!(:existing_program) do
         create(
-          :program,
+          :three_sixty_learning_program,
           account:,
           lms_data: {
             '_id' => '5f58f89755fcd368997fbcf9'

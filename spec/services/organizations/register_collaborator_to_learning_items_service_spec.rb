@@ -7,8 +7,8 @@ RSpec.describe Organizations::RegisterCollaboratorToLearningItemsService do
   let(:collaborator) { create(:collaborator, account:) }
   let(:product1) { create(:product, account:) }
   let(:product2) { create(:product, account:) }
-  let(:program1) { create(:program, account:) }
-  let(:program2) { create(:program, account:) }
+  let(:program1) { create(:three_sixty_learning_program, account:) }
+  let(:program2) { create(:three_sixty_learning_program, account:) }
   let(:learning_item_global_product_ids) do
     [
       "#{program1.to_global_id}-#{product1.id}"

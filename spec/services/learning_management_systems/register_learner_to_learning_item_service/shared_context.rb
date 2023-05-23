@@ -10,14 +10,14 @@ RSpec.shared_context 'lms_item_registration_shared_context', shared_context: :me
   let(:stripe_event) { create(:stripe_event, account:) }
   let(:user_locale) { :en }
   let(:payment_transaction) { nil }
-  let(:program) { create(:program, account:) }
+  let(:program) { create(:three_sixty_learning_program, account:) }
   let(:subscription) { nil }
   subject do
     LearningManagementSystems::RegisterLearnerToLearningItemService.call(
       learner:,
       learning_item:,
       payment_transaction:,
-      product:, 
+      product:,
       subscription:
     )
   end

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_05_19_204944) do
+ActiveRecord::Schema[7.0].define(version: 2023_05_21_151039) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -566,7 +566,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_19_204944) do
     t.integer "duration_in_minutes", default: 0
     t.bigint "author_id"
     t.boolean "display_image", default: true
-    t.string "stripe_price_behavior", default: "exclusive"
     t.index ["account_id"], name: "index_products_on_account_id"
     t.index ["author_id"], name: "index_products_on_author_id"
   end
@@ -854,26 +853,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_19_204944) do
     t.index ["account_id"], name: "index_testimonials_on_account_id"
   end
 
-  create_table "three_sixty_learning_assessments", force: :cascade do |t|
-    t.bigint "account_id", null: false
-    t.string "title", null: false
-    t.string "lms_id", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["account_id"], name: "index_three_sixty_learning_assessments_on_account_id"
-    t.index ["lms_id", "account_id"], name: "index_three_sixty_learning_assessments_on_lms_id_and_account_id", unique: true
-  end
-
-  create_table "three_sixty_learning_classrooms", force: :cascade do |t|
-    t.bigint "account_id", null: false
-    t.string "title", null: false
-    t.string "lms_id", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["account_id"], name: "index_three_sixty_learning_classrooms_on_account_id"
-    t.index ["lms_id", "account_id"], name: "index_three_sixty_learning_classrooms_on_lms_id_and_account_id", unique: true
-  end
-
   create_table "three_sixty_learning_courses", force: :cascade do |t|
     t.jsonb "lms_data", default: "{}", null: false
     t.datetime "created_at", null: false
@@ -1008,16 +987,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_19_204944) do
     t.index ["program_id"], name: "index_three_sixty_learning_sessions_on_program_id"
   end
 
-  create_table "three_sixty_learning_steps", force: :cascade do |t|
-    t.bigint "path_id"
-    t.string "stepable_type"
-    t.bigint "stepable_id"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["path_id"], name: "index_tsls_on_path_id"
-    t.index ["stepable_type", "stepable_id"], name: "index_three_sixty_learning_steps_on_stepable"
-  end
-
   create_table "tickets", force: :cascade do |t|
     t.string "first_name"
     t.string "last_name"
@@ -1083,6 +1052,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_19_204944) do
     t.string "title"
     t.string "stripe_test_id"
     t.string "tax_number"
+    t.jsonb "access_control_list", default: {"page"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "skill"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "author"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "ticket"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "manager"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "product"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "request"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "argument"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "category"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "customer"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "app_style"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "testimonial"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "organization"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "registration"=>{"show"=>true, "index"=>true, "export"=>true}, "subscription"=>{"show"=>true, "index"=>true}, "global_config"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "billing_detail"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "payment_transaction"=>{"edit"=>true, "show"=>true, "export"=>true}, "frequently_asked_question"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "training_budget_transaction"=>{"new"=>true, "show"=>true, "index"=>true, "create"=>true}}
     t.index ["account_id"], name: "index_users_on_account_id"
     t.index ["email", "account_id"], name: "index_users_on_email_and_account_id", unique: true
     t.index ["invitation_token"], name: "index_users_on_invitation_token", unique: true
@@ -1175,8 +1145,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_19_204944) do
   add_foreign_key "subscriptions", "payment_transactions"
   add_foreign_key "subscriptions", "users"
   add_foreign_key "testimonials", "accounts"
-  add_foreign_key "three_sixty_learning_assessments", "accounts"
-  add_foreign_key "three_sixty_learning_classrooms", "accounts"
   add_foreign_key "three_sixty_learning_courses_programs", "three_sixty_learning_courses", column: "course_id"
   add_foreign_key "three_sixty_learning_courses_programs", "three_sixty_learning_programs", column: "program_id"
   add_foreign_key "three_sixty_learning_groups", "accounts"
@@ -1187,7 +1155,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_19_204944) do
   add_foreign_key "three_sixty_learning_programs", "authors"
   add_foreign_key "three_sixty_learning_sessions", "accounts"
   add_foreign_key "three_sixty_learning_sessions", "three_sixty_learning_programs", column: "program_id"
-  add_foreign_key "three_sixty_learning_steps", "three_sixty_learning_paths", column: "path_id"
   add_foreign_key "tickets", "products"
   add_foreign_key "tickets", "users"
 end

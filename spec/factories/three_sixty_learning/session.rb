@@ -1,6 +1,6 @@
 FactoryBot.define do
-  factory :session, class: ThreeSixtyLearning::Session do
-    association :program
+  factory :three_sixty_learning_session, class: ThreeSixtyLearning::Session do
+    association :program, factory: :three_sixty_learning_program
     association :account
     sequence(:lms_id) { |n| "lms_id-#{n}" }
     lms_data { { '_id' => 'randomId' } }
@@ -11,7 +11,7 @@ FactoryBot.define do
     trait :with_group_item do
       after(:create) do |session|
         create(
-          :group_item,
+          :three_sixty_learning_group_item,
           account: session.account,
           item_type: 'Session',
           item_id: session.id

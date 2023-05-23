@@ -70,6 +70,7 @@ RSpec.shared_context 'sync_360_shared', shared_context: :metadata do
         skills: [],
         status: 'draft',
         coAuthors: [],
+        courseDuration: 40,
         description: '',
         creationDate: '2021-03-01T23:15:00.000Z',
         modificationDate: '2021-03-01T23:15:45.117Z',

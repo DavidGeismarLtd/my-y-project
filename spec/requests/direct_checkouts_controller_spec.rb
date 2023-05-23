@@ -9,12 +9,12 @@ RSpec.describe DirectCheckoutsController, type: :request do
   end
 
   let(:program) do
-    create(:program, account:, author:)
+    create(:three_sixty_learning_program, account:, author:)
   end
 
   let(:learning_item) do
     create(
-      :session,
+      :three_sixty_learning_session,
       :with_future_start_date_and_end_date,
       program:,
       account:

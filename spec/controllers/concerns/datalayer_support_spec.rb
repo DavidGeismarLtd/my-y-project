@@ -25,7 +25,7 @@
 #   end
 #
 #   let(:program) do
-#     create(:program, account: account)
+#     create(:three_sixty_learning_program, account: account)
 #   end
 #
 #   let!(:learning_items_skills) do

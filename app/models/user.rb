@@ -5,6 +5,7 @@
 # Table name: users
 #
 #  id                     :bigint           not null, primary key
+#  access_control_list    :jsonb
 #  email                  :string           default(""), not null
 #  encrypted_password     :string           default(""), not null
 #  first_name             :string
@@ -68,6 +69,7 @@ class User < ApplicationRecord
   has_many :registrations, dependent: :destroy
   has_many :import_jobs, dependent: :destroy
   has_many :tickets, dependent: :destroy
+
   # scopes
   scope :with_registration_to_learning_item, lambda { |learning_item|
     joins(:registrations)

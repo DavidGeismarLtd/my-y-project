@@ -5,7 +5,7 @@ RSpec.describe LearningManagementSystems::RegisterLearnerToLearningItemService d
   include_context 'lms_item_registration_shared_context'
   describe '.call' do
     context 'learning_item is a group' do
-      let(:learning_item) { create(:group, account:) }
+      let(:learning_item) { create(:three_sixty_learning_group, account:) }
       it 'creates a new registration' do
         subject
         expect(Registration.last.user.id).to eq(learner.id)

@@ -41,7 +41,7 @@ describe 'products/show.html.erb' do
       context '- when learning_item is a program' do
         let(:learning_item) do
           create(
-            :program,
+            :three_sixty_learning_program,
             :with_future_start_date_sessions,
             author:,
             account:
@@ -74,7 +74,7 @@ describe 'products/show.html.erb' do
         let(:sessions_selection_mode) { nil }
         let(:learning_item) do
           create(
-            :group,
+            :three_sixty_learning_group,
             account:
           )
         end
@@ -93,7 +93,7 @@ describe 'products/show.html.erb' do
       let(:stripe_checkout_mode) { 'subscription' }
       let(:learning_item) do
         create(
-          :group,
+          :three_sixty_learning_group,
           account:
         )
       end
@@ -112,7 +112,7 @@ describe 'products/show.html.erb' do
       context '- when learning item is a program' do
         let(:learning_item) do
           create(
-            :program,
+            :three_sixty_learning_program,
             :with_future_start_date_sessions,
             author:,
             account:
@@ -144,7 +144,7 @@ describe 'products/show.html.erb' do
         let(:sessions_selection_mode) { nil }
         let(:learning_item) do
           create(
-            :group,
+            :three_sixty_learning_group,
             account:
           )
         end

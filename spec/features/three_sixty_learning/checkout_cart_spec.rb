@@ -9,7 +9,7 @@ RSpec.describe 'buy a Product', type: :feature, js: true do
   let(:lms_type) { 'three_sixty_learning' }
   let(:program) do
     create(
-      :program,
+      :three_sixty_learning_program,
       :with_future_start_date_sessions,
       account:
     )

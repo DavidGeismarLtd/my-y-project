@@ -6,8 +6,8 @@ RSpec.describe Organizations::CreditsCreationService do
   let(:organization_owner) { create(:organization_owner, organization:, account:) }
   let(:product1) { create(:product, account:) }
   let(:product2) { create(:product, account:) }
-  let(:program1) { create(:program, account:) }
-  let(:program2) { create(:program, account:) }
+  let(:program1) { create(:three_sixty_learning_program, account:) }
+  let(:program2) { create(:three_sixty_learning_program, account:) }
   let(:shop) { create(:shop, account:) }
   let(:stripe_event) { create(:stripe_event, account:) }
   let(:payment_transaction) do

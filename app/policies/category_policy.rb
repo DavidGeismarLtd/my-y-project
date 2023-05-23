@@ -1,2 +1,2 @@
-class CategoryPolicy < BaseAccountManagerPolicy
+class CategoryPolicy < AdministrationPolicy
 end

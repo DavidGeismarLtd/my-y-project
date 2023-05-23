@@ -67,7 +67,7 @@ FactoryBot.define do
     trait :with_future_start_date_sessions do
       after(:create) do |program|
         create(
-          :session,
+          :three_sixty_learning_session,
           account: program.account,
           program:,
           lms_data: {
@@ -76,7 +76,7 @@ FactoryBot.define do
           }
         )
         create(
-          :session,
+          :three_sixty_learning_session,
           account: program.account,
           program:,
           lms_data: {

@@ -81,7 +81,7 @@ FactoryBot.define do
     trait :with_program do
       after(:build) do |product|
         program = create(
-          :program,
+          :three_sixty_learning_program,
           account: product.account
         )
         product.learning_item = program
@@ -102,7 +102,7 @@ FactoryBot.define do
     trait :with_program_with_future_start_date_sessions do
       after(:build) do |product|
         program = create(
-          :program,
+          :three_sixty_learning_program,
           :with_future_start_date_sessions,
           account: product.account
         )

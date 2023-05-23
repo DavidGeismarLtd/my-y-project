@@ -18,7 +18,6 @@
 #  sessions_selection_mode          :string
 #  stripe_checkout_mode             :string           default("payment")
 #  stripe_payment_mode              :string           default("test")
-#  stripe_price_behavior            :string           default("exclusive")
 #  stripe_product_description       :string
 #  stripe_product_name              :string
 #  user_deactivation_period_in_days :integer

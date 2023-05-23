@@ -15,7 +15,7 @@ RSpec.describe Organizations::CreateCollaboratorService do
     end
     let!(:database_custom_field) do
       create(
-        :custom_field,
+        :three_sixty_learning_custom_field,
         account:,
         name: 'custom_field_test',
         lms_id: 'random_lms_id'
@@ -65,7 +65,7 @@ RSpec.describe Organizations::CreateCollaboratorService do
     end
     let!(:database_custom_field_1) do
       create(
-        :custom_field,
+        :three_sixty_learning_custom_field,
         account:,
         name: 'custom_field_test_1',
         lms_id: 'random_lms_id_1'
@@ -73,7 +73,7 @@ RSpec.describe Organizations::CreateCollaboratorService do
     end
     let!(:database_custom_field_2) do
       create(
-        :custom_field,
+        :three_sixty_learning_custom_field,
         account:,
         name: 'custom_field_test_2',
         lms_id: 'random_lms_id_2'

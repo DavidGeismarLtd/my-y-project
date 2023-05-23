@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+# To check
 class EnterpriseFeaturesPolicy < ApplicationPolicy
   def new?
     enterprise_features_activated_for_tenant

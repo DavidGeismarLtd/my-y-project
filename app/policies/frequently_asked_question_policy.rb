@@ -1,4 +1,4 @@
 # frozen_string_literal: true
 
-class FrequentlyAskedQuestionPolicy < BaseAccountManagerPolicy
+class FrequentlyAskedQuestionPolicy < AdministrationPolicy
 end

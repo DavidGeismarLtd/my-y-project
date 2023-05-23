@@ -491,6 +491,9 @@ fr:
       registrations: Inscriptions
       access_histories: Historiques
       stripe_events: Evennements Stripe
+    manager:
+      email: Email
+      access_control_list: Permissions
     product:
       display_image: Afficher l'image
       rise_up_session_groups: Groupes de sessions associées

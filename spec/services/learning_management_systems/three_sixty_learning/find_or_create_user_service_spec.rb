@@ -7,7 +7,7 @@ RSpec.describe LearningManagementSystems::ThreeSixtyLearning::FindOrCreateUserSe
     let(:user) { create(:user, :customer, lms_id:, account:) }
     let(:locale) { :en }
     let(:author) { create(:author, account:) }
-    let(:program) { create(:program, account:, author:) }
+    let(:program) { create(:three_sixty_learning_program, account:, author:) }
     let(:groups) { [] }
     subject do
       described_class.call(
@@ -30,7 +30,7 @@ RSpec.describe LearningManagementSystems::ThreeSixtyLearning::FindOrCreateUserSe
         subject
       end
       context 'with groups' do
-        let(:group) { create(:group, account:) }
+        let(:group) { create(:three_sixty_learning_group, account:) }
         let(:groups) { [group] }
         it 'should call  AddUserToGroupsService with groups' do
           expect(LearningManagementSystems::ThreeSixtyLearning::AddUserToGroupsService).to receive(:call).with(user:,
@@ -57,7 +57,7 @@ RSpec.describe LearningManagementSystems::ThreeSixtyLearning::FindOrCreateUserSe
       end
 
       context 'with groups' do
-        let(:group) { create(:group, account:) }
+        let(:group) { create(:three_sixty_learning_group, account:) }
         let(:groups) { [group] }
         context 'with groups explicitely passed' do
           it 'should call CreateUserService with the associated groups' do

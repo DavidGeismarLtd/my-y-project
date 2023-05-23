@@ -4,13 +4,14 @@ RSpec.describe ::LearningManagementSystems::ThreeSixtyLearning::DataMappings::Pa
   describe '.call' do
     let(:account) { create(:account, :moodle) }
     let(:path) do
-      create(:path, account:,
-                    lms_data: { name: 'Path 1', description: 'some path', skillIds: [], translationsLangs: [] })
+      create(:three_sixty_learning_path, account:,
+                                         lms_data: { name: 'Path 1', description: 'some path', skillIds: [], translationsLangs: [] })
     end
     it 'without author, skills, or language ids' do
       expect(described_class.call(learning_item: path)).to eq({
                                                                 yunoo_title: 'Path 1',
                                                                 description: 'some path',
+                                                                language_id: nil,
                                                                 skill_ids: [],
                                                                 available_language_ids: []
                                                               })
@@ -19,8 +20,8 @@ RSpec.describe ::LearningManagementSystems::ThreeSixtyLearning::DataMappings::Pa
     context 'with a skill' do
       let!(:skill) { create(:skill, account:, lms_id: '1234') }
       let(:program) do
-        create(:program, account:,
-                         lms_data: { name: 'Path 1', desription: 'some program', skillIds: ['1234'], translationsLangs: [] })
+        create(:three_sixty_learning_program, account:,
+                                              lms_data: { name: 'Path 1', desription: 'some program', skillIds: ['1234'], translationsLangs: [] })
       end
 
       it 'returns the skill id' do
@@ -31,8 +32,8 @@ RSpec.describe ::LearningManagementSystems::ThreeSixtyLearning::DataMappings::Pa
     context 'with translationLangs' do
       let!(:language) { create(:language, code: 'fr') }
       let(:path) do
-        create(:path, account:,
-                      lms_data: { name: 'Path 1', desription: 'some program', translationsLangs: ['fr'], skillIds: [] })
+        create(:three_sixty_learning_path, account:,
+                                           lms_data: { name: 'Path 1', desription: 'some program', translationsLangs: ['fr'], skillIds: [] })
       end
 
       it 'returns the language id' do

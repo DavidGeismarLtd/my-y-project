@@ -3,21 +3,21 @@
 require 'rails_helper'
 describe FilterProductsService do
   let(:account) { create(:account, subdomain: 'my_random_subdomain') }
-  let(:skill_one) { create(:skill, account: account) }
-  let(:skill_two) { create(:skill, account: account) }
+  let(:skill_one) { create(:skill, account:) }
+  let(:skill_two) { create(:skill, account:) }
   let(:lang_one) { create(:language) }
   let(:lang_two) { create(:language) }
-  let(:french_program) { create(:program, :published, account: account) }
-  let(:english_program) { create(:program, :published, account: account) }
-  let(:skill_one_english_program) { create(:program, :published, account: account) }
-  let(:skill_one_program) { create(:program, :published, account: account) }
-  let(:skill_two_program) { create(:program, :published, account: account) }
+  let(:french_program) { create(:three_sixty_learning_program, :published, account:) }
+  let(:english_program) { create(:three_sixty_learning_program, :published, account:) }
+  let(:skill_one_english_program) { create(:three_sixty_learning_program, :published, account:) }
+  let(:skill_one_program) { create(:three_sixty_learning_program, :published, account:) }
+  let(:skill_two_program) { create(:three_sixty_learning_program, :published, account:) }
 
   before(:each) do
     allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
-    create(:programs_skill, account: account, program: skill_one_program, skill: skill_one)
-    create(:programs_skill, account: account, program: skill_two_program, skill: skill_two)
-    create(:programs_skill, account: account, program: skill_one_english_program, skill: skill_one)
+    create(:programs_skill, account:, program: skill_one_program, skill: skill_one)
+    create(:programs_skill, account:, program: skill_two_program, skill: skill_two)
+    create(:programs_skill, account:, program: skill_one_english_program, skill: skill_one)
     create(:languages_program, language: lang_two, program: skill_one_english_program)
     create(:languages_program, language: lang_one, program: french_program)
     create(:languages_program, language: lang_two, program: english_program)

@@ -29,7 +29,7 @@ RSpec.describe Organization, type: :model do
   let(:organization) { create(:organization, account:) }
   let(:learning_item) do
     create(
-      :program,
+      :three_sixty_learning_program,
       account:
     )
   end

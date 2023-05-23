@@ -5,6 +5,7 @@
 # Table name: users
 #
 #  id                     :bigint           not null, primary key
+#  access_control_list    :jsonb
 #  email                  :string           default(""), not null
 #  encrypted_password     :string           default(""), not null
 #  first_name             :string
@@ -49,4 +50,8 @@
 #
 class AccountOwner < User
   has_one :ownable_account, class_name: 'Account', foreign_key: :account_owner_id, inverse_of: 'account_owner'
+
+  def has_acl_for(*_args)
+    true
+  end
 end

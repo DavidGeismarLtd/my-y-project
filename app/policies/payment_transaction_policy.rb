@@ -1,19 +1,7 @@
 # frozen_string_literal: true
 
 class PaymentTransactionPolicy < ApplicationPolicy
-  def new?
-    false
-  end
-
   def export?
-    is_account_manager?
-  end
-
-  def create?
-    false
-  end
-
-  def destroy?
-    false
+    is_current_account_owner_or_manager?
   end
 end

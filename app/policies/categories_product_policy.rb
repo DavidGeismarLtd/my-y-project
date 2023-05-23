@@ -1,2 +1,2 @@
-class CategoriesProductPolicy < BaseAccountManagerPolicy
+class CategoriesProductPolicy < AdministrationPolicy
 end

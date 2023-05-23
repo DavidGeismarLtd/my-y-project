@@ -14,7 +14,7 @@ RSpec.describe(
   context 'one time payment product' do
     context 'when learning item is a program' do
       let(:sessions_selection_mode) { 'automatic_earliest_start_date_with_future_end_date' }
-      let(:learning_item) { create(:program, :with_future_start_date_sessions, account:) }
+      let(:learning_item) { create(:three_sixty_learning_program, :with_future_start_date_sessions, account:) }
       context 'When a signed in organization_owner is buying a product' do
         it 'ends up on the stripe checkout page for the one time payment product' do
           click_on 'Former vos collaborateurs'
@@ -24,7 +24,7 @@ RSpec.describe(
       end
     end
     context 'when learning item is a group' do
-      let(:learning_item) { create(:group, account:) }
+      let(:learning_item) { create(:three_sixty_learning_group, account:) }
       context 'When a signed in organization_owner is buying a product' do
         it 'ends up on the stripe checkout page for the one time payment product' do
           click_on 'Former vos collaborateurs'

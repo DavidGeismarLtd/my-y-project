@@ -16,6 +16,9 @@ class ManagerDashboard < Administrate::BaseDashboard
     reset_password_token: Field::String,
     reset_password_sent_at: Field::DateTime,
     remember_created_at: Field::DateTime,
+    access_control_list: Field::JSONB.with_options(
+      transform: [:parse_json]
+    ),
     created_at: Field::DateTime,
     updated_at: Field::DateTime,
     invitation_sent_at: Field::DateTime
@@ -34,10 +37,8 @@ class ManagerDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
     email
-    reset_password_sent_at
-    remember_created_at
+    access_control_list
     created_at
-    updated_at
     invitation_sent_at
   ].freeze
 
@@ -46,6 +47,7 @@ class ManagerDashboard < Administrate::BaseDashboard
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
     email
+    access_control_list
   ].freeze
 
   # COLLECTION_FILTERS

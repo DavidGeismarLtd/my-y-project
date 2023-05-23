@@ -2,7 +2,7 @@ require 'rails_helper'
 
 RSpec.describe 'Product - ProductRepository', type: :model do
   let(:account) { create(:account, :with_global_config, subdomain: 'my_random_subdomain') }
-  let(:program) { create(:program, account:) }
+  let(:program) { create(:three_sixty_learning_program, account:) }
   let!(:product) do
     create(
       :product,

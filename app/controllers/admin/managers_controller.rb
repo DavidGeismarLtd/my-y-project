@@ -22,8 +22,17 @@ module Admin
     end
 
     # def update
-    #   super
-    #   send_foo_updated_email(requested_resource)
+    #   binding.pry
+    #   if requested_resource.update(resource_params)
+    #     redirect_to(
+    #       after_resource_updated_path(requested_resource),
+    #       notice: translate_with_resource("update.success"),
+    #     )
+    #   else
+    #     render :edit, locals: {
+    #       page: Administrate::Page::Form.new(dashboard, requested_resource),
+    #     }, status: :unprocessable_entity
+    #   end
     # end
 
     # def valid_action?(name, resource = resource_class)

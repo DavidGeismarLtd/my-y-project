@@ -8,13 +8,13 @@ RSpec.describe Stripe::RefundProductService do
     let(:product) { create(:product, account:, learning_item:) }
     let(:stripe_event) { create(:stripe_event, account:) }
     let(:author) { create(:author, account:) }
-    let(:program) { create(:program, author:, account:) }
-    let(:learning_item) { create(:session, account:, program:) }
+    let(:program) { create(:three_sixty_learning_program, author:, account:) }
+    let(:learning_item) { create(:three_sixty_learning_session, account:, program:) }
     let(:payment_transaction) do
       create(:payment_transaction, account:, stripe_event:, user: customer, shop:)
     end
     let(:user_locale) { :en }
-    let(:program) { create(:program, account:) }
+    let(:program) { create(:three_sixty_learning_program, account:) }
 
     subject do
       Stripe::RefundProductService.call(

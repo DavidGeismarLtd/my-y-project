@@ -4,12 +4,12 @@ RSpec.shared_context 'register_learner_to_learning_items_context', shared_contex
   let(:shop) { create(:shop, account:) }
   let(:learner) { create(:user, lms_id: 'random_360_id', account:) }
   let(:author) { create(:author, account:) }
-  let(:program) { create(:program, account:, author:) }
+  let(:program) { create(:three_sixty_learning_program, account:, author:) }
   let!(:open_session_for_program) do
-    create(:session, :with_future_start_date_and_end_date, program:, account:)
+    create(:three_sixty_learning_session, :with_future_start_date_and_end_date, program:, account:)
   end
-  let(:session) { create(:session, program:, account:) }
-  let(:group) { create(:group, account:) }
+  let(:session) { create(:three_sixty_learning_session, program:, account:) }
+  let(:group) { create(:three_sixty_learning_group, account:) }
   # let(:products_learning_items) { products_learning_items }
   let(:stripe_event) { create(:stripe_event, account:) }
   let(:payment_transaction) do
@@ -19,7 +19,7 @@ RSpec.shared_context 'register_learner_to_learning_items_context', shared_contex
     IndividualLearners::RegisterLearnerToLearningItemsService.call(
       learner:,
       products_learning_items:,
-      payment_transaction:,
+      payment_transaction:
     )
   end
   before do
