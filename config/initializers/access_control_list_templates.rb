@@ -18,7 +18,7 @@ class AccessControlListTemplates
       global_config: { edit: true, show: true, update: true, index: true },
       billing_detail: { edit: true, show: true, update: true, index: true },
       request: { new: true, create: true, destroy: true, edit: true, update: true, show: true, index: true },
-      payment_transaction: { edit: true, show: true, export: true },
+      payment_transaction: { edit: true, show: true, export: true, index: true },
       frequently_asked_question: { new: true, create: true, destroy: true, edit: true, update: true, show: true, index: true },
       training_budget_transaction: { new: true, show: true, create: true, index: true},
     }

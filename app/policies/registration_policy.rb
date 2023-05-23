@@ -1,11 +1,7 @@
 # frozen_string_literal: true
 
-class RegistrationPolicy < ApplicationPolicy
+class RegistrationPolicy < AdministrationOnlyUpdatablePolicy
   def registration_details?
-    @user.organization.id == record.organization.id
-  end
-
-  def export?
-    is_current_account_owner_or_manager?
+    super() || @user.organization.id == record.organization.id
   end
 end
