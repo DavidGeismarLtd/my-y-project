@@ -19,7 +19,8 @@ module GtmDatalayerHelper
   end
 
   def should_render_tenant_gtm_script
-    Rails.env.production? && current_tenant.google_tag_manager_container_id.present?
+    Rails.env.production? && current_tenant.google_tag_manager_container_id.present? &&
+      performance_cookies_accepted?
   end
 
   def is_staging_demo_account?
@@ -45,13 +46,13 @@ module GtmDatalayerHelper
   end
 
   def purchase_coupon_gtm
-    if @payment_transaction
-      @payment_transaction.stripe_checkout_session['line_items']['data'].map do |line_item|
-        line_item['discounts'].map do |discount|
-          discount['discount']['coupon']['id']
-        end.uniq.join(', ')
+    return unless @payment_transaction
+
+    @payment_transaction.stripe_checkout_session['line_items']['data'].map do |line_item|
+      line_item['discounts'].map do |discount|
+        discount['discount']['coupon']['id']
       end.uniq.join(', ')
-    end
+    end.uniq.join(', ')
   end
 
   def transaction_id_gtm
