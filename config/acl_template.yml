@@ -134,7 +134,3 @@ organization_credit:
   new: true
   create: true
   index: true
-collaborator:
-  create: true
-  show: true
-  index: true
