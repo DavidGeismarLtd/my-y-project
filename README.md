@@ -402,7 +402,9 @@ bundle exec rake app_options:add_enterprise_features\["cmacgm"\]
     - drop_key (to clear a specific cache key)
     - cached_keys which return an array of all the manualy added cache entries (for development or debug purposes)
 
+## Cache clear in prod
 
+- Rails.cache.redis.flushdb
 ## Cache debug
 You can see what keys are stored in the redis cache using :
 
