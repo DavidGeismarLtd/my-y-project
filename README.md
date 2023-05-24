@@ -525,6 +525,12 @@ https://www.loom.com/share/c6b01fe7c09345ac8c27149716ffbba5?focus_title=1&muted=
 
 ## Access Control List
 
+### Generator
+There is a generator to add new Acls
+TODO there should be one to remove them too
+You can only add one model at a time or validations will go crazy.
+One acl added = 1 deployment
+
 ### Demo
 #### FR
 https://www.loom.com/share/b02e08006d3d42eb86c7b08d104ae5da
