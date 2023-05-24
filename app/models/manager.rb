@@ -93,13 +93,13 @@ class Manager < User
         end
       end
       hash_access_control_list.each do |key, value_hash|
-        unless ::AccessControlListTemplates.account_owner_level.key?(key.to_sym)
+        unless ::AccessControlListTemplates.account_owner_level.with_indifferent_access.key?(key.to_sym)
           errors.add(:access_control_policy, "has extra key '#{key}'")
           return
         end
         # Check for extra keys within each model's hash
         value_hash.each do |inner_key, _|
-          unless ::AccessControlListTemplates.account_owner_level[key.to_sym].key?(inner_key.to_sym)
+          unless ::AccessControlListTemplates.account_owner_level.with_indifferent_access[key.to_sym].key?(inner_key.to_sym)
             errors.add(:access_control_policy, "has extra key '#{inner_key}' under '#{key}'")
             return
           end

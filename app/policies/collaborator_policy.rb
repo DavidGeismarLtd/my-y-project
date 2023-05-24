@@ -5,6 +5,6 @@ class CollaboratorPolicy < ApplicationPolicy
   def create?
     return false unless enterprise_features_activated_for_tenant
 
-    user_admin_with_access_or_owns_organization?(:administer)
+    user_admin_with_access_or_owns_organization?(:create)
   end
 end

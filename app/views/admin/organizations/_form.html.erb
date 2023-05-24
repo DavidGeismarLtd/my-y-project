@@ -27,6 +27,7 @@
         </div>
       <% end %>
     <% end %>
+    <% if authorized_action?(Collaborator.new, :create) %>
       <div class="field-unit field-unit--boolean field-unit--optional">
         <div class="field-unit__label">
           <label
@@ -38,19 +39,20 @@
               <%= I18n.t("views.organizations.show.upload_collaborators_list_modal.subtitle") %>
           </p>
         </div>
-        <div class="field-unit__field">
-          <%= link_to(
-              I18n.t("views.organizations.show.upload_collaborators_list_modal.example_file"),
-              "https://res.cloudinary.com/dreqxlyry/raw/upload/v1661943627/example_file_upload_csv_izqafd.csv",
-              class:"text-base leading-relaxed text-indigo-500 dark:text-gray-400 mb-2"
-            ) %>
-          <%= f.file_field(
-              :collaborators_file,
-              class: "absolute w-full h-full z-100 cursor-pointer",
-              accept: 'text/csv'
-            ) %>
-        </div>
+          <div class="field-unit__field">
+            <%= link_to(
+                I18n.t("views.organizations.show.upload_collaborators_list_modal.example_file"),
+                "https://res.cloudinary.com/dreqxlyry/raw/upload/v1661943627/example_file_upload_csv_izqafd.csv",
+                class:"text-base leading-relaxed text-indigo-500 dark:text-gray-400 mb-2"
+              ) %>
+            <%= f.file_field(
+                :collaborators_file,
+                class: "absolute w-full h-full z-100 cursor-pointer",
+                accept: 'text/csv'
+              ) %>
+          </div>
       </div>
+    <% end %>
 
     <div class="form-actions">
       <%= f.submit %>
