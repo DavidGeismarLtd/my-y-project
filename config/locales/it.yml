@@ -1308,9 +1308,9 @@ it:
       remove: Rimuovi dal carrello
       access: Vai al carrello
   cookie_banner:
-    accept: Accettare
+    accept: Acceta tutto
     choose: Scegliere
-    no_thanks: No grazie
+    no_thanks: Rifiuta tutto
     accept_general: Questo sito utilizza i cookie, che puoi accettare facendo clic
       su questo pulsante
     authorizing: Puoi scegliere cosa autorizzi

@@ -1300,9 +1300,9 @@ es:
       remove: Quitar del carrito
       access: Ir al carrito
   cookie_banner:
-    accept: Aceptar
+    accept: Aceptar todo
     choose: Escoger
-    no_thanks: No gracias
+    no_thanks: Rechazar todo
     accept_general: Este sitio utiliza cookies, que puede aceptar haciendo clic en
       este botón.
     authorizing: Puedes elegir lo que autorizas

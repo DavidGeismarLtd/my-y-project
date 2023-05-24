@@ -1303,9 +1303,9 @@ en:
       remove: Remove from cart
       access: Go to cart
   cookie_banner:
-    accept: Accept
+    accept: Accept all
     choose: Choose
-    no_thanks: No thanks
+    no_thanks: Decline all
     accept_general: This site uses cookies, that you can accept by clicking this button
     authorizing: You can choose what you authorize
     required: Only necessary cookies
