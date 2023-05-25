@@ -84,7 +84,7 @@ class Product < ApplicationRecord
 
   validates :price, numericality: { greater_than_or_equal_to: 0 }, if: :purchasable?
   validates :price_without_tax, numericality: { greater_than: 0 }, if: :purchasable?
-  validates_numericality_of :duration_in_minutes, greater_than_or_equal_to: 0, less_than_or_equal_to: 60,
+  validates_numericality_of :duration_in_minutes, greater_than_or_equal_to: 0,
                                                   alow_blank: true
 
   default_scope { order(order: :asc) }
