@@ -4,7 +4,7 @@ class OrganizationsController < ApplicationController
   include Organizations::ProductSupport
   include CheckoutSupport
   include ModalSupport
-  skip_for_modal_methods(%i[sessionable_sessions_details registration_details])
+  skip_for_modal_methods(%i[sessionable_sessions_details])
   skip_before_action :authenticate_user!, only: %i[new create]
   after_action :verify_authorized
   helper_method(
@@ -73,14 +73,6 @@ class OrganizationsController < ApplicationController
     @product = Product.find(params[:product_id])
     @available_sessions = @product.available_sessions
     render layout: false
-  end
-
-  def registration_details
-    @registration = Registration.find(params[:registration_id])
-    authorize @registration
-    @registration_stats = @registration.get_user_stats
-    render partial: "organizations/registrations/stats/#{@registration.learning_item.class.to_s.underscore}",
-           layout: false
   end
 
   private

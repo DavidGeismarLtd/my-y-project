@@ -14,7 +14,5 @@ resources :organizations, only: [:new, :create, :show, :index] do
   resources :collaborators, only: %i[create]
   resources :organizations_users, only: :destroy
 end
-post 'registrations/:registration_id', to: 'organizations#registration_details', as: :registration_details
-
 
 

@@ -44,6 +44,7 @@ Rails.application.routes.draw do
     }
   )
 
+  post 'registrations/:registration_id/statistics', to: 'registrations#statistics', as: :registration_statistics
   post '/reset-cart', to: 'carts#reset', as: :reset_cart
   match '/add_to_cart', to: 'carts#add',  via: %i[get post], as: :add_to_cart
   match '/remove_from_cart', to: 'carts#remove', via: %i[get post], as: :remove_from_cart
