@@ -30,7 +30,7 @@ module PolicySupport
   end
 
   def user_owns_organization?
-    user.organization_owner? && user.organization == record
+    user.organization_owner? && (user.organization == record || user.organization_id == record.organization_id)
   end
 
   def enterprise_features?

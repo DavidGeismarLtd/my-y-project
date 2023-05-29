@@ -1,6 +1,6 @@
 class CollaboratorsController < ApplicationController
   def create
-    authorize :collaborator, :create?
+    authorize Collaborator.new(organization_id: organization.id), :create?
     add_collaborator_to_organization!
     flash[:success] = I18n.t('collaborators_controller.create.success')
   rescue StandardError => e

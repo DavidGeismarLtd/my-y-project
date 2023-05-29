@@ -49,7 +49,7 @@ module StripeWebhooks
     rescue Stripe::SignatureVerificationError
       render status: 400, json: { error: 'Invalid signature' } and return
     rescue Stripe::UnexpectedEventTypeError
-      render status: 200, json: {} and return
+      render status: 200, json: { data: 'unhandled event type' } and return
     end
 
     private
