@@ -43,6 +43,7 @@ module ThreeSixtyLearning
     # on the model's form (`new` and `edit`) pages.
     FORM_ATTRIBUTES = %i[
       visible
+      position
     ].freeze
 
     # COLLECTION_FILTERS

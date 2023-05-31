@@ -15,12 +15,12 @@ namespace :admin do
     resources :courses, except: [:create, :new, :destroy]
     resources :sessions, except: :index
     resources :group_items, except: :index
+    resources :courses_programs, except: :index
   end
   resources :skills
   resources :subscriptions, except: [:new, :create, :edit, :update]
   resources :products_sessions, except: :index
   resources :languages, except: :index
-  resources :courses_programs, except: :index
   resources :products
   resources :authors
   resources :arguments

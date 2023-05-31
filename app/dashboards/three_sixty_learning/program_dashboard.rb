@@ -32,8 +32,6 @@ module ThreeSixtyLearning
     SHOW_PAGE_ATTRIBUTES = %i[
       lms_name
       author
-      created_at
-      updated_at
       courses_programs
       learning_items_skills
       future_end_date_sessions

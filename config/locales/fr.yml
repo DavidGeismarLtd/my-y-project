@@ -374,7 +374,18 @@ fr:
       preview_video_url: Vidéo de preview
       description: Description
       yunoo_title: Titre
-    program:
+    three_sixty_learning/path_session:
+      lms_name: Titre LMS
+      end_date: Date de fin
+      details: Détails
+      lms_id: Id LMS
+    three_sixty_learning/group:
+      name: Titre LMS
+      lms_id: Id LMS
+    three_sixty_learning/path:
+      lms_name: Titre LMS
+      author: Auteur
+    "three_sixty_learning/program":
       learning_items_skills: Compétences
       future_end_date_sessions: Sessions futures
       group_items: Groupes associés
