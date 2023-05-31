@@ -523,6 +523,7 @@ fr:
       duration_in_minutes: Durée (minutes)
       open_for_registrations_session_presenter: Vos clients seront ajoutés à la session
       sessions_selection_mode: Mode de sélection des sessions
+
       products_sessions: Sessions à afficher (si mode personnalisable choisi)
       sessions_selection_modes:
         not_applicable: 'Non applicable'

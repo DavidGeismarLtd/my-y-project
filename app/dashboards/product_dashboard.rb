@@ -62,12 +62,6 @@ class ProductDashboard < Administrate::BaseDashboard
     products_skills: Field::HasMany,
     skills: Field::HasMany,
     author: Field::BelongsTo,
-    three_sixty_learning_group_items: Field::HasMany.with_options(
-      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
-    ),
-    rise_up_group_items: Field::HasMany.with_options(
-      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_rise_up? }
-    ),
     open_for_registrations_session_presenter: Field::String.with_options(
       searchable: false,
       display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
@@ -198,8 +192,8 @@ class ProductDashboard < Administrate::BaseDashboard
     learning_item_type
     open_for_registrations_session_presenter
     sessions_selection_mode
-    three_sixty_learning_group_items
-    rise_up_group_items
+    rise_up_groups
+    three_sixty_learning_groups
     stripe_live_product_id
     stripe_test_product_id
     stripe_live_price_id
