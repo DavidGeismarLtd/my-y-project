@@ -32,6 +32,10 @@ module ThreeSixtyLearning
     belongs_to :program, class_name: 'ThreeSixtyLearning::Program', foreign_key: 'program_id'
     # validations
     validates :course_id, uniqueness: { scope: :program_id }
+    # translations
+    translates :preview_video_url, :yunoo_title, type: :string, fallback_proc: proc {
+      ActsAsTenant&.current_tenant&.default_locale&.to_sym
+    }
     # scopes
     default_scope { order(position: :asc) }
     scope :visible, -> { where(visible: true) }
