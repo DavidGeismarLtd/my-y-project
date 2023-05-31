@@ -9,19 +9,19 @@
   <div class="flex swiper overflow-hidden" data-swiper-target="container">
     <div class="swiper-wrapper flex-1">
       <% slides.each do |slide| %>
-        <div class="swiper-slide">
+        <div class="swiper-slide p-5 md:p-2">
           <%= slide %>
         </div>
       <% end %>
     </div>
   </div>
 
-  <div class="hidden md:block">
+  <%# <div class="hidden md:block">
     <div class="swiper-button-prev" data-swiper-target="buttonPrev"></div>
     <div class="swiper-button-next" data-swiper-target="buttonNext"></div>
-  </div>
+  </div> %>
 
-  <div class="md:hidden flex justify-center w-full">
+  <div class="flex justify-center w-full">
     <div class="swiper-pagination flex" style="gap: 8px;" data-swiper-target="pagination"></div>
   </div>
 <% end %>

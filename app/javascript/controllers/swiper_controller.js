@@ -57,20 +57,20 @@ export default class extends Controller {
       }
     }
 
-    if (this.hasButtonNextTarget && this.hasButtonPrevTarget) {
-      base.navigation = {
-        nextEl: this.buttonNextTarget,
-        prevEl: this.buttonPrevTarget
-      }
-    }
+    // if (this.hasButtonNextTarget && this.hasButtonPrevTarget) {
+    //   base.navigation = {
+    //     nextEl: this.buttonNextTarget,
+    //     prevEl: this.buttonPrevTarget
+    //   }
+    // }
 
-    if (this.hasPaginationTarget) {
+    // if (this.hasPaginationTarget) {
       base.pagination = {
         el: this.paginationTarget,
         type: "bullets",
         clickable: true
       }
-    }
+    // }
 
     if (this.data.has('responsiveSlidesPerView')) {
       let breakpoints = this.breakpointsFor(this.data.get('responsiveSlidesPerView'))
