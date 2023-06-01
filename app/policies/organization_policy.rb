@@ -15,6 +15,12 @@ class OrganizationPolicy < ApplicationPolicy
     current_account_owner_or_manager_has_access_to?(:administer)
   end
 
+  def register_to_learning_items?
+    return false unless enterprise_features_activated_for_tenant
+
+    user_admin_with_access_or_owns_organization?(:administer)
+  end
+
   def create?
     return false unless enterprise_features_activated_for_tenant
 
