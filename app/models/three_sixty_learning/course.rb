@@ -21,10 +21,22 @@ module ThreeSixtyLearning
     include LearningItemSupport
     include Lms::ThreeSixtyLearning::Course
     include Lms::ModuleSupport
+    after_save :reset_product_cache
+    after_destroy :reset_product_cache
     # associations
     has_many :courses_programs, dependent: :destroy
     has_many :programs, through: :courses_programs
     # lms_data accessors
     store_accessor :lms_data, :name, :_id
+
+    private
+
+    def reset_product_cache
+      Product.joins(program: :courses)
+             .where(courses: { id: }).each do |product|
+        Rails.cache.delete_matched("*products/#{product.id}*")
+        Rails.cache.delete_matched("*product_id=#{product.id}/*")
+      end
+    end
   end
 end

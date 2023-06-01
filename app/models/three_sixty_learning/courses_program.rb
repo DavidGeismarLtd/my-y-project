@@ -26,7 +26,9 @@
 module ThreeSixtyLearning
   class CoursesProgram < ApplicationRecord
     include Tenantable
-
+    # callbacks
+    after_save :reset_product_cache
+    after_destroy :reset_product_cache
     # associations
     belongs_to :course, class_name: 'ThreeSixtyLearning::Course', foreign_key: 'course_id'
     belongs_to :program, class_name: 'ThreeSixtyLearning::Program', foreign_key: 'program_id'
@@ -47,6 +49,16 @@ module ThreeSixtyLearning
           "three_sixty_learning_courses.lms_data->>'_id' IN (?)",
           course_ids
         )
+    end
+
+    private
+
+    def reset_product_cache
+      Product.joins(program: :courses_programs)
+             .where(courses_programs: { id: }).each do |product|
+        Rails.cache.delete_matched("*products/#{product.id}*")
+        Rails.cache.delete_matched("*product_id=#{product.id}/*")
+      end
     end
   end
 end
