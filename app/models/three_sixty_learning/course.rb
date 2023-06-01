@@ -18,7 +18,6 @@
 #
 module ThreeSixtyLearning
   class Course < ApplicationRecord
-    include LearningItemSupport
     include Lms::ThreeSixtyLearning::Course
     include Lms::ModuleSupport
     after_save :reset_product_cache

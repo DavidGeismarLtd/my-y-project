@@ -50,15 +50,8 @@ module Admin
 
       def scoped_resource_on_search_term(search_term)
         scoped_resource
-          .joins(
-            :string_translations
-          ).where(
-            'mobility_string_translations.translatable_type': 'Course',
-            'mobility_string_translations.key': 'yunoo_title'
-          )
-          .where(
-            ['mobility_string_translations.value ILIKE ?', "%#{search_term}%"]
-          ).distinct
+          .ransack(yunoo_title_i_cont: search_term)
+          .result
       end
 
       def show_search_bar?
