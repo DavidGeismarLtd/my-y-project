@@ -13,7 +13,7 @@ module LearningManagementSystems
 
       def call
         case sessions_selection_mode
-        when 'automatic_next_earliest_future_start_date' || 'display_sessions_with_future_start_date'
+        when 'automatic_next_earliest_future_start_date', 'display_sessions_with_future_start_date'
           learning_item.session_groups.future_start_date.order_by_start_date_asc.available_seats
         when 'custom'
           product.rise_up_session_groups.order_by_start_date_asc.available_seats
