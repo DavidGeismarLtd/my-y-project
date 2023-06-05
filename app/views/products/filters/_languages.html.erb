@@ -8,7 +8,7 @@
         checked: filter_checked?(available_language, params[:language_ids])  
       }, available_language.slug, nil) %>
     <label class="ml-3 text-sm xl:text-base text-gray-600">
-       <span class="flag-icon flag-icon-<%= available_language.associated_country_code.downcase %>"></span>
+      <%= available_language.code.upcase %>
     </label>
   </div>
 <% end %>

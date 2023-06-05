@@ -58,6 +58,7 @@
 }
 
 
+
 .hover\:bg-primary-as-text:hover {
   color: var(--btn-primary-background-color);
 }
