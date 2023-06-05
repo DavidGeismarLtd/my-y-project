@@ -8,7 +8,7 @@
         checked: filter_checked?(available_language, params[:language_ids])  
       }, available_language.slug, nil) %>
     <label class="ml-3 text-sm xl:text-base text-gray-600">
-      <%= available_language.code.upcase %>
+      <%= I18n.t("languages.#{available_language.code}") %>
     </label>
   </div>
 <% end %>
