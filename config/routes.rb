@@ -24,6 +24,7 @@ Rails.application.routes.draw do
 
   draw(:admin)
   draw(:organizations)
+  draw(:ssls)
 
   namespace :stripe_webhooks do
     resources :events, only: [:create]
