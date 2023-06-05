@@ -1,0 +1,9 @@
+constraints host: 'formations.thetribe.io' do
+  get '.well-known/pki-validation/39DAEA487B1F813B42A7C73B8A968D4D.txt', to: proc { [200, {}, [File.read(Rails.root.join('ssls', 'the_tribe.txt'))]] }
+end
+constraints host: 'catalog.prestashop-academy.com' do
+  get '.well-known/pki-validation/8C07897F03437D9A8ACA2F98E51B322B.txt', to: proc { [200, {}, [File.read(Rails.root.join('ssls', 'prestashop-academy.txt'))]] }
+end
+constraints host: 'training.semarchy.com' do
+  get '.well-known/pki-validation/F28AA81A6709FB4104ED3AB0078AE133.txt', to: proc { [200, {}, [File.read(Rails.root.join('ssls', 'semarchy.txt'))]] }
+end
