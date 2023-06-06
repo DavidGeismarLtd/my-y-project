@@ -24,7 +24,7 @@ module Lms
           if existing_course
             existing_course.update!(base_attributes)
           else
-            create(base_attributes.merge(yunoo_title: lms_course.name, duration_in_minutes:))
+            create(base_attributes.merge(yunoo_title: lms_course.name, duration_in_minutes:, account_id:))
           end
         end
       end
