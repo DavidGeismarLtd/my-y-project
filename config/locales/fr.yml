@@ -240,6 +240,9 @@ fr:
       product: Produit
       organization_credits_count: Nombre de crédits
     app_style:
+      app_logo: Logo
+      app_logo_footer: Logo Footer
+      app_favicon: Favicon
       logo_1x1: Logo mobile
       tag_background_color: Couleur de fond des tags (à venir)
       tag_text_color: Couleur du texte des tags (à venir)
@@ -247,12 +250,12 @@ fr:
       callback_modal_text_color: Couleur du text Popup contact
       base_text_color: Couleur de base texte
       text_color_on_gradient: Couleur de texte sur fond gradient (homepage, encart objectifs page formation)
-      btn_primary_background_color: Couleur fond bouttons primaires (Découvrir, acheter dès maintenant)
-      btn_primary_text_color: Couleur texte des bouttons primaires (Découvrir, acheter dès maintenant)
-      btn_secondary_background_color: Couleur fond bouttons secondaires (ajouter au panier)
-      btn_secondary_text_color: Couleur texte des bouttons secondaires (ajouter au panier)
-      btn_tertiary_background_color: Couleur fond bouttons tertiaires (accéder au panier)
-      btn_tertiary_text_color: Couleur texte des bouttons tertiaires (accéder au panier)
+      btn_primary_background_color: Couleur fond boutons primaires (Découvrir, acheter dès maintenant)
+      btn_primary_text_color: Couleur texte des boutons primaires (Découvrir, acheter dès maintenant)
+      btn_secondary_background_color: Couleur fond boutons secondaires (ajouter au panier)
+      btn_secondary_text_color: Couleur texte des boutons secondaires (ajouter au panier)
+      btn_tertiary_background_color: Couleur fond boutons tertiaires (accéder au panier)
+      btn_tertiary_text_color: Couleur texte des boutons tertiaires (accéder au panier)
       background_gradient_start: Couleur de debut de gradient (homepage, encart objectifs page formation)
       background_gradient_end: Couleur de fin de gradient (homepage, encart objectifs page formation)
       font_css_rule: Valeur règle css (font-family)
@@ -369,7 +372,7 @@ fr:
       content: Réponse
     collaborator:
       email: Email
-    course:
+    three_sixty_learning/course:
       duration_in_minutes: Durée en minutes
       preview_video_url: Vidéo de preview
       description: Description
@@ -385,7 +388,7 @@ fr:
     three_sixty_learning/path:
       lms_name: Titre LMS
       author: Auteur
-    "three_sixty_learning/program":
+    three_sixty_learning/program:
       learning_items_skills: Compétences
       future_end_date_sessions: Sessions futures
       group_items: Groupes associés
@@ -448,6 +451,9 @@ fr:
     skill:
       order: Ordre
       yunoo_name: Titre yunoo
+    page:
+      description: Description
+      name: Nom
     payment_transaction:
       stripe_charge_ids: Ids Stripe asscociés
       discount_coupons: Code Promos
@@ -455,6 +461,11 @@ fr:
       invoice: Facture
       user: Client
       registrations: Inscriptions
+      total_without_tax: Total HT
+      total_with_tax: Total TTC
+      total_tax: Montant taxes
+      total_discount: Total Remise
+      product_ids: Produits
       total_amount_with_tax: Total TTC
       total_amount_without_tax: Total HT
       total_amount_tax: Montant taxes
@@ -506,6 +517,10 @@ fr:
       email: Email
       access_control_list: Permissions
     product:
+      seo_title: Titre SEO
+      og_title: Titre OG
+      meta_description: Description Meta
+      og_description: Description OG
       display_image: Afficher l'image
       rise_up_session_groups: Groupes de sessions associées
       rise_up_groups: Groupes Associés
@@ -654,6 +669,9 @@ fr:
             email:
               not_found: n'existe pas
     models:
+      category:
+        one: Caégorie
+        other: Catégories
       subscription:
         one: Abonnement
         other: Abonnements
