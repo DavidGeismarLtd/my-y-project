@@ -1,0 +1,56 @@
+# == Schema Information
+#
+# Table name: three_sixty_learning_steps
+#
+#  id         :bigint           not null, primary key
+#  lms_data   :jsonb            not null
+#  account_id :bigint           not null
+#  lms_id     :string           not null
+#  path_id    :bigint           not null
+#
+# Indexes
+#
+#  index_three_sixty_learning_steps_on_account_id          (account_id)
+#  index_three_sixty_learning_steps_on_lms_id_and_path_id  (lms_id,path_id) UNIQUE
+#  index_three_sixty_learning_steps_on_path_id             (path_id)
+#
+# Foreign Keys
+#
+#  fk_rails_...  (account_id => accounts.id)
+#  fk_rails_...  (path_id => three_sixty_learning_paths.id)
+#
+module ThreeSixtyLearning
+  class Step < ApplicationRecord
+    include Tenantable
+    # after_save :reset_product_cache
+    # associations
+    belongs_to :path, class_name: 'ThreeSixtyLearning::Path'
+    # lms_data accessors
+    store_accessor :lms_data, :title, :type
+
+    translates :yunoo_title, type: :string
+
+    def self.upsert_from_360(lms_step, path, account_id)
+      return unless lms_step['_id']
+
+      base_attributes = {
+        lms_data: lms_step,
+        lms_id: lms_step['_id'],
+        path_id: path.id
+      }
+      existing_step = find_by(lms_id: lms_step['_id'], path_id: path.id, account_id:)
+      if existing_step
+        existing_step.update!(base_attributes)
+      else
+        create!(base_attributes.merge(yunoo_title: lms_step['title'], account_id:))
+      end
+    end
+
+    # def reset_product_cache
+    #   Product.joins(path: :steps).each do |product|
+    #     Rails.cache.delete_matched("*products/#{product.id}*")
+    #     Rails.cache.delete_matched("*product_id=#{product.id}/*")
+    #   end
+    # end
+  end
+end

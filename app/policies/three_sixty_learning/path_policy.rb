@@ -2,10 +2,6 @@
 
 module ThreeSixtyLearning
   class PathPolicy < BasePolicy
-    def index?
-      false
-    end
-
     def edit?
       false
     end
