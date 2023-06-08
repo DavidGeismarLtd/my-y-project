@@ -50,6 +50,7 @@ class Author < ApplicationRecord
   friendly_id :full_name, use: :scoped, scope: :account_id
 
   after_save :touch_products
+  after_destroy :touch_products
 
   def full_name
     "#{first_name} #{last_name}"
