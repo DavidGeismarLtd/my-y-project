@@ -36,7 +36,7 @@ class Author < ApplicationRecord
                                                       }, ransack: false
   # associations
   has_one_attached :avatar, dependent: :detach
-  has_many :products, dependent: :nullify
+  has_many :products
   has_many :paths, dependent: :nullify, class_name: 'ThreeSixtyLearning::Path'
   has_many :programs, class_name: ThreeSixtyLearning::Program.name, dependent: :nullify
   # validations
@@ -49,8 +49,8 @@ class Author < ApplicationRecord
   # slug
   friendly_id :full_name, use: :scoped, scope: :account_id
 
-  after_save :touch_products
-  after_destroy :touch_products
+  after_save :reset_product_cache
+  before_destroy :nullify_products
 
   def full_name
     "#{first_name} #{last_name}"
@@ -58,7 +58,16 @@ class Author < ApplicationRecord
 
   private
 
-  def touch_products
-    products.update_all(updated_at: Time.now)
+  def reset_product_cache
+    products.each do |product|
+      product.save(validate: false)
+    end
+  end
+
+  def nullify_products
+    products.find_each do |product|
+      product.author_id = nil
+      product.save(validate: false)
+    end
   end
 end
