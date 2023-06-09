@@ -1,0 +1,74 @@
+  <%= form_tag(direct_checkouts_path) do %>
+    <!-- Modal content -->
+    <div class="relative bg-white rounded-lg shadow dark:bg-gray-700">
+        <!-- Modal header -->
+        <div class="w-full">
+          <div class="flex justify-between items-start p-5 rounded-t">
+            <div class="w-full-0">
+                <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
+                  <%= I18n.t("views.products.show.select_quantity.label") %>
+                </h3>
+            </div>
+            <i class="close-modal fas fa-times text-lg cursor-pointer"></i>
+          </div>
+        </div>
+        <%= form_tag(direct_checkouts_path) do %>
+          <%= hidden_field_tag "checkout[product_id]", @product.id %>
+          <!-- Modal body -->
+          <div class="px-6">
+            <div class="w-full">
+              <div class="flex flex-col mt-0 md:mt-5">
+                <div class="rounded-lg">
+                  <div class="inline-block min-w-full align-middle">
+                    <div class="relative mb-2">
+                      <div class="border rounded-lg mb-2">
+                        <div class="relative overflow-y-auto max-h-100">
+                          <table class="min-w-full">
+                            <tbody class="divide-y divide-gray-200">
+                              <tr>
+                                <td colspan="4">
+                                    <!--Open Content-->
+                                    <div class="relative">
+                                      <div class="min-w-full rounded-lg">
+                                        <div class="relative bg-white rounded-lg -space-y-px">
+                                          <%= hidden_field_tag "checkout[product_id]", @product.id %>
+                                          <%= hidden_field_tag "checkout[learning_item_global_id]", @product.learning_item.to_global_id.to_s %>
+                                          <div class="mb-4">
+
+                                            <%= number_field_tag "checkout[quantity]", 1, in: 1...100, class: "w-full" %>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </td>
+                                </tr>
+                              </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Modal footer -->
+          <div class="inline-block min-w-full py-4 px-2 align-middle md:px-5">
+            <% if @product.stripe_checkout_mode_payment? %>
+              <%= submit_tag(
+                    I18n.t('ctas.cart.add'),
+                    class: 'btn btn-secondary p-2 mb-2 w-full add-to-cart-selectable-session',
+                    id: 'select-session-submit-add-cart',
+                    formaction: add_to_cart_path,
+                    method: :get
+                  ) %>
+            <% end %>
+            <%= submit_tag(
+                  @product.buy_cta_text,
+                  class: 'btn btn-primary p-2 w-full',
+                  id: 'select-session-submit-buy-now'
+                ) %>
+          </div>
+        <% end %>
+    </div>
+  <% end %>
