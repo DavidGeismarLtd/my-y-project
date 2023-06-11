@@ -79,11 +79,19 @@ export default class extends Controller {
   prefillInputs(data){
     if (data['yunoo_title']) {
       document.getElementById('product_yunoo_title').value = data['yunoo_title']
+      document.getElementById('product_stripe_product_name').value = data['yunoo_title'].substring(0, 249);
+      document.getElementById('product_seo_title').value = data['yunoo_title'].substring(0, 249);
+      document.getElementById('product_og_title').value = data['yunoo_title'].substring(0, 249);
     } else {
       document.getElementById('product_yunoo_title').value = ""
     }
     if (data['description']) {
       document.getElementById('product_description').value = data['description']
+      document.getElementById('product_stripe_product_description').value = data['description'].substring(0, 249);
+      document.getElementById('product_short_description').value = data['description'].substring(0, 249);
+      document.getElementById('product_meta_description').value = data['description'].substring(0, 249);
+      document.getElementById('product_og_description').value = data['description'].substring(0, 249);
+
     } else {
       document.getElementById('product_description').value = ""
     }

@@ -8,7 +8,7 @@ class ProductDecorator < Draper::Decorator
 
     case learning_item.class.to_s.underscore.split('/').first
     when 'three_sixty_learning'
-      return scaled_image_url(options) if program && default_lms_image_valid?
+      return scaled_image_url(options) if (program || path) && default_lms_image_valid?
     when 'rise_up'
       if learning_item.is_a?(RiseUp::Training)
         return learning_item.banner if learning_item.banner
@@ -20,9 +20,9 @@ class ProductDecorator < Draper::Decorator
   end
 
   def default_lms_image_valid?
-    program.default_lms_image.present? &&
-      program.default_lms_image['width'].present? &&
-      program.default_lms_image['height'].present?
+    learning_item.default_lms_image.present? &&
+      learning_item.default_lms_image['width'].present? &&
+      learning_item.default_lms_image['height'].present?
   end
 
   def price_format
@@ -65,15 +65,13 @@ class ProductDecorator < Draper::Decorator
 
   def scaled_image_url(options)
     resize_img_params = scale_default_lms_image(options)
-    base_url = program.default_lms_image['url'].to_s
+    base_url = learning_item.default_lms_image['url'].to_s
     base_url += "&w=#{resize_img_params[:width]}" if resize_img_params[:width]
     base_url += "&h=#{resize_img_params[:height]}" if resize_img_params[:height]
     base_url
   end
 
   def scale_default_lms_image(options)
-    return unless program
-
     return options if options[:height] && options[:width]
 
     return scaled_width_options(options) if options[:height]
@@ -84,18 +82,18 @@ class ProductDecorator < Draper::Decorator
   end
 
   def scaled_height_options(options)
-    factor = options[:width].to_f / program.default_lms_image['width']
+    factor = options[:width].to_f / learning_item.default_lms_image['width']
     {
       width: options[:width],
-      height: program.default_lms_image['height'].to_f * factor
+      height: learning_item.default_lms_image['height'].to_f * factor
     }
   end
 
   def scaled_width_options(options)
-    factor = options[:height].to_f / program.default_lms_image['height']
+    factor = options[:height].to_f / learning_item.default_lms_image['height']
     {
       height: options[:height],
-      width: program.default_lms_image['width'].to_f * factor
+      width: learning_item.default_lms_image['width'].to_f * factor
     }
   end
 end

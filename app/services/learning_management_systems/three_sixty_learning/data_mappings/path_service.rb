@@ -29,7 +29,7 @@ module LearningManagementSystems
         end
 
         def description
-          lms_path['description']
+          Nokogiri::HTML(lms_path['description']).text
         end
 
         def language_id
