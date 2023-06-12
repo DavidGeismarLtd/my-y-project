@@ -22,12 +22,8 @@ class Page < ApplicationRecord
   include TranslatableSupport
   include Tenantable
   # translations
-  translates :meta_description, :og_description, type: :text, fallback_proc: proc {
-                                                                               ActsAsTenant.current_tenant&.default_locale&.to_sym
-                                                                             }
-  translates :og_title, :seo_title, type: :string, fallback_proc: proc {
-                                                                    ActsAsTenant.current_tenant&.default_locale&.to_sym
-                                                                  }
+  translates :meta_description, :og_description, type: :text
+  translates :og_title, :seo_title, type: :string
   # associations
   has_many :editable_fields, dependent: :destroy
   # validations

@@ -24,12 +24,8 @@ class Testimonial < ApplicationRecord
   has_one_attached :image, dependent: :detach
 
   # translations
-  translates :content, type: :text, fallback_proc: proc {
-    ActsAsTenant.current_tenant&.default_locale&.to_sym
-  }, ransack: false
-  translates :learner_title, type: :string, fallback_proc: proc {
-    ActsAsTenant.current_tenant&.default_locale&.to_sym
-  }, ransack: false
+  translates :content, type: :text, ransack: false
+  translates :learner_title, type: :string, ransack: false
   # validations
   validates :human_id, presence: true
   validates_length_of :content, maximum: 220, allow_blank: false

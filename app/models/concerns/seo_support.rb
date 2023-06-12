@@ -5,12 +5,8 @@ module SeoSupport
     # no fallback_proc
     translates :slug, type: :string, ransack: false
 
-    translates :meta_description, :og_description, type: :text, fallback_proc: proc {
-      ActsAsTenant.current_tenant&.default_locale&.to_sym
-    }, ransack: false
-    translates :seo_title, :og_title, :og_image, type: :string, fallback_proc: proc {
-      ActsAsTenant.current_tenant&.default_locale&.to_sym
-    }, ransack: false
+    translates :meta_description, :og_description, type: :text, ransack: false
+    translates :seo_title, :og_title, :og_image, type: :string, ransack: false
 
     extend FriendlyId
 

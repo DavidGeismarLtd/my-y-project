@@ -28,12 +28,8 @@ class Author < ApplicationRecord
   extend FriendlyId
   include Tenantable
   # translations
-  translates :bio, type: :text, fallback_proc: proc {
-                                                 ActsAsTenant.current_tenant&.default_locale&.to_sym
-                                               }, ransack: false
-  translates :headline, type: :string, fallback_proc: proc {
-                                                        ActsAsTenant.current_tenant&.default_locale&.to_sym
-                                                      }, ransack: false
+  translates :bio, type: :text, ransack: false
+  translates :headline, type: :string, ransack: false
   # associations
   has_one_attached :avatar, dependent: :detach
   has_many :products
