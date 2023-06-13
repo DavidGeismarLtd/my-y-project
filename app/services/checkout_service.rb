@@ -33,7 +33,7 @@ class CheckoutService
   private
 
   def select_quantity_step?
-    user.organization_owner? && checkout_type == :direct_buy && session["#{checkout_type}_#{account.id}"].nil?
+    user.organization_owner? && checkout_type == :direct_buy && session["#{checkout_type}_#{account.id}"].first&.try(:[], 'quantity').nil?
   end
 
   def stripe_payment_mode

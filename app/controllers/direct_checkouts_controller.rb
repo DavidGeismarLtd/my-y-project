@@ -7,7 +7,6 @@ class DirectCheckoutsController < ApplicationController
 
   def create
     authorize :checkout, :create?
-    binding.pry
     case checkout.current_step
     when :sign_up
       # force storing location for after_sign_in_pat cause here request can be post (checkout with session)
@@ -44,7 +43,6 @@ class DirectCheckoutsController < ApplicationController
   end
 
   def update_session_and_redirect_to_stripe_checkout
-    binding.pry
     session["direct_buy_#{current_tenant.id}"] = checkout_params.to_a
     redirect_to_stripe_checkout
   end
