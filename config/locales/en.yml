@@ -308,6 +308,7 @@ en:
       end_date: End date
       argument_ids: Arguments
     skill:
+      slug: Identifier
       order: Order
       yunoo_name: Yunoo name
     frequently_asked_question:
@@ -408,6 +409,7 @@ en:
       name: Name
       learner_full_name: Full name
     category:
+      slug: Identifier
       name: Title
       description: Description
       image: "Image (Recommended dimensions : 1185 x 396)"

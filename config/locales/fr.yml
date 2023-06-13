@@ -449,6 +449,7 @@ fr:
       first_name: Prénom
       last_name: Nom de famille
     skill:
+      slug: Identifiant
       order: Ordre
       yunoo_name: Titre yunoo
     page:
@@ -498,6 +499,7 @@ fr:
       learner_title: Titre de l'apprenant
       learner_full_name: Nom/Prénom
     category:
+      slug: Identifiant
       name: Titre
       description: Description
       image: "Image (Dimensions recommendées : 1185 x 396)"
