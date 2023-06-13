@@ -10,7 +10,7 @@ class CategoryDashboard < Administrate::BaseDashboard
   # which determines how the attribute is displayed
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
-    id: Field::Number,
+    slug: Field::String,
     name: StringTranslatableField.with_options(searchable: false),
     image: Field::ActiveStorage,
     display_image: Field::Boolean,
@@ -23,6 +23,7 @@ class CategoryDashboard < Administrate::BaseDashboard
   # By default, it's limited to four items to reduce clutter on index pages.
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
+    slug
     name
     description
   ].freeze
@@ -30,6 +31,7 @@ class CategoryDashboard < Administrate::BaseDashboard
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
+    slug
     name
     description
     display_image
