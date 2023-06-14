@@ -11,6 +11,7 @@ class ApplicationController < ActionController::Base
   include RedirectHelper
 
   around_action :global_request_logging
+  before_action :reset_direct_checkout_session
   before_action :redirect_to_maintenance_path_if_maintenance_mode?, except: [:maintenance]
   before_action :set_currency
   before_action :set_datalayer_actions
@@ -146,6 +147,10 @@ class ApplicationController < ActionController::Base
       arr << [key, val]
     end
     arr
+  end
+
+  def reset_direct_checkout_session
+    session["direct_checkout_#{current_tenant.id}"] = nil
   end
 
   def set_datalayer_actions

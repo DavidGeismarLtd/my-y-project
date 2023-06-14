@@ -2,12 +2,12 @@
 #
 class DirectCheckoutsController < ApplicationController
   skip_before_action :authenticate_user!
+  skip_before_action :reset_direct_checkout_session
   include CheckoutSupport
   rescue_from Learning360::ApiResponseError, with: :handle_360_api_error
 
   def create
     authorize :checkout, :create?
-    binding.pry
     session["direct_buy_#{current_tenant.id}"] = checkout_params.to_a
     case checkout.current_step
     when :sign_up

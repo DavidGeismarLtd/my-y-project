@@ -1,4 +1,9 @@
 <%= render 'shared/modal', modal_id: "select-quantity-modal", modal_layout_klasses: 'bg-opacity-75 bg-black text-white' do %>
 
-  <%= render "direct_checkouts/quantity_modal", product: %>
+  <%= render(
+      "organizations/select_quantity/modal",
+       product:, 
+       with_add_to_cart: true, 
+       with_cancel_button: false
+   ) %>
 <% end %>

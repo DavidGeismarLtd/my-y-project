@@ -1,6 +1,10 @@
-  <%# form_tag(direct_checkouts_path) do %>
+<div class="flex items-center justify-center p-10">
     <!-- Modal content -->
-    <div class="relative bg-white rounded-lg shadow dark:bg-gray-700">
-      <%= render 'quantity_modal', product: @product%>
-    </div>
-  <%# end %>
+      <%= render(
+          'organizations/select_quantity/modal', 
+          product: @product, 
+          with_cancel_button: true, 
+          with_add_to_cart: false 
+        ) %>
+
+</div>
