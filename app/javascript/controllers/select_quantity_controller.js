@@ -4,7 +4,7 @@ export default class extends Controller {
   static targets = ["number", "total"]
   static values = {
     currency: String,
-    unitPrice: Number
+   unitPrice: Number
   }
 
   increment() {
@@ -22,8 +22,12 @@ export default class extends Controller {
   }
 
   updateTotal() {
-    debugger
-    const total = this.unitPriceValue * parseInt(this.numberTarget.value)
-    this.totalTarget.textContent = `${total} €`
+    const totalCents = this.unitPriceValue * parseInt(this.numberTarget.value)
+    this.totalTarget.textContent = this.priceWithCurrencyInUnits(totalCents, this.currencyValue)
+  }
+
+
+  priceWithCurrencyInUnits(total_cents, currency){
+    return `${currency} ${parseFloat(total_cents) / 100.0}`;
   }
 }

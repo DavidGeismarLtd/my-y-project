@@ -7,13 +7,14 @@ class DirectCheckoutsController < ApplicationController
 
   def create
     authorize :checkout, :create?
+    binding.pry
+    session["direct_buy_#{current_tenant.id}"] = checkout_params.to_a
     case checkout.current_step
     when :sign_up
       # force storing location for after_sign_in_pat cause here request can be post (checkout with session)
       store_user_location!(checkout: checkout_params.first)
       redirect_to identify_user_path
     when :select_quantity
-      session["direct_buy_#{current_tenant.id}"] = checkout_params.to_a
       redirect_to select_quantity_path(product_id: current_product.id)
     when :ready_to_checkout
       # checks if the session is full
