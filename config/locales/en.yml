@@ -313,7 +313,27 @@ en:
     frequently_asked_question:
       yunoo_title: Question
       content: Answer
-    program:
+    three_sixty_learning/course:
+      duration_in_minutes: Duration in minutes
+      preview_video_url: Preview video
+      description: Description
+      yunoo_title: Title
+    three_sixty_learning/path_session:
+      lms_name: LMS title
+      end_date: End date
+      details: Détails
+      lms_id: LMS Id
+    three_sixty_learning/group:
+      name: LMS title
+      lms_id: LMS id
+    three_sixty_learning/path:
+      lms_name: LMS title
+      author: Author
+      steps: steps
+    three_sixty_learning/step:
+      yunoo_title: Yunoo title
+      lms_id: LMS Id
+    three_sixty_learning/program:
       group_items: Associated groups
       best_seller_tag: Best seller tag
       short_description: Short description (Max 120 c)
@@ -571,6 +591,9 @@ en:
       three_sixty_learning/session:
         one: Session
         other: Sessions
+      three_sixty_learning/step:
+        one: Step
+        other: Steps
       three_sixty_learning/path:
         one: Path
         other: Paths

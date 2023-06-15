@@ -372,6 +372,9 @@ fr:
       content: Réponse
     collaborator:
       email: Email
+    three_sixty_learning/step:
+      yunoo_title: Titre
+      lms_id: LMS Id
     three_sixty_learning/course:
       duration_in_minutes: Durée en minutes
       preview_video_url: Vidéo de preview
@@ -388,6 +391,7 @@ fr:
     three_sixty_learning/path:
       lms_name: Titre LMS
       author: Auteur
+      steps: Étapes
     three_sixty_learning/program:
       learning_items_skills: Compétences
       future_end_date_sessions: Sessions futures
@@ -690,6 +694,9 @@ fr:
       rise_up/session:
         one: Session Rise Up
         other: Sessions Rise Up
+      three_sixty_learning/step:
+        one: Étape
+        other: Étapes
       three_sixty_learning/path:
         one: Chemin
         other: Chemins

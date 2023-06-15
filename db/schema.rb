@@ -182,40 +182,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_06_07_123032) do
     t.index ["account_id"], name: "index_billing_details_on_account_id"
   end
 
-  create_table "catalogs", force: :cascade do |t|
-    t.string "name"
-    t.string "slug"
-    t.text "description"
-    t.string "oauth_client_id"
-    t.string "oauth_client_secret"
-    t.bigint "account_id", null: false
-    t.bigint "organization_id"
-    t.boolean "active_checkout_types_filter", default: true
-    t.boolean "active_fundings_filter", default: false
-    t.boolean "active_languages_filter", default: true
-    t.boolean "active_skills_filter", default: true
-    t.boolean "public", default: true
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["account_id"], name: "index_catalogs_on_account_id"
-    t.index ["organization_id"], name: "index_catalogs_on_organization_id"
-    t.index ["slug", "account_id"], name: "index_catalogs_on_slug_and_account_id", unique: true
-  end
-
-  create_table "catalogs_products", id: false, force: :cascade do |t|
-    t.bigint "catalog_id"
-    t.bigint "product_id"
-    t.index ["catalog_id"], name: "index_catalogs_products_on_catalog_id"
-    t.index ["product_id"], name: "index_catalogs_products_on_product_id"
-  end
-
-  create_table "catalogs_users", id: false, force: :cascade do |t|
-    t.bigint "catalog_id"
-    t.bigint "user_id"
-    t.index ["catalog_id"], name: "index_catalogs_users_on_catalog_id"
-    t.index ["user_id"], name: "index_catalogs_users_on_user_id"
-  end
-
   create_table "categories", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.datetime "created_at", null: false
@@ -1118,8 +1084,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_06_07_123032) do
   add_foreign_key "arguments", "accounts"
   add_foreign_key "authors", "accounts"
   add_foreign_key "billing_details", "accounts"
-  add_foreign_key "catalogs", "accounts"
-  add_foreign_key "catalogs", "organizations"
   add_foreign_key "categories", "accounts"
   add_foreign_key "categories_products", "accounts"
   add_foreign_key "categories_products", "categories"
