@@ -20,7 +20,8 @@ module ThreeSixtyLearning
       learning_items_skills: Field::HasMany,
       future_end_date_sessions: Field::HasMany.with_options(sort_by: :id,
                                                             class_name: 'ThreeSixtyLearning::PathSession'),
-      path_sessions: Field::HasMany
+      path_sessions: Field::HasMany,
+      steps: Field::HasMany
     }.freeze
 
     # COLLECTION_ATTRIBUTES
@@ -38,6 +39,7 @@ module ThreeSixtyLearning
       lms_name
       author
       lms_name
+      steps
       learning_items_skills
       future_end_date_sessions
     ].freeze

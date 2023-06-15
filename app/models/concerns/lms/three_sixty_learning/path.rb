@@ -28,6 +28,7 @@ module Lms
             )
             existing_learning_path.save(validate: false)
             create_path_skills(existing_learning_path, account_id)
+            create_steps(existing_learning_path, account_id)
           else
             create_from_360(lms_learning_path, account_id)
           end
@@ -46,6 +47,12 @@ module Lms
           end
         end
 
+        def create_steps(path, account_id)
+          path.lms_data['steps'].each do |step|
+            ::ThreeSixtyLearning::Step.upsert_from_360(step, path, account_id)
+          end
+        end
+
         def create_from_360(lms_learning_path, account_id)
           learning_path = new(
             lms_id: lms_learning_path._id,
@@ -56,6 +63,7 @@ module Lms
           learning_path.default_lms_image = learning_path.default_image_config
           learning_path.save!
           create_path_skills(learning_path, account_id)
+          create_steps(learning_path, account_id)
         end
       end
     end

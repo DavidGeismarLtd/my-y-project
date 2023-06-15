@@ -16,6 +16,7 @@ namespace :admin do
     resources :sessions, except: :index
     resources :group_items, except: :index
     resources :courses_programs, except: :index
+    resources :steps, except: [:index, :create, :new, :destroy]
   end
   resources :skills
   resources :subscriptions, except: [:new, :create, :edit, :update]

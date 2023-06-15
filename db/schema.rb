@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_05_24_074745) do
+ActiveRecord::Schema[7.0].define(version: 2023_06_07_123032) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -987,6 +987,16 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_24_074745) do
     t.index ["program_id"], name: "index_three_sixty_learning_sessions_on_program_id"
   end
 
+  create_table "three_sixty_learning_steps", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "path_id", null: false
+    t.string "lms_id", null: false
+    t.jsonb "lms_data", null: false
+    t.index ["account_id"], name: "index_three_sixty_learning_steps_on_account_id"
+    t.index ["lms_id", "path_id"], name: "index_three_sixty_learning_steps_on_lms_id_and_path_id", unique: true
+    t.index ["path_id"], name: "index_three_sixty_learning_steps_on_path_id"
+  end
+
   create_table "tickets", force: :cascade do |t|
     t.string "first_name"
     t.string "last_name"
@@ -1155,6 +1165,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_24_074745) do
   add_foreign_key "three_sixty_learning_programs", "authors"
   add_foreign_key "three_sixty_learning_sessions", "accounts"
   add_foreign_key "three_sixty_learning_sessions", "three_sixty_learning_programs", column: "program_id"
+  add_foreign_key "three_sixty_learning_steps", "accounts"
+  add_foreign_key "three_sixty_learning_steps", "three_sixty_learning_paths", column: "path_id"
   add_foreign_key "tickets", "products"
   add_foreign_key "tickets", "users"
 end
