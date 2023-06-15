@@ -7,8 +7,14 @@ module LearningManagementSystems
       attr_accessor :account
 
       REMOTE_RESOURCES = %w[
-
+        three_sixty_learning/course
+        skill
+        three_sixty_learning/group
+        three_sixty_learning/program
+        three_sixty_learning/session
+        three_sixty_learning/custom_field
         three_sixty_learning/paths
+        three_sixty_learning/path_sessions
       ].freeze
       # FIXME, you should have only one limit error and have the class as data
       class ExceededProcessableRemoteSkillsLimit < StandardError; end
