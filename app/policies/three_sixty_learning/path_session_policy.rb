@@ -3,7 +3,7 @@
 module ThreeSixtyLearning
   class PathSessionPolicy < BasePolicy
     def edit?
-      false
+      true
     end
 
     def destroy?
@@ -11,7 +11,7 @@ module ThreeSixtyLearning
     end
 
     def update?
-      false
+      true
     end
   end
 end
