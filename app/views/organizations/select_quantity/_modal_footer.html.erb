@@ -7,7 +7,7 @@
             ) %>
       <% end %> 
       <% if with_cancel_button %>
-        <%= link_to product_path(product), "Cancel" %>
+        <%= link_to I18n.t('organizations.select_quantity.modal.cancel'), product_path(product), class: "w-full mb-2 py-2 btn bg-red-500 text-white text-sm font-medium" %>
       <% end %>
       <% if product.stripe_checkout_mode_payment? && with_add_to_cart %>
         <%= submit_tag(
@@ -18,5 +18,4 @@
               method: :get
             ) %>
       <% end %>    
-      <small class="text-black">*After the checkout, you will receive a link to share with the learners.</small>
     </div>
