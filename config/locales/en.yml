@@ -872,6 +872,8 @@ en:
       products:
         placeholder: Search trainings
     organizations:
+      sessionable_sessions_details:
+        no_available_sessions: No available sessions
       registrations:
         registrations_for_learning_item:
           title: Registrations for à %{learning_item_title}

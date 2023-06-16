@@ -820,6 +820,8 @@ pl:
       products:
         placeholder: Szukaj szkoleń
     organizations:
+      sessionable_sessions_details:
+        no_available_sessions: Brak dostępnych sesji
       registrations:
         registrations_for_learning_item:
           title: Zapisy na %{learning_item_title}

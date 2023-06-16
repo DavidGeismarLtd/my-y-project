@@ -835,6 +835,8 @@ es:
       products:
         placeholder: Buscar capacitaciones
     organizations:
+      sessionable_sessions_details:
+        no_available_sessions: No hay sesiones disponibles
       registrations:
         registrations_for_learning_item:
           title: Inscripciones para %{learning_item_title}
