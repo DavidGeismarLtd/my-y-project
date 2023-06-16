@@ -448,6 +448,10 @@ en:
       email: Email
       access_control_list: Permissions
     product:
+      seo_title: SEO Title
+      og_title: OG Title
+      meta_description: Meta Description
+      og_description: OG Description
       frequently_asked_questions: Frequently asked questions
       rise_up_groups: Associated LMS groups
       three_sixty_learning_groups: Associated LMS groups
