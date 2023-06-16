@@ -89,8 +89,45 @@ module Admin
       end
     end
 
-    def destroy_image_cover
+    def detach_image_cover
+      binding.pry
       image_cover = requested_resource.image_cover
+      image_cover.purge
+      flash[:success] = I18n.t(
+        'admin.programs.image_cover_purge.success'
+      )
+      redirect_back(fallback_location: requested_resource)
+    end
+
+    def detach_image_cover_3x1
+      image_cover = requested_resource.image_cover_3x1
+      image_cover.purge
+      flash[:success] = I18n.t(
+        'admin.programs.image_cover_purge.success'
+      )
+      redirect_back(fallback_location: requested_resource)
+    end
+
+    def detach_image_cover_2x1
+      image_cover = requested_resource.image_cover_2x1
+      image_cover.purge
+      flash[:success] = I18n.t(
+        'admin.programs.image_cover_purge.success'
+      )
+      redirect_back(fallback_location: requested_resource)
+    end
+
+    def detach_image_cover_5x2
+      image_cover = requested_resource.image_cover_5x2
+      image_cover.purge
+      flash[:success] = I18n.t(
+        'admin.programs.image_cover_purge.success'
+      )
+      redirect_back(fallback_location: requested_resource)
+    end
+
+    def detach_course_program_pdf
+      image_cover = requested_resource.course_program_pdf
       image_cover.purge
       flash[:success] = I18n.t(
         'admin.programs.image_cover_purge.success'

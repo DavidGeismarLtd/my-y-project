@@ -67,11 +67,31 @@ class ProductDashboard < Administrate::BaseDashboard
       display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
     ),
     display_image: Field::Boolean,
-    image_cover: Field::ActiveStorage,
-    image_cover_3x1: Field::ActiveStorage,
-    image_cover_2x1: Field::ActiveStorage,
-    image_cover_5x2: Field::ActiveStorage,
-    course_program_pdf: Field::ActiveStorage,
+    image_cover: Field::ActiveStorage.with_options(
+      destroy_url: proc do |_namespace, resource, attachment|
+        [:image_cover_admin, resource, { attachment_id: attachment.id }]
+      end
+    ),
+    image_cover_3x1: Field::ActiveStorage.with_options(
+      destroy_url: proc do |_namespace, resource, attachment|
+        [:image_cover_3x1_admin, resource, { attachment_id: attachment.id }]
+      end
+    ),
+    image_cover_2x1: Field::ActiveStorage.with_options(
+      destroy_url: proc do |_namespace, resource, attachment|
+        [:image_cover_2x1_admin, resource, { attachment_id: attachment.id }]
+      end
+    ),
+    image_cover_5x2: Field::ActiveStorage.with_options(
+      destroy_url: proc do |_namespace, resource, attachment|
+        [:image_cover_5x2_admin, resource, { attachment_id: attachment.id }]
+      end
+    ),
+    course_program_pdf: Field::ActiveStorage.with_options(
+      destroy_url: proc do |_namespace, resource, attachment|
+        [:course_program_pdf_admin, resource, { attachment_id: attachment.id }]
+      end
+    ),
     stripe_live_product_id: Field::String,
     stripe_test_product_id: Field::String,
     stripe_live_price_id: Field::String,
