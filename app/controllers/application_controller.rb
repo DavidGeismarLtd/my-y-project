@@ -71,7 +71,7 @@ class ApplicationController < ActionController::Base
   def set_global_editables
     return if @global_editables
 
-    cache_key = ::Cache::Service.instance.build_cache_key(current_tenant.id, 'global_editables')
+    cache_key = ::Cache::Service.instance.build_cache_key(current_tenant.id, 'pages', 'all')
 
     global_editables = ::Cache::Service.instance.fetch cache_key, expires_in: 12.hours do
       Page.find_by(name: 'all')
