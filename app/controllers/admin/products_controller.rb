@@ -90,7 +90,6 @@ module Admin
     end
 
     def detach_image_cover
-      binding.pry
       image_cover = requested_resource.image_cover
       image_cover.purge
       flash[:success] = I18n.t(
