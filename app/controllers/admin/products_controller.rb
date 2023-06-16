@@ -92,6 +92,7 @@ module Admin
     def detach_image_cover
       image_cover = requested_resource.image_cover
       image_cover.purge
+      requested_resource.save(validate: false)
       flash[:success] = I18n.t(
         'admin.programs.image_cover_purge.success'
       )
@@ -101,6 +102,7 @@ module Admin
     def detach_image_cover_3x1
       image_cover = requested_resource.image_cover_3x1
       image_cover.purge
+      requested_resource.save(validate: false)
       flash[:success] = I18n.t(
         'admin.programs.image_cover_purge.success'
       )
@@ -110,6 +112,7 @@ module Admin
     def detach_image_cover_2x1
       image_cover = requested_resource.image_cover_2x1
       image_cover.purge
+      requested_resource.save(validate: false)
       flash[:success] = I18n.t(
         'admin.programs.image_cover_purge.success'
       )
