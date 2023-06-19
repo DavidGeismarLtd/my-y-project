@@ -10,7 +10,7 @@ class CreateAccountsCurrencies < ActiveRecord::Migration[7.0]
     end
 
     Account.find_each do |account|
-      default_currency = Currency.find_by(code: account.default_currency_code.upcase)
+      default_currency = Currency.find_by(code: account.shop.currency.upcase)
       AccountsCurrency.create(account: account, currency: default_currency, default: true)
     end
     remove_column :shops, :currency, :string
