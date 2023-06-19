@@ -2,6 +2,7 @@
 
 class OrganizationPolicy < ApplicationPolicy
   def new?
+    binding.pry
     return false unless enterprise_features_activated_for_tenant
 
     return true if @user.nil?

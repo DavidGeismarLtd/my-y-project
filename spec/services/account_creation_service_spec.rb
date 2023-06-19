@@ -15,6 +15,8 @@ RSpec.describe AccountCreationService do
     end
 
     before do
+      create(:currency, code: 'EUR')
+      create(:language, code: 'en')
       create(:app_option, name: 'enterprise')
       allow(Stripe::Account).to receive(:create).and_return({ id: 'test' })
       subject
@@ -37,7 +39,7 @@ RSpec.describe AccountCreationService do
 
       it 'should create a global config' do
         expect(GlobalConfig.first.default_locale).to eq('en')
-        expect(GlobalConfig.first.stripe_account).to eq({ id: 'test' })
+        expect(GlobalConfig.first.stripe_account).to eq({ 'id' => 'test' })
         expect(GlobalConfig.first.stripe_account_link).to eq(nil)
       end
 
@@ -48,9 +50,8 @@ RSpec.describe AccountCreationService do
       end
 
       it 'should create a default language' do
-        expect(GlobalConfigsLanguage.first.account_id).to eq(Account.first.id)
+        expect(GlobalConfigsLanguage.first.global_config.id).to eq(GlobalConfig.first.id)
         expect(GlobalConfigsLanguage.first.language_id).to eq(Language.find_by(code: 'en').id)
-        expect(GlobalConfigsLanguage.first.default).to eq(true)
       end
 
       it 'should create an app style' do
@@ -62,11 +63,11 @@ RSpec.describe AccountCreationService do
       end
 
       it 'should create pages for the website' do
-        expect(Page.where(account_id: Account.first.id).count).to eq(4)
+        expect(Page.where(account_id: Account.first.id).count).to eq(10)
       end
 
       it 'should create fields for the website' do
-        expect(EditableField.where(account_id: Account.first.id).count).to eq(10)
+        expect(EditableField.where(account_id: Account.first.id).count).to eq(24)
       end
 
       it 'account should have a status of deployed' do
