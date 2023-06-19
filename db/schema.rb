@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_06_07_123032) do
+ActiveRecord::Schema[7.0].define(version: 2023_06_19_131202) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -45,6 +45,17 @@ ActiveRecord::Schema[7.0].define(version: 2023_06_07_123032) do
     t.datetime "last_lms_sync_date"
     t.index ["account_owner_id"], name: "index_accounts_on_account_owner_id"
     t.index ["subdomain", "domain"], name: "index_accounts_on_subdomain_and_domain", unique: true
+  end
+
+  create_table "accounts_currencies", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "currency_id", null: false
+    t.boolean "default", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "currency_id"], name: "index_accounts_currencies_on_account_id_and_currency_id", unique: true
+    t.index ["account_id"], name: "index_accounts_currencies_on_account_id"
+    t.index ["currency_id"], name: "index_accounts_currencies_on_currency_id"
   end
 
   create_table "action_text_rich_texts", force: :cascade do |t|
@@ -205,6 +216,14 @@ ActiveRecord::Schema[7.0].define(version: 2023_06_07_123032) do
     t.index ["account_id"], name: "index_categories_products_on_account_id"
     t.index ["category_id"], name: "index_categories_products_on_category_id"
     t.index ["product_id"], name: "index_categories_products_on_product_id"
+  end
+
+  create_table "currencies", force: :cascade do |t|
+    t.string "code", null: false
+    t.string "name", null: false
+    t.string "country_code", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "editable_fields", force: :cascade do |t|
@@ -778,7 +797,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_06_07_123032) do
 
   create_table "shops", force: :cascade do |t|
     t.bigint "account_id", null: false
-    t.string "currency"
     t.integer "current_month_revenue", default: 0
     t.integer "total_revenue", default: 0
     t.jsonb "payment_config", default: {"fixed_fee"=>0.0, "first_tier_percentage"=>7.5, "third_tier_percentage"=>3.5, "second_tier_percentage"=>5.0, "low_monthly_revenue_limit"=>100000, "high_monthly_revenue_limit"=>1000000}, null: false
@@ -1075,6 +1093,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_06_07_123032) do
 
   add_foreign_key "access_histories", "registrations"
   add_foreign_key "access_histories", "stripe_events"
+  add_foreign_key "accounts_currencies", "accounts"
+  add_foreign_key "accounts_currencies", "currencies"
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "app_options_subscriptions", "accounts"

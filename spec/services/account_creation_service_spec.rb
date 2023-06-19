@@ -2,15 +2,88 @@ require 'rails_helper'
 
 RSpec.describe AccountCreationService do
   describe '.call' do
+    subject do
+      AccountCreationService.call(
+        subdomain: 'test',
+        account_owner_email: 'test@gmail.com',
+        default_language: 'en',
+        default_currency: 'EUR',
+        lms_type: 'three_sixty_learning',
+        enterprise_features:,
+        with_stripe_account: false
+      )
+    end
+
+    before do
+      create(:currency, code: 'EUR')
+      create(:language, code: 'en')
+      create(:app_option, name: 'enterprise')
+      allow(Stripe::Account).to receive(:create).and_return({ id: 'test' })
+      subject
+    end
     context 'basic account' do
-      it 'should create a basic account with dependencies' do
-        pending
+      let(:enterprise_features) { false }
+      it 'should create a basic account with the right data' do
+        expect(Account.first.subdomain).to eq('test')
+        expect(Account.first.domain).to eq('lvh.me')
+        expect(Account.first.email).to eq('test@gmail.com')
+        expect(Account.first.name).to eq('test')
+        expect(Account.first.human_name).to eq('test')
+        expect(Account.first.lms_type).to eq('three_sixty_learning')
+      end
+
+      it 'should create an account owner' do
+        expect(AccountOwner.first.email).to eq('test@gmail.com')
+        expect(AccountOwner.first.account_id).to eq(Account.first.id)
+      end
+
+      it 'should create a global config' do
+        expect(GlobalConfig.first.default_locale).to eq('en')
+        expect(GlobalConfig.first.stripe_account).to eq({ 'id' => 'test' })
+        expect(GlobalConfig.first.stripe_account_link).to eq(nil)
+      end
+
+      it 'should create a default currency' do
+        expect(AccountsCurrency.first.account_id).to eq(Account.first.id)
+        expect(AccountsCurrency.first.currency_id).to eq(Currency.find_by(code: 'EUR').id)
+        expect(AccountsCurrency.first.default).to eq(true)
+      end
+
+      it 'should create a default language' do
+        expect(GlobalConfigsLanguage.first.global_config.id).to eq(GlobalConfig.first.id)
+        expect(GlobalConfigsLanguage.first.language_id).to eq(Language.find_by(code: 'en').id)
+      end
+
+      it 'should create an app style' do
+        expect(AppStyle.first.account_id).to eq(Account.first.id)
+      end
+
+      it 'should create billing details' do
+        expect(BillingDetail.first.account_id).to eq(Account.first.id)
+      end
+
+      it 'should create pages for the website' do
+        expect(Page.where(account_id: Account.first.id).count).to eq(10)
+      end
+
+      it 'should create fields for the website' do
+        expect(EditableField.where(account_id: Account.first.id).count).to eq(24)
+      end
+
+      it 'account should have a status of deployed' do
+        expect(Account.first.status).to eq('deployed')
+      end
+
+      it 'should invite the account owner' do
+        expect(AccountOwner.first.invitation_token).to_not eq(nil)
       end
     end
 
     context 'with enterprise features' do
+      let(:enterprise_features) { true }
+
       it 'should create an account with enterprise features' do
-        pending
+        expect(Account.first.app_options_subscriptions.first.app_option.name).to eq('enterprise')
       end
     end
   end

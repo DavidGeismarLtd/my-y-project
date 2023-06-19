@@ -18,10 +18,10 @@ class UpdateInvoiceService < ApplicationService
 
   def call
     I18n.locale = transaction_locale
-    MoneyRails.default_currency = shop&.currency || 'EUR'
+    MoneyRails.default_currency = account.default_currency_code
     invoice.update(invoice_params)
     PdfCreationService.call(invoice, 'invoices/show.html.erb')
-    OrderFulfillmentMailer.with(invoice: invoice).confirm.deliver
+    OrderFulfillmentMailer.with(invoice:).confirm.deliver
   end
 
   private
@@ -55,7 +55,7 @@ class UpdateInvoiceService < ApplicationService
       to_line_1: stripe_customer['address']['line1'],
       to_line_2: stripe_customer['address']['line2'],
       to_postal_code: stripe_customer['address']['postal_code'],
-      to_tax_number: to_tax_number,
+      to_tax_number:,
       total_without_tax_cents: payment_transaction.total_without_tax_cents,
       total_with_tax_cents: payment_transaction.total_with_tax_cents,
       total_tax_cents: payment_transaction.total_tax_cents,

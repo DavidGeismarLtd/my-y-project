@@ -38,7 +38,7 @@ module Stripe
     def base_stripe_price_params(mode)
       {
         unit_amount:,
-        currency: account.shop.currency,
+        currency: account.default_currency_code,
         product: product.send("stripe_#{mode}_product_id"),
         tax_behavior:
       }

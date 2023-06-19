@@ -6,7 +6,7 @@ class AccountCreationService < ApplicationService
     :default_language,
     :lms_type,
     :enterprise_features,
-    :account_currency,
+    :default_currency,
     :with_stripe_account
   )
 
@@ -15,7 +15,7 @@ class AccountCreationService < ApplicationService
     subdomain:,
     account_owner_email:,
     default_language:,
-    account_currency:,
+    default_currency:,
     lms_type:,
     enterprise_features:,
     with_stripe_account: true
@@ -24,7 +24,7 @@ class AccountCreationService < ApplicationService
     self.subdomain = subdomain
     self.account_owner_email = account_owner_email
     self.default_language = default_language
-    self.account_currency = account_currency
+    self.default_currency = default_currency
     self.lms_type = lms_type
     self.enterprise_features = enterprise_features
   end
@@ -61,15 +61,18 @@ class AccountCreationService < ApplicationService
       stripe_account:,
       stripe_account_link: with_stripe_account ? stripe_account_link : nil
     )
+    AccountsCurrency.create(
+      currency: Currency.find_by(code: default_currency),
+      default: true,
+      account: @account
+    )
     GlobalConfigsLanguage.create(
       language: Language.find_by(code: default_language),
       global_config: @account.global_config
     )
     @account.create_app_style!
     @account.create_billing_detail!
-    @account.create_shop!(
-      currency: @account_currency
-    )
+    @account.create_shop!
     @account.create_page_and_fields
     @account.account_owner.invite!
     @account.update(status: 'deployed')

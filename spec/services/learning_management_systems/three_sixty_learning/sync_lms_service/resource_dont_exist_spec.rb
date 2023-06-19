@@ -14,6 +14,16 @@ describe SyncLmsService do
       expect(ThreeSixtyLearning::Program.first.lms_data['_id']).to eq '5f58f89755fcd368997fbcf9'
     end
 
+    it 'creates the learning paths' do
+      expect(ThreeSixtyLearning::Path.count).to eq(1)
+      expect(ThreeSixtyLearning::Path.first.lms_data['_id']).to eq '62a9708e88e49fd38d8d099b'
+    end
+
+    it 'creates learning paths steps' do
+      expect(ThreeSixtyLearning::Step.count).to eq(4)
+      expect(ThreeSixtyLearning::Step.first.path_id).to eq ThreeSixtyLearning::Path.first.id
+    end
+
     it 'creates courses' do
     end
 

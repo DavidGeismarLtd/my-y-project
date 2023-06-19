@@ -31,6 +31,7 @@ module StripeWebhooks
     ].freeze
     skip_before_action :set_global_editables, raise: false
     skip_before_action :set_datalayer_actions, raise: false
+    skip_before_action :set_currency, raise: false
     skip_before_action :verify_authenticity_token, raise: false
     skip_before_action :authenticate_user!, raise: false
     skip_before_action :set_locale, raise: false

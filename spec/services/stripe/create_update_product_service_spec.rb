@@ -5,7 +5,7 @@ RSpec.describe Stripe::CreateUpdateProductService do
     let(:account) do
       create(:account, :with_global_config)
     end
-    let!(:shop) { create(:shop, currency: 'EUR', account:) }
+    let!(:shop) { create(:shop, account:) }
     let(:stripe_checkout_mode) { 'payment' }
 
     let(:product) do

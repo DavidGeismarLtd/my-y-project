@@ -104,7 +104,7 @@ class ApplicationController < ActionController::Base
   end
 
   def set_currency
-    MoneyRails.default_currency = Utilities.shop_currency_code
+    MoneyRails.default_currency = current_tenant.default_currency_code
   end
 
   def enterprise_features_available

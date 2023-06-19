@@ -5,7 +5,6 @@
 # Table name: shops
 #
 #  id                           :bigint           not null, primary key
-#  currency                     :string
 #  current_month_revenue        :integer          default(0)
 #  payment_config               :jsonb            not null
 #  total_application_fee_amount :integer          default(0)

@@ -90,7 +90,7 @@ module Organizations
 
     def price_data
       {
-        currency: account.shop.currency,
+        currency: account.default_currency_code,
         product_data:,
         unit_amount: requested_budget.to_i * 100
       }

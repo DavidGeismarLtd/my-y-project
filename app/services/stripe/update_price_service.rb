@@ -30,7 +30,7 @@ module Stripe
     def base_stripe_price_params
       {
         unit_amount: product.price_without_tax_cents,
-        currency: account.shop.currency,
+        currency: account.default_currency_code,
         product: product.stripe_product_id,
         tax_behavior: 'exclusive'
       }

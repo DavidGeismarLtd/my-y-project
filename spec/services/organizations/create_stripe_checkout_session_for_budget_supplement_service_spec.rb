@@ -20,7 +20,7 @@ RSpec.describe Organizations::CreateStripeCheckoutSessionForBudgetSupplementServ
     [
       {
         price_data: {
-          currency: shop.currency,
+          currency: account.default_currency_code,
           product_data: {
             name: I18n.t(
               'checkout.organizations.add_budget',

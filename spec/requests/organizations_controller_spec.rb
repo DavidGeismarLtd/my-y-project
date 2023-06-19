@@ -15,6 +15,14 @@ RSpec.describe 'OrganizationsController', type: :request do
     create(:app_option, name: 'enterprise')
   end
 
+  let!(:app_options_subscription) do
+    create(
+      :app_options_subscription,
+      app_option: enterprise_app_option,
+      account:
+    )
+  end
+
   let(:organization_owner) { create(:organization_owner, account:) }
   before do
     create_page('all', account)
