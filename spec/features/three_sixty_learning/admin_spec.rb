@@ -57,7 +57,7 @@ RSpec.feature 'admin functionality' do
       click_on 'Boutiques'
       expect(page).to have_content('Boutiques')
       expect(page).to have_content('Devise')
-      expect(page).to have_content(shop.currency)
+      expect(page).to have_content(account.default_currency_code)
     end
 
     def admin_visits_group_automation

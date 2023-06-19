@@ -124,7 +124,17 @@ RSpec.shared_context 'sync_360_shared', shared_context: :metadata do
         sessionIds: ['63860a4223f83890304ba723'],
         sourceLang: 'en',
         defaultLang: 'en',
-        translationsLangs: []
+        translationsLangs: [],
+        steps: [
+          { '_id' => '64896a85d100855c19857d11', 'type' => 'classroom',
+            'title' => 'Onboarding : Développement xDI - Socle ' },
+          { '_id' => '61f2cc83e414bb6d611a00c1', 'type' => 'course',
+            'title' => 'XDI_DEV_FR_010_Welcome to Semarchy xDI Dev Training' },
+          { '_id' => '620e2acf81ed763019f44225', 'type' => 'course',
+            'title' => 'XDI_DEV_FR_020_Introduction to Semarchy xDI' },
+          { '_id' => '62de91ea4c9da498ca5842c5', 'type' => 'course',
+            'title' => 'XDI_DEV_FR_030_Semarchy xDI Architecture' }
+        ]
       )
     ]
   end

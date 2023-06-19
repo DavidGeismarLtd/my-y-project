@@ -30,7 +30,7 @@ class Cart
     {
       cart: cart_items.map(&:serialize_with_total_without_tax),
       total_without_tax_cents:,
-      currency: ActsAsTenant.current_tenant.shop.currency
+      currency: ActsAsTenant.current_tenant.default_currency_code
     }
   end
 
@@ -49,7 +49,7 @@ class Cart
       {
         item_id: item.product.id,
         item_name: item.product.yunoo_title,
-        currency: item.product.account.shop.currency,
+        currency: item.product.account.default_currency_code,
         price: item.product.price_cents,
         quantity: 1
       }

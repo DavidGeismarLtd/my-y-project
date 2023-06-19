@@ -3,7 +3,6 @@
 # Table name: shops
 #
 #  id                           :bigint           not null, primary key
-#  currency                     :string
 #  current_month_revenue        :integer          default(0)
 #  payment_config               :jsonb            not null
 #  total_application_fee_amount :integer          default(0)
@@ -24,20 +23,7 @@ class Shop < ApplicationRecord
   include Tenantable
   # associations
   has_many :payment_transactions, dependent: :destroy
-  # validations
-  validates :currency, presence: true
-  validate :prevent_update_currency_after_first_transaction, on: :update
   # Check how to do that
-  def prevent_update_currency_after_first_transaction
-    if payment_transactions.count > 0 && currency_changed?
-      errors.add(
-        :prevent_update_currency_after_first_transaction,
-        I18n.t(
-          'activerecord.errors.models.shop.prevent_update_currency_after_first_transaction'
-        )
-      )
-    end
-  end
 
   def takes_commission?
     payment_config['fixed_fee'].positive? ||

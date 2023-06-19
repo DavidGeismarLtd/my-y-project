@@ -75,7 +75,7 @@ module DatalayerSupport
 
   def cart_payload
     {
-      currency: current_tenant.shop.currency,
+      currency: current_tenant.default_currency_code,
       value: cart_total,
       items: cart_items_for_gtm
     }

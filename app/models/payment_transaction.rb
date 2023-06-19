@@ -83,7 +83,7 @@ class PaymentTransaction < ApplicationRecord
       {
         item_id: product.id,
         item_name: product.yunoo_title,
-        currency: product.account.shop.currency,
+        currency: product.account.default_currency_code,
         item_category: product.categories_for_gtm,
         price: product.price_without_tax_cents / 100.0,
         quantity: 1

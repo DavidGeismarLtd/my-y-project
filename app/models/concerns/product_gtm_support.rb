@@ -4,7 +4,7 @@ module ProductGtmSupport
     {
       item_id: id,
       item_name: yunoo_title,
-      currency: account.shop.currency,
+      currency: account.default_currency_code,
       price: price_cents,
       item_category: categories_for_gtm,
       quantity: 1
@@ -16,7 +16,7 @@ module ProductGtmSupport
       {
         item_id: id,
         item_name: yunoo_title,
-        currency: account.shop.currency,
+        currency: account.default_currency_code,
         item_category: categories_for_gtm,
         free: true,
         price: 0,

@@ -21,7 +21,7 @@ class InvoiceCreationService < ApplicationService
     payment_transaction.invoice&.destroy!
     create_invoice
     create_invoice_items
-    MoneyRails.default_currency = shop&.currency || 'EUR'
+    MoneyRails.default_currency = account.default_currency_code
     PdfCreationService.call(invoice, 'invoices/show')
     OrderFulfillmentMailer.with(invoice:).confirm.deliver
   end

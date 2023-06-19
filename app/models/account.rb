@@ -52,6 +52,8 @@ class Account < ApplicationRecord
   store_accessor :payment_config, :first_tier_percentage, :second_tier_percentage, :third_tier_percentage, :fixed_fee
   belongs_to :account_owner, foreign_key: :account_owner_id, class_name: 'AccountOwner', inverse_of: 'ownable_account',
                              optional: true
+  has_many :accounts_currencies, dependent: :destroy
+  has_many :currencies, through: :accounts_currencies
   has_one :global_config, dependent: :destroy
   has_one :app_style, dependent: :destroy
   has_one :shop, dependent: :destroy
@@ -128,6 +130,14 @@ class Account < ApplicationRecord
         locale:
       }
     )
+  end
+
+  def default_currency
+    accounts_currencies.find_by(default: true).currency
+  end
+
+  def default_currency_code
+    default_currency.code
   end
 
   def yunoo_invoicing_active?
