@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_06_19_131202) do
+ActiveRecord::Schema[7.0].define(version: 2023_06_20_075911) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -296,6 +296,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_06_19_131202) do
     t.bigint "language_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "account_id", null: false
+    t.index ["account_id"], name: "index_global_configs_languages_on_account_id"
     t.index ["global_config_id"], name: "index_global_configs_languages_on_global_config_id"
     t.index ["language_id"], name: "index_global_configs_languages_on_language_id"
   end
@@ -1115,6 +1117,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_06_19_131202) do
   add_foreign_key "frequently_asked_questions_products", "frequently_asked_questions"
   add_foreign_key "frequently_asked_questions_products", "products"
   add_foreign_key "global_configs", "accounts"
+  add_foreign_key "global_configs_languages", "accounts"
   add_foreign_key "global_configs_languages", "global_configs"
   add_foreign_key "global_configs_languages", "languages"
   add_foreign_key "group_items", "accounts"

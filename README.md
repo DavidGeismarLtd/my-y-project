@@ -118,7 +118,8 @@ echo "127.0.0.1	app.lvh.me" | sudo tee -a /etc/hosts
 
             bundle exec rake editables:migrations:add_fields_or_pages
 
-
+3. dump local db
+    pg_dump -U postgres -W -F t ecommmerce_saas_multitenant_development > db_dump_yunoo.tar
 <a id="orgd5f04ba"></a>
 
 # STAGING ENV
