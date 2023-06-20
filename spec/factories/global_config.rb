@@ -9,7 +9,6 @@ FactoryBot.define do
     send_customer_confirmation_email { false }
     rise_up_access_token_details { nil }
 
-
     stripe_account do
       {
         'id' => 'acct_1Lc8s1AR2BXLFdw0',
@@ -132,6 +131,7 @@ FactoryBot.define do
       after(:create) do |gc|
         create(
           :global_configs_language,
+          account: gc.account,
           language: create(:language, :fr),
           global_config: gc
         )
@@ -142,11 +142,13 @@ FactoryBot.define do
       after(:create) do |gc|
         create(
           :global_configs_language,
+          account: gc.account,
           language: create(:language, :fr),
           global_config: gc
         )
         create(
           :global_configs_language,
+          account: gc.account,
           language: create(:language, :en),
           global_config: gc
         )
@@ -165,6 +167,7 @@ FactoryBot.define do
       after(:create) do |gc|
         create(
           :global_configs_language,
+          account: gc.account,
           language: create(:language, :en),
           global_config: gc
         )

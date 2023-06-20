@@ -23,6 +23,7 @@
 #
 FactoryBot.define do
   factory :global_configs_language do
+    association :account
     association :global_config
     association :language
   end

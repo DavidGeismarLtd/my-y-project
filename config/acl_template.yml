@@ -130,6 +130,7 @@ training_budget_transaction:
   show: true
   create: true
   index: true
+  show: true
 organization_credit:
   new: true
   create: true

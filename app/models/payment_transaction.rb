@@ -133,6 +133,8 @@ class PaymentTransaction < ApplicationRecord
   end
 
   def product_ids
+    return unless stripe_checkout_session['metadata']['product_ids'] || stripe_checkout_session['metadata']['products']
+
     stripe_checkout_session['metadata']['product_ids'] || JSON.parse(stripe_checkout_session['metadata']['products']).pluck('product_id').join(', ')
   end
 

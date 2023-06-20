@@ -68,7 +68,8 @@ class AccountCreationService < ApplicationService
     )
     GlobalConfigsLanguage.create(
       language: Language.find_by(code: default_language),
-      global_config: @account.global_config
+      global_config: @account.global_config,
+      account: @account
     )
     @account.create_app_style!
     @account.create_billing_detail!

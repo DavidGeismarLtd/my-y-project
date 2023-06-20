@@ -155,7 +155,7 @@ class Product < ApplicationRecord
     left_outer_joins(languages_products: :language).order(Arel.sql("languages.code = '#{lang}' DESC"))
   }
 
-  after_save :reset_cache
+  after_commit :reset_cache
 
   def sessions
     case account.lms_type

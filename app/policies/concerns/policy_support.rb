@@ -6,7 +6,9 @@ module PolicySupport
   end
 
   def current_account_owner_or_manager_has_access_to?(method)
-    current_account_owner_or_manager? && user.has_acl_for(requested_resource, method)
+    return true if current_account_owner?
+
+    current_account_manager? && user.has_acl_for(requested_resource, method)
   end
 
   def current_account_manager?
