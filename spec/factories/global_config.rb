@@ -131,7 +131,6 @@ FactoryBot.define do
       after(:create) do |gc|
         create(
           :global_configs_language,
-          account: gc.account,
           language: create(:language, :fr),
           global_config: gc
         )
@@ -142,13 +141,11 @@ FactoryBot.define do
       after(:create) do |gc|
         create(
           :global_configs_language,
-          account: gc.account,
           language: create(:language, :fr),
           global_config: gc
         )
         create(
           :global_configs_language,
-          account: gc.account,
           language: create(:language, :en),
           global_config: gc
         )
@@ -167,7 +164,6 @@ FactoryBot.define do
       after(:create) do |gc|
         create(
           :global_configs_language,
-          account: gc.account,
           language: create(:language, :en),
           global_config: gc
         )

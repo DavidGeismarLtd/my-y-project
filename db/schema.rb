@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_06_20_142649) do
+ActiveRecord::Schema[7.0].define(version: 2023_06_20_182624) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -56,6 +56,17 @@ ActiveRecord::Schema[7.0].define(version: 2023_06_20_142649) do
     t.index ["account_id", "currency_id"], name: "index_accounts_currencies_on_account_id_and_currency_id", unique: true
     t.index ["account_id"], name: "index_accounts_currencies_on_account_id"
     t.index ["currency_id"], name: "index_accounts_currencies_on_currency_id"
+  end
+
+  create_table "accounts_languages", force: :cascade do |t|
+    t.bigint "language_id", null: false
+    t.bigint "account_id", null: false
+    t.boolean "is_default"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "language_id"], name: "index_accounts_languages_on_account_id_and_language_id", unique: true
+    t.index ["account_id"], name: "index_accounts_languages_on_account_id"
+    t.index ["language_id"], name: "index_accounts_languages_on_language_id"
   end
 
   create_table "action_text_rich_texts", force: :cascade do |t|
@@ -296,8 +307,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_06_20_142649) do
     t.bigint "language_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.bigint "account_id", null: false
-    t.index ["account_id"], name: "index_global_configs_languages_on_account_id"
     t.index ["global_config_id"], name: "index_global_configs_languages_on_global_config_id"
     t.index ["language_id"], name: "index_global_configs_languages_on_language_id"
   end
@@ -1097,6 +1106,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_06_20_142649) do
   add_foreign_key "access_histories", "stripe_events"
   add_foreign_key "accounts_currencies", "accounts"
   add_foreign_key "accounts_currencies", "currencies"
+  add_foreign_key "accounts_languages", "accounts"
+  add_foreign_key "accounts_languages", "languages"
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "app_options_subscriptions", "accounts"
@@ -1117,7 +1128,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_06_20_142649) do
   add_foreign_key "frequently_asked_questions_products", "frequently_asked_questions"
   add_foreign_key "frequently_asked_questions_products", "products"
   add_foreign_key "global_configs", "accounts"
-  add_foreign_key "global_configs_languages", "accounts"
   add_foreign_key "global_configs_languages", "global_configs"
   add_foreign_key "global_configs_languages", "languages"
   add_foreign_key "group_items", "accounts"

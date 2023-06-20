@@ -50,7 +50,6 @@ FactoryBot.define do
         )
         create(
           :global_configs_language,
-          account:,
           global_config: account.global_config,
           language: fr
         )
@@ -66,7 +65,6 @@ FactoryBot.define do
         )
         create(
           :global_configs_language,
-          account:,
           global_config: account.global_config,
           language: en
         )

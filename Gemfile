@@ -89,6 +89,7 @@ group :development do
 end
 
 group :test do
+  gem 'webdriver_manager'
   gem 'simplecov', "~> 0.21.2"
   gem 'capybara', "~> 3.38.0"
   gem 'shoulda-matchers', '~> 4.5.1'
