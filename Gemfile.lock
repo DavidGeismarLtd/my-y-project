@@ -560,6 +560,7 @@ GEM
       activemodel (>= 6.0.0)
       bindex (>= 0.4.0)
       railties (>= 6.0.0)
+    webdriver_manager (0.1.0)
     webpacker (5.4.4)
       activesupport (>= 5.2)
       rack-proxy (>= 0.6.1)
@@ -663,6 +664,7 @@ DEPENDENCIES
   tzinfo-data
   view_component (~> 2.78.0)
   web-console (~> 4.2.0)
+  webdriver_manager
   webpacker (~> 5.4.3)
   wicked_pdf (~> 2.6.3)
   wkhtmltopdf-binary (~> 0.12.6.6)
