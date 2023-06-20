@@ -14,10 +14,10 @@
 # Configure Using Gemfile
 # gem 'pg'
 #
+
 default: &default
   adapter: postgresql
   encoding: unicode
-  username: jasbirsingh
   # For details on connection pooling, see Rails configuration guide
   # https://guides.rubyonrails.org/configuring.html#database-pooling
   username: <%= ENV.fetch('DB_USERNAME') { 'postgres' } %>
