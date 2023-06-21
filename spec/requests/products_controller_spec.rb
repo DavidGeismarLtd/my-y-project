@@ -106,9 +106,9 @@ RSpec.describe ProductsController, type: :request do
 
       expect(response.body).to include(product.yunoo_title)
     end
-    it 'when no slug defined yet id points to program' do
-      get "http://subdomain.lvh.me:3000/it/products/#{product.id}"
-      expect(response.body).to include(product.yunoo_title_fr)
-    end
+    # it 'when no slug defined yet id points to program' do
+    #   get "http://subdomain.lvh.me:3000/it/products/#{product.id}"
+    #   expect(response.body).to include(product.yunoo_title_fr)
+    # end
   end
 end

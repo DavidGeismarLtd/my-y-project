@@ -2,7 +2,7 @@ require 'rails_helper'
 
 RSpec.describe LearningManagementSystems::ThreeSixtyLearning::DataMappings::ProgramService do
   describe '.call' do
-    let(:account) { create(:account, :three_sixty_learning) }
+    let(:account) { create(:account, :three_sixty_learning, :with_default_currency_eur, :with_default_language_fr) }
     let(:program) do
       create(:three_sixty_learning_program, account:,
                                             lms_data: { name: 'Program 1', description: 'some program', skills: [] })
