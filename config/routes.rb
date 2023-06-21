@@ -108,13 +108,15 @@ Rails.application.routes.draw do
     resources :products, only: %i[index show]
     get 'partials/sessions-modal', to: 'partials#sessions_modal', as: :sessions_modal
   end
+
   # [MAGLEV] For more information, go to https://doc.maglev.dev
   # [MAGLEV] Editor UI + preview endpoint
   mount Maglev::Pro::Engine => '/maglev', as: :maglev
 
-  # [Maglev] Sitemap.xml
-  get '/sitemap.xml', to: 'maglev/sitemap#index', constraints: Maglev::PreviewConstraint.new(preview_host: true)
+  # TODO
+  # # [Maglev] Sitemap.xml
+  # get '/sitemap.xml', to: 'maglev/sitemap#index', constraints: Maglev::PreviewConstraint.new(preview_host: true)
 
-  # [MAGLEV] CMS
-  get '(*path)', to: 'maglev/page_preview#index', defaults: { path: 'index' }, constraints: Maglev::PreviewConstraint.new
+  # # [MAGLEV] CMS
+  # get '(*path)', to: 'maglev/page_preview#index', defaults: { path: 'index' }, constraints: Maglev::PreviewConstraint.new
 end

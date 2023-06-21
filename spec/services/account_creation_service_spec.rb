@@ -21,6 +21,7 @@ RSpec.describe AccountCreationService do
       allow(Stripe::Account).to receive(:create).and_return({ id: 'test' })
       subject
     end
+
     context 'basic account' do
       let(:enterprise_features) { false }
       it 'should create a basic account with the right data' do
@@ -75,6 +76,14 @@ RSpec.describe AccountCreationService do
 
       it 'should invite the account owner' do
         expect(AccountOwner.first.invitation_token).to_not eq(nil)
+      end
+
+      it 'should create a Maglev site' do
+        expect(Account.first.maglev_site.name).to eq "test's site"
+        expect(Maglev::Page.pluck(:title_translations)).to eq([
+                                                                { 'en' => 'Home page' },
+                                                                { 'en' => 'Products' }
+                                                              ])
       end
     end
 

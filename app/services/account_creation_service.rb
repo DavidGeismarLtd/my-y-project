@@ -40,6 +40,7 @@ class AccountCreationService < ApplicationService
     ActiveRecord::Base.transaction do
       create_account
       create_account_dependencies
+      create_maglev_site
       add_enterprise_features if enterprise_features
     end
     end_time = Time.now
@@ -119,6 +120,22 @@ class AccountCreationService < ApplicationService
     )
     @account.update(
       individual_stripe_customer_portal_configuration_id: individual_customer_portal_config.id
+    )
+  end
+
+  def create_maglev_site
+    Maglev::Pro::GenerateSite.call(
+      siteable: @account,
+      theme_id: 'simple',
+      preset_id: 'default',
+      name: "#{@account.name}'s site",
+      domain: @account.full_domain,
+      locales: @account.languages.map do |language|
+        Maglev::Site::Locale.new(label: language.name.capitalize, prefix: language.code)
+      end.sort_by { |language| language.prefix == default_language ? 0 : 1 },
+      interpolator_context: {
+        account: @account.slice(:name, :human_name, :email)
+      }
     )
   end
 
