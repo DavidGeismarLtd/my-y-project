@@ -70,6 +70,10 @@ gem 'yt', '~> 0.32.0'
 
 
 
+gem 'maglevcms-cli', path: '../../Maglev/maglev-cli', group: :development
+# gem 'maglevcms', path: '../../Maglev/maglev-mit', require: false
+# gem 'maglevcms-pro', path: '../../Maglev/maglev-pro', require: 'maglev/pro'
+
 group :review do
   gem 'platform-api'
   gem 'dnsimple', '~> 6.0'
@@ -113,3 +117,7 @@ group :test do
 end
 
 gem 'tzinfo-data', platforms: %i[mingw mswin x64_mingw jruby]
+# gem 'maglevcms', github: 'maglevhq/maglev-core', branch: 'master', require: false
+# gem 'maglev-pro', github: 'maglevhq/maglev-pro', branch: 'master', require: 'maglev/pro'
+gem 'maglevcms', path: '../../Maglev/maglev-mit', require: false
+gem 'maglevcms-pro', path: '../../Maglev/maglev-pro', require: 'maglev/pro'

@@ -31,6 +31,7 @@
 #  index_accounts_on_subdomain_and_domain  (subdomain,domain) UNIQUE
 #
 class Account < ApplicationRecord
+  has_one :maglev_site, class_name: 'Maglev::Site', as: :siteable, dependent: :destroy
   PLANS = %w[
     premium
     essential
