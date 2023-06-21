@@ -1,7 +1,10 @@
 require 'rails_helper'
 
 RSpec.describe 'Language - LanguageRepository', type: :model do
-  let(:account) { create(:account, subdomain: 'my_random_subdomain') }
+  let(:account) do
+    create(:account, :with_default_language_fr, :with_en_language, :with_default_currency_eur,
+           subdomain: 'my_random_subdomain')
+  end
   let(:subject) { Language.in_published_products('fr') }
   let!(:product) do
     create(
@@ -10,11 +13,9 @@ RSpec.describe 'Language - LanguageRepository', type: :model do
       account:
     )
   end
-  let(:language) do
-    create(:language, :fr)
-  end
+
   let!(:languages_product) do
-    create(:languages_product, language:, product:)
+    create(:languages_product, language: Language.find_by_code('fr'), product:)
   end
   describe '.in_published_products' do
     context 'in french' do
@@ -30,7 +31,7 @@ RSpec.describe 'Language - LanguageRepository', type: :model do
       context 'with 1 published product in french available in french' do
         let(:publication_status) { 'published' }
         it 'returns the visible language' do
-          expect(subject).to eq([language])
+          expect(subject).to eq([Language.find_by_code('fr')])
         end
       end
 

@@ -6,6 +6,7 @@ RSpec.describe Organizations::CreateStripeCheckoutSessionForBudgetSupplementServ
     create(
       :account,
       :with_global_config,
+      :with_default_currency_eur, :with_default_language_fr,
       human_name: 'test account'
     )
   end

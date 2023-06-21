@@ -1,6 +1,6 @@
 RSpec.describe LearningManagementSystems::ThreeSixtyLearning::AddUserToGroupsService do
   let(:account) do
-    create(:account, :three_sixty_learning, :with_global_config)
+    create(:account, :three_sixty_learning, :with_global_config, :with_default_currency_eur, :with_default_language_fr)
   end
   let(:user) do
     create(:user, :customer, account:, lms_id:)

@@ -2,7 +2,9 @@ require 'rails_helper'
 
 RSpec.describe ::LearningManagementSystems::ThreeSixtyLearning::DataMappings::PathService do
   describe '.call' do
-    let(:account) { create(:account, :moodle) }
+    let(:account) do
+      create(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr, :moodle)
+    end
     let(:path) do
       create(:three_sixty_learning_path, account:,
                                          lms_data: { name: 'Path 1', description: 'some path', skillIds: [], translationsLangs: [] })

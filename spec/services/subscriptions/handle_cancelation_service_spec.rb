@@ -3,7 +3,7 @@ require 'rails_helper'
 RSpec.describe Subscriptions::HandleCancelationService do
   describe '.call' do
     let(:subject) { described_class.call(subscription:, cancelation_event:) }
-    let(:account) { create(:account, :with_global_config) }
+    let(:account) { create(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr) }
     let(:payment_transaction) { create(:payment_transaction, account:) }
     let(:user) { create(:user, account:) }
     let(:subscription) { create(:subscription, :with_registrations, account:, payment_transaction:, user:) }

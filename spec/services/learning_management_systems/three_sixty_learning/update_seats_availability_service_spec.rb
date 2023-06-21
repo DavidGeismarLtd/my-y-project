@@ -3,7 +3,7 @@
 require 'rails_helper'
 
 describe LearningManagementSystems::ThreeSixtyLearning::UpdateSeatsAvailabilityService do
-  let(:account) { create(:account, :with_global_config) }
+  let(:account) { create(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr) }
   let(:program) { create(:three_sixty_learning_program, account:) }
   let(:session) { create(:three_sixty_learning_session, program:, account:) }
   let(:learners_from_lms) do

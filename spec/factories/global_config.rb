@@ -127,30 +127,6 @@ FactoryBot.define do
         }
       end
     end
-    trait :with_fr_language do
-      after(:create) do |gc|
-        create(
-          :global_configs_language,
-          language: create(:language, :fr),
-          global_config: gc
-        )
-      end
-    end
-
-    trait :multilingual do
-      after(:create) do |gc|
-        create(
-          :global_configs_language,
-          language: create(:language, :fr),
-          global_config: gc
-        )
-        create(
-          :global_configs_language,
-          language: create(:language, :en),
-          global_config: gc
-        )
-      end
-    end
 
     trait :with_search do
       enable_search { true }
@@ -158,20 +134,6 @@ FactoryBot.define do
 
     trait :with_filters_on_homepage do
       show_filters_on_homepage { true }
-    end
-
-    trait :with_en_language do
-      after(:create) do |gc|
-        create(
-          :global_configs_language,
-          language: create(:language, :en),
-          global_config: gc
-        )
-      end
-    end
-    trait :en do
-      default_locale { 'en' }
-      backoffice_language { 'en' }
     end
   end
 end

@@ -36,10 +36,10 @@ class Language < ApplicationRecord
   extend FriendlyId
   include LanguageRepository
   # associations
-  has_many :global_configs_languages
+  has_many :accounts_languages, dependent: :destroy
   has_many :languages_products, dependent: :destroy
   has_many :products, through: :languages_products
-  has_many :global_configs, through: :global_configs_languages
+  has_many :accounts, through: :accounts_languages
   # validations
   validates :code, presence: true, uniqueness: true
   validates :name, presence: true, uniqueness: true

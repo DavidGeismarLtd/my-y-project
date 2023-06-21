@@ -5,6 +5,8 @@ RSpec.shared_context 'sync_rise_up_shared', shared_context: :metadata do
     create(
       :account,
       :with_global_config,
+      :with_default_language_fr,
+      :with_default_currency_eur,
       :with_shop,
       lms_type: 'rise_up',
       subdomain: 'test-program'

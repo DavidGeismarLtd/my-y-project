@@ -145,6 +145,7 @@ RSpec.describe StripeWebhooks::EventsController, type: :request do
       create(
         :account,
         :with_global_config,
+        :with_default_currency_eur, :with_default_language_fr,
         subdomain: 'app'
       )
     end

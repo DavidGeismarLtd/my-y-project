@@ -10,7 +10,7 @@ RSpec.describe CheckoutService do
     )
   end
   let(:user) { nil }
-  let(:account) { create(:account, :with_global_config) }
+  let(:account) { create(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr) }
   let(:session) { { "direct_buy_#{account.id}" => [{ 'product_id' => 1 }] } }
   before do
     allow_any_instance_of(described_class).to receive(:stripe_payment_mode).and_return('test')

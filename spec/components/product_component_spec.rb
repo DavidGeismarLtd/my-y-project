@@ -1,7 +1,7 @@
 require 'rails_helper'
 
 RSpec.describe ProductComponent, type: :component do
-  let(:account) { create(:account) }
+  let(:account) { create(:account, :with_default_currency_eur, :with_default_language_fr) }
   let(:author) do
     create(:author, account:, first_name: 'Marie', last_name: 'France', headline_fr: 'Ux Designer')
   end

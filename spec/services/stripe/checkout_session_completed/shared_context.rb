@@ -2,7 +2,7 @@ require 'rails_helper'
 
 RSpec.shared_context 'checkout_session_completed_context', shared_context: :metadata do
   let(:account) do
-    create(:account, :with_global_config)
+    create(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr)
   end
 
   let(:shop) do

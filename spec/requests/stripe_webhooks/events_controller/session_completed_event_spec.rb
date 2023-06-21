@@ -87,6 +87,7 @@ RSpec.describe StripeWebhooks::EventsController, type: :request do
         :with_global_config,
         :with_app_style,
         :with_shop,
+        :with_default_currency_eur, :with_default_language_fr,
         subdomain: 'app'
       )
     end

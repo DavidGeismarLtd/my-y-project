@@ -45,6 +45,8 @@ RSpec.describe 'Visit catalog', type: :feature do
         )
       end
       before do
+        create(:language, code: 'en')
+        create(:accounts_language, account:, language: Language.find_by(code: 'en'))
         product_published_in_english.publication_status_fr = 'draft'
         product_published_in_english.publication_status_en = 'published'
         product_published_in_english.save!

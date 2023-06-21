@@ -6,8 +6,8 @@ RSpec.describe CartCheckoutsController, type: :request do
 
   context 'when no current_user', wip: true do
     it 'redirects to sign up page' do
-      get 'http://subdomain.lvh.me:3000/en/cart-checkout'
-      expect(response).to redirect_to('/en/sign_up?checkout_type=cart')
+      get 'http://subdomain.lvh.me:3000/fr/cart-checkout'
+      expect(response).to redirect_to('/fr/sign_up?checkout_type=cart')
     end
   end
 

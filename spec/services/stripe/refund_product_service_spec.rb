@@ -2,7 +2,7 @@ require 'rails_helper'
 
 RSpec.describe Stripe::RefundProductService do
   describe '.call' do
-    let(:account) { create(:account, :with_global_config, :with_fr_language) }
+    let(:account) { create(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr) }
     let(:shop) { create(:shop, account:) }
     let(:customer) { create(:user, :customer, account:) }
     let(:product) { create(:product, account:, learning_item:) }

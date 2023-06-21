@@ -1,7 +1,9 @@
 require 'rails_helper'
 
 RSpec.describe 'Product - ProductRepository', type: :model do
-  let(:account) { create(:account, :with_global_config, lms_type:) }
+  let(:account) do
+    create(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr, lms_type:)
+  end
   let(:subject) { Product.product_credit_count(organization) }
   let(:organization) { create(:organization, account:) }
 

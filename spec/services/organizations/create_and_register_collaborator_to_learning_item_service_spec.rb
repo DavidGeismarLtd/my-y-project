@@ -2,7 +2,9 @@ require 'rails_helper'
 
 RSpec.describe Organizations::CreateAndRegisterCollaboratorToLearningItemService do
   let(:lms_type) { 'three_sixty_learning' }
-  let(:account) { create(:account, :with_global_config, lms_type:) }
+  let(:account) do
+    create(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr, lms_type:)
+  end
   let(:organization) { create(:organization, account:) }
   let(:shop) { create(:shop, account:) }
   let(:collaborator) { create(:collaborator, account:) }

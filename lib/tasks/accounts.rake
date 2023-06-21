@@ -5,11 +5,10 @@ namespace :accounts do
     account = Account.find_by_name(args[:account_name])
     language_codes = args[:languages].split ' '
     languages = Language.where(code: language_codes)
-    gc = account.global_config
     languages.each do |language|
-      GlobalConfigsLanguage.create(
-        language: language,
-        global_config: gc
+      AccountsLanguage.create(
+        language:,
+        account:
       )
     end
   end
@@ -19,20 +18,6 @@ namespace :accounts do
     Account.update_all(last_lms_sync_date: nil)
   end
 
-
-  desc 'add language if empty available languages'
-  task add_default_language: :environment do
-    Account.find_each do |account|
-      if account.available_languages.empty?
-        language = Language.find_by(code: account.default_locale)
-        gc = account.global_config
-        GlobalConfigsLanguage.create(
-          language: language,
-          global_config: gc
-        )
-      end
-    end
-  end
 
   desc 'add auto_sync to prod accounts'
   task auto_sync_accounts: :environment do

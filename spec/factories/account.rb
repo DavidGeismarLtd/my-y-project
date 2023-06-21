@@ -8,23 +8,62 @@ FactoryBot.define do
     domain { 'lvh.me' }
     lms_type { %w[moodle three_sixty_learning].sample }
     email { FFaker::Internet.email }
-    # create a default currency
-    after(:create) do |account|
-      create(
-        :accounts_currency,
-        account:,
-        currency: create(:currency),
-        default: true
-      )
-    end
+    # create a default currency + default language
+    # after(:create) do |account|
+    #   create(
+    #     :accounts_currency,
+    #     account:,
+    #     currency: create(:currency, :eur),
+    #     default: true
+    #   )
+    #   create(
+    #     :accounts_language,
+    #     account:,
+    #     language: create(:language, :fr),
+    #     is_default: true
+    #   )
+    # end
 
-    trait :with_global_config_en do
+    trait :with_default_currency_eur do
       after(:create) do |account|
         create(
-          :global_config,
-          :en,
+          :accounts_currency,
           account:,
-          backoffice_language: 'en'
+          currency: create(:currency, :eur),
+          default: true
+        )
+      end
+    end
+
+    trait :with_default_currency_usd do
+      after(:create) do |account|
+        create(
+          :accounts_currency,
+          account:,
+          currency: create(:currency, :usd),
+          default: true
+        )
+      end
+    end
+
+    trait :with_default_language_fr do
+      after(:create) do |account|
+        create(
+          :accounts_language,
+          account:,
+          language: create(:language, :fr),
+          is_default: true
+        )
+      end
+    end
+
+    trait :with_default_language_en do
+      after(:create) do |account|
+        create(
+          :accounts_language,
+          account:,
+          language: create(:language, :en),
+          is_default: true
         )
       end
     end
@@ -41,6 +80,21 @@ FactoryBot.define do
       lms_type { 'three_sixty_learning' }
     end
 
+    trait :multilingual do
+      after(:create) do |gc|
+        create(
+          :accounts_language,
+          language: create(:language, :fr),
+          global_config: gc
+        )
+        create(
+          :accounts_language,
+          language: create(:language, :en),
+          global_config: gc
+        )
+      end
+    end
+
     trait :with_fr_language do
       after(:create) do |account|
         fr = create(
@@ -49,8 +103,8 @@ FactoryBot.define do
           name: 'français'
         )
         create(
-          :global_configs_language,
-          global_config: account.global_config,
+          :accounts_language,
+          account:,
           language: fr
         )
       end
@@ -64,8 +118,8 @@ FactoryBot.define do
           name: 'english'
         )
         create(
-          :global_configs_language,
-          global_config: account.global_config,
+          :accounts_language,
+          account:,
           language: en
         )
       end

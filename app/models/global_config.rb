@@ -11,7 +11,6 @@
 #  active_languages_filter                    :boolean          default(TRUE)
 #  active_skills_filter                       :boolean          default(TRUE)
 #  backoffice_language                        :string           default("fr")
-#  default_locale                             :string           default("fr")
 #  email_recipient                            :string
 #  enable_search                              :boolean          default(FALSE)
 #  maintenance_mode                           :boolean          default(FALSE)
@@ -51,9 +50,6 @@
 # TODO: this model should probably be deleted and all its fields and methods moved to account
 class GlobalConfig < ApplicationRecord
   include Tenantable
-  # associations
-  has_many :global_configs_languages, dependent: :destroy
-  has_many :languages, through: :global_configs_languages
   # secrets
   has_encrypted :three_sixty_learning_company_id, key_attribute: 'learning_company_id_ciphertext'
   has_encrypted :three_sixty_learning_api_key, key_attribute: 'learning_api_key_ciphertext'
@@ -72,17 +68,11 @@ class GlobalConfig < ApplicationRecord
 
   after_save :reset_cache
 
-  alias available_languages languages
-
   def lms_client
     # cant memoize here because of rise up that needs
     # to reinstantiate the client if token expired
     # Is there a better way to do this? @Benoit
     set_lms_client
-  end
-
-  def available_languages_codes
-    available_languages.pluck(:code)
   end
 
   def account_name

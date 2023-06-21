@@ -3,7 +3,7 @@ require 'spec_helper'
 
 describe 'products/show.html.erb' do
   let(:account) do
-    create(:account, :with_global_config, lms_type:)
+    create(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr, lms_type:)
   end
   let(:author) do
     create(

@@ -38,7 +38,6 @@ RSpec.describe AccountCreationService do
       end
 
       it 'should create a global config' do
-        expect(GlobalConfig.first.default_locale).to eq('en')
         expect(GlobalConfig.first.stripe_account).to eq({ 'id' => 'test' })
         expect(GlobalConfig.first.stripe_account_link).to eq(nil)
       end
@@ -49,9 +48,9 @@ RSpec.describe AccountCreationService do
         expect(AccountsCurrency.first.default).to eq(true)
       end
 
-      it 'should create a default language' do
-        expect(GlobalConfigsLanguage.first.global_config.id).to eq(GlobalConfig.first.id)
-        expect(GlobalConfigsLanguage.first.language_id).to eq(Language.find_by(code: 'en').id)
+      it 'should create a default language in en' do
+        expect(AccountsLanguage.first.account_id).to eq(Account.first.id)
+        expect(AccountsLanguage.first.language_id).to eq(Language.find_by(code: 'en').id)
       end
 
       it 'should create an app style' do

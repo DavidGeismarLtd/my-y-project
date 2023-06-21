@@ -2,9 +2,9 @@ require 'rails_helper'
 
 RSpec.describe Stripe::PaymentModeService do
   describe '.call' do
-    let(:account) { create(:account, :with_global_config, :with_fr_language) }
-    let(:product_test) { create(:product, :test_payment_mode, account: account) }
-    let(:product_live) { create(:product, :live_payment_mode, account: account) }
+    let(:account) { create(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr) }
+    let(:product_test) { create(:product, :test_payment_mode, account:) }
+    let(:product_live) { create(:product, :live_payment_mode, account:) }
     subject do
       Stripe::PaymentModeService.call(
         products
