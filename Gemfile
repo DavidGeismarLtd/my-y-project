@@ -55,7 +55,7 @@ gem 'friendly_id', '~> 5.4.2'
 gem 'friendly_id-mobility', "~> 1.0.3"
 gem 'sidekiq-failures', "~> 1.0.4"
 gem 'view_component', "~> 2.78.0"
-gem 'factory_bot', "~> 6.2.1"
+gem 'factory_bot_rails', "~> 6.2.0"
 gem 'nokogiri', "~> 1.14.0" # >= 1.14.0 for Ruby 3.2+
 gem 'pg_search'
 gem 'kaminari'

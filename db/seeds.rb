@@ -1,10 +1,5 @@
 # frozen_string_literal: true
 
-# Load all factories from the factories directory
-Dir[Rails.root.join("spec/factories/**/*.rb")].each do |f|
-  require f
-end
-
 unless Rails.env.production?
   include Rails.application.routes.url_helpers
   Rails.cache.clear

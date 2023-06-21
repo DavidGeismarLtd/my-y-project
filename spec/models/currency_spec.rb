@@ -12,5 +12,7 @@
 require 'rails_helper'
 
 RSpec.describe Currency, type: :model do
-  pending "add some examples to (or delete) #{__FILE__}"
+  it 'persists a currency in DB' do
+    expect { create(:currency) }.to change { Currency.count }.by(1)
+  end
 end

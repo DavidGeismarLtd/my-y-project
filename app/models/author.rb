@@ -5,7 +5,7 @@
 # Table name: authors
 #
 #  id           :bigint           not null, primary key
-#  email        :string           default("pedagogie@ecommerce-premium.com")
+#  email        :string           default("pedagogie@yunoo.com")
 #  first_name   :string
 #  image_url    :string
 #  last_name    :string
