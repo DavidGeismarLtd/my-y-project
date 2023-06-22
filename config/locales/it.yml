@@ -844,6 +844,7 @@ it:
           subtitle: Una volta effettuato l'acquisto, potrai assegnare le formazioni ai tuoi colleghi.
           learner: Discenti
           total: Totale - eventuali tasse saranno calcolate al pagamento
+          cancel: cancellare
       registrations:
         registrations_for_learning_item:
           title: Iscrizioni per %{learning_item_title}

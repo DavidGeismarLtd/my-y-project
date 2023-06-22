@@ -828,6 +828,7 @@ pl:
           subtitle: Po dokonaniu zakupu możesz przypisać szkolenia swoim kolegom.
           learner: Uczący się
           total: Suma - ewentualne podatki zostaną obliczone przy płatności
+          cancel: anulować
       registrations:
         registrations_for_learning_item:
           title: Zapisy na %{learning_item_title}

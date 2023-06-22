@@ -11,7 +11,7 @@
       <% end %>
       <% if product.stripe_checkout_mode_payment? && with_add_to_cart %>
         <%= submit_tag(
-              I18n.t('views.ctas.cart.add'),
+              I18n.t('ctas.cart.add'),
               class: 'w-full mb-2 py-2 btn btn-secondary text-sm font-medium',
               id: 'select-session-submit-add-cart',
               formaction: add_to_cart_path,

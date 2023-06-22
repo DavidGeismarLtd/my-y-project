@@ -882,6 +882,7 @@ en:
           subtitle: Once your purchase is made, you can assign the trainings to your colleagues.
           learner: Learners
           total: Total - any taxes will be calculated at payment
+          cancel: Cancel
       registrations:
         registrations_for_learning_item:
           title: Registrations for à %{learning_item_title}

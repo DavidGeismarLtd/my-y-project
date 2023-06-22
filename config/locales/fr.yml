@@ -1033,6 +1033,7 @@ fr:
           subtitle: Une fois votre achat effectué, vous pourrez attribuer les formations à vos collaborateurs.
           learner: Apprenants
           total: Total - les éventuelles taxes seront calculées lors du paiement
+          cancel: Annuler
       registrations:
         registrations_for_learning_item:
           title: Inscriptions liées à %{learning_item_title}

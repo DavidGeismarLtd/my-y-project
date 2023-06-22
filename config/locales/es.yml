@@ -843,6 +843,7 @@ es:
           subtitle: Una vez que se haya realizado tu compra, puedes asignar las capacitaciones a tus colegas.
           learner: Aprendices
           total: Total - los impuestos aplicables se calcularán al pagar
+          cancel: cancelar
       registrations:
         registrations_for_learning_item:
           title: Inscripciones para %{learning_item_title}
