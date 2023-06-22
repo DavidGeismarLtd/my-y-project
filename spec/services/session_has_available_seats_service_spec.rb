@@ -2,7 +2,9 @@ require 'rails_helper'
 
 RSpec.describe SessionHasAvailableSeatsService do
   describe '.call' do
-    let(:account) { create(:account, :with_global_config, :with_shop) }
+    let(:account) do
+      create(:account, :with_global_config, :with_shop, :with_default_currency_eur, :with_default_language_fr)
+    end
     subject do
       described_class.call(
         learning_item_global_id: learning_item.to_global_id

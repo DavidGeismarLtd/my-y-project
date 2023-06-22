@@ -1,7 +1,10 @@
 require 'rails_helper'
 
 RSpec.describe 'Skill - SkillRepository', type: :model do
-  let(:account) { create(:account, subdomain: 'my_random_subdomain') }
+  let(:account) do
+    create(:account, :with_default_language_fr, :with_en_language, :with_default_currency_eur,
+           subdomain: 'my_random_subdomain')
+  end
   let(:skill) { create(:skill, account:) }
   let(:subject) { Skill.visible_in_published_products }
   let!(:product) do

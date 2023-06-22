@@ -2,7 +2,10 @@ require 'rails_helper'
 
 RSpec.describe ::LearningManagementSystems::ThreeSixtyLearning::DataMappings::PathService do
   describe '.call' do
-    let(:account) { create(:account, :moodle) }
+    let(:account) do
+      create(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr,
+             :three_sixty_learning)
+    end
     let(:path) do
       create(:three_sixty_learning_path, account:,
                                          lms_data: { name: 'Path 1', description: 'some path', skillIds: [], translationsLangs: [] })
@@ -30,14 +33,13 @@ RSpec.describe ::LearningManagementSystems::ThreeSixtyLearning::DataMappings::Pa
     end
 
     context 'with translationLangs' do
-      let!(:language) { create(:language, code: 'fr') }
       let(:path) do
         create(:three_sixty_learning_path, account:,
                                            lms_data: { name: 'Path 1', desription: 'some program', translationsLangs: ['fr'], skillIds: [] })
       end
 
       it 'returns the language id' do
-        expect(described_class.call(learning_item: path)[:available_language_ids]).to eq([language.id])
+        expect(described_class.call(learning_item: path)[:available_language_ids]).to eq([Language.find_by(code: 'fr').id])
       end
     end
   end

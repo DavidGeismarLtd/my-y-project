@@ -2,7 +2,10 @@ require 'rails_helper'
 
 RSpec.describe LearningManagementSystems::ThreeSixtyLearning::FindUserService do
   describe '.call' do
-    let(:account) { create(:account, :with_global_config, lms_type: 'three_sixty_learning') }
+    let(:account) do
+      create(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr,
+             lms_type: 'three_sixty_learning')
+    end
     let(:user) { create(:user, :customer, email:, lms_email:, account:, lms_id: nil) }
     before do
       allow_any_instance_of(Learning360::Client).to receive(:get_user).and_return(OpenStruct.new(_id: 'lms-id'))

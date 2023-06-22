@@ -2,7 +2,10 @@ require 'rails_helper'
 
 RSpec.describe LearningManagementSystems::ThreeSixtyLearning::FindOrCreateUserService do
   describe '.call' do
-    let(:account) { create(:account, :with_global_config, lms_type: 'three_sixty_learning') }
+    let(:account) do
+      create(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr,
+             lms_type: 'three_sixty_learning')
+    end
     let(:shop) { create(:shop, account:) }
     let(:user) { create(:user, :customer, lms_id:, account:) }
     let(:locale) { :en }

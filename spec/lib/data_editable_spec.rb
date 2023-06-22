@@ -1,8 +1,8 @@
 require 'rails_helper'
 
 RSpec.describe EditableFieldsCollection do
-  let!(:account) { create(:account, :with_global_config) }
-  let(:author) { create(:author, account: account) }
+  let!(:account) { create(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr) }
+  let(:author) { create(:author, account:) }
   let(:field) { author }
   let(:param) { :first_name }
   let(:data_editable) { DataEditable.new(field, param) }

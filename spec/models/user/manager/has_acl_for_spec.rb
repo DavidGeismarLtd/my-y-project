@@ -1,7 +1,7 @@
 require 'rails_helper'
 
 describe '#has_acl_for' do
-  let(:account) { create(:account, :with_global_config) }
+  let(:account) { create(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr) }
   let(:user) do
     user = build(:user, :manager, account:, access_control_list:)
     user.save(validate: false)

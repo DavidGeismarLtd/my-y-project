@@ -1,7 +1,7 @@
 require 'rails_helper'
 
 RSpec.describe Organizations::FetchConsiderationForOperationService do
-  let(:account) { create(:account, :with_global_config) }
+  let(:account) { create(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr) }
   let(:product) { create(:product, account:, price_without_tax_cents: product_without_tax_cents) }
   let(:organization) do
     create(

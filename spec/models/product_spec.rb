@@ -43,7 +43,7 @@
 require 'rails_helper'
 
 RSpec.describe Product, type: :model do
-  let(:account) { create(:account, :with_global_config) }
+  let(:account) { create(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr) }
 
   describe 'unpublish!' do
     let(:product) do

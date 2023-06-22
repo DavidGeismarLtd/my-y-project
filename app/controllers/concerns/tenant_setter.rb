@@ -10,7 +10,7 @@ module TenantSetter
 
     @current_account = Account.includes(
       :shop,
-      { global_config: { global_configs_languages: :language } },
+      { accounts_languages: :language },
       app_style: [
         { app_logo_attachment: :blob },
         { app_favicon_attachment: :blob },

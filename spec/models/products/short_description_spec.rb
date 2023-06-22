@@ -1,14 +1,16 @@
 require 'rails_helper'
 
 RSpec.describe 'Product short_description', type: :model do
-  let(:global_config) do
-    create(:global_config).tap do |global_config|
-      global_config.languages << create(:language, :fr)
-      global_config.languages << create(:language, :en)
-      global_config.save
-    end
+  let!(:account) do
+    create(
+      :account,
+      :with_global_config,
+      :with_default_currency_eur,
+      :with_default_language_fr,
+      :with_en_language,
+      subdomain: 'test-program'
+    )
   end
-  let!(:account) { create(:account, global_config:, subdomain: 'test-program') }
   let(:other_validated_translatables) do
     {
       headline_fr: 'str',

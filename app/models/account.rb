@@ -63,6 +63,8 @@ class Account < ApplicationRecord
   has_many :invoices, dependent: :destroy
   has_many :authors, dependent: :destroy
   has_many :skills, dependent: :destroy
+  has_many :accounts_languages, dependent: :destroy
+  has_many :languages, through: :accounts_languages
   has_many :rise_up_skills, -> { where(lms_source: 'rise_up') }, class_name: 'Skill'
   has_many :three_sixty_learning_skills, -> { where(lms_source: 'three_sixty_learning') }, class_name: 'Skill'
   has_many :moodle_courses, class_name: Moodle::Course.name, dependent: :destroy
@@ -106,8 +108,7 @@ class Account < ApplicationRecord
   }, class_name: 'Product'
   delegate :app_logo, to: :app_style
   scope :auto_sync, -> { where(auto_sync: true) }
-  delegate :lms_client, :stripe_account, :maintenance_mode, :maintenance_message, :languages,
-           :available_languages_codes, :default_locale, :backoffice_language, :available_languages,
+  delegate :lms_client, :stripe_account, :maintenance_mode, :maintenance_message, :backoffice_language,
            :google_tag_manager_container_id, :send_customer_confirmation_email,
            :active_languages_filter, :active_skills_filter, :active_checkout_types_filter,
            :three_sixty_learning_company_id, :three_sixty_learning_sso_secret, :three_sixty_learning_api_key, :active_fundings_filter,
@@ -116,6 +117,21 @@ class Account < ApplicationRecord
            to: :global_config
 
   after_save :reset_cache
+
+  def default_language_code
+    default_language.code
+  end
+
+  alias available_languages languages
+  alias default_locale default_language_code
+
+  def available_languages_codes
+    available_languages.pluck(:code)
+  end
+
+  def default_language
+    accounts_languages.find_by(is_default: true).language
+  end
 
   # TODO: remove plans
   PLANS.each do |plan|

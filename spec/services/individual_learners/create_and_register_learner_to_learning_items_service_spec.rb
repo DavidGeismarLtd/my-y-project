@@ -1,7 +1,10 @@
 require 'rails_helper'
 
 RSpec.describe IndividualLearners::CreateAndRegisterLearnerToLearningItemsService do
-  let(:account) { create(:account, :with_global_config, lms_type:, name: 'prestashop') }
+  let(:account) do
+    create(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr, lms_type:,
+                                                                                                 name: 'prestashop')
+  end
   let(:lms_type) { 'three_sixty_learning' }
   let(:shop) { create(:shop, account:) }
   let(:learner) { create(:user, :customer, account:) }

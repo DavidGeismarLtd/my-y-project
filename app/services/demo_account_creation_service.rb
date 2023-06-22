@@ -73,9 +73,10 @@ class DemoAccountCreationService < ApplicationService
       stripe_account: { id: stripe_account_id },
       default_locale:
     )
-    GlobalConfigsLanguage.create(
+    AccountsLanguage.create(
       language: Language.find_by(code: default_locale),
-      global_config: @account.global_config
+      account: @account,
+      is_default: true
     )
     @account.create_app_style
     @account.create_shop!(

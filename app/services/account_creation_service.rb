@@ -57,7 +57,6 @@ class AccountCreationService < ApplicationService
     account_owner.save(validate: false)
     @account.update!(account_owner_id: account_owner.id)
     @account.create_global_config!(
-      default_locale: default_language,
       stripe_account:,
       stripe_account_link: with_stripe_account ? stripe_account_link : nil
     )
@@ -66,9 +65,10 @@ class AccountCreationService < ApplicationService
       default: true,
       account: @account
     )
-    GlobalConfigsLanguage.create(
+    AccountsLanguage.create(
       language: Language.find_by(code: default_language),
-      global_config: @account.global_config
+      account: @account,
+      is_default: true
     )
     @account.create_app_style!
     @account.create_billing_detail!

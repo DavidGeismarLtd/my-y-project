@@ -3,7 +3,9 @@ require 'rails_helper'
 RSpec.shared_context 'lms_item_registration_shared_context', shared_context: :metadata do
   I18n.locale = :fr
   let(:lms_type) { 'three_sixty_learning' }
-  let(:account) { create(:account, :with_global_config, :with_fr_language, lms_type:) }
+  let(:account) do
+    create(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr, lms_type:)
+  end
   let(:shop) { create(:shop, account:) }
   let(:learner) { create(:user, :customer, account:, lms_id: 'random_360_id') }
   let(:product) { create(:product, account:, learning_item:) }

@@ -1,13 +1,13 @@
 require 'rails_helper'
 
 RSpec.describe 'Product yunoo_title', type: :model do
-  let!(:account) { create(:account, :with_global_config) }
+  let!(:account) { create(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr) }
   let(:product) do
     build(:product,
-          account: account,
-          publication_status: publication_status,
-          yunoo_title_en: yunoo_title_en,
-          yunoo_title_fr: yunoo_title_fr)
+          account:,
+          publication_status:,
+          yunoo_title_en:,
+          yunoo_title_fr:)
   end
 
   context 'with publication_status == draft' do

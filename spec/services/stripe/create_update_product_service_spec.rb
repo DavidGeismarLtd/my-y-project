@@ -3,7 +3,7 @@ require 'rails_helper'
 RSpec.describe Stripe::CreateUpdateProductService do
   describe '.call' do
     let(:account) do
-      create(:account, :with_global_config)
+      create(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr)
     end
     let!(:shop) { create(:shop, account:) }
     let(:stripe_checkout_mode) { 'payment' }

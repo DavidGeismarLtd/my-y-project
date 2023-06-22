@@ -2,11 +2,10 @@ require 'rails_helper'
 
 RSpec.describe LearningManagementSystems::ThreeSixtyLearning::CreateUserService do
   let(:account) do
-    create(:account, :three_sixty_learning, name: 'the-account')
+    create(:account, :with_global_config, :three_sixty_learning, :with_default_currency_eur, :with_default_language_fr,
+           name: 'the-account')
   end
-  let!(:global_config) do
-    create(:global_config, account:)
-  end
+
   let(:user) do
     create(
       :user,

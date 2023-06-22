@@ -116,6 +116,7 @@ unless Rails.env.production?
     account = FactoryBot.create(
       :account,
       :with_shop,
+      :multilingual,
       :with_organizations,
       :with_billing_detail,
       :with_app_style,
@@ -141,7 +142,6 @@ unless Rails.env.production?
     FactoryBot.create(
       :global_config,
       :with_search,
-      :multilingual,
       :with_filters_on_homepage,
       account_id: account.id,
       three_sixty_learning_company_id: ENV['LEARNING_COMPANY_ID'],

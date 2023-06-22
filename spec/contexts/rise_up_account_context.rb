@@ -6,6 +6,8 @@ RSpec.shared_context 'rise_up_account_context', shared_context: :metadata do
       :account,
       :rise_up,
       :with_global_config,
+      :with_default_currency_eur,
+      :with_default_language_fr,
       :with_shop,
       :with_app_style
     )

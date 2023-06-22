@@ -1,5 +1,5 @@
 RSpec.shared_context 'register_collaborator_to_learning_item_context', shared_context: :metadata do
-  let(:account) { create(:account, :with_global_config) }
+  let(:account) { create(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr) }
   let(:organization) { create(:organization, account:) }
   let(:collaborator) { create(:collaborator, account:) }
   let(:product) { create(:product, account:) }

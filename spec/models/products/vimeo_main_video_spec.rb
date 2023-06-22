@@ -3,7 +3,9 @@ require 'rails_helper'
 RSpec.describe 'Product - :vimeo_main_video', type: :model do
   subject { product.vimeo_main_video }
 
-  let(:account) { create(:account, :with_global_config, :with_shop) }
+  let(:account) do
+    create(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr, :with_shop)
+  end
 
   let(:product) do
     create(

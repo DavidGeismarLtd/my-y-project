@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_06_20_182624) do
+ActiveRecord::Schema[7.0].define(version: 2023_06_20_215403) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -275,7 +275,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_06_20_182624) do
     t.string "three_sixty_learning_base_url"
     t.boolean "maintenance_mode", default: false
     t.string "backoffice_language", default: "fr"
-    t.string "default_locale", default: "fr"
     t.boolean "send_customer_confirmation_email", default: true
     t.string "google_tag_manager_container_id"
     t.boolean "active_languages_filter", default: true
@@ -300,15 +299,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_06_20_182624) do
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
-  end
-
-  create_table "global_configs_languages", force: :cascade do |t|
-    t.bigint "global_config_id", null: false
-    t.bigint "language_id", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["global_config_id"], name: "index_global_configs_languages_on_global_config_id"
-    t.index ["language_id"], name: "index_global_configs_languages_on_language_id"
   end
 
   create_table "group_items", force: :cascade do |t|
@@ -1128,8 +1118,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_06_20_182624) do
   add_foreign_key "frequently_asked_questions_products", "frequently_asked_questions"
   add_foreign_key "frequently_asked_questions_products", "products"
   add_foreign_key "global_configs", "accounts"
-  add_foreign_key "global_configs_languages", "global_configs"
-  add_foreign_key "global_configs_languages", "languages"
   add_foreign_key "group_items", "accounts"
   add_foreign_key "group_items", "three_sixty_learning_groups", column: "group_id"
   add_foreign_key "import_jobs", "organizations"

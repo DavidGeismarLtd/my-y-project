@@ -49,7 +49,7 @@
 require 'rails_helper'
 
 RSpec.describe User do
-  let(:account) { create(:account, :with_global_config) }
+  let(:account) { create(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr) }
   let(:user) { create(:user, account:) }
   before do
     allow(ActsAsTenant).to receive(:current_tenant).and_return(account)

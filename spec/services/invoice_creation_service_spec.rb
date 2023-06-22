@@ -6,7 +6,8 @@ RSpec.describe InvoiceCreationService do
       create(
         :account,
         :with_shop,
-        :with_global_config
+        :with_global_config,
+        :with_default_currency_eur, :with_default_language_fr
       )
     end
 

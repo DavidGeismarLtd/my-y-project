@@ -1,15 +1,22 @@
 require 'rails_helper'
 
 RSpec.describe 'Product description', type: :model do
-  let(:account) { create(:account, :with_global_config) }
+  let(:account) do
+    create(
+      :account,
+      :with_global_config,
+      :with_default_currency_eur,
+      :with_default_language_fr
+    )
+  end
 
   let(:product) do
     build(
       :product,
-      account: account,
-      publication_status: publication_status,
-      description_en: description_en,
-      description_fr: description_fr
+      account:,
+      publication_status:,
+      description_en:,
+      description_fr:
     )
   end
 
