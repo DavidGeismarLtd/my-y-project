@@ -448,6 +448,8 @@ en:
       email: Email
       access_control_list: Permissions
     product:
+      fundings:
+        cpf: CPF
       seo_title: SEO Title
       og_title: OG Title
       meta_description: Meta Description
