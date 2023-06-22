@@ -12,7 +12,7 @@
 require 'rails_helper'
 
 RSpec.describe Currency, type: :model do
-  it 'persists a currency in DB' do
+  it 'should persist a currency in DB' do
     expect { create(:currency) }.to change { Currency.count }.by(1)
   end
 end
