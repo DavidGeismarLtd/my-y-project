@@ -22,7 +22,6 @@ import * as editor from './mediumEditor';
 import ContentEditable from './contentEditable';
 import LazyLoad from "vanilla-lazyload";
 
-
 document.addEventListener("DOMContentLoaded", function (event) {
 
   history.scrollRestoration = 'manual'

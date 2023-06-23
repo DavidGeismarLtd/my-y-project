@@ -34,7 +34,7 @@
       <%= render product.arguments %>
     </div>
     <%= render 'acquisition_ctas', cart_has_product: cart_has_product %>
-    <a href='#' data-target-id="product-callback-modal" class="open-modal inline-block w-full text-center text-xl"><%= I18n.t('views.products.show.callback_cta') %></a>
+    <%= render(ModalComponent.new(title: I18n.t('views.callback_modal.title'), body: "hello world")) %>
     <%= render 'course_program_pdf' if product.course_program_pdf.attached? %>
   </div>
 </div>
