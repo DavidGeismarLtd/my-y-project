@@ -9,8 +9,8 @@ export default class extends Controller {
     "riseUpSessionGroups",
     "funding",
     "cpfTrainingUrl",
-    "priceWithoutTaxCents",
-    "priceCents",
+    "defaultPriceWithoutTaxCents",
+    "defaultPriceWithTaxCents",
     "displayPriceKind",
     "priceRecurringInterval",
     "riseUpSessionGroups",
@@ -224,7 +224,7 @@ export default class extends Controller {
   }
 
   paymentFields(){
-    return [this.priceWithoutTaxCentsTarget, this.priceCentsTarget, this.displayPriceKindTarget]
+    return [this.defaultPriceWithoutTaxCentsTarget, this.defaultPriceWithTaxCentsTarget, this.displayPriceKindTarget]
   }
   subscriptionFields(){
     return [this.priceRecurringIntervalTarget]

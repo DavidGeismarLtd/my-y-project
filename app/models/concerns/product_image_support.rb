@@ -2,7 +2,10 @@ module ProductImageSupport
   extend ActiveSupport::Concern
 
   def image_cover_url_with_fallbacks(options = {})
-    return h.cl_image_path(image_cover.key, options.merge!(secure: true)) if image_cover.attached?
+    if image_cover.attached?
+      return ActionController::Base.helpers.cl_image_path(image_cover.key,
+                                                          options.merge!(secure: true))
+    end
 
     case learning_item.class.to_s.underscore.split('/').first
     when 'three_sixty_learning'
