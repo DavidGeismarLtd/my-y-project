@@ -1,0 +1,67 @@
+  <div class="px-6" data-controller="select-quantity" data-select-quantity-currency-value="<%= current_tenant.default_currency_code %>" data-select-quantity-unit-price-value="<%= product.price_without_tax_cents %>">
+    <div class="w-full">
+      <p><%= I18n.t("views.organizations.select_quantity.modal.subtitle") %> </p>
+
+      <div class="bg-gray-100 rounded-lg border-0 my-4">
+        <div class="p-5">
+
+          <ul role="list" class="-my-4 divide-y divide-gray-200">
+            <li class="md:flex sm:items-center sm:justify-between items-center py-4 space-x-3">
+              <div class="sm:flex sm:space-x-3 text-left">
+                <div class="flex-shrink-0">
+                  <img data-src="<%= product.image_cover_url_with_fallbacks %>"  class="lg:h-36 lg:w-36 h-16 w-16 rounded lazy">
+                </div>
+                <div class="min-w-0">
+                  <div class="min-w-0 ">
+                    <p class="text-base font-medium text-black"><%= product.yunoo_title %></p>
+                    <p class="flex items-center text-sm text-gray-500 py-2">
+                      <%= product.short_description %>
+                    </p>
+
+                    <div class="custom-number-input h-10 md:w-56 w-46">
+                      <div class="flex flex-row h-10 w-full rounded-lg relative bg-transparent border border-gray-200 rounded mt-1">
+                        <button data-action="click->select-quantity#decrement" class="text-black hover:text-gray-700 hover:bg-gray-200 h-full w-20 rounded-l cursor-pointer outline-none border-r px-2 border-gray-200">
+                          <span class="m-auto text-2xl font-thin">−</span>
+                        </button>
+                        <%= svg_icon name: "learners", classes: "w-15 h-15  md:block" %>
+                        <input name="checkout[quantity]" type="number" class="no-spinner px-0 outline-none focus:outline-none text-center w-10 font-semibold text-md hover:text-black focus:text-black  md:text-basecursor-default flex items-center text-gray-700 outline-none" name="custom-input-number" size="5" value="1" data-select-quantity-target="number">
+                        <span class="inline-block pt-2 pr-3"><%= I18n.t("views.organizations.select_quantity.modal.learner") %></span>
+                        <button data-action="click->select-quantity#increment" class="text-black hover:text-gray-700 hover:bg-gray-200 h-full w-20 rounded-r cursor-pointer border-l border-gray-200 px-2">
+                          <span class="m-auto text-2xl font-thin">+</span>
+                        </button>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+
+
+      <div class="flex flex-col mt-5">
+        <div class="rounded-lg">
+          <div class="inline-block min-w-full align-middle">
+            <div class="relative mb-2">
+              <label class="relative flex px-3 gap-y-2">
+                <div class="flex items-center text-sm">
+                  <div class="min-w-0 flex-1 grid grid-cols-1">
+                    <p class="text-sm font-medium text-gray-800 truncate">
+                      <%= I18n.t("views.organizations.select_quantity.modal.total") %>
+                    </p>
+                  </div>
+                </div>
+                <b class="flex items-center text-sm text-black ml-auto" data-select-quantity-target="total">
+                  <%= product.price_format %>
+                </b>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>

@@ -65,6 +65,7 @@ Rails.application.routes.draw do
     STATIC_PAGES_PATHS.each do |static_page_path|
         get "/#{static_page_path}", to: "static_pages##{static_page_path.gsub('-', '_')}", as: static_page_path.gsub('-', '_')
     end
+    get 'product/:product_id/select-quantity', to: 'direct_checkouts#select_quantity', as: :select_quantity
     resource :cart
     # TODO SHOULD THAT BE MATCH ? get post ?
     match '/cart-checkout', to: 'cart_checkouts#create', via: %i[get post], as: :cart_checkouts

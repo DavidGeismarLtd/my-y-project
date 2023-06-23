@@ -16,6 +16,8 @@ class CheckoutService
   def current_step
     return :sign_up if sign_up_step?
 
+    return :select_quantity if select_quantity_step?
+
     :ready_to_checkout
   end
 
@@ -29,6 +31,10 @@ class CheckoutService
   end
 
   private
+
+  def select_quantity_step?
+    user.organization_owner? && checkout_type == :direct_buy && session["#{checkout_type}_#{account.id}"].first&.try(:[], :quantity).nil?
+  end
 
   def stripe_payment_mode
     Stripe::PaymentModeService.call(

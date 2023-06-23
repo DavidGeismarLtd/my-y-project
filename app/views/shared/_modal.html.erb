@@ -1,5 +1,5 @@
-<div id="<%= modal_id %>" data-controller='modal' class="modal hidden top-0 left-0 bottom-0 right-0 z-50 fixed md:p-8 md:pt-20 <%= modal_layout_klasses %>">
-  <div class="h-full flex items-center justify-center">
+<div id="<%= modal_id %>" data-controller='modal' data-modal-target="modal" data-action="click->modal#closeOutside" class="flex items-center justify-center modal hidden top-0 left-0 bottom-0 right-0 z-50 fixed md:p-8 md:pt-20 <%= modal_layout_klasses %>">
+  <div data-modal-target="modalContainer" class="max-w-full">
     <%= yield %>
   </div>
 </div>

@@ -3,7 +3,24 @@ const defaultTheme = require('tailwindcss/defaultTheme')
 module.exports = {
   plugins: [
     require('@tailwindcss/forms'),
-    require('@tailwindcss/aspect-ratio')
+    require('@tailwindcss/aspect-ratio'),
+    function({ addUtilities }) {
+      const newUtilities = {
+        '.no-spinner::-webkit-inner-spin-button': {
+          '-webkit-appearance': 'none',
+          'margin': '0',
+        },
+        '.no-spinner::-webkit-outer-spin-button': {
+          '-webkit-appearance': 'none',
+          'margin': '0',
+        },
+        '.no-spinner': {
+          '-moz-appearance': 'textfield',
+        }
+      }
+
+      addUtilities(newUtilities, ['responsive'])
+    }
   ],
   variants: {
     extend: {

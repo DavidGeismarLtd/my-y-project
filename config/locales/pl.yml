@@ -822,6 +822,13 @@ pl:
     organizations:
       sessionable_sessions_details:
         no_available_sessions: Brak dostępnych sesji
+      select_quantity:
+        modal:
+          title: Wybierz liczbę osób, które chcesz szkolić
+          subtitle: Po dokonaniu zakupu możesz przypisać szkolenia swoim kolegom.
+          learner: Uczący się
+          total: Suma - ewentualne podatki zostaną obliczone przy płatności
+          cancel: anulować
       registrations:
         registrations_for_learning_item:
           title: Zapisy na %{learning_item_title}

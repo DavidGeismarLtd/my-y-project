@@ -2,16 +2,20 @@
 #
 class DirectCheckoutsController < ApplicationController
   skip_before_action :authenticate_user!
+  skip_before_action :reset_direct_checkout_session
   include CheckoutSupport
   rescue_from Learning360::ApiResponseError, with: :handle_360_api_error
 
   def create
     authorize :checkout, :create?
+    session["direct_buy_#{current_tenant.id}"] = checkout_params.to_a
     case checkout.current_step
     when :sign_up
       # force storing location for after_sign_in_pat cause here request can be post (checkout with session)
       store_user_location!(checkout: checkout_params.first)
       redirect_to identify_user_path
+    when :select_quantity
+      redirect_to select_quantity_path(product_id: current_product.id)
     when :ready_to_checkout
       # checks if the session is full
       return handle_full_session_error_redirect if is_fully_bookable_item? && !session_checkout_has_available_seats
@@ -26,6 +30,10 @@ class DirectCheckoutsController < ApplicationController
 
       update_session_and_redirect_to_stripe_checkout
     end
+  end
+
+  def select_quantity
+    @product = Product.find(params[:product_id]).decorate
   end
 
   private
