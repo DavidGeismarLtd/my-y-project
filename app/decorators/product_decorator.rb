@@ -4,7 +4,7 @@ class ProductDecorator < Draper::Decorator
   delegate_all
 
   def image_cover_url_with_fallbacks(options = {})
-    return h.cl_image_path(image_cover.key, options, secure: true) if image_cover.attached?
+    return h.cl_image_path(image_cover.key, options.merge!(secure: true)) if image_cover.attached?
 
     case learning_item.class.to_s.underscore.split('/').first
     when 'three_sixty_learning'
