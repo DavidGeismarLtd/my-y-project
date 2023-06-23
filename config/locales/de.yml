@@ -354,6 +354,8 @@ de:
       title: Título
       learner_full_name: Vollständiger Name
     product:
+      default_price_with_tax_cents: Standardpreis mit Steuern (Cent)
+      default_price_without_tax_cents: Standardpreis ohne Steuern (Cent)
       funding: Art der Finanzierung
       cpf_training_url: CPF-Schulungs-URL vor Ort
       course_program_pdf: Trainingsprogramm (PDF)

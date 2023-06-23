@@ -345,6 +345,8 @@ pl:
       title: Tytuł
       learner_full_name: Pełne imię i nazwisko
     product:
+      default_price_with_tax_cents: Domyślna cena z podatkiem (centów)
+      default_price_without_tax_cents: Domyślna cena bez podatku (centów)
       funding: Type de financement
       cpf_training_url: URL de la formation sur site CPF
       course_program_pdf: Program szkoleniowy (PDF)

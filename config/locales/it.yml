@@ -358,6 +358,8 @@ it:
       name: Id
       learner_full_name: Nome e cognome
     product:
+      default_price_with_tax_cents: Prezzo con tasse (in centesimi)
+      default_price_without_tax_cents: Prezzo senza tasse (in centesimi)
       stripe_checkout_modes:
         payment: Alla carta
         subscription: Sottoscrizione
