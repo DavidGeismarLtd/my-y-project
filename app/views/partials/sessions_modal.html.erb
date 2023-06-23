@@ -1,4 +1,4 @@
-<div class="relative px-4 w-full max-w-2xl md:h-auto">
+<%= render "shared/remote_modal" do %>
     <!-- Modal content -->
     <div class="relative bg-white rounded-lg shadow dark:bg-gray-700">
         <!-- Modal header -->
@@ -9,7 +9,7 @@
                   <%= I18n.t("views.programs.show.select_session.label") %>
                 </h3>
             </div>
-            <i class="close-modal fas fa-times text-lg cursor-pointer"></i>
+            <%= render 'shared/close_button_modal' %>
           </div>
         </div>
         <%= form_tag(direct_checkouts_path) do %>
@@ -75,4 +75,4 @@
           <% end %>
         <% end %>
     </div>
-</div>
+<% end %>

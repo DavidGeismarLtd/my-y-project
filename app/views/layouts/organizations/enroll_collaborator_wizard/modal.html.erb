@@ -1,4 +1,4 @@
-<div data-controller='modal' class="container relative bg-white rounded-lg shadow dark:bg-gray-700" id="enroll_collaborators_modal">
+<%= render "shared/remote_modal" do %>
   <div data-controller='enroll-collaborator'>
     <%= render(
         'shared/modal_header',
@@ -10,4 +10,4 @@
       <%= yield %>
     </div>
   </div>
-</div>
+<% end %>

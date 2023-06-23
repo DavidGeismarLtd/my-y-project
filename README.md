@@ -492,6 +492,12 @@ The optional footer field is used to reference related issues or pull requests. 
 
 Conventional commits can be used with a variety of tools, such as commitlint and conventional-changelog, to automatically generate changelogs, automate version bumps, and more. They can also be useful for teams that want to establish a consistent style for writing commit messages and for projects that want to make it easier for contributors to understand the project's history and contribute to it.
 
+# Modals
+## Normal Modals
+- callback_modal
+- cpf_modal
+- add_collaborator_modal
+- add_collaborators_modal
 
 # Features
 
@@ -564,3 +570,5 @@ No impact
 
 ## Collaborators
 No impact
+
+

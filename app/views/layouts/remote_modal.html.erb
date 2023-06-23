@@ -1,4 +1,4 @@
-<div class="relative px-4 w-full max-w-6xl md:h-auto">
+<%= render "shared/remote_modal" do %>
   <!-- Modal content -->
   <div class="relative bg-white rounded-lg shadow dark:bg-gray-700">
     <!-- Modal header -->
@@ -7,7 +7,7 @@
         <div class="w-full-0">
           <%= yield(:modal_title) %>
         </div>
-        <i class="close-modal fas fa-times text-lg cursor-pointer"></i>
+        <%= render 'shared/close_button_modal' %>
       </div>
     </div>
     <!-- Modal body -->
@@ -16,4 +16,4 @@
         <%= yield(:modal_content) %>
     </div>
   </div>
-</div>
+<% end %>

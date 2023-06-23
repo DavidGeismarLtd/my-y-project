@@ -10,8 +10,8 @@ export default class extends Controller {
   }
 
   display(){
-    const modalBackground = document.getElementById('modal-background');
-    modalBackground.classList.remove('hidden');
+    // const modalBackground = document.getElementById('modal-background');
+    // modalBackground.classList.remove('hidden');
     const modal = openModal('modal-container');
     modal.insertAdjacentHTML(
       'afterbegin',

@@ -878,8 +878,8 @@ en:
         no_available_sessions: No available sessions
       select_quantity:
         modal:
-          title: Select the number of people you want to train
-          subtitle: Once your purchase is made, you can assign the trainings to your colleagues.
+          title: Select the number of learners you would like to train on this course
+          subtitle: Once your purchase is made, you will be able to assign the trainings to your learners.
           learner: Learners
           total: Total - any taxes will be calculated at payment
           cancel: Cancel
