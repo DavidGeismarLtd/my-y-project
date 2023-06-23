@@ -18,19 +18,6 @@ const spinnerTemplate = () => {
   `
 }
 
-const closeModal = (element) => {
-  document.body.style.position = '';
-  document.body.style.top = '';
-  document.body.style.height = '';
-  document.body.style.overflowY = '';
-  document.body.classList.remove('active-modal');
-  const modalBackground = document.getElementById('modal-background');
-  const modalContainer = document.getElementById('modal-container')
-  modalBackground.classList.add('hidden');
-  modalContainer.classList.add('hidden');
-  element.closest('.modal').classList.add('hidden');
-}
-
 const errorModalTemplate = () => {
   return `<div class="modal relative px-4 w-full max-w-2xl h-full md:h-auto">
         <div class="relative bg-white rounded-lg shadow dark:bg-gray-700">
