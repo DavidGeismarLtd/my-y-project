@@ -25,7 +25,7 @@ module Stripe
       {
         name: product.stripe_product_name,
         description: product.stripe_product_description,
-        images: [product.decorate.image_cover_url_with_fallbacks],
+        images: [product.image_cover_url_with_fallbacks],
         url: Rails.application.routes.url_helpers.product_url(
           self,
           locale: account.default_locale,

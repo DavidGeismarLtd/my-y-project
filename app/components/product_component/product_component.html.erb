@@ -56,7 +56,7 @@
       <div class="mt-auto flex justify-between items-center px-6 py-4">
         <%= render 'components/author', author: product.author if product.author %>
         <div class= "btn btn-primary p-2 ml-auto">
-          <%= product.price_format %>
+          <%= helpers.format_price(product, product.default_display_price_cents) %>
         </div>
       </div>
   <% end %>

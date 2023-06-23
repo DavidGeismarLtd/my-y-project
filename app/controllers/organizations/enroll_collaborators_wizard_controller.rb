@@ -52,7 +52,7 @@ module Organizations
     end
 
     def expected_budget_expenditure
-      @expected_budget_expenditure ||= collaborators_to_enroll.count * product.price_without_tax_cents
+      @expected_budget_expenditure ||= collaborators_to_enroll.count * product.default_price_without_tax_cents
     end
 
     def collaborators_to_enroll
@@ -60,7 +60,7 @@ module Organizations
     end
 
     def product
-      @product ||= Product.find(params[:product_id]).decorate
+      @product ||= Product.find(params[:product_id])
     end
 
     def learning_item

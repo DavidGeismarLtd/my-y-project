@@ -42,7 +42,7 @@ class ProductsController < ApplicationController
     update_sessions_availabilities if product.available_sessions.present?
 
     @current_cart_has_product = current_cart_has_product?
-    @recommendations = product.recommended_products.decorate
+    @recommendations = product.recommended_products
   end
 
   private
@@ -57,7 +57,7 @@ class ProductsController < ApplicationController
                  .visible
                  .includes(
                    Product.show_page_associations
-                 ).find(params[:id]).decorate
+                 ).find(params[:id])
   end
 
   def page
@@ -86,7 +86,7 @@ class ProductsController < ApplicationController
       FilterProductsService
         .call(params)
         .includes(Product.index_page_associations)
-        .decorate.uniq.to_a
+        .uniq.to_a
     end
   end
 

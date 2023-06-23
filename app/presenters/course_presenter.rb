@@ -1,4 +1,3 @@
-# TODO: CHECK PATTERN DECORATOR VS PRESENTER in RAILS and in GENERAL
 class CoursePresenter
   include ActionView::Helpers::DateHelper
   def initialize(course:)

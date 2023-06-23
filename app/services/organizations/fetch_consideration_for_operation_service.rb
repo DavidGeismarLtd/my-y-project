@@ -22,9 +22,9 @@ module Organizations
     def call
       return {} if product.stripe_checkout_mode_free?
 
-      if organization.training_budget_total_cents >= product.price_without_tax_cents
+      if organization.training_budget_total_cents >= product.default_price_without_tax_cents
         return {
-          training_budget_transaction: training_budget_transaction
+          training_budget_transaction:
         }
       end
 
@@ -50,16 +50,16 @@ module Organizations
     def valid_organization_credit
       @valid_organization_credit ||= OrganizationCredit.find_by(
         account: organization.account,
-        organization: organization,
+        organization:,
         status: 'valid',
-        product: product
+        product:
       )
     end
 
     def training_budget_transaction
       TrainingBudgetTransaction.create!(
-        total_cents: - product.price_without_tax_cents,
-        organization: organization,
+        total_cents: - product.default_price_without_tax_cents,
+        organization:,
         account: organization.account
       )
     end

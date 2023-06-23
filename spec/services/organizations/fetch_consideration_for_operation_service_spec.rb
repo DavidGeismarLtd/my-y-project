@@ -2,7 +2,7 @@ require 'rails_helper'
 
 RSpec.describe Organizations::FetchConsiderationForOperationService do
   let(:account) { create(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr) }
-  let(:product) { create(:product, account:, price_without_tax_cents: product_without_tax_cents) }
+  let(:product) { create(:product, account:, default_price_without_tax_cents:) }
   let(:organization) do
     create(
       :organization,
@@ -41,7 +41,7 @@ RSpec.describe Organizations::FetchConsiderationForOperationService do
       end
     end
     context 'with enough training budget' do
-      let(:product_without_tax_cents) { 100 }
+      let(:default_price_without_tax_cents) { 100 }
       let(:training_budget_transaction_total_cents) { 200 }
       it 'returns a training budget negative training budget transaction' do
         result_training_budget_transaction = subject[:training_budget_transaction]
@@ -52,7 +52,7 @@ RSpec.describe Organizations::FetchConsiderationForOperationService do
       end
     end
     context 'with unsufficient training budget' do
-      let(:product_without_tax_cents) { 200 }
+      let(:default_price_without_tax_cents) { 200 }
       let(:training_budget_transaction_total_cents) { 100 }
       it 'raises InsufficientCreditOrBudgetErrorForOperation' do
         expect { subject }.to raise_error(
@@ -65,7 +65,7 @@ RSpec.describe Organizations::FetchConsiderationForOperationService do
 
   context 'with organization managed with buy' do
     let(:organization_management_mode) { 'buy' }
-    let(:product_without_tax_cents) { 100 }
+    let(:default_price_without_tax_cents) { 100 }
     let(:shop) { create(:shop, account:) }
     let(:stripe_event) { create(:stripe_event, account:) }
     let(:payment_transaction) do

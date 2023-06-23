@@ -33,7 +33,7 @@ class DirectCheckoutsController < ApplicationController
   end
 
   def select_quantity
-    @product = Product.find(params[:product_id]).decorate
+    @product = Product.find(params[:product_id])
   end
 
   private

@@ -6,7 +6,7 @@ RSpec.describe 'Product - :main_video', type: :model do
   let(:product) do
     build(
       :product,
-      price_cents: 1000,
+      default_price_with_tax_cents: 1000,
       account:,
       main_video:
     )

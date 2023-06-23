@@ -10,7 +10,7 @@ RSpec.describe 'Product - :youtube_main_video', type: :model do
   let(:product) do
     create(
       :product,
-      price_cents: 1000,
+      default_price_with_tax_cents: 1000,
       account:,
       main_video:
     )

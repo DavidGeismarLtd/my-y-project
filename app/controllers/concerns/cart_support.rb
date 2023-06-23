@@ -28,7 +28,7 @@ module CartSupport
         item_id: item[:product].id,
         item_name: item[:product].yunoo_title,
         currency: current_tenant.default_currency_code,
-        price: item[:product].price_without_tax_cents,
+        price: item[:product].default_price_without_tax_cents,
         quantity: 1
       }
     end

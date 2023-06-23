@@ -146,7 +146,7 @@ module Stripe
     def subscription_params
       {
         subscription_data: {
-          application_fee_percent: shop.payment_config["first_tier_percentage"],
+          application_fee_percent: shop.payment_config['first_tier_percentage'],
           metadata: stripe_metadata
         }
       }
@@ -269,7 +269,7 @@ module Stripe
 
     def subtotal
       cart_items.reduce(0) do |total, item|
-        total + (item[:product].price_without_tax_cents * item[:quantity].to_i)
+        total + (item[:product].default_price_without_tax_cents * item[:quantity].to_i)
       end
     end
   end

@@ -8,7 +8,7 @@ class RegistrationComponent < ViewComponent::Base
 
   def initialize(registration:)
     self.registration = registration
-    self.product = registration.product.decorate
+    self.product = registration.product
     super()
   end
 

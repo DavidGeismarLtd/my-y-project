@@ -1,4 +1,4 @@
-  <div class="px-6" data-controller="select-quantity" data-select-quantity-currency-value="<%= current_tenant.default_currency_code %>" data-select-quantity-unit-price-value="<%= product.price_without_tax_cents %>">
+  <div class="px-6" data-controller="select-quantity" data-select-quantity-currency-value="<%= current_tenant.default_currency_code %>" data-select-quantity-unit-price-value="<%= product.default_price_without_tax_cents %>">
     <div class="w-full">
       <p><%= I18n.t("views.organizations.select_quantity.modal.subtitle") %> </p>
 
@@ -55,7 +55,7 @@
                   </div>
                 </div>
                 <b class="flex items-center text-sm text-black ml-auto" data-select-quantity-target="total">
-                  <%= product.price_format %>
+                  <%= format_price(product, product.default_display_price_cents) %>
                 </b>
               </label>
             </div>

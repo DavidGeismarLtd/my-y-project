@@ -14,7 +14,7 @@ RSpec.shared_context 'direct_buy_context', shared_context: :metadata do
       stripe_payment_mode: 'test',
       stripe_test_product_id: stripe_product_id,
       yunoo_title: 'Formation 1',
-      price_without_tax_cents: 2000,
+      default_price_without_tax_cents: 2000,
       display_price_kind: 'price_without_tax',
       stripe_checkout_mode:,
       price_recurring_interval:,

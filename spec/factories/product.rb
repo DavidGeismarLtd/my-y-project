@@ -7,8 +7,8 @@ FactoryBot.define do
     author { build(:author, account:) }
     sequence(:yunoo_title) { |n| "Formation #{n}" }
     learning_item { nil }
-    price_cents { (2000..5000).to_a.sample * 100 }
-    price_without_tax_cents { (2000..5000).to_a.sample * 100 }
+    default_price_with_tax_cents { (2000..5000).to_a.sample * 100 }
+    default_price_without_tax_cents { (2000..5000).to_a.sample * 100 }
     stripe_live_product_id { 'stripe_live_product_id' }
     # true test products on staging stripe account
     stripe_test_product_id { 'prod_MtDCZsqdup6rmp' }

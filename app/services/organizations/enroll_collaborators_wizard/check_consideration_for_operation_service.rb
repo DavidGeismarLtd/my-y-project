@@ -41,7 +41,7 @@ module Organizations
       end
 
       def total_demanded_budget
-        collaborator_ids.count * product.price_without_tax_cents
+        collaborator_ids.count * product.default_price_without_tax_cents
       end
 
       def current_total_budget

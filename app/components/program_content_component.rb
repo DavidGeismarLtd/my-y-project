@@ -10,7 +10,7 @@ class ProgramContentComponent < ViewComponent::Base
 
   def initialize(title:, product:, program:)
     self.program = program
-    self.product = product.decorate
+    self.product = product
     self.title = title
     super()
   end

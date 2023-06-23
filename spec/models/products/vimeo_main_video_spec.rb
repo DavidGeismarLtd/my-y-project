@@ -11,7 +11,7 @@ RSpec.describe 'Product - :vimeo_main_video', type: :model do
     create(
       :product,
       learning_item: nil,
-      price_cents: 1000,
+      default_price_with_tax_cents: 1000,
       account:,
       main_video:
     )

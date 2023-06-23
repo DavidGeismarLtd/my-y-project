@@ -9,6 +9,7 @@ RSpec.describe 'Visit product page', type: :feature do
   include_context 'features_base_context'
 
   let(:lms_type) { 'three_sixty_learning' }
+  let(:display_price_kind) { 'price_without_tax' }
   context 'when I visit a published product with a program with upcoming sessions' do
     let(:program) do
       create(
@@ -22,6 +23,7 @@ RSpec.describe 'Visit product page', type: :feature do
       @product = create(
         :product,
         :published,
+        display_price_kind:,
         sessions_selection_mode: 'automatic_next_earliest_future_start_date',
         learning_item: program,
         account:
@@ -29,8 +31,20 @@ RSpec.describe 'Visit product page', type: :feature do
       visit "/products/#{@product.id}"
     end
 
-    it 'displays the product price' do
-      expect(page).to have_content humanized_money_with_symbol(@product.price_without_tax)
+    context 'when display_price_kind is set to "price_without_tax"' do
+      it 'displays the product price' do
+        expect(page).to have_content humanized_money_with_symbol(money_price = Money.from_cents(
+          @product.default_price_without_tax, 'EUR'
+        ).format)
+      end
+    end
+
+    context 'when display_price_kind is set to "price_with_tax"' do
+      let(:display_price_kind) { 'price_with_tax' }
+      it 'displays the product price' do
+        expect(page).to have_content humanized_money_with_symbol(Money.from_cents(@product.default_price_with_tax,
+                                                                                  'EUR').format)
+      end
     end
 
     it 'displays the product description' do
