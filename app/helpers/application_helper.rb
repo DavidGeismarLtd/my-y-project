@@ -102,4 +102,10 @@ module ApplicationHelper
 
     new_user_registration_path
   end
+
+  # ViewComponent: syntaxic sugar
+  def component(name, **args, &)
+    instance = "#{name.to_s.camelize}Component".constantize.new(**args)
+    render(instance, &)
+  end
 end

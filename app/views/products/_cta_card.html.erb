@@ -29,12 +29,21 @@
     <%= render 'price_with_tax_details' %>
   </div>
 
-  <div class="text-color-gradient-bg">
-    <div class='mb-4'>
+  <div>
+    <div class='mb-4 text-color-gradient-bg'>
       <%= render product.arguments %>
     </div>
+
     <%= render 'acquisition_ctas', cart_has_product: cart_has_product %>
-    <%= render(ModalComponent.new(title: I18n.t('views.callback_modal.title'), body: "hello world")) %>
+    
+    <%= component :modal, title: I18n.t('views.callback_modal.title') do |c| %>
+      <% c.with_button do %>
+        <%= link_to t('views.products.show.callback_cta'), '#', class: 'inline-block w-full text-center text-xl text-color-gradient-bg', data: { action: 'click->modal#open' } %>
+      <% end %>
+
+      <p class="text-center">Hello world</p>
+    <% end %>
+
     <%= render 'course_program_pdf' if product.course_program_pdf.attached? %>
   </div>
 </div>

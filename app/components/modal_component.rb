@@ -1,10 +1,11 @@
 # frozen_string_literal: true
 
 class ModalComponent < ViewComponent::Base
-  attr_reader :title, :body
+  attr_reader :title
 
-  def initialize(title:, body:)
+  renders_one :button
+
+  def initialize(title:)
     @title = title
-    @body = body
   end
 end
