@@ -7,10 +7,11 @@ RSpec.describe ProductComponent, type: :component do
   end
   let(:product) do
     create(:product, account:, yunoo_title_fr: 'My product name', author:,
-                     short_description_fr: 'Ma description short', price_without_tax_cents: 49_000)
+                     short_description_fr: 'Ma description short', default_price_without_tax_cents: 49_000)
   end
 
   before do
+    allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
     I18n.locale = :fr
   end
 

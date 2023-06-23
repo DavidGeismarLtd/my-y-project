@@ -19,7 +19,7 @@ describe 'products/show.html.erb' do
       :product,
       stripe_checkout_mode:,
       sessions_selection_mode:,
-      price_without_tax_cents: '12000',
+      default_price_without_tax_cents: '12000',
       price_recurring_interval: 'month',
       learning_item:,
       account:
