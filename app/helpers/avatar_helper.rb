@@ -13,7 +13,8 @@ module AvatarHelper
       transformation: [
         { gravity: 'face:auto' },
         { crop: 'fill' }
-      ]
+      ],
+      secure: true
     )
   end
 
@@ -25,7 +26,8 @@ module AvatarHelper
       transformation: [
         { gravity: 'face:auto' },
         { width: 200, height: 200, crop: 'fill' }
-      ]
+      ],
+      secure: true
     )
   end
 end

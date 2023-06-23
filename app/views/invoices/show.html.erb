@@ -82,7 +82,7 @@
     <!-- Title -->
     <div class="text-center">
       <% if file.account.app_style&.app_logo&.attached? %>
-        <%= wicked_pdf_image_tag(cl_image_path(file.account.app_style.app_logo.key), style: "width: 120px") %>
+        <%= wicked_pdf_image_tag(cl_image_path(file.account.app_style.app_logo.key, secure: true), style: "width: 120px") %>
       <% end %>
     </div>
   </div>
