@@ -498,6 +498,14 @@ Conventional commits can be used with a variety of tools, such as commitlint and
 - cpf_modal
 - add_collaborator_modal
 - add_collaborators_modal
+- select_quantity_modal (number of learners)
+
+## Remote Modals
+- sessions_modal
+- enroll_collaborators_modal
+- enroll_collaborator_modal
+- registrations_for_learning_item
+- registrations_for_user
 
 # Features
 
