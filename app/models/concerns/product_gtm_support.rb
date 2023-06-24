@@ -5,7 +5,7 @@ module ProductGtmSupport
       item_id: id,
       item_name: yunoo_title,
       currency: account.default_currency_code,
-      price: price_cents,
+      price: default_price_without_tax_cents,
       item_category: categories_for_gtm,
       quantity: 1
     }
