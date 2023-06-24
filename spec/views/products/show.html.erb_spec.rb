@@ -19,7 +19,7 @@ describe 'products/show.html.erb' do
       :product,
       stripe_checkout_mode:,
       sessions_selection_mode:,
-      price_without_tax_cents: '12000',
+      default_price_without_tax_cents: '12000',
       price_recurring_interval: 'month',
       learning_item:,
       account:
@@ -30,7 +30,7 @@ describe 'products/show.html.erb' do
     allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
     assign(:ticket, Ticket.new)
     without_partial_double_verification do
-      allow(view).to receive(:product).and_return(product.decorate)
+      allow(view).to receive(:product).and_return(product)
     end
     render
   end

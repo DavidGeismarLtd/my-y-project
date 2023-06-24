@@ -15,11 +15,12 @@ class DemoAccountCreationService < ApplicationService
   attr_accessor :subdomain, :account_owner_email, :default_locale, :lms_type, :enterprise_features, :with_lms_sync
 
   include Rails.application.routes.url_helpers
-  def initialize(subdomain:, account_owner_email:, default_locale:, lms_type:, enterprise_features:,
+  def initialize(subdomain:, default_currency:, account_owner_email:, default_locale:, lms_type:, enterprise_features:,
                  with_lms_sync: true)
     self.subdomain = subdomain
     self.account_owner_email = account_owner_email
     self.default_locale = default_locale
+    self.default_currency = default_currency
     self.lms_type = lms_type
     self.enterprise_features = enterprise_features
     self.with_lms_sync = with_lms_sync
@@ -70,8 +71,12 @@ class DemoAccountCreationService < ApplicationService
       rise_up_base_url: ENV.fetch('DEMO_RISE_UP_LMS_BASE_URL', nil),
       rise_up_private_api_key: ENV.fetch('DEMO_RISE_UP_PRIVATE_API_KEY', nil),
       rise_up_public_api_key: ENV.fetch('DEMO_RISE_UP_PUBLIC_API_KEY', nil),
-      stripe_account: { id: stripe_account_id },
-      default_locale:
+      stripe_account: { id: stripe_account_id }
+    )
+    AccountsCurrency.create(
+      currency: Currency.find_by(code: 'EUR'),
+      account: @account,
+      is_default: true
     )
     AccountsLanguage.create(
       language: Language.find_by(code: default_locale),

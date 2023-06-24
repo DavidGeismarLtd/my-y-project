@@ -20,7 +20,6 @@ gem 'money-rails', '~> 1.15.0'
 gem 'moodle_rb'
 gem 'enumerize', "~> 2.5.0"
 gem 'httparty', "~> 0.20.0"
-gem 'draper', "~> 4.0.2"
 gem 'sidekiq', "~> 7.0.2"
 gem 'administrate_exportable', "~> 0.6.1"
 gem 'rise_up', git: 'https://github.com/DavidGeismarLtd/riseup.git', branch: 'master'

@@ -4,6 +4,8 @@
 #
 #  id                               :bigint           not null, primary key
 #  cpf_training_url                 :string
+#  default_price_with_tax_cents     :integer          default(0)
+#  default_price_without_tax_cents  :integer          default(0)
 #  display_image                    :boolean          default(TRUE)
 #  display_price_kind               :string           default("price_without_tax")
 #  duration_in_minutes              :integer          default(0)
@@ -11,9 +13,7 @@
 #  learning_item_type               :string
 #  only_show_in_available_languages :boolean          default(FALSE)
 #  order                            :integer
-#  price_cents                      :integer          default(0)
 #  price_recurring_interval         :string
-#  price_without_tax_cents          :integer          default(0)
 #  ranking_percentage               :integer
 #  sessions_selection_mode          :string
 #  stripe_checkout_mode             :string           default("payment")

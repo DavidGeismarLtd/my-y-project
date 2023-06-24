@@ -357,6 +357,8 @@ es:
       title: Título
       learner_full_name: nombre completo
     product:
+      default_price_with_tax_cents: Precio predeterminado con impuestos (centavos)
+      default_price_without_tax_cents: Precio predeterminado sin impuestos (centavos)
       funding: Type de financement
       cpf_training_url: URL de la formation sur site CPF
       course_program_pdf: Programa de formación (PDF)

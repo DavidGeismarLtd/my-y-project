@@ -36,7 +36,7 @@ class Cart
 
   def total_without_tax_cents
     @total ||= cart_items.reduce(0) do |total, item|
-      total + (item.product.price_without_tax_cents * item.quantity.to_i)
+      total + (item.product.default_price_without_tax_cents * item.quantity.to_i)
     end
   end
 
@@ -50,7 +50,7 @@ class Cart
         item_id: item.product.id,
         item_name: item.product.yunoo_title,
         currency: item.product.account.default_currency_code,
-        price: item.product.price_cents,
+        price: item.product.default_price_with_tax_cents,
         quantity: 1
       }
     end

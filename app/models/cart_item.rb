@@ -30,11 +30,11 @@ class CartItem
   end
 
   def total_cents
-    product.price_cents.to_i * quantity.to_i
+    product.default_price_with_tax_cents.to_i * quantity.to_i
   end
 
   def total_without_tax_cents
-    product.price_without_tax_cents.to_i * quantity.to_i
+    product.default_price_without_tax_cents.to_i * quantity.to_i
   end
 
   def quantity

@@ -24,6 +24,6 @@ class PartialsController < ApplicationController
   end
 
   def product
-    @product ||= Product.find(params[:product_id]).decorate
+    @product ||= Product.find(params[:product_id])
   end
 end

@@ -45,15 +45,15 @@ module Stripe
     end
 
     def tax_behavior
-      return 'exclusive' if product.price_without_tax_cents
+      return 'exclusive' if product.default_price_without_tax_cents
 
       'inclusive'
     end
 
     def unit_amount
-      return product.price_without_tax_cents if product.price_without_tax_cents
+      return product.default_price_without_tax_cents if product.default_price_without_tax_cents
 
-      product.price_cents
+      product.default_price_with_tax_cents
     end
 
     def subscription_stripe_price_params

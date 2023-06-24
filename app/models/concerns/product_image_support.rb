@@ -1,10 +1,11 @@
-# app/decorators/product_decorator.rb
-class ProductDecorator < Draper::Decorator
-  include ActionView::Helpers::DateHelper
-  delegate_all
+module ProductImageSupport
+  extend ActiveSupport::Concern
 
   def image_cover_url_with_fallbacks(options = {})
-    return h.cl_image_path(image_cover.key, options.merge!(secure: true)) if image_cover.attached?
+    if image_cover.attached?
+      return ActionController::Base.helpers.cl_image_path(image_cover.key,
+                                                          options.merge!(secure: true))
+    end
 
     case learning_item.class.to_s.underscore.split('/').first
     when 'three_sixty_learning'
@@ -19,49 +20,13 @@ class ProductDecorator < Draper::Decorator
     Product::DEFAULT_IMG_COVER
   end
 
+  private
+
   def default_lms_image_valid?
     learning_item.default_lms_image.present? &&
       learning_item.default_lms_image['width'].present? &&
       learning_item.default_lms_image['height'].present?
   end
-
-  def price_format
-    return I18n.t('views.products.show.price_free') if stripe_checkout_mode_free?
-
-    return price_format_for_subscription if stripe_checkout_mode_subscription?
-
-    humanized_money_with_symbol(display_price)
-  end
-
-  def price_format_for_subscription
-    %(
-      #{humanized_money_with_symbol(display_price)} /
-      #{I18n.t("views.price_recurring_interval.short.#{price_recurring_interval}")}
-    )
-  end
-
-  def display_price
-    return price_without_tax if display_price_kind == 'price_without_tax' || h.current_user&.organization_manager?
-
-    price
-  end
-
-  def buy_cta_text
-    return I18n.t('views.products.show.free_subscribe_cta') if stripe_checkout_mode_free?
-    return I18n.t('views.products.show.subscribe_cta') if stripe_checkout_mode_subscription?
-
-    I18n.t('views.products.show.buy_now_cta')
-  end
-
-  def duration?
-    duration_in_minutes.positive?
-  end
-
-  def present_duration
-    distance_of_time_in_words(duration_in_minutes.minutes)
-  end
-
-  private
 
   def scaled_image_url(options)
     resize_img_params = scale_default_lms_image(options)

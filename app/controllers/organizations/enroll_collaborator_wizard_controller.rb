@@ -47,7 +47,7 @@ module Organizations
 
         [
           GlobalID::Locator.locate(learning_item_global_id),
-          Product.find(product_id).decorate
+          Product.find(product_id)
         ]
       end
     end

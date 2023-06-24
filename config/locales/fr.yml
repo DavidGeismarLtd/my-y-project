@@ -582,9 +582,9 @@ fr:
       learning_item_type: Type objet LMS
       user_deactivation_period_in_days: Désactivation de l'utilisateur après n jours
       price: Prix (en unité)
-      price_without_tax: Prix HT (en unité)
-      price_cents: Prix TTC (en centimes)
-      price_without_tax_cents: Prix HC (en centimes)
+      default_price_without_tax: Prix HT (en unité)
+      default_price_with_tax_cents: Prix TTC (en centimes)
+      default_price_without_tax_cents: Prix HC (en centimes)
       price_currency: Devise
       stripe_checkout_mode: Modèle économique
       stripe_payment_mode: Mode Paiement

@@ -4,6 +4,8 @@
 #
 #  id                               :bigint           not null, primary key
 #  cpf_training_url                 :string
+#  default_price_with_tax_cents     :integer          default(0)
+#  default_price_without_tax_cents  :integer          default(0)
 #  display_image                    :boolean          default(TRUE)
 #  display_price_kind               :string           default("price_without_tax")
 #  duration_in_minutes              :integer          default(0)
@@ -11,9 +13,7 @@
 #  learning_item_type               :string
 #  only_show_in_available_languages :boolean          default(FALSE)
 #  order                            :integer
-#  price_cents                      :integer          default(0)
 #  price_recurring_interval         :string
-#  price_without_tax_cents          :integer          default(0)
 #  ranking_percentage               :integer
 #  sessions_selection_mode          :string
 #  stripe_checkout_mode             :string           default("payment")
@@ -41,6 +41,7 @@
 #  fk_rails_...  (author_id => authors.id)
 #
 class Product < ApplicationRecord
+  include ProductImageSupport
   include AssociatedGroupsSupport
   include ThreeSixtyLearning::ProductRepository
   include Moodle::ProductRepository
@@ -70,8 +71,8 @@ class Product < ApplicationRecord
     :publication_status
   )
 
-  monetize :price_cents, allow_nil: true
-  monetize :price_without_tax_cents, allow_nil: true
+  monetize :default_price_with_tax_cents, allow_nil: true
+  monetize :default_price_without_tax_cents, allow_nil: true
 
   validates :sessions_selection_mode,
             inclusion: { in: [nil, 'automatic_earliest_start_date_with_future_end_date',
@@ -82,8 +83,8 @@ class Product < ApplicationRecord
                                                                          }
   validates_with RiseUp::SessionsSelectionModeValidator, if: -> { account.lms_type == 'rise_up' }
 
-  validates :price, numericality: { greater_than_or_equal_to: 0 }, if: :purchasable?
-  validates :price_without_tax, numericality: { greater_than: 0 }, if: :purchasable?
+  validates :default_price_with_tax, numericality: { greater_than_or_equal_to: 0 }, if: :purchasable?
+  validates :default_price_without_tax, numericality: { greater_than: 0 }, if: :purchasable?
   validates_numericality_of :duration_in_minutes, greater_than_or_equal_to: 0,
                                                   alow_blank: true
 
@@ -217,7 +218,7 @@ class Product < ApplicationRecord
   end
 
   def self.avg_product_price_listed
-    published_in_any_language.pluck(:price_without_tax_cents).compact.reduce(:+) / published_in_any_language.pluck(:price_without_tax_cents).compact.count
+    published_in_any_language.pluck(:default_price_without_tax_cents).compact.reduce(:+) / published_in_any_language.pluck(:default_price_without_tax_cents).compact.count
   end
 
   def learning_item_global_id
@@ -277,7 +278,7 @@ class Product < ApplicationRecord
   def self.sum_price_without_tax(products)
     products.reduce(0) do |total, product|
       product_cost = 0
-      product_cost = product.price_without_tax_cents unless product.stripe_checkout_mode_free?
+      product_cost = product.default_price_without_tax_cents unless product.stripe_checkout_mode_free?
       total + product_cost
     end
   end
@@ -313,6 +314,22 @@ class Product < ApplicationRecord
     else
       'NOT APPLICABLE'
     end
+  end
+
+  def duration?
+    duration_in_minutes.positive?
+  end
+
+  def default_display_price_cents
+    return default_price_without_tax_cents if display_price_kind == 'price_without_tax'
+
+    default_price_with_tax_cents
+  end
+
+  def default_display_price
+    return default_price_without_tax if display_price_kind == 'price_without_tax'
+
+    default_price_with_tax
   end
 
   private

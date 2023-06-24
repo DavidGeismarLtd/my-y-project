@@ -1,7 +1,7 @@
 <li  data-cart-item-product-id="<%= product.id %>" class="flex py-6 sm:py-10">
   <div class="flex-shrink-0">
     <%= image_tag(
-      product.decorate.image_cover_url_with_fallbacks(
+      product.image_cover_url_with_fallbacks(
         quality: 'auto',
         crop: 'scale'
       ), class: "w-24 h-24 rounded-md object-center object-cover sm:w-48 sm:h-48") %>
@@ -20,7 +20,7 @@
             <p class="text-gray-500"><%= I18n.t('views.cart.show.by_author') %> <%= product.author.full_name %></p>
           <% end %>
         </div>
-        <p class="mt-1 text-sm font-medium text-gray-900" data-cart-item-target='totalPrice'><%= humanized_money_with_symbol(product.price_without_tax.to_f * quantity.to_f ) %></p>
+        <p class="mt-1 text-sm font-medium text-gray-900" data-cart-item-target='totalPrice'><%= humanized_money_with_symbol(product.default_price_without_tax.to_f * quantity.to_f ) %></p>
       </div>
 
       <div class="mt-4 sm:mt-0 sm:pr-9">

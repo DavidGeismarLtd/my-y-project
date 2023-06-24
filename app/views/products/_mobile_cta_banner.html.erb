@@ -4,7 +4,7 @@
   data-target='product-mobile-banner.banner'
   class="callback-modal-background-color h-24 w-full bottom-0 flex justify-around items-center lg:hidden fixed z-50 opacity-0 transition-opacity duration-500 ease-in" id="buy-me-mobile">
   <div class="text-color-gradient-bg text-2xl px-4">
-    <%= product.price_format %>
+    <%= format_price(product, product.default_display_price_cents) %>
   </div>
   <div class='grow'>
     <%= render(

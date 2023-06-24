@@ -101,8 +101,8 @@ class ProductDashboard < Administrate::BaseDashboard
     learning_item_type: Field::String,
     cpf_training_url: Field::String,
     testimonials: Field::HasMany,
-    price_without_tax_cents: Field::Number,
-    price_cents: Field::Number,
+    default_price_without_tax_cents: Field::Number,
+    default_price_with_tax_cents: Field::Number,
     sessions_selection_mode: ImprovedSelectField.with_options(
       collection: Product.present_sessions_selection_modes,
       display_attribute_if: lambda {
@@ -170,8 +170,8 @@ class ProductDashboard < Administrate::BaseDashboard
     learning_item
     stripe_checkout_mode
     stripe_payment_mode
-    price_without_tax_cents
-    price_cents
+    default_price_without_tax_cents
+    default_price_with_tax_cents
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
@@ -221,8 +221,8 @@ class ProductDashboard < Administrate::BaseDashboard
     stripe_checkout_mode
     stripe_payment_mode
     price_recurring_interval
-    price_without_tax_cents
-    price_cents
+    default_price_without_tax_cents
+    default_price_with_tax_cents
     display_price_kind
     publication_status
     ranking_percentage
@@ -246,8 +246,8 @@ class ProductDashboard < Administrate::BaseDashboard
     cpf_training_url
     stripe_checkout_mode
     stripe_payment_mode
-    price_without_tax_cents
-    price_cents
+    default_price_without_tax_cents
+    default_price_with_tax_cents
     display_price_kind
     price_recurring_interval
     display_image

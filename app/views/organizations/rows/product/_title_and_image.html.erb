@@ -1,7 +1,7 @@
 <div class="min-w-0 flex-1 flex items-center">
   <div class="flex-shrink-0">
     <%= image_tag(
-      product.decorate.image_cover_url_with_fallbacks(
+      product.image_cover_url_with_fallbacks(
         quality: 'auto',
         crop: 'scale'
       ), class: "lazy h-12 w-12 rounded group-hover:opacity-75") %>
