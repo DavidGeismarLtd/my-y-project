@@ -18,7 +18,7 @@ module CartSupport
 
   def cart_total
     @cart_total ||= loaded_cart_items.reduce(0) do |total, item|
-      total + item[:product].price_without_tax_cents
+      total + item[:product].default_price_without_tax_cents
     end
   end
 
