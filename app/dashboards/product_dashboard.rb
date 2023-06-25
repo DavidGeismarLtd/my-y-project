@@ -121,6 +121,10 @@ class ProductDashboard < Administrate::BaseDashboard
     testimonials: Field::HasMany.with_options(export: false),
     default_price_without_tax_cents: Field::Number,
     default_price_with_tax_cents: Field::Number,
+    price_cents_currencies: Field::JSONB.with_options(
+      transform: [:parse_json],
+      display_attribute_if: ActsAsTenant.current_tenant.multicurrency?
+    ),
     sessions_selection_mode: ImprovedSelectField.with_options(
       collection: Product.present_sessions_selection_modes,
       display_attribute_if: lambda {
@@ -195,6 +199,7 @@ class ProductDashboard < Administrate::BaseDashboard
     stripe_payment_mode
     default_price_without_tax_cents
     default_price_with_tax_cents
+    price_cents_currencies
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
@@ -247,6 +252,7 @@ class ProductDashboard < Administrate::BaseDashboard
     price_recurring_interval
     default_price_without_tax_cents
     default_price_with_tax_cents
+    price_cents_currencies
     display_price_kind
     publication_status
     ranking_percentage
@@ -272,6 +278,7 @@ class ProductDashboard < Administrate::BaseDashboard
     stripe_payment_mode
     default_price_without_tax_cents
     default_price_with_tax_cents
+    price_cents_currencies
     display_price_kind
     price_recurring_interval
     display_image

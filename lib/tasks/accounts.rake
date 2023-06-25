@@ -82,6 +82,18 @@ namespace :accounts do
     )
   end
 
+  task :add_currencies, %i[currencies account_name] => [:environment] do |_task, args|
+    account = Account.find_by_name(args[:account_name])
+    currency_codes = args[:currencies].split ' '
+    currencies = Currency.where(code: currency_codes)
+    currencies.each do |currency|
+      AccountsCurrency.create(
+        currency: currency,
+        account: account
+      )
+    end
+  end
+
   task migrate_lms_id: [:environment] do |_task, _args|
     [
       Course,

@@ -244,6 +244,10 @@ class Account < ApplicationRecord
     plans_subscriptions.active&.first&.plan
   end
 
+  def multicurrency?
+    currencies.count > 1
+  end
+
   private
 
   def reset_cache
