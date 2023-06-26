@@ -10,10 +10,11 @@ module MulticurrencySupport
   end
 
   def default_price_cents_currencies
-    account.currencies.each_with_object({}) do |currency, hash|
-      hash[currency.code] = {
-        price_with_tax: nil,
-        price_without_tax: nil
+    # exclude the default currency from the list
+    account.accounts_currencies.where.not(default: true).each_with_object({}) do |account_currency, hash|
+      hash[account_currency.currency.code] = {
+        price_without_tax: nil,
+        price_with_tax: nil
       }
     end
   end

@@ -87,7 +87,7 @@ namespace :accounts do
     currency_codes = args[:currencies].split ' '
     currencies = Currency.where(code: currency_codes)
     currencies.each do |currency|
-      AccountsCurrency.create(
+      AccountsCurrency.create!(
         currency: currency,
         account: account
       )

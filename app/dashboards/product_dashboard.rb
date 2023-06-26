@@ -123,7 +123,7 @@ class ProductDashboard < Administrate::BaseDashboard
     default_price_with_tax_cents: Field::Number,
     price_cents_currencies: Field::JSONB.with_options(
       transform: [:parse_json],
-      display_attribute_if: ActsAsTenant.current_tenant.multicurrency?
+      display_attribute_if: -> { ActsAsTenant.current_tenant.multicurrency? }
     ),
     sessions_selection_mode: ImprovedSelectField.with_options(
       collection: Product.present_sessions_selection_modes,
@@ -199,7 +199,6 @@ class ProductDashboard < Administrate::BaseDashboard
     stripe_payment_mode
     default_price_without_tax_cents
     default_price_with_tax_cents
-    price_cents_currencies
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
