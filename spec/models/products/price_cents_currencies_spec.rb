@@ -27,13 +27,13 @@ RSpec.describe 'Product - multicurrency', type: :model do
     end
 
     it 'adds error for price options not containing price_with_tax and price_without_tax' do
-      product.price_cents_currencies = { 'USD' => { 'invalid_option' => 100, 'price_with_tax' => 120 } }
+      product.price_cents_currencies = { 'USD' => { 'invalid_option' => 100, 'price_with_tax_cents' => 120 } }
       product.valid?
-      expect(product.errors[:price_cents_currencies]).to include('prices options should only include price_without_tax and price_with_tax')
+      expect(product.errors[:price_cents_currencies]).to include('prices options should only include price_without_tax_cents and price_with_tax_cents')
     end
 
     it 'adds error for zero amount' do
-      product.price_cents_currencies = { 'USD' => { 'price_without_tax' => 0, 'price_with_tax' => 120 } }
+      product.price_cents_currencies = { 'USD' => { 'price_without_tax_cents' => 0, 'price_with_tax_cents' => 120 } }
       product.valid?
       expect(product.errors[:price_cents_currencies]).to include('price_without_tax in USD invalid price value')
     end
@@ -45,7 +45,7 @@ RSpec.describe 'Product - multicurrency', type: :model do
     end
 
     it 'does not add error for valid price_cents_currencies' do
-      product.price_cents_currencies = { 'USD' => { 'price_without_tax' => 100, 'price_with_tax' => 120 } }
+      product.price_cents_currencies = { 'USD' => { 'price_without_tax_cents' => 100, 'price_with_tax_cents' => 120 } }
       product.valid?
       expect(product.errors[:price_cents_currencies]).to be_empty
     end
