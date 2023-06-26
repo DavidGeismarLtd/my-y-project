@@ -25,6 +25,7 @@ FactoryBot.define do
     goals { FFaker::Lorem.paragraphs(4).join(', ') }
     headline { FFaker::Lorem.words(2).join }
     publication_status { 'published' }
+    price_cents_currencies { {} }
 
     trait :automatic_earliest_start_date_with_future_end_date do
       sessions_selection_mode { 'automatic_earliest_start_date_with_future_end_date' }
@@ -56,6 +57,17 @@ FactoryBot.define do
 
     trait :live_payment_mode do
       stripe_payment_mode { 'live' }
+    end
+
+    trait :with_price_cents_curencies_in_usd do
+      price_cents_currencies do
+        {
+          'USD' => {
+            'price_without_tax_cents' => 1000,
+            'price_with_tax_cents' => 1200
+          }
+        }
+      end
     end
 
     trait(:without_callbacks) do

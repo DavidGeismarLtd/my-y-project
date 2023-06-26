@@ -8,6 +8,8 @@ RSpec.describe Stripe::CreatePriceService do
     let!(:shop) { create(:shop, account:) }
     let(:stripe_checkout_mode) { 'payment' }
 
+    let(:price_cents_currencies) { {} }
+
     let(:product) do
       create(
         :product,
@@ -15,7 +17,8 @@ RSpec.describe Stripe::CreatePriceService do
         stripe_checkout_mode:,
         default_price_with_tax_cents:,
         default_price_without_tax_cents:,
-        price_recurring_interval:
+        price_recurring_interval:,
+        price_cents_currencies:
       )
     end
 
@@ -64,6 +67,37 @@ RSpec.describe Stripe::CreatePriceService do
         expect(product.stripe_live_price_id).to eq('stripe_price_id')
         expect(product.stripe_test_price_id).to eq('stripe_price_id')
       end
+    end
+
+    context 'with multiple currencies' do
+      # let(:price_cents_currencies) { {
+      #     'USD' => {
+      #       'price_without_tax_cents' => 1000,
+      #       'price_with_tax_cents' => 5000
+      #     }
+      #   }
+      # }
+
+      # it 'creates a stripe price with tax_behavior exclusive' do
+      #   subject
+      #   expect(Stripe::Price).to have_received(:create).exactly(2).times.with(
+      #     {
+      #       :unit_amount=>2000,
+      #       :currency=>"EUR",
+      #       :product=>"prod_O9dBVGZGwXnSrZ",
+      #       :tax_behavior=>"exclusive",
+      #       :currency_options=>{
+      #         "usd"=>{
+      #           :unit_amount=>1000,
+      #           :tax_behavior=>"exclusive"
+      #         },
+      #         "gbp"=>{
+      #           :unit_amount=>2000,
+      #           :tax_behavior=>"exclusive"
+      #         }
+      #   }
+      #   })
+      # end
     end
 
     context 'when stripe_checkout_mode_subscription' do

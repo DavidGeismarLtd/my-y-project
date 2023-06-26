@@ -13,8 +13,8 @@ module MulticurrencySupport
     # exclude the default currency from the list
     account.accounts_currencies.where.not(default: true).each_with_object({}) do |account_currency, hash|
       hash[account_currency.currency.code] = {
-        price_without_tax: nil,
-        price_with_tax: nil
+        price_without_tax_cents: nil,
+        price_with_tax_cents: nil
       }
     end
   end
@@ -41,10 +41,10 @@ module MulticurrencySupport
                    'had invalid price options')
       end
       if prices_options.keys.sort != %w[
-        price_with_tax price_without_tax
+        price_with_tax_cents price_without_tax_cents
       ]
         errors.add(:price_cents_currencies,
-                   'prices options should only include price_without_tax and price_with_tax')
+                   'prices options should only include price_without_tax_cents and price_with_tax_cents')
       end
       prices_options.each do |price_type, amount|
         unless amount.nil? || (amount.is_a?(Integer) && amount > 0)

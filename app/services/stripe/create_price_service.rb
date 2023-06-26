@@ -62,10 +62,10 @@ module Stripe
                                  JSON.parse(product.price_cents_currencies)
                                end
       price_cents_currencies.each do |currency, price_config|
-        next if price_config['price_without_tax'].blank?
+        next if price_config['price_without_tax_cents'].blank?
 
         currency_options_params[currency.downcase] = {
-          unit_amount: price_config['price_without_tax'],
+          unit_amount: price_config['price_without_tax_cents'],
           tax_behavior:
         }
       end
