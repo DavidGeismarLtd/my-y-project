@@ -44,22 +44,17 @@ RSpec.describe Stripe::CreatePriceService do
       end
       it 'creates a stripe price with tax_behavior exclusive' do
         subject
-        expect(Stripe::Price).to have_received(:create).exactly(2).times
-        # TODO: FIX
-        # %w[STRIPE_PLATFORM_TEST_SECRET_KEY STRIPE_PLATFORM_SECRET_KEY].each do |mode|
-        #   expect(Stripe::Price).to have_received(:create).with(
-        #     {
-        #       unit_amount: 1000,
-        #       currency: 'EUR',
-        #       product: "prod_MtDCZsqdup6rmp",
-        #       tax_behavior: 'exclusive'
-        #     },
-        #     {
-        #       api_key: ENV.fetch(mode, nil),
-        #       stripe_account: 'acct_1IsyEcKKjaxwtHS6'
-        #     }
-        #   )
-        # end
+        expect(Stripe::Price).to have_received(:create).exactly(2).times.with(
+          {
+            unit_amount: 1000,
+            currency: 'EUR',
+            product: anything,
+            tax_behavior: 'exclusive'
+          }, {
+            api_key: anything,
+            stripe_account: anything
+          }
+        )
       end
 
       it 'updates the stripe_price_id column in product' do
@@ -70,34 +65,45 @@ RSpec.describe Stripe::CreatePriceService do
     end
 
     context 'with multiple currencies' do
-      # let(:price_cents_currencies) { {
-      #     'USD' => {
-      #       'price_without_tax_cents' => 1000,
-      #       'price_with_tax_cents' => 5000
-      #     }
-      #   }
-      # }
+      let(:price_recurring_interval) { nil }
+      let(:default_price_without_tax_cents) do
+        1000
+      end
+      let(:default_price_with_tax_cents) do
+        5000
+      end
+      let(:price_cents_currencies) do
+        {
+          'USD' => {
+            'price_without_tax_cents' => 1000,
+            'price_with_tax_cents' => 5000
+          }
+        }
+      end
+      before do
+        create(:accounts_currency, account:, currency: create(:currency, code: 'USD'))
+      end
 
-      # it 'creates a stripe price with tax_behavior exclusive' do
-      #   subject
-      #   expect(Stripe::Price).to have_received(:create).exactly(2).times.with(
-      #     {
-      #       :unit_amount=>2000,
-      #       :currency=>"EUR",
-      #       :product=>"prod_O9dBVGZGwXnSrZ",
-      #       :tax_behavior=>"exclusive",
-      #       :currency_options=>{
-      #         "usd"=>{
-      #           :unit_amount=>1000,
-      #           :tax_behavior=>"exclusive"
-      #         },
-      #         "gbp"=>{
-      #           :unit_amount=>2000,
-      #           :tax_behavior=>"exclusive"
-      #         }
-      #   }
-      #   })
-      # end
+      it 'creates a stripe price with tax_behavior exclusive' do
+        subject
+        expect(Stripe::Price).to have_received(:create).exactly(2).times.with(
+          {
+            unit_amount: product.default_price_without_tax_cents,
+            currency: 'EUR',
+            product: anything,
+            tax_behavior: 'exclusive',
+            currency_options: {
+              'usd' => {
+                unit_amount: 1000,
+                tax_behavior: 'exclusive'
+              }
+            }
+          }, {
+            api_key: anything,
+            stripe_account: anything
+          }
+        )
+      end
     end
 
     context 'when stripe_checkout_mode_subscription' do
@@ -111,7 +117,21 @@ RSpec.describe Stripe::CreatePriceService do
       end
       it 'creates a stripe price with a recurring interval' do
         subject
-        expect(Stripe::Price).to have_received(:create).exactly(2).times
+        expect(Stripe::Price).to have_received(:create).exactly(2).times.with(
+          {
+            unit_amount: 1000,
+            currency: 'EUR',
+            product: anything,
+            tax_behavior: 'exclusive',
+            recurring: {
+              interval: 'month'
+            }
+          },
+          {
+            api_key: anything,
+            stripe_account: anything
+          }
+        )
         # TODO: FIX
         # %w[STRIPE_PLATFORM_TEST_SECRET_KEY STRIPE_PLATFORM_SECRET_KEY].each do |mode|
         #   expect(Stripe::Price).to have_received(:create).with(
