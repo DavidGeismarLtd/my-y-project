@@ -23,6 +23,7 @@ namespace :admin do
   resources :products_sessions, except: :index
   resources :languages, except: :index
   resources :products do
+    get :export, on: :collection
     delete :image_cover, on: :member, action: :detach_image_cover
     delete :image_cover_3x1, on: :member, action: :detach_image_cover_3x1
     delete :image_cover_2x1, on: :member, action: :detach_image_cover_2x1

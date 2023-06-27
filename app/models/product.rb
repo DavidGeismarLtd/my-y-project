@@ -16,6 +16,7 @@
 #  price_recurring_interval         :string
 #  ranking_percentage               :integer
 #  sessions_selection_mode          :string
+#  slug                             :string
 #  stripe_checkout_mode             :string           default("payment")
 #  stripe_payment_mode              :string           default("test")
 #  stripe_product_description       :string
@@ -33,8 +34,9 @@
 #
 # Indexes
 #
-#  index_products_on_account_id  (account_id)
-#  index_products_on_author_id   (author_id)
+#  index_products_on_account_id           (account_id)
+#  index_products_on_author_id            (author_id)
+#  index_products_on_slug_and_account_id  (slug,account_id) UNIQUE
 #
 # Foreign Keys
 #

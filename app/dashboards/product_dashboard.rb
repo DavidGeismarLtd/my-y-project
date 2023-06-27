@@ -12,10 +12,12 @@ class ProductDashboard < Administrate::BaseDashboard
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
     id: Field::String,
-    categories_products: Field::HasMany,
-    categories: Field::HasMany,
+    categories_products: Field::HasMany.with_options(export: false),
+    categories: Field::HasMany.with_options(export: false),
+    slug: Field::String,
     # cannot be made searchable ...
     learning_item: Field::Polymorphic.with_options(
+      export: false,
       classes: [
         ThreeSixtyLearning::Program,
         ThreeSixtyLearning::Group,
@@ -28,66 +30,80 @@ class ProductDashboard < Administrate::BaseDashboard
       order: "lms_data->'name' ASC".arel_sql
     ),
     rise_up_sessions: Field::HasMany.with_options(
+      export: false,
       class_name: 'RiseUp::Session',
       display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_rise_up? }
     ),
     rise_up_session_groups: Field::HasMany.with_options(
+      export: false,
       class_name: 'RiseUp::SessionGroup',
       display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_rise_up? }
     ),
     rise_up_groups: Field::HasMany.with_options(
+      export: false,
       class_name: 'RiseUp::Group',
       display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_rise_up? }
     ),
     rise_up_products_session_groups: Field::HasMany.with_options(
+      export: false,
       class_name: 'RiseUp::SessionGroup',
       display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_rise_up? }
     ),
     three_sixty_learning_groups: Field::HasMany.with_options(
+      export: false,
       class_name: 'ThreeSixtyLearning::Group',
       display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
     ),
     three_sixty_learning_sessions: Field::HasMany.with_options(
+      export: false,
       class_name: 'ThreeSixtyLearning::Session',
       display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
     ),
     three_sixty_learning_path_sessions: Field::HasMany.with_options(
+      export: false,
       class_name: 'ThreeSixtyLearning::PathSession',
       display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
     ),
     products_three_sixty_learning_path_sessions: Field::HasMany.with_options(
+      export: false,
       class_name: 'ThreeSixtyLearning::PathSession',
       display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
     ),
-    products_skills: Field::HasMany,
-    skills: Field::HasMany,
+    products_skills: Field::HasMany.with_options(export: false),
+    skills: Field::HasMany.with_options(export: false),
     author: Field::BelongsTo,
     open_for_registrations_session_presenter: Field::String.with_options(
+      export: false,
       searchable: false,
       display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
     ),
     display_image: Field::Boolean,
     image_cover: Field::ActiveStorage.with_options(
+      export: false,
       destroy_url: proc do |_namespace, resource, attachment|
         [:image_cover_admin, resource, { attachment_id: attachment.id }]
       end
     ),
     image_cover_3x1: Field::ActiveStorage.with_options(
+      export: false,
       destroy_url: proc do |_namespace, resource, attachment|
         [:image_cover_3x1_admin, resource, { attachment_id: attachment.id }]
       end
     ),
     image_cover_2x1: Field::ActiveStorage.with_options(
+      export: false,
       destroy_url: proc do |_namespace, resource, attachment|
         [:image_cover_2x1_admin, resource, { attachment_id: attachment.id }]
       end
     ),
     image_cover_5x2: Field::ActiveStorage.with_options(
+      export: false,
       destroy_url: proc do |_namespace, resource, attachment|
         [:image_cover_5x2_admin, resource, { attachment_id: attachment.id }]
       end
     ),
     course_program_pdf: Field::ActiveStorage.with_options(
+      export: false,
       destroy_url: proc do |_namespace, resource, attachment|
         [:course_program_pdf_admin, resource, { attachment_id: attachment.id }]
       end
@@ -98,9 +114,11 @@ class ProductDashboard < Administrate::BaseDashboard
     stripe_test_price_id: Field::String,
     stripe_product_name: Field::String,
     stripe_product_description: Field::Text,
-    learning_item_type: Field::String,
+    learning_item_type: Field::String.with_options(
+      export: false
+    ),
     cpf_training_url: Field::String,
-    testimonials: Field::HasMany,
+    testimonials: Field::HasMany.with_options(export: false),
     default_price_without_tax_cents: Field::Number,
     default_price_with_tax_cents: Field::Number,
     sessions_selection_mode: ImprovedSelectField.with_options(
@@ -117,12 +135,16 @@ class ProductDashboard < Administrate::BaseDashboard
       collection: Product.present_fundings,
       include_blank: true
     ),
-    frequently_asked_questions: Field::HasMany,
+    frequently_asked_questions: Field::HasMany.with_options(
+      export: false
+    ),
     argument_ids: MultipleSelectField.with_options(
+      export: false,
       searchable: false,
       display: :description
     ),
     recommended_products: Field::HasMany.with_options(
+      export: false,
       scope: -> { Product.i18n.publication_status_published }
     ),
     stripe_checkout_mode: ImprovedSelectField.with_options(
@@ -138,7 +160,7 @@ class ProductDashboard < Administrate::BaseDashboard
     og_title: StringTranslatableField.with_options(searchable: false),
     og_description: TextTranslatableField.with_options(searchable: false),
     seo_title: StringTranslatableField.with_options(searchable: false),
-    languages: Field::HasMany,
+    languages: Field::HasMany.with_options(export: false),
     main_video: StringTranslatableField.with_options(searchable: false),
     yunoo_title: StringTranslatableField.with_options(searchable: false),
     publication_status: ImprovedSelectField.with_options(
@@ -152,10 +174,10 @@ class ProductDashboard < Administrate::BaseDashboard
     ),
     order: Field::Number,
     duration_in_minutes: Field::Number,
+    ranking_percentage: Field::Number,
     # user_deactivation_period_in_days: Field::Number,
-    created_at: Field::DateTime,
-    updated_at: Field::DateTime,
-    ranking_percentage: Field::Number
+    created_at: Field::DateTime.with_options(export: false),
+    updated_at: Field::DateTime.with_options(export: false)
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -165,6 +187,7 @@ class ProductDashboard < Administrate::BaseDashboard
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
     id
+    slug
     yunoo_title
     order
     learning_item
@@ -178,6 +201,7 @@ class ProductDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
     id
+    slug
     categories_products
     display_image
     image_cover

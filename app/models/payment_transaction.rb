@@ -111,7 +111,7 @@ class PaymentTransaction < ApplicationRecord
   end
 
   def stripe_charge_ids
-    return unless stripe_payment_intent['charges']
+    return unless stripe_payment_intent.try(:[], 'charges')
 
     stripe_payment_intent['charges']['data'].map do |charge|
       charge['id']

@@ -1,6 +1,10 @@
 # frozen_string_literal: true
 
 class ProductPolicy < AdministrationPolicy
+  def export?
+    current_account_owner_or_manager_has_access_to?(:index)
+  end
+
   def detach_image_cover?
     current_account_owner_or_manager_has_access_to?(:edit)
   end

@@ -16,6 +16,7 @@
 #  price_recurring_interval         :string
 #  ranking_percentage               :integer
 #  sessions_selection_mode          :string
+#  slug                             :string
 #  stripe_checkout_mode             :string           default("payment")
 #  stripe_payment_mode              :string           default("test")
 #  stripe_product_description       :string
@@ -33,8 +34,9 @@
 #
 # Indexes
 #
-#  index_products_on_account_id  (account_id)
-#  index_products_on_author_id   (author_id)
+#  index_products_on_account_id           (account_id)
+#  index_products_on_author_id            (author_id)
+#  index_products_on_slug_and_account_id  (slug,account_id) UNIQUE
 #
 # Foreign Keys
 #
@@ -82,46 +84,22 @@ RSpec.describe Product, type: :model do
       end
     end
   end
-  describe 'translatable slugs' do
+  describe 'slug' do
     let(:product) do
       create(:product, account:, yunoo_title_en: 'English name',
                        yunoo_title_fr: 'French name')
     end
 
     describe 'slug generation on creation' do
-      it 'generates slug on creation' do
-        I18n.with_locale(:en) do
-          expect(product.yunoo_title).to eq('English name')
-        end
-
+      it 'if current locale is in french it generates the french slug' do
         I18n.with_locale(:fr) do
-          expect(product.yunoo_title).to eq('French name')
-        end
-
-        I18n.with_locale(:en) do
-          expect(product.slug).to eq('english-name')
-        end
-
-        I18n.with_locale(:fr) do
-          product.save(validate: false)
           expect(product.slug).to eq('french-name')
         end
       end
-    end
 
-    describe 'slug re-generation' do
-      it 'should regenerate the slug when the title is updated' do
-        # rework necessary on slugs for regeneration
-        pending
+      it 'if current locale is in english it generates the english slug' do
         I18n.with_locale(:en) do
           expect(product.slug).to eq('english-name')
-          product.update!(yunoo_title_en: 'New english name')
-          expect(product.slug).to eq('new-english-name')
-        end
-
-        I18n.with_locale(:fr) do
-          product.save!
-          expect(product.slug).to eq('french-name')
         end
       end
     end

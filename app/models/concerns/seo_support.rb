@@ -3,14 +3,13 @@ module SeoSupport
   SEO_TITLE_RECOMMENDED_CHAR_LIMIT = 60
   included do
     # no fallback_proc
-    translates :slug, type: :string, ransack: false
 
     translates :meta_description, :og_description, type: :text, ransack: false
     translates :seo_title, :og_title, :og_image, type: :string, ransack: false
 
     extend FriendlyId
 
-    friendly_id :yunoo_title, use: %i[scoped mobility], scope: :account_id
+    friendly_id :yunoo_title, use: :scoped, scope: :account_id
   end
   # SEO defaults chosen based on https://www.thoughtshift.co.uk/pimp-my-serp-are-open-graph-og-tags-more-important-than-meta-data/
   def seo_title_with_default
@@ -64,19 +63,5 @@ module SeoSupport
       end
     end
     Product::DEFAULT_IMG_COVER
-  end
-
-  # should not generate if new record
-  # Operation to create a new Product
-  # folder operations/models
-  # operations/products/create_operation.rb
-  # class Operations::Products::CreateOperation
-  # def call(input: strong_params,context: {account: account_id} )
-  # return object active model Monade DryStruct -> une Struct avec de la validation success, errors
-  # Struct.new(:success, :errors, :data)
-  def should_generate_new_friendly_id?
-    return true if slug.blank?
-
-    yunoo_title_changed? || super
   end
 end

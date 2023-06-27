@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_06_23_132005) do
+ActiveRecord::Schema[7.0].define(version: 2023_06_26_204227) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -586,8 +586,10 @@ ActiveRecord::Schema[7.0].define(version: 2023_06_23_132005) do
     t.integer "duration_in_minutes", default: 0
     t.bigint "author_id"
     t.boolean "display_image", default: true
+    t.string "slug"
     t.index ["account_id"], name: "index_products_on_account_id"
     t.index ["author_id"], name: "index_products_on_author_id"
+    t.index ["slug", "account_id"], name: "index_products_on_slug_and_account_id", unique: true
   end
 
   create_table "products_skills", force: :cascade do |t|

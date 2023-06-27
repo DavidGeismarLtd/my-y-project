@@ -1,5 +1,6 @@
 module Admin
   class ProductsController < Admin::ApplicationController
+    include AdministrateExportable::Exporter
     before_action :setup_redirection, only: [:show]
     def update
       Mobility.with_locale @translation_locale do

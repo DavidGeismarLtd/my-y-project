@@ -54,7 +54,7 @@ class ProductsController < ApplicationController
   def product
     @product ||= Product
                  .friendly
-                 .visible
+                 #  .visible
                  .includes(
                    Product.show_page_associations
                  ).find(params[:id])
