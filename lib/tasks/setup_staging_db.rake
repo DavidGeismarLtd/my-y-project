@@ -69,7 +69,6 @@ namespace :staging_server do
           password_confirmation: 'password',
           account_id: account.id
         )
-        manager.skip_confirmation!
         manager.save(validate: false)
       end
     end
