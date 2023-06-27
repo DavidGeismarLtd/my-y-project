@@ -7,3 +7,7 @@ end
 constraints host: 'training.semarchy.com' do
   get '.well-known/pki-validation/F28AA81A6709FB4104ED3AB0078AE133.txt', to: proc { [200, {}, [File.read(Rails.root.join('ssls', 'semarchy.txt'))]] }
 end
+
+constraints host: 'demo.yunoo-staging.com' do
+  get '/stripe-jonathan', to: proc { [200, {}, [File.read(Rails.root.join('ssls', 'stripe-jonathan.html'))]] }
+end
