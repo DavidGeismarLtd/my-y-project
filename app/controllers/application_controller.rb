@@ -32,11 +32,7 @@ class ApplicationController < ActionController::Base
   end
 
   def switch_currency
-    session["tenant_#{current_tenant.id}_currency"] = if current_tenant.currency_codes.include?(params[:currency])
-                                                        params[:currency]
-                                                      else
-                                                        current_tenant.default_currency.code
-                                                      end
+    session["tenant_#{current_tenant.id}_currency"] = params[:currency] || current_tenant.default_currency.code
     redirect_to url_with_selected_locale(
       params[:current_path],
       params[:locale] || current_tenant.default_language.code

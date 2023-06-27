@@ -106,6 +106,8 @@ module Stripe
 
       params.merge!(subscription_params) if acquisition_mode == 'subscription'
 
+      params.merge!(currency_params) if currency.present?
+      
       params.merge!(payment_params) if acquisition_mode == 'payment'
 
       params.merge!(stripe_invoicing_params) if stripe_invoicing_enabled?
