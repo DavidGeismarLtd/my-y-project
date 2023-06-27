@@ -65,6 +65,7 @@
         <% end %>
     <% end %>
     <div id="header-navigation" class="flex justify-around items-center">
+      <%= render "shared/currency_selector" if current_tenant.multicurrency? %>
       <% if current_tenant.multilingual? %>
         <div class="ml-4">
           <%= render 'shared/lang_switch' %>

@@ -1,4 +1,4 @@
-<%= format_price(product, product.default_display_price_cents) %>
+<%= format_price(product, @local_price) %>
 <% unless product.acquisition_mode_free? %>
   <span class='text-sm'><%= I18n.t("views.products.price.#{product.display_price_kind.gsub('price_', '')}") %></span>
 <% end %>

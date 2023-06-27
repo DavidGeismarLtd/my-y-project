@@ -49,6 +49,9 @@
         </div>
       </div>
     <% end %>
+      <% if current_tenant.multicurrency? %>
+      <%= render 'shared/mobile_currency_selector' %>
+    <% end %>
     <% if current_tenant.multilingual? %>
       <%= render 'shared/mobile_lang_switch' %>
     <% end %>

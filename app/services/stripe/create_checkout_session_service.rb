@@ -67,7 +67,8 @@ module Stripe
       :cart,
       :cancel_url,
       :success_url,
-      :stripe_payment_mode
+      :stripe_payment_mode,
+      :currency
     )
 
     def initialize(
@@ -75,6 +76,7 @@ module Stripe
       cart:,
       checkout_type:,
       stripe_payment_mode:,
+      currency: nil,
       cancel_url: nil,
       success_url: nil
     )
@@ -82,6 +84,7 @@ module Stripe
       self.account = user.account
       self.checkout_type = checkout_type
       self.shop = account.shop
+      self.currency = currency
       self.cart = cart
       self.cancel_url = cancel_url
       self.success_url = success_url
@@ -103,6 +106,8 @@ module Stripe
 
       params.merge!(subscription_params) if acquisition_mode == 'subscription'
 
+      params.merge!(currency_params) if currency.present?
+      
       params.merge!(payment_params) if acquisition_mode == 'payment'
 
       params.merge!(stripe_invoicing_params) if stripe_invoicing_enabled?
@@ -110,6 +115,23 @@ module Stripe
       params.merge!(stripe_customer_params)
 
       params
+    end
+
+    def currency_params
+      { currency: checkout_currency }
+    end
+
+    def checkout_currency
+      products_include_requested_checkout_currency? ? currency : account.default_currency.code
+    end
+
+    def products_include_requested_checkout_currency?
+      products.each do |product|
+        next if product.price_cents_currencies[currency][:price_without_tax]&.positive?
+
+        return false
+      end
+      true
     end
 
     def base_stripe_params

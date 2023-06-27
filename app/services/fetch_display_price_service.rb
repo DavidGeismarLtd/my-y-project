@@ -1,0 +1,35 @@
+# this service is used to fetch the display price of a product
+# in a specific currency
+# either price_without_tax or price_with_tax
+# returns a price_cents
+class FetchDisplayPriceService < ApplicationService
+  attr_accessor :product, :selected_currency_code, :default_currency_code
+
+  def initialize(product, selected_currency)
+    self.product = product
+    self.selected_currency_code = selected_currency.code
+    self.default_currency_code = product.account.default_currency_code
+    super()
+  end
+
+  def call
+    if selected_currency_code == default_currency_code
+      product.default_display_price
+    elsif price_currencies[selected_currency_code]['price_without_tax'].present?
+      price_currencies[selected_currency_code][product.display_price_kind]
+    else
+      product.default_display_price.bank.update_rates
+      product.default_display_price.exchange_to(selected_currency_code)
+    end
+  end
+
+  private
+
+  def price_currencies
+    @price_currencies ||= if product.price_cents_currencies.is_a?(Hash)
+                            product.price_cents_currencies
+                          else
+                            JSON.parse(product.price_cents_currencies)
+                          end
+  end
+end

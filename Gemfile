@@ -22,6 +22,7 @@ gem 'enumerize', "~> 2.5.0"
 gem 'httparty', "~> 0.20.0"
 gem 'sidekiq', "~> 7.0.2"
 gem 'administrate_exportable', "~> 0.6.1"
+gem 'eu_central_bank'
 gem 'rise_up', git: 'https://github.com/DavidGeismarLtd/riseup.git', branch: 'master'
 gem 'learning_360', git: 'https://github.com/DavidGeismarLtd/learning_360.git', branch: 'master'
 gem 'jwt', "~> 2.5.0"

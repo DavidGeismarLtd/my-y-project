@@ -1,4 +1,6 @@
 # encoding : utf-8
+Money.default_bank = EuCentralBank.new
+Money.rounding_mode = BigDecimal::ROUND_HALF_UP
 Money.locale_backend = :i18n
 
 MoneyRails.configure do |config|

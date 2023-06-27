@@ -1,4 +1,4 @@
-  <div class="px-6" data-controller="select-quantity" data-select-quantity-currency-value="<%= current_tenant.default_currency_code %>" data-select-quantity-unit-price-value="<%= product.default_price_without_tax_cents %>">
+  <div class="px-6" data-controller="select-quantity" data-select-quantity-currency-value="<%= current_currency.code %>" data-select-quantity-unit-price-value="<%= @local_price.cents %>">
     <div class="w-full">
       <div class="bg-gray-100 rounded-lg border-0 my-4">
         <div class="p-5">
@@ -51,7 +51,7 @@
                   </div>
                 </div>
                 <b class="flex items-center text-sm text-black ml-auto" data-select-quantity-target="total">
-                  <%= format_price(product, product.default_display_price_cents) %>
+                  <%= format_price(product, @local_price) %>
                 </b>
               </label>
             </div>

@@ -1,4 +1,4 @@
-<% cache([product.account, product, I18n.locale]) do %>
+<% cache([product.account, product, I18n.locale, helpers.current_currency]) do %>
   <%= link_to(
       product_path(I18n.locale, product),
       data: {
@@ -56,7 +56,7 @@
       <div class="mt-auto flex justify-between items-center px-6 py-4">
         <%= render 'components/author', author: product.author if product.author %>
         <div class= "btn btn-primary p-2 ml-auto">
-          <%= helpers.format_price(product, product.default_display_price_cents) %>
+          <%= formatted_price %>
         </div>
       </div>
   <% end %>

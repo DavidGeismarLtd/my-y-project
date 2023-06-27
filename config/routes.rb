@@ -46,6 +46,7 @@ Rails.application.routes.draw do
   match '/add_to_cart', to: 'carts#add',  via: %i[get post], as: :add_to_cart
   match '/remove_from_cart', to: 'carts#remove', via: %i[get post], as: :remove_from_cart
   get '/switch_locale/:locale', to: 'application#switch_locale', as: :switch_locale
+  get '/switch_currency/:currency', to: 'application#switch_currency', as: :switch_currency
   get '/sso', to: 'single_sign_on#create', as: :sso
   get '/stripe_account_links/generate', to: 'stripe_account_links#generate_link', as: :generate_stripe_account_link
   resource :user, only: [:destroy, :edit, :update]

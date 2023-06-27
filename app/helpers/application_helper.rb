@@ -15,6 +15,10 @@ module ApplicationHelper
     'This website sells online trainings to help you improve your professional skills'
   end
 
+  def current_currency
+    @current_currency ||= Currency.find_by(code: session["tenant_#{current_tenant.id}_currency"]) || current_tenant.default_currency
+  end
+
   def default_image
     if current_tenant.app_logo.attached?
       current_tenant.app_logo.url
