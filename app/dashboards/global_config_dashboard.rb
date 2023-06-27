@@ -47,7 +47,6 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     send_customer_confirmation_email: Field::Boolean,
     email_recipient: Field::Email,
     account_name: Field::String,
-    default_locale: Field::Select.with_options(collection: %w[fr en]),
     account_subdomain: Field::String,
     backoffice_language: Field::Select.with_options(collection: %w[fr en]),
     activate_authors_module: Field::Boolean,
@@ -70,7 +69,6 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     account_name
     account_subdomain
     maintenance_mode
-    default_locale
     backoffice_language
   ].freeze
 
@@ -88,7 +86,6 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     support_phone_number
     maintenance_mode
     google_tag_manager_container_id
-    default_locale
     backoffice_language
     send_customer_confirmation_email
     activate_authors_module

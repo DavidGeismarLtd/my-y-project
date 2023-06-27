@@ -30,9 +30,13 @@ module Stripe
     end
 
     def stripe_price_params(mode)
-      return base_stripe_price_params(mode) unless product.stripe_checkout_mode_subscription?
+      stripe_params = base_stripe_price_params(mode)
 
-      base_stripe_price_params(mode).merge(subscription_stripe_price_params)
+      stripe_params.merge!(currency_options_params) if account.multicurrency?
+
+      return stripe_params unless product.stripe_checkout_mode_subscription?
+
+      stripe_params.merge(subscription_stripe_price_params)
     end
 
     def base_stripe_price_params(mode)
@@ -42,6 +46,30 @@ module Stripe
         product: product.send("stripe_#{mode}_product_id"),
         tax_behavior:
       }
+    end
+
+    def currency_options_params
+      {
+        currency_options: build_currency_options_params
+      }
+    end
+
+    def build_currency_options_params
+      currency_options_params = {}
+      price_cents_currencies = if product.price_cents_currencies.is_a?(Hash)
+                                 product.price_cents_currencies
+                               else
+                                 JSON.parse(product.price_cents_currencies)
+                               end
+      price_cents_currencies.each do |currency, price_config|
+        next if price_config['price_without_tax_cents'].blank?
+
+        currency_options_params[currency.downcase] = {
+          unit_amount: price_config['price_without_tax_cents'],
+          tax_behavior:
+        }
+      end
+      currency_options_params
     end
 
     def tax_behavior

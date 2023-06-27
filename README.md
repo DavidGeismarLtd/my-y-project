@@ -320,6 +320,9 @@ heroku run bundle exec rake staging_server:associate_stripe_staging_account\["gr
 ### adding languages to an account
 rake accounts:add_languages\["fr it es pl","rise_up-demo"\]
 
+### adding currencies to an account
+rake accounts:add_currencies\['USD GBP','demo'\]
+
 ### create demo accounts
 rake accounts:create_demo_accounts\["centre-inffo"\]
 ### Generating a new yml file in a new locale

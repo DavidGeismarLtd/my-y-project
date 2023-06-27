@@ -35,6 +35,17 @@ FactoryBot.define do
       end
     end
 
+    trait :with_currency_usd do
+      after(:create) do |account|
+        create(
+          :accounts_currency,
+          account:,
+          currency: create(:currency, :usd),
+          default: false
+        )
+      end
+    end
+
     trait :with_default_currency_usd do
       after(:create) do |account|
         create(

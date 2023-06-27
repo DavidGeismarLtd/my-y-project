@@ -48,7 +48,8 @@ module StripeProductSupport
     saved_change_to_default_price_without_tax_cents ||
       saved_change_to_default_price_with_tax_cents? ||
       saved_change_to_price_recurring_interval? ||
-      saved_change_to_stripe_checkout_mode?
+      saved_change_to_stripe_checkout_mode? ||
+      saved_change_to_price_cents_currencies?
   end
 
   def create_stripe_price
