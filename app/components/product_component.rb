@@ -24,7 +24,7 @@ class ProductComponent < ViewComponent::Base
   end
 
   def formatted_price
-    local_price = FetchDisplayPriceService.call(product, helpers.current_currency)
+    local_price = FetchDisplayPriceService.call(product, helpers.current_currency.code)
     helpers.format_price(product, local_price)
   end
 

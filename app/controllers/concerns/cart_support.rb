@@ -8,7 +8,10 @@ module CartSupport
 
   def session_cart_params
     {
-      cart_items_attributes: session["cart_#{current_tenant.id}"]
+      cart_items_attributes: session["cart_#{current_tenant.id}"].map do |item|
+        item.merge('currency' => session["tenant_#{current_tenant.id}_currency"])
+      end,
+      currency: session["tenant_#{current_tenant.id}_currency"]
     }
   end
 
@@ -27,7 +30,7 @@ module CartSupport
       {
         item_id: item[:product].id,
         item_name: item[:product].yunoo_title,
-        currency: current_tenant.default_currency_code,
+        currency: session["tenant_#{current_tenant.id}_currency"],
         price: item[:product].default_price_without_tax_cents,
         quantity: 1
       }

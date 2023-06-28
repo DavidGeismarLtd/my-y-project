@@ -21,8 +21,9 @@
           <% end %>
         </div>
         <p class="mt-1 text-sm font-medium text-gray-900" data-cart-item-target='totalPrice'>
-        <%= humanized_money_with_symbol(
-            FetchDisplayPriceService.call(product, current_currency) * quantity.to_f 
+        <%= format_price(
+            product,
+            FetchDisplayPriceService.call(product, current_currency.code) * quantity.to_f 
           ) %></p>
       </div>
 

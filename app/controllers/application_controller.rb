@@ -112,7 +112,9 @@ class ApplicationController < ActionController::Base
   end
 
   def set_currency
-    MoneyRails.default_currency = current_tenant.default_currency_code
+    return unless session["tenant_#{current_tenant.id}_currency"].blank?
+
+    session["tenant_#{current_tenant.id}_currency"] = ActsAsTenant.current_tenant.default_currency_code
   end
 
   def enterprise_features_available

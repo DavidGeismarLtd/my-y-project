@@ -1,5 +1,6 @@
 class Cart
   include ActiveModel::Model
+  attr_accessor :currency
   attr_writer :cart_items
 
   def cart_items
@@ -30,13 +31,15 @@ class Cart
     {
       cart: cart_items.map(&:serialize_with_total_without_tax),
       total_without_tax_cents:,
-      currency: ActsAsTenant.current_tenant.default_currency_code
+      currency:
     }
   end
 
   def total_without_tax_cents
     @total ||= cart_items.reduce(0) do |total, item|
-      total + (item.product.default_price_without_tax_cents * item.quantity.to_i)
+      total + (
+        FetchDisplayPriceService.call(item.product, item.currency) * item.quantity.to_i
+      )
     end
   end
 
@@ -49,7 +52,7 @@ class Cart
       {
         item_id: item.product.id,
         item_name: item.product.yunoo_title,
-        currency: item.product.account.default_currency_code,
+        currency:,
         price: item.product.default_price_with_tax_cents,
         quantity: 1
       }

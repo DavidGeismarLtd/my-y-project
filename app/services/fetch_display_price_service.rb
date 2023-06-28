@@ -5,21 +5,21 @@
 class FetchDisplayPriceService < ApplicationService
   attr_accessor :product, :selected_currency_code, :default_currency_code
 
-  def initialize(product, selected_currency)
+  def initialize(product, selected_currency_code)
     self.product = product
-    self.selected_currency_code = selected_currency.code
+    self.selected_currency_code = selected_currency_code
     self.default_currency_code = product.account.default_currency_code
     super()
   end
 
   def call
     if selected_currency_code == default_currency_code
-      product.default_display_price
-    elsif price_currencies[selected_currency_code]['price_without_tax'].present?
+      product.default_display_price_cents
+    elsif price_currencies&.dig(selected_currency_code, 'price_without_tax')&.positive?
       price_currencies[selected_currency_code][product.display_price_kind]
     else
       product.default_display_price.bank.update_rates
-      product.default_display_price.exchange_to(selected_currency_code)
+      product.default_display_price.exchange_to(selected_currency_code).cents
     end
   end
 
