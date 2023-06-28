@@ -53,7 +53,7 @@ class Cart
         item_id: item.product.id,
         item_name: item.product.yunoo_title,
         currency:,
-        price: item.product.default_price_with_tax_cents,
+        price: FetchDisplayPriceService.call(item.product, item.currency),
         quantity: 1
       }
     end

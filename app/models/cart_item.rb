@@ -44,14 +44,14 @@ class CartItem
   end
 
   def learning_item
-    @learning_item ||= GlobalID::Locator.locate(item[:learning_item_global_id])
+    @learning_item ||= GlobalID::Locator.locate(learning_item_global_id)
   end
 
   # TO DO check for this
   def learning_item_relates_to_product
     return if product_learning_item == learning_item
 
-    return if product_learning_item.is_a?(Program) && learning_item.program == product_learning_item
+    return if product_learning_item.sessionable? && learning_item.sessionable == product_learning_item
 
     errors.add(:base, :invalid_learning_item_for_product, "#{product.yunoo_title} is invalid, try again later")
   end
