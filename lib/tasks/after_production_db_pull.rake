@@ -158,7 +158,7 @@ namespace :after_production_db_pull do
   task update_demo_products: :environment do
     demos = Account.where("lower(subdomain) LIKE ?", "%demo%")
     demos.each do |demo|
-      demo.published_products.each do |product|
+      demo.products.each do |product|
         product.stripe_test_product_id = nil
         product.stripe_live_product_id = nil
         product.stripe_live_price_id = nil

@@ -337,6 +337,14 @@ class Product < ApplicationRecord
     default_price_with_tax_cents
   end
 
+  def default_price_without_tax
+    Money.from_cents(default_price_without_tax_cents, account.default_currency.code)
+  end
+
+  def default_price_with_tax
+    Money.from_cents(default_price_with_tax_cents, account.default_currency.code)
+  end
+
   def default_display_price
     return default_price_without_tax if display_price_kind == 'price_without_tax'
 
@@ -358,6 +366,10 @@ class Product < ApplicationRecord
     else
       false
     end
+  end
+
+  def price_in_currency(currency_code)
+    FetchDisplayPriceService.call(self, currency_code)
   end
 
   private
