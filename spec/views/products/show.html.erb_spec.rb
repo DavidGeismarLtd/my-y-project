@@ -30,6 +30,7 @@ describe 'products/show.html.erb' do
     allow(ActsAsTenant).to receive(:current_tenant).and_return(account)
     assign(:ticket, Ticket.new)
     without_partial_double_verification do
+      allow(view).to receive(:session).and_return({ "tenant_#{account.id}_currency" => 'EUR' })
       allow(view).to receive(:product).and_return(product)
     end
     render
