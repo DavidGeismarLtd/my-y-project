@@ -117,17 +117,15 @@ module Stripe
       params
     end
 
-    def currency_params
-      { currency: checkout_currency }
-    end
-
     def checkout_currency
       products_include_requested_checkout_currency? ? currency : account.default_currency.code
     end
 
     def products_include_requested_checkout_currency?
+      return true if currency == account.default_currency.code
+
       products.each do |product|
-        next if product.price_cents_currencies[currency][:price_without_tax]&.positive?
+        next if product.price_cents_currencies&.dig(currency, 'price_without_tax_cents')&.positive?
 
         return false
       end
@@ -137,6 +135,7 @@ module Stripe
     def base_stripe_params
       {
         billing_address_collection: 'required',
+        currency: checkout_currency,
         line_items: stripe_line_items,
         mode: acquisition_mode,
         success_url: success_url_with_default,

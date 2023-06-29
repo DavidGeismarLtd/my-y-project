@@ -15,12 +15,12 @@ class FetchDisplayPriceService < ApplicationService
   def call
     if selected_currency_code == default_currency_code
       product.default_display_price_cents
-    elsif price_currencies&.dig(selected_currency_code, 'price_without_tax_cents')&.positive?
-      if product.display_price_kind == 'price_with_tax' && price_currencies&.dig(selected_currency_code, 'price_without_tax_cents')&.positive?
-        return price_currencies[selected_currency_code]['price_with_tax_cents']
+    elsif price_cents_currencies&.dig(selected_currency_code, 'price_without_tax_cents')&.positive?
+      if product.display_price_kind == 'price_with_tax' && price_cents_currencies&.dig(selected_currency_code, 'price_without_tax_cents')&.positive?
+        return price_cents_currencies[selected_currency_code]['price_with_tax_cents']
       end
 
-      price_currencies[selected_currency_code]['price_without_tax_cents']
+      price_cents_currencies[selected_currency_code]['price_without_tax_cents']
 
     else
       product.default_display_price.bank.update_rates
@@ -30,11 +30,11 @@ class FetchDisplayPriceService < ApplicationService
 
   private
 
-  def price_currencies
-    @price_currencies ||= if product.price_cents_currencies.is_a?(Hash)
-                            product.price_cents_currencies
-                          else
-                            JSON.parse(product.price_cents_currencies)
-                          end
+  def price_cents_currencies
+    @price_cents_currencies ||= if product.price_cents_currencies.is_a?(Hash)
+                                  product.price_cents_currencies
+                                else
+                                  JSON.parse(product.price_cents_currencies)
+                                end
   end
 end
