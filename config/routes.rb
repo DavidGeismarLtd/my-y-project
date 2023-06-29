@@ -96,6 +96,6 @@ Rails.application.routes.draw do
     get '/profile', to: 'users#show', as: :profile
     resources :groups, only: %i[index show]
     resources :products, only: %i[index show]
-    post 'partials/sessions-modal', to: 'partials#sessions_modal', as: :sessions_modal
+    get 'partials/sessions-modal', to: 'partials#sessions_modal', as: :sessions_modal
   end
 end
