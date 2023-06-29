@@ -79,12 +79,8 @@ class ProductCtaComponent < ViewComponent::Base
   def data_attributes
     return { target_id: 'select-quantity-modal' } if organization_manager? && organization_buy_mode?
 
-    if product.should_display_sessions_selector?
-      return {
-        controller: 'remote-modal',
-        action: 'ajax:success->remote-modal#display click->remote-modal#spinner'
-      }
-    end
+    return helpers.data_remote_modal if product.should_display_sessions_selector?
+
     {}
   end
 
