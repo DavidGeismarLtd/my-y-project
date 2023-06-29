@@ -8,7 +8,6 @@ Rails.application.routes.draw do
       resource :session, only: %i[create]
     end
   end
-
   # redirects to marketing website if root_subdomai
   get '/terms-and-conditions', to: 'static_pages#platform_terms'
 
