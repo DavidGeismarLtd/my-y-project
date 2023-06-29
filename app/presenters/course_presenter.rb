@@ -15,7 +15,8 @@ class CoursePresenter
   end
 
   def duration?
-    @course.duration_in_minutes > 0
+    # nil.to_i returns 0
+    @course.duration_in_minutes.to_i > 0
   end
 
   def total_duration
