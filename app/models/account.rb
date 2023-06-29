@@ -150,6 +150,10 @@ class Account < ApplicationRecord
     default_currency.code
   end
 
+  def currency_codes
+    currencies.pluck(:code)
+  end
+
   def yunoo_invoicing_active?
     billing_detail.send_invoice_after_checkout && !stripe_invoicing
   end
