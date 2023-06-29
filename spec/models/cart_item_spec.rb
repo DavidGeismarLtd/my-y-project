@@ -2,7 +2,7 @@ require 'rails_helper'
 
 RSpec.describe CartItem, type: :model do
   let(:cart_item) { CartItem.new }
-  let(:account) { create(:account, :with_default_currency_usd, :with_currency_eur) }
+  let(:account) { create(:account, :with_default_currency_usd, :with_currency_eur, :with_default_language_fr) }
   describe '#product' do
     it 'returns the associated product' do
       product = create(:product, account:)

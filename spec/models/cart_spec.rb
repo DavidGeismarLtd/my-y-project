@@ -2,7 +2,7 @@ require 'rails_helper'
 
 RSpec.describe Cart, type: :model do
   let(:cart) { Cart.new }
-  let(:account) { create(:account, :with_default_currency_usd, :with_currency_eur) }
+  let(:account) { create(:account, :with_default_currency_usd, :with_currency_eur, :with_default_language_fr) }
   let(:product_1) { create(:product, account:) }
   let(:product_2) { create(:product, account:) }
 

@@ -39,6 +39,7 @@ RSpec.configure do |config|
   config.include_context 'features_base_context', :features_base_context
   config.include_context 'signed_in_customer_context', :signed_in_customer_context
   config.include_context 'signed_in_organization_owner_context', :signed_in_organization_owner_context
+  config.include Test::SessionSupport
   config.include Devise::Test::ControllerHelpers, type: :component
   config.include ViewComponent::TestHelpers, type: :component
   config.include Capybara::RSpecMatchers, type: :component
