@@ -102,7 +102,7 @@ Rails.application.routes.draw do
     end
     get 'products/search', to: "products#search", as: :search_products
     resources :invoices, only: [:index, :show]
-    root to: 'products#index'
+    root to: 'products#index', constraints: Constraint::LegacySiteConstraint.new
     get '/profile', to: 'users#show', as: :profile
     resources :groups, only: %i[index show]
     resources :products, only: %i[index show]
@@ -113,10 +113,9 @@ Rails.application.routes.draw do
   # [MAGLEV] Editor UI + preview endpoint
   mount Maglev::Pro::Engine => '/maglev', as: :maglev
 
-  # TODO
   # # [Maglev] Sitemap.xml
   # get '/sitemap.xml', to: 'maglev/sitemap#index', constraints: Maglev::PreviewConstraint.new(preview_host: true)
 
-  # # [MAGLEV] CMS
-  # get '(*path)', to: 'maglev/page_preview#index', defaults: { path: 'index' }, constraints: Maglev::PreviewConstraint.new
+  # [MAGLEV] CMS
+  get '(*path)', to: 'maglev/page_preview#index', defaults: { path: 'index' }, constraints: Maglev::PreviewConstraint.new
 end

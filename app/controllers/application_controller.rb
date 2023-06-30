@@ -17,7 +17,7 @@ class ApplicationController < ActionController::Base
   before_action :set_datalayer_actions
   before_action :set_global_editables
   before_action :store_user_location!, if: :storable_location?
-  before_action :authenticate_user!, except: %i[switch_locale switch_currency]
+  before_action :authenticate_user!, except: :switch_locale, unless: :within_maglev?
   helper_method :skills, :languages, :categories
   helper_method :enterprise_features_available
 
@@ -168,5 +168,9 @@ class ApplicationController < ActionController::Base
 
   def set_datalayer_actions
     session[:datalayer_actions] ||= []
+  end
+
+  def within_maglev?
+    controller_path.starts_with?('maglev/')
   end
 end

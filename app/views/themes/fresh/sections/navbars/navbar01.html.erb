@@ -1,0 +1,311 @@
+<div class="bg-white" data-controller="navbar">
+  <!-- Mobile menu -->
+  <div class="hidden relative z-40 lg:hidden" role="dialog" aria-modal="true" data-navbar-target="dialog">
+    <div 
+      data-navbar-target="backdrop"
+      data-action="click->navbar#toggle"
+      data-transition-enter="transition ease-out duration-300"
+      data-transition-enter-start="opacity-0"
+      data-transition-enter-end="opacity-100"
+      data-transition-leave="transition-opacity ease-linear duration-300"
+      data-transition-leave-start="opacity-100"
+      data-transition-leave-end="opacity-0"
+      class="hidden fixed inset-0 bg-black bg-opacity-25"></div>
+
+    <div class="fixed inset-0 z-40 flex w-full max-w-xs">
+      <div 
+        data-navbar-target="menu"
+        data-action="keydown.esc->navbar#toggle"
+        data-transition-enter="transition ease-in-out duration-300 transform"
+        data-transition-enter-start="-translate-x-full"
+        data-transition-enter-end="translate-x-0"
+        data-transition-leave="transition ease-in-out duration-300 transform"
+        data-transition-leave-start="translate-x-0"
+        data-transition-leave-end="-translate-x-full"
+        class="hidden relative flex w-full max-w-xs flex-col overflow-y-auto bg-white pb-12 shadow-xl">
+        <div class="flex px-4 pb-2 pt-5">
+          <button type="button" class="-m-2 inline-flex items-center justify-center rounded-md p-2 text-gray-400" data-action="click->navbar#toggle">
+            <span class="sr-only">Close menu</span>
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Links -->
+        <div class="space-y-6 border-t border-gray-200 px-4 py-6">
+          <div class="flow-root">
+            <a href="#" class="-m-2 block p-2 font-medium text-gray-900">Company</a>
+          </div>
+          <div class="flow-root">
+            <a href="#" class="-m-2 block p-2 font-medium text-gray-900">Stores</a>
+          </div>
+        </div>
+
+        <!-- Account Profile / Sign in / Sign up -->
+        <div class="space-y-6 border-t border-gray-200 px-4 py-6">
+          <% if current_user.present? %>
+            <div class="flow-root">
+              <%= link_to I18n.t('menu.profile'), main_app.profile_path, class: '-m-2 block p-2 font-medium text-gray-900' %>
+            </div>
+            <div class="flow-root">
+              <%= link_to I18n.t('menu.logout'), main_app.destroy_user_session_path, class: '-m-2 block p-2 font-medium text-gray-900', method: :delete %>
+            </div>
+          <% else %>
+            <div class="flow-root">
+              <%= link_to I18n.t('menu.login'), main_app.new_user_session_path, class: '-m-2 block p-2 font-medium text-gray-900' %>
+            </div>
+            <div class="flow-root">
+              <%= link_to I18n.t('menu.sign_up'), sign_up_path, class: '-m-2 block p-2 font-medium text-gray-900' %>
+            </div>
+          <% end %>
+        </div>
+        
+        <div class="space-y-6 border-t border-gray-200 px-4 py-6">
+          <div class="flex items-center space-x-6">
+            <!-- Language selector -->
+            <form data-controller="link-selector">
+              <div>
+                <label for="mobile-language" class="sr-only">Language</label>
+                <div class="group relative -ml-2 rounded-md border-transparent focus-within:ring-2 focus-within:ring-white">
+                  <select id="mobile-language" name="locale" class="flex items-center rounded-md border-transparent bg-none py-0.5 pl-2 pr-5 text-sm font-medium text-gray-700 focus:border-transparent focus:outline-none focus:ring-0 group-hover:text-gray-800" data-action="change->link-selector#goTo">
+                    <% current_tenant.languages.each do |language| %>
+                      <option value="<%= maglev_switch_locale_path(language.code) %>" <%= 'selected' if language.code == I18n.locale.to_s %>><%= language.associated_country_code.upcase %></option>
+                    <% end %>
+                  </select>
+                  <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center">
+                    <svg class="h-5 w-5 text-gray-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </form>
+
+            <!-- Currency selector -->
+            <form>
+              <div class="inline-block">
+                <label for="mobile-currency" class="sr-only">Currency</label>
+                <div class="group relative -ml-2 rounded-md border-transparent focus-within:ring-2 focus-within:ring-white">
+                  <select id="mobile-currency" name="currency" class="flex items-center rounded-md border-transparent bg-none py-0.5 pl-2 pr-5 text-sm font-medium text-gray-700 focus:border-transparent focus:outline-none focus:ring-0 group-hover:text-gray-800">
+                    <option>CAD</option>
+                    <option>USD</option>
+                    <option>AUD</option>
+                    <option>EUR</option>
+                    <option>GBP</option>
+                  </select>
+                  <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center">
+                    <svg class="h-5 w-5 text-gray-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="relative">
+    <nav aria-label="Top">
+      <!-- Top navigation -->
+      <div class="bg-gray-900">
+        <div class="mx-auto flex h-10 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          <div class="flex items-center space-x-6">
+            <!-- Language selector -->
+            <form data-controller="link-selector">
+              <div>
+                <label for="desktop-language" class="sr-only">Language</label>
+                <div class="group relative -ml-2 rounded-md border-transparent bg-gray-900 focus-within:ring-2 focus-within:ring-white">
+                  <select id="desktop-language" name="locale" class="flex items-center rounded-md border-transparent bg-gray-900 bg-none py-0.5 pl-2 pr-5 text-sm font-medium text-white focus:border-transparent focus:outline-none focus:ring-0 group-hover:text-gray-100" data-action="change->link-selector#goTo">
+                    <% current_tenant.languages.each do |language| %>
+                      <option value="<%= maglev_switch_locale_path(language.code) %>" <%= 'selected' if language.code == I18n.locale.to_s %>><%= language.associated_country_code.upcase %></option>
+                    <% end %>
+                  </select>
+                  <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center">
+                    <svg class="h-5 w-5 text-gray-300" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </form>
+
+            <!-- Currency selector -->
+            <form>
+              <div>
+                <label for="desktop-currency" class="sr-only">Currency</label>
+                <div class="group relative -ml-2 rounded-md border-transparent bg-gray-900 focus-within:ring-2 focus-within:ring-white">
+                  <select id="desktop-currency" name="currency" class="flex items-center rounded-md border-transparent bg-gray-900 bg-none py-0.5 pl-2 pr-5 text-sm font-medium text-white focus:border-transparent focus:outline-none focus:ring-0 group-hover:text-gray-100">
+                    <option>CAD</option>
+                    <option>USD</option>
+                    <option>AUD</option>
+                    <option>EUR</option>
+                    <option>GBP</option>
+                  </select>
+                  <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center">
+                    <svg class="h-5 w-5 text-gray-300" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="flex items-center space-x-6">
+            <% if current_user.present? %>
+              <%= link_to I18n.t('menu.profile'), main_app.profile_path, class: 'text-sm font-medium text-white hover:text-gray-100' %>
+              <%= link_to I18n.t('menu.logout'), main_app.destroy_user_session_path, class: 'text-sm font-medium text-white hover:text-gray-100', method: :delete %>
+            <% else %>
+              <%= link_to I18n.t('menu.login'), main_app.new_user_session_path, class: 'text-sm font-medium text-white hover:text-gray-100' %>
+              <%= link_to I18n.t('menu.sign_up'), sign_up_path, class: 'text-sm font-medium text-white hover:text-gray-100' %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+
+      <!-- Secondary navigation -->
+      <div class="bg-white">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="border-b border-gray-200">
+            <div class="flex h-16 items-center justify-between">
+              <!-- Logo (lg+) -->
+              <div class="hidden lg:flex lg:flex-1 lg:items-center">
+                <%= link_to root_path do %>
+                  <%= logo_mobile(raw_transformation: 'h_46', class: 'h-8 w-auto', style: "height: 46px" ) %>
+                <% end %>
+              </div>
+
+              <div class="hidden h-full lg:flex">
+                <!-- Flyout menus -->
+                <div class="inset-x-0 bottom-0 px-4">
+                  <div class="flex h-full justify-center space-x-8">
+                    <a href="#" class="flex items-center text-sm font-medium text-gray-700 hover:text-gray-800">Company</a>
+                    <a href="#" class="flex items-center text-sm font-medium text-gray-700 hover:text-gray-800">Stores</a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Mobile menu and search (lg-) -->
+              <div class="flex flex-1 items-center lg:hidden">
+                <!-- Mobile menu toggle, controls the 'mobileMenuOpen' state. -->
+                <button type="button" class="-ml-2 rounded-md bg-white p-2 text-gray-400" data-action="click->navbar#toggle">
+                  <span class="sr-only">Open menu</span>
+                  <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                  </svg>
+                </button>
+
+                <!-- Search -->
+                <a href="#" class="ml-2 p-2 text-gray-400 hover:text-gray-500">
+                  <span class="sr-only">Search</span>
+                  <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+                  </svg>
+                </a>
+              </div>
+
+              <!-- Logo (lg-) -->
+              <%= link_to root_path, class: 'lg:hidden' do %>
+                <span class="sr-only">Your Company</span>
+                <%= logo_mobile(raw_transformation: 'h_46', class: 'h-8 w-auto', style: "height: 46px" ) %>
+              <% end %>
+
+              <div class="flex flex-1 items-center justify-end">
+                <a href="#" class="hidden text-sm font-medium text-gray-700 hover:text-gray-800 lg:block">Search</a>
+
+                <div class="flex items-center lg:ml-8">
+                  <!-- Help -->
+                  <a href="#" class="p-2 text-gray-400 hover:text-gray-500 lg:hidden">
+                    <span class="sr-only">Help</span>
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z" />
+                    </svg>
+                  </a>
+                  <a href="#" class="hidden text-sm font-medium text-gray-700 hover:text-gray-800 lg:block">Help</a>
+
+                  <!-- Cart -->
+                  <div class="ml-4 flow-root lg:ml-8">
+                    <a href="#" class="group -m-2 flex items-center p-2">
+                      <svg class="h-6 w-6 flex-shrink-0 text-gray-400 group-hover:text-gray-500" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+                      </svg>
+                      <span class="ml-2 text-sm font-medium text-gray-700 group-hover:text-gray-800">0</span>
+                      <span class="sr-only">items in cart, view bag</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+</div>
+
+<%= maglev_section.wrapper_tag.div class: 'py-6 md:py-12 px-4 md:px-6' do %>
+  <div class="container mx-auto">
+    <div class="mb-4">
+      <h2 class="text-2xl font-bold">navbar01</h2>
+      <p class="mt-1 text-sm text-gray-500">
+        Generated by the <strong class="text-black">Maglev</strong> generator.
+      </p>
+    </div>
+
+    <!-- Section settings -->
+    <div class="border-t border-gray-200 px-0 md:px-10 py-5">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-x-4 gap-y-8">
+        <div class="col-span-1">
+          <h4 class="text-sm font-medium text-gray-500">
+            My awesome title
+          </h4>
+          <div class="mt-1 text-sm text-gray-900">
+            <%= maglev_section.setting_tag :title %>
+          </div>
+        </div>
+        <div class="col-span-1">
+          <h4 class="text-sm font-medium text-gray-500">
+            An image
+          </h4>
+          <div class="mt-1 text-sm text-gray-900">
+            <%= maglev_section.setting_tag :image %>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Section blocks -->
+    <div class="bg-gray-50 px-4 md:px-10 py-4 md:py-10">
+      <h3 class="text-sm uppercase font-bold">Blocks</h3>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-8 mt-10">
+        <% section.blocks.each do |maglev_block| %>
+          <%= maglev_block.wrapper_tag.div class: 'col-span-1 bg-white rounded-lg shadow px-4 py-4' do %>
+            <% case maglev_block.type %>
+              <% when 'list_item' %>
+                <div class="mb-4">
+                  <h4 class="text-sm font-medium text-gray-500">
+                    Item title
+                  </h4>
+                  <div class="mt-1 text-sm text-gray-900">
+                    <%= maglev_block.setting_tag :title %>
+                  </div>
+                </div>
+                <div class="mb-4">
+                  <h4 class="text-sm font-medium text-gray-500">
+                    Item image
+                  </h4>
+                  <div class="mt-1 text-sm text-gray-900">
+                    <%= maglev_block.setting_tag :image %>
+                  </div>
+                </div>
+            <% end %>
+          <% end %>
+        <% end %>
+      </div>
+    </div> 
+  </div>
+<% end if false %>

@@ -102,9 +102,15 @@ module ApplicationHelper
   end
 
   def sign_up_path
-    return select_account_path if enterprise_features_available
+    return main_app.select_account_path if enterprise_features_available
 
-    new_user_registration_path
+    main_app.new_user_registration_path
+  end
+
+  def maglev_switch_locale_path(locale)
+    return maglev_alt_link(locale) || request.path if rendering_maglev_page?
+
+    switch_locale_path(locale: language.code, current_path: request.path)
   end
 
   # ViewComponent: syntaxic sugar

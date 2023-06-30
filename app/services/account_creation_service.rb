@@ -10,7 +10,8 @@ class AccountCreationService < ApplicationService
     :default_currency_code,
     :extra_currency_codes,
     :extra_language_codes,
-    :with_stripe_account
+    :with_stripe_account,
+    :theme
   )
 
   # should only specify if account has enterprise features or not
@@ -21,7 +22,8 @@ class AccountCreationService < ApplicationService
     default_currency_code:,
     lms_type:, enterprise_features:, extra_language_codes: [],
     extra_currency_codes: [],
-    with_stripe_account: true
+    with_stripe_account: true,
+    theme: nil
   )
     self.with_stripe_account = with_stripe_account
     self.subdomain = subdomain
@@ -32,6 +34,7 @@ class AccountCreationService < ApplicationService
     self.extra_currency_codes = extra_currency_codes
     self.lms_type = lms_type
     self.enterprise_features = enterprise_features
+    self.theme = theme
   end
 
   def call
@@ -40,7 +43,7 @@ class AccountCreationService < ApplicationService
     ActiveRecord::Base.transaction do
       create_account
       create_account_dependencies
-      create_maglev_site
+      create_maglev_site if theme
       add_enterprise_features if enterprise_features
     end
     end_time = Time.now
@@ -126,7 +129,7 @@ class AccountCreationService < ApplicationService
   def create_maglev_site
     Maglev::Pro::GenerateSite.call(
       siteable: @account,
-      theme_id: 'simple',
+      theme_id: @theme,
       preset_id: 'default',
       name: "#{@account.name}'s site",
       domain: @account.full_domain,

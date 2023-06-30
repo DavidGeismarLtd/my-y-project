@@ -1,0 +1,24 @@
+# Please, do not change the id of the theme
+id: "fresh"
+name: "Fresh"
+
+section_categories:
+- name: "navbars"
+- name: "contents"
+
+description: "A brief description of the theme"
+
+pages: []
+style_settings: []
+
+presets:
+  default:
+    style: {}
+    pages:
+    - title: 'Home page'
+      path: 'index'
+      sections:
+      - type: 'navbar01'
+        settings:
+          title: "Lorem ipsum...."
+        blocks: []

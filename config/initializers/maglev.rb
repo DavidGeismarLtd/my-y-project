@@ -2,7 +2,7 @@
 
 Maglev.configure do |config|
   # Title of the Editor window
-  # config.title = 'Maglev - Editor'
+  config.title = 'Yuno - Page builder'
 
   # Logo of the Editor (top left corner).
   # Put your custom logo in the app/assets/images folder of your Rails application.
@@ -18,7 +18,7 @@ Maglev.configure do |config|
   # Action triggered when clicking on the very bottom left button in the Editor
   # config.back_action = 'https://www.mysite.dev' # External url
   # config.back_action = :my_account_path # name of the route in your Rails application
-  # config.back_action = ->(site) { redirect_to main_app.my_account_path(site_id: site.id) }
+  config.back_action = ->(site) { redirect_to main_app.admin_root_path }
 
   # I18n locale used in the Editor UI (by default, I18n.locale will be used)
   # config.ui_locale = 'fr' # make sure your locale has been registered in Rails.
@@ -38,6 +38,8 @@ Maglev.configure do |config|
   # config.is_authenticated = :editor_allowed? # name of any protected method from your Rails application controller
   # config.is_authenticated = ->(site) { current_user&.role == 'editor' }
 
+  config.is_authenticated = ->(site) { current_account.present? }
+
   # Admin UI authentication (https://docs.maglev.dev/guides/setup-authentication)
   config.admin_username = Rails.env.production? ? ENV.fetch('MAGLEV_ADMIN_USERNAME') : nil
   config.admin_password = Rails.env.production? ? ENV.fetch('MAGLEV_ADMIN_PASSWORD') : nil
@@ -46,15 +48,15 @@ Maglev.configure do |config|
   config.uploader = :active_storage
 
   # Collections mapping (https://docs.maglev.dev/guides/setup-collections)
-  # config.collections = {
-  #   products: {
-  #     model: 'Product',
-  #     fields: {
-  #       label: :name,
-  #       image: :thumbnail_url
-  #     }
-  #   }
-  # }
+  config.collections = {
+    products: {
+      model: 'Product',
+      fields: {
+        label: :yunoo_title,
+        image: :image_cover
+      }
+    }
+  }
 
   # Let your content editors references existing pages of your application but
   # not served/rendered by Maglev.

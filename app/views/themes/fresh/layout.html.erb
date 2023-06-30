@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title><%= maglev_site.name %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <%= stylesheet_pack_tag 'maglev-site' %>
+  <%= javascript_pack_tag 'maglev-site' %>
+</head>
+<body class="bg-white">
+  <main data-maglev-dropzone>
+    <%= raw render_maglev_sections %>
+  </main>
+</body>
+</html>
