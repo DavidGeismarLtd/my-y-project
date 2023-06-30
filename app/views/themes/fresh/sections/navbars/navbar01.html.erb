@@ -199,7 +199,7 @@
                 </button>
 
                 <!-- Search -->
-                <a href="#" class="ml-2 p-2 text-gray-400 hover:text-gray-500">
+                <a href="#search-modal" class="ml-2 p-2 text-gray-400 hover:text-gray-500">
                   <span class="sr-only">Search</span>
                   <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
@@ -209,12 +209,12 @@
 
               <!-- Logo (lg-) -->
               <%= link_to root_path, class: 'lg:hidden' do %>
-                <span class="sr-only">Your Company</span>
+                <span class="sr-only"><%= current_tenant.name %></span>
                 <%= logo_mobile(raw_transformation: 'h_46', class: 'h-8 w-auto', style: "height: 46px" ) %>
               <% end %>
 
               <div class="flex flex-1 items-center justify-end">
-                <a href="#" class="hidden text-sm font-medium text-gray-700 hover:text-gray-800 lg:block">Search</a>
+                <a href="#search-modal" class="hidden text-sm font-medium text-gray-700 hover:text-gray-800 lg:block">Search</a>
 
                 <div class="flex items-center lg:ml-8">
                   <!-- Help -->
@@ -244,6 +244,8 @@
       </div>
     </nav>
   </header>
+
+  <%= render 'themes/fresh/shared/search_modal' %>
 </div>
 
 <%= maglev_section.wrapper_tag.div class: 'py-6 md:py-12 px-4 md:px-6' do %>
