@@ -62,7 +62,12 @@ class ProductCtaComponent < ViewComponent::Base
   end
 
   def cta_link
-    return '#' if upcoming_learning_item? || product.should_display_sessions_selector?
+    return '#' if upcoming_learning_item?
+
+    if product.should_display_sessions_selector?
+      return sessions_modal_path(locale: I18n.locale, program_id: learning_item.id,
+                                 product_id: product.id)
+    end
 
     return organization_path(user.organization) if organization_manager? && free_product?
 
@@ -74,17 +79,7 @@ class ProductCtaComponent < ViewComponent::Base
   def data_attributes
     return { target_id: 'select-quantity-modal' } if organization_manager? && organization_buy_mode?
 
-    if product.should_display_sessions_selector? && (nil_user_or_customer? || user.admin?)
-      return {
-        controller: 'remote-modal',
-        action: 'click->remote-modal#display',
-        remote_modal_url_value: sessions_modal_path(locale: I18n.locale),
-        remote_modal_params_value: {
-          program_id: learning_item.id,
-          product_id: product.id
-        }
-      }
-    end
+    return helpers.data_remote_modal if product.should_display_sessions_selector?
 
     {}
   end
