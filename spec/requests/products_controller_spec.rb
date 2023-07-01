@@ -97,18 +97,16 @@ RSpec.describe ProductsController, type: :request do
       create(:accounts_language, account:, language: Language.find_by(code: 'en'))
     end
     it 'english slug points in en points to english product' do
-      get "http://subdomain.lvh.me:3000/en/products/#{product.slug_en}"
+      I18n.locale = :en
+      get "http://subdomain.lvh.me:3000/en/products/#{product.slug}"
 
-      expect(response.body).to include(product.yunoo_title)
+      expect(response.body).to include('English name')
     end
     it 'french slug points to french product' do
-      get "http://subdomain.lvh.me:3000/fr/products/#{product.slug_fr}"
+      I18n.locale = :fr
+      get "http://subdomain.lvh.me:3000/fr/products/#{product.slug}"
 
-      expect(response.body).to include(product.yunoo_title)
+      expect(response.body).to include('French name')
     end
-    # it 'when no slug defined yet id points to program' do
-    #   get "http://subdomain.lvh.me:3000/it/products/#{product.id}"
-    #   expect(response.body).to include(product.yunoo_title_fr)
-    # end
   end
 end
