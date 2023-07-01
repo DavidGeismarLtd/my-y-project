@@ -39,7 +39,8 @@ RSpec.describe 'Product - multicurrency', type: :model do
     end
 
     it 'adds error for invalid amount' do
-      product.price_cents_currencies = { 'USD' => { 'price_without_tax' => 'INVALID', 'price_with_tax' => 120 } }
+      product.price_cents_currencies = { 'USD' => { 'price_without_tax_cents' => 'INVALID',
+                                                    'price_with_tax_cents' => 120 } }
       product.valid?
       expect(product.errors[:price_cents_currencies]).to include('price_without_tax_cents in USD invalid price value')
     end
