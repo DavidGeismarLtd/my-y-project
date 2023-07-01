@@ -58,15 +58,15 @@
         <%= render 'prerequisites', product: product %>
       </div>
     <% end %>
-    <% if product.program && product.program.visible_courses.present? %>
+    <% if product.three_sixty_learning_program && product.three_sixty_learning_program.visible_courses.present? %>
       <div class="md:mb-4">
-       <%= render 'course_content', program: product.program, product: product %>
+       <%= render 'course_content', program: product.three_sixty_learning_program, product: product %>
       </div>
     <% elsif product.rise_up_training %>
       <%= render 'training_content', training: product.rise_up_training %>
-    <% elsif product.path && product.path.steps.present? %>
+    <% elsif product.three_sixty_learning_path && product.three_sixty_learning_path.steps.present? %>
       <div class="md:mb-4">
-        <%= render 'path_content', path: product.path %>
+        <%= render 'path_content', path: product.three_sixty_learning_path %>
       </div>
     <% end %>
     <% if product.testimonials.present?  %>
@@ -116,6 +116,6 @@
   <%= render partial: 'components/select_quantity_modal',
     locals: {
       product: product,
-      program: product.program
+      program: product.three_sixty_learning_program
     } %>
 <% end %>

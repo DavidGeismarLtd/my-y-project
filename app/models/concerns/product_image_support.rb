@@ -9,7 +9,9 @@ module ProductImageSupport
 
     case learning_item.class.to_s.underscore.split('/').first
     when 'three_sixty_learning'
-      return scaled_image_url(options) if (program || path) && default_lms_image_valid?
+      if (three_sixty_learning_program || three_sixty_learning_path) && default_lms_image_valid?
+        return scaled_image_url(options)
+      end
     when 'rise_up'
       if learning_item.is_a?(RiseUp::Training)
         return learning_item.banner if learning_item.banner

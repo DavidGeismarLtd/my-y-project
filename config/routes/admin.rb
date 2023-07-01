@@ -5,6 +5,10 @@ namespace :admin do
   #   resources :trainings, except: [:create, :new, :destroy]
   # end
 
+  namespace :rise_up do
+    resources :group_items, except: :index
+    resources :groups, except: [:create, :new, :destroy]
+  end
   namespace :three_sixty_learning do
     resources :programs, except: [:create, :new, :destroy] do
       delete :image_cover, on: :member, action: :destroy_image_cover

@@ -13,9 +13,9 @@ module ThreeSixtyLearning
     ATTRIBUTE_TYPES = {
       # cannot be made searchable ...
       item: Field::Polymorphic.with_options(
-        classes: [::ThreeSixtyLearning::Program, Organization],
+        classes: [Product, Organization],
         order: {
-          program: 'lms_name ASC'.arel_sql,
+          program: 'slug ASC'.arel_sql,
           organization: 'name ASC'.arel_sql
         }
       ),
