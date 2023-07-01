@@ -16,7 +16,7 @@ RSpec.describe(
 
   context 'with registrations' do
     before do
-      create(:registration, product:, learning_item: product.program.sessions.first, account:, organization:,
+      create(:registration, product:, learning_item: product.three_sixty_learning_program.sessions.first, account:, organization:,
                             user:)
       visit organization_path(organization)
     end

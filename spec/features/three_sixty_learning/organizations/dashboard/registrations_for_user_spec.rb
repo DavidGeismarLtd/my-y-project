@@ -14,7 +14,7 @@ RSpec.describe(
     create(:product, :with_program_with_future_start_date_sessions,
            sessions_selection_mode: 'automatic_next_earliest_future_start_date', account:)
   end
-  let(:session) { product.program.sessions.first }
+  let(:session) { product.three_sixty_learning_program.sessions.first }
 
   context 'with registrations' do
     before do

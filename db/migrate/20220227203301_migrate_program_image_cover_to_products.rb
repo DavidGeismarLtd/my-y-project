@@ -26,7 +26,7 @@ class MigrateProgramImageCoverToProducts < ActiveRecord::Migration[6.1]
     #   if product
     #     active_storage_attachment.update(
     #       record_type: 'Program',
-    #       record_id: product.program.id
+    #       record_id: product.three_sixty_learning_program.id
     #     )
     #   end
     # end

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_06_26_204227) do
+ActiveRecord::Schema[7.0].define(version: 2023_06_30_132335) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -299,17 +299,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_06_26_204227) do
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
-  end
-
-  create_table "group_items", force: :cascade do |t|
-    t.bigint "account_id", null: false
-    t.string "item_type"
-    t.integer "item_id"
-    t.bigint "group_id", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["account_id"], name: "index_group_items_on_account_id"
-    t.index ["group_id"], name: "index_group_items_on_group_id"
   end
 
   create_table "import_jobs", force: :cascade do |t|
@@ -682,6 +671,18 @@ ActiveRecord::Schema[7.0].define(version: 2023_06_26_204227) do
     t.index ["lms_id", "account_id"], name: "index_rise_up_custom_fields_on_lms_id_and_account_id", unique: true
   end
 
+  create_table "rise_up_group_items", force: :cascade do |t|
+    t.bigint "group_id", null: false
+    t.string "item_type", null: false
+    t.bigint "item_id", null: false
+    t.bigint "account_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_rise_up_group_items_on_account_id"
+    t.index ["group_id"], name: "index_rise_up_group_items_on_group_id"
+    t.index ["item_type", "item_id"], name: "index_rise_up_group_items_on_item"
+  end
+
   create_table "rise_up_groups", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.jsonb "lms_data", default: "{}", null: false
@@ -911,6 +912,17 @@ ActiveRecord::Schema[7.0].define(version: 2023_06_26_204227) do
     t.index ["name", "account_id"], name: "index_three_sixty_learning_custom_fields_on_name_and_account_id", unique: true
   end
 
+  create_table "three_sixty_learning_group_items", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "item_type"
+    t.integer "item_id"
+    t.bigint "group_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_three_sixty_learning_group_items_on_account_id"
+    t.index ["group_id"], name: "index_three_sixty_learning_group_items_on_group_id"
+  end
+
   create_table "three_sixty_learning_groups", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.jsonb "lms_data", default: "{}", null: false
@@ -1121,8 +1133,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_06_26_204227) do
   add_foreign_key "frequently_asked_questions_products", "frequently_asked_questions"
   add_foreign_key "frequently_asked_questions_products", "products"
   add_foreign_key "global_configs", "accounts"
-  add_foreign_key "group_items", "accounts"
-  add_foreign_key "group_items", "three_sixty_learning_groups", column: "group_id"
   add_foreign_key "import_jobs", "organizations"
   add_foreign_key "import_jobs", "users"
   add_foreign_key "invoice_items", "invoices"
@@ -1158,6 +1168,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_06_26_204227) do
   add_foreign_key "registrations", "subscriptions"
   add_foreign_key "registrations", "users"
   add_foreign_key "rise_up_custom_fields", "accounts"
+  add_foreign_key "rise_up_group_items", "accounts"
+  add_foreign_key "rise_up_group_items", "rise_up_groups", column: "group_id"
   add_foreign_key "rise_up_groups", "accounts"
   add_foreign_key "rise_up_modules", "accounts"
   add_foreign_key "rise_up_modules", "rise_up_trainings"
@@ -1181,6 +1193,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_06_26_204227) do
   add_foreign_key "testimonials", "accounts"
   add_foreign_key "three_sixty_learning_courses_programs", "three_sixty_learning_courses", column: "course_id"
   add_foreign_key "three_sixty_learning_courses_programs", "three_sixty_learning_programs", column: "program_id"
+  add_foreign_key "three_sixty_learning_group_items", "accounts"
+  add_foreign_key "three_sixty_learning_group_items", "three_sixty_learning_groups", column: "group_id"
   add_foreign_key "three_sixty_learning_groups", "accounts"
   add_foreign_key "three_sixty_learning_path_sessions", "accounts"
   add_foreign_key "three_sixty_learning_path_sessions", "three_sixty_learning_paths", column: "path_id"

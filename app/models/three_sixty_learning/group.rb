@@ -25,7 +25,7 @@ module ThreeSixtyLearning
     include SkillsSupport
     include Lms::ThreeSixtyLearning::Group
     # associations
-    has_many :group_items, dependent: :destroy
+    has_many :group_items, dependent: :destroy, class_name: 'ThreeSixtyLearning::GroupItem', inverse_of: :group
     has_many :products, as: :learning_item, dependent: :destroy
     has_many :registrations, as: :learning_item, dependent: :destroy
     # lms accessors

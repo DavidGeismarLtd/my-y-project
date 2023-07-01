@@ -12,7 +12,7 @@ class PartialsController < ApplicationController
   private
 
   def program
-    @program ||= product.program
+    @program ||= product.three_sixty_learning_program
   end
 
   def learning_item

@@ -44,7 +44,7 @@ RSpec.describe Stripe::RefundProductService do
       subject
       refund = Refund.last
       expect(refund.user).to eq(customer)
-      expect(refund.session).to eq(learning_item)
+      expect(refund.three_sixty_learning_session).to eq(learning_item)
       expect(refund.product).to eq(product)
       expect(refund.payment_transaction).to eq(payment_transaction)
       expect(refund.stripe_refund).to eq({

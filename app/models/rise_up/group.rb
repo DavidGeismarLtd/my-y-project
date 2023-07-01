@@ -27,6 +27,7 @@ module RiseUp
     include Lms::RiseUp::Group
     # include SessionableSupport
     store_accessor :lms_data, :name
+    has_many :group_items, dependent: :destroy, class_name: 'RiseUp::GroupItem', inverse_of: :group
 
     def sessionable?
       false

@@ -114,7 +114,7 @@ class Registration < ApplicationRecord
   end
 
   def is_for_a_fully_booked_learning_item?
-    learning_item.is_a?(::ThreeSixtyLearning::Session) && session.fully_booked_on_lms?
+    learning_item.is_a?(::ThreeSixtyLearning::Session) && three_sixty_learning_session.fully_booked_on_lms?
   end
 
   private
@@ -153,7 +153,7 @@ class Registration < ApplicationRecord
 
   def remove_user_from_three_sixty_learning_group
     lms_client.remove_user_from_group(
-      group.lms_id,
+      three_sixty_learning_group.lms_id,
       ERB::Util.url_encode(user.email)
     )
   end
@@ -190,21 +190,21 @@ class Registration < ApplicationRecord
   # {"status"=>"unable to invite user using this email"}
   def add_user_to_three_sixty_learning_session
     lms_client.add_user_to_session(
-      session.lms_id,
+      three_sixty_learning_session.lms_id,
       ERB::Util.url_encode(user.lms_email)
     )
   end
 
   def add_user_to_three_sixty_learning_group
     lms_client.add_user_to_group(
-      group.lms_id,
+      three_sixty_learning_group.lms_id,
       ERB::Util.url_encode(user.lms_email)
     )
   end
 
   def add_user_to_three_sixty_learning_path_session
     lms_client.add_users_to_path_session(
-      path_session.lms_id,
+      three_sixty_learning_path_session.lms_id,
       {
         userIds: [user.lms_id]
       }

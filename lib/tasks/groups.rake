@@ -23,7 +23,7 @@ namespace :groups do
   task migrate_group_products_to_group_items: :environment do
     GroupsProduct.find_each do |groups_product|
       GroupItem.create(
-        group: groups_product.group,
+        group: groups_product.three_sixty_learning_group,
         item: groups_product.product,
         account: groups_product.account
       )
