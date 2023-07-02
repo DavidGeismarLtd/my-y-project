@@ -15,9 +15,9 @@ export default class extends Controller {
   close(){
     // Unlock the scroll and restore previous scroll position
     this.unlockScroll();
-
     this.modalTarget.classList.add("hidden")
   }
+ 
 
   closeOutside(event) {
     if (this.isInsideModalPanel(event.target)) return
