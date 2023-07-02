@@ -52,7 +52,7 @@ module ThreeSixtyLearning
     private
 
     def reset_product_cache
-      Product.joins(program: :courses_programs)
+      Product.joins(three_sixty_learning_program: :courses_programs)
              .where(courses_programs: { id: }).each do |product|
         Rails.cache.delete_matched("*products/#{product.id}*")
         Rails.cache.delete_matched("*product_id=#{product.id}/*")
