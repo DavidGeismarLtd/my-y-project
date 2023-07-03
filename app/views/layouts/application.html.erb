@@ -65,7 +65,6 @@
     <% end %>
     <%= render 'layouts/style_config' %>
     <div class='flex flex-col'>
-      <%= render 'layouts/modal_container' %>
       <%= render 'shared/header' %>
       <%= render 'components/mobile_menu' %>
       <% if !current_user && %w(products).include?(controller_name) && enterprise_features_available %>

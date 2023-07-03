@@ -1,21 +1,5 @@
-
-const openModal = (targetId, event) => {
-  if (event) {
-    event.preventDefault();
-  }
-  const modal = document.getElementById(targetId)
-  document.body.style.height = '100vh';
-  document.body.style.overflowY = 'hidden';
-  document.body.classList.add('active-modal');
-  modal.classList.remove('hidden');
-  return modal
-}
-
 const spinnerTemplate = () => {
-  return `<div class="absolute h-screen bottom-0 right-0 left-0 top-0 bg-black opacity-75 flex items-center justify-center" style="z-index: 100;" id="body-filter">\
-    <i class="fas fa-spinner fa-spin text-6xl text-white font-bold" style="z-index: 150;"></i>\
-  </div>\
-  `
+  return "<div id='spinner' class='bg-black opacity-75 animated fadeIn fixed inset-0 overflow-y-auto flex items-center justify-center md:inset-0 h-modal sm:h-full' style='background-color: rgba(0, 0, 0, 0.8); z-index: 9999;'><i class='fas fa-spinner fa-spin text-6xl text-white font-bold'></i></div>"
 }
 
 const errorModalTemplate = () => {
@@ -35,4 +19,4 @@ const errorModalTemplate = () => {
       </div>`
 }
 
-export { openModal, errorModalTemplate, spinnerTemplate };
+export { errorModalTemplate, spinnerTemplate };
