@@ -12,7 +12,11 @@ module SingleSignOn
       end
 
       def call
-        "#{lms_base_url}Training/view/#{learning_item_id}?jwttoken=#{token}"
+        if learning_item
+          "#{lms_base_url}Training/view/#{learning_item_id}?jwttoken=#{token}"
+        else
+          "#{lms_base_url}?jwttoken=#{token}"
+        end
       end
 
       private
