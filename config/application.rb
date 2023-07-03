@@ -42,5 +42,15 @@ module Yunoo
       g.assets     false
       g.rspec      false
     end
+
+    # https://guides.rubyonrails.org/engines.html#improving-engine-functionality
+    overrides = "#{Rails.root}/app/overrides"
+    Rails.autoloaders.main.ignore(overrides)
+
+    config.to_prepare do
+      Dir.glob("#{overrides}/**/*_override.rb").sort.each do |override|
+        load override
+      end
+    end
   end
 end

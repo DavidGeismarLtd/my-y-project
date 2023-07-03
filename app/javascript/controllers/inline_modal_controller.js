@@ -16,7 +16,6 @@ export default class extends Controller {
   }
 
   async toggle() {
-    console.log('toggle', this.open)
     this.open = !this.open
 
     if (this.open)

@@ -1,10 +1,17 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title><%= maglev_site.name %></title>
+  <title><%= maglev_page.seo_title.presence || maglev_site.name %></title>
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <%= render_maglev_alternate_links %>
+  <%= maglev_live_preview_client_javascript_tag %>
   <%= stylesheet_pack_tag 'maglev-site' %>
   <%= javascript_pack_tag 'maglev-site' %>
+   
+  <meta name="description" content="<%= maglev_page.meta_description %>" />
+  <meta property="og:title" content="<%= maglev_page.og_title %>" />
+  <meta property="og:description" content="<%= maglev_page.og_description %>" />
+  <meta property="og:image" content="<%= maglev_page.og_image_url %>" />
 </head>
 <body class="bg-white">
   <main data-maglev-dropzone>

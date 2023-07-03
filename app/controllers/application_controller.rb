@@ -173,4 +173,6 @@ class ApplicationController < ActionController::Base
   def within_maglev?
     controller_path.starts_with?('maglev/')
   end
+
+  attr_reader :current_account
 end
