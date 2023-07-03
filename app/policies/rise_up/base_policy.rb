@@ -11,7 +11,7 @@ module RiseUp
       index?
     ].each do |method|
       define_method(method) do
-        super() && ActsAsTenant.current_tenant.lms_type_three_sixty_learning?
+        super() && ActsAsTenant.current_tenant.lms_type_rise_up?
       end
     end
   end
