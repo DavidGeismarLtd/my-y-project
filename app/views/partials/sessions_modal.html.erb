@@ -1,4 +1,4 @@
-<%= component :modal, title: I18n.t("views.programs.show.select_session.label") do |c| %>
+<%= component :modal, wide: true, title: I18n.t("views.programs.show.select_session.label") do |c| %>
   <%= form_tag(direct_checkouts_path) do %>
     <%= hidden_field_tag "checkout[product_id]", product.id %>
     <!-- Modal body -->
