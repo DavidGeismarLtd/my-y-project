@@ -1,6 +1,6 @@
 # == Schema Information
 #
-# Table name: group_items
+# Table name: three_sixty_learning_group_items
 #
 #  id         :bigint           not null, primary key
 #  item_type  :string
@@ -12,8 +12,8 @@
 #
 # Indexes
 #
-#  index_group_items_on_account_id  (account_id)
-#  index_group_items_on_group_id    (group_id)
+#  index_three_sixty_learning_group_items_on_account_id  (account_id)
+#  index_three_sixty_learning_group_items_on_group_id    (group_id)
 #
 # Foreign Keys
 #

@@ -50,7 +50,7 @@
     <% else %>
     <td>
       <% if organization.can_spend_on_product(product) && show_enroll_button %>
-        <div class="ml-auto py-3.5 pl-3 text-right">
+        <div class="ml-auto py-3.5 p-3 text-right">
           <%= render(
               'organizations/rows/product/enroll_collaborators_button',
               product: product,
@@ -59,7 +59,7 @@
             ) %>
         </div>
       <% elsif show_buy_button%>
-        <div class="ml-auto py-3.5 pl-3 text-right">
+        <div class="ml-auto py-3.5 p-3 text-right">
           <%= render(
               'organizations/rows/buy_product_button',
               product: product,
