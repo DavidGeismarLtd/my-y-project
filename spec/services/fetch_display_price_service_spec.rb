@@ -6,7 +6,7 @@ RSpec.describe FetchDisplayPriceService do
     let(:product) { create(:product, account:, display_price_kind: 'price_without_tax') }
 
     before do
-      allow(product.default_display_price).to receive(:exchange_to).and_return(double(cents: 100))
+      allow_any_instance_of(Money).to receive(:exchange_to).and_return(double(cents: 100))
       allow(product.default_display_price.bank).to receive(:update_rates)
     end
 

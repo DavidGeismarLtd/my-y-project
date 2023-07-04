@@ -2,7 +2,7 @@ module MulticurrencySupport
   extend ActiveSupport::Concern
 
   included do
-    validate :check_price_cents_currencies
+    validate :check_price_cents_currencies, if: -> { account.multicurrency? }
   end
 
   def price_cents_currencies
@@ -20,15 +20,13 @@ module MulticurrencySupport
   end
 
   def check_price_cents_currencies
+    return true if price_cents_currencies.blank?
+
     hash_prices = if price_cents_currencies.is_a?(Hash)
                     price_cents_currencies
                   else
                     JSON.parse(price_cents_currencies)
                   end
-    unless hash_prices.is_a?(Hash)
-      errors.add(:price_cents_currencies, 'must be a hash')
-      return
-    end
     allowed_currency_codes = account.currencies.map(&:code)
     hash_prices.each do |key, prices_options|
       unless prices_options.is_a?(Hash)
