@@ -47,7 +47,7 @@
     <%= render 'shared/datalayer_actions' if should_render_datalayer_js && session[:datalayer_actions].present? %>
   </head>
 
-  <body data-controller="modals" data-locale="<%= I18n.locale %>" data-env="<%= Rails.env %>">
+  <body data-locale="<%= I18n.locale %>" data-env="<%= Rails.env %>">
     <% if should_render_yunoo_gtm_script %>
 
       <!-- Yunoo Google Tag Manager (noscript) -->

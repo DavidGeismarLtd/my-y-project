@@ -3,6 +3,14 @@ import { Controller } from '@hotwired/stimulus';
 export default class extends Controller {
   static targets = ["modal", "modalPanel"]
 
+
+  connect(){
+    // if modal is displayed without button, in open state
+    if (this.isDisplayed()) {
+      this.open()
+    }
+  }
+
   open(event) {
     if (event) event.stopPropagation() & event.preventDefault()
 

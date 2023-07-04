@@ -10,7 +10,7 @@ export default class extends Controller {
     );
   }
 
-  displayModal(event){
+  insertModal(event){
     const [data, status, xhr] = event.detail;
     document.getElementById('spinner').remove()
     this.element.insertAdjacentHTML(
