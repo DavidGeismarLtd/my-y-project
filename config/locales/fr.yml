@@ -1489,7 +1489,7 @@ fr:
         success: L'image de couverture a bien été supprimé.
       import:
         errors:
-          no_creds: Veuillez renseignez vos identifiants d'API 360Learning dans l'onglet configuration globale
+          no_creds: Veuillez renseignez vos identifiants d'API LMS dans l'onglet configuration globale
         wait: L'import est en cours, vous pourrez rafraichir la page dans quelques instants et vos formations vont apparaitre
   ctas:
     cart:

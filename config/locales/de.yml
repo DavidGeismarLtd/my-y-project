@@ -1301,9 +1301,9 @@ de:
         success: Bildcover erfolgreich gelöscht
       import:
         errors:
-          no_creds: Bitte geben Sie Ihre 360-API-Anmeldeinformationen in der Registerkarte
+          no_creds: Bitte geben Sie Ihre LMS-API-Anmeldeinformationen in der Registerkarte
             Globale Konfiguration ein
-        wait: Importieren derzeit von 360, bitte laden Sie die Seite in ein paar Sekunden
+        wait: Importieren derzeit von LMS, bitte laden Sie die Seite in ein paar Sekunden
           neu
   ctas:
     cart:

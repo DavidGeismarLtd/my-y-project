@@ -1283,9 +1283,9 @@ pl:
         success: Okładka obrazu została pomyślnie usunięta
       import:
         errors:
-          no_creds: Podaj swoje dane uwierzytelniające 360 API w zakładce Konfiguracja
+          no_creds: Podaj swoje dane uwierzytelniające LMS API w zakładce Konfiguracja
             globalna
-        wait: Obecnie importujesz z 360, załaduj ponownie stronę za kilka sekund
+        wait: Obecnie importujesz z LMS, załaduj ponownie stronę za kilka sekund
   ctas:
     cart:
       add: Dodaj do koszyka

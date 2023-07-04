@@ -1301,9 +1301,9 @@ es:
         success: La portada de la imagen se eliminó correctamente
       import:
         errors:
-          no_creds: Complete sus credenciales de 360 api en la pestaña de configuración
+          no_creds: Complete sus credenciales de LMS api en la pestaña de configuración
             global
-        wait: Actualmente se está importando desde 360, vuelva a cargar la página
+        wait: Actualmente se está importando desde LMS, vuelva a cargar la página
           en unos segundos
   ctas:
     cart:

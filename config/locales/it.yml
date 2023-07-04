@@ -1309,9 +1309,9 @@ it:
         success: Copertina immagine eliminata con successo
       import:
         errors:
-          no_creds: Si prega di compilare le credenziali dell'API 360 nella scheda
+          no_creds: Si prega di compilare le credenziali dell'API LMS nella scheda
             Configurazione globale
-        wait: Attualmente in fase di importazione da 360, ricarica la pagina tra qualche
+        wait: Attualmente in fase di importazione da LMS, ricarica la pagina tra qualche
           secondo
   ctas:
     cart:
