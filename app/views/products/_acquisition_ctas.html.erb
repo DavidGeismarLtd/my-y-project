@@ -10,23 +10,20 @@
         class: 'btn btn-primary mb-4', target: '_blank'
       ) %>
 <% else %>
-  <% unless current_user&.organization_manager? %>
-      <%= render(
-        CartCtaComponent.new(
-          product: product,
-          learning_item: product.learning_item,
-          current_cart_has_product: cart_has_product,
-          extra_html_klasses: 'mb-4'
-        )
-      ) %>
-  <% end %>
-    <%= render(
-      ProductCtaComponent.new(
-        product: product,
-        learning_item: product.learning_item,
-        user: current_user,
-        current_cart_has_product: cart_has_product,
-        extra_html_klasses: 'mb-4'
-      )
-    ) %>
+  <%= component(
+    :cart_cta,
+    product:,
+    learning_item: product.learning_item,
+    current_cart_has_product: cart_has_product,
+    extra_html_klasses: 'mb-4'
+  )%>
+
+  <%= component(
+    :product_cta,
+    product: product,
+    learning_item: product.learning_item,
+    user: current_user,
+    current_cart_has_product: cart_has_product,
+    extra_html_klasses: 'mb-4'
+  )%>
 <% end %>

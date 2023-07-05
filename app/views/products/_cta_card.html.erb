@@ -35,18 +35,12 @@
     </div>
 
     <%= render 'acquisition_ctas', cart_has_product: cart_has_product %>
-    <% if current_user&.organization_manager? %>
-      <%= component :organization_cta, product:, user: current_user%>
-    <% end %>
-    
-    <%= component :modal, title: I18n.t('views.callback_modal.title'), subtitle:  I18n.t('views.callback_modal.subtitle') do |c| %>
-      <% c.with_button do %>
-        <%= link_to t('views.products.show.callback_cta'), '#', class: 'inline-block w-full text-center text-xl text-color-gradient-bg', data: { action: 'click->modal#open' } %>
-      <% end %>
 
-      <%= render "components/callback_modal", ticket: Ticket.new, product_id: product.id%>
-    <% end if false %>
-
+   
+    <%= component :organization_cta, product:, user: current_user%>
+    <div class='mt-2' >
+      <%= render 'request_details'  %>
+    </div>
     <%= render 'course_program_pdf' if product.course_program_pdf.attached? %>
   </div>
 </div>

@@ -37,8 +37,8 @@ class CartCtaComponent < ViewComponent::Base
     add_to_cart_path(checkout: checkout_params)
   end
 
-  def should_render?
-    if upcoming_learning_item? || subscription_product? || free_product? || (product.should_display_sessions_selector? && !current_cart_has_product)
+  def render?
+    if current_user&.organization_manager? || upcoming_learning_item? || subscription_product? || free_product? || (product.should_display_sessions_selector? && !current_cart_has_product)
       return false
     end
 

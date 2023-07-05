@@ -13,9 +13,9 @@ class OrganizationCtaComponent < ViewComponent::Base
     super()
   end
 
-  # def should_render?
-  #   user&.organization_owner?
-  # end
+  def render?
+    user&.organization_owner?
+  end
 
   def cta_link
     return organization_path(user.organization) if product.stripe_checkout_mode_free?
