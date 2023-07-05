@@ -21,7 +21,7 @@ RSpec.describe(
       click_on 'Vos collaborateurs (1)'
       find('td', text: 'David Geismar', match: :first).click
       expect(page).to have_content('Détails Apprenant')
-      expect(page).to have_selector('#modal-container table', text: moodle_course.yunoo_title.strip, count: 1)
+      expect(page).to have_selector('.modal table', text: moodle_course.yunoo_title.strip, count: 1)
     end
   end
 end

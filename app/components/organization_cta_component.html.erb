@@ -1,0 +1,13 @@
+<%= render ModalComponent.new(title: t("views.organizations.select_quantity.modal.title"), subtitle: t("views.organizations.select_quantity.modal.subtitle")) do |c| %>
+  <% c.with_button do %>
+    <%= helpers.link_to t('views.products.show.train_collaborators'), cta_link, class: "btn btn-secondary", data: data_attributes %>
+  <% end %>
+  <%# <p>Hello world</p> %>
+  <%= render(
+      "organizations/select_quantity/modal",
+      product:, 
+      with_add_to_cart: true, 
+      with_cancel_button: false,
+      with_close_button: true
+  ) %>
+<% end %>

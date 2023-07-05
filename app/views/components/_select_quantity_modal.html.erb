@@ -1,10 +1,14 @@
-<%= render 'shared/modal', modal_id: "select-quantity-modal", modal_layout_klasses: 'bg-opacity-75 bg-black text-white' do %>
 
-  <%= render(
-      "organizations/select_quantity/modal",
-       product:, 
-       with_add_to_cart: true, 
-       with_cancel_button: false,
-       with_close_button: true
-   ) %>
-<% end %>
+
+
+ <%= form_tag(direct_checkouts_path) do %>
+    <%= hidden_field_tag "checkout[product_id]", product.id %>
+    <%= hidden_field_tag "checkout[learning_item_global_id]", product.learning_item.to_global_id.to_s %>
+    <!-- Modal content -->
+    <div class="relative bg-white rounded-lg shadow dark:bg-gray-700 max-w-4xl">
+      <!-- Modal body -->
+      <%= render 'organizations/select_quantity/modal_body', product: %>
+      <!-- Modal footer -->
+      <%= render 'organizations/select_quantity/modal_footer', product:, with_cancel_button: false , with_add_to_cart: true%>
+    </div>
+  <% end %>

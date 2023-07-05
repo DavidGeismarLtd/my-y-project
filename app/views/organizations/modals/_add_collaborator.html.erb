@@ -1,61 +1,40 @@
-<%= render layout: 'shared/modal', locals: { modal_id: "add-collaborator-modal", modal_layout_klasses: 'text-white bg-opacity-75 bg-black' } do %>
 
-  <div class="relative px-4 w-full max-w-2xl h-full md:h-auto">
-      <!-- Modal content -->
-      <div class="relative bg-white rounded-lg shadow dark:bg-gray-700">
-          <!-- Modal header -->
-          <div class="w-full">
-              <div class="flex justify-between items-start p-5 rounded-t">
-                  <div class="w-full">
-                      <h3
-                          class="text-xl font-semibold text-gray-900 lg:text-2xl dark:text-white">
-                          <%= I18n.t("views.organizations.show.add_collaborator_modal.title") %>
-                      </h3>
-                      <p class="text-base leading-relaxed text-gray-500 dark:text-gray-400">
-                          <%= I18n.t("views.organizations.show.add_collaborator_modal.subtitle") %>
-                      </p>
-                  </div>
-                   <%= render 'shared/close_button_modal' %>
-              </div>
-          </div>
-          <%= form_with model: Collaborator.new, url: [organization, Collaborator.new], local: true do |form| %>
-            <!-- Modal body -->
-            <div class="px-6">
-              <div class='mt-2'>
-                <label for="first_name" class="block text-sm font-medium text-gray-700">
-                  <%= I18n.t('views.devise.registrations.new.first_name') %>
-                </label>
-                <%= form.text_field :first_name, placeholder: I18n.t('views.devise.registrations.new.first_name'), class: "appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm", required: true %>
-              </div>
-              <div class='mt-2'>
-                <label for="last_name" class="block text-sm font-medium text-gray-700">
-                  <%= I18n.t('views.devise.registrations.new.last_name') %>
-                </label>
-                <div class="mt-1">
-                  <%= form.text_field :last_name, placeholder: I18n.t('views.devise.registrations.new.last_name'), class: "appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm", required: true %>
-                </div>
-              </div>
-              <div class='mt-2'>
-                <label for="last_name" class="block text-sm font-medium text-gray-700">
-                  <%= I18n.t('views.devise.registrations.new.email') %>
-                </label>
-                <div class="mt-1">
-                  <%= form.email_field :email, placeholder: I18n.t('views.devise.registrations.new.email'), class: "appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm", required: true %>
-                </div>
-              </div>
-            </div>
-            <!-- Modal footer -->
-            <div class="flex flex-row-reverse items-center p-6 space-x-2 rounded-b">
-                <%= form.submit(
-                  I18n.t("views.modal.submit"),
-                  class: "cursor-pointer text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 sm:ml-3"
-                  ) %>
-                <button type="button"
-                    class="close-modal text-gray-500 bg-white hover:bg-gray-100 focus:ring-4 focus:ring-gray-300 rounded-lg border border-gray-200 text-sm font-medium px-5 py-2.5 hover:text-gray-900 focus:z-10 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-500 dark:hover:text-white dark:hover:bg-gray-600 sm:ml-3">
-                    <%= I18n.t("views.modal.cancel") %>
-                </button>
-            </div>
-          <% end %>
+<!-- Modal content -->
+<%= form_with model: Collaborator.new, url: [organization, Collaborator.new], local: true do |form| %>
+  <!-- Modal body -->
+  <div class="px-6">
+    <div class='mt-2'>
+      <label for="first_name" class="block text-sm font-medium text-gray-700">
+        <%= I18n.t('views.devise.registrations.new.first_name') %>
+      </label>
+      <%= form.text_field :first_name, placeholder: I18n.t('views.devise.registrations.new.first_name'), class: "appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm", required: true %>
+    </div>
+    <div class='mt-2'>
+      <label for="last_name" class="block text-sm font-medium text-gray-700">
+        <%= I18n.t('views.devise.registrations.new.last_name') %>
+      </label>
+      <div class="mt-1">
+        <%= form.text_field :last_name, placeholder: I18n.t('views.devise.registrations.new.last_name'), class: "appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm", required: true %>
       </div>
+    </div>
+    <div class='mt-2'>
+      <label for="last_name" class="block text-sm font-medium text-gray-700">
+        <%= I18n.t('views.devise.registrations.new.email') %>
+      </label>
+      <div class="mt-1">
+        <%= form.email_field :email, placeholder: I18n.t('views.devise.registrations.new.email'), class: "appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm", required: true %>
+      </div>
+    </div>
+  </div>
+  <!-- Modal footer -->
+  <div class="flex flex-row-reverse items-center p-6 space-x-2 rounded-b">
+      <%= form.submit(
+        I18n.t("views.modal.submit"),
+        class: "cursor-pointer text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 sm:ml-3"
+        ) %>
+      <button data-action="click->modal#close" type="button"
+          class="text-gray-500 bg-white hover:bg-gray-100 focus:ring-4 focus:ring-gray-300 rounded-lg border border-gray-200 text-sm font-medium px-5 py-2.5 hover:text-gray-900 focus:z-10 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-500 dark:hover:text-white dark:hover:bg-gray-600 sm:ml-3">
+          <%= I18n.t("views.modal.cancel") %>
+      </button>
   </div>
 <% end %>

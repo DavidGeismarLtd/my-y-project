@@ -1,6 +1,6 @@
 module Organizations
   class RegistrationsController < ApplicationController
-    layout 'remote_modal'
+    layout false
     include ModalSupport
     skip_for_modal_methods(%i[registrations_for_user registrations_for_learning_item])
 

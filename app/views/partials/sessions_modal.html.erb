@@ -1,78 +1,64 @@
-<%= render "shared/remote_modal" do %>
-    <!-- Modal content -->
-    <div class="relative bg-white rounded-lg shadow dark:bg-gray-700">
-        <!-- Modal header -->
-        <div class="w-full">
-          <div class="flex justify-between items-start p-5 rounded-t">
-            <div class="w-full-0">
-                <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
-                  <%= I18n.t("views.programs.show.select_session.label") %>
-                </h3>
-            </div>
-            <%= render 'shared/close_button_modal' %>
-          </div>
+<%= component :modal, wide: true, title: I18n.t("views.programs.show.select_session.label") do |c| %>
+  <%= form_tag(direct_checkouts_path) do %>
+    <%= hidden_field_tag "checkout[product_id]", product.id %>
+    <!-- Modal body -->
+    <div class="px-6">
+      <div class="w-full">
+        <div class="hidden md:block">
+          <%= render 'products/summary', product: product, learning_item: learning_item %>
         </div>
-        <%= form_tag(direct_checkouts_path) do %>
-          <%= hidden_field_tag "checkout[product_id]", product.id %>
-          <!-- Modal body -->
-          <div class="px-6">
-            <div class="w-full">
-              <div class="hidden md:block">
-                <%= render 'products/summary', product: product, learning_item: learning_item %>
-              </div>
-              <div class="flex flex-col mt-0 md:mt-5">
-                <div class="rounded-lg">
-                  <div class="inline-block min-w-full align-middle">
-                    <div class="relative mb-2">
-                      <div class="border rounded-lg mb-2">
-                        <div class="relative overflow-y-auto max-h-100">
-                          <table class="min-w-full">
-                            <tbody class="divide-y divide-gray-200">
-                              <tr>
-                                <td colspan="4">
-                                    <!--Open Content-->
-                                    <div class="relative">
-                                      <div class="min-w-full rounded-lg">
-                                        <div class="relative bg-white rounded-lg -space-y-px">
-                                          <% if product.available_sessions.present? %>
-                                              <%= render product.available_sessions %>
-                                          <% else %>
-                                            <%= I18n.t("views.products.show.select_session.no_available_sessions") %>
-                                          <% end %>
-                                        </div>
-                                      </div>
-                                    </div>
-                                  </td>
-                                </tr>
-                              </tbody>
-                          </table>
-                        </div>
-                      </div>
-                    </div>
+        <div class="flex flex-col mt-0 md:mt-5">
+          <div class="rounded-lg">
+            <div class="inline-block min-w-full align-middle">
+              <div class="relative mb-2">
+                <div class="border rounded-lg mb-2">
+                  <div class="relative overflow-y-auto max-h-100">
+                    <table class="min-w-full">
+                      <tbody class="divide-y divide-gray-200">
+                        <tr>
+                          <td colspan="4">
+                              <!--Open Content-->
+                              <div class="relative">
+                                <div class="min-w-full rounded-lg">
+                                  <div class="relative bg-white rounded-lg -space-y-px">
+                                    <% if product.available_sessions.present? %>
+                                        <%= render product.available_sessions %>
+                                    <% else %>
+                                      <%= I18n.t("views.products.show.select_session.no_available_sessions") %>
+                                    <% end %>
+                                  </div>
+                                </div>
+                              </div>
+                            </td>
+                          </tr>
+                        </tbody>
+                    </table>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-          <!-- Modal footer -->
-          <% if product.available_sessions.present? %>
-            <div class="inline-block min-w-full py-4 px-2 align-middle md:px-5">
-              <% if product.stripe_checkout_mode_payment? %>
-                <%= submit_tag(
-                      I18n.t('ctas.cart.add'),
-                      class: 'btn btn-secondary mb-2 w-full add-to-cart-selectable-session focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center',
-                      id: 'select-session-submit-add-cart',
-                      formaction: add_to_cart_path,
-                      method: :get
-                    ) %>
-              <% end %>
-              <%= submit_tag(
-                    buy_cta_text(product),
-                    class: 'btn btn-primary w-full mb-2 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center',
-                    id: 'select-session-submit-buy-now'
-                  ) %>
-            </div>
-          <% end %>
-        <% end %>
+        </div>
+      </div>
     </div>
+    <!-- Modal footer -->
+    <% if product.available_sessions.present? %>
+      <div class="inline-block min-w-full py-4 px-2 align-middle md:px-5">
+        <% if product.stripe_checkout_mode_payment? %>
+          <%= submit_tag(
+            I18n.t('ctas.cart.add'),
+            class: 'btn btn-secondary mb-2 w-full add-to-cart-selectable-session focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center',
+            id: 'select-session-submit-add-cart',
+            formaction: add_to_cart_path,
+            method: :get
+          ) %>
+        <% end %>
+        <%= submit_tag(
+          buy_cta_text(product),
+          class: 'btn btn-primary w-full mb-2 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center',
+          id: 'select-session-submit-buy-now'
+        ) %>
+      </div>
+    <% end %>
+  <% end %>
 <% end %>

@@ -89,33 +89,9 @@
    </div>
    <!-- Arguments et prix de la formation ---->
    <div class="relative hidden lg:block">
-     <div class="w-full lg:sticky top-2">
+     <div class="w-full lg:sticky top-2" style="z-index: 9999;">
        <%= render 'cta_card', product: product, cart_has_product: @current_cart_has_product %>
      </div>
    </div>
  </div>
 </div>
-
-
-<%= render partial: 'components/callback_modal',
-  locals: {
-    ticket: @ticket,
-    product_id: product.id
-  }
-%>
-<% if product.funding_cpf? %>
-  <%= render partial: 'components/cpf_modal',
-    locals: {
-      ticket: @ticket,
-      product_id: product.id
-    }
-  %>
-<% end %>
-
-<% if current_user&.organization_manager? %>
-  <%= render partial: 'components/select_quantity_modal',
-    locals: {
-      product: product,
-      program: product.three_sixty_learning_program
-    } %>
-<% end %>

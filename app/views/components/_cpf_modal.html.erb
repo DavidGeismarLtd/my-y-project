@@ -1,7 +1,12 @@
-<%= render layout: 'shared/modal', locals: { modal_id: "cpf-modal", modal_layout_klasses: 'text-white bg-opacity-75 bg-black' } do %>
+<%= component :modal, wide: true, title: t('views.products.show.cpf_modal.title') do |c| %> 
+  <% c.with_button do %>
+    <div class="mt-4 flex flex-col justify-stretch">
+      <%= link_to t('views.products.show.cpf_info.cta_text'), '#', class: "inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-black bg-blue-100 hover:bg-blue-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-200", data: { action: 'click->modal#open' } %>
+    </div>
+  <% end %>
   <div data-controller='cpf-form' data-target='cpf-form.container' class="relative px-4 max-w-full md:max-w-6xl">
     <%= form_with(
-      model: ticket,
+      model: Ticket.new,
       url: create_cpf_request_url,
       class: "space-y-6",
       html: {
@@ -14,46 +19,42 @@
       <%= f.hidden_field :product_id, value: product.id %>
       <%= f.hidden_field :kind, value: 'cpf_request' %>
 
-      <!-- Modal content -->
-      <div class="relative bg-white rounded-lg shadow dark:bg-gray-700">
-        <!-- Modal header -->
-        <%= render 'shared/modal_header', title: I18n.t('views.products.show.cpf_modal.title') %>
-        <!-- Modal body -->
-        <div class="px-6">
-          <%= render 'summary', product: product, learning_item: nil %>
-          <div>
-            <%= render 'components/cpf_form_first_step', f: f %>
-            <%= render 'components/cpf_form_final_step', f: f %>
-          </div>
-          <p class='text-xs mt-4'>
-            <%= raw I18n.t('views.callback_modal.form.info', privacy_policy_url: privacy_policy_url, account_name: current_tenant.human_name) %>
-          </p>
+  
+      <!-- Modal body -->
+      <div class="px-6">
+        <%= render 'summary', product: product, learning_item: nil %>
+        <div>
+          <%= render 'components/cpf_form_first_step', f: f %>
+          <%= render 'components/cpf_form_final_step', f: f %>
         </div>
-        <!-- Modal footer -->
-        <div class="flex justify-end items-center p-6 space-x-2 rounded-b">
-          <button
-            type="button"
-            data-action='click->cpf-form#back'
-            data-target='cpf-form.backStepButton'
-            class="cursor-pointer hidden text-gray-500 bg-white hover:bg-gray-100 focus:ring-4 focus:ring-gray-300 rounded-lg border border-gray-200 text-sm font-medium px-5 py-2.5 hover:text-gray-900 focus:z-10 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-500 dark:hover:text-white dark:hover:bg-gray-600 sm:ml-3">
-              <%= I18n.t('views.modal.cancel') %>
-          </button>
-          <button
-            type="button"
-            data-target='cpf-form.nextStepButton'
-            data-action='click->cpf-form#submitFirstStep'
-            class="btn-primary rounded-lg border border-gray-200 text-sm font-medium px-5 py-2.5 ml-3">
-            Valider
-          </button>
-          <%= f.submit(
-            I18n.t('views.modal.submit'),
-            data: {
-              target: 'cpf-form.submitButton'
-            },
-            class: "cursor-pointer btn-gray-500 hidden font-medium rounded-lg text-sm px-5 py-2.5 text-center sm:ml-3"
-          ) %>
-        </div>
+        <p class='text-xs mt-4'>
+          <%= raw I18n.t('views.callback_modal.form.info', privacy_policy_url: privacy_policy_url, account_name: current_tenant.human_name) %>
+        </p>
+      </div>
+      <!-- Modal footer -->
+      <div class="flex justify-end items-center p-6 space-x-2 rounded-b">
+        <button
+          type="button"
+          data-action='click->cpf-form#back'
+          data-target='cpf-form.backStepButton'
+          class="cursor-pointer hidden text-gray-500 bg-white hover:bg-gray-100 focus:ring-4 focus:ring-gray-300 rounded-lg border border-gray-200 text-sm font-medium px-5 py-2.5 hover:text-gray-900 focus:z-10 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-500 dark:hover:text-white dark:hover:bg-gray-600 sm:ml-3">
+            <%= I18n.t('views.modal.cancel') %>
+        </button>
+        <button
+          type="button"
+          data-target='cpf-form.nextStepButton'
+          data-action='click->cpf-form#submitFirstStep'
+          class="btn-primary rounded-lg border border-gray-200 text-sm font-medium px-5 py-2.5 ml-3">
+          Valider
+        </button>
+        <%= f.submit(
+          I18n.t('views.modal.submit'),
+          data: {
+            target: 'cpf-form.submitButton'
+          },
+          class: "cursor-pointer btn-gray-500 hidden font-medium rounded-lg text-sm px-5 py-2.5 text-center sm:ml-3"
+        ) %>
       </div>
     <% end %>
-</div>
+  </div>
 <% end %>

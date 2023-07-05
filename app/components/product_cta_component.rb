@@ -29,8 +29,8 @@ class ProductCtaComponent < ViewComponent::Base
     super()
   end
 
-  def should_render?
-    return true if user&.organization_owner?
+  def render?
+    return false if user&.organization_manager?
 
     return false if current_cart_has_product && product.should_display_sessions_selector?
 
@@ -39,10 +39,6 @@ class ProductCtaComponent < ViewComponent::Base
 
   def cta_text
     return I18n.t('views.programs.upcoming_tag') if upcoming_learning_item?
-
-    return I18n.t('views.products.show.train_collaborators') if organization_manager? && free_product?
-
-    return I18n.t('views.products.show.buy_for_collaborators') if organization_manager? && organization_buy_mode?
 
     if product.should_display_sessions_selector? && (nil_user_or_customer? || user.admin?)
       return I18n.t('views.programs.show.session_selectable_cta')
@@ -69,27 +65,19 @@ class ProductCtaComponent < ViewComponent::Base
                                  product_id: product.id)
     end
 
-    return organization_path(user.organization) if organization_manager? && free_product?
-
-    return '#' if organization_manager? && organization_buy_mode?
-
     direct_checkouts_path(checkout: checkout_params)
   end
 
   def data_attributes
-    return { target_id: 'select-quantity-modal' } if organization_manager? && organization_buy_mode?
-
-    return helpers.data_remote_modal if product.should_display_sessions_selector?
+    return helpers.data_remote_modal if product.should_display_sessions_selector? && !upcoming_learning_item?
 
     {}
   end
 
   def default_html_klasses
-    return 'w-full max-w-hello text-center justify-center upcoming-tag uppercase accent-tag' if upcoming_learning_item?
-
-    return 'btn btn-secondary w-full' if organization_manager? && free_product?
-
-    return 'open-modal btn btn-secondary w-full' if organization_manager? && organization_buy_mode?
+    if upcoming_learning_item?
+      return 'w-full max-w-hello text-center justify-center upcoming-tag uppercase accent-tag cursor-default'
+    end
 
     if product.should_display_sessions_selector? && (nil_user_or_customer? || user.admin?)
       return 'select-session-open btn btn-primary w-full'
@@ -117,14 +105,6 @@ class ProductCtaComponent < ViewComponent::Base
 
   def nil_user_or_customer?
     user.nil? || user.customer?
-  end
-
-  def organization_buy_mode?
-    user.organization.management_mode_buy?
-  end
-
-  def organization_manager?
-    user&.organization_manager?
   end
 
   def free_product?

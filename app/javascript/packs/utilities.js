@@ -14,5 +14,7 @@ const debounce = (func, wait) => {
   };
 };
 
-const loaderTemplate = () => '<div class="fa-3x text-center h-screen"> <i id="loader" class="fas fa-circle-notch fa-spin"></i></div>'
+
+const loaderTemplate = () => "<div class='bg-black opacity-75 animated fadeIn fixed inset-0 overflow-y-auto flex items-center justify-center md:inset-0 h-modal sm:h-full' style='background-color: rgba(0, 0, 0, 0.8); z-index: 9999;'><i class='fas fa-circle-notch fa-spin'></i></div>"
+
 export { classToggle, debounce, loaderTemplate };

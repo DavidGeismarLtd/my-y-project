@@ -6,16 +6,19 @@ class CartCtaComponent < ViewComponent::Base
     :learning_item,
     :current_cart_has_product,
     :extra_html_klasses,
-    :html_id
+    :html_id,
+    :user
   )
 
   def initialize(
     product:,
+    user:,
     learning_item:,
     current_cart_has_product:,
     extra_html_klasses: nil,
     html_id: nil
   )
+    self.user = user
     self.learning_item = learning_item
     self.current_cart_has_product = current_cart_has_product
     self.extra_html_klasses = extra_html_klasses
@@ -37,8 +40,8 @@ class CartCtaComponent < ViewComponent::Base
     add_to_cart_path(checkout: checkout_params)
   end
 
-  def should_render?
-    if upcoming_learning_item? || subscription_product? || free_product? || (product.should_display_sessions_selector? && !current_cart_has_product)
+  def render?
+    if user&.organization_manager? || upcoming_learning_item? || subscription_product? || free_product? || (product.should_display_sessions_selector? && !current_cart_has_product)
       return false
     end
 

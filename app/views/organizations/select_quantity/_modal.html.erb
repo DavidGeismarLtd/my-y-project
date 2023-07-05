@@ -3,8 +3,6 @@
       <%= hidden_field_tag "checkout[learning_item_global_id]", product.learning_item.to_global_id.to_s %>
         <!-- Modal content -->
         <div class="relative bg-white rounded-lg shadow dark:bg-gray-700 max-w-4xl">
-          <!-- Modal header -->
-          <%= render 'organizations/select_quantity/modal_header', with_close_button: %>
           <!-- Modal body -->
           <%= render 'organizations/select_quantity/modal_body', product: %>
           <!-- Modal footer -->

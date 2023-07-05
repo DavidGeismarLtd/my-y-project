@@ -29,12 +29,18 @@
     <%= render 'price_with_tax_details' %>
   </div>
 
-  <div class="text-color-gradient-bg">
-    <div class='mb-4'>
+  <div>
+    <div class='mb-4 text-color-gradient-bg'>
       <%= render product.arguments %>
     </div>
+
     <%= render 'acquisition_ctas', cart_has_product: cart_has_product %>
-    <a href='#' data-target-id="product-callback-modal" class="open-modal inline-block w-full text-center text-xl"><%= I18n.t('views.products.show.callback_cta') %></a>
+
+   
+    <%= component :organization_cta, product:, user: current_user%>
+    <div class='mt-2' >
+      <%= render 'request_details'  %>
+    </div>
     <%= render 'course_program_pdf' if product.course_program_pdf.attached? %>
   </div>
 </div>
