@@ -4,7 +4,7 @@
 class OrganizationForm
   # see https://guides.rubyonrails.org/active_model_basics.html#attribute-methods
   include ActiveModel::Model
-  attr_accessor :organization_owner
+  attr_accessor :organization_owner, :form_type
 
   OWNER_ATTRS = %i[
     email
@@ -19,7 +19,8 @@ class OrganizationForm
     learners_count
   ]
 
-  def initialize(params = {})
+  def initialize(params = {}, form_type = 'create_organization_owner')
+    self.form_type = form_type
     (OWNER_ATTRS + ORGANIZATION_ATTRS).each do |key|
       send("#{key}=", params[key])
     end
@@ -70,18 +71,22 @@ class OrganizationForm
   end
 
   def create_organization_owner
-    if organization_owner.password.present?
-      organization_owner.save!
-    else
-      organization_owner.skip_password_validation = true
-      organization_owner.invite!
-    end
+    create_or_invite_organization_owner
     create_organization_user
     # remove self referential
     self.organization_owner = organization_owner
     organization.update!(
       organization_owner_id: organization_owner.id
     )
+  end
+
+  def create_or_invite_organization_owner
+    if form_type == 'invite_organization_owner'
+      organization_owner.skip_password_validation = true
+      organization_owner.invite!
+    else
+      organization_owner.save!
+    end
   end
 
   def create_organization_user

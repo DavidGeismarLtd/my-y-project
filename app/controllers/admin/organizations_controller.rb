@@ -7,7 +7,7 @@ module Admin
     end
 
     def create
-      @organization_form = OrganizationForm.new(organization_form_params)
+      @organization_form = OrganizationForm.new(organization_form_params, 'invite_organization_owner')
       authorize_resource(@organization_form.organization)
       if @organization_form.save
         redirect_to(
@@ -23,11 +23,10 @@ module Admin
     def update
       if requested_resource.update(resource_params)
         if params[:organization][:collaborators_file]
-          if import_collaborators_job.save
-            async_import_collaborators_job
-          else
-            return failed_upload_redirect
-          end
+          return failed_upload_redirect unless import_collaborators_job.save
+
+          async_import_collaborators_job
+
         end
         redirect_to(
           [namespace, requested_resource],
