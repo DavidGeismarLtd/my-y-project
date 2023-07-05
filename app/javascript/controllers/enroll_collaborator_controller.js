@@ -16,6 +16,7 @@ export default class extends Controller {
   validate(event) {
     var formData = Object.fromEntries(new FormData(this.selectLearningItemsFormTarget).entries());
     let learningItemGlobalProductIds = formData['learning_item_global_product_ids[]']
+    debugger
     if (learningItemGlobalProductIds) {
       this.submitButtonTarget.classList.add('btn-active-primary')
       this.submitButtonTarget.classList.remove('btn-disabled')

@@ -28,7 +28,7 @@ RSpec.describe(
       find('td', text: 'David Geismar', match: :first).click
       # find()
       # expect(page).to have_content('Détails Apprenant')
-      # expect(page).to have_selector('#modal-container table', text: product.learning_item.yunoo_title, count: 1)
+      # expect(page).to have_selector('.modal table', text: product.learning_item.yunoo_title, count: 1)
     end
   end
 end

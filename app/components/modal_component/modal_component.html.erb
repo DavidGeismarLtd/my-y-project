@@ -1,7 +1,7 @@
-<div data-controller="modal">
+<div data-controller="modal" data-modal-remote-value="<%= !button? %>">
   <%= button %>  
 
-  <div data-action="click->modal#closeOutside keyup@window->modal#closeWithKeyboard" data-modal-target="modal" class="relative z-10 <%= 'hidden' if button? %>" aria-labelledby="modal-title" role="dialog" aria-modal="true" style="z-index: 9999">
+  <div data-action="click->modal#closeOutside keyup@window->modal#closeWithKeyboard" data-modal-target="modal" class="modal relative z-10 <%= 'hidden' if button? %>" aria-labelledby="modal-title" role="dialog" aria-modal="true" style="z-index: 9999">
     <!--
       Background backdrop, show/hide based on modal state.
 

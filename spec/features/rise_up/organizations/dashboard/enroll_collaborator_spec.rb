@@ -62,7 +62,7 @@ RSpec.describe(
         it 'enrolls a collaborator' do
           click_on 'Vos collaborateurs (1)'
           click_on 'Inscrire'
-          find('.cursor-pointer').click
+          find('.sessions-caret').click
           check 'learning_item_global_product_ids[]', match: :first
           click_on 'Valider'
           accept_confirm do

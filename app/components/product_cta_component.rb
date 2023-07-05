@@ -69,13 +69,15 @@ class ProductCtaComponent < ViewComponent::Base
   end
 
   def data_attributes
-    return helpers.data_remote_modal if product.should_display_sessions_selector?
+    return helpers.data_remote_modal if product.should_display_sessions_selector? && !upcoming_learning_item?
 
     {}
   end
 
   def default_html_klasses
-    return 'w-full max-w-hello text-center justify-center upcoming-tag uppercase accent-tag' if upcoming_learning_item?
+    if upcoming_learning_item?
+      return 'w-full max-w-hello text-center justify-center upcoming-tag uppercase accent-tag cursor-default'
+    end
 
     if product.should_display_sessions_selector? && (nil_user_or_customer? || user.admin?)
       return 'select-session-open btn btn-primary w-full'

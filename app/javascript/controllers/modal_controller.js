@@ -2,6 +2,9 @@ import { Controller } from '@hotwired/stimulus';
 
 export default class extends Controller {
   static targets = ["modal", "modalPanel"]
+  static values = {
+    remote: Boolean
+  }
 
 
   connect(){
@@ -23,7 +26,11 @@ export default class extends Controller {
   close(){
     // Unlock the scroll and restore previous scroll position
     this.unlockScroll();
-    this.modalTarget.classList.add("hidden")
+    if (this.remoteValue) {
+      this.element.classList.add("hidden")
+    } else {
+      this.modalTarget.classList.add("hidden")
+    }
   }
  
 
