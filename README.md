@@ -299,7 +299,7 @@ Add a human name
 ### creating a new demo<sub>account</sub>
 
 #### creating the account with the subdomain and the account owner email
-heroku run bundle exec rake accounts:create_account\["orangecyberdefense","davidgeismar+orangecyberdefense@yunoo.io","fr","EUR"\] -a yunoo-b2c-prod
+heroku run bundle exec rake accounts:create_account\["orangecyberdefense","davidgeismar+orangecyberdefense@yunoo.io","fr","EUR","three_sixty_learning","true"\] -a yunoo-b2c-prod
 
 - update to auto_sync true
 

@@ -51,11 +51,12 @@ namespace :accounts do
   end
 
   # bundle exec rake accounts:create_demo_account
-  task :create_demo_account, %i[subdomain account_owner_email default_locale lms_type enterprise_features] => [:environment] do |_task, args|
+  task :create_demo_account, %i[subdomain account_owner_email default_language_code default_currency_code lms_type enterprise_features] => [:environment] do |_task, args|
     DemoAccountCreationService.call(
       subdomain: args[:subdomain],
       account_owner_email: args[:account_owner_email],
-      default_locale: args[:default_language],
+      default_language_code: args[:default_language_code],
+      default_currency_code: args[:default_currency_code],
       lms_type: args[:lms_type],
       enterprise_features: args[:enterprise_features] == 'true'
     )
@@ -71,12 +72,12 @@ namespace :accounts do
     end
   end
 
-  task :create_account, %i[subdomain account_owner_email default_language currency lms_type enterprise_features] => [:environment] do |_task, args|
+  task :create_account, %i[subdomain account_owner_email default_language_code default_currency_code lms_type enterprise_features] => [:environment] do |_task, args|
     AccountCreationService.call(
       subdomain: args[:subdomain],
       account_owner_email: args[:account_owner_email],
-      default_language: args[:default_language],
-      account_currency: args[:currency],
+      default_language_code: args[:default_language_code],
+      default_currency_code: args[:default_currency_code],
       lms_type: args[:lms_type],
       enterprise_features: args[:enterprise_features] == 'true'
     )

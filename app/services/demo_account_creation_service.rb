@@ -11,45 +11,42 @@
   require Rails.root.join('spec', 'factories', "#{resource}.rb")
 end
 
-class DemoAccountCreationService < ApplicationService
-  attr_accessor :subdomain, :account_owner_email, :default_locale, :lms_type, :enterprise_features, :with_lms_sync
+# bundle exec rake accounts:create_account\["demo-sub","davidgeismar+demo-sub@yunoo.io","fr","EUR","three_sixty_learning","true"\]
+# Don't forget to add   config.hosts << "demo-suba.lvh.me" to development.rb
+class DemoAccountCreationService < AccountCreationService
+  attr_accessor :with_lms_sync
 
   include Rails.application.routes.url_helpers
-  def initialize(subdomain:, default_currency:, account_owner_email:, default_locale:, lms_type:, enterprise_features:,
-                 with_lms_sync: true)
-    self.subdomain = subdomain
-    self.account_owner_email = account_owner_email
-    self.default_locale = default_locale
-    self.default_currency = default_currency
-    self.lms_type = lms_type
-    self.enterprise_features = enterprise_features
-    self.with_lms_sync = with_lms_sync
+  def initialize(
+    subdomain:,
+    account_owner_email:,
+    default_language_code:,
+    default_currency_code:,
+    lms_type:,
+    enterprise_features:,
+    with_stripe_account: true,
+    with_lms_sync: true
+  )
+    super(
+      subdomain:,
+      account_owner_email:,
+      default_language_code:,
+      default_currency_code:,
+      lms_type:,
+      enterprise_features:,
+      with_stripe_account: true,
+    ) # this will pass param1 and param2 to the superclass's initializer
+    self.with_lms_sync = with_lms_sync # here we set the extra parameter in the ChildClass
   end
 
   def call
     ActiveRecord::Base.transaction do
-      @account = Account.new(
-        subdomain:,
-        domain: ENV.fetch('APP_DOMAIN', nil),
-        email: account_owner_email,
-        name: subdomain,
-        human_name: subdomain,
-        lms_type:
-      )
-      @account.save!
-      create_account_dependencies
-      add_enterprise_features if enterprise_features
+      super
       seed_account
     end
   end
 
-  private
-
-  def add_enterprise_features
-    enterprise_feature = AppOption.find_or_create_by(name: 'enterprise')
-
-    @account.app_options_subscriptions.create(app_option: enterprise_feature)
-  end
+  protected
 
   def create_account_dependencies
     account_owner = AccountOwner.new(
@@ -76,17 +73,15 @@ class DemoAccountCreationService < ApplicationService
     AccountsCurrency.create(
       currency: Currency.find_by(code: 'EUR'),
       account: @account,
-      is_default: true
+      default: true
     )
     AccountsLanguage.create(
-      language: Language.find_by(code: default_locale),
+      language: Language.find_by(code: default_language_code),
       account: @account,
       is_default: true
     )
     @account.create_app_style
-    @account.create_shop!(
-      currency: 'EUR'
-    )
+    @account.create_shop!
     @account.create_page_and_fields
     @account.update(status: 'deployed')
   end
@@ -131,7 +126,7 @@ class DemoAccountCreationService < ApplicationService
   end
 
   def create_faqs
-    Mobility.with_locale @account.default_locale do
+    Mobility.with_locale @account.default_language_code do
       FactoryBot.create_list(
         :frequently_asked_question,
         3,
@@ -142,7 +137,7 @@ class DemoAccountCreationService < ApplicationService
 
   def update_authors
     @account.authors.each do |author|
-      Mobility.with_locale @account.default_locale do
+      Mobility.with_locale @account.default_language_code do
         author.update(
           first_name: FFaker::Name.first_name,
           last_name: FFaker::Name.last_name,
@@ -154,7 +149,7 @@ class DemoAccountCreationService < ApplicationService
   end
 
   def create_testimonials
-    Mobility.with_locale @account.default_locale do
+    Mobility.with_locale @account.default_language_code do
       FactoryBot.create_list(
         :testimonial,
         3,
@@ -164,7 +159,7 @@ class DemoAccountCreationService < ApplicationService
   end
 
   def create_arguments
-    Mobility.with_locale @account.default_locale do
+    Mobility.with_locale @account.default_language_code do
       FactoryBot.create_list(
         :argument,
         3,
@@ -174,7 +169,7 @@ class DemoAccountCreationService < ApplicationService
   end
 
   def create_published_products
-    Mobility.with_locale @account.default_locale do
+    Mobility.with_locale @account.default_language_code do
       service = "Seed::#{lms_type.classify}::CreateProductsService".constantize
       service.call(account: @account)
     end

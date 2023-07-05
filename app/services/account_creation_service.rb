@@ -3,10 +3,10 @@ class AccountCreationService < ApplicationService
   attr_accessor(
     :subdomain,
     :account_owner_email,
-    :default_language,
+    :default_language_code,
     :lms_type,
     :enterprise_features,
-    :default_currency,
+    :default_currency_code,
     :with_stripe_account
   )
 
@@ -14,8 +14,8 @@ class AccountCreationService < ApplicationService
   def initialize(
     subdomain:,
     account_owner_email:,
-    default_language:,
-    default_currency:,
+    default_language_code:,
+    default_currency_code:,
     lms_type:,
     enterprise_features:,
     with_stripe_account: true
@@ -23,31 +23,35 @@ class AccountCreationService < ApplicationService
     self.with_stripe_account = with_stripe_account
     self.subdomain = subdomain
     self.account_owner_email = account_owner_email
-    self.default_language = default_language
-    self.default_currency = default_currency
+    self.default_language_code = default_language_code
+    self.default_currency_code = default_currency_code
     self.lms_type = lms_type
     self.enterprise_features = enterprise_features
   end
 
   def call
-    I18n.locale = default_language
+    I18n.locale = default_language_code
     ActiveRecord::Base.transaction do
-      @account = Account.new(
-        subdomain:,
-        domain: ENV.fetch('APP_DOMAIN', nil),
-        email: account_owner_email,
-        name: subdomain,
-        human_name: subdomain,
-        lms_type:
-      )
-
-      @account.save!
+      create_account
       create_account_dependencies
       add_enterprise_features if enterprise_features
     end
   end
 
-  private
+  protected
+
+  def create_account
+    @account = Account.new(
+      subdomain:,
+      domain: ENV.fetch('APP_DOMAIN', nil),
+      email: account_owner_email,
+      name: subdomain,
+      human_name: subdomain,
+      lms_type:
+    )
+
+    @account.save!
+  end
 
   def create_account_dependencies
     account_owner = AccountOwner.new(
@@ -61,12 +65,12 @@ class AccountCreationService < ApplicationService
       stripe_account_link: with_stripe_account ? stripe_account_link : nil
     )
     AccountsCurrency.create(
-      currency: Currency.find_by(code: default_currency),
+      currency: Currency.find_by(code: default_currency_code),
       default: true,
       account: @account
     )
     AccountsLanguage.create(
-      language: Language.find_by(code: default_language),
+      language: Language.find_by(code: default_language_code),
       account: @account,
       is_default: true
     )
