@@ -38,8 +38,6 @@ class ProductCtaComponent < ViewComponent::Base
   end
 
   def cta_text
-    return I18n.t('views.programs.upcoming_tag') if upcoming_learning_item?
-
     if product.should_display_sessions_selector? && (nil_user_or_customer? || user.admin?)
       return I18n.t('views.programs.show.session_selectable_cta')
     end
@@ -58,8 +56,6 @@ class ProductCtaComponent < ViewComponent::Base
   end
 
   def cta_link
-    return '#' if upcoming_learning_item?
-
     if product.should_display_sessions_selector?
       return sessions_modal_path(locale: I18n.locale, program_id: learning_item.id,
                                  product_id: product.id)
@@ -69,16 +65,12 @@ class ProductCtaComponent < ViewComponent::Base
   end
 
   def data_attributes
-    return helpers.data_remote_modal if product.should_display_sessions_selector? && !upcoming_learning_item?
+    return helpers.data_remote_modal if product.should_display_sessions_selector?
 
     {}
   end
 
   def default_html_klasses
-    if upcoming_learning_item?
-      return 'w-full max-w-hello text-center justify-center upcoming-tag uppercase accent-tag cursor-default'
-    end
-
     if product.should_display_sessions_selector? && (nil_user_or_customer? || user.admin?)
       return 'select-session-open btn btn-primary w-full'
     end
@@ -95,10 +87,6 @@ class ProductCtaComponent < ViewComponent::Base
     }
   end
 
-  def no_upcoming_session?
-    product&.program? && product.learning_item_global_id.nil?
-  end
-
   def subscription_product?
     product.stripe_checkout_mode_subscription?
   end
@@ -109,16 +97,5 @@ class ProductCtaComponent < ViewComponent::Base
 
   def free_product?
     product.stripe_checkout_mode_free?
-  end
-
-  def upcoming_learning_item?
-    return false if learning_item.nil?
-
-    case account.lms_type
-    when 'three_sixty_learning'
-      learning_item.sessionable? && product.available_sessions.empty?
-    else
-      false
-    end
   end
 end

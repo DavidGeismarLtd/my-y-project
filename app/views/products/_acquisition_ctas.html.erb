@@ -10,21 +10,26 @@
         class: 'btn btn-primary mb-4', target: '_blank'
       ) %>
 <% else %>
-  <%= component(
-    :cart_cta,
-    user: current_user,
-    product:,
-    learning_item: product.learning_item,
-    current_cart_has_product: cart_has_product,
-    extra_html_klasses: 'mb-4'
-  )%>
+  <% if product.registrable? %>
+    <%= component :organization_cta, product:, user: current_user%>
+    <%= component(
+      :cart_cta,
+      user: current_user,
+      product:,
+      learning_item: product.learning_item,
+      current_cart_has_product: cart_has_product,
+      extra_html_klasses: 'mb-4'
+    )%>
 
-  <%= component(
-    :product_cta,
-    product: product,
-    learning_item: product.learning_item,
-    user: current_user,
-    current_cart_has_product: cart_has_product,
-    extra_html_klasses: 'mb-4'
-  )%>
+    <%= component(
+      :product_cta,
+      product: product,
+      learning_item: product.learning_item,
+      user: current_user,
+      current_cart_has_product: cart_has_product,
+      extra_html_klasses: 'mb-4'
+    )%>
+  <% else %>
+    <%= component(:coming_soon_tag)%>
+  <% end %>
 <% end %>

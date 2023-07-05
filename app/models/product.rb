@@ -338,6 +338,21 @@ class Product < ApplicationRecord
     default_price_with_tax
   end
 
+  def registrable?
+    !unregistrable?
+  end
+
+  def unregistrable?
+    return true if learning_item.nil?
+
+    case account.lms_type
+    when 'three_sixty_learning'
+      learning_item.sessionable? && available_sessions.empty?
+    else
+      false
+    end
+  end
+
   private
 
   def reset_cache
