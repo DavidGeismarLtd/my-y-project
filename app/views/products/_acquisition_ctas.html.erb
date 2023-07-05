@@ -12,6 +12,7 @@
 <% else %>
   <%= component(
     :cart_cta,
+    user: current_user,
     product:,
     learning_item: product.learning_item,
     current_cart_has_product: cart_has_product,
