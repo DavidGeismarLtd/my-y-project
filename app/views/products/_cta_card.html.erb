@@ -45,7 +45,7 @@
       <% end %>
 
       <%= render "components/callback_modal", ticket: Ticket.new, product_id: product.id%>
-    <% end %>
+    <% end if false %>
 
     <%= render 'course_program_pdf' if product.course_program_pdf.attached? %>
   </div>
