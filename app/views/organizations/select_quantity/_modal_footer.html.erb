@@ -1,21 +1,21 @@
-   <div class="inline-block min-w-full py-4 align-middle px-15 px-7 md:px-5">
-      <% if product.stripe_checkout_mode_payment? %>
-        <%= submit_tag(
-              buy_cta_text(product),
-              class: 'w-full mb-2 py-2 btn btn-primary text-sm font-medium',
-              id: 'select-session-submit-buy-now'
-            ) %>
-      <% end %> 
-      <% if with_cancel_button %>
-        <%= link_to I18n.t('views.organizations.select_quantity.modal.cancel'), product_path(product), class: "w-full mb-2 py-2 btn bg-red-500 text-white text-sm font-medium" %>
-      <% end %>
-      <% if product.stripe_checkout_mode_payment? && with_add_to_cart %>
-        <%= submit_tag(
-              I18n.t('ctas.cart.add'),
-              class: 'w-full mb-2 py-2 btn btn-secondary text-sm font-medium',
-              id: 'select-session-submit-add-cart',
-              formaction: add_to_cart_path,
-              method: :get
-            ) %>
-      <% end %>    
-    </div>
+<div class="inline-block min-w-full py-4 align-middle px-15 px-7 md:px-5">
+  <% if product.stripe_checkout_mode_payment? %>
+    <%= submit_tag(
+      buy_cta_text(product),
+      class: 'w-full mb-2 py-2 btn btn-primary text-sm font-medium',
+      id: 'select-session-submit-buy-now'
+    ) %>
+  <% end %> 
+  <% if with_cancel_button %>
+    <%= link_to I18n.t('views.organizations.select_quantity.modal.cancel'), product_path(product), class: "w-full mb-2 py-2 btn bg-red-500 text-white text-sm font-medium" %>
+  <% end %>
+  <% if product.stripe_checkout_mode_payment? && with_add_to_cart %>
+    <%= submit_tag(
+      I18n.t('ctas.cart.add'),
+      class: 'w-full mb-2 py-2 btn btn-secondary text-sm font-medium',
+      id: 'select-session-submit-add-cart',
+      formaction: add_to_cart_path,
+      method: :get
+    ) %>
+  <% end %>    
+</div>

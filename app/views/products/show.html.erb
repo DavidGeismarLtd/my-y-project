@@ -95,12 +95,3 @@
    </div>
  </div>
 </div>
-
-
-<% if current_user&.organization_manager? %>
-  <%= render partial: 'components/select_quantity_modal',
-    locals: {
-      product: product,
-      program: product.three_sixty_learning_program
-    } %>
-<% end %>

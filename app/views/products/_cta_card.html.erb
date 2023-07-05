@@ -35,6 +35,9 @@
     </div>
 
     <%= render 'acquisition_ctas', cart_has_product: cart_has_product %>
+    <% if current_user&.organization_manager? %>
+      <%= component :organization_cta, product:, user: current_user%>
+    <% end %>
     
     <%= component :modal, title: I18n.t('views.callback_modal.title'), subtitle:  I18n.t('views.callback_modal.subtitle') do |c| %>
       <% c.with_button do %>
