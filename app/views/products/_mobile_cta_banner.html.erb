@@ -7,6 +7,7 @@
     <%= format_price(product, product.default_display_price_cents) %>
   </div>
   <div class='grow'>
+    <%= component :organization_cta, product:, user: current_user%>
     <%= component(
       :product_cta,
       product:,
