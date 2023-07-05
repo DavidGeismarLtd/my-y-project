@@ -18,4 +18,10 @@ export default class extends Controller {
       xhr.response
     );
   }
+
+  error(event){
+    const [data, status, xhr] = event.detail;
+    document.getElementById('spinner').remove()
+    alert("Something went wrong, please try again later")
+  }
 }
