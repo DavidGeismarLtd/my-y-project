@@ -66,7 +66,7 @@ module ThreeSixtyLearning
     # across all pages of the admin dashboard.
 
     def display_resource(path_session)
-      "#{I18n.t('activerecord.models.three_sixty_learning/path_session.one')} : #{path_session.lms_name} : #{path_session.start_date.strftime('%d/%m/%Y')} - #{path_session.end_date&.strftime('%d/%m/%Y')}"
+      "#{I18n.t('activerecord.models.three_sixty_learning/path_session.one')} : #{path_session.short_yunoo_title} - #{path_session.lms_id}"
     end
   end
 end
