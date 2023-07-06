@@ -66,19 +66,23 @@ module ProductHelper
     if product.stripe_checkout_mode_free?
       component :button_secondary, t('views.products.show.train_collaborators'), organization_path(user.organization)
     else
-      component :modal, wide: true, title: t('views.products.show.select_quantity.label') do |c|
-        c.with_button do
-          component :button_secondary, t('views.products.show.train_collaborators'), '#',
-                    data: { action: 'click->modal#open' }
-        end
-        render(
-          'organizations/select_quantity/modal',
-          product:,
-          with_add_to_cart: true,
-          with_cancel_button: false,
-          with_close_button: true
-        )
+      select_quantity_modal(product)
+    end
+  end
+
+  def select_quantity_modal(product)
+    component :modal, wide: false, title: t('views.products.show.select_quantity.label') do |c|
+      c.with_button do
+        component :button_secondary, t('views.products.show.train_collaborators'), '#',
+                  data: { action: 'click->modal#open' }
       end
+      render(
+        'organizations/select_quantity/modal',
+        product:,
+        with_add_to_cart: true,
+        with_cancel_button: false,
+        with_close_button: true
+      )
     end
   end
 
