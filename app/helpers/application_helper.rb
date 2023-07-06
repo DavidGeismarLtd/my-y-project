@@ -110,7 +110,7 @@ module ApplicationHelper
   def maglev_switch_locale_path(locale)
     return maglev_alt_link(locale) || request.path if rendering_maglev_page?
 
-    switch_locale_path(locale: language.code, current_path: request.path)
+    switch_locale_path(locale: I18n.locale.to_s, current_path: request.path)
   end
 
   # ViewComponent: syntaxic sugar

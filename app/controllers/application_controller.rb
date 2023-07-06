@@ -9,6 +9,7 @@ class ApplicationController < ActionController::Base
   include LocaleHandler
   include DomainIdentification
   include RedirectHelper
+  include MaglevSiteSupport
 
   around_action :global_request_logging
   before_action :reset_direct_checkout_session

@@ -67,7 +67,7 @@ Maglev.configure do |config|
   #   },
   #   {
   #     title: { en: 'Authentication', fr: 'Authentification' },
-  #     path: { en: 'sign-in', fr: 'fr/se-connecter' }
+  #     path: { en: 'sign_in', fr: 'fr/sign_in' }
   #   }
   # ]
 

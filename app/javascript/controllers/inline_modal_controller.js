@@ -1,5 +1,5 @@
 import { Controller } from '@hotwired/stimulus';
-import { toggle } from '../maglev/utils/transition'
+import { toggle } from './utils/transition'
 
 export default class extends Controller {
   static targets = ['backdrop', 'panel']

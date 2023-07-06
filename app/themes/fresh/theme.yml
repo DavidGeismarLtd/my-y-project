@@ -1,13 +1,14 @@
 # Please, do not change the id of the theme
 id: "fresh"
 name: "Fresh"
+description: "A theme based on the TailwindUI components"
 
 section_categories:
 - name: "navbars"
 - name: "contents"
+- name: "heroes"
+- name: "misc"
 - name: "footers"
-
-description: "A brief description of the theme"
 
 pages: []
 style_settings: []
