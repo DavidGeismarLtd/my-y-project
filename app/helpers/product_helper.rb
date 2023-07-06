@@ -10,6 +10,25 @@ module ProductHelper
     humanized_price
   end
 
+  def product_cta_text(product)
+    if product.should_display_sessions_selector?
+      I18n.t('views.programs.show.session_selectable_cta')
+    elsif product.stripe_checkout_mode_free?
+      I18n.t('views.products.show.free_subscribe_cta')
+    elsif product.stripe_checkout_mode_subscription?
+      I18n.t('views.products.show.subscribe_cta')
+    else
+      I18n.t('views.products.show.buy_now_cta')
+    end
+  end
+
+  def product_cta_link(product)
+    return unless product.should_display_sessions_selector?
+
+    sessions_modal_path(locale: I18n.locale, sessionable_id: product.learning_item.to_global_id,
+                        product_id: product.id)
+  end
+
   def price_format_for_subscription(product, humanized_price)
     %(
       #{humanized_price} /

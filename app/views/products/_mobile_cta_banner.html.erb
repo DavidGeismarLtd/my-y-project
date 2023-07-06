@@ -7,9 +7,10 @@
     <%= format_price(product, product.default_display_price_cents) %>
   </div>
   <div class='grow'>
+  <%# replace with acquisition ctas except no add to cart (only buy now) %>
     <% if product.registrable? %>
-      <%= component :organization_cta, product:, user: current_user%>
-      <%= component(
+      <%# component :organization_cta, product:, user: current_user%>
+      <%# component(
         :product_cta,
         product:,
         learning_item: product.learning_item,
@@ -19,7 +20,7 @@
         html_id: 'buy-cta-mobile'
       )%>
     <% else %>
-      <%= component(:coming_soon_tag)%>
+      <%# component(:coming_soon_tag)%>
     <% end %>
   </div>
 </div>

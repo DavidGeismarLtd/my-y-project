@@ -1,35 +1,103 @@
-<% if current_user&.customer? && current_user&.registration_granted_for_product(product) %>
-    <%= link_to(
-        I18n.t("views.products.show.access_course.cta_text"),
+<% if product.registrable? %>
+  <% if current_user&.organization_owner? %>
+    <% if product.stripe_checkout_mode_free? %>
+      <%= component :button_secondary, t('views.products.show.train_collaborators'), organization_path(current_user.organization) %>
+      <%# button should link_to organization dashboard %>
+    <% else %>
+      <%= component :modal, wide: true, title: t("views.products.show.select_quantity.label") do |c| %> 
+        <% c.with_button do %>
+          <%= component :button_secondary, t('views.products.show.train_collaborators'), '#',  data: { action: 'click->modal#open' } %>
+        <% end %>
+        <%= render(
+          "organizations/select_quantity/modal",
+          product:, 
+          with_add_to_cart: true, 
+          with_cancel_button: false,
+          with_close_button: true
+        ) %>
+      <% end %>
+    <% end %>
+  <% else %>
+    <% if current_user&.has_access_to_product?(product) %>
+      <%= component(
+        :button_primary, 
+        t("views.products.show.access_course.cta_text"),
         pedagogical_space_path(
           lms_learning_item_global_id: current_user&.registration_for_product(product)&.learning_item&.to_global_id&.to_s
         ),
-        data: {
-          confirm: I18n.t("views.products.show.access_course.confirm_redirection")
-        },
-        class: 'btn btn-primary mb-4', target: '_blank'
-      ) %>
-<% else %>
-  <% if product.registrable? %>
-    <%= component :organization_cta, product:, user: current_user%>
-    <%= component(
-      :cart_cta,
-      user: current_user,
-      product:,
-      learning_item: product.learning_item,
-      current_cart_has_product: cart_has_product,
-      extra_html_klasses: 'mb-4'
-    )%>
-
-    <%= component(
-      :product_cta,
-      product: product,
-      learning_item: product.learning_item,
-      user: current_user,
-      current_cart_has_product: cart_has_product,
-      extra_html_klasses: 'mb-4'
-    )%>
-  <% else %>
-    <%= component(:coming_soon_tag)%>
+        {
+          data:  {
+            confirm: I18n.t("views.products.show.access_course.confirm_redirection")
+          },
+          target: '_blank'
+        })
+      %>
+    <% elsif product.should_display_sessions_selector? %>
+      <% if cart_has_product %>
+          <%= component(
+            :button_tertiary, 
+            t('ctas.cart.access') , 
+            cart_path
+          )%>
+      <% else %>
+        <%= component(
+            :button_primary, 
+            t('views.programs.show.session_selectable_cta'), 
+            sessions_modal_path(locale: I18n.locale, program_id: product.learning_item.id, product_id: product.id),
+            { data: data_remote_modal, remote: true }
+          )%>
+        <% end %>
+    <% elsif product.stripe_checkout_mode_free? %>
+      <%= component(
+        :button_primary, 
+        t('views.products.show.free_subscribe_cta'),
+        direct_checkouts_path(
+          checkout:    {
+            product_id: product.id,
+            learning_item_global_id: product.learning_item_global_id
+          }
+        )
+      )%>
+    <% elsif product.stripe_checkout_mode_subscription? %>
+      <%= component(
+        :button_primary, 
+        t('views.products.show.subscribe_cta'),
+        direct_checkouts_path(
+          checkout:    {
+            product_id: product.id,
+            learning_item_global_id: product.learning_item_global_id
+          }
+        )
+      )%>
+    <% else %>
+        <% if cart_has_product %>
+          <%= component(
+            :button_tertiary, 
+            t('ctas.cart.access') , 
+            cart_path
+          )%>
+        <% else %>
+          <%= component(
+            :button_secondary,
+            t('ctas.cart.add'),
+            add_to_cart_path(
+              checkout:  {
+                product_id: product.id,
+                learning_item_global_id: product.learning_item_global_id
+              }
+            )
+          ) %>
+        <% end %>
+        <%= component(
+          :button_primary, 
+          t('views.products.show.buy_now_cta') , 
+          direct_checkouts_path(checkout:  {
+            product_id: product.id,
+            learning_item_global_id: product.learning_item_global_id
+          })
+        )%>
+    <% end %>
   <% end %>
+<% else %>
+  <%= component(:coming_soon_tag)%>
 <% end %>

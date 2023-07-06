@@ -105,8 +105,8 @@ module ApplicationHelper
 
   # ViewComponent: syntaxic sugar
   # Be Careful ! can't be use in a component within a component
-  def component(name, **args, &)
-    instance = "#{name.to_s.camelize}Component".constantize.new(**args)
+  def component(name, *args, **kwargs, &)
+    instance = "#{name.to_s.camelize}Component".constantize.new(*args, **kwargs)
     render(instance, &)
   end
 end

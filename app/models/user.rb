@@ -102,6 +102,10 @@ class User < ApplicationRecord
     end
   end
 
+  def has_access_to_product?(product)
+    customer? && registration_granted_for_product(product)
+  end
+
   def self.find_for_authentication(warden_conditions)
     account = Account.find_by(
       subdomain: warden_conditions[:subdomain],
