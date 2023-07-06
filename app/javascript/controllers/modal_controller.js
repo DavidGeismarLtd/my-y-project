@@ -18,7 +18,7 @@ export default class extends Controller {
     if (event) event.stopPropagation() & event.preventDefault()
 
     // Lock the scroll and save current scroll position
-    this.lockScroll()
+    // this.lockScroll()
     
     this.modalTarget.classList.remove("hidden")
   }

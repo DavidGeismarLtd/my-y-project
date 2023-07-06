@@ -7,19 +7,6 @@
     <%= format_price(product, product.default_display_price_cents) %>
   </div>
   <div class='grow'>
-    <% if product.registrable? %>
-      <%= component :organization_cta, product:, user: current_user%>
-      <%= component(
-        :product_cta,
-        product:,
-        learning_item: product.learning_item,
-        user: current_user,
-        current_cart_has_product: cart_has_product,
-        extra_html_klasses: 'm-4 text-xs p-2 w-full max-w-xxxs',
-        html_id: 'buy-cta-mobile'
-      )%>
-    <% else %>
-      <%= component(:coming_soon_tag)%>
-    <% end %>
+    <%= render 'product_ctas', cart_has_product: cart_has_product, mobile: true %>
   </div>
 </div>
