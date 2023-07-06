@@ -21,11 +21,15 @@ module ProductHelper
   def default_desktop_ctas(product, cart_has_product)
     if cart_has_product
       content_tag :div do
-        access_cart_cta + buy_now_cta(product)
+        content_tag(:div, class: 'mb-4') do
+          access_cart_cta
+        end + buy_now_cta(product)
       end
     else
       content_tag :div do
-        add_to_cart_cta(product) + buy_now_cta(product)
+        content_tag(:div, class: 'mb-4') do
+          add_to_cart_cta(product)
+        end + buy_now_cta(product)
       end
     end
   end
