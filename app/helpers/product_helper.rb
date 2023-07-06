@@ -1,6 +1,6 @@
 module ProductHelper
   include ActionView::Helpers::DateHelper
-  def product_registrable_ctas(product, cart_has_product)
+  def product_registrable_ctas(product, cart_has_product, mobile_banner = false)
     if current_user&.organization_owner?
       product_cta_for_organization_owner(current_user, product)
     elsif current_user&.has_access_to_product?(product)
@@ -11,13 +11,22 @@ module ProductHelper
       product_stripe_checkout_mode_free_cta(product)
     elsif product.stripe_checkout_mode_subscription?
       product_stripe_checkout_mode_subscription_cta(product)
-    else
-      if cart_has_product
-        access_cart_cta
-      else
-        add_to_cart_cta(product)
-      end
+    elsif mobile_banner
       buy_now_cta(product)
+    else
+      default_desktop_ctas(product, cart_has_product)
+    end
+  end
+
+  def default_desktop_ctas(product, cart_has_product)
+    if cart_has_product
+      content_tag :div do
+        access_cart_cta + buy_now_cta(product)
+      end
+    else
+      content_tag :div do
+        add_to_cart_cta(product) + buy_now_cta(product)
+      end
     end
   end
 
