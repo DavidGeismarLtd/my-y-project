@@ -160,7 +160,7 @@ class Registration < ApplicationRecord
 
   def remove_user_from_three_sixty_learning_session
     lms_client.remove_user_from_session(
-      session._id,
+      three_sixty_learning_session._id,
       ERB::Util.url_encode(user.email)
     )
   end

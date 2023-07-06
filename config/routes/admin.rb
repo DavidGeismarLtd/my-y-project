@@ -24,7 +24,6 @@ namespace :admin do
   end
   resources :skills
   resources :subscriptions, except: [:new, :create, :edit, :update]
-  resources :products_sessions, except: :index
   resources :languages, except: :index
   resources :products do
     get :export, on: :collection

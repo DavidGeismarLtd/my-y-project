@@ -27,10 +27,7 @@ module Admin
     # this will be used to set the records shown on the `index` action.
     #
     def scoped_resource
-      super.includes([
-                       :session,
-                       { session: :program }
-                     ]).order(created_at: :desc)
+      super.order(created_at: :desc)
     end
 
     # Override `resource_params` if you want to transform the submitted
