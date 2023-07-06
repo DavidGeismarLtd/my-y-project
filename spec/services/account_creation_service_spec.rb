@@ -6,8 +6,8 @@ RSpec.describe AccountCreationService do
       AccountCreationService.call(
         subdomain: 'test',
         account_owner_email: 'test@gmail.com',
-        default_language: 'en',
-        default_currency: 'EUR',
+        default_language_code: 'en',
+        default_currency_code: 'EUR',
         lms_type: 'three_sixty_learning',
         enterprise_features:,
         with_stripe_account: false
