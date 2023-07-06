@@ -1,3 +1,5 @@
+/* WARNING: NOT USED ANYMORE */
+
 const defaultTheme = require('tailwindcss/defaultTheme')
 
 module.exports = {

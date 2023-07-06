@@ -1,0 +1,11 @@
+.boxed {
+  @apply container mx-auto px-4
+}
+
+.md\:boxed {
+  @apply md:container md:mx-auto md:px-4
+}
+
+.bg-brand-100 {
+  background: #4437C8;
+}

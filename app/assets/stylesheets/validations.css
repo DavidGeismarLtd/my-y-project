@@ -1,0 +1,7 @@
+.has-error {
+  @apply border-red-500
+}
+
+.has-success {
+  @apply border-green-500
+}

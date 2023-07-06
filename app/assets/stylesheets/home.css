@@ -1,0 +1,73 @@
+.home-hero {
+  position: relative;
+}
+.home-hero::before {
+  content: "";
+  background-image: url('/assets/home-hero.jpg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  opacity: 0.5;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  position: absolute;
+  z-index: -1;
+}
+
+.card {
+  width: 311px;
+}
+.carousel-card {
+  height: 29rem;
+}
+
+.card-image {
+  height: 311px;
+}
+
+#editable-fields-save {
+  position: absolute;
+  z-index: 10;
+}
+
+.editor-icon {
+  position: absolute;
+  top: 0px;
+  right: 5px;
+  font-size: 35px;
+  color: green;
+  cursor: pointer;
+}
+
+.upload-img-icon {
+  position: absolute;
+  top: 0px;
+  right: 5px;
+  font-size: 35px;
+  color: green;
+  cursor: pointer;
+}
+
+*[data-editablekind] {
+  position: relative;
+  box-sizing: border-box;
+  border: 1px solid transparent ;
+}
+
+*[data-editablekind]:focus {
+  outline: none ;
+}
+
+*[data-editablekind]:hover {
+  border: 1px solid black ;
+}
+
+
+.cloudinary-fileupload {
+  position: absolute;
+  right: 0;
+  opacity: 0;
+  cursor: pointer;
+}

@@ -1,26 +1,7 @@
 <!DOCTYPE html>
 <html lang="<%= I18n.locale %>">
   <head>
-    <% if should_render_yunoo_gtm_script  %>
-      <!-- Yunoo Google Tag Manager -->
-      <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-      })(window,document,'script','dataLayer',"<%= current_tenant.yunoo_google_tag_manager_container_id %>");</script>
-      <!-- End Yunoo Google Tag Manager -->
-    <% end %>
-
-    <% if should_render_tenant_gtm_script %>
-      <!-- Merchant Google Tag Manager -->
-      <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-      })(window,document,'script','dataLayer',"<%= current_tenant.google_tag_manager_container_id %>");</script>
-      <!-- End Merchant Google Tag Manager -->
-    <% end %>
-
+    <%= render 'shared/google_tag_manager' %>
 
     <meta charset="UTF-8">
     <title><%= yield(:title).present? ?  yield(:title) : default_title %></title>
@@ -30,40 +11,33 @@
     <meta property="og:image" content="<%= yield(:og_image).present? ?  yield(:og_image) : default_image %>" />
     <meta property="og:type" content="<%= yield(:og_type).present? ?  yield(:og_type) : default_og_type %>">
     <meta property="og:locale" content="<%= I18n.locale %>">
+    
     <%= yield(:alternate_links) %>
+    
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
-      <link href="<%= current_tenant.app_style.font_href %>" rel="stylesheet">
-    <% if current_tenant.app_style.app_favicon&.attached? %>
-      <link rel="shortcut icon" href="<%= cloudinary_url(current_tenant.app_style.app_favicon.key, secure: true) %>" />
-    <% else %>
-      <%= favicon_link_tag 'favicon.svg' %>
-    <% end %>
+    
+    <link href="<%= current_tenant.app_style.font_href %>" rel="stylesheet">
+    
+    <%= render 'shared/favicon' %>
+    
+    <%= preload_link_tag "tailwind.css", as: 'style', "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "tailwind.css", as: 'style', "data-turbo-track": "reload" %>
     <%= stylesheet_pack_tag 'application' %>
     <%= javascript_pack_tag 'application' %>
+    
     <%= yield :head %>
+
     <script src="https://kit.fontawesome.com/d42c90e7ee.js" crossorigin="anonymous" async></script>
     <%= render 'shared/datalayer_actions' if should_render_datalayer_js && session[:datalayer_actions].present? %>
   </head>
 
   <body data-locale="<%= I18n.locale %>" data-env="<%= Rails.env %>">
-    <% if should_render_yunoo_gtm_script %>
-
-      <!-- Yunoo Google Tag Manager (noscript) -->
-      <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=<%= current_tenant.yunoo_google_tag_manager_container_id %>"
-      height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-      <!-- End Yunoo Google Tag Manager (noscript) -->
-    <% end %>
-
-    <% if should_render_tenant_gtm_script %>
-
-      <!-- tenant Google Tag Manager (noscript) -->
-      <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=<%= current_tenant.google_tag_manager_container_id %>"
-      height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-      <!-- End tanant Google Tag Manager (noscript) -->
-    <% end %>
+    <%= render 'shared/google_tag_manager_no_script' %>
     <%= render 'layouts/style_config' %>
+
     <div class='flex flex-col'>
       <%= render 'shared/demo_banner' if current_tenant.demo_status %>
       <%= render 'shared/header' %>

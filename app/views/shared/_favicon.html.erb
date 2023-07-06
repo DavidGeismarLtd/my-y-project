@@ -1,0 +1,5 @@
+<% if current_tenant.app_style.app_favicon&.attached? %>
+  <link rel="shortcut icon" href="<%= cloudinary_url(current_tenant.app_style.app_favicon.key, secure: true) %>" />
+<% else %>
+  <%= favicon_link_tag 'favicon.svg' %>
+<% end %>
