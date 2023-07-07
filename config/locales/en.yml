@@ -528,6 +528,7 @@ en:
         free: Free
         payment: One time payment
         subscription: Subscription
+        training_request: Training request
       publication_status: Publication Status
       publication_statuses:
         published: Published

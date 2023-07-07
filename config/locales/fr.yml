@@ -607,6 +607,7 @@ fr:
         payment: À la carte
         subscription: Abonnement
         free: Gratuit
+        training_request: Demande de formation
       publication_statuses:
         published: Publié
         draft: Brouillon

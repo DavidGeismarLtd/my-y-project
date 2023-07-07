@@ -364,6 +364,7 @@ it:
         payment: Alla carta
         subscription: Sottoscrizione
         free: Gratuito
+        training_request: Training request
       funding: Type de financement
       cpf_training_url: URL de la formation sur site CPF
       course_program_pdf: Programma di formazione (PDF)
