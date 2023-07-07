@@ -1,21 +1,27 @@
 module ProductHelper
   include ActionView::Helpers::DateHelper
   def product_registrable_ctas(product, cart_has_product, mobile_banner = false)
+    return product_cta_for_training_request(product) if product.acquisition_mode_training_request?
+
     if current_user&.organization_owner?
       product_cta_for_organization_owner(current_user, product)
     elsif current_user&.has_access_to_product?(product)
       current_user_has_access_to_product_cta(current_user, product)
     elsif product.should_display_sessions_selector?
       product_display_sessions_selector_cta(product, cart_has_product)
-    elsif product.stripe_checkout_mode_free?
-      product_stripe_checkout_mode_free_cta(product)
-    elsif product.stripe_checkout_mode_subscription?
-      product_stripe_checkout_mode_subscription_cta(product)
+    elsif product.acquisition_mode_free?
+      product_acquisition_mode_free_cta(product)
+    elsif product.acquisition_mode_subscription?
+      product_acquisition_mode_subscription_cta(product)
     elsif mobile_banner
       buy_now_cta(product)
     else
       default_desktop_ctas(product, cart_has_product)
     end
+  end
+
+  def product_cta_for_training_request(product)
+    render 'components/training_request_modal', ticket: Ticket.new, product_id: product.id
   end
 
   def default_desktop_ctas(product, cart_has_product)
@@ -67,7 +73,7 @@ module ProductHelper
   end
 
   def product_cta_for_organization_owner(user, product)
-    if product.stripe_checkout_mode_free?
+    if product.acquisition_mode_free?
       component :button_secondary, t('views.products.show.train_collaborators'), organization_path(user.organization)
     else
       select_quantity_modal(product)
@@ -123,7 +129,7 @@ module ProductHelper
     end
   end
 
-  def product_stripe_checkout_mode_free_cta(product)
+  def product_acquisition_mode_free_cta(product)
     component(
       :button_primary,
       t('views.products.show.free_subscribe_cta'),
@@ -136,7 +142,7 @@ module ProductHelper
     )
   end
 
-  def product_stripe_checkout_mode_subscription_cta(product)
+  def product_acquisition_mode_subscription_cta(product)
     component(
       :button_primary,
       t('views.products.show.subscribe_cta'),
@@ -150,11 +156,11 @@ module ProductHelper
   end
 
   def format_price(product, price_cents)
-    return I18n.t('views.products.show.price_free') if product.stripe_checkout_mode_free?
+    return I18n.t('views.products.show.price_free') if product.acquisition_mode_free?
 
     humanized_price = Money.from_cents(price_cents, current_currency.code).format
 
-    return price_format_for_subscription(product, humanized_price) if product.stripe_checkout_mode_subscription?
+    return price_format_for_subscription(product, humanized_price) if product.acquisition_mode_subscription?
 
     humanized_price
   end
@@ -167,8 +173,8 @@ module ProductHelper
   end
 
   def buy_cta_text(product)
-    return I18n.t('views.products.show.free_subscribe_cta') if product.stripe_checkout_mode_free?
-    return I18n.t('views.products.show.subscribe_cta') if product.stripe_checkout_mode_subscription?
+    return I18n.t('views.products.show.free_subscribe_cta') if product.acquisition_mode_free?
+    return I18n.t('views.products.show.subscribe_cta') if product.acquisition_mode_subscription?
 
     I18n.t('views.products.show.buy_now_cta')
   end

@@ -151,8 +151,8 @@ class ProductDashboard < Administrate::BaseDashboard
       export: false,
       scope: -> { Product.i18n.publication_status_published }
     ),
-    stripe_checkout_mode: ImprovedSelectField.with_options(
-      collection: Product.present_stripe_checkout_modes
+    acquisition_mode: ImprovedSelectField.with_options(
+      collection: Product.present_acquisition_modes
     ),
     meta_description: TextTranslatableField.with_options(searchable: false),
     headline: StringTranslatableField.with_options(searchable: false),
@@ -195,7 +195,7 @@ class ProductDashboard < Administrate::BaseDashboard
     yunoo_title
     order
     learning_item
-    stripe_checkout_mode
+    acquisition_mode
     stripe_payment_mode
     default_price_without_tax_cents
     default_price_with_tax_cents
@@ -246,7 +246,7 @@ class ProductDashboard < Administrate::BaseDashboard
     stripe_test_product_id
     stripe_live_price_id
     stripe_test_price_id
-    stripe_checkout_mode
+    acquisition_mode
     stripe_payment_mode
     price_recurring_interval
     default_price_without_tax_cents
@@ -273,7 +273,7 @@ class ProductDashboard < Administrate::BaseDashboard
     publication_status
     funding
     cpf_training_url
-    stripe_checkout_mode
+    acquisition_mode
     stripe_payment_mode
     default_price_without_tax_cents
     default_price_with_tax_cents

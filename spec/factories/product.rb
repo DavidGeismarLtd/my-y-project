@@ -77,7 +77,7 @@ FactoryBot.define do
     end
 
     trait :free do
-      stripe_checkout_mode { 'free' }
+      acquisition_mode { 'free' }
     end
 
     trait :with_moodle_course do

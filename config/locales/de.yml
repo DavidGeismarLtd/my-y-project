@@ -1066,6 +1066,17 @@ de:
       from: Von
       to: zu
     terms_and_conditions: Geschäftsbedingungen
+    training_request_modal:
+      title: eine Schulungsanfrage stellen
+      subtitle: Wir werden uns so schnell wie möglich bei Ihnen melden.
+      form:
+        info: Durch das Absenden dieses Formulars erklären Sie sich damit einverstanden, dass Ihre Daten von %{account_name} verwendet werden, um Sie zu kontaktieren und Ihnen unsere Schulungsangebote anzubieten.<br/> <a class='font-bold' href=%{privacy_policy_url}>Erfahren Sie mehr über die Verwaltung Ihrer Daten und Ihre Rechte.</a>
+        first_name: Vorname
+        last_name: Name
+        phone_number: Telefon
+        email: Email
+        message: Nachricht
+        submit: Bestätigen Sie
     callback_modal:
       title: Kontakt Formular
       subtitle: Wir werden uns so schnell wie möglich bei Ihnen melden.
@@ -1109,7 +1120,7 @@ de:
       upcoming_tag: Kommt bald
       index:
         filter_by_funding: Filtern Sie nach Art der Finanzierung
-        filter_by_stripe_checkout_mode: Nach Angeboten filtern
+        filter_by_acquisition_mode: Nach Angeboten filtern
         filter_by_language: Nach Sprache filtern
         filter_by_skill: Nach Fähigkeiten filtern
         filter_by_category: Filtern Sie nach Kategorie
@@ -1132,6 +1143,7 @@ de:
             subtitle: Wir haben noch keine Kurse im Angebot
             message: Kommen Sie bald wieder, um unsere Kurse zu entdecken...
       show:
+        register: Registrieren
         duration:
           content: Inhalt
         cpf_info:

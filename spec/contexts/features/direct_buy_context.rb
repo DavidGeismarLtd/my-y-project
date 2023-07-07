@@ -2,7 +2,7 @@ require 'rails_helper'
 RSpec.shared_context 'direct_buy_context', shared_context: :metadata do
   let(:stripe_price_id) { 'price_1M9QlxAR2BXLFdw0iCX3ubNU' }
   let(:stripe_product_id) { 'prod_MtDCZaKFGS4Erv' }
-  let(:stripe_checkout_mode) { 'payment' }
+  let(:acquisition_mode) { 'payment' }
   let(:price_recurring_interval) { 'month' }
   let(:sessions_selection_mode) { nil }
   let(:product) do
@@ -16,7 +16,7 @@ RSpec.shared_context 'direct_buy_context', shared_context: :metadata do
       yunoo_title: 'Formation 1',
       default_price_without_tax_cents: 2000,
       display_price_kind: 'price_without_tax',
-      stripe_checkout_mode:,
+      acquisition_mode:,
       price_recurring_interval:,
       learning_item:,
       account:

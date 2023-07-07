@@ -3,6 +3,7 @@
 # Table name: products
 #
 #  id                               :bigint           not null, primary key
+#  acquisition_mode                 :string           default("payment")
 #  cpf_training_url                 :string
 #  default_price_with_tax_cents     :integer          default(0)
 #  default_price_without_tax_cents  :integer          default(0)
@@ -18,7 +19,6 @@
 #  ranking_percentage               :integer
 #  sessions_selection_mode          :string
 #  slug                             :string
-#  stripe_checkout_mode             :string           default("payment")
 #  stripe_payment_mode              :string           default("test")
 #  stripe_product_description       :string
 #  stripe_product_name              :string

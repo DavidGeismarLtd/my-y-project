@@ -30,7 +30,7 @@ module Organizations
 
       def enough_credits_for_operation?
         products.each do |product|
-          next if product.stripe_checkout_mode_free?
+          next if product.acquisition_mode_free?
           return false unless organization.valid_credits_for(product).present?
         end
         true

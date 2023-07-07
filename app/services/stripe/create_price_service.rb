@@ -34,7 +34,7 @@ module Stripe
 
       stripe_params.merge!(currency_options_params) if account.multicurrency?
 
-      return stripe_params unless product.stripe_checkout_mode_subscription?
+      return stripe_params unless product.acquisition_mode_subscription?
 
       stripe_params.merge(subscription_stripe_price_params)
     end

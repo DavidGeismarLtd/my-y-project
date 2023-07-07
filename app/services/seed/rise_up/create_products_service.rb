@@ -13,19 +13,19 @@ module Seed
       def call
         [group, training_with_session_groups, training_without_session_groups].each do |learning_item|
           (Product.sessions_selection_modes.keys << nil).each do |sessions_selection_mode|
-            Product.stripe_checkout_modes.keys.each do |stripe_checkout_mode|
+            Product.acquisition_modes.keys.each do |acquisition_mode|
               puts '----------------------------------------------------------------------------'
-              puts generate_short_description(learning_item, sessions_selection_mode, stripe_checkout_mode)
+              puts generate_short_description(learning_item, sessions_selection_mode, acquisition_mode)
               puts '----------------------------------------------------------------------------'
               product = FactoryBot.build(
                 :product,
                 account:,
                 learning_item:,
                 sessions_selection_mode:,
-                stripe_checkout_mode:,
-                yunoo_title: generate_yunoo_title(learning_item, sessions_selection_mode, stripe_checkout_mode),
+                acquisition_mode:,
+                yunoo_title: generate_yunoo_title(learning_item, sessions_selection_mode, acquisition_mode),
                 short_description: generate_short_description(learning_item, sessions_selection_mode,
-                                                              stripe_checkout_mode),
+                                                              acquisition_mode),
                 publication_status: 'published',
                 stripe_live_product_id: nil,
                 stripe_test_product_id: nil,

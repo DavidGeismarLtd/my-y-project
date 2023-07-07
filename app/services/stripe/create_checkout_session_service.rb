@@ -101,9 +101,9 @@ module Stripe
     def stripe_checkout_session_params
       params = base_stripe_params
 
-      params.merge!(subscription_params) if stripe_checkout_mode == 'subscription'
+      params.merge!(subscription_params) if acquisition_mode == 'subscription'
 
-      params.merge!(payment_params) if stripe_checkout_mode == 'payment'
+      params.merge!(payment_params) if acquisition_mode == 'payment'
 
       params.merge!(stripe_invoicing_params) if stripe_invoicing_enabled?
 
@@ -116,7 +116,7 @@ module Stripe
       {
         billing_address_collection: 'required',
         line_items: stripe_line_items,
-        mode: stripe_checkout_mode,
+        mode: acquisition_mode,
         success_url: success_url_with_default,
         cancel_url: cancel_url_with_default,
         locale: I18n.locale.to_s,
@@ -136,7 +136,7 @@ module Stripe
     end
 
     def stripe_invoicing_enabled?
-      account.stripe_invoicing && stripe_checkout_mode == 'payment'
+      account.stripe_invoicing && acquisition_mode == 'payment'
     end
 
     def stripe_invoicing_params
@@ -168,9 +168,9 @@ module Stripe
       )
     end
 
-    def stripe_checkout_mode
-      product_modes = products.pluck(:stripe_checkout_mode)
-      @stripe_checkout_mode ||= product_modes.include?('subscription') ? 'subscription' : 'payment'
+    def acquisition_mode
+      product_modes = products.pluck(:acquisition_mode)
+      @acquisition_mode ||= product_modes.include?('subscription') ? 'subscription' : 'payment'
     end
 
     def stripe_customer_params

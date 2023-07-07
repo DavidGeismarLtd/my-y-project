@@ -8,7 +8,7 @@ RSpec.describe(
   signed_in_customer_context: true,
   rise_up_direct_buy_context: true
 ) do
-  let(:stripe_checkout_mode) { 'free' }
+  let(:acquisition_mode) { 'free' }
   context 'when learning item is a training' do
     let(:learning_item) { create(:rise_up_training, account:) }
     context 'When a signed in subscribing ot a free product' do

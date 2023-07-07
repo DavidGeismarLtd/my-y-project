@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_06_30_132335) do
+ActiveRecord::Schema[7.0].define(version: 2023_07_06_154500) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -555,7 +555,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_06_30_132335) do
     t.bigint "account_id"
     t.integer "default_price_with_tax_cents", default: 0
     t.integer "user_deactivation_period_in_days"
-    t.string "stripe_checkout_mode", default: "payment"
+    t.string "acquisition_mode", default: "payment"
     t.string "price_recurring_interval"
     t.string "stripe_live_product_id"
     t.string "stripe_live_price_id"

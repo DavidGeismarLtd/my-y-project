@@ -19,7 +19,7 @@
       <%= render(
         'organizations/rows/product/credit_count',
         credit_count:,
-        free: product.stripe_checkout_mode_free?
+        free: product.acquisition_mode_free?
       ) %>
     </td>
     <% unless form %>

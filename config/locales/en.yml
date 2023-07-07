@@ -262,6 +262,7 @@ en:
       kinds:
         cpf_request: CPF Request
         generic_request: Generic request
+        training_request: Training Request
       contact_kind: Contact kind
       contact_level: Contact level
       sent_at: Sent at
@@ -518,12 +519,12 @@ en:
         week: Weekly
         month: Monthly
         year: Yearly
-      stripe_checkout_mode: Checkout mode
+      acquisition_mode: Checkout mode
       stripe_payment_mode: Payment mode
       stripe_payment_modes:
         live: Live
         test: Test
-      stripe_checkout_modes:
+      acquisition_modes:
         free: Free
         payment: One time payment
         subscription: Subscription
@@ -1107,6 +1108,17 @@ en:
       from: From
       to: to
     terms_and_conditions: Terms and conditions
+    training_request_modal:
+      title: Submit your training request
+      subtitle: We will come back to you as soon as possible.
+      form:
+        info: By submitting this form, you agree that your data may be used by %{account_name} to contact you and offer you our training offers.<br/> <a class='font-bold' href=%{privacy_policy_url}>Learn more about management of your data and your rights.</a>
+        first_name: First name
+        last_name: Name
+        phone_number: Phone
+        email: Email
+        message: Message
+        submit: Confirm
     callback_modal:
       title: Contact form
       subtitle: We will come back to you as soon as possible.
@@ -1139,6 +1151,7 @@ en:
           subscription: Subscriptions
           free: Free Courses
       show:
+        register: Register
         duration:
           content: of content
         cpf_info:
@@ -1208,7 +1221,7 @@ en:
           subscription: Subscriptions deals
           free: Free courses
         filter_by_funding: Filter by funding type
-        filter_by_stripe_checkout_mode: Filter by offers
+        filter_by_acquisition_mode: Filter by offers
         filter_by_language: Filter by language
         filter_by_skill: Filter by skill
         filter_by_category: Filter by category

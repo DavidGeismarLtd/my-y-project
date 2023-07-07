@@ -26,7 +26,7 @@ class DirectCheckoutsController < ApplicationController
         return redirect_to product_path(current_product)
       end
 
-      return subscribe_user_to_free_product_and_redirect_to_thank_you_page if current_product.stripe_checkout_mode_free?
+      return subscribe_user_to_free_product_and_redirect_to_thank_you_page if current_product.acquisition_mode_free?
 
       update_session_and_redirect_to_stripe_checkout
     end
@@ -55,7 +55,7 @@ class DirectCheckoutsController < ApplicationController
   end
 
   def identify_user_path_params
-    { checkout_type: 'direct', checkout_mode: current_product.stripe_checkout_mode }
+    { checkout_type: 'direct', checkout_mode: current_product.acquisition_mode }
   end
 
   def subscribe_user_to_free_product_and_redirect_to_thank_you_page

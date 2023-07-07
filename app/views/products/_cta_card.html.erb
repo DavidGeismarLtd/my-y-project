@@ -35,9 +35,11 @@
     </div>
 
     <%= render 'product_ctas', cart_has_product: cart_has_product, mobile: false %>  
-    <div class='mt-2' >
-      <%= render 'request_details'  %>
-    </div>
+    <% if !product.acquisition_mode_training_request? %>
+      <div class='mt-2' >
+        <%= render 'request_details'  %>
+      </div>
+    <% end %>
     <%= render 'course_program_pdf' if product.course_program_pdf.attached? %>
   </div>
 </div>

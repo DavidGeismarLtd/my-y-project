@@ -19,10 +19,10 @@
       <%= @featured_category.description %>
     </div>
   <% end %>
-<% elsif params[:stripe_checkout_mode] %>
+<% elsif params[:acquisition_mode] %>
   <h1 class="text-4xl lg:text-5xl font-bold my-12 leading-none text-color-gradient-bg mt-0 mb-4">
     <%= I18n.t(
-          "views.products.index.featured_checkout_mode.#{params[:stripe_checkout_mode]}"
+          "views.products.index.featured_checkout_mode.#{params[:acquisition_mode]}"
         ) %>
   </h1>
 

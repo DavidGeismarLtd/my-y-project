@@ -22,7 +22,7 @@ module Stripe
     protected
 
     def stripe_price_params
-      return base_stripe_price_params unless product.stripe_checkout_mode_subscription?
+      return base_stripe_price_params unless product.acquisition_mode_subscription?
 
       base_stripe_price_params.merge(subscription_stripe_price_params)
     end

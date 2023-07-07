@@ -51,14 +51,14 @@ module ProductRepository
         .where(skills: { id: skill_id })
     }
 
-    scope :filter_by_stripe_checkout_modes, lambda { |stripe_checkout_modes|
+    scope :filter_by_acquisition_modes, lambda { |acquisition_modes|
       where(
-        stripe_checkout_mode: stripe_checkout_modes
+        acquisition_mode: acquisition_modes
       )
     }
 
-    scope :filter_by_stripe_checkout_mode, lambda { |stripe_checkout_mode|
-      where(stripe_checkout_mode:)
+    scope :filter_by_acquisition_mode, lambda { |acquisition_mode|
+      where(acquisition_mode:)
     }
 
     scope :filter_by_fundings, lambda { |fundings|
