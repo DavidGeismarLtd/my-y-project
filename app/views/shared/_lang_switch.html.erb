@@ -7,7 +7,7 @@
   </div>
   <div  data-reveal-target="item" class="bg-white hidden absolute flex flex-col bg-gray-100 w-full py-1" style='z-index: 100;'>
     <% current_tenant.languages.reject { |language| language.code == I18n.locale.to_s }.each do |language| %>
-      <%= link_to(switch_locale_path(locale: language.code, current_path: request.path), class: 'pl-3 ml-5 w-full hover:bg-primary hover:text-color-primary') do %>
+      <%= link_to(switch_locale_path(locale: language.code, current_path: request.path), class: 'pl-8 w-full hover:bg-primary hover:text-color-primary') do %>
         <%= language.code.upcase %>
       <% end %>
     <% end %>
