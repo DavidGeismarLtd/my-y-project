@@ -1,5 +1,32 @@
 ---
 de:
+  languages:
+    fr: 'Französisch'
+    en: 'Englisch'
+    de: 'Deutsch'
+    es: 'Spanisch'
+    it: 'Italienisch'
+    ru: 'Russisch'
+    pt: 'Portugiesisch'
+    nl: 'Niederländisch'
+    pl: 'Polnisch'
+    ja: 'Japanisch'
+    ko: 'Koreanisch'
+    tr: 'Türkisch'
+    zh-CN: 'Chinesisch (Vereinfacht)'
+    available_in: Verfügbar in
+    self_translated:
+      en: 'English'
+      fr: 'Français'
+      es: 'Español'
+      de: 'Deutsch'
+      it: 'Italiano'
+      pl: 'Polski'
+      ru: 'русский'
+      ja: '日本語'
+      zh: '中文'
+      ar: 'العربية'
+      pt: 'Português'
   direct_checkouts:
     already_subscribed:
       message: Sie haben sich bereits für diesen Kurs angemeldet. Um darauf zuzugreifen, klicken Sie auf „Auf den Kurs zugreifen“.
@@ -57,8 +84,6 @@ de:
   errors:
     messages:
       not_saved: Wir konnten Ihr Konto nicht registrieren
-  languages:
-    available_in: Verfügbar in
   stripe_account_created:
     success: Ihr Stripe-Konto wurde erfolgreich mit Yunoo verbunden!
   embedded_videos:

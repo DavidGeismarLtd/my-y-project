@@ -1,4 +1,31 @@
 en:
+  languages:
+    fr: 'French'
+    en: 'English'
+    de: 'German'
+    es: 'Spanish'
+    it: 'Italian'
+    ru: 'Russian'
+    pt: 'Portuguese'
+    nl: 'Dutch'
+    pl: 'Polish'
+    ja: 'Japanese'
+    ko: 'Korean'
+    tr: 'Turkish'
+    zh-CN: 'Chinese (Simplified)'
+    available_in: Available in
+    self_translated:
+      en: 'English'
+      fr: 'Français'
+      es: 'Español'
+      de: 'Deutsch'
+      it: 'Italiano'
+      pl: 'Polski'
+      ru: 'русский'
+      ja: '日本語'
+      zh: '中文'
+      ar: 'العربية'
+      pt: 'Português'
   learning_management_systems:
     moodle: Moodle
     three_sixty_learning: "360Learning"
@@ -68,8 +95,6 @@ en:
     missing_sessions_selection_mode: "Please select a value for Sessions Selection Mode"
     messages:
       not_saved: We were unable to register your account
-  languages:
-    available_in: Available in
   stripe_account_created:
     success: Your stripe account was successfully connected to Yunoo !
   embedded_videos:

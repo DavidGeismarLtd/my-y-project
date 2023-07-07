@@ -1,4 +1,31 @@
 fr:
+  languages:
+    fr: 'Français'
+    en: 'Anglais'
+    de: 'Allemand'
+    es: 'Espagnol'
+    it: 'Italien'
+    ru: 'Russe'
+    pt: 'Portugais'
+    nl: 'Néerlandais'
+    pl: 'Polonais'
+    ja: 'Japonais'
+    ko: 'Coréen'
+    tr: 'Turc'
+    zh-CN: 'Chinois (Simplifié)'
+    available_in: Disponible en
+    self_translated:
+      en: 'English'
+      fr: 'Français'
+      es: 'Español'
+      de: 'Deutsch'
+      it: 'Italiano'
+      pl: 'Polski'
+      ru: 'русский'
+      ja: '日本語'
+      zh: '中文'
+      ar: 'العربية'
+      pt: 'Português'
   learning_management_systems:
     moodle: Moodle
     three_sixty_learning: "360Learning"
@@ -63,9 +90,7 @@ fr:
     missing_sessions_selection_mode: "Veuillez sélectionner une valeur pour mode de sélection des sessions"
     unsufficient_credit_or_budget: Vous ne disposez pas de crédits ou budget suffisant pour réaliser cette opération.
     messages:
-      not_saved: Nous n'avons pas pu enregistrer votre compte
-  languages:
-    available_in: Disponible en
+      not_saved: Nous n'avons pas pu enregistrer votre compte 
   stripe_account_created:
     success: Votre compte stripe a été connecté à votre plateforme Yunoo avec succès.
   embedded_videos:

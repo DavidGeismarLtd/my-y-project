@@ -1,5 +1,32 @@
 ---
 pl:
+  languages:
+    fr: 'Francuski'
+    en: 'Angielski'
+    de: 'Niemiecki'
+    es: 'Hiszpański'
+    it: 'Włoski'
+    ru: 'Rosyjski'
+    pt: 'Portugalski'
+    nl: 'Holenderski'
+    pl: 'Polski'
+    ja: 'Japoński'
+    ko: 'Koreański'
+    tr: 'Turecki'
+    zh-CN: 'Chiński (uproszczony)'
+    available_in: Dostępne w
+    self_translated:
+      en: 'English'
+      fr: 'Français'
+      es: 'Español'
+      de: 'Deutsch'
+      it: 'Italiano'
+      pl: 'Polski'
+      ru: 'русский'
+      ja: '日本語'
+      zh: '中文'
+      ar: 'العربية'
+      pt: 'Português'
   direct_checkouts:
     already_subscribed:
       message: Zapisałeś się już na ten kurs. Aby uzyskać do niego dostęp, kliknij „Dostęp do kursu”.
@@ -56,8 +83,6 @@ pl:
   errors:
     messages:
       not_saved: Nie mogliśmy zarejestrować Twojego konta
-  languages:
-    available_in: Dostępne w
   stripe_account_created:
     success: Twoje konto stripe zostało pomyślnie połączone z Yunoo !
   embedded_videos:
