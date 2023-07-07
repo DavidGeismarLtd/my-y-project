@@ -702,6 +702,7 @@ de:
     categories: Kategorien
     admin:
       organizations: Organizations
+    site_currencies: Währung
     site_languages: Website-Sprache
     languages: Sprachen
     submenus:

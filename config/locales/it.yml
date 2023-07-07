@@ -708,6 +708,7 @@ it:
     categories: Categorie
     admin:
       organizations: Organizations
+    site_currencies: Valuta del sito web
     site_languages: Lingua del sito web
     languages: Le lingue
     submenus:

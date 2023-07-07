@@ -535,10 +535,10 @@ en:
       prerequisites: Prerequisites
       main_video: Main video (youtube or vimeo)
       price_cents: Price tax included (in cents)
-      default_price_without_tax_cents: Price without tax (in cents)
-      default_price_with_tax_cents: Price with tax (in cents)
-      default_price_with_tax: Price with tax
-      default_price_without_tax: Price withtout tax
+      default_price_without_tax_cents: Price without tax - in default currency (in cents)
+      default_price_with_tax_cents: Price with tax - in default currency (in cents)
+      default_price_with_tax: Price with tax - in default currency
+      default_price_without_tax: Price withtout tax - in default currency
       price_currency: Currency
       price_in_euros: Price
       headline: Headline
@@ -747,6 +747,7 @@ en:
     admin:
       organizations: Organizations
     organization_space: Dashboard
+    site_currencies: Website Currency
     site_languages: Website language
     languages: Languages
     submenus:

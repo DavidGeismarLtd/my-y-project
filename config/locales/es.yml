@@ -709,6 +709,7 @@ es:
     organization_space: área de la empresa
     admin:
       organizations: Organizations
+    site_currencies: Divisa del sitio web
     site_languages: Idioma del sitio web
     languages: Idiomas
     submenus:

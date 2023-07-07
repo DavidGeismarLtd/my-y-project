@@ -693,6 +693,7 @@ pl:
     categories: Kategorie
     admin:
       organizations: Organizations
+    site_currencies: Waluta strony
     site_languages: Język strony
     languages: Języki
     submenus:

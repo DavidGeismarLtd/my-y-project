@@ -617,9 +617,9 @@ fr:
       learning_item_type: Type objet LMS
       user_deactivation_period_in_days: Désactivation de l'utilisateur après n jours
       price: Prix (en unité)
-      default_price_without_tax: Prix HT (en unité)
-      default_price_with_tax_cents: Prix TTC (en centimes)
-      default_price_without_tax_cents: Prix HC (en centimes)
+      default_price_without_tax: Prix HT dans devise par défaut (en unité)
+      default_price_with_tax_cents: Prix TTC dans devise par défaut (en centimes)
+      default_price_without_tax_cents: Prix HT dans devise par défaut (en centimes)
       price_currency: Devise
       acquisition_mode: Modèle économique
       stripe_payment_mode: Mode Paiement
@@ -858,6 +858,7 @@ fr:
     admin:
       organizations: Organisations
     organization_space: Espace Entreprise
+    site_currencies: Devise du site
     site_languages: Langue du site
     submenus:
       funding:
