@@ -1,6 +1,19 @@
 ---
 de:
   languages:
+    fr: 'Französisch'
+    en: 'Englisch'
+    de: 'Deutsch'
+    es: 'Spanisch'
+    it: 'Italienisch'
+    ru: 'Russisch'
+    pt: 'Portugiesisch'
+    nl: 'Niederländisch'
+    pl: 'Polnisch'
+    ja: 'Japanisch'
+    ko: 'Koreanisch'
+    tr: 'Türkisch'
+    zh-CN: 'Chinesisch (Vereinfacht)'
     available_in: Verfügbar in
     self_translated:
       en: 'English'

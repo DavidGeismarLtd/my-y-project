@@ -2,17 +2,19 @@
 ---
 es:
   languages:
-    en: 'Inglés'
     fr: 'Francés'
-    es: 'Español'
+    en: 'Inglés'
     de: 'Alemán'
+    es: 'Español'
     it: 'Italiano'
-    pl: 'Polaco'
     ru: 'Ruso'
-    ja: 'Japonés'
-    zh: 'Chino'
-    ar: 'Árabe'
     pt: 'Portugués'
+    nl: 'Neerlandés'
+    pl: 'Polaco'
+    ja: 'Japonés'
+    ko: 'Coreano'
+    tr: 'Turco'
+    zh-CN: 'Chino (Simplificado)'
     available_in: Disponible en
     self_translated:
       en: 'English'

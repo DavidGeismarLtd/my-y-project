@@ -13,7 +13,7 @@
 #
 #  index_languages_on_code  (code) UNIQUE
 #  index_languages_on_slug  (slug) UNIQUE
-#
+
 class Language < ApplicationRecord
   # constants
   SUPPORTED = %w[fr en de es it pl]

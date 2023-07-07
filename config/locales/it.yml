@@ -1,6 +1,19 @@
 ---
 it:
   languages:
+    fr: 'Francese'
+    en: 'Inglese'
+    de: 'Tedesco'
+    es: 'Spagnolo'
+    it: 'Italiano'
+    ru: 'Russo'
+    pt: 'Portoghese'
+    nl: 'Olandese'
+    pl: 'Polacco'
+    ja: 'Giapponese'
+    ko: 'Coreano'
+    tr: 'Turco'
+    zh-CN: 'Cinese (Semplificato)'
     available_in: Disponibili in
     self_translated:
       en: 'English'

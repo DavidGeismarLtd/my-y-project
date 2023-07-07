@@ -1,16 +1,18 @@
 en:
   languages:
-    en: 'English'
     fr: 'French'
-    es: 'Spanish'
+    en: 'English'
     de: 'German'
+    es: 'Spanish'
     it: 'Italian'
-    pl: 'Polish'
     ru: 'Russian'
-    ja: 'Japanese'
-    zh: 'Chinese'
-    ar: 'Arabic'
     pt: 'Portuguese'
+    nl: 'Dutch'
+    pl: 'Polish'
+    ja: 'Japanese'
+    ko: 'Korean'
+    tr: 'Turkish'
+    zh-CN: 'Chinese (Simplified)'
     available_in: Available in
     self_translated:
       en: 'English'
