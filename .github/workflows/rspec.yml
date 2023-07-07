@@ -30,6 +30,7 @@ jobs:
           --health-retries 5
     env:
       app-dir: ./
+      REDIS_URL: redis://localhost:6379
       RAILS_ENV: test
       CLOUDINARY_URL: cloudinary://test_url
       DB_PORT: 5432
