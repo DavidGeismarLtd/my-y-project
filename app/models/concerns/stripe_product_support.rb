@@ -26,7 +26,7 @@ module StripeProductSupport
   def should_create_stripe_price?
     return false if Rails.env.test?
 
-    !stripe_checkout_mode_free? &&
+    !acquisition_mode_free? &&
       (stripe_test_price_id.nil? ||
           stripe_live_price_id.nil? ||
           any_price_attributes_changed?
@@ -48,7 +48,7 @@ module StripeProductSupport
     saved_change_to_default_price_without_tax_cents ||
       saved_change_to_default_price_with_tax_cents? ||
       saved_change_to_price_recurring_interval? ||
-      saved_change_to_stripe_checkout_mode? ||
+      saved_change_to_acquisition_mode? ||
       saved_change_to_price_cents_currencies?
   end
 

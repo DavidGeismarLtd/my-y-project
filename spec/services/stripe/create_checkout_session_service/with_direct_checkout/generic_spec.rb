@@ -2,7 +2,7 @@ require_relative '../shared_context'
 RSpec.describe Stripe::CreateCheckoutSessionService do
   include_context 'stripe_create_checkout_session_service_context'
   let(:checkout_type) { 'direct' }
-  let(:stripe_checkout_mode) { 'payment' }
+  let(:acquisition_mode) { 'payment' }
   let(:price_recurring_interval) { nil }
 
   it 'calls Stripe::Checkout::Session#create with the correct line items' do

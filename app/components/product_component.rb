@@ -36,7 +36,7 @@ class ProductComponent < ViewComponent::Base
   end
 
   def price
-    return product.default_price_without_tax_cents unless product.stripe_checkout_mode_free?
+    return product.default_price_without_tax_cents unless product.acquisition_mode_free?
 
     0
   end

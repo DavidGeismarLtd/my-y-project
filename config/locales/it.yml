@@ -360,7 +360,7 @@ it:
     product:
       default_price_with_tax_cents: Prezzo con tasse (in centesimi)
       default_price_without_tax_cents: Prezzo senza tasse (in centesimi)
-      stripe_checkout_modes:
+      acquisition_modes:
         payment: Alla carta
         subscription: Sottoscrizione
         free: Gratuito
@@ -1071,6 +1071,17 @@ it:
       from: A partire dal
       to: a
     terms_and_conditions: Termini e Condizioni
+    training_request_modal:
+      title: inviare una richiesta di formazione
+      subtitle: Torneremo da te il prima possibile.
+      form:
+        info: Inviando questo modulo, accetti che i tuoi dati vengano utilizzati da %{account_name} per contattarti e offrirti le nostre offerte di formazione.<br/> <a class='font-bold' href=%{privacy_policy_url}>Ulteriori informazioni sulla gestione dei tuoi dati e dei tuoi diritti.</a>
+        first_name: Nome
+        last_name: Nome
+        phone_number: Telefono/Cellulare
+        email: E-mail
+        message: Messaggio
+        submit: Confermare
     callback_modal:
       title: Modulo di Contatto
       subtitle: Torneremo da te il prima possibile.
@@ -1115,7 +1126,7 @@ it:
           subscription: Offerte di abbonamenti
           free: Corsi gratuiti
         filter_by_funding: Filtra per tipo di finanziamento
-        filter_by_stripe_checkout_mode: filtra per offerte
+        filter_by_acquisition_mode: filtra per offerte
         filter_by_language: Filtra per lingua
         filter_by_skill: Filtra per abilità
         filter_by_category: Filtra per categoria
@@ -1132,6 +1143,7 @@ it:
             subtitle: Non abbiamo ancora nessun corso disponibile
             message: Torna presto a scoprire i nostri corsi...
       show:
+        register: Registrati
         duration:
           content: di contenuti
         cpf_info:

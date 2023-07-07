@@ -34,11 +34,11 @@ RSpec.describe DirectCheckoutsController, type: :request do
       sessions_selection_mode: 'automatic_next_earliest_future_start_date',
       learning_item: program,
       account:,
-      stripe_checkout_mode:
+      acquisition_mode:
     )
   end
 
-  let(:stripe_checkout_mode) { 'payment' }
+  let(:acquisition_mode) { 'payment' }
   let(:session_has_available_seats) { true }
   before do
     allow(SessionHasAvailableSeatsService).to receive(:call).and_return(session_has_available_seats)
@@ -127,7 +127,7 @@ RSpec.describe DirectCheckoutsController, type: :request do
     end
 
     context 'with a free product' do
-      let(:stripe_checkout_mode) { 'free' }
+      let(:acquisition_mode) { 'free' }
       it 'redirects to the thank you page' do
         expect(response).to redirect_to(thank_you_path(free_product_id: product.id))
       end

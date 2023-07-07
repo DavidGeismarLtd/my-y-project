@@ -7,15 +7,15 @@ module OrganizationHelper
 
   def popover_collaborator_list(session)
     collaborators = organization.collaborator_registrations_for(session)
-    if collaborators.present?
-      collaborators.map do |registration|
-        "<li style='color: white'>#{registration.user.full_name} - #{registration.user.email}</li>"
-      end.join(', ')
-    end
+    return unless collaborators.present?
+
+    collaborators.map do |registration|
+      "<li style='color: white'>#{registration.user.full_name} - #{registration.user.email}</li>"
+    end.join(', ')
   end
 
   def credit_budget_info_on_product(organization, product)
-    return nil if product.stripe_checkout_mode_free?
+    return nil if product.acquisition_mode_free?
 
     valid_credit_for_product_count = organization.valid_credits_for(product).count
 

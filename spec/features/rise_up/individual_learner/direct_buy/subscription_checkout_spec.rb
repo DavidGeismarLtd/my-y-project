@@ -12,7 +12,7 @@ RSpec.describe(
   context 'subscription product' do
     let(:stripe_price_id) { 'price_1M9Qm0AR2BXLFdw0utlCUVyt' }
     let(:stripe_product_id) { 'prod_MtDCFHQ22jG2mV' }
-    let(:stripe_checkout_mode) { 'subscription' }
+    let(:acquisition_mode) { 'subscription' }
     context 'when learning item is a training' do
       let(:learning_item) { create(:rise_up_training, :with_future_start_date_session_groups, account:) }
       context 'When a signed in user is buying a product' do

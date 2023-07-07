@@ -145,7 +145,7 @@ export default class extends Controller {
   }
 
   handleCheckoutTypeUI(){
-    this.checkoutTypeSelector = document.getElementById('product_stripe_checkout_mode')
+    this.checkoutTypeSelector = document.getElementById('product_acquisition_mode')
     this.handleDisplayFieldsCheckoutType()
     this.checkoutTypeSelector.selectize.on('change', () => this.handleDisplayFieldsCheckoutType());
   }

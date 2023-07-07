@@ -53,7 +53,7 @@ RSpec.describe 'products/_product_ctas.html.erb', type: :view do
 
       context 'when product is free' do
         before do
-          product.stripe_checkout_mode = 'free'
+          product.acquisition_mode = 'free'
           render partial: 'products/product_ctas', locals: { product:, cart_has_product: false }
         end
 
@@ -64,7 +64,7 @@ RSpec.describe 'products/_product_ctas.html.erb', type: :view do
 
       context 'when product is subscription' do
         before do
-          product.stripe_checkout_mode = 'subscription'
+          product.acquisition_mode = 'subscription'
           render partial: 'products/product_ctas', locals: { product:, cart_has_product: false }
         end
 

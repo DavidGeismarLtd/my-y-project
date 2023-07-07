@@ -20,7 +20,7 @@ module Organizations
     end
 
     def call
-      return {} if product.stripe_checkout_mode_free?
+      return {} if product.acquisition_mode_free?
 
       if organization.training_budget_total_cents >= product.default_price_without_tax_cents
         return {

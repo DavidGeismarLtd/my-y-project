@@ -15,9 +15,9 @@
           <% end %>
         <% end %>
         <% if current_tenant.active_checkout_types_filter %>
-          <% Product.stripe_checkout_modes.each do |checkout_mode| %>
-            <% if Product.i18n.publication_status_published.where(stripe_checkout_mode: checkout_mode.first).present? %>
-              <%= link_to products_path(stripe_checkout_mode: checkout_mode.first), class: 'uppercase text-sm hover:font-bold active:bg-primary active:text-color-primary cursor-pointer border-gray-200 border-b px-6 py-2 uppercase' do %>
+          <% Product.acquisition_modes.each do |checkout_mode| %>
+            <% if Product.i18n.publication_status_published.where(acquisition_mode: checkout_mode.first).present? %>
+              <%= link_to products_path(acquisition_mode: checkout_mode.first), class: 'uppercase text-sm hover:font-bold active:bg-primary active:text-color-primary cursor-pointer border-gray-200 border-b px-6 py-2 uppercase' do %>
                 <%= I18n.t("menu.submenus.checkout_mode.#{checkout_mode.first}") %>
               <% end %>
             <% end %>

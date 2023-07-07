@@ -9,7 +9,7 @@ RSpec.describe(
   signed_in_customer_context: true,
   three_sixty_learning_direct_buy_context: true
 ) do
-  let(:stripe_checkout_mode) { 'free' }
+  let(:acquisition_mode) { 'free' }
   context '- when learning item is a program' do
     let(:sessions_selection_mode) { 'automatic_earliest_start_date_with_future_end_date' }
     let(:learning_item) { create(:three_sixty_learning_program, :with_future_start_date_sessions, account:) }

@@ -8,7 +8,7 @@ RSpec.describe(
   signed_in_customer_context: true,
   moodle_direct_buy_context: true
 ) do
-  let(:stripe_checkout_mode) { 'free' }
+  let(:acquisition_mode) { 'free' }
   context 'when learning item is a moodle course' do
     let(:learning_item) { create(:moodle_course, account:) }
     context 'When a signed in user is subscribing to a free product' do

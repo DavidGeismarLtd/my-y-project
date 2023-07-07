@@ -2,7 +2,7 @@ require_relative '../shared_context'
 RSpec.describe Stripe::CreateCheckoutSessionService do
   include_context 'stripe_create_checkout_session_service_context'
   let(:checkout_type) { 'cart' }
-  let(:stripe_checkout_mode) { 'subscription' }
+  let(:acquisition_mode) { 'subscription' }
   let(:price_recurring_interval) { 'month' }
   context 'subscription' do
     it 'calls Stripe::Checkout::Session#create with mode subscription' do

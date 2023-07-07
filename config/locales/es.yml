@@ -364,7 +364,7 @@ es:
       course_program_pdf: Programa de formación (PDF)
       prerequisites: Requisitos previos
       main_video: Vídeo principal (youtube o vimeo)
-      stripe_checkout_modes:
+      acquisition_modes:
         free: gratis
         payment: A la carta
         subscription: Suscripción
@@ -1069,6 +1069,17 @@ es:
       from: Desde
       to: a
     terms_and_conditions: Términos y condiciones
+    training_request_modal:
+      title: enviar una solicitud de formación
+      subtitle: Nos pondremos en contacto contigo lo antes posible.
+      form:
+        info: Al enviar este formulario, acepta que %{account_name} utilizará sus datos para contactarlo y ofrecerle nuestras ofertas de capacitación.<br/> <a class='font-bold' href=%{privacy_policy_url}>Obtenga más información sobre la administración de sus datos y su derechos.</a>
+        first_name: Nombre de pila
+        last_name: Nombre
+        phone_number: Teléfono
+        email: Correo electrónico
+        message: Mensaje
+        submit: Confirmar
     callback_modal:
       title: Formulario de contacto
       subtitle: Nos pondremos en contacto contigo lo antes posible.
@@ -1107,7 +1118,7 @@ es:
       upcoming_tag: Próximamente
       index:
         filter_by_funding: Filtrar por financiación
-        filter_by_stripe_checkout_mode: filtrar por ofertas
+        filter_by_acquisition_mode: filtrar por ofertas
         filter_by_language: Filtrar por idioma
         filter_by_skill: Filtrar por habilidad
         filter_by_category: Filtrar por categoría
@@ -1130,6 +1141,7 @@ es:
             subtitle: Aún no tenemos ningún curso disponible
             message: Vuelve pronto para descubrir nuestros cursos ...
       show:
+        register: Registro
         duration:
           content: de contenido
         cpf_info:

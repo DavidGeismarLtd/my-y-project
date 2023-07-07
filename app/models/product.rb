@@ -3,6 +3,7 @@
 # Table name: products
 #
 #  id                               :bigint           not null, primary key
+#  acquisition_mode                 :string           default("payment")
 #  cpf_training_url                 :string
 #  default_price_with_tax_cents     :integer          default(0)
 #  default_price_without_tax_cents  :integer          default(0)
@@ -18,7 +19,6 @@
 #  ranking_percentage               :integer
 #  sessions_selection_mode          :string
 #  slug                             :string
-#  stripe_checkout_mode             :string           default("payment")
 #  stripe_payment_mode              :string           default("test")
 #  stripe_product_description       :string
 #  stripe_product_name              :string
@@ -69,7 +69,7 @@ class Product < ApplicationRecord
     :funding,
     :sessions_selection_mode,
     :display_price_kind,
-    :stripe_checkout_mode,
+    :acquisition_mode,
     :price_recurring_interval,
     :stripe_payment_mode,
     :publication_status
@@ -129,8 +129,8 @@ class Product < ApplicationRecord
   belongs_to :author, optional: true
   has_many :recommendable_products_recommended_products, foreign_key: :recommendable_product_id
   has_many :recommended_products, through: :recommendable_products_recommended_products
-  enum stripe_checkout_mode: { payment: 'payment', subscription: 'subscription', free: 'free' },
-       _prefix: :stripe_checkout_mode
+  enum acquisition_mode: { payment: 'payment', subscription: 'subscription', free: 'free', training_request: 'training_request' },
+       _prefix: :acquisition_mode
   enum display_price_kind: { price_without_tax: 'price_without_tax', price_with_tax: 'price_with_tax' },
        _prefix: :display_price_kind
   enum price_recurring_interval: { day: 'day', week: 'week', month: 'month', year: 'year' },
@@ -260,7 +260,7 @@ class Product < ApplicationRecord
   end
 
   def purchasable?
-    %w[payment subscription].include?(stripe_checkout_mode)
+    %w[payment subscription].include?(acquisition_mode)
   end
 
   def session_selection_mode_applicable?
@@ -284,7 +284,7 @@ class Product < ApplicationRecord
   def self.sum_price_without_tax(products)
     products.reduce(0) do |total, product|
       product_cost = 0
-      product_cost = product.default_price_without_tax_cents unless product.stripe_checkout_mode_free?
+      product_cost = product.default_price_without_tax_cents unless product.acquisition_mode_free?
       total + product_cost
     end
   end
@@ -343,6 +343,8 @@ class Product < ApplicationRecord
   end
 
   def unregistrable?
+    return false if acquisition_mode_training_request?
+
     return true if learning_item.nil?
 
     case account.lms_type

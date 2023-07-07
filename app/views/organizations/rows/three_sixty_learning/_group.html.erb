@@ -16,7 +16,7 @@
     </div>
   </td>
   <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-    <%= render 'organizations/rows/product/credit_count', credit_count: credit_count, free: product.stripe_checkout_mode_free? %>
+    <%= render 'organizations/rows/product/credit_count', credit_count: credit_count, free: product.acquisition_mode_free? %>
   </td>
   <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
     <%= render 'organizations/rows/product/skills', product: product %>

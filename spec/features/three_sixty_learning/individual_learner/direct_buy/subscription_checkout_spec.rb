@@ -11,7 +11,7 @@ RSpec.describe(
   context 'subscription product' do
     let(:stripe_price_id) { 'price_1M9Qm0AR2BXLFdw0utlCUVyt' }
     let(:stripe_product_id) { 'prod_MtDCFHQ22jG2mV' }
-    let(:stripe_checkout_mode) { 'subscription' }
+    let(:acquisition_mode) { 'subscription' }
     context 'when learning item is a program' do
       let(:sessions_selection_mode) { 'automatic_earliest_start_date_with_future_end_date' }
       let(:learning_item) { create(:three_sixty_learning_program, :with_future_start_date_sessions, account:) }

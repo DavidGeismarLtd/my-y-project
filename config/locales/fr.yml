@@ -322,6 +322,7 @@ fr:
       kinds:
         cpf_request: Demande CPF
         generic_request: Demande Générale
+        training_request: Demande de formation
       contact_kind: Situation
       contact_level: Niveau actuel
       sent_at: Envoyé le
@@ -586,7 +587,7 @@ fr:
       default_price_with_tax_cents: Prix TTC (en centimes)
       default_price_without_tax_cents: Prix HC (en centimes)
       price_currency: Devise
-      stripe_checkout_mode: Modèle économique
+      acquisition_mode: Modèle économique
       stripe_payment_mode: Mode Paiement
       stripe_payment_modes:
         live: production
@@ -602,7 +603,7 @@ fr:
         week: Semaine
         month: Mois
         year: Annuel
-      stripe_checkout_modes:
+      acquisition_modes:
         payment: À la carte
         subscription: Abonnement
         free: Gratuit
@@ -1259,6 +1260,17 @@ fr:
       from: Du
       to: au
     terms_and_conditions: Conditions Générales
+    training_request_modal:
+      title: Faire une demande de formation
+      subtitle: Nous vous recontacterons au plus vite
+      form:
+        info: En soumettant ce formulaire, vous acceptez que vos données soient utilisées par %{account_name} pour afin de vous contacter et de vous proposer nos offres de formation.<br/> <a class='font-bold' href=%{privacy_policy_url}>En savoir plus sur la gestion de vos données et vos droits.</a>
+        first_name: Prénom
+        last_name: Nom
+        phone_number: Téléphone
+        email: Email
+        message: Message
+        submit: Envoyer
     callback_modal:
       title: Formulaire de contact
       subtitle: Nous vous recontacterons au plus vite
@@ -1292,7 +1304,7 @@ fr:
           free: Gratuit
       index:
         filter_by_funding: Filtrer par type de financement
-        filter_by_stripe_checkout_mode: Filtrer par offres
+        filter_by_acquisition_mode: Filtrer par offres
         filter_by_language: 'Filtrer par langues'
         filter_by_skill: 'Filtrer par compétences'
         filter_by_category: Filter par catégories
@@ -1314,6 +1326,7 @@ fr:
             subtitle: Il n'y a pas encore de formations disponibles
             message: Revenez nous voir plus tard pour découvrir les formations proposées.
       show:
+        register: S'inscrire
         duration:
           content: de contenu
         cpf_info:

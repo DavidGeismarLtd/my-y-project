@@ -6,7 +6,7 @@ module PublishableSupport
     enum publication_status: { published: 'published', draft: 'draft' },
          _prefix: :publication_status
     # TO uncomment after migration
-    validates :price_recurring_interval, presence: true, if: -> { stripe_checkout_mode == 'subscription' }
+    validates :price_recurring_interval, presence: true, if: -> { acquisition_mode == 'subscription' }
     # TODO: is this validation working ? as publication status is translated !???
     validates :publication_status, inclusion: { in: publication_statuses.keys }
     translates :publication_status, type: :string

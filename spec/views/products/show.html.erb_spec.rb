@@ -17,7 +17,7 @@ describe 'products/show.html.erb' do
   let(:product) do
     create(
       :product,
-      stripe_checkout_mode:,
+      acquisition_mode:,
       sessions_selection_mode:,
       default_price_without_tax_cents: '12000',
       price_recurring_interval: 'month',
@@ -37,7 +37,7 @@ describe 'products/show.html.erb' do
   context '360Learning' do
     let(:lms_type) { 'three_sixty_learning' }
     context '- One Time payment' do
-      let(:stripe_checkout_mode) { 'payment' }
+      let(:acquisition_mode) { 'payment' }
       context '- when learning_item is a program' do
         let(:learning_item) do
           create(
@@ -90,7 +90,7 @@ describe 'products/show.html.erb' do
 
     context '- Subscription' do
       let(:sessions_selection_mode) { nil }
-      let(:stripe_checkout_mode) { 'subscription' }
+      let(:acquisition_mode) { 'subscription' }
       let(:learning_item) do
         create(
           :three_sixty_learning_group,
@@ -108,7 +108,7 @@ describe 'products/show.html.erb' do
     end
 
     context '- Free product' do
-      let(:stripe_checkout_mode) { 'free' }
+      let(:acquisition_mode) { 'free' }
       context '- when learning item is a program' do
         let(:learning_item) do
           create(
@@ -164,7 +164,7 @@ describe 'products/show.html.erb' do
     let(:learning_item) { create(:moodle_course, account:) }
     let(:sessions_selection_mode) { nil }
     context 'One time Payment' do
-      let(:stripe_checkout_mode) { 'payment' }
+      let(:acquisition_mode) { 'payment' }
       it 'renders the right ctas and text' do
         expect(rendered).to have_text('Acheter dès maintenant')
         expect(rendered).to have_text('Ajouter au panier')
@@ -176,7 +176,7 @@ describe 'products/show.html.erb' do
     end
 
     context 'Free product' do
-      let(:stripe_checkout_mode) { 'free' }
+      let(:acquisition_mode) { 'free' }
 
       it 'renders the right ctas and text' do
         expect(rendered).to have_text("S'inscrire")
@@ -191,7 +191,7 @@ describe 'products/show.html.erb' do
   context 'Rise Up' do
     let(:lms_type) { 'rise_up' }
     context 'One time Payment' do
-      let(:stripe_checkout_mode) { 'payment' }
+      let(:acquisition_mode) { 'payment' }
       context 'rise_up training' do
         let(:learning_item) do
           create(
@@ -264,7 +264,7 @@ describe 'products/show.html.erb' do
     end
 
     context 'Free product' do
-      let(:stripe_checkout_mode) { 'free' }
+      let(:acquisition_mode) { 'free' }
       context 'rise_up training' do
         let(:learning_item) do
           create(

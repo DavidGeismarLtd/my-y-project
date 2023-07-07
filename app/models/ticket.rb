@@ -63,7 +63,8 @@ class Ticket < ApplicationRecord
   }
   enum kind: {
     cpf_request: 'cpf_request',
-    generic_request: 'generic_request'
+    generic_request: 'generic_request',
+    training_request: 'training_request'
   }, _prefix: :kind
   enum status: { to_do: 'to_do', doing: 'doing', done: 'done' }, _prefix: :status
   enum learners_count: { one: 'one', two_to_ten: 'two_to_ten', eleven_to_one_hundred: 'eleven_to_one_hundred',

@@ -352,7 +352,7 @@ pl:
       course_program_pdf: Program szkoleniowy (PDF)
       prerequisites: Warunki wstępne
       main_video: Główny film (youtube lub vimeo)
-      stripe_checkout_modes:
+      acquisition_modes:
         free: Za darmo
         payment: Platne
         subscription: Abonnement
@@ -1054,6 +1054,16 @@ pl:
       from: Z
       to: do
     terms_and_conditions: Zasady i warunki
+    training_request_modal:
+      title: złożyć wniosek o szkolenie
+      subtitle: Wrócimy do Ciebie tak szybko, jak to możliwe.
+      form:
+        info: Przesyłając ten formularz, zgadzasz się, że Twoje dane będą wykorzystywane przez %{account_name} do kontaktowania się z Tobą i oferowania Ci naszych ofert szkoleniowych.<br/> <a class='font-bold' href=%{privacy_policy_url}>Dowiedz się więcej o zarządzaniu Twoimi danymi i Twoimi prawa.</a>
+        last_name: Nazwa
+        phone_number: Telefon
+        email: E-mail
+        message: Wiadomość
+        submit: Potwierdzać
     callback_modal:
       title: Formularz kontaktowy
       subtitle: Wrócimy do Ciebie tak szybko, jak to możliwe.
@@ -1095,7 +1105,7 @@ pl:
       upcoming_tag: Wkrótce
       index:
         filter_by_funding: Filtruj według rodzaju finansowania
-        filter_by_stripe_checkout_mode: Filtruj według ofert
+        filter_by_acquisition_mode: Filtruj według ofert
         filter_by_language: Filtruj według języka
         filter_by_skill: Filtruj według umiejętności
         filter_by_category: Filtruj według kategorii
@@ -1118,6 +1128,7 @@ pl:
             subtitle: Nie mamy jeszcze żadnych dostępnych kursów
             message: Wróć wkrótce, aby odkryć nasze kursy...
       show:
+        register: Rejestr
         duration:
           content: treści
         cpf_info:

@@ -6,7 +6,7 @@ RSpec.describe Stripe::CreatePriceService do
       create(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr)
     end
     let!(:shop) { create(:shop, account:) }
-    let(:stripe_checkout_mode) { 'payment' }
+    let(:acquisition_mode) { 'payment' }
 
     let(:price_cents_currencies) { {} }
 
@@ -14,7 +14,7 @@ RSpec.describe Stripe::CreatePriceService do
       create(
         :product,
         account:,
-        stripe_checkout_mode:,
+        acquisition_mode:,
         default_price_with_tax_cents:,
         default_price_without_tax_cents:,
         price_recurring_interval:,
@@ -106,9 +106,9 @@ RSpec.describe Stripe::CreatePriceService do
       end
     end
 
-    context 'when stripe_checkout_mode_subscription' do
+    context 'when acquisition_mode_subscription' do
       let(:price_recurring_interval) { 'month' }
-      let(:stripe_checkout_mode) { 'subscription' }
+      let(:acquisition_mode) { 'subscription' }
       let(:default_price_without_tax_cents) do
         1000
       end
