@@ -106,8 +106,6 @@ module Stripe
 
       params.merge!(subscription_params) if acquisition_mode == 'subscription'
 
-      params.merge!(currency_params) if currency.present?
-      
       params.merge!(payment_params) if acquisition_mode == 'payment'
 
       params.merge!(stripe_invoicing_params) if stripe_invoicing_enabled?
@@ -116,6 +114,8 @@ module Stripe
 
       params
     end
+
+    def currency_params; end
 
     def checkout_currency
       products_include_requested_checkout_currency? ? currency : account.default_currency.code

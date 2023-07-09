@@ -26,7 +26,7 @@ RSpec.describe Stripe::CreateCheckoutSessionService do
         account:,
         stripe_test_price_id: 'price_1LXyZKKKjaxwtHS65iAm8zHx',
         stripe_live_price_id: 'price_1LXyZKKKjaxwtHS65iAm8zHx',
-        stripe_checkout_mode:,
+        acquisition_mode:,
         price_recurring_interval:,
         default_price_without_tax_cents: 10_000,
         sessions_selection_mode: 'automatic_next_earliest_future_start_date',

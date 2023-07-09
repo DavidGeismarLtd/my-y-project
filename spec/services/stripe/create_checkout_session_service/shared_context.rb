@@ -13,7 +13,7 @@ RSpec.shared_context 'stripe_create_checkout_session_service_context', shared_co
   let(:program) { create(:three_sixty_learning_program, account:, author:) }
   let(:checkout_type) { 'direct' }
 
-  let(:stripe_checkout_mode) { 'payment' }
+  let(:acquisition_mode) { 'payment' }
   let(:price_recurring_interval) { nil }
   let(:product) do
     create(
