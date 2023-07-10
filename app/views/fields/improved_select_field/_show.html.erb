@@ -1,3 +1,13 @@
+<% if field.attribute.to_s == "publication_status"%>
+  <% puts "------------------- outside publication status data -------------------------" %>
+  <% puts field.data%>
+  <% puts "-------------------outside publication status data -------------------------" %>
+<% end %>
 <% if field.data %>
+  <% if field.attribute.to_s == "publication_status"%>
+    <% puts "-------------------inside publication status data -------------------------" %>
+    <% puts field.data %>
+    <% puts "-------------------inside publication status data -------------------------" %>
+  <% end %>
   <%= I18n.t("activerecord.attributes.#{field.resource.class.to_s.underscore}.#{field.attribute.to_s.pluralize}.#{field.data}") %>
 <% end %>

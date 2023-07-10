@@ -8,6 +8,8 @@ class ImprovedSelectField < Administrate::Field::Select
   end
 
   def to_a
+    # HACK: to make it work with administrate exportable
+    # should we have a string translatable improved field
     return unless attribute == :publication_status
 
     ActsAsTenant.current_tenant.languages.map do |language|
