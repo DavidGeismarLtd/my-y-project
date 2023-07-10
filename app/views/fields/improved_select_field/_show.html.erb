@@ -10,7 +10,15 @@
     <% puts "------------------- #{field.attribute}_#{Mobility.locale} is -------------------------" %>
     <% puts field.resource.send("#{field.attribute}_#{Mobility.locale}")%>
     <% puts "-------------------#{field.attribute}_#{Mobility.locale} -------------------------" %>
-    <% data = field.resource.send("#{field.attribute}_#{Mobility.locale}") %>
+    <% field.resource.reload %>
+    <% puts "------------------- after reload #{field.attribute}_#{Mobility.locale} is -------------------------" %>
+    <% puts field.resource.send("#{field.attribute}_#{Mobility.locale}")%>
+    <% puts "------------------- after reload #{field.attribute}_#{Mobility.locale} -------------------------" %>
+    <% resource = field.resource.class.find(field.resource.id) %>
+    <% puts "------------------- after fetching resource #{field.attribute}_#{Mobility.locale} is -------------------------" %>
+    <% puts resource.send("#{field.attribute}_#{Mobility.locale}")%>
+    <% puts "------------------- after fetching resource #{field.attribute}_#{Mobility.locale} -------------------------" %>
+    <% data = resource.send("#{field.attribute}_#{Mobility.locale}") %>
   <% else %>
     <% data = field.data %>
   <%  end %>
@@ -18,5 +26,5 @@
   <% data = field.data %>
 <% end %>
 <% if data %>
-  <%= I18n.t("activerecord.attributes.#{field.resource.class.to_s.underscore}.#{field.attribute.to_s.pluralize}.#{field.data}") %>
+  <%= I18n.t("activerecord.attributes.#{field.resource.class.to_s.underscore}.#{field.attribute.to_s.pluralize}.#{data}") %>
 <% end %>
