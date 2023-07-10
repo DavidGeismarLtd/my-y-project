@@ -1,13 +1,16 @@
 <% if field.attribute.to_s == "publication_status"%>
   <% puts "current_locale #{I18n.locale}" %>
   <% puts "mobility_locale #{Mobility.locale}" %>
-  <% puts "------------------- outside publication status data -------------------------" %>
+  <% puts "------------------- field.data is -------------------------" %>
   <% puts field.data %>
-  <% puts "-------------------outside publication status data -------------------------" %>
+  <% puts "-------------------field.data -------------------------" %>
 <% end %>
 <% if field.resource.class.respond_to?(:mobility_attributes) %>
-  <% if field.resource.class.mobility_attributes.include?(field.attribute) %>
-    <% data = field.resource.send("#{field.attribute_name}_#{Mobility.locale}") %>
+  <% if field.resource.class.mobility_attributes.include?(field.attribute.to_s) %>
+    <% puts "------------------- #{field.attribute}_#{Mobility.locale} is -------------------------" %>
+    <% puts field.resource.send("#{field.attribute}_#{Mobility.locale}")%>
+    <% puts "-------------------#{field.attribute}_#{Mobility.locale} -------------------------" %>
+    <% data = field.resource.send("#{field.attribute}_#{Mobility.locale}") %>
   <% else %>
     <% data = field.data %>
   <%  end %>
