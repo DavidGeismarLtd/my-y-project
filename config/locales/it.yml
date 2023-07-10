@@ -929,6 +929,9 @@ it:
         budget:
           available_budget: Budget disponibile
           add_budget: Riscatta il budget di formazione
+          modal:
+            title: Riscatta il budget di formazione
+            subtitle: Inserisci il codice del tuo buono
         add_collaborator:
           button: Aggiungi un collaboratore
         add_collaborators:

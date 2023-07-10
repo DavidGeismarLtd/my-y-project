@@ -927,6 +927,9 @@ es:
         budget:
           available_budget: Presupuesto disponible
           add_budget: Canjear presupuesto de formación
+          modal:
+            title: Canjear presupuesto de formación
+            subtitle: Introduzca el código de su presupuesto de formación
         add_collaborator:
           button: Añadir un colaborador
         add_collaborators:

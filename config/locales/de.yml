@@ -925,6 +925,9 @@ de:
         budget:
           available_budget: Verfügbares Budget
           add_budget: Trainingsbudget einlösen
+          modal:
+            title: Trainingsbudget einlösen
+            subtitle: Bitte geben Sie den Betrag ein, den Sie einlösen möchten
         add_collaborator:
           button: Fügen Sie einen Mitarbeiter hinzu
         add_collaborators:

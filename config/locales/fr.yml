@@ -1119,6 +1119,9 @@ fr:
         budget:
           available_budget: Budget disponible
           add_budget: Racheter du budget de formation
+          modal:
+            title: Racheter du budget de formation
+            subtitle: Veuillez renseigner le montant que vous souhaitez acheter
         add_collaborator:
           button: Ajouter un collaborateur
         add_collaborators:

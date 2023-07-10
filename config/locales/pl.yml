@@ -912,6 +912,9 @@ pl:
         budget:
           available_budget: Dostępny budżet
           add_budget: Wykorzystaj budżet szkoleniowy
+          modal:
+            title: Wykorzystaj budżet szkoleniowy
+            subtitle: Wprowadź kwotę, którą chcesz wykorzystać
         add_collaborator:
           button: Dodaj współpracownika
         add_collaborators:

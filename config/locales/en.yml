@@ -968,6 +968,9 @@ en:
         budget:
           available_budget: Available Budget
           add_budget: Redeem training budget
+          modal:
+            title: Redeem training budget
+            subtitle: Please enter the amount you wish to redeem
         add_collaborator:
           button: Add a collaborator
         add_collaborators:
