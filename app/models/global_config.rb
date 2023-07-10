@@ -70,6 +70,8 @@ class GlobalConfig < ApplicationRecord
 
   after_save :reset_cache
 
+  delegate :default_currency_code, :default_language_code, :alternate_languages, :alternate_currencies, to: :account
+
   def lms_client
     # cant memoize here because of rise up that needs
     # to reinstantiate the client if token expired

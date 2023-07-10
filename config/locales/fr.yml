@@ -295,6 +295,10 @@ fr:
       font_href: Lien typo
     global_config:
       enable_sign_ups: Autoriser les inscriptions
+      default_currency_code: Devise par défaut
+      default_language_code: Langue par défaut
+      alternate_currencies_codes: Devises alternatives
+      alternate_languages_codes: Langues alternatives
       activate_authors_module: Activer le module auteurs
       enable_search: Activer la recherche
       show_filters_on_homepage: Activer les filtres sur la page d'accueil

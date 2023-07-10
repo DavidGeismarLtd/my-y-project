@@ -232,6 +232,10 @@ en:
       font_href: Typo link
     global_config:
       enable_sign_ups: Show enterprise banner
+      default_currency_code: Default currency
+      default_language_code: Langue par défaut
+      alternate_currencies_codes: Devises alternatives
+      alternate_languages_codes: Langues alternatives
       activate_authors_module: Activate authors module
       enable_search: Activate search
       show_filters_on_homepage: Show filters on homepage
