@@ -14,7 +14,7 @@ class ProductDashboard < Administrate::BaseDashboard
     id: Field::String,
     categories_products: Field::HasMany.with_options(export: false),
     categories: Field::HasMany.with_options(export: false),
-    slug: Field::String,
+    slug: Field::String.with_options(searchable: true),
     # cannot be made searchable ...
     learning_item: Field::Polymorphic.with_options(
       export: false,

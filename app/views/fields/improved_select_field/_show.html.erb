@@ -1,13 +1,19 @@
 <% if field.attribute.to_s == "publication_status"%>
+  <% puts "current_locale #{I18n.locale}" %>
+  <% puts "mobility_locale #{Mobility.locale}" %>
   <% puts "------------------- outside publication status data -------------------------" %>
-  <% puts field.data%>
+  <% puts field.data %>
   <% puts "-------------------outside publication status data -------------------------" %>
 <% end %>
-<% if field.data %>
-  <% if field.attribute.to_s == "publication_status"%>
-    <% puts "-------------------inside publication status data -------------------------" %>
-    <% puts field.data %>
-    <% puts "-------------------inside publication status data -------------------------" %>
-  <% end %>
+<% if field.resource.class.respond_to?(:mobility_attributes) %>
+  <% if field.resource.class.mobility_attributes.include?(field.attribute) %>
+    <% data = field.resource.send("#{field.attribute_name}_#{Mobility.locale}") %>
+  <% else %>
+    <% data = field.data %>
+  <%  end %>
+<% else %>
+  <% data = field.data %>
+<% end %>
+<% if data %>
   <%= I18n.t("activerecord.attributes.#{field.resource.class.to_s.underscore}.#{field.attribute.to_s.pluralize}.#{field.data}") %>
 <% end %>
