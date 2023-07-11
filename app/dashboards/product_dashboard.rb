@@ -147,9 +147,9 @@ class ProductDashboard < Administrate::BaseDashboard
       searchable: false,
       display: :description
     ),
+    # talk about it with @did
     recommended_products: Field::HasMany.with_options(
-      export: false,
-      scope: -> { Product.i18n.publication_status_published }
+      export: false
     ),
     acquisition_mode: ImprovedSelectField.with_options(
       collection: Product.present_acquisition_modes
