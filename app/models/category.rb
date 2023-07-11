@@ -43,18 +43,8 @@ class Category < ApplicationRecord
   }, aspect_ratio: :is_3_1
 
   validates :lms_id, uniqueness: { scope: :account_id }, allow_blank: true
-
-  localy_validates(
-    :name,
-    presence: true,
-    length: { maximum: 40 }
-  )
-
-  localy_validates(
-    :description,
-    presence: true,
-    length: { maximum: 170 }
-  )
+  validates :name, presence: true, length: { maximum: 40 }
+  validates :description, presence: true, length: { maximum: 170 }
 
   scope :in_published_products, lambda { |locale = I18n.locale|
     joins(categories_products: { product: :string_translations })

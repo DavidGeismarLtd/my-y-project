@@ -3,6 +3,7 @@ module PublishableSupport
 
   PUBLICATION_STATUS_ORDER = %i[published draft]
   included do
+    # json
     enum publication_status: { published: 'published', draft: 'draft' },
          _prefix: :publication_status
     # TO uncomment after migration

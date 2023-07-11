@@ -39,23 +39,15 @@ module ProductInformationsSupport
       message: I18n.t('activerecord.errors.models.file_size_to_big')
     }, aspect_ratio: :is_5_2
 
-    translates :yunoo_title, type: :string, fallback_proc: proc { ActsAsTenant.current_tenant&.default_locale&.to_sym }
+    translates :yunoo_title, type: :string
     translates :description, :prerequisites, :goals, type: :text
     translates :short_description, type: :string
     translates :header_video, :headline, type: :string, ransack: false
     translates :main_video, type: :string, ransack: false
 
-    localy_validates(
-      :headline,
-      :yunoo_title,
-      :short_description,
-      :description,
-      presence: true,
-      if: lambda { |record|
-        locale_to_validate = record.current_locale_to_validate || I18n.locale
-        record.send("publication_status_#{locale_to_validate}") == 'published'
-      }
-    )
+    validates :headline, :yunoo_title, :short_description, :description, presence: true, if: lambda {
+                                                                                               publication_status == 'published'
+                                                                                             }
     # before_save do
     #   sanitize_rich_text_fields
     # end

@@ -24,6 +24,12 @@ module Admin
       resource_class.includes([:account])
     end
 
+    def create
+      Mobility.with_locale @translation_locale do
+        super
+      end
+    end
+
     def update
       Mobility.with_locale @translation_locale do
         super

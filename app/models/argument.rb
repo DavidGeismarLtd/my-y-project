@@ -21,10 +21,5 @@
 class Argument < ApplicationRecord
   include Tenantable
   translates :description, type: :string, ransack: false
-  localy_validates(
-    :description,
-    presence: true,
-    length: 5..40,
-    allow_blank: false
-  )
+  validates :description, presence: true, length: { minimum: 5, maximum: 40 }
 end

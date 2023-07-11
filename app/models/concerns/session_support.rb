@@ -10,11 +10,7 @@ module SessionSupport
     store_accessor :lms_data, :_id, :startDate, :endDate, :hasUserLimit, :userLimit, :name, :sessionName, :sessionId
     # max 200 caracteres
     translates :details, type: :text
-    localy_validates(
-      :details,
-      length: { minimum: 5, maximum: 200 },
-      allow_blank: true
-    )
+    validates :details, length: { minimum: 5, maximum: 200 }, allow_blank: true
     validates :lms_id, presence: true, uniqueness: { scope: :account_id }
     scope :available_seats, -> { where(fully_booked: false) }
     scope :fully_booked, -> { where(fully_booked: true) }

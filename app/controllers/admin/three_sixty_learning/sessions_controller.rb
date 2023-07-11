@@ -5,7 +5,6 @@ module Admin
       # For example, you may want to send an email after a foo is updated.
       #
       def update
-        requested_resource.current_locale_to_validate = params[:translation_locale] if params[:translation_locale]
         super
       end
 
