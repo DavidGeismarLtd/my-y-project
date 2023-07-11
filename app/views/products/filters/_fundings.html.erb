@@ -1,5 +1,5 @@
 <% Product.fundings.each do |funding| %>
-  <% if Product.i18n.publication_status_published.where(funding: funding).present? %>
+  <% if Product.where("publication_status ->> ? = ?", I18n.locale, 'true').where(funding: funding).present? %>
    <div class="flex items-center">
       <%= f.check_box(
           :funding_ids, 

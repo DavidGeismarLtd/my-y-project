@@ -1,0 +1,12 @@
+  <div data-controller="translatable-fields">
+    <div>
+      <% ActsAsTenant.current_tenant.available_languages_codes.each do |locale| %>
+        <div data-action="click->translatable-fields#showFields" data-lang="<%= locale %>"><%= locale.capitalize %></div>
+      <% end %>
+    </div>
+    <% translatable_attributes.each do |attribute| %>
+      <div data-products-target="<%= attribute.name.camelize(:lower) %>" class="field-unit field-unit--<%= attribute.html_class %> field-unit--<%= requireness(attribute) %>">
+        <%= render_field attribute, f: f %>
+      </div>
+    <% end %>
+  </div>

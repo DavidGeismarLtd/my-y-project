@@ -125,6 +125,9 @@ class ProductDashboard < Administrate::BaseDashboard
       transform: [:parse_json],
       display_attribute_if: -> { ActsAsTenant.current_tenant.multicurrency? }
     ),
+    publication_status: Field::JSONB.with_options(
+      transform: [:parse_json]
+    ),
     sessions_selection_mode: ImprovedSelectField.with_options(
       collection: Product.present_sessions_selection_modes,
       display_attribute_if: lambda {
@@ -150,6 +153,7 @@ class ProductDashboard < Administrate::BaseDashboard
     # talk about it with @did
     recommended_products: Field::HasMany.with_options(
       export: false
+      # scope: -> { Product.i18n.publication_status_published }
     ),
     acquisition_mode: ImprovedSelectField.with_options(
       collection: Product.present_acquisition_modes
@@ -167,9 +171,6 @@ class ProductDashboard < Administrate::BaseDashboard
     languages: Field::HasMany.with_options(export: false),
     main_video: Field::Mobility::String,
     yunoo_title: Field::Mobility::String,
-    publication_status: ImprovedSelectField.with_options(
-      collection: Product.present_publication_statuses
-    ),
     price_recurring_interval: ImprovedSelectField.with_options(
       collection: Product.present_price_recurring_intervals
     ),

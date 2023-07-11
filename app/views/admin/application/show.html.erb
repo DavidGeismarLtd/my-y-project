@@ -31,7 +31,6 @@ as well as a link to its edit page.
     </div>
   </header>
   <section class="main-content__body">
-    <%= render 'select_translation_locale' %>
     <dl>
       <% page.attributes.each do |attribute| %>
         <% if should_display_attribute?(attribute) %>

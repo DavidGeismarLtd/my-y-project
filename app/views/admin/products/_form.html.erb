@@ -1,4 +1,3 @@
-<%= render 'select_translation_locale' %>
 
 <% Mobility.with_locale(@translation_locale) do %>
   <%= form_for([namespace, page.resource], html: { class: "form", data: { controller: 'products', products_lms_type_value: current_tenant.lms_type.camelize, products_translations_value: translations_as_json('products') }}) do |f| %>
@@ -22,27 +21,9 @@
     <% end %>
     <% mobility_attributes = page.resource.class.mobility_attributes %>
     <% translatable_attributes = page.attributes.select { |attr| mobility_attributes.include?(attr.attribute.to_s) } %>
-    <div data-controller="translatable-fields">
-      <div>
-        <% ActsAsTenant.current_tenant.available_languages_codes.each do |locale| %>
-          <div data-action="click->translatable-fields#showFields" data-lang="<%= locale %>"><%= locale.capitalize %></div>
-        <% end %>
-      </div>
-      <% translatable_attributes.each do |attribute| %>
-        <div data-products-target="<%= attribute.name.camelize(:lower) %>" class="field-unit field-unit--<%= attribute.html_class %> field-unit--<%= requireness(attribute) %>">
-          <%= render_field attribute, f: f %>
-        </div>
-      <% end %>
-    </div>
-
     <% normal_attributes = page.attributes.reject { |attr| translatable_attributes.include?(attr.attribute.to_s) } %>
-    <% normal_attributes.each do |attribute| -%>
-      <% if should_display_attribute?(attribute) %>
-        <div data-products-target="<%= attribute.name.camelize(:lower) %>" class="field-unit field-unit--<%= attribute.html_class %> field-unit--<%= requireness(attribute) %>">
-          <%= render_field attribute, f: f %>
-        </div>
-      <% end %>
-    <% end %>
+    <%= render "translatable_attributes_form", translatable_attributes:, f:%>
+    <%= render "normal_attributes_form", normal_attributes:, f: %>
       <div class="form-actions">
         <%= f.submit %>
       </div>

@@ -1,7 +1,6 @@
-<%= render 'select_translation_locale' %>
-
+<% page_resource = page.resource.class.to_s.pluralize.downcase%>
 <% Mobility.with_locale(@translation_locale) do %>
-  <%= form_for([namespace, page.resource], html: { class: "form" }) do |f| %>
+  <%= form_for([namespace, page.resource], html: { class: "form", controller: page_resource}) do |f| %>
     <%= hidden_field_tag :translation_locale, @translation_locale %>
     <% if page.resource.errors.any? %>
       <div id="error_explanation">
@@ -20,13 +19,11 @@
         </ul>
       </div>
     <% end %>
-    <% page.attributes.each do |attribute| -%>
-      <% if should_display_attribute?(attribute) %>
-        <div class="field-unit field-unit--<%= attribute.html_class %> field-unit--<%= requireness(attribute) %>">
-          <%= render_field attribute, f: f %>
-        </div>
-      <% end %>
-    <% end %>
+    <% mobility_attributes = page.resource.class.mobility_attributes %>
+    <% translatable_attributes = page.attributes.select { |attr| mobility_attributes.include?(attr.attribute.to_s) } %>
+    <% normal_attributes = page.attributes.reject { |attr|  translatable_attributes.map(&:attribute).include?(attr.attribute) } %>
+    <%= render "translatable_attributes_form", translatable_attributes:, f:%>
+    <%= render "normal_attributes_form", normal_attributes:, f: %>
     <div class="form-actions">
       <%= f.submit %>
     </div>

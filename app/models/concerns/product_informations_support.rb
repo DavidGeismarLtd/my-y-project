@@ -44,23 +44,31 @@ module ProductInformationsSupport
     translates :short_description, type: :string
     translates :header_video, :headline, type: :string, ransack: false
     translates :main_video, type: :string, ransack: false
-
-    validates :headline, :yunoo_title, :short_description, :description, presence: true, if: lambda {
-                                                                                               publication_status == 'published'
-                                                                                             }
-    # before_save do
-    #   sanitize_rich_text_fields
-    # end
+    validate :compulsory_translatable_fields_for_published_locale
   end
 
-  # def sanitize_rich_text_fields
-  #   RICH_TEXT_FIELDS.each do |rt_field|
-  #     if send(rt_field).changed?
-  #       send("#{rt_field}=", send(rt_field).gsub(/<div>\s*(<br>\s*)*<\/div>\z|<div>\s*<\/div>\z/, ""))
-  #       send("#{rt_field}=", sanitize(send(rt_field))
-  #     end
-  #   end
-  # end
+  def compulsory_translatable_fields_for_published_locale
+    # returns if publication_status is invalid
+
+    return if errors[:publication_status].any?
+
+    publication_status.each do |lang_code, published_value|
+      next unless published_value
+
+      if send("headline_#{lang_code}").blank?
+        errors.add(:headline, :blank, message: "can't be blank in #{lang_code} locale")
+      end
+      if send("yunoo_title_#{lang_code}").blank?
+        errors.add(:yunoo_title, :blank, message: "can't be blank in #{lang_code} locale")
+      end
+      if send("short_description_#{lang_code}").blank?
+        errors.add(:short_description, :blank, message: "can't be blank in #{lang_code} locale")
+      end
+      if send("description_#{lang_code}").blank?
+        errors.add(:description, :blank, message: "can't be blank in #{lang_code} locale")
+      end
+    end
+  end
 
   def youtube_main_video
     main_video if main_video&.include?('youtube')

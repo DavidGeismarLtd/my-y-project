@@ -55,7 +55,7 @@ class ProductsController < ApplicationController
     @product ||= Product
                  .i18n
                  .friendly
-                 .publication_status_published
+                 .where('publication_status ->> ? = ?', I18n.locale, 'true')
                  .includes(
                    Product.show_page_associations
                  ).find(params[:id])

@@ -16,6 +16,7 @@
 #  order                            :integer
 #  price_cents_currencies           :jsonb
 #  price_recurring_interval         :string
+#  publication_status               :jsonb
 #  ranking_percentage               :integer
 #  sessions_selection_mode          :string
 #  slug                             :string
@@ -78,7 +79,7 @@ class Product < ApplicationRecord
 
   monetize :default_price_with_tax_cents, allow_nil: true
   monetize :default_price_without_tax_cents, allow_nil: true
-
+  validates :price_recurring_interval, presence: true, if: -> { acquisition_mode == 'subscription' }
   validates :sessions_selection_mode,
             inclusion: { in: [nil, 'automatic_earliest_start_date_with_future_end_date',
                               'automatic_next_earliest_future_start_date', 'display_sessions_with_future_end_date', 'display_sessions_with_future_start_date', 'custom'] }

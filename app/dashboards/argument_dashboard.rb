@@ -11,7 +11,7 @@ class ArgumentDashboard < Administrate::BaseDashboard
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
     id: Field::Number,
-    description: StringTranslatableField
+    description: Field::Mobility::String
   }.freeze
 
   # COLLECTION_ATTRIBUTES

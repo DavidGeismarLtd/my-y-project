@@ -1,7 +1,8 @@
 module FilterHelper
   def filters_config
     {
-      funding: current_tenant.active_fundings_filter && Product.i18n.publication_status_published.where.not(funding: nil).present?,
+      funding: current_tenant.active_fundings_filter && Product.where('publication_status ->> ? = ?', I18n.locale,
+                                                                      'true').where.not(funding: nil).present?,
       acquisition_mode: current_tenant.active_checkout_types_filter,
       skill: skills.present? && current_tenant.active_skills_filter,
       language: languages.count.positive? && current_tenant.active_languages_filter,
