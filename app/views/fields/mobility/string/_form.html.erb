@@ -1,0 +1,11 @@
+<div class="field-unit__label">
+  <%= f.label field.attribute %>
+</div>
+<div class="field-unit__field">
+  <% ActsAsTenant.current_tenant.available_languages_codes.each do |lang_code| %>
+    <div data-translatable-fields-target="field" data-lang="<%= lang_code %>" class="<%= lang_code.to_s == ActsAsTenant.current_tenant.default_language_code.downcase.to_s ? '' : 'hidden' %>">
+      <%= f.text_field "#{field.attribute}_#{lang_code}".downcase.underscore %>
+      (<%= lang_code %>)
+    </div>
+  <% end %>
+</div>

@@ -154,19 +154,19 @@ class ProductDashboard < Administrate::BaseDashboard
     acquisition_mode: ImprovedSelectField.with_options(
       collection: Product.present_acquisition_modes
     ),
-    meta_description: TextTranslatableField.with_options(searchable: false),
-    headline: StringTranslatableField.with_options(searchable: false),
+    meta_description: Field::Mobility::Text,
+    headline: Field::Mobility::String,
     description: TrixTranslatableField.with_options(searchable: false),
     prerequisites: TrixTranslatableField.with_options(searchable: false),
-    short_description: StringTranslatableField.with_options(searchable: false),
+    short_description: Field::Mobility::String,
     # best_seller_tag: Field::Boolean,
     goals: TrixTranslatableField,
-    og_title: StringTranslatableField.with_options(searchable: false),
-    og_description: TextTranslatableField.with_options(searchable: false),
-    seo_title: StringTranslatableField.with_options(searchable: false),
+    og_title: Field::Mobility::String,
+    og_description: Field::Mobility::Text,
+    seo_title: Field::Mobility::String,
     languages: Field::HasMany.with_options(export: false),
-    main_video: StringTranslatableField.with_options(searchable: false),
-    yunoo_title: StringTranslatableField.with_options(searchable: false),
+    main_video: Field::Mobility::String,
+    yunoo_title: Field::Mobility::String,
     publication_status: ImprovedSelectField.with_options(
       collection: Product.present_publication_statuses
     ),
