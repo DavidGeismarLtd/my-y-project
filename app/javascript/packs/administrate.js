@@ -21,3 +21,10 @@ import 'controllers/admin'
 
 import 'styles/administrate/trix'
 
+import "tailwindcss/base";
+
+import "tailwindcss/components";
+
+
+import "tailwindcss/utilities";
+

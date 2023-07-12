@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_07_11_141921) do
+ActiveRecord::Schema[7.0].define(version: 2023_07_12_095353) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -577,6 +577,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_07_11_141921) do
     t.boolean "display_image", default: true
     t.string "slug"
     t.jsonb "price_cents_currencies"
+    t.jsonb "price_tiers"
     t.jsonb "publication_status"
     t.index ["account_id"], name: "index_products_on_account_id"
     t.index ["author_id"], name: "index_products_on_author_id"
