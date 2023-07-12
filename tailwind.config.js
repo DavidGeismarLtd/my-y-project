@@ -24,8 +24,8 @@ module.exports = {
   ],
   variants: {
     extend: {
-      // ...
-     flexGrow: ['hover', 'focus'],
+     textColor: ['hover'],
+     flexGrow: ['hover', 'focus']
     }
   },
   theme: {

@@ -2,6 +2,10 @@
 
 @import "tailwindcss/components";
 
+@import "./components/btn.css";
+
+@import "tailwindcss/utilities";
+
 /* CUSTOM STYLES */
 
 @import "./variables.css";
@@ -11,7 +15,6 @@
 @import "./cart.css";
 @import "./validations.css";
 
-@import "./components/btn.css";
 @import "./components/tag.css";
 @import "./components/form-field.css";
 @import "./components/categories-dropdown.css";
@@ -21,7 +24,6 @@
 @import "./home.css";
 @import "./admin.css";
 @import "./components/dropdown.css";
-@import "tailwindcss/utilities";
 
 @import './mobile-menu';
 @import './filters.css';
