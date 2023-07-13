@@ -28,17 +28,17 @@ FactoryBot.define do
         # translatable attributes for each lang_code
         I18n.with_locale(lang_code) do
           localized_name = "#{evaluator.yunoo_title} - #{lang_code}"
-          locale_specific_yunoo_title = evaluator["yunoo_title_#{lang_code}".to_sym]
+          locale_specific_yunoo_title = evaluator.send("yunoo_title_#{lang_code}")
           product.yunoo_title = locale_specific_yunoo_title || localized_name
-          locale_specific_description = evaluator["description_#{lang_code}".to_sym]
+          locale_specific_description = evaluator.send("description_#{lang_code}")
           product.description = locale_specific_description || "Description #{lang_code}"
-          locale_specific_short_description = evaluator["short_description_#{lang_code}".to_sym]
+          locale_specific_short_description = evaluator.send("short_description_#{lang_code}")
           product.short_description = locale_specific_short_description || "Short Description #{lang_code}"
-          locale_specific_prerequisites = evaluator["prerequisites_#{lang_code}".to_sym]
+          locale_specific_prerequisites = evaluator.send("prerequisites_#{lang_code}")
           product.prerequisites = locale_specific_prerequisites || "Prerequisites #{lang_code}"
-          locale_specific_goals = evaluator["goals_#{lang_code}".to_sym]
+          locale_specific_goals = evaluator.send("goals_#{lang_code}")
           product.goals = locale_specific_goals || "Goals #{lang_code}"
-          locale_specific_headline = evaluator["headline_#{lang_code}".to_sym]
+          locale_specific_headline = evaluator.send("headline_#{lang_code}")
           product.headline = locale_specific_headline || "Headline #{lang_code}"
         end
       end

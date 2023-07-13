@@ -53,7 +53,6 @@ class ProductsController < ApplicationController
 
   def product
     @product ||= Product
-                 .i18n
                  .friendly
                  .where('publication_status ->> ? = ?', I18n.locale, 'true')
                  .includes(

@@ -3,10 +3,6 @@ module Admin
     include AdministrateExportable::Exporter
     before_action :setup_redirection, only: [:show]
 
-    def update
-      super()
-    end
-
     def index
       authorize_resource(resource_class)
       search_term = params[:search].to_s.strip
@@ -43,12 +39,6 @@ module Admin
           ]
         )
         .distinct
-    end
-
-    def resource_params
-      params.require(resource_class.model_name.param_key)
-            .permit(dashboard.permitted_attributes)
-            .transform_values { |v| read_param_value(v) }
     end
 
     def show_search_bar?
