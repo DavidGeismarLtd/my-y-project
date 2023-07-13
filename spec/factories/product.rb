@@ -24,8 +24,20 @@ FactoryBot.define do
     prerequisites { FFaker::Lorem.paragraphs(4).join(', ') }
     goals { FFaker::Lorem.paragraphs(4).join(', ') }
     headline { FFaker::Lorem.words(2).join }
-    publication_status { 'published' }
+    publication_status { { en: true, fr: true } }
     price_cents_currencies { {} }
+
+    trait :published_in_fr do
+      { fr: true }
+    end
+
+    trait :published_in_en do
+      { en: true }
+    end
+
+    trait :published_in_fr_and_en do
+      { en: true, fr: true }
+    end
 
     trait :automatic_earliest_start_date_with_future_end_date do
       sessions_selection_mode { 'automatic_earliest_start_date_with_future_end_date' }

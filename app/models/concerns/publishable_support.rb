@@ -6,9 +6,13 @@ module PublishableSupport
     validate :check_publication_status
   end
 
-  def publication_status
-    self[:publication_status] || default_publication_status
-  end
+  # def publication_status
+  #   JSON.parse(self[:publication_status] || default_publication_status)
+  # end
+
+  # def publication_status=(value)
+  #   self[:publication_status] = value.to_json
+  # end
 
   def default_publication_status
     # exclude the default currency from the list
@@ -24,6 +28,13 @@ module PublishableSupport
     hash_publication_status.each do |lang_code, published_value|
       errors.add(:publication_status, "value for #{lang_code} must be true or false") unless boolean?(published_value)
       errors.add(:publication_status, "#{lang_code} is not a valid language code") unless valid_lang_code?(lang_code)
+    end
+  end
+
+  def published_in_langs
+    pub_status_hash = publication_status.is_a?(Hash) ? publication_status : JSON.parse(publication_status)
+    pub_status_hash.map do |locale, published|
+      locale if published
     end
   end
 

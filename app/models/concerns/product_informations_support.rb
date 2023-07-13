@@ -52,7 +52,8 @@ module ProductInformationsSupport
 
     return if errors[:publication_status].any?
 
-    publication_status.each do |lang_code, published_value|
+    publication_status_hash = publication_status.is_a?(Hash) ? publication_status : JSON.parse(publication_status)
+    publication_status_hash.each do |lang_code, published_value|
       next unless published_value
 
       if send("headline_#{lang_code}").blank?

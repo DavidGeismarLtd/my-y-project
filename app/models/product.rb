@@ -46,7 +46,7 @@
 #  fk_rails_...  (author_id => authors.id)
 #
 class Product < ApplicationRecord
-  include LazyIds
+  include ProductRecommendationsSupport
   include MulticurrencySupport
   include ProductImageSupport
   include AssociatedGroupsSupport
@@ -130,10 +130,6 @@ class Product < ApplicationRecord
   has_many :organization_credits, dependent: :destroy
   has_many :testimonials, through: :products_testimonials
   belongs_to :author, optional: true
-  has_many :recommendable_products_recommended_products, foreign_key: :recommendable_product_id
-  has_many :recommended_products, through: :recommendable_products_recommended_products
-  # check lib LazyIds
-  lazy_ids :recommended_products
   enum acquisition_mode: { payment: 'payment', subscription: 'subscription', free: 'free', training_request: 'training_request' },
        _prefix: :acquisition_mode
   enum display_price_kind: { price_without_tax: 'price_without_tax', price_with_tax: 'price_with_tax' },

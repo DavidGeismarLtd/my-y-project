@@ -152,8 +152,8 @@ class ProductDashboard < Administrate::BaseDashboard
     ),
     # talk about it with @did
     recommended_products: Field::HasMany.with_options(
-      export: false
-      # scope: -> { Product.i18n.publication_status_published }
+      export: false,
+      scope: -> { Product.published_in_all_given_locales(ActsAsTenant.current_tenant.available_language_codes) }
     ),
     acquisition_mode: ImprovedSelectField.with_options(
       collection: Product.present_acquisition_modes
