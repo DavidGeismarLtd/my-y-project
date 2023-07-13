@@ -1339,6 +1339,7 @@ en:
       optional: Optional
       max_chars: Max. %{max} characters
   admin:
+    published_in: Published in
     products:
       new:
         prefill_inputs: Do you want to prefill the form (title, description, skills, author, categories) with the data from your LMS ?

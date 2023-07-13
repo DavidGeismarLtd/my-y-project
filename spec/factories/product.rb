@@ -1,8 +1,5 @@
 FactoryBot.define do
   factory :product do
-    # transient do
-    #   account nil
-    # end
     association :account
     author { build(:author, account:) }
     sequence(:yunoo_title) { |n| "Formation #{n}" }
@@ -19,24 +16,48 @@ FactoryBot.define do
     stripe_product_description { FFaker::Lorem.sentences(1).first }
     price_recurring_interval { 'month' }
     stripe_product_name { FFaker::Lorem.sentences(1).join }
-    short_description { FFaker::Lorem.sentences(1).first }
-    description { FFaker::Lorem.paragraphs(4).join(', ') }
-    prerequisites { FFaker::Lorem.paragraphs(4).join(', ') }
-    goals { FFaker::Lorem.paragraphs(4).join(', ') }
-    headline { FFaker::Lorem.words(2).join }
-    publication_status { { en: true, fr: true } }
     price_cents_currencies { {} }
 
+    after(:build) do |product, evaluator|
+      # if publication_status is given in the factory, use it
+      product.publication_status = evaluator.publication_status || product.account.available_languages_codes.each_with_object({}) do |lang_code, hash|
+        hash[lang_code.to_s] = true
+      end
+
+      product.account.available_languages_codes.each do |lang_code|
+        # translatable attributes for each lang_code
+        I18n.with_locale(lang_code) do
+          localized_name = "#{evaluator.yunoo_title} - #{lang_code}"
+          locale_specific_yunoo_title = evaluator["yunoo_title_#{lang_code}".to_sym]
+          product.yunoo_title = locale_specific_yunoo_title || localized_name
+          locale_specific_description = evaluator["description_#{lang_code}".to_sym]
+          product.description = locale_specific_description || "Description #{lang_code}"
+          locale_specific_short_description = evaluator["short_description_#{lang_code}".to_sym]
+          product.short_description = locale_specific_short_description || "Short Description #{lang_code}"
+          locale_specific_prerequisites = evaluator["prerequisites_#{lang_code}".to_sym]
+          product.prerequisites = locale_specific_prerequisites || "Prerequisites #{lang_code}"
+          locale_specific_goals = evaluator["goals_#{lang_code}".to_sym]
+          product.goals = locale_specific_goals || "Goals #{lang_code}"
+          locale_specific_headline = evaluator["headline_#{lang_code}".to_sym]
+          product.headline = locale_specific_headline || "Headline #{lang_code}"
+        end
+      end
+    end
+
+    trait :published do
+      publication_status { { fr: true } }
+    end
+
     trait :published_in_fr do
-      { fr: true }
+      publication_status  { { fr: true } }
     end
 
     trait :published_in_en do
-      { en: true }
+      publication_status  { { en: true } }
     end
 
     trait :published_in_fr_and_en do
-      { en: true, fr: true }
+      publication_status { { en: true, fr: true } }
     end
 
     trait :automatic_earliest_start_date_with_future_end_date do

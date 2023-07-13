@@ -15,7 +15,7 @@ RSpec.describe 'Visit catalog', type: :feature do
         create_list(
           :product,
           5,
-          :published,
+          publication_status: { fr: true, en: false },
           sessions_selection_mode: 'automatic_next_earliest_future_start_date',
           account:
         )
@@ -29,7 +29,7 @@ RSpec.describe 'Visit catalog', type: :feature do
         create_list(
           :product,
           5,
-          :draft,
+          publication_status: { fr: false, en: false },
           account:
         )
         visit products_path('fr')
@@ -41,6 +41,7 @@ RSpec.describe 'Visit catalog', type: :feature do
       let(:product_published_in_english) do
         create(
           :product,
+          publication_status: { en: true, fr: false },
           account:
         )
       end
@@ -48,8 +49,10 @@ RSpec.describe 'Visit catalog', type: :feature do
         create(:language, code: 'en')
         create(:accounts_language, account:, language: Language.find_by(code: 'en'))
         Mobility.with_locale(:en) do
-          product_published_in_english.publication_status_fr = 'draft'
-          product_published_in_english.publication_status_en = 'published'
+          product_published_in_english.publication_status = {
+            fr: false,
+            en: true
+          }
           product_published_in_english.save!
         end
       end

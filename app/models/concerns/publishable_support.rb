@@ -12,9 +12,9 @@ module PublishableSupport
     }
   end
 
-  # def publication_status
-  #   JSON.parse(self[:publication_status] || default_publication_status)
-  # end
+  def publication_status
+    self[:publication_status] || default_publication_status
+  end
 
   # def publication_status=(value)
   #   self[:publication_status] = value.to_json

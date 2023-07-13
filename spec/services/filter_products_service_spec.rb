@@ -10,8 +10,8 @@ describe FilterProductsService do
   let(:french_product) { create(:product, account:) }
   let(:english_product) { create(:product, account:) }
   let(:skill_one_english_product) { create(:product, account:) }
-  let(:skill_one_product) { create(:product, account:) }
-  let(:skill_two_product) { create(:product, account:) }
+  let(:skill_one_product) { create(:product, :published_in_fr, account:) }
+  let(:skill_two_product) { create(:product, :published_in_fr, account:) }
 
   before(:each) do
     allow(ActsAsTenant).to receive(:current_tenant).and_return(account)

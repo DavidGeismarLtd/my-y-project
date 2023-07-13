@@ -267,11 +267,13 @@ class Product < ApplicationRecord
 
   # RAW SQL IF THIS DOESNT WORK
   def unpublish!
-    Mobility::Backends::ActiveRecord::KeyValue::StringTranslation.where(
-      key: 'publication_status',
-      translatable_type: 'Product',
-      translatable_id: id
-    ).update(value: 'draft')
+    new_publication_status = {}
+    account.available_languages_codes.each do |lang|
+      new_publication_status[lang] = false
+    end
+    Product.update_all(
+      publication_status: new_publication_status
+    )
   end
 
   def self.sum_price_without_tax(products)

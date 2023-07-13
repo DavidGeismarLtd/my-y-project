@@ -1494,6 +1494,7 @@ fr:
       optional: Optionnel
       max_chars: Max. %{max} caractères
   admin:
+    published_in: Publié en
     products:
       new:
         prefill_inputs: Voulez-vous préremplir les champs (titre, description, compétences, auteur, catégories) avec les données importées depuis le LMS ?

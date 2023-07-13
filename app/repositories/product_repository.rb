@@ -5,7 +5,7 @@ module ProductRepository
 
   included do
     scope :published_in_current_locale, lambda {
-      where('publication_status ->> ? = ?', I18n.locale, 'true')
+      where('products.publication_status ->> ? = ?', I18n.locale, 'true')
     }
 
     scope :search_by_yunoo_title_or_short_description, lambda { |query|

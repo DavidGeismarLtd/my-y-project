@@ -10,6 +10,8 @@ module ProductRecommendationsSupport
   end
 
   def validate_recommended_products_publication_locales
+    return if recommended_products.blank?
+
     recommended_products.each do |recommended_product|
       reco_published_in = recommended_product.published_in_langs
       if reco_published_in != published_in_langs

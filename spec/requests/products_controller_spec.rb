@@ -18,15 +18,7 @@ RSpec.describe ProductsController, type: :request do
       :published,
       learning_item:,
       sessions_selection_mode:,
-      account:,
-      publication_status_fr: 'published',
-      publication_status_en: 'published',
-      publication_status_it: 'published',
-      yunoo_title_en: 'English name',
-      yunoo_title_fr: 'French name',
-      description_fr: 'Description en français',
-      goals_fr: 'Objectif en français',
-      prerequisites_fr: 'Prérequis'
+      account:
     )
   end
 
@@ -35,22 +27,22 @@ RSpec.describe ProductsController, type: :request do
     context 'renders the page' do
       it 'renders the product yunoo title' do
         get(fr_product_url)
-        expect(response.body).to include('French name')
+        expect(response.body).to include('Formation 1 - fr')
       end
 
       it 'renders the product description' do
         get(fr_product_url)
-        expect(response.body).to include('Objectif en français')
+        expect(response.body).to include('Description fr')
       end
 
       it 'renders the product goals' do
         get(fr_product_url)
-        expect(response.body).to include('Description en français')
+        expect(response.body).to include('Goals fr')
       end
 
       it 'renders the product prerequisites' do
         get(fr_product_url)
-        expect(response.body).to include('Prérequis')
+        expect(response.body).to include('Prerequisites fr')
       end
     end
     context 'when product learning_item has available sessions' do
@@ -92,21 +84,17 @@ RSpec.describe ProductsController, type: :request do
   end
 
   context 'with english locale url and english product slug' do
-    before do
-      create(:language, code: 'en')
-      create(:accounts_language, account:, language: Language.find_by(code: 'en'))
-    end
     it 'english slug points in en points to english product' do
       I18n.locale = :en
       get "http://subdomain.lvh.me:3000/en/products/#{product.slug}"
 
-      expect(response.body).to include('English name')
+      expect(response.body).to include('Formation 1 - en')
     end
     it 'french slug points to french product' do
       I18n.locale = :fr
       get "http://subdomain.lvh.me:3000/fr/products/#{product.slug}"
 
-      expect(response.body).to include('French name')
+      expect(response.body).to include('Formation 1 - fr')
     end
   end
 end

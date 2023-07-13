@@ -6,7 +6,7 @@ RSpec.shared_context 'requests_context', shared_context: :metadata do
     create(
       :account,
       :with_global_config,
-      :with_default_currency_eur, :with_default_language_fr,
+      :with_default_currency_eur, :with_default_language_fr, :with_en_language,
       :with_shop,
       :with_app_style,
       lms_type:

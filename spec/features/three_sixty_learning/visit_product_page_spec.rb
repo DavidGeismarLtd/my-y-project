@@ -22,7 +22,6 @@ RSpec.describe 'Visit product page', type: :feature do
       create(:page, name: 'product', account:)
       @product = create(
         :product,
-        :published,
         display_price_kind:,
         sessions_selection_mode: 'automatic_next_earliest_future_start_date',
         learning_item: program,
@@ -65,7 +64,7 @@ RSpec.describe 'Visit product page', type: :feature do
     end
   end
 
-  context 'when I visit a draft product' do
+  context 'when I visit a draft product in fr' do
     let(:program) do
       create(
         :three_sixty_learning_program,
@@ -75,7 +74,7 @@ RSpec.describe 'Visit product page', type: :feature do
     before(:each) do
       @product = create(
         :product,
-        :draft,
+        publication_status: { fr: false },
         learning_item: program,
         sessions_selection_mode: 'automatic_next_earliest_future_start_date',
         account:
@@ -100,7 +99,6 @@ RSpec.describe 'Visit product page', type: :feature do
     before(:each) do
       @product = create(
         :product,
-        :published,
         sessions_selection_mode: 'automatic_next_earliest_future_start_date',
         learning_item: program,
         account:

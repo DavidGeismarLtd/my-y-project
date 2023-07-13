@@ -125,9 +125,7 @@ class ProductDashboard < Administrate::BaseDashboard
       transform: [:parse_json],
       display_attribute_if: -> { ActsAsTenant.current_tenant.multicurrency? }
     ),
-    publication_status: Field::JSONB.with_options(
-      transform: [:parse_json]
-    ),
+    publication_status: PublicationStatusField,
     sessions_selection_mode: ImprovedSelectField.with_options(
       collection: Product.present_sessions_selection_modes,
       display_attribute_if: lambda {
@@ -152,8 +150,8 @@ class ProductDashboard < Administrate::BaseDashboard
     ),
     # talk about it with @did
     recommended_products: Field::HasMany.with_options(
-      export: false,
-      scope: -> { Product.published_in_all_given_locales(ActsAsTenant.current_tenant.available_language_codes) }
+      export: false
+      # scope: -> { Product.published_in_all_given_locales(ActsAsTenant.current_tenant.available_language_codes) }
     ),
     acquisition_mode: ImprovedSelectField.with_options(
       collection: Product.present_acquisition_modes
