@@ -24,7 +24,7 @@ Account.find_each do |account|
         # add /locale
         add root_path(locale: language.code), priority: 1, changefreq: 'daily'
         # Add all products:
-        account.published_products_in_locale(language.code).each do |product|
+        account.published_in_all_given_locales([language.code]).each do |product|
           add product_path(product, locale: language.code), lastmod: product.updated_at, changefreq: 'daily', priority: 1
         end
         # Add all skills
@@ -43,7 +43,7 @@ Account.find_each do |account|
       add root_path(locale: nil), priority: 1, changefreq: 'daily'
 
       # Add all products:
-      account.published_products_in_locale(account.default_locale).each do |product|
+      account.published_in_all_given_locales([account.default_locale]).each do |product|
         add product_path(product, locale: nil), lastmod: product.updated_at, changefreq: 'daily', priority: 1
       end
       # Add all skills

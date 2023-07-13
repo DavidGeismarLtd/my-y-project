@@ -11,10 +11,6 @@ module ProductRepository
     scope :search_by_yunoo_title_or_short_description, lambda { |query|
       ransack(yunoo_title_or_short_description_i_cont: query).result
     }
-    # find all products that are published in locale AND locale
-    scope :published_in_all_given_locales, lambda { |locales|
-      where(locales.map { |locale| "(publication_status ->> '#{locale}')::boolean = true" }.join(' AND '))
-    }
 
     scope :organization_products_published_in_current_locale, lambda { |account|
       case account.lms_type

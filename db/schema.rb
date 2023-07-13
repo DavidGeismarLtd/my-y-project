@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_07_12_134353) do
+ActiveRecord::Schema[7.0].define(version: 2023_07_13_072029) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -76,8 +76,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_07_12_134353) do
     t.bigint "record_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.string "locale", null: false
-    t.index ["record_type", "record_id", "name", "locale"], name: "index_action_text_rich_texts_uniqueness", unique: true
+    t.index ["record_type", "record_id", "name"], name: "index_action_text_rich_texts_uniqueness", unique: true
   end
 
   create_table "active_storage_attachments", force: :cascade do |t|
@@ -578,8 +577,9 @@ ActiveRecord::Schema[7.0].define(version: 2023_07_12_134353) do
     t.boolean "display_image", default: true
     t.string "slug"
     t.jsonb "price_cents_currencies"
-    t.jsonb "price_tiers"
     t.jsonb "publication_status"
+    t.jsonb "price_tiers"
+    t.boolean "is_published", default: false
     t.index ["account_id"], name: "index_products_on_account_id"
     t.index ["author_id"], name: "index_products_on_author_id"
     t.index ["slug", "account_id"], name: "index_products_on_slug_and_account_id", unique: true

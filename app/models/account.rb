@@ -140,14 +140,6 @@ class Account < ApplicationRecord
     end
   end
 
-  def published_products_in_locale(locale)
-    published_products.where(
-      string_translations: {
-        locale:
-      }
-    )
-  end
-
   def default_currency
     accounts_currencies.find_by(default: true).currency
   end

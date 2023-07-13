@@ -4,6 +4,12 @@ module PublishableSupport
   PUBLICATION_STATUS_ORDER = %i[published draft]
   included do
     validate :check_publication_status
+    after_save :update_is_published, if: :saved_change_to_publication_status?
+    scope :published_in_any_locale, -> { where(is_published: true) }
+    # find all products that are published in locale AND locale
+    scope :published_in_all_given_locales, lambda { |locales|
+      where(locales.map { |locale| "(publication_status ->> '#{locale}')::boolean = true" }.join(' AND '))
+    }
   end
 
   # def publication_status
@@ -13,6 +19,11 @@ module PublishableSupport
   # def publication_status=(value)
   #   self[:publication_status] = value.to_json
   # end
+
+  def update_is_published
+    self.is_published = publication_status.values.any?
+    save! if is_published_changed?
+  end
 
   def default_publication_status
     # exclude the default currency from the list

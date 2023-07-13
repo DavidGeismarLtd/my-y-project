@@ -11,6 +11,7 @@
 #  display_price_kind               :string           default("price_without_tax")
 #  duration_in_minutes              :integer          default(0)
 #  funding                          :string
+#  is_published                     :boolean          default(FALSE)
 #  learning_item_type               :string
 #  only_show_in_available_languages :boolean          default(FALSE)
 #  order                            :integer

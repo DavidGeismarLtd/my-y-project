@@ -11,6 +11,7 @@
 #  display_price_kind               :string           default("price_without_tax")
 #  duration_in_minutes              :integer          default(0)
 #  funding                          :string
+#  is_published                     :boolean          default(FALSE)
 #  learning_item_type               :string
 #  only_show_in_available_languages :boolean          default(FALSE)
 #  order                            :integer
@@ -215,17 +216,8 @@ class Product < ApplicationRecord
     ]
   end
 
-  def self.published_in_any_language
-    unscope(:order).joins(:string_translations).where(
-      string_translations: {
-        key: 'publication_status',
-        value: 'published'
-      }
-    ).distinct
-  end
-
   def self.avg_product_price_listed
-    published_in_any_language.pluck(:default_price_without_tax_cents).compact.reduce(:+) / published_in_any_language.pluck(:default_price_without_tax_cents).compact.count
+    published_in_any_locale.pluck(:default_price_without_tax_cents).compact.reduce(:+) / published_in_any_language.pluck(:default_price_without_tax_cents).compact.count
   end
 
   def learning_item_global_id
