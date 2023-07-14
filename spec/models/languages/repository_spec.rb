@@ -36,11 +36,9 @@ RSpec.describe 'Language - LanguageRepository', type: :model do
       end
 
       context 'with 1 draft product in french, published in en, available in french' do
-        let(:publication_status) { { fr: false, en: true } }
         let!(:product) do
           create(
             :product,
-            publication_status:,
             account:,
             publication_status: {
               'en' => true,

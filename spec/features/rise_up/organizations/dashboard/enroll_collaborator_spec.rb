@@ -53,7 +53,7 @@ RSpec.describe(
   end
 
   context 'with training without future sessions groups' do
-    let!(:product) { create(:product, :with_training_with_future_start_date_session_groups, account:) }
+    let!(:product) { create(:product, :published, :with_training_with_future_start_date_session_groups, account:) }
     context 'with a buy mode organization' do
       context 'with enough credit' do
         before do
