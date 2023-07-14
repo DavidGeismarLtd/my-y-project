@@ -51,13 +51,9 @@ RSpec.describe 'Skill - SkillRepository', type: :model do
       end
 
       context 'with 1 draft product in french but published in en' do
-        let(:publication_status) { 'draft' }
+        let(:publication_status) { { fr: false, en: true } }
+
         it 'does not return anything' do
-          product.publication_status = {
-            'en' => true,
-            'fr' => false
-          }
-          product.save!
           expect(subject).to be_empty
         end
       end

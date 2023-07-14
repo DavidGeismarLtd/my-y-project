@@ -46,8 +46,6 @@ RSpec.describe 'Visit catalog', type: :feature do
         )
       end
       before do
-        create(:language, code: 'en')
-        create(:accounts_language, account:, language: Language.find_by(code: 'en'))
         Mobility.with_locale(:en) do
           product_published_in_english.publication_status = {
             fr: false,

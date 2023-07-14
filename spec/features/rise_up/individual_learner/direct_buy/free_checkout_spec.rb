@@ -14,7 +14,7 @@ RSpec.describe(
     context 'When a signed in subscribing ot a free product' do
       it 'ends up on the thank you page' do
         click_on "S'inscrire"
-        expect(page).to have_current_path("/thank-you?free_product_id=#{product.id}")
+        expect(page).to have_current_path("/fr/thank-you?free_product_id=#{product.id}")
       end
     end
   end

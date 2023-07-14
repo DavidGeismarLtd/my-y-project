@@ -1,7 +1,9 @@
 require 'rails_helper'
 
 RSpec.describe 'Product headline', type: :model do
-  let(:account) { create(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr) }
+  let(:account) do
+    create(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr, :with_en_language)
+  end
 
   let(:product) do
     build(
@@ -13,8 +15,8 @@ RSpec.describe 'Product headline', type: :model do
     )
   end
 
-  context 'with publication_status == draft' do
-    let(:publication_status) { 'draft' }
+  context 'with publication_status == draft in fr and en' do
+    let(:publication_status) { { fr: false, en: false } }
 
     context 'in :fr' do
       before do
@@ -102,7 +104,7 @@ RSpec.describe 'Product headline', type: :model do
   end
 
   context 'with publication_status == published' do
-    let(:publication_status) { 'published' }
+    let(:publication_status) { { fr: true, en: true } }
 
     context 'in :fr' do
       before do

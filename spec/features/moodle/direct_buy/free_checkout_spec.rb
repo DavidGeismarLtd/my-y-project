@@ -14,7 +14,7 @@ RSpec.describe(
     context 'When a signed in user is subscribing to a free product' do
       it 'ends up on the stripe checkout page for the one time payment product' do
         click_on "S'inscrire"
-        expect(page).to have_current_path("/thank-you?free_product_id=#{product.id}")
+        expect(page).to have_current_path("/fr/thank-you?free_product_id=#{product.id}")
       end
     end
   end

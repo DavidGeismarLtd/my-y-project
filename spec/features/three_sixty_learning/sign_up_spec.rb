@@ -19,7 +19,7 @@ RSpec.feature 'sign up functionality' do
     fill_in 'user_password', with: 'password123'
     click_button 'Créer mon compte'
 
-    expect(current_path).to eq('/')
+    expect(current_path).to eq('/fr')
     expect(page).to have_content('Votre compte a bien été')
   end
 end

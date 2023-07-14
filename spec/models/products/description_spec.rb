@@ -6,7 +6,8 @@ RSpec.describe 'Product description', type: :model do
       :account,
       :with_global_config,
       :with_default_currency_eur,
-      :with_default_language_fr
+      :with_default_language_fr,
+      :with_en_language
     )
   end
 
@@ -21,7 +22,7 @@ RSpec.describe 'Product description', type: :model do
   end
 
   context 'with publication_status == draft' do
-    let(:publication_status) { 'draft' }
+    let(:publication_status) { { fr: false, en: false } }
 
     context 'in :fr' do
       before do
@@ -112,7 +113,7 @@ RSpec.describe 'Product description', type: :model do
   end
 
   context 'with publication_status == published' do
-    let(:publication_status) { 'published' }
+    let(:publication_status) { { fr: true, en: false } }
 
     context 'in :fr' do
       before do
@@ -156,6 +157,7 @@ RSpec.describe 'Product description', type: :model do
     end
 
     context 'in :en' do
+      let(:publication_status) { { fr: true, en: true } }
       before do
         I18n.locale = 'en'
       end

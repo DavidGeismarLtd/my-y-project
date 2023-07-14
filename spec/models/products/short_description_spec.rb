@@ -36,7 +36,7 @@ RSpec.describe 'Product short_description', type: :model do
   end
 
   context 'with publication_status == draft' do
-    let(:publication_status) { 'draft' }
+    let(:publication_status) { { fr: false, en: false } }
 
     context 'in :fr' do
       before do
@@ -121,7 +121,7 @@ RSpec.describe 'Product short_description', type: :model do
   end
 
   context 'with publication_status == published' do
-    let(:publication_status) { 'published' }
+    let(:publication_status) { { fr: true, en: true } }
 
     context 'in :fr' do
       context 'with short_description_en present' do

@@ -22,7 +22,7 @@ RSpec.feature 'login functionality' do
       fill_in 'user_password', with: 'password123'
       click_button 'Se connecter'
 
-      expect(current_path).to eq('/')
+      expect(current_path).to eq('/fr')
       expect(page).to have_content('vous êtes bien connecté')
     end
   end

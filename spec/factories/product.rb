@@ -18,34 +18,50 @@ FactoryBot.define do
     stripe_product_name { FFaker::Lorem.sentences(1).join }
     price_cents_currencies { {} }
 
-    after(:build) do |product, evaluator|
-      # if publication_status is given in the factory, use it
-      product.publication_status = evaluator.publication_status || product.account.available_languages_codes.each_with_object({}) do |lang_code, hash|
-        hash[lang_code.to_s] = true
-      end
+    after(:build) do |product, _evaluator|
+      product.publication_status = (product.publication_status || product.account.available_languages_codes.each_with_object({}) do |lang_code, hash|
+                                      hash[lang_code.to_s] = [true, false].sample
+                                    end)
+    end
 
+    after(:build) do |product, evaluator|
       product.account.available_languages_codes.each do |lang_code|
         # translatable attributes for each lang_code
-        I18n.with_locale(lang_code) do
+        Mobility.with_locale(lang_code) do
+          overrides = evaluator.instance_variable_get(:@overrides)
           localized_name = "#{evaluator.yunoo_title} - #{lang_code}"
-          locale_specific_yunoo_title = evaluator.send("yunoo_title_#{lang_code}")
+          locale_specific_yunoo_title = overrides["yunoo_title_#{lang_code}".to_sym]
           product.yunoo_title = locale_specific_yunoo_title || localized_name
-          locale_specific_description = evaluator.send("description_#{lang_code}")
+          locale_specific_description = overrides["description_#{lang_code}".to_sym]
           product.description = locale_specific_description || "Description #{lang_code}"
-          locale_specific_short_description = evaluator.send("short_description_#{lang_code}")
+          locale_specific_short_description = overrides["short_description_#{lang_code}".to_sym]
           product.short_description = locale_specific_short_description || "Short Description #{lang_code}"
-          locale_specific_prerequisites = evaluator.send("prerequisites_#{lang_code}")
+          locale_specific_prerequisites = overrides["prerequisites_#{lang_code}".to_sym]
           product.prerequisites = locale_specific_prerequisites || "Prerequisites #{lang_code}"
-          locale_specific_goals = evaluator.send("goals_#{lang_code}")
+          locale_specific_goals = overrides["goals_#{lang_code}".to_sym]
           product.goals = locale_specific_goals || "Goals #{lang_code}"
-          locale_specific_headline = evaluator.send("headline_#{lang_code}")
+          locale_specific_headline = overrides["headline_#{lang_code}".to_sym]
           product.headline = locale_specific_headline || "Headline #{lang_code}"
         end
       end
     end
 
     trait :published do
-      publication_status { { fr: true } }
+      after(:build) do |product, _evaluator|
+        # if publication_status is given in the factory, use it
+        product.publication_status = product.account.available_languages_codes.each_with_object({}) do |lang_code, hash|
+          hash[lang_code.to_s] = true
+        end
+      end
+    end
+
+    trait :draft do
+      after(:build) do |product, _evaluator|
+        # if publication_status is given in the factory, use it
+        product.publication_status = product.account.available_languages_codes.each_with_object({}) do |lang_code, hash|
+          hash[lang_code.to_s] = false
+        end
+      end
     end
 
     trait :published_in_fr do
