@@ -7,11 +7,11 @@ describe FilterProductsService do
   let(:skill_two) { create(:skill, account:, yunoo_name: 'deuxieme skill') }
   let(:french) { Language.find_by(code: 'fr') }
   let(:english) { create(:language, code: 'en') }
-  let(:french_product) { create(:product, account:) }
-  let(:english_product) { create(:product, account:) }
-  let(:skill_one_english_product) { create(:product, account:) }
-  let(:skill_one_product) { create(:product, :published_in_fr, account:) }
-  let(:skill_two_product) { create(:product, :published_in_fr, account:) }
+  let(:french_product) { create(:product, :published, account:) }
+  let(:english_product) { create(:product, :published, account:) }
+  let(:skill_one_english_product) { create(:product, :published, account:) }
+  let(:skill_one_product) { create(:product, :published, account:) }
+  let(:skill_two_product) { create(:product, :published, account:) }
 
   before(:each) do
     allow(ActsAsTenant).to receive(:current_tenant).and_return(account)

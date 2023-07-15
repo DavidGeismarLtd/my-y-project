@@ -24,24 +24,50 @@ FactoryBot.define do
                                     end)
     end
 
+    TRANSLATABLE_FIELDS = %i[
+      yunoo_title
+      description
+      short_description
+      prerequisites
+      goals
+      headline
+    ].freeze
+
     after(:build) do |product, evaluator|
       product.account.available_languages_codes.each do |lang_code|
         # translatable attributes for each lang_code
         Mobility.with_locale(lang_code) do
           overrides = evaluator.instance_variable_get(:@overrides)
-          localized_name = "#{evaluator.yunoo_title} - #{lang_code}"
-          locale_specific_yunoo_title = overrides["yunoo_title_#{lang_code}".to_sym]
-          product.yunoo_title = locale_specific_yunoo_title || localized_name
-          locale_specific_description = overrides["description_#{lang_code}".to_sym]
-          product.description = locale_specific_description || "Description #{lang_code}"
-          locale_specific_short_description = overrides["short_description_#{lang_code}".to_sym]
-          product.short_description = locale_specific_short_description || "Short Description #{lang_code}"
-          locale_specific_prerequisites = overrides["prerequisites_#{lang_code}".to_sym]
-          product.prerequisites = locale_specific_prerequisites || "Prerequisites #{lang_code}"
-          locale_specific_goals = overrides["goals_#{lang_code}".to_sym]
-          product.goals = locale_specific_goals || "Goals #{lang_code}"
-          locale_specific_headline = overrides["headline_#{lang_code}".to_sym]
-          product.headline = locale_specific_headline || "Headline #{lang_code}"
+          product.yunoo_title = if overrides.has_key?("yunoo_title_#{lang_code}".to_sym)
+                                  overrides["yunoo_title_#{lang_code}".to_sym]
+                                else
+                                  "#{evaluator.yunoo_title} - #{lang_code}"
+                                end
+          product.description = if overrides.has_key?("description_#{lang_code}".to_sym)
+                                  overrides["description_#{lang_code}".to_sym]
+                                else
+                                  "Description #{lang_code}"
+                                end
+          product.short_description = if overrides.has_key?("short_description_#{lang_code}".to_sym)
+                                        overrides["short_description_#{lang_code}".to_sym]
+                                      else
+                                        "Short Description #{lang_code}"
+                                      end
+          product.prerequisites = if overrides.has_key?("prerequisites_#{lang_code}".to_sym)
+                                    overrides["prerequisites_#{lang_code}".to_sym]
+                                  else
+                                    "Prerequisites #{lang_code}"
+                                  end
+          product.goals = if overrides.has_key?("goals_#{lang_code}".to_sym)
+                            overrides["goals_#{lang_code}".to_sym]
+                          else
+                            "Goals #{lang_code}"
+                          end
+          product.headline = if overrides.has_key?("headline_#{lang_code}".to_sym)
+                               overrides["headline_#{lang_code}".to_sym]
+                             else
+                               "Headline #{lang_code}"
+                             end
         end
       end
     end

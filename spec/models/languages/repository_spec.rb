@@ -41,8 +41,8 @@ RSpec.describe 'Language - LanguageRepository', type: :model do
             :product,
             account:,
             publication_status: {
-              'en' => true,
-              'fr' => false
+              en: true,
+              fr: false
             }
           )
         end

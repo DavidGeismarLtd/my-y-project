@@ -32,11 +32,12 @@ module LazyIds
       end
 
       define_method association.to_s do
-        return if @lazy_ids.nil? || @lazy_ids[association].blank?
+        # return if @lazy_ids.nil? || @lazy_ids[association].blank?
+        # return super() unless @_lazy_ids && @_lazy_ids[association]
         return super() unless @_lazy_ids && @_lazy_ids[association]
 
         if @_lazy_ids[association].first.empty?
-          # remove first empty string
+          # remove first empty string -> issue from administrate
           @_lazy_ids[association].shift
         end
         return self.class.reflect_on_association(association).klass.find(@_lazy_ids[association])

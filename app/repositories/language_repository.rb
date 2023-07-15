@@ -2,14 +2,14 @@ module LanguageRepository
   extend ActiveSupport::Concern
 
   included do
-    scope :in_published_products, lambda { |_locale|
+    # within product published in locale
+    # returns all the language availables
+    scope :in_published_products, lambda { |locale|
       # Get the codes of all published languages in products
-      published_languages_codes = Product.pluck(:publication_status)
-                                         .flat_map { |ps| ps.select { |_k, v| v }.keys }
-                                         .uniq
-
-      # Find the languages with those codes
-      where(code: published_languages_codes)
+      joins(:products)
+        .where(products: { is_published: true })
+        .where("products.publication_status -> :locale = 'true'::jsonb", locale:)
+        .distinct
     }
   end
 end
