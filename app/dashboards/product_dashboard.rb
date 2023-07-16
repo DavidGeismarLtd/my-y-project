@@ -119,9 +119,13 @@ class ProductDashboard < Administrate::BaseDashboard
     ),
     cpf_training_url: Field::String,
     testimonials: Field::HasMany.with_options(export: false),
-    default_price_without_tax_cents: Field::Number,
-    default_price_with_tax_cents: Field::Number,
-    price_cents_currencies: Field::JSONB.with_options(
+    default_price_without_tax_cents: MoneyField.with_options(
+      code: ActsAsTenant.current_tenant.default_currency_code
+    ),
+    default_price_with_tax_cents: MoneyField.with_options(
+      code: ActsAsTenant.current_tenant.default_currency_code
+    ),
+    price_cents_currencies: PriceCurrenciesField.with_options(
       transform: [:parse_json],
       display_attribute_if: -> { ActsAsTenant.current_tenant.multicurrency? }
     ),

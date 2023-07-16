@@ -2,5 +2,5 @@
 
 require 'administrate/field/base'
 
-class PriceField < Administrate::Field::Select
+class PriceCurrenciesField < Administrate::Field::Number
 end

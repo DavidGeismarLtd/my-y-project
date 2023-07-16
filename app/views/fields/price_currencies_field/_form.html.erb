@@ -1,0 +1,34 @@
+<div class="field-unit__label">
+  <%= f.label field.attribute %>
+</div>
+<div class="field-unit__field">
+  <%= hidden_field_tag "product[price_cents_currencies][type]", "PriceCurrenciesField" %>
+  <table>
+    <thead>
+      <tr>
+      <th><%= I18n.t("admin.products.price_cents_currencies.currency") %></th>
+      <th><%= I18n.t("admin.products.price_cents_currencies.price_with_tax") %></th>
+      <th><%= I18n.t("admin.products.price_cents_currencies.price_without_tax") %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% ActsAsTenant.current_tenant.accounts_currencies.where.not(default: true).each do |account_currency| %>
+        <tr>
+          <% currency_code = account_currency.currency.code.to_s%>
+          <% currency_symbol = Money::Currency.new(currency_code).symbol%>
+          <td><%= currency_symbol %></td>
+          <% %w[price_without_tax_cents price_with_tax_cents].each do |price_type| %>
+            <td>
+              <%= render(
+                  'fields/price_currencies_field/input',
+                  attribute_name: "product[price_cents_currencies][#{currency_code}][#{price_type}]",
+                  data_cents: field.data[currency_code][price_type],
+                  currency_symbol: currency_symbol
+                ) %>
+            </td>
+          <% end %>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

@@ -3,6 +3,77 @@ module Admin
     include AdministrateExportable::Exporter
     before_action :setup_redirection, only: [:show]
 
+    def read_param_value(data)
+      if data.is_a?(ActionController::Parameters) && data[:type]
+        if data[:type] == Administrate::Field::Polymorphic.to_s
+          GlobalID::Locator.locate(data[:value])
+        elsif data[:type] == PriceCurrenciesField.to_s
+          data.delete(:type)
+          transform_values_to_int(data)
+        else
+          raise "Unrecognised param data: #{data.inspect}"
+        end
+      elsif data.is_a?(ActionController::Parameters)
+        data.transform_values { |v| read_param_value(v) }
+      else
+        data
+      end
+    end
+
+    def resource_params
+      params.require(resource_class.model_name.param_key)
+            .permit(permitted_params)
+            .transform_values { |v| read_param_value(v) }
+    end
+
+    def permitted_params
+      permit_params = dashboard.permitted_attributes
+      permit_params.delete(:price_cents_currencies)
+      permit_params.push(price_cents_currencies: price_cents_currencies_attributes)
+      permit_params
+    end
+
+    def transform_values_to_int(currency_options)
+      currency_options.each do |_curr, options|
+        options.transform_values! do |value|
+          if value.is_a?(ActionController::Parameters)
+            transform_values_to_int(value)
+          elsif value =~ /\A-?\d+\z/
+            value.to_i
+          else
+            value
+          end
+        end
+      end
+    end
+
+    def price_cents_currencies_attributes
+      ActsAsTenant.current_tenant.alternate_currencies.map(&:code).each_with_object([:type]) do |currency_code, arr|
+        arr << {
+          currency_code => %i[
+            price_without_tax_cents
+            price_with_tax_cents
+          ]
+        }
+      end
+    end
+
+    # def read_param_value(data)
+    #   if data.is_a?(ActionController::Parameters) && data[:type]
+    #     if data[:type] == Administrate::Field::Polymorphic.to_s
+    #       GlobalID::Locator.locate(data[:value])
+    #     else
+    #       raise "Unrecognised param data: #{data.inspect}"
+    #     end
+    #   elsif data.is_a?(ActionController::Parameters) && !data[:type]
+    #     data
+    #   elsif data.is_a?(ActionController::Parameters)
+    #     data.transform_values { |v| read_param_value(v) }
+    #   else
+    #     data
+    #   end
+    # end
+
     def index
       authorize_resource(resource_class)
       search_term = params[:search].to_s.strip

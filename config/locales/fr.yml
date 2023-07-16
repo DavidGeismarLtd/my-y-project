@@ -562,6 +562,7 @@ fr:
       email: Email
       access_control_list: Permissions
     product:
+      price_cents_currencies: Prix dans les devises alternatives
       seo_title: Titre SEO
       og_title: Titre OG
       meta_description: Description Meta
@@ -622,8 +623,8 @@ fr:
       user_deactivation_period_in_days: Désactivation de l'utilisateur après n jours
       price: Prix (en unité)
       default_price_without_tax: Prix HT dans devise par défaut (en unité)
-      default_price_with_tax_cents: Prix TTC dans devise par défaut (en centimes)
-      default_price_without_tax_cents: Prix HT dans devise par défaut (en centimes)
+      default_price_with_tax_cents: Prix TTC dans devise par défaut
+      default_price_without_tax_cents: Prix HT dans devise par défaut
       price_currency: Devise
       acquisition_mode: Modèle économique
       stripe_payment_mode: Mode Paiement
@@ -1531,7 +1532,15 @@ fr:
       description: Ces attributs peuvent être traduits dans les différentes langues de votre site
     draft: Brouillon
     published_in: Publié en
+    labels:
+      price_cents_currencies:
+        price_without_tax_cents: Prix HT en %{currency_code}
+        price_with_tax_cents: Prix TTC en %{currency_code}
     products:
+      price_cents_currencies:
+        currency: Devise
+        price_without_tax: Prix HT
+        price_with_tax: Prix TTC
       new:
         prefill_inputs: Voulez-vous préremplir les champs (titre, description, compétences, auteur, catégories) avec les données importées depuis le LMS ?
     payment_transactions:
