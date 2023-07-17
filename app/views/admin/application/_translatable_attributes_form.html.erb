@@ -1,5 +1,5 @@
   <div data-controller="translatable-fields">
-    <%= render "locale_tabs" %>
+    <%= render "locales_tabs" %>
     <% translatable_attributes.each do |attribute| %>
       <div class="field-unit field-unit--<%= attribute.html_class %> field-unit--<%= requireness(attribute) %>">
         <%= render_field attribute, f: f %>
