@@ -14,7 +14,7 @@ class AuthorDashboard < Administrate::BaseDashboard
     first_name: Field::String,
     last_name: Field::String,
     email: Field::String,
-    headline: StringTranslatableField.with_options(searchable: false),
+    headline: Field::Mobility::String.with_options(searchable: false),
     bio: TrixTranslatableField.with_options(searchable: false),
     avatar: Field::ActiveStorage,
     twitter_url: Field::String,

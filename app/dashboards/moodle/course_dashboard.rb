@@ -11,7 +11,7 @@ module Moodle
     # on pages throughout the dashboard.
     ATTRIBUTE_TYPES = {
       id: Field::Number,
-      yunoo_title: StringTranslatableField.with_options(searchable: false)
+      yunoo_title: Field::Mobility::String.with_options(searchable: false)
     }.freeze
 
     # COLLECTION_ATTRIBUTES

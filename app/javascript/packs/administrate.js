@@ -19,5 +19,5 @@ require("../administrate/index")
 
 import 'controllers/admin'
 
-import 'styles/administrate/trix'
+import 'styles/administrate'
 

@@ -12,7 +12,7 @@ class SkillDashboard < Administrate::BaseDashboard
   ATTRIBUTE_TYPES = {
     id: Field::Number,
     slug: Field::String,
-    yunoo_name: StringTranslatableField,
+    yunoo_name: Field::Mobility::String,
     order: Field::Number
   }.freeze
 

@@ -11,8 +11,8 @@ class FrequentlyAskedQuestionDashboard < Administrate::BaseDashboard
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
     id: Field::Number,
-    yunoo_title: StringTranslatableField,
-    content: TextTranslatableField
+    yunoo_title: Field::Mobility::String,
+    content: Field::Mobility::Text
   }.freeze
 
   # COLLECTION_ATTRIBUTES

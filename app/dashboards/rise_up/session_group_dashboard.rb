@@ -24,7 +24,7 @@ module RiseUp
         searchable: false
       ),
       fully_booked: Field::Boolean,
-      details: TextTranslatableField.with_options(searchable: false)
+      details: Field::Mobility::Text.with_options(searchable: false)
     }.freeze
 
     # COLLECTION_ATTRIBUTES

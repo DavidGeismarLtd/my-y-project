@@ -1,31 +1,4 @@
 <% page_resource = page.resource.class.to_s.pluralize.downcase%>
 <%= form_for([namespace, page.resource], html: { class: "form", controller: page_resource}) do |f| %>
-  <%= hidden_field_tag :translation_locale, @translation_locale %>
-  <% if page.resource.errors.any? %>
-    <div id="error_explanation">
-      <h2>
-        <%= t(
-          "administrate.form.errors",
-          pluralized_errors: pluralize(page.resource.errors.count, t("administrate.form.error")),
-          resource_name: display_resource_name(page.resource_name, singular: true)
-        ) %>
-      </h2>
-
-      <ul>
-        <% page.resource.errors.full_messages.each do |message| %>
-          <li class="flash-error"><%= message %></li>
-        <% end %>
-      </ul>
-    </div>
-  <% end %>
-  <% mobility_attributes = page.resource.class.mobility_attributes %>
-  <% translatable_attributes = page.attributes.select { |attr| mobility_attributes.include?(attr.attribute.to_s) } %>
-
-  <% normal_attributes = page.attributes.reject { |attr|  translatable_attributes.map(&:attribute).include?(attr.attribute) } %>
-  <% raise %>
-  <%= render "translatable_attributes_form", translatable_attributes:, f:%>
-  <%= render "normal_attributes_form", normal_attributes:, f: %>
-  <div class="form-actions">
-    <%= f.submit %>
-  </div>
+  <%= render "form_content" page:, f: %>
 <% end %>

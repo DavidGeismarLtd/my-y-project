@@ -11,8 +11,8 @@ module ThreeSixtyLearning
     # on pages throughout the dashboard.
     ATTRIBUTE_TYPES = {
       id: Field::Number,
-      yunoo_title: StringTranslatableField.with_options(searchable: false),
-      description: TextTranslatableField.with_options(searchable: false),
+      yunoo_title: Field::Mobility::String.with_options(searchable: false),
+      description: Field::Mobility::Text.with_options(searchable: false),
       duration_in_minutes: Field::Number,
       programs: Field::HasMany
     }.freeze

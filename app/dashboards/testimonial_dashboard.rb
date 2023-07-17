@@ -12,8 +12,8 @@ class TestimonialDashboard < Administrate::BaseDashboard
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
     human_id: Field::String,
-    learner_title: StringTranslatableField.with_options(searchable: false),
-    content: TextTranslatableField.with_options(searchable: false),
+    learner_title: Field::Mobility::String.with_options(searchable: false),
+    content: Field::Mobility::Text.with_options(searchable: false),
     learner_full_name: Field::String,
     image: Field::ActiveStorage
   }.freeze

@@ -20,12 +20,14 @@ export default class extends Controller {
   ]
   static values = {
     lmsType: String,
-    translations: Object
+    translations: Object,
+    defaultLocale: String
   }
   
   connect() {
     // shows or hide cpf link based on the type of product funding selected
     // if the current url path is /admin/products/new
+    // only handles NEW
     if (window.location.pathname == '/admin/products/new') {
       this.handleLearningItem()
     }
@@ -78,22 +80,22 @@ export default class extends Controller {
 
   prefillInputs(data){
     if (data['yunoo_title']) {
-      document.getElementById('product_yunoo_title').value = data['yunoo_title']
-      document.getElementById('product_stripe_product_name').value = data['yunoo_title'].substring(0, 249);
-      document.getElementById('product_seo_title').value = data['yunoo_title'].substring(0, 249);
-      document.getElementById('product_og_title').value = data['yunoo_title'].substring(0, 249);
+      document.getElementById(`product_yunoo_title_${this.defaultLocaleValue}`).value = data['yunoo_title']
+      document.getElementById(`product_stripe_product_name`).value = data['yunoo_title'].substring(0, 249);
+      document.getElementById(`product_seo_title_${this.defaultLocaleValue}`).value = data['yunoo_title'].substring(0, 249);
+      document.getElementById(`product_og_title_${this.defaultLocaleValue}`).value = data['yunoo_title'].substring(0, 249);
     } else {
       document.getElementById('product_yunoo_title').value = ""
     }
     if (data['description']) {
-      document.getElementById('product_description').value = data['description']
-      document.getElementById('product_stripe_product_description').value = data['description'].substring(0, 249);
-      document.getElementById('product_short_description').value = data['description'].substring(0, 249);
-      document.getElementById('product_meta_description').value = data['description'].substring(0, 249);
-      document.getElementById('product_og_description').value = data['description'].substring(0, 249);
+      document.getElementById(`product_description_${this.defaultLocaleValue}`).value = data['description']
+      document.getElementById(`product_stripe_product_description`).value = data['description'].substring(0, 249);
+      document.getElementById(`product_short_description_${this.defaultLocaleValue}`).value = data['description'].substring(0, 249);
+      document.getElementById(`product_meta_description_${this.defaultLocaleValue}`).value = data['description'].substring(0, 249);
+      document.getElementById(`product_og_description_${this.defaultLocaleValue}`).value = data['description'].substring(0, 249);
 
     } else {
-      document.getElementById('product_description').value = ""
+      document.getElementById(`product_description_${this.defaultLocaleValue}`).value = ""
     }
     if (data['author_id']) {
       // selectize the author automatically
