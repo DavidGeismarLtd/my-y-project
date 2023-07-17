@@ -11,109 +11,27 @@
 @import "./variables.css";
 @import "./medium_editor.css";
 @import "./typo.css";
-@import "./layout.css";
-@import "./cart.css";
-@import "./validations.css";
-
-@import "./components/tag.css";
-@import "./components/form-field.css";
-@import "./components/categories-dropdown.css";
 
 @import "./utils/trunc.css";
 
-@import "./home.css";
-@import "./admin.css";
-@import "./components/dropdown.css";
-
 @import './mobile-menu';
-@import './filters.css';
 @import './product_component.css';
 @import './blockquote.css';
-
-/* direct_uploads.css */
-.trix-button-group--file-tools {
-  display: none;
-}
-
-*{
-  --swiper-theme-color: #ce0166;
-}
-/* ul, ol {
-  @apply ml-8;
-} */
 
 ol > li {
   list-style-type: decimal;
 }
 
+/* used to target a in i18n in thank-you page */
 .support-details > a {
   @apply font-bold hover:underline;
-}
-.direct-upload {
-  display: inline-block;
-  position: relative;
-  padding: 2px 4px;
-  margin: 0 3px 3px 0;
-  border: 1px solid rgba(0, 0, 0, 0.3);
-  border-radius: 3px;
-  font-size: 11px;
-  line-height: 13px;
-}
-
-.direct-upload--pending {
-  opacity: 0.6;
-}
-
-.direct-upload__progress {
-  position: absolute;
-  top: 0;
-  left: 0;
-  bottom: 0;
-  opacity: 0.2;
-  background: #0076ff;
-  transition: width 120ms ease-out, opacity 60ms 60ms ease-in;
-  transform: translate3d(0, 0, 0);
-}
-
-.direct-upload--complete .direct-upload__progress {
-  opacity: 0.4;
-}
-
-.direct-upload--error {
-  border-color: red;
-}
-
-input[type=file][data-direct-upload-url][disabled] {
-  display: none;
 }
 
 .swiper-slide {
   height: auto!important;
 }
 
-.swiper-slide .small-card {
+/* .swiper-slide .small-card {
   margin: auto;
-}
-
-.registration-separator {
-    border: none;
-    border-top: 3px solid black;
-    color: #333;
-    overflow: visible;
-    text-align: center;
-    height: 5px;
-}
-
-.registration-separator:after {
-    background: #fff;
-    content: 'OR';
-    padding: 0 4px;
-    position: relative;
-    top: -13px;
-}
-/*
-.revealator {
-  @apply max-h-96 overflow-hidden;
-  -webkit-mask-image: linear-gradient(#fff,#fff,rgba(255,255,255,0));
-
 } */
+

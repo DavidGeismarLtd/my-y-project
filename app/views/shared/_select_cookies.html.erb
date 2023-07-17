@@ -11,7 +11,7 @@
             <%= check_box_tag cookie_type, cookie_type, false, data: { target: 'cookie-banner.customCookieSelection' } %>
           </div>
         <% end %>
-        <button class="large-tag accent-tag" data-action='click->cookie-banner#setCustomCookies'><%= I18n.t('cookie_banner.save') %></button>
+        <button class="text-2xl mb-4 font-bold inline-block rounded-default px-2 my-1 accent-tag" data-action='click->cookie-banner#setCustomCookies'><%= I18n.t('cookie_banner.save') %></button>
       </div>
     </div>
   </div>
