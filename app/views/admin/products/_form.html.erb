@@ -1,5 +1,4 @@
 
 <%= form_for([namespace, page.resource], html: { class: "form", data: { controller: 'products', products_default_locale_value: current_tenant.default_language_code.downcase, products_lms_type_value: current_tenant.lms_type.camelize, products_translations_value: translations_as_json('products') }}) do |f| %>
-  <%= hidden_field_tag :translation_locale, @translation_locale %>
   <%= render "form_content", page: page, f: f %>
 <% end %>

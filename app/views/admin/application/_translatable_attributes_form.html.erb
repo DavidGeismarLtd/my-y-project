@@ -1,18 +1,7 @@
   <div data-controller="translatable-fields">
-    <div>
-      <div class="">
-        <nav class="flex space-x-4" aria-label="Tabs">
-          <% ActsAsTenant.current_tenant.available_languages_codes.each do |locale| %>
-
-            <a href="#" data-action="click->translatable-fields#showFields" data-lang="<%= locale %>" class="text-gray-500 hover:text-gray-700 rounded-md px-3 py-2 text-sm font-medium">
-              <%= I18n.t("languages.#{locale}") %>
-            </a>
-          <% end %>
-        </nav>
-      </div>
-    </div>
+    <%= render "locale_tabs" %>
     <% translatable_attributes.each do |attribute| %>
-      <div data-products-target="<%= attribute.name.camelize(:lower) %>" class="field-unit field-unit--<%= attribute.html_class %> field-unit--<%= requireness(attribute) %>">
+      <div class="field-unit field-unit--<%= attribute.html_class %> field-unit--<%= requireness(attribute) %>">
         <%= render_field attribute, f: f %>
       </div>
     <% end %>
