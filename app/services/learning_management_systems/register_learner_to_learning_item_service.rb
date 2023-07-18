@@ -35,6 +35,7 @@ module LearningManagementSystems
       refund_learner!
     rescue *rescued_lms_api_errors => e
       send_registration_failure_email(e)
+      Sentry.capture_exception(e)
       raise e
     end
 
