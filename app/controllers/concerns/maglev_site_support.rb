@@ -12,7 +12,7 @@ module MaglevSiteSupport
   private
 
   def maglev_layout?
-    !!params[:maglev_layout] && current_tenant.maglev_site.present?
+    params[:maglev_layout] && current_tenant.maglev_site.present?
   end
 
   def fetch_maglev_dummy_page
