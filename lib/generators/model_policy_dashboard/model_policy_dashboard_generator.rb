@@ -33,7 +33,10 @@ module ModelPolicyDashboard
     source_root File.expand_path('templates', __dir__)
 
     def create_assets
-      generate_model unless options[:skip_model]
+      unless options[:skip_model]
+        generate_model
+        inject_tenantable_in_model
+      end
       generate_policy unless options[:skip_policy]
       generate_dashboard unless options[:skip_dashboard]
       add_route_to_admin_namespace unless options[:skip_admin_routes]
@@ -52,6 +55,12 @@ module ModelPolicyDashboard
 
     def generate_dashboard
       generate 'administrate:dashboard', name
+    end
+
+    def inject_tenantable_in_model
+      inject_into_class "app/models/#{name.underscore}.rb", name.camelize do
+        "  include Tenantable\n"
+      end
     end
 
     def add_route_to_admin_namespace

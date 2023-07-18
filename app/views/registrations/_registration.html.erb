@@ -1,5 +1,6 @@
 <% show_product = true if local_assigns[:show_product].nil? %>
 <% show_learner = false if local_assigns[:show_learner].nil? %>
+<%= form = nil if local_assigns[:form].nil? %>
 
 <tr>
   <table class="min-w-full divide-y divide-gray-300 border-t">
@@ -16,6 +17,11 @@
         }
       ) do %>
       <tr class="cursor-pointer">
+        <% if form %>
+          <td class="whitespace-nowrap px-5 py-4 text-sm font-medium text-gray-900">
+            <%= form.check_box :registrations, { multiple: true, checked: false, value: registration.id }, registration.id, false %>
+          </td>
+        <% end %>
         <% if show_product %>
           <td class="whitespace-nowrap px-5 py-4 text-sm font-medium text-gray-900">
             <%= render partial: 'registrations/product', locals: { registration: registration } %>

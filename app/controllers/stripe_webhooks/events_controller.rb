@@ -226,7 +226,8 @@ module StripeWebhooks
         subscription:,
         quantity_update_value:,
         locale: payload_object[:metadata][:user_locale],
-        product_id: subscription_product_learning_items[:product_id]
+        product_id: subscription_product_learning_items[:product_id],
+        end_of_billing_period: Time.at(payload_object[:current_period_end])
       )
       stripe_event.update(subscription_id: subscription.id)
     end

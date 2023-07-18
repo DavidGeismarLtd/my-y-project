@@ -1,0 +1,10 @@
+<%= form_with(model: @forced_revokation_link, local: true) do |form| %>
+  <% @potential_registrations_to_revoke.each do |potential_registration_to_revoke| %>
+    <%= render potential_registration_to_revoke, show_learner: true, form: form %>
+  <% end %>
+  <div class="flex items-center justify-between">
+    <div class="flex items-center">
+      <%= form.submit t('views.registration.revoke'), class: 'btn btn-primary' %>
+    </div>
+  </div>
+<% end %>

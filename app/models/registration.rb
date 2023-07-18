@@ -86,13 +86,14 @@ class Registration < ApplicationRecord
     LmsType.namespace_for(account.lms_type)::FetchRegistrationStatsService.call(registration: self)
   end
 
-  def revoke_access!(rationale:, stripe_event: nil)
+  def revoke_access!(rationale:, stripe_event: nil, forced_revokation_link: nil)
     ActiveRecord::Base.transaction do
       access_histories.create!(
         account:,
         status: 'revoked',
         stripe_event:,
         rationale:
+        forced_revokation_link:
       )
       update!(
         access_status: 'revoked',

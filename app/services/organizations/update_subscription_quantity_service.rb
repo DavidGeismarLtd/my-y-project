@@ -4,15 +4,17 @@ module Organizations
       :subscription,
       :locale,
       :quantity_update_value,
-      :product_id
+      :product_id,
+      :end_of_billing_period
     )
 
     # products_learning_items [{product_id:, learning_item_global_id, quantity:}]
-    def initialize(subscription:, locale:, quantity_update_value:, product_id:)
+    def initialize(subscription:, locale:, quantity_update_value:, product_id:, end_of_billing_period:)
       self.subscription = subscription
       self.locale = locale
       self.quantity_update_value = quantity_update_value
       self.product_id = product_id
+      self.end_of_billing_period = end_of_billing_period
       super()
     end
 
@@ -31,7 +33,8 @@ module Organizations
         Organizations::ExpireOrganizationCreditsService.call(
           organization_id: subscription.user.organization_id,
           product_id:,
-          quantity: quantity_update_value.abs
+          quantity: quantity_update_value.abs,
+          end_of_billing_period:
         )
       end
     end

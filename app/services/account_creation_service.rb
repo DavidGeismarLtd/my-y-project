@@ -1,4 +1,5 @@
 class AccountCreationService < ApplicationService
+  include StripeSupport
   include Rails.application.routes.url_helpers
   attr_accessor(
     :subdomain,
@@ -74,12 +75,25 @@ class AccountCreationService < ApplicationService
       account: @account,
       is_default: true
     )
+    create_stripe_billing_portal_configuration if with_stripe_account
     @account.create_app_style!
     @account.create_billing_detail!
     @account.create_shop!
     @account.create_page_and_fields
     @account.account_owner.invite!
     @account.update(status: 'deployed')
+  end
+
+  def create_stripe_billing_portal_configuration
+    STRIPE_CUSTOMER_PORTAL_CONFIGURATIONS.each do |user_type, config|
+      customer_portal_config = Stripe::BillingPortal::Configuration.create(
+        config,
+        stripe_headers(account: @account)
+      )
+      @account.update(
+        "#{user_type}_stripe_customer_portal_configuration_id": customer_portal_config.id
+      )
+    end
   end
 
   def add_enterprise_features
