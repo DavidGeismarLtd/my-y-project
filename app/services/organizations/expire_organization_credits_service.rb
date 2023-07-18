@@ -3,16 +3,14 @@ module Organizations
     attr_accessor(
       :organization_id,
       :product_id,
-      :quantity,
-      :end_of_billing_period
+      :quantity
     )
 
     # products_learning_items [{product_id:, learning_item_global_id, quantity:}]
-    def initialize(organization_id:, product_id:, end_of_billing_period:, quantity: 0)
+    def initialize(organization_id:, product_id:, quantity: 0)
       self.organization_id = organization_id
       self.product_id = product_id
       self.quantity = quantity
-      self.end_of_billing_period = end_of_billing_period
       super()
     end
 
@@ -27,7 +25,7 @@ module Organizations
           organization_id:,
           product_id:,
           required_revokation_count: remainder_to_expire,
-          expiration_datetime: end_of_billing_period
+          expiration_date: 15.days.from_now
         )
         # revoke_registrations!(remainder_to_expire)
       end

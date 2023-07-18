@@ -207,6 +207,16 @@ https://stripe.com/docs/billing/subscriptions/webhooks#state-changes
 
 Configure the behavior of subscriptions in Stripe here : https://dashboard.stripe.com/settings/billing/automatic
 
+#### Reminders to prevent failed payments
+https://stripe.com/docs/billing/revenue-recovery/customer-emails?locale=en-GB#prevent-failed-payments-emails
+Under Prevent failed payments in your Subscriptions and emails settings, you can choose to automatically send your customer an email about upcoming renewals and expiring cards.
+For upcoming renewals, you can send your customer an email with an embedded link to update their payment information. Stripe only sends these emails when a customer used a card to pay the invoice and it’s set to collect payment automatically. Stripe sends the email before the current renewal period ends based on the days configured in the Upcoming renewal events section. The renewal date in the email uses the customer’s timezone. If the customer’s timezone isn’t defined, it uses the timezone set in your account settings. Otherwise, it defaults to UTC.
+
+For expiring cards, Stripe sends an email 1 month before your customer’s card on file expires
+
+#### manage failed payments
+
+
 #### Test clocks
 https://stripe.com/docs/billing/testing/test-clocks
 

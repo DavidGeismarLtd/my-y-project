@@ -17,10 +17,12 @@ class ForcedRevokationLinksController < ApplicationController
       flash[:alert] = I18n.t('flash.forced_revokation_links.update.alert')
       return redirect_to edit_forced_revokation_link_path(@forced_revokation_link)
     end
-    count = Registration.where(id: params[:registration_ids]).count
+    registrations_to_revoke_count = Registration.where(id: params[:registration_ids]).count
     revoke_registrations!
+    registrations_still_to_revoke_count = registrations_to_revoke_count - @forced_revokation_link.required_revokation_count
     @forced_revokation_link.update(
-      required_revokation_count: @forced_revokation_link.required_revokation_count - count
+      required_revokation_count: registrations_still_to_revoke_count,
+      status: registrations_still_to_revoke_count.zero? ? :fullfilled : :active
     )
     flash[:notice] = I18n.t('flash.forced_revokation_links.update.notice')
     redirect_to organization_path(@forced_revokation_link.organization_id)
