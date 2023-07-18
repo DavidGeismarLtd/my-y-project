@@ -41,4 +41,6 @@ class Subscription < ApplicationRecord
   belongs_to :user
   # validations
   validates :stripe_id, presence: true, uniqueness: true
+
+  def stripe_quantity_changed?; end
 end
