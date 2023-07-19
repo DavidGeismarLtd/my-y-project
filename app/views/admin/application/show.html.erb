@@ -31,9 +31,8 @@ as well as a link to its edit page.
     </div>
   </header>
   <section class="main-content__body">
-    <dl>
-      <%= render "translatable_attributes", translatable_attributes: translatable_attributes(page), page:%>
-    </dl>
+    <%= render "translatable_attributes", translatable_attributes: translatable_attributes(page), page:%>
+    
     <dl>
       <%= render "normal_attributes", normal_attributes: normal_attributes(page), page: %>
     </dl>

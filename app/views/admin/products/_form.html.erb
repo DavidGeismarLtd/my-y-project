@@ -1,4 +1,3 @@
-
 <%= form_for([namespace, page.resource], html: { class: "form", data: { controller: 'products', products_default_locale_value: current_tenant.default_language_code.downcase, products_lms_type_value: current_tenant.lms_type.camelize, products_translations_value: translations_as_json('products') }}) do |f| %>
     <% if page.resource.errors.any? %>
     <div id="error_explanation">
@@ -17,9 +16,17 @@
       </ul>
     </div>
   <% end %>
-  <%= render_field page.attributes.find { |attr| attr.attribute.to_s == "learning_item" }, f: f %>
+
+  <div class="field-unit field-unit--string">
+    <%= render_field page.attributes.find { |attr| attr.attribute.to_s == "learning_item" }, f: f %>
+  </div>
+
+  <hr/>
 
   <%= render "translatable_attributes_form", translatable_attributes: translatable_attributes(page), f:%>
+
+  <hr/>
+  
   <%= render "normal_attributes_form", normal_attributes: normal_attributes(page).reject{|attr| attr.attribute.to_s == "learning_item" }, f: %>
   <div class="form-actions">
     <%= f.submit %>

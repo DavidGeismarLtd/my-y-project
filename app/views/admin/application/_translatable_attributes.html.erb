@@ -1,5 +1,15 @@
-  <div data-controller="translatable-fields">
+<div data-controller="translatable-fields" data-translatable-fields-lang-value="<%= ActsAsTenant.current_tenant.default_language_code %>">
+  <div class="translatable-fields-pane">
+    <div>
+      <h2 class="translatable-fields-title">Translatable attributes</h2>
+
+      <p class="translatable-fields-description">Those are the attributes that can be translated in the languages defined for this account.</p>
+    </div>
+
     <%= render "locales_tabs" %>
+  </div>
+
+  <dl>
     <% translatable_attributes.each do |attribute| %>
       <% if should_display_attribute?(attribute) %>
         <dt class="attribute-label" id="<%= attribute.name %>">
@@ -12,4 +22,5 @@
             ><%= render_field attribute, page: page %></dd>
       <% end %>
     <% end %>
-  </div>
+  </dl>
+</div>
