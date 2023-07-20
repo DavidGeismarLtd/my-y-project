@@ -1340,6 +1340,7 @@ en:
       optional: Optional
       max_chars: Max. %{max} characters
   admin:
+    draft: Draft
     published_in: Published in
     products:
       new:

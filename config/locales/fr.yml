@@ -1494,6 +1494,7 @@ fr:
       optional: Optionnel
       max_chars: Max. %{max} caractères
   admin:
+    draft: Brouillon
     published_in: Publié en
     products:
       new:

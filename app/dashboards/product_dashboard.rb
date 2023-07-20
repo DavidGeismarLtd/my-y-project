@@ -187,15 +187,12 @@ class ProductDashboard < Administrate::BaseDashboard
   # By default, it's limited to four items to reduce clutter on index pages.
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
-    id
     slug
     yunoo_title
-    order
+    publication_status
     learning_item
     acquisition_mode
     stripe_payment_mode
-    default_price_without_tax_cents
-    default_price_with_tax_cents
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
