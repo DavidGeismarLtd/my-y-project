@@ -4,24 +4,25 @@
 #
 # Table name: accounts
 #
-#  id                                    :bigint           not null, primary key
-#  auto_sync                             :boolean          default(FALSE)
-#  domain                                :string           default("yunoo.io")
-#  email                                 :string
-#  human_name                            :string
-#  last_lms_sync_date                    :datetime
-#  lms_type                              :string
-#  name                                  :string
-#  sitemap_url                           :string
-#  status                                :string           default("created")
-#  stripe_account_mode                   :string           default("live")
-#  stripe_payment_mode                   :string           default("test")
-#  subdomain                             :string
-#  created_at                            :datetime         not null
-#  updated_at                            :datetime         not null
-#  account_owner_id                      :integer
-#  yunoo_google_analytics_measurement_id :string
-#  yunoo_google_tag_manager_container_id :string
+#  id                                                 :bigint           not null, primary key
+#  auto_sync                                          :boolean          default(FALSE)
+#  domain                                             :string           default("yunoo.io")
+#  email                                              :string
+#  human_name                                         :string
+#  last_lms_sync_date                                 :datetime
+#  lms_type                                           :string
+#  name                                               :string
+#  sitemap_url                                        :string
+#  status                                             :string           default("created")
+#  stripe_account_mode                                :string           default("live")
+#  stripe_payment_mode                                :string           default("test")
+#  subdomain                                          :string
+#  created_at                                         :datetime         not null
+#  updated_at                                         :datetime         not null
+#  account_owner_id                                   :integer
+#  individual_stripe_customer_portal_configuration_id :string
+#  yunoo_google_analytics_measurement_id              :string
+#  yunoo_google_tag_manager_container_id              :string
 #
 # Indexes
 #
@@ -127,6 +128,14 @@ class Account < ApplicationRecord
 
   def available_languages_codes
     available_languages.pluck(:code)
+  end
+
+  def alternate_languages
+    available_languages.reject { |language| language.code == default_language_code }
+  end
+
+  def alternate_languages_codes
+    alternate_languages.pluck(:code)
   end
 
   def default_language

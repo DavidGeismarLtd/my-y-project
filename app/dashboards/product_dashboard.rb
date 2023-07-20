@@ -143,10 +143,8 @@ class ProductDashboard < Administrate::BaseDashboard
     frequently_asked_questions: Field::HasMany.with_options(
       export: false
     ),
-    argument_ids: MultipleSelectField.with_options(
-      export: false,
-      searchable: false,
-      display: :description
+    arguments: Field::HasMany.with_options(
+      export: false
     ),
     # talk about it with @did
     recommended_products: Field::HasMany.with_options(
@@ -234,7 +232,7 @@ class ProductDashboard < Administrate::BaseDashboard
     og_description
     frequently_asked_questions
     recommended_products
-    argument_ids
+    arguments
     learning_item
     learning_item_type
     open_for_registrations_session_presenter
@@ -304,7 +302,7 @@ class ProductDashboard < Administrate::BaseDashboard
     testimonials
     frequently_asked_questions
     recommended_products
-    argument_ids
+    arguments
     order
     ranking_percentage
     duration_in_minutes

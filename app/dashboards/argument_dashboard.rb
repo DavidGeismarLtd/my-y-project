@@ -11,6 +11,7 @@ class ArgumentDashboard < Administrate::BaseDashboard
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
     id: Field::Number,
+    identifier: Field::String,
     description: Field::Mobility::String
   }.freeze
 
@@ -20,12 +21,14 @@ class ArgumentDashboard < Administrate::BaseDashboard
   # By default, it's limited to four items to reduce clutter on index pages.
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
+    identifier
     description
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
+    identifier
     description
   ].freeze
 
@@ -33,6 +36,7 @@ class ArgumentDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
+    identifier
     description
   ].freeze
 
@@ -51,4 +55,8 @@ class ArgumentDashboard < Administrate::BaseDashboard
   # Overwrite this method to customize how authors are displayed
   # across all pages of the admin dashboard.
   #
+
+  def display_resource(argument)
+    argument.identifier
+  end
 end
