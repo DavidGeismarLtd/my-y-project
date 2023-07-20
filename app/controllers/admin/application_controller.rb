@@ -59,7 +59,6 @@ module Admin
     end
 
     def normal_attributes(page)
-      # page.attributes.reject { |attr| translatable_attributes.map {|attr| attr.attribute.to_s }.include?(attr.attribute.to_s) }
       page.attributes.reject { |attr| mobility_attributes(page).include?(attr.attribute.to_s) }
     end
 

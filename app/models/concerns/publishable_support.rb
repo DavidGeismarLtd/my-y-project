@@ -10,6 +10,9 @@ module PublishableSupport
     scope :published_in_all_given_locales, lambda { |locales|
       where(locales.map { |locale| "(publication_status ->> '#{locale}')::boolean = true" }.join(' AND '))
     }
+    scope :published_in_locale, lambda { |locale = I18n.locale|
+      where('publication_status ->> ? = ?', locale, 'true')
+    }
   end
 
   def publication_status
