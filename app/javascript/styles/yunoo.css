@@ -35,3 +35,14 @@ ol > li {
   margin: auto;
 } */
 
+.tag {
+  @apply text-sm font-bold inline-block rounded-default px-2 my-1 whitespace-nowrap;
+}
+
+.upcoming-tag {
+  @apply text-2xl mb-4 font-bold inline-block rounded-default px-2 my-1
+}
+
+.large-tag {
+  @apply text-2xl mb-4 font-bold inline-block rounded-default px-2 my-1
+}

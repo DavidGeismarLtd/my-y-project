@@ -2,9 +2,9 @@
   @apply block text-center uppercase rounded-lg shadow-lg tracking-wide px-5 py-3 md:px-8 md:py-4 font-bold cursor-pointer;
 }
 
-/* .btn-sm {
+.btn-sm {
   @apply btn text-sm px-6 py-2;
-} */
+}
 
 .btn-disabled {
  @apply bg-gray-300
