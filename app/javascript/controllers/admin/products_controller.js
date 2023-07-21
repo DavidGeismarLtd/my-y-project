@@ -78,12 +78,18 @@ export default class extends Controller {
     }
   }
 
+  yunooTitleMaxLength(){
+    return 249
+  }
+
+
+
   prefillInputs(data){
     if (data['yunoo_title']) {
       document.getElementById(`product_yunoo_title_${this.defaultLocaleValue}`).value = data['yunoo_title']
-      document.getElementById(`product_stripe_product_name`).value = data['yunoo_title'].substring(0, 249);
-      document.getElementById(`product_seo_title_${this.defaultLocaleValue}`).value = data['yunoo_title'].substring(0, 249);
-      document.getElementById(`product_og_title_${this.defaultLocaleValue}`).value = data['yunoo_title'].substring(0, 249);
+      document.getElementById(`product_stripe_product_name`).value = data['yunoo_title'].substring(0, this.yunooTitleMaxLength());
+      document.getElementById(`product_seo_title_${this.defaultLocaleValue}`).value = data['yunoo_title'].substring(0, this.yunooTitleMaxLength());
+      document.getElementById(`product_og_title_${this.defaultLocaleValue}`).value = data['yunoo_title'].substring(0, this.yunooTitleMaxLength());
     } else {
       document.getElementById('product_yunoo_title').value = ""
     }

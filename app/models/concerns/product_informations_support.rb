@@ -48,30 +48,6 @@ module ProductInformationsSupport
               presence_in_locale: { scope: :publication_status }
   end
 
-  # def compulsory_translatable_fields_for_published_locale
-  #   # returns if publication_status is invalid
-
-  #   return if errors[:publication_status].any?
-
-  #   publication_status_hash = publication_status.is_a?(Hash) ? publication_status : JSON.parse(publication_status)
-  #   publication_status_hash.each do |lang_code, published_value|
-  #     next unless published_value
-
-  #     if send("headline_#{lang_code}").blank?
-  #       errors.add(:headline, :blank, message: "can't be blank in #{lang_code} locale")
-  #     end
-  #     if send("yunoo_title_#{lang_code}").blank?
-  #       errors.add(:yunoo_title, :blank, message: "can't be blank in #{lang_code} locale")
-  #     end
-  #     if send("short_description_#{lang_code}").blank?
-  #       errors.add(:short_description, :blank, message: "can't be blank in #{lang_code} locale")
-  #     end
-  #     if send("description_#{lang_code}").blank?
-  #       errors.add(:description, :blank, message: "can't be blank in #{lang_code} locale")
-  #     end
-  #   end
-  # end
-
   def youtube_main_video
     main_video if main_video&.include?('youtube')
   end

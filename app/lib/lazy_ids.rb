@@ -32,8 +32,6 @@ module LazyIds
       end
 
       define_method association.to_s do
-        # return if @lazy_ids.nil? || @lazy_ids[association].blank?
-        # return super() unless @_lazy_ids && @_lazy_ids[association]
         return super() unless @_lazy_ids && @_lazy_ids[association]
 
         if @_lazy_ids[association].first.empty?

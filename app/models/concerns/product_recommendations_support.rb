@@ -6,18 +6,17 @@ module ProductRecommendationsSupport
     has_many :recommended_products, through: :recommendable_products_recommended_products
     # check lib LazyIds
     lazy_ids :recommended_products
-    # validate :validate_recommended_products_publication_locales
+    validate :recommended_products_published_in_at_least_one_locale
   end
 
-  def validate_recommended_products_publication_locales
+  def recommended_products_published_in_at_least_one_locale
     return if recommended_products.blank?
 
     recommended_products.each do |recommended_product|
-      reco_published_in = recommended_product.published_in_langs
-      if published_in_langs.all? { |locale| reco_published_in.include?(locale) }
-        errors.add(:recommended_products,
-                   "#{recommended_product.slug} is only published in #{reco_published_in} and cannot be used as recommendation")
-      end
+      next if recommended_product.is_published
+
+      errors.add(:recommended_products,
+                 "#{recommended_product.slug} should be at least published in one locale")
     end
   end
 end
