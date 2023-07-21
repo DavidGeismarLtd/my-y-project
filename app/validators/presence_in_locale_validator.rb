@@ -1,6 +1,7 @@
 class PresenceInLocaleValidator < ActiveModel::EachValidator
   def validate_each(record, attribute, _value)
     iterable = record.send(options[:scope])
+
     unless iterable.respond_to?(:each)
       record.errors.add(attribute, :blank, message: 'scope is not iterable')
       return

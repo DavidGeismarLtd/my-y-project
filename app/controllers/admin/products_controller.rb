@@ -24,12 +24,14 @@ module Admin
       }
     end
 
-    # def resource_params
-    #   binding.pry
-    #   params.require(resource_class.model_name.param_key)
-    #         .permit(dashboard.permitted_attributes)
-    #         .transform_values { |v| read_param_value(v) }
-    # end
+    def read_param_value(data)
+      if data.is_a?(ActionController::Parameters) && data[:type] == PublicationStatusField.to_s
+        data.delete(:type)
+        data.transform_values { |v| v == '1' }
+      else
+        super
+      end
+    end
 
     def scoped_resource_on_search_term(search_term)
       scoped_resource

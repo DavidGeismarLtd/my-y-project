@@ -19,7 +19,7 @@ dl:after {
   align-items: center;
   justify-content: space-between;
   background: #fff;
-  z-index: 10;
+  z-index: 1;
   padding: 1rem 0 2rem;
 }
 
@@ -65,9 +65,4 @@ dl:after {
 .form-locale-selector a.active {
   background: #202026;
   color: #ffffff;
-}
-
-/* css to prevent field above translatable attributes to have dropdown hidden under translatable attributes fixed positionning */
-#product_learning_item_value + .selectize-control {
-  z-index: 1000;
 }
