@@ -98,14 +98,7 @@ class Account < ApplicationRecord
   has_many :users, dependent: :destroy
   has_many :customers, dependent: :destroy
   has_many :managers, dependent: :destroy
-  has_many :published_products, lambda {
-    joins(:string_translations).where(
-      string_translations: {
-        key: 'publication_status',
-        value: 'published'
-      }
-    ).distinct
-  }, class_name: 'Product'
+  has_many :published_products, -> { published_in_any_locale }, class_name: 'Product'
   delegate :app_logo, to: :app_style
   scope :auto_sync, -> { where(auto_sync: true) }
   delegate :lms_client, :stripe_account, :maintenance_mode, :maintenance_message, :backoffice_language,
