@@ -9,7 +9,7 @@ RSpec.describe 'switch locale logic', type: :request do
   let!(:product) do
     create(
       :product,
-      :published,
+      :published_in_fr_and_en,
       account:,
       yunoo_title_en: 'English name',
       yunoo_title_fr: 'French name'
@@ -17,11 +17,8 @@ RSpec.describe 'switch locale logic', type: :request do
   end
 
   let(:current_url) do
-    I18n.with_locale(:en) do
-      product.publication_status = 'published'
-      product.save(validate: false)
-      "/en/products/#{product.slug}"
-    end
+    product.save(validate: false)
+    "/en/products/#{product.slug}"
   end
 
   before do

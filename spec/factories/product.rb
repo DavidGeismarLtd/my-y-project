@@ -1,8 +1,5 @@
 FactoryBot.define do
   factory :product do
-    # transient do
-    #   account nil
-    # end
     association :account
     author { build(:author, account:) }
     sequence(:yunoo_title) { |n| "Formation #{n}" }
@@ -19,13 +16,91 @@ FactoryBot.define do
     stripe_product_description { FFaker::Lorem.sentences(1).first }
     price_recurring_interval { 'month' }
     stripe_product_name { FFaker::Lorem.sentences(1).join }
-    short_description { FFaker::Lorem.sentences(1).first }
-    description { FFaker::Lorem.paragraphs(4).join(', ') }
-    prerequisites { FFaker::Lorem.paragraphs(4).join(', ') }
-    goals { FFaker::Lorem.paragraphs(4).join(', ') }
-    headline { FFaker::Lorem.words(2).join }
-    publication_status { 'published' }
     price_cents_currencies { {} }
+
+    after(:build) do |product, _evaluator|
+      product.publication_status = (product.publication_status || product.account.available_languages_codes.each_with_object({}) do |lang_code, hash|
+                                      hash[lang_code.to_s] = [true, false].sample
+                                    end)
+    end
+
+    TRANSLATABLE_FIELDS = %i[
+      yunoo_title
+      description
+      short_description
+      prerequisites
+      goals
+      headline
+    ].freeze
+
+    after(:build) do |product, evaluator|
+      product.account.available_languages_codes.each do |lang_code|
+        # translatable attributes for each lang_code
+        Mobility.with_locale(lang_code) do
+          overrides = evaluator.instance_variable_get(:@overrides)
+          product.yunoo_title = if overrides.has_key?("yunoo_title_#{lang_code}".to_sym)
+                                  overrides["yunoo_title_#{lang_code}".to_sym]
+                                else
+                                  "#{evaluator.yunoo_title} - #{lang_code}"
+                                end
+          product.description = if overrides.has_key?("description_#{lang_code}".to_sym)
+                                  overrides["description_#{lang_code}".to_sym]
+                                else
+                                  "Description #{lang_code}"
+                                end
+          product.short_description = if overrides.has_key?("short_description_#{lang_code}".to_sym)
+                                        overrides["short_description_#{lang_code}".to_sym]
+                                      else
+                                        "Short Description #{lang_code}"
+                                      end
+          product.prerequisites = if overrides.has_key?("prerequisites_#{lang_code}".to_sym)
+                                    overrides["prerequisites_#{lang_code}".to_sym]
+                                  else
+                                    "Prerequisites #{lang_code}"
+                                  end
+          product.goals = if overrides.has_key?("goals_#{lang_code}".to_sym)
+                            overrides["goals_#{lang_code}".to_sym]
+                          else
+                            "Goals #{lang_code}"
+                          end
+          product.headline = if overrides.has_key?("headline_#{lang_code}".to_sym)
+                               overrides["headline_#{lang_code}".to_sym]
+                             else
+                               "Headline #{lang_code}"
+                             end
+        end
+      end
+    end
+
+    trait :published do
+      after(:build) do |product, _evaluator|
+        # if publication_status is given in the factory, use it
+        product.publication_status = product.account.available_languages_codes.each_with_object({}) do |lang_code, hash|
+          hash[lang_code.to_s] = true
+        end
+      end
+    end
+
+    trait :draft do
+      after(:build) do |product, _evaluator|
+        # if publication_status is given in the factory, use it
+        product.publication_status = product.account.available_languages_codes.each_with_object({}) do |lang_code, hash|
+          hash[lang_code.to_s] = false
+        end
+      end
+    end
+
+    trait :published_in_fr do
+      publication_status  { { fr: true } }
+    end
+
+    trait :published_in_en do
+      publication_status  { { en: true } }
+    end
+
+    trait :published_in_fr_and_en do
+      publication_status { { en: true, fr: true } }
+    end
 
     trait :automatic_earliest_start_date_with_future_end_date do
       sessions_selection_mode { 'automatic_earliest_start_date_with_future_end_date' }

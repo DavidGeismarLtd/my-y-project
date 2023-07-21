@@ -38,6 +38,7 @@ gem 'administrate', '~> 0.18.0'
 gem 'administrate-field-jsonb'
 gem 'administrate-field-active_storage', "~> 0.3.8"
 gem 'administrate-field-trix', "~> 0.0.3"
+gem "administrate-field-mobility", "0.0.1"
 gem 'devise_invitable', '~> 2.0.6'
 gem 'devise_masquerade', "~> 2.0.3"
 gem 'ffaker', "~> 2.21.0"
@@ -76,10 +77,14 @@ group :development, :test do
   gem 'awesome_print'
 end
 
+gem 'parallel_tests', group: [:development, :test]
+
+
 group :development do
   gem 'database_consistency', require: false
   gem 'rails-erd', "~> 1.7.2"
   gem 'listen', '~> 3.7.1'
+  # might need to comment that to run tes in parallel
   gem 'web-console', '~> 4.2.0'
   gem 'bullet', "~> 7.0.4"
   gem 'better_errors', '~> 2.9.1'

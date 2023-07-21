@@ -1,4 +1,4 @@
-<h1 class="heading1">Information du compte</h1>
+<h1 class="text-3xl lg:text-6xl font-bold my-12 leading-none">Information du compte</h1>
 
 <%= form_with(model: @account, url: register_accounts_path, local: true) do |f| %>
   <% if @account.errors.any? %>
@@ -14,14 +14,14 @@
   <% end %>
 
   <div class="field">
-    <%= f.text_field :name, autofocus: true, class: "form-field", placeholder: "Nom de votre organisation", required: true %>
+    <%= f.text_field :name, autofocus: true, class: "font-bold w-full rounded-lg  mb-3 p-2 md:mb-6 border-2 border-solid border-gray-200 focus:border-gray-300", placeholder: "Nom de votre organisation", required: true %>
   </div>
   <div class="field">
-    <%= f.text_field :email, autofocus: true, class: "field form-field", placeholder: "Email associé", required: true %>
+    <%= f.text_field :email, autofocus: true, class: "field font-bold w-full rounded-lg  mb-3 p-2 md:mb-6 border-2 border-solid border-gray-200 focus:border-gray-300", placeholder: "Email associé", required: true %>
   </div>
 
   <div class="field">
-    <%= f.text_field :subdomain, autofocus: true, class: "field form-field w-1/2", placeholder: "Sous domaine", required: true %><div class='w-1/2 inline shadow-sm p-2'>.yunoo.io</div>
+    <%= f.text_field :subdomain, autofocus: true, class: "field font-bold w-full rounded-lg  mb-3 p-2 md:mb-6 border-2 border-solid border-gray-200 focus:border-gray-300 w-1/2", placeholder: "Sous domaine", required: true %><div class='w-1/2 inline shadow-sm p-2'>.yunoo.io</div>
   </div>
 
   <div class="actions">

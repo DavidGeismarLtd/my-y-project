@@ -11,11 +11,13 @@
 #  display_price_kind               :string           default("price_without_tax")
 #  duration_in_minutes              :integer          default(0)
 #  funding                          :string
+#  is_published                     :boolean          default(FALSE)
 #  learning_item_type               :string
 #  only_show_in_available_languages :boolean          default(FALSE)
 #  order                            :integer
 #  price_cents_currencies           :jsonb
 #  price_recurring_interval         :string
+#  publication_status               :jsonb
 #  ranking_percentage               :integer
 #  sessions_selection_mode          :string
 #  slug                             :string
@@ -46,20 +48,19 @@
 require 'rails_helper'
 
 RSpec.describe Product, type: :model do
-  let(:account) { create(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr) }
+  let(:account) do
+    create(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr, :with_en_language)
+  end
 
   describe 'unpublish!' do
     let(:product) do
-      create(:product, account:).tap do |product|
-        product.publication_status_en = 'published'
-        product.save!
-      end
+      create(:product, account:, publication_status: { 'en' => true })
     end
 
     it 'unpublishes in english and fr' do
       product.unpublish!
-      expect(product.reload.publication_status_en).to eq('draft')
-      expect(product.reload.publication_status_fr).to eq('draft')
+      expect(product.reload.publication_status['en']).to eq(false)
+      expect(product.reload.publication_status['fr']).to eq(false)
     end
   end
   describe '#yunoo_title' do
@@ -87,20 +88,19 @@ RSpec.describe Product, type: :model do
   end
   describe 'slug' do
     let(:product) do
-      create(:product, account:, yunoo_title_en: 'English name',
-                       yunoo_title_fr: 'French name')
+      create(:product, account:)
     end
 
     describe 'slug generation on creation' do
       it 'if current locale is in french it generates the french slug' do
         I18n.with_locale(:fr) do
-          expect(product.slug).to eq('french-name')
+          expect(product.slug).to eq('formation-1-fr')
         end
       end
 
       it 'if current locale is in english it generates the english slug' do
         I18n.with_locale(:en) do
-          expect(product.slug).to eq('english-name')
+          expect(product.slug).to eq('formation-1-en')
         end
       end
     end

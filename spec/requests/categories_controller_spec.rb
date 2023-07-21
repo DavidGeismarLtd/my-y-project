@@ -32,7 +32,8 @@ RSpec.describe CategoriesController, type: :request do
       :product,
       sessions_selection_mode: 'automatic_next_earliest_future_start_date',
       account:,
-      learning_item:
+      learning_item:,
+      publication_status: { fr: true, en: false }
     )
   end
 

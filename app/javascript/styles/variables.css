@@ -108,13 +108,7 @@
   background: var(--callback-modal-background);
 }
 
-.border-callback-modal-background-color {
-  border-color: var(--callback-modal-background);
-}
 
-.callback-modal-text-color {
-  color: var(--callback-modal-text-color);
-}
 
 .accent-tag {
   color: var(--tag-text-color);

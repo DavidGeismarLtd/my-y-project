@@ -23,27 +23,27 @@ RSpec.describe 'Language - LanguageRepository', type: :model do
         I18n.locale = :fr
       end
       context 'with 1 draft product in french available in french' do
-        let(:publication_status) { 'draft' }
+        let(:publication_status) { { fr: false, en: false } }
         it 'does not return anything' do
           expect(subject).to be_empty
         end
       end
       context 'with 1 published product in french available in french' do
-        let(:publication_status) { 'published' }
+        let(:publication_status) { { fr: true, en: false } }
         it 'returns the visible language' do
           expect(subject).to eq([Language.find_by_code('fr')])
         end
       end
 
       context 'with 1 draft product in french, published in en, available in french' do
-        let(:publication_status) { 'draft' }
         let!(:product) do
           create(
             :product,
-            publication_status:,
             account:,
-            publication_status_fr: 'draft',
-            publication_status_en: 'published'
+            publication_status: {
+              en: true,
+              fr: false
+            }
           )
         end
         it 'does not return anything' do

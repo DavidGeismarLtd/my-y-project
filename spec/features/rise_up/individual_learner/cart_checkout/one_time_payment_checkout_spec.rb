@@ -16,7 +16,7 @@ RSpec.describe(
           context 'When a signed in user is buying a product' do
             it 'shows the success message' do
               click_on 'Ajouter au panier'
-              expect(page).to have_content('Formation 1 a bien été ajouté au panier')
+              expect(page).to have_content('Formation 1 - fr a bien été ajouté au panier')
             end
             it 'shows the product info on the cart recap page' do
               click_on 'Ajouter au panier'
@@ -46,7 +46,7 @@ RSpec.describe(
             it 'shows the success message' do
               click_on 'CHOISIR UNE SESSION'
               click_on 'Ajouter au panier'
-              expect(page).to have_content('Formation 1 a bien été ajouté au panier')
+              expect(page).to have_content('Formation 1 - fr a bien été ajouté au panier')
             end
             it 'shows the product info on the cart recap page' do
               click_on 'CHOISIR UNE SESSION'

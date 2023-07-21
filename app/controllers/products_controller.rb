@@ -53,9 +53,8 @@ class ProductsController < ApplicationController
 
   def product
     @product ||= Product
-                 .i18n
                  .friendly
-                 .publication_status_published
+                 .published_in_locale
                  .includes(
                    Product.show_page_associations
                  ).find(params[:id])

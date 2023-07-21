@@ -1,7 +1,0 @@
-.form-field {
-  @apply font-bold w-full rounded-lg  mb-3 p-2 md:mb-6 border-2 border-solid border-gray-200 focus:border-gray-300;
-}
-
-.form-field::placeholder {
-  @apply font-normal;
-}

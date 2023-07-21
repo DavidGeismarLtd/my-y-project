@@ -18,7 +18,8 @@ module Admin
     before_action :set_translation_locale, only: %i[show edit update]
     helper 'admin/navigation'
     helper 'admin/translations'
-    helper_method :should_display_attribute?
+    helper 'language'
+    helper_method :should_display_attribute?, :translatable_attributes, :normal_attributes
 
     def scoped_resource
       resource_class.includes([:account])
@@ -56,6 +57,18 @@ module Admin
       return attribute.options[:display_attribute_if].call if attribute.options[:display_attribute_if]
 
       true
+    end
+
+    def normal_attributes(page)
+      page.attributes.reject { |attr| mobility_attributes(page).include?(attr.attribute.to_s) }
+    end
+
+    def translatable_attributes(page)
+      page.attributes.select { |attr| mobility_attributes(page).include?(attr.attribute.to_s) }
+    end
+
+    def mobility_attributes(page)
+      @mobility_attributes ||= page.resource.class.mobility_attributes
     end
 
     protected

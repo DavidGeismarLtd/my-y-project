@@ -28,24 +28,32 @@ RSpec.describe 'Skill - SkillRepository', type: :model do
         I18n.locale = :fr
       end
       context 'with 1 draft product in french and 1 visible skill' do
-        let(:publication_status) { 'draft' }
+        let(:publication_status) do
+          {
+            fr: false,
+            en: false
+          }
+        end
         it 'does not return anything' do
           expect(subject).to be_empty
         end
       end
       context 'with 1 published product in french and 1 visible skill' do
-        let(:publication_status) { 'published' }
+        let(:publication_status) do
+          {
+            fr: true,
+            en: false
+          }
+        end
         it 'returns the visible skill' do
           expect(subject).to eq([skill])
         end
       end
 
       context 'with 1 draft product in french but published in en' do
-        let(:publication_status) { 'draft' }
+        let(:publication_status) { { fr: false, en: true } }
+
         it 'does not return anything' do
-          product.publication_status_fr = 'draft'
-          product.publication_status_en = 'published'
-          product.save!
           expect(subject).to be_empty
         end
       end

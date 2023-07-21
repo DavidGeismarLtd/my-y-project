@@ -12,10 +12,10 @@ class PageDashboard < Administrate::BaseDashboard
   ATTRIBUTE_TYPES = {
     description: Field::Text,
     name: Field::String,
-    meta_description: TextTranslatableField,
-    og_description: TextTranslatableField,
-    og_title: StringTranslatableField,
-    seo_title: StringTranslatableField
+    meta_description: Field::Mobility::Text,
+    og_description: Field::Mobility::Text,
+    og_title: Field::Mobility::String,
+    seo_title: Field::Mobility::String
   }.freeze
 
   # COLLECTION_ATTRIBUTES

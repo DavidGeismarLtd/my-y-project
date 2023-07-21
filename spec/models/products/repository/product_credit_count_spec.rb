@@ -2,7 +2,8 @@ require 'rails_helper'
 
 RSpec.describe 'Product - ProductRepository', type: :model do
   let(:account) do
-    create(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr, lms_type:)
+    create(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr, :with_en_language,
+           lms_type:)
   end
   let(:subject) { Product.product_credit_count(organization) }
   let(:organization) { create(:organization, account:) }
@@ -21,9 +22,12 @@ RSpec.describe 'Product - ProductRepository', type: :model do
         )
       end
       let(:lms_type) { 'three_sixty_learning' }
-      context 'with 1 product published in the current locale' do
+      context 'with 1 product published in the current locale (fr)' do
         before do
-          product.publication_status_fr = 'published'
+          product.publication_status = {
+            fr: true,
+            en: false
+          }
           product.save!
         end
         context 'with no valid organization credit' do
@@ -91,8 +95,10 @@ RSpec.describe 'Product - ProductRepository', type: :model do
             )
           end
           before do
-            product_published_in_en.publication_status_fr = 'draft'
-            product_published_in_en.publication_status_en = 'published'
+            product_published_in_en.publication_status = {
+              en: true,
+              fr: false
+            }
             product_published_in_en.save!
           end
           it 'does not return the published product in the other locale' do
@@ -113,7 +119,10 @@ RSpec.describe 'Product - ProductRepository', type: :model do
       let(:lms_type) { 'moodle' }
       context 'with 1 product published in the current locale' do
         before do
-          product.publication_status_fr = 'published'
+          product.publication_status = {
+            fr: true,
+            en: false
+          }
           product.save!
         end
         context 'with no valid organization credit' do
@@ -181,7 +190,10 @@ RSpec.describe 'Product - ProductRepository', type: :model do
             )
           end
           before do
-            product_published_in_en.publication_status_en = 'published'
+            product_published_in_en.publication_status = {
+              en: true,
+              fr: false
+            }
             product_published_in_en.save!
           end
           it 'does not return the published product in the other locale' do

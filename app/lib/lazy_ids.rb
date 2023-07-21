@@ -34,8 +34,8 @@ module LazyIds
       define_method association.to_s do
         return super() unless @_lazy_ids && @_lazy_ids[association]
 
-        if @_lazy_ids[association].first.empty?
-          # remove first empty string
+        if @_lazy_ids[association].first == ''
+          # remove first empty string -> issue from administrate
           @_lazy_ids[association].shift
         end
         return self.class.reflect_on_association(association).klass.find(@_lazy_ids[association])

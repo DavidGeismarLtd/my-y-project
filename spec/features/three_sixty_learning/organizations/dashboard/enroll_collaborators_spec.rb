@@ -10,7 +10,7 @@ RSpec.describe(
   let(:user) { create(:user, :collaborator, first_name: 'David', last_name: 'Geismar', account:) }
   let!(:organization_user) { create(:organizations_user, user:, organization:) }
   let!(:product) do
-    create(:product, :with_program_with_future_start_date_sessions,
+    create(:product, :published, :with_program_with_future_start_date_sessions,
            sessions_selection_mode: 'automatic_next_earliest_future_start_date', account:)
   end
 

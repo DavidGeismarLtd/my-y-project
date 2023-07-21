@@ -11,10 +11,10 @@ class CategoryDashboard < Administrate::BaseDashboard
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
     slug: Field::String,
-    name: StringTranslatableField.with_options(searchable: false),
+    name: Field::Mobility::String.with_options(searchable: false),
     image: Field::ActiveStorage,
     display_image: Field::Boolean,
-    description: TextTranslatableField.with_options(searchable: false)
+    description: Field::Mobility::Text.with_options(searchable: false)
   }.freeze
 
   # COLLECTION_ATTRIBUTES

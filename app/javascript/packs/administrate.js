@@ -18,3 +18,6 @@ require("jquery")
 require("../administrate/index")
 
 import 'controllers/admin'
+
+import 'styles/administrate'
+

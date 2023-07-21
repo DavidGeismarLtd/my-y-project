@@ -20,7 +20,7 @@ module ThreeSixtyLearning
       end_date: Field::Date.with_options(
         searchable: false
       ),
-      details: TextTranslatableField.with_options(searchable: false)
+      details: Field::Mobility::Text.with_options(searchable: false)
     }.freeze
 
     # COLLECTION_ATTRIBUTES

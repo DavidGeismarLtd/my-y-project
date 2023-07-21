@@ -570,7 +570,7 @@ fr:
       duration_in_minutes: Durée (minutes)
       open_for_registrations_session_presenter: Vos clients seront ajoutés à la session
       sessions_selection_mode: Mode de sélection des sessions
-
+      arguments: Arguments
       products_sessions: Sessions à afficher (si mode personnalisable choisi)
       sessions_selection_modes:
         not_applicable: 'Non applicable'
@@ -1494,6 +1494,11 @@ fr:
       optional: Optionnel
       max_chars: Max. %{max} caractères
   admin:
+    translatable_attributes:
+      title: Attributs traductibles
+      description: Ces attributs peuvent être traduits dans les différentes langues de votre site
+    draft: Brouillon
+    published_in: Publié en
     products:
       new:
         prefill_inputs: Voulez-vous préremplir les champs (titre, description, compétences, auteur, catégories) avec les données importées depuis le LMS ?

@@ -31,7 +31,7 @@ development:
 
 test:
   <<: *default
-  database: <%= ENV.fetch('DB_NAME') { 'ecommmerce_saas_multitenant_test' } %>
+  database: <%= ENV.fetch('DB_NAME') { "ecommmerce_saas_multitenant_test#{ENV['TEST_ENV_NUMBER']}" } %>
   pool: 50
 
 production:

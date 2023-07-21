@@ -1,0 +1,7 @@
+<nav class="form-locale-selector">
+  <% ActsAsTenant.current_tenant.available_languages_codes.each do |locale| %>
+    <a href="#" data-translatable-fields-target="button" data-action="click->translatable-fields#showFields" data-lang="<%= locale %>">
+      <%= I18n.t("languages.#{locale}") %>
+    </a>
+  <% end %>
+</nav>

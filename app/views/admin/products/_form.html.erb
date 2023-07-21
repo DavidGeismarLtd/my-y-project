@@ -1,39 +1,34 @@
-<%= render 'select_translation_locale' %>
-
-<% Mobility.with_locale(@translation_locale) do %>
-  <%= form_for([namespace, page.resource], html: { class: "form", data: { controller: 'products', products_lms_type_value: current_tenant.lms_type.camelize, products_translations_value: translations_as_json('products') }}) do |f| %>
-    <%= hidden_field_tag :translation_locale, @translation_locale %>
+<%= form_for([namespace, page.resource], html: { class: "form", data: { controller: 'products', products_default_locale_value: current_tenant.default_language_code.downcase, products_lms_type_value: current_tenant.lms_type.camelize, products_translations_value: translations_as_json('products') }}) do |f| %>
     <% if page.resource.errors.any? %>
-      <div id="error_explanation">
-        <h2>
-          <%= t(
-            "administrate.form.errors",
-            pluralized_errors: pluralize(page.resource.errors.count, t("administrate.form.error")),
-            resource_name: display_resource_name(page.resource_name, singular: true)
-          ) %>
-        </h2>
+    <div id="error_explanation">
+      <h2>
+        <%= t(
+          "administrate.form.errors",
+          pluralized_errors: pluralize(page.resource.errors.count, t("administrate.form.error")),
+          resource_name: display_resource_name(page.resource_name, singular: true)
+        ) %>
+      </h2>
 
-        <ul>
-          <% page.resource.errors.full_messages.each do |message| %>
-            <li class="flash-error"><%= message %></li>
-          <% end %>
-        </ul>
-      </div>
-    <% end %>
-    <% page.attributes.each do |attribute| -%>
-      <% if should_display_attribute?(attribute) %>
-        <div data-products-target="<%= attribute.name.camelize(:lower) %>" class="field-unit field-unit--<%= attribute.html_class %> field-unit--<%= requireness(attribute) %>">
-          <%= render_field attribute, f: f %>
-        </div>
-      <% end %>
-    <% end %>
-      <div class="form-actions">
-        <%= f.submit %>
-      </div>
+      <ul>
+        <% page.resource.errors.full_messages.each do |message| %>
+          <li class="flash-error"><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
   <% end %>
+
+  <div class="field-unit field-unit--string">
+    <%= render_field page.attributes.find { |attr| attr.attribute.to_s == "learning_item" }, f: f %>
+  </div>
+
+  <hr/>
+
+  <%= render "translatable_attributes_form", translatable_attributes: translatable_attributes(page), f:%>
+
+  <hr/>
+  
+  <%= render "normal_attributes_form", normal_attributes: normal_attributes(page).reject{|attr| attr.attribute.to_s == "learning_item" }, f: %>
+  <div class="form-actions">
+    <%= f.submit %>
+  </div>
 <% end %>
-<style media="screen">
-  .hidden {
-    display: none
-  }
-</style>

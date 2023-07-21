@@ -31,22 +31,10 @@ as well as a link to its edit page.
     </div>
   </header>
   <section class="main-content__body">
-    <%= render 'select_translation_locale' %>
+    <%= render "translatable_attributes", translatable_attributes: translatable_attributes(page), page:%>
+    
     <dl>
-      <% page.attributes.each do |attribute| %>
-        <% if should_display_attribute?(attribute) %>
-          <dt class="attribute-label" id="<%= attribute.name %>">
-            <%= t(
-              "helpers.label.#{resource_name}.#{attribute.name}",
-              default: page.resource.class.human_attribute_name(attribute.name),
-            ) %>
-          </dt>
-
-
-          <dd class="attribute-data attribute-data--<%=attribute.html_class%>"
-              ><%= render_field attribute, page: page %></dd>
-        <% end %>
-      <% end %>
+      <%= render "normal_attributes", normal_attributes: normal_attributes(page), page: %>
     </dl>
   </section>
 <% end %>

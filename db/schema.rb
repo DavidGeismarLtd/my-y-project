@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_07_06_154500) do
+ActiveRecord::Schema[7.0].define(version: 2023_07_20_100544) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -157,11 +157,12 @@ ActiveRecord::Schema[7.0].define(version: 2023_07_06_154500) do
   end
 
   create_table "arguments", force: :cascade do |t|
-    t.string "description"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "account_id", null: false
+    t.string "identifier"
     t.index ["account_id"], name: "index_arguments_on_account_id"
+    t.index ["identifier", "account_id"], name: "index_arguments_on_identifier_and_account_id", unique: true
   end
 
   create_table "arguments_argumentables", force: :cascade do |t|
@@ -253,7 +254,9 @@ ActiveRecord::Schema[7.0].define(version: 2023_07_06_154500) do
     t.bigint "account_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "identifier"
     t.index ["account_id"], name: "index_frequently_asked_questions_on_account_id"
+    t.index ["identifier", "account_id"], name: "index_frequently_asked_questions_on_identifier_and_account_id", unique: true
   end
 
   create_table "frequently_asked_questions_products", force: :cascade do |t|
@@ -577,6 +580,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_07_06_154500) do
     t.boolean "display_image", default: true
     t.string "slug"
     t.jsonb "price_cents_currencies"
+    t.jsonb "publication_status"
+    t.boolean "is_published", default: false
     t.index ["account_id"], name: "index_products_on_account_id"
     t.index ["author_id"], name: "index_products_on_author_id"
     t.index ["slug", "account_id"], name: "index_products_on_slug_and_account_id", unique: true

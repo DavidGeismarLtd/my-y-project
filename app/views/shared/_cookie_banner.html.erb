@@ -6,8 +6,8 @@
         <div class='mb-2'>
           <%= I18n.t('cookie_banner.accept_general') %>
         </div>
-        <button class="large-tag accent-tag" data-action='click->cookie-banner#acceptAll'><%= I18n.t('cookie_banner.accept') %></button>
-        <button type="button" name="button" class="large-tag btn-primary" data-action='click->cookie-banner#showCookieOptions'><%= I18n.t('cookie_banner.choose') %></button>
+        <button class="text-2xl mb-4 font-bold inline-block rounded-default px-2 my-1 accent-tag" data-action='click->cookie-banner#acceptAll'><%= I18n.t('cookie_banner.accept') %></button>
+        <button type="button" name="button" class="text-2xl mb-4 font-bold inline-block rounded-default px-2 my-1 btn-primary" data-action='click->cookie-banner#showCookieOptions'><%= I18n.t('cookie_banner.choose') %></button>
         <button type="button" name="button" data-action='click->cookie-banner#refuseAll'><%= I18n.t('cookie_banner.no_thanks') %></button>
       </div>
     </div>

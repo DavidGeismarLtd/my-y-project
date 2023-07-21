@@ -11,11 +11,13 @@
 #  display_price_kind               :string           default("price_without_tax")
 #  duration_in_minutes              :integer          default(0)
 #  funding                          :string
+#  is_published                     :boolean          default(FALSE)
 #  learning_item_type               :string
 #  only_show_in_available_languages :boolean          default(FALSE)
 #  order                            :integer
 #  price_cents_currencies           :jsonb
 #  price_recurring_interval         :string
+#  publication_status               :jsonb
 #  ranking_percentage               :integer
 #  sessions_selection_mode          :string
 #  slug                             :string
@@ -44,7 +46,7 @@
 #  fk_rails_...  (author_id => authors.id)
 #
 class Product < ApplicationRecord
-  include LazyIds
+  include ProductRecommendationsSupport
   include MulticurrencySupport
   include ProductImageSupport
   include AssociatedGroupsSupport
@@ -78,7 +80,7 @@ class Product < ApplicationRecord
 
   monetize :default_price_with_tax_cents, allow_nil: true
   monetize :default_price_without_tax_cents, allow_nil: true
-
+  validates :price_recurring_interval, presence: true, if: -> { acquisition_mode == 'subscription' }
   validates :sessions_selection_mode,
             inclusion: { in: [nil, 'automatic_earliest_start_date_with_future_end_date',
                               'automatic_next_earliest_future_start_date', 'display_sessions_with_future_end_date', 'display_sessions_with_future_start_date', 'custom'] }
@@ -128,10 +130,6 @@ class Product < ApplicationRecord
   has_many :organization_credits, dependent: :destroy
   has_many :testimonials, through: :products_testimonials
   belongs_to :author, optional: true
-  has_many :recommendable_products_recommended_products, foreign_key: :recommendable_product_id
-  has_many :recommended_products, through: :recommendable_products_recommended_products
-  # check lib LazyIds
-  lazy_ids :recommended_products
   enum acquisition_mode: { payment: 'payment', subscription: 'subscription', free: 'free', training_request: 'training_request' },
        _prefix: :acquisition_mode
   enum display_price_kind: { price_without_tax: 'price_without_tax', price_with_tax: 'price_with_tax' },
@@ -154,6 +152,7 @@ class Product < ApplicationRecord
                                                         joins(three_sixty_learning_program: :future_end_date_sessions)
                                                       }
   scope :with_paths_with_future_end_date_sessions, -> { joins(three_sixty_learning_path: :future_end_date_sessions) }
+  scope :funded, -> { where.not(funding: nil) }
   scope :with_paths_or_programs_with_future_end_date_sessions, lambda {
     where(id: ::Product.with_programs_with_future_end_date_sessions.pluck(:id))
       .or(
@@ -217,17 +216,8 @@ class Product < ApplicationRecord
     ]
   end
 
-  def self.published_in_any_language
-    unscope(:order).joins(:string_translations).where(
-      string_translations: {
-        key: 'publication_status',
-        value: 'published'
-      }
-    ).distinct
-  end
-
   def self.avg_product_price_listed
-    published_in_any_language.pluck(:default_price_without_tax_cents).compact.reduce(:+) / published_in_any_language.pluck(:default_price_without_tax_cents).compact.count
+    published_in_any_locale.pluck(:default_price_without_tax_cents).compact.reduce(:+) / published_in_any_language.pluck(:default_price_without_tax_cents).compact.count
   end
 
   def learning_item_global_id
@@ -277,11 +267,13 @@ class Product < ApplicationRecord
 
   # RAW SQL IF THIS DOESNT WORK
   def unpublish!
-    Mobility::Backends::ActiveRecord::KeyValue::StringTranslation.where(
-      key: 'publication_status',
-      translatable_type: 'Product',
-      translatable_id: id
-    ).update(value: 'draft')
+    new_publication_status = {}
+    account.available_languages_codes.each do |lang|
+      new_publication_status[lang] = false
+    end
+    update(
+      publication_status: new_publication_status
+    )
   end
 
   def self.sum_price_without_tax(products)

@@ -47,15 +47,9 @@ class Category < ApplicationRecord
   validates :description, presence: true, length: { maximum: 170 }
 
   scope :in_published_products, lambda { |locale = I18n.locale|
-    joins(categories_products: { product: :string_translations })
-      .where(
-        string_translations: {
-          translatable_type: 'Product',
-          key: 'publication_status',
-          value: 'published',
-          locale:
-        }
-      ).uniq
+    joins(:products)
+      .where("products.publication_status -> :locale = 'true'::jsonb", locale:)
+      .distinct
   }
 
   after_save :reset_cache

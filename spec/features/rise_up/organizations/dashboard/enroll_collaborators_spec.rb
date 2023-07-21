@@ -9,7 +9,7 @@ RSpec.describe(
 ) do
   let(:user) { create(:user, :collaborator, first_name: 'David', last_name: 'Geismar', account:) }
   let!(:organization_user) { create(:organizations_user, user:, organization:) }
-  let!(:product) { create(:product, :with_training_with_future_start_date_session_groups, account:) }
+  let!(:product) { create(:product, :published, :with_training_with_future_start_date_session_groups, account:) }
 
   context 'organization in credit mode' do
     context 'with enough credit' do

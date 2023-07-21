@@ -9,9 +9,8 @@ RSpec.describe 'Product - ProductRepository', type: :model do
   let!(:product1) do
     create(
       :product,
-      yunoo_title: 'My product',
-      short_description: 'A great product',
-      publication_status: 'published',
+      yunoo_title_fr: 'My product',
+      short_description_fr: 'A great product',
       account:
     )
   end
@@ -19,14 +18,14 @@ RSpec.describe 'Product - ProductRepository', type: :model do
     create(
       :product,
       account:,
-      yunoo_title: 'Another product', short_description: 'A not so great product', publication_status: 'published'
+      yunoo_title_fr: 'Another product', short_description_fr: 'A not so great product'
     )
   end
   let!(:product3) do
     create(
       :product,
       account:,
-      yunoo_title: 'My other product', short_description: 'A really great product'
+      yunoo_title_fr: 'My other product', short_description_fr: 'A really great product'
     )
   end
   describe '.search_by_yunoo_title_or_short_description' do

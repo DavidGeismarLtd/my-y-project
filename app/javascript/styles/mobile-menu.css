@@ -1,6 +1,3 @@
-.mobile-menu-link {
-  @apply cursor-pointer text-center capitalize
-}
 .accordion-header::after {
   content: "\25BE";
 }

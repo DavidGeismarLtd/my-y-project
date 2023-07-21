@@ -125,6 +125,7 @@ class ProductDashboard < Administrate::BaseDashboard
       transform: [:parse_json],
       display_attribute_if: -> { ActsAsTenant.current_tenant.multicurrency? }
     ),
+    publication_status: PublicationStatusField,
     sessions_selection_mode: ImprovedSelectField.with_options(
       collection: Product.present_sessions_selection_modes,
       display_attribute_if: lambda {
@@ -142,34 +143,30 @@ class ProductDashboard < Administrate::BaseDashboard
     frequently_asked_questions: Field::HasMany.with_options(
       export: false
     ),
-    argument_ids: MultipleSelectField.with_options(
-      export: false,
-      searchable: false,
-      display: :description
+    arguments: Field::HasMany.with_options(
+      export: false
     ),
     # talk about it with @did
     recommended_products: Field::HasMany.with_options(
       export: false
+      # scope: -> { Product.published_in_all_given_locales(ActsAsTenant.current_tenant.available_language_codes) }
     ),
     acquisition_mode: ImprovedSelectField.with_options(
       collection: Product.present_acquisition_modes
     ),
-    meta_description: TextTranslatableField.with_options(searchable: false),
-    headline: StringTranslatableField.with_options(searchable: false),
+    meta_description: Field::Mobility::Text,
+    headline: Field::Mobility::String,
     description: TrixTranslatableField.with_options(searchable: false),
     prerequisites: TrixTranslatableField.with_options(searchable: false),
-    short_description: StringTranslatableField.with_options(searchable: false),
+    short_description: Field::Mobility::String,
     # best_seller_tag: Field::Boolean,
     goals: TrixTranslatableField,
-    og_title: StringTranslatableField.with_options(searchable: false),
-    og_description: TextTranslatableField.with_options(searchable: false),
-    seo_title: StringTranslatableField.with_options(searchable: false),
+    og_title: Field::Mobility::String,
+    og_description: Field::Mobility::Text,
+    seo_title: Field::Mobility::String,
     languages: Field::HasMany.with_options(export: false),
-    main_video: StringTranslatableField.with_options(searchable: false),
-    yunoo_title: StringTranslatableField.with_options(searchable: false),
-    publication_status: ImprovedSelectField.with_options(
-      collection: Product.present_publication_statuses
-    ),
+    main_video: Field::Mobility::String,
+    yunoo_title: Field::Mobility::String,
     price_recurring_interval: ImprovedSelectField.with_options(
       collection: Product.present_price_recurring_intervals
     ),
@@ -190,15 +187,12 @@ class ProductDashboard < Administrate::BaseDashboard
   # By default, it's limited to four items to reduce clutter on index pages.
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
-    id
     slug
     yunoo_title
-    order
+    publication_status
     learning_item
     acquisition_mode
     stripe_payment_mode
-    default_price_without_tax_cents
-    default_price_with_tax_cents
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
@@ -235,7 +229,7 @@ class ProductDashboard < Administrate::BaseDashboard
     og_description
     frequently_asked_questions
     recommended_products
-    argument_ids
+    arguments
     learning_item
     learning_item_type
     open_for_registrations_session_presenter
@@ -305,7 +299,7 @@ class ProductDashboard < Administrate::BaseDashboard
     testimonials
     frequently_asked_questions
     recommended_products
-    argument_ids
+    arguments
     order
     ranking_percentage
     duration_in_minutes
