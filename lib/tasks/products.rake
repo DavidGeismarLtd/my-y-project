@@ -10,6 +10,18 @@ namespace :products do
     end
   end
 
+  desc 'Products published in test mode'
+  task alert_products_published_in_test_mode: :environment do
+    # except demos
+    Account.find_each_account.each do |account|
+      problematic_products = account.products.where(ist_published: true, stripe_payment_mode: "test")
+      if problematic_products.present?
+        ProductsMailer.with(products: problematic_products, account: account).alert_product_published_in_test_mode.deliver_now
+      end
+    end
+  end
+
+
   desc 'update learning_items'
   task update_learning_items: :environment do
     Product.find_each do |product|

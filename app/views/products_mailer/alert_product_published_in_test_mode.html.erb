@@ -1,0 +1,11 @@
+<p><%= I18n.t('mailers.hello', identifier: @account.email_delivery) %></p>
+<% @products.each do |product|  %>
+  <%= raw I18n.t("mailers.products.confirm.alert_products_published_in_test_mode.content_html", product_slug: product.slug) %>
+  <%# link_to edit_admin_product_url(
+      @product.id,
+      port: Rails.env.development? ? 3000 : nil,
+      host: @account.domain,
+      subdomain: @account.subdomain,
+    ) %>
+<% end %>
+<%= render 'shared/mailers/account_signature', account: @account %>
