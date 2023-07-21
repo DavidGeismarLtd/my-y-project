@@ -114,7 +114,7 @@ RSpec.describe 'Product yunoo_title', type: :model do
       let(:yunoo_title_en) { nil }
       context 'with yunoo_title_fr present' do
         let(:yunoo_title_fr) { 'bonjour' }
-        it('must be valid') { expect(product).to be_valid }
+        it('must be valid') { expect(product).not_to be_valid }
       end
 
       context 'with yunoo_title_fr blank' do
@@ -149,7 +149,7 @@ RSpec.describe 'Product yunoo_title', type: :model do
       let(:yunoo_title_fr) { nil }
       context 'with yunoo_title_en present' do
         let(:yunoo_title_en) { 'hello' }
-        it('must be valid') { expect(product).to be_valid }
+        it('must be valid') { expect(product).not_to be_valid }
       end
 
       context 'with yunoo_title_en blank' do

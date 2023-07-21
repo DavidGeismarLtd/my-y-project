@@ -406,6 +406,12 @@ bundle exec rake app_options:add_enterprise_features\["cmacgm"\]
 - stripe_checkout_session["amount_total"] includes discount and tax
 - stripe_checkout_session["amount_subtotal"] doesnt include discount
 
+# SPEC
+## Run it in //
+PARALLEL_TEST_PROCESSORS=4 rake parallel:spec
+## Get a single output
+PARALLEL_TEST_PROCESSORS=4 rake parallel:spec -- --serialize-stdout --serialize-stderr
+
 # CACHE
 ## Usage
 - Use the singleton available at ::Cache::Service.instance

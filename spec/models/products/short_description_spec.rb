@@ -138,7 +138,7 @@ RSpec.describe 'Product short_description', type: :model do
       let(:short_description_en) { nil }
       context 'with short_description_fr present' do
         let(:short_description_fr) { 'bonjour' }
-        it('must NOT bevalid') { expect(product).to be_valid }
+        it('must NOT bevalid') { expect(product).not_to be_valid }
       end
 
       context 'with short_description_fr blank' do

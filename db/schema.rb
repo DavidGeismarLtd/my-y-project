@@ -259,7 +259,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_07_20_100544) do
     t.bigint "organization_id", null: false
     t.date "expiration_date"
     t.integer "required_revokation_count"
-    t.string "status"
+    t.string "status", default: "active"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["account_id"], name: "index_forced_revokation_links_on_account_id"
