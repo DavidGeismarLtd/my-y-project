@@ -26,11 +26,11 @@ RSpec.describe Product, type: :model do
         expect(product.is_published).to be false
 
         # If publication_status is updated with any language as true, is_published should be true
-        product.update(publication_status: { 'en' => true, 'fr' => false })
+        product.update(publication_status: { en: true, fr: false })
         expect(product.reload.is_published).to be true
 
         # If publication_status is updated with all languages as false, is_published should be false
-        product.update(publication_status: { 'en' => false, 'fr' => false })
+        product.update(publication_status: { en: false, fr: false })
         expect(product.reload.is_published).to be false
       end
     end

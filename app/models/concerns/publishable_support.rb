@@ -3,7 +3,7 @@ module PublishableSupport
 
   PUBLICATION_STATUS_ORDER = %i[published draft]
   included do
-    before_save :update_is_published, if: :saved_change_to_publication_status?
+    before_save :update_is_published
     scope :published_in_any_locale, -> { where(is_published: true) }
     # find all products that are published in locale AND locale
     scope :published_in_all_given_locales, lambda { |locales|
@@ -20,7 +20,6 @@ module PublishableSupport
 
   def update_is_published
     self.is_published = publication_status.values.any?
-    save! if is_published_changed?
   end
 
   def default_publication_status

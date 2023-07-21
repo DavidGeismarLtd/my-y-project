@@ -12,10 +12,10 @@ RSpec.describe 'Recommended Products Spec', type: :model do
     )
   end
   let(:recommended_products) do
-    create_list(:product, 3, account:)
+    create_list(:product, 3, account:, publication_status: { fr: true, en: false })
   end
   let(:new_recommended_products) do
-    create_list(:product, 3, account:)
+    create_list(:product, 3, account:, publication_status: { fr: true, en: true })
   end
   let(:product) do
     build(
