@@ -24,6 +24,13 @@ module Admin
       }
     end
 
+    # def resource_params
+    #   binding.pry
+    #   params.require(resource_class.model_name.param_key)
+    #         .permit(dashboard.permitted_attributes)
+    #         .transform_values { |v| read_param_value(v) }
+    # end
+
     def scoped_resource_on_search_term(search_term)
       scoped_resource
         .joins(
