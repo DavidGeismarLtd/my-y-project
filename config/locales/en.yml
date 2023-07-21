@@ -1340,6 +1340,9 @@ en:
       optional: Optional
       max_chars: Max. %{max} characters
   admin:
+    translatable_attributes:
+      title: Translatable attributes
+      description: Those are the attributes that can be translated in the languages defined for this account.
     draft: Draft
     published_in: Published in
     products:

@@ -66,3 +66,8 @@ dl:after {
   background: #202026;
   color: #ffffff;
 }
+
+/* css to prevent field above translatable attributes to have dropdown hidden under translatable attributes fixed positionning */
+#product_learning_item_value + .selectize-control {
+  z-index: 1000;
+}

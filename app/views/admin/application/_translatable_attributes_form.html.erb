@@ -2,9 +2,9 @@
 
   <div class="translatable-fields-pane">
     <div>
-      <h2 class="translatable-fields-title">Translatable attributes</h2>
+      <h2 class="translatable-fields-title"><%= I18n.t('admin.translatable_attributes.title') %></h2>
 
-      <p class="translatable-fields-description">Those are the attributes that can be translated in the languages defined for this account.</p>
+      <p class="translatable-fields-description"><%= I18n.t('admin.translatable_attributes.description') %></p>
     </div>
 
     <%= render "locales_tabs" %>

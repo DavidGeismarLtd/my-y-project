@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_07_20_100544) do
+ActiveRecord::Schema[7.0].define(version: 2023_07_21_122425) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -21,8 +21,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_07_20_100544) do
     t.string "status", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.bigint "forced_revokation_link_id"
-    t.index ["forced_revokation_link_id"], name: "index_access_histories_on_forced_revokation_link_id"
     t.index ["registration_id"], name: "index_access_histories_on_registration_id"
     t.index ["stripe_event_id"], name: "index_access_histories_on_stripe_event_id"
   end
@@ -45,7 +43,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_07_20_100544) do
     t.boolean "auto_sync", default: false
     t.string "lms_type"
     t.datetime "last_lms_sync_date"
-    t.string "individual_stripe_customer_portal_configuration_id"
     t.index ["account_owner_id"], name: "index_accounts_on_account_owner_id"
     t.index ["subdomain", "domain"], name: "index_accounts_on_subdomain_and_domain", unique: true
   end
@@ -251,20 +248,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_07_20_100544) do
     t.bigint "account_id", null: false
     t.index ["account_id"], name: "index_editable_fields_on_account_id"
     t.index ["page_id"], name: "index_editable_fields_on_page_id"
-  end
-
-  create_table "forced_revokation_links", force: :cascade do |t|
-    t.bigint "account_id", null: false
-    t.bigint "product_id", null: false
-    t.bigint "organization_id", null: false
-    t.date "expiration_date"
-    t.integer "required_revokation_count"
-    t.string "status", default: "active"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["account_id"], name: "index_forced_revokation_links_on_account_id"
-    t.index ["organization_id"], name: "index_forced_revokation_links_on_organization_id"
-    t.index ["product_id"], name: "index_forced_revokation_links_on_product_id"
   end
 
   create_table "frequently_asked_questions", force: :cascade do |t|
@@ -597,7 +580,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_07_20_100544) do
     t.boolean "display_image", default: true
     t.string "slug"
     t.jsonb "price_cents_currencies"
-    t.jsonb "price_tiers"
     t.jsonb "publication_status"
     t.boolean "is_published", default: false
     t.index ["account_id"], name: "index_products_on_account_id"
@@ -1130,7 +1112,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_07_20_100544) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
-  add_foreign_key "access_histories", "forced_revokation_links"
   add_foreign_key "access_histories", "registrations"
   add_foreign_key "access_histories", "stripe_events"
   add_foreign_key "accounts_currencies", "accounts"
@@ -1152,9 +1133,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_07_20_100544) do
   add_foreign_key "categories_products", "products"
   add_foreign_key "editable_fields", "accounts"
   add_foreign_key "editable_fields", "pages"
-  add_foreign_key "forced_revokation_links", "accounts"
-  add_foreign_key "forced_revokation_links", "organizations"
-  add_foreign_key "forced_revokation_links", "products"
   add_foreign_key "frequently_asked_questions", "accounts"
   add_foreign_key "frequently_asked_questions_products", "accounts"
   add_foreign_key "frequently_asked_questions_products", "frequently_asked_questions"
