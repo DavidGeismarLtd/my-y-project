@@ -10,7 +10,13 @@ class MoneyField < Administrate::Field::Base
   end
 
   def code
-    options.fetch(:code, ActsAsTenant.current_tenant.default_currency_code)
+    code = options.fetch(:code)
+
+    return ActsAsTenant.current_tenant.default_currency_code if code.nil?
+
+    return code.call if code.is_a?(Proc)
+
+    code
   end
 
   def format_money

@@ -1363,11 +1363,10 @@ en:
     draft: Draft
     published_in: Published in
     products:
-      products:
-        price_cents_currencies:
-          currency: Currency
-          price_without_tax: Price without tax
-          price_with_tax: Price with tax
+      price_cents_currencies:
+        currency: Currency
+        price_without_tax: Price without tax
+        price_with_tax: Price with tax
       new:
         prefill_inputs: Do you want to prefill the form (title, description, skills, author, categories) with the data from your LMS ?
     payment_transactions:

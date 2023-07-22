@@ -4,33 +4,15 @@ module Admin
     before_action :setup_redirection, only: [:show]
 
     def read_param_value(data)
-      if data.is_a?(ActionController::Parameters) && data[:type]
-        if data[:type] == Administrate::Field::Polymorphic.to_s
-          GlobalID::Locator.locate(data[:value])
-        elsif data[:type] == PriceCurrenciesField.to_s
-          data.delete(:type)
-          transform_values_to_int(data)
-        else
-          raise "Unrecognised param data: #{data.inspect}"
-        end
-      elsif data.is_a?(ActionController::Parameters)
-        data.transform_values { |v| read_param_value(v) }
+      if data.is_a?(ActionController::Parameters) && data[:type] == PublicationStatusField.to_s
+        data.delete(:type)
+        data.transform_values { |v| v == '1' }
+      elsif data.is_a?(ActionController::Parameters) && data[:type] == PriceCurrenciesField.to_s
+        data.delete(:type)
+        transform_values_to_int(data)
       else
-        data
+        super
       end
-    end
-
-    def resource_params
-      params.require(resource_class.model_name.param_key)
-            .permit(permitted_params)
-            .transform_values { |v| read_param_value(v) }
-    end
-
-    def permitted_params
-      permit_params = dashboard.permitted_attributes
-      permit_params.delete(:price_cents_currencies)
-      permit_params.push(price_cents_currencies: price_cents_currencies_attributes)
-      permit_params
     end
 
     def transform_values_to_int(currency_options)
@@ -46,33 +28,6 @@ module Admin
         end
       end
     end
-
-    def price_cents_currencies_attributes
-      ActsAsTenant.current_tenant.alternate_currencies.map(&:code).each_with_object([:type]) do |currency_code, arr|
-        arr << {
-          currency_code => %i[
-            price_without_tax_cents
-            price_with_tax_cents
-          ]
-        }
-      end
-    end
-
-    # def read_param_value(data)
-    #   if data.is_a?(ActionController::Parameters) && data[:type]
-    #     if data[:type] == Administrate::Field::Polymorphic.to_s
-    #       GlobalID::Locator.locate(data[:value])
-    #     else
-    #       raise "Unrecognised param data: #{data.inspect}"
-    #     end
-    #   elsif data.is_a?(ActionController::Parameters) && !data[:type]
-    #     data
-    #   elsif data.is_a?(ActionController::Parameters)
-    #     data.transform_values { |v| read_param_value(v) }
-    #   else
-    #     data
-    #   end
-    # end
 
     def index
       authorize_resource(resource_class)
@@ -93,15 +48,6 @@ module Admin
         page:,
         show_search_bar: show_search_bar?
       }
-    end
-
-    def read_param_value(data)
-      if data.is_a?(ActionController::Parameters) && data[:type] == PublicationStatusField.to_s
-        data.delete(:type)
-        data.transform_values { |v| v == '1' }
-      else
-        super
-      end
     end
 
     def scoped_resource_on_search_term(search_term)
