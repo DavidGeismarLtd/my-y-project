@@ -43,11 +43,6 @@ class ApplicationController < ActionController::Base
     )
   end
 
-  def
-  def(_accepted_curency_code)
-    current_tenant.currency_codes
-  end
-
   def switch_locale
     redirect_to url_with_selected_locale(
       params[:current_path],
