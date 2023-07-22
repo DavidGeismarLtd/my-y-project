@@ -35,17 +35,15 @@ RSpec.describe 'Visit product page', type: :feature do
 
     context 'when display_price_kind is set to "price_without_tax"' do
       it 'displays the product price' do
-        expect(page).to have_content humanized_money_with_symbol(money_price = Money.from_cents(
-          product.default_price_without_tax, 'EUR'
-        ).format)
+        formatted_money = Money.from_cents(product.default_price_without_tax, 'eur').format
+        expect(page).to have_content formatted_money
       end
     end
 
     context 'when display_price_kind is set to "price_with_tax"' do
       let(:display_price_kind) { 'price_with_tax' }
       it 'displays the product price' do
-        expect(page).to have_content humanized_money_with_symbol(Money.from_cents(product.default_price_with_tax,
-                                                                                  'EUR').format)
+        expect(page).to have_content Money.from_cents(product.default_price_with_tax, 'eur').format
       end
     end
 
