@@ -787,6 +787,11 @@ en:
   path:
     programs: courses
   mailers:
+    yunoo_name: Team @Yunoo
+    products:
+      alert_products_published_in_test_mode:
+        subject: Please be aware, you have products published in 'test' mode on your Yunoo store.
+        content_html: The product <strong>%{product_slug}</strong> is published in test mode and therefore cannot be purchased yet. If this is an error, please switch it to 'live' mode, to start selling it. <a href='%{product_url}'>View the product</a>
     link: link
     team_with_name: Team @%{account_name}.
     team: Team

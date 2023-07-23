@@ -12,9 +12,10 @@ namespace :products do
 
   desc 'Products published in test mode'
   task alert_products_published_in_test_mode: :environment do
+    alert_accounts = Account.where(human_name: ["Prestashop Academy", "Ecocert", "tip-academy"])
     # except demos
-    Account.find_each_account.each do |account|
-      problematic_products = account.products.where(ist_published: true, stripe_payment_mode: "test")
+    alert_accounts.each do |account|
+      problematic_products = account.products.where(is_published: true, stripe_payment_mode: "test", acquisition_mode: ["payment", "subscription"])
       if problematic_products.present?
         ProductsMailer.with(products: problematic_products, account: account).alert_product_published_in_test_mode.deliver_now
       end

@@ -912,6 +912,11 @@ fr:
   path:
     programs: formations
   mailers:
+    yunoo_name: L'équipe Yunoo
+    products:
+      alert_products_published_in_test_mode:
+        subject: Attention, vous avez des produits publiés en mode "test" sur votre boutique Yunoo
+        content_html: Le produit <strong>%{product_slug}</strong> est publié en mode test et ne peut donc pas encore être acheté. Si c'est une erreur, veuillez le passer en mode "live", pour pouvoir commencer à le vendre. <a href="%{product_url}">Voir le produit</a>
     alert_mailer:
       product_linked_to_passed_session:
         content_html: "<p>Attention, le produit %{product_title} est lié à une session qui est terminée.</p>

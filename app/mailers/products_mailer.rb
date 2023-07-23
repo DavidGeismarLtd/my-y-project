@@ -6,7 +6,7 @@ class ProductsMailer < ApplicationMailer
       from: 'noreply@yunoo.io',
       to: @account.email_delivery,
       subject: I18n.t(
-        'mailers.alerts_mailer.products_published_in_test_mode.subject'
+        'mailers.products.products_published_in_test_mode.subject'
       )
     )
   end
