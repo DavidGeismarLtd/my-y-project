@@ -241,6 +241,10 @@ class Account < ApplicationRecord
     currencies.count > 1
   end
 
+  def multilingual?
+    alternate_languages.any?
+  end
+
   private
 
   def reset_cache
