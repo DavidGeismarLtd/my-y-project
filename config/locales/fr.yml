@@ -1301,6 +1301,8 @@ fr:
         info: En soumettant ce formulaire, vous acceptez que vos données soient utilisées par %{account_name} pour afin de vous contacter et de vous proposer nos offres de formation.<br/> <a class='font-bold' href=%{privacy_policy_url}>En savoir plus sur la gestion de vos données et vos droits.</a>
         first_name: Prénom
         last_name: Nom
+        company_name: Société
+        learner_count: Nombre d'apprenants à former
         phone_number: Téléphone
         email: Email
         message: Message
