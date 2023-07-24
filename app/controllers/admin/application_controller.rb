@@ -68,7 +68,11 @@ module Admin
     end
 
     def mobility_attributes(page)
-      @mobility_attributes ||= page.resource.class.mobility_attributes
+      @mobility_attributes ||= if page.resource.class.respond_to?(:mobility_attributes)
+                                 page.resource.class.mobility_attributes
+                               else
+                                 []
+                               end
     end
 
     protected
