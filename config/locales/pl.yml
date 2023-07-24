@@ -1086,6 +1086,8 @@ pl:
       title: złożyć wniosek o szkolenie
       subtitle: Wrócimy do Ciebie tak szybko, jak to możliwe.
       form:
+        company_name: Nazwa firmy
+        learner_count: Ile osób chcesz wyszkolić?
         info: Przesyłając ten formularz, zgadzasz się, że Twoje dane będą wykorzystywane przez %{account_name} do kontaktowania się z Tobą i oferowania Ci naszych ofert szkoleniowych.<br/> <a class='font-bold' href=%{privacy_policy_url}>Dowiedz się więcej o zarządzaniu Twoimi danymi i Twoimi prawa.</a>
         last_name: Nazwa
         phone_number: Telefon

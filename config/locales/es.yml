@@ -1105,6 +1105,8 @@ es:
         first_name: Nombre de pila
         last_name: Nombre
         phone_number: Teléfono
+        company_name: Nombre de empresa
+        learner_count: Número de aprendices
         email: Correo electrónico
         message: Mensaje
         submit: Confirmar
