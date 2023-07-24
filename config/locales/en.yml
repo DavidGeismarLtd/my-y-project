@@ -1150,6 +1150,8 @@ en:
         info: By submitting this form, you agree that your data may be used by %{account_name} to contact you and offer you our training offers.<br/> <a class='font-bold' href=%{privacy_policy_url}>Learn more about management of your data and your rights.</a>
         first_name: First name
         last_name: Name
+        company_name: Company
+        learner_count: Number of learners to train
         phone_number: Phone
         email: Email
         message: Message

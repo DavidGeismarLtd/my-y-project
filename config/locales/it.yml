@@ -1107,6 +1107,8 @@ it:
         info: Inviando questo modulo, accetti che i tuoi dati vengano utilizzati da %{account_name} per contattarti e offrirti le nostre offerte di formazione.<br/> <a class='font-bold' href=%{privacy_policy_url}>Ulteriori informazioni sulla gestione dei tuoi dati e dei tuoi diritti.</a>
         first_name: Nome
         last_name: Nome
+        company_name: Azienda/Agenzia
+        learner_count: Quante persone vuoi formare?
         phone_number: Telefono/Cellulare
         email: E-mail
         message: Messaggio
