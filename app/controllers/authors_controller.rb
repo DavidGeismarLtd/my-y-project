@@ -6,15 +6,11 @@ class AuthorsController < ApplicationController
       value: page.editable_fields
     }
     @editables = EditableFieldsCollection.new(editables_config)
-    @authors = Author.joins(products: :string_translations)
+    @authors = Author.joins(:products)
                      .where(
-                       string_translations: {
-                         translatable_type: 'Product',
-                         key: 'publication_status',
-                         value: 'published',
-                         locale: I18n.locale
-                       }
-                     ).uniq
+                       'products.publication_status ->> ? = ?', I18n.locale, 'true'
+                     )
+                     .uniq
   end
 
   def show
