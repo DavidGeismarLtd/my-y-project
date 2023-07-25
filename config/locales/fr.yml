@@ -1369,18 +1369,21 @@ fr:
           cta_text: Vérifier vos droits CPF
           title: Cette formation est finançable par vos droits CPF
         cpf_modal:
+          thank_you: Merci pour votre intérêt
           title: Je m’informe gratuitement et sans engagement
           success:
-            title: Bravo, votre demande a bien été prise en compte
+            title: Un conseiller va vous rappeler au plus vite.
             subtitle: Pour finaliser cette inscription, vous devez vous rendre sur le site gouvernemental et suivre les étapes suivantes
             finalize_subscription_step_1:
-              title:
-                Créer un compte formation sur le site gouvernemental (1 minute)
-              subtitle: Créer votre compte formation ou vous connectez
+              link: Créer votre compte CPF
+              title: Créer un compte formation sur le site gouvernemental (1 minute)
+              subtitle: Créer votre compte formation ou vous connectez sur https://www.moncompteformation.gouv.fr/
             finalize_subscription_step_2:
+              link: Créer votre dossier d'inscription
               title: Rendez-vous sur la fiche formation
               subtitle: Cliquez sur "Créer Mon dossier d'inscription" et renseigner les informations demandées
             finalize_subscription_step_3:
+              link: Payez le reste à charge
               title: Payez le reste à charge
               subtitle: Si un reste à charge subsiste après déduction du montant de vos droits formation, vous devez vous en acquitter sur le site gouvernemental pour finaliser votre inscription.
           cpf_form:

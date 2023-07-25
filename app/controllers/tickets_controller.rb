@@ -16,7 +16,7 @@ class TicketsController < ApplicationController
     @product = Product.find(cpf_request.product_id)
     notify_tenant!(cpf_request) if cpf_request.save
 
-    render layout: false
+    # render layout: false
   end
 
   private
