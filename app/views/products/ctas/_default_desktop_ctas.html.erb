@@ -1,0 +1,20 @@
+
+<div>
+  <div class="mb-4">
+    <% if cart_has_product %>
+      <%= component(:button_tertiary, t('ctas.cart.access'), cart_path) %>
+    <% else %>
+      <%= component(
+        :button_secondary,
+        t('ctas.cart.add'),
+        add_to_cart_path(
+          checkout: {
+            product_id: product.id,
+            learning_item_global_id: product.learning_item_global_id
+          }
+        )
+      ) %>
+    <% end %>
+  </div>
+  <%= component( :button_primary, t('views.products.show.buy_now_cta'),direct_checkouts_path(checkout: { product_id: product.id, learning_item_global_id: product.learning_item_global_id })) %>
+</div>

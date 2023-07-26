@@ -17,10 +17,7 @@
     <% if product.languages.present? %>
       <span class='mr-2 text-color-gradient-bg text-xl'>
         <%= I18n.t('languages.available_in') %>
-        <%= render(
-            'shared/available_languages',
-            product: product
-          )%>
+        <%= product.languages_as_text %>
       </span>
     <% end %>
   </div>

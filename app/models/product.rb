@@ -235,6 +235,12 @@ class Product < ApplicationRecord
     end
   end
 
+  def languages_as_text
+    languages.map do |language|
+      I18n.t("languages.#{language.code.downcase}")
+    end.join(', ')
+  end
+
   def available_sessions
     return [] if learning_item.nil?
 

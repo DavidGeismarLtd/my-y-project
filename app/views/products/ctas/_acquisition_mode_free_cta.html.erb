@@ -1,0 +1,10 @@
+<%= component(
+  :button_primary,
+  t('views.products.show.free_subscribe_cta'),
+  direct_checkouts_path(
+    checkout: {
+      product_id: product.id,
+      learning_item_global_id: product.learning_item_global_id
+    }
+  )
+) %>

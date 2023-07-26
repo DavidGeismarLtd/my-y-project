@@ -1,0 +1,13 @@
+  <%= component(
+    :button_primary,
+    t('views.products.show.access_course.cta_text'),
+    pedagogical_space_path(
+      lms_learning_item_global_id: user&.registration_for_product(product)&.learning_item&.to_global_id&.to_s
+    ),
+    {
+      data: {
+        confirm: I18n.t('views.products.show.access_course.confirm_redirection')
+      },
+      target: '_blank'
+    }
+  ) %>
