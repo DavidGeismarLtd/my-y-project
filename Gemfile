@@ -70,8 +70,8 @@ gem 'yt', '~> 0.32.0'
 
 
 
-gem 'maglevcms-cli', path: '../../Maglev/maglev-cli', group: :development
-gem 'maglevcms', path: '../../Maglev/maglev-mit', require: false
+# gem 'maglevcms-cli', path: '../../Maglev/maglev-cli', group: :development
+gem 'maglevcms', path: '../../Maglev/maglev-core', require: false
 gem 'maglevcms-pro', path: '../../Maglev/maglev-pro', require: 'maglev/pro'
 
 group :review do
