@@ -56,15 +56,15 @@ presets:
           pre_title: "Annonce de notre dernière formation. <a href='#'>En savoir plus →</a>"
           primary_button:
             href: '#'
-            link_label: 'Commencer'
+            text: 'Commencer'
             link_type: 'url'
           secondary_button:
             href: '#'
-            link_label: 'En savoir plus'
+            text: 'En savoir plus'
             link_type: 'url'
       - type: "footer_01"
         settings:
-          copyright: "<p>© 2022 Acme Inc.</p>"
+          copyright: "© 2023 Acme Inc."
         blocks: 
         - type: simple_link_folder
           settings:

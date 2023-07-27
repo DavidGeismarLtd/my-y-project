@@ -202,6 +202,7 @@ Rails.application.configure do
   config.hosts << "with_search.lvh.me"
   config.hosts << "with_filters_on_homepage.lvh.me"
   config.hosts << "fresh.lvh.me"
+  config.hosts << "fresh2.lvh.me"
 
   # In the development environment your application's code is reloaded on
   # every request. This slows down response time but is perfect for development

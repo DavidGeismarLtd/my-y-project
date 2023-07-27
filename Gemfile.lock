@@ -437,7 +437,7 @@ GEM
       byebug (~> 11.0)
       pry (>= 0.13, < 0.15)
     public_suffix (5.0.1)
-    puma (5.6.5)
+    puma (6.3.0)
       nio4r (~> 2.0)
     pundit (2.2.0)
       activesupport (>= 3.0.0)
@@ -739,7 +739,7 @@ DEPENDENCIES
   pg_search
   platform-api
   pry-byebug (~> 3.10.1)
-  puma (~> 5.6.5)
+  puma (~> 6)
   pundit (~> 2.2.0)
   rails (~> 7.0.4)
   rails-controller-testing (~> 1.0.5)
