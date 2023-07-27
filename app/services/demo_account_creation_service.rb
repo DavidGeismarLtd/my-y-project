@@ -37,7 +37,8 @@ class DemoAccountCreationService < AccountCreationService
       extra_currency_codes:,
       lms_type:,
       enterprise_features:,
-      with_stripe_account: true,
+      with_stripe_account:,
+      theme: with_maglev ? 'fresh' : nil
     ) # this will pass param1 and param2 to the superclass's initializer
     self.with_lms_sync = with_lms_sync # here we set the extra parameter in the ChildClass
     self.company_domain = company_domain
