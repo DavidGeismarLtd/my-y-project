@@ -51,9 +51,10 @@ Maglev.configure do |config|
   config.collections = {
     products: {
       model: 'Product',
+      fetch_method_name: :maglev_fetch_products,
       fields: {
-        label: :yunoo_title,
-        image: :image_cover
+        label: :maglev_label,
+        image: :maglev_image
       }
     }
   }

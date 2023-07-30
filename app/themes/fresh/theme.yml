@@ -7,6 +7,7 @@ section_categories:
 - name: "navbars"
 - name: "contents"
 - name: "heroes"
+- name: "shop"
 - name: "misc"
 - name: "footers"
 
@@ -62,6 +63,20 @@ presets:
             href: '#'
             text: 'En savoir plus'
             link_type: 'url'
+      - type: "shop_01"
+        settings:
+          title: "List of products"
+          subtitle: "Each season, we collaborate with world-class designers to create a collection inspired by the natural world."
+        blocks: 
+        - type: list_item
+          settings:
+            product: 'any'
+        - type: list_item
+          settings:
+            product: 'any'
+        - type: list_item
+          settings:
+            product: 'any'
       - type: "footer_01"
         settings:
           copyright: "© 2023 Acme Inc."
