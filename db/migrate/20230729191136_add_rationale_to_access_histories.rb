@@ -5,7 +5,5 @@ class AddRationaleToAccessHistories < ActiveRecord::Migration[7.0]
     AccessHistory.find_each do |access_history|
       access_history.update(account_id: access_history.registration.account_id)
     end
-
-    change_column_null :access_histories, :account_id, false
   end
 end
