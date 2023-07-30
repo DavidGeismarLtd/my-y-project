@@ -8,6 +8,8 @@ class RegistrationsController < ApplicationController
     @registration_stats = @registration.get_user_stats
     render partial: "organizations/registrations/stats/#{@registration.learning_item.class.to_s.underscore}",
            layout: false
+  rescue Pundit::NotAuthorizedError
+    head :unauthorized
   end
 
   def swap

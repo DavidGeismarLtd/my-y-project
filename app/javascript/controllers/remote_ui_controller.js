@@ -19,7 +19,16 @@ export default class extends Controller {
       this.containerTarget.innerHTML = response.data
     }).catch((err) => {
       this.uiLoadedValue = false
-      this.containerTarget.innerHTML = "<p class='text-red-500'>An error happened, please try again later</p>"
+      this.containerTarget.innerHTML = `<p class='text-red-500'>${this.errorMessage(err.response.status)}</p>`
     })
+  }
+
+  errorMessage(status){
+    switch (status) {
+      case 401:
+        return "You are not authorized to perform this action"
+      default:
+        return "Something went wrong, please try again later"
+    }
   }
 }

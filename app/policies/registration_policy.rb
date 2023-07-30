@@ -8,6 +8,8 @@ class RegistrationPolicy < AdministrationOnlyUpdatablePolicy
 
     return true if record.user.id == @user.id
 
+    return false unless @user.respond_to?(:organization)
+
     @user.organization.id == record.organization.id
   end
 
@@ -15,6 +17,8 @@ class RegistrationPolicy < AdministrationOnlyUpdatablePolicy
     return true if current_account_owner?
 
     return true if current_account_owner_or_manager_has_access_to?(:show)
+
+    return false unless @user.respond_to?(:organization)
 
     @user.organization.id == record.organization.id
   end

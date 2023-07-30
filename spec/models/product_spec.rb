@@ -17,7 +17,6 @@
 #  order                            :integer
 #  price_cents_currencies           :jsonb
 #  price_recurring_interval         :string
-#  price_tiers                      :jsonb
 #  publication_status               :jsonb
 #  ranking_percentage               :integer
 #  sessions_selection_mode          :string

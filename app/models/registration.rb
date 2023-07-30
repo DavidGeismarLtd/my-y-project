@@ -86,7 +86,7 @@ class Registration < ApplicationRecord
     LmsType.namespace_for(account.lms_type)::FetchRegistrationStatsService.call(registration: self)
   end
 
-  def revoke_access!(stripe_event: nil, rationale: nil)
+  def revoke_access!(rationale:, stripe_event: nil)
     ActiveRecord::Base.transaction do
       access_histories.create!(
         account:,
@@ -159,7 +159,7 @@ class Registration < ApplicationRecord
     organization_credit&.swappable?
   end
 
-  def grant_access!(stripe_event: nil, rationale: nil)
+  def grant_access!(rationale:, stripe_event: nil)
     ActiveRecord::Base.transaction do
       access_histories.create!(
         account:,

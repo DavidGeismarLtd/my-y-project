@@ -2,7 +2,7 @@
   <!-- Modal body -->
   <div class="px-6">
     <div class="w-full max-h-96 overflow-x-scroll">
-      <%= render partial: "registrations/registration", collection: @registrations, show_learner: true, show_product: false %> 
+      <%= render partial: "registrations/registration", collection: @registrations, locals: { show_learner: true, show_product: false } %> 
     </div>
   </div>
 <% end %>
