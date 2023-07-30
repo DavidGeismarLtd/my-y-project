@@ -2,19 +2,24 @@
 #
 # Table name: organization_credits
 #
-#  id                     :bigint           not null, primary key
-#  canceled_at            :datetime
-#  status                 :string           default("valid")
-#  used_at                :datetime
-#  created_at             :datetime         not null
-#  updated_at             :datetime         not null
-#  account_id             :bigint
-#  cancelation_event_id   :bigint
-#  organization_id        :bigint
-#  payment_transaction_id :bigint
-#  product_id             :bigint
-#  subscription_id        :bigint
-#  user_id                :bigint
+#  id                                   :bigint           not null, primary key
+#  absolute_expiration_date             :date
+#  canceled_at                          :datetime
+#  expired_at                           :datetime
+#  kind                                 :string
+#  relative_expiration_duration_in_days :integer
+#  status                               :string           default("valid")
+#  swappable                            :boolean          default(FALSE)
+#  used_at                              :datetime
+#  created_at                           :datetime         not null
+#  updated_at                           :datetime         not null
+#  account_id                           :bigint
+#  cancelation_event_id                 :bigint
+#  organization_id                      :bigint
+#  payment_transaction_id               :bigint
+#  product_id                           :bigint
+#  subscription_id                      :bigint
+#  user_id                              :bigint
 #
 # Indexes
 #
@@ -36,12 +41,37 @@ class OrganizationCredit < ApplicationRecord
   include Tenantable
   # asscociations
   belongs_to :organization
-  belongs_to :product
+  belongs_to :product, optional: true
   has_one :registration
   belongs_to :payment_transaction, optional: true
   belongs_to :subscription, optional: true
   belongs_to :cancelation_event, class_name: 'StripeEvent', optional: true
   # enums
-  enum status: { valid: 'valid', used: 'used', canceled: 'canceled', paused: 'paused' },
+  enum status: { valid: 'valid', used: 'used', canceled: 'canceled', paused: 'paused', expired: 'expired' },
        _prefix: :status
+  enum kind: { universal: 'universal', product: 'product' }, _prefix: :kind
+
+  # can't have both relative and absolute expiration on create
+  validate :relative_expiration_duration_in_days_xor_absolute_expiration_date, on: :create
+
+  # after create set the absolute expiration date if relative expiration in days is present
+  before_create :set_absolute_expiration_date, if: :relative_expiration_duration_in_days?
+
+  def set_absolute_expiration_date
+    self.absolute_expiration_date = Time.zone.now + relative_expiration_duration_in_days.days
+  end
+
+  def relative_expiration_duration_in_days?
+    relative_expiration_duration_in_days.present?
+  end
+
+  def expire!
+    update(status: 'expired', expired_at: Time.zone.now)
+  end
+
+  def relative_expiration_duration_in_days_xor_absolute_expiration_date
+    return unless relative_expiration_duration_in_days.present? && absolute_expiration_date.present?
+
+    errors.add(:base, "can't have both relative and absolute expiration on create")
+  end
 end

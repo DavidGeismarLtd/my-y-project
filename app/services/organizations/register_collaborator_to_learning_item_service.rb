@@ -32,9 +32,8 @@ module Organizations
 
     def process_registration!
       registration.access_status = 'granted'
-      registration.granted_at = DateTime.now
       registration.save!
-      registration.grant_access!
+      registration.grant_access!(rationale: 'learner_assigned_by_organization')
     end
 
     def registration
@@ -47,9 +46,9 @@ module Organizations
       {
         account: collaborator.account,
         user: collaborator,
-        learning_item: learning_item,
-        product: product,
-        organization: organization
+        learning_item:,
+        product:,
+        organization:
       }.merge(
         consideration_for_operation
       )
@@ -57,10 +56,10 @@ module Organizations
 
     def consideration_for_operation
       FetchConsiderationForOperationService.call(
-        product: product,
-        organization: organization,
-        learning_item: learning_item,
-        collaborator: collaborator
+        product:,
+        organization:,
+        learning_item:,
+        collaborator:
       )
     end
   end

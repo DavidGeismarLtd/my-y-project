@@ -29,23 +29,19 @@ module Organizations
       private
 
       def enough_budget_for_operation?
-        current_total_budget >= total_demanded_budget
+        Organizations::EnrollCollaboratorsWizard::CheckSufficientBudgetForOperationService.call(
+          organization:,
+          requested_seats_count: collaborator_ids.count,
+          product:
+        )
       end
 
       def enough_credits_for_operation?
-        valid_credits_for_product_count >= collaborator_ids.count
-      end
-
-      def valid_credits_for_product_count
-        organization.valid_credits_for(product).count
-      end
-
-      def total_demanded_budget
-        collaborator_ids.count * product.default_price_without_tax_cents
-      end
-
-      def current_total_budget
-        organization.training_budget_total_cents
+        Organizations::EnrollCollaboratorsWizard::CheckSufficientCreditsForOperationService.call(
+          organization:,
+          requested_seats_count: collaborator_ids.count,
+          product:
+        )
       end
     end
   end

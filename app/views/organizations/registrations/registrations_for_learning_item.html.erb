@@ -1,8 +1,8 @@
-<%= component :modal, title: t('views.organizations.registrations.registrations_for_learning_item.title', learning_item_title: @learning_item.yunoo_title)  do |c| %>
+<%= component :modal,wide: true, title: t('views.organizations.registrations.registrations_for_learning_item.title', learning_item_title: @learning_item.yunoo_title)  do |c| %>
   <!-- Modal body -->
   <div class="px-6">
     <div class="w-full max-h-96 overflow-x-scroll">
-      <%= render @registrations, show_learner: true, show_product: false %> 
+      <%= render partial: "registrations/registration", collection: @registrations, show_learner: true, show_product: false %> 
     </div>
   </div>
 <% end %>

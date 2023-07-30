@@ -5,10 +5,10 @@
 #  id                             :bigint           not null, primary key
 #  access_status                  :string
 #  closed_at                      :datetime
-#  granted_at                     :datetime
+#  last_granted_at                :datetime
+#  last_revoked_at                :datetime
 #  learning_item_type             :string
 #  lms_data                       :jsonb            not null
-#  revoked_at                     :datetime
 #  stripe_subscription_status     :string
 #  created_at                     :datetime
 #  updated_at                     :datetime
@@ -68,45 +68,107 @@ class Registration < ApplicationRecord
     conditions: -> { access_status_granted }
   }
   validates :lms_id, uniqueness: { scope: :account_id }, allow_blank: true
-  validate :only_one_granted_user_learning_item
+  # validate :only_one_granted_user_learning_item
   # scopes
   scope :with_subcriptions, -> { where.not(stripe_subscription_id: nil) }
 
-  def only_one_granted_user_learning_item
-    candidate_id = self.class.find_by(user_id:, learning_item_id:, learning_item_type:, access_status: 'granted')&.id
+  # def only_one_granted_user_learning_item
+  #   candidate_id = self.class.find_by(user_id:, learning_item_id:, learning_item_type:, access_status: 'granted')&.id
 
-    return if candidate_id.nil?
+  #   return if candidate_id.nil?
 
-    return unless access_status == 'granted' && candidate_id != id
+  #   return unless access_status == 'granted' && candidate_id != id
 
-    errors.add(:status, 'Only one user learning item can have a status of granted at a time.')
-  end
+  #   errors.add(:status, 'Only one user learning item can have a status of granted at a time.')
+  # end
 
   def get_user_stats
     LmsType.namespace_for(account.lms_type)::FetchRegistrationStatsService.call(registration: self)
   end
 
-  def revoke_access!(stripe_event: nil)
+  def revoke_access!(stripe_event: nil, rationale: nil)
     ActiveRecord::Base.transaction do
       access_histories.create!(
+        account:,
         status: 'revoked',
-        stripe_event:
+        stripe_event:,
+        rationale:
       )
       update!(
         access_status: 'revoked',
-        revoked_at: Time.now
+        last_revoked_at: Time.now
       )
       remove_from_learning_item
     end
   end
 
-  def grant_access!(stripe_event: nil)
+  def swap!
+    raise 'Exceptions::NotSwappableError' unless swappable?
+
+    if access_status_granted?
+      swap_from_granted_to_revoke!
+    else
+      swap_from_revoked_to_granted!
+    end
+  end
+
+  def swap_from_revoked_to_granted!
+    ActiveRecord::Base.transaction do
+      # TODO: add rationale to access history
+      # swap
+      access_histories.create!(
+        account:,
+        status: 'granted',
+        rationale: 'credit_swap'
+      )
+      # registration granted_at should be last_revoked_at
+      update!(
+        access_status: 'granted',
+        last_granted_at: Time.now
+      )
+      organization_credit.update!(
+        status: 'used',
+        used_at: Time.now
+      )
+      add_user_to_learning_item_on_lms
+    end
+  end
+
+  def swap_from_granted_to_revoke!
+    ActiveRecord::Base.transaction do
+      # TODO: add rationale to access history
+      # swap
+      access_histories.create!(
+        account:,
+        status: 'revoked',
+        rationale: 'credit_swap'
+      )
+
+      update!(
+        access_status: 'revoked',
+        last_revoked_at: Time.now
+      )
+      organization_credit.update!(
+        status: 'valid'
+      )
+      remove_from_learning_item
+    end
+  end
+
+  def swappable?
+    organization_credit&.swappable?
+  end
+
+  def grant_access!(stripe_event: nil, rationale: nil)
     ActiveRecord::Base.transaction do
       access_histories.create!(
+        account:,
         status: 'granted',
-        stripe_event:
+        stripe_event:,
+        rationale:
       )
       update!(
+        last_granted_at: Time.now,
         access_status: 'granted'
       )
       add_user_to_learning_item_on_lms

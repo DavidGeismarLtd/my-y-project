@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_07_20_100544) do
+ActiveRecord::Schema[7.0].define(version: 2023_07_30_100825) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -21,6 +21,9 @@ ActiveRecord::Schema[7.0].define(version: 2023_07_20_100544) do
     t.string "status", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "forced_revokation_link_id"
+    t.string "rationale"
+    t.index ["forced_revokation_link_id"], name: "index_access_histories_on_forced_revokation_link_id"
     t.index ["registration_id"], name: "index_access_histories_on_registration_id"
     t.index ["stripe_event_id"], name: "index_access_histories_on_stripe_event_id"
   end
@@ -43,6 +46,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_07_20_100544) do
     t.boolean "auto_sync", default: false
     t.string "lms_type"
     t.datetime "last_lms_sync_date"
+    t.string "individual_stripe_customer_portal_configuration_id"
     t.index ["account_owner_id"], name: "index_accounts_on_account_owner_id"
     t.index ["subdomain", "domain"], name: "index_accounts_on_subdomain_and_domain", unique: true
   end
@@ -241,13 +245,26 @@ ActiveRecord::Schema[7.0].define(version: 2023_07_20_100544) do
   create_table "editable_fields", force: :cascade do |t|
     t.string "label"
     t.string "kind"
-    t.text "value"
     t.bigint "page_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "account_id", null: false
     t.index ["account_id"], name: "index_editable_fields_on_account_id"
     t.index ["page_id"], name: "index_editable_fields_on_page_id"
+  end
+
+  create_table "forced_revokation_links", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "product_id", null: false
+    t.bigint "organization_id", null: false
+    t.date "expiration_date"
+    t.integer "required_revokation_count"
+    t.string "status", default: "active"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_forced_revokation_links_on_account_id"
+    t.index ["organization_id"], name: "index_forced_revokation_links_on_organization_id"
+    t.index ["product_id"], name: "index_forced_revokation_links_on_product_id"
   end
 
   create_table "frequently_asked_questions", force: :cascade do |t|
@@ -396,6 +413,75 @@ ActiveRecord::Schema[7.0].define(version: 2023_07_20_100544) do
     t.index ["skill_id"], name: "index_learning_items_skills_on_skill_id"
   end
 
+  create_table "line_items", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "product_id", null: false
+    t.bigint "quote_id", null: false
+    t.integer "quantity"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_line_items_on_account_id"
+    t.index ["product_id"], name: "index_line_items_on_product_id"
+    t.index ["quote_id"], name: "index_line_items_on_quote_id"
+  end
+
+  create_table "maglev_assets", force: :cascade do |t|
+    t.string "filename"
+    t.string "content_type"
+    t.integer "width"
+    t.integer "height"
+    t.integer "byte_size"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "maglev_site_id"
+    t.index ["maglev_site_id"], name: "index_maglev_assets_on_maglev_site_id"
+  end
+
+  create_table "maglev_page_paths", force: :cascade do |t|
+    t.bigint "maglev_page_id"
+    t.string "locale", null: false
+    t.string "value", null: false
+    t.boolean "canonical", default: true
+    t.bigint "maglev_site_id"
+    t.index ["canonical", "locale", "value"], name: "canonical_speed"
+    t.index ["canonical", "maglev_page_id", "locale"], name: "scoped_canonical_speed"
+    t.index ["maglev_page_id"], name: "index_maglev_page_paths_on_maglev_page_id"
+    t.index ["maglev_site_id", "canonical", "locale", "value"], name: "site_page_path_uniqueness", unique: true
+    t.index ["maglev_site_id"], name: "index_maglev_page_paths_on_maglev_site_id"
+  end
+
+  create_table "maglev_pages", force: :cascade do |t|
+    t.boolean "visible", default: true
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.jsonb "title_translations", default: {}
+    t.jsonb "seo_title_translations", default: {}
+    t.jsonb "meta_description_translations", default: {}
+    t.jsonb "sections_translations", default: {}
+    t.integer "lock_version"
+    t.jsonb "og_title_translations", default: {}
+    t.jsonb "og_description_translations", default: {}
+    t.jsonb "og_image_url_translations", default: {}
+    t.bigint "maglev_site_id"
+    t.index ["maglev_site_id"], name: "index_maglev_pages_on_maglev_site_id"
+  end
+
+  create_table "maglev_sites", force: :cascade do |t|
+    t.string "name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.jsonb "locales", default: []
+    t.jsonb "sections_translations", default: {}
+    t.integer "lock_version"
+    t.jsonb "style", default: []
+    t.string "siteable_type"
+    t.bigint "siteable_id"
+    t.string "handle"
+    t.string "theme_id"
+    t.string "domain"
+    t.index ["siteable_type", "siteable_id"], name: "index_maglev_sites_on_siteable"
+  end
+
   create_table "mobility_string_translations", force: :cascade do |t|
     t.string "locale", null: false
     t.string "key", null: false
@@ -451,6 +537,11 @@ ActiveRecord::Schema[7.0].define(version: 2023_07_20_100544) do
     t.bigint "subscription_id"
     t.bigint "cancelation_event_id"
     t.datetime "canceled_at"
+    t.integer "relative_expiration_duration_in_days"
+    t.date "absolute_expiration_date"
+    t.string "kind"
+    t.boolean "swappable", default: false
+    t.datetime "expired_at"
     t.index ["account_id"], name: "index_organization_credits_on_account_id"
     t.index ["cancelation_event_id"], name: "index_organization_credits_on_cancelation_event_id"
     t.index ["organization_id"], name: "index_organization_credits_on_organization_id"
@@ -582,6 +673,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_07_20_100544) do
     t.jsonb "price_cents_currencies"
     t.jsonb "publication_status"
     t.boolean "is_published", default: false
+    t.jsonb "price_tiers"
     t.index ["account_id"], name: "index_products_on_account_id"
     t.index ["author_id"], name: "index_products_on_author_id"
     t.index ["slug", "account_id"], name: "index_products_on_slug_and_account_id", unique: true
@@ -603,6 +695,19 @@ ActiveRecord::Schema[7.0].define(version: 2023_07_20_100544) do
     t.index ["account_id"], name: "index_products_testimonials_on_account_id"
     t.index ["product_id"], name: "index_products_testimonials_on_product_id"
     t.index ["testimonial_id"], name: "index_products_testimonials_on_testimonial_id"
+  end
+
+  create_table "quotes", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "company_name"
+    t.string "first_name"
+    t.string "last_name"
+    t.string "email"
+    t.string "stripe_quote_id"
+    t.string "phone_number"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_quotes_on_account_id"
   end
 
   create_table "recommendable_products_recommended_products", force: :cascade do |t|
@@ -639,8 +744,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_07_20_100544) do
     t.bigint "learning_item_id"
     t.bigint "product_id"
     t.string "stripe_subscription_id"
-    t.datetime "granted_at", precision: nil
-    t.datetime "revoked_at", precision: nil
+    t.datetime "last_granted_at", precision: nil
+    t.datetime "last_revoked_at", precision: nil
     t.string "access_status"
     t.bigint "stripe_revokation_event_id"
     t.bigint "organization_credit_id"
@@ -1101,7 +1206,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_07_20_100544) do
     t.string "title"
     t.string "stripe_test_id"
     t.string "tax_number"
-    t.jsonb "access_control_list", default: {"page"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "skill"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "author"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "ticket"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "manager"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "product"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "request"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "argument"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "category"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "customer"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "app_style"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "testimonial"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "collaborator"=>{"show"=>true, "index"=>true, "create"=>true}, "organization"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true, "administer"=>true}, "registration"=>{"show"=>true, "index"=>true, "export"=>true}, "subscription"=>{"show"=>true, "index"=>true}, "global_config"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "billing_detail"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "organization_credit"=>{"new"=>true, "index"=>true, "create"=>true}, "payment_transaction"=>{"edit"=>true, "show"=>true, "index"=>true, "export"=>true}, "frequently_asked_question"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "training_budget_transaction"=>{"new"=>true, "show"=>true, "index"=>true, "create"=>true}}
+    t.jsonb "access_control_list", default: {"page"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "skill"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "author"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "ticket"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "manager"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "product"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "request"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "argument"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "category"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "customer"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "app_style"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "testimonial"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "collaborator"=>{"show"=>true, "index"=>true, "create"=>true}, "organization"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true, "administer"=>true}, "registration"=>{"show"=>true, "index"=>true, "export"=>true}, "subscription"=>{"show"=>true, "index"=>true}, "global_config"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "billing_detail"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "organization_credit"=>{"new"=>true, "show"=>true, "index"=>true, "create"=>true}, "payment_transaction"=>{"edit"=>true, "show"=>true, "index"=>true, "export"=>true}, "frequently_asked_question"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "training_budget_transaction"=>{"new"=>true, "show"=>true, "index"=>true, "create"=>true}}
     t.index ["account_id"], name: "index_users_on_account_id"
     t.index ["email", "account_id"], name: "index_users_on_email_and_account_id", unique: true
     t.index ["invitation_token"], name: "index_users_on_invitation_token", unique: true
@@ -1112,6 +1217,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_07_20_100544) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
+  add_foreign_key "access_histories", "forced_revokation_links"
   add_foreign_key "access_histories", "registrations"
   add_foreign_key "access_histories", "stripe_events"
   add_foreign_key "accounts_currencies", "accounts"
@@ -1133,6 +1239,9 @@ ActiveRecord::Schema[7.0].define(version: 2023_07_20_100544) do
   add_foreign_key "categories_products", "products"
   add_foreign_key "editable_fields", "accounts"
   add_foreign_key "editable_fields", "pages"
+  add_foreign_key "forced_revokation_links", "accounts"
+  add_foreign_key "forced_revokation_links", "organizations"
+  add_foreign_key "forced_revokation_links", "products"
   add_foreign_key "frequently_asked_questions", "accounts"
   add_foreign_key "frequently_asked_questions_products", "accounts"
   add_foreign_key "frequently_asked_questions_products", "frequently_asked_questions"
@@ -1149,6 +1258,9 @@ ActiveRecord::Schema[7.0].define(version: 2023_07_20_100544) do
   add_foreign_key "languages_products", "products"
   add_foreign_key "learning_items_skills", "accounts"
   add_foreign_key "learning_items_skills", "skills"
+  add_foreign_key "line_items", "accounts"
+  add_foreign_key "line_items", "products"
+  add_foreign_key "line_items", "quotes"
   add_foreign_key "moodle_courses", "accounts"
   add_foreign_key "organization_credits", "payment_transactions"
   add_foreign_key "organization_credits", "stripe_events", column: "cancelation_event_id"
@@ -1165,6 +1277,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_07_20_100544) do
   add_foreign_key "products_testimonials", "accounts"
   add_foreign_key "products_testimonials", "products"
   add_foreign_key "products_testimonials", "testimonials"
+  add_foreign_key "quotes", "accounts"
   add_foreign_key "refunds", "accounts"
   add_foreign_key "refunds", "payment_transactions"
   add_foreign_key "refunds", "products"

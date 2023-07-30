@@ -7,7 +7,7 @@ module LearningManagementSystems
   class RegisterLearnerToLearningItemService < ApplicationService
     class FullyBookedLearningItemError < StandardError; end
     attr_accessor :learner, :payment_transaction, :product, :learning_item, :organization_credit, :account,
-                  :subscription
+                  :subscription, :rationale
 
     def initialize(
       learner:,
@@ -15,7 +15,8 @@ module LearningManagementSystems
       product:,
       payment_transaction: nil,
       organization_credit: nil,
-      subscription: nil
+      subscription: nil,
+      rationale: 'item_purchased'
     )
       self.learner = learner
       self.account = learner.account
@@ -57,7 +58,7 @@ module LearningManagementSystems
         )
       end
       update_organization_credit if valid_organization_credit
-      registration.grant_access!(stripe_event: payment_transaction&.stripe_event)
+      registration.grant_access!(stripe_event: payment_transaction&.stripe_event, rationale:)
     end
 
     def send_registration_failure_email(error)
@@ -115,7 +116,7 @@ module LearningManagementSystems
     def base_registration_params
       {
         access_status: 'granted',
-        granted_at: DateTime.now,
+        last_granted_at: DateTime.now,
         account:,
         user: learner,
         learning_item:,

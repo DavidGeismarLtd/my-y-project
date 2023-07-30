@@ -10,4 +10,12 @@ class RegistrationPolicy < AdministrationOnlyUpdatablePolicy
 
     @user.organization.id == record.organization.id
   end
+
+  def swap?
+    return true if current_account_owner?
+
+    return true if current_account_owner_or_manager_has_access_to?(:show)
+
+    @user.organization.id == record.organization.id
+  end
 end

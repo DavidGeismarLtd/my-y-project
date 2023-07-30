@@ -5,7 +5,6 @@
 #  id         :bigint           not null, primary key
 #  kind       :string
 #  label      :string
-#  value      :text
 #  created_at :datetime         not null
 #  updated_at :datetime         not null
 #  account_id :bigint           not null

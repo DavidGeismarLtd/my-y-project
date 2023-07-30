@@ -1,7 +1,7 @@
 FactoryBot.define do
   factory :three_sixty_learning_session, class: ThreeSixtyLearning::Session do
-    association :program, factory: :three_sixty_learning_program
     association :account
+    program { create(:three_sixty_learning_program, account:) }
     sequence(:lms_id) { |n| "lms_id-#{n}" }
     lms_data { { '_id' => 'randomId' } }
     lms_name { 'name of session from LMS' }

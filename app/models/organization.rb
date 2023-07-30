@@ -24,7 +24,8 @@
 #
 class Organization < ApplicationRecord
   include AssociatedGroupsSupport
-  validates_uniqueness_of :name, allow_blank: false
+  validates :name, presence: true
+  validates_uniqueness_of :name, case_sensitive: false
   validate :enable_buy_budget_if_budget_mode
   has_one :organization_owner, class_name: 'OrganizationOwner', dependent: :destroy
   has_many :organization_managers
@@ -36,6 +37,7 @@ class Organization < ApplicationRecord
   has_many :users, through: :organizations_users
   has_many :used_credits, -> { where(status: 'used') }, class_name: 'OrganizationCredit'
   has_many :valid_credits, -> { where(status: 'valid') }, class_name: 'OrganizationCredit'
+  has_many :valid_universal_credits, -> { where(status: 'valid', kind: 'universal') }, class_name: 'OrganizationCredit'
   has_many :collaborators, lambda {
                              where(type: 'Collaborator')
                            }, class_name: 'Collaborator', through: :organizations_users, source: :user
@@ -92,6 +94,8 @@ class Organization < ApplicationRecord
     return true if product.acquisition_mode_free?
 
     if management_mode_buy?
+      return true if valid_universal_credits.present?
+
       valid_credit_for_product_count ||= valid_credits_for(product).count
       return valid_credit_for_product_count.positive?
     end

@@ -25,23 +25,17 @@ module Organizations
       private
 
       def enough_budget_for_operation?
-        current_total_budget >= total_budget_for_operation
+        Organizations::EnrollCollaboratorWizard::CheckSufficientBudgetForOperationService.call(
+          organization:,
+          products:
+        )
       end
 
       def enough_credits_for_operation?
-        products.each do |product|
-          next if product.acquisition_mode_free?
-          return false unless organization.valid_credits_for(product).present?
-        end
-        true
-      end
-
-      def current_total_budget
-        organization.training_budget_total_cents
-      end
-
-      def total_budget_for_operation
-        Product.sum_price_without_tax(products)
+        Organizations::EnrollCollaboratorWizard::CheckSufficientCreditsForOperationService.call(
+          organization:,
+          products:
+        )
       end
     end
   end

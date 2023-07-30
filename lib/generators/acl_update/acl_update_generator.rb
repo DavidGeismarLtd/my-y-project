@@ -1,7 +1,7 @@
 require 'rails/generators'
 require 'yaml'
 #  how to use
-# rails g acl_update training_budget_transaction/new/create/index
+# rails g acl_update organization_credit/new/create/index/show
 module Generators
   module AclUpdate
     class AclUpdateGenerator < Rails::Generators::NamedBase
