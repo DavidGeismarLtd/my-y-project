@@ -60,7 +60,8 @@ module Organizations
         organization_id: organization_owner.organization.id,
         created_at: Time.now,
         updated_at: Time.now,
-        subscription_id: subscription&.id
+        subscription_id: subscription&.id,
+        kind: 'product'
       }
     end
   end
