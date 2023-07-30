@@ -17,6 +17,7 @@ module Organizations
       def call
         return true if product.acquisition_mode_free?
 
+        binding.pry
         (valid_credits_for_product_count >= requested_seats_count) ||
           (valid_universal_credits_count >= requested_seats_count)
       end

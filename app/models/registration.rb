@@ -92,7 +92,7 @@ class Registration < ApplicationRecord
         account:,
         status: 'revoked',
         stripe_event:,
-        rationale:
+        rationale:,
         forced_revokation_link:
       )
       update!(

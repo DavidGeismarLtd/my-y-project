@@ -47,7 +47,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_08_02_160120) do
     t.string "lms_type"
     t.datetime "last_lms_sync_date"
     t.string "individual_stripe_customer_portal_configuration_id"
-    t.string "organization_organization_customer_portal_configuration_id"
     t.index ["account_owner_id"], name: "index_accounts_on_account_owner_id"
     t.index ["subdomain", "domain"], name: "index_accounts_on_subdomain_and_domain", unique: true
   end
