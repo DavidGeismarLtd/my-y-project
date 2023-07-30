@@ -48,10 +48,24 @@ module Organizations
     private
 
     def valid_organization_credit
-      @valid_organization_credit ||= OrganizationCredit.find_by(
+      @valid_organization_credit ||= find_credit_for_product || find_universal_credit
+    end
+
+    def find_universal_credit
+      OrganizationCredit.find_by(
         account: organization.account,
         organization:,
         status: 'valid',
+        kind: 'universal'
+      )
+    end
+
+    def find_credit_for_product
+      OrganizationCredit.find_by(
+        account: organization.account,
+        organization:,
+        status: 'valid',
+        kind: 'product',
         product:
       )
     end

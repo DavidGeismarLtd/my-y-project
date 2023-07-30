@@ -13,6 +13,10 @@ class OrganizationCreditDashboard < Administrate::BaseDashboard
     organization: Field::BelongsTo,
     product: Field::BelongsTo,
     registration: Field::HasOne,
+    relative_expiration_duration_in_days: Field::Number,
+    absolute_expiration_date: Field::DateTime,
+    swappable: Field::Boolean,
+    kind: Field::Select.with_options(collection: OrganizationCredit.kinds.keys),
     status: Field::String
   }.freeze
 
@@ -34,7 +38,11 @@ class OrganizationCreditDashboard < Administrate::BaseDashboard
     organization
     product
     registration
+    kind
     status
+    swappable
+    relative_expiration_duration_in_days
+    relative_expiration_duration_in_days
   ].freeze
 
   # FORM_ATTRIBUTES
@@ -43,8 +51,10 @@ class OrganizationCreditDashboard < Administrate::BaseDashboard
   FORM_ATTRIBUTES = %i[
     organization
     product
-    registration
-    status
+    relative_expiration_duration_in_days
+    absolute_expiration_date
+    swappable
+    kind
   ].freeze
 
   # COLLECTION_FILTERS

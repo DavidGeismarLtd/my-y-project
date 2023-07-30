@@ -18,27 +18,7 @@
       <tr class="cursor-pointer">
         <% if show_product %>
           <td class="whitespace-nowrap px-5 py-4 text-sm font-medium text-gray-900">
-            <div class="min-w-0 flex-1 flex items-center">
-              <div class="flex-shrink-0">
-                <%= image_tag(
-                 registration.product.image_cover_url_with_fallbacks(
-                   height: 256,
-                   quality: 'auto',
-                   crop: 'scale'
-                 ), class: "h-12 w-12 rounded group-hover:opacity-75") %>
-              </div>
-              <div class="min-w-0 flex-1 flex items-center">
-                <div class="min-w-0 flex-1 px-4 md:grid md:grid-cols-1">
-                  <p class="text-base font-medium bg-primary-as-text truncate">
-                    <% if registration.learning_item %>
-                      <%= registration.learning_item.short_yunoo_title.strip %>
-                    <% else %>
-                      <%= registration.product.yunoo_title %>
-                    <% end %>
-                  </p>
-                </div>
-              </div>
-            </div>
+            <%= render partial: 'registrations/product', locals: { registration: registration } %>
           </td>
         <% end %>
         <% if show_learner %>
@@ -47,10 +27,13 @@
           </td>
         <% end %>
           <td class="whitespace-nowrap px-5 py-4 text-sm text-right text-gray-500">
-            <%= I18n.t('views.registration.granted_on') %> <%= l(registration.created_at, format: :short) %>
+             <%= render registration.access_histories %>
           </td>
-          <td>
+        <% if registration.swappable? %>
+           <td>
+            <%= button_to I18n.t("views.registration.swap_button.#{registration.access_status}"), swap_registration_path(registration), class: "p-2 rounded-sm text-sm text-white #{registration.access_status_revoked? ? 'bg-green-500' : 'bg-red-500'}", method: :post %>
           </td>
+        <% end %>
         <% if registration.learning_item %>
           <td class='cursor-pointer text-right pr-4' colspan="2">
             <%= render('organizations/rows/sessionable/expand_sessions_caret') %>

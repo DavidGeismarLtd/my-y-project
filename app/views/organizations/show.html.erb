@@ -4,6 +4,7 @@
     <section class="report-card mt-10">
       <div class="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         <%= render 'add_collaborators' %>
+        <%= render 'universal_credits_count' if organization.organization_credits.status_valid.kind_universal.count.positive? %>
         <% if organization.allow_buy_budget %>
           <%= render 'add_budget'%>
         <% end %>

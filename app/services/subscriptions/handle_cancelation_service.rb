@@ -10,7 +10,7 @@ module Subscriptions
     def call
       ActiveRecord::Base.transaction do
         subscription.registrations.each do |registration|
-          registration.revoke_access!(stripe_event: cancelation_event)
+          registration.revoke_access!(stripe_event: cancelation_event, rationale: 'subscription_canceled')
         end
         subscription.organization_credits.update_all(
           status: 'canceled',

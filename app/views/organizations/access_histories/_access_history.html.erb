@@ -1,0 +1,5 @@
+<% if access_history.status_revoked? %>
+   <span class="text-red-500"><%= I18n.t('views.registration.revoked_on') %> <%= l(access_history.created_at, format: :short) %></span>
+<% else %>
+   <span class="text-green-500"><%= I18n.t('views.registration.granted_on') %> <%= l(access_history.created_at, format: :short) %></span>
+<% end %>

@@ -28,7 +28,11 @@ to display a collection of resources in an HTML table.
     <% field.data.each do |product, credit_count| %>
       <tr class="js-table-row">
         <td class="cell-data cell-data--string">
-          <%= link_to product.yunoo_title, admin_product_path(product) %>
+          <% if product %>
+            <%= link_to product.yunoo_title, admin_product_path(product) %>
+          <% else %>
+            <%= I18n.t("helpers.label.grouped_organization_credit.universal") %>
+          <% end %>
         </td>
         <td class="cell-data cell-data--string">
           <%= credit_count %>

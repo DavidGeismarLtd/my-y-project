@@ -3,6 +3,8 @@ FactoryBot.define do
     association :account
     subscription { nil }
     user { create(:user, account:) }
+    last_revoked_at { nil }
+    last_granted_at { nil }
     access_status { nil }
     trait :open do
       after(:build) do |registration|

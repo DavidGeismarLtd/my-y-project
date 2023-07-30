@@ -40,6 +40,7 @@ Rails.application.routes.draw do
     }
   )
 
+  post 'swap-registration/:registration_id', to: 'registrations#swap', as: :swap_registration
   post 'registrations/:registration_id/statistics', to: 'registrations#statistics', as: :registration_statistics
   post '/reset-cart', to: 'carts#reset', as: :reset_cart
   match '/add_to_cart', to: 'carts#add',  via: %i[get post], as: :add_to_cart
