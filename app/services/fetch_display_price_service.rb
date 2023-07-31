@@ -23,6 +23,7 @@ class FetchDisplayPriceService < ApplicationService
       product.price_cents_currencies[selected_currency_code]['price_without_tax_cents']
 
     else
+      product.default_display_price.bank.update_rates
       product.default_display_price.exchange_to(selected_currency_code).cents
     end
   end
