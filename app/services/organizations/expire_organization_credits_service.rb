@@ -10,6 +10,7 @@ module Organizations
 
     # products_learning_items [{product_id:, learning_item_global_id, quantity:}]
     def initialize(account:, organization_id:, product_id:, subscription:, quantity: 0)
+      self.account = account
       self.organization_id = organization_id
       self.product_id = product_id
       self.quantity = quantity
@@ -37,7 +38,7 @@ module Organizations
     private
 
     def expiration_date
-      Subscriptions::FetchExpirationDateService.call(account:, subscription:)
+      ::Subscriptions::FetchExpirationDateService.call(account:, subscription:)
     end
 
     def revoke_registrations!(remainder_to_expire)

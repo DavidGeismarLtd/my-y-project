@@ -32,8 +32,7 @@ module Organizations
           product_id: product_learning_item[:product_id],
           quantity:,
           payment_transaction:,
-          subscription:,
-          kind: 'product'
+          subscription:
         )
       end
     end
