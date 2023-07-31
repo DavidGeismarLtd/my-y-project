@@ -31,7 +31,9 @@ module Organizations
         Organizations::ExpireOrganizationCreditsService.call(
           organization_id: subscription.user.organization_id,
           product_id:,
-          quantity: quantity_update_value.abs
+          quantity: quantity_update_value.abs,
+          account: subscription.account,
+          subscription:
         )
       end
     end
