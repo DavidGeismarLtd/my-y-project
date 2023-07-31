@@ -25,6 +25,7 @@ module LearningManagementSystems
       self.product = product
       self.learning_item = learning_item
       self.subscription = subscription
+      self.rationale = rationale
       super()
     end
 
