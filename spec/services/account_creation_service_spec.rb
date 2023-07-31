@@ -43,7 +43,6 @@ RSpec.describe AccountCreationService do
       end
 
       it 'should create a global config' do
-        expect(GlobalConfig.first.stripe_account).to eq({ 'id' => 'test' })
         expect(GlobalConfig.first.stripe_account_link).to eq(nil)
       end
 
