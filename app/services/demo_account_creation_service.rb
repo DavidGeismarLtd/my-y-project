@@ -162,7 +162,7 @@ class DemoAccountCreationService < AccountCreationService
 
   def create_manager
     m = Manager.new(
-      email: "davigeismar+#{subdomain}@yunoo.io",
+      email: "davidgeismar+#{subdomain}@yunoo.io",
       password: 'password',
       password_confirmation: 'password',
       account: @account
