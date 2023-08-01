@@ -26,6 +26,18 @@
 #
 class ForcedRevokationLink < ApplicationRecord
   include Tenantable
+  # the first two should probably be removed
   belongs_to :product
   belongs_to :organization
+  # only keep subscription
+  belongs_to :subscription
+  enum :status,
+       { unfullfilled: 'unfullfilled', fullfilled_by_manager: 'fullfilled_by_manager', forced_fullfilled: 'forced_fullfilled' }, _prefix: true
+  scope :forced_revokation_date_passed, -> { where('expiration_date < ?', Date.today) }
+  scope :overdue, -> { status_unfullfilled.forced_revokation_date_passed }
+    .where.not(required_revokation_count: 0)
+  def forced_revokation_due?
+    # rename expiration_date to forced_revokation_date
+    expiration_date >= Date.today
+  end
 end

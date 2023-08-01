@@ -36,6 +36,7 @@ module ModelPolicyDashboard
       unless options[:skip_model]
         generate_model
         inject_tenantable_in_model
+        generate_factory
       end
       generate_policy unless options[:skip_policy]
       generate_dashboard unless options[:skip_dashboard]
@@ -43,6 +44,27 @@ module ModelPolicyDashboard
     end
 
     private
+
+    def generate_factory
+      template 'factory.rb.erb', File.join('spec/factories', class_path, "#{file_name.pluralize}.rb")
+    end
+
+    def generate_attribute_value(attribute)
+      case attribute.type
+      when :string
+        'Faker::Lorem.word'
+      when :integer
+        'Faker::Number.number(digits: 2)'
+      when :references
+        "association :#{attribute.name}"
+      when :datetime
+        'Time.now'
+      when :date
+        'Date.today'
+      else
+        'nil'
+      end
+    end
 
     def generate_model
       generate 'model', "#{name} product:references organization:references expiration_datetime:datetime required_revokation_count:integer"

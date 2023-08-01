@@ -1,0 +1,52 @@
+require 'rails_helper'
+
+RSpec.describe Subscriptions::Organizations::ExecuteAutoRevokationForOverduedLinkService do
+  let(:link) { create(:forced_revokation_link) }
+  let(:service) { described_class.new(link:) }
+
+  before do
+    allow_any_instance_of(Registration).to receive(:revoke_access!)
+    allow_any_instance_of(ActionMailer::MessageDelivery).to receive(:deliver_later)
+  end
+
+  describe '#call' do
+    context 'when the link is due for forced revocation' do
+      before do
+        allow(link).to receive(:forced_revokation_due?).and_return(true)
+      end
+
+      it 'revokes registrations' do
+        expect_any_instance_of(Registration).to receive(:revoke_access!).exactly(link.required_revokation_count).times
+        service.call
+      end
+
+      it 'updates the link status to forced_fullfilled if no more revocations required' do
+        allow(link).to receive(:required_revokation_count).and_return(0)
+        service.call
+        expect(link.status).to eq(:forced_fullfilled)
+      end
+
+      it 'sends a notification to the organization manager' do
+        allow(link).to receive(:required_revokation_count).and_return(0)
+        expect_any_instance_of(ActionMailer::MessageDelivery).to receive(:deliver_later)
+        service.call
+      end
+    end
+
+    context 'when the link is not due for forced revocation' do
+      before do
+        allow(link).to receive(:forced_revokation_due?).and_return(false)
+      end
+
+      it 'does not revoke registrations' do
+        expect_any_instance_of(Registration).not_to receive(:revoke_access!)
+        service.call
+      end
+
+      it 'does not send a notification to the organization manager' do
+        expect_any_instance_of(ActionMailer::MessageDelivery).not_to receive(:deliver_later)
+        service.call
+      end
+    end
+  end
+end

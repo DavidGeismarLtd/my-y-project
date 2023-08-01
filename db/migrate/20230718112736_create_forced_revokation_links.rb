@@ -4,9 +4,10 @@ class CreateForcedRevokationLinks < ActiveRecord::Migration[7.0]
       t.references :account, null: false, foreign_key: true
       t.references :product, null: false, foreign_key: true
       t.references :organization, null: false, foreign_key: true
+      t.references :subscription, null: false, foreign_key: true
       t.date :expiration_date
       t.integer :required_revokation_count
-      t.string :status
+      t.string :status, default: "active"
 
       t.timestamps
     end

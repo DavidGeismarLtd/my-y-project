@@ -10,20 +10,8 @@ namespace :forced_revokation_links do
   end
 
   task revoke_expired_registration: :environment do
-    ForcedRevokationLink.where.not(required_revokation_count: 0).find_each do |link|
-      if link.expiration_date >= Date.today
-        registrations_to_revoke = Registration.where(
-          product_id: link.product_id,
-          organization_id: link.organization_id
-        ).access_status_granted.first(link.required_revokation_count)
-        registrations_to_revoke.each(&:revoke_access!)
-        link.update(status: :expired)
-        # tells the organization manager that the revokation is done
-        OrganizationMailer.with(
-          organization: link.organization, revoked_registrations: registrations_to_revoke
-        ).notify_organization_manager_revokation_done.deliver_later
-        
-      end
+    ForcedRevokationLink.overdue.find_each do |link|
+      Subscriptions::Organizations::ExecuteAutoRevokationForOverduedLinkService.call(link: link)
     end
   end
 end

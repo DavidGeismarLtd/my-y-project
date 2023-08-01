@@ -26,6 +26,7 @@ module Organizations
         valid_credits.each(&:expire!) if valid_credits.count.positive?
 
         ForcedRevokationLink.create!(
+          subscription_id: subscription.id,
           organization_id:,
           product_id:,
           required_revokation_count: remainder_to_expire,

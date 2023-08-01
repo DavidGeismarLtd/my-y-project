@@ -1,0 +1,8 @@
+# spec/factories/<%= name.underscore.pluralize %>.rb
+FactoryBot.define do
+  factory :<%= name.underscore %> do
+    <% attributes.each do |attribute| %>
+    <%= attribute.name %> { <%= generate_attribute_value(attribute) %> }
+    <% end %>
+  end
+end

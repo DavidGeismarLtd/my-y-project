@@ -222,8 +222,8 @@ module StripeWebhooks
         current_period_start: payload_object[:current_period_start] ? Time.at(payload_object[:current_period_start]) : nil
       )
 
-      # we need to make sure here that we are in the context of an organization
-      # and not a single customer
+      # we are always in the context of an organization here because
+      # customer are not allowed to change quantity, they can only cancel
       update_subscription_quantity(subscription) if subscription_quantity_changed?
       stripe_event.update(subscription_id: subscription.id)
     end
