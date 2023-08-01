@@ -286,6 +286,7 @@ fr:
       font_css_rule: Valeur règle css (font-family)
       font_href: Lien typo
     global_config:
+      show_enterprise_banner: Afficher la bannière entreprise
       activate_authors_module: Activer le module auteurs
       enable_search: Activer la recherche
       show_filters_on_homepage: Activer les filtres sur la page d'accueil

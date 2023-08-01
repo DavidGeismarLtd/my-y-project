@@ -56,7 +56,10 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     active_checkout_types_filter: Field::Boolean,
     active_fundings_filter: Field::Boolean,
     show_filters_on_homepage: Field::Boolean,
-    enable_search: Field::Boolean
+    enable_search: Field::Boolean,
+    show_enterprise_banner: Field::Boolean.with_options(
+      display_attribute_if: -> { ActsAsTenant.current_tenant.has_enterprise_features }
+    )
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -95,6 +98,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     active_fundings_filter
     show_filters_on_homepage
     enable_search
+    show_enterprise_banner
   ].freeze
 
   # FORM_ATTRIBUTES
@@ -125,6 +129,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     active_fundings_filter
     show_filters_on_homepage
     enable_search
+    show_enterprise_banner
   ].freeze
 
   # COLLECTION_FILTERS
