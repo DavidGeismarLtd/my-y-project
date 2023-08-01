@@ -229,7 +229,7 @@ module StripeWebhooks
     end
 
     def subscription_quantity_changed?
-      !quantity_update_value.zero?
+      !quantity_update_value&.zero?
     end
 
     def update_subscription_quantity(subscription)

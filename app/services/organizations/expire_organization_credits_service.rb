@@ -30,7 +30,7 @@ module Organizations
           organization_id:,
           product_id:,
           required_revokation_count: remainder_to_expire,
-          expiration_date:,
+          forced_revokation_date:,
           account:
         )
         # revoke_registrations!(remainder_to_expire)
@@ -39,7 +39,7 @@ module Organizations
 
     private
 
-    def expiration_date
+    def forced_revokation_date
       ::Subscriptions::FetchExpirationDateService.call(account:, subscription:)
     end
 

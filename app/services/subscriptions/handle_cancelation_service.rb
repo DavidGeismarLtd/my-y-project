@@ -8,6 +8,7 @@ module Subscriptions
     end
 
     def call
+      # rethink how this should be done properly
       ActiveRecord::Base.transaction do
         subscription.registrations.each do |registration|
           registration.revoke_access!(stripe_event: cancelation_event, rationale: 'subscription_canceled')

@@ -933,6 +933,9 @@ fr:
   path:
     programs: formations
   mailers:
+    forced_revokation_link_mailer:
+      alert:
+        content_html: "Vous avez choisi de diminuer le nombre de places de votre abonnement, vous devez donc désormais supprimer %{count} inscriptions. <a href=\"%{link}\">Supprimer les inscriptions</a>".
     yunoo_name: L'équipe Yunoo
     products:
       alert_products_published_in_test_mode:
