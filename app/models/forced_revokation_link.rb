@@ -34,6 +34,18 @@ class ForcedRevokationLink < ApplicationRecord
   belongs_to :organization
   # only keep subscription
   belongs_to :subscription
+  has_many :access_histories, dependent: :nullify
+  has_many :registrations, through: :access_histories
+  # not the right way to do this
+  has_many :willfully_revoked_registrations,
+           -> { where(access_histories: { rationale: 'willfull_revokation' }) },
+           through: :access_histories,
+           source: :registration
+
+  has_many :forced_revoked_registrations,
+           -> { where(access_histories: { rationale: 'forced_revokation' }) },
+           through: :access_histories,
+           source: :registration
   enum :status,
        { unfullfilled: 'unfullfilled', fullfilled_by_manager: 'fullfilled_by_manager', forced_fullfilled: 'forced_fullfilled' }, _prefix: true
   scope :forced_revokation_date_passed, -> { where('expiration_date < ?', Date.today) }

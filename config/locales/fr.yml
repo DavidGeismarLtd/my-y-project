@@ -224,6 +224,14 @@ fr:
         signed_up: Votre compte a bien été créé
         signed_up_but_unconfirmed: Un email de confirmation vous a été envoyé, merci de confirmer votre compte pour pouvoir vous connectez
   common: &commons
+    forced_revokation_link:
+      forced_revokation_date: Date finale avant révocation forcée
+      organization: Organisation
+      product: Produit
+      subscription: Abonnement
+      required_revokation_count: Nombre de révocations toujours requises
+      created_at: Créé le
+      updated_at: Mis à jour le
     organization_form:
       password: Mot de passe
       name: Nom de l'organisation
@@ -549,6 +557,7 @@ fr:
     learning_items_skill:
       skill: Nom
     subscription:
+      forced_revokation_link: Lien de révocation forcé
       canceled_at: Date d'annulation
       current_period_end: Fin de la période courante
       current_period_start: Début de la période courante
@@ -722,6 +731,9 @@ fr:
             email:
               not_found: n'existe pas
     models:
+      forced_revokation_link:
+        one: Lien de révocation forcé
+        other: Liens de révocation forcés
       category:
         one: Caégorie
         other: Catégories
@@ -935,7 +947,7 @@ fr:
   mailers:
     forced_revokation_link_mailer:
       alert:
-        content_html: "Vous avez choisi de diminuer le nombre de places de votre abonnement, vous devez donc désormais supprimer %{count} inscriptions. <a href=\"%{link}\">Supprimer les inscriptions</a>".
+      content_html: "Vous avez choisi de diminuer le nombre de places de votre abonnement, vous devez donc désormais supprimer %{count} inscriptions. <a href=\"%{link}\">Supprimer les inscriptions</a>"
     yunoo_name: L'équipe Yunoo
     products:
       alert_products_published_in_test_mode:

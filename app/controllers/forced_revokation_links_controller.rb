@@ -60,7 +60,7 @@ class ForcedRevokationLinksController < ApplicationController
 
   def revoke_registrations!
     Registration.where(id: params[:registration_ids]).each do |registration|
-      registration.revoke_access!(forced_revokation_link: @forced_revokation_link, rationale: 'Forced revokation link')
+      registration.revoke_access!(forced_revokation_link: @forced_revokation_link, rationale: 'willfull_revokation')
     end
   end
 

@@ -37,10 +37,9 @@ class Subscription < ApplicationRecord
   has_many :registrations, dependent: :nullify
   has_many :access_histories, through: :registrations
   has_many :organization_credits, dependent: :destroy
+  has_one :forced_revokation_link, dependent: :destroy
   belongs_to :payment_transaction
   belongs_to :user
   # validations
   validates :stripe_id, presence: true, uniqueness: true
-
-  def stripe_quantity_changed?; end
 end

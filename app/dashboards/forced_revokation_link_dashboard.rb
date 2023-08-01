@@ -12,7 +12,9 @@ class ForcedRevokationLinkDashboard < Administrate::BaseDashboard
     forced_revokation_date: Field::Date,
     organization: Field::BelongsTo,
     product: Field::BelongsTo,
+    # there should be a orginal_revokation_count_required and a still_revokation_count_required I think
     required_revokation_count: Field::Number,
+    registrations: Field::HasMany,
     created_at: Field::DateTime,
     updated_at: Field::DateTime
   }.freeze

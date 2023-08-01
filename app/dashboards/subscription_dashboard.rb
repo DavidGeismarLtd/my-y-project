@@ -19,7 +19,8 @@ class SubscriptionDashboard < Administrate::BaseDashboard
     status: Field::String,
     user: Field::BelongsTo,
     registrations: Field::HasMany,
-    access_histories: Field::HasMany
+    access_histories: Field::HasMany,
+    forced_revokation_link: Field::HasOne
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -51,6 +52,7 @@ class SubscriptionDashboard < Administrate::BaseDashboard
     user
     registrations
     access_histories
+    forced_revokation_link
   ].freeze
 
   # FORM_ATTRIBUTES

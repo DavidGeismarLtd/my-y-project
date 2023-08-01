@@ -28,11 +28,12 @@ class AccessHistory < ApplicationRecord
   include Tenantable
   belongs_to :registration
   belongs_to :stripe_event, optional: true
+  belongs_to :forced_revokation_link, optional: true
   # validate status values
   validates :status, presence: true, inclusion: { in: %w[granted revoked] }
   # validate rationale values
   validates :rationale, presence: true,
-                        inclusion: { in: %w[credit_expiration credit_swap item_purchased learner_assigned_by_organization subscription_paused subscription_canceled] }
+                        inclusion: { in: %w[credit_expiration credit_swap item_purchased learner_assigned_by_organization subscription_paused subscription_canceled willfull_revokation] }
   enum status: { granted: 'granted', revoked: 'revoked' }, _prefix: :status
   # others might include purchase_successfull, subscription_paused, subscription_resumed, subscription_canceled, subscription_expired
   enum rationale: {
@@ -41,6 +42,8 @@ class AccessHistory < ApplicationRecord
     item_purchased: 'item_purchased',
     learner_assigned_by_organization: 'learner_assigned_by_organization',
     subscription_paused: 'subscription_paused',
-    subscription_canceled: 'subscription_canceled'
+    subscription_canceled: 'subscription_canceled',
+    willfull_revokation: 'willfull_revokation',
+    forced_revokation: 'forced_revokation'
   }
 end

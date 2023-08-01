@@ -35,7 +35,7 @@ module Subscriptions
 
       def revoke_registration!(registration, link)
         ActiveRecord::Base.transaction do
-          registration.revoke_access!(forced_revokation_link: link, rationale: 'Forced revokation')
+          registration.revoke_access!(forced_revokation_link: link, rationale: 'forced_revokation')
           link.update(required_revokation_count: link.required_revokation_count - 1)
         end
       end
