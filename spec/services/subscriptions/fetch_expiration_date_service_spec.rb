@@ -3,12 +3,12 @@
 require 'rails_helper'
 
 RSpec.describe Subscriptions::FetchExpirationDateService, type: :service do
-  let(:account) { create(:account) } # Assuming Account model exists and it has a global_config
-  let(:subscription) { create(:subscription) } # Assuming Subscription model exists
+  let(:account) { create(:account, :with_global_config) }
+  let(:subscription) { create(:subscription, account:) }
   let(:service) { described_class.new(account:, subscription:) }
 
   before do
-    allow_any_instance_of(Stripe::BillingPortal::Configuration).to receive(:list).and_return(
+    allow(Stripe::BillingPortal::Configuration).to receive(:list).and_return(
       {
         data: [
           {
@@ -29,7 +29,7 @@ RSpec.describe Subscriptions::FetchExpirationDateService, type: :service do
 
       it 'returns subscription end date of the billing cycle plus grace period' do
         grace_period = account.global_config.subscription_grace_period_in_days.days
-        expected_date = Date.parse(subscription.current_period_end.to_s) + grace_period
+        expected_date = subscription.current_period_end + grace_period
         expect(service.call).to eq expected_date
       end
     end

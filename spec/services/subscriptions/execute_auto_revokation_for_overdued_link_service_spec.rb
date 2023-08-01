@@ -4,10 +4,10 @@ RSpec.describe Subscriptions::Organizations::ExecuteAutoRevokationForOverduedLin
   let(:account) { create(:account, :with_global_config) }
   let(:organization) { create(:organization, account:) }
   let(:product) { create(:product, account:) }
-  let(:link) { create(:forced_revokation_link, account:, required_revokation_count: 3, product:) }
+  let(:link) { create(:forced_revokation_link, account:, required_revokation_count: 3, product:, organization:) }
   let(:service) { described_class.new(link:) }
   let!(:registrations_to_revoke) do
-    create_list(:registration, 3, product:)
+    create_list(:registration, 3, :granted, :with_access_history_granted, product:, account:, organization:)
   end
 
   before do
@@ -22,6 +22,7 @@ RSpec.describe Subscriptions::Organizations::ExecuteAutoRevokationForOverduedLin
       end
 
       it 'revokes registrations' do
+        # this doesnt work as expected
         expect_any_instance_of(Registration).to receive(:revoke_access!).exactly(link.required_revokation_count).times
         service.call
       end
@@ -29,7 +30,7 @@ RSpec.describe Subscriptions::Organizations::ExecuteAutoRevokationForOverduedLin
       it 'updates the link status to auto_forced_fullfilled if no more revocations required' do
         allow(link).to receive(:required_revokation_count).and_return(0)
         service.call
-        expect(link.status).to eq(:auto_forced_fullfilled)
+        expect(link.status).to eq('auto_forced_fullfilled')
       end
 
       it 'sends a notification to the organization manager' do

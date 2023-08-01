@@ -45,7 +45,7 @@ class ForcedRevokationLinksController < ApplicationController
     registrations_still_to_revoke_count = registrations_to_revoke_count - @forced_revokation_link.required_revokation_count
     @forced_revokation_link.update(
       required_revokation_count: registrations_still_to_revoke_count,
-      status: registrations_still_to_revoke_count.zero? ? :fullfilled : :active
+      status: registrations_still_to_revoke_count.zero? ? 'fullfilled_by_manager' : 'unfullfilled'
     )
   end
 
