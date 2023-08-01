@@ -38,6 +38,6 @@ class ForcedRevokationLink < ApplicationRecord
     .where.not(required_revokation_count: 0)
   def forced_revokation_due?
     # rename expiration_date to forced_revokation_date
-    expiration_date >= Date.today
+    forced_revokation_date >= Date.today
   end
 end
