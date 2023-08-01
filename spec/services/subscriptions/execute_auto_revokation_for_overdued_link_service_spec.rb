@@ -1,8 +1,14 @@
 require 'rails_helper'
 
 RSpec.describe Subscriptions::Organizations::ExecuteAutoRevokationForOverduedLinkService do
-  let(:link) { create(:forced_revokation_link) }
+  let(:account) { create(:account, :with_global_config) }
+  let(:organization) { create(:organization, account:) }
+  let(:product) { create(:product, account:) }
+  let(:link) { create(:forced_revokation_link, account:, required_revokation_count: 3, product:) }
   let(:service) { described_class.new(link:) }
+  let!(:registrations_to_revoke) do
+    create_list(:registration, 3, product:)
+  end
 
   before do
     allow_any_instance_of(Registration).to receive(:revoke_access!)
@@ -20,10 +26,10 @@ RSpec.describe Subscriptions::Organizations::ExecuteAutoRevokationForOverduedLin
         service.call
       end
 
-      it 'updates the link status to forced_fullfilled if no more revocations required' do
+      it 'updates the link status to auto_forced_fullfilled if no more revocations required' do
         allow(link).to receive(:required_revokation_count).and_return(0)
         service.call
-        expect(link.status).to eq(:forced_fullfilled)
+        expect(link.status).to eq(:auto_forced_fullfilled)
       end
 
       it 'sends a notification to the organization manager' do

@@ -12,9 +12,9 @@ module Subscriptions
         return unless link.forced_revokation_due?
 
         revoke_registrations!
-        return unless link.relaod.required_revokation_count == 0
+        return unless link.reload.required_revokation_count == 0
 
-        link.update(status: :forced_fullfilled)
+        link.update(status: :auto_forced_fullfilled)
         notify_organization_manager(link)
       end
 

@@ -8,6 +8,7 @@ FactoryBot.define do
     rise_up_base_url { 'https://yunoo.riseup.ai/' }
     send_customer_confirmation_email { false }
     rise_up_access_token_details { nil }
+    subscription_grace_period_in_days { 15 }
 
     stripe_account do
       {

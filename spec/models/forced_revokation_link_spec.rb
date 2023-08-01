@@ -33,22 +33,27 @@ require 'rails_helper'
 RSpec.describe ForcedRevokationLink, type: :model do
   it { should belong_to(:product) }
   it { should belong_to(:organization) }
+  let(:account) { create(:account, :with_global_config) }
 
   it 'has a valid factory' do
-    expect(build(:forced_revokation_link)).to be_valid
+    expect(build(:forced_revokation_link, account:)).to be_valid
   end
 
   describe 'status' do
-    it "is valid with status 'active'" do
-      expect(build(:forced_revokation_link, status: 'active')).to be_valid
+    it "is valid with status 'unfullfilled'" do
+      expect(build(:forced_revokation_link, status: 'unfullfilled', account:)).to be_valid
     end
 
-    it "is valid with status 'fullfilled'" do
-      expect(build(:forced_revokation_link, status: 'fullfilled')).to be_valid
+    it "is valid with status 'fullfilled_by_manager'" do
+      expect(build(:forced_revokation_link, status: 'fullfilled_by_manager', account:)).to be_valid
+    end
+
+    it "is valid with status 'auto_forced_fullfilled'" do
+      expect(build(:forced_revokation_link, status: 'auto_forced_fullfilled', account:)).to be_valid
     end
 
     it 'is invalid with any other status' do
-      expect(build(:forced_revokation_link, status: 'invalid_status')).not_to be_valid
+      expect(build(:forced_revokation_link, status: 'invalid_status', account:)).not_to be_valid
     end
   end
 end
