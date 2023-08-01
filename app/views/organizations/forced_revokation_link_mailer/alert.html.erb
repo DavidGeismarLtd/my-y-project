@@ -1,0 +1,4 @@
+<p><%= I18n.t('mailers.hello', identifier: @forced_revokation_link.organization.organization_owner.email ) %></p>
+<%= link_to "Veuillez retirer des utilisateurs", edit_forced_revokation_link_url(@forced_revokation_link, locale: @forced_revokation_link.account.default_language_code, subdomain:  @forced_revokation_link.account.subdomain, domain: @forced_revokation_link.account.domain, port: Rails.env.development? 3000 : nil) %>
+
+<%= render 'shared/mailers/account_signature', account: @forced_revokation_link.account %>

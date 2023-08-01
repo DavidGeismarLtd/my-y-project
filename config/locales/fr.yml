@@ -1029,6 +1029,10 @@ fr:
   callback_form_submission:
     success: 'Votre message a bien été envoyé à notre équipe, nous reviendrons vers vous rapidement'
   views:
+    forced_revokation_links:
+      edit:
+        title: Veuillez choisir %{required_revokation_count} inscriptions à révoquer
+        submit: Révoquer les inscriptions sélectionnées
     registration_details:
       no_data: Pas de données disponibles
       progress: Avancement

@@ -29,7 +29,8 @@ module Organizations
           organization_id:,
           product_id:,
           required_revokation_count: remainder_to_expire,
-          expiration_date:
+          expiration_date:,
+          account:
         )
         # revoke_registrations!(remainder_to_expire)
       end

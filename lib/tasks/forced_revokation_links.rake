@@ -5,7 +5,7 @@ namespace :forced_revokation_links do
   desc 'send email to organization manager to ask them to take action on a forced revokation link'
   task notify_organization_manager_action_requested: :environment do
     ForcedRevokationLink.where.not(required_revokation_count: 0, status: :active).each do |forced_revokation_link|
-      ForcedRevokationLinkMailer.with(forced_revokation_link: forced_revokation_link).notify_organization_maanager_revokation_required.deliver_later
+      Organizations::ForcedRevokationLinkMailer.with(forced_revokation_link: forced_revokation_link).alert.deliver
     end
   end
 

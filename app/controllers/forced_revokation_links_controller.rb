@@ -13,26 +13,54 @@ class ForcedRevokationLinksController < ApplicationController
   def update
     @forced_revokation_link = ForcedRevokationLink.find(params[:id])
     authorize @forced_revokation_link
-    if params[:registration_ids].count > @forced_revokation_link.required_revokation_count
-      flash[:alert] = I18n.t('flash.forced_revokation_links.update.alert')
-      return redirect_to edit_forced_revokation_link_path(@forced_revokation_link)
+
+    if registration_ids_empty?
+      redirect_back_with_alert('You must select at least one registration to revoke.')
+    elsif excess_registration_ids?
+      redirect_back_with_alert(I18n.t('flash.forced_revokation_links.update.alert'))
+    else
+      process_revokation
+      flash[:notice] = I18n.t('flash.forced_revokation_links.update.notice')
+      redirect_to organization_path(@forced_revokation_link.organization_id)
     end
-    registrations_to_revoke_count = Registration.where(id: params[:registration_ids]).count
+  end
+
+  private
+
+  def registration_ids_empty?
+    params[:registration_ids].blank?
+  end
+
+  def excess_registration_ids?
+    params[:registration_ids]&.count&.> @forced_revokation_link.required_revokation_count
+  end
+
+  def process_revokation
+    registrations_to_revoke_count = Registration.where(id: registration_ids).count
     revoke_registrations!
+    update_forced_revokation_link(registrations_to_revoke_count)
+  end
+
+  def update_forced_revokation_link(registrations_to_revoke_count)
     registrations_still_to_revoke_count = registrations_to_revoke_count - @forced_revokation_link.required_revokation_count
     @forced_revokation_link.update(
       required_revokation_count: registrations_still_to_revoke_count,
       status: registrations_still_to_revoke_count.zero? ? :fullfilled : :active
     )
-    flash[:notice] = I18n.t('flash.forced_revokation_links.update.notice')
-    redirect_to organization_path(@forced_revokation_link.organization_id)
   end
 
-  private
+  def registration_ids
+    params.require(:registration_ids)
+  end
+
+  def redirect_back_with_alert(message)
+    flash[:alert] = message
+    redirect_to edit_forced_revokation_link_path(@forced_revokation_link)
+  end
 
   def revoke_registrations!
     Registration.where(id: params[:registration_ids]).each do |registration|
-      registration.revoke_access!(forced_revokation_link: @forced_revokation_link)
+      registration.revoke_access!(forced_revokation_link: @forced_revokation_link, rationale: 'Forced revokation link')
     end
   end
 

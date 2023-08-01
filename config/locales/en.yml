@@ -867,6 +867,10 @@ en:
   callback_form_submission:
     success: Your message was successfully sent, we will come back to you shortly
   views:
+    forced_revokation_links:
+      edit:
+        title: Please choose %{required_revokation_count} registrations to revoke
+        submit: Revoke the required registrations
     authors:
       show:
         discover_trainings: Discover their trainings

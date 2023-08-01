@@ -26,12 +26,12 @@ module Subscriptions
     def organization_billing_portal_config
       @organization_billing_portal_config ||= Stripe::BillingPortal::Configuration.list(
         stripe_billing_portals_params,
-        stripe_headers(account: current_user.account)
+        stripe_headers(account:)
       )
     end
 
     def update_policy
-      organization_billing_portal_config[:data].first[:subscription_update][:prodration_behavior]
+      organization_billing_portal_config[:data].first[:features][:subscription_update][:prodration_behavior]
     end
 
     def stripe_billing_portals_params
