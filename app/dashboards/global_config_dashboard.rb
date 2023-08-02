@@ -57,7 +57,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     active_fundings_filter: Field::Boolean,
     show_filters_on_homepage: Field::Boolean,
     enable_search: Field::Boolean,
-    show_enterprise_banner: Field::Boolean.with_options(
+    enable_sign_ups: Field::Boolean.with_options(
       display_attribute_if: -> { ActsAsTenant.current_tenant.has_enterprise_features }
     )
   }.freeze
@@ -90,7 +90,6 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     maintenance_mode
     google_tag_manager_container_id
     backoffice_language
-    send_customer_confirmation_email
     activate_authors_module
     active_languages_filter
     active_skills_filter
@@ -98,7 +97,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     active_fundings_filter
     show_filters_on_homepage
     enable_search
-    show_enterprise_banner
+    enable_sign_ups
   ].freeze
 
   # FORM_ATTRIBUTES
@@ -121,7 +120,6 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     maintenance_mode
     google_tag_manager_container_id
     backoffice_language
-    send_customer_confirmation_email
     activate_authors_module
     active_languages_filter
     active_skills_filter
@@ -129,7 +127,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     active_fundings_filter
     show_filters_on_homepage
     enable_search
-    show_enterprise_banner
+    enable_sign_ups
   ].freeze
 
   # COLLECTION_FILTERS

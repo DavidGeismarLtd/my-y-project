@@ -106,7 +106,13 @@ fr:
   popup:
     confirm: Êtes vous sur ?
   user_not_authorized: Vous n'êtes pas autorisé à accéder à cette resource
-  devise:
+  administrate:
+    actions:
+      destroy: Supprimer
+      show_resource: Retour à %{name}
+    navigation:
+      back_to_app: Retour au catalogue
+  devise: 
     collaborators_excluded: Les comptes collaborateurs n'ont pas accès à la plateforme d'achat, veuillez vous rendre sur notre plateform d'Elearning
     registration:
       terms_of_use: Conditions générales
@@ -191,6 +197,8 @@ fr:
         administrator:
           subject: "Vous avez été invité à rejoindre %{account_name} en tant qu'admin"
     registrations:
+      alerts:
+        sign_ups_not_enabled: Les inscriptions ne sont pas autorisées pour le moment
       signed_up: "Votre inscription est enregistrée. Si elle est activé, un courriel de confirmation vous a été envoyé."
       updated: "Votre mise à jour a été prise en compte."
       destroyed: "Bye! Votre compte est annulé. Nous souhaitons vous revoir bientôt."
@@ -286,7 +294,7 @@ fr:
       font_css_rule: Valeur règle css (font-family)
       font_href: Lien typo
     global_config:
-      show_enterprise_banner: Afficher la bannière entreprise
+      enable_sign_ups: Autoriser les inscriptions
       activate_authors_module: Activer le module auteurs
       enable_search: Activer la recherche
       show_filters_on_homepage: Activer les filtres sur la page d'accueil
@@ -1262,6 +1270,8 @@ fr:
           password: Mot de passe (plus de 6 caractères)
           password_confirmation: Confirmation du mot de passe
       registrations:
+        alerts:
+          sign_up_not_enabled: Les inscriptions ne sont pas autorisées pour le moment
         new:
           title_checkout_started_html:
             subscription: 'Pour finaliser votre achat, veuillez <strong>Créer un compte</strong>'

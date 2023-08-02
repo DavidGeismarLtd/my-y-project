@@ -13,6 +13,7 @@
 #  backoffice_language                        :string           default("fr")
 #  email_recipient                            :string
 #  enable_search                              :boolean          default(FALSE)
+#  enable_sign_ups                            :boolean          default(TRUE)
 #  maintenance_mode                           :boolean          default(FALSE)
 #  moodle_api_key_ciphertext                  :text
 #  moodle_lms_base_url                        :string
@@ -22,7 +23,6 @@
 #  rise_up_public_api_key_ciphertext          :text
 #  rise_up_sso_secret_ciphertext              :text
 #  send_customer_confirmation_email           :boolean          default(TRUE)
-#  show_enterprise_banner                     :boolean          default(TRUE)
 #  show_filters_on_homepage                   :boolean          default(FALSE)
 #  stripe_account                             :jsonb            not null
 #  stripe_account_link                        :jsonb

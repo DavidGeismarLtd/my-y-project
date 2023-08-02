@@ -106,6 +106,9 @@ it:
     navigation:
       back_to_app: Torna al catalogo
   devise:
+    registrations:
+      alerts:
+        sign_ups_not_enabled: Registrations are not authorized at the moment
     collaborators_excluded: Gli account dei collaboratori non hanno accesso alla piattaforma di acquisto, vai alla nostra piattaforma di elearning
     registration:
       terms_of_use: Condizioni d'uso

@@ -2,24 +2,27 @@
 #
 # Table name: access_histories
 #
-#  id              :bigint           not null, primary key
-#  rationale       :string
-#  status          :string           not null
-#  created_at      :datetime         not null
-#  updated_at      :datetime         not null
-#  account_id      :bigint           not null
-#  registration_id :bigint           not null
-#  stripe_event_id :bigint
+#  id                        :bigint           not null, primary key
+#  rationale                 :string
+#  status                    :string           not null
+#  created_at                :datetime         not null
+#  updated_at                :datetime         not null
+#  account_id                :bigint
+#  forced_revokation_link_id :bigint
+#  registration_id           :bigint           not null
+#  stripe_event_id           :bigint
 #
 # Indexes
 #
-#  index_access_histories_on_account_id       (account_id)
-#  index_access_histories_on_registration_id  (registration_id)
-#  index_access_histories_on_stripe_event_id  (stripe_event_id)
+#  index_access_histories_on_account_id                 (account_id)
+#  index_access_histories_on_forced_revokation_link_id  (forced_revokation_link_id)
+#  index_access_histories_on_registration_id            (registration_id)
+#  index_access_histories_on_stripe_event_id            (stripe_event_id)
 #
 # Foreign Keys
 #
 #  fk_rails_...  (account_id => accounts.id)
+#  fk_rails_...  (forced_revokation_link_id => forced_revokation_links.id)
 #  fk_rails_...  (registration_id => registrations.id)
 #  fk_rails_...  (stripe_event_id => stripe_events.id)
 #

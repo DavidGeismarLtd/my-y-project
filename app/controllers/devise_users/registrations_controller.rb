@@ -12,7 +12,12 @@ class DeviseUsers::RegistrationsController < Devise::RegistrationsController
 
   # POST /resource    build_resource(sign_up_params)
   def create
-    super
+    if current_tenant.enable_sign_ups
+      super
+    else
+      flash[:error] = I18n.t('devise.registrations.alerts.sign_ups_not_enabled')
+      redirect_to root_path
+    end
   end
 
   # GET /resource/edit

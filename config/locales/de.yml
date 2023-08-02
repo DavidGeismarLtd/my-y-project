@@ -107,6 +107,9 @@ de:
     navigation:
       back_to_app: Zurück zum Katalog
   devise:
+    registrations:
+      alerts:
+        sign_ups_not_enabled: Registrations are not authorized at the moment
     collaborators_excluded: Mitarbeiterkonten haben keinen Zugriff auf die Einkaufsplattform, bitte gehen Sie zu unserer E-Learning-Plattform
     registration:
       terms_of_use: Nutzungsbedingungen

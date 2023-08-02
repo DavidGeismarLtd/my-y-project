@@ -117,6 +117,9 @@ en:
     navigation:
       back_to_app: Back to catalog
   devise:
+    registrations:
+      alerts:
+        sign_ups_not_enabled: Registrations are not authorized at the moment
     collaborators_excluded: Collaborator accounts do not have access to the purchasing platform, please go to our Elearning platform
     registration:
       terms_of_use: Terms of Use
@@ -228,7 +231,7 @@ en:
       font_css_rule: Css rule (font-family)
       font_href: Typo link
     global_config:
-      show_enterprise_banner: Show enterprise banner
+      enable_sign_ups: Show enterprise banner
       activate_authors_module: Activate authors module
       enable_search: Activate search
       show_filters_on_homepage: Show filters on homepage

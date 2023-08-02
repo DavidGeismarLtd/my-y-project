@@ -7,7 +7,7 @@ module AccountDropdownHelper
                    method: :get }
       end
       items << { name: I18n.t('menu.logout'), path: destroy_user_session_path, method: :delete }
-    else
+    elsif current_tenant.enable_sign_ups
       items << { name: I18n.t('menu.login'), path: new_user_session_path }
       items << { name: I18n.t('menu.sign_up'), path: sign_up_path }
     end

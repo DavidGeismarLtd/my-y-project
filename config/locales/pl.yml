@@ -105,6 +105,9 @@ pl:
     navigation:
       back_to_app: Powrót do katalogu
   devise:
+    registrations:
+      alerts:
+        sign_ups_not_enabled: Registrations are not authorized at the moment
     collaborators_excluded: Konta współpracowników nie mają dostępu do platformy zakupowej, przejdź do naszej platformy e-learningowej
     registration:
       terms_of_use: Warunki korzystania
