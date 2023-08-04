@@ -420,6 +420,63 @@ ActiveRecord::Schema[7.0].define(version: 2023_08_02_160120) do
     t.index ["skill_id"], name: "index_learning_items_skills_on_skill_id"
   end
 
+  create_table "maglev_assets", force: :cascade do |t|
+    t.string "filename"
+    t.string "content_type"
+    t.integer "width"
+    t.integer "height"
+    t.integer "byte_size"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "maglev_site_id"
+    t.index ["maglev_site_id"], name: "index_maglev_assets_on_maglev_site_id"
+  end
+
+  create_table "maglev_page_paths", force: :cascade do |t|
+    t.bigint "maglev_page_id"
+    t.string "locale", null: false
+    t.string "value", null: false
+    t.boolean "canonical", default: true
+    t.bigint "maglev_site_id"
+    t.index ["canonical", "locale", "value"], name: "canonical_speed"
+    t.index ["canonical", "maglev_page_id", "locale"], name: "scoped_canonical_speed"
+    t.index ["maglev_page_id"], name: "index_maglev_page_paths_on_maglev_page_id"
+    t.index ["maglev_site_id", "canonical", "locale", "value"], name: "site_page_path_uniqueness", unique: true
+    t.index ["maglev_site_id"], name: "index_maglev_page_paths_on_maglev_site_id"
+  end
+
+  create_table "maglev_pages", force: :cascade do |t|
+    t.boolean "visible", default: true
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.jsonb "title_translations", default: {}
+    t.jsonb "seo_title_translations", default: {}
+    t.jsonb "meta_description_translations", default: {}
+    t.jsonb "sections_translations", default: {}
+    t.integer "lock_version"
+    t.jsonb "og_title_translations", default: {}
+    t.jsonb "og_description_translations", default: {}
+    t.jsonb "og_image_url_translations", default: {}
+    t.bigint "maglev_site_id"
+    t.index ["maglev_site_id"], name: "index_maglev_pages_on_maglev_site_id"
+  end
+
+  create_table "maglev_sites", force: :cascade do |t|
+    t.string "name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.jsonb "locales", default: []
+    t.jsonb "sections_translations", default: {}
+    t.integer "lock_version"
+    t.jsonb "style", default: []
+    t.string "siteable_type"
+    t.bigint "siteable_id"
+    t.string "handle"
+    t.string "theme_id"
+    t.string "domain"
+    t.index ["siteable_type", "siteable_id"], name: "index_maglev_sites_on_siteable"
+  end
+
   create_table "mobility_string_translations", force: :cascade do |t|
     t.string "locale", null: false
     t.string "key", null: false
@@ -607,10 +664,11 @@ ActiveRecord::Schema[7.0].define(version: 2023_08_02_160120) do
     t.integer "duration_in_minutes", default: 0
     t.bigint "author_id"
     t.boolean "display_image", default: true
+    t.jsonb "price_cents_currencies", default: {}
     t.string "slug"
-    t.jsonb "price_cents_currencies"
     t.jsonb "publication_status"
     t.boolean "is_published", default: false
+    t.jsonb "price_cents_curencies"
     t.index ["account_id"], name: "index_products_on_account_id"
     t.index ["author_id"], name: "index_products_on_author_id"
     t.index ["slug", "account_id"], name: "index_products_on_slug_and_account_id", unique: true

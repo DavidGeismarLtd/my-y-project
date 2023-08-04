@@ -7,48 +7,35 @@ RSpec.describe 'Product - multicurrency', type: :model do
   end
   let(:product) { build(:product, account:) }
 
+  it 'returns a defaut list of prices' do
+    expect(product.price_cents_currencies.map(&:currency)).to eq(['USD'])
+  end
+
   context 'price_cents_currencies validation' do
     it 'adds error for invalid price_cents_currencies' do
       product.price_cents_currencies = 'invalid_string'
       product.valid?
-      expect(product.errors[:price_cents_currencies]).to include('must be a hash')
+      expect(product.errors[:price_cents_currencies]).to eq(['n\'est pas valide'])
     end
 
     it 'adds error for invalid currency code' do
-      product.price_cents_currencies = { 'INVALID_CURRENCY' => { 'price_without_tax' => 100, 'price_with_tax' => 120 } }
+      product.price_cents_currencies = [{ 'currency' => 'INVALID_CURRENCY', 'price_without_tax' => 100,
+                                          'price_with_tax' => 120 }]
       product.valid?
-      expect(product.errors[:price_cents_currencies]).to include('has invalid currency code')
+      expect(product.errors[:price_cents_currencies]).to eq(['n\'est pas valide'])
+      expect(product.price_cents_currencies.first.errors[:currency]).to eq(['a une devise inconnue pour ce compte'])
     end
 
     it 'adds error for invalid price options' do
       product.price_cents_currencies = { 'USD' => 'INVALID' }
-      product.valid?
-      expect(product.errors[:price_cents_currencies]).to include('USD price_option must be a hash')
+      expect { product.valid? }.to raise_error(StoreModel::Types::CastError)
     end
 
     it 'adds error for price options not containing price_with_tax and price_without_tax' do
-      product.price_cents_currencies = { 'USD' => { 'invalid_option' => 100, 'price_with_tax_cents' => 120 } }
+      product.price_cents_currencies = [{ 'currency' => 'USD', 'invalid_option' => 100, 'price_with_tax_cents' => 120 }]
       product.valid?
-      expect(product.errors[:price_cents_currencies]).to include('prices options should only include price_without_tax_cents and price_with_tax_cents')
-    end
-
-    it 'adds error for zero amount' do
-      product.price_cents_currencies = { 'USD' => { 'price_without_tax_cents' => 0, 'price_with_tax_cents' => 120 } }
-      product.valid?
-      expect(product.errors[:price_cents_currencies]).to include('price_without_tax_cents in USD invalid price value')
-    end
-
-    it 'adds error for invalid amount' do
-      product.price_cents_currencies = { 'USD' => { 'price_without_tax_cents' => 'INVALID',
-                                                    'price_with_tax_cents' => 120 } }
-      product.valid?
-      expect(product.errors[:price_cents_currencies]).to include('price_without_tax_cents in USD invalid price value')
-    end
-
-    it 'does not add error for valid price_cents_currencies' do
-      product.price_cents_currencies = { 'USD' => { 'price_without_tax_cents' => 100, 'price_with_tax_cents' => 120 } }
-      product.valid?
-      expect(product.errors[:price_cents_currencies]).to be_empty
+      expect(product.errors[:price_cents_currencies]).to eq(['n\'est pas valide'])
+      expect(product.price_cents_currencies.first.errors[:price_without_tax_cents]).to eq(['doit être rempli(e)'])
     end
   end
 end

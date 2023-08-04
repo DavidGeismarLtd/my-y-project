@@ -60,6 +60,7 @@ gem 'nokogiri', "~> 1.14.0" # >= 1.14.0 for Ruby 3.2+
 gem 'pg_search'
 gem 'kaminari'
 gem 'image_processing', '~> 1.2'
+gem 'store_model'
 
 group :review do
   gem 'platform-api'

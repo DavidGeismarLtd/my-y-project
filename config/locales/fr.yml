@@ -670,6 +670,12 @@ fr:
   activemodel:
     attributes:
       <<: *commons
+    errors:
+      models:
+        product_price:
+          attributes:
+            currency: 
+              invalid_currency_code: "a une devise inconnue pour ce compte"
   activerecord:
     errors:
       models:

@@ -535,6 +535,8 @@ GEM
       actionpack (>= 5.2)
       activesupport (>= 5.2)
       sprockets (>= 3.0.0)
+    store_model (2.1.0)
+      activerecord (>= 5.2)
     stripe (8.0.0)
     thor (1.2.1)
     tilt (2.1.0)
@@ -662,6 +664,7 @@ DEPENDENCIES
   simplecov (~> 0.21.2)
   sitemap_generator (~> 6.3.0)
   sprockets-rails (~> 3.4.2)
+  store_model
   stripe (~> 8.0.0)
   timecop (~> 0.9.6)
   trix-rails (~> 2.4.0)

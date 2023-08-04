@@ -15,6 +15,7 @@
 #  learning_item_type               :string
 #  only_show_in_available_languages :boolean          default(FALSE)
 #  order                            :integer
+#  price_cents_curencies            :jsonb
 #  price_cents_currencies           :jsonb
 #  price_recurring_interval         :string
 #  publication_status               :jsonb

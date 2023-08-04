@@ -16,7 +16,7 @@ FactoryBot.define do
     stripe_product_description { FFaker::Lorem.sentences(1).first }
     price_recurring_interval { 'month' }
     stripe_product_name { FFaker::Lorem.sentences(1).join }
-    price_cents_currencies { {} }
+    price_cents_currencies { [] }
 
     after(:build) do |product, _evaluator|
       product.publication_status = (product.publication_status || product.account.available_languages_codes.each_with_object({}) do |lang_code, hash|
