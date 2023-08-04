@@ -3,6 +3,7 @@ class OrganizationMailer < ApplicationMailer
     @organization = params[:organization]
     @organization_owner = @organization.organization_owner
     @revoked_registrations = params[:revoked_registrations]
+    @product = @revoked_registrations.first.product
 
     mail(
       from: 'noreply@yunoo.io',

@@ -1,5 +1,10 @@
 ---
 de:
+  flash:
+    forced_revokation_links:
+      update:
+        alert_empty: Sie haben keine Anmeldungen zum Widerrufen ausgewählt
+        alert_excess: Sie haben zu viele Anmeldungen zum Widerrufen ausgewählt
   languages:
     fr: 'Französisch'
     en: 'Englisch'
@@ -747,6 +752,14 @@ de:
   path:
     programs: Kurse
   mailers:
+    organization:
+      notify_organization_manager_revokation_done:
+        subject: Wir haben Anmeldungen im Zusammenhang mit Ihrem Abonnement widerrufen
+        content_html: "Sie haben die Anmeldungen, die mit dem Abonnement %{subscription_name} verbunden sind, nicht rechtzeitig widerrufen. Wir haben daher die notwendigen Widerrufungen für Sie vorgenommen. Hier sind die Anmeldungen, die widerrufen wurden :"
+      forced_revokation_link_mailer:
+        alert:
+          subject: Bitte widerrufen Sie Anmeldungen, die mit Ihrem Abonnement verbunden sind.
+          content_html: "Aufgrund der Änderung Ihres Abonnements %{subscription_title} (Verringerung der Anzahl der Plätze) müssen Sie nun %{count} aktive Anmeldungen widerrufen. Bitte folgen Sie diesem <a href=\"%{link}\">Link</a>, um die Anmeldungen zu widerrufen"
     link: Verknüpfung
     team_with_name: Team @%{account_name}.
     team: Team

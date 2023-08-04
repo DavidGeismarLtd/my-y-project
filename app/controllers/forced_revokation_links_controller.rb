@@ -15,9 +15,9 @@ class ForcedRevokationLinksController < ApplicationController
     authorize @forced_revokation_link
 
     if registration_ids_empty?
-      redirect_back_with_alert('You must select at least one registration to revoke.')
+      redirect_back_with_alert(I18n.t('flash.forced_revokation_links.update.alert_empty'))
     elsif excess_registration_ids?
-      redirect_back_with_alert(I18n.t('flash.forced_revokation_links.update.alert'))
+      redirect_back_with_alert(I18n.t('flash.forced_revokation_links.update.alert_excess'))
     else
       process_revokation
       flash[:notice] = I18n.t('flash.forced_revokation_links.update.notice')

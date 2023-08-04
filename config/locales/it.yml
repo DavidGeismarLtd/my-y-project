@@ -1,5 +1,10 @@
 ---
 it:
+  flash:
+  forced_revokation_links:
+    update:
+      alert_empty: Non hai selezionato nessuna registrazione da revocare
+      alert_excess: Hai selezionato troppe registrazioni da revocare
   languages:
     fr: 'Francese'
     en: 'Inglese'
@@ -753,6 +758,14 @@ it:
   path:
     programs: corsi
   mailers:
+  organization:
+    notify_organization_manager_revokation_done:
+      subject: Abbiamo revocato le iscrizioni collegate al tuo abbonamento
+      content_html: "Non hai revocato le iscrizioni legate all'abbonamento %{subscription_name} in tempo. Quindi abbiamo proceduto con le necessarie revocazioni per te. Ecco le iscrizioni che sono state revocate :"
+    forced_revokation_link_mailer:
+      alert:
+        subject: Si prega di revocare le iscrizioni legate al tuo abbonamento.
+        content_html: "A seguito della modifica del tuo abbonamento %{subscription_title} (riduzione del numero di posti), ora devi revocare %{count} iscrizioni attive. Si prega di seguire questo <a href=\"%{link}\">link</a> per revocare le iscrizioni"
     link: collegamento
     team_with_name: Squadra @%{account_name}.
     team: Squadra

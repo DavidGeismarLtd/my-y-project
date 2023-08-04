@@ -1,6 +1,11 @@
 
 ---
 es:
+  flash:
+    forced_revokation_links:
+      update:
+        alert_empty: No has seleccionado ninguna inscripción para revocar
+        alert_excess: Has seleccionado demasiadas inscripciones para revocar
   languages:
     fr: 'Francés'
     en: 'Inglés'
@@ -754,6 +759,14 @@ es:
   path:
     programs: cursos
   mailers:
+    organization:
+      notify_organization_manager_revokation_done:
+          subject: Hemos revocado las inscripciones relacionadas con tu suscripción
+          content_html: "No has revocado las inscripciones relacionadas con la suscripción %{subscription_name} a tiempo. Por lo tanto, hemos procedido con las revocaciones necesarias para ti. Aquí están las inscripciones que se han revocado :"
+      forced_revokation_link_mailer:
+        alert:
+          subject: Por favor, revoca las inscripciones relacionadas con tu suscripción.
+          content_html: "Debido a la modificación de tu suscripción %{subscription_title} (disminución del número de plazas), ahora debes revocar %{count} inscripciones activas. Por favor, sigue este <a href=\"%{link}\">enlace</a> para revocar las inscripciones"
     link: Enlace
     team_with_name: Equipo @%{account_name}.
     team: Equipo

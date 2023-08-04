@@ -1,4 +1,9 @@
 fr:
+  flash:
+    forced_revokation_links:
+      update:
+        alert_empty: Vous devez sélectionner au moins une inscription à révoquer
+        alert_excess: Vous avez sélectionné trop d'inscriptions à révoquer
   languages:
     fr: 'Français'
     en: 'Anglais'
@@ -945,9 +950,14 @@ fr:
   path:
     programs: formations
   mailers:
+    organization:
+      notify_organization_manager_revokation_done:
+        subject: Nous avons révoqué des inscriptions lié à votre abonnement
+        content_html: "Vous n'avez pas révoqué les inscriptions lié à l'abonnement %{subscription_name} à temps. Nous avons donc procéder au révocations nécéssaire pour vous. Voici les inscriptions ayant été révoqué :"
     forced_revokation_link_mailer:
       alert:
-      content_html: "Vous avez choisi de diminuer le nombre de places de votre abonnement, vous devez donc désormais supprimer %{count} inscriptions. <a href=\"%{link}\">Supprimer les inscriptions</a>"
+        subject: Merci de révoquer des inscriptions liées à votre abonnement.
+        content_html: "Suite à la modification de votre abonnement %{subscription_title} (diminution du nombre de places), vous devez désormais révoquer %{count} inscriptions actives. Merci de suivre ce <a href=\"%{link}\">lien</a> pour révoquer les inscriptions"
     yunoo_name: L'équipe Yunoo
     products:
       alert_products_published_in_test_mode:
