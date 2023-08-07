@@ -126,7 +126,6 @@ class ProductDashboard < Administrate::BaseDashboard
       code: -> { ActsAsTenant.current_tenant.default_currency_code }
     ),
     price_cents_currencies: PriceCurrenciesField.with_options(
-      transform: [:parse_json],
       display_attribute_if: -> { ActsAsTenant.current_tenant.multicurrency? }
     ),
     publication_status: PublicationStatusField,

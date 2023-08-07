@@ -7,32 +7,8 @@ module Admin
       if data.is_a?(ActionController::Parameters) && data[:type] == PublicationStatusField.to_s
         data.delete(:type)
         data.transform_values { |v| v == '1' }
-      elsif data.is_a?(ActionController::Parameters) && data[:type] == PriceCurrenciesField.to_s
-        data.delete(:type)
-        transform_values_to_int(data)
       else
         super
-      end
-    end
-
-    # what we receive for price_cents_currencies
-    # "price_cents_currencies"=>{"product_prices_attributes"=>{"0"=>{"currency"=>"USD", "price_without_tax_cents"=>"10000", "price_with_tax_cents"=>"12000"}, "1"=>{"currency"=>"GBP", "price_without_tax_cents"=>"8000", "price_with_tax_cents"=>"9998"}}},
-    def update
-      params['product']['price_cents_currencies_attributes'].permit!
-      super
-    end
-
-    def transform_values_to_int(currency_options)
-      currency_options.each do |_curr, options|
-        options.transform_values! do |value|
-          if value.is_a?(ActionController::Parameters)
-            transform_values_to_int(value)
-          elsif value =~ /\A-?\d+\z/
-            value.to_i
-          else
-            value
-          end
-        end
       end
     end
 

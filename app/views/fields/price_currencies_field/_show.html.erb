@@ -10,8 +10,8 @@
     <% field.data.each do |product_price|  %>
       <tr>
         <td><%= product_price.currency %></td>
-        <td><%= Money.from_cents(product_price.price_without_tax_cents,  product_price.currency).format %></td>
-        <td><%= Money.from_cents(product_price.price_with_tax_cents,  product_price.currency).format %></td>
+        <td><%= Money.from_cents(product_price.price_without_tax_cents, product_price.currency).format %></td>
+        <td><%= Money.from_cents(product_price.price_with_tax_cents, product_price.currency).format %></td>
       </tr>
     <% end %>
   </tbody>

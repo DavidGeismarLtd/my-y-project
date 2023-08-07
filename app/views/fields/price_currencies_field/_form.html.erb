@@ -2,7 +2,6 @@
   <%= f.label field.attribute %>
 </div>
 <div class="field-unit__field">
-  <%# hidden_field_tag "product[price_cents_currencies][type]", "PriceCurrenciesField" %>
   <table>
     <thead>
       <tr>
@@ -12,24 +11,13 @@
       </tr>
     </thead>
     <tbody>
-       <%= f.fields_for :price_cents_currencies, field.data do |price_f| %>
-        <tr>
-          <% currency_code = price_f.object.currency %>
-          <% currency_symbol = Money::Currency.new(currency_code).symbol%>
-          <%= price_f.hidden_field :currency, value: currency_code %>
-          <td><%= currency_symbol %></td>
-          <% %w[price_without_tax_cents price_with_tax_cents].each do |price_type| %>
-            <td>
-              <%= render(
-                  'fields/price_currencies_field/input',
-                  price_f:,
-                  price_type:,
-                  attribute_name: "product[price_cents_currencies][][#{price_type}]",
-                  data_cents: field.data.find {|product_price| product_price.currency == currency_code }.send(price_type).to_i,
-                  currency_symbol: currency_symbol
-                ) %>
-            </td>
-          <% end %>
+      <%= f.fields_for field.name do |g| %>
+        <tr> 
+          <% currency_code = g.object.currency %>
+          <%= g.hidden_field :currency, value: currency_code %>
+          <td><%= Money::Currency.new(currency_code).symbol %></td>
+          <td><%= g.number_field :price_without_tax_cents %></td>
+          <td><%= g.number_field :price_with_tax_cents %></td>
         </tr>
       <% end %>
     </tbody>
