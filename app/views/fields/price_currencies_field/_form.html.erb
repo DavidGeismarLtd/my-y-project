@@ -2,7 +2,7 @@
   <%= f.label field.attribute %>
 </div>
 <div class="field-unit__field">
-  <%= hidden_field_tag "product[price_cents_currencies][type]", "PriceCurrenciesField" %>
+  <%# hidden_field_tag "product[price_cents_currencies][type]", "PriceCurrenciesField" %>
   <table>
     <thead>
       <tr>
@@ -12,17 +12,20 @@
       </tr>
     </thead>
     <tbody>
-      <% ActsAsTenant.current_tenant.accounts_currencies.where.not(default: true).each do |account_currency| %>
+       <%= f.fields_for :price_cents_currencies, field.data do |price_f| %>
         <tr>
-          <% currency_code = account_currency.currency.code.to_s%>
+          <% currency_code = price_f.object.currency %>
           <% currency_symbol = Money::Currency.new(currency_code).symbol%>
+          <%= price_f.hidden_field :currency, value: currency_code %>
           <td><%= currency_symbol %></td>
           <% %w[price_without_tax_cents price_with_tax_cents].each do |price_type| %>
             <td>
               <%= render(
                   'fields/price_currencies_field/input',
-                  attribute_name: "product[price_cents_currencies][#{currency_code}][#{price_type}]",
-                  data_cents: field.data[currency_code][price_type],
+                  price_f:,
+                  price_type:,
+                  attribute_name: "product[price_cents_currencies][][#{price_type}]",
+                  data_cents: field.data.find {|product_price| product_price.currency == currency_code }.send(price_type).to_i,
                   currency_symbol: currency_symbol
                 ) %>
             </td>

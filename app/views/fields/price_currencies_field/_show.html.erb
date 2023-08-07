@@ -7,11 +7,11 @@
     </tr>
   </thead>
   <tbody>
-    <% field.data.each do |currency_code, price_config|  %>
+    <% field.data.each do |product_price|  %>
       <tr>
-        <td><%= currency_code %></td>
-        <td><%= Money.from_cents(price_config["price_without_tax_cents"], currency_code).format %></td>
-        <td><%= Money.from_cents(price_config["price_with_tax_cents"], currency_code).format %></td>
+        <td><%= product_price.currency %></td>
+        <td><%= Money.from_cents(product_price.price_without_tax_cents,  product_price.currency).format %></td>
+        <td><%= Money.from_cents(product_price.price_with_tax_cents,  product_price.currency).format %></td>
       </tr>
     <% end %>
   </tbody>
