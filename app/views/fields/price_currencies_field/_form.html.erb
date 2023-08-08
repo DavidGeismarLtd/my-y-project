@@ -16,8 +16,8 @@
           <% currency_code = g.object.currency %>
           <%= g.hidden_field :currency, value: currency_code %>
           <td><%= Money::Currency.new(currency_code).symbol %></td>
-          <td><%= g.number_field :price_without_tax_cents %></td>
-          <td><%= g.number_field :price_with_tax_cents %></td>
+          <td><%= render "fields/price_currencies_field/input", g: g, attribute_name: :price_without_tax_cents %></td>
+          <td><%= render "fields/price_currencies_field/input", g: g, attribute_name: :price_with_tax_cents %></td>
         </tr>
       <% end %>
     </tbody>

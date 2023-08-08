@@ -15,15 +15,20 @@ class FetchDisplayPriceService < ApplicationService
   def call
     if selected_currency_code == default_currency_code
       product.default_display_price_cents
-    elsif product.price_cents_currencies&.dig(selected_currency_code, 'price_without_tax_cents')&.positive?
-      if product.display_price_kind == 'price_with_tax' && price_cents_currencies&.dig(selected_currency_code, 'price_without_tax_cents')&.positive?
-        return product.price_cents_currencies[selected_currency_code]['price_with_tax_cents']
+    elsif price_currency.price_without_tax_cents&.positive?
+      if product.display_price_kind == 'price_with_tax' && price_currency.price_without_tax_cents&.positive?
+        return price_currency.price_without_tax_cents.price_with_tax_cents
       end
 
-      product.price_cents_currencies[selected_currency_code]['price_without_tax_cents']
-
+      price_currency.price_without_tax_cents
     else
       product.default_display_price.exchange_to(selected_currency_code).cents
+    end
+  end
+
+  def price_currency
+    @price_currency ||= product.price_cents_currencies.find do |price_currency|
+      price_currency.currency == selected_currency_code
     end
   end
 end
