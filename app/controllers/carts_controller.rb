@@ -45,12 +45,6 @@ class CartsController < ApplicationController
     session["cart_#{current_tenant.id}"] = @cart.to_session
   end
 
-  def learning_item_has_available_seats
-    SessionHasAvailableSeatsService.call(
-      learning_item_global_id: checkout_params[:learning_item_global_id]
-    )
-  end
-
   def remove
     cart ||= []
     session["cart_#{current_tenant.id}"].delete_if do |item|
@@ -69,6 +63,12 @@ class CartsController < ApplicationController
   end
 
   private
+
+  def learning_item_has_available_seats
+    SessionHasAvailableSeatsService.call(
+      learning_item_global_id: checkout_params[:learning_item_global_id]
+    )
+  end
 
   def serialized_cart
     Cart.new(

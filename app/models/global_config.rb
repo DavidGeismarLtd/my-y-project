@@ -27,7 +27,6 @@
 #  stripe_account                             :jsonb            not null
 #  stripe_account_link                        :jsonb
 #  stripe_invoicing                           :boolean          default(FALSE)
-#  subscription_grace_period_in_days          :integer          default(7)
 #  support_email                              :string
 #  support_phone_number                       :string
 #  three_sixty_learning_api_key_ciphertext    :text

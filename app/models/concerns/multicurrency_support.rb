@@ -5,13 +5,21 @@ module MulticurrencySupport
     include StoreModel::NestedAttributes
 
     attribute :price_cents_currencies, ProductPrice.to_array_type
-    validates :price_cents_currencies, store_model: true
+    validates :price_cents_currencies, store_model: true, if: -> { account.multicurrency? }
 
-    accepts_nested_attributes_for :price_cents_currencies
+    # accepts_nested_attributes_for :price_cents_currencies
   end
 
   def price_cents_currencies
     super.presence || default_price_cents_currencies
+  end
+
+  def alternate_currencies
+    account.accounts_currencies.includes(:currency).where(default: false).map(&:currency)
+  end
+
+  def alternate_currency_codes
+    alternate_currencies.pluck(:code)
   end
 
   def default_price_cents_currencies

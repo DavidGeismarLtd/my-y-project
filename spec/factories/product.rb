@@ -34,6 +34,12 @@ FactoryBot.define do
     ].freeze
 
     after(:build) do |product, evaluator|
+      # creates price_cents_currencies if account has is multicurrency
+      account = product.account
+      if account.multicurrency?
+        product_prices = product.alternate_currency_codes.map { |code| build(:product_price, currency: code) }
+        product.price_cents_currencies = product_prices
+      end
       product.account.available_languages_codes.each do |lang_code|
         # translatable attributes for each lang_code
         Mobility.with_locale(lang_code) do
