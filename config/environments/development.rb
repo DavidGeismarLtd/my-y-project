@@ -134,9 +134,9 @@ Rails.application.configure do
   config.action_mailer.perform_deliveries = true
   config.action_mailer.default_url_options = { host: 'http://localhost:3000/' }
 
+  config.log_level = :debug
   logger = ActiveSupport::Logger.new(STDOUT)
   logger.formatter = config.log_formatter
-  logger.level = Logger::DEBUG
   config.logger = ActiveSupport::TaggedLogging.new(logger)
 
   config.middleware.use CustomDomainCookie, '.lvh.me'

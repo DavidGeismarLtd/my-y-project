@@ -7,9 +7,7 @@ class PartialsController < ApplicationController
   skip_before_action :authenticate_user!
   layout false
 
-  def sessions_modal
-    # binding.pry
-  end
+  def sessions_modal; end
 
   private
 
