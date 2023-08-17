@@ -4,7 +4,7 @@ module FilterHelper
       funding: current_tenant.active_fundings_filter && Product.published_in_locale.funded.present?,
       acquisition_mode: current_tenant.active_checkout_types_filter,
       skill: skills.present? && current_tenant.active_skills_filter,
-      language: languages.count.positive? && current_tenant.active_languages_filter,
+      language: languages.present? && current_tenant.active_languages_filter,
       category: categories.present?
     }
   end

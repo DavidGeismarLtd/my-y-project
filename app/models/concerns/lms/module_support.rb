@@ -11,9 +11,7 @@ module Lms
       validates :preview_video_url, format: { without: /\s/ }, allow_blank: true
       validates :lms_id, uniqueness: { scope: :account_id }
       # translations
-      translates :preview_video_url, :yunoo_title, type: :string, fallback_proc: proc {
-                                                                                   ActsAsTenant.current_tenant&.default_locale&.to_sym
-                                                                                 }
+      translates :preview_video_url, :yunoo_title, type: :string
       translates :description, type: :text
       # validations
       validates_with EmbeddedVideoValidator

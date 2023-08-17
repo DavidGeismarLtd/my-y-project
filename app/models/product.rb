@@ -196,19 +196,21 @@ class Product < ApplicationRecord
           :string_translations
         ]
       },
+      { arguments: :string_translations },
+      { testimonials: [:string_translations, :text_translations, { image_attachment: :blob }] },
+      { frequently_asked_questions: %i[string_translations text_translations] },
       :skills,
       :languages,
       :string_translations
-      # :learning_item
     ]
   end
 
   def self.index_page_associations
     [
-      # :string_translations,
+      :string_translations,
       { image_cover_attachment: :blob },
       :languages,
-      :skills,
+      { skills: :string_translations },
       { author: [
         { avatar_attachment: :blob },
         :string_translations

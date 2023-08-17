@@ -8,14 +8,7 @@ module TenantSetter
     puts("------------------#{request.domain}-----------------------")
     puts("------------------#{subdomain}-----------------------")
 
-    @current_account = Account.includes(
-      { accounts_languages: :language },
-      app_style: [
-        { app_logo_attachment: :blob },
-        { app_favicon_attachment: :blob },
-        { app_logo_footer_attachment: :blob }
-      ]
-    ).find_by(
+    @current_account = Account.find_by(
       domain: request.domain,
       subdomain:
     )

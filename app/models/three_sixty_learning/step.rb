@@ -28,7 +28,7 @@ module ThreeSixtyLearning
     # lms_data accessors
     store_accessor :lms_data, :title, :type
 
-    translates :yunoo_title, type: :string, fallback_proc: proc { ActsAsTenant.current_tenant&.default_locale&.to_sym }
+    translates :yunoo_title, type: :string
 
     def self.upsert_from_360(lms_step, path, account_id)
       return unless lms_step['_id']

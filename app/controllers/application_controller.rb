@@ -115,14 +115,14 @@ class ApplicationController < ActionController::Base
   def skills
     cache_key = ::Cache::Service.instance.build_cache_key(current_tenant.id, ['skills'])
     @skills ||= ::Cache::Service.instance.fetch(cache_key, expires_in: 12.hours) do
-      Skill.visible_in_published_products
+      Skill.includes(:string_translations).visible_in_published_products
     end
   end
 
   def categories
     cache_key = ::Cache::Service.instance.build_cache_key(current_tenant.id, ['categories'])
     @categories ||= ::Cache::Service.instance.fetch(cache_key, expires_in: 12.hours) do
-      Category.in_published_products
+      Category.includes(:string_translations).in_published_products
     end
   end
 

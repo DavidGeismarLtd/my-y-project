@@ -105,7 +105,6 @@ Mobility.configure do
     # Or define specific defaults by uncommenting line below
     # locale_accessors [:en, :ja]
 
-    fallback_proc
     # Attribute Methods
     #
     # Adds translated attributes to +attributes+ hash, and defines methods

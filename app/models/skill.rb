@@ -30,7 +30,7 @@ class Skill < ApplicationRecord
   include Lms::ThreeSixtyLearning::Skill
   include SkillRepository
   # translations
-  translates :yunoo_name, type: :string, fallback_proc: proc { ActsAsTenant.current_tenant&.default_locale&.to_sym }
+  translates :yunoo_name, type: :string
 
   validates :lms_id, uniqueness: { scope: :account_id }, allow_blank: true
   # associations

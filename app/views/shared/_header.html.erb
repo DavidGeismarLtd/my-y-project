@@ -65,7 +65,7 @@
         <% end %>
     <% end %>
     <div id="header-navigation" class="flex justify-around items-center">
-      <% if current_tenant.available_languages.count > 1 %>
+      <% if current_tenant.multilingual? %>
         <div class="ml-4">
           <%= render 'shared/lang_switch' %>
         </div>
