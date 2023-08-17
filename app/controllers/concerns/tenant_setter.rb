@@ -9,7 +9,6 @@ module TenantSetter
     puts("------------------#{subdomain}-----------------------")
 
     @current_account = Account.includes(
-      :shop,
       { accounts_languages: :language },
       app_style: [
         { app_logo_attachment: :blob },
