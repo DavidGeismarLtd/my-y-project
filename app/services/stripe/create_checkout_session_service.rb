@@ -125,7 +125,9 @@ module Stripe
       return true if currency == account.default_currency.code
 
       products.each do |product|
-        next if product.price_cents_currencies&.dig(currency, 'price_without_tax_cents')&.positive?
+        next if product.price_cents_currencies.find do |price_currency|
+                  price_currency.currency == currency
+                end.price_without_tax_cents&.positive?
 
         return false
       end
