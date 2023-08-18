@@ -199,7 +199,7 @@ class Product < ApplicationRecord
       { arguments: :string_translations },
       { testimonials: [:string_translations, :text_translations, { image_attachment: :blob }] },
       { frequently_asked_questions: %i[string_translations text_translations] },
-      :skills,
+      { skills: :string_translations },
       :languages,
       :string_translations
     ]

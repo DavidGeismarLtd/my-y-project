@@ -16,10 +16,31 @@ module LearningItemSupport
     ThreeSixtyLearning::Path
   ]
 
-  def has_image_from_lms?
-    return true if HAS_IMAGE_FROM_LMS_CLASSES.include?(self.class.to_s)
+  HAS_COURSE_CONTENT_CLASSES = %w[
+    RiseUp::Training
+    ThreeSixtyLearning::Program
+    ThreeSixtyLearning::Path
+  ]
 
-    false
+  def has_course_content?
+    HAS_COURSE_CONTENT_CLASSES.include?(self.class.to_s)
+  end
+
+  def preload_course_content_associations
+    case self.class.to_s
+    when 'RiseUp::Training'
+      { modules: %i[string_translations text_translations] }
+    when 'ThreeSixtyLearning::Program'
+      { visible_courses_programs: { course: %i[string_translations text_translations] } }
+    when 'ThreeSixtyLearning::Path'
+      { steps: :string_translations }
+    else
+      {}
+    end
+  end
+
+  def has_image_from_lms?
+    HAS_IMAGE_FROM_LMS_CLASSES.include?(self.class.to_s)
   end
 
   def image_from_lms(options = {})

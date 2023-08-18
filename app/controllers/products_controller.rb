@@ -53,11 +53,20 @@ class ProductsController < ApplicationController
 
   def product
     @product ||= Product
+                 .includes(show_page_associations)
                  .friendly
                  .published_in_locale
-                 .includes(
-                   Product.show_page_associations
-                 ).find(params[:id])
+                 .find(params[:id])
+  end
+
+  def show_page_associations
+    product = Product.friendly.find(params[:id])
+    if product.learning_item.has_course_content?
+      return Product.show_page_associations.push(
+        { learning_item: product.learning_item.preload_course_content_associations }
+      )
+    end
+    Product.show_page_associations
   end
 
   def page

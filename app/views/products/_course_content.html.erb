@@ -10,15 +10,15 @@
     }
   ) do %>
     <div data-read-more-target="content">
-      <% program.courses_programs.includes([:string_translations])&.order(:position).first(5).each do |course_program| %>
-        <%= render 'course_program', course: course_program.course if course_program.course && course_program.visible %>
+      <% product.learning_item.visible_courses_programs&.sort_by(&:position).first(5).each do |course_program| %>
+        <%= render 'course_program', course: course_program.course %>
       <% end %>
     </div>
-    <% if program.courses_programs.visible.count > 5 %>
+    <% if product.learning_item.visible_courses_programs.count > 5 %>
       <%= button_tag I18n.t('views.products.show.view_more_course_modules'), class: "w-full btn-secondary", data: { action: "click->read-more#toggle" } %>
       <template data-read-more-target="full">
-        <% program.courses_programs.includes([:string_translations])&.order(:position).each do |course_program| %>
-          <%= render 'course_program', course: course_program.course if course_program.course && course_program.visible %>
+        <% product.learning_item.courses_programs&.order(:position).each do |course_program| %>
+          <%= render 'course_program', course: course_program.course  %>
         <% end %>
       </template>
     <% end %>

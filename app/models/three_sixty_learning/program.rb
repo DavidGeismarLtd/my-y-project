@@ -38,7 +38,7 @@ module ThreeSixtyLearning
     store_accessor :lms_data, :name, :elements, :_id
     has_many :courses_programs, dependent: :destroy
     has_many :courses, through: :courses_programs
-    # has_many :visible_courses, ->(program) { Course.joins(:courses_programs).where(courses_programs: { visible: true, program_id: program.id }).distinct }, class_name: 'Course'
+    has_many :visible_courses_programs, -> { where(visible: true) }, class_name: 'CoursesProgram'
 
     def visible_courses
       Course.joins(:courses_programs)
