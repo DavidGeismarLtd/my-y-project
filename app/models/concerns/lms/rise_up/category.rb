@@ -19,7 +19,15 @@ module Lms
           if existing_category
             existing_category.update_columns(base_attributes)
           else
-            new(base_attributes.merge(name: lms_category.name)).save(validate: false)
+            new(base_attributes.merge(translatable_attributes(lms_category, account_id))).save(validate: false)
+          end
+        end
+
+        # we initialize each language with what's sent from LMS
+        def translatable_attributes(lms_category, account_id)
+          account = Account.find(account_id)
+          account.available_languages_codes.each_with_object({}) do |language_code, hash|
+            hash["name_#{language_code}"] = lms_category.name
           end
         end
       end

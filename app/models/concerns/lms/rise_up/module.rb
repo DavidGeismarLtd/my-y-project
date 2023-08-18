@@ -21,7 +21,15 @@ module Lms
           if existing_module
             existing_module.update!(base_attributes)
           else
-            create(base_attributes.merge(yunoo_title: lms_module.title))
+            create(base_attributes.merge(translatable_attributes(lms_module, account_id)))
+          end
+        end
+
+        # we initialize each language with what's sent from LMS
+        def translatable_attributes(lms_module, account_id)
+          account = Account.find(account_id)
+          account.available_languages_codes.each_with_object({}) do |language_code, hash|
+            hash["yunoo_title_#{language_code}"] = lms_module.title
           end
         end
       end
