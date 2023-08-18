@@ -42,8 +42,8 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     ),
     default_currency_code: Field::String,
     default_language_code: Field::String,
-    alternate_currencies_codes: Field::String,
-    alternate_languages_codes: Field::String,
+    present_alternate_currencies_codes: Field::String,
+    present_alternate_languages_codes: Field::String,
     support_email: Field::Email,
     support_phone_number: Field::String,
     account_owner: Field::String,
@@ -78,8 +78,8 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     maintenance_mode
     default_currency_code
     default_language_code
-    alternate_currencies_codes
-    alternate_languages_codes
+    present_alternate_currencies_codes
+    present_alternate_languages_codes
     backoffice_language
   ].freeze
 
@@ -88,8 +88,8 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   SHOW_PAGE_ATTRIBUTES = %i[
     default_currency_code
     default_language_code
-    alternate_currencies_codes
-    alternate_languages_codes
+    present_alternate_currencies_codes
+    present_alternate_languages_codes
     moodle_api_key
     moodle_lms_base_url
     three_sixty_learning_base_url

@@ -120,7 +120,11 @@ class Account < ApplicationRecord
   end
 
   def alternate_currencies_codes
-    alternate_currencies.pluck(:code).join(',')
+    alternate_currencies.pluck(:code)
+  end
+
+  def present_alternate_currencies_codes
+    alternate_currencies_codes.join(',')
   end
 
   def alternate_languages

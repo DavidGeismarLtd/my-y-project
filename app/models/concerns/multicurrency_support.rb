@@ -23,10 +23,10 @@ module MulticurrencySupport
   end
 
   def default_price_cents_currencies
-    account.accounts_currencies.where.not(default: true).map do |account_currency|
+    account.alternate_currencies_codes.map do |currency_code|
       ProductPrice.new(
         parent: self,
-        currency: account_currency.currency.code,
+        currency: currency_code,
         price_without_tax_cents: nil,
         price_with_tax_cents: nil
       )
