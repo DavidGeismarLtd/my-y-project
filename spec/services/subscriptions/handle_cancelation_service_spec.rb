@@ -13,7 +13,8 @@ RSpec.describe Subscriptions::HandleCancelationService do
     end
     it 'should revoke each registrations' do
       subscription.registrations.each do |registration|
-        expect(registration).to receive(:revoke_access!).with(stripe_event: cancelation_event)
+        expect(registration).to receive(:revoke_access!).with(stripe_event: cancelation_event,
+                                                              rationale: 'subscription_canceled')
       end
       subject
     end

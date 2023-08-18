@@ -146,12 +146,13 @@ RSpec.describe Registration, type: :model do
     before do
       allow(registration).to receive(:add_user_to_learning_item_on_lms).and_return(true)
     end
-    it 'creates a new access_history of type granted' do
-      expect { registration.grant_access! }.to change { AccessHistory.count }.by(1)
+    it 'creates a new access_history of type granted and with a rationale' do
+      expect { registration.grant_access!(rationale: 'item_purchased') }.to change { AccessHistory.count }.by(1)
       expect(AccessHistory.last.status).to eq('granted')
+      expect(AccessHistory.last.rationale).to eq('item_purchased')
     end
     it 'updates registration status to granted' do
-      registration.grant_access!
+      registration.grant_access!(rationale: 'item_purchased')
       expect(registration.access_status).to eq('granted')
     end
 
@@ -160,7 +161,7 @@ RSpec.describe Registration, type: :model do
         create(:stripe_event, account:)
       end
       it 'associates access_history to stripe_event' do
-        registration.grant_access!(stripe_event:)
+        registration.grant_access!(rationale: 'item_purchased', stripe_event:)
         expect(AccessHistory.last.stripe_event_id).to eq(stripe_event.id)
       end
     end
@@ -173,12 +174,14 @@ RSpec.describe Registration, type: :model do
     before do
       allow(registration).to receive(:remove_from_learning_item).and_return(true)
     end
-    it 'creates a new access_history of type revoked' do
-      expect { registration.revoke_access! }.to change { AccessHistory.count }.by(1)
+    it 'creates a new access_history of type revoked and with a rationale' do
+      expect { registration.revoke_access!(rationale: 'subscription_canceled') }.to change { AccessHistory.count }.by(1)
       expect(AccessHistory.last.status).to eq('revoked')
+      expect(AccessHistory.last.rationale).to eq('subscription_canceled')
     end
+
     it 'updates registration status to granted' do
-      registration.revoke_access!
+      registration.revoke_access!(rationale: 'subscription_canceled')
       expect(registration.access_status).to eq('revoked')
     end
 
@@ -187,7 +190,7 @@ RSpec.describe Registration, type: :model do
         create(:stripe_event, account:)
       end
       it 'associates access_history to stripe_event' do
-        registration.revoke_access!(stripe_event:)
+        registration.revoke_access!(rationale: 'subscription_canceled', stripe_event:)
         expect(AccessHistory.last.stripe_event_id).to eq(stripe_event.id)
       end
     end

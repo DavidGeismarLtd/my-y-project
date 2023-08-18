@@ -34,16 +34,20 @@ FactoryBot.define do
     ].freeze
 
     after(:build) do |product, evaluator|
+      overrides = evaluator.instance_variable_get(:@overrides)
       # creates price_cents_currencies if account has is multicurrency
       account = product.account
       if account.multicurrency?
         product_prices = product.alternate_currency_codes.map { |code| build(:product_price, currency: code) }
-        product.price_cents_currencies = product_prices
+        product.price_cents_currencies = if overrides.has_key?(:price_cents_currencies)
+                                           overrides[:price_cents_currencies]
+                                         else
+                                           product_prices
+                                         end
       end
       product.account.available_languages_codes.each do |lang_code|
         # translatable attributes for each lang_code
         Mobility.with_locale(lang_code) do
-          overrides = evaluator.instance_variable_get(:@overrides)
           product.yunoo_title = if overrides.has_key?("yunoo_title_#{lang_code}".to_sym)
                                   overrides["yunoo_title_#{lang_code}".to_sym]
                                 else
