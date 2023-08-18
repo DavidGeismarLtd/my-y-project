@@ -22,6 +22,12 @@ class FetchDisplayPriceService < ApplicationService
 
       price_currency.price_without_tax_cents
     else
+      # at the moment we need to do it everytime
+      # that ensures we have the latest exchange rates
+      # this is not ideal for performance but if we were to do it daily
+      # it would be a challenge with the effemeral filesystem of heroku
+      # and we would need to restart the app daily to update Money.bank in the initializer
+      product.default_display_price.bank.update_rates
       product.default_display_price.exchange_to(selected_currency_code).cents
     end
   end
