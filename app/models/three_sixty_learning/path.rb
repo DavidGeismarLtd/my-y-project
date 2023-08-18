@@ -26,6 +26,7 @@
 module ThreeSixtyLearning
   class Path < ApplicationRecord
     include LearningItemSupport
+    include ThreeSixtyLearning::ImageProcessing
     BASE_LMS_IMG_URL = 'https://app.360learning.com/api/medias/path'.freeze
     SESSION_CLASS = 'ThreeSixtyLearning::PathSession'.freeze
     SESSION_FOREIGN_KEY = 'path_id'

@@ -207,7 +207,9 @@ class Product < ApplicationRecord
 
   def self.index_page_associations
     [
+      :learning_item,
       :string_translations,
+      :image_cover_5x2_attachment,
       { image_cover_attachment: :blob },
       :languages,
       { skills: :string_translations },
