@@ -11,7 +11,11 @@ module ProductImageSupport
                                                           options.merge!(secure: true))
     end
 
-    return image_from_lms(options) if has_image_from_lms?
+    if has_image_from_lms?
+      lms_image = image_from_lms(options)
+
+      return lms_image if lms_image.present?
+    end
 
     Product::DEFAULT_IMG_COVER
   end
