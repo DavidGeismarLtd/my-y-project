@@ -1,7 +1,7 @@
 require 'rails_helper'
 
 RSpec.describe Organizations::EnrollCollaboratorsWizard::CheckConsiderationForOperationService do
-  let(:account) { create(:account, :with_global_config) }
+  let(:account) { create(:account, :with_global_config, :with_default_currency_eur) }
   let(:organization) { create(:organization, account:) }
   let(:product) { create(:product, account:) }
   let(:collaborator_ids) { Array.new(5) { rand(100) } }

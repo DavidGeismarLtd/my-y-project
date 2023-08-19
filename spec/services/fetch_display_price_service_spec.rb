@@ -20,7 +20,7 @@ RSpec.describe FetchDisplayPriceService do
     context 'when selected currency is not the default currency and price is positive' do
       let(:product) do
         create(:product, account:,
-                         price_cents_currencies: { 'EUR' => { 'price_without_tax_cents' => 200, 'price_with_tax_cents' => 300 } },
+                         price_cents_currencies: [build(:product_price, currency: 'EUR', price_without_tax_cents: 200, price_with_tax_cents: 300)],
                          display_price_kind: 'price_without_tax')
       end
 
@@ -33,7 +33,7 @@ RSpec.describe FetchDisplayPriceService do
     context 'when selected currency is not the default currency and price is non existent' do
       let(:product) do
         create(:product, account:,
-                         price_cents_currencies: { 'EUR' => { 'price_without_tax_cents' => nil, 'price_with_tax_cents' => 300 } })
+                         price_cents_currencies: [build(:product_price, currency: 'EUR', price_without_tax_cents: nil, price_with_tax_cents: 300)])
       end
 
       it 'returns converted price in selected currency' do

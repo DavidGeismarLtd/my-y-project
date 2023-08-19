@@ -31,7 +31,8 @@ RSpec.describe Stripe::CreateCheckoutSessionService do
         default_price_without_tax_cents: 10_000,
         sessions_selection_mode: 'automatic_next_earliest_future_start_date',
         learning_item: program,
-        price_cents_currencies: { 'USD' => { 'price_without_tax_cents' => 10_000, 'price_with_tax_cents' => 12_000 } }
+        price_cents_currencies: [build(:product_price, currency: 'USD', price_without_tax_cents: 10_000,
+                                                       price_with_tax_cents: 12_000)]
       )
     end
     it 'calls Stripe::Checkout::Session#create currency EUR' do

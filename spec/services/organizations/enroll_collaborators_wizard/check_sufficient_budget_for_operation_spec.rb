@@ -1,7 +1,7 @@
 require 'rails_helper'
 
 RSpec.describe Organizations::EnrollCollaboratorsWizard::CheckSufficientBudgetForOperationService do
-  let(:account) { create(:account, :with_global_config) }
+  let(:account) { create(:account, :with_global_config, :with_default_currency_eur) }
   let(:organization) { create(:organization, account:) }
   let!(:training_budget_transaction) do
     create(:training_budget_transaction, account:, organization:, total_cents: 1000)

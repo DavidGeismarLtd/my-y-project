@@ -8,8 +8,8 @@ class ProductPrice
 
   ## validations ##
   validates :currency, presence: true
-  validates :price_without_tax_cents, presence: true, numericality: { greater_than: 0, allow_nil: true }
-  validates :price_with_tax_cents, presence: true, numericality: { greater_than: 0, allow_nil: true }
+  validates :price_without_tax_cents, numericality: { greater_than: 50 }, allow_nil: true
+  validates :price_with_tax_cents, numericality: { greater_than: 50 }, allow_nil: true
   validate :currency_exists
 
   ## methods ##

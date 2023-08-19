@@ -62,7 +62,7 @@ class ProductsController < ApplicationController
 
   def show_page_associations
     product = Product.friendly.find(params[:id])
-    if product.learning_item.has_course_content?
+    if product.learning_item&.has_course_content?
       return Product.show_page_associations.push(
         { learning_item: product.learning_item.preload_course_content_associations }
       )
