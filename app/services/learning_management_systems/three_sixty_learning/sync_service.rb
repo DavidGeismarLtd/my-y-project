@@ -65,7 +65,7 @@ module LearningManagementSystems
             .constantize
             .upsert_from_360(
               lms_resource,
-              account.id
+              account
             )
         end
 

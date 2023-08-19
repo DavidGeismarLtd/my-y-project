@@ -15,10 +15,10 @@ module Lms
       end
 
       class_methods do
-        def upsert_from_360(lms_program, account_id)
+        def upsert_from_360(lms_program, account)
           existing_program = find_by(
             lms_id: lms_program._id,
-            account_id:
+            account_id: account.id
           )
           if existing_program
             existing_program.assign_attributes(
@@ -28,13 +28,13 @@ module Lms
             )
             existing_program.save(validate: false)
             puts "--------Creating courses program for existing program #{existing_program.id}----------"
-            create_courses_program(existing_program, account_id)
+            create_courses_program(existing_program, account.id)
             puts "--------Finished Creating courses program for existing program #{existing_program.id}----------"
             puts "--------Creating program skills for existing program #{existing_program.id}----------"
-            create_programs_skills(existing_program, account_id)
+            create_programs_skills(existing_program, account.id)
             puts "--------Finished Creating skills program for existing program #{existing_program.id}----------"
           else
-            create_from_360(lms_program, account_id)
+            create_from_360(lms_program, account.id)
           end
         end
 
@@ -56,6 +56,8 @@ module Lms
           puts "-------- Finished Creating  program skills for program #{lms_program._id}----------"
         end
 
+        # course are created beforehand
+        # we just need to create a course program
         def create_courses_program(program, account_id)
           destroy_diff_courses_program(program)
           program.elements.each_with_index do |element, index|
