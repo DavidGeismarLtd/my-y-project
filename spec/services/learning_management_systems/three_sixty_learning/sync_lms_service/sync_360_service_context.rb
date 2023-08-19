@@ -5,7 +5,7 @@ RSpec.shared_context 'sync_360_shared', shared_context: :metadata do
     create(
       :account,
       :with_global_config,
-      :with_default_currency_eur, :with_default_language_fr,
+      :with_default_currency_eur, :with_default_language_fr, :with_en_language,
       :with_shop,
       lms_type: 'three_sixty_learning',
       subdomain: 'test-program'
@@ -72,7 +72,7 @@ RSpec.shared_context 'sync_360_shared', shared_context: :metadata do
         status: 'draft',
         coAuthors: [],
         courseDuration: 40,
-        description: '',
+        description: 'Some description',
         creationDate: '2021-03-01T23:15:00.000Z',
         modificationDate: '2021-03-01T23:15:45.117Z',
         translationsLangs: []

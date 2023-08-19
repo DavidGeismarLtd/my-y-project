@@ -33,6 +33,7 @@ module Lms
         def translatable_attributes(lms_course, account_id)
           account = Account.find(account_id)
           account.available_languages_codes.each_with_object({}) do |language_code, hash|
+            hash["description_#{language_code}"] = Nokogiri::HTML(lms_course.description).text
             hash["yunoo_title_#{language_code}"] = lms_course.name
           end
         end

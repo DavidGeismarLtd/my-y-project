@@ -30,6 +30,7 @@ module Lms
           account = Account.find(account_id)
           account.available_languages_codes.each_with_object({}) do |language_code, hash|
             hash["yunoo_title_#{language_code}"] = lms_module.title
+            hash["description_#{language_code}"] = lms_module.description
           end
         end
       end

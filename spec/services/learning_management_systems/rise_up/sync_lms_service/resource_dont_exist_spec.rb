@@ -18,8 +18,33 @@ describe SyncLmsService do
       expect(RiseUp::Module.first.lms_data['id']).to eq 668_944
     end
 
+    it 'should initialize modules translatable attributes in both english and french' do
+      mod = RiseUp::Module.first
+      expect(mod.yunoo_title_fr).to eq 'Introduction à Rise Up Academy'
+      expect(mod.yunoo_title_en).to eq 'Introduction à Rise Up Academy'
+      expect(mod.description_fr).to eq 'some crazy description'
+      expect(mod.description_en).to eq 'some crazy description'
+    end
+
     it 'creates a skill' do
       expect(Skill.first.lms_data['id']).to eq 12
+    end
+
+    it 'should initialize skill translatable attributes in both english and french' do
+      skill = Skill.first
+      expect(skill.yunoo_name_fr).to eq 'skill 2'
+      expect(skill.yunoo_name_en).to eq 'skill 2'
+    end
+
+    it 'should create a category' do
+      expect(Category.first.lms_data['id']).to eq 39_810
+      expect(Category.first.lms_source).to eq('rise_up')
+    end
+
+    it 'should initialize category translatable attributes in both english and french' do
+      category = Category.first
+      expect(category.name_fr).to eq 'Gestion de la plateforme'
+      expect(category.name_en).to eq 'Gestion de la plateforme'
     end
 
     # it 'associates a skill to a learning item' do
