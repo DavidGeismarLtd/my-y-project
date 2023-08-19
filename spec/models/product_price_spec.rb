@@ -1,7 +1,7 @@
 require 'rails_helper'
 
 RSpec.describe ProductPrice, type: :model do
-  let(:instance) { build(:product_price) }
+  let(:instance) { build(:product_price, price_without_tax_cents: 55, price_with_tax_cents: 55) }
   let(:currencies) { [build(:currency, :eur)] }
 
   before do
