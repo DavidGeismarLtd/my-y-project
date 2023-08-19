@@ -6,26 +6,25 @@ module Lms
     module Category
       extend ActiveSupport::Concern
       class_methods do
-        def upsert_from_rise_up(lms_category, account_id)
+        def upsert_from_rise_up(lms_category, account)
           base_attributes = {
             lms_id: lms_category.id,
-            account_id:,
+            account_id: account.id,
             lms_data: lms_category,
             lms_source: 'rise_up'
           }
 
-          existing_category = find_by(lms_id: lms_category.id.to_s, account_id:)
+          existing_category = find_by(lms_id: lms_category.id.to_s, account_id: account.id)
 
           if existing_category
             existing_category.update_columns(base_attributes)
           else
-            new(base_attributes.merge(translatable_attributes(lms_category, account_id))).save(validate: false)
+            new(base_attributes.merge(rise_up_translatable_attributes(lms_category, account))).save(validate: false)
           end
         end
 
         # we initialize each language with what's sent from LMS
-        def translatable_attributes(lms_category, account_id)
-          account = Account.find(account_id)
+        def rise_up_translatable_attributes(lms_category, account)
           account.available_languages_codes.each_with_object({}) do |language_code, hash|
             hash["name_#{language_code}"] = lms_category.name
           end

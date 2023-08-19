@@ -132,7 +132,7 @@ module LearningManagementSystems
             .constantize
             .upsert_from_rise_up(
               lms_resource,
-              account.id
+              account
             )
         end
 

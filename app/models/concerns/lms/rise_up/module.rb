@@ -7,27 +7,26 @@ module Lms
       extend ActiveSupport::Concern
 
       class_methods do
-        def upsert_from_rise_up(lms_module, account_id)
+        def upsert_from_rise_up(lms_module, account)
           base_attributes = {
             lms_data: lms_module,
             lms_id: lms_module.id,
             rise_up_training_id: ::RiseUp::Training.find_by(
               lms_id: lms_module.idtraining,
-              account_id:
+              account_id: account.id
             ).id,
-            account_id:
+            account_id: account.id
           }
-          existing_module = find_by(lms_id: lms_module.id.to_s, account_id:)
+          existing_module = find_by(lms_id: lms_module.id.to_s, account_id: account.id)
           if existing_module
             existing_module.update!(base_attributes)
           else
-            create(base_attributes.merge(translatable_attributes(lms_module, account_id)))
+            create(base_attributes.merge(rise_up_translatable_attributes(lms_module, account)))
           end
         end
 
         # we initialize each language with what's sent from LMS
-        def translatable_attributes(lms_module, account_id)
-          account = Account.find(account_id)
+        def rise_up_translatable_attributes(lms_module, account)
           account.available_languages_codes.each_with_object({}) do |language_code, hash|
             hash["yunoo_title_#{language_code}"] = lms_module.title
             hash["description_#{language_code}"] = lms_module.description

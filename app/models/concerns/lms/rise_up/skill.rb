@@ -13,23 +13,22 @@ module Lms
       end
 
       class_methods do
-        def upsert_from_rise_up(lms_skill, account_id)
+        def upsert_from_rise_up(lms_skill, account)
           base_attributes = {
             lms_data: lms_skill,
             lms_id: lms_skill.id,
-            account_id:,
+            account_id: account.id,
             lms_source: 'rise_up'
           }
-          existing_skill = find_by(lms_id: lms_skill.id.to_s, account_id:)
+          existing_skill = find_by(lms_id: lms_skill.id.to_s, account_id: account.id)
           if existing_skill
             existing_skill.update!(base_attributes)
           else
-            create(base_attributes.merge(translatable_attributes(lms_skill, account_id)))
+            create(base_attributes.merge(rise_up_translatable_attributes(lms_skill, account)))
           end
         end
 
-        def translatable_attributes(lms_skill, account_id)
-          account = Account.find(account_id)
+        def rise_up_translatable_attributes(lms_skill, account)
           account.available_languages_codes.each_with_object({}) do |language_code, hash|
             hash["yunoo_name_#{language_code}"] = lms_skill.name
           end

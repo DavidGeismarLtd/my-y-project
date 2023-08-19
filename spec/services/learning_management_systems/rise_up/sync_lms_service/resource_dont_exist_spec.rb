@@ -24,10 +24,12 @@ describe SyncLmsService do
       expect(mod.yunoo_title_en).to eq 'Introduction à Rise Up Academy'
       expect(mod.description_fr).to eq 'some crazy description'
       expect(mod.description_en).to eq 'some crazy description'
+      expect(mod.account).to eq account
     end
 
     it 'creates a skill' do
       expect(Skill.first.lms_data['id']).to eq 12
+      expect(Skill.first.account).to eq account
     end
 
     it 'should initialize skill translatable attributes in both english and french' do
@@ -39,6 +41,7 @@ describe SyncLmsService do
     it 'should create a category' do
       expect(Category.first.lms_data['id']).to eq 39_810
       expect(Category.first.lms_source).to eq('rise_up')
+      expect(Category.first.account).to eq account
     end
 
     it 'should initialize category translatable attributes in both english and french' do
@@ -59,6 +62,7 @@ describe SyncLmsService do
 
     it 'creates the groups' do
       expect(RiseUp::Group.first.lms_data['id']).to eq 22
+      expect(RiseUp::Group.first.account).to eq account
     end
   end
 end

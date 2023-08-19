@@ -7,13 +7,13 @@ module Lms
     module TrainingPath
       extend ActiveSupport::Concern
       class_methods do
-        def upsert_from_rise_up(lms_training_path, account_id)
+        def upsert_from_rise_up(lms_training_path, account)
           upsert(
             {
               lms_id: lms_training_path.id,
               lms_name: lms_training_path.title,
               lms_data: lms_training_path,
-              account_id:
+              account_id: account.id
             },
             unique_by: %i[lms_id account_id]
           )
