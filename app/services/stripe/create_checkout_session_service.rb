@@ -67,7 +67,8 @@ module Stripe
       :cart,
       :cancel_url,
       :success_url,
-      :stripe_payment_mode
+      :stripe_payment_mode,
+      :currency
     )
 
     def initialize(
@@ -75,6 +76,7 @@ module Stripe
       cart:,
       checkout_type:,
       stripe_payment_mode:,
+      currency: nil,
       cancel_url: nil,
       success_url: nil
     )
@@ -82,6 +84,7 @@ module Stripe
       self.account = user.account
       self.checkout_type = checkout_type
       self.shop = account.shop
+      self.currency = currency
       self.cart = cart
       self.cancel_url = cancel_url
       self.success_url = success_url
@@ -112,9 +115,29 @@ module Stripe
       params
     end
 
+    def currency_params; end
+
+    def checkout_currency
+      products_include_requested_checkout_currency? ? currency : account.default_currency.code
+    end
+
+    def products_include_requested_checkout_currency?
+      return true if currency == account.default_currency.code
+
+      products.each do |product|
+        next if product.price_cents_currencies.find do |price_currency|
+                  price_currency.currency == currency
+                end.price_without_tax_cents&.positive?
+
+        return false
+      end
+      true
+    end
+
     def base_stripe_params
       {
         billing_address_collection: 'required',
+        currency: checkout_currency,
         line_items: stripe_line_items,
         mode: acquisition_mode,
         success_url: success_url_with_default,

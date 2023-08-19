@@ -9,6 +9,8 @@ module StripeProductSupport
   end
 
   def sync_stripe_product_price
+    return false if stripe_product_name.blank? || stripe_product_description.blank?
+
     create_or_update_stripe_product if should_touch_stripe_product?
     create_stripe_price if should_create_stripe_price?
   end

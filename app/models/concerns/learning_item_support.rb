@@ -50,8 +50,8 @@ module LearningItemSupport
     when 'three_sixty_learning'
       return scaled_image_url(options) if default_lms_image_valid?
     when 'rise_up'
-      return learning_item.banner if learning_item.banner
-      return learning_item.img if learning_item.img
+      return banner if banner
+      return img if img
     end
   end
 

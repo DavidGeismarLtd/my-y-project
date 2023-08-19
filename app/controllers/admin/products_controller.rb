@@ -3,6 +3,15 @@ module Admin
     include AdministrateExportable::Exporter
     before_action :setup_redirection, only: [:show]
 
+    def read_param_value(data)
+      if data.is_a?(ActionController::Parameters) && data[:type] == PublicationStatusField.to_s
+        data.delete(:type)
+        data.transform_values { |v| v == '1' }
+      else
+        super
+      end
+    end
+
     def index
       authorize_resource(resource_class)
       search_term = params[:search].to_s.strip
@@ -22,15 +31,6 @@ module Admin
         page:,
         show_search_bar: show_search_bar?
       }
-    end
-
-    def read_param_value(data)
-      if data.is_a?(ActionController::Parameters) && data[:type] == PublicationStatusField.to_s
-        data.delete(:type)
-        data.transform_values { |v| v == '1' }
-      else
-        super
-      end
     end
 
     def scoped_resource_on_search_term(search_term)

@@ -17,7 +17,7 @@ class ApplicationController < ActionController::Base
   before_action :set_datalayer_actions
   before_action :set_global_editables
   before_action :store_user_location!, if: :storable_location?
-  before_action :authenticate_user!, except: :switch_locale
+  before_action :authenticate_user!, except: %i[switch_locale switch_currency]
   helper_method :skills, :languages, :categories
   helper_method :enterprise_features_available
 
@@ -29,6 +29,18 @@ class ApplicationController < ActionController::Base
     else
       super
     end
+  end
+
+  def switch_currency
+    session["tenant_#{current_tenant.id}_currency"] = if current_tenant.currency_codes.include?(params[:currency])
+                                                        params[:currency]
+                                                      else
+                                                        current_tenant.default_currency.code
+                                                      end
+    redirect_to url_with_selected_locale(
+      params[:current_path],
+      params[:locale] || current_tenant.default_language.code
+    )
   end
 
   def switch_locale
@@ -104,7 +116,9 @@ class ApplicationController < ActionController::Base
   end
 
   def set_currency
-    MoneyRails.default_currency = current_tenant.default_currency_code
+    return unless session["tenant_#{current_tenant.id}_currency"].blank?
+
+    session["tenant_#{current_tenant.id}_currency"] = ActsAsTenant.current_tenant.default_currency_code
   end
 
   def enterprise_features_available

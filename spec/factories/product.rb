@@ -16,7 +16,7 @@ FactoryBot.define do
     stripe_product_description { FFaker::Lorem.sentences(1).first }
     price_recurring_interval { 'month' }
     stripe_product_name { FFaker::Lorem.sentences(1).join }
-    price_cents_currencies { {} }
+    price_cents_currencies { [] }
 
     after(:build) do |product, _evaluator|
       product.publication_status = (product.publication_status || product.account.available_languages_codes.each_with_object({}) do |lang_code, hash|
@@ -34,10 +34,12 @@ FactoryBot.define do
     ].freeze
 
     after(:build) do |product, evaluator|
+      overrides = evaluator.instance_variable_get(:@overrides)
+      # creates price_cents_currencies if account has is multicurrency
+      account = product.account
       product.account.available_languages_codes.each do |lang_code|
         # translatable attributes for each lang_code
         Mobility.with_locale(lang_code) do
-          overrides = evaluator.instance_variable_get(:@overrides)
           product.yunoo_title = if overrides.has_key?("yunoo_title_#{lang_code}".to_sym)
                                   overrides["yunoo_title_#{lang_code}".to_sym]
                                 else

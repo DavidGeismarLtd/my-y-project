@@ -7,7 +7,9 @@ RSpec.describe 'products/_product_ctas.html.erb', type: :view do
   let(:learning_item) { create(:three_sixty_learning_group, account:) }
   let(:product) { create(:product, account:, learning_item:) }
   let(:user) { create(:user, account:) }
+  let(:currency) { create(:currency) }
   before do
+    allow(view).to receive(:current_currency).and_return(currency)
     allow(view).to receive(:current_tenant).and_return(account)
   end
   context 'when there is a current_user' do

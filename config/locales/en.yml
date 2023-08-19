@@ -232,6 +232,10 @@ en:
       font_href: Typo link
     global_config:
       enable_sign_ups: Show enterprise banner
+      default_currency_code: Default currency
+      default_language_code: Langue par défaut
+      present_alternate_currencies_codes: Devises alternatives
+      present_alternate_languages_codes: Langues alternatives
       activate_authors_module: Activate authors module
       enable_search: Activate search
       show_filters_on_homepage: Show filters on homepage
@@ -478,6 +482,7 @@ en:
       email: Email
       access_control_list: Permissions
     product:
+      price_cents_currencies: Price in alternate currencies
       fundings:
         cpf: CPF
       seo_title: SEO Title
@@ -535,10 +540,10 @@ en:
       prerequisites: Prerequisites
       main_video: Main video (youtube or vimeo)
       price_cents: Price tax included (in cents)
-      default_price_without_tax_cents: Price without tax (in cents)
-      default_price_with_tax_cents: Price with tax (in cents)
-      default_price_with_tax: Price with tax
-      default_price_without_tax: Price withtout tax
+      default_price_without_tax_cents: Price without tax - in default currency 
+      default_price_with_tax_cents: Price with tax - in default currency
+      default_price_with_tax: Price with tax - in default currency
+      default_price_without_tax: Price withtout tax - in default currency
       price_currency: Currency
       price_in_euros: Price
       headline: Headline
@@ -747,6 +752,7 @@ en:
     admin:
       organizations: Organizations
     organization_space: Dashboard
+    site_currencies: Website Currency
     site_languages: Website language
     languages: Languages
     submenus:
@@ -1357,6 +1363,10 @@ en:
     draft: Draft
     published_in: Published in
     products:
+      price_cents_currencies:
+        currency: Currency
+        price_without_tax: Price without tax
+        price_with_tax: Price with tax
       new:
         prefill_inputs: Do you want to prefill the form (title, description, skills, author, categories) with the data from your LMS ?
     payment_transactions:

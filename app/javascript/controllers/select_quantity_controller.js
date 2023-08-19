@@ -28,6 +28,11 @@ export default class extends Controller {
 
 
   priceWithCurrencyInUnits(total_cents, currency){
-    return `${currency} ${parseFloat(total_cents) / 100.0}`;
+    var element = document.querySelector('[data-locale]'); // Gets the first matching element
+    var locale = element.dataset.locale;
+    var price = parseFloat(total_cents) / 100.0
+    var formattedPrice = price.toLocaleString(locale, { style: 'currency', currency: currency });
+
+    return formattedPrice;
   }
 }

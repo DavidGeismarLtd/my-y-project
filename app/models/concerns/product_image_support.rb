@@ -1,8 +1,12 @@
 module ProductImageSupport
   extend ActiveSupport::Concern
 
-  included do
-    delegate :has_image_from_lms?, :image_from_lms, to: :learning_item
+  def has_image_from_lms?
+    learning_item&.has_image_from_lms?
+  end
+
+  def image_from_lms(options = {})
+    learning_item&.image_from_lms(options)
   end
 
   def image_cover_url_with_fallbacks(options = {})
@@ -11,7 +15,11 @@ module ProductImageSupport
                                                           options.merge!(secure: true))
     end
 
-    return image_from_lms(options) if has_image_from_lms?
+    if has_image_from_lms?
+      lms_image = image_from_lms(options)
+
+      return lms_image if lms_image.present?
+    end
 
     Product::DEFAULT_IMG_COVER
   end

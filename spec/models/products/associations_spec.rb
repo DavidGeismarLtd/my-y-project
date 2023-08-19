@@ -2,7 +2,9 @@ require 'rails_helper'
 
 RSpec.describe Product, type: :model do
   describe 'Associations' do
-    let(:account) { create(:account, :with_default_language_fr, lms_type: 'three_sixty_learning') }
+    let(:account) do
+      create(:account, :with_default_language_fr, :with_default_currency_eur, lms_type: 'three_sixty_learning')
+    end
     subject { create(:product, account:) }
 
     it { should have_many(:tickets).dependent(:nullify) }

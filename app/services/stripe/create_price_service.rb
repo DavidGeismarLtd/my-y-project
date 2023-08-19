@@ -56,16 +56,11 @@ module Stripe
 
     def build_currency_options_params
       currency_options_params = {}
-      price_cents_currencies = if product.price_cents_currencies.is_a?(Hash)
-                                 product.price_cents_currencies
-                               else
-                                 JSON.parse(product.price_cents_currencies)
-                               end
-      price_cents_currencies.each do |currency, price_config|
-        next if price_config['price_without_tax_cents'].blank?
+      product.price_cents_currencies.each do |product_price|
+        next if product_price.price_without_tax_cents.blank?
 
-        currency_options_params[currency.downcase] = {
-          unit_amount: price_config['price_without_tax_cents'],
+        currency_options_params[product_price.currency.downcase] = {
+          unit_amount: product_price.price_without_tax_cents,
           tax_behavior:
         }
       end

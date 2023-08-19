@@ -37,6 +37,10 @@ RSpec.describe ProductComponent, type: :component do
       it 'renders the price by default' do
         expect(page).to have_text '49'
       end
+
+      it 'renders the currency symbol' do
+        expect(page).to have_text '€'
+      end
     end
 
     describe 'renders the author details' do

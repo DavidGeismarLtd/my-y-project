@@ -4,25 +4,24 @@
 #
 # Table name: accounts
 #
-#  id                                                 :bigint           not null, primary key
-#  auto_sync                                          :boolean          default(FALSE)
-#  domain                                             :string           default("yunoo.io")
-#  email                                              :string
-#  human_name                                         :string
-#  last_lms_sync_date                                 :datetime
-#  lms_type                                           :string
-#  name                                               :string
-#  sitemap_url                                        :string
-#  status                                             :string           default("created")
-#  stripe_account_mode                                :string           default("live")
-#  stripe_payment_mode                                :string           default("test")
-#  subdomain                                          :string
-#  created_at                                         :datetime         not null
-#  updated_at                                         :datetime         not null
-#  account_owner_id                                   :integer
-#  individual_stripe_customer_portal_configuration_id :string
-#  yunoo_google_analytics_measurement_id              :string
-#  yunoo_google_tag_manager_container_id              :string
+#  id                                    :bigint           not null, primary key
+#  auto_sync                             :boolean          default(FALSE)
+#  domain                                :string           default("yunoo.io")
+#  email                                 :string
+#  human_name                            :string
+#  last_lms_sync_date                    :datetime
+#  lms_type                              :string
+#  name                                  :string
+#  sitemap_url                           :string
+#  status                                :string           default("created")
+#  stripe_account_mode                   :string           default("live")
+#  stripe_payment_mode                   :string           default("test")
+#  subdomain                             :string
+#  created_at                            :datetime         not null
+#  updated_at                            :datetime         not null
+#  account_owner_id                      :integer
+#  yunoo_google_analytics_measurement_id :string
+#  yunoo_google_tag_manager_container_id :string
 #
 # Indexes
 #
@@ -116,6 +115,26 @@ class Account < ApplicationRecord
     default_language.code
   end
 
+  def alternate_currencies
+    currencies.where.not(code: default_currency_code)
+  end
+
+  def alternate_currencies_codes
+    alternate_currencies.pluck(:code)
+  end
+
+  def present_alternate_currencies_codes
+    alternate_currencies_codes.join(',')
+  end
+
+  def alternate_languages
+    languages.where.not(code: default_language_code)
+  end
+
+  def alternate_languages_codes
+    alternate_languages.pluck(:code).join(',')
+  end
+
   alias available_languages languages
   alias default_locale default_language_code
 
@@ -148,6 +167,10 @@ class Account < ApplicationRecord
 
   def default_currency_code
     default_currency.code
+  end
+
+  def currency_codes
+    currencies.pluck(:code)
   end
 
   def yunoo_invoicing_active?

@@ -1,0 +1,18 @@
+<table>
+  <thead>
+    <tr>
+      <th><%= I18n.t("admin.products.price_cents_currencies.currency") %></th>
+      <th><%= I18n.t("admin.products.price_cents_currencies.price_without_tax") %></th>
+      <th><%= I18n.t("admin.products.price_cents_currencies.price_with_tax") %></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% field.data.each do |product_price|  %>
+      <tr>
+        <td><%= product_price.currency %></td>
+        <td><%= Money.from_cents(product_price.price_without_tax_cents, product_price.currency).format %></td>
+        <td><%= Money.from_cents(product_price.price_with_tax_cents, product_price.currency).format %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

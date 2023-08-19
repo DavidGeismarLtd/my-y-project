@@ -27,7 +27,6 @@
 #  stripe_account                             :jsonb            not null
 #  stripe_account_link                        :jsonb
 #  stripe_invoicing                           :boolean          default(FALSE)
-#  subscription_grace_period_in_days          :integer          default(7)
 #  support_email                              :string
 #  support_phone_number                       :string
 #  three_sixty_learning_api_key_ciphertext    :text
@@ -69,6 +68,8 @@ class GlobalConfig < ApplicationRecord
   validate :check_record, on: :create # please not that validate in this case is singular
 
   after_save :reset_cache
+
+  delegate :default_currency_code, :default_language_code, :alternate_languages, :alternate_currencies, to: :account
 
   def lms_client
     # cant memoize here because of rise up that needs

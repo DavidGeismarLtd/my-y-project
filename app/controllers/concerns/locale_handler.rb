@@ -3,7 +3,7 @@ module LocaleHandler
   extend ActiveSupport::Concern
 
   included do
-    before_action :set_locale, except: :switch_locale
+    before_action :set_locale, except: %i[switch_locale switch_currency]
   end
 
   # all links created with link_to and url_for (on which link_to is based) are automatically expanded by the parameter

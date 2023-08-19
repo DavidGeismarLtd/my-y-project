@@ -78,7 +78,7 @@
                             </div>
                           </div>
                           <b class="flex items-center text-sm text-black ml-auto" data-select-quantity-target="total">
-                            <%= format_price(product, product.default_display_price_cents) %>
+                            <%= format_price(product,  product.price_in_currency(current_currency.code)) %>
                           </b>
                         </label>
                       </div>

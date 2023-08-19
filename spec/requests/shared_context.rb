@@ -1,12 +1,19 @@
 require 'rails_helper'
 
 RSpec.shared_context 'requests_context', shared_context: :metadata do
+  def set_session(vars = {})
+    post 'http://subdomain.lvh.me:3000/test/session', params: { session_vars: vars }
+    expect(response).to have_http_status(:created)
+  end
+
   let(:lms_type) { 'three_sixty_learning' }
   let!(:account) do
     create(
       :account,
       :with_global_config,
-      :with_default_currency_eur, :with_default_language_fr, :with_en_language,
+      :with_default_currency_eur, :with_default_language_fr,
+      :with_en_language,
+      :with_currency_usd,
       :with_shop,
       :with_app_style,
       lms_type:

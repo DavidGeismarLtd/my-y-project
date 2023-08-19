@@ -11,6 +11,10 @@ RSpec.shared_context 'stripe_create_checkout_session_service_context', shared_co
   let(:user) { create(:user, user_type, lms_id: 'some_random_id', account:) }
   let(:locale) { :en }
   let(:program) { create(:three_sixty_learning_program, account:, author:) }
+  let(:checkout_type) { 'direct' }
+
+  let(:acquisition_mode) { 'payment' }
+  let(:price_recurring_interval) { nil }
   let(:product) do
     create(
       :product,
@@ -31,6 +35,8 @@ RSpec.shared_context 'stripe_create_checkout_session_service_context', shared_co
     }]
   end
 
+  let(:currency) { 'EUR' }
+
   let(:cart_with_stripe_prices) do
     [{
       learning_item_global_id: program.to_global_id.to_s,
@@ -45,6 +51,7 @@ RSpec.shared_context 'stripe_create_checkout_session_service_context', shared_co
       user:,
       cart:,
       checkout_type:,
+      currency:,
       stripe_payment_mode: 'test',
       cancel_url: nil,
       success_url: nil

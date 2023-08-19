@@ -32,7 +32,8 @@ class CartsController < ApplicationController
 
   def reset
     cart = Cart.new(
-      cart_items_attributes: cart_params[:cart_items_attributes]
+      cart_items_attributes: cart_params[:cart_items_attributes],
+      currency: session["tenant_#{current_tenant.id}_currency"]
     )
     session["cart_#{current_tenant.id}"] = cart.serialize
     render json: cart.serialize_with_total_without_tax
@@ -40,14 +41,8 @@ class CartsController < ApplicationController
 
   def update
     # should I update session here or in model
-    @cart = Cart.new(cart_params)
+    @cart = Cart.new(cart_params.merge!(currency: session["tenant_#{current_tenant.id}_currency"]))
     session["cart_#{current_tenant.id}"] = @cart.to_session
-  end
-
-  def learning_item_has_available_seats
-    SessionHasAvailableSeatsService.call(
-      learning_item_global_id: checkout_params[:learning_item_global_id]
-    )
   end
 
   def remove
@@ -69,9 +64,16 @@ class CartsController < ApplicationController
 
   private
 
+  def learning_item_has_available_seats
+    SessionHasAvailableSeatsService.call(
+      learning_item_global_id: checkout_params[:learning_item_global_id]
+    )
+  end
+
   def serialized_cart
     Cart.new(
-      cart_items_attributes: cart_params[:cart_items_attributes]
+      cart_items_attributes: cart_params[:cart_items_attributes],
+      currency: session["tenant_#{current_tenant.id}_currency"]
     ).serialize
   end
 
@@ -83,10 +85,14 @@ class CartsController < ApplicationController
   end
 
   def cart_params
+    params[:cart][:cart_items_attributes].each do |_, cart_item_attributes|
+      cart_item_attributes[:currency] ||= session["tenant_#{current_tenant.id}_currency"]
+    end
+
     params
       .require(:cart)
       .permit(
-        cart_items_attributes: %i[product_id learning_item_global_id quantity]
+        cart_items_attributes: %i[product_id learning_item_global_id quantity currency]
       )
   end
 

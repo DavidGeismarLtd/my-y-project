@@ -71,7 +71,6 @@ RSpec.describe Stripe::CreateCheckoutSessionService do
     end
     subject
   end
-
   it 'calls Stripe::Checkout::Session#create with the correct payment_params' do
     expect(Stripe::Checkout::Session).to receive(:create) do |args|
       expect(args[:submit_type]).to eq('pay')

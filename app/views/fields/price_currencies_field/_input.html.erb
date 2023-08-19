@@ -1,0 +1,7 @@
+<% money_in_units = g.object.send(attribute_name).to_f / 100 %>
+<div data-controller="money" style="display: flex; flex-direction: row;">
+  <div>
+    <%= number_field_tag attribute_name.to_s + '[units]', money_in_units, data: { money_target: 'display', action: "input->money#update" }, class: 'form-control', placeholder: 'Amount', min: 0, step: 0.01  %>
+  </div>
+  <%= g.hidden_field attribute_name, value: nil, data: { money_target: 'real' } %>
+</div>

@@ -26,6 +26,7 @@ class CheckoutService
       user:,
       cart: session["#{checkout_type}_#{account.id}"].map(&:symbolize_keys),
       checkout_type:,
+      currency: session["tenant_#{account.id}_currency"],
       stripe_payment_mode:
     )
   end

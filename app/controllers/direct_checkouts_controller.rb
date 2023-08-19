@@ -34,6 +34,7 @@ class DirectCheckoutsController < ApplicationController
 
   def select_quantity
     @product = Product.find(params[:product_id])
+    @local_price = FetchDisplayPriceService.call(@product, helpers.current_currency.code)
   end
 
   private

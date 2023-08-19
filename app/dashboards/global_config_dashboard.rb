@@ -40,6 +40,10 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     rise_up_partner_id: Field::String.with_options(
       display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_rise_up? }
     ),
+    default_currency_code: Field::String,
+    default_language_code: Field::String,
+    present_alternate_currencies_codes: Field::String,
+    present_alternate_languages_codes: Field::String,
     support_email: Field::Email,
     support_phone_number: Field::String,
     account_owner: Field::String,
@@ -72,12 +76,20 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     account_name
     account_subdomain
     maintenance_mode
+    default_currency_code
+    default_language_code
+    present_alternate_currencies_codes
+    present_alternate_languages_codes
     backoffice_language
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
+    default_currency_code
+    default_language_code
+    present_alternate_currencies_codes
+    present_alternate_languages_codes
     moodle_api_key
     moodle_lms_base_url
     three_sixty_learning_base_url

@@ -40,7 +40,7 @@
 require 'rails_helper'
 
 RSpec.describe OrganizationCredit, type: :model do
-  let(:account) { create(:account, :with_global_config) }
+  let(:account) { create(:account, :with_global_config, :with_default_currency_eur) }
   let(:organization) { create(:organization, account:) }
   let(:product) { create(:product, account:) }
   let(:payment_transaction) { create(:payment_transaction, account:) }

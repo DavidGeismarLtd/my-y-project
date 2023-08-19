@@ -31,7 +31,7 @@ class CartCheckoutsController < ApplicationController
   end
 
   def cart
-    @cart ||= Cart.new(cart_params)
+    @cart ||= Cart.new(cart_params.merge!(currency: session["tenant_#{current_tenant.id}_currency"]))
   end
 
   def cart_params

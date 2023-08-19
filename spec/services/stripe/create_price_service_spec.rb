@@ -8,7 +8,7 @@ RSpec.describe Stripe::CreatePriceService do
     let!(:shop) { create(:shop, account:) }
     let(:acquisition_mode) { 'payment' }
 
-    let(:price_cents_currencies) { {} }
+    let(:price_cents_currencies) { nil }
 
     let(:product) do
       create(
@@ -73,12 +73,9 @@ RSpec.describe Stripe::CreatePriceService do
         5000
       end
       let(:price_cents_currencies) do
-        {
-          'USD' => {
-            'price_without_tax_cents' => 1000,
-            'price_with_tax_cents' => 5000
-          }
-        }
+        [
+          build(:product_price, currency: 'USD', price_without_tax_cents: 1000, price_with_tax_cents: 5000)
+        ]
       end
       before do
         create(:accounts_currency, account:, currency: create(:currency, code: 'USD'))
