@@ -7,7 +7,7 @@ module MulticurrencySupport
     attribute :price_cents_currencies, ProductPrice.to_array_type
     validates :price_cents_currencies, store_model: true, if: -> { account.multicurrency? }, allow_blank: true
 
-    # accepts_nested_attributes_for :price_cents_currencies
+    accepts_nested_attributes_for :price_cents_currencies
   end
 
   def price_cents_currencies
