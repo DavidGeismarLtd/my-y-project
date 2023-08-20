@@ -60,6 +60,7 @@ class Account < ApplicationRecord
   has_one :shop, dependent: :destroy
   has_one :billing_detail, dependent: :destroy
   has_many :categories
+  has_many :forced_revocation_links, dependent: :destroy
   has_many :products, dependent: :destroy
   has_many :invoices, dependent: :destroy
   has_many :authors, dependent: :destroy

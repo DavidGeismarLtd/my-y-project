@@ -321,9 +321,9 @@ ActiveRecord::Schema[7.0].define(version: 2023_08_02_160120) do
     t.string "rise_up_partner_id"
     t.text "rise_up_sso_secret_ciphertext"
     t.boolean "activate_authors_module", default: false
-    t.boolean "enable_sign_ups", default: true
     t.integer "subscription_grace_period_in_days", default: 0
-    t.integer "forced_revocation_required_action_notification_before_due_date_", default: 5
+    t.integer "revocation_notice_period_in_days", default: 5
+    t.boolean "enable_sign_ups", default: true
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
@@ -672,7 +672,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_08_02_160120) do
     t.datetime "last_granted_at", precision: nil
     t.datetime "last_revoked_at", precision: nil
     t.string "access_status"
-    t.bigint "stripe_revocation_event_id"
+    t.bigint "stripe_revokation_event_id"
     t.bigint "organization_credit_id"
     t.bigint "training_budget_transaction_id"
     t.bigint "organization_id"
@@ -687,7 +687,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_08_02_160120) do
     t.index ["organization_id"], name: "index_registrations_on_organization_id"
     t.index ["payment_transaction_id"], name: "index_registrations_on_payment_transaction_id"
     t.index ["product_id"], name: "index_registrations_on_product_id"
-    t.index ["stripe_revocation_event_id"], name: "index_registrations_on_stripe_revocation_event_id"
+    t.index ["stripe_revokation_event_id"], name: "index_registrations_on_stripe_revokation_event_id"
     t.index ["subscription_id"], name: "index_registrations_on_subscription_id"
     t.index ["training_budget_transaction_id"], name: "index_registrations_on_training_budget_transaction_id"
     t.index ["user_id", "learning_item_type", "learning_item_id"], name: "index_registrations_on_user_and_learning_item"
