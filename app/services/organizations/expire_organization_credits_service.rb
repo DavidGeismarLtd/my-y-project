@@ -25,12 +25,12 @@ module Organizations
         remainder_to_expire = quantity - valid_credits.count
         valid_credits.each(&:expire!) if valid_credits.count.positive?
 
-        ForcedRevokationLink.create!(
+        ForcedrevocationLink.create!(
           subscription_id: subscription.id,
           organization_id:,
           product_id:,
-          required_revokation_count: remainder_to_expire,
-          forced_revokation_date:,
+          required_revocation_count: remainder_to_expire,
+          forced_revocation_date:,
           account:
         )
         # revoke_registrations!(remainder_to_expire)
@@ -39,7 +39,7 @@ module Organizations
 
     private
 
-    def forced_revokation_date
+    def forced_revocation_date
       ::Subscriptions::FetchExpirationDateService.call(account:, subscription:)
     end
 

@@ -1,5 +1,5 @@
 namespace :admin do
-  resources :forced_revokation_links
+  resources :forced_revocation_links
   post '/import-from-lms', to: 'application#import_from_lms', as: :import_from_lms
   # namespace :rise_up do
   #   resources :modules, except: [:create, :new, :destroy]

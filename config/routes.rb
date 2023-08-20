@@ -69,7 +69,7 @@ Rails.application.routes.draw do
   STATIC_PAGES_PATHS = %w[select-account thank-you contact terms maintenance privacy-policy]
 
   scope "(:locale)", locale: /#{Language::SUPPORTED.join('|')}/ do
-    resources :forced_revokation_links, only: %i[edit update]
+    resources :forced_revocation_links, only: %i[edit update]
     # static pages
     STATIC_PAGES_PATHS.each do |static_page_path|
         get "/#{static_page_path}", to: "static_pages##{static_page_path.gsub('-', '_')}", as: static_page_path.gsub('-', '_')

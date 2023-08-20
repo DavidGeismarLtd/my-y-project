@@ -1,6 +1,6 @@
 module Subscriptions
   module Organizations
-    class ExecuteAutoRevokationForOverduedLinkService < ApplicationService
+    class ExecuteAutoRevocationForOverduedLinkService < ApplicationService
       attr_accessor :link
 
       def initialize(link:)
@@ -9,10 +9,10 @@ module Subscriptions
       end
 
       def call
-        return unless link.forced_revokation_due?
+        return unless link.forced_revocation_due?
 
         revoke_registrations!
-        return unless link.reload.required_revokation_count == 0
+        return unless link.reload.required_revocation_count == 0
 
         link.update(status: :auto_forced_fullfilled)
         notify_organization_manager(link)
@@ -27,16 +27,16 @@ module Subscriptions
       end
 
       def notify_organization_manager(link)
-        # tells the organization manager that the revokation is done
+        # tells the organization manager that the revocation is done
         OrganizationMailer.with(
           organization: link.organization, revoked_registrations: registrations_to_revoke
-        ).notify_organization_manager_revokation_done.deliver_later
+        ).notify_organization_manager_revocation_done.deliver_later
       end
 
       def revoke_registration!(registration, link)
         ActiveRecord::Base.transaction do
-          registration.revoke_access!(forced_revokation_link: link, rationale: 'forced_revokation')
-          link.update(required_revokation_count: link.required_revokation_count - 1)
+          registration.revoke_access!(forced_revocation_link: link, rationale: 'forced_revocation')
+          link.update(required_revocation_count: link.required_revocation_count - 1)
         end
       end
 
@@ -44,7 +44,7 @@ module Subscriptions
         @registrations_to_revoke ||= Registration.where(
           product_id: link.product_id,
           organization_id: link.organization_id
-        ).access_status_granted.first(link.required_revokation_count)
+        ).access_status_granted.first(link.required_revocation_count)
       end
     end
   end

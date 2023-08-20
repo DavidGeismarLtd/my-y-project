@@ -22,18 +22,18 @@ RSpec.describe Organizations::ExpireOrganizationCreditsService, type: :service d
         expect(organization_credits.first(quantity).map(&:reload).map(&:status)).to all(eq('expired'))
       end
 
-      it 'does not create a ForcedRevokationLink' do
-        expect { service.call }.not_to change { ForcedRevokationLink.count }
+      it 'does not create a ForcedrevocationLink' do
+        expect { service.call }.not_to change { ForcedrevocationLink.count }
       end
     end
 
     context 'when valid credits are less than quantity' do
       let(:quantity) { 15 }
 
-      it 'expires the valid credits and creates a ForcedRevokationLink' do
-        expect { service.call }.to change { ForcedRevokationLink.count }.by(1)
+      it 'expires the valid credits and creates a ForcedrevocationLink' do
+        expect { service.call }.to change { ForcedrevocationLink.count }.by(1)
         expect(organization_credits.map(&:reload).map(&:status)).to all(eq('expired'))
-        expect(ForcedRevokationLink.last.required_revokation_count).to eq(quantity - organization_credits.count)
+        expect(ForcedrevocationLink.last.required_revocation_count).to eq(quantity - organization_credits.count)
       end
     end
   end

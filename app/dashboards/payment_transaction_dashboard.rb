@@ -26,6 +26,7 @@ class PaymentTransactionDashboard < Administrate::BaseDashboard
       prefix: -> { Utilities.shop_currency_symbol },
       decimals: 2
     ),
+    subscription: Field::HasOne,
     product_ids: Field::String,
     total_without_tax: Field::Number.with_options(
       prefix: -> { Utilities.shop_currency_symbol },
@@ -72,6 +73,7 @@ class PaymentTransactionDashboard < Administrate::BaseDashboard
     user
     organization
     invoice
+    subscription
     registrations
     total_with_tax
     total_without_tax

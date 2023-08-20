@@ -1,8 +1,8 @@
-# spec/factories/forced_revokation_links.rb
+# spec/factories/forced_revocation_links.rb
 FactoryBot.define do
-  factory :forced_revokation_link do
-    forced_revokation_date { Date.current + 30.days }
-    required_revokation_count { [1..10].sample }
+  factory :forced_revocation_link do
+    forced_revocation_date { Date.current + 30.days }
+    required_revocation_count { [1..10].sample }
     status { %w[unfullfilled fullfilled_by_manager auto_forced_fullfilled].sample }
     association :account
     organization { create(:organization, account:) }

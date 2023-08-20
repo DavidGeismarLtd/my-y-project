@@ -9,6 +9,7 @@ FactoryBot.define do
     send_customer_confirmation_email { false }
     rise_up_access_token_details { nil }
     subscription_grace_period_in_days { 15 }
+    revocation_notice_period_in_days { 10 }
 
     stripe_account do
       {

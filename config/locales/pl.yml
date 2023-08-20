@@ -1,7 +1,7 @@
 ---
 pl:
   flash:
-    forced_revokation_links:
+    forced_revocation_links:
       update:
         alert_empty: Nie wybrałeś żadnych rejestracji do anulowania
         alert_excess: Wybrałeś zbyt wiele rejestracji do anulowania
@@ -744,10 +744,10 @@ pl:
     programs: kursy
   mailers:
     organization:
-      notify_organization_manager_revokation_done:
+      notify_organization_manager_revocation_done:
         subject: Odwołaliśmy rejestracje powiązane z Twoją subskrypcją
         content_html: "Nie odwołałeś rejestracji powiązanych z subskrypcją %{subscription_name} na czas. Dlatego przeprowadziliśmy potrzebne dla Ciebie odwołania. Oto rejestracje, które zostały odwołane :"
-    forced_revokation_link_mailer:
+    forced_revocation_link_mailer:
       alert:
         subject: Proszę anulować rejestracje związane z Twoją subskrypcją.
         content_html: "W związku z modyfikacją Twojej subskrypcji %{subscription_title} (zmniejszenie liczby miejsc), teraz musisz anulować %{count} aktywne rejestracje. Proszę kliknąć w ten <a href=\"%{link}\">link</a>, aby anulować rejestracje"

@@ -22,7 +22,7 @@
 #   [--skip-policy]       # Skip policy generation
 #   [--skip-dashboard]    # Skip dashboard generation
 
-# ex rails generate model_policy_dashboard ForcedRevokationLink product:references organization:references expiration_datetime:datetime required_revokation_count:integer --skip-model --skip-policy --skip-dashboard
+# ex rails generate model_policy_dashboard ForcedrevocationLink product:references organization:references expiration_datetime:datetime required_revocation_count:integer --skip-model --skip-policy --skip-dashboard
 module Generators
   module ModelPolicyDashboard
     class ModelPolicyDashboardGenerator < Rails::Generators::NamedBase
@@ -68,7 +68,7 @@ module Generators
       end
 
       def generate_model
-        generate 'model', "#{name} product:references organization:references expiration_datetime:datetime required_revokation_count:integer"
+        generate 'model', "#{name} product:references organization:references expiration_datetime:datetime required_revocation_count:integer"
         rake 'db:migrate'
       end
 
