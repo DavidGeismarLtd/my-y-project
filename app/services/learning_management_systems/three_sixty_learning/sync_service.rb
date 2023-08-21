@@ -53,19 +53,17 @@ module LearningManagementSystems
           puts '----------------------------------finished destroying removed resources from LMS locally-------------------------------------------------------'
           remote_data.each do |lms_resource|
             puts "----------------------------------creating/updating #{lms_resource}-------------------------------------------------------"
-            Mobility.with_locale account.default_locale do
-              create_or_update_resource(lms_resource)
-            end
+            upsert_resource(lms_resource)
           end
         end
 
-        def create_or_update_resource(lms_resource)
+        def upsert_resource(lms_resource)
           resource_name
             .classify
             .constantize
             .upsert_from_360(
               lms_resource,
-              account.id
+              account
             )
         end
 

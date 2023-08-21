@@ -40,7 +40,7 @@ module Lms
       end
 
       class_methods do
-        def upsert_from_360(lms_session, account_id)
+        def upsert_from_360(lms_session, account)
           upsert(
             {
               start_date: lms_session.startDate,
@@ -50,9 +50,9 @@ module Lms
               lms_data: lms_session,
               program_id: ::ThreeSixtyLearning::Program.find_by(
                 lms_id: lms_session.programTemplate,
-                account_id:
+                account_id: account.id
               )&.id,
-              account_id:
+              account_id: account.id
             },
             unique_by: %i[lms_id account_id]
           )

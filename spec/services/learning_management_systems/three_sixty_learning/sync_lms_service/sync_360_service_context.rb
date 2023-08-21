@@ -5,7 +5,7 @@ RSpec.shared_context 'sync_360_shared', shared_context: :metadata do
     create(
       :account,
       :with_global_config,
-      :with_default_currency_eur, :with_default_language_fr,
+      :with_default_currency_eur, :with_default_language_fr, :with_en_language,
       :with_shop,
       lms_type: 'three_sixty_learning',
       subdomain: 'test-program'
@@ -20,14 +20,14 @@ RSpec.shared_context 'sync_360_shared', shared_context: :metadata do
         description: 'Un cours de parodonto',
         author: 'test_author@gmail.com',
         skills: %w[6047c9e69020ba729781ff77 6047c9e23b18f72fa3a71222
-                   6047c9748dc7dd38d09799f7],
+                   6047c9748dc7dd38d09799f7 6047c9748dc7dd38d09799f7],
         elements: [
           { 'type' => 'email', 'subject' => 'Email introductif' },
           { 'type' => 'classroom',
             'title' => 'Une classe sur le trading' },
           { 'type' => 'assessment',
             'title' => 'Les actions binaires' },
-          { '_id' => '604541c85bbec2473a962eeb', 'type' => 'course',
+          { '_id' => '603d7574f9b3a76aaf11f174', 'type' => 'course',
             'title' => "Convertir une variable d'un type à un autre" },
           { 'type' => 'classroom', 'title' => 'hello' },
           { '_id' => '604d26cadb61e238f542f2fa', 'type' => 'course',
@@ -72,7 +72,7 @@ RSpec.shared_context 'sync_360_shared', shared_context: :metadata do
         status: 'draft',
         coAuthors: [],
         courseDuration: 40,
-        description: '',
+        description: 'Some description',
         creationDate: '2021-03-01T23:15:00.000Z',
         modificationDate: '2021-03-01T23:15:45.117Z',
         translationsLangs: []

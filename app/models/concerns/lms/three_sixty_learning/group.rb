@@ -30,12 +30,12 @@ module Lms
           end
         end
 
-        def upsert_from_360(lms_group, account_id)
+        def upsert_from_360(lms_group, account)
           upsert(
             {
               lms_id: lms_group._id,
               lms_data: lms_group,
-              account_id:
+              account_id: account.id
             },
             unique_by: %i[lms_id account_id]
           )

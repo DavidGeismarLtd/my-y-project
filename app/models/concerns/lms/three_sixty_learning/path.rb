@@ -15,10 +15,10 @@ module Lms
       end
 
       class_methods do
-        def upsert_from_360(lms_learning_path, account_id)
+        def upsert_from_360(lms_learning_path, account)
           existing_learning_path = find_by(
             lms_id: lms_learning_path._id,
-            account_id:
+            account_id: account.id
           )
           if existing_learning_path
             existing_learning_path.assign_attributes(
@@ -27,10 +27,10 @@ module Lms
               default_lms_image: existing_learning_path.default_image_config
             )
             existing_learning_path.save(validate: false)
-            create_path_skills(existing_learning_path, account_id)
-            create_steps(existing_learning_path, account_id)
+            create_path_skills(existing_learning_path, account.id)
+            create_steps(existing_learning_path, account.id)
           else
-            create_from_360(lms_learning_path, account_id)
+            create_from_360(lms_learning_path, account.id)
           end
         end
 

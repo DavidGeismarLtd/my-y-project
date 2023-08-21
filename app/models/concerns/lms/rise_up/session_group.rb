@@ -28,16 +28,16 @@ module Lms
       end
 
       class_methods do
-        def upsert_from_rise_up(lms_session_group, account_id)
-          existing_session_group = find_or_initialize_by(lms_id: lms_session_group.id, account_id:)
+        def upsert_from_rise_up(lms_session_group, account)
+          existing_session_group = find_or_initialize_by(lms_id: lms_session_group.id, account_id: account.id)
           existing_session_group.lms_data = lms_session_group
           existing_session_group.available_seats_count = lms_session_group.seats
           existing_session_group.lms_name = lms_session_group.title
           existing_session_group.training = ::RiseUp::Training.find_by(lms_id: lms_session_group.idtraining.to_s,
-                                                                       account_id:)
+                                                                       account_id: account.id)
           existing_session_group.save!
 
-          upsert_sessions(lms_session_group.sessions, account_id, existing_session_group)
+          upsert_sessions(lms_session_group.sessions, account, existing_session_group)
 
           existing_session_group.update!(
             start_date: existing_session_group.sessions.minimum(:start_date),
@@ -45,12 +45,12 @@ module Lms
           )
         end
 
-        def upsert_sessions(sessions, account_id, existing_session_group)
+        def upsert_sessions(sessions, account, existing_session_group)
           sessions.each do |session|
-            ::RiseUp::Session.upsert_from_rise_up(::RiseUp::ApiResource::Session.new(session), account_id)
+            ::RiseUp::Session.upsert_from_rise_up(::RiseUp::ApiResource::Session.new(session), account)
             ::RiseUp::SessionsSessionGroup.create(
               session_group: existing_session_group,
-              session: ::RiseUp::Session.find_by(lms_id: session['id'].to_s, account_id:)
+              session: ::RiseUp::Session.find_by(lms_id: session['id'].to_s, account_id: account.id)
             )
           end
         end

@@ -7,6 +7,7 @@ RSpec.shared_context 'sync_rise_up_shared', shared_context: :metadata do
       :with_global_config,
       :with_default_language_fr,
       :with_default_currency_eur,
+      :with_en_language,
       :with_shop,
       lms_type: 'rise_up',
       subdomain: 'test-program'
@@ -67,7 +68,7 @@ RSpec.shared_context 'sync_rise_up_shared', shared_context: :metadata do
         position: 0,
         reference: nil,
         idtraining: 570_833,
-        description: nil,
+        description: 'some crazy description',
         eduduration: 3,
         creationdate: '2023-03-15 15:50:32',
         modificationdate: '2023-03-24 12:33:08'

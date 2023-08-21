@@ -7,12 +7,12 @@ module Lms
       extend ActiveSupport::Concern
 
       class_methods do
-        def upsert_from_rise_up(lms_group, account_id)
+        def upsert_from_rise_up(lms_group, account)
           upsert(
             {
               lms_id: lms_group.id,
               lms_data: lms_group,
-              account_id:
+              account_id: account.id
             },
             unique_by: %i[lms_id account_id]
           )

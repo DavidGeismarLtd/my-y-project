@@ -22,7 +22,7 @@ module Lms
       end
 
       class_methods do
-        def upsert_from_360(lms_path_session, account_id)
+        def upsert_from_360(lms_path_session, account)
           upsert(
             {
               start_date: lms_path_session.startDate,
@@ -31,9 +31,9 @@ module Lms
               lms_data: lms_path_session,
               path_id: ::ThreeSixtyLearning::Path.find_by(
                 lms_id: lms_path_session.pathId,
-                account_id:
+                account_id: account.id
               )&.id,
-              account_id:
+              account_id: account.id
             },
             unique_by: %i[lms_id account_id]
           )

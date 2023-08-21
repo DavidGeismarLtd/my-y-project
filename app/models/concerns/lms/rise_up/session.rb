@@ -18,7 +18,7 @@ module Lms
       end
 
       class_methods do
-        def upsert_from_rise_up(lms_session, account_id)
+        def upsert_from_rise_up(lms_session, account)
           upsert(
             {
               start_date: lms_session.startdate,
@@ -27,9 +27,9 @@ module Lms
               lms_data: lms_session,
               rise_up_training_id: ::RiseUp::Training.find_by(
                 lms_id: lms_session.idtraining.to_s,
-                account_id:
+                account_id: account.id
               ).id,
-              account_id:
+              account_id: account.id
             },
             unique_by: %i[lms_id account_id]
           )

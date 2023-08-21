@@ -18,12 +18,12 @@ module Lms
             .list_custom_fields
         end
 
-        def upsert_from_360(lms_custom_field, account_id)
+        def upsert_from_360(lms_custom_field, account)
           upsert(
             {
               lms_id: lms_custom_field._id,
               lms_data: lms_custom_field,
-              account_id:,
+              account_id: account.id,
               name: lms_custom_field.name
             },
             unique_by: %i[lms_id account_id]
