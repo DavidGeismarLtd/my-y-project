@@ -9,6 +9,7 @@
     <main>
       <div class="mx-auto max-w-7xl sm:px-6 lg:px-8">
         <%= form_with(model: @forced_revocation_link, local: true) do |form| %>
+          <%= form.hidden_field :id, value: @forced_revocation_link.id %>
           <% @potential_registrations_to_revoke.each do |potential_registration_to_revoke| %>
             <%= render potential_registration_to_revoke, show_learner: true, form: form %>
           <% end %>

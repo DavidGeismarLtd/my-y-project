@@ -2,6 +2,8 @@ en:
   flash:
     forced_revocation_links:
       update:
+        revocation_complete: Thank you, your revocations have been successfully processed, you don't have to do anything else.
+        revocation_incomplete: Thank you, your revocations have been successfully processed, but you still have %{count} revocations to make.
         alert_empty: You have not selected any registrations to revoke
         alert_excess: You have selected too many registrations to revoke
   languages:

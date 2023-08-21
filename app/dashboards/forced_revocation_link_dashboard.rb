@@ -69,6 +69,6 @@ class ForcedRevocationLinkDashboard < Administrate::BaseDashboard
   # across all pages of the admin dashboard.
   #
   # def display_resource(forced_revocation_link)
-  #   "ForcedrevocationLink ##{forced_revocation_link.id}"
+  #   "ForcedRevocationLink ##{forced_revocation_link.id}"
   # end
 end

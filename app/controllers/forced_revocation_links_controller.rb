@@ -11,7 +11,7 @@ class ForcedRevocationLinksController < ApplicationController
   end
 
   def update
-    @forced_revocation_link = ForcedRevocationLink.find(params[:id])
+    @forced_revocation_link = ForcedRevocationLink.find(forced_revocation_params[:id])
     authorize @forced_revocation_link
 
     if registration_ids_empty?
@@ -20,7 +20,13 @@ class ForcedRevocationLinksController < ApplicationController
       redirect_back_with_alert(I18n.t('flash.forced_revocation_links.update.alert_excess'))
     else
       process_revocation
-      flash[:notice] = I18n.t('flash.forced_revocation_links.update.notice')
+      if @forced_revocation_link.status == 'fullfilled_by_manager'
+        flash[:success] = I18n.t('flash.forced_revocation_links.update.revocation_complete')
+      else
+        flash[:notice] =
+          I18n.t('flash.forced_revocation_links.update.revocation_incomplete',
+                 count: @forced_revocation_link.reload.required_revocation_count)
+      end
       redirect_to organization_path(@forced_revocation_link.organization_id)
     end
   end
@@ -28,11 +34,11 @@ class ForcedRevocationLinksController < ApplicationController
   private
 
   def registration_ids_empty?
-    params[:registration_ids].blank?
+    registration_ids.blank?
   end
 
   def excess_registration_ids?
-    params[:registration_ids]&.count&.> @forced_revocation_link.required_revocation_count
+    registration_ids&.count&.> @forced_revocation_link.required_revocation_count
   end
 
   def process_revocation
@@ -49,8 +55,12 @@ class ForcedRevocationLinksController < ApplicationController
     )
   end
 
+  def forced_revocation_params
+    params.require(:forced_revocation_link).permit(:id, registrations: [])
+  end
+
   def registration_ids
-    params.require(:registration_ids)
+    forced_revocation_params[:registrations]
   end
 
   def redirect_back_with_alert(message)
@@ -59,9 +69,17 @@ class ForcedRevocationLinksController < ApplicationController
   end
 
   def revoke_registrations!
-    Registration.where(id: params[:registration_ids]).each do |registration|
-      registration.revoke_access!(forced_revocation_link: @forced_revocation_link, rationale: 'willfull_revocation')
-    end
+    registrations_to_revoke.find_each(&method(:revoke_registration))
+  end
+
+  def revoke_registration(registration)
+    registration.revoke_access!(
+      forced_revocation_link: @forced_revocation_link, rationale: 'willfull_revocation'
+    )
+  end
+
+  def registrations_to_revoke
+    @registrations_to_revoke ||= Registration.where(id: registration_ids)
   end
 
   def editable_fields_params

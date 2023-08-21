@@ -3,6 +3,8 @@ de:
   flash:
     forced_revocation_links:
       update:
+        revocation_complete: Danke, Ihre Widerrufe wurden erfolgreich verarbeitet, Sie müssen nichts weiter tun.
+        revocation_incomplete: Danke, Ihre Widerrufe wurden erfolgreich verarbeitet, aber Sie müssen noch %{count} Widerrufe vornehmen.
         alert_empty: Sie haben keine Anmeldungen zum Widerrufen ausgewählt
         alert_excess: Sie haben zu viele Anmeldungen zum Widerrufen ausgewählt
   languages:

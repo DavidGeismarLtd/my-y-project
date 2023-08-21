@@ -22,7 +22,7 @@
 #   [--skip-policy]       # Skip policy generation
 #   [--skip-dashboard]    # Skip dashboard generation
 
-# ex rails generate model_policy_dashboard ForcedrevocationLink product:references organization:references expiration_datetime:datetime required_revocation_count:integer --skip-model --skip-policy --skip-dashboard
+# ex rails generate model_policy_dashboard ForcedRevocationLink product:references organization:references expiration_datetime:datetime required_revocation_count:integer --skip-model --skip-policy --skip-dashboard
 module Generators
   module ModelPolicyDashboard
     class ModelPolicyDashboardGenerator < Rails::Generators::NamedBase

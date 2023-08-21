@@ -2,6 +2,8 @@ fr:
   flash:
     forced_revocation_links:
       update:
+        revocation_complete: Merci, vos révocations ont bien été prises en compte, vous n'avez plus rien à faire.
+        revocation_incomplete: Merci, vos révocations ont bien été prises en compte, mais il vous reste %{count} révocations à effectuer.
         alert_empty: Vous devez sélectionner au moins une inscription à révoquer
         alert_excess: Vous avez sélectionné trop d'inscriptions à révoquer
   languages:

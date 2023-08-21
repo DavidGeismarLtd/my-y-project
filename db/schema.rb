@@ -321,9 +321,9 @@ ActiveRecord::Schema[7.0].define(version: 2023_08_02_160120) do
     t.string "rise_up_partner_id"
     t.text "rise_up_sso_secret_ciphertext"
     t.boolean "activate_authors_module", default: false
+    t.boolean "enable_sign_ups", default: true
     t.integer "subscription_grace_period_in_days", default: 0
     t.integer "revocation_notice_period_in_days", default: 5
-    t.boolean "enable_sign_ups", default: true
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin

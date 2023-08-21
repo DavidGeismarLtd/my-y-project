@@ -3,6 +3,8 @@ pl:
   flash:
     forced_revocation_links:
       update:
+        revocation_complete: Dziękujemy, twoje cofnięcia zostały pomyślnie przetworzone, nie musisz nic więcej robić.
+        revocation_incomplete: Dziękujemy, twoje cofnięcia zostały pomyślnie przetworzone, ale musisz jeszcze dokonać %{count} cofnięć.
         alert_empty: Nie wybrałeś żadnych rejestracji do anulowania
         alert_excess: Wybrałeś zbyt wiele rejestracji do anulowania
   languages:

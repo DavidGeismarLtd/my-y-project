@@ -4,6 +4,8 @@ es:
   flash:
     forced_revocation_links:
       update:
+        revocation_complete: Gracias, tus revocaciones han sido procesadas con éxito, no tienes que hacer nada más.
+        revocation_incomplete: Gracias, tus revocaciones han sido procesadas con éxito, pero todavía tienes que hacer %{count} revocaciones.
         alert_empty: No has seleccionado ninguna inscripción para revocar
         alert_excess: Has seleccionado demasiadas inscripciones para revocar
   languages:
