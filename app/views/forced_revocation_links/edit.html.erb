@@ -11,7 +11,7 @@
         <%= form_with(model: @forced_revocation_link, local: true) do |form| %>
           <%= form.hidden_field :id, value: @forced_revocation_link.id %>
           <% @potential_registrations_to_revoke.each do |potential_registration_to_revoke| %>
-            <%= render potential_registration_to_revoke, show_learner: true, form: form %>
+            <%= render potential_registration_to_revoke, show_learner: true, form: form, with_stats: false %>
           <% end %>
           <div class="flex items-center justify-between">
             <div class="flex w-full justify-end">

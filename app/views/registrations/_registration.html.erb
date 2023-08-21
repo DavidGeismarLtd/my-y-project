@@ -1,6 +1,7 @@
 <% show_product = true if local_assigns[:show_product].nil? %>
 <% show_learner = false if local_assigns[:show_learner].nil? %>
-<%= form = nil if local_assigns[:form].nil? %>
+<% with_stats = true if local_assigns[:with_stats].nil? %>
+<% form = nil if local_assigns[:form].nil? %>
 
 <tr>
   <table class="min-w-full divide-y divide-gray-300 border-t">
@@ -16,7 +17,7 @@
           action: 'click->expand#expand click->remote-ui#fetchUI toggle_all@window->expand#toggle'
         }
       ) do %>
-      <tr class="cursor-pointer">
+      <tr class="<%= 'cursor-pointer' if with_stats %>">
         <% if form %>
           <td class="whitespace-nowrap px-5 py-4 text-sm font-medium text-gray-900">
             <%= form.check_box :registrations, { multiple: true, checked: false, value: registration.id }, registration.id, false %>
@@ -40,13 +41,13 @@
             <%= button_to I18n.t("views.registration.swap_button.#{registration.access_status}"), swap_registration_path(registration), class: "p-2 rounded-sm text-sm text-white #{registration.access_status_revoked? ? 'bg-green-500' : 'bg-red-500'}", method: :post %>
           </td>
         <% end %>
-        <% if registration.learning_item %>
+        <% if registration.learning_item && with_stats %>
           <td class='cursor-pointer text-right pr-4' colspan="2">
             <%= render('organizations/rows/sessionable/expand_sessions_caret') %>
           </td>
         <% end %>
       </tr>
-      <% if registration.learning_item %>
+      <% if registration.learning_item && with_stats%>
         <tr>
           <td colspan="3">
             <%= content_tag(

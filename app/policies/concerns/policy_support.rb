@@ -32,7 +32,10 @@ module PolicySupport
   end
 
   def user_owns_organization?
-    user.organization_owner? && (user.organization == record || user.organization == record)
+    return unless user.organization_owner?
+
+    target_organization_id = record.is_a?(Organization) ? record.id : record.organization_id
+    user.organization_id == target_organization_id
   end
 
   def enterprise_features?
