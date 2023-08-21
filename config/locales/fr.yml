@@ -1,4 +1,11 @@
 fr:
+  flash:
+    forced_revocation_links:
+      update:
+        revocation_complete: Merci, vos révocations ont bien été prises en compte, vous n'avez plus rien à faire.
+        revocation_incomplete: Merci, vos révocations ont bien été prises en compte, mais il vous reste %{count} révocations à effectuer.
+        alert_empty: Vous devez sélectionner au moins une inscription à révoquer
+        alert_excess: Vous avez sélectionné trop d'inscriptions à révoquer
   languages:
     fr: 'Français'
     en: 'Anglais'
@@ -224,6 +231,14 @@ fr:
         signed_up: Votre compte a bien été créé
         signed_up_but_unconfirmed: Un email de confirmation vous a été envoyé, merci de confirmer votre compte pour pouvoir vous connectez
   common: &commons
+    forced_revocation_link:
+      forced_revocation_date: Date finale avant révocation forcée
+      organization: Organisation
+      product: Produit
+      subscription: Abonnement
+      required_revocation_count: Nombre de révocations toujours requises
+      created_at: Créé le
+      updated_at: Mis à jour le
     organization_form:
       password: Mot de passe
       name: Nom de l'organisation
@@ -549,6 +564,7 @@ fr:
     learning_items_skill:
       skill: Nom
     subscription:
+      forced_revocation_link: Lien de révocation forcé
       canceled_at: Date d'annulation
       current_period_end: Fin de la période courante
       current_period_start: Début de la période courante
@@ -722,6 +738,9 @@ fr:
             email:
               not_found: n'existe pas
     models:
+      forced_revocation_link:
+        one: Lien de révocation forcé
+        other: Liens de révocation forcés
       category:
         one: Caégorie
         other: Catégories
@@ -933,6 +952,14 @@ fr:
   path:
     programs: formations
   mailers:
+    organization:
+      notify_organization_manager_revocation_done:
+        subject: Nous avons révoqué des inscriptions lié à votre abonnement
+        content_html: "Vous n'avez pas révoqué les inscriptions lié à l'abonnement %{subscription_name} à temps. Nous avons donc procéder au révocations nécéssaire pour vous. Voici les inscriptions ayant été révoqué :"
+    forced_revocation_link_mailer:
+      alert:
+        subject: Merci de révoquer des inscriptions liées à votre abonnement.
+        content_html: "Suite à la modification de votre abonnement %{subscription_title} (diminution du nombre de places), vous devez désormais révoquer %{count} inscriptions actives. Merci de suivre ce <a href=\"%{link}\">lien</a> pour révoquer les inscriptions"
     yunoo_name: L'équipe Yunoo
     products:
       alert_products_published_in_test_mode:
@@ -1029,6 +1056,10 @@ fr:
   callback_form_submission:
     success: 'Votre message a bien été envoyé à notre équipe, nous reviendrons vers vous rapidement'
   views:
+    forced_revocation_links:
+      edit:
+        title: Veuillez choisir %{required_revocation_count} inscriptions à révoquer
+        submit: Révoquer les inscriptions sélectionnées
     registration_details:
       no_data: Pas de données disponibles
       progress: Avancement

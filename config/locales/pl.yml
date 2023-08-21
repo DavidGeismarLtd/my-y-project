@@ -1,5 +1,12 @@
 ---
 pl:
+  flash:
+    forced_revocation_links:
+      update:
+        revocation_complete: Dziękujemy, twoje cofnięcia zostały pomyślnie przetworzone, nie musisz nic więcej robić.
+        revocation_incomplete: Dziękujemy, twoje cofnięcia zostały pomyślnie przetworzone, ale musisz jeszcze dokonać %{count} cofnięć.
+        alert_empty: Nie wybrałeś żadnych rejestracji do anulowania
+        alert_excess: Wybrałeś zbyt wiele rejestracji do anulowania
   languages:
     fr: 'Francuski'
     en: 'Angielski'
@@ -738,6 +745,14 @@ pl:
   path:
     programs: kursy
   mailers:
+    organization:
+      notify_organization_manager_revocation_done:
+        subject: Odwołaliśmy rejestracje powiązane z Twoją subskrypcją
+        content_html: "Nie odwołałeś rejestracji powiązanych z subskrypcją %{subscription_name} na czas. Dlatego przeprowadziliśmy potrzebne dla Ciebie odwołania. Oto rejestracje, które zostały odwołane :"
+    forced_revocation_link_mailer:
+      alert:
+        subject: Proszę anulować rejestracje związane z Twoją subskrypcją.
+        content_html: "W związku z modyfikacją Twojej subskrypcji %{subscription_title} (zmniejszenie liczby miejsc), teraz musisz anulować %{count} aktywne rejestracje. Proszę kliknąć w ten <a href=\"%{link}\">link</a>, aby anulować rejestracje"
     link: połączyć
     team_with_name: Zespół @%{account_name}.
     team: Zespół

@@ -221,7 +221,25 @@ module StripeWebhooks
         current_period_end: payload_object[:current_period_end] ? Time.at(payload_object[:current_period_end]) : nil,
         current_period_start: payload_object[:current_period_start] ? Time.at(payload_object[:current_period_start]) : nil
       )
+
+      # we are always in the context of an organization here because
+      # customer are not allowed to change quantity, they can only cancel
+      update_subscription_quantity(subscription) if subscription_quantity_changed?
       stripe_event.update(subscription_id: subscription.id)
+    end
+
+    def subscription_quantity_changed?
+      !quantity_update_value&.zero?
+    end
+
+    def update_subscription_quantity(subscription)
+      subscription_product_learning_items = JSON.parse(payload_object[:metadata][:products]).first.with_indifferent_access
+      Organizations::UpdateSubscriptionQuantityService.call(
+        subscription:,
+        quantity_update_value:,
+        locale: payload_object[:metadata][:user_locale],
+        product_id: subscription_product_learning_items[:product_id]
+      )
     end
 
     def account_id
@@ -240,8 +258,16 @@ module StripeWebhooks
       )
     end
 
+    def quantity_update_value
+      payload_object[:quantity] - previous_attributes[:quantity]
+    end
+
     def payload_object
       @payload_object ||= payload[:data][:object]
+    end
+
+    def previous_attributes
+      @previous_attributes ||= payload[:data][:previous_attributes]
     end
 
     def payload

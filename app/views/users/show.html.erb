@@ -54,7 +54,7 @@
               <%= I18n.t('views.users.show.courses') %>
             </dt>
             <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
-              <%= render 'registrations', registrations: @accessible_registrations%>
+              <%= render 'registrations', registrations: @accessible_registrations, with_stats: false %>
             </dd>
           </div>
         <% end %>

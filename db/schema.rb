@@ -23,7 +23,9 @@ ActiveRecord::Schema[7.0].define(version: 2023_08_02_160120) do
     t.datetime "updated_at", null: false
     t.bigint "account_id"
     t.string "rationale"
+    t.bigint "forced_revocation_link_id"
     t.index ["account_id"], name: "index_access_histories_on_account_id"
+    t.index ["forced_revocation_link_id"], name: "index_access_histories_on_forced_revocation_link_id"
     t.index ["registration_id"], name: "index_access_histories_on_registration_id"
     t.index ["stripe_event_id"], name: "index_access_histories_on_stripe_event_id"
   end
@@ -46,6 +48,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_08_02_160120) do
     t.boolean "auto_sync", default: false
     t.string "lms_type"
     t.datetime "last_lms_sync_date"
+    t.string "individual_stripe_customer_portal_configuration_id"
     t.index ["account_owner_id"], name: "index_accounts_on_account_owner_id"
     t.index ["subdomain", "domain"], name: "index_accounts_on_subdomain_and_domain", unique: true
   end
@@ -253,6 +256,22 @@ ActiveRecord::Schema[7.0].define(version: 2023_08_02_160120) do
     t.index ["page_id"], name: "index_editable_fields_on_page_id"
   end
 
+  create_table "forced_revocation_links", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "product_id", null: false
+    t.bigint "organization_id", null: false
+    t.bigint "subscription_id", null: false
+    t.date "forced_revocation_date"
+    t.integer "required_revocation_count"
+    t.string "status", default: "unfullfilled"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_forced_revocation_links_on_account_id"
+    t.index ["organization_id"], name: "index_forced_revocation_links_on_organization_id"
+    t.index ["product_id"], name: "index_forced_revocation_links_on_product_id"
+    t.index ["subscription_id"], name: "index_forced_revocation_links_on_subscription_id"
+  end
+
   create_table "frequently_asked_questions", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.datetime "created_at", null: false
@@ -303,6 +322,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_08_02_160120) do
     t.text "rise_up_sso_secret_ciphertext"
     t.boolean "activate_authors_module", default: false
     t.boolean "enable_sign_ups", default: true
+    t.integer "subscription_grace_period_in_days", default: 0
+    t.integer "revocation_notice_period_in_days", default: 5
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
@@ -1122,6 +1143,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_08_02_160120) do
   end
 
   add_foreign_key "access_histories", "accounts"
+  add_foreign_key "access_histories", "forced_revocation_links"
   add_foreign_key "access_histories", "registrations"
   add_foreign_key "access_histories", "stripe_events"
   add_foreign_key "accounts_currencies", "accounts"
@@ -1143,6 +1165,10 @@ ActiveRecord::Schema[7.0].define(version: 2023_08_02_160120) do
   add_foreign_key "categories_products", "products"
   add_foreign_key "editable_fields", "accounts"
   add_foreign_key "editable_fields", "pages"
+  add_foreign_key "forced_revocation_links", "accounts"
+  add_foreign_key "forced_revocation_links", "organizations"
+  add_foreign_key "forced_revocation_links", "products"
+  add_foreign_key "forced_revocation_links", "subscriptions"
   add_foreign_key "frequently_asked_questions", "accounts"
   add_foreign_key "frequently_asked_questions_products", "accounts"
   add_foreign_key "frequently_asked_questions_products", "frequently_asked_questions"

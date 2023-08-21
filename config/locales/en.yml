@@ -1,4 +1,11 @@
 en:
+  flash:
+    forced_revocation_links:
+      update:
+        revocation_complete: Thank you, your revocations have been successfully processed, you don't have to do anything else.
+        revocation_incomplete: Thank you, your revocations have been successfully processed, but you still have %{count} revocations to make.
+        alert_empty: You have not selected any registrations to revoke
+        alert_excess: You have selected too many registrations to revoke
   languages:
     fr: 'French'
     en: 'English'
@@ -797,6 +804,14 @@ en:
   path:
     programs: courses
   mailers:
+    organization:
+      notify_organization_manager_revocation_done:
+        subject: We have revoked registrations linked to your subscription
+        content_html: "You have not revoked the registrations linked to the subscription %{subscription_name} in time. We have therefore proceeded with the necessary revocations for you. Here are the registrations that have been revoked :"
+    forced_revocation_link_mailer:
+      alert:
+        subject: Please revoke registrations linked to your subscription.
+        content_html: "Following the modification of your subscription %{subscription_title} (reduction in the number of places), you must now revoke %{count} active registrations. Please follow this <a href=\"%{link}\">link</a> to revoke the registrations"
     yunoo_name: Team @Yunoo
     products:
       alert_products_published_in_test_mode:
@@ -867,6 +882,10 @@ en:
   callback_form_submission:
     success: Your message was successfully sent, we will come back to you shortly
   views:
+    forced_revocation_links:
+      edit:
+        title: Please choose %{required_revocation_count} registrations to revoke
+        submit: Revoke the required registrations
     authors:
       show:
         discover_trainings: Discover their trainings

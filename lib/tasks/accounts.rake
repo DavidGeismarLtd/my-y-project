@@ -13,6 +13,20 @@ namespace :accounts do
     end
   end
 
+  task :update_stripe_customer_portal => [:environment] do
+    include StripeSupport
+    Account.find_each do |account|
+      individual_customer_portal_config = Stripe::BillingPortal::Configuration.create(
+        INDIVIDUAL_STRIPE_CUSTOMER_PORTAL_CONFIGURATION,
+        stripe_headers(account: account)
+      )
+      account.update(
+        individual_stripe_customer_portal_configuration_id: individual_customer_portal_config.id
+      )
+    end
+  end
+
+
   desc 'resets all accounts last_lms_sync_date'
   task reset_last_lms_sync_date: :environment do
     Account.update_all(last_lms_sync_date: nil)

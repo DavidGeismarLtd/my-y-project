@@ -5,8 +5,8 @@ FactoryBot.define do
     user { create(:user, account:) }
     cancel_at { nil }
     canceled_at { nil }
-    current_period_end { nil }
-    current_period_start { nil }
+    current_period_end { Date.today + 10.days }
+    current_period_start { Date.today - 10.days }
     start_date { nil }
     status { 'active' }
     stripe_id { 'stripe_subscription_id' }

@@ -8,19 +8,21 @@
 #  created_at                :datetime         not null
 #  updated_at                :datetime         not null
 #  account_id                :bigint
-#  forced_revokation_link_id :bigint
+#  forced_revocation_link_id :bigint
 #  registration_id           :bigint           not null
 #  stripe_event_id           :bigint
 #
 # Indexes
 #
-#  index_access_histories_on_account_id       (account_id)
-#  index_access_histories_on_registration_id  (registration_id)
-#  index_access_histories_on_stripe_event_id  (stripe_event_id)
+#  index_access_histories_on_account_id                 (account_id)
+#  index_access_histories_on_forced_revocation_link_id  (forced_revocation_link_id)
+#  index_access_histories_on_registration_id            (registration_id)
+#  index_access_histories_on_stripe_event_id            (stripe_event_id)
 #
 # Foreign Keys
 #
 #  fk_rails_...  (account_id => accounts.id)
+#  fk_rails_...  (forced_revocation_link_id => forced_revocation_links.id)
 #  fk_rails_...  (registration_id => registrations.id)
 #  fk_rails_...  (stripe_event_id => stripe_events.id)
 #
@@ -28,11 +30,12 @@ class AccessHistory < ApplicationRecord
   include Tenantable
   belongs_to :registration
   belongs_to :stripe_event, optional: true
+  belongs_to :forced_revocation_link, optional: true
   # validate status values
   validates :status, presence: true, inclusion: { in: %w[granted revoked] }
   # validate rationale values
   validates :rationale, presence: true,
-                        inclusion: { in: %w[credit_expiration credit_swap item_purchased learner_assigned_by_organization subscription_paused subscription_canceled] }
+                        inclusion: { in: %w[credit_expiration credit_swap item_purchased learner_assigned_by_organization subscription_paused subscription_canceled willfull_revocation] }
   enum status: { granted: 'granted', revoked: 'revoked' }, _prefix: :status
   # others might include purchase_successfull, subscription_paused, subscription_resumed, subscription_canceled, subscription_expired
   enum rationale: {
@@ -41,6 +44,8 @@ class AccessHistory < ApplicationRecord
     item_purchased: 'item_purchased',
     learner_assigned_by_organization: 'learner_assigned_by_organization',
     subscription_paused: 'subscription_paused',
-    subscription_canceled: 'subscription_canceled'
+    subscription_canceled: 'subscription_canceled',
+    willfull_revocation: 'willfull_revocation',
+    forced_revocation: 'forced_revocation'
   }
 end

@@ -17,6 +17,7 @@
 #  maintenance_mode                           :boolean          default(FALSE)
 #  moodle_api_key_ciphertext                  :text
 #  moodle_lms_base_url                        :string
+#  revocation_notice_period_in_days           :integer          default(5)
 #  rise_up_access_token_details               :jsonb
 #  rise_up_base_url                           :string
 #  rise_up_private_api_key_ciphertext         :text
@@ -27,6 +28,7 @@
 #  stripe_account                             :jsonb            not null
 #  stripe_account_link                        :jsonb
 #  stripe_invoicing                           :boolean          default(FALSE)
+#  subscription_grace_period_in_days          :integer          default(0)
 #  support_email                              :string
 #  support_phone_number                       :string
 #  three_sixty_learning_api_key_ciphertext    :text

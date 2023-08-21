@@ -6,5 +6,17 @@ FactoryBot.define do
 
     status { 'granted' }
     rationale { 'credit_expiration' }
+
+    trait :granted do
+      status { 'granted' }
+    end
+
+    trait :revoked do
+      status { 'revoked' }
+    end
+
+    trait :credit_expiration do
+      rationale { 'credit_expiration' }
+    end
   end
 end

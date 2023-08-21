@@ -42,6 +42,7 @@ module Organizations
       )
     end
 
+    # we should pass subscription here
     def registration_params
       {
         account: collaborator.account,
@@ -51,11 +52,19 @@ module Organizations
         organization:
       }.merge(
         consideration_for_operation
-      )
+      ).merge(subscription_params)
+    end
+
+    def subscription_params
+      if consideration_for_operation[:organization_credit] && consideration_for_operation[:organization_credit].subscription
+        { subscription: consideration_for_operation[:organization_credit].subscription }
+      else
+        {}
+      end
     end
 
     def consideration_for_operation
-      FetchConsiderationForOperationService.call(
+      @consideration_for_operation ||= FetchConsiderationForOperationService.call(
         product:,
         organization:,
         learning_item:,

@@ -16,8 +16,17 @@ class CustomerPortalSessionsController < ApplicationController
   def stripe_billing_portals_params
     {
       customer: stripe_customer_id,
-      return_url: profile_url
-    }
+      return_url: profile_url,
+      locale: I18n.locale.to_s
+    }.merge(stripe_portal_configuration_params)
+  end
+
+  def stripe_portal_configuration_params
+    if current_user.customer?
+      return { configuration: current_tenant.individual_stripe_customer_portal_configuration_id }
+    end
+
+    {}
   end
 
   def stripe_customer_id
