@@ -30,7 +30,7 @@ module Organizations
 
     private
 
-    def create_revocation_link!
+    def create_revocation_link!(remainder_to_expire)
       ForcedRevocationLink.create!(
         subscription_id: subscription.id,
         organization_id:,

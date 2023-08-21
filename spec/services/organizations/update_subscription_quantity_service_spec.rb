@@ -3,10 +3,11 @@
 require 'rails_helper'
 
 RSpec.describe Organizations::UpdateSubscriptionQuantityService, type: :service do
-  let(:subscription) { create(:subscription) } # Assuming Subscription model exists and it has a user
-  let(:product) { create(:product) } # Assuming Product model
+  let(:account) { create(:account, :with_global_config, :with_default_currency_eur) }
+  let(:subscription) { create(:subscription, account:) }
+  let(:product) { create(:product, account:) }
   let(:quantity_update_value) { 5 }
-  let(:locale) { 'en' } # or any locale you want
+  let(:locale) { 'en' }
 
   let(:service) do
     described_class.new(

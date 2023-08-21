@@ -9,9 +9,9 @@ RSpec.describe(
 ) do
   let(:user) { create(:user, :collaborator, first_name: 'David', last_name: 'Geismar', account:) }
   let!(:organization_user) { create(:organizations_user, user:, organization:) }
-  let(:organization) { create(:organization, account:, management_mode: 'budget', allow_buy_budget: true) }
   before do
     # adding a collaborator to the organization
+    organization.update(management_mode: 'budget', allow_buy_budget: true)
     visit organization_path(organization)
   end
 

@@ -3,13 +3,13 @@
 require 'rails_helper'
 
 RSpec.describe Organizations::ExpireOrganizationCreditsService, type: :service do
-  let(:account) { create(:account) }
-  let(:organization) { create(:organization) }
-  let(:product) { create(:product) }
+  let(:account) { create(:account, :with_global_config, :with_default_currency_eur) }
+  let(:organization) { create(:organization, account:) }
+  let(:product) { create(:product, account:) }
   let(:subscription) { create(:subscription, account:) }
   let(:quantity) { 5 }
   let!(:organization_credits) do
-    create_list(:organization_credit, 10, status: :valid, organization:, product:)
+    create_list(:organization_credit, 10, status: :valid, organization:, product:, account:)
   end
   let(:service) do
     described_class.new(account:, organization_id: organization.id, product_id: product.id, subscription:, quantity:)

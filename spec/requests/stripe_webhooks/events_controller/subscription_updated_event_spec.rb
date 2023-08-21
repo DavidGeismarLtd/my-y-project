@@ -130,7 +130,7 @@ RSpec.describe StripeWebhooks::EventsController, type: :request do
             'application_fee_percent' => 10.0,
             'pending_invoice_item_interval' => nil,
             'next_pending_invoice_item_invoice' => nil },
-          'previous_attributes' => { 'status' => 'incomplete', 'default_payment_method' => nil } },
+          'previous_attributes' => { 'status' => 'incomplete', 'default_payment_method' => nil, 'quantity' => 2 } },
         'type' => 'customer.subscription.updated',
         'object' => 'event',
         'created' => 1_683_968_711,
@@ -155,6 +155,7 @@ RSpec.describe StripeWebhooks::EventsController, type: :request do
 
     before do
       allow(Stripe::ConstructEventService).to receive(:call).and_return(OpenStruct.new(subscription_updated_event))
+      allow(Organizations::UpdateSubscriptionQuantityService).to receive(:call).and_return(true)
     end
     it 'renders a 200' do
       post 'http://app.lvh.me:3000/stripe_webhooks/events', params: subscription_updated_event.to_json, headers: { 'Content-Type' => 'application/json' }

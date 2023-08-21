@@ -5,7 +5,11 @@ RSpec.describe StripeWebhooks::EventsController, type: :request do
     let(:subscription_deleted_event) do
       { 'id' => 'evt_1N7EQ9AR2BXLFdw0yv5Ued3J',
         'data' =>
-        { 'object' =>
+        {
+          'previous_attributes' => {
+            'quantity' => 1
+          },
+          'object' =>
           { 'id' => 'random_stripe_id',
             'plan' =>
             { 'id' => 'price_1N7EDLAR2BXLFdw0lBlw5qHR',
@@ -129,7 +133,8 @@ RSpec.describe StripeWebhooks::EventsController, type: :request do
             'default_payment_method' => 'pm_1N7EO0AR2BXLFdw0h6BFM6Ge',
             'application_fee_percent' => 10.0,
             'pending_invoice_item_interval' => nil,
-            'next_pending_invoice_item_invoice' => nil } },
+            'next_pending_invoice_item_invoice' => nil }
+        },
         'type' => 'customer.subscription.deleted',
         'object' => 'event',
         'created' => 1_683_968_841,
