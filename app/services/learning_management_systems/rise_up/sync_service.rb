@@ -46,7 +46,7 @@ module LearningManagementSystems
           case resource_name
           when 'rise_up/module'
             all_remote_data.map(
-              &method(:upsert_resource_in_default_account_locale)
+              &method(:upsert_resource)
             )
           else # puts '----------------------------------finished destroying removed resources from LMS locally-------------------------------------------------------'
             updated_since_last_sync_remote_data.map(
@@ -62,12 +62,6 @@ module LearningManagementSystems
           # sometimes this goes into an infinite loop
           # I dont know why...
           # synchronize!
-        end
-
-        def upsert_resource_in_default_account_locale(lms_resource)
-          Mobility.with_locale account.default_locale do
-            upsert_resource(lms_resource)
-          end
         end
 
         def updated_since_last_sync_remote_data
