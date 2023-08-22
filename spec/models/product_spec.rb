@@ -5,10 +5,10 @@
 #  id                               :bigint           not null, primary key
 #  acquisition_mode                 :string           default("payment")
 #  cpf_training_url                 :string
-#  default_price_with_tax_cents     :integer          default(0)
-#  default_price_without_tax_cents  :integer          default(0)
+#  default_price_with_tax_cents_cents     :integer          default(0)
+#  default_price_without_tax_cents_cents  :integer          default(0)
 #  display_image                    :boolean          default(TRUE)
-#  display_price_kind               :string           default("price_without_tax")
+#  display_price_kind               :string           default("price_without_tax_cents")
 #  duration_in_minutes              :integer          default(0)
 #  funding                          :string
 #  is_published                     :boolean          default(FALSE)
@@ -89,7 +89,18 @@ RSpec.describe Product, type: :model do
   end
 
   describe '#ordered_price_tiers' do
-    let(:product) { create(:product) }
+    let(:product) do
+      create(
+        :product,
+        account:,
+        price_tiers: [
+          build(:price_tier, min: 11, max: 20, price_without_tax_cents: 100, price_with_tax_cents: nil),
+          build(:price_tier, min: 1, max: 10, price_without_tax_cents: 120, price_with_tax_cents: nil),
+          build(:price_tier, min: 31, max: nil, price_without_tax_cents: 120, price_with_tax_cents: nil),
+          build(:price_tier, min: 21, max: 30, price_without_tax_cents: 120, price_with_tax_cents: nil)
+        ]
+      )
+    end
 
     it 'orders price tiers by min and max' do
       ordered_tiers = product.ordered_price_tiers
@@ -98,18 +109,27 @@ RSpec.describe Product, type: :model do
   end
 
   describe '#tier_for_quantity' do
-    let(:product) { create(:product, price_tiers_count: 3) }
-    let(:first_tier) { product.price_tiers.first }
-    let(:last_tier) { product.price_tiers.last }
+    let(:product) do
+      create(
+        :product,
+        account:,
+        price_tiers: [
+          build(:price_tier, min: 1, max: 10, price_without_tax_cents: 100, price_with_tax_cents: 120),
+          build(:price_tier, min: 11, max: 20, price_without_tax_cents: 100, price_with_tax_cents: 120)
+        ]
+      )
+    end
+    let(:first_tier) { product.ordered_price_tiers.first }
+    let(:last_tier) { product.ordered_price_tiers.last }
 
     it 'finds the correct tier for a given quantity' do
-      expect(product.tier_for_quantity(first_tier.min)).to eq(first_tier)
-      expect(product.tier_for_quantity(last_tier.max)).to eq(last_tier)
+      expect(product.tier_for_quantity(5)).to eq(first_tier)
+      expect(product.tier_for_quantity(11)).to eq(last_tier)
     end
 
     it 'returns nil if the quantity is outside the range of tiers' do
       expect(product.tier_for_quantity(0)).to be_nil
-      expect(product.tier_for_quantity(last_tier.max + 1)).to be_nil unless last_tier.max.nil?
+      expect(product.tier_for_quantity(21)).to be_nil
     end
   end
 

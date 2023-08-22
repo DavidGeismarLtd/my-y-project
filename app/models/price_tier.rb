@@ -9,7 +9,7 @@ class PriceTier
 
   ## validations ##
   validates :min, presence: true
-  validates :price_without_tax_cents, numericality: { greater_than: 50 }
+  validates :price_without_tax_cents, numericality: { greater_than: 50 }, allow_nil: true
   validates :price_with_tax_cents, numericality: { greater_than: 50 }, allow_nil: true
   validate :min_is_less_than_max
   ## methods ##
@@ -17,6 +17,8 @@ class PriceTier
   private
 
   def min_is_less_than_max
+    return if max.nil? && min.nil?
+
     return unless max && min > max
 
     errors.add(:min, 'must be less than max')

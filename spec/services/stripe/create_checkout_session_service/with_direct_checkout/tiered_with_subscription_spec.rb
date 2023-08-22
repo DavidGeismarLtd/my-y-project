@@ -13,6 +13,10 @@ RSpec.describe Stripe::CreateCheckoutSessionService do
     end
 
     it 'uses the right stripe price' do
+      expect(Stripe::Checkout::Session).to receive(:create) do |args|
+        expect(args[:line_items].first[:price]).to eq('price_1LXyZKKKjaxwtHS65iAm8zHx')
+      end
+      subject
     end
 
     it 'calls Stripe::Checkout::Session#create with subscription data' do

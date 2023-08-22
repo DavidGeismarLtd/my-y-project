@@ -48,6 +48,8 @@ module PriceTiersSupport
   end
 
   def price_tiers_in_different_ranges
+    return unless self[:price_tiers].present?
+
     sorted_tiers = ordered_price_tiers
 
     sorted_tiers.each_cons(2) do |first_tier, second_tier|

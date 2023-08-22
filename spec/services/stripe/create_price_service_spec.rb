@@ -26,6 +26,7 @@ RSpec.describe Stripe::CreatePriceService do
       allow(Stripe::Price).to receive(:create).and_return(
         OpenStruct.new(id: 'stripe_price_id')
       )
+      allow(Stripe::TieredPriceCreatorService).to receive(:call).and_return(true)
     end
 
     let(:subject) do
@@ -35,7 +36,16 @@ RSpec.describe Stripe::CreatePriceService do
     end
 
     context 'with  acquisition_mode tiered_with_subscription' do
+      let(:acquisition_mode) { 'tiered_with_subscription' }
+      let(:price_recurring_interval) { 'month' }
+      let(:default_price_without_tax_cents) { nil }
+      let(:default_price_with_tax_cents) { nil }
       it 'calls Stripe::TieredPriceCreatorService' do
+        subject
+        expect(Stripe::TieredPriceCreatorService).to have_received(:call).exactly(2).times.with(
+          product,
+          anything
+        )
       end
     end
 

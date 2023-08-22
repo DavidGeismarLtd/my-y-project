@@ -12,11 +12,16 @@ RSpec.describe FetchDisplayPriceService do
 
     context 'when product is in tiered mode' do
       before do
-        product.update_column(:acquisition_mode, 'tiered')
-        create(:price_tier, product:, min: 1, max: 5, price_without_tax_cents: 1000, price_with_tax_cents: 1000)
-        create(:price_tier, product:, min: 6, max: 10, price_without_tax_cents: 1900,
-                            price_with_tax_cents: 1900)
+        product.acquisition_mode = 'tiered'
+
+        product.price_tiers = [
+          build(:price_tier, min: 1, max: 5, price_without_tax_cents: 1000, price_with_tax_cents: 1000),
+          build(:price_tier, min: 6, max: 10, price_without_tax_cents: 1900,
+                             price_with_tax_cents: 1900)
+        ]
+        product.save(validate: false)
       end
+
       it 'should return the price of the right tier' do
         service = FetchDisplayPriceService.new(product, 'USD', 4)
         expect(service.call).to eq(1000)

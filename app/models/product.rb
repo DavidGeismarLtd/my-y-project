@@ -82,7 +82,8 @@ class Product < ApplicationRecord
 
   monetize :default_price_with_tax_cents, allow_nil: true
   monetize :default_price_without_tax_cents, allow_nil: true
-  validates :price_recurring_interval, presence: true, if: -> { acquisition_mode == 'subscription' }
+  validates :price_recurring_interval, presence: true, if: :subscription_pricing?
+  validate :at_least_one_tier, if: :tiered_pricing?
   validates :sessions_selection_mode,
             inclusion: { in: [nil, 'automatic_earliest_start_date_with_future_end_date',
                               'automatic_next_earliest_future_start_date', 'display_sessions_with_future_end_date', 'display_sessions_with_future_start_date', 'custom'] }
@@ -92,8 +93,8 @@ class Product < ApplicationRecord
                                                                          }
   validates_with RiseUp::SessionsSelectionModeValidator, if: -> { account.lms_type == 'rise_up' }
 
-  validates :default_price_with_tax, numericality: { greater_than_or_equal_to: 0 }, if: :purchasable?
-  validates :default_price_without_tax, numericality: { greater_than: 0 }, if: :purchasable?
+  validates :default_price_with_tax, numericality: { greater_than_or_equal_to: 0 }, if: :non_tiered_purchasable?
+  validates :default_price_without_tax, numericality: { greater_than: 0 }, if: :non_tiered_purchasable?
   validates_numericality_of :duration_in_minutes, greater_than_or_equal_to: 0,
                                                   alow_blank: true
 
@@ -276,6 +277,10 @@ class Product < ApplicationRecord
     %w[payment subscription tiered tiered_with_subscription].include?(acquisition_mode)
   end
 
+  def non_tiered_purchasable?
+    %w[payment subscription].include?(acquisition_mode)
+  end
+
   def session_selection_mode_applicable?
     case account&.lms_type
     when 'three_sixty_learning'
@@ -383,6 +388,12 @@ class Product < ApplicationRecord
   end
 
   private
+
+  def at_least_one_tier
+    return unless price_tiers.empty?
+
+    errors.add(:price_tiers, 'must have at least one tier')
+  end
 
   def reset_cache
     Rails.cache.delete_matched("*products/#{id}*")

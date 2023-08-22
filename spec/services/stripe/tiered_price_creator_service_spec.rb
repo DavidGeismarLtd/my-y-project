@@ -5,10 +5,22 @@ require 'rails_helper'
 RSpec.describe Stripe::TieredPriceCreatorService do
   describe '#call' do
     let(:account) { create(:account, :with_global_config, :with_default_currency_eur) }
-    let(:product) { create(:product, account:) }
-    let(:mode) { 'example_mode' }
+    let(:product) do
+      create(
+        :product,
+        account:,
+        stripe_test_product_id: 'test_product_id',
+        acquisition_mode: 'tiered_with_subscription',
+        price_recurring_interval: 'month',
+        price_tiers: [
+          build(:price_tier, min: 1, max: 10, price_without_tax_cents: 1000, price_with_tax_cents: 1200),
+          build(:price_tier, min: 11, max: nil, price_without_tax_cents: 900, price_with_tax_cents: 1080)
+        ]
+      )
+    end
+    let(:mode) { 'test' }
     let(:service) { described_class.new(product, mode) }
-    let(:stripe_price) { instance_double('Stripe::Price', id: 'stripe_price_id') }
+    let(:stripe_price) { OpenStruct.new(id: 'stripe_price_id') }
 
     before do
       allow(Stripe::Price).to receive(:create).and_return(stripe_price)
@@ -16,16 +28,16 @@ RSpec.describe Stripe::TieredPriceCreatorService do
     end
 
     it 'creates the stripe price tiers with the correct attributes' do
-      expected_tiers = product.ordered_price_tiers.each_with_object([]).with_index do |(tier, stripe_tiers), index|
-        max = index == product.price_tiers.length - 1 ? 'inf' : tier.max
-        stripe_tiers << { unit_amount: tier.price_without_tax_cents, up_to: max }
-      end
+      expected_tiers = [
+        { unit_amount: 1000, up_to: 10 },
+        { unit_amount: 900, up_to: 'inf' }
+      ]
 
       expected_attributes = {
-        currency: product.account.default_currency_code,
-        product: product.send("stripe_#{mode}_product_id"),
+        currency: 'EUR',
+        product: 'test_product_id',
         billing_scheme: 'tiered',
-        recurring: { interval: product.price_recurring_interval },
+        recurring: { interval: 'month' },
         tiers_mode: 'volume',
         tiers: expected_tiers,
         tax_behavior: 'exclusive'

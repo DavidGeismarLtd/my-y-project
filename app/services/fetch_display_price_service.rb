@@ -14,7 +14,7 @@ class FetchDisplayPriceService < ApplicationService
   end
 
   def call
-    if product.acquisition_mode_tiered?
+    if product.tiered_pricing?
       right_tier = product.tier_for_quantity(quantity)
       if product.display_price_kind == 'price_with_tax' && right_tier.price_with_tax_cents&.positive?
         return right_tier.price_with_tax_cents
