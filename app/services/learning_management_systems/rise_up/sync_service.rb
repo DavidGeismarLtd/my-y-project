@@ -50,10 +50,10 @@ module LearningManagementSystems
             )
           else # puts '----------------------------------finished destroying removed resources from LMS locally-------------------------------------------------------'
             updated_since_last_sync_remote_data.map(
-              &method(:upsert_resource_in_default_account_locale)
+              &method(:upsert_resource)
             )
             created_since_last_sync_remote_data.map(
-              &method(:upsert_resource_in_default_account_locale)
+              &method(:upsert_resource)
             )
           end
         rescue ::RiseUp::ExpiredTokenError => e
