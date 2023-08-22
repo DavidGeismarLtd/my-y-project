@@ -273,7 +273,7 @@ class Product < ApplicationRecord
   end
 
   def purchasable?
-    %w[payment subscription].include?(acquisition_mode)
+    %w[payment subscription tiered tiered_with_subscription].include?(acquisition_mode)
   end
 
   def session_selection_mode_applicable?

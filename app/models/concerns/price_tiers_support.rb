@@ -38,7 +38,6 @@ module PriceTiersSupport
     [
       PriceTier.new(
         parent: self,
-        currency: account.default_currency_code,
         min: 1,
         max: nil,
         price_without_tax_cents: nil,

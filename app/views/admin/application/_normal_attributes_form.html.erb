@@ -1,6 +1,6 @@
   <% normal_attributes.each do |attribute| -%>
-    <% if should_display_attribute?(attribute) %>
-      <div data-products-target="<%= attribute.name.camelize(:lower) %>" class="field-unit field-unit--<%= attribute.html_class %> field-unit--<%= requireness(attribute) %>">
+    <% if should_display_attribute?(attribute, f.object) %>
+      <div data-products-target="<%= attribute.name.camelize(:lower) %>" class="<%= 'hidden' if should_hide_attribute?(attribute, f.object) %> field-unit field-unit--<%= attribute.html_class %> field-unit--<%= requireness(attribute) %>">
         <%= render_field attribute, f: f %>
       </div>
     <% end %>

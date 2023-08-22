@@ -13,7 +13,7 @@
   <% end %>
   <dl>
     <% translatable_attributes.each do |attribute| %>
-      <% if should_display_attribute?(attribute) %>
+      <% if should_display_attribute?(attribute, page.resource) %>
         <dt class="attribute-label" id="<%= attribute.name %>">
           <%= t(
             "helpers.label.#{resource_name}.#{attribute.name}",

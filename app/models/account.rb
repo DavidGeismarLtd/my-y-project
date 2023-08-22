@@ -138,7 +138,11 @@ class Account < ApplicationRecord
   end
 
   def alternate_languages_codes
-    alternate_languages.pluck(:code).join(',')
+    alternate_languages.pluck(:code)
+  end
+
+  def present_alternate_languages_codes
+    alternate_languages_codes.join(',')
   end
 
   alias available_languages languages

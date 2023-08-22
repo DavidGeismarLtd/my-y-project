@@ -1,6 +1,4 @@
 <tr class="nested-form-wrapper" data-new-record="true">
-  <% currency_symbol = Money::Currency.new(ActsAsTenant.current_tenant.default_currency_code).symbol%>
-  <td><%= f.select :currency, ActsAsTenant.current_tenant.currency_codes %></td>
   <td> <%= f.number_field :min, min: 0, step: 1 %></td>
   <td> <%= f.number_field :max, min: 0, step: 1 %></td>
   <td><%= render "fields/price_currencies_field/input", g: f, attribute_name: :price_without_tax_cents %></td>
