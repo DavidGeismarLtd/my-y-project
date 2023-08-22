@@ -3,9 +3,10 @@
 # either price_without_tax or price_with_tax
 # returns a price_cents
 class FetchDisplayPriceService < ApplicationService
-  attr_accessor :product, :selected_currency_code, :default_currency_code
+  attr_accessor :product, :selected_currency_code, :default_currency_code, :quantity
 
-  def initialize(product, selected_currency_code)
+  def initialize(product, selected_currency_code, quantity = 1)
+    self.quantity = quantity
     self.product = product
     self.selected_currency_code = selected_currency_code
     self.default_currency_code = product.account.default_currency_code
@@ -13,11 +14,20 @@ class FetchDisplayPriceService < ApplicationService
   end
 
   def call
+    if product.acquisition_mode_tiered?
+      right_tier = product.tier_for_quantity(quantity)
+      if product.display_price_kind == 'price_with_tax' && right_tier.price_with_tax_cents&.positive?
+        return right_tier.price_with_tax_cents
+      end
+
+      return right_tier.price_without_tax_cents
+    end
+
     if selected_currency_code == default_currency_code
       product.default_display_price_cents
     elsif price_currency.price_without_tax_cents&.positive?
-      if product.display_price_kind == 'price_with_tax' && price_currency.price_without_tax_cents&.positive?
-        return price_currency.price_without_tax_cents.price_with_tax_cents
+      if product.display_price_kind == 'price_with_tax' && price_currency.price_with_tax_cents&.positive?
+        return price_currency.price_with_tax_cents
       end
 
       price_currency.price_without_tax_cents

@@ -104,7 +104,9 @@ module Stripe
     def stripe_checkout_session_params
       params = base_stripe_params
 
-      params.merge!(subscription_params) if acquisition_mode == 'subscription'
+      params.merge!(tiered_params) if products.first.acquisition_mode_tiered?
+
+      params.merge!(subscription_params) if %w[subscription tiered_with_subscription].include?(acquisition_mode)
 
       params.merge!(payment_params) if acquisition_mode == 'payment'
 
@@ -113,6 +115,41 @@ module Stripe
       params.merge!(stripe_customer_params)
 
       params
+    end
+
+    # def tiered_with_subscription_params
+
+    # end
+
+    def tiered_params
+      {
+        line_items: [
+          {
+            quantity: cart.first[:quantity],
+            price_data: {
+              currency: checkout_currency,
+              product: products.first.send("stripe_#{stripe_payment_mode}_product_id"),
+              unit_amount: unit_amount_based_on_volume,
+              tax_behavior: 'exclusive'
+            }
+          }
+        ]
+      }
+    end
+
+    def unit_amount_based_on_volume
+      # should fetch in the tiers based on the volume required
+      # and return the unit_amount
+      product = products.first
+      quantity = cart.first[:quantity].to_i
+      right_tier = product.tier_for_quantity(quantity)
+
+      raise "No unit_amount found for product #{product.id} and quantity #{quantity}" unless right_tier
+
+      right_tier.price_without_tax_cents
+
+      # if we reach this point it means we have a problem
+      # we should raise an error
     end
 
     def currency_params; end
@@ -193,7 +230,13 @@ module Stripe
 
     def acquisition_mode
       product_modes = products.pluck(:acquisition_mode)
-      @acquisition_mode ||= product_modes.include?('subscription') ? 'subscription' : 'payment'
+      @acquisition_mode ||= if product_modes.any? do |mode|
+                                 %w[subscription tiered_with_subscription].include?(mode)
+                               end
+                              'subscription'
+                            else
+                              'payment'
+                            end
     end
 
     def stripe_customer_params

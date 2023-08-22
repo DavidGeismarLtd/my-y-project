@@ -121,6 +121,10 @@ class Account < ApplicationRecord
     currencies.where.not(code: default_currency_code)
   end
 
+  def currencies_codes
+    currencies.pluck(:code)
+  end
+
   def alternate_currencies_codes
     alternate_currencies.pluck(:code)
   end

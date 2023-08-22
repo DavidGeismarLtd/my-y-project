@@ -37,26 +37,27 @@
       </div>
 
 
-
-      <div class="flex flex-col mt-5">
-        <div class="rounded-lg">
-          <div class="inline-block min-w-full align-middle">
-            <div class="relative mb-2">
-              <label class="relative flex px-3 gap-y-2">
-                <div class="flex items-center text-sm">
-                  <div class="min-w-0 flex-1 grid grid-cols-1">
-                    <p class="text-sm font-medium text-gray-800 truncate">
-                      <%= I18n.t("views.organizations.select_quantity.modal.total") %>
-                    </p>
+      <% unless product.acquisition_mode_tiered?%>
+        <div class="flex flex-col mt-5">
+          <div class="rounded-lg">
+            <div class="inline-block min-w-full align-middle">
+              <div class="relative mb-2">
+                <label class="relative flex px-3 gap-y-2">
+                  <div class="flex items-center text-sm">
+                    <div class="min-w-0 flex-1 grid grid-cols-1">
+                      <p class="text-sm font-medium text-gray-800 truncate">
+                        <%= I18n.t("views.organizations.select_quantity.modal.total") %>
+                      </p>
+                    </div>
                   </div>
-                </div>
-                <b class="flex items-center text-sm text-black ml-auto" data-select-quantity-target="total">
-                  <%= format_price(product, @local_price) %>
-                </b>
-              </label>
+                  <b class="flex items-center text-sm text-black ml-auto" data-select-quantity-target="total">
+                    <%= format_price(product, @local_price) %>
+                  </b>
+                </label>
+              </div>
             </div>
           </div>
         </div>
-      </div>
+      <% end %>
     </div>
   </div>

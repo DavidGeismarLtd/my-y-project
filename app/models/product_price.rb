@@ -13,6 +13,13 @@ class ProductPrice
   validate :currency_exists
 
   ## methods ##
+  def price_without_tax_cents
+    super.zero? ? nil : super
+  end
+
+  def price_with_tax_cents
+    super.zero? ? nil : super
+  end
 
   private
 

@@ -6,7 +6,7 @@ module ProductHelper
 
     humanized_price = Money.from_cents(price_cents, current_currency.code).format
 
-    return price_format_for_subscription(product, humanized_price) if product.acquisition_mode_subscription?
+    return price_format_for_subscription(product, humanized_price) if product.subscription_pricing?
 
     humanized_price
   end

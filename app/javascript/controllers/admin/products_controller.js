@@ -16,7 +16,10 @@ export default class extends Controller {
     "riseUpSessionGroups",
     "threeSixtyLearningSessions",
     "threeSixtyLearningPathSessions",
-    "learningItem"
+    "learningItem",
+    "priceTiers",
+    "priceCentsCurrencies",
+    "stripePaymentMode"
   ]
   static values = {
     lmsType: String,
@@ -162,14 +165,32 @@ export default class extends Controller {
     let value = this.checkoutTypeSelector.value
     if (value == 'payment'){
       console.log('value is payment')
-      this.showPaymentFields()
       this.hideSubscriptionFields()
+      this.hideTieredFields()
+      this.hideTieredWithSubscriptionFields()
+      this.showPaymentFields()
     } else if (value == 'subscription') {
       console.log('subscription')
+      this.hidePaymentFields()
+      this.hideTieredFields()
+      this.hideTieredWithSubscriptionFields()
       this.showSubscriptionFields()
     } else if (value == 'free') {
       console.log('free')
       this.hidePaymentFields()
+      this.hideSubscriptionFields()
+      this.hideTieredWithSubscriptionFields()
+      this.hideTieredFields()
+    } else if (value == 'tiered') {
+      this.hidePaymentFields()
+      this.hideSubscriptionFields()
+      this.hideTieredWithSubscriptionFields()
+      this.showTieredFields()
+    } else if (value == 'tiered_with_subscription') {
+      this.hidePaymentFields()
+      this.hideSubscriptionFields()
+      this.hideTieredFields()
+      this.showTieredWithSubscriptionFields()
     }
   }
 
@@ -231,20 +252,26 @@ export default class extends Controller {
     }
   }
 
+  tieredFields(){
+    return [this.priceTiersTarget, this.stripePaymentModeTarget]
+  }
+
+  tieredWithSubscriptionFields(){
+    return [this.priceTiersTarget, this.priceRecurringIntervalTarget, this.stripePaymentModeTarget]
+  }
+
   paymentFields(){
-    return [this.defaultPriceWithoutTaxCentsTarget, this.defaultPriceWithTaxCentsTarget, this.displayPriceKindTarget]
+    return [this.defaultPriceWithoutTaxCentsTarget, this.defaultPriceWithTaxCentsTarget, this.displayPriceKindTarget, this.priceCentsCurrenciesTarget, this.stripePaymentModeTarget]
   }
   subscriptionFields(){
-    return [this.priceRecurringIntervalTarget]
+    return [this.priceRecurringIntervalTarget, this.defaultPriceWithoutTaxCentsTarget, this.defaultPriceWithTaxCentsTarget, this.displayPriceKindTarget, this.priceCentsCurrenciesTarget, this.stripePaymentModeTarget]
   }
   showPaymentFields(){
     this.paymentFields().forEach(target => target.classList.remove('hidden'))
-    this.priceRecurringIntervalTarget.classList.add('hidden')
   }
 
   showSubscriptionFields(){
-    // concat payment fields and subscription fields
-    this.paymentFields().concat(this.subscriptionFields()).forEach(target => target.classList.remove('hidden'))
+    this.subscriptionFields().forEach(target => target.classList.remove('hidden'))
   }
 
   hidePaymentFields(){
@@ -253,6 +280,21 @@ export default class extends Controller {
 
   hideSubscriptionFields(){
     this.subscriptionFields().forEach(target => target.classList.add('hidden'))
+  }
+
+  hideTieredFields(){
+    this.tieredFields().forEach(target => target.classList.add('hidden'))
+  }
+  showTieredFields(){
+    this.tieredFields().forEach(target => target.classList.remove('hidden'))
+  }
+
+  hideTieredWithSubscriptionFields(){
+    this.tieredWithSubscriptionFields().forEach(target => target.classList.add('hidden'))
+  }
+
+  showTieredWithSubscriptionFields(){
+    this.tieredWithSubscriptionFields().forEach(target => target.classList.remove('hidden'))
   }
 
 }

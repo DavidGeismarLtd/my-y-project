@@ -125,6 +125,7 @@ class ProductDashboard < Administrate::BaseDashboard
     default_price_with_tax_cents: MoneyField.with_options(
       code: -> { ActsAsTenant.current_tenant.default_currency_code }
     ),
+    price_tiers: PriceTiersField,
     price_cents_currencies: PriceCurrenciesField.with_options(
       display_attribute_if: -> { ActsAsTenant.current_tenant.multicurrency? }
     ),
@@ -249,6 +250,7 @@ class ProductDashboard < Administrate::BaseDashboard
     default_price_without_tax_cents
     default_price_with_tax_cents
     price_cents_currencies
+    price_tiers
     display_price_kind
     publication_status
     ranking_percentage
@@ -275,6 +277,7 @@ class ProductDashboard < Administrate::BaseDashboard
     default_price_without_tax_cents
     default_price_with_tax_cents
     price_cents_currencies
+    price_tiers
     display_price_kind
     price_recurring_interval
     display_image
