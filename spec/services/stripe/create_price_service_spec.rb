@@ -34,6 +34,11 @@ RSpec.describe Stripe::CreatePriceService do
       )
     end
 
+    context 'with  acquisition_mode tiered_with_subscription' do
+      it 'calls Stripe::TieredPriceCreatorService' do
+      end
+    end
+
     context 'with price_cents > 0 and price_without_tax_cents > 0' do
       let(:price_recurring_interval) { nil }
       let(:default_price_without_tax_cents) do

@@ -87,6 +87,32 @@ RSpec.describe Product, type: :model do
       end
     end
   end
+
+  describe '#ordered_price_tiers' do
+    let(:product) { create(:product) }
+
+    it 'orders price tiers by min and max' do
+      ordered_tiers = product.ordered_price_tiers
+      expect(ordered_tiers).to eq(ordered_tiers.sort_by { |tier| [tier.min, tier.max || Float::INFINITY] })
+    end
+  end
+
+  describe '#tier_for_quantity' do
+    let(:product) { create(:product, price_tiers_count: 3) }
+    let(:first_tier) { product.price_tiers.first }
+    let(:last_tier) { product.price_tiers.last }
+
+    it 'finds the correct tier for a given quantity' do
+      expect(product.tier_for_quantity(first_tier.min)).to eq(first_tier)
+      expect(product.tier_for_quantity(last_tier.max)).to eq(last_tier)
+    end
+
+    it 'returns nil if the quantity is outside the range of tiers' do
+      expect(product.tier_for_quantity(0)).to be_nil
+      expect(product.tier_for_quantity(last_tier.max + 1)).to be_nil unless last_tier.max.nil?
+    end
+  end
+
   describe 'slug' do
     let(:product) do
       create(:product, account:)

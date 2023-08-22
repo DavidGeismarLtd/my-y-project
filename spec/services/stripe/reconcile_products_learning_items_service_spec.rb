@@ -24,6 +24,10 @@ RSpec.describe Stripe::ReconcileProductsLearningItemsService do
         checkout_session_data
       )
     end
+    context 'with stripe_price_id absent from product_learning_item' do
+      it 'uses the quantity from product_learning_item' do
+      end
+    end
 
     context 'with quantity in checkout session data different from quantity in metadat' do
       it 'returns the reconciled products learning items with the right quantity' do

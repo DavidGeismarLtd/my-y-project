@@ -74,6 +74,22 @@ FactoryBot.define do
       end
     end
 
+    trait :with_price_tiers do
+      transient do
+        price_tiers_count { 3 }
+        price_tier_range { 10 } # The range between min and max for each tier
+      end
+      after(:build) do |product, evaluator|
+        min_value = 1
+
+        evaluator.price_tiers_count.times do |i|
+          max_value = i == (evaluator.price_tiers_count - 1) ? nil : (min_value + evaluator.price_tier_range - 1)
+          create(:price_tier, min: min_value, max: max_value, product:)
+          min_value += evaluator.price_tier_range
+        end
+      end
+    end
+
     trait :published do
       after(:build) do |product, _evaluator|
         # if publication_status is given in the factory, use it
