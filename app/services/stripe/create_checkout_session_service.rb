@@ -104,8 +104,6 @@ module Stripe
     def stripe_checkout_session_params
       params = base_stripe_params
 
-      params.merge!(tiered_params) if products.first.acquisition_mode_tiered?
-
       params.merge!(subscription_params) if %w[subscription tiered_with_subscription].include?(acquisition_mode)
 
       params.merge!(payment_params) if acquisition_mode == 'payment'
@@ -135,37 +133,6 @@ module Stripe
           enabled: true
         }
       }
-    end
-
-    def tiered_params
-      {
-        line_items: [
-          {
-            quantity: cart.first[:quantity],
-            price_data: {
-              currency: checkout_currency,
-              product: products.first.send("stripe_#{stripe_payment_mode}_product_id"),
-              unit_amount: unit_amount_based_on_volume,
-              tax_behavior: 'exclusive'
-            }
-          }
-        ]
-      }
-    end
-
-    def unit_amount_based_on_volume
-      # should fetch in the tiers based on the volume required
-      # and return the unit_amount
-      product = products.first
-      quantity = cart.first[:quantity].to_i
-      right_tier = product.tier_for_quantity(quantity)
-
-      raise "No unit_amount found for product #{product.id} and quantity #{quantity}" unless right_tier
-
-      right_tier.price_without_tax_cents
-
-      # if we reach this point it means we have a problem
-      # we should raise an error
     end
 
     def currency_params; end
@@ -269,6 +236,26 @@ module Stripe
     end
 
     def build_stripe_item(item)
+      if item[:product].acquisition_mode_tiered?
+        build_stripe_tiered_item(item)
+      else
+        build_stripe_default_item(item)
+      end
+    end
+
+    def build_stripe_tiered_item(item)
+      {
+        quantity: item[:quantity],
+        price_data: {
+          currency: checkout_currency,
+          product: item[:product].send("stripe_#{stripe_payment_mode}_product_id"),
+          unit_amount: item[:product].tier_for_quantity(item[:quantity]).price_without_tax_cents,
+          tax_behavior: 'exclusive'
+        }
+      }
+    end
+
+    def build_stripe_default_item(item)
       {
         price: item[:product].send("stripe_#{stripe_payment_mode}_price_id"),
         quantity: item[:quantity],

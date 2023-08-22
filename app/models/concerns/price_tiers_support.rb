@@ -28,7 +28,7 @@ module PriceTiersSupport
 
   def tier_for_quantity(quantity)
     ordered_price_tiers.find do |tier|
-      quantity >= tier.min && (tier.max.nil? || quantity <= tier.max)
+      quantity.to_i >= tier.min && (tier.max.nil? || quantity.to_i <= tier.max)
     end
   end
 

@@ -26,6 +26,7 @@ class CartItem
       product_id:,
       learning_item_global_id:,
       quantity:,
+      unit_price:,
       total_without_tax_cents:,
       currency:
     }
@@ -35,8 +36,12 @@ class CartItem
   #   FetchDisplayPriceService.call(product, ActsAsTenant.current_tenant.default_currency).cents * quantity.to_i
   # end
 
+  def unit_price
+    @unit_price ||= FetchDisplayPriceService.call(product, currency, quantity)
+  end
+
   def total_without_tax_cents
-    FetchDisplayPriceService.call(product, currency) * quantity.to_i
+    unit_price * quantity.to_i
   end
 
   def quantity
