@@ -5,10 +5,10 @@
 #  id                               :bigint           not null, primary key
 #  acquisition_mode                 :string           default("payment")
 #  cpf_training_url                 :string
-#  default_price_with_tax_cents     :integer          default(0)
-#  default_price_without_tax_cents  :integer          default(0)
+#  default_price_with_tax_cents_cents     :integer          default(0)
+#  default_price_without_tax_cents_cents  :integer          default(0)
 #  display_image                    :boolean          default(TRUE)
-#  display_price_kind               :string           default("price_without_tax")
+#  display_price_kind               :string           default("price_without_tax_cents")
 #  duration_in_minutes              :integer          default(0)
 #  funding                          :string
 #  is_published                     :boolean          default(FALSE)
@@ -17,6 +17,7 @@
 #  order                            :integer
 #  price_cents_currencies           :jsonb
 #  price_recurring_interval         :string
+#  price_tiers                      :jsonb
 #  publication_status               :jsonb
 #  ranking_percentage               :integer
 #  sessions_selection_mode          :string
@@ -86,6 +87,52 @@ RSpec.describe Product, type: :model do
       end
     end
   end
+
+  describe '#ordered_price_tiers' do
+    let(:product) do
+      create(
+        :product,
+        account:,
+        price_tiers: [
+          build(:price_tier, min: 11, max: 20, price_without_tax_cents: 100, price_with_tax_cents: nil),
+          build(:price_tier, min: 1, max: 10, price_without_tax_cents: 120, price_with_tax_cents: nil),
+          build(:price_tier, min: 31, max: nil, price_without_tax_cents: 120, price_with_tax_cents: nil),
+          build(:price_tier, min: 21, max: 30, price_without_tax_cents: 120, price_with_tax_cents: nil)
+        ]
+      )
+    end
+
+    it 'orders price tiers by min and max' do
+      ordered_tiers = product.ordered_price_tiers
+      expect(ordered_tiers).to eq(ordered_tiers.sort_by { |tier| [tier.min, tier.max || Float::INFINITY] })
+    end
+  end
+
+  describe '#tier_for_quantity' do
+    let(:product) do
+      create(
+        :product,
+        account:,
+        price_tiers: [
+          build(:price_tier, min: 1, max: 10, price_without_tax_cents: 100, price_with_tax_cents: 120),
+          build(:price_tier, min: 11, max: 20, price_without_tax_cents: 100, price_with_tax_cents: 120)
+        ]
+      )
+    end
+    let(:first_tier) { product.ordered_price_tiers.first }
+    let(:last_tier) { product.ordered_price_tiers.last }
+
+    it 'finds the correct tier for a given quantity' do
+      expect(product.tier_for_quantity(5)).to eq(first_tier)
+      expect(product.tier_for_quantity(11)).to eq(last_tier)
+    end
+
+    it 'returns nil if the quantity is outside the range of tiers' do
+      expect(product.tier_for_quantity(0)).to be_nil
+      expect(product.tier_for_quantity(21)).to be_nil
+    end
+  end
+
   describe 'slug' do
     let(:product) do
       create(:product, account:)

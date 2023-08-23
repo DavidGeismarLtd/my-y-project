@@ -14,9 +14,13 @@ module Stripe
     end
 
     def call
-      MODES.each(
-        &method(:create_stripe_price)
-      )
+      MODES.each do |mode|
+        if product.acquisition_mode_tiered_with_subscription?
+          Stripe::TieredPriceCreatorService.call(product, mode)
+        else
+          create_stripe_price(mode)
+        end
+      end
     end
 
     protected

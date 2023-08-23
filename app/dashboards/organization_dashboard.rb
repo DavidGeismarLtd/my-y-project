@@ -29,16 +29,16 @@ class OrganizationDashboard < Administrate::BaseDashboard
     allow_buy_budget: Field::Boolean,
     enable_collaborator_upload: Field::Boolean,
     collaborators: Field::HasMany,
-    three_sixty_learning_group_items: Field::HasMany.with_options(display_attribute_if: lambda {
+    three_sixty_learning_group_items: Field::HasMany.with_options(display_attribute_if: lambda { |_resource|
                                                                                           ActsAsTenant.current_tenant.lms_type_three_sixty_learning?
                                                                                         }),
-    rise_up_group_items: Field::HasMany.with_options(display_attribute_if: lambda {
+    rise_up_group_items: Field::HasMany.with_options(display_attribute_if: lambda { |_resource|
                                                                              ActsAsTenant.current_tenant.lms_type_rise_up?
                                                                            }),
-    rise_up_groups: Field::HasMany.with_options(display_attribute_if: lambda {
+    rise_up_groups: Field::HasMany.with_options(display_attribute_if: lambda { |_resource|
                                                                         ActsAsTenant.current_tenant.lms_type_rise_up?
                                                                       }),
-    three_sixty_learning_groups: Field::HasMany.with_options(display_attribute_if: lambda {
+    three_sixty_learning_groups: Field::HasMany.with_options(display_attribute_if: lambda { |_resource|
                                                                                      ActsAsTenant.current_tenant.lms_type_three_sixty_learning?
                                                                                    }),
     payment_transactions: Field::HasMany,

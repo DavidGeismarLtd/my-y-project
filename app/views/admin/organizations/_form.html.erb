@@ -20,7 +20,7 @@
       </div>
     <% end %>
     <% page.attributes.each do |attribute| -%>
-      <% if should_display_attribute?(attribute) %>
+      <% if should_display_attribute?(attribute, page.resource) %>
         <div class="field-unit field-unit--<%= attribute.html_class %> field-unit--<%= requireness(attribute) %>">
           <%= render_field attribute, f: f %>
         </div>

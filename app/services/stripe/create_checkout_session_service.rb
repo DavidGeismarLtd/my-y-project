@@ -104,7 +104,7 @@ module Stripe
     def stripe_checkout_session_params
       params = base_stripe_params
 
-      params.merge!(subscription_params) if acquisition_mode == 'subscription'
+      params.merge!(subscription_params) if %w[subscription tiered_with_subscription].include?(acquisition_mode)
 
       params.merge!(payment_params) if acquisition_mode == 'payment'
 
@@ -113,25 +113,6 @@ module Stripe
       params.merge!(stripe_customer_params)
 
       params
-    end
-
-    def currency_params; end
-
-    def checkout_currency
-      products_include_requested_checkout_currency? ? currency : account.default_currency.code
-    end
-
-    def products_include_requested_checkout_currency?
-      return true if currency == account.default_currency.code
-
-      products.each do |product|
-        next if product.price_cents_currencies.find do |price_currency|
-                  price_currency.currency == currency
-                end.price_without_tax_cents&.positive?
-
-        return false
-      end
-      true
     end
 
     def base_stripe_params
@@ -152,6 +133,25 @@ module Stripe
           enabled: true
         }
       }
+    end
+
+    def currency_params; end
+
+    def checkout_currency
+      products_include_requested_checkout_currency? ? currency : account.default_currency.code
+    end
+
+    def products_include_requested_checkout_currency?
+      return true if currency == account.default_currency.code
+
+      products.each do |product|
+        next if product.price_cents_currencies.find do |price_currency|
+                  price_currency.currency == currency
+                end.price_without_tax_cents&.positive?
+
+        return false
+      end
+      true
     end
 
     def adjustable_quantity
@@ -193,7 +193,13 @@ module Stripe
 
     def acquisition_mode
       product_modes = products.pluck(:acquisition_mode)
-      @acquisition_mode ||= product_modes.include?('subscription') ? 'subscription' : 'payment'
+      @acquisition_mode ||= if product_modes.any? do |mode|
+                                 %w[subscription tiered_with_subscription].include?(mode)
+                               end
+                              'subscription'
+                            else
+                              'payment'
+                            end
     end
 
     def stripe_customer_params
@@ -230,6 +236,26 @@ module Stripe
     end
 
     def build_stripe_item(item)
+      if item[:product].acquisition_mode_tiered?
+        build_stripe_tiered_item(item)
+      else
+        build_stripe_default_item(item)
+      end
+    end
+
+    def build_stripe_tiered_item(item)
+      {
+        quantity: item[:quantity],
+        price_data: {
+          currency: checkout_currency,
+          product: item[:product].send("stripe_#{stripe_payment_mode}_product_id"),
+          unit_amount: item[:product].tier_for_quantity(item[:quantity]).price_without_tax_cents,
+          tax_behavior: 'exclusive'
+        }
+      }
+    end
+
+    def build_stripe_default_item(item)
       {
         price: item[:product].send("stripe_#{stripe_payment_mode}_price_id"),
         quantity: item[:quantity],

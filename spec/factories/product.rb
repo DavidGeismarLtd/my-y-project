@@ -17,6 +17,7 @@ FactoryBot.define do
     price_recurring_interval { 'month' }
     stripe_product_name { FFaker::Lorem.sentences(1).join }
     price_cents_currencies { [] }
+    price_tiers { [] }
 
     after(:build) do |product, _evaluator|
       product.publication_status = (product.publication_status || product.account.available_languages_codes.each_with_object({}) do |lang_code, hash|
@@ -70,6 +71,22 @@ FactoryBot.define do
                              else
                                "Headline #{lang_code}"
                              end
+        end
+      end
+    end
+
+    trait :with_price_tiers do
+      transient do
+        price_tiers_count { 3 }
+        price_tier_range { 10 } # The range between min and max for each tier
+      end
+      after(:build) do |_product, evaluator|
+        min_value = 1
+
+        evaluator.price_tiers_count.times do |i|
+          max_value = i == (evaluator.price_tiers_count - 1) ? nil : (min_value + evaluator.price_tier_range - 1)
+          build(:price_tier, min: min_value, max: max_value)
+          min_value += evaluator.price_tier_range
         end
       end
     end
@@ -138,12 +155,9 @@ FactoryBot.define do
 
     trait :with_price_cents_curencies_in_usd do
       price_cents_currencies do
-        {
-          'USD' => {
-            'price_without_tax_cents' => 1000,
-            'price_with_tax_cents' => 1200
-          }
-        }
+        [
+          build(:product_price, currency: 'USD', price_without_tax_cents: 1000, price_with_tax_cents: 1200)
+        ]
       end
     end
 

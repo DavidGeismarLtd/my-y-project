@@ -32,42 +32,42 @@ class ProductDashboard < Administrate::BaseDashboard
     rise_up_sessions: Field::HasMany.with_options(
       export: false,
       class_name: 'RiseUp::Session',
-      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_rise_up? }
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_rise_up? }
     ),
     rise_up_session_groups: Field::HasMany.with_options(
       export: false,
       class_name: 'RiseUp::SessionGroup',
-      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_rise_up? }
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_rise_up? }
     ),
     rise_up_groups: Field::HasMany.with_options(
       export: false,
       class_name: 'RiseUp::Group',
-      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_rise_up? }
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_rise_up? }
     ),
     rise_up_products_session_groups: Field::HasMany.with_options(
       export: false,
       class_name: 'RiseUp::SessionGroup',
-      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_rise_up? }
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_rise_up? }
     ),
     three_sixty_learning_groups: Field::HasMany.with_options(
       export: false,
       class_name: 'ThreeSixtyLearning::Group',
-      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
     ),
     three_sixty_learning_sessions: Field::HasMany.with_options(
       export: false,
       class_name: 'ThreeSixtyLearning::Session',
-      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
     ),
     three_sixty_learning_path_sessions: Field::HasMany.with_options(
       export: false,
       class_name: 'ThreeSixtyLearning::PathSession',
-      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
     ),
     products_three_sixty_learning_path_sessions: Field::HasMany.with_options(
       export: false,
       class_name: 'ThreeSixtyLearning::PathSession',
-      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
     ),
     products_skills: Field::HasMany.with_options(export: false),
     skills: Field::HasMany.with_options(export: false),
@@ -75,7 +75,7 @@ class ProductDashboard < Administrate::BaseDashboard
     open_for_registrations_session_presenter: Field::String.with_options(
       export: false,
       searchable: false,
-      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
     ),
     display_image: Field::Boolean,
     image_cover: Field::ActiveStorage.with_options(
@@ -120,18 +120,26 @@ class ProductDashboard < Administrate::BaseDashboard
     cpf_training_url: Field::String,
     testimonials: Field::HasMany.with_options(export: false),
     default_price_without_tax_cents: MoneyField.with_options(
-      code: -> { ActsAsTenant.current_tenant.default_currency_code }
+      code: -> { ActsAsTenant.current_tenant.default_currency_code },
+      hide_attribute_if: ->(product) { !(product.acquisition_mode_payment? || product.acquisition_mode_subscription?) }
     ),
     default_price_with_tax_cents: MoneyField.with_options(
-      code: -> { ActsAsTenant.current_tenant.default_currency_code }
+      code: -> { ActsAsTenant.current_tenant.default_currency_code },
+      hide_attribute_if: ->(product) { !(product.acquisition_mode_payment? || product.acquisition_mode_subscription?) }
+    ),
+    price_tiers: PriceTiersField.with_options(
+      hide_attribute_if: ->(product) { !product.tiered_pricing? }
     ),
     price_cents_currencies: PriceCurrenciesField.with_options(
-      display_attribute_if: -> { ActsAsTenant.current_tenant.multicurrency? }
+      display_attribute_if: ->(_product) { ActsAsTenant.current_tenant.multicurrency? },
+      hide_attribute_if: lambda { |product|
+                           !(product.acquisition_mode_payment? || product.acquisition_mode_subscription?)
+                         }
     ),
     publication_status: PublicationStatusField,
     sessions_selection_mode: ImprovedSelectField.with_options(
       collection: Product.present_sessions_selection_modes,
-      display_attribute_if: lambda {
+      display_attribute_if: lambda { |_resource|
                               ActsAsTenant.current_tenant.lms_type_three_sixty_learning? || ActsAsTenant.current_tenant.lms_type_rise_up?
                             },
       include_blank: I18n.t('activerecord.attributes.product.sessions_selection_modes.not_applicable')
@@ -171,10 +179,12 @@ class ProductDashboard < Administrate::BaseDashboard
     main_video: Field::Mobility::String,
     yunoo_title: Field::Mobility::String,
     price_recurring_interval: ImprovedSelectField.with_options(
-      collection: Product.present_price_recurring_intervals
+      collection: Product.present_price_recurring_intervals,
+      hide_attribute_if: ->(product) { !product.subscription_pricing? }
     ),
     stripe_payment_mode: ImprovedSelectField.with_options(
-      collection: Product.present_stripe_payment_modes
+      collection: Product.present_stripe_payment_modes,
+      hide_attribute_if: ->(product) { !product.purchasable? }
     ),
     order: Field::Number,
     duration_in_minutes: Field::Number,
@@ -249,6 +259,7 @@ class ProductDashboard < Administrate::BaseDashboard
     default_price_without_tax_cents
     default_price_with_tax_cents
     price_cents_currencies
+    price_tiers
     display_price_kind
     publication_status
     ranking_percentage
@@ -275,6 +286,7 @@ class ProductDashboard < Administrate::BaseDashboard
     default_price_without_tax_cents
     default_price_with_tax_cents
     price_cents_currencies
+    price_tiers
     display_price_kind
     price_recurring_interval
     display_image

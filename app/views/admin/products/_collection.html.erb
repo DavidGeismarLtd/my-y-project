@@ -62,7 +62,7 @@ to display a collection of resources in an HTML table.
           <% end %>
           >
         <% collection_presenter.attributes_for(resource).each do |attribute| %>
-          <% if should_display_attribute?(attribute) %>
+          <% if should_display_attribute?(attribute, resource) %>
             <td class="cell-data cell-data--<%= attribute.html_class %>">
               <% if show_action? :show, resource -%>
                 <a href="<%= polymorphic_path([namespace, resource]) -%>"

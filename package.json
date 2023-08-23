@@ -24,6 +24,7 @@
     "querystring": "^0.2.1",
     "stimulus": "^1.1.1",
     "stimulus-checkbox-select-all": "^5.1.0",
+    "stimulus-rails-nested-form": "^4.1.0",
     "stimulus-read-more": "^3.0.0",
     "stimulus-reveal-controller": "^4.0.0",
     "stimulus-validation": "^1.0.1-beta.3",

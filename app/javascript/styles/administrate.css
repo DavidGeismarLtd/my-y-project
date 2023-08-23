@@ -66,3 +66,7 @@ dl:after {
   background: #202026;
   color: #ffffff;
 }
+
+.hidden {
+  display: none !important;
+}

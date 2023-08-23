@@ -121,6 +121,10 @@ class Account < ApplicationRecord
     currencies.where.not(code: default_currency_code)
   end
 
+  def currencies_codes
+    currencies.pluck(:code)
+  end
+
   def alternate_currencies_codes
     alternate_currencies.pluck(:code)
   end
@@ -134,7 +138,11 @@ class Account < ApplicationRecord
   end
 
   def alternate_languages_codes
-    alternate_languages.pluck(:code).join(',')
+    alternate_languages.pluck(:code)
+  end
+
+  def present_alternate_languages_codes
+    alternate_languages_codes.join(',')
   end
 
   alias available_languages languages

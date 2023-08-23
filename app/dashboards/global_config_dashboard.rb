@@ -11,34 +11,34 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
     three_sixty_learning_api_key: Field::Password.with_options(
-      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
     ),
     three_sixty_learning_company_id: Field::Password.with_options(
-      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
     ),
     three_sixty_learning_sso_secret: Field::Password.with_options(
-      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
     ),
     three_sixty_learning_base_url: Field::String.with_options(
-      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
     ),
     moodle_api_key: Field::Password.with_options(
-      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_moodle? }
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_moodle? }
     ),
     rise_up_sso_secret: Field::Password.with_options(
-      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_rise_up? }
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_rise_up? }
     ),
     rise_up_private_api_key: Field::Password.with_options(
-      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_rise_up? }
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_rise_up? }
     ),
     rise_up_public_api_key: Field::Password.with_options(
-      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_rise_up? }
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_rise_up? }
     ),
     moodle_lms_base_url: Field::String.with_options(
-      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_moodle? }
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_moodle? }
     ),
     rise_up_partner_id: Field::String.with_options(
-      display_attribute_if: -> { ActsAsTenant.current_tenant.lms_type_rise_up? }
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_rise_up? }
     ),
     default_currency_code: Field::String,
     default_language_code: Field::String,
@@ -62,7 +62,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     show_filters_on_homepage: Field::Boolean,
     enable_search: Field::Boolean,
     enable_sign_ups: Field::Boolean.with_options(
-      display_attribute_if: -> { ActsAsTenant.current_tenant.has_enterprise_features }
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.has_enterprise_features }
     )
   }.freeze
 

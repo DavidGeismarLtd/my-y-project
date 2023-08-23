@@ -663,12 +663,21 @@ fr:
         subscription: Abonnement
         free: Gratuit
         training_request: Demande de formation
+        tiered: Par paliers
+        tiered_with_subscription: Par paliers avec abonnement
       publication_statuses:
         published: Publié
         draft: Brouillon
         upcoming: À venir
       fundings:
         cpf: CPF
+      price_tiers: Paliers de prix
+      price_tiers_attributes:
+        currency: Devise
+        min: Minimum
+        max: Maximum
+        price_without_tax_cents: Prix HT
+        price_with_tax_cents: Prix TTC 
     author:
       avatar: avatar
       first_name: Prénom

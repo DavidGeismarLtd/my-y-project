@@ -19,7 +19,7 @@ module Admin
     helper 'admin/navigation'
     helper 'admin/translations'
     helper 'language'
-    helper_method :should_display_attribute?, :translatable_attributes, :normal_attributes
+    helper_method :should_display_attribute?, :should_hide_attribute?, :translatable_attributes, :normal_attributes
 
     def scoped_resource
       resource_class.includes([:account])
@@ -52,9 +52,15 @@ module Admin
       redirect_to '/admin'
     end
 
+    def should_hide_attribute?(attribute, resource = nil)
+      return attribute.options[:hide_attribute_if].call(resource) if attribute.options[:hide_attribute_if]
+
+      false
+    end
+
     # whitelist approach
-    def should_display_attribute?(attribute)
-      return attribute.options[:display_attribute_if].call if attribute.options[:display_attribute_if]
+    def should_display_attribute?(attribute, resource = nil)
+      return attribute.options[:display_attribute_if].call(resource) if attribute.options[:display_attribute_if]
 
       true
     end

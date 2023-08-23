@@ -28,10 +28,14 @@ RSpec.shared_context 'stripe_create_checkout_session_service_context', shared_co
       learning_item: program
     )
   end
+
+  let(:quantity) { 1 }
+
   let(:cart) do
     [{
       learning_item_global_id: program.to_global_id.to_s,
-      product_id: product.id
+      product_id: product.id,
+      quantity:
     }]
   end
 
@@ -41,6 +45,7 @@ RSpec.shared_context 'stripe_create_checkout_session_service_context', shared_co
     [{
       learning_item_global_id: program.to_global_id.to_s,
       product_id: product.id,
+      quantity: 1,
       stripe_price_id: 'price_1LXyZKKKjaxwtHS65iAm8zHx'
     }]
   end

@@ -45,6 +45,7 @@ export default class extends Controller {
     const cartItemQuantity = cartItem.querySelector('[data-cart-item-target="quantity"]')
     cartItemQuantity.value = item['quantity']
     cartItem.querySelector('[data-cart-item-target="totalPrice"]').textContent = this.priceWithCurrencyInUnits(item['total_without_tax_cents'], currency);
+    cartItem.querySelector('[data-cart-item-target="unitPrice"]').textContent = this.priceWithCurrencyInUnits(item['unit_price'], currency);
   }
 
   priceWithCurrencyInUnits(total_cents, currency){
