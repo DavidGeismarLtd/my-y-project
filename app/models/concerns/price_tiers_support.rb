@@ -11,6 +11,11 @@ module PriceTiersSupport
     before_save do
       reset_stripe_prices if acquisition_mode_tiered?
     end
+
+    before_validation do
+      # this is most probably a bad solution but I dont know how to do it better
+      self.price_tiers = nil if untouched_default_price_tiers?
+    end
   end
 
   def reset_stripe_prices
@@ -33,6 +38,14 @@ module PriceTiersSupport
   end
 
   private
+
+  def untouched_default_price_tiers?
+    price_tiers.count == 1 &&
+      price_tiers.first.min == 1 &&
+      price_tiers.first.max.blank? &&
+      (price_tiers.first.price_without_tax_cents.blank? || price_tiers.first.price_without_tax_cents.zero?) &&
+      (price_tiers.first.price_with_tax_cents.blank? || price_tiers.first.price_with_tax_cents.zero?)
+  end
 
   def default_price_tiers
     [
