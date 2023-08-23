@@ -57,7 +57,7 @@ RSpec.describe ThreeSixtyLearning::Program, type: :model do
 
     before do
       allow(FastImage).to receive(:size).and_return([266, 56])
-      ThreeSixtyLearning::Program.upsert_from_360(lms_program, account.id)
+      ThreeSixtyLearning::Program.upsert_from_360(lms_program, account)
     end
 
     context('with existing program') do
