@@ -132,6 +132,10 @@ class PaymentTransaction < ApplicationRecord
     )
   end
 
+  def product_names
+    products.map(&:yunoo_title).join(', ')
+  end
+
   def product_ids
     return unless stripe_checkout_session['metadata']['product_ids'] || stripe_checkout_session['metadata']['products']
 

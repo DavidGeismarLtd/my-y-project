@@ -1,7 +1,7 @@
 if Rails.env.production? || Rails.env.staging? || Rails.env.preview?
   Sentry.init do |config|
     config.dsn = ENV['SENTRY_DSN']
-    
+    # this doesnt work and blocks the errors
     # config.before_send = lambda do |event, hint|
     #   event.user = { id: current_user.id } if current_user
     #   event

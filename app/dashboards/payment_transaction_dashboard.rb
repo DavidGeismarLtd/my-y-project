@@ -27,7 +27,8 @@ class PaymentTransactionDashboard < Administrate::BaseDashboard
       decimals: 2
     ),
     subscription: Field::HasOne,
-    product_ids: Field::String,
+    products: Field::HasMany.with_options(searchable: false),
+    product_ids: Field::String.with_options(searchable: false),
     total_without_tax: Field::Number.with_options(
       prefix: -> { Utilities.shop_currency_symbol },
       decimals: 2
@@ -41,9 +42,9 @@ class PaymentTransactionDashboard < Administrate::BaseDashboard
       prefix: -> { Utilities.shop_currency_symbol },
       decimals: 2
     ),
-    lms_learning_item_names: Field::String,
-    stripe_charge_ids: Field::String,
-    discount_coupons: Field::String,
+    lms_learning_item_names: Field::String.with_options(searchable: false),
+    stripe_charge_ids: Field::String.with_options(searchable: false),
+    discount_coupons: Field::String.with_options(searchable: false),
     invoice: Field::HasOne.with_options(export: false),
     created_at: Field::DateTime.with_options(transform_on_export: ->(field) { field.data.strftime('%d/%m/%Y') })
   }.freeze
@@ -63,7 +64,6 @@ class PaymentTransactionDashboard < Administrate::BaseDashboard
     total_tax
     total_discount
     created_at
-    product_ids
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
