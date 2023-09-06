@@ -142,6 +142,18 @@ class AccountCreationService < ApplicationService
     )
   end
 
+  def create_stripe_billing_portal_configuration
+    STRIPE_CUSTOMER_PORTAL_CONFIGURATIONS.each do |user_type, config|
+      customer_portal_config = Stripe::BillingPortal::Configuration.create(
+        config,
+        stripe_headers(account: @account)
+      )
+      @account.update(
+        "#{user_type}_stripe_customer_portal_configuration_id": customer_portal_config.id
+      )
+    end
+  end
+
   def add_enterprise_features
     enterprise_feature = AppOption.find_by_name('enterprise')
     @account.app_options_subscriptions.create(app_option: enterprise_feature)

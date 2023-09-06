@@ -1,6 +1,7 @@
 GIT
   remote: https://github.com/DavidGeismarLtd/learning_360.git
   revision: 54729ab1ca62007f58632818f6733f7f66cbe9ea
+  ref: 54729ab
   branch: master
   specs:
     learning_360 (0.1.0)
@@ -17,6 +18,7 @@ GIT
 GIT
   remote: https://github.com/DavidGeismarLtd/riseup.git
   revision: 0abefddf63a878cabee54eafc936d1884affdc99
+  ref: 0abefdd
   branch: master
   specs:
     rise_up (0.1.0)
