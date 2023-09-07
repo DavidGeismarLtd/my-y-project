@@ -7,12 +7,17 @@ module MaglevSiteSupport
     before_action :fetch_maglev_site_scoped_sections, if: :maglev_layout?
 
     helper_method :maglev_layout?
+    helper_method :within_maglev_engine?
   end
 
   private
 
   def maglev_layout?
     params[:maglev_layout] && current_tenant.maglev_site.present?
+  end
+
+  def within_maglev_engine?
+    controller_path.starts_with?('maglev/')
   end
 
   def fetch_maglev_dummy_page

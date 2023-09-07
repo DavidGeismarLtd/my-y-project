@@ -104,6 +104,8 @@ group :development do
   gem 'better_errors', '~> 2.9.1'
   gem 'binding_of_caller', "~> 1.0.0"
   gem 'rubocop', "~> 1.39.0"
+  # Use MaglevCLI to install Maglev PRO
+  gem 'maglevcms-cli', path: '../../Maglev/maglev-cli', group: :development
 end
 
 group :test do

@@ -24,8 +24,8 @@ import LazyLoad from "vanilla-lazyload";
 document.addEventListener("DOMContentLoaded", function (event) {
 
   history.scrollRestoration = 'manual'
-  // // lazyloading images
-  var lazyLoadInstance = new LazyLoad({});
+  // lazyloading images
+  window.lazyLoadInstance = new LazyLoad({});
   // editable images
   new ContentEditable('image').init();
   // editable content

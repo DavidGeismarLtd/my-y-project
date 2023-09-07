@@ -115,7 +115,7 @@ namespace :accounts do
       default_language_code: args[:default_language_code],
       default_currency_code: args[:default_currency_code],
       lms_type: args[:lms_type],
-      enterprise_features: args[:enterprise_features] == 'true'
+      enterprise_features: args[:enterprise_features] == 'true',
     )
   end
 
