@@ -9,7 +9,7 @@ module AccountDropdownHelper
       items << { name: I18n.t('menu.logout'), path: main_app.destroy_user_session_path, method: :delete }
     elsif current_tenant.enable_sign_ups
       items << { name: I18n.t('menu.login'), path: main_app.new_user_session_path }
-      items << { name: I18n.t('menu.sign_up'), path: (within_maglev_engine? ? main_app : self).sign_up_path }
+      items << { name: I18n.t('menu.sign_up'), path: sign_up_path }
     end
     items
   end
