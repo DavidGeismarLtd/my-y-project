@@ -5,6 +5,7 @@ name: "Classic"
 section_categories:
 - name: navbars
 - name: shop
+- name: footers
 
 description: "A theme based on the former Yunoo UI/UX"
 
