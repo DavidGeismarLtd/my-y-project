@@ -70,8 +70,8 @@ gem 'yt', '~> 0.32.0'
 
 
 
-# gem 'maglevcms', path: '../../Maglev/maglev-core', require: false
-gem 'maglevcms', '~> 1.2.2', require: false
+gem 'maglevcms', path: '../../Maglev/maglev-core', require: false
+# gem 'maglevcms', '~> 1.2.2', require: false
 # gem 'maglevcms-pro', path: '../../Maglev/maglev-pro', require: 'maglev/pro'
 gem 'maglevcms-pro', branch: 'master',
                      git: "https://#{ENV['GITHUB_TOKEN']}:x-oauth-basic@github.com/maglevhq/maglev-pro.git",

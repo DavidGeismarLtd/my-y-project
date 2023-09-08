@@ -2,7 +2,7 @@
 
 Maglev.configure do |config|
   # Title of the Editor window
-  config.title = 'Yuno - Page builder'
+  config.title = 'Yunoo Page builder'
 
   # Logo of the Editor (top left corner).
   # Put your custom logo in the app/assets/images folder of your Rails application.
@@ -10,7 +10,7 @@ Maglev.configure do |config|
 
   # Favicon (window tab)
   # Put your custom favicon in the app/assets/images folder of your Rails application.
-  # config.favicon = 'favicon.ico'
+  config.favicon = 'favicon.svg'
 
   # Primary color of the Editor
   # config.primary_color = '#7E6EDB'

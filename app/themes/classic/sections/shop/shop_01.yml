@@ -1,5 +1,5 @@
 # Name of the section displayed in the editor UI
-name: "List of products"
+name: "Featured products"
 
 # Category of the section in the editor UI (headers, features, testimonials, ...etc)
 category: shop

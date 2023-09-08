@@ -58,6 +58,16 @@ GIT
       liquid (~> 5.4)
       rails (>= 6.1.6)
 
+PATH
+  remote: ../../Maglev/maglev-core
+  specs:
+    maglevcms (1.2.2)
+      jbuilder (~> 2.11.2)
+      kaminari (~> 1.2.1)
+      maglev-injectable (~> 2.1.1)
+      rails (>= 6, <= 7.1)
+      vite_rails (>= 3, <= 4)
+
 GEM
   remote: https://rubygems.org/
   specs:
@@ -329,12 +339,6 @@ GEM
       crass (~> 1.0.2)
       nokogiri (>= 1.12.0)
     maglev-injectable (2.1.1)
-    maglevcms (1.2.2)
-      jbuilder (~> 2.11.2)
-      kaminari (~> 1.2.1)
-      maglev-injectable (~> 2.1.1)
-      rails (>= 6, <= 7.1)
-      vite_rails (>= 3, <= 4)
     mail (2.8.1)
       mini_mime (>= 0.1.1)
       net-imap
@@ -723,7 +727,7 @@ DEPENDENCIES
   letter_opener (~> 1.8.1)
   listen (~> 3.7.1)
   lockbox (~> 1.1.1)
-  maglevcms (~> 1.2.2)
+  maglevcms!
   maglevcms-cli!
   maglevcms-pro!
   miro

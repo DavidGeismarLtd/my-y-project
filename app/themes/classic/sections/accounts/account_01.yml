@@ -27,6 +27,10 @@ settings:
   nb_rows: 3
   default: "Title"
 
+- label: "Individual account"
+  id: individual_account_divider
+  type: divider
+
 - label: "Individual account title"
   id: individual_account_title
   type: text
@@ -40,6 +44,10 @@ settings:
   nb_rows: 5
   default: "Lorem ipsum..."
 
+- label: "Team account"
+  id: team_account_divider
+  type: divider
+
 - label: "Team account title"
   id: team_account_title
   type: text
@@ -52,6 +60,10 @@ settings:
   line_break: true
   nb_rows: 5
   default: "Lorem ipsum..."
+
+- label: "Existing account"
+  id: existing_account_divider
+  type: divider
 
 - label: "Existing account title"
   id: existing_account_title
