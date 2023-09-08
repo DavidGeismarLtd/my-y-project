@@ -70,9 +70,17 @@ gem 'yt', '~> 0.32.0'
 
 
 
-# gem 'maglevcms-cli', path: '../../Maglev/maglev-cli', group: :development
-gem 'maglevcms', path: '../../Maglev/maglev-core', require: false
-gem 'maglevcms-pro', path: '../../Maglev/maglev-pro', require: 'maglev/pro'
+# gem 'maglevcms', path: '../../Maglev/maglev-core', require: false
+gem 'maglevcms', '~> 1.2.2', require: false
+# gem 'maglevcms-pro', path: '../../Maglev/maglev-pro', require: 'maglev/pro'
+gem 'maglevcms-pro', branch: 'master',
+                     git: "https://#{ENV['GITHUB_TOKEN']}:x-oauth-basic@github.com/maglevhq/maglev-pro.git",
+                     require: 'maglev/pro'
+ # gem 'maglevcms-cli', path: '../../Maglev/maglev-cli', group: :development
+gem 'maglevcms-cli', branch: 'master',
+                     git: "https://#{ENV['GITHUB_TOKEN']}:x-oauth-basic@github.com/maglevhq/maglev-cli.git",
+                     require: 'maglev/pro',
+                     group: :development
 
 group :review do
   gem 'platform-api'
@@ -105,7 +113,6 @@ group :development do
   gem 'binding_of_caller', "~> 1.0.0"
   gem 'rubocop', "~> 1.39.0"
   # Use MaglevCLI to install Maglev PRO
-  gem 'maglevcms-cli', path: '../../Maglev/maglev-cli', group: :development
 end
 
 group :test do
