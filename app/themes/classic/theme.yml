@@ -7,6 +7,7 @@ section_categories:
 - name: shop
 - name: contacts
 - name: accounts
+- name: contents
 - name: footers
 
 description: "A theme based on the former Yunoo UI/UX"
@@ -92,6 +93,38 @@ presets:
           team_account_body: "{{ 'maglev.pages.select_account.sections.account_01.team_account_body' | t }}"
           existing_account_title: "{{ 'maglev.pages.select_account.sections.account_01.existing_account_title' | t }}"
           existing_account_body: "{{ 'maglev.pages.select_account.sections.account_01.existing_account_body' | t }}"
+        blocks: []
+      - type: 'footer_01'
+        settings: *shared_footer_settings
+        blocks: []
+
+    # === Privacy policy page ===
+    - title: "{{ 'maglev.pages.privacy_policy.title' | t }}"
+      path: 'privacy-policy'
+      sections:
+      - type: 'navbar_01'
+        settings: *shared_navbar_settings
+        blocks: []
+      - type: 'text_01'
+        settings:
+          title: "{{ 'maglev.pages.privacy_policy.sections.text_01.title' | t }}"
+          body: "{{ 'maglev.pages.privacy_policy.sections.text_01.body' | t }}"
+        blocks: []
+      - type: 'footer_01'
+        settings: *shared_footer_settings
+        blocks: []
+
+    # === Terms page ===
+    - title: "{{ 'maglev.pages.terms.title' | t }}"
+      path: 'terms'
+      sections:
+      - type: 'navbar_01'
+        settings: *shared_navbar_settings
+        blocks: []
+      - type: 'text_01'
+        settings:
+          title: "{{ 'maglev.pages.terms.sections.text_01.title' | t }}"
+          body: "{{ 'maglev.pages.terms.sections.text_01.body' | t }}"
         blocks: []
       - type: 'footer_01'
         settings: *shared_footer_settings

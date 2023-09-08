@@ -12,8 +12,12 @@ module MaglevSiteSupport
 
   private
 
+  def maglev_site_enabled?
+    current_tenant.maglev_site.present?
+  end
+
   def maglev_layout?
-    params[:maglev_layout] && current_tenant.maglev_site.present?
+    params[:maglev_layout] && maglev_site_enabled?
   end
 
   def within_maglev_engine?

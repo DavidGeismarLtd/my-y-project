@@ -15,7 +15,7 @@
         <% elsif maglev_section.settings.logo.present? %>
           <%= maglev_section.setting_tag :logo, class: 'h-12 xl:hidden' %>
         <% else %>
-          <%= cl_image_tag 'logo_yunoo_orange_kkpo8a', raw_transformation: 'h_46', class: 'hidden xl:block', style: 'height: 46px' %>
+          <%= cl_image_tag 'logo_yunoo_orange_kkpo8a', raw_transformation: 'h_46', class: 'xl:hidden', style: 'height: 46px' %>
         <% end %>
       </div>
     <% end %>

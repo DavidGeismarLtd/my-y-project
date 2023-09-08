@@ -34,9 +34,28 @@ class StaticPagesController < ApplicationController
 
   def platform_terms; end
 
-  def select_account; end
+  def select_account
+    render_maglev_page('select-account') if maglev_site_enabled?
+  end
+
+  def contact
+    render_maglev_page('contact') if maglev_site_enabled?
+  end
+
+  def privacy_policy
+    render_maglev_page('privacy-policy') if maglev_site_enabled?
+  end
+
+  def terms
+    render_maglev_page('terms') if maglev_site_enabled?
+  end
 
   private
+
+  def render_maglev_page(path)
+    request.params[:path] = path
+    Maglev::PagePreviewController.dispatch(:index, request, response)
+  end
 
   def editables
     @editables ||=

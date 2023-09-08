@@ -24,6 +24,7 @@ settings:
 - label: "Title"
   id: title
   type: text
+  nb_rows: 3
   default: "Title"
 
 - label: "Individual account title"

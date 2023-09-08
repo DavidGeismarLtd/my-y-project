@@ -1654,7 +1654,7 @@ fr:
   maglev:
     pages:
       index: 
-        title: "Un SEO title personnalisé pour la page d'index"
+        title: "Accueil"
         sections:
           shop_01:
             title: "L'académie du Cloud"
@@ -1679,3 +1679,15 @@ fr:
             team_account_body: ""
             existing_account_title: "Vous avez déjà un compte ? Se connecter"
             existing_account_body: ""
+      terms:
+        title: "Conditions Générales"
+        sections:
+          text_01:
+            title: "Conditions Générales"
+            body: "Lorem ipsum..."
+      privacy_policy:
+        title: "Politique de confidentialité"
+        sections:
+          text_01:
+            title: "Politique de confidentialité"
+            body: "Lorem ipsum..."
