@@ -1650,3 +1650,14 @@ fr:
     personnalization: Les cookies de personnalisation
     advertising: Les cookies de publicitaire
     save: Enregistrer
+
+  maglev:
+    pages:
+      index: 
+        title: "Un SEO title personnalisé pour la page d'index"
+      sections:
+        shop_01:
+          title: "L'académie du Cloud"
+          subtitle: "Nous vous formons au cloud computing depuis 30 ans !"
+        footer_01:
+          catch_phrase: "Préparer les employés aux changements de carrière grâce à la requalification"

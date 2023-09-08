@@ -1,4 +1,4 @@
-<%= form_with local: true, model: ticket, class: "mt-6 grid grid-cols-1 gap-y-6 lg:grid-cols-2 lg:gap-x-8" do |f| %>
+<%= form_with local: true, model: ticket, url: main_app.tickets_path, class: "mt-6 grid grid-cols-1 gap-y-6 lg:grid-cols-2 lg:gap-x-8" do |f| %>
     <div>
       <%= f.label :last_name, class: "block text-sm font-medium text-gray-900" %>
       <div class="mt-1">
@@ -49,7 +49,7 @@
       <div class="mt-1">
         <%= f.text_area :message, rows: 7, required: true, class: "py-3 px-4 block w-full shadow-sm text-gray-900 focus:ring-indigo-500 focus:border-indigo-500 border border-gray-300 border-solid border-2 rounded-md"%>
       </div>
-      <div class='w-full text-black text-xs p-1'><%= raw I18n.t('views.callback_modal.form.info', privacy_policy_url: privacy_policy_url, account_name: current_tenant.human_name) %></div>
+      <div class='w-full text-black text-xs p-1'><%= raw I18n.t('views.callback_modal.form.info', privacy_policy_url: main_app.privacy_policy_url, account_name: current_tenant.human_name) %></div>
     </div>
 
     <div class="lg:col-span-2 lg:flex lg:justify-end">

@@ -68,6 +68,7 @@ sample:
   settings:
     title: "List of products"
     subtitle: "Each season, we collaborate with world-class designers to create a collection inspired by the natural world."
+    display_filters: false
   blocks: 
   - type: list_item
     settings:
