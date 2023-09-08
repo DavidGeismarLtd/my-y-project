@@ -6,6 +6,7 @@ section_categories:
 - name: navbars
 - name: shop
 - name: contacts
+- name: accounts
 - name: footers
 
 description: "A theme based on the former Yunoo UI/UX"
@@ -65,8 +66,34 @@ presets:
       - type: 'navbar_01'
         settings: *shared_navbar_settings
         blocks: []
+      - type: 'contact_01'
+        settings:
+          title: "{{ 'maglev.pages.contact.sections.contact_01.title' | t }}"
+          body: "{{ 'maglev.pages.contact.sections.contact_01.body' | t }}"
+          form_title: "{{ 'maglev.pages.contact.sections.contact_01.form_title' | t }}"
+        blocks: []
       - type: 'footer_01'
         settings: *shared_footer_settings
         blocks: []
 
+    # === Select account page ===
+    - title: "{{ 'maglev.pages.select_account.title' | t }}"
+      path: 'select-account'
+      sections:
+      - type: 'navbar_01'
+        settings: *shared_navbar_settings
+        blocks: []
+      - type: 'account_01'
+        settings:
+          title: "{{ 'maglev.pages.select_account.sections.account_01.title' | t }}"
+          individual_account_title: "{{ 'maglev.pages.select_account.sections.account_01.individual_account_title' | t }}"
+          individual_account_body: "{{ 'maglev.pages.select_account.sections.account_01.individual_account_body' | t }}"
+          team_account_title: "{{ 'maglev.pages.select_account.sections.account_01.team_account_title' | t }}"
+          team_account_body: "{{ 'maglev.pages.select_account.sections.account_01.team_account_body' | t }}"
+          existing_account_title: "{{ 'maglev.pages.select_account.sections.account_01.existing_account_title' | t }}"
+          existing_account_body: "{{ 'maglev.pages.select_account.sections.account_01.existing_account_body' | t }}"
+        blocks: []
+      - type: 'footer_01'
+        settings: *shared_footer_settings
+        blocks: []
       

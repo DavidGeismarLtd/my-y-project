@@ -61,12 +61,10 @@ blocks: []
 # In order to get a section with "meaning" content for the editors, 
 # you can set the default content of a new instance of this section.
 # (it's also be useful when taking a screenshot of the section).
-# sample:
-#   settings:
-#     title: My awesome title
-#     image: "/themes/image-placeholder.jpg"
-#   blocks: 
-#   - type: list_item
-#     settings:
-#       title: Item title        
-#       image: "/themes/image-placeholder.jpg"        
+sample:
+  settings:
+    title: "Contact us"
+    body: "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+    form_title: "Send message"
+  blocks: []
+  
