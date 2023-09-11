@@ -1,4 +1,16 @@
 GIT
+  remote: github.com/maglevhq/maglev-core.git
+  revision: 9047eb71f5e26ddeb15a35a24873430dd9223627
+  branch: master
+  specs:
+    maglevcms (1.2.2)
+      jbuilder (~> 2.11.2)
+      kaminari (~> 1.2.1)
+      maglev-injectable (~> 2.1.1)
+      rails (>= 6, <= 7.1)
+      vite_rails (>= 3, <= 4)
+
+GIT
   remote: https://github.com/DavidGeismarLtd/learning_360.git
   revision: 54729ab1ca62007f58632818f6733f7f66cbe9ea
   ref: 54729ab
@@ -57,16 +69,6 @@ GIT
       kaminari
       liquid (~> 5.4)
       rails (>= 6.1.6)
-
-PATH
-  remote: ../../Maglev/maglev-core
-  specs:
-    maglevcms (1.2.2)
-      jbuilder (~> 2.11.2)
-      kaminari (~> 1.2.1)
-      maglev-injectable (~> 2.1.1)
-      rails (>= 6, <= 7.1)
-      vite_rails (>= 3, <= 4)
 
 GEM
   remote: https://rubygems.org/
