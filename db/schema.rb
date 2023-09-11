@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_09_11_144715) do
+ActiveRecord::Schema[7.0].define(version: 2023_09_11_150839) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -1165,6 +1165,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_09_11_144715) do
     t.bigint "path_id", null: false
     t.string "lms_id", null: false
     t.jsonb "lms_data", null: false
+    t.integer "order", default: 0, null: false
     t.index ["account_id"], name: "index_three_sixty_learning_steps_on_account_id"
     t.index ["lms_id", "path_id"], name: "index_three_sixty_learning_steps_on_lms_id_and_path_id", unique: true
     t.index ["path_id"], name: "index_three_sixty_learning_steps_on_path_id"

@@ -4,6 +4,7 @@
 #
 #  id         :bigint           not null, primary key
 #  lms_data   :jsonb            not null
+#  order      :integer          default(0), not null
 #  account_id :bigint           not null
 #  lms_id     :string           not null
 #  path_id    :bigint           not null
