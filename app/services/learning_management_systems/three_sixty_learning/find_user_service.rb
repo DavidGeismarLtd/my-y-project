@@ -16,9 +16,11 @@ module LearningManagementSystems
           user.save(validate: false)
         end
         response = account.lms_client.get_user(user.lms_email)
-        user.update(
-          lms_id: response&._id
-        )
+        if user.lms_id.nil?
+          user.update(
+            lms_id: response&._id
+          )
+        end
         user
       end
     end
