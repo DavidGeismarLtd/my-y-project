@@ -1,0 +1,40 @@
+maglev_preset:
+  pages:
+    index:
+      title: "Inicio"
+      sections:
+        shop_01:
+          title: "Academia de la Nube"
+          subtitle: "¡Te hemos estado formando en computación en la nube durante 30 años!"
+        footer_01:
+          catch_phrase: "Preparando a los empleados para cambios de carrera a través de la recalificación"
+    contact:
+      title: "Contáctanos"
+      sections:
+        contact_01:
+          title: "Contáctanos"
+          body: "Lorem ipsum..."
+          form_title: "Enviar un mensaje"
+    select_account:
+      title: "Seleccionar una cuenta"
+      sections:
+        account_01:
+          title: "Por favor selecciona el tipo de cuenta que deseas crear"
+          individual_account_title: "Crear una cuenta individual"
+          individual_account_body: ""
+          team_account_title: "Crear una cuenta de empresa"
+          team_account_body: ""
+          existing_account_title: "¿Ya tienes una cuenta? Iniciar sesión"
+          existing_account_body: ""
+    terms:
+      title: "Términos y Condiciones"
+      sections:
+        text_01:
+          title: "Términos y Condiciones"
+          body: "Lorem ipsum..."
+    privacy_policy:
+      title: "Política de Privacidad"
+      sections:
+        text_01:
+          title: "Política de Privacidad"
+          body: "Lorem ipsum..."

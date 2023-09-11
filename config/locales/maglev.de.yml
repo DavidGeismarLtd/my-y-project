@@ -1,0 +1,73 @@
+maglev:
+  themes:
+    classic:
+      style:
+        settings:
+          primary_font: "Primäre Schriftart"
+          tag_background_color: "Hintergrundfarbe des Tags (in Kürze verfügbar)"
+          tag_text_color: "Textfarbe des Tags (in Kürze verfügbar)"
+          callback_modal_divider: "Modal"
+          callback_modal_background: "Hintergrundfarbe des Kontakt-Popups"
+          callback_modal_text_color: "Textfarbe des Kontakt-Popups"
+          base_text_color: "Grundtextfarbe"
+          btn_primary_divider: "Primärer Button"
+          btn_primary_hint: "Beispiele für primäre Buttons: Entdecken, jetzt kaufen"
+          btn_primary_background_color: "Hintergrundfarbe"
+          btn_primary_text_color: "Textfarbe"
+          btn_secondary_divider: "Sekundärer Button"
+          btn_secondary_hint: "Beispiel für sekundären Button: In den Warenkorb legen"
+          btn_secondary_background_color: "Hintergrundfarbe"
+          btn_secondary_text_color: "Textfarbe"
+          btn_tertiary_divider: "Tertiärer Button"
+          btn_tertiary_hint: "Beispiel für tertiären Button: Zum Warenkorb gehen"
+          btn_tertiary_background_color: "Hintergrundfarbe"
+          btn_tertiary_text_color: "Textfarbe"
+          background_gradient_divider: "Gradient"
+          background_gradient_hint: "Beispiel-Seiten: Startseite, Karten mit Trainingszielen"
+          background_gradient_start: "Anfangsfarbe"
+          background_gradient_end: "Endfarbe"
+          text_color_on_gradient: "Textfarbe auf Gradient"
+      sections:
+        navbar_01:
+          name: "Kopfzeile"
+          settings:
+            mobile_logo: "Mobiles Logo"
+            display_search: "Suche anzeigen?"
+            display_authors: "Autoren anzeigen?"
+        shop_01:
+          name: "Hervorgehobene Produkte"
+          settings:
+            title: "Titel"
+            subtitle: "Untertitel"
+            display_filters: "Filter anzeigen?"
+          blocks:
+            label: "Produkte"
+            list_item:
+              settings:
+                product: "Produkt"
+        text_01:
+          name: "Einfacher Text"
+          settings:
+            title: "Titel"
+            body: "Text"
+        account_01:
+          name: "Konto auswählen"
+          settings:
+            title: "Haupttitel"
+            individual_account_title: "Titel"
+            individual_account_body: "Text"
+            team_account_title: "Titel"
+            team_account_body: "Text"
+            existing_account_title: "Titel"
+            existing_account_body: "Text"
+        contact_01:
+          name: "Kontaktiere uns"
+          settings:
+            title: "Linker Titel"
+            body: "Linker Text"
+            form_title: "Formular-Titel"
+        footer_01:
+          name: "Fußzeile"
+          settings:
+            catch_phrase: "Schlagwort"
+            logo: "Logo"

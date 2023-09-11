@@ -1,0 +1,73 @@
+maglev:
+  themes:
+    classic:
+      style:
+        settings:
+          primary_font: "Carattere primario"
+          tag_background_color: "Colore di sfondo del tag (prossimamente)"
+          tag_text_color: "Colore del testo del tag (prossimamente)"
+          callback_modal_divider: "Modale"
+          callback_modal_background: "Colore di sfondo della finestra modale di richiamata"
+          callback_modal_text_color: "Colore del testo della finestra modale di richiamata"
+          base_text_color: "Colore di base del testo"
+          btn_primary_divider: "Pulsante primario"
+          btn_primary_hint: "Esempi di pulsanti primari: Scopri, acquista ora"
+          btn_primary_background_color: "Colore di sfondo"
+          btn_primary_text_color: "Colore del testo"
+          btn_secondary_divider: "Pulsante secondario"
+          btn_secondary_hint: "Esempio di pulsante secondario: Aggiungi al carrello"
+          btn_secondary_background_color: "Colore di sfondo"
+          btn_secondary_text_color: "Colore del testo"
+          btn_tertiary_divider: "Pulsante terziario"
+          btn_tertiary_hint: "Esempio di pulsante terziario: Vai al carrello"
+          btn_tertiary_background_color: "Colore di sfondo"
+          btn_tertiary_text_color: "Colore del testo"
+          background_gradient_divider: "Gradiente"
+          background_gradient_hint: "Pagine esemplificative: homepage, scheda obiettivi di formazione"
+          background_gradient_start: "Colore iniziale"
+          background_gradient_end: "Colore finale"
+          text_color_on_gradient: "Colore del testo sul gradiente"
+      sections:
+        navbar_01:
+          name: "Intestazione"
+          settings:
+            mobile_logo: "Logo mobile"
+            display_search: "Mostra ricerca?"
+            display_authors: "Mostra autori?"
+        shop_01:
+          name: "Prodotti in evidenza"
+          settings:
+            title: "Titolo"
+            subtitle: "Sottotitolo"
+            display_filters: "Mostra filtro?"
+          blocks:
+            label: "Prodotti"
+            list_item:
+              settings:
+                product: "Prodotto"
+        text_01:
+          name: "Testo semplice"
+          settings:
+            title: "Titolo"
+            body: "Corpo"
+        account_01:
+          name: "Seleziona account"
+          settings:
+            title: "Titolo principale"
+            individual_account_title: "Titolo"
+            individual_account_body: "Testo"
+            team_account_title: "Titolo"
+            team_account_body: "Testo"
+            existing_account_title: "Titolo"
+            existing_account_body: "Testo"
+        contact_01:
+          name: "Contattaci"
+          settings:
+            title: "Titolo a sinistra"
+            body: "Testo a sinistra"
+            form_title: "Titolo del modulo"
+        footer_01:
+          name: "Piè di pagina"
+          settings:
+            catch_phrase: "Frase d'effetto"
+            logo: "Logo"

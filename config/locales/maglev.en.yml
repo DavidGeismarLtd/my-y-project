@@ -1,0 +1,73 @@
+maglev:
+  themes:
+    classic:
+      style:
+        settings:
+          primary_font: "Primary Font"
+          tag_background_color: "Tag background color (coming soon)"
+          tag_text_color: "Tag text color (coming soon)"
+          callback_modal_divider: "Modal"
+          callback_modal_background: "Callback Popup background color"
+          callback_modal_text_color: "Callback Popup text color"
+          base_text_color: "Base text color"
+          btn_primary_divider: "Primary Button"
+          btn_primary_hint: "Examples of primary buttons: Discover, buy now"
+          btn_primary_background_color: "Background color"
+          btn_primary_text_color: "Text color"
+          btn_secondary_divider: "Secondary Button"
+          btn_secondary_hint: "Example of secondary button: Add to cart"
+          btn_secondary_background_color: "Background color"
+          btn_secondary_text_color: "Text color"
+          btn_tertiary_divider: "Tertiary Button"
+          btn_tertiary_hint: "Example of tertiary button: Go to cart"
+          btn_tertiary_background_color: "Background color"
+          btn_tertiary_text_color: "Text color"
+          background_gradient_divider: "Gradient"
+          background_gradient_hint: "Example pages: homepage, training objectives card"
+          background_gradient_start: "Start color"
+          background_gradient_end: "End color"
+          text_color_on_gradient: "Text color on gradient"
+      sections:
+        navbar_01:
+          name: "Header"
+          settings:
+            mobile_logo: "Mobile logo"
+            display_search: "Display search?"
+            display_authors: "Display authors?"
+        shop_01:
+          name: "Featured products"
+          settings:
+            title: "Title"
+            subtitle: "Subtitle"
+            display_filters: "Display filter?"
+          blocks:
+            label: "Products"
+            list_item:
+              settings:
+                product: "Product"
+        text_01:
+          name: "Simple text"
+          settings:
+            title: "Title"
+            body: "Body"
+        account_01:
+          name: "Select account"
+          settings:
+            title: "Main title"
+            individual_account_title: "Title"
+            individual_account_body: "Text"
+            team_account_title: "Title"
+            team_account_body: "Text"
+            existing_account_title: "Title"
+            existing_account_body: "Text"
+        contact_01:
+          name: "Contact us"
+          settings:
+            title: "Left title"
+            body: "Left text"
+            form_title: "Form title"
+        footer_01:
+          name: "Footer"
+          settings:
+            catch_phrase: "Catchphrase"
+            logo: "Logo"
