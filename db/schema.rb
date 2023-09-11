@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_08_21_150217) do
+ActiveRecord::Schema[7.0].define(version: 2023_09_11_144715) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -211,6 +211,46 @@ ActiveRecord::Schema[7.0].define(version: 2023_08_21_150217) do
     t.index ["account_id"], name: "index_billing_details_on_account_id"
   end
 
+  create_table "canvas_instructure_courses", force: :cascade do |t|
+    t.string "lms_id"
+    t.jsonb "lms_data"
+    t.bigint "account_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_canvas_instructure_courses_on_account_id"
+    t.index ["lms_id", "account_id"], name: "index_canvas_instructure_courses_on_lms_id_and_account_id", unique: true
+  end
+
+  create_table "canvas_instructure_enrollments", force: :cascade do |t|
+    t.string "lms_id"
+    t.jsonb "lms_data"
+    t.bigint "account_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_canvas_instructure_enrollments_on_account_id"
+    t.index ["lms_id", "account_id"], name: "index_canvas_instructure_enrollments_on_lms_id_and_account_id", unique: true
+  end
+
+  create_table "canvas_instructure_groups", force: :cascade do |t|
+    t.string "lms_id"
+    t.jsonb "lms_data"
+    t.bigint "account_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_canvas_instructure_groups_on_account_id"
+    t.index ["lms_id", "account_id"], name: "index_canvas_instructure_groups_on_lms_id_and_account_id", unique: true
+  end
+
+  create_table "canvas_instructure_modules", force: :cascade do |t|
+    t.string "lms_id"
+    t.jsonb "lms_data"
+    t.bigint "account_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_canvas_instructure_modules_on_account_id"
+    t.index ["lms_id", "account_id"], name: "index_canvas_instructure_modules_on_lms_id_and_account_id", unique: true
+  end
+
   create_table "categories", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.datetime "created_at", null: false
@@ -321,9 +361,14 @@ ActiveRecord::Schema[7.0].define(version: 2023_08_21_150217) do
     t.string "rise_up_partner_id"
     t.text "rise_up_sso_secret_ciphertext"
     t.boolean "activate_authors_module", default: false
+    t.boolean "enable_sign_ups", default: true
     t.integer "subscription_grace_period_in_days", default: 0
     t.integer "revocation_notice_period_in_days", default: 5
-    t.boolean "enable_sign_ups", default: true
+    t.text "canvas_instructure_public_api_key_ciphertext"
+    t.text "canvas_instructure_private_api_key_ciphertext"
+    t.string "canvas_instructure_base_url"
+    t.text "canvas_instructure_sso_secret_ciphertext"
+    t.text "canvas_oauth_token_ciphertext"
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
@@ -419,6 +464,63 @@ ActiveRecord::Schema[7.0].define(version: 2023_08_21_150217) do
     t.index ["account_id"], name: "index_learning_items_skills_on_account_id"
     t.index ["learning_item_type", "learning_item_id"], name: "index_programs_skills_on_learning_item"
     t.index ["skill_id"], name: "index_learning_items_skills_on_skill_id"
+  end
+
+  create_table "maglev_assets", force: :cascade do |t|
+    t.string "filename"
+    t.string "content_type"
+    t.integer "width"
+    t.integer "height"
+    t.integer "byte_size"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "maglev_site_id"
+    t.index ["maglev_site_id"], name: "index_maglev_assets_on_maglev_site_id"
+  end
+
+  create_table "maglev_page_paths", force: :cascade do |t|
+    t.bigint "maglev_page_id"
+    t.string "locale", null: false
+    t.string "value", null: false
+    t.boolean "canonical", default: true
+    t.bigint "maglev_site_id"
+    t.index ["canonical", "locale", "value"], name: "canonical_speed"
+    t.index ["canonical", "maglev_page_id", "locale"], name: "scoped_canonical_speed"
+    t.index ["maglev_page_id"], name: "index_maglev_page_paths_on_maglev_page_id"
+    t.index ["maglev_site_id", "canonical", "locale", "value"], name: "site_page_path_uniqueness", unique: true
+    t.index ["maglev_site_id"], name: "index_maglev_page_paths_on_maglev_site_id"
+  end
+
+  create_table "maglev_pages", force: :cascade do |t|
+    t.boolean "visible", default: true
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.jsonb "title_translations", default: {}
+    t.jsonb "seo_title_translations", default: {}
+    t.jsonb "meta_description_translations", default: {}
+    t.jsonb "sections_translations", default: {}
+    t.integer "lock_version"
+    t.jsonb "og_title_translations", default: {}
+    t.jsonb "og_description_translations", default: {}
+    t.jsonb "og_image_url_translations", default: {}
+    t.bigint "maglev_site_id"
+    t.index ["maglev_site_id"], name: "index_maglev_pages_on_maglev_site_id"
+  end
+
+  create_table "maglev_sites", force: :cascade do |t|
+    t.string "name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.jsonb "locales", default: []
+    t.jsonb "sections_translations", default: {}
+    t.integer "lock_version"
+    t.jsonb "style", default: []
+    t.string "siteable_type"
+    t.bigint "siteable_id"
+    t.string "handle"
+    t.string "theme_id"
+    t.string "domain"
+    t.index ["siteable_type", "siteable_id"], name: "index_maglev_sites_on_siteable"
   end
 
   create_table "mobility_string_translations", force: :cascade do |t|
@@ -613,6 +715,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_08_21_150217) do
     t.jsonb "publication_status"
     t.boolean "is_published", default: false
     t.jsonb "price_tiers"
+    t.boolean "redirect_to_contact_form_for_registration", default: false
     t.index ["account_id"], name: "index_products_on_account_id"
     t.index ["author_id"], name: "index_products_on_author_id"
     t.index ["slug", "account_id"], name: "index_products_on_slug_and_account_id", unique: true
@@ -1160,6 +1263,10 @@ ActiveRecord::Schema[7.0].define(version: 2023_08_21_150217) do
   add_foreign_key "arguments", "accounts"
   add_foreign_key "authors", "accounts"
   add_foreign_key "billing_details", "accounts"
+  add_foreign_key "canvas_instructure_courses", "accounts"
+  add_foreign_key "canvas_instructure_enrollments", "accounts"
+  add_foreign_key "canvas_instructure_groups", "accounts"
+  add_foreign_key "canvas_instructure_modules", "accounts"
   add_foreign_key "categories", "accounts"
   add_foreign_key "categories_products", "accounts"
   add_foreign_key "categories_products", "categories"

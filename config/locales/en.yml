@@ -489,6 +489,7 @@ en:
       email: Email
       access_control_list: Permissions
     product:
+      redirect_to_contact_form_for_registration: Redirect to contact form for registration
       price_cents_currencies: Price in alternate currencies
       price_tiers: Price tiers
       price_tiers_attributes:

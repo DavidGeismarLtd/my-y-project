@@ -1,7 +1,7 @@
 <% mobile = false if local_assigns[:mobile].nil? %>
 
 <% if product.registrable? %>
-    <% if product.acquisition_mode_training_request? %>
+    <% if product.redirect_to_contact_form_for_registration %>
       <%= component :button_primary, I18n.t('views.products.show.register'), contact_path %>
     <% elsif current_user&.organization_owner? %>
       <%= render "products/ctas/product_cta_for_organization_owner", user: current_user, product: %>

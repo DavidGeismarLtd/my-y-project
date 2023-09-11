@@ -2,39 +2,40 @@
 #
 # Table name: products
 #
-#  id                               :bigint           not null, primary key
-#  acquisition_mode                 :string           default("payment")
-#  cpf_training_url                 :string
-#  default_price_with_tax_cents_cents     :integer          default(0)
-#  default_price_without_tax_cents_cents  :integer          default(0)
-#  display_image                    :boolean          default(TRUE)
-#  display_price_kind               :string           default("price_without_tax_cents")
-#  duration_in_minutes              :integer          default(0)
-#  funding                          :string
-#  is_published                     :boolean          default(FALSE)
-#  learning_item_type               :string
-#  only_show_in_available_languages :boolean          default(FALSE)
-#  order                            :integer
-#  price_cents_currencies           :jsonb
-#  price_recurring_interval         :string
-#  price_tiers                      :jsonb
-#  publication_status               :jsonb
-#  ranking_percentage               :integer
-#  sessions_selection_mode          :string
-#  slug                             :string
-#  stripe_payment_mode              :string           default("test")
-#  stripe_product_description       :string
-#  stripe_product_name              :string
-#  user_deactivation_period_in_days :integer
-#  created_at                       :datetime         not null
-#  updated_at                       :datetime         not null
-#  account_id                       :bigint
-#  author_id                        :bigint
-#  learning_item_id                 :integer
-#  stripe_live_price_id             :string
-#  stripe_live_product_id           :string
-#  stripe_test_price_id             :string
-#  stripe_test_product_id           :string
+#  id                                        :bigint           not null, primary key
+#  acquisition_mode                          :string           default("payment")
+#  cpf_training_url                          :string
+#  default_price_with_tax_cents              :integer          default(0)
+#  default_price_without_tax_cents           :integer          default(0)
+#  display_image                             :boolean          default(TRUE)
+#  display_price_kind                        :string           default("price_without_tax")
+#  duration_in_minutes                       :integer          default(0)
+#  funding                                   :string
+#  is_published                              :boolean          default(FALSE)
+#  learning_item_type                        :string
+#  only_show_in_available_languages          :boolean          default(FALSE)
+#  order                                     :integer
+#  price_cents_currencies                    :jsonb
+#  price_recurring_interval                  :string
+#  price_tiers                               :jsonb
+#  publication_status                        :jsonb
+#  ranking_percentage                        :integer
+#  redirect_to_contact_form_for_registration :boolean          default(FALSE)
+#  sessions_selection_mode                   :string
+#  slug                                      :string
+#  stripe_payment_mode                       :string           default("test")
+#  stripe_product_description                :string
+#  stripe_product_name                       :string
+#  user_deactivation_period_in_days          :integer
+#  created_at                                :datetime         not null
+#  updated_at                                :datetime         not null
+#  account_id                                :bigint
+#  author_id                                 :bigint
+#  learning_item_id                          :integer
+#  stripe_live_price_id                      :string
+#  stripe_live_product_id                    :string
+#  stripe_test_price_id                      :string
+#  stripe_test_product_id                    :string
 #
 # Indexes
 #

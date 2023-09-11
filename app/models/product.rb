@@ -2,39 +2,40 @@
 #
 # Table name: products
 #
-#  id                               :bigint           not null, primary key
-#  acquisition_mode                 :string           default("payment")
-#  cpf_training_url                 :string
-#  default_price_with_tax_cents     :integer          default(0)
-#  default_price_without_tax_cents  :integer          default(0)
-#  display_image                    :boolean          default(TRUE)
-#  display_price_kind               :string           default("price_without_tax")
-#  duration_in_minutes              :integer          default(0)
-#  funding                          :string
-#  is_published                     :boolean          default(FALSE)
-#  learning_item_type               :string
-#  only_show_in_available_languages :boolean          default(FALSE)
-#  order                            :integer
-#  price_cents_currencies           :jsonb
-#  price_recurring_interval         :string
-#  price_tiers                      :jsonb
-#  publication_status               :jsonb
-#  ranking_percentage               :integer
-#  sessions_selection_mode          :string
-#  slug                             :string
-#  stripe_payment_mode              :string           default("test")
-#  stripe_product_description       :string
-#  stripe_product_name              :string
-#  user_deactivation_period_in_days :integer
-#  created_at                       :datetime         not null
-#  updated_at                       :datetime         not null
-#  account_id                       :bigint
-#  author_id                        :bigint
-#  learning_item_id                 :integer
-#  stripe_live_price_id             :string
-#  stripe_live_product_id           :string
-#  stripe_test_price_id             :string
-#  stripe_test_product_id           :string
+#  id                                        :bigint           not null, primary key
+#  acquisition_mode                          :string           default("payment")
+#  cpf_training_url                          :string
+#  default_price_with_tax_cents              :integer          default(0)
+#  default_price_without_tax_cents           :integer          default(0)
+#  display_image                             :boolean          default(TRUE)
+#  display_price_kind                        :string           default("price_without_tax")
+#  duration_in_minutes                       :integer          default(0)
+#  funding                                   :string
+#  is_published                              :boolean          default(FALSE)
+#  learning_item_type                        :string
+#  only_show_in_available_languages          :boolean          default(FALSE)
+#  order                                     :integer
+#  price_cents_currencies                    :jsonb
+#  price_recurring_interval                  :string
+#  price_tiers                               :jsonb
+#  publication_status                        :jsonb
+#  ranking_percentage                        :integer
+#  redirect_to_contact_form_for_registration :boolean          default(FALSE)
+#  sessions_selection_mode                   :string
+#  slug                                      :string
+#  stripe_payment_mode                       :string           default("test")
+#  stripe_product_description                :string
+#  stripe_product_name                       :string
+#  user_deactivation_period_in_days          :integer
+#  created_at                                :datetime         not null
+#  updated_at                                :datetime         not null
+#  account_id                                :bigint
+#  author_id                                 :bigint
+#  learning_item_id                          :integer
+#  stripe_live_price_id                      :string
+#  stripe_live_product_id                    :string
+#  stripe_test_price_id                      :string
+#  stripe_test_product_id                    :string
 #
 # Indexes
 #
@@ -133,7 +134,7 @@ class Product < ApplicationRecord
   has_many :organization_credits, dependent: :destroy
   has_many :testimonials, through: :products_testimonials
   belongs_to :author, optional: true
-  enum acquisition_mode: { payment: 'payment', subscription: 'subscription', free: 'free', training_request: 'training_request', tiered_with_subscription: 'tiered_with_subscription', tiered: 'tiered' },
+  enum acquisition_mode: { payment: 'payment', subscription: 'subscription', free: 'free', tiered_with_subscription: 'tiered_with_subscription', tiered: 'tiered' },
        _prefix: :acquisition_mode
   enum display_price_kind: { price_without_tax: 'price_without_tax', price_with_tax: 'price_with_tax' },
        _prefix: :display_price_kind
@@ -371,7 +372,7 @@ class Product < ApplicationRecord
   end
 
   def unregistrable?
-    return false if acquisition_mode_training_request?
+    return false if redirect_to_contact_form_for_registration
 
     return true if learning_item.nil?
 

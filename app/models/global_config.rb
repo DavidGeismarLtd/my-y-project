@@ -4,40 +4,45 @@
 #
 # Table name: global_configs
 #
-#  id                                         :bigint           not null, primary key
-#  activate_authors_module                    :boolean          default(FALSE)
-#  active_checkout_types_filter               :boolean          default(TRUE)
-#  active_fundings_filter                     :boolean          default(FALSE)
-#  active_languages_filter                    :boolean          default(TRUE)
-#  active_skills_filter                       :boolean          default(TRUE)
-#  backoffice_language                        :string           default("fr")
-#  email_recipient                            :string
-#  enable_search                              :boolean          default(FALSE)
-#  enable_sign_ups                            :boolean          default(TRUE)
-#  maintenance_mode                           :boolean          default(FALSE)
-#  moodle_api_key_ciphertext                  :text
-#  moodle_lms_base_url                        :string
-#  revocation_notice_period_in_days           :integer          default(5)
-#  rise_up_access_token_details               :jsonb
-#  rise_up_base_url                           :string
-#  rise_up_private_api_key_ciphertext         :text
-#  rise_up_public_api_key_ciphertext          :text
-#  rise_up_sso_secret_ciphertext              :text
-#  send_customer_confirmation_email           :boolean          default(TRUE)
-#  show_filters_on_homepage                   :boolean          default(FALSE)
-#  stripe_account                             :jsonb            not null
-#  stripe_account_link                        :jsonb
-#  stripe_invoicing                           :boolean          default(FALSE)
-#  subscription_grace_period_in_days          :integer          default(0)
-#  support_email                              :string
-#  support_phone_number                       :string
-#  three_sixty_learning_api_key_ciphertext    :text
-#  three_sixty_learning_base_url              :string
-#  three_sixty_learning_company_id_ciphertext :text
-#  three_sixty_learning_sso_secret_ciphertext :text
-#  account_id                                 :bigint           not null
-#  google_tag_manager_container_id            :string
-#  rise_up_partner_id                         :string
+#  id                                            :bigint           not null, primary key
+#  activate_authors_module                       :boolean          default(FALSE)
+#  active_checkout_types_filter                  :boolean          default(TRUE)
+#  active_fundings_filter                        :boolean          default(FALSE)
+#  active_languages_filter                       :boolean          default(TRUE)
+#  active_skills_filter                          :boolean          default(TRUE)
+#  backoffice_language                           :string           default("fr")
+#  canvas_instructure_base_url                   :string
+#  canvas_instructure_private_api_key_ciphertext :text
+#  canvas_instructure_public_api_key_ciphertext  :text
+#  canvas_instructure_sso_secret_ciphertext      :text
+#  canvas_oauth_token_ciphertext                 :text
+#  email_recipient                               :string
+#  enable_search                                 :boolean          default(FALSE)
+#  enable_sign_ups                               :boolean          default(TRUE)
+#  maintenance_mode                              :boolean          default(FALSE)
+#  moodle_api_key_ciphertext                     :text
+#  moodle_lms_base_url                           :string
+#  revocation_notice_period_in_days              :integer          default(5)
+#  rise_up_access_token_details                  :jsonb
+#  rise_up_base_url                              :string
+#  rise_up_private_api_key_ciphertext            :text
+#  rise_up_public_api_key_ciphertext             :text
+#  rise_up_sso_secret_ciphertext                 :text
+#  send_customer_confirmation_email              :boolean          default(TRUE)
+#  show_filters_on_homepage                      :boolean          default(FALSE)
+#  stripe_account                                :jsonb            not null
+#  stripe_account_link                           :jsonb
+#  stripe_invoicing                              :boolean          default(FALSE)
+#  subscription_grace_period_in_days             :integer          default(0)
+#  support_email                                 :string
+#  support_phone_number                          :string
+#  three_sixty_learning_api_key_ciphertext       :text
+#  three_sixty_learning_base_url                 :string
+#  three_sixty_learning_company_id_ciphertext    :text
+#  three_sixty_learning_sso_secret_ciphertext    :text
+#  account_id                                    :bigint           not null
+#  google_tag_manager_container_id               :string
+#  rise_up_partner_id                            :string
 #
 # Indexes
 #

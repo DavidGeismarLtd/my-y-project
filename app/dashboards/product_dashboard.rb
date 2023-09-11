@@ -12,6 +12,7 @@ class ProductDashboard < Administrate::BaseDashboard
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
     id: Field::String,
+    redirect_to_contact_form_for_registration: Field::Boolean,
     categories_products: Field::HasMany.with_options(export: false),
     categories: Field::HasMany.with_options(export: false),
     slug: Field::String.with_options(searchable: true),
@@ -204,6 +205,7 @@ class ProductDashboard < Administrate::BaseDashboard
     yunoo_title
     publication_status
     learning_item
+    redirect_to_contact_form_for_registration
     acquisition_mode
     stripe_payment_mode
   ].freeze
@@ -253,6 +255,7 @@ class ProductDashboard < Administrate::BaseDashboard
     stripe_test_product_id
     stripe_live_price_id
     stripe_test_price_id
+    redirect_to_contact_form_for_registration
     acquisition_mode
     stripe_payment_mode
     price_recurring_interval
@@ -281,6 +284,7 @@ class ProductDashboard < Administrate::BaseDashboard
     publication_status
     funding
     cpf_training_url
+    redirect_to_contact_form_for_registration
     acquisition_mode
     stripe_payment_mode
     default_price_without_tax_cents
