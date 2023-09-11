@@ -48,8 +48,8 @@ module Lms
         end
 
         def create_steps(path, account_id)
-          path.lms_data['steps'].each do |step|
-            ::ThreeSixtyLearning::Step.upsert_from_360(step, path, account_id)
+          path.lms_data['steps'].each_with_index do |step, index|
+            ::ThreeSixtyLearning::Step.upsert_from_360(step, path, account_id, index)
           end
         end
 

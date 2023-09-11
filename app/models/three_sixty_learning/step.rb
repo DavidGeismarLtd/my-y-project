@@ -31,13 +31,14 @@ module ThreeSixtyLearning
 
     translates :yunoo_title, type: :string
 
-    def self.upsert_from_360(lms_step, path, account_id)
+    def self.upsert_from_360(lms_step, path, account_id, index)
       return unless lms_step['_id']
 
       base_attributes = {
         lms_data: lms_step,
         lms_id: lms_step['_id'],
-        path_id: path.id
+        path_id: path.id,
+        order: index
       }
       existing_step = find_by(lms_id: lms_step['_id'], path_id: path.id, account_id:)
       if existing_step
