@@ -5,7 +5,7 @@
   <div data-target='accordion.expandable' class="flex flex-col text-black max-h-0 overflow-hidden transition-all duration-500 ease-out" id='site-lang-mobile-menu'>
     <div class="flex flex-col items-center justify-center w-full">
       <% current_tenant.languages.each do |language| %>
-        <%= link_to switch_locale_path(language, current_path: request.path), class: "block w-full active:bg-primary text-center" do %>
+        <%= link_to maglev_switch_locale_path(language), class: "block w-full active:bg-primary text-center" do %>
           <%= language.code.upcase %>
         <% end %>
       <% end %>
