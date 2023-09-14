@@ -41,8 +41,6 @@ class OrganizationCreditDashboard < Administrate::BaseDashboard
     kind
     status
     swappable
-    relative_expiration_duration_in_days
-    relative_expiration_duration_in_days
   ].freeze
 
   # FORM_ATTRIBUTES
@@ -51,9 +49,6 @@ class OrganizationCreditDashboard < Administrate::BaseDashboard
   FORM_ATTRIBUTES = %i[
     organization
     product
-    relative_expiration_duration_in_days
-    absolute_expiration_date
-    swappable
     kind
   ].freeze
 

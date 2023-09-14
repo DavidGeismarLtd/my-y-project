@@ -252,7 +252,11 @@ fr:
       organization: Organisation
       organization_owner: Propriétaire du compte
     organization_credit:
+      quantity: Quantité
+      kind: Type
       organization: Organisation
+      organization_id: Organisation
+      product_id: Produit
       product: Produit
       registration: Inscription
     organization:
