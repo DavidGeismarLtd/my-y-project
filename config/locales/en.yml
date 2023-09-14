@@ -215,6 +215,7 @@ en:
       Product: Product
       registration: Registration
     grouped_organization_credit:
+      universal: Universal
       product: Product
       organization_credits_count: Number of credits
     app_style:

@@ -20,11 +20,17 @@ class OrganizationDashboard < Administrate::BaseDashboard
     collaborators_count: Field::Number,
     tax_number: Field::String,
     organization_collaborators: Field::HasMany,
-    valid_credits: Field::HasMany,
-    used_credits: Field::HasMany,
-    valid_grouped_organization_credits: GroupedOrganizationCreditsField,
-    used_grouped_organization_credits: GroupedOrganizationCreditsField,
-    training_budget_transactions: HasManyWithLinkToField,
+    valid_credits: Field::HasMany.with_options(display_attribute_if: ->(resource) { resource.management_mode_buy? }),
+    used_credits: Field::HasMany.with_options(display_attribute_if: ->(resource) { resource.management_mode_buy? }),
+    valid_grouped_organization_credits: GroupedOrganizationCreditsField.with_options(display_attribute_if: lambda { |resource|
+                                                                                                             resource.management_mode_buy?
+                                                                                                           }),
+    used_grouped_organization_credits: GroupedOrganizationCreditsField.with_options(display_attribute_if: lambda { |resource|
+                                                                                                            resource.management_mode_buy?
+                                                                                                          }),
+    training_budget_transactions: Field::HasMany.with_options(display_attribute_if: lambda { |resource|
+                                                                                      resource.management_mode_budget?
+                                                                                    }),
     create_collaborator_on_lms_from_import: Field::Boolean,
     allow_buy_budget: Field::Boolean,
     enable_collaborator_upload: Field::Boolean,

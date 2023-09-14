@@ -45,7 +45,7 @@ namespace :admin do
   resources :tickets
   resources :training_budget_transactions, only: [:show, :new, :create]
   resources :organizations
-  resources :organization_credits, only: [:show]
+  resources :organization_credits, only: [:show, :new, :create]
   resources :collaborators, only: :show
   resources :registrations, except: [:index, :edit, :update] do
     get :export, on: :collection

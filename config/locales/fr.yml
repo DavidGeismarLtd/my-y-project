@@ -285,6 +285,7 @@ fr:
       first_name: Prénom du gérant
       email: Email du gérant
     grouped_organization_credit:
+      universal: Universel
       product: Produit
       organization_credits_count: Nombre de crédits
     app_style:
