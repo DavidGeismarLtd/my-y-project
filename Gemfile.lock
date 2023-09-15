@@ -1,16 +1,4 @@
 GIT
-  remote: github.com/maglevhq/maglev-core.git
-  revision: 9047eb71f5e26ddeb15a35a24873430dd9223627
-  branch: master
-  specs:
-    maglevcms (1.2.2)
-      jbuilder (~> 2.11.2)
-      kaminari (~> 1.2.1)
-      maglev-injectable (~> 2.1.1)
-      rails (>= 6, <= 7.1)
-      vite_rails (>= 3, <= 4)
-
-GIT
   remote: https://github.com/DavidGeismarLtd/learning_360.git
   revision: 54729ab1ca62007f58632818f6733f7f66cbe9ea
   ref: 54729ab
@@ -46,6 +34,18 @@ GIT
       railties (>= 4.1.0)
       responders
       warden (~> 1.2.3)
+
+GIT
+  remote: https://github.com/maglevhq/maglev-core.git
+  revision: 9047eb71f5e26ddeb15a35a24873430dd9223627
+  branch: master
+  specs:
+    maglevcms (1.2.2)
+      jbuilder (~> 2.11.2)
+      kaminari (~> 1.2.1)
+      maglev-injectable (~> 2.1.1)
+      rails (>= 6, <= 7.1)
+      vite_rails (>= 3, <= 4)
 
 GIT
   remote: https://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:x-oauth-basic@github.com/maglevhq/maglev-cli.git
