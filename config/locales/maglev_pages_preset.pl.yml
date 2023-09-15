@@ -1,40 +1,41 @@
-maglev_preset:
-  pages:
-    index:
-      title: "Strona główna"
-      sections:
-        shop_01:
-          title: "Akademia Chmur"
-          subtitle: "Szkolimy Cię w informatyce chmurowej od 30 lat!"
-        footer_01:
-          catch_phrase: "Przygotowanie pracowników do zmian w karierze poprzez przekwalifikowanie"
-    contact:
-      title: "Kontakt"
-      sections:
-        contact_01:
-          title: "Skontaktuj się z nami"
-          body: "Lorem ipsum..."
-          form_title: "Wyślij wiadomość"
-    select_account:
-      title: "Wybierz konto"
-      sections:
-        account_01:
-          title: "Proszę wybrać rodzaj konta, które chcesz utworzyć"
-          individual_account_title: "Utwórz konto indywidualne"
-          individual_account_body: ""
-          team_account_title: "Utwórz konto firmowe"
-          team_account_body: ""
-          existing_account_title: "Masz już konto? Zaloguj się"
-          existing_account_body: ""
-    terms:
-      title: "Regulamin"
-      sections:
-        text_01:
-          title: "Regulamin"
-          body: "Lorem ipsum..."
-    privacy_policy:
-      title: "Polityka Prywatności"
-      sections:
-        text_01:
-          title: "Polityka Prywatności"
-          body: "Lorem ipsum..."
+pl:
+  maglev_preset:
+    pages:
+      index:
+        title: "Strona główna"
+        sections:
+          shop_01:
+            title: "Akademia Chmur"
+            subtitle: "Szkolimy Cię w informatyce chmurowej od 30 lat!"
+          footer_01:
+            catch_phrase: "Przygotowanie pracowników do zmian w karierze poprzez przekwalifikowanie"
+      contact:
+        title: "Kontakt"
+        sections:
+          contact_01:
+            title: "Skontaktuj się z nami"
+            body: "Lorem ipsum..."
+            form_title: "Wyślij wiadomość"
+      select_account:
+        title: "Wybierz konto"
+        sections:
+          account_01:
+            title: "Proszę wybrać rodzaj konta, które chcesz utworzyć"
+            individual_account_title: "Utwórz konto indywidualne"
+            individual_account_body: ""
+            team_account_title: "Utwórz konto firmowe"
+            team_account_body: ""
+            existing_account_title: "Masz już konto? Zaloguj się"
+            existing_account_body: ""
+      terms:
+        title: "Regulamin"
+        sections:
+          text_01:
+            title: "Regulamin"
+            body: "Lorem ipsum..."
+      privacy_policy:
+        title: "Polityka Prywatności"
+        sections:
+          text_01:
+            title: "Polityka Prywatności"
+            body: "Lorem ipsum..."

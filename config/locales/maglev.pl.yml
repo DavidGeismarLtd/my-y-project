@@ -1,73 +1,74 @@
-maglev:
-  themes:
-    classic:
-      style:
-        settings:
-          primary_font: "Główna czcionka"
-          tag_background_color: "Kolor tła tagów (wkrótce)"
-          tag_text_color: "Kolor tekstu tagów (wkrótce)"
-          callback_modal_divider: "Modal"
-          callback_modal_background: "Kolor tła okna kontaktowego"
-          callback_modal_text_color: "Kolor tekstu w oknie kontaktowym"
-          base_text_color: "Podstawowy kolor tekstu"
-          btn_primary_divider: "Przycisk główny"
-          btn_primary_hint: "Przykłady przycisków głównych: Dowiedz się więcej, kup teraz"
-          btn_primary_background_color: "Kolor tła"
-          btn_primary_text_color: "Kolor tekstu"
-          btn_secondary_divider: "Przycisk drugorzędny"
-          btn_secondary_hint: "Przykład przycisku drugorzędnego: Dodaj do koszyka"
-          btn_secondary_background_color: "Kolor tła"
-          btn_secondary_text_color: "Kolor tekstu"
-          btn_tertiary_divider: "Przycisk trzeci"
-          btn_tertiary_hint: "Przykład przycisku trzeciego: Przejdź do koszyka"
-          btn_tertiary_background_color: "Kolor tła"
-          btn_tertiary_text_color: "Kolor tekstu"
-          background_gradient_divider: "Gradient"
-          background_gradient_hint: "Przykład stron: strona główna, panel celów szkoleniowych"
-          background_gradient_start: "Początkowy kolor"
-          background_gradient_end: "Końcowy kolor"
-          text_color_on_gradient: "Kolor tekstu na gradient"
-      sections:
-        navbar_01:
-          name: "Nagłówek"
+pl:
+  maglev:
+    themes:
+      classic:
+        style:
           settings:
-            mobile_logo: "Logo mobilne"
-            display_search: "Wyświetlać wyszukiwanie?"
-            display_authors: "Wyświetlać autorów?"
-        shop_01:
-          name: "Wyróżnione produkty"
-          settings:
-            title: "Tytuł"
-            subtitle: "Podtytuł"
-            display_filters: "Wyświetlać filtr?"
-          blocks:
-            label: "Produkty"
-            list_item:
-              settings:
-                product: "Produkt"
-        text_01:
-          name: "Prosty tekst"
-          settings:
-            title: "Tytuł"
-            body: "Treść"
-        account_01:
-          name: "Wybór konta"
-          settings:
-            title: "Główny tytuł"
-            individual_account_title: "Tytuł"
-            individual_account_body: "Tekst"
-            team_account_title: "Tytuł"
-            team_account_body: "Tekst"
-            existing_account_title: "Tytuł"
-            existing_account_body: "Tekst"
-        contact_01:
-          name: "Kontakt z nami"
-          settings:
-            title: "Tytuł po lewej stronie"
-            body: "Tekst po lewej stronie"
-            form_title: "Tytuł formularza"
-        footer_01:
-          name: "Stopka"
-          settings:
-            catch_phrase: "Hasło przyciągające uwagę"
-            logo: "Logo"
+            primary_font: "Główna czcionka"
+            tag_background_color: "Kolor tła tagów (wkrótce)"
+            tag_text_color: "Kolor tekstu tagów (wkrótce)"
+            callback_modal_divider: "Modal"
+            callback_modal_background: "Kolor tła okna kontaktowego"
+            callback_modal_text_color: "Kolor tekstu w oknie kontaktowym"
+            base_text_color: "Podstawowy kolor tekstu"
+            btn_primary_divider: "Przycisk główny"
+            btn_primary_hint: "Przykłady przycisków głównych: Dowiedz się więcej, kup teraz"
+            btn_primary_background_color: "Kolor tła"
+            btn_primary_text_color: "Kolor tekstu"
+            btn_secondary_divider: "Przycisk drugorzędny"
+            btn_secondary_hint: "Przykład przycisku drugorzędnego: Dodaj do koszyka"
+            btn_secondary_background_color: "Kolor tła"
+            btn_secondary_text_color: "Kolor tekstu"
+            btn_tertiary_divider: "Przycisk trzeci"
+            btn_tertiary_hint: "Przykład przycisku trzeciego: Przejdź do koszyka"
+            btn_tertiary_background_color: "Kolor tła"
+            btn_tertiary_text_color: "Kolor tekstu"
+            background_gradient_divider: "Gradient"
+            background_gradient_hint: "Przykład stron: strona główna, panel celów szkoleniowych"
+            background_gradient_start: "Początkowy kolor"
+            background_gradient_end: "Końcowy kolor"
+            text_color_on_gradient: "Kolor tekstu na gradient"
+        sections:
+          navbar_01:
+            name: "Nagłówek"
+            settings:
+              mobile_logo: "Logo mobilne"
+              display_search: "Wyświetlać wyszukiwanie?"
+              display_authors: "Wyświetlać autorów?"
+          shop_01:
+            name: "Wyróżnione produkty"
+            settings:
+              title: "Tytuł"
+              subtitle: "Podtytuł"
+              display_filters: "Wyświetlać filtr?"
+            blocks:
+              label: "Produkty"
+              list_item:
+                settings:
+                  product: "Produkt"
+          text_01:
+            name: "Prosty tekst"
+            settings:
+              title: "Tytuł"
+              body: "Treść"
+          account_01:
+            name: "Wybór konta"
+            settings:
+              title: "Główny tytuł"
+              individual_account_title: "Tytuł"
+              individual_account_body: "Tekst"
+              team_account_title: "Tytuł"
+              team_account_body: "Tekst"
+              existing_account_title: "Tytuł"
+              existing_account_body: "Tekst"
+          contact_01:
+            name: "Kontakt z nami"
+            settings:
+              title: "Tytuł po lewej stronie"
+              body: "Tekst po lewej stronie"
+              form_title: "Tytuł formularza"
+          footer_01:
+            name: "Stopka"
+            settings:
+              catch_phrase: "Hasło przyciągające uwagę"
+              logo: "Logo"

@@ -1,40 +1,41 @@
-maglev_preset:
-  pages:
-    index: 
-      title: "Accueil"
-      sections:
-        shop_01:
-          title: "L'académie du Cloud"
-          subtitle: "Nous vous formons au cloud computing depuis 30 ans !"
-        footer_01:
-          catch_phrase: "Préparer les employés aux changements de carrière grâce à la requalification"
-    contact:
-      title: "Nous contacter"
-      sections:
-        contact_01:
-          title: "Contactez-nous"
-          body: "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
-          form_title: "Envoyez un message"
-    select_account:
-      title: "Sélectionner un compte"
-      sections:
-        account_01:
-          title: "Please select the type of account you wish to create"
-          individual_account_title: "Créer un compte individuel"
-          individual_account_body: ""
-          team_account_title: "Créer un compte entreprise"
-          team_account_body: ""
-          existing_account_title: "Vous avez déjà un compte ? Se connecter"
-          existing_account_body: ""
-    terms:
-      title: "Conditions Générales"
-      sections:
-        text_01:
-          title: "Conditions Générales"
-          body: "Lorem ipsum..."
-    privacy_policy:
-      title: "Politique de confidentialité"
-      sections:
-        text_01:
-          title: "Politique de confidentialité"
-          body: "Lorem ipsum..."
+fr:
+  maglev_preset:
+    pages:
+      index: 
+        title: "Accueil"
+        sections:
+          shop_01:
+            title: "L'académie du Cloud"
+            subtitle: "Nous vous formons au cloud computing depuis 30 ans !"
+          footer_01:
+            catch_phrase: "Préparer les employés aux changements de carrière grâce à la requalification"
+      contact:
+        title: "Nous contacter"
+        sections:
+          contact_01:
+            title: "Contactez-nous"
+            body: "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+            form_title: "Envoyez un message"
+      select_account:
+        title: "Sélectionner un compte"
+        sections:
+          account_01:
+            title: "Please select the type of account you wish to create"
+            individual_account_title: "Créer un compte individuel"
+            individual_account_body: ""
+            team_account_title: "Créer un compte entreprise"
+            team_account_body: ""
+            existing_account_title: "Vous avez déjà un compte ? Se connecter"
+            existing_account_body: ""
+      terms:
+        title: "Conditions Générales"
+        sections:
+          text_01:
+            title: "Conditions Générales"
+            body: "Lorem ipsum..."
+      privacy_policy:
+        title: "Politique de confidentialité"
+        sections:
+          text_01:
+            title: "Politique de confidentialité"
+            body: "Lorem ipsum..."

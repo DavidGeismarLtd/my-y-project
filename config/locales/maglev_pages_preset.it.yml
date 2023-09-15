@@ -1,40 +1,41 @@
-maglev_preset:
-  pages:
-    index:
-      title: "Home"
-      sections:
-        shop_01:
-          title: "Accademia del Cloud"
-          subtitle: "Ti formiamo nel cloud computing da 30 anni!"
-        footer_01:
-          catch_phrase: "Preparare i dipendenti ai cambiamenti di carriera attraverso la riqualificazione"
-    contact:
-      title: "Contattaci"
-      sections:
-        contact_01:
-          title: "Contattaci"
-          body: "Lorem ipsum..."
-          form_title: "Invia un messaggio"
-    select_account:
-      title: "Seleziona un account"
-      sections:
-        account_01:
-          title: "Seleziona il tipo di account che desideri creare"
-          individual_account_title: "Crea un account individuale"
-          individual_account_body: ""
-          team_account_title: "Crea un account aziendale"
-          team_account_body: ""
-          existing_account_title: "Hai già un account? Accedi"
-          existing_account_body: ""
-    terms:
-      title: "Termini e Condizioni"
-      sections:
-        text_01:
-          title: "Termini e Condizioni"
-          body: "Lorem ipsum..."
-    privacy_policy:
-      title: "Politica sulla Privacy"
-      sections:
-        text_01:
-          title: "Politica sulla Privacy"
-          body: "Lorem ipsum..."
+it:
+  maglev_preset:
+    pages:
+      index:
+        title: "Home"
+        sections:
+          shop_01:
+            title: "Accademia del Cloud"
+            subtitle: "Ti formiamo nel cloud computing da 30 anni!"
+          footer_01:
+            catch_phrase: "Preparare i dipendenti ai cambiamenti di carriera attraverso la riqualificazione"
+      contact:
+        title: "Contattaci"
+        sections:
+          contact_01:
+            title: "Contattaci"
+            body: "Lorem ipsum..."
+            form_title: "Invia un messaggio"
+      select_account:
+        title: "Seleziona un account"
+        sections:
+          account_01:
+            title: "Seleziona il tipo di account che desideri creare"
+            individual_account_title: "Crea un account individuale"
+            individual_account_body: ""
+            team_account_title: "Crea un account aziendale"
+            team_account_body: ""
+            existing_account_title: "Hai già un account? Accedi"
+            existing_account_body: ""
+      terms:
+        title: "Termini e Condizioni"
+        sections:
+          text_01:
+            title: "Termini e Condizioni"
+            body: "Lorem ipsum..."
+      privacy_policy:
+        title: "Politica sulla Privacy"
+        sections:
+          text_01:
+            title: "Politica sulla Privacy"
+            body: "Lorem ipsum..."

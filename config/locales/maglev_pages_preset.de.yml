@@ -1,40 +1,41 @@
-maglev_preset:
-  pages:
-    index:
-      title: "Startseite"
-      sections:
-        shop_01:
-          title: "Cloud Akademie"
-          subtitle: "Wir bilden Sie seit 30 Jahren im Cloud-Computing aus!"
-        footer_01:
-          catch_phrase: "Mitarbeiter auf Karriereveränderungen durch Umschulung vorbereiten"
-    contact:
-      title: "Kontaktieren Sie uns"
-      sections:
-        contact_01:
-          title: "Kontaktieren Sie uns"
-          body: "Lorem ipsum..."
-          form_title: "Nachricht senden"
-    select_account:
-      title: "Konto auswählen"
-      sections:
-        account_01:
-          title: "Bitte wählen Sie den Kontotyp aus, den Sie erstellen möchten"
-          individual_account_title: "Einzelkonto erstellen"
-          individual_account_body: ""
-          team_account_title: "Geschäftskonto erstellen"
-          team_account_body: ""
-          existing_account_title: "Haben Sie bereits ein Konto? Anmelden"
-          existing_account_body: ""
-    terms:
-      title: "Allgemeine Geschäftsbedingungen"
-      sections:
-        text_01:
-          title: "Allgemeine Geschäftsbedingungen"
-          body: "Lorem ipsum..."
-    privacy_policy:
-      title: "Datenschutzrichtlinie"
-      sections:
-        text_01:
-          title: "Datenschutzrichtlinie"
-          body: "Lorem ipsum..."
+de:
+  maglev_preset:
+    pages:
+      index:
+        title: "Startseite"
+        sections:
+          shop_01:
+            title: "Cloud Akademie"
+            subtitle: "Wir bilden Sie seit 30 Jahren im Cloud-Computing aus!"
+          footer_01:
+            catch_phrase: "Mitarbeiter auf Karriereveränderungen durch Umschulung vorbereiten"
+      contact:
+        title: "Kontaktieren Sie uns"
+        sections:
+          contact_01:
+            title: "Kontaktieren Sie uns"
+            body: "Lorem ipsum..."
+            form_title: "Nachricht senden"
+      select_account:
+        title: "Konto auswählen"
+        sections:
+          account_01:
+            title: "Bitte wählen Sie den Kontotyp aus, den Sie erstellen möchten"
+            individual_account_title: "Einzelkonto erstellen"
+            individual_account_body: ""
+            team_account_title: "Geschäftskonto erstellen"
+            team_account_body: ""
+            existing_account_title: "Haben Sie bereits ein Konto? Anmelden"
+            existing_account_body: ""
+      terms:
+        title: "Allgemeine Geschäftsbedingungen"
+        sections:
+          text_01:
+            title: "Allgemeine Geschäftsbedingungen"
+            body: "Lorem ipsum..."
+      privacy_policy:
+        title: "Datenschutzrichtlinie"
+        sections:
+          text_01:
+            title: "Datenschutzrichtlinie"
+            body: "Lorem ipsum..."
