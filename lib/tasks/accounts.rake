@@ -10,13 +10,12 @@ namespace :accounts do
         language:,
         account:
       )
+
+      Maglev::Pro::AddSiteLocale.call(
+        site: account.maglev_site,
+        locale: Maglev::Site::Locale.new(label: language.name.capitalize, prefix: language.code)
+      )
     end
-    site = account.maglev_site
-    default_language_code = account.default_language_code
-    site.locales = account.languages.map do |language|
-      Maglev::Site::Locale.new(label: language.name.capitalize, prefix: language.code)
-    end.sort_by { |language| language.prefix == default_language_code ? 0 : 1 }
-    site.save!
   end
 
   task :update_stripe_customer_portal => [:environment] do

@@ -8,13 +8,17 @@ module LocaleHandler
 
   # all links created with link_to and url_for (on which link_to is based) are automatically expanded by the parameter
   def default_url_options
+    return {} if within_maglev_engine?
+
     { locale: is_multilingual_account? ? I18n.locale : nil }
   end
 
   protected
 
   def set_locale
-    redirect_to_referer_with_default_locale if !url_locale && request.get? && is_multilingual_account?
+    if !maglev_site_enabled? && !url_locale && request.get? && is_multilingual_account?
+      redirect_to_referer_with_default_locale
+    end
     I18n.locale = current_locale
   end
 
