@@ -23,7 +23,7 @@ Maglev.configure do |config|
   # I18n locale used in the Editor UI (by default, I18n.locale will be used)
   # config.ui_locale = 'fr' # make sure your locale has been registered in Rails.
   # config.ui_locale = :find_my_locale # name of any protected method from your Rails application controller
-  config.ui_locale = ->(site) { site.siteable.global_config.backoffice_language.to_sym }
+  config.ui_locale = ->(site) { site.siteable.global_config.backoffice_language }
 
   # Default locales of a site. By default, Maglev will use English (en).
   # This setting will only be used when creating the site.
