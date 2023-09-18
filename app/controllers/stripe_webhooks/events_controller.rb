@@ -224,7 +224,8 @@ module StripeWebhooks
 
       # we are always in the context of an organization here because
       # customer are not allowed to change quantity, they can only cancel
-      update_subscription_quantity(subscription) if subscription_quantity_changed?
+      update_subscription_quantity(subscription) if quantity_attributes_present? && subscription_quantity_changed?
+
       stripe_event.update(subscription_id: subscription.id)
     end
 
@@ -256,6 +257,10 @@ module StripeWebhooks
       @current_event = Stripe::ConstructEventService.call(
         request:
       )
+    end
+
+    def quantity_attributes_present?
+      payload_object[:quantity].present? && previous_attributes[:quantity].present?
     end
 
     def quantity_update_value
