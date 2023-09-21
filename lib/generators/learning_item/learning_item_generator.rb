@@ -67,7 +67,7 @@ module LearningItem
     
       # Insert the new class line before the closing bracket of the classes array
       insert_into_file dashboard_path, before: "# INSERT_NEW_LMS_LEARNING_ITEM_CLASS" do
-        "        #{new_class_line}"
+        "#{new_class_line}"
       end
     end
 
@@ -105,7 +105,7 @@ module LearningItem
     
 
     def include_product_repository_into_product_model
-      insert_into_file "app/models/product.rb", after: "include ProductRepository\n" do
+      insert_into_file "app/models/product.rb", before: "# INSERT_NEW_LMS_REPOSITORY" do
         <<-RUBY
         \tinclude #{ @lms_name.classify }::ProductRepository
         RUBY
