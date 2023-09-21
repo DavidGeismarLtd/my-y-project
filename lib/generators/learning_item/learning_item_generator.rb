@@ -6,6 +6,8 @@ module LearningItem
     def generate_files
       @lms_name = options[:lms_name]
       generate_model
+      generate_factory
+      generate_model_spec
       generate_migration
       generate_concern
       generate_dashboard
@@ -23,6 +25,14 @@ module LearningItem
     end
 
     private
+
+    def generate_factory
+      template "factory.rb", "spec/factories/#{@lms_name}/#{name.underscore}.rb"
+    end
+
+    def generate_model_spec
+      template "model_spec.rb", "spec/models/#{@lms_name}/#{name.underscore}_spec.rb"
+    end
     
     def generate_model
       template "model.rb", "app/models/#{@lms_name}/#{name.underscore}.rb"
@@ -88,7 +98,7 @@ module LearningItem
     def update_generic_product_repository
       # Insert the new LMS type for the `organization_products_published_in_current_locale` scope
       insert_into_file "app/repositories/product_repository.rb", before: "# INSERT_ADDITIONAL_LMS_CASE_FOR_organization_products_published_in_current_locale" do
-        <<-RUBY.strip_heredoc
+        <<-RUBY
         when '#{ @lms_name }'
           ::Product.#{ @lms_name.underscore }_organization_products_published_in_current_locale
         RUBY
@@ -96,7 +106,7 @@ module LearningItem
 
       # Insert the new LMS type for the `product_credit_count` scope
       insert_into_file "app/repositories/product_repository.rb", before: "# INSERT_ADDITIONAL_LMS_CASE_FOR_product_credit_count" do
-        <<-RUBY.strip_heredoc
+        <<-RUBY
         when '#{ @lms_name }'
           #{ @lms_name.underscore }_product_credit_count(organization)
         RUBY
@@ -113,8 +123,6 @@ module LearningItem
       end
     end
     
-    
-
     def update_registration_model
       insert_into_file "app/models/registration.rb", before: "# INSERT_ADDITIONAL_LMS_CASE_FOR_remove_user_from_learning_item" do
         <<-RUBY
