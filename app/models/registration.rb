@@ -229,7 +229,7 @@ class Registration < ApplicationRecord
     )
   end
 
-  # INSERT_ADDITIONAL_LMS_CASE_FOR_remove_user_from_learning_item_method
+  # INSERT_NEW_METHOD_remove_user_from_learning_item_method
 
   def add_user_to_learning_item_on_lms
     case learning_item_type
@@ -331,7 +331,7 @@ class Registration < ApplicationRecord
     # no need to update the lms_data and lms_id in this case
     # update(lms_data: response, lms_id: response.id)
 
-    # INSERT_ADDITIONAL_LMS_CASE_FOR_add_user_to_learning_item_method
+    # INSERT_NEW_METHOD_add_user_to_learning_item_method
   end
 
   def lms_client
