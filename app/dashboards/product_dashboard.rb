@@ -26,7 +26,7 @@ class ProductDashboard < Administrate::BaseDashboard
         Moodle::Course,
         RiseUp::Training,
         RiseUp::Group,
-        RiseUp::TrainingPath
+        RiseUp::TrainingPath,        
         # INSERT_NEW_LMS_LEARNING_ITEM_CLASS
       ],
       order: "lms_data->'name' ASC".arel_sql
