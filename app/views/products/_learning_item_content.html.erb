@@ -12,12 +12,12 @@
     ) do %>
       <div data-read-more-target="content">
         <% partial_path = product.learning_item.visible_elements.first.to_partial_path%>
-        <%= render partial: partial_path, collection: product.learning_item.visible_elements.first(5), as: :visible_module %>
+        <%= render partial: partial_path, collection: product.learning_item.visible_elements.first(5) %>
       </div>
       <% if product.learning_item.visible_elements.count > 5 %>
         <%= button_tag I18n.t('views.products.show.view_more_course_modules'), class: "w-full btn-secondary", data: { action: "click->read-more#toggle" } %>
         <template data-read-more-target="full">
-        <%= render partial: partial_path, collection: product.learning_item.visible_elements, as: :visible_module %>
+        <%= render partial: partial_path, collection: product.learning_item.visible_elements %>
         </template>
       <% end %>
      <% end %>

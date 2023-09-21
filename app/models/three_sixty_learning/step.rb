@@ -2,12 +2,14 @@
 #
 # Table name: three_sixty_learning_steps
 #
-#  id         :bigint           not null, primary key
-#  lms_data   :jsonb            not null
-#  order      :integer          default(0), not null
-#  account_id :bigint           not null
-#  lms_id     :string           not null
-#  path_id    :bigint           not null
+#  id                  :bigint           not null, primary key
+#  duration_in_minutes :integer
+#  lms_data            :jsonb            not null
+#  lms_name            :string
+#  position            :integer          default(0), not null
+#  account_id          :bigint           not null
+#  lms_id              :string           not null
+#  path_id             :bigint           not null
 #
 # Indexes
 #
@@ -22,14 +24,12 @@
 #
 module ThreeSixtyLearning
   class Step < ApplicationRecord
-    include Tenantable
+    include Lms::ModuleSupport
     # after_save :reset_product_cache
     # associations
     belongs_to :path, class_name: 'ThreeSixtyLearning::Path'
     # lms_data accessors
     store_accessor :lms_data, :title, :type
-
-    translates :yunoo_title, type: :string
 
     def self.upsert_from_360(lms_step, path, account_id, index)
       return unless lms_step['_id']

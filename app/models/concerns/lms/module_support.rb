@@ -6,7 +6,6 @@ module Lms
     extend ActiveSupport::Concern
 
     included do
-      include LearningItemSupport
       include Tenantable
       validates :preview_video_url, format: { without: /\s/ }, allow_blank: true
       validates :lms_id, uniqueness: { scope: :account_id }

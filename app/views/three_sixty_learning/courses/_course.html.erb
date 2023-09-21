@@ -2,6 +2,7 @@
   <% course_presenter = CoursePresenter.new(
     course: course
   ) %>
+  <% raise %>
   <%= content_tag(
       :div,
       class: course_presenter.wrapper_classes,

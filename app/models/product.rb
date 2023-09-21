@@ -119,6 +119,8 @@ class Product < ApplicationRecord
                                                          class_name: 'ThreeSixtyLearning::ProductsPathSession'
   has_many :three_sixty_learning_path_sessions, through: :three_sixty_learning_products_path_sessions,
                                                 source: 'path_session', class_name: 'ThreeSixtyLearning::PathSession'
+  has_many :three_sixty_learning_steps, through: :three_sixty_learning_products_paths,
+                                        source: 'path', class_name: 'ThreeSixtyLearning::Step'
 
   has_many :products_skills, dependent: :destroy
   has_many :skills, through: :products_skills, class_name: 'Skill'

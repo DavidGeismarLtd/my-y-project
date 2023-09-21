@@ -1,15 +1,17 @@
-<% cache([visible_module, I18n.locale]) do %>
+<% cache([step, I18n.locale]) do %>
   <% course_presenter = CoursePresenter.new(
-    course: visible_module
+    course: step
   ) %>
-<%= content_tag(
-    :div,
-    class: course_presenter.wrapper_classes,
-    data: course_presenter.data_attributes
-  ) do %>
-    <div class="w-full program-course my-2 small p-2 flex justify-between items-center">
-      <div>
-        <%= course_presenter.title_and_duration %>
+
+  <%= content_tag(
+      :div,
+      class: course_presenter.wrapper_classes,
+      data: course_presenter.data_attributes
+    ) do %>
+      <div class="w-full program-course my-2 small p-2 flex justify-between items-center">
+        <div>
+          <%= course_presenter.title_and_duration %>
+        </div>
       </div>
-    </div>
+  <% end %>
 <% end %>
