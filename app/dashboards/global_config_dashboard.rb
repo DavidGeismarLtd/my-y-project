@@ -10,6 +10,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   # which determines how the attribute is displayed
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
+    # INSERT_NEW_LMS_CREDENTIALS
     three_sixty_learning_api_key: Field::Password.with_options(
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_three_sixty_learning? }
     ),

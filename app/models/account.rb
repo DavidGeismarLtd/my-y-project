@@ -48,8 +48,12 @@ class Account < ApplicationRecord
   enum status: { created: 'created', deployed: 'deployed' }, _prefix: :status
   enum stripe_payment_mode: { test: 'test', live: 'live' }, _prefix: :stripe_payment_mode
   enum stripe_account_mode: { test: 'test', live: 'live' }, _prefix: :stripe_account_mode
-  enum lms_type: { three_sixty_learning: 'three_sixty_learning', moodle: 'moodle', rise_up: 'rise_up' },
-       _prefix: :lms_type
+  enum lms_type: {
+    three_sixty_learning: 'three_sixty_learning',
+    moodle: 'moodle',
+    rise_up: 'rise_up'
+    # INSERT_NEW_ENUM_LMS_TYPE
+  }, _prefix: :lms_type
   store_accessor :payment_config, :first_tier_percentage, :second_tier_percentage, :third_tier_percentage, :fixed_fee
   belongs_to :account_owner, foreign_key: :account_owner_id, class_name: 'AccountOwner', inverse_of: 'ownable_account',
                              optional: true
@@ -228,6 +232,7 @@ class Account < ApplicationRecord
       three_sixty_credentials_present?
     when 'rise_up'
       rise_up_credentials_present?
+      # INSERT_NEW_LMS_CREDENTIALS
     end
   end
 
@@ -241,6 +246,7 @@ class Account < ApplicationRecord
     when 'rise_up'
       global_config.rise_up_sso_secret.present? &&
         global_config.rise_up_base_url.present?
+      # INSERT_NEW_LMS_SSO_ACTIVE
     end
   end
 
