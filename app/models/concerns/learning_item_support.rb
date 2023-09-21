@@ -16,10 +16,11 @@ module LearningItemSupport
     ThreeSixtyLearning::Path
   ]
 
-  HAS_COURSE_CONTENT_CLASSES = %w[
-    RiseUp::Training
-    ThreeSixtyLearning::Program
-    ThreeSixtyLearning::Path
+  HAS_COURSE_CONTENT_CLASSES = [
+    'RiseUp::Training',
+    'ThreeSixtyLearning::Program',
+    'ThreeSixtyLearning::Path'
+    # INSERT_NEW_COURSE_CONTENT_CLASS
   ]
 
   def has_course_content?
@@ -34,6 +35,7 @@ module LearningItemSupport
       { visible_courses_programs: { course: %i[string_translations text_translations] } }
     when 'ThreeSixtyLearning::Path'
       { steps: :string_translations }
+    # INSERT_NEW_COURSE_CONTENT_ASSOCIATION
     else
       {}
     end

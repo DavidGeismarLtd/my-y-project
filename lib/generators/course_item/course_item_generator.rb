@@ -7,6 +7,8 @@ module CourseItem
     def generate_files
       @lms_name = options[:lms_name]
       generate_model
+      # generate_factory
+      # generate_model_spec
       generate_migration
       generate_concern
       update_learning_item_support 
@@ -29,19 +31,11 @@ module CourseItem
     end
 
     def update_learning_item_support
-      insert_into_file "models/concerns/learning_item_support.rb", after: "CanvasInstructure::Course\n" do
-        "    #{options[:belongs_to].classify}::#{name.classify}\n"
-      end
-
-      insert_into_file "models/concerns/learning_item_support.rb", before: "end\n" do
-        <<-RUBY
-        when '#{options[:belongs_to].classify}::#{name.classify}'
-          #{name.underscore.pluralize}
-        RUBY
-      end
+      insert_into_file "app/models/concerns/learning_item_support.rb", before: "# INSERT_NEW_COURSE_CONTENT_CLASS" do
+        "#{options[:belongs_to].classify}::#{name.classify}\n"
+      end    
       
-      
-      insert_into_file "models/concerns/learning_item_support.rb", before: "else\n      {}\n" do
+      insert_into_file "models/concerns/learning_item_support.rb", before: "# INSERT_NEW_COURSE_CONTENT_ASSOCIATION" do
         <<-RUBY
         when '#{options[:belongs_to].classify}::#{name.classify}'
           { #{name.underscore.pluralize}: :string_translations }

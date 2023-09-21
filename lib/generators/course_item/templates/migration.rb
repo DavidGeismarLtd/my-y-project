@@ -6,7 +6,7 @@ class Create<%= @lms_name.classify %><%= name.classify.pluralize %> < ActiveReco
       t.jsonb :lms_data
       t.references :account, null: false, foreign_key: true
       t.integer :position
-      t.references :<%= options[:belongs_to].underscore %>, null: false, foreign_key: true
+      t.references :<%= options[:belongs_to].underscore %>, null: false, foreign_key: { to_table: :<%= options[:belongs_to].underscore.pluralize %> }
 
       t.timestamps
     end
