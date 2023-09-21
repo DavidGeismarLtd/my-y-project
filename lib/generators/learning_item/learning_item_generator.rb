@@ -123,7 +123,7 @@ module LearningItem
         RUBY
       end
 
-      insert_into_file "app/models/registration.rb", before: "# INSERT_NEW_METHOD_add_user_to_learning_item" do
+      insert_into_file "app/models/registration.rb", before: "# INSERT_ADDITIONAL_LMS_CASE_FOR_add_user_to_learning_item" do
         <<-RUBY
         when '#{ @lms_name.classify }::#{ name.classify }'
           add_user_to_#{ @lms_name.underscore }_#{ name.underscore }
@@ -138,7 +138,7 @@ module LearningItem
         RUBY
       end
 
-      insert_into_file "app/models/registration.rb", before: "# INSERT_ADDITIONAL_LMS_CASE_FOR_add_user_to_learning_item_method" do
+      insert_into_file "app/models/registration.rb", before: "# INSERT_NEW_METHOD_add_user_to_learning_item_method" do
         <<-RUBY
         def add_user_to_#{ @lms_name.underscore }_#{ name.underscore }
           # Logic to add user to #{ @lms_name.classify }::#{ name.classify }
