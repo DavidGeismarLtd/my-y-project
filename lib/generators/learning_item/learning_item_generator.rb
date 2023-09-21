@@ -16,6 +16,7 @@ module LearningItem
       update_learnable_concern
       generate_specific_product_repository
       update_generic_product_repository
+      include_association_on_account_model
       include_product_repository_into_product_model
       include_new_scope_into_product_model
       update_registration_model
@@ -146,12 +147,21 @@ module LearningItem
       end
     end
 
-    def include_new_scope_into_product_model
-      insert_into_file "app/models/product.rb", before: "# INSERT_NEW_LMS_SCOPE" do
+    def include_association_on_account_model
+      insert_into_file "app/models/account.rb", before: "# INSERT_NEW_LMS_MODEL" do
         <<-RUBY
         scope :with_#{@lms_name.underscore}_#{name.underscore}, lambda {
           joins(:#{@lms_name.underscore}_#{name.underscore})
         }
+        RUBY
+      end
+    end
+
+    def include_new_scope_into_product_model
+      insert_into_file "app/models/product.rb", before: "# INSERT_NEW_LMS_SCOPE" do
+        <<-RUBY
+        has_many :#{@lms_name.underscore}_#{name.pluralize.underscore}, class_name: #{@lms_name.classify}::#{name.classify}.name,
+        dependent: :destroy
         RUBY
       end
     end  
