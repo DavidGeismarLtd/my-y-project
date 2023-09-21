@@ -56,7 +56,7 @@ module LearningItem
         when '#{@lms_name.classify}::#{name.classify}'
           ::LearningManagementSystems::#{@lms_name.classify}::DataMappings::#{name.classify}Service.call(learning_item: learning_item)
       RUBY
-      insert_into_file service_path, before: "end\n  end" do
+      insert_into_file service_path, before: "# INSERT_NEW_LMS_DATA_MAPPING_SERVICE" do
         "#{new_case_line}\n"
       end
     end
@@ -66,7 +66,7 @@ module LearningItem
       new_class_line = "#{@lms_name.classify}::#{name.classify},\n"
     
       # Insert the new class line before the closing bracket of the classes array
-      insert_into_file dashboard_path, before: "],\n      order: \"lms_data->'name' ASC\".arel_sql" do
+      insert_into_file dashboard_path, before: "# INSERT_NEW_LMS_LEARNING_ITEM_CLASS" do
         "        #{new_class_line}"
       end
     end
