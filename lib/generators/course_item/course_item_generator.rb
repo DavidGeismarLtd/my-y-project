@@ -47,7 +47,7 @@ module CourseItem
     end
 
     def generate_html_view
-      template "course_content_item.html.erb", "app/views/#{@lms_name.underscore}/#{@item_name.underscore.pluralize}/_#{@item_name.underscore}.html.erb"
+      template "course_content_item.html.erb", "app/views/#{@lms_name.underscore}/#{name.underscore.pluralize}/_#{name.underscore}.html.erb"
     end
     
   end
