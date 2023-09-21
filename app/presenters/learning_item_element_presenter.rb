@@ -1,4 +1,4 @@
-class CoursePresenter
+class LearningItemElementPresenter
   include ActionView::Helpers::DateHelper
   def initialize(course:)
     @course = course

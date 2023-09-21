@@ -1,16 +1,16 @@
 <% cache([step, I18n.locale]) do %>
-  <% course_presenter = CoursePresenter.new(
+  <% learning_item_element_presenter = LearningItemElementPresenter.new(
     course: step
   ) %>
 
   <%= content_tag(
       :div,
-      class: course_presenter.wrapper_classes,
-      data: course_presenter.data_attributes
+      class: learning_item_element_presenter.wrapper_classes,
+      data: learning_item_element_presenter.data_attributes
     ) do %>
       <div class="w-full program-course my-2 small p-2 flex justify-between items-center">
         <div>
-          <%= course_presenter.title_and_duration %>
+          <%= learning_item_element_presenter.title_and_duration %>
         </div>
       </div>
   <% end %>
