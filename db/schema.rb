@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_09_11_150839) do
+ActiveRecord::Schema[7.0].define(version: 2023_09_21_135722) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -324,6 +324,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_09_11_150839) do
     t.boolean "enable_sign_ups", default: true
     t.integer "subscription_grace_period_in_days", default: 0
     t.integer "revocation_notice_period_in_days", default: 5
+    t.boolean "public_catalogue", default: true
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
@@ -742,6 +743,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_09_11_150839) do
     t.datetime "updated_at", null: false
     t.integer "duration_in_hours", default: 0
     t.integer "duration_in_minutes", default: 0
+    t.integer "position"
     t.index ["account_id"], name: "index_rise_up_modules_on_account_id"
     t.index ["lms_data"], name: "index_rise_up_modules_on_lms_data", using: :gin
     t.index ["lms_id", "account_id"], name: "index_rise_up_modules_on_lms_id_and_account_id", unique: true
@@ -920,6 +922,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_09_11_150839) do
     t.integer "duration_in_minutes", default: 0
     t.bigint "account_id"
     t.string "lms_id"
+    t.string "lms_name"
     t.index ["account_id"], name: "index_three_sixty_learning_courses_on_account_id"
     t.index ["lms_data"], name: "index_three_sixty_learning_courses_on_lms_data", using: :gin
     t.index ["lms_id", "account_id"], name: "index_three_sixty_learning_courses_on_lms_id_and_account_id", unique: true
@@ -1063,7 +1066,9 @@ ActiveRecord::Schema[7.0].define(version: 2023_09_11_150839) do
     t.bigint "path_id", null: false
     t.string "lms_id", null: false
     t.jsonb "lms_data", null: false
-    t.integer "order", default: 0, null: false
+    t.integer "position", default: 0, null: false
+    t.integer "duration_in_minutes"
+    t.string "lms_name"
     t.index ["account_id"], name: "index_three_sixty_learning_steps_on_account_id"
     t.index ["lms_id", "path_id"], name: "index_three_sixty_learning_steps_on_lms_id_and_path_id", unique: true
     t.index ["path_id"], name: "index_three_sixty_learning_steps_on_path_id"

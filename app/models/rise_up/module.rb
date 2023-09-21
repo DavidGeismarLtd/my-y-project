@@ -7,6 +7,7 @@
 #  duration_in_minutes :integer          default(0)
 #  lms_data            :jsonb            not null
 #  lms_name            :string
+#  position            :integer
 #  created_at          :datetime         not null
 #  updated_at          :datetime         not null
 #  account_id          :bigint           not null

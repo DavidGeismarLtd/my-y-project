@@ -7,6 +7,8 @@ module CourseItem
     def generate_files
       @lms_name = options[:lms_name]
       generate_model
+      generate_factory
+      generate_model_spec
       generate_migration
       generate_concern
       update_learning_item_support 
@@ -19,6 +21,14 @@ module CourseItem
       template "model.rb", "app/models/#{@lms_name}/#{name.underscore}.rb"
     end
 
+    def generate_factory
+      template "factory.rb", "spec/factories/#{@lms_name}/#{name.underscore}.rb"
+    end
+
+    def generate_model_spec
+      template "model_spec.rb", "spec/models/#{@lms_name}/#{name.underscore}_spec.rb"
+    end
+
     def generate_migration
       migration_name = "create_#{@lms_name.underscore}_#{name.underscore.pluralize}"
       template "migration.rb", "db/migrate/#{Time.now.utc.strftime('%Y%m%d%H%M%S')}_#{migration_name}.rb"
@@ -29,31 +39,21 @@ module CourseItem
     end
 
     def update_learning_item_support
-      insert_into_file "models/concerns/learning_item_support.rb", after: "CanvasInstructure::Course\n" do
-        "    #{options[:belongs_to].classify}::#{name.classify}\n"
-      end
-
-      insert_into_file "models/concerns/learning_item_support.rb", before: "end\n" do
-        <<-RUBY
-        when '#{options[:belongs_to].classify}::#{name.classify}'
-          #{name.underscore.pluralize}
-        RUBY
-      end
+      insert_into_file "app/models/concerns/learning_item_support.rb", before: "# INSERT_NEW_COURSE_CONTENT_CLASS" do
+        "'#{@lms_name.classify}::#{options[:belongs_to].classify}\n'"
+      end    
       
-      
-      insert_into_file "models/concerns/learning_item_support.rb", before: "else\n      {}\n" do
+      insert_into_file "app/models/concerns/learning_item_support.rb", before: "# INSERT_NEW_COURSE_CONTENT_ASSOCIATION" do
         <<-RUBY
         when '#{options[:belongs_to].classify}::#{name.classify}'
           { #{name.underscore.pluralize}: :string_translations }
         RUBY
       end
-      
-      
       # Code for the above three steps
     end
 
     def generate_html_view
-      template "course_content_item.html.erb", "app/views/#{@lms_name.underscore}/#{@item_name.underscore.pluralize}/_#{@item_name.underscore}.html.erb"
+      template "course_content_item.html.erb", "app/views/#{@lms_name.underscore}/#{name.underscore.pluralize}/_#{name.underscore}.html.erb"
     end
     
   end
