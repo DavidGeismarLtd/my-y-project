@@ -7,8 +7,8 @@ module CourseItem
     def generate_files
       @lms_name = options[:lms_name]
       generate_model
-      # generate_factory
-      # generate_model_spec
+      generate_factory
+      generate_model_spec
       generate_migration
       generate_concern
       update_learning_item_support 
@@ -19,6 +19,14 @@ module CourseItem
 
     def generate_model
       template "model.rb", "app/models/#{@lms_name}/#{name.underscore}.rb"
+    end
+
+    def generate_factory
+      template "factory.rb", "spec/factories/#{@lms_name}/#{name.underscore}.rb"
+    end
+
+    def generate_model_spec
+      template "model_spec.rb", "spec/models/#{@lms_name}/#{name.underscore}_spec.rb"
     end
 
     def generate_migration
@@ -41,8 +49,6 @@ module CourseItem
           { #{name.underscore.pluralize}: :string_translations }
         RUBY
       end
-      
-      
       # Code for the above three steps
     end
 

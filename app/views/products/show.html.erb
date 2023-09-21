@@ -58,19 +58,9 @@
         <%= render 'prerequisites', product: product %>
       </div>
     <% end %>
-    <%# only program has the ability to play on the visibility of elements %>
-    <%# riseup training and learning paths dont %>
-    <% if product.three_sixty_learning_program && product.three_sixty_learning_program.visible_courses.present? %>
-      <div class="md:mb-4">
-       <%= render 'course_content', program: product.three_sixty_learning_program, product: product %>
-      </div>
-    <% elsif product.rise_up_training %>
-      <%= render 'training_content', training: product.rise_up_training %>
-    <% elsif product.three_sixty_learning_path && product.three_sixty_learning_path.steps.present? %>
-      <div class="md:mb-4">
-        <%= render 'path_content', path: product.three_sixty_learning_path %>
-      </div>
-    <% end %>
+
+    <%= render "learning_item_content", learning_item: product.learning_item, product: %>
+    
     <% if product.testimonials.present?  %>
       <div class="md:mb-4">
         <%= render 'testimonials', testimonials: product.testimonials %>

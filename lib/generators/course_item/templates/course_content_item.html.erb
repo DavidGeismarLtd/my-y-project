@@ -1,5 +1,4 @@
 <% cache([visible_item, I18n.locale]) do %>
-
   <%= content_tag(
       :div,
       class: "#{item_name.underscore}_presenter".classify.constantize.new(item_name: visible_item).wrapper_classes,
