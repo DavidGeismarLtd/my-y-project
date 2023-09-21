@@ -29,20 +29,7 @@ module Admin
     private
 
     def data_mapping_for(learning_item)
-      case learning_item.class.to_s
-      when 'ThreeSixtyLearning::Program'
-        LearningManagementSystems::ThreeSixtyLearning::DataMappings::ProgramService.call(learning_item:)
-      when 'ThreeSixtyLearning::Path'
-        LearningManagementSystems::ThreeSixtyLearning::DataMappings::PathService.call(learning_item:)
-      when 'ThreeSixtyLearning::Group'
-        LearningManagementSystems::ThreeSixtyLearning::DataMappings::GroupService.call(learning_item:)
-      when 'Moodle::Course'
-        LearningManagementSystems::Moodle::DataMappings::CourseService.call(learning_item:)
-      when 'RiseUp::Training'
-        LearningManagementSystems::RiseUp::DataMappings::TrainingService.call(learning_item:)
-      when 'RiseUp::Group'
-        LearningManagementSystems::RiseUp::DataMappings::GroupService.call(learning_item:)
-      end
+      LearningManagementSystems::DataMappingsService.call(learning_item:)
     end
 
     # The result of this lookup will be available as `requested_resource`

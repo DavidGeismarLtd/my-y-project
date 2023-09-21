@@ -194,6 +194,7 @@ class Registration < ApplicationRecord
       remove_user_from_rise_up_group
     when 'RiseUp::SessionGroup'
       remove_user_from_rise_up_session_group
+# INSERT_ADDITIONAL_LMS_CASE_FOR_remove_user_from_learning_item
     end
   end
 
@@ -228,6 +229,8 @@ class Registration < ApplicationRecord
     )
   end
 
+  # INSERT_NEW_METHOD_remove_user_from_learning_item_method
+
   def add_user_to_learning_item_on_lms
     case learning_item_type
     when 'ThreeSixtyLearning::Group'
@@ -246,6 +249,7 @@ class Registration < ApplicationRecord
       add_user_to_rise_up_session_group
     when 'RiseUp::TrainingPath'
       add_user_to_rise_up_training_path
+      # INSERT_ADDITIONAL_LMS_CASE_FOR_add_user_to_learning_item
     end
   end
 
@@ -323,10 +327,9 @@ class Registration < ApplicationRecord
         }]
       )
     end
-    # returns [#<RiseUp::ApiResource::User:0x000000010eab1f58 @id=3018375>]:Array:
-    # no need to update the lms_data and lms_id in this case
-    # update(lms_data: response, lms_id: response.id)
   end
+
+  # INSERT_NEW_METHOD_add_user_to_learning_item_method
 
   def lms_client
     user.account.lms_client
