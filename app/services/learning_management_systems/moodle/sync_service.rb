@@ -34,6 +34,41 @@ module LearningManagementSystems
           end
         end
 
+        def create_course_modules(course_id)
+          account.lms_client.content(course_id).each do |moodle_section|
+            Moodle::Section.create(
+              name: moodle_section['name'],
+              lms_id: moodle_section['id'],
+              lms_data: moodle_section
+            )
+          end
+        end
+
+        def create_course_skills(_course)
+          account.lms_client.competencies.list_course_competencies(moodle_course['id']).each do |moodle_competency|
+            # Skill.create(
+            #   lms_data: moodle_competency,
+            #   lms_source: 'moodle',
+            #   lms_name: moodle_competency['name'],
+            #   lms_id: moodle_competency['id'],
+            #   account: account
+            # )
+            # Todo we should create a skilllearningitem too
+          end
+        end
+
+        def create_course_categories(course)
+          # weird a course can only be in one category ?
+          lms_category = account.lms_client.categories.show(course['categoryid'])
+          Category.create(
+            lms_data: lms_category,
+            lms_source: 'moodle',
+            lms_name: lms_category['name'],
+            lms_id: lms_category['id'],
+            account:
+          )
+        end
+
         attr_accessor :account
       end
     end

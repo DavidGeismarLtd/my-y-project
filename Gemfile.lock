@@ -7,6 +7,14 @@ GIT
       httparty
 
 GIT
+  remote: https://github.com/DavidGeismarLtd/moodle-rb.git
+  revision: 3eb97e9e5f466ef8b020a3a698e95721e67ee437
+  branch: develop
+  specs:
+    moodle_rb (2.1.5)
+      httparty (>= 0.11.0)
+
+GIT
   remote: https://github.com/DavidGeismarLtd/riseup.git
   revision: 0abefddf63a878cabee54eafc936d1884affdc99
   branch: master
@@ -307,8 +315,6 @@ GEM
       monetize (~> 1.9)
       money (~> 6.13)
       railties (>= 3.0)
-    moodle_rb (2.1.5)
-      httparty (>= 0.11.0)
     msgpack (1.6.0)
     multi_json (1.15.0)
     multi_xml (0.6.0)
@@ -634,7 +640,7 @@ DEPENDENCIES
   mobility (~> 1.2.9)
   mobility-ransack (~> 1.2.1)
   money-rails (~> 1.15.0)
-  moodle_rb
+  moodle_rb!
   nokogiri (~> 1.14.0)
   omniauth-facebook (~> 9.0.0)
   omniauth-google-oauth2 (~> 1.1.1)

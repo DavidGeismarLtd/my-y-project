@@ -17,7 +17,7 @@ gem 'mobility-ransack', '~> 1.2.1'
 gem 'ransack', '3.2.1'
 gem 'devise', github: 'heartcombo/devise'
 gem 'money-rails', '~> 1.15.0'
-gem 'moodle_rb'
+gem 'moodle_rb', git: 'https://github.com/DavidGeismarLtd/moodle-rb.git', branch: 'develop'
 gem 'enumerize', "~> 2.5.0"
 gem 'httparty', "~> 0.20.0"
 gem 'sidekiq', "~> 7.0.2"
