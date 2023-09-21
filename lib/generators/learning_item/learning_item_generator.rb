@@ -147,7 +147,7 @@ module LearningItem
     end
 
     def include_new_scope_into_product_model
-      insert_into_file "app/models/product.rb", after: "# INSERT_NEW_LMS_SCOPE" do
+      insert_into_file "app/models/product.rb", before: "# INSERT_NEW_LMS_SCOPE" do
         <<-RUBY
           scope :with_#{@lms_name.underscore}_#{name.underscore}, lambda {
             joins(:#{@lms_name.underscore}_#{name.underscore})

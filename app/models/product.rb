@@ -157,6 +157,9 @@ class Product < ApplicationRecord
                                                         joins(three_sixty_learning_program: :future_end_date_sessions)
                                                       }
   scope :with_paths_with_future_end_date_sessions, -> { joins(three_sixty_learning_path: :future_end_date_sessions) }
+
+  # INSERT_NEW_LMS_SCOPE
+
   scope :funded, -> { where.not(funding: nil) }
   scope :with_paths_or_programs_with_future_end_date_sessions, lambda {
     where(id: ::Product.with_programs_with_future_end_date_sessions.pluck(:id))
