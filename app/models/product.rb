@@ -56,6 +56,7 @@ class Product < ApplicationRecord
   include ThreeSixtyLearning::ProductRepository
   include Moodle::ProductRepository
   include RiseUp::ProductRepository
+  # INSERT_NEW_LMS_REPOSITORY
   include ProductRepository
   include Argumentable
   include MoneyRails::ActionViewExtension
