@@ -72,7 +72,7 @@ module LearningItem
     end
 
     def update_learnable_concern
-      insert_into_file "app/models/concerns/learnable.rb", before: "end\n" do
+      insert_into_file "app/models/concerns/learnable.rb", before: "# INSERT_NEW_LMS_ASSOCIATION" do
         <<-RUBY
           has_one :#{@lms_name.underscore}_#{name.underscore}, through: :self_ref, source: :learning_item, source_type: #{@lms_name.classify}::#{name.classify}.name
         RUBY
