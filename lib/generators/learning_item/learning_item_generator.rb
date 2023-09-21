@@ -74,7 +74,7 @@ module LearningItem
     def update_learnable_concern
       insert_into_file "app/models/concerns/learnable.rb", before: "# INSERT_NEW_LMS_ASSOCIATION" do
         <<-RUBY
-          has_one :#{@lms_name.underscore}_#{name.underscore}, through: :self_ref, source: :learning_item, source_type: #{@lms_name.classify}::#{name.classify}.name
+        has_one :#{@lms_name.underscore}_#{name.underscore}, through: :self_ref, source: :learning_item, source_type: #{@lms_name.classify}::#{name.classify}.name
         RUBY
       end
     end
@@ -88,16 +88,16 @@ module LearningItem
       # Insert the new LMS type for the `organization_products_published_in_current_locale` scope
       insert_into_file "app/repositories/product_repository.rb", before: "# INSERT_ADDITIONAL_LMS_CASE_FOR_organization_products_published_in_current_locale" do
         <<-RUBY.strip_heredoc
-            when '#{ @lms_name }'
-            \t\t\t\t::Product.#{ @lms_name.underscore }_organization_products_published_in_current_locale
+        when '#{ @lms_name }'
+          ::Product.#{ @lms_name.underscore }_organization_products_published_in_current_locale
         RUBY
       end
 
       # Insert the new LMS type for the `product_credit_count` scope
       insert_into_file "app/repositories/product_repository.rb", before: "# INSERT_ADDITIONAL_LMS_CASE_FOR_product_credit_count" do
         <<-RUBY.strip_heredoc
-          when '#{ @lms_name }'
-          \t\t\t\t#{ @lms_name.underscore }_product_credit_count(organization)
+        when '#{ @lms_name }'
+          #{ @lms_name.underscore }_product_credit_count(organization)
         RUBY
       end
     end
@@ -107,7 +107,7 @@ module LearningItem
     def include_product_repository_into_product_model
       insert_into_file "app/models/product.rb", before: "# INSERT_NEW_LMS_REPOSITORY" do
         <<-RUBY
-        \tinclude #{ @lms_name.classify }::ProductRepository
+        include #{ @lms_name.classify }::ProductRepository
         RUBY
       end
     end
@@ -116,24 +116,24 @@ module LearningItem
 
     def update_registration_model
       insert_into_file "app/models/registration.rb", before: "# INSERT_ADDITIONAL_LMS_CASE_FOR_remove_user_from_learning_item" do
-          <<-RUBY
-          when '#{ @lms_name.classify }::#{ name.classify }'
-            remove_user_from_#{ @lms_name.underscore }_#{ name.underscore }
+        <<-RUBY
+        when '#{ @lms_name.classify }::#{ name.classify }'
+          remove_user_from_#{ @lms_name.underscore }_#{ name.underscore }
         RUBY
       end
 
       insert_into_file "app/models/registration.rb", before: "# INSERT_ADDITIONAL_LMS_CASE_FOR_add_user_to_learning_item" do
         <<-RUBY
-          when '#{ @lms_name.classify }::#{ name.classify }'
-            add_user_to_#{ @lms_name.underscore }_#{ name.underscore }
+        when '#{ @lms_name.classify }::#{ name.classify }'
+          add_user_to_#{ @lms_name.underscore }_#{ name.underscore }
         RUBY
       end
 
       insert_into_file "app/models/registration.rb", before: "# INSERT_ADDITIONAL_LMS_CASE_FOR_remove_user_from_learning_item_method" do
         <<-RUBY
-          def remove_user_from_#{ @lms_name.underscore }_#{ name.underscore }
-            # Logic to remove user from #{ @lms_name.classify }::#{ name.classify }
-          end
+        def remove_user_from_#{ @lms_name.underscore }_#{ name.underscore }
+          # Logic to remove user from #{ @lms_name.classify }::#{ name.classify }
+        end
         RUBY
       end
 
@@ -149,9 +149,9 @@ module LearningItem
     def include_new_scope_into_product_model
       insert_into_file "app/models/product.rb", before: "# INSERT_NEW_LMS_SCOPE" do
         <<-RUBY
-          scope :with_#{@lms_name.underscore}_#{name.underscore}, lambda {
-            joins(:#{@lms_name.underscore}_#{name.underscore})
-          }
+        scope :with_#{@lms_name.underscore}_#{name.underscore}, lambda {
+          joins(:#{@lms_name.underscore}_#{name.underscore})
+        }
         RUBY
       end
     end  
