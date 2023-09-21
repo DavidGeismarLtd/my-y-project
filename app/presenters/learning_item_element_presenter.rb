@@ -1,7 +1,7 @@
 class LearningItemElementPresenter
   include ActionView::Helpers::DateHelper
-  def initialize(course:)
-    @course = course
+  def initialize(learning_item_element:)
+    @learning_item_element = learning_item_element
   end
 
   def wrapper_classes
@@ -9,18 +9,18 @@ class LearningItemElementPresenter
   end
 
   def title_and_duration
-    return @course.yunoo_title unless duration?
+    return @learning_item_element.yunoo_title unless duration?
 
-    "#{@course.yunoo_title} (#{total_duration})"
+    "#{@learning_item_element.yunoo_title} (#{total_duration})"
   end
 
   def duration?
     # nil.to_i returns 0
-    @course.duration_in_minutes.to_i > 0
+    @learning_item_element.duration_in_minutes.to_i > 0
   end
 
   def total_duration
-    distance_of_time_in_words(@course.duration_in_minutes.minutes)
+    distance_of_time_in_words(@learning_item_element.duration_in_minutes.minutes)
   end
 
   def base_classes
@@ -28,7 +28,7 @@ class LearningItemElementPresenter
   end
 
   def extra_classes
-    'cursor-pointer' if @course.description.present?
+    'cursor-pointer' if @learning_item_element.description.present?
   end
 
   def preview_classes
@@ -36,10 +36,10 @@ class LearningItemElementPresenter
   end
 
   def preview_attributes
-    return {} unless @course.preview_video_url.present?
+    return {} unless @learning_item_element.preview_video_url.present?
 
     {
-      preview_url: "#{@course.preview_video_url}?rel=1&enablejsapi=1 data-target-id=video-preview-modal"
+      preview_url: "#{@learning_item_element.preview_video_url}?rel=1&enablejsapi=1 data-target-id=video-preview-modal"
     }
   end
 
@@ -50,11 +50,11 @@ class LearningItemElementPresenter
   end
 
   def description_attributes
-    return {} unless @course.description.present?
+    return {} unless @learning_item_element.description.present?
 
     {
       controller: 'expand',
-      expand_elements_to_expand_selector_value: ".description-for-course-#{@course.id}",
+      expand_elements_to_expand_selector_value: ".description-for-learning_item_element-#{@learning_item_element.id}",
       expand_active_class_value: 'fa-rotate-90',
       action: 'click->expand#expand toggle_all@window->expand#toggle'
     }
