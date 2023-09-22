@@ -7,6 +7,7 @@ class LmsType
       LearningManagementSystems::RiseUp
     when 'moodle'
       LearningManagementSystems::Moodle
+      # INSERT_NEW_LMS_TYPE
     end
   end
 end

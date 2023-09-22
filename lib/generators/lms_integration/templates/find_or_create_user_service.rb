@@ -1,5 +1,5 @@
 module LearningManagementSystems
-  module <%= @lms_name.camelize %>
+  module <%= name.camelize %>
     class FindOrCreateUserService < ApplicationService
       attr_accessor :user, :account
 
@@ -10,18 +10,18 @@ module LearningManagementSystems
       end
 
       def call
-        return user if find_user_on_<%= @lms_name %>
+        return user if find_user_on_<%= name %>
 
-        create_user_on_<%= @lms_name %>
+        create_user_on_<%= name %>
       end
 
       private
 
-      def find_user_on_<%= @lms_name %>
+      def find_user_on_<%= name %>
         FindUserService.call(user:)
       end
 
-      def create_user_on_<%= @lms_name %>
+      def create_user_on_<%= name %>
         CreateUserService.call(user:)
       end
     end

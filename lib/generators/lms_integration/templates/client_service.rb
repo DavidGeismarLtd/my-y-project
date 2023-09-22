@@ -1,5 +1,5 @@
 module LearningManagementSystems
-  module <%= @lms_name.camelize %>
+  module <%= name.camelize %>
     class ClientService < ApplicationService
       attr_accessor :global_config
 
