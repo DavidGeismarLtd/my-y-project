@@ -9,7 +9,7 @@
 # if the resource is a learning_item
 # 
 class LmsIntegrationGenerator < Rails::Generators::NamedBase
-  source_root File.expand_path(__dir__)
+  source_root File.expand_path('templates', __dir__)
   class_option :skip_sso, type: :boolean, default: false, desc: "Skip the creation of single_sign_on files"
   MINIMAL_INTEGRATION_LMS_SERVICE = [
     'find_or_create_user_service', 
@@ -25,7 +25,6 @@ class LmsIntegrationGenerator < Rails::Generators::NamedBase
     create_auth_migration(skip_sso)
     modify_global_config_model(skip_sso)
     modify_global_config_dashboard(skip_sso)
-    insert_new_enum_lms_type_to_account
     modify_account_model
     create_lms_module_file
     unless skip_sso
@@ -94,9 +93,8 @@ class LmsIntegrationGenerator < Rails::Generators::NamedBase
   
   
   def create_single_sign_on_service_file
-    template_path = File.expand_path("../templates/single_sign_on_service.rb", __FILE__)
     target_path = "app/services/single_sign_on/#{name}/build_redirect_url_service.rb"
-    template template_path, target_path
+    template "single_sign_on_service.rb", target_path
   end
 
   def add_single_specific_single_sign_on_to_generic_router
@@ -105,8 +103,6 @@ class LmsIntegrationGenerator < Rails::Generators::NamedBase
       "when #{name}
         SingleSignOn::#{name.camelize}::BuildRedirectUrlService.call(user:, learning_item:)"
     end
-    
-
   end
 
   def create_lms_module_file
@@ -129,14 +125,13 @@ class LmsIntegrationGenerator < Rails::Generators::NamedBase
   end
 
   def create_service_spec_file(service)
-    template_path = File.expand_path("../templates/#{service}_spec.rb", __FILE__)
     target_path = "spec/services/learning_management_systems/#{name}/#{service}_spec.rb"
-    template template_path, target_path
+    template "#{service}_spec.rb", target_path
   end
+
   def create_service_file(lms_service)
-    template_path = File.expand_path("../templates/#{lms_service}.rb", __FILE__)
     target_path = "app/services/learning_management_systems/#{name}/#{lms_service}.rb"
-    template template_path, target_path
+    template "#{lms_service}.rb"", target_path
   end
 
   def modify_account_model
