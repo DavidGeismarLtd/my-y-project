@@ -98,7 +98,7 @@ class LmsIntegrationGenerator < Rails::Generators::NamedBase
   end
 
   def add_single_specific_single_sign_on_to_generic_router
-    generic_single_sign_on_path = "app/services/single_sign_on_service/build_redirect_url_service.rb"
+    generic_single_sign_on_path = "app/services/single_sign_on/build_redirect_url_service.rb"
     insert_into_file generic_single_sign_on_path, before: "# INSERT_NEW_LMS_TYPE" do
       "when #{name}
         SingleSignOn::#{name.camelize}::BuildRedirectUrlService.call(user:, learning_item:)"
