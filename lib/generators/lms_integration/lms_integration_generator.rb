@@ -131,7 +131,7 @@ class LmsIntegrationGenerator < Rails::Generators::NamedBase
 
   def create_service_file(lms_service)
     target_path = "app/services/learning_management_systems/#{name}/#{lms_service}.rb"
-    template "#{lms_service}.rb"", target_path
+    template "#{lms_service}.rb", target_path
   end
 
   def modify_account_model
