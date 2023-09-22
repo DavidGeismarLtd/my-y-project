@@ -27,7 +27,6 @@ class LmsIntegrationGenerator < Rails::Generators::NamedBase
     modify_global_config_dashboard(skip_sso)
     modify_account_model
     create_lms_module_file
-    create_resource_models
     unless skip_sso
       create_single_sign_on_service_file
       add_single_specific_single_sign_on_to_generic_router
