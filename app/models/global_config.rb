@@ -54,7 +54,7 @@
 # TODO: this model should probably be deleted and all its fields and methods moved to account
 class GlobalConfig < ApplicationRecord
   include Tenantable
-  # secrets
+  # INSERT_NEW_LMS_SECRETS
   has_encrypted :three_sixty_learning_company_id, key_attribute: 'learning_company_id_ciphertext'
   has_encrypted :three_sixty_learning_api_key, key_attribute: 'learning_api_key_ciphertext'
   has_encrypted :three_sixty_learning_sso_secret, key_attribute: 'learning_sso_secret_ciphertext'
