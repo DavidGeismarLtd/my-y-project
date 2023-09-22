@@ -25,6 +25,7 @@ class LmsIntegrationGenerator < Rails::Generators::NamedBase
     create_auth_migration(skip_sso)
     modify_global_config_model(skip_sso)
     modify_global_config_dashboard(skip_sso)
+    insert_new_enum_lms_type_to_account
     modify_account_model
     create_lms_module_file
     unless skip_sso
@@ -149,9 +150,9 @@ class LmsIntegrationGenerator < Rails::Generators::NamedBase
   end
 
   def insert_new_enum_lms_type_to_account
-    insert_into_file 'app/models/account.rb', before: "# INSERT_NEW_ENUM_LMS_TYPE " do
+    insert_into_file 'app/models/account.rb', before: "}, _prefix: :lms_type" do
       <<-RUBY
-        enum lms_type: {#{name}: name},
+        #{name}: '#{name}',
       RUBY
     end
   end
