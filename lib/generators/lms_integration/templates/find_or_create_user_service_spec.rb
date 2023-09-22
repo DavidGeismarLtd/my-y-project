@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe LearningManagementSystems::<%= @lms_name.camelize %>::FindOrCreateUserService, type: :service do
+RSpec.describe LearningManagementSystems::<%= name.camelize %>::FindOrCreateUserService, type: :service do
   let(:user) { double('User', account: account) }
   let(:account) { double('Account') }
   subject { described_class.new(user: user) }
@@ -13,7 +13,7 @@ RSpec.describe LearningManagementSystems::<%= @lms_name.camelize %>::FindOrCreat
   end
 
   describe '#call' do
-    context 'when user is found on <%= @lms_name %>' do
+    context 'when user is found on <%= name %>' do
       before do
         allow(FindUserService).to receive(:call).with(user: user).and_return(user)
       end
@@ -23,7 +23,7 @@ RSpec.describe LearningManagementSystems::<%= @lms_name.camelize %>::FindOrCreat
       end
     end
 
-    context 'when user is not found on <%= @lms_name %>' do
+    context 'when user is not found on <%= name %>' do
       before do
         allow(FindUserService).to receive(:call).with(user: user).and_return(nil)
         allow(CreateUserService).to receive(:call).with(user: user).and_return(user)

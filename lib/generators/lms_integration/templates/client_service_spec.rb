@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe LearningManagementSystems::<%= @lms_name.camelize %>::ClientService, type: :service do
+RSpec.describe LearningManagementSystems::<%= name.camelize %>::ClientService, type: :service do
   let(:global_config) { double('GlobalConfig') }
   subject { described_class.new(global_config: global_config) }
 

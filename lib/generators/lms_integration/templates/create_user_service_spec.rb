@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-RSpec.describe LearningManagementSystems::<%= @lms_name.camelize %>::CreateUserService, type: :service do
+RSpec.describe LearningManagementSystems::<%= name.camelize %>::CreateUserService, type: :service do
   let(:user) { double('User', account: account, email: 'test@example.com') }
   let(:account) { double('Account', lms_client: lms_client) }
   let(:lms_client) { double('LmsClient') }

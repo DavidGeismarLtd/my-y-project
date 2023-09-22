@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module SingleSignOn
-  module <%= @lms_name.camelize %>
+  module <%= name.camelize %>
     # generates the sso redirect url
     class BuildRedirectUrlService < ApplicationService
       attr_accessor :user, :learning_item
@@ -22,11 +22,11 @@ module SingleSignOn
       private
 
       def lms_base_url
-        global_config.<%= @lms_name %>_base_url
+        global_config.<%= name %>_base_url
       end
 
       def sso_secret
-        global_config.<%= @lms_name %>_sso_secret
+        global_config.<%= name %>_sso_secret
       end
 
       def global_config

@@ -1,10 +1,9 @@
 module LearningManagementSystems
-  module <%= @lms_name.camelize %>
+  module <%= name.camelize %>
     class SyncService < ApplicationService
       attr_accessor :account
 
       REMOTE_RESOURCES = %w[
-       <%= resources.map { |r| "#{name}/#{r.singularize}" }.join("\n        ") %>
       ].freeze
 
       def initialize(account:)
