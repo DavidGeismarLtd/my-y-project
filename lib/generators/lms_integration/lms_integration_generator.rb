@@ -40,7 +40,7 @@ class LmsIntegrationGenerator < Rails::Generators::NamedBase
     insert_into_file 'app/lib/lms_type.rb', before: "# INSERT_NEW_LMS_TYPE" do
       <<-RUBY
       when '#{name}'
-        "LearningManagementSystems::#{name.camelize}}"
+        LearningManagementSystems::#{name.camelize}
       RUBY
     end
   end
@@ -85,7 +85,7 @@ class LmsIntegrationGenerator < Rails::Generators::NamedBase
         encrypted_lines << "  has_encrypted :#{name}_sso_secret\n"
       end
   
-      insert_into_file model_path, encrypted_lines, after: "# secrets\n"
+      insert_into_file model_path, encrypted_lines, after: "# lms_secrets\n"
     else
       puts "Couldn't locate the global_config.rb model. Please make sure it exists and rerun the generator."
     end
