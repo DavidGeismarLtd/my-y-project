@@ -224,6 +224,8 @@ class Account < ApplicationRecord
     global_config.rise_up_public_api_key.present? && global_config.rise_up_private_api_key.present?
   end
 
+  # INSERT_NEW_LMS_CREDENTIALS_METHOD
+
   def lms_credentials_present?
     case lms_type
     when 'moodle'

@@ -154,11 +154,6 @@ class LmsIntegrationGenerator < Rails::Generators::NamedBase
         enum lms_type: {#{name}: name},
       RUBY
     end
-    # add new entry to enum
-     # INSERT_NEW_ENUM_LMS_TYPE 
-    # gsub_file account_model_path, /enum lms_type: \{(.*)\}/ do |match|
-    #   match.gsub(/enum lms_type: \{(.*)\}/, "enum lms_type: {#{new_enum_entry}\\1}")
-    # end
   end
  
   def add_to_account_new_sso_active
