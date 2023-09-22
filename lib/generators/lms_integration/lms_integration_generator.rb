@@ -9,7 +9,6 @@
 # if the resource is a learning_item
 # 
 class LmsIntegrationGenerator < Rails::Generators::NamedBase
-  argument :resources, type: :array, default: [], banner: "resource resource"
   source_root File.expand_path(__dir__)
   class_option :skip_sso, type: :boolean, default: false, desc: "Skip the creation of single_sign_on files"
   MINIMAL_INTEGRATION_LMS_SERVICE = [
@@ -39,7 +38,7 @@ class LmsIntegrationGenerator < Rails::Generators::NamedBase
   private
 
   def add_new_lms_namespace
-    t  insert_into_file 'app/lib/lms_type.rb', before: "# INSERT_NEW_LMS_TYPE" do
+    insert_into_file 'app/lib/lms_type.rb', before: "# INSERT_NEW_LMS_TYPE" do
       <<-RUBY
       when '#{name}'
         "LearningManagementSystems::#{name.camelize}}"
@@ -143,20 +142,13 @@ class LmsIntegrationGenerator < Rails::Generators::NamedBase
   end
 
   def modify_account_model
-    
     # Ensure that the file exists before we attempt to modify it.
-    if File.exist?(account_model_path)
-      insert_new_enum_lms_type_to_account
+    insert_new_enum_lms_type_to_account
+    # add to lms_credenials
+    add_to_account_model_generic_lms_credentials_present
 
-      # add to lms_credenials
-      add_to_account_model_generic_lms_credentials_present
-
-      # Insert the new credentials_present? method
-      add_to_account_model_specific_lms_credentials_present
-      # gsub_file account_model_path, /enum lms_type: \{"\\0#{new_enum_entry}"
-    else
-      puts "Couldn't locate the account.rb model. Please make sure it exists and rerun the generator."
-    end
+    # Insert the new credentials_present? method
+    add_to_account_model_specific_lms_credentials_present
   end
 
   def insert_new_enum_lms_type_to_account
