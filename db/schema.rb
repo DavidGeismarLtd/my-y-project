@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_09_21_135722) do
+ActiveRecord::Schema[7.0].define(version: 2023_09_22_111630) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -220,6 +220,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_09_21_135722) do
     t.jsonb "lms_data", default: "{}", null: false
     t.string "lms_id"
     t.boolean "display_image", default: true
+    t.string "lms_name"
     t.index ["account_id", "lms_id"], name: "index_categories_on_account_id_and_lms_id", unique: true, where: "(lms_id IS NOT NULL)"
     t.index ["account_id"], name: "index_categories_on_account_id"
     t.index ["slug", "account_id"], name: "index_categories_on_slug_and_account_id", unique: true
@@ -462,6 +463,20 @@ ActiveRecord::Schema[7.0].define(version: 2023_09_21_135722) do
     t.index ["account_id"], name: "index_moodle_courses_on_account_id"
     t.index ["lms_data"], name: "index_moodle_courses_on_lms_data", using: :gin
     t.index ["lms_id", "account_id"], name: "index_moodle_courses_on_lms_id_and_account_id"
+  end
+
+  create_table "moodle_sections", force: :cascade do |t|
+    t.string "lms_id"
+    t.string "lms_name"
+    t.jsonb "lms_data"
+    t.bigint "account_id", null: false
+    t.integer "position"
+    t.bigint "course_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_moodle_sections_on_account_id"
+    t.index ["course_id"], name: "index_moodle_sections_on_course_id"
+    t.index ["lms_id", "account_id"], name: "index_moodle_sections_on_lms_id_and_account_id", unique: true
   end
 
   create_table "organization_credits", force: :cascade do |t|
@@ -1194,6 +1209,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_09_21_135722) do
   add_foreign_key "learning_items_skills", "accounts"
   add_foreign_key "learning_items_skills", "skills"
   add_foreign_key "moodle_courses", "accounts"
+  add_foreign_key "moodle_sections", "accounts"
+  add_foreign_key "moodle_sections", "moodle_courses", column: "course_id"
   add_foreign_key "organization_credits", "payment_transactions"
   add_foreign_key "organization_credits", "stripe_events", column: "cancelation_event_id"
   add_foreign_key "organization_credits", "subscriptions"

@@ -1,0 +1,33 @@
+# == Schema Information
+#
+# Table name: moodle_sections
+#
+#  id         :bigint           not null, primary key
+#  lms_data   :jsonb
+#  lms_name   :string
+#  position   :integer
+#  created_at :datetime         not null
+#  updated_at :datetime         not null
+#  account_id :bigint           not null
+#  course_id  :bigint           not null
+#  lms_id     :string
+#
+# Indexes
+#
+#  index_moodle_sections_on_account_id             (account_id)
+#  index_moodle_sections_on_course_id              (course_id)
+#  index_moodle_sections_on_lms_id_and_account_id  (lms_id,account_id) UNIQUE
+#
+# Foreign Keys
+#
+#  fk_rails_...  (account_id => accounts.id)
+#  fk_rails_...  (course_id => moodle_courses.id)
+#
+module Moodle
+  class Section < ApplicationRecord
+    include Tenantable
+    include Lms::Moodle::Section
+    include Lms::ModuleSupport
+    belongs_to :course, foreign_key: 'course_id', class_name: 'Course'
+  end
+end

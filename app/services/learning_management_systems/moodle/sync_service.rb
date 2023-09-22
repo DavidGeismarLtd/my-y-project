@@ -22,7 +22,7 @@ module LearningManagementSystems
 
         def synchronize!
           account.lms_client.courses.index.each do |moodle_course|
-            ::Moodle::Course.create(
+            course = ::Moodle::Course.create(
               lms_data: moodle_course,
               lms_id: moodle_course['id'],
               lms_name: moodle_course['displayname'],
@@ -31,42 +31,51 @@ module LearningManagementSystems
               end_date: moodle_course['enddate'],
               account:
             )
+            create_course_skills(course)
+            create_course_categories(course)
+            create_course_sections(course)
           end
         end
 
-        def create_course_modules(course_id)
-          account.lms_client.content(course_id).each do |moodle_section|
-            Moodle::Section.create(
-              name: moodle_section['name'],
+        def create_course_sections(course)
+          binding.pry
+          account.lms_client.courses.contents(course.lms_id).each do |moodle_section|
+            ::Moodle::Section.create(
+              lms_name: moodle_section['name'],
               lms_id: moodle_section['id'],
-              lms_data: moodle_section
+              lms_data: moodle_section,
+              course:
             )
           end
         end
 
-        def create_course_skills(_course)
-          account.lms_client.competencies.list_course_competencies(moodle_course['id']).each do |moodle_competency|
-            # Skill.create(
-            #   lms_data: moodle_competency,
-            #   lms_source: 'moodle',
-            #   lms_name: moodle_competency['name'],
-            #   lms_id: moodle_competency['id'],
-            #   account: account
-            # )
-            # Todo we should create a skilllearningitem too
+        def create_course_skills(course)
+          binding.pry
+          account.lms_client.competencies.list_course_competencies(course.lms_id).each do |moodle_competency|
+            skill = find_or_create_moodle_skill(moodle_competency)
+            SkillLearningItem.create(
+              skill:,
+              learning_item: course
+            )
+          end
+        end
+
+        def find_or_create_skill(moodle_competency)
+          Skill.find_or_create_by(lms_id: moodle_competency['id']) do |skill|
+            skill.lms_data = moodle_competency
+            skill.lms_source = 'moodle'
+            skill.lms_name = moodle_competency['name']
+            skill.account = account
           end
         end
 
         def create_course_categories(course)
+          binding.pry
           # weird a course can only be in one category ?
-          lms_category = account.lms_client.categories.show(course['categoryid'])
-          Category.create(
-            lms_data: lms_category,
-            lms_source: 'moodle',
-            lms_name: lms_category['name'],
-            lms_id: lms_category['id'],
-            account:
-          )
+          lms_category = account.lms_client.categories.show(course.lms_data['categoryid'])
+          return unless lms_category
+
+          Category.upsert_from_moodle(lms_category, account)
         end
 
         attr_accessor :account

@@ -5,6 +5,7 @@
 #  id            :bigint           not null, primary key
 #  display_image :boolean          default(TRUE)
 #  lms_data      :jsonb            not null
+#  lms_name      :string
 #  lms_source    :string
 #  slug          :string
 #  created_at    :datetime         not null
