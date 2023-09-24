@@ -31,7 +31,7 @@ module LearningItemSupport
     when 'RiseUp::Training'
       modules
     when 'ThreeSixtyLearning::Program'
-      visible_courses_programs
+      visible_courses
     when 'ThreeSixtyLearning::Path'
       steps
     when 'Moodle::Course'
