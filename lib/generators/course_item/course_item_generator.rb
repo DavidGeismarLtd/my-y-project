@@ -48,13 +48,16 @@ module CourseItem
     end
 
     def update_learning_item_support
-      insert_into_file "app/models/concerns/learning_item_support.rb", before: "# INSERT_NEW_COURSE_CONTENT_CLASS" do
-        "'#{@lms_name.classify}::#{options[:belongs_to].classify}\n'"
+      insert_into_file "app/models/concerns/learning_item_support.rb", before: "# INSERT_NEW_COURSE_PRELOAD_ASSOCIATION" do
+        <<-RUBY
+        when '#{@lms_name.classify::options[:belongs_to].classify}'
+          #{name.underscore.pluralize}
+        RUBY
       end    
       
       insert_into_file "app/models/concerns/learning_item_support.rb", before: "# INSERT_NEW_COURSE_CONTENT_ASSOCIATION" do
         <<-RUBY
-        when '#{options[:belongs_to].classify}::#{name.classify}'
+        when '#{@lms_name.classify::options[:belongs_to].classify}'
           { #{name.underscore.pluralize}: :string_translations }
         RUBY
       end

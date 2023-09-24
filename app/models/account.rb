@@ -73,7 +73,6 @@ class Account < ApplicationRecord
   has_many :languages, through: :accounts_languages
   has_many :rise_up_skills, -> { where(lms_source: 'rise_up') }, class_name: 'Skill'
   has_many :three_sixty_learning_skills, -> { where(lms_source: 'three_sixty_learning') }, class_name: 'Skill'
-  has_many :moodle_courses, class_name: Moodle::Course.name, dependent: :destroy
   has_many :rise_up_groups, class_name: RiseUp::Group.name, dependent: :destroy
   has_many :rise_up_session_groups, class_name: RiseUp::SessionGroup.name, dependent: :destroy
   has_many :rise_up_sessions, class_name: RiseUp::Session.name, dependent: :destroy
@@ -89,9 +88,8 @@ class Account < ApplicationRecord
   has_many :three_sixty_learning_path_sessions, class_name: ThreeSixtyLearning::PathSession.name, dependent: :destroy
   has_many :three_sixty_learning_programs, class_name: ThreeSixtyLearning::Program.name,
                                            dependent: :destroy
-  scope :with_moodle_group, lambda {
-                              joins(:moodle_group)
-                            }
+  has_many :moodle_courses, class_name: Moodle::Course.name, dependent: :destroy
+  has_many :moodle_groups, class_name: Moodle::Group.name, dependent: :destroy
   # INSERT_NEW_LMS_MODEL
   has_many :arguments, dependent: :destroy
   has_many :stripe_events, dependent: :destroy

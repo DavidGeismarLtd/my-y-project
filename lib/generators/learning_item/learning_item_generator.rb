@@ -182,9 +182,8 @@ module LearningItem
     def include_association_on_account_model
       insert_into_file "app/models/account.rb", before: "# INSERT_NEW_LMS_MODEL" do
         <<-RUBY
-        scope :with_#{@lms_name.underscore}_#{name.underscore}, lambda {
-          joins(:#{@lms_name.underscore}_#{name.underscore})
-        }
+        has_many :#{@lms_name.underscore}_{name.underscore.pluralize}, class_name: #{@lms_name.classify}::#{name.classify}.name,
+        dependent: :destroy
         RUBY
       end
     end

@@ -36,8 +36,8 @@ module LearningItemSupport
       steps
     when 'Moodle::Course'
       sections
-    when 'Section::Module'
-      { modules: :string_translations }
+    when 'Moodle::Section'
+      modules
     # INSERT_NEW_COURSE_CONTENT_ASSOCIATION
     else
       []
@@ -58,9 +58,9 @@ module LearningItemSupport
       { three_sixty_learning_steps: :string_translations }
     when 'Course::Section'
       { sections: :string_translations }
-    when 'Section::Module'
+    when 'Moodle::Section'
       { modules: :string_translations }
-    # INSERT_NEW_COURSE_CONTENT_ASSOCIATION
+    # INSERT_NEW_COURSE_PRELOAD_ASSOCIATION
     else
       {}
     end
