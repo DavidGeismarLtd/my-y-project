@@ -49,6 +49,23 @@ Rails.application.configure do
   config.hosts <<  "with_filters_on_homepage.lvh.me"
   config.hosts << "demo-sub.lvh.me"
   config.hosts << "demo-moodle.lvh.me"
+  # INSERT_NEW_HOST
+  config.hosts << "demo-moodle-8.lvh.me"
+  config.hosts << "demo-moodle-7.lvh.me"
+  config.hosts << "demo-moodle-7.lvh.me"
+  config.hosts << "demo-moodle-6.lvh.me"
+  config.hosts << "demo-moodle-6.lvh.me"
+  config.hosts << "demo-moodle-6.lvh.me"
+  config.hosts << "demo-moodle-6.lvh.me"
+  config.hosts << "demo-moodle-6.lvh.me"
+  config.hosts << "demo-moodle-6.lvh.me"
+  config.hosts << "demo-moodle-6.lvh.me"
+  config.hosts << "demo-moodle-6.lvh.me"
+  config.hosts << "demo-moodle-6.lvh.me"
+  config.hosts << "demo-moodle-6.lvh.me"
+  config.hosts << "demo-moodle-6.lvh.me"
+  config.hosts << "demo-moodle-6.lvh.me"
+  config.hosts << "demo-moodle-5.lvh.me"
 
   # In the development environment your application's code is reloaded on
   # every request. This slows down response time but is perfect for development

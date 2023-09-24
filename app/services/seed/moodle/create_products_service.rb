@@ -12,7 +12,7 @@ module Seed
       end
 
       def course
-        @course ||= account.moodle_courses.first
+        @course ||= account.moodle_courses.find_by(lms_id: '4')
       end
     end
   end

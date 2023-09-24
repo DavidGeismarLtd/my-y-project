@@ -1,6 +1,8 @@
 require_dependency Rails.root.join('spec', 'factories', 'product.rb')
 require_dependency Rails.root.join('spec', 'factories', 'account.rb')
 require_dependency Rails.root.join('spec', 'factories', 'author.rb')
+require_dependency Rails.root.join('spec', 'factories', 'price_tier.rb')
+
 module Seed
   class CreateProductsService < ApplicationService
     attr_accessor :account
@@ -26,8 +28,10 @@ module Seed
     end
 
     def save_product(learning_item, sessions_selection_mode, acquisition_mode)
-      product = FactoryBot.build(
+      trait = "with_acquisition_mode_#{acquisition_mode}".to_sym
+      product = FactoryBot.create(
         :product,
+        trait,
         account:,
         learning_item:,
         sessions_selection_mode:,
@@ -35,13 +39,35 @@ module Seed
         yunoo_title: generate_yunoo_title(learning_item, sessions_selection_mode, acquisition_mode),
         short_description: generate_short_description(learning_item, sessions_selection_mode,
                                                       acquisition_mode),
-        publication_status: 'published',
+        publication_status: publish_in_all_locales,
         stripe_live_product_id: nil,
         stripe_test_product_id: nil,
         stripe_test_price_id: nil,
         stripe_live_price_id: nil
       )
-      product.save
+    end
+
+    def publish_in_all_locales
+      account.available_languages_codes.each_with_object({}) do |language_code, hash|
+        hash[language_code] = true
+      end
+    end
+
+    def product_attributes
+      product_base_attributes.merge(product_translatable_attributes)
+    end
+
+    def product_base_attributes; end
+
+    def product_translatable_attributes
+      account.available_languages_codes.each_with_object({}) do |language_code, hash|
+        short_desc = generate_short_description(learning_item, sessions_selection_mode, acquisition_mode)
+        hash["yunoo_title_#{language_code}"] =
+          generate_yunoo_title(learning_item, sessions_selection_mode, acquisition_mode)
+        hash["short_description_#{language_code}"] = short_desc
+        hash["description_#{language_code}"] = short_desc
+        hash["headline_#{language_code}"] = short_desc
+      end
     end
 
     def learning_item_seed

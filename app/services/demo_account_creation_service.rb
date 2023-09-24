@@ -85,6 +85,8 @@ class DemoAccountCreationService < AccountCreationService
     @account.create_shop!
     @account.create_page_and_fields
     @account.update(status: 'deployed')
+    # insert into_file
+    insert_host(subdomain) if Rails.env.development?
   end
 
   def stripe_account_id
@@ -178,5 +180,20 @@ class DemoAccountCreationService < AccountCreationService
 
   def sync_with_lms
     SyncLmsService.call(@account.id)
+  end
+
+  def insert_host(subdomain)
+    file_path = Rails.root.join('config', 'environments', 'development.rb')
+    temp_file_path = Rails.root.join('config', 'environments', 'temp_development.rb')
+
+    File.open(temp_file_path, 'w') do |temp_file|
+      File.foreach(file_path) do |line|
+        temp_file.puts(line)
+        temp_file.puts("  config.hosts << \"#{subdomain}.lvh.me\"") if line.include?('# INSERT_NEW_HOST')
+      end
+    end
+
+    # Replace the original file with the modified temporary file
+    FileUtils.mv(temp_file_path, file_path)
   end
 end
