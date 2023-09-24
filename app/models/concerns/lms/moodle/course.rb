@@ -15,13 +15,7 @@ module Lms
             existing_course.update!(base_attributes)
             existing_course
           else
-            create(base_attributes.merge(moodle_translatable_attributes(lms_course, account)))
-          end
-        end
-
-        def moodle_translatable_attributes(lms_course, account)
-          account.available_languages_codes.each_with_object({}) do |language_code, hash|
-            hash["yunoo_title_#{language_code}"] = lms_course['displayname']
+            create(base_attributes)
           end
         end
       end

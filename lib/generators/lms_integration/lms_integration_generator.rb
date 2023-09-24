@@ -44,9 +44,15 @@ class LmsIntegrationGenerator < Rails::Generators::NamedBase
       insert_category_concern_into_category_model
     end
     create_lms_services_files
+    create_product_seed_service
   end
 
   private
+
+  def create_product_seed_service
+    target_path = "app/services/seed/#{name}/create_products_service.rb"
+    template "product_seed_service.rb", target_path
+  end
 
   def insert_skill_concern_into_skill_model
     insert_into_file 'app/models/skill.rb', before: "# INSERT_NEW_LMS_SKILL_CONCERN" do

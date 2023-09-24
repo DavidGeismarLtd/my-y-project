@@ -3,6 +3,7 @@ module Lms
     module Group
       extend ActiveSupport::Concern
       class_methods do
+        # check if this could be replace by upsert method like in rise_up/training concern
         def upsert_from_moodle(lms_group)
           base_attributes = {
             lms_data: lms_group,
@@ -14,15 +15,7 @@ module Lms
           if existing_group
             existing_group.update!(base_attributes)
           else
-            create(base_attributes.merge(moodle_group_translatable_attributes(lms_group)))
-          end
-        end
-
-        # we initialize each language with what's sent from LMS
-        def moodle_group_translatable_attributes(_lms_group, account)
-          account.available_languages_codes.each_with_object({}) do |language_code, hash|
-            hash["yunoo_title_#{language_code}"] = lms_course['displayname']
-            # your attributes here
+            create(base_attributes)
           end
         end
       end

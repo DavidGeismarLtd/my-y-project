@@ -10,9 +10,10 @@
 ].each do |resource|
   require Rails.root.join('spec', 'factories', "#{resource}.rb")
 end
-
+# bundle exec rake accounts:create_account\["demo-sub","davidgeismar+demo-moodle@yunoo.io","fr","EUR","moodle","true"\]
 # bundle exec rake accounts:create_account\["demo-sub","davidgeismar+demo-sub@yunoo.io","fr","EUR","three_sixty_learning","true"\]
 # Don't forget to add   config.hosts << "demo-suba.lvh.me" to development.rb
+# bundle exec rake accounts:create_demo_account\["demo-moodle","davidgeismar+demo-moodle-2@yunoo.io","fr","EUR","moodle","true"\]
 class DemoAccountCreationService < AccountCreationService
   attr_accessor :with_lms_sync
 
