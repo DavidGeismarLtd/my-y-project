@@ -2,6 +2,7 @@ module LearningItemSupport
   extend ActiveSupport::Concern
   included do
     include Tenantable
+    include LifecycleSupport
     validates :lms_id, presence: true, uniqueness: { scope: :account_id }
   end
 
@@ -20,8 +21,9 @@ module LearningItemSupport
     'RiseUp::Training',
     'ThreeSixtyLearning::Program',
     'ThreeSixtyLearning::Path',
-    'Moodle::Course
-' # INSERT_NEW_COURSE_CONTENT_CLASS
+    'Moodle::Course',
+    'Moodle::Section'
+    # INSERT_NEW_COURSE_CONTENT_CLASS
   ]
 
   def visible_elements
@@ -32,8 +34,11 @@ module LearningItemSupport
       visible_courses_programs
     when 'ThreeSixtyLearning::Path'
       steps
-      'Moodle::Course
-' # INSERT_NEW_COURSE_CONTENT_CLASS
+    when 'Moodle::Course'
+      sections
+    when 'Section::Module'
+      { modules: :string_translations }
+    # INSERT_NEW_COURSE_CONTENT_ASSOCIATION
     else
       []
     end
@@ -53,6 +58,8 @@ module LearningItemSupport
       { three_sixty_learning_steps: :string_translations }
     when 'Course::Section'
       { sections: :string_translations }
+    when 'Section::Module'
+      { modules: :string_translations }
     # INSERT_NEW_COURSE_CONTENT_ASSOCIATION
     else
       {}

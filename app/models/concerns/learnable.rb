@@ -23,6 +23,7 @@ module Learnable
     has_one :rise_up_group, through: :self_ref, source: :learning_item,
                             source_type: RiseUp::Group.name, class_name: RiseUp::Group.name
 
+    has_one :moodle_group, through: :self_ref, source: :learning_item, source_type: Moodle::Group.name
     # INSERT_NEW_LMS_ASSOCIATION
   end
 end

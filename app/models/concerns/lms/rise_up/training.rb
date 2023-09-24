@@ -7,6 +7,7 @@ module Lms
     module Training
       extend ActiveSupport::Concern
       class_methods do
+        # logic to change
         def upsert_from_rise_up(lms_training, account)
           upsert(
             {

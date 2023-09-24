@@ -2,15 +2,17 @@
 #
 # Table name: moodle_sections
 #
-#  id         :bigint           not null, primary key
-#  lms_data   :jsonb
-#  lms_name   :string
-#  position   :integer
-#  created_at :datetime         not null
-#  updated_at :datetime         not null
-#  account_id :bigint           not null
-#  course_id  :bigint           not null
-#  lms_id     :string
+#  id                  :bigint           not null, primary key
+#  duration_in_minutes :integer          default(0)
+#  lifecycle           :string           default("live")
+#  lms_data            :jsonb
+#  lms_name            :string
+#  position            :integer
+#  created_at          :datetime         not null
+#  updated_at          :datetime         not null
+#  account_id          :bigint           not null
+#  course_id           :bigint           not null
+#  lms_id              :string
 #
 # Indexes
 #
@@ -23,7 +25,6 @@
 #  fk_rails_...  (account_id => accounts.id)
 #  fk_rails_...  (course_id => moodle_courses.id)
 #
-# spec/models/moodle/section_spec.rb
 require 'rails_helper'
 
 RSpec.describe Moodle::Section, type: :model do

@@ -9,6 +9,7 @@ module CourseItem
       generate_model
       generate_factory
       generate_model_spec
+      add_belongs_to_association_to_course_model
       generate_migration
       generate_concern
       update_learning_item_support 
@@ -23,6 +24,14 @@ module CourseItem
 
     def generate_factory
       template "factory.rb", "spec/factories/#{@lms_name}/#{name.underscore}.rb"
+    end
+
+    def add_belongs_to_association_to_course_model
+      insert_into_file "app/models/#{@lms_name}/#{options[:belongs_to]}.rb", before: "# associations" do
+        <<-RUBY
+          has_many :#{name.underscore.pluralize}, class_name: "'#{@lms_name.classify}::#{name.classify}'", dependent: :destroy, foreign_key: "'#{@lms_name}_#{options[:belongs_to]}_id'"
+        RUBY
+      end
     end
 
     def generate_model_spec

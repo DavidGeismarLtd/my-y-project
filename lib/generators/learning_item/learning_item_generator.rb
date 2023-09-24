@@ -14,6 +14,7 @@ module LearningItem
       update_product_dashboard
       generate_policy
       generate_specific_data_mapping_service
+      generate_specific_data_mapping_service_spec
       update_data_mappings_service
       update_learnable_concern
       generate_specific_product_repository
@@ -59,6 +60,10 @@ module LearningItem
 
     def generate_specific_data_mapping_service
       template "data_mapping_service.rb", "app/services/learning_management_systems/#{@lms_name}/data_mappings/#{name.underscore}_service.rb"
+    end
+
+    def generate_specific_data_mapping_service_spec
+      template "data_mapping_service_spec.rb", "spec/services/learning_management_systems/#{@lms_name}/data_mappings/#{name.underscore}_service_spec.rb"
     end
 
     def update_data_mappings_service

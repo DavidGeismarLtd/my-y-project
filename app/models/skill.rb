@@ -26,6 +26,8 @@
 class Skill < ApplicationRecord
   include Tenantable
   extend FriendlyId
+  # INSERT_NEW_LMS_SKILL_CONCERN
+  include Lms::Moodle::Skill
   include Lms::RiseUp::Skill
   include Lms::ThreeSixtyLearning::Skill
   include SkillRepository

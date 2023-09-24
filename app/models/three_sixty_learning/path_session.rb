@@ -4,6 +4,7 @@
 #
 #  id         :bigint           not null, primary key
 #  end_date   :datetime
+#  lifecycle  :string           default("live")
 #  lms_data   :jsonb            not null
 #  lms_name   :string
 #  start_date :datetime

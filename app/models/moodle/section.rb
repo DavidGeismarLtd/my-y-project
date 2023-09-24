@@ -2,15 +2,17 @@
 #
 # Table name: moodle_sections
 #
-#  id         :bigint           not null, primary key
-#  lms_data   :jsonb
-#  lms_name   :string
-#  position   :integer
-#  created_at :datetime         not null
-#  updated_at :datetime         not null
-#  account_id :bigint           not null
-#  course_id  :bigint           not null
-#  lms_id     :string
+#  id                  :bigint           not null, primary key
+#  duration_in_minutes :integer          default(0)
+#  lifecycle           :string           default("live")
+#  lms_data            :jsonb
+#  lms_name            :string
+#  position            :integer
+#  created_at          :datetime         not null
+#  updated_at          :datetime         not null
+#  account_id          :bigint           not null
+#  course_id           :bigint           not null
+#  lms_id              :string
 #
 # Indexes
 #
@@ -28,6 +30,7 @@ module Moodle
     include Tenantable
     include Lms::Moodle::Section
     include Lms::ModuleSupport
-    belongs_to :course, foreign_key: 'course_id', class_name: 'Course'
+    belongs_to :course, foreign_key: 'course_id', class_name: 'Moodle::Course'
+    has_many :modules, class_name: 'Moodle::Module', dependent: :destroy, foreign_key: 'section_id'
   end
 end

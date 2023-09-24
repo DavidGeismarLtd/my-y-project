@@ -7,6 +7,7 @@ module Lms
 
     included do
       include Tenantable
+      include LifecycleSupport
       validates :preview_video_url, format: { without: /\s/ }, allow_blank: true
       validates :lms_id, uniqueness: { scope: :account_id }
       # translations

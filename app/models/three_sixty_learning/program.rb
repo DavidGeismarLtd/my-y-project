@@ -6,6 +6,7 @@
 #
 #  id                :bigint           not null, primary key
 #  default_lms_image :jsonb            not null
+#  lifecycle         :string           default("live")
 #  lms_data          :jsonb            not null
 #  lms_name          :string
 #  created_at        :datetime         not null

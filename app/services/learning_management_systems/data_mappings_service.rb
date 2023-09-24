@@ -25,6 +25,9 @@ module LearningManagementSystems
         ::LearningManagementSystems::CanvasInstructure::DataMappings::GroupService.call(learning_item:)
       when 'CanvasInstructure::Course'
         ::LearningManagementSystems::CanvasInstructure::DataMappings::CourseService.call(learning_item:)
+      when 'Moodle::Group'
+        ::LearningManagementSystems::Moodle::DataMappings::GroupService.call(learning_item:)
+
         # INSERT_NEW_LMS_DATA_MAPPING_SERVICE
       end
     end

@@ -24,6 +24,7 @@
 #  fk_rails_...  (account_id => accounts.id)
 #
 class Category < ApplicationRecord
+  # INSERT_NEW_LMS_CATEGORY_CONCERN
   include Lms::Moodle::Category
   include Lms::RiseUp::Category
   extend FriendlyId

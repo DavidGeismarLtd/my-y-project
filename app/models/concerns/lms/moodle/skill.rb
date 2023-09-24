@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Lms
-  module RiseUp
+  module Moodle
     # import/sync methods for skills
     module Skill
       extend ActiveSupport::Concern
@@ -10,15 +10,16 @@ module Lms
         def upsert_from_moodle(lms_skill, account)
           base_attributes = {
             lms_data: lms_skill,
-            lms_id: lms_skill.id,
+            lms_id: lms_skill['id'],
             account_id: account.id,
             lms_source: 'moodle'
           }
           existing_skill = find_by(lms_id: lms_skill['id'], account_id: account.id)
           if existing_skill
             existing_skill.update!(base_attributes)
+            existing_skill
           else
-            create(base_attributes.merge(rise_up_translatable_attributes(lms_skill, account)))
+            create(base_attributes.merge(moodle_translatable_attributes(lms_skill, account)))
           end
         end
 

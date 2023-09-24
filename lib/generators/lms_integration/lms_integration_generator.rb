@@ -10,6 +10,8 @@
 # 
 class LmsIntegrationGenerator < Rails::Generators::NamedBase
   source_root File.expand_path('templates', __dir__)
+  class_option :with_skill, type: :boolean, default: false, desc: "add skill concern"
+  class_option :with_category, type: :boolean, default: false, desc: "add category concern"
   class_option :skip_sso, type: :boolean, default: false, desc: "Skip the creation of single_sign_on files"
   MINIMAL_INTEGRATION_LMS_SERVICE = [
     'find_or_create_user_service', 
@@ -21,6 +23,8 @@ class LmsIntegrationGenerator < Rails::Generators::NamedBase
 
   def create_files
     skip_sso = options[:skip_sso]
+    with_skill = options[:with_skill]
+    with_category = options[:with_category]
     add_new_lms_namespace
     create_auth_migration(skip_sso)
     modify_global_config_model(skip_sso)
@@ -31,10 +35,30 @@ class LmsIntegrationGenerator < Rails::Generators::NamedBase
       create_single_sign_on_service_file
       add_single_specific_single_sign_on_to_generic_router
     end
+    if with_skill
+      template "skill_concern.rb", "app/models/concerns/lms/#{name}/skill.rb"
+      insert_skill_concern_into_skill_model
+    end
+    if with_category
+      template "category_concern.rb", "app/models/concerns/lms/#{name}/category.rb"
+      insert_category_concern_into_category_model
+    end
     create_lms_services_files
   end
 
   private
+
+  def insert_skill_concern_into_skill_model
+    insert_into_file 'app/models/skill.rb', before: "# INSERT_NEW_LMS_SKILL_CONCERN" do
+      "include Lms::#{name.camelize}::Skill\n"
+    end
+  end
+
+  def insert_category_concern_into_category_model
+    insert_into_file 'app/models/category.rb', before: "# INSERT_NEW_LMS_CATEGORY_CONCERN" do
+      "include Lms::#{name.camelize}::Category\n"
+    end
+  end
 
   def add_new_lms_namespace
     insert_into_file 'app/lib/lms_type.rb', before: "# INSERT_NEW_LMS_TYPE" do

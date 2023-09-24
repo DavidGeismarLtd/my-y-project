@@ -1,0 +1,31 @@
+# == Schema Information
+#
+# Table name: moodle_groups
+#
+#  id         :bigint           not null, primary key
+#  lifecycle  :string           default("live")
+#  lms_data   :jsonb
+#  lms_name   :string
+#  created_at :datetime         not null
+#  updated_at :datetime         not null
+#  account_id :bigint           not null
+#  lms_id     :string
+#
+# Indexes
+#
+#  index_moodle_groups_on_account_id             (account_id)
+#  index_moodle_groups_on_lms_id_and_account_id  (lms_id,account_id) UNIQUE
+#
+# Foreign Keys
+#
+#  fk_rails_...  (account_id => accounts.id)
+#
+module Moodle
+  class Group < ApplicationRecord
+    include Tenantable
+    include LearningItemSupport
+    include Lms::Moodle::Group
+
+    # associations
+  end
+end

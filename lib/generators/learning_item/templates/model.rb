@@ -3,5 +3,7 @@ module <%= @lms_name.classify %>
     include Tenantable
     include LearningItemSupport
     include Lms::<%= @lms_name.classify %>::<%= name.classify %>
+    
+    # associations
   end
 end

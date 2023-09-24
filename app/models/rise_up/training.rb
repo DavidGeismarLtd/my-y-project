@@ -3,6 +3,7 @@
 # Table name: rise_up_trainings
 #
 #  id          :bigint           not null, primary key
+#  lifecycle   :string           default("live")
 #  lms_data    :jsonb            not null
 #  lms_name    :string
 #  yunoo_title :string

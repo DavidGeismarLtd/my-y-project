@@ -89,6 +89,9 @@ class Account < ApplicationRecord
   has_many :three_sixty_learning_path_sessions, class_name: ThreeSixtyLearning::PathSession.name, dependent: :destroy
   has_many :three_sixty_learning_programs, class_name: ThreeSixtyLearning::Program.name,
                                            dependent: :destroy
+  scope :with_moodle_group, lambda {
+                              joins(:moodle_group)
+                            }
   # INSERT_NEW_LMS_MODEL
   has_many :arguments, dependent: :destroy
   has_many :stripe_events, dependent: :destroy
