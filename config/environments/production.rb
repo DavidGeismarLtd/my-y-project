@@ -1,4 +1,5 @@
-require 'custom_domain_cookie'
+require(Rails.root.join('app', 'lib', 'custom_domain_cookie.rb'))
+
 
 Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
