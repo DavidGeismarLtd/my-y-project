@@ -36,10 +36,26 @@ module MaglevLegacySiteImporter
 
   class ConfigDrop < ::Liquid::Drop
     def initialize(account)
+      @account = account
       @global_config = account.global_config
     end
+
     def liquid_method_missing(attribute)
       @global_config.public_send(attribute.to_sym)
+    end
+
+    def show_filters_on_homepage
+      @global_config.show_filters_on_homepage && (skills? || languages?)
+    end
+
+    private
+
+    def skills?
+      @account.active_skills_filter && @account.skills.includes(:string_translations).visible_in_published_products.present?
+    end
+
+    def languages?
+      @account.active_languages_filter && @account.languages.in_published_products(Maglev::I18n.current_locale).count > 1
     end
   end
 
@@ -80,7 +96,7 @@ module MaglevLegacySiteImporter
         logo: create_asset(@account.app_style.app_logo),
         mobile_logo: create_asset(@account.app_style.logo_1x1),
         footer_logo: create_asset(@account.app_style.app_logo_footer)
-      }.tap { |o| pp o }
+      }
     end
 
     private
@@ -98,7 +114,8 @@ module MaglevLegacySiteImporter
         }
       )
       @assets << asset
-      public_asset_url(asset, host: @asset_host, only_path: @asset_host.blank?)
+
+      (@asset_host + "/maglev" + public_asset_path(asset))
     end
   end
 end

@@ -196,6 +196,7 @@ presets:
       - type: 'authors_01'
         settings:
           title: "{{ 'maglev_preset.pages.contact.sections.authors_01.title' | t }}"
+          title: "{{ 'maglev_preset.pages.contact.sections.authors_01.subtitle' | t }}"
         blocks: []
       - type: 'footer_01'
         settings: *shared_footer_settings
@@ -286,6 +287,22 @@ presets:
           title: "{{ legacy_pages.contact.page_title_1 }}"
           body: "{{ legacy_pages.contact.page_description_1 }}"
           form_title: "{{ legacy_pages.contact.page_title_2 }}"
+        blocks: []
+      - type: 'footer_01'
+        settings: *shared_footer_settings
+        blocks: []
+
+    # === Authors page ===
+    - title: "{{ 'maglev_preset.pages.authors.title' | t }}"
+      path: 'authors'
+      sections:
+      - type: 'navbar_01'
+        settings: *shared_navbar_settings
+        blocks: []
+      - type: 'authors_01'
+        settings:
+          title: "{{ legacy_pages.authors.title }}"
+          subtitle: "{{ legacy_pages.authors.subtitle }}"
         blocks: []
       - type: 'footer_01'
         settings: *shared_footer_settings

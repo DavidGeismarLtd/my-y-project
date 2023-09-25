@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require 'maglev/get_page_fullpath_with_default_locale'
+
 Maglev.configure do |config|
   # Title of the Editor window
   config.title = 'Yunoo Page builder'
@@ -75,4 +77,8 @@ Maglev.configure do |config|
   # Prevent the content editors to create pages sharing the same path with other
   # existing pages of the application.
   # config.reserved_paths = %w(products sign-in search)
+
+  config.services = {
+    get_page_fullpath: ::Maglev::GetPageFullpathWithDefaultLocale
+  }
 end

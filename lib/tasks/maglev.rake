@@ -27,7 +27,6 @@ namespace :maglev do
           assets: ->(site) { MaglevLegacySiteImporter::Assets.new(account, site).upload! }
         }
       )
-      raise 'Rollback!!!'
     end
   end
 end

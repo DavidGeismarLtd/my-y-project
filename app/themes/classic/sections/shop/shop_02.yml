@@ -33,6 +33,7 @@ settings:
   id: subtitle
   type: text
   nb_rows: 3
+  html: true
   default: "Subtitle goes here"
 
 - label: "Display filters?"
