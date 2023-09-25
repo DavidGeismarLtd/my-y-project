@@ -328,7 +328,7 @@ rake accounts:create_demo_account\["riseup-demo","davidgeismar+riseup-demo@yunoo
 heroku run bundle exec rake staging_server:associate_stripe_staging_account\["greta-cdma"\] -a yunoo-b2c-staging
 
 ### adding languages to an account
-rake accounts:add_languages\["fr it es pl","rise_up-demo"\]
+rake accounts:add_languages\["en","edunao"\]
 
 ### adding currencies to an account
 rake accounts:add_currencies\['USD GBP','demo'\]

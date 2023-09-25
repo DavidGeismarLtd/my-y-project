@@ -9,9 +9,11 @@ module LearningManagementSystems
           super()
         end
 
-        # todo
         def call
-          {}
+          {
+            yunoo_title: lms_course['fullname'],
+            description: Nokogiri::HTML(lms_course['summary']).text
+          }
         end
       end
     end
