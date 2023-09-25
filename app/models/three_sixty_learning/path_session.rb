@@ -32,6 +32,7 @@ module ThreeSixtyLearning
     include Lms::ThreeSixtyLearning::PathSession
     include SessionSupport
 
+    store_accessor :lms_data, :pathName, :pathId, :pathName, :startDate, :sourceLang, :sessionName
     belongs_to :path, optional: true
     scope :available_seats, -> { self }
 
