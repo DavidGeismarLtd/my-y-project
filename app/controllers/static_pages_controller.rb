@@ -52,11 +52,6 @@ class StaticPagesController < ApplicationController
 
   private
 
-  def render_maglev_page(path)
-    request.params[:path] = [params[:locale], path].compact.join('/')
-    Maglev::PagePreviewController.dispatch(:index, request, response)
-  end
-
   def editables
     @editables ||=
       EditableFieldsCollection.new(

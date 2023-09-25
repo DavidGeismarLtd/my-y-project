@@ -7,6 +7,7 @@ section_categories:
 - name: shop
 - name: contacts
 - name: accounts
+- name: authors
 - name: contents
 - name: footers
 
@@ -185,6 +186,21 @@ presets:
         settings: *shared_footer_settings
         blocks: []
 
+    # === Authors page ===
+    - title: "{{ 'maglev_preset.pages.authors.title' | t }}"
+      path: 'authors'
+      sections:
+      - type: 'navbar_01'
+        settings: *shared_navbar_settings
+        blocks: []
+      - type: 'authors_01'
+        settings:
+          title: "{{ 'maglev_preset.pages.contact.sections.authors_01.title' | t }}"
+        blocks: []
+      - type: 'footer_01'
+        settings: *shared_footer_settings
+        blocks: []
+
     # === Privacy policy page ===
     - title: "{{ 'maglev_preset.pages.privacy_policy.title' | t }}"
       path: 'privacy-policy'
@@ -219,107 +235,112 @@ presets:
       
 
   import:
-    style: {} # TODO: app_style
+    style:
+      primary_font: 'Raleway' # TODO: how many fonts are we using in production?
+      background_gradient_end: "{{ legacy_app_style.background_gradient_end }}"
+      background_gradient_start: "{{ legacy_app_style.background_gradient_start }}"
+      text_color_on_gradient: "{{ legacy_app_style.text_color_on_gradient }}"
+      base_text_color: "{{ legacy_app_style.base_text_color }}"
+      btn_primary_background_color: "{{ legacy_app_style.btn_primary_background_color }}"
+      btn_primary_text_color: "{{ legacy_app_style.btn_primary_text_color }}"
+      btn_secondary_background_color: "{{ legacy_app_style.btn_secondary_background_color }}"
+      btn_secondary_text_color: "{{ legacy_app_style.btn_secondary_text_color }}"
+      btn_tertiary_background_color: "{{ legacy_app_style.btn_tertiary_background_color }}"
+      btn_tertiary_text_color: "{{ legacy_app_style.btn_tertiary_text_color }}"
+      callback_modal_background: "{{ legacy_app_style.callback_modal_background }}"
+      callback_modal_text_color: "{{ legacy_app_style.callback_modal_text_color }}"
+
     pages:
     # === Index page ===
-    - title: "{{ legacy_pages.catalogue.title }}"
+    - title: "{{ 'maglev_preset.pages.index.title' | t }}"
       path: 'index'
       sections:
       - type: 'navbar_01'
         settings: &shared_navbar_settings
-          logo: null # TODO: app_style
-          mobile_logo: null # TODO: app_style
-          display_search: false # TODO: global_config?
-          display_authors: false # TODO: global_config?
+          logo: "{{ assets.logo }}"
+          mobile_logo: "{{ assets.mobile_logo }}"
+          display_search: "{{ legacy_global_config.enable_search }}"
+          display_authors: "{{ legacy_global_config.activate_authors_module }}"
         blocks: []
-      - type: 'shop_01'
+      - type: 'shop_02'
         settings:
-          title: "{{ 'maglev_preset.pages.index.sections.shop_01.title' | t }}"
-          subtitle: "{{ 'maglev_preset.pages.index.sections.shop_01.subtitle' | t }}"
-          display_filters: false
-        blocks: 
-        - type: list_item
-          settings:
-            product: 'any'
-        - type: list_item
-          settings:
-            product: 'any'
-        - type: list_item
-          settings:
-            product: 'any'
+          title: "{{ legacy_pages.catalogue.title }}"
+          subtitle: "{{ legacy_pages.catalogue.subtitle }}"
+          display_filters: "{{ legacy_global_config.show_filters_on_homepage }}"
+        blocks: []
       - type: 'footer_01'
         settings: &shared_footer_settings
-          catch_phrase: "{{ 'maglev_preset.pages.index.sections.footer_01.catch_phrase' | t }}"
-          logo: null
+          catch_phrase: "{{ legacy_pages.all.footer_catch_phrase }}"
+          logo: "{{ assets.footer_logo }}"
         blocks: &shared_footer_blocks
 
     # === Contact page ===
-    # - title: "{{ 'maglev_preset.pages.contact.title' | t }}"
-    #   path: 'contact'
-    #   sections:
-    #   - type: 'navbar_01'
-    #     settings: *shared_navbar_settings
-    #     blocks: []
-    #   - type: 'contact_01'
-    #     settings:
-    #       title: "{{ 'maglev_preset.pages.contact.sections.contact_01.title' | t }}"
-    #       body: "{{ 'maglev_preset.pages.contact.sections.contact_01.body' | t }}"
-    #       form_title: "{{ 'maglev_preset.pages.contact.sections.contact_01.form_title' | t }}"
-    #     blocks: []
-    #   - type: 'footer_01'
-    #     settings: *shared_footer_settings
-    #     blocks: []
+    - title: "{{ 'maglev_preset.pages.contact.title' | t }}"
+      path: 'contact'
+      sections:
+      - type: 'navbar_01'
+        settings: *shared_navbar_settings
+        blocks: []
+      - type: 'contact_01'
+        settings:
+          title: "{{ legacy_pages.contact.page_title_1 }}"
+          body: "{{ legacy_pages.contact.page_description_1 }}"
+          form_title: "{{ legacy_pages.contact.page_title_2 }}"
+        blocks: []
+      - type: 'footer_01'
+        settings: *shared_footer_settings
+        blocks: []
 
-    # # === Select account page ===
-    # - title: "{{ 'maglev_preset.pages.select_account.title' | t }}"
-    #   path: 'select-account'
-    #   sections:
-    #   - type: 'navbar_01'
-    #     settings: *shared_navbar_settings
-    #     blocks: []
-    #   - type: 'account_01'
-    #     settings:
-    #       title: "{{ 'maglev_preset.pages.select_account.sections.account_01.title' | t }}"
-    #       individual_account_title: "{{ 'maglev_preset.pages.select_account.sections.account_01.individual_account_title' | t }}"
-    #       individual_account_body: "{{ 'maglev_preset.pages.select_account.sections.account_01.individual_account_body' | t }}"
-    #       team_account_title: "{{ 'maglev_preset.pages.select_account.sections.account_01.team_account_title' | t }}"
-    #       team_account_body: "{{ 'maglev_preset.pages.select_account.sections.account_01.team_account_body' | t }}"
-    #       existing_account_title: "{{ 'maglev_preset.pages.select_account.sections.account_01.existing_account_title' | t }}"
-    #       existing_account_body: "{{ 'maglev_preset.pages.select_account.sections.account_01.existing_account_body' | t }}"
-    #     blocks: []
-    #   - type: 'footer_01'
-    #     settings: *shared_footer_settings
-    #     blocks: []
+    # === Select account page ===
+    - title: "{{ 'maglev_preset.pages.select_account.title' | t }}"
+      path: 'select-account'
+      sections:
+      - type: 'navbar_01'
+        settings: *shared_navbar_settings
+        blocks: []
+      - type: 'account_01'
+        settings:
+          title: "{{ 'maglev_preset.pages.select_account.sections.account_01.title' | t }}"
+          individual_account_title: "{{ 'maglev_preset.pages.select_account.sections.account_01.individual_account_title' | t }}"
+          individual_account_body: "{% assign body = 'maglev_preset.pages.select_account.sections.account_01.individual_account_title' | t %}{{ legacy_pages.select_account.individual_account_description | default: body }}"
+          team_account_title: "{{ 'maglev_preset.pages.select_account.sections.account_01.team_account_title' | t }}"
+          team_account_body: "{% assign body = 'maglev_preset.pages.select_account.sections.account_01.team_account_body' | t %}{{ legacy_pages.select_account.team_account_description | default: body }}"
+          existing_account_title: "{{ 'maglev_preset.pages.select_account.sections.account_01.existing_account_title' | t }}"
+          existing_account_body: "{{ 'maglev_preset.pages.select_account.sections.account_01.existing_account_body' | t }}"
+        blocks: []
+      - type: 'footer_01'
+        settings: *shared_footer_settings
+        blocks: []
 
-    # # === Privacy policy page ===
-    # - title: "{{ 'maglev_preset.pages.privacy_policy.title' | t }}"
-    #   path: 'privacy-policy'
-    #   sections:
-    #   - type: 'navbar_01'
-    #     settings: *shared_navbar_settings
-    #     blocks: []
-    #   - type: 'text_01'
-    #     settings:
-    #       title: "{{ 'maglev_preset.pages.privacy_policy.sections.text_01.title' | t }}"
-    #       body: "{{ 'maglev_preset.pages.privacy_policy.sections.text_01.body' | t }}"
-    #     blocks: []
-    #   - type: 'footer_01'
-    #     settings: *shared_footer_settings
-    #     blocks: []
+    # === Privacy policy page ===
+    - title: "{{ 'maglev_preset.pages.privacy_policy.title' | t }}"
+      path: 'privacy-policy'
+      sections:
+      - type: 'navbar_01'
+        settings: *shared_navbar_settings
+        blocks: []
+      - type: 'text_01'
+        settings:
+          title: "{{ legacy_pages.privacy_policy.title }}"
+          body: "{{ legacy_pages.privacy_policy.body }}"
+        blocks: []
+      - type: 'footer_01'
+        settings: *shared_footer_settings
+        blocks: []
 
-    # # === Terms page ===
-    # - title: "{{ 'maglev_preset.pages.terms.title' | t }}"
-    #   path: 'terms'
-    #   sections:
-    #   - type: 'navbar_01'
-    #     settings: *shared_navbar_settings
-    #     blocks: []
-    #   - type: 'text_01'
-    #     settings:
-    #       title: "{{ 'maglev_preset.pages.terms.sections.text_01.title' | t }}"
-    #       body: "{{ 'maglev_preset.pages.terms.sections.text_01.body' | t }}"
-    #     blocks: []
-    #   - type: 'footer_01'
-    #     settings: *shared_footer_settings
-    #     blocks: []
-    #   
+    # === Terms page ===
+    - title: "{{ 'maglev_preset.pages.terms.title' | t }}"
+      path: 'terms'
+      sections:
+      - type: 'navbar_01'
+        settings: *shared_navbar_settings
+        blocks: []
+      - type: 'text_01'
+        settings:
+          title: "{{ legacy_pages.terms.title }}"
+          body: "{{ legacy_pages.terms.body }}"
+        blocks: []
+      - type: 'footer_01'
+        settings: *shared_footer_settings
+        blocks: []
+      

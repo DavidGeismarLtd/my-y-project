@@ -21,7 +21,10 @@ namespace :maglev do
         end.sort_by { |language| language.prefix == account.default_language_code ? 0 : 1 },
         interpolator_context: {
           account: account.slice(:name, :human_name, :email),
-          legacy_pages: MaglevLegacySiteImporter::LegacyPagesDrop.new(account)
+          legacy_pages: MaglevLegacySiteImporter::PagesDrop.new(account),
+          legacy_app_style: MaglevLegacySiteImporter::StyleDrop.new(account),
+          legacy_global_config: MaglevLegacySiteImporter::ConfigDrop.new(account),
+          assets: ->(site) { MaglevLegacySiteImporter::Assets.new(account, site).upload! }
         }
       )
       raise 'Rollback!!!'

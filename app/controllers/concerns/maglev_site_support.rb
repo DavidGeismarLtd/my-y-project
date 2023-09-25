@@ -32,4 +32,9 @@ module MaglevSiteSupport
       fallback_to_default_locale:
     )
   end
+
+  def render_maglev_page(path)
+    request.params[:path] = [params[:locale], path].compact.join('/')
+    Maglev::PagePreviewController.dispatch(:index, request, response)
+  end
 end
