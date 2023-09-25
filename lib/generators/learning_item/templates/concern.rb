@@ -14,14 +14,7 @@ module Lms
           if existing_<%= name.underscore %>
             existing_<%= name.underscore %>.update!(base_attributes)
           else
-            create(base_attributes.merge(<%= @lms_name.underscore %>_<%= name.underscore %>_translatable_attributes(lms_<%= name.underscore %>)))
-          end
-        end
-
-        # we initialize each language with what's sent from LMS
-        def <%= @lms_name.underscore %>_<%= name.underscore %>_translatable_attributes(lms_<%= name.underscore %>, account)
-          account.available_languages_codes.each_with_object({}) do |language_code, hash|
-            # your attributes here
+            create(base_attributes)
           end
         end
       end

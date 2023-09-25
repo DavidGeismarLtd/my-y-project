@@ -18,6 +18,7 @@ module Lms
           base_attributes = {
             lms_data: lms_course,
             lms_id: lms_course._id,
+            lms_name: lms_course.name,
             duration_in_minutes:
           }
           existing_course = find_by(lms_id: lms_course._id, account_id: account.id)

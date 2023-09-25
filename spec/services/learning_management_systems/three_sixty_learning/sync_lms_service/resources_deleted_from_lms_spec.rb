@@ -49,26 +49,26 @@ describe SyncLmsService do
       let(:lms_sessions) { [] }
       it 'removes the program archived on LMS in the current db' do
         expect { described_class.call(account.id) }.to change {
-          ThreeSixtyLearning::Program.count
-        }.from(1).to(0)
+          ThreeSixtyLearning::Program.where(lifecycle: 'archived').count
+        }.from(0).to(1)
       end
 
       it 'removes the group archived on LMS in the current db' do
         expect { described_class.call(account.id) }.to change {
-          ThreeSixtyLearning::Group.count
-        }.from(1).to(0)
+          ThreeSixtyLearning::Group.where(lifecycle: 'archived').count
+        }.from(0).to(1)
       end
 
       it 'removes the skill archived on LMS in the current db' do
         expect { described_class.call(account.id)  }.to change {
-          Skill.count
-        }.from(1).to(0)
+          Skill.where(lifecycle: 'archived').count
+        }.from(0).to(1)
       end
 
       it 'removes the course archived on LMS in the current db' do
         expect { described_class.call(account.id) }.to change {
-          ThreeSixtyLearning::Course.count
-        }.from(1).to(0)
+          ThreeSixtyLearning::Course.where(lifecycle: 'archived').count
+        }.from(0).to(1)
       end
     end
 
@@ -110,27 +110,27 @@ describe SyncLmsService do
                                                name: 'some course'
                                              })
       end
-      it 'removes the program archived on LMS in the current db' do
+      it 'archives the program archived on LMS in the current db' do
         expect { described_class.call(account.id) }.to change {
-          ThreeSixtyLearning::Program.count
+          ThreeSixtyLearning::Program.where(lifecycle: 'live').count
         }.from(2).to(1)
       end
 
       it 'removes the group archived on LMS in the current db' do
         expect { described_class.call(account.id) }.to change {
-          ThreeSixtyLearning::Group.count
+          ThreeSixtyLearning::Group.where(lifecycle: 'live').count
         }.from(2).to(1)
       end
 
       it 'removes the skill archived on LMS in the current db' do
         expect { described_class.call(account.id)  }.to change {
-          Skill.count
+          Skill.where(lifecycle: 'live').count
         }.from(2).to(1)
       end
 
       it 'removes the course archived on LMS in the current db' do
         expect { described_class.call(account.id) }.to change {
-          ThreeSixtyLearning::Course.count
+          ThreeSixtyLearning::Course.where(lifecycle: 'live').count
         }.from(2).to(1)
       end
     end

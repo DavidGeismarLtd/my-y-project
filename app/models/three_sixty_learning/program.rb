@@ -6,6 +6,7 @@
 #
 #  id                :bigint           not null, primary key
 #  default_lms_image :jsonb            not null
+#  lifecycle         :string           default("live")
 #  lms_data          :jsonb            not null
 #  lms_name          :string
 #  created_at        :datetime         not null
@@ -39,6 +40,9 @@ module ThreeSixtyLearning
     has_many :courses_programs, dependent: :destroy
     has_many :courses, through: :courses_programs
     has_many :visible_courses_programs, -> { where(visible: true) }, class_name: 'CoursesProgram'
+    has_many :visible_courses, lambda {
+                                 joins(:courses_programs).where(courses_programs: { visible: true })
+                               }, through: :courses_programs, source: :course
 
     def visible_courses
       Course.joins(:courses_programs)

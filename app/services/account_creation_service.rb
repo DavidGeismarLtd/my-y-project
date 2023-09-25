@@ -85,15 +85,13 @@ class AccountCreationService < ApplicationService
   end
 
   def create_stripe_billing_portal_configuration
-    STRIPE_CUSTOMER_PORTAL_CONFIGURATIONS.each do |user_type, config|
-      customer_portal_config = Stripe::BillingPortal::Configuration.create(
-        config,
-        stripe_headers(account: @account)
-      )
-      @account.update(
-        "#{user_type}_stripe_customer_portal_configuration_id": customer_portal_config.id
-      )
-    end
+    individual_customer_portal_config = Stripe::BillingPortal::Configuration.create(
+      INDIVIDUAL_STRIPE_CUSTOMER_PORTAL_CONFIGURATION,
+      stripe_headers(account: @account)
+    )
+    @account.update(
+      individual_stripe_customer_portal_configuration_id: individual_customer_portal_config.id
+    )
   end
 
   def add_enterprise_features

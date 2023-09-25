@@ -4,6 +4,7 @@
 #
 #  id                  :bigint           not null, primary key
 #  duration_in_minutes :integer
+#  lifecycle           :string           default("live")
 #  lms_data            :jsonb            not null
 #  lms_name            :string
 #  position            :integer          default(0), not null
@@ -36,9 +37,10 @@ module ThreeSixtyLearning
 
       base_attributes = {
         lms_data: lms_step,
+        lms_name: lms_step['title'],
         lms_id: lms_step['_id'],
         path_id: path.id,
-        order: index
+        position: index
       }
       existing_step = find_by(lms_id: lms_step['_id'], path_id: path.id, account_id:)
       if existing_step

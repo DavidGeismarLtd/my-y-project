@@ -1,3 +1,14 @@
+# In your factory file
+
+def build_price_tiers(evaluator, min_value)
+  Array.new(evaluator.price_tiers_count) do |i|
+    max_value = i == (evaluator.price_tiers_count - 1) ? nil : (min_value + evaluator.price_tier_range - 1)
+    price_tier = build(:price_tier, min: min_value, max: max_value)
+    min_value += evaluator.price_tier_range
+    price_tier
+  end
+end
+
 FactoryBot.define do
   factory :product do
     association :account
@@ -80,15 +91,42 @@ FactoryBot.define do
         price_tiers_count { 3 }
         price_tier_range { 10 } # The range between min and max for each tier
       end
-      after(:build) do |_product, evaluator|
+      after(:build) do |product, evaluator|
         min_value = 1
-
-        evaluator.price_tiers_count.times do |i|
-          max_value = i == (evaluator.price_tiers_count - 1) ? nil : (min_value + evaluator.price_tier_range - 1)
-          build(:price_tier, min: min_value, max: max_value)
-          min_value += evaluator.price_tier_range
-        end
+        product.price_tiers = build_price_tiers(evaluator, min_value)
       end
+    end
+
+    trait :with_default_price do
+      default_price_with_tax_cents { (200..500).to_a.sample * 100 }
+      default_price_without_tax_cents { (200..500).to_a.sample * 100 }
+    end
+
+    trait :with_acquisition_mode_subscription do
+      acquisition_mode { 'subscription' }
+      price_recurring_interval { 'month' }
+      with_default_price
+      # create a product with suscription
+    end
+
+    trait :with_acquisition_mode_payment do
+      acquisition_mode { 'payment' }
+      with_default_price
+    end
+
+    trait :with_acquisition_mode_free do
+      acquisition_mode { 'free' }
+    end
+
+    trait :with_acquisition_mode_tiered_with_subscription do
+      acquisition_mode { 'tiered_with_subscription' }
+      price_recurring_interval { 'month' }
+      with_price_tiers
+    end
+
+    trait :with_acquisition_mode_tiered do
+      acquisition_mode { 'tiered' }
+      with_price_tiers
     end
 
     trait :published do

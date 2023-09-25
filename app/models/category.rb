@@ -5,6 +5,7 @@
 #  id            :bigint           not null, primary key
 #  display_image :boolean          default(TRUE)
 #  lms_data      :jsonb            not null
+#  lms_name      :string
 #  lms_source    :string
 #  slug          :string
 #  created_at    :datetime         not null
@@ -23,6 +24,8 @@
 #  fk_rails_...  (account_id => accounts.id)
 #
 class Category < ApplicationRecord
+  # INSERT_NEW_LMS_CATEGORY_CONCERN
+  include Lms::Moodle::Category
   include Lms::RiseUp::Category
   extend FriendlyId
   include Tenantable

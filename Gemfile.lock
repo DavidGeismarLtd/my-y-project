@@ -7,6 +7,14 @@ GIT
       httparty
 
 GIT
+  remote: https://github.com/DavidGeismarLtd/moodle-rb.git
+  revision: 1e2b31e88cb80d519ca01b31e0ea8e74da1fc0d8
+  branch: develop
+  specs:
+    moodle_rb (2.1.5)
+      httparty (>= 0.11.0)
+
+GIT
   remote: https://github.com/DavidGeismarLtd/riseup.git
   revision: 0abefddf63a878cabee54eafc936d1884affdc99
   branch: master
@@ -284,7 +292,7 @@ GEM
     marcel (1.0.2)
     matrix (0.4.2)
     method_source (1.0.0)
-    mime-types (3.5.0)
+    mime-types (3.5.1)
       mime-types-data (~> 3.2015)
     mime-types-data (3.2023.0808)
     mini_magick (4.12.0)
@@ -307,8 +315,6 @@ GEM
       monetize (~> 1.9)
       money (~> 6.13)
       railties (>= 3.0)
-    moodle_rb (2.1.5)
-      httparty (>= 0.11.0)
     msgpack (1.6.0)
     multi_json (1.15.0)
     multi_xml (0.6.0)
@@ -634,7 +640,7 @@ DEPENDENCIES
   mobility (~> 1.2.9)
   mobility-ransack (~> 1.2.1)
   money-rails (~> 1.15.0)
-  moodle_rb
+  moodle_rb!
   nokogiri (~> 1.14.0)
   omniauth-facebook (~> 9.0.0)
   omniauth-google-oauth2 (~> 1.1.1)

@@ -17,7 +17,6 @@
 #  maintenance_mode                           :boolean          default(FALSE)
 #  moodle_api_key_ciphertext                  :text
 #  moodle_lms_base_url                        :string
-#  public_catalogue                           :boolean          default(TRUE)
 #  revocation_notice_period_in_days           :integer          default(5)
 #  rise_up_access_token_details               :jsonb
 #  rise_up_base_url                           :string

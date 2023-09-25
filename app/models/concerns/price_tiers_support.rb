@@ -7,7 +7,7 @@ module PriceTiersSupport
     validates :price_tiers, store_model: true, allow_blank: true
     validate :price_tiers_in_different_ranges
 
-    accepts_nested_attributes_for :price_tiers, reject_if: :all_blank, allow_destroy: true
+    # accepts_nested_attributes_for :price_tiers, reject_if: :all_blank, allow_destroy: true
     before_save do
       reset_stripe_prices if acquisition_mode_tiered?
     end

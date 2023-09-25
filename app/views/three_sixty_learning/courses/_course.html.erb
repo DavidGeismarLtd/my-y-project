@@ -1,8 +1,7 @@
 <% cache([course, I18n.locale]) do %>
   <% learning_item_element = LearningItemElementPresenter.new(
-    course: course
+    learning_item_element: course
   ) %>
-  <% raise %>
   <%= content_tag(
       :div,
       class: learning_item_element.wrapper_classes,

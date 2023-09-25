@@ -56,6 +56,7 @@ class Product < ApplicationRecord
   include ThreeSixtyLearning::ProductRepository
   include Moodle::ProductRepository
   include RiseUp::ProductRepository
+  include Moodle::ProductRepository
   # INSERT_NEW_LMS_REPOSITORY
   include ProductRepository
   include Argumentable
@@ -160,6 +161,8 @@ class Product < ApplicationRecord
                                                       }
   scope :with_paths_with_future_end_date_sessions, -> { joins(three_sixty_learning_path: :future_end_date_sessions) }
 
+  has_many :moodle_groups, class_name: Moodle::Group.name,
+                           dependent: :destroy
   # INSERT_NEW_LMS_SCOPE
 
   scope :funded, -> { where.not(funding: nil) }

@@ -35,6 +35,7 @@ module Lms
             {
               lms_id: lms_group._id,
               lms_data: lms_group,
+              lms_name: lms_group.name,
               account_id: account.id
             },
             unique_by: %i[lms_id account_id]

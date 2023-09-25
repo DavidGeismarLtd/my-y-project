@@ -3,14 +3,14 @@ module Lms
     module <%= name.classify %>
       extend ActiveSupport::Concern
       class_methods do
-        def upsert_from_<%= @lms_name.underscore %>(lms_<%= name.underscore %>, <%= options[:belongs_to].underscore %>)
+        def upsert_from_<%= @lms_name.underscore %>(lms_<%= name.underscore %>, <%= options[:belongs_to].underscore %>, index)
           base_attributes = {
             lms_data: lms_<%= name.underscore %>,
             lms_id: lms_<%= name.underscore %>.id,
             lms_name: lms_<%= name.underscore %>.name,
             account_id: <%= options[:belongs_to].underscore %>.account.id,
             <%= options[:belongs_to].underscore %>_id: <%= options[:belongs_to].underscore %>.id,
-            order: lms_<%= name.underscore %>.position
+            position: index
           }
           existing_<%= name.underscore %> = find_by(lms_id: lms_<%= name.underscore %>.id.to_s, <%= options[:belongs_to].underscore %>_id: <%= options[:belongs_to].underscore %>.id)
           if existing_<%= name.underscore %>

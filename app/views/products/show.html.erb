@@ -58,8 +58,7 @@
         <%= render 'prerequisites', product: product %>
       </div>
     <% end %>
-
-    <% if product.learning_item.has_course_content? %>
+    <% if product.learning_item&.has_course_content? %>
       <%= render "learning_item_content", learning_item: product.learning_item, product: %>
     <% end %>
     

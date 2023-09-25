@@ -194,7 +194,9 @@ class Registration < ApplicationRecord
       remove_user_from_rise_up_group
     when 'RiseUp::SessionGroup'
       remove_user_from_rise_up_session_group
-# INSERT_ADDITIONAL_LMS_CASE_FOR_remove_user_from_learning_item
+    when 'Moodle::Group'
+      remove_user_from_moodle_group
+      # INSERT_ADDITIONAL_LMS_CASE_FOR_remove_user_from_learning_item
     end
   end
 
@@ -229,6 +231,9 @@ class Registration < ApplicationRecord
     )
   end
 
+  def remove_user_from_moodle_group
+    # Logic to remove user from Moodle::Group
+  end
   # INSERT_NEW_METHOD_remove_user_from_learning_item_method
 
   def add_user_to_learning_item_on_lms
@@ -249,6 +254,8 @@ class Registration < ApplicationRecord
       add_user_to_rise_up_session_group
     when 'RiseUp::TrainingPath'
       add_user_to_rise_up_training_path
+    when 'Moodle::Group'
+      add_user_to_moodle_group
       # INSERT_ADDITIONAL_LMS_CASE_FOR_add_user_to_learning_item
     end
   end
@@ -329,6 +336,9 @@ class Registration < ApplicationRecord
     end
   end
 
+  def add_user_to_moodle_group
+    # Logic to add user to Moodle::Group
+  end
   # INSERT_NEW_METHOD_add_user_to_learning_item_method
 
   def lms_client

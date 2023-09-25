@@ -6,6 +6,7 @@
 #  available_seats_count :integer
 #  end_date              :datetime
 #  fully_booked          :boolean          default(FALSE)
+#  lifecycle             :string           default("live")
 #  lms_data              :jsonb            not null
 #  start_date            :datetime
 #  created_at            :datetime         not null

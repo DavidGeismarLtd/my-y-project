@@ -6,6 +6,7 @@
 #  available_seats_count :integer
 #  end_date              :datetime
 #  fully_booked          :boolean          default(FALSE)
+#  lifecycle             :string           default("live")
 #  lms_data              :jsonb            not null
 #  lms_name              :string
 #  start_date            :datetime
@@ -27,10 +28,14 @@
 #
 module Moodle
   class Course < ApplicationRecord
+    include Lms::Moodle::Course
     include LearningItemSupport
     include SessionSupport
     store_accessor :lms_data, :lang, :enddate, :summary, :idnumber, :shortname, :displayname, :startdate
     # lms_data accessors
+
+    # associations
+    has_many :sections, class_name: 'Moodle::Section', dependent: :destroy, foreign_key: 'course_id'
 
     def sessionable?
       false

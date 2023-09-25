@@ -3,6 +3,7 @@
 # Table name: three_sixty_learning_custom_fields
 #
 #  id         :bigint           not null, primary key
+#  lifecycle  :string           default("live")
 #  lms_data   :jsonb            not null
 #  name       :string
 #  account_id :bigint

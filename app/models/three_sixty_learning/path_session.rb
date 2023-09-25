@@ -4,6 +4,7 @@
 #
 #  id         :bigint           not null, primary key
 #  end_date   :datetime
+#  lifecycle  :string           default("live")
 #  lms_data   :jsonb            not null
 #  lms_name   :string
 #  start_date :datetime
@@ -33,10 +34,6 @@ module ThreeSixtyLearning
 
     belongs_to :path, optional: true
     scope :available_seats, -> { self }
-
-    def lms_name
-      sessionName
-    end
 
     def _id
       sessionId

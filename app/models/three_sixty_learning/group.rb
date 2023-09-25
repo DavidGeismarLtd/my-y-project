@@ -3,7 +3,9 @@
 # Table name: three_sixty_learning_groups
 #
 #  id         :bigint           not null, primary key
+#  lifecycle  :string           default("live")
 #  lms_data   :jsonb            not null
+#  lms_name   :string
 #  created_at :datetime         not null
 #  updated_at :datetime         not null
 #  account_id :bigint           not null

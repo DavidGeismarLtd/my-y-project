@@ -2,7 +2,8 @@ module LearningItemSupport
   extend ActiveSupport::Concern
   included do
     include Tenantable
-    validates :lms_id, presence: true, uniqueness: { scope: :account_id }
+    include LifecycleSupport
+    include LmsBaseValidations
   end
 
   LMS = %w[
@@ -19,7 +20,9 @@ module LearningItemSupport
   HAS_COURSE_CONTENT_CLASSES = [
     'RiseUp::Training',
     'ThreeSixtyLearning::Program',
-    'ThreeSixtyLearning::Path'
+    'ThreeSixtyLearning::Path',
+    'Moodle::Course',
+    'Moodle::Section'
     # INSERT_NEW_COURSE_CONTENT_CLASS
   ]
 
@@ -28,17 +31,22 @@ module LearningItemSupport
     when 'RiseUp::Training'
       modules
     when 'ThreeSixtyLearning::Program'
-      visible_courses_programs
+      visible_courses
     when 'ThreeSixtyLearning::Path'
       steps
-    # INSERT_NEW_COURSE_CONTENT_CLASS
+    when 'Moodle::Course'
+      sections
+    when 'Moodle::Section'
+      modules
+    # INSERT_NEW_COURSE_CONTENT_ASSOCIATION
     else
       []
     end
   end
 
   def has_course_content?
-    HAS_COURSE_CONTENT_CLASSES.include?(self.class.to_s)
+    HAS_COURSE_CONTENT_CLASSES.include?(self.class.to_s) &&
+      visible_elements.any?
   end
 
   def preload_course_content_associations
@@ -49,7 +57,11 @@ module LearningItemSupport
       { visible_courses_programs: { course: %i[string_translations text_translations] } }
     when 'ThreeSixtyLearning::Path'
       { three_sixty_learning_steps: :string_translations }
-    # INSERT_NEW_COURSE_CONTENT_ASSOCIATION
+    when 'Course::Section'
+      { sections: :string_translations }
+    when 'Moodle::Section'
+      { modules: :string_translations }
+    # INSERT_NEW_COURSE_PRELOAD_ASSOCIATION
     else
       {}
     end

@@ -7,6 +7,7 @@ FactoryBot.define do
     end
     sequence(:lms_id) { |n| "lms_id-#{n}" }
     lms_name { 'Super cool LMS title' }
+    lms_data { { key: 'value' }.to_json }
 
     trait :with_product do
       after(:create) do |program|

@@ -47,6 +47,9 @@ Rails.application.configure do
   config.hosts <<  "multilingual.lvh.me"
   config.hosts <<  "with_search.lvh.me"
   config.hosts <<  "with_filters_on_homepage.lvh.me"
+  config.hosts << "demo-sub.lvh.me"
+  config.hosts << "demo-moodle.lvh.me"
+  # INSERT_NEW_HOST
 
   # In the development environment your application's code is reloaded on
   # every request. This slows down response time but is perfect for development
@@ -118,7 +121,7 @@ Rails.application.configure do
   # Debug mode disables concatenation and preprocessing of assets.
   # This option may cause significant delays in view rendering with a large
   # number of complex assets.
-  require(Rails.root.join('lib', 'custom_domain_cookie.rb'))
+  require(Rails.root.join('app', 'lib', 'custom_domain_cookie.rb'))
   config.assets.debug = true
 
   # Suppress logger output for asset requests.

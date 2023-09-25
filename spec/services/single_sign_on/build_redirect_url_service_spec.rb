@@ -33,7 +33,7 @@ describe SingleSignOn::BuildRedirectUrlService do
   context 'with account moodle' do
     let(:learning_item) { create(:moodle_course, account:) }
     let(:lms_type) { 'moodle' }
-    it 'calls the threes sixty learning service' do
+    it 'calls the moodle service' do
       expect(SingleSignOn::Moodle::BuildRedirectUrlService).to receive(:call).with(user:, learning_item:)
       subject
     end
