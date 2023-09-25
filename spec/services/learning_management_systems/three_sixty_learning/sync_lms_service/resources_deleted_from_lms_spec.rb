@@ -78,6 +78,7 @@ describe SyncLmsService do
           :three_sixty_learning_group,
           account:,
           lms_id: '5f7c123b0aa8974e155335',
+          lms_name: 'Les auteurs yunoo avant update',
           lms_data: {
             _id: '5f760c3b0aa8974e155335',
             name: 'Les aeurs yunoo avant update'
@@ -85,6 +86,7 @@ describe SyncLmsService do
         )
         create(
           :three_sixty_learning_program,
+          lms_name: 'La Pantologie avant update',
           account:,
           lms_id: '5f76023b0aa8974e155335',
           lms_data: {

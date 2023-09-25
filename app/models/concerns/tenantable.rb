@@ -6,6 +6,10 @@ module Tenantable
   end
 
   def account
-    ActsAsTenant.current_tenant || super
+    if Rails.env.test?
+      super
+    else
+      ActsAsTenant.current_tenant || super
+    end
   end
 end

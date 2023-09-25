@@ -24,7 +24,7 @@ module Lms
               lms_id: lms_custom_field._id,
               lms_data: lms_custom_field,
               account_id: account.id,
-              name: lms_custom_field.name
+              lms_name: lms_custom_field.name
             },
             unique_by: %i[lms_id account_id]
           )

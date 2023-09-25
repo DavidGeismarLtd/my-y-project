@@ -4,6 +4,7 @@
 #
 #  id            :bigint           not null, primary key
 #  display_image :boolean          default(TRUE)
+#  lifecycle     :string           default(NULL)
 #  lms_data      :jsonb            not null
 #  lms_name      :string
 #  lms_source    :string
@@ -25,6 +26,7 @@
 #
 class Category < ApplicationRecord
   # INSERT_NEW_LMS_CATEGORY_CONCERN
+  include LifecycleSupport
   include Lms::Moodle::Category
   include Lms::RiseUp::Category
   extend FriendlyId

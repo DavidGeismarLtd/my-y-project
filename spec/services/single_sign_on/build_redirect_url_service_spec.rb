@@ -17,6 +17,7 @@ describe SingleSignOn::BuildRedirectUrlService do
   let(:user) { create(:user, account:) }
 
   subject do
+    user.account.reload
     described_class.call(user:, learning_item_global_id: learning_item.to_global_id.to_s)
   end
 

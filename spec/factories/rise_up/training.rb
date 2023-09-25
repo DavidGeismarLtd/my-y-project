@@ -47,6 +47,7 @@ FactoryBot.define do
         create(
           :rise_up_session_group,
           account: training.account,
+          lms_name: 'Session group 1',
           training:,
           lms_data: {
             startDate: 1.day.from_now.iso8601(3),
@@ -55,6 +56,7 @@ FactoryBot.define do
         )
         create(
           :rise_up_session_group,
+          lms_name: 'Session group 2',
           account: training.account,
           training:,
           lms_data: {

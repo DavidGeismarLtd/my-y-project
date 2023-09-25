@@ -5,7 +5,7 @@
 #  id         :bigint           not null, primary key
 #  lifecycle  :string           default("live")
 #  lms_data   :jsonb            not null
-#  name       :string
+#  lms_name   :string
 #  account_id :bigint
 #  lms_id     :string
 #
@@ -13,7 +13,7 @@
 #
 #  index_360_custom_fields_on_lms_id_and_account_id                 (lms_id,account_id) UNIQUE
 #  index_three_sixty_learning_custom_fields_on_account_id           (account_id)
-#  index_three_sixty_learning_custom_fields_on_name_and_account_id  (name,account_id) UNIQUE
+#  index_three_sixty_learning_custom_fields_on_name_and_account_id  (lms_name,account_id) UNIQUE
 #
 module ThreeSixtyLearning
   class CustomField < ApplicationRecord

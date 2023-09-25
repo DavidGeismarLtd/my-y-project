@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_09_25_073838) do
+ActiveRecord::Schema[7.0].define(version: 2023_09_25_090630) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -221,6 +221,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_09_25_073838) do
     t.string "lms_id"
     t.boolean "display_image", default: true
     t.string "lms_name"
+    t.string "lifecycle", default: "active"
     t.index ["account_id", "lms_id"], name: "index_categories_on_account_id_and_lms_id", unique: true, where: "(lms_id IS NOT NULL)"
     t.index ["account_id"], name: "index_categories_on_account_id"
     t.index ["slug", "account_id"], name: "index_categories_on_slug_and_account_id", unique: true
@@ -849,6 +850,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_09_25_073838) do
     t.boolean "fully_booked", default: false
     t.integer "available_seats_count"
     t.string "lifecycle", default: "live"
+    t.string "lms_name"
     t.index ["account_id"], name: "index_rise_up_sessions_on_account_id"
     t.index ["lms_data"], name: "index_rise_up_sessions_on_lms_data", using: :gin
     t.index ["lms_id", "account_id"], name: "index_rise_up_sessions_on_lms_id_and_account_id", unique: true
@@ -1001,11 +1003,11 @@ ActiveRecord::Schema[7.0].define(version: 2023_09_25_073838) do
     t.bigint "account_id"
     t.jsonb "lms_data", default: "{}", null: false
     t.string "lms_id"
-    t.string "name"
+    t.string "lms_name"
     t.string "lifecycle", default: "live"
     t.index ["account_id"], name: "index_three_sixty_learning_custom_fields_on_account_id"
     t.index ["lms_id", "account_id"], name: "index_360_custom_fields_on_lms_id_and_account_id", unique: true
-    t.index ["name", "account_id"], name: "index_three_sixty_learning_custom_fields_on_name_and_account_id", unique: true
+    t.index ["lms_name", "account_id"], name: "index_three_sixty_learning_custom_fields_on_name_and_account_id", unique: true
   end
 
   create_table "three_sixty_learning_group_items", force: :cascade do |t|

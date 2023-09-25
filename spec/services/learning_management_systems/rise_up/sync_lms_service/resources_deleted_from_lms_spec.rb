@@ -59,26 +59,26 @@ describe SyncLmsService do
       let(:rise_up_sessions_groups) { [] }
       it 'removes the training archived on LMS in the current db' do
         expect { described_class.call(account.id) }.to change {
-          RiseUp::Training.count
-        }.from(1).to(0)
+          RiseUp::Training.where(lifecycle: 'archived').count
+        }.from(0).to(1)
       end
 
       it 'removes the group archived on LMS in the current db' do
         expect { described_class.call(account.id) }.to change {
-          RiseUp::Group.count
-        }.from(1).to(0)
+          RiseUp::Group.where(lifecycle: 'archived').count
+        }.from(0).to(1)
       end
 
       it 'removes the skill archived on LMS in the current db' do
         expect { described_class.call(account.id)  }.to change {
-          Skill.count
-        }.from(1).to(0)
+          Skill.where(lifecycle: 'archived').count
+        }.from(0).to(1)
       end
 
       it 'removes the module archived on LMS in the current db' do
         expect { described_class.call(account.id) }.to change {
-          RiseUp::Module.count
-        }.from(1).to(0)
+          RiseUp::Module.where(lifecycle: 'archived').count
+        }.from(0).to(1)
       end
     end
 

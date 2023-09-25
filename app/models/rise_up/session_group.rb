@@ -43,9 +43,5 @@ module RiseUp
                                        foreign_key: 'rise_up_session_group_id'
     has_many :sessions, class_name: 'RiseUp::Session', through: :sessions_session_groups, source: :session
     # include SessionableSupport
-
-    def lms_name
-      training.title
-    end
   end
 end

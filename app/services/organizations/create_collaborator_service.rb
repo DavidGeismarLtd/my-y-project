@@ -158,7 +158,7 @@ module Organizations
       custom_fields.map do |key, value|
         custom_field = ::ThreeSixtyLearning::CustomField.find_by(
           account_id: account.id,
-          name: key
+          lms_name: key
         )
         next unless custom_field
 

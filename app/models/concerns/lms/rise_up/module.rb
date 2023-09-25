@@ -11,6 +11,7 @@ module Lms
           base_attributes = {
             lms_data: lms_module,
             lms_id: lms_module.id,
+            lms_name: lms_module.title,
             rise_up_training_id: ::RiseUp::Training.find_by(
               lms_id: lms_module.idtraining,
               account_id: account.id

@@ -8,6 +8,7 @@ module Lms
             {
               lms_id: lms_custom_field.id,
               lms_data: lms_custom_field,
+              lms_name: lms_custom_field.name,
               account_id: account.id,
               name: lms_custom_field.name
             },

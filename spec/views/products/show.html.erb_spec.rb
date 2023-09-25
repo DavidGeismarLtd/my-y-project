@@ -95,6 +95,7 @@ describe 'products/show.html.erb' do
       let(:learning_item) do
         create(
           :three_sixty_learning_group,
+          lms_name: 'Group 1',
           account:
         )
       end

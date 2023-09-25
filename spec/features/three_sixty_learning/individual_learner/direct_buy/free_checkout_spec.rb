@@ -37,7 +37,7 @@ RSpec.describe(
     end
   end
   context '- when learning item is a group' do
-    let(:learning_item) { create(:three_sixty_learning_group, account:) }
+    let(:learning_item) { create(:three_sixty_learning_group, lms_name: 'random_name', account:) }
     context '- When a signed in user is buying a product' do
       it 'redirect to the thank you page' do
         click_on "S'inscrire"

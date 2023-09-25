@@ -32,9 +32,6 @@ module ThreeSixtyLearning
     has_many :registrations, as: :learning_item, dependent: :destroy
     # lms accessors
     store_accessor :lms_data, :name, :_id, :parent, :public
-    # aliases
-    alias yunoo_title name
-    alias title name
 
     def fully_booked_on_lms?
       false
@@ -48,12 +45,8 @@ module ThreeSixtyLearning
       nil
     end
 
-    def lms_name
-      name
-    end
-
     def short_yunoo_title
-      name.truncate(69)
+      lms_name.truncate(69)
     end
 
     def default_lms_image

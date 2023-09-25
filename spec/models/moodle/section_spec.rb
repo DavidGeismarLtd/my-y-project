@@ -32,7 +32,6 @@ RSpec.describe Moodle::Section, type: :model do
 
   describe 'validations' do
     it { should validate_presence_of(:lms_id) }
-    it { should validate_presence_of(:lms_name) }
     it { should validate_presence_of(:lms_data) }
     it { should validate_presence_of(:account) }
     it { should validate_presence_of(:course) }

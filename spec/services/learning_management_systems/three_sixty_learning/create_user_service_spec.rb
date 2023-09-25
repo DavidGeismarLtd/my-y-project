@@ -18,6 +18,10 @@ RSpec.describe LearningManagementSystems::ThreeSixtyLearning::CreateUserService 
     )
   end
 
+  # before do
+  #   user.account.reload
+  # end
+
   describe '.call' do
     context 'without attributes' do
       context 'when email is available' do

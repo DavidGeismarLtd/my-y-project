@@ -11,6 +11,8 @@ RSpec.describe LearningManagementSystems::ThreeSixtyLearning::FindUserService do
       allow_any_instance_of(Learning360::Client).to receive(:get_user).and_return(OpenStruct.new(_id: 'lms-id'))
     end
     let(:subject) do
+      # weird but necessary
+      user.account.reload
       described_class.call(user:)
     end
 

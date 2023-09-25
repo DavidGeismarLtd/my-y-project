@@ -42,7 +42,7 @@ module LearningManagementSystems
 
         def synchronize!
           # puts '----------------------------------destroying removed resources from LMS locally-------------------------------------------------------'
-          absent_from_lms_scope.destroy_all
+          absent_from_lms_scope.update_all(lifecycle: 'archived')
           case resource_name
           when 'rise_up/module'
             all_remote_data.map(

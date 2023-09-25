@@ -8,6 +8,7 @@
 #  fully_booked          :boolean          default(FALSE)
 #  lifecycle             :string           default("live")
 #  lms_data              :jsonb            not null
+#  lms_name              :string
 #  start_date            :datetime
 #  created_at            :datetime         not null
 #  updated_at            :datetime         not null
@@ -30,19 +31,17 @@
 module RiseUp
   class Session < ApplicationRecord
     include LearningItemSupport
-    # BASE_LMS_IMG_URL = 'https://app.360learning.com/api/medias/program/template'
     include Lms::RiseUp::Session
     include SessionSupport
-    store_accessor :lms_data, :seats
+    store_accessor :lms_data, :seats, :location, :room
     belongs_to :training, foreign_key: 'rise_up_training_id', class_name: 'RiseUp::Training'
     has_many :sessions_session_groups, class_name: 'RiseUp::SessionsSessionGroup', dependent: :destroy,
                                        foreign_key: 'rise_up_session_id'
     has_many :session_groups, through: :sessions_session_groups, class_name: 'RiseUp::SessionGroup',
                               source: :session_group
-    # include SessionableSupport
 
-    def lms_name
-      training.title
+    def build_lms_name
+      "#{training.lms_name} - #{start_date&.strftime('%d/%m/%Y')} - #{end_date&.strftime('%d/%m/%Y')} - #{location} - room #{room}"
     end
   end
 end
