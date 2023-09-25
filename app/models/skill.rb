@@ -3,7 +3,9 @@
 # Table name: skills
 #
 #  id         :bigint           not null, primary key
+#  lifecycle  :string           default("live")
 #  lms_data   :jsonb            not null
+#  lms_name   :string
 #  lms_source :string
 #  order      :integer
 #  slug       :string
@@ -24,6 +26,7 @@
 #  fk_rails_...  (account_id => accounts.id)
 #
 class Skill < ApplicationRecord
+  include LifecycleSupport
   include Tenantable
   extend FriendlyId
   # INSERT_NEW_LMS_SKILL_CONCERN

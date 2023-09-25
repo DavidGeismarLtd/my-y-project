@@ -31,5 +31,6 @@ module Moodle
     include Lms::Moodle::Module
     include Lms::ModuleSupport
     belongs_to :section, foreign_key: 'section_id', class_name: 'Moodle::Section'
+    validates :section, presence: true
   end
 end

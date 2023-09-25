@@ -121,7 +121,7 @@ Rails.application.configure do
   # Debug mode disables concatenation and preprocessing of assets.
   # This option may cause significant delays in view rendering with a large
   # number of complex assets.
-  require(Rails.root.join('lib', 'custom_domain_cookie.rb'))
+  require(Rails.root.join('app', 'lib', 'custom_domain_cookie.rb'))
   config.assets.debug = true
 
   # Suppress logger output for asset requests.

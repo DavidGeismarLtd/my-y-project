@@ -6,7 +6,8 @@ describe LearningManagementSystems::Moodle::SyncService do
     let(:account) { create(:account, :moodle, :with_global_config) }
     let(:moodle_courses) do
       [{
-        'id' => '1'
+        'id' => '1',
+        'displayname' => 'course 1'
       }]
     end
     before do
@@ -15,7 +16,12 @@ describe LearningManagementSystems::Moodle::SyncService do
         .and_return(
           double(
             courses: double(
-              index: moodle_courses
+              index: moodle_courses,
+              contents: []
+            ),
+            competencies: double(
+              list_course_competencies: [],
+              show: {}
             )
           )
         )

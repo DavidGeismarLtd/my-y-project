@@ -3,7 +3,7 @@ module LearningItemSupport
   included do
     include Tenantable
     include LifecycleSupport
-    validates :lms_id, presence: true, uniqueness: { scope: :account_id }
+    include LmsBaseValidations
   end
 
   LMS = %w[
@@ -45,7 +45,8 @@ module LearningItemSupport
   end
 
   def has_course_content?
-    HAS_COURSE_CONTENT_CLASSES.include?(self.class.to_s)
+    HAS_COURSE_CONTENT_CLASSES.include?(self.class.to_s) &&
+      visible_elements.any?
   end
 
   def preload_course_content_associations

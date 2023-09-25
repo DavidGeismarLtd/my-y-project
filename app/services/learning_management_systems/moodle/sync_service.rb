@@ -58,6 +58,8 @@ module LearningManagementSystems
 
         def create_course_categories(course)
           # weird a course can only be in one category ?
+          return unless course.lms_data['categoryid']
+
           lms_category = account.lms_client.categories.show(course.lms_data['categoryid'])
           return unless lms_category
 

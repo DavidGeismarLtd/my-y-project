@@ -17,6 +17,7 @@ module Lms
           base_attributes = {
             lms_data: lms_skill,
             lms_id: lms_skill._id,
+            lms_name: lms_skill.name,
             account_id: account.id,
             lms_source: 'three_sixty_learning'
           }

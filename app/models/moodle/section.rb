@@ -32,5 +32,6 @@ module Moodle
     include Lms::ModuleSupport
     belongs_to :course, foreign_key: 'course_id', class_name: 'Moodle::Course'
     has_many :modules, class_name: 'Moodle::Module', dependent: :destroy, foreign_key: 'section_id'
+    validates :course, presence: true
   end
 end

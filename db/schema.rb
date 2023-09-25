@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_09_24_090547) do
+ActiveRecord::Schema[7.0].define(version: 2023_09_25_073838) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -325,7 +325,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_09_24_090547) do
     t.boolean "enable_sign_ups", default: true
     t.integer "subscription_grace_period_in_days", default: 0
     t.integer "revocation_notice_period_in_days", default: 5
-    t.boolean "public_catalogue", default: true
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
@@ -912,6 +911,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_09_24_090547) do
     t.integer "order"
     t.string "lms_id"
     t.string "lms_source"
+    t.string "lifecycle", default: "live"
+    t.string "lms_name"
     t.index ["account_id"], name: "index_skills_on_account_id"
     t.index ["lms_data"], name: "index_skills_on_lms_data", using: :gin
     t.index ["lms_id", "account_id"], name: "index_skills_on_lms_id_and_account_id", unique: true, where: "(lms_id IS NOT NULL)"
@@ -1025,6 +1026,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_09_24_090547) do
     t.datetime "updated_at", null: false
     t.string "lms_id"
     t.string "lifecycle", default: "live"
+    t.string "lms_name"
     t.index ["account_id"], name: "index_three_sixty_learning_groups_on_account_id"
     t.index ["lms_data"], name: "index_three_sixty_learning_groups_on_lms_data", using: :gin
     t.index ["lms_id", "account_id"], name: "index_three_sixty_learning_groups_on_lms_id_and_account_id", unique: true

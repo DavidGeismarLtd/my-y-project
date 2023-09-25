@@ -14,11 +14,11 @@ module EditablePageSupport
       end
       page_config['fields'].each do |field_name, field_config|
         editable_fields.create(
-           label: field_name,
-           kind: field_config['kind'],
-           value: field_config['value'],
-           page: page
-         )
+          label: field_name,
+          kind: field_config['kind'],
+          value: field_config['value'],
+          page:
+        )
       end
     end
   end

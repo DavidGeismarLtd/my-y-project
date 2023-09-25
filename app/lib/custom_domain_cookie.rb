@@ -8,17 +8,17 @@ class CustomDomainCookie
   end
 
   def call(env)
-    host = env["HTTP_HOST"].split(':').first
+    host = env['HTTP_HOST'].split(':').first
     domain = if custom_domain?(host)
-      if host == 'localhost'
-        host
-      else
-        ".#{host.split('.')[-2..-1].join('.')}"
-      end
-    else
-      "#{@default_domain}"
-    end
-    env["rack.session.options"][:domain] = domain
+               if host == 'localhost'
+                 host
+               else
+                 ".#{host.split('.')[-2..-1].join('.')}"
+               end
+             else
+               "#{@default_domain}"
+             end
+    env['rack.session.options'][:domain] = domain
 
     @app.call(env)
   end

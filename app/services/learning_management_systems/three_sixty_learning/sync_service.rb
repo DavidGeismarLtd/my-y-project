@@ -49,7 +49,7 @@ module LearningManagementSystems
 
         def synchronize!
           puts '----------------------------------destroying removed resources from LMS locally-------------------------------------------------------'
-          absent_from_lms_scope.update(lifecycle: 'archived')
+          absent_from_lms_scope.update_all(lifecycle: 'archived')
           puts '----------------------------------finished destroying removed resources from LMS locally-------------------------------------------------------'
           remote_data.each do |lms_resource|
             puts "----------------------------------creating/updating #{lms_resource}-------------------------------------------------------"

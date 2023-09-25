@@ -21,11 +21,11 @@ module Constraint
 
     def accepted_domains
       if Rails.env.development?
-        [ENV['PLATFORM_DOMAIN'], "ngrok.io"]
+        [ENV.fetch('PLATFORM_DOMAIN', nil), 'ngrok.io']
       elsif Rails.env.staging?
-        [ENV['PLATFORM_DOMAIN'], "yunoo-staging.com"]
+        [ENV.fetch('PLATFORM_DOMAIN', nil), 'yunoo-staging.com']
       elsif Rails.env.preview?
-        [ENV['PLATFORM_DOMAIN'], "yunoo-review-apps.shop"]
+        [ENV.fetch('PLATFORM_DOMAIN', nil), 'yunoo-review-apps.shop']
       end
     end
   end
