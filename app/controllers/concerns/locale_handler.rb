@@ -23,7 +23,9 @@ module LocaleHandler
       redirect_to_referer_with_default_locale
     end
 
-    I18n.locale = current_locale
+    Maglev::I18n.available_locales = maglev_site.locale_prefixes
+
+    I18n.locale = Maglev::I18n.current_locale = current_locale
   end
 
   def is_multilingual_account?

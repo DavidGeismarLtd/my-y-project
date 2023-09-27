@@ -1,5 +1,5 @@
 # Name of the section displayed in the editor UI
-name: "Account #1"
+name: "Select an account type"
 
 # Category of the section in the editor UI (headers, features, testimonials, ...etc)
 category: accounts

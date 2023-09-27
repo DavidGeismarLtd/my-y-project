@@ -16,6 +16,7 @@ class OrganizationsController < ApplicationController
     @organization_form = OrganizationForm.new
     authorize :organization, :new?
     redirect_to root_path if current_user && !current_user&.admin?
+    fetch_maglev_dummy_page(path: 'new-organization') if maglev_site_enabled?
   end
 
   def create
@@ -31,6 +32,7 @@ class OrganizationsController < ApplicationController
         )
       )
     else
+      fetch_maglev_dummy_page(path: 'new-organization') if maglev_site_enabled?
       render :new
     end
   end
