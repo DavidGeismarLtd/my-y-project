@@ -10,6 +10,7 @@ namespace :maglev do
     require Rails.root.join('lib/maglev_legacy_site_importer').to_s
 
     ActiveRecord::Base.transaction do
+      # 1. Generate the Maglev site
       Maglev::Pro::GenerateSite.call(
         siteable: account,
         theme_id: 'classic',
@@ -27,6 +28,15 @@ namespace :maglev do
           assets: ->(site) { MaglevLegacySiteImporter::Assets.new(account, site).upload! }
         }
       )
+
+      # 2. Copy the favicon
+      if account.app_style.app_favicon.attached?
+        config = account.global_config
+        config.favicon.attach account.app_style.app_favicon.blob
+        config.save!
+      end
     end
+
+    puts "🎉 Maglev site created!"
   end
 end

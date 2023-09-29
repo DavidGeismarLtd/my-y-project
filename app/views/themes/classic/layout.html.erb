@@ -22,6 +22,9 @@
   <meta property="og:description" content="<%= maglev_page.og_description %>" />
   <meta property="og:image" content="<%= maglev_page.og_image_url %>" />
 
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+
   <%= render 'themes/classic/style_config' %>
 
   <%= render 'shared/favicon' %>

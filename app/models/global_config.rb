@@ -67,6 +67,8 @@ class GlobalConfig < ApplicationRecord
   has_encrypted :rise_up_public_api_key
   has_encrypted :rise_up_private_api_key
   has_encrypted :rise_up_sso_secret
+  # assets
+  has_one_attached :favicon, dependent: :detach
   # validations
   validates_format_of :moodle_lms_base_url, with: %r{.*/\z}, allow_blank: true
   validates_format_of :three_sixty_learning_base_url, with: %r{.*/\z}, allow_blank: true

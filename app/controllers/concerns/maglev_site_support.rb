@@ -14,6 +14,7 @@ module MaglevSiteSupport
     helper_method :maglev_layout?
     helper_method :within_maglev_engine?
     helper_method :hybrid_maglev_page?
+    helper_method :maglev_site_enabled?
 
     private
 
