@@ -1,0 +1,316 @@
+- acquisition_mode: payment
+  learning_item_type: Moodle::Course
+  learning_item_lms_id: "4"
+  default_price_without_tax_cents: 10000
+  duration_in_minutes: 100
+  stripe_product_name: Élaboration d'un cahier des charges
+  stripe_product_description: Découvrez les bases du design web.
+  image_cover: https://images.pexels.com/photos/9743100/pexels-photo-9743100.jpeg
+  translations:
+    fr:
+      description: <div>Le cahier des charges d'un site internet ou d'une e-boutique est un document essentiel pour la création de votre site. Il regroupe toutes les étapes nécessaires à sa mise en ligne.<br><br>Il permet de partager des informations cruciales pour la réalisation d’un projet avec toutes les équipes impliquées.<br><br>Grâce à ce document, vous aurez une vision claire du développement et de la mise en production de votre boutique.</div>
+      short_description: Découvrez comment élaborer un cahier des charges efficace pour votre site ou e-boutique.
+      goals: <div>Objectifs de cette formation :<br>- Maîtriser les fondamentaux d'un cahier des charges<br>- Identifier les éléments clés<br>- Rédiger un document clair pour tous les intervenants.</div>
+      prerequisites: <div>Prérequis :<br>- Aucun prérequis n'est nécessaire pour suivre cette formation.</div>
+      headline: Apprenez à créer un cahier des charges complet pour votre projet web.
+      yunoo_title: Élaboration d'un cahier des charges
+      main_video: https://www.youtube.com/embed/7Ot5wRGnI_8?si=pQSlk3-tDzsvA8ht
+- acquisition_mode: free
+  learning_item_type: Moodle::Course
+  learning_item_lms_id: "4"
+  duration_in_minutes: 120
+  stripe_product_name: Définition des besoins pour un projet web
+  stripe_product_description: Découvrez les bases du design web.
+  image_cover: https://images.pexels.com/photos/3888151/pexels-photo-3888151.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2
+  translations:
+    fr:
+      description: <div>Un cahier des charges bien conçu est la clé du succès d'un projet web. Il sert de guide pour toutes les étapes, de la conception à la mise en ligne.<br><br>Ce document est essentiel pour assurer une bonne communication entre les différentes équipes et garantir que toutes les parties prenantes ont une vision claire du projet.</div>
+      short_description: Apprenez à définir précisément vos besoins pour votre projet web.
+      goals: <div>Objectifs de cette formation :<br>- Comprendre l'importance d'un cahier des charges<br>- Apprendre à définir vos besoins<br>- Assurer une mise en œuvre fluide de votre projet.</div>
+      prerequisites: <div>Prérequis :<br>- Aucun prérequis n'est nécessaire pour suivre cette formation.</div>
+      headline: Définissez vos besoins et assurez le succès de votre projet web.
+      yunoo_title: Définition des besoins pour un projet web
+      main_video: https://www.youtube.com/embed/W6NZfCO5SIk?si=UefsvJNNE_jE17Km
+# web_project_planning:
+#   description: <div>La mise en œuvre d'un projet web nécessite une planification rigoureuse. Le cahier des charges est l'outil qui vous permettra de définir, planifier et communiquer vos besoins et attentes.<br><br>Il est le garant d'une réalisation conforme à vos attentes et d'une communication efficace entre tous les acteurs du projet.</div>
+#   short_description: Assurez la réussite de votre projet web grâce à une planification rigoureuse.
+#   prerequisites: <div>Prérequis :<br>- Aucun prérequis n'est nécessaire pour suivre cette formation.</div>
+#   goals: <div>Objectifs de cette formation :<br>- Planifier chaque étape de votre projet<br>- Communiquer efficacement vos attentes<br>- Garantir la réussite de votre mise en ligne.</div>
+#   headline: Planifiez votre projet web pour garantir sa réussite.
+#   yunoo_title: Planification d'un projet web
+#   image_cover: "https://images.unsplash.com/photo-1526948128573-703ee1aeb6fa?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+#   main_video: https://www.youtube.com/embed/W6NZfCO5SIk?si=UefsvJNNE_jE17Km
+# web_marketing_basics:
+#   description: <div>Le marketing web est essentiel pour toute entreprise moderne. Découvrez les bases du marketing en ligne, des médias sociaux au référencement.</div>
+#   short_description: Initiez-vous aux fondamentaux du marketing digital.
+#   goals: <div>Objectifs de cette formation :<br>- Comprendre les principaux canaux de marketing en ligne<br>- Apprendre à construire une stratégie digitale<br>- Mesurer et optimiser vos campagnes.</div>
+#   prerequisites: <div>Prérequis :<br>- Avoir une connaissance de base d'Internet.</div>
+#   headline: Maîtrisez les bases du marketing digital pour booster votre entreprise.
+#   yunoo_title: Fondamentaux du marketing digital
+#   image_cover: "https://images.unsplash.com/photo-1487014679447-9f8336841b58?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+#   main_video: https://www.youtube.com/embed/W6NZfCO5SIk?si=UefsvJNNE_jE17Km
+# ux_design_intro:
+#   description: <div>Le design UX est au cœur de la création de produits digitaux. Apprenez à créer des expériences utilisateur mémorables et efficaces.</div>
+#   short_description: Découvrez les principes clés du design UX.
+#   goals: <div>Objectifs de cette formation :<br>- Comprendre l'importance de l'UX<br>- Apprendre les bases de la conception centrée utilisateur<br>- Créer des wireframes et des prototypes.</div>
+#   prerequisites: <div>Prérequis :<br>- Avoir une connaissance de base des interfaces digitales.</div>
+#   headline: Créez des expériences utilisateur exceptionnelles avec le design UX.
+#   yunoo_title: Introduction au design UX
+#   image_cover: "https://images.unsplash.com/photo-1522542550221-31fd19575a2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+#   main_video: https://www.youtube.com/embed/W6NZfCO5SIk?si=UefsvJNNE_jE17Km
+# web_development_intro:
+#   description: <div>La programmation web est la pierre angulaire de tous les sites et applications modernes. Découvrez les bases du développement web, du HTML au JavaScript.</div>
+#   short_description: Plongez dans le monde du développement web.
+#   goals: <div>Objectifs de cette formation :<br>- Comprendre la structure d'un site web<br>- Apprendre les bases du HTML, CSS et JavaScript<br>- Créer votre premier site web.</div>
+#   prerequisites: <div>Prérequis :<br>- Aucune connaissance préalable en programmation n'est requise.</div>
+#   headline: Démarrez votre carrière en développement web avec cette introduction.
+#   yunoo_title: Introduction au développement web
+#   image_cover: "https://images.unsplash.com/photo-1527427337751-fdca2f128ce1?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+#   main_video: https://www.youtube.com/embed/W6NZfCO5SIk?si=UefsvJNNE_jE17Km
+# digital_graphics_basics:
+#   description: <div>Le graphisme digital est essentiel pour créer des visuels accrocheurs pour le web. Découvrez les outils et techniques de base pour débuter en graphisme.</div>
+#   short_description: Apprenez à créer des visuels impressionnants pour le web.
+#   goals: <div>Objectifs de cette formation :<br>- Maîtriser les outils de graphisme comme Photoshop<br>- Comprendre les principes de base du design<br>- Créer des visuels pour le web et les médias sociaux.</div>
+#   prerequisites: <div>Prérequis :<br>- Avoir un ordinateur avec les logiciels nécessaires installés.</div>
+#   headline: Devenez un graphiste digital avec cette formation de base.
+#   yunoo_title: Fondamentaux du graphisme digital
+#   image_cover: "https://images.unsplash.com/photo-1522199755839-a2bacb67c546?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+#   main_video: https://www.youtube.com/embed/W6NZfCO5SIk?si=UefsvJNNE_jE17Km
+# social_media_strategy:
+#   description: <div>Les médias sociaux sont un outil puissant pour les entreprises. Apprenez à élaborer une stratégie de médias sociaux pour augmenter votre visibilité et engagement.</div>
+#   short_description: Maîtrisez l'art de la stratégie des médias sociaux.
+#   goals: <div>Objectifs de cette formation :<br>- Comprendre les différentes plateformes de médias sociaux<br>- Élaborer une stratégie de contenu<br>- Mesurer et optimiser votre présence en ligne.</div>
+#   prerequisites: <div>Prérequis :<br>- Avoir un compte sur les principales plateformes de médias sociaux.</div>
+#   headline: Boostez votre marque avec une stratégie de médias sociaux efficace.
+#   yunoo_title: Stratégie des médias sociaux
+#   image_cover: "https://images.unsplash.com/photo-1516251193007-45ef944ab0c6?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+#   main_video: https://www.youtube.com/embed/W6NZfCO5SIk?si=UefsvJNNE_jE17Km
+# content_marketing_fundamentals:
+#   description: <div>Le marketing de contenu est l'une des stratégies les plus efficaces pour attirer et fidéliser une audience. Découvrez comment créer du contenu qui résonne avec votre audience.</div>
+#   short_description: Créez du contenu qui convertit et fidélise.
+#   goals: <div>Objectifs de cette formation :<br>- Comprendre l'importance du marketing de contenu<br>- Apprendre à rédiger pour le web<br>- Mesurer l'efficacité de votre contenu.</div>
+#   prerequisites: <div>Prérequis :<br>- Avoir une connaissance de base du marketing digital.</div>
+#   headline: Atteignez votre audience avec du contenu de qualité.
+#   yunoo_title: Fondamentaux du marketing de contenu
+#   image_cover: "https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+#   main_video: https://www.youtube.com/embed/W6NZfCO5SIk?si=UefsvJNNE_jE17Km
+# seo_basics:
+#   description: <div>Le référencement naturel (SEO) est essentiel pour augmenter la visibilité de votre site sur les moteurs de recherche. Découvrez les techniques de base pour optimiser votre site.</div>
+#   short_description: Augmentez votre trafic grâce au SEO.
+#   goals: <div>Objectifs de cette formation :<br>- Comprendre le fonctionnement des moteurs de recherche<br>- Apprendre les techniques d'optimisation on-page et off-page<br>- Analyser et améliorer votre classement.</div>
+#   prerequisites: <div>Prérequis :<br>- Avoir un site web ou un blog.</div>
+#   headline: Dominez les résultats de recherche avec le SEO.
+#   yunoo_title: Fondamentaux du SEO
+#   image_cover: "https://images.unsplash.com/photo-1485795046599-702122cd1267?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+#   main_video: https://www.youtube.com/embed/W6NZfCO5SIk?si=UefsvJNNE_jE17Km
+# e_commerce_strategy:
+#   description: <div>Le commerce électronique est en plein essor. Apprenez à construire une boutique en ligne solide et à élaborer des stratégies pour augmenter vos ventes.</div>
+#   short_description: Lancez et développez votre boutique en ligne.
+#   goals: <div>Objectifs de cette formation :<br>- Comprendre les plateformes e-commerce<br>- Gérer les stocks et les commandes<br>- Optimiser votre stratégie de vente en ligne.</div>
+#   prerequisites: <div>Prérequis :<br>- Avoir une idée de produit ou de service à vendre en ligne.</div>
+#   headline: Devenez un expert du commerce électronique.
+#   yunoo_title: Stratégie e-commerce
+#   image_cover: "https://images.unsplash.com/photo-1523474253046-8cd2748b5fd2?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+#   main_video: https://www.youtube.com/embed/W6NZfCO5SIk?si=UefsvJNNE_jE17Km
+# digital_advertising_fundamentals:
+#   description: <div>La publicité digitale est un levier puissant pour atteindre une audience ciblée. Découvrez comment créer des campagnes publicitaires efficaces sur le web.</div>
+#   short_description: Maîtrisez la publicité en ligne pour accroître votre visibilité.
+#   goals: <div>Objectifs de cette formation :<br>- Comprendre les plateformes publicitaires comme Google Ads et Facebook Ads<br>- Créer et optimiser vos campagnes<br>- Mesurer le retour sur investissement.</div>
+#   prerequisites: <div>Prérequis :<br>- Avoir une connaissance de base du marketing digital.</div>
+#   headline: Atteignez votre audience cible avec la publicité digitale.
+#   yunoo_title: Fondamentaux de la publicité digitale
+#   image_cover: "https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+#   main_video: https://www.youtube.com/embed/W6NZfCO5SIk?si=UefsvJNNE_jE17Km
+# email_marketing_basics:
+#   description: <div>L'email marketing est un outil essentiel pour fidéliser vos clients et augmenter vos ventes. Découvrez comment créer des campagnes email efficaces.</div>
+#   short_description: Engagez votre audience grâce à l'email marketing.
+#   goals: <div>Objectifs de cette formation :<br>- Comprendre les bases de l'email marketing<br>- Créer des newsletters et des campagnes d'emailing<br>- Analyser et optimiser vos campagnes.</div>
+#   prerequisites: <div>Prérequis :<br>- Avoir une liste d'emails ou la volonté d'en construire une.</div>
+#   headline: Boostez vos ventes et fidélisez vos clients avec l'email marketing.
+#   yunoo_title: Fondamentaux de l'email marketing
+#   image_cover: "https://images.unsplash.com/photo-1516259762381-22954d7d3ad2?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80"
+#   main_video: https://www.youtube.com/embed/W6NZfCO5SIk?si=UefsvJNNE_jE17Km
+# analytics_basics:
+#   description: <div>Les données sont essentielles pour comprendre votre audience. Apprenez à utiliser les outils d'analyse pour mesurer la performance de votre site ou application.</div>
+#   short_description: Décryptez les données pour améliorer votre stratégie.
+#   goals: <div>Objectifs de cette formation :<br>- Comprendre les métriques clés<br>- Utiliser Google Analytics et d'autres outils<br>- Prendre des décisions basées sur les données.</div>
+#   prerequisites: <div>Prérequis :<br>- Avoir un site web ou une application mobile.</div>
+#   headline: Utilisez les données pour guider vos décisions.
+#   yunoo_title: Fondamentaux de l'analyse web
+#   image_cover: "https://unsplash.com/s/photos/data-analytics"
+#   main_video: "https://www.youtube.com/embed/zEUrfmpHXLg"
+# mobile_app_development:
+#   description: <div>Le monde est mobile. Apprenez à développer des applications pour Android et iOS et à toucher des millions d'utilisateurs.</div>
+#   short_description: Créez des applications mobiles qui se démarquent.
+#   goals: <div>Objectifs de cette formation :<br>- Comprendre les bases du développement mobile<br>- Utiliser des outils comme Swift et Kotlin<br>- Publier votre application sur les stores.</div>
+#   prerequisites: <div>Prérequis :<br>- Avoir des connaissances en programmation.</div>
+#   headline: Entrez dans le monde du développement d'applications mobiles.
+#   yunoo_title: Développement d'applications mobiles
+#   image_cover: "https://unsplash.com/s/photos/mobile-app-development"
+#   main_video: "https://www.youtube.com/embed/fis26HvvDII"
+# video_production_basics:
+#   description: <div>La vidéo est l'un des contenus les plus engageants. Apprenez à produire des vidéos de qualité pour le web, les médias sociaux ou la publicité.</div>
+#   short_description: Produisez des vidéos qui captivent votre audience.
+#   goals: <div>Objectifs de cette formation :<br>- Comprendre les étapes de la production vidéo<br>- Utiliser des outils de montage<br>- Créer des vidéos pour différents canaux.</div>
+#   prerequisites: <div>Prérequis :<br>- Avoir une caméra ou un smartphone.</div>
+#   headline: Devenez un pro de la production vidéo.
+#   yunoo_title: Fondamentaux de la production vidéo
+#   image_cover: "https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MXwyMDg1NDB8MHwxfGFsbHwxfHx8fHx8fHwxNjEzNzQ5NDM5&ixlib=rb-1.2.1&q=80&w=400"
+#   main_video: "https://www.youtube.com/embed/WoZE4ahMJxE"
+# digital_branding_strategy:
+#   description: <div>La marque est au cœur de toute entreprise. Apprenez à construire et à gérer une marque dans le monde digital d'aujourd'hui.</div>
+#   short_description: Construisez une marque forte à l'ère numérique.
+#   goals: <div>Objectifs de cette formation :<br>- Comprendre l'importance de la marque dans le digital<br>- Élaborer une stratégie de marque en ligne<br>- Gérer la réputation de votre marque.</div>
+#   prerequisites: <div>Prérequis :<br>- Avoir une entreprise ou une idée de projet.</div>
+#   headline: Forgez une identité de marque solide dans le monde digital.
+#   yunoo_title: Stratégie de marque digitale
+#   image_cover: "https://images.unsplash.com/photo-1523961131990-5ea7c61b2107?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MXwyMDg1NDB8MHwxfGFsbHwxfHx8fHx8fHwxNjEzNzQ5NDM5&ixlib=rb-1.2.1&q=80&w=400"
+#   main_video: "https://www.youtube.com/embed/LwrGSKnShmk"
+# affiliate_marketing_intro:
+#   description: <div>Le marketing d'affiliation est une excellente façon de monétiser votre site ou blog. Découvrez comment travailler avec des partenaires et gagner des commissions.</div>
+#   short_description: Monétisez votre contenu grâce au marketing d'affiliation.
+#   goals: <div>Objectifs de cette formation :<br>- Comprendre le fonctionnement du marketing d'affiliation<br>- Choisir les bons partenaires<br>- Optimiser vos revenus.</div>
+#   prerequisites: <div>Prérequis :<br>- Avoir un site web ou un blog avec du trafic.</div>
+#   headline: Gagnez de l'argent en recommandant des produits ou services.
+#   yunoo_title: Introduction au marketing d'affiliation
+#   image_cover: "https://images.unsplash.com/photo-1556742212-5b321f3c261b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MXwyMDg1NDB8MHwxfGFsbHwxfHx8fHx8fHwxNjEzNzQ5NDM5&ixlib=rb-1.2.1&q=80&w=400"
+#   main_video: "https://www.youtube.com/embed/0-Bof0SU7ZI"
+# web_design_basics:
+#   acquisition_mode: payment
+#   default_price_without_tax_cents: 10000
+#   duration_in_minutes: 100
+#   stripe_product_description: Découvrez les bases du design web.
+#   description: <div>Apprenez les principes fondamentaux du design web et créez des sites web esthétiques et fonctionnels.</div>
+#   short_description: Découvrez les bases du design web.
+#   goals: <div>Objectifs de cette formation :<br>- Comprendre les principes du design web<br>- Utiliser des outils de design populaires<br>- Créer des maquettes de site web.</div>
+#   prerequisites: <div>Prérequis :<br>- Aucun.</div>
+#   headline: Créez des sites web attrayants et efficaces.
+#   yunoo_title: Bases du design web
+#   image_cover: https://images.unsplash.com/photo-1522542550221-31fd19575a2d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MXwyMDg1NDB8MHwxfGFsbHwxfHx8fHx8fHwxNjEzNzQ5NDM5&ixlib=rb-1.2.1&q=80&w=400
+#   main_video: https://www.youtube.com/embed/W6NZfCO5SIk?si=UefsvJNNE_jE17Km
+# digital_illustration_intro:
+#   description: <div>Découvrez les techniques de base de l'illustration numérique et créez vos propres œuvres d'art.</div>
+#   short_description: Initiation à l'illustration numérique.
+#   goals: <div>Objectifs de cette formation :<br>- Maîtriser les outils de dessin numérique<br>- Comprendre les principes de l'illustration<br>- Créer des illustrations originales.</div>
+#   prerequisites: <div>Prérequis :<br>- Avoir un intérêt pour le dessin.</div>
+#   headline: Donnez vie à vos idées avec l'illustration numérique.
+#   yunoo_title: Introduction à l'illustration numérique
+#   image_cover: https://images.unsplash.com/photo-1551292083-5d458a10336d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MXwyMDg1NDB8MHwxfGFsbHwxfHx8fHx8fHwxNjEzNzQ5NDM5&ixlib=rb-1.2.1&q=80&w=400
+#   main_video: https://www.youtube.com/embed/BoYNYIp_cfY
+# coding_python_intro:
+#   description: <div>Apprenez les bases de la programmation avec Python, l'un des langages les plus populaires et polyvalents.</div>
+#   short_description: Découvrez la programmation avec Python.
+#   goals: <div>Objectifs de cette formation :<br>- Comprendre les concepts de base de la programmation<br>- Écrire et exécuter des scripts Python<br>- Résoudre des problèmes à l'aide de Python.</div>
+#   prerequisites: <div>Prérequis :<br>- Aucun.</div>
+#   headline: Démarrez votre voyage de programmation avec Python.
+#   yunoo_title: Introduction à la programmation Python
+#   image_cover: https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MXwyMDg1NDB8MHwxfGFsbHwxfHx8fHx8fHwxNjEzNzQ5NDM5&ixlib=rb-1.2.1&q=80&w=400
+#   main_video: https://www.youtube.com/embed/VxWRJ-V83Kg
+# digital_photography_intro:
+#   description: <div>Découvrez les techniques de base de la photographie numérique et comment capturer des images époustouflantes.</div>
+#   short_description: Initiation à la photographie numérique.
+#   goals: <div>Objectifs de cette formation :<br>- Maîtriser les réglages de l'appareil photo<br>- Comprendre les principes de la composition<br>- Capturer des images de haute qualité.</div>
+#   prerequisites: <div>Prérequis :<br>- Avoir un appareil photo numérique.</div>
+#   headline: Capturez le monde qui vous entoure avec la photographie numérique.
+#   yunoo_title: Introduction à la photographie numérique
+#   image_cover: https://images.unsplash.com/photo-1501594907352-04cda38ebc29?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MXwyMDg1NDB8MHwxfGFsbHwxfHx8fHx8fHwxNjEzNzQ5NDM5&ixlib=rb-1.2.1&q=80&w=400
+#   main_video: https://www.youtube.com/embed/HWxBtxPBCAc
+# meditation_intro:
+#   description: <div>Apprenez les bases de la méditation et découvrez comment elle peut améliorer votre bien-être mental et physique.</div>
+#   short_description: Découvrez les bienfaits de la méditation.
+#   goals: <div>Objectifs de cette formation :<br>- Comprendre les principes de la méditation<br>- Pratiquer différentes techniques de méditation<br>- Intégrer la méditation dans votre routine quotidienne.</div>
+#   prerequisites: <div>Prérequis :<br>- Aucun.</div>
+#   headline: Trouvez la paix intérieure grâce à la méditation.
+#   yunoo_title: Introduction à la méditation
+#   image_cover: https://images.unsplash.com/photo-1526336024174-e58f5cdd8e13?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MXwyMDg1NDB8MHwxfGFsbHwxfHx8fHx8fHwxNjEzNzQ5NDM5&ixlib=rb-1.2.1&q=80&w=400
+#   main_video: https://www.youtube.com/embed/jeuhltn7WOo
+# nutrition_basics:
+#   description: <div>Découvrez les principes fondamentaux de la nutrition et comment manger sainement pour améliorer votre santé.</div>
+#   short_description: Apprenez les bases de la nutrition.
+#   goals: <div>Objectifs de cette formation :<br>- Comprendre les macronutriments et micronutriments<br>- Planifier des repas équilibrés<br>- Éviter les pièges des régimes à la mode.</div>
+#   prerequisites: <div>Prérequis :<br>- Aucun.</div>
+#   headline: Mangez sainement pour une vie meilleure.
+#   yunoo_title: Bases de la nutrition
+#   image_cover: https://images.unsplash.com/photo-1478145046317-39f10e56b5e9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MXwyMDg1NDB8MHwxfGFsbHwxfHx8fHx8fHwxNjEzNzQ5NDM5&ixlib=rb-1.2.1&q=80&w=400
+#   main_video: https://www.youtube.com/embed/4UkZAwKoCP8
+# guitar_intro:
+#   description: <div>Apprenez les bases de la guitare et découvrez comment jouer vos premiers accords et mélodies.</div>
+#   short_description: Découvrez les fondamentaux de la guitare.
+#   goals: <div>Objectifs de cette formation :<br>- Comprendre les parties de la guitare<br>- Apprendre à accorder la guitare<br>- Jouer vos premières chansons.</div>
+#   prerequisites: <div>Prérequis :<br>- Avoir une guitare.</div>
+#   headline: Jouez de la guitare comme un pro en un rien de temps.
+#   yunoo_title: Introduction à la guitare
+#   image_cover: https://images.unsplash.com/photo-1554230561-570d1f9806c7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MXwyMDg1NDB8MHwxfGFsbHwxfHx8fHx8fHwxNjEzNzQ5NDM5&ixlib=rb-1.2.1&q=80&w=400
+#   main_video: https://www.youtube.com/embed/GzQtr5-ckvo
+# dance_intro:
+#   description: <div>Découvrez les bases de la danse et apprenez à exprimer vos émotions à travers le mouvement.</div>
+#   short_description: Initiation à l'art de la danse.
+#   goals: <div>Objectifs de cette formation :<br>- Comprendre les différents styles de danse<br>- Apprendre les mouvements de base<br>- Danser avec confiance et grâce.</div>
+#   prerequisites: <div>Prérequis :<br>- Aucun.</div>
+#   headline: Libérez votre corps et dansez avec passion.
+#   yunoo_title: Introduction à la danse
+#   image_cover: https://images.unsplash.com/photo-1513001900722-370f803f498d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MXwyMDg1NDB8MHwxfGFsbHwxfHx8fHx8fHwxNjEzNzQ5NDM5&ixlib=rb-1.2.1&q=80&w=400
+#   main_video: https://www.youtube.com/embed/WgVKfTkwU1U
+# cooking_intro:
+#   description: <div>Apprenez les bases de la cuisine et découvrez comment préparer des plats délicieux et sains.</div>
+#   short_description: Découvrez les fondamentaux de la cuisine.
+#   goals: <div>Objectifs de cette formation :<br>- Comprendre les techniques de base de la cuisine<br>- Apprendre à préparer des plats variés<br>- Maîtriser les ustensiles de cuisine essentiels.</div>
+#   prerequisites: <div>Prérequis :<br>- Avoir une cuisine équipée.</div>
+#   headline: Devenez un chef dans votre propre cuisine.
+#   yunoo_title: Introduction à la cuisine
+#   image_cover: https://images.unsplash.com/photo-1512058564366-18510be2db19?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MXwyMDg1NDB8MHwxfGFsbHwxfHx8fHx8fHwxNjEzNzQ5NDM5&ixlib=rb-1.2.1&q=80&w=400
+#   main_video: https://www.youtube.com/embed/5xi1M9M9sh4
+# yoga_intro:
+#   description: <div>Apprenez les bases du yoga et découvrez comment il peut améliorer votre flexibilité, votre force et votre bien-être mental.</div>
+#   short_description: Découvrez les bienfaits du yoga.
+#   goals: <div>Objectifs de cette formation :<br>- Comprendre les différents styles de yoga<br>- Apprendre les postures de base<br>- Intégrer le yoga dans votre routine quotidienne.</div>
+#   prerequisites: <div>Prérequis :<br>- Aucun.</div>
+#   headline: Trouvez l'équilibre entre le corps et l'esprit grâce au yoga.
+#   yunoo_title: Introduction au yoga
+#   image_cover: https://images.unsplash.com/photo-1515896769750-31548aa180ed?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MXwyMDg1NDB8MHwxfGFsbHwxfHx8fHx8fHwxNjEzNzQ5NDM5&ixlib=rb-1.2.1&q=80&w=400
+#   main_video: https://www.youtube.com/embed/v7AYKMP6rOE
+# painting_intro:
+#   description: <div>Apprenez les bases de la peinture et découvrez comment exprimer vos émotions à travers les couleurs et les formes.</div>
+#   short_description: Découvrez les fondamentaux de la peinture.
+#   goals: <div>Objectifs de cette formation :<br>- Comprendre les techniques de base de la peinture<br>- Apprendre à mélanger les couleurs<br>- Créer vos propres œuvres d'art.</div>
+#   prerequisites: <div>Prérequis :<br>- Avoir un intérêt pour l'art.</div>
+#   headline: Exprimez-vous à travers l'art de la peinture.
+#   yunoo_title: Introduction à la peinture
+#   image_cover: https://images.unsplash.com/photo-1501876725168-00c445821c9e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MXwyMDg1NDB8MHwxfGFsbHwxfHx8fHx8fHwxNjEzNzQ5NDM5&ixlib=rb-1.2.1&q=80&w=400
+#   main_video: https://www.youtube.com/embed/4GYMi68VO-w
+# sculpture_intro:
+#   description: <div>Apprenez les bases de la sculpture et découvrez comment donner vie à vos idées en trois dimensions.</div>
+#   short_description: Découvrez les fondamentaux de la sculpture.
+#   goals: <div>Objectifs de cette formation :<br>- Comprendre les techniques de base de la sculpture<br>- Travailler avec différents matériaux<br>- Créer des sculptures expressives.</div>
+#   prerequisites: <div>Prérequis :<br>- Avoir un intérêt pour l'art tridimensionnel.</div>
+#   headline: Donnez forme à vos idées avec la sculpture.
+#   yunoo_title: Introduction à la sculpture
+#   image_cover: https://images.unsplash.com/photo-1593642634367-d91a135587b5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MXwyMDg1NDB8MHwxfGFsbHwxfHx8fHx8fHwxNjEzNzQ5NDM5&ixlib=rb-1.2.1&q=80&w=400
+#   main_video: https://www.youtube.com/embed/V5Y71852Dmo
+# pottery_intro:
+#   description: <div>Apprenez les bases de la poterie et découvrez comment créer des objets uniques à partir d'argile.</div>
+#   short_description: Découvrez les fondamentaux de la poterie.
+#   goals: <div>Objectifs de cette formation :<br>- Comprendre les techniques de base de la poterie<br>- Apprendre à modeler et sculpter l'argile<br>- Créer des objets en céramique.</div>
+#   prerequisites: <div>Prérequis :<br>- Avoir un intérêt pour l'art manuel.</div>
+#   headline: Exprimez votre créativité à travers la poterie.
+#   yunoo_title: Introduction à la poterie
+#   image_cover: https://images.unsplash.com/photo-1552990112-570d4864d2f4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MXwyMDg1NDB8MHwxfGFsbHwxfHx8fHx8fHwxNjEzNzQ5NDM5&ixlib=rb-1.2.1&q=80&w=400
+#   main_video: https://www.youtube.com/embed/6iThrH-06eE
+# writing_intro:
+#   description: <div>Apprenez les bases de l'écriture et découvrez comment exprimer vos pensées et idées de manière claire et captivante.</div>
+#   short_description: Découvrez les fondamentaux de l'écriture.
+#   goals: <div>Objectifs de cette formation :<br>- Comprendre les techniques de base de l'écriture<br>- Apprendre à structurer un texte<br>- Écrire des histoires captivantes.</div>
+#   prerequisites: <div>Prérequis :<br>- Avoir un intérêt pour l'écriture.</div>
+#   headline: Racontez des histoires qui touchent le cœur.
+#   yunoo_title: Introduction à l'écriture
+#   image_cover: https://images.unsplash.com/photo-1524592094714-0f0654e20314?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MXwyMDg1NDB8MHwxfGFsbHwxfHx8fHx8fHwxNjEzNzQ5NDM5&ixlib=rb-1.2.1&q=80&w=400
+#   main_video: https://www.youtube.com/embed/nJZSdx28F_I
+# landscape_photography_intro:
+# description: <div>Découvrez les techniques et astuces pour capturer la beauté de la nature à travers la photographie de paysage.</div>
+# short_description: Capturez la beauté du monde qui vous entoure.
+# goals: <div>Objectifs de cette formation :<br>- Comprendre les bases de la photographie de paysage<br>- Apprendre à utiliser la lumière naturelle<br>- Composer des photos qui racontent une histoire.</div>
+# prerequisites: <div>Prérequis :<br>- Avoir un appareil photo.</div>
+# headline: Immortalisez les merveilles de la nature.
+# yunoo_title: Introduction à la photographie de paysage
+# image_cover: https://images.unsplash.com/photo-1501876725168-00c445821c9e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MXwyMDg1NDB8MHwxfGFsbHwxfHx8fHx8fHwxNjEzNzQ5NDM5&ixlib=rb-1.2.1&q=80&w=400
+# main_video: https://www.youtube.com/embed/dpVp54bURzo

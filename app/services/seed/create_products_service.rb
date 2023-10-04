@@ -1,8 +1,3 @@
-require_dependency Rails.root.join('spec', 'factories', 'product.rb')
-require_dependency Rails.root.join('spec', 'factories', 'account.rb')
-require_dependency Rails.root.join('spec', 'factories', 'author.rb')
-require_dependency Rails.root.join('spec', 'factories', 'price_tier.rb')
-
 module Seed
   class CreateProductsService < ApplicationService
     attr_accessor :account
@@ -12,74 +7,61 @@ module Seed
     end
 
     def call
-      learning_item_seed.each do |learning_item|
-        supported_session_selection_modes.each do |sessions_selection_mode|
-          Product.acquisition_modes.keys.each do |acquisition_mode|
-            save_product(learning_item, sessions_selection_mode, acquisition_mode)
-          end
-        end
+      products_data.each do |product_data|
+        create_product_from_data(product_data)
       end
     end
 
     private
 
-    def supported_session_selection_modes
-      Product.sessions_selection_modes.keys
+    # we will need to associate
+    # testimonials
+    # arguments
+    # frequently asked questions
+    # authors
+    # recommendations
+    def create_product_from_data(product_data)
+      # create the products
+      product_data.merge!(account_id: account.id)
+      learning_item_type = product_data.delete('learning_item_type')
+      learning_item_lms_id = product_data.delete('learning_item_lms_id')
+      image_cover_url = product_data.delete('image_cover')
+      learning_item = learning_item_type.constantize.find_by(
+        account_id: account.id,
+        lms_id: learning_item_lms_id
+      )
+      translations = product_data.delete('translations')
+      product = Product.new(product_data)
+      product.learning_item = learning_item
+      translations.each do |locale, translation_data|
+        I18n.with_locale(locale) do
+          translation_data.each do |key, value|
+            product.send("#{key}=", value)
+          end
+        end
+      end
+      product.publication_status = account.available_languages_codes.each_with_object({}) do |lang_code, hash|
+        hash[lang_code.to_s] = true
+      end
+      product.save!
+      attach_image(product, image_cover_url)
     end
 
-    def save_product(learning_item, sessions_selection_mode, acquisition_mode)
-      trait = "with_acquisition_mode_#{acquisition_mode}".to_sym
-      product = FactoryBot.create(
-        :product,
-        trait,
-        account:,
-        learning_item:,
-        sessions_selection_mode:,
-        acquisition_mode:,
-        yunoo_title: generate_yunoo_title(learning_item, sessions_selection_mode, acquisition_mode),
-        short_description: generate_short_description(learning_item, sessions_selection_mode,
-                                                      acquisition_mode),
-        publication_status: publish_in_all_locales,
-        stripe_live_product_id: nil,
-        stripe_test_product_id: nil,
-        stripe_test_price_id: nil,
-        stripe_live_price_id: nil
+    def attach_image(product, image_cover_url)
+      downloaded_image = URI.open(image_cover_url)
+      product.image_cover.attach(
+        io: downloaded_image,
+        filename: File.basename(URI.parse(image_cover_url).path),
+        content_type: downloaded_image.content_type
       )
     end
 
-    def publish_in_all_locales
-      account.available_languages_codes.each_with_object({}) do |language_code, hash|
-        hash[language_code] = true
-      end
-    end
+    def products_data
+      return @products_data if @products_data.present?
 
-    def product_attributes
-      product_base_attributes.merge(product_translatable_attributes)
-    end
-
-    def product_base_attributes; end
-
-    def product_translatable_attributes
-      account.available_languages_codes.each_with_object({}) do |language_code, hash|
-        short_desc = generate_short_description(learning_item, sessions_selection_mode, acquisition_mode)
-        hash["yunoo_title_#{language_code}"] =
-          generate_yunoo_title(learning_item, sessions_selection_mode, acquisition_mode)
-        hash["short_description_#{language_code}"] = short_desc
-        hash["description_#{language_code}"] = short_desc
-        hash["headline_#{language_code}"] = short_desc
-      end
-    end
-
-    def learning_item_seed
-      []
-    end
-
-    def generate_short_description(learning_item, sessions_selection_mode, checkout_mode)
-      "this product is for a #{learning_item.class} in #{sessions_selection_mode} / #{checkout_mode}"
-    end
-
-    def generate_yunoo_title(learning_item, sessions_selection_mode, checkout_mode)
-      "#{learning_item.class} - #{sessions_selection_mode} - #{checkout_mode}"
+      # load the fixtures from the yml config file
+      file_path = Rails.root.join('app', 'demo_data', account.lms_type, 'products.yml')
+      @products_data = YAML.load_file(file_path)
     end
   end
 end
