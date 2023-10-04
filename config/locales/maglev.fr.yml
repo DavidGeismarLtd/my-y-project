@@ -35,7 +35,6 @@ fr:
               mobile_logo: "Logo mobile"
               display_search: "Afficher recherche ?"
               display_authors: "Afficher auteurs ?"
-          
           shop_01:
             name: "Produits mis en avant"
             settings:
@@ -47,7 +46,13 @@ fr:
               list_item:
                 settings:
                   product: "Produit"
-          
+          shop_02:
+            name: "Produits mis en avant"
+            settings:
+              title: "Titre"
+              subtitle: "Sous-titre"
+              display_filters: "Afficher filtre ?"
+  
           text_01:
             name: "Texte simple"
             settings:

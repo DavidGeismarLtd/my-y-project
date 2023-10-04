@@ -49,7 +49,7 @@ module MaglevSiteSupport
   end
 
   def hybrid_maglev_page?
-    maglev_page && !maglev_page.visible?
+    maglev_site_enabled? && maglev_page && !maglev_page.visible?
   end
 
   def render_maglev_page(path)

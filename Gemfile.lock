@@ -48,7 +48,7 @@ GIT
       vite_rails (>= 3, <= 4)
 
 GIT
-  remote: https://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:x-oauth-basic@github.com/maglevhq/maglev-cli.git
+  remote: https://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:x-oauth-basic@github.com/maglevhq/maglev-cli.git
   revision: c8450acea0646d970affdb737070bc037da831e0
   branch: master
   specs:
@@ -57,7 +57,7 @@ GIT
       tty-prompt (~> 0.23.1)
 
 GIT
-  remote: https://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:x-oauth-basic@github.com/maglevhq/maglev-pro.git
+  remote: https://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:x-oauth-basic@github.com/maglevhq/maglev-pro.git
   revision: 901f511744a070e9593a9754a71bc77af01d5e48
   branch: master
   specs:
