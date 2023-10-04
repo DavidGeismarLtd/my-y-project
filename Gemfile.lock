@@ -36,16 +36,9 @@ GIT
       warden (~> 1.2.3)
 
 GIT
-  remote: https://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:x-oauth-basic@github.com/maglevhq/maglev-cli.git
-  revision: c8450acea0646d970affdb737070bc037da831e0
+  remote: https://github.com/maglevhq/maglev-core.git
+  revision: 56c68f677cd3079511284b286a55bd95314d0841
   branch: master
-  specs:
-    maglevcms-cli (0.2.0)
-      thor (~> 1)
-      tty-prompt (~> 0.23.1)
-
-PATH
-  remote: ../../Maglev/maglev-core
   specs:
     maglevcms (1.3.0)
       jbuilder (~> 2.11.2)
@@ -54,8 +47,19 @@ PATH
       rails (>= 6, <= 7.1)
       vite_rails (>= 3, <= 4)
 
-PATH
-  remote: ../../Maglev/maglev-pro
+GIT
+  remote: https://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:x-oauth-basic@github.com/maglevhq/maglev-cli.git
+  revision: c8450acea0646d970affdb737070bc037da831e0
+  branch: master
+  specs:
+    maglevcms-cli (0.2.0)
+      thor (~> 1)
+      tty-prompt (~> 0.23.1)
+
+GIT
+  remote: https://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:x-oauth-basic@github.com/maglevhq/maglev-pro.git
+  revision: 901f511744a070e9593a9754a71bc77af01d5e48
+  branch: master
   specs:
     maglevcms-pro (0.1.0)
       concurrent-ruby
