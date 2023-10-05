@@ -17,15 +17,25 @@ module Seed
         background_gradient_start:,
         background_gradient_end: generate_gradient_end_color(background_gradient_start),
         base_text_color: '#000000',
-        text_color_on_gradient: '#ffffff',
+        text_color_on_gradient: determine_text_color(background_gradient_start),
         btn_primary_background_color:,
-        btn_primary_text_color: '#FFFFFF',
+        btn_primary_text_color: determine_text_color(btn_primary_background_color),
         btn_secondary_background_color:,
-        btn_secondary_text_color: '#FFFFFF'
+        btn_secondary_text_color: determine_text_color(btn_secondary_background_color)
       }
     end
 
     private
+
+    def determine_text_color(background_color_hex)
+      r = background_color_hex[1..2].to_i(16) / 255.0
+      g = background_color_hex[3..4].to_i(16) / 255.0
+      b = background_color_hex[5..6].to_i(16) / 255.0
+
+      luminance = (0.299 * r) + (0.587 * g) + (0.114 * b)
+
+      luminance > 0.5 ? '#000000' : '#ffffff'
+    end
 
     def to_hex(color)
       if color.is_a?(Color::RGB)
@@ -99,18 +109,5 @@ module Seed
       # Convert RGB back to hex
       format('#%02x%02x%02x', r, g, b)
     end
-
-    # def generate_gradient_end_color(color)
-    #   # Darken the color by 20%
-    #   r = (color.red * 0.8).round
-    #   g = (color.green * 0.8).round
-    #   b = (color.blue * 0.8).round
-    #   "rgb(#{r},#{g},#{b})"
-    # end
-
-    # def determine_text_color(background_color)
-    #   luminance = (0.299 * background_color.red + 0.587 * background_color.green + 0.114 * background_color.blue) / 255.0
-    #   luminance > 0.5 ? "rgb(0,0,0)" : "rgb(255,255,255)"
-    # end
   end
 end
