@@ -61,6 +61,8 @@ gem 'pg_search'
 gem 'kaminari'
 gem 'image_processing', '~> 1.2'
 gem 'store_model'
+gem 'clearbit'
+gem 'miro'
 
 group :review do
   gem 'platform-api'

@@ -231,7 +231,7 @@
       description_en: "Data Preparation"
 - acquisition_mode: payment
   learning_item_type: Moodle::Course
-  learning_item_lms_id: "14"
+  learning_item_lms_id: "4"
   default_price_without_tax_cents: 20000
   duration_in_minutes: 210
   stripe_product_name: Techniques de Deep Learning
