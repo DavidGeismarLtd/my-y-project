@@ -464,7 +464,7 @@ en:
       preview_video_url: Video Preview (URL embedded youtube)
     testimonial:
       ranking_percentage: Satisfaction rate (%)
-      human_id: Identifier
+      identifier: Identifier
       content: Contents
       image: Image
       learner_title: Learner's Title

@@ -555,7 +555,7 @@ fr:
       yunoo_title: Titre Yunoo
       preview_video_url: Preview vidéo (URL embed youtube ou vimeo)
     testimonial:
-      human_id: Identifiant
+      identifier: Identifiant
       content: Contenu
       image: Image
       name: Nom
