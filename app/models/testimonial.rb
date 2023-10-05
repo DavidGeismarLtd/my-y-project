@@ -3,11 +3,11 @@
 # Table name: testimonials
 #
 #  id                :bigint           not null, primary key
+#  identifier        :string
 #  learner_full_name :string
 #  created_at        :datetime         not null
 #  updated_at        :datetime         not null
 #  account_id        :bigint           not null
-#  human_id          :string
 #
 # Indexes
 #
@@ -27,7 +27,7 @@ class Testimonial < ApplicationRecord
   translates :content, type: :text, ransack: false
   translates :learner_title, type: :string, ransack: false
   # validations
-  validates :human_id, presence: true
+  validates :identifier, presence: true, uniqueness: { scope: :account_id }
   validates_length_of :content, maximum: 220, allow_blank: false
   validates_length_of :learner_title, maximum: 50, allow_blank: false
 end
