@@ -58,7 +58,7 @@
   <%= link_to I18n.t('menu.contact_us').capitalize, main_app.contact_path, class: 'text-xl h-12 border-gray-200 border-b flex items-center justify-between active:bg-primary active:text-color-primary' %>
   <% if current_user&.customer? %>
     <% if current_user&.registrations.any? %>
-      <%= link_to I18n.t('menu.pedagogical_space').capitalize, main_app.pedagogical_space_path, class: "text-xl h-12 border-gray-200 border-b flex items-center justify-between active:bg-primary active:text-color-primary", target: '_blank' %>
+      <% link_to I18n.t('menu.pedagogical_space').capitalize, pedagogical_space_path, class: "text-xl h-12 border-gray-200 border-b flex items-center justify-between active:bg-primary active:text-color-primary", target: '_blank' %>
     <% end %>
   <% elsif current_user&.admin? %>
     <%= link_to I18n.t('menu.admin_space').capitalize, main_app.admin_root_path, class: "text-xl h-12 border-gray-200 border-b flex items-center justify-between active:bg-primary active:text-color-primary", target: '_blank' %>

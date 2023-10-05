@@ -1,6 +1,10 @@
 es:
   maglev_preset:
     pages:
+      new_organization:
+        title: "Nueva Organización"
+      authors:
+        title: "Autores"
       index:
         title: "Inicio"
         sections:

@@ -75,7 +75,7 @@ class ApplicationController < ActionController::Base
   end
 
   def select_account_page?
-    is_a?(StaticPagesController) && action_name == 'select_account'
+    request.path.include?('select-account')
   end
 
   def organizations_controller?
