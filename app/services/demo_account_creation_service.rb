@@ -15,7 +15,7 @@ end
 # Don't forget to add   config.hosts << "demo-suba.lvh.me" to development.rb
 # bundle exec rake accounts:create_demo_account\["demo-moodle","davidgeismar+demo-moodle-2@yunoo.io","fr","EUR","moodle","true"\]
 class DemoAccountCreationService < AccountCreationService
-  attr_accessor :with_lms_sync
+  attr_accessor :with_lms_sync, :with_clearbit_company_domain
 
   include Rails.application.routes.url_helpers
   def initialize(
@@ -26,7 +26,8 @@ class DemoAccountCreationService < AccountCreationService
     lms_type:,
     enterprise_features:,
     with_stripe_account: true,
-    with_lms_sync: true
+    with_lms_sync: true,
+    with_clearbit_company_domain: nil
   )
     super(
       subdomain:,
@@ -38,6 +39,7 @@ class DemoAccountCreationService < AccountCreationService
       with_stripe_account: true,
     ) # this will pass param1 and param2 to the superclass's initializer
     self.with_lms_sync = with_lms_sync # here we set the extra parameter in the ChildClass
+    self.with_clearbit_company_domain = with_clearbit_company_domain
   end
 
   def call
@@ -69,7 +71,14 @@ class DemoAccountCreationService < AccountCreationService
       rise_up_base_url: ENV.fetch('DEMO_RISE_UP_LMS_BASE_URL', nil),
       rise_up_private_api_key: ENV.fetch('DEMO_RISE_UP_PRIVATE_API_KEY', nil),
       rise_up_public_api_key: ENV.fetch('DEMO_RISE_UP_PUBLIC_API_KEY', nil),
-      stripe_account: { id: stripe_account_id }
+      stripe_account: { id: stripe_account_id },
+      show_filters_on_homepage: true,
+      activate_authors_module: true,
+      active_checkout_types_filter: true,
+      active_fundings_filter: true,
+      active_languages_filter: true,
+      active_skills_filter: true,
+      enable_search: true
     )
     AccountsCurrency.create(
       currency: Currency.find_by(code: 'EUR'),
@@ -82,6 +91,7 @@ class DemoAccountCreationService < AccountCreationService
       is_default: true
     )
     @account.create_app_style
+    customize_styles if with_clearbit_company_domain
     @account.create_shop!
     @account.create_page_and_fields
     @account.update(status: 'deployed')
@@ -118,6 +128,31 @@ class DemoAccountCreationService < AccountCreationService
       account: @account
     )
     m.save(validate: false)
+  end
+
+  def customize_styles
+    start_time = Time.now
+    app_style = @account.app_style
+    app_style.update(
+      ::Seed::BrandDesignConfigService.call(with_clearbit_company_domain)
+    )
+    attach_logos
+    end_time = Time.now
+    elapsed_time = end_time - start_time
+
+    Rails.logger.info "-----------------------Time taken to customize styles customize styles: #{elapsed_time.round(4)} seconds--------------------------------------------------"
+  end
+
+  def attach_logos
+    start_time = Time.now
+    app_style = @account.app_style
+    logo_url = Clearbit::Company.find(domain: with_clearbit_company_domain)['logo']
+    app_style.app_logo.attach(io: URI.open(logo_url), filename: 'logo.png')
+    app_style.app_logo_footer.attach(io: URI.open(logo_url), filename: 'logo_footer.png')
+    app_style.app_favicon.attach(io: URI.open(logo_url), filename: 'favicon.png')
+    end_time = Time.now
+    elapsed_time = end_time - start_time
+    Rails.logger.info "-----------------------Time taken to attach logos : #{elapsed_time.round(4)} seconds--------------------------------------------------"
   end
 
   def create_billing_detail
@@ -172,10 +207,7 @@ class DemoAccountCreationService < AccountCreationService
   end
 
   def create_published_products
-    Mobility.with_locale @account.default_language_code do
-      service = "Seed::#{lms_type.classify}::CreateProductsService".constantize
-      service.call(account: @account)
-    end
+    Seed::CreateProductsService.call(account: @account)
   end
 
   def sync_with_lms

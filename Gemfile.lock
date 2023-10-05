@@ -174,10 +174,17 @@ GEM
       regexp_parser (>= 1.5, < 3.0)
       xpath (~> 3.2)
     choice (0.2.0)
+    chunky_png (1.3.15)
+    clearbit (0.3.3)
+      nestful (~> 1.1.0)
+    climate_control (0.2.0)
     cloudinary (1.23.0)
       aws_cf_signer
       rest-client (>= 2.0.0)
+    cocaine (0.6.0)
+      terrapin (= 0.6.0)
     coderay (1.1.3)
+    color (1.8)
     concurrent-ruby (1.2.2)
     connection_pool (2.4.0)
     countries (5.2.1)
@@ -299,6 +306,11 @@ GEM
     mini_mime (1.1.2)
     mini_portile2 (2.8.1)
     minitest (5.18.0)
+    miro (0.4.0)
+      chunky_png
+      cocaine
+      color
+      oily_png
     mobility (1.2.9)
       i18n (>= 0.6.10, < 2)
       request_store (~> 1.0)
@@ -318,6 +330,7 @@ GEM
     msgpack (1.6.0)
     multi_json (1.15.0)
     multi_xml (0.6.0)
+    nestful (1.1.4)
     net-imap (0.3.4)
       date
       net-protocol
@@ -343,6 +356,8 @@ GEM
       rack (>= 1.2, < 4)
       snaky_hash (~> 2.0)
       version_gem (~> 1.1)
+    oily_png (1.2.1)
+      chunky_png (~> 1.3.7)
     omniauth (2.1.1)
       hashie (>= 3.4.6)
       rack (>= 2.2.3)
@@ -544,6 +559,8 @@ GEM
     store_model (2.1.0)
       activerecord (>= 5.2)
     stripe (8.0.0)
+    terrapin (0.6.0)
+      climate_control (>= 0.0.3, < 1.0)
     thor (1.2.1)
     tilt (2.1.0)
     timecop (0.9.6)
@@ -611,6 +628,7 @@ DEPENDENCIES
   bootsnap (~> 1.15.0)
   bullet (~> 7.0.4)
   capybara (~> 3.38.0)
+  clearbit
   cloudinary (~> 1.23.0)
   countries (~> 5.2.0)
   database_cleaner-active_record (~> 2.0.1)
@@ -637,6 +655,7 @@ DEPENDENCIES
   letter_opener (~> 1.8.1)
   listen (~> 3.7.1)
   lockbox (~> 1.1.1)
+  miro
   mobility (~> 1.2.9)
   mobility-ransack (~> 1.2.1)
   money-rails (~> 1.15.0)
