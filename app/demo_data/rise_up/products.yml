@@ -5,6 +5,11 @@
   duration_in_minutes: 160
   stripe_product_name: Advanced CSS Techniques
   stripe_product_description: Master the intricacies of CSS for modern web design.
+  stripe_product_name: Advanced CSS Techniques
+  stripe_live_product_id: prod_OllVdWzHvZLktZ
+  stripe_live_price_id: price_1NyDyHAR2BXLFdw0jtmmppQr
+  stripe_test_product_id: prod_OllVNPwurSR7jQ
+  stripe_test_price_id: price_1NyDyHAR2BXLFdw0yfsGxOUz
   image_cover: https://images.pexels.com/photos/4491461/pexels-photo-4491461.jpeg?auto=compress&cs=tinysrgb&w=1600
   description_fr: <div>Maîtrisez les subtilités du CSS pour le design web moderne.</div>
   description_en: <div>Master the intricacies of CSS for modern web design.</div>
@@ -82,6 +87,10 @@
   duration_in_minutes: 180
   stripe_product_name: Techniques avancées de JavaScript
   stripe_product_description: Plongez profondément dans le monde de JavaScript et explorez ses capacités avancées.
+  stripe_live_product_id: prod_OllVcn7iDm9o3G
+  stripe_live_price_id: price_1NyDyKAR2BXLFdw06X68TrOl
+  stripe_test_product_id: prod_OllVEpab9NmVcK
+  stripe_test_price_id: price_1NyDyKAR2BXLFdw0BiES0DGq
   image_cover: https://images.pexels.com/photos/414628/pexels-photo-414628.jpeg?auto=compress&cs=tinysrgb&w=1600
   description_fr: <div>Dans ce cours, nous explorerons les aspects avancés de JavaScript, le langage de programmation le plus utilisé sur le web. Vous apprendrez des techniques avancées, des astuces et des meilleures pratiques pour écrire du code JavaScript propre, performant et maintenable. Nous couvrirons également les dernières fonctionnalités du langage et comment elles peuvent être utilisées pour améliorer vos projets web.</div>
   description_en: <div>In this course, we'll delve deep into the world of JavaScript, the most used programming language on the web. You'll learn advanced techniques, tips, and best practices for writing clean, performant, and maintainable JavaScript code. We'll also cover the latest features of the language and how they can be used to enhance your web projects.</div>
@@ -159,6 +168,10 @@
   duration_in_minutes: 200
   stripe_product_name: Techniques de Machine Learning
   stripe_product_description: Découvrez les techniques avancées du Machine Learning et comment les appliquer dans des scénarios réels.
+  stripe_live_product_id: prod_OllVG28GHMUbhQ
+  stripe_live_price_id: price_1NyDyNAR2BXLFdw02RKgDMdU
+  stripe_test_product_id: prod_OllVegMzqcs6Zu
+  stripe_test_price_id: price_1NyDyNAR2BXLFdw0yVJzUS0t
   image_cover: https://images.pexels.com/photos/5905709/pexels-photo-5905709.jpeg?auto=compress&cs=tinysrgb&w=1600
   description_fr: <div>Dans ce cours, nous explorerons les techniques avancées du Machine Learning. Vous apprendrez comment entraîner, évaluer et déployer des modèles de Machine Learning pour résoudre des problèmes complexes. Nous couvrirons également les meilleures pratiques pour la gestion des données, la sélection des modèles et l'optimisation des performances.</div>
   description_en: <div>In this course, we'll delve deep into advanced Machine Learning techniques. You'll learn how to train, evaluate, and deploy Machine Learning models to solve complex problems. We'll also cover best practices for data management, model selection, and performance optimization.</div>
@@ -236,6 +249,10 @@
   duration_in_minutes: 210
   stripe_product_name: Techniques de Deep Learning
   stripe_product_description: Découvrez les techniques avancées du Deep Learning et comment les appliquer dans des scénarios réels.
+  stripe_live_product_id: prod_OllVTtTV5HpfhG
+  stripe_live_price_id: price_1NyDyPAR2BXLFdw0SZD0gc8S
+  stripe_test_product_id: prod_OllVEZ0EvUB405
+  stripe_test_price_id: price_1NyDyPAR2BXLFdw0bzCx8LAe
   image_cover: https://images.pexels.com/photos/4491461/pexels-photo-4491461.jpeg?auto=compress&cs=tinysrgb&w=1600
   description_fr: <div>Dans ce cours, nous explorerons les techniques avancées du Deep Learning. Vous apprendrez comment construire, entraîner et déployer des réseaux de neurones profonds pour résoudre des problèmes complexes. Nous couvrirons également les meilleures pratiques pour la gestion des données, la sélection des modèles et l'optimisation des performances.</div>
   description_en: <div>In this course, we'll delve deep into advanced Deep Learning techniques. You'll learn how to build, train, and deploy deep neural networks to solve complex problems. We'll also cover best practices for data management, model selection, and performance optimization.</div>
@@ -313,6 +330,10 @@
   duration_in_minutes: 240
   stripe_product_name: Introduction à la Data Science
   stripe_product_description: Découvrez les fondamentaux de la Data Science.
+  stripe_live_product_id: prod_OllTrFtonbXPP3
+  stripe_live_price_id: price_1NyDwiAR2BXLFdw05Hn1G5h7
+  stripe_test_product_id: prod_OllVmNpP7IwYC0
+  stripe_test_price_id: price_1NyDyRAR2BXLFdw0BGyNzo1E
   image_cover: https://images.pexels.com/photos/414628/pexels-photo-414628.jpeg?auto=compress&cs=tinysrgb&w=1600
   description_fr: 
     <div>La Data Science est un domaine en plein essor qui combine la programmation, les statistiques et la connaissance métier. Cette formation vous offre une <strong>introduction complète</strong> à la Data Science.</div>
@@ -397,6 +418,10 @@
   duration_in_minutes: 260
   stripe_product_name: Techniques Avancées en Intelligence Artificielle
   stripe_product_description: Explorez les frontières de l'IA.
+  stripe_live_product_id: prod_OllVjgMVvtR1Gd
+  stripe_live_price_id: price_1NyDyUAR2BXLFdw0ADM6ajlR
+  stripe_test_product_id: prod_OllTq1u5dpHsOO
+  stripe_test_price_id: price_1NyDwkAR2BXLFdw0Fctppzc4
   image_cover: https://images.pexels.com/photos/5905709/pexels-photo-5905709.jpeg?auto=compress&cs=tinysrgb&w=1600
   description_fr: 
     <div>L'intelligence artificielle est au cœur de la révolution technologique actuelle. Cette formation vous offre une exploration des <strong>techniques avancées</strong> en IA.</div>
@@ -482,6 +507,10 @@
   duration_in_minutes: 0  # Non applicable pour un abonnement
   stripe_product_name: Abonnement à la Plateforme de Formations en Marketing Digital
   stripe_product_description: Accédez à tout un catalogue de formations en marketing digital.
+  stripe_live_product_id: prod_OllVimuNKQS5rh
+  stripe_live_price_id: price_1NyDyXAR2BXLFdw0hU65EN5e
+  stripe_test_product_id: prod_OllVmLjpSnusTQ
+  stripe_test_price_id: price_1NyDyWAR2BXLFdw0dgiC8G2C
   image_cover: https://images.pexels.com/photos/414628/pexels-photo-414628.jpeg?auto=compress&cs=tinysrgb&w=1600
   description_fr: 
     <div>Rejoignez notre plateforme d'abonnement et accédez à une multitude de formations en <strong>marketing digital</strong>. Que vous soyez débutant ou expert, notre catalogue est constamment mis à jour pour vous offrir le meilleur du marketing digital.</div>
@@ -563,6 +592,8 @@
   duration_in_minutes: 480
   stripe_product_name: Formation en Gestion de Projet pour Entreprises
   stripe_product_description: Formation destinée aux entreprises souhaitant former un grand nombre de salariés.
+  stripe_live_product_id: prod_OllVimuNKQS5rh
+  stripe_test_product_id: prod_OllXxzrwMqjyc1
   image_cover: https://images.pexels.com/photos/414628/pexels-photo-414628.jpeg?auto=compress&cs=tinysrgb&w=1600
   description_fr: 
     <div>La gestion de projet est essentielle pour la réussite des entreprises modernes. Cette formation est spécialement conçue pour les entreprises qui souhaitent former un grand nombre de salariés ou collaborateurs. Plus vous inscrivez de salariés, plus le coût par salarié diminue, grâce à notre <strong>tarification dégressive au volume</strong>.</div>
@@ -650,6 +681,10 @@
   duration_in_minutes: 180
   stripe_product_name: Advanced Web Design Techniques
   stripe_product_description: Dive deep into modern web design.
+  stripe_live_product_id: prod_OllVimuNKQS5rh
+  stripe_live_price_id: price_1NyDyXAR2BXLFdw0hU65EN5e
+  stripe_test_product_id: prod_OllVmLjpSnusTQ
+  stripe_test_price_id: price_1NyDyWAR2BXLFdw0dgiC8G2C
   image_cover: https://images.pexels.com/photos/414628/pexels-photo-414628.jpeg?auto=compress&cs=tinysrgb&w=1600
   description_fr: 
     <div>Le design web moderne est essentiel pour créer des sites web attrayants et fonctionnels. Cette formation vous offre une exploration approfondie des <strong>techniques avancées</strong> de design web.</div>

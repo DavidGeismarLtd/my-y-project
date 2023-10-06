@@ -43,10 +43,13 @@ class DemoAccountCreationService < AccountCreationService
   end
 
   def call
+    start_time = Time.now
     ActiveRecord::Base.transaction do
       super
       seed_account
     end
+    end_time = Time.now
+    Rails.logger.info("Demo Account creation took #{end_time - start_time} seconds")
   end
 
   protected
