@@ -55,8 +55,12 @@ module Seed
 
     def extract_colors_from_logo(logo)
       image_url = logo
-      image_path = "tmp/#{File.basename(image_url)}"
-      File.binwrite(image_path, URI.open(image_url).read)
+      begin
+        image_path = "tmp/#{File.basename(image_url)}"
+        File.binwrite(image_path, URI.open(image_url).read)
+      rescue OpenURI::HTTPError
+        image_path = 'app/assets/images/yunoo_logo.png'
+      end
 
       # Use the local path with Miro
       all_colors = Miro::DominantColors.new(image_path).to_hex
@@ -73,14 +77,14 @@ module Seed
       File.delete(image_path) if File.exist?(image_path)
 
       # Extract colors
-      background_gradient_start = non_white_colors.first
+      background_gradient_start = non_white_colors.first || '#3498db' # Default to a shade of blue
       btn_primary_background_color = non_white_colors.find do |color|
         color_distance(background_gradient_start, color) > 100
-      end
+      end || '#e74c3c' # Default to a shade of red
       btn_secondary_background_color = non_white_colors.find do |color|
         color_distance(background_gradient_start,
                        color) > 100 && color_distance(btn_primary_background_color, color) > 100
-      end
+      end || '#2ecc71' # Default to a shade of green
 
       [background_gradient_start, btn_primary_background_color, btn_secondary_background_color]
     end

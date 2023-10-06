@@ -31,12 +31,15 @@ class AccountCreationService < ApplicationService
   end
 
   def call
+    start_time = Time.now
     I18n.locale = default_language_code
     ActiveRecord::Base.transaction do
       create_account
       create_account_dependencies
       add_enterprise_features if enterprise_features
     end
+    end_time = Time.now
+    Rails.logger.info("Account creation took #{end_time - start_time} seconds")
   end
 
   protected

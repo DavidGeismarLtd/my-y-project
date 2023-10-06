@@ -22,9 +22,9 @@ module Seed
           author_id: author.id,
           learning_item:
         )
-        product = Product.create(product_data)
+        product = Product.new(product_data)
 
-        if product.persisted?
+        if product.save!
           create_associations(
             product,
             faqs,
@@ -35,6 +35,8 @@ module Seed
           )
         end
         attach_image(product, image_cover_url, :image_cover)
+      rescue ActiveRecord::RecordInvalid => e
+        binding.pry
       end
     end
 
@@ -77,7 +79,7 @@ module Seed
 
     def create_arguments(data)
       data.map do |argument_data|
-        Argument.find_or_create_by(identifier: argument_data['identifier'], account_id: account.id) do |argument|
+        Argument.find_or_create_by!(identifier: argument_data['identifier'], account_id: account.id) do |argument|
           argument.description_fr = argument_data['description_fr']
           argument.description_en = argument_data['description_en']
         end
@@ -87,8 +89,8 @@ module Seed
     def create_testimonials(data)
       data.map do |testimonial_data|
         image_url = testimonial_data.delete('image')
-        testimonial = Testimonial.find_or_create_by(identifier: testimonial_data['identifier'],
-                                                    account_id: account.id) do |testimonial|
+        testimonial = Testimonial.find_or_create_by!(identifier: testimonial_data['identifier'],
+                                                     account_id: account.id) do |testimonial|
           testimonial.content_fr = testimonial_data['content_fr']
           testimonial.content_en = testimonial_data['content_en']
           testimonial.learner_title = testimonial_data['learner_title']
@@ -154,7 +156,6 @@ module Seed
     def products_data
       return @products_data if @products_data.present?
 
-      # load the fixtures from the yml config file
       file_path = Rails.root.join('app', 'demo_data', account.lms_type, 'products.yml')
       @products_data = YAML.load_file(file_path)
     end
