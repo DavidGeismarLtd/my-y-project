@@ -61,7 +61,10 @@ class DemoAccountsController < ActionController::Base
       end
     end
     # log answers_hash
-    Rails.logger.info answers_hash
+    #
+    puts '------------------------------------------------'
+    Rails.logger.info answers_hash.inspect
+    puts '------------------------------------------------'
     answers_hash
   end
 end
