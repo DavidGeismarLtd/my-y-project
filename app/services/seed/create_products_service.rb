@@ -1,9 +1,10 @@
 module Seed
   class CreateProductsService < ApplicationService
-    attr_accessor :account
+    attr_accessor :account, :sync_stripe
 
-    def initialize(account:)
+    def initialize(account:, sync_stripe: false)
       self.account = account
+      self.sync_stripe = sync_stripe
     end
 
     def call
@@ -23,6 +24,7 @@ module Seed
           learning_item:
         )
         product = Product.new(product_data)
+        product.skip_sync_stripe = !sync_stripe
 
         if product.save!
           create_associations(
@@ -156,8 +158,17 @@ module Seed
     def products_data
       return @products_data if @products_data.present?
 
-      file_path = Rails.root.join('app', 'demo_data', account.lms_type, 'products.yml')
-      @products_data = YAML.load_file(file_path)
+      base_file_path = Rails.root.join('app', 'demo_data', 'base_products.yml')
+      account_file_path = Rails.root.join('app', 'demo_data', "#{account.lms_type}_products.yml")
+
+      base_data = YAML.load_file(base_file_path)
+      account_data = File.exist?(account_file_path) ? YAML.load_file(account_file_path) : []
+
+      # Merge the base data with the account-specific data
+      @products_data = base_data.map.with_index do |base_product, index|
+        account_product = account_data[index] || {}
+        base_product.merge(account_product)
+      end
     end
   end
 end
