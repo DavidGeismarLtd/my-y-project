@@ -60,7 +60,8 @@ class DemoAccountsController < ActionController::Base
         # answers_hash[:some_boolean_field] = answer[:boolean]
       end
     end
-
+    # log answers_hash
+    Rails.logger.info answers_hash
     answers_hash
   end
 end
