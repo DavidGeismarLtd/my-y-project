@@ -49,6 +49,15 @@ class DemoAccountsController < ActionController::Base
     end
   end
 
+  def get_locale(language_label)
+    case language_label
+    when 'Anglais'
+      'en'
+    when 'Français'
+      'fr'
+    end
+  end
+
   def extract_answers_from_payload
     answers_hash = {}
     params[:form_response][:answers].each do |answer|
@@ -59,7 +68,7 @@ class DemoAccountsController < ActionController::Base
         if answer[:field][:ref] == 'lms_name'
           answers_hash[:lms_type] = lms_type(answer[:choice][:label])
         elsif answer[:field][:ref] == 'language'
-          answers_hash[:default_language_code] = answer[:choice][:label]
+          answers_hash[:default_language_code] = get_locale(answer[:choice][:label])
         end
       when 'text'
         if answer[:field][:ref] == 'subdomain'
