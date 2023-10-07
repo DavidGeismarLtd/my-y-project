@@ -4,7 +4,8 @@ class DemoAccountsController < ApplicationController
 
   def create
     if valid_payload?
-      account = DemoAccountCreationService.call(demo_account_params)
+      answers = extract_answers_from_payload
+      account = DemoAccountCreationService.new(answers).call
       render json: { message: 'Demo account created successfully', account: }, status: :created
     else
       render json: { error: 'Invalid payload' }, status: :unprocessable_entity
@@ -14,25 +15,50 @@ class DemoAccountsController < ApplicationController
   private
 
   def authenticate
-    return if Rails.application.config.api_keys.include?(request.headers['API_KEY'])
+    provided_signature = request.headers['X-Typeform-Signature']
+    return if valid_signature?(provided_signature)
 
     render json: { error: 'Unauthorized' }, status: :unauthorized
   end
 
-  def valid_payload?
-    # Add necessary validations for your payload
-    params[:subdomain].present? &&
-      params[:account_owner_email].present? &&
-      params[:default_language_code].present? &&
-      params[:default_currency_code].present? &&
-      params[:lms_type].present? &&
-      params[:enterprise_features].present?
-    # ... other necessary validations
+  def valid_signature?(provided_signature)
+    computed_signature = compute_hmac_signature(request.raw_post)
+    ActiveSupport::SecurityUtils.secure_compare(computed_signature, provided_signature)
   end
 
-  def demo_account_params
-    params.permit(:subdomain, :account_owner_email, :default_language_code,
-                  :default_currency_code, :lms_type, :enterprise_features,
-                  :with_stripe_account, :with_lms_sync, :with_clearbit_company_domain)
+  def compute_hmac_signature(data)
+    OpenSSL::HMAC.hexdigest('SHA256', Rails.application.config.typeform_secret, data)
+  end
+
+  def valid_payload?
+    params[:event_type] == 'form_response' && params[:form_response].present?
+  end
+
+  def extract_answers_from_payload
+    answers_hash = {}
+    params[:form_response][:answers].each do |answer|
+      case answer[:type]
+      when 'email'
+        answers_hash[:account_owner_email] = answer[:email]
+      when 'choice'
+        if answer[:field][:ref] == 'lms_name'
+          answers_hash[:lms_type] = answer[:choice][:label]
+        elsif answer[:field][:ref] == 'language'
+          answers_hash[:default_language_code] = answer[:choice][:label]
+        end
+      when 'text'
+        if answer[:field][:ref] == 'subdomain'
+          answers_hash[:subdomain] = answer[:text]
+        elsif answer[:field][:ref] == 'website_domain'
+          answers_hash[:with_clearbit_company_domain] = answer[:text]
+        end
+      when 'boolean'
+        # Process boolean type if needed, using the provided structure as a guide
+        # For instance:
+        # answers_hash[:some_boolean_field] = answer[:boolean]
+      end
+    end
+
+    answers_hash
   end
 end
