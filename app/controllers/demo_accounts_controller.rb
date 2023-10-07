@@ -7,7 +7,7 @@ class DemoAccountsController < ActionController::Base
   def create
     if valid_payload?
       answers = extract_answers_from_payload
-      account = DemoAccountCreationService.new(answers).call
+      account = DemoAccountCreationService.call(**answers)
       render json: { message: 'Demo account created successfully', account: }, status: :created
     else
       render json: { error: 'Invalid payload' }, status: :unprocessable_entity
