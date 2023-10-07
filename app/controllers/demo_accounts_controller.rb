@@ -7,6 +7,8 @@ class DemoAccountsController < ActionController::Base
   def create
     if valid_payload?
       answers = extract_answers_from_payload
+      answers.merge!(default_currency_code: 'EUR', enterprise_features: true, with_stripe_account: true,
+                     with_lms_sync: true)
       account = DemoAccountCreationService.call(**answers)
       render json: { message: 'Demo account created successfully', account: }, status: :created
     else
@@ -36,6 +38,17 @@ class DemoAccountsController < ActionController::Base
     params[:event_type] == 'form_response' && params[:form_response].present?
   end
 
+  def lms_type(lms_label)
+    case lms_label
+    when 'Moodle'
+      'moodle'
+    when 'Rise Up'
+      'rise_up'
+    when '360Learning'
+      'three_sixty_learning'
+    end
+  end
+
   def extract_answers_from_payload
     answers_hash = {}
     params[:form_response][:answers].each do |answer|
@@ -44,13 +57,13 @@ class DemoAccountsController < ActionController::Base
         answers_hash[:account_owner_email] = answer[:email]
       when 'choice'
         if answer[:field][:ref] == 'lms_name'
-          answers_hash[:lms_type] = answer[:choice][:label]
+          answers_hash[:lms_type] = lms_type(answer[:choice][:label])
         elsif answer[:field][:ref] == 'language'
           answers_hash[:default_language_code] = answer[:choice][:label]
         end
       when 'text'
         if answer[:field][:ref] == 'subdomain'
-          answers_hash[:subdomain] = answer[:text]
+          answers_hash[:subdomain] = answer[:text].underscore
         elsif answer[:field][:ref] == 'website_domain'
           answers_hash[:with_clearbit_company_domain] = answer[:text]
         end
