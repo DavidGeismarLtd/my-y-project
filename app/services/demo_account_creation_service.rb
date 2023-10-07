@@ -1,12 +1,6 @@
 %w[
-  author
-  testimonial
-  three_sixty_learning/program
   account
-  frequently_asked_question
   billing_detail
-  product
-  argument
 ].each do |resource|
   require Rails.root.join('spec', 'factories', "#{resource}.rb")
 end
@@ -116,11 +110,7 @@ class DemoAccountCreationService < AccountCreationService
     create_billing_detail
     create_manager
     sync_with_lms if with_lms_sync
-    create_testimonials
-    create_arguments
-    create_faqs
     create_published_products if with_lms_sync
-    update_authors
   end
 
   def create_manager
@@ -136,14 +126,16 @@ class DemoAccountCreationService < AccountCreationService
   def customize_styles
     start_time = Time.now
     app_style = @account.app_style
-    app_style.update(
-      ::Seed::BrandDesignConfigService.call(with_clearbit_company_domain)
-    )
+    app_style.update(style_config)
     attach_logos
     end_time = Time.now
     elapsed_time = end_time - start_time
 
     Rails.logger.info "-----------------------Time taken to customize styles customize styles: #{elapsed_time.round(4)} seconds--------------------------------------------------"
+  end
+
+  def style_config
+    ::Seed::BrandDesignConfigService.call(with_clearbit_company_domain)
   end
 
   def attach_logos
@@ -164,49 +156,6 @@ class DemoAccountCreationService < AccountCreationService
       account: @account,
       send_invoice_after_checkout: true
     )
-  end
-
-  def create_faqs
-    Mobility.with_locale @account.default_language_code do
-      FactoryBot.create_list(
-        :frequently_asked_question,
-        3,
-        { account: @account }
-      )
-    end
-  end
-
-  def update_authors
-    @account.authors.each do |author|
-      Mobility.with_locale @account.default_language_code do
-        author.update(
-          first_name: FFaker::Name.first_name,
-          last_name: FFaker::Name.last_name,
-          bio: FFaker::Lorem.sentences(1).first,
-          headline: FFaker::Lorem.sentences(1).first
-        )
-      end
-    end
-  end
-
-  def create_testimonials
-    Mobility.with_locale @account.default_language_code do
-      FactoryBot.create_list(
-        :testimonial,
-        3,
-        { account: @account }
-      )
-    end
-  end
-
-  def create_arguments
-    Mobility.with_locale @account.default_language_code do
-      FactoryBot.create_list(
-        :argument,
-        3,
-        { account: @account }
-      )
-    end
   end
 
   def create_published_products

@@ -2,6 +2,7 @@
 #
 
 Rails.application.routes.draw do
+  post 'create-demo-account', to: 'demo_accounts#create'
 
   if Rails.env.test?
     namespace :test do
