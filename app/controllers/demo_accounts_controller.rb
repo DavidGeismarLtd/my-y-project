@@ -1,5 +1,5 @@
 # app/controllers/demo_accounts_controller.rb
-class DemoAccountsController < ApplicationController
+class DemoAccountsController < ActionController::Base
   before_action :authenticate
 
   def create
