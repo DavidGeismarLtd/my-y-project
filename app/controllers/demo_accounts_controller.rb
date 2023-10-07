@@ -1,5 +1,6 @@
 # app/controllers/demo_accounts_controller.rb
 class DemoAccountsController < ActionController::Base
+  protect_from_forgery with: :null_session
   before_action :authenticate
 
   def create
