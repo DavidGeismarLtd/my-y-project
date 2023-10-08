@@ -38,7 +38,8 @@ module Seed
         end
         attach_image(product, image_cover_url, :image_cover)
       rescue ActiveRecord::RecordInvalid => e
-        binding.pry
+        Rails.logger.error("Error while creating product: #{e.message}")
+        #   binding.pry
       end
     end
 
