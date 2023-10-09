@@ -5,7 +5,7 @@
 # Table name: arguments
 #
 #  id         :bigint           not null, primary key
-#  identifier :string
+#  identifier :string           not null
 #  created_at :datetime         not null
 #  updated_at :datetime         not null
 #  account_id :bigint           not null
@@ -21,7 +21,7 @@
 #
 class Argument < ApplicationRecord
   include Tenantable
+  include IdentifierSupport
   translates :description, type: :string, ransack: false
   validates :description, presence: true, length: { minimum: 2, maximum: 40 }
-  validates :identifier, presence: true, uniqueness: { scope: :account_id }, length: { maximum: 30 }
 end

@@ -3,7 +3,7 @@
 # Table name: testimonials
 #
 #  id                :bigint           not null, primary key
-#  identifier        :string
+#  identifier        :string           not null
 #  learner_full_name :string
 #  created_at        :datetime         not null
 #  updated_at        :datetime         not null
@@ -18,6 +18,7 @@
 #  fk_rails_...  (account_id => accounts.id)
 #
 class Testimonial < ApplicationRecord
+  include IdentifierSupport
   include Tenantable
   # associations
   has_many :products, through: :products_testimonials
@@ -27,7 +28,6 @@ class Testimonial < ApplicationRecord
   translates :content, type: :text, ransack: false
   translates :learner_title, type: :string, ransack: false
   # validations
-  validates :identifier, presence: true, uniqueness: { scope: :account_id }
   validates_length_of :content, maximum: 220, allow_blank: false
   validates_length_of :learner_title, maximum: 50, allow_blank: false
 end

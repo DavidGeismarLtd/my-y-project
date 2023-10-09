@@ -3,6 +3,7 @@
 # Table name: skills
 #
 #  id         :bigint           not null, primary key
+#  identifier :string           not null
 #  lifecycle  :string           default("live")
 #  lms_data   :jsonb            not null
 #  lms_name   :string
@@ -16,16 +17,18 @@
 #
 # Indexes
 #
-#  index_skills_on_account_id             (account_id)
-#  index_skills_on_lms_data               (lms_data) USING gin
-#  index_skills_on_lms_id_and_account_id  (lms_id,account_id) UNIQUE WHERE (lms_id IS NOT NULL)
-#  index_skills_on_slug_and_account_id    (slug,account_id) UNIQUE
+#  index_skills_on_account_id                 (account_id)
+#  index_skills_on_identifier_and_account_id  (identifier,account_id) UNIQUE
+#  index_skills_on_lms_data                   (lms_data) USING gin
+#  index_skills_on_lms_id_and_account_id      (lms_id,account_id) UNIQUE WHERE (lms_id IS NOT NULL)
+#  index_skills_on_slug_and_account_id        (slug,account_id) UNIQUE
 #
 # Foreign Keys
 #
 #  fk_rails_...  (account_id => accounts.id)
 #
 class Skill < ApplicationRecord
+  include IdentifierSupport
   include LifecycleSupport
   include Tenantable
   extend FriendlyId
@@ -47,7 +50,6 @@ class Skill < ApplicationRecord
   store_accessor :lms_data, :_id, :name, :author, :isMain
   # validations
   # TODO weird because yunoo_name is translated, maybe locally_validate ?
-  validates :yunoo_name, uniqueness: { scope: :account_id }
   # slug
   friendly_id :yunoo_name, use: :scoped, scope: :account_id
   # scopes

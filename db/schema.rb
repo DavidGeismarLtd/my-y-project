@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_10_05_124241) do
+ActiveRecord::Schema[7.0].define(version: 2023_10_09_092908) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -166,7 +166,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_10_05_124241) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "account_id", null: false
-    t.string "identifier"
+    t.string "identifier", null: false
     t.index ["account_id"], name: "index_arguments_on_account_id"
     t.index ["identifier", "account_id"], name: "index_arguments_on_identifier_and_account_id", unique: true
   end
@@ -222,8 +222,10 @@ ActiveRecord::Schema[7.0].define(version: 2023_10_05_124241) do
     t.boolean "display_image", default: true
     t.string "lms_name"
     t.string "lifecycle", default: "active"
+    t.string "identifier"
     t.index ["account_id", "lms_id"], name: "index_categories_on_account_id_and_lms_id", unique: true, where: "(lms_id IS NOT NULL)"
     t.index ["account_id"], name: "index_categories_on_account_id"
+    t.index ["identifier", "account_id"], name: "index_categories_on_identifier_and_account_id", unique: true
     t.index ["slug", "account_id"], name: "index_categories_on_slug_and_account_id", unique: true
   end
 
@@ -278,7 +280,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_10_05_124241) do
     t.bigint "account_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.string "identifier"
+    t.string "identifier", null: false
     t.index ["account_id"], name: "index_frequently_asked_questions_on_account_id"
     t.index ["identifier", "account_id"], name: "index_frequently_asked_questions_on_identifier_and_account_id", unique: true
   end
@@ -915,7 +917,9 @@ ActiveRecord::Schema[7.0].define(version: 2023_10_05_124241) do
     t.string "lms_source"
     t.string "lifecycle", default: "live"
     t.string "lms_name"
+    t.string "identifier", null: false
     t.index ["account_id"], name: "index_skills_on_account_id"
+    t.index ["identifier", "account_id"], name: "index_skills_on_identifier_and_account_id", unique: true
     t.index ["lms_data"], name: "index_skills_on_lms_data", using: :gin
     t.index ["lms_id", "account_id"], name: "index_skills_on_lms_id_and_account_id", unique: true, where: "(lms_id IS NOT NULL)"
     t.index ["slug", "account_id"], name: "index_skills_on_slug_and_account_id", unique: true
@@ -967,7 +971,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_10_05_124241) do
     t.string "learner_full_name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.string "identifier"
+    t.string "identifier", null: false
     t.index ["account_id"], name: "index_testimonials_on_account_id"
   end
 

@@ -18,6 +18,7 @@ module Lms
             lms_data: lms_skill,
             lms_id: lms_skill.id,
             lms_name: lms_skill.name,
+            identifier: lms_skill.name.parameterize,
             account_id: account.id,
             lms_source: 'rise_up'
           }

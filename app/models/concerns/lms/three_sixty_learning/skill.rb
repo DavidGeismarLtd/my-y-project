@@ -19,6 +19,7 @@ module Lms
             lms_id: lms_skill._id,
             lms_name: lms_skill.name,
             account_id: account.id,
+            identifier: lms_skill.name.parameterize,
             lms_source: 'three_sixty_learning'
           }
           existing_skill = find_by(lms_id: lms_skill._id, account_id: account.id)

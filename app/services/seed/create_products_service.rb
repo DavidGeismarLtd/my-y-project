@@ -37,9 +37,6 @@ module Seed
           )
         end
         attach_image(product, image_cover_url, :image_cover)
-      rescue ActiveRecord::RecordInvalid => e
-        Rails.logger.error("Error while creating product: #{e.message}")
-        #   binding.pry
       end
     end
 
@@ -96,7 +93,8 @@ module Seed
                                                      account_id: account.id) do |testimonial|
           testimonial.content_fr = testimonial_data['content_fr']
           testimonial.content_en = testimonial_data['content_en']
-          testimonial.learner_title = testimonial_data['learner_title']
+          testimonial.learner_title_fr = testimonial_data['learner_title_fr']
+          testimonial.learner_title_en = testimonial_data['learner_title_en']
           # attach image
         end
         attach_image(testimonial, image_url, :image)
@@ -123,8 +121,9 @@ module Seed
 
     def create_skills(data)
       data.map do |skill_data|
-        slug = skill_data['yunoo_name_fr'].parameterize
-        Skill.find_or_create_by!(slug:,  account_id: account.id) do |skill|
+        identifier = skill_data['yunoo_name_fr'].parameterize
+        Skill.find_or_create_by!(identifier:, account_id: account.id) do |skill|
+          skill.identifier = identifier
           skill.yunoo_name_fr = skill_data['yunoo_name_fr']
           skill.yunoo_name_en = skill_data['yunoo_name_en']
         end
@@ -133,12 +132,14 @@ module Seed
 
     def create_categories(data)
       data.map do |category_data|
-        slug = category_data['name_fr'].parameterize
+        identifier = category_data['name_fr'].parameterize
         category_data.merge!(account_id: account.id)
         image_url = category_data.delete('image')
-        category = Category.find_or_create_by!(slug:, account_id: account.id) do |category|
+        category = Category.find_or_create_by!(identifier:, account_id: account.id) do |category|
           category.name_fr = category_data['name_fr']
-          category.description = category_data['description']
+          category.name_en = category_data['name_en']
+          category.description_fr = category_data['description_fr']
+          category.description_en = category_data['description_en']
         end
         attach_image(category, image_url, :image)
         category
