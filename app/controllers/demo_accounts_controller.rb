@@ -72,7 +72,7 @@ class DemoAccountsController < ActionController::Base
         end
       when 'text'
         if answer[:field][:ref] == 'subdomain'
-          original_subdomain = answer[:text].underscore
+          original_subdomain = answer[:text].parameterize
           answers_hash[:subdomain] = ensure_unique_subdomain(original_subdomain)
         elsif answer[:field][:ref] == 'website_domain'
           answers_hash[:with_clearbit_company_domain] = answer[:text]

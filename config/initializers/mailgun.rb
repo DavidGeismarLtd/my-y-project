@@ -4,7 +4,7 @@ if Rails.env.production? || Rails.env.staging?
     address: ENV.fetch('MAILGUN_SMTP_SERVER'),
     user_name: ENV.fetch('MAILGUN_SMTP_LOGIN'),
     password: ENV.fetch('MAILGUN_SMTP_PASSWORD'),
-    domain: 'mail.yunoo.io',
+    domain: ENV.fetch('MAILGUN_DOMAIN'),
     authentication: :plain
   }
   ActionMailer::Base.delivery_method = :smtp
