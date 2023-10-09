@@ -5,6 +5,7 @@ class DemoAccountsController < ActionController::Base
   # before_action :authenticate
 
   def create
+    return false
     if valid_payload?
       answers = extract_answers_from_payload
       answers.merge!(default_currency_code: 'EUR', enterprise_features: true, with_stripe_account: true,
