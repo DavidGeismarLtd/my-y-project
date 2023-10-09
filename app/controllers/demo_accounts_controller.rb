@@ -5,12 +5,11 @@ class DemoAccountsController < ActionController::Base
   # before_action :authenticate
 
   def create
-    return false
     if valid_payload?
       answers = extract_answers_from_payload
       answers.merge!(default_currency_code: 'EUR', enterprise_features: true, with_stripe_account: true,
                      with_lms_sync: true)
-      account = DemoAccountCreationService.call(**answers)
+      account = DemoAccountCreationJob.perform_later(answers)
       render json: { message: 'Demo account created successfully', account: }, status: :created
     else
       render json: { error: 'Invalid payload' }, status: :unprocessable_entity
