@@ -45,7 +45,6 @@ Rails.application.configure do
   config.hosts << "tip_academy.lvh.me"
   config.hosts << "tip.lvh.me"
   config.hosts << "semarchy.lvh.me"
-<<<<<<< HEAD
   config.hosts <<  "multilingual.lvh.me"
   config.hosts <<  "with_search.lvh.me"
   config.hosts <<  "with_filters_on_homepage.lvh.me"
