@@ -769,6 +769,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_10_09_111627) do
     t.jsonb "price_cents_currencies"
     t.jsonb "publication_status"
     t.boolean "is_published", default: false
+    t.jsonb "price_cents_curencies"
     t.jsonb "price_tiers"
     t.boolean "redirect_to_contact_form_for_registration", default: false
     t.string "image_url"
