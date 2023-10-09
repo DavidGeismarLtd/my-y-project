@@ -52,6 +52,12 @@ namespace :accounts do
     account.synchronise_remote_resources_with_transaction!
   end
 
+  task destroy_demo_accounts: :environment do
+    # destroy all demo accounts that were created more than 1 day ago
+    Account.where(demo_status: true).where('created_at < ?', 1.day.ago).destroy_all
+  end
+
+
   task create_main_account: :environment do
     AccountCreationService.call(
       subdomain: 'app',
