@@ -90,6 +90,8 @@ class Account < ApplicationRecord
   has_many :three_sixty_learning_path_sessions, class_name: ThreeSixtyLearning::PathSession.name, dependent: :destroy
   has_many :three_sixty_learning_programs, class_name: ThreeSixtyLearning::Program.name,
                                            dependent: :destroy
+  has_many :moodle_modules, class_name: Moodle::Module.name,
+                            dependent: :destroy
   has_many :moodle_courses, class_name: Moodle::Course.name, dependent: :destroy
   has_many :moodle_groups, class_name: Moodle::Group.name, dependent: :destroy
   # INSERT_NEW_LMS_MODEL
