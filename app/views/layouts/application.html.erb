@@ -73,6 +73,7 @@
         </div>
       <% end %>
       <%= render 'shared/flash', flash: flash %>
+      <%= render 'shared/demo_banner' if current_tenant.demo_status %>
       <%= yield %>
       <%= render 'shared/cookie_banner' unless cookies[:'_yunoo-cookie-preferences'] %>
       <%= render 'shared/footer' %>

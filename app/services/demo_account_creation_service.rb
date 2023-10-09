@@ -56,7 +56,7 @@ class DemoAccountCreationService < AccountCreationService
       password_confirmation: 'password'
     )
     account_owner.save(validate: false)
-    @account.update!(account_owner_id: account_owner.id)
+    @account.update!(account_owner_id: account_owner.id, demo_status: true)
     @account.create_global_config!(
       three_sixty_learning_company_id: ENV.fetch('DEMO_LEARNING_COMPANY_ID', nil),
       three_sixty_learning_api_key: ENV.fetch('DEMO_LEARNING_API_KEY', nil),

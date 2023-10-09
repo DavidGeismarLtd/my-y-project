@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_10_09_092908) do
+ActiveRecord::Schema[7.0].define(version: 2023_10_09_111627) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -49,6 +49,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_10_09_092908) do
     t.string "lms_type"
     t.datetime "last_lms_sync_date"
     t.string "individual_stripe_customer_portal_configuration_id"
+    t.boolean "demo_status", default: false
     t.index ["account_owner_id"], name: "index_accounts_on_account_owner_id"
     t.index ["subdomain", "domain"], name: "index_accounts_on_subdomain_and_domain", unique: true
   end
