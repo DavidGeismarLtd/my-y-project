@@ -55,6 +55,7 @@ namespace :accounts do
   task destroy_demo_accounts: :environment do
     # destroy all demo accounts that were created more than 1 day ago
     Account.where(demo_status: true).where('created_at < ?', 1.day.ago).destroy_all
+    # destroy all accounts where name starts_with renault
   end
 
 
