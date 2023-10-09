@@ -72,6 +72,7 @@ class Account < ApplicationRecord
   has_many :skills, dependent: :destroy
   has_many :accounts_languages, dependent: :destroy
   has_many :languages, through: :accounts_languages
+  has_many :categories, dependent: :destroy
   has_many :rise_up_skills, -> { where(lms_source: 'rise_up') }, class_name: 'Skill'
   has_many :three_sixty_learning_skills, -> { where(lms_source: 'three_sixty_learning') }, class_name: 'Skill'
   has_many :rise_up_groups, class_name: RiseUp::Group.name, dependent: :destroy
