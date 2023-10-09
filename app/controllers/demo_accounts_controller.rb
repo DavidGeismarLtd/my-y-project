@@ -72,7 +72,8 @@ class DemoAccountsController < ActionController::Base
         end
       when 'text'
         if answer[:field][:ref] == 'subdomain'
-          answers_hash[:subdomain] = answer[:text].underscore
+          original_subdomain = answer[:text].underscore
+          answers_hash[:subdomain] = ensure_unique_subdomain(original_subdomain)
         elsif answer[:field][:ref] == 'website_domain'
           answers_hash[:with_clearbit_company_domain] = answer[:text]
         end
@@ -88,5 +89,16 @@ class DemoAccountsController < ActionController::Base
     Rails.logger.info answers_hash.inspect
     puts '------------------------------------------------'
     answers_hash
+  end
+
+  def ensure_unique_subdomain(original_subdomain)
+    # Use the original subdomain if it's available
+    return original_subdomain unless Account.exists?(subdomain: original_subdomain)
+
+    # Otherwise, keep trying a new subdomain with a unique ID appended until an available one is found
+    unique_subdomain = original_subdomain
+    unique_subdomain = "#{original_subdomain}-#{SecureRandom.hex(4)}" while Account.exists?(subdomain: unique_subdomain)
+
+    unique_subdomain
   end
 end
