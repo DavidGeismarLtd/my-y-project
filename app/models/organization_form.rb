@@ -46,6 +46,7 @@ class OrganizationForm
     elsif e.is_a?(ActiveRecord::RecordNotUnique)
       errors.add(:email, :taken)
     else
+      Rails.logger.error(e)
       errors.add(:base, 'Cannot save')
     end
     errors.empty?
