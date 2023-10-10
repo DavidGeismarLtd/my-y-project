@@ -228,6 +228,8 @@ GEM
     faraday (2.7.4)
       faraday-net_http (>= 2.0, < 3.1)
       ruby2_keywords (>= 0.0.4)
+    faraday-multipart (1.0.4)
+      multipart-post (~> 2)
     faraday-net_http (3.0.2)
     fastimage (2.2.6)
     ffaker (2.21.0)
@@ -330,6 +332,7 @@ GEM
     msgpack (1.6.0)
     multi_json (1.15.0)
     multi_xml (0.6.0)
+    multipart-post (2.3.0)
     nestful (1.1.4)
     net-imap (0.3.4)
       date
@@ -503,6 +506,9 @@ GEM
       parser (>= 3.2.1.0)
     ruby-graphviz (1.2.5)
       rexml
+    ruby-openai (5.1.0)
+      faraday (>= 1)
+      faraday-multipart (>= 1)
     ruby-progressbar (1.13.0)
     ruby-vips (2.1.4)
       ffi (~> 1.12)
@@ -531,6 +537,8 @@ GEM
       concurrent-ruby (~> 1.0, >= 1.0.2)
     shoulda-matchers (4.5.1)
       activesupport (>= 4.2.0)
+    shutterstock-ruby (0.5.0)
+      rest-client (~> 2)
     sidekiq (7.0.7)
       concurrent-ruby (< 2)
       connection_pool (>= 2.3.0)
@@ -630,6 +638,7 @@ DEPENDENCIES
   capybara (~> 3.38.0)
   clearbit
   cloudinary (~> 1.23.0)
+  concurrent-ruby
   countries (~> 5.2.0)
   database_cleaner-active_record (~> 2.0.1)
   database_consistency
@@ -680,10 +689,12 @@ DEPENDENCIES
   rise_up!
   rspec-rails (~> 6.0.1)
   rubocop (~> 1.39.0)
+  ruby-openai
   sass-rails (~> 6.0.0)
   selenium-webdriver
   sentry-rails (~> 5.7.0)
   shoulda-matchers (~> 4.5.1)
+  shutterstock-ruby
   sidekiq (~> 7.0.2)
   sidekiq-failures (~> 1.0.4)
   simplecov (~> 0.21.2)

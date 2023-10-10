@@ -1,26 +1,27 @@
 en:
   prompts:
-    yunoo_title:  "Provide a title for a training/course related to %{context}. For instance, a general title might be: 'The Comprehensive Guide to Stock Trading Basics'."
-    short_description: "Craft a concise description for a training/course about %{context}. An example of a general short description is: 'Master the essentials of stock trading. From technical analysis to day trading strategies, this course has it all.'"
-    description: >
-        Construct a detailed description for a training/course centered around %{context}. The description can utilize HTML elements like ul/li and bold tags.
-        A general description example:
-        'Ranked as the top Stock Trading course, this comprehensive guide is perfect for both beginners and those with some prior knowledge.
-        Dive into the intricacies of the Stock Market, starting from the basics and progressing to advanced topics.
-        By the course's conclusion, you'll have a thorough understanding of stock trading, including the role of brokers, exchanges, and the mechanics of buying and selling stocks.
-        Delve into Technical Analysis, exploring charts, trends, and various technical indicators.
-        Emphasis is also placed on crucial areas like Risk Management and Trading Psychology, ensuring you're well-equipped to navigate the market's challenges.
-        Join our community of satisfied learners and embark on your trading journey.'
-    prerequisites: >
-      List the prerequisites required for a training/course focused on %{context}. This can be formatted using HTML elements like ul/li and bold tags.
-      For example: 'No prior knowledge is required, just an enthusiasm to understand the intricacies of blockchain technology.'
-    headline: >
-      Design a captivating headline for a training/course about %{context}.
-      An example of a general headline is:
-      'Unlock the Secrets of Blockchain: Comprehensive Video Tutorials with an In-Depth PDF Glossary.'
-    goals: > 
-      Outline the primary objectives of a training/course on %{context}. This can be formatted using HTML elements like ul/li and bold tags.
-      A general example of goals includes:
-      'Gain a deep understanding of blockchain's core principles.
-      Decipher the workings of Bitcoin.
-      Familiarize yourself with key terminologies and concepts pivotal in blockchain-related business discussions.'
+    products:
+      yunoo_title:  "Provide a title for a training/course related to %{context}. For instance, a general title might be: 'The Comprehensive Guide to Stock Trading Basics'."
+      short_description: "Craft a concise description for a training/course about %{context}. An example of a general short description is: 'Master the essentials of stock trading. From technical analysis to day trading strategies, this course has it all.'"
+      description: >
+          Construct a detailed description for a training/course centered around %{context}. The description can utilize HTML elements like ul/li and bold tags.
+          A general description example:
+          'Ranked as the top Stock Trading course, this comprehensive guide is perfect for both beginners and those with some prior knowledge.
+          Dive into the intricacies of the Stock Market, starting from the basics and progressing to advanced topics.
+          By the course's conclusion, you'll have a thorough understanding of stock trading, including the role of brokers, exchanges, and the mechanics of buying and selling stocks.
+          Delve into Technical Analysis, exploring charts, trends, and various technical indicators.
+          Emphasis is also placed on crucial areas like Risk Management and Trading Psychology, ensuring you're well-equipped to navigate the market's challenges.
+          Join our community of satisfied learners and embark on your trading journey.'
+      prerequisites: >
+        List the prerequisites required for a training/course focused on %{context}. This can be formatted using HTML elements like ul/li and bold tags.
+        For example: 'No prior knowledge is required, just an enthusiasm to understand the intricacies of blockchain technology.'
+      headline: >
+        Design a captivating headline for a training/course about %{context}.
+        An example of a general headline is:
+        'Unlock the Secrets of Blockchain: Comprehensive Video Tutorials with an In-Depth PDF Glossary.'
+      goals: > 
+        Outline the primary objectives of a training/course on %{context}. This can be formatted using HTML elements like ul/li and bold tags.
+        A general example of goals includes:
+        'Gain a deep understanding of blockchain's core principles.
+        Decipher the workings of Bitcoin.
+        Familiarize yourself with key terminologies and concepts pivotal in blockchain-related business discussions.'

@@ -72,7 +72,7 @@ namespace :accounts do
   end
 
   # bundle exec rake accounts:create_demo_account
-  task :create_demo_account, %i[subdomain account_owner_email default_language_code default_currency_code lms_type enterprise_features clearbit_company_domain] => [:environment] do |_task, args|
+  task :create_demo_account, %i[subdomain account_owner_email default_language_code default_currency_code lms_type enterprise_features clearbit_company_domain openai context industry] => [:environment] do |_task, args|
     DemoAccountCreationService.call(
       subdomain: args[:subdomain],
       account_owner_email: args[:account_owner_email],
@@ -80,7 +80,10 @@ namespace :accounts do
       default_currency_code: args[:default_currency_code],
       lms_type: args[:lms_type],
       enterprise_features: args[:enterprise_features] == 'true',
-      with_clearbit_company_domain: args[:clearbit_company_domain]
+      with_clearbit_company_domain: args[:clearbit_company_domain],
+      openai: args[:openai] == 'true',
+      context: args[:context],
+      industry: args[:industry]
     )
   end
 

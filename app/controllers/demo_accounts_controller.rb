@@ -70,6 +70,8 @@ class DemoAccountsController < ActionController::Base
           answers_hash[:lms_type] = lms_type(answer[:choice][:label])
         elsif answer[:field][:ref] == 'language'
           answers_hash[:default_language_code] = get_locale(answer[:choice][:label])
+        elsif answer[:field][:ref] == 'industry'
+          answers_hash[:industry] = answer[:choice][:label]
         end
       when 'text'
         if answer[:field][:ref] == 'subdomain'
@@ -77,6 +79,8 @@ class DemoAccountsController < ActionController::Base
           answers_hash[:subdomain] = ensure_unique_subdomain(original_subdomain)
         elsif answer[:field][:ref] == 'website_domain'
           answers_hash[:with_clearbit_company_domain] = answer[:text]
+        elsif answer[:field][:ref] == 'context'
+          answers_hash[:context] = answer[:text]
         end
       when 'file_url'
         answers_hash[:logo_url] = answer[:file_url] if answer[:field][:ref] == 'logo'

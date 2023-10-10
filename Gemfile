@@ -63,6 +63,10 @@ gem 'image_processing', '~> 1.2'
 gem 'store_model'
 gem 'clearbit'
 gem 'miro'
+gem 'concurrent-ruby'
+gem "ruby-openai"
+gem "shutterstock-ruby"
+
 
 group :review do
   gem 'platform-api'
