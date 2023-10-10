@@ -90,7 +90,7 @@ class DemoAccountCreationService < AccountCreationService
       is_default: true
     )
     @account.create_app_style
-    customize_styles if with_clearbit_company_domain
+    customize_styles if with_clearbit_company_domain || logo_url
     @account.create_shop!
     @account.create_page_and_fields
     @account.update(status: 'deployed')
@@ -146,10 +146,10 @@ class DemoAccountCreationService < AccountCreationService
   def attach_logos
     start_time = Time.now
     app_style = @account.app_style
-    logo_url = Clearbit::Company.find(domain: with_clearbit_company_domain)['logo']
-    app_style.app_logo.attach(io: URI.open(logo_url), filename: 'logo.png')
-    app_style.app_logo_footer.attach(io: URI.open(logo_url), filename: 'logo_footer.png')
-    app_style.app_favicon.attach(io: URI.open(logo_url), filename: 'favicon.png')
+    final_logo_url = with_clearbit_company_domain ? Clearbit::Company.find(domain: with_clearbit_company_domain)['logo'] : logo_url
+    app_style.app_logo.attach(io: URI.open(final_logo_url), filename: 'logo.png')
+    app_style.app_logo_footer.attach(io: URI.open(final_logo_url), filename: 'logo_footer.png')
+    app_style.app_favicon.attach(io: URI.open(final_logo_url), filename: 'favicon.png')
     end_time = Time.now
     elapsed_time = end_time - start_time
     Rails.logger.info "-----------------------Time taken to attach logos : #{elapsed_time.round(4)} seconds--------------------------------------------------"
