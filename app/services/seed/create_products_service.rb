@@ -14,7 +14,7 @@ module Seed
       start_time = Time.now
 
       products_data.each do |product_data|
-        ::Seed::CreateProductJob.call(
+        ::Seed::CreateProductJob.perform_later(
           product_data,
           openai,
           sync_stripe,
