@@ -9,7 +9,7 @@ end
 # Don't forget to add   config.hosts << "demo-suba.lvh.me" to development.rb
 # bundle exec rake accounts:create_demo_account\["demo-moodle","davidgeismar+demo-moodle-2@yunoo.io","fr","EUR","moodle","true"\]
 class DemoAccountCreationService < AccountCreationService
-  attr_accessor :with_lms_sync, :with_clearbit_company_domain
+  attr_accessor :with_lms_sync, :with_clearbit_company_domain, :logo_url
 
   include Rails.application.routes.url_helpers
   def initialize(
@@ -19,6 +19,7 @@ class DemoAccountCreationService < AccountCreationService
     default_currency_code:,
     lms_type:,
     enterprise_features:,
+    logo_url: nil,
     with_stripe_account: true,
     with_lms_sync: true,
     with_clearbit_company_domain: nil
@@ -34,6 +35,7 @@ class DemoAccountCreationService < AccountCreationService
     ) # this will pass param1 and param2 to the superclass's initializer
     self.with_lms_sync = with_lms_sync # here we set the extra parameter in the ChildClass
     self.with_clearbit_company_domain = with_clearbit_company_domain
+    self.logo_url = logo_url
   end
 
   def call
@@ -135,7 +137,10 @@ class DemoAccountCreationService < AccountCreationService
   end
 
   def style_config
-    ::Seed::BrandDesignConfigService.call(with_clearbit_company_domain)
+    ::Seed::BrandDesignConfigService.call(
+      domain: with_clearbit_company_domain,
+      logo_url:
+    )
   end
 
   def attach_logos

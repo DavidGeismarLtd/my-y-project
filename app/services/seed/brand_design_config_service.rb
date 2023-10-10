@@ -2,15 +2,18 @@ require 'miro'
 
 module Seed
   class BrandDesignConfigService < ApplicationService
-    attr_accessor :domain
+    attr_accessor :domain, :logo_url
 
-    def initialize(domain)
+    def initialize(domain: nil, logo_url: nil)
+      raise ArgumentError, 'You must provide either a domain or a logo_url' if logo_url.nil? && domain.nil?
+
       Clearbit.key = ENV.fetch('CLEARBIT_KEY')
       self.domain = domain
+      self.logo_url = logo_url
     end
 
     def call
-      logo = get_logo_url_from_clearbit(domain)
+      logo = logo_url || get_logo_url_from_clearbit(domain)
       background_gradient_start, btn_primary_background_color, btn_secondary_background_color = extract_colors_from_logo(logo)
 
       {
@@ -50,6 +53,7 @@ module Seed
 
     def get_logo_url_from_clearbit(domain)
       response = Clearbit::Company.find(domain:)
+
       response['logo']
     end
 

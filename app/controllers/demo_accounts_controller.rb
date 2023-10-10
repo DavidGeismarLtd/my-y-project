@@ -77,10 +77,8 @@ class DemoAccountsController < ActionController::Base
         elsif answer[:field][:ref] == 'website_domain'
           answers_hash[:with_clearbit_company_domain] = answer[:text]
         end
-      when 'boolean'
-        # Process boolean type if needed, using the provided structure as a guide
-        # For instance:
-        # answers_hash[:some_boolean_field] = answer[:boolean]
+      when 'file_url'
+        answers_hash[:logo_url] = answer[:file_url] if answer[:field][:ref] == 'logo'
       end
     end
     # log answers_hash
