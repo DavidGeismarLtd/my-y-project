@@ -17,14 +17,16 @@ module Seed
       bio_fr_future = Concurrent::Future.execute do
         OpenaiContentGenerationService.call(
           prompt: I18n.t('prompts.authors.bio', context:, locale: :fr),
-          language: :fr
+          language: :fr,
+          max_character: 300
         )
       end
 
       bio_en_future = Concurrent::Future.execute do
         OpenaiContentGenerationService.call(
           prompt: I18n.t('prompts.authors.bio', context:, locale: :en),
-          language: :en
+          language: :en,
+          max_character: 300
         )
       end
 

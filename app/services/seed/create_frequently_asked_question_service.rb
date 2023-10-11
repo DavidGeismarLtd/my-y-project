@@ -9,14 +9,16 @@ module Seed
       yunoo_title_fr_future = Concurrent::Future.execute do
         OpenaiContentGenerationService.call(
           prompt: I18n.t('prompts.frequently_asked_questions.yunoo_title', context:, locale: :fr),
-          language: :fr
+          language: :fr,
+          max_character: 300
         )
       end
 
       content_fr_future = Concurrent::Future.execute do
         OpenaiContentGenerationService.call(
           prompt: I18n.t('prompts.frequently_asked_questions.content', context:, locale: :fr),
-          language: :fr
+          language: :fr,
+          max_character: 300
         )
       end
 
@@ -24,14 +26,16 @@ module Seed
       yunoo_title_en_future = Concurrent::Future.execute do
         OpenaiContentGenerationService.call(
           prompt: I18n.t('prompts.frequently_asked_questions.yunoo_title', context:, locale: :en),
-          language: :en
+          language: :en,
+          max_character: 150
         )
       end
 
       content_en_future = Concurrent::Future.execute do
         OpenaiContentGenerationService.call(
           prompt: I18n.t('prompts.frequently_asked_questions.content', context:, locale: :en),
-          language: :en
+          language: :en,
+          max_character: 150
         )
       end
 

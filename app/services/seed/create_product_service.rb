@@ -119,14 +119,16 @@ module Seed
       description_fr_future = Concurrent::Future.execute do
         OpenaiContentGenerationService.call(
           prompt: I18n.t('prompts.products.description', context:, locale: :fr),
-          language: :fr
+          language: :fr,
+          max_character: 800
         )
       end
 
       description_en_future = Concurrent::Future.execute do
         OpenaiContentGenerationService.call(
           prompt: I18n.t('prompts.products.description', context:, locale: :en),
-          language: :en
+          language: :en,
+          max_character: 800
         )
       end
 
@@ -165,35 +167,40 @@ module Seed
       goals_en_future = Concurrent::Future.execute do
         OpenaiContentGenerationService.call(
           prompt: I18n.t('prompts.products.goals', context:, locale: :en),
-          language: :en
+          language: :en,
+          max_character: 800
         )
       end
 
       goals_fr_future = Concurrent::Future.execute do
         OpenaiContentGenerationService.call(
           prompt: I18n.t('prompts.products.goals', context:, locale: :fr),
-          language: :fr
+          language: :fr,
+          max_character: 800
         )
       end
 
       prerequisites_fr_future = Concurrent::Future.execute do
         OpenaiContentGenerationService.call(
           prompt: I18n.t('prompts.products.prerequisites', context:, locale: :fr),
-          language: :fr
+          language: :fr,
+          max_character: 800
         )
       end
 
       prerequisites_en_future = Concurrent::Future.execute do
         OpenaiContentGenerationService.call(
           prompt: I18n.t('prompts.products.prerequisites', context:, locale: :en),
-          language: :en
+          language: :en,
+          max_character: 800
         )
       end
 
       headline_fr_future = Concurrent::Future.execute do
         OpenaiContentGenerationService.call(
           prompt: I18n.t('prompts.products.headline', context:, locale: :fr),
-          language: :fr
+          language: :fr,
+          max_character: 249
         )
       end
 
@@ -201,7 +208,8 @@ module Seed
         OpenaiContentGenerationService.call(
           prompt: I18n.t('prompts.products.headline',
                          context:, locale: :en),
-          language: :en
+          language: :en,
+          max_character: 249
         )
       end
 
