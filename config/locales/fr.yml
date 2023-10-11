@@ -78,6 +78,7 @@ fr:
         learning_item: Formations
         error: Message d'erreur
   banner:
+    contact_us: Ceci est un compte de démo qui sera automatiquement détruit au bout de 24H. Vous pouvez nous contactez sur l'addresse davidgeismar@yunoo.io ou au +33622247331
     training_teams: Vous souhaitez former vos équipes. Par ici pour créer un
     organization_account: Compte Entreprise
   checkout:

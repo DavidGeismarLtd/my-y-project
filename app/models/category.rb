@@ -28,6 +28,7 @@
 #
 class Category < ApplicationRecord
   # INSERT_NEW_LMS_CATEGORY_CONCERN
+  include IdentifierSupport
   include LifecycleSupport
   include Lms::Moodle::Category
   include Lms::RiseUp::Category

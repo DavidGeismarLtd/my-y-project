@@ -1,5 +1,8 @@
 en:
   prompts:
+    openai:
+      language: Answer me in English.
+      max_character: Your answer must not be more than %{max_character} characters.
     products:
       yunoo_title:  "Provide a title for a training/course related to %{context}. For instance, a general title might be: 'The Comprehensive Guide to Stock Trading Basics'."
       short_description: "Craft a concise description for a training/course about %{context}. An example of a general short description is: 'Master the essentials of stock trading. From technical analysis to day trading strategies, this course has it all.'"
@@ -25,3 +28,29 @@ en:
         'Gain a deep understanding of blockchain's core principles.
         Decipher the workings of Bitcoin.
         Familiarize yourself with key terminologies and concepts pivotal in blockchain-related business discussions.'
+    frequently_asked_questions:
+      yunoo_title: >
+        Provide a question for a Frequently Asked Questions related to a training course (FAQ) section related to %{context}. For instance, a general title might be: 'How long does it take to finish this course ?'.
+      content: >
+          Provide an answer for a Frequently Asked Questions related to a training course (FAQ) section related to %{context}. For instance, a general title might be: 'It takes 2 hours to finish this course.'.
+    arguments:
+      description: >
+        Provide an selling argument for a training/course related to %{context}. For instance, a general argument might be: 'Expert coaching provided'.
+    testimonials:
+      learner_title: >
+        Provide a title for person giving a testimonial related to a training/course related to %{context}. For instance, a general title might be: 'UX designer'.
+      content: >
+        Provide a testimonial for a training/course related to %{context}. For instance, a general testimonial might be: 'I really enjoyed this course.'.
+    skills:
+      yunoo_name: >
+        Provide a name for a skill related to %{context}. For instance, a general name might be: 'UX design'.
+    categories:
+      name: >
+        Provide a name for a category related to %{context}. For instance, a general name might be: 'UX design'.
+      description: >
+        Provide a description for a category related to %{context}. For instance, a general description might be: 'UX design is the process of designing (digital or physical) products that are useful, easy to use, and delightful to interact with.'.
+    authors:
+      bio: >
+        Provide a bio for an author related to %{context}. For instance, a general bio might be: 'I am a UX designer.'.
+      headline: >
+        Provide a headline for an author related to %{context}. For instance, a general headline might be: 'UX designer'.

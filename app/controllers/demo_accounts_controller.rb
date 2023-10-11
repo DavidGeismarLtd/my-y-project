@@ -8,7 +8,7 @@ class DemoAccountsController < ActionController::Base
     if valid_payload?
       answers = extract_answers_from_payload
       answers.merge!(default_currency_code: 'EUR', enterprise_features: true, with_stripe_account: true,
-                     with_lms_sync: true)
+                     with_lms_sync: true, openai: with_openai?(answers))
       account = DemoAccountCreationJob.perform_later(answers)
       render json: { message: 'Demo account created successfully', account: }, status: :created
     else
@@ -17,6 +17,10 @@ class DemoAccountsController < ActionController::Base
   end
 
   private
+
+  def with_openai?(answers)
+    (answers[:context].present? && answers[:industry].present?) || answers[:with_clearbit_company_domain].present?
+  end
 
   def authenticate
     provided_signature = request.headers['X-Typeform-Signature']
@@ -82,7 +86,7 @@ class DemoAccountsController < ActionController::Base
           answers_hash[:context] = answer[:text]
         end
       when 'file_url'
-        answers_hash[:logo_url] = answer[:file_url] if answer[:field][:ref] == 'logo'
+        answers_hash[:logo_url] = answer[:file_url] if answer[:field][:ref] == 'logo_url'
       end
     end
     # log answers_hash

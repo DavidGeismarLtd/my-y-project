@@ -9,7 +9,8 @@ end
 # Don't forget to add   config.hosts << "demo-suba.lvh.me" to development.rb
 # bundle exec rake accounts:create_demo_account\["demo-moodle","davidgeismar+demo-moodle-2@yunoo.io","fr","EUR","moodle","true"\]
 class DemoAccountCreationService < AccountCreationService
-  attr_accessor :with_lms_sync, :with_clearbit_company_domain, :logo_url, :openai, :context, :industry
+  attr_accessor :with_lms_sync, :with_clearbit_company_domain, :logo_url, :openai, :context, :industry,
+                :with_stripe_sync
 
   include Rails.application.routes.url_helpers
   def initialize(
@@ -21,6 +22,7 @@ class DemoAccountCreationService < AccountCreationService
     enterprise_features:,
     logo_url: nil,
     with_stripe_account: true,
+    with_stripe_sync: true,
     with_lms_sync: true,
     with_clearbit_company_domain: nil,
     context: nil,
@@ -38,6 +40,7 @@ class DemoAccountCreationService < AccountCreationService
     ) # this will pass param1 and param2 to the superclass's initializer
     self.with_lms_sync = with_lms_sync # here we set the extra parameter in the ChildClass
     self.with_clearbit_company_domain = with_clearbit_company_domain
+    self.with_stripe_sync = with_stripe_sync
     self.logo_url = logo_url
     self.openai = openai
     self.context = context
@@ -174,12 +177,21 @@ class DemoAccountCreationService < AccountCreationService
   end
 
   def create_published_products
-    final_context = if context
-                      context
-                    elsif with_clearbit_company_domain
-                      context_from_clearbit_domain
-                    end
-    Seed::CreateProductsService.call(account: @account, openai:, context: final_context, industry:)
+    Seed::CreateProductDependenciesService.call(
+      account_id: @account.id,
+      openai:,
+      context: final_context,
+      industry:,
+      sync_stripe: with_stripe_sync
+    )
+  end
+
+  def final_context
+    @final_context ||= if context
+                         context
+                       elsif with_clearbit_company_domain
+                         context_from_clearbit_domain
+                       end
   end
 
   def sync_with_lms

@@ -23,4 +23,8 @@ class FrequentlyAskedQuestionsProduct < ApplicationRecord
   include Tenantable
   belongs_to :frequently_asked_question
   belongs_to :product
+
+  before_save do
+    self.account_id = product.account_id if account_id.nil?
+  end
 end

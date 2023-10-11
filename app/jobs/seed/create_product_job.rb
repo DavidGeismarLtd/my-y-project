@@ -1,10 +1,9 @@
 module Seed
   class CreateProductJob < ApplicationJob
     queue_as :default
-    sidekiq_options retry: false
 
-    def perform(product_data, account_id, openai, sync_stripe, context, industry)
-      CreateProductAndDependenciesService.call(
+    def perform(product_data:, account_id:, openai:, sync_stripe: false, context: nil, industry: nil)
+      Seed::CreateProductService.call(
         product_data:,
         account_id:,
         openai:,

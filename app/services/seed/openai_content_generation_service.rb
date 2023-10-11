@@ -1,10 +1,11 @@
 module Seed
   class OpenaiContentGenerationService < ApplicationService
-    attr_accessor :prompt, :max_character
+    attr_accessor :prompt, :max_character, :language
 
-    def initialize(prompt:, max_character: 219)
+    def initialize(prompt:, language:, max_character: 1000)
       self.prompt = prompt
       self.max_character = max_character
+      self.language
     end
 
     # problem 1 : sometimes even though we specify the language in which to generate the text
@@ -13,7 +14,7 @@ module Seed
     def call
       chat = client.chat(
         parameters: {
-          model: 'gpt-3.5-turbo', # Required.
+          model: 'gpt-4', # Required.
           messages: [{ role: 'user', content: prompt }], # Required.
           temperature: 0.9
         }
@@ -31,7 +32,15 @@ module Seed
     private
 
     def prompt_with_constraints
-      "#{prompt} Max : #{max_character} characters"
+      "#{prompt} #{language_prompt} #{max_character_prompt}"
+    end
+
+    def language_prompt
+      I18n.t('prompts.openai.language', locale: language)
+    end
+
+    def max_character_prompt
+      I18n.t('prompts.openai.max_character', max_character:, locale: language)
     end
 
     def client

@@ -72,7 +72,8 @@ namespace :accounts do
   end
 
   # bundle exec rake accounts:create_demo_account
-  task :create_demo_account, %i[subdomain account_owner_email default_language_code default_currency_code lms_type enterprise_features clearbit_company_domain openai context industry] => [:environment] do |_task, args|
+  # bundle exec rake accounts:create_demo_account\["paribasuniq123939","davidgeismar+demo-moodle-2@yunoo.io","fr","EUR","rise_up","true","true","group.bnpparibas","true","formations dans le domaine bancaire","finance"\]
+  task :create_demo_account, %i[subdomain account_owner_email default_language_code default_currency_code lms_type enterprise_features with_stripe_sync clearbit_company_domain openai context industry] => [:environment] do |_task, args|
     DemoAccountCreationService.call(
       subdomain: args[:subdomain],
       account_owner_email: args[:account_owner_email],
@@ -81,6 +82,7 @@ namespace :accounts do
       lms_type: args[:lms_type],
       enterprise_features: args[:enterprise_features] == 'true',
       with_clearbit_company_domain: args[:clearbit_company_domain],
+      with_stripe_sync: args[:with_stripe_sync] == 'true',
       openai: args[:openai] == 'true',
       context: args[:context],
       industry: args[:industry]

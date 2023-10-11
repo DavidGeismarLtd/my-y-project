@@ -1,9 +1,9 @@
 module Seed
   class CreateProductsService < ApplicationService
-    attr_accessor :account, :sync_stripe, :openai, :context, :industry
+    attr_accessor :account_id, :sync_stripe, :openai, :context, :industry
 
-    def initialize(account:, sync_stripe: false, openai: false, context: nil, industry: nil)
-      self.account = account
+    def initialize(account_id:, sync_stripe: false, openai: false, context: nil, industry: nil)
+      self.account_id = account_id
       self.sync_stripe = sync_stripe
       self.openai = openai
       self.context = context
@@ -15,12 +15,12 @@ module Seed
 
       products_data.each do |product_data|
         ::Seed::CreateProductJob.perform_later(
-          product_data,
-          openai,
-          sync_stripe,
-          context,
-          industry,
-          account.id
+          product_data:,
+          account_id:,
+          openai:,
+          sync_stripe:,
+          context:,
+          industry:
         )
       end
 
@@ -29,6 +29,7 @@ module Seed
     end
 
     def products_data
+      account = Account.find(account_id)
       return @products_data if @products_data.present?
 
       base_file_path = Rails.root.join('app', 'demo_data', 'base_products.yml')

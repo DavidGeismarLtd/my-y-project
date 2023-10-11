@@ -1,5 +1,8 @@
 fr:
   prompts:
+    openai:
+      language: Répondez-moi en français.
+      max_character: Votre réponse ne doit pas dépasser %{max_character} caractères.
     products:
       yunoo_title:  "Fournissez un titre pour une formation/cours lié à %{context}. Par exemple, un titre général pourrait être : 'Le Guide Complet des Bases du Trading en Bourse'."
       short_description: "Rédigez une description concise pour une formation/cours sur %{context}. Un exemple de description générale est : 'Maîtrisez les fondamentaux du trading en bourse. De l'analyse technique aux stratégies de day trading, ce cours a tout pour plaire.'"
@@ -25,3 +28,29 @@ fr:
         'Acquérir une compréhension profonde des principes fondamentaux de la blockchain.
         Décrypter le fonctionnement de Bitcoin.
         Familiarisez-vous avec les terminologies et concepts clés essentiels dans les discussions commerciales liées à la blockchain.'
+    frequently_asked_questions:
+      yunoo_title: >
+        Fournissez une question pour une section de Questions Fréquemment Posées (FAQ) liée à un cours en rapport avec %{context}. Par exemple, un titre général pourrait être : 'Combien de temps faut-il pour terminer ce cours ?'.
+      content: >
+          Fournissez une réponse pour une section de Questions Fréquemment Posées (FAQ) liée à un cours en rapport avec %{context}. Par exemple, un titre général pourrait être : 'Il faut 2 heures pour terminer ce cours.'.
+    arguments:
+      description: >
+        Fournissez un argument de vente pour un cours/formation en rapport avec %{context}. Par exemple, un argument général pourrait être : 'Coaching d'expert fourni'.
+    testimonials:
+      learner_title: >
+        Fournissez un titre pour une personne donnant un témoignage lié à un cours/formation en rapport avec %{context}. Par exemple, un titre général pourrait être : 'Designer UX'.
+      content: >
+        Fournissez un témoignage pour un cours/formation en rapport avec %{context}. Par exemple, un témoignage général pourrait être : 'J'ai vraiment apprécié ce cours.'.
+    skills:
+      yunoo_name: >
+        Fournissez un nom pour une compétence liée à %{context}. Par exemple, un nom général pourrait être : 'Design UX'.
+    categories:
+      name: >
+        Fournissez un nom pour une catégorie liée à %{context}. Par exemple, un nom général pourrait être : 'Design UX'.
+      description: >
+        Fournissez une description pour une catégorie liée à %{context}. Par exemple, une description générale pourrait être : 'Le design UX est le processus de conception (numérique ou physique) de produits utiles, faciles à utiliser et agréables à interagir.'.
+    authors:
+      bio: >
+        Fournissez une biographie pour un auteur en rapport avec %{context}. Par exemple, une biographie générale pourrait être : 'Je suis un designer UX.'.
+      headline: >
+        Fournissez un titre pour un auteur en rapport avec %{context}. Par exemple, un titre général pourrait être : 'Designer UX'.

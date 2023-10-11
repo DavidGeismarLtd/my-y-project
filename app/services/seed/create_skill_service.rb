@@ -1,0 +1,33 @@
+module Seed
+  class CreateSkillService < CreateDependencyService
+    def model_klass
+      Skill
+    end
+
+    def fetch_data_from_openai
+      # Define the futures
+      yunoo_name_fr_future = Concurrent::Future.execute do
+        OpenaiContentGenerationService.call(
+          prompt: I18n.t('prompts.skills.yunoo_name', context:, locale: :fr),
+          max_character: 39,
+          language: :fr
+        )
+      end
+
+      # in english
+      yunoo_name_en_future = Concurrent::Future.execute do
+        OpenaiContentGenerationService.call(
+          prompt: I18n.t('prompts.skills.yunoo_name', context:, locale: :en),
+          max_character: 39,
+          language: :en
+        )
+      end
+
+      # Wait for all futures to complete and retrieve their values
+      {
+        yunoo_name_fr: yunoo_name_fr_future.value!,
+        yunoo_name_en: yunoo_name_en_future.value!
+      }
+    end
+  end
+end

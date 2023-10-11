@@ -1,0 +1,31 @@
+module Seed
+  class CreateDependencyJob < ApplicationJob
+    queue_as :default
+
+    after_perform do |job|
+      # Decrement the counter when a subjob finishes
+      $redis.decr("jobs_counter:#{job.arguments.second[:account_id]}")
+
+      # Check if all subjobs are done
+      if $redis.get("jobs_counter:#{job.arguments.second[:account_id]}").to_i == 0
+        account_id = job.arguments.second[:account_id]
+        openai = job.arguments.second[:openai]
+        context = job.arguments.second[:context]
+        industry = job.arguments.second[:industry]
+        sync_stripe = job.arguments.second[:sync_stripe]
+        CreateProductsJob.perform_later(account_id:, openai:, sync_stripe:, context:, industry:)
+      end
+    end
+
+    def perform(dependency, data:, account_id:, openai:, context:, industry:, sync_stripe:)
+      "Seed::Create#{dependency.classify}Service".constantize.call(
+        data:,
+        account_id:,
+        openai:,
+        context:,
+        industry:,
+        sync_stripe:
+      )
+    end
+  end
+end

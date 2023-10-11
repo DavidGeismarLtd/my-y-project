@@ -25,4 +25,8 @@ class ProductsTestimonial < ApplicationRecord
   include Tenantable
   belongs_to :product
   belongs_to :testimonial
+
+  before_save do
+    self.account_id = product.account_id if account_id.nil?
+  end
 end

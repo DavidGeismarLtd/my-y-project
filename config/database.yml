@@ -28,6 +28,10 @@ default: &default
 development:
   <<: *default
   database: <%= ENV.fetch('DB_NAME') { 'ecommmerce_saas_multitenant_development' } %>
+  pool: 15
+
+staging:
+  pool: 10
 
 test:
   <<: *default
