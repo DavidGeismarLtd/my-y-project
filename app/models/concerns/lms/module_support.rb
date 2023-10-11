@@ -9,7 +9,7 @@ module Lms
       include Tenantable
       include LifecycleSupport
       # not necessary
-      # include LmsBaseValidations
+      include LmsBaseValidations
       validates :preview_video_url, format: { without: /\s/ }, allow_blank: true
       # translations
       translates :preview_video_url, :yunoo_title, type: :string

@@ -9,7 +9,8 @@ module Seed
       learner_title_fr_future = Concurrent::Future.execute do
         OpenaiContentGenerationService.call(
           prompt: I18n.t('prompts.testimonial.learner_title', context:, locale: :fr),
-          language: :fr
+          language: :fr,
+          max_character: 49
         )
       end
 
@@ -25,7 +26,8 @@ module Seed
       learner_title_en_future = Concurrent::Future.execute do
         OpenaiContentGenerationService.call(
           prompt: I18n.t('prompts.testimonial.learner_title', context:, locale: :en),
-          language: :en
+          language: :en,
+          max_character: 49
         )
       end
 
