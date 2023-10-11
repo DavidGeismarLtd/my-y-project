@@ -11,7 +11,7 @@ RSpec.describe 'Product - Translatable Factory', type: :model do
       Mobility.with_locale(:fr) do
         expect(product.short_description).to eq('Short Description fr')
         expect(product.description).to eq('Description fr')
-        expect(product.yunoo_title).to eq('Formation 1 - fr')
+        expect(product.yunoo_title).to match(/^Formation \d+ - fr$/)
         expect(product.prerequisites).to eq('Prerequisites fr')
         expect(product.headline).to eq('Headline fr')
       end

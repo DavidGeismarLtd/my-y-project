@@ -81,7 +81,7 @@ RSpec.describe 'Recommended Products Spec', type: :model do
         product.save
         product.recommended_product_ids = new_recommended_products.map(&:id)
         expect(product.save).to be_truthy
-        expect(Product.find(product.id).recommended_products).to eq(new_recommended_products)
+        expect(Product.find(product.id).recommended_products.to_a).to eq(new_recommended_products)
       end
     end
   end
