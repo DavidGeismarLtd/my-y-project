@@ -139,13 +139,13 @@
       learner_title_fr: "Développeur Full-Stack"
       learner_title_en: "Full-Stack Developer"
       image: "https://images.pexels.com/photos/6976943/pexels-photo-6976943.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
-      identifier: fullstack_developer_1
+      identifier: fullstack_developer
     - content_fr: "Marc est un formateur exceptionnel. Ses explications sont claires."
       content_en: "Marc is an exceptional instructor. His explanations are clear."
       learner_title_fr: "Développeur Front-End"
       learner_title_en: "Front-End Developer"
       image: "https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
-      identifier: front_end_developer_2
+      identifier: front_end_developer
   frequently_asked_questions:
     - yunoo_title_fr: "La formation inclut-elle des projets réels?"
       yunoo_title_en: "Does the training include real-world projects?"
@@ -305,13 +305,13 @@
       learner_title_fr: "Ingénieur Logiciel"
       learner_title_en: "Software Engineer"
       image: "https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
-      identifier: software_engineer_2
+      identifier: software_engineer
     - content_fr: "Sophie est une formatrice exceptionnelle. J'ai beaucoup appris."
       content_en: "Sophie is an exceptional instructor. I learned so much."
       learner_title_fr: "Analyste de Données"
       learner_title_en: "Data Analyst"
       image: "https://images.pexels.com/photos/6608313/pexels-photo-6608313.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
-      identifier: data_analyst_2
+      identifier: data_analyst
   frequently_asked_questions:
     - yunoo_title_fr: "La formation inclut-elle des projets réels?"
       yunoo_title_en: "Does the training include real-world projects?"
@@ -389,7 +389,7 @@
   author:
     first_name: "Lucas"
     last_name: "Durand"
-    email: "lucas.durand@email.com"
+    email: "lucas.martin@email.com"
     linkedin_url: "https://www.linkedin.com/in/lucas-durand/"
     twitter_url: "https://twitter.com/lucasdurand"
     headline_fr: "Data Scientist Senior"
@@ -403,13 +403,13 @@
       learner_title_fr: "Ingénieur Logiciel"
       learner_title_en: "Software Engineer"
       image: "https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
-      identifier: data_scientist_3
+      identifier: data_scientist
     - content_fr: "Lucas est un formateur exceptionnel. J'ai beaucoup appris."
       content_en: "Lucas is an exceptional instructor. I learned so much."
       learner_title_fr: "Analyste de Données"
       learner_title_en: "Data Analyst"
       image: "https://images.pexels.com/photos/6608313/pexels-photo-6608313.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
-      identifier: data_analyst_4
+      identifier: data_analyst
   frequently_asked_questions:
     - yunoo_title_fr: "La formation inclut-elle des projets réels?"
       yunoo_title_en: "Does the training include real-world projects?"
@@ -507,7 +507,7 @@
       learner_title_fr: "Data Scientist"
       learner_title_en: "Data Scientist"
       image: "https://images.pexels.com/photos/6976943/pexels-photo-6976943.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
-      identifier: data_scientist_5
+      identifier: data_scientist
   frequently_asked_questions:
     - yunoo_title_fr: "Dois-je avoir des connaissances préalables en IA pour suivre cette formation?"
       yunoo_title_en: "Do I need prior knowledge of AI to take this training?"
@@ -518,7 +518,7 @@
       yunoo_title_en: "Are there regular content updates?"
       content_fr: "Oui, le contenu est régulièrement mis à jour pour refléter les dernières avancées en IA."
       content_en: "Yes, the content is regularly updated to reflect the latest advances in AI."
-      identifier: "content_updates"
+      identifier: "updates"
   arguments:
     - identifier: "advanced_techniques"
       description_fr: "Techniques avancées"
@@ -833,7 +833,7 @@
       learner_title_en: "Front-end Developer"
       learner_title_fr: "Développeur Front-end"
       image: "https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
-      identifier: front_end_developer_9
+      identifier: front_end_developer
   frequently_asked_questions:
     - yunoo_title_fr: "Dois-je avoir des connaissances préalables en design?"
       yunoo_title_en: "Do I need prior design knowledge?"
@@ -1021,7 +1021,7 @@
   author:
     first_name: "Lucas"
     last_name: "Durand"
-    email: "lucas.durand@email.com"
+    email: "lucas.martin@email.com"
     linkedin_url: "https://www.linkedin.com/in/lucas-durand/"
     twitter_url: "https://twitter.com/lucasdurand"
     headline_fr: "Expert en Gestion"
