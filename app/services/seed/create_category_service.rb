@@ -22,6 +22,22 @@ module Seed
         )
       end
 
+      description_fr_future = Concurrent::Future.execute do
+        OpenaiContentGenerationService.call(
+          prompt: I18n.t('prompts.categories.description', context:, locale: :fr),
+          max_character: 100,
+          language: :fr
+        )
+      end
+
+      description_en_future = Concurrent::Future.execute do
+        OpenaiContentGenerationService.call(
+          prompt: I18n.t('prompts.categories.description', context:, locale: :en),
+          max_character: 100,
+          language: :en
+        )
+      end
+
       # Wait for all futures to complete and retrieve their values
       {
         name_fr: name_fr_future.value!,

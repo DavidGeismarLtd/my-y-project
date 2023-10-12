@@ -73,8 +73,8 @@ namespace :accounts do
 
   # bundle exec rake accounts:create_demo_account
   # bundle exec rake accounts:create_demo_account\["paribasuniq1e23939","davidgeismar+demo-moodle-2@yunoo.io","fr","EUR","rise_up","true","true","group.bnpparibas","true","formations dans le domaine bancaire","finance"\]
-  # bundle exec rake accounts:create_demo_account\["reworldmedia","davidgeismar+demo-dormakaba-2@yunoo.io","fr","en","EUR","USD","rise_up","true","true","reworldmedia.com","true","nil","nil"\]
-  task :create_demo_account, %i[subdomain account_owner_email default_language_code extra_language_codes default_currency_code extra_currency_codes lms_type enterprise_features with_stripe_sync company_domain openai context industry] => [:environment] do |_task, args|
+  # bundle exec rake accounts:create_demo_account\["reknow-academy","davidgeismar+demo-dormakaba-2@yunoo.io","fr","en","EUR","USD","rise_up","true","true","nil","logo_url","true",""Automobile moderne, connecté, recyclable, électrique"","automobile"\]
+  task :create_demo_account, %i[subdomain account_owner_email default_language_code extra_language_codes default_currency_code extra_currency_codes lms_type enterprise_features with_stripe_sync company_domain logo_url openai context industry] => [:environment] do |_task, args|
     DemoAccountCreationService.call(
       subdomain: args[:subdomain],
       account_owner_email: args[:account_owner_email],
@@ -84,6 +84,7 @@ namespace :accounts do
       extra_currency_codes: args[:extra_currency_codes].split(' '),
       lms_type: args[:lms_type],
       enterprise_features: args[:enterprise_features] == 'true',
+      logo_url: args[:logo_url] == "nil" ? nil : args[:logo_url],
       company_domain: args[:company_domain] == "nil" ? nil : args[:company_domain],
       with_stripe_sync: args[:with_stripe_sync] == 'true',
       openai: args[:openai] == 'true',
