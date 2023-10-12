@@ -66,7 +66,7 @@ RSpec.describe AccountCreationService do
       end
 
       it 'should create fields for the website' do
-        expect(EditableField.where(account_id: Account.first.id).count).to eq(24)
+        expect(EditableField.where(account_id: Account.first.id).count).to eq(23)
       end
 
       it 'account should have a status of deployed' do
