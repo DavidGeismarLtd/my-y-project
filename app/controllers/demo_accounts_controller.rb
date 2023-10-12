@@ -5,7 +5,9 @@ class DemoAccountsController < ActionController::Base
   # before_action :authenticate
 
   def create
-    if valid_payload?
+    if too_many_accounts?
+      render json: { error: 'Too many demo accounts created. Please try again later.' }, status: :too_many_requests
+    elsif valid_payload?
       answers = extract_answers_from_payload
       answers.merge!(default_currency_code: 'EUR', enterprise_features: true, with_stripe_account: true,
                      with_lms_sync: true, openai: with_openai?(answers))
@@ -17,6 +19,12 @@ class DemoAccountsController < ActionController::Base
   end
 
   private
+
+  def too_many_accounts?
+    # Assuming you have a created_at column in your DemoAccount model
+    recent_accounts_count = Account.where('created_at > ?', 20.hours.ago).count
+    recent_accounts_count > 20
+  end
 
   def with_openai?(answers)
     (answers[:context].present? && answers[:industry].present?) || answers[:with_clearbit_company_domain].present?
