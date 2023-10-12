@@ -15,7 +15,7 @@ module Seed
     def call
       $redis.set("jobs_counter:#{account_id}", total_unique_dependencies)
       DEPENDENCIES.each do |dependency|
-        send("#{dependency}_data").each do |data_item|
+        fetch_data_from_yaml(dependency).each do |data_item|
           CreateDependencyJob.perform_later(
             dependency.to_s.singularize,
             data: data_item,
@@ -30,40 +30,12 @@ module Seed
     end
 
     def total_unique_dependencies
-      @total_unique_dependencies ||= DEPENDENCIES.sum { |dependency| send("#{dependency}_data").count }
+      @total_unique_dependencies ||= DEPENDENCIES.sum { |dependency| fetch_data_from_yaml(dependency).count }
     end
 
     def fetch_data_from_yaml(key)
-      file = Rails.root.join('app', 'demo_data', 'base_products.yml')
-      data = YAML.load_file(file)
-      items = []
-
-      data.each do |item|
-        next unless item[key]
-
-        items.concat(Array(item[key]))
-      end
-
-      items.uniq { |item| item['identifier'] }
-    end
-
-    DEPENDENCIES.each do |dependency|
-      define_method "#{dependency}_data" do
-        fetch_data_from_yaml(dependency.to_s)
-      end
-    end
-
-    # Special case for authors since the unique key is 'email' and not 'identifier'
-    def authors_data
-      file = Rails.root.join('app', 'demo_data', 'base_products.yml')
-      data = YAML.load_file(file)
-      authors = []
-
-      data.each do |item|
-        authors << item['author'] if item['author']
-      end
-
-      authors.uniq { |author| author['email'] }
+      file = Rails.root.join('app', 'demo_data', "#{key}.yml")
+      YAML.load_file(file)
     end
   end
 end

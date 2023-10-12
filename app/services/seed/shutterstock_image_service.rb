@@ -12,8 +12,13 @@ module Seed
       # Select a random element from the data array
       random_image = result['data'].sample
 
-      random_image['assets']['preview_1500']['url']
-      # {ai_search: true, ai_industry: 'e-learning', ai_objective: 'conversions', aspect_ratio:}
+      if random_image.try(:[], 'assets').try(:[], 'preview_1500').try(:[], 'url')
+        random_image['assets']['preview_1500']['url']
+      else
+        ::Seed::OpenaiImageGenerationService.call(
+          prompt: "Generate an image representing #{topic}"
+        )
+      end
     end
   end
 end

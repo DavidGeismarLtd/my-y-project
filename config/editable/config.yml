@@ -1,192 +1,244 @@
 pages:
   authors:
-    description: La page d'index de tous les auteurs
-    meta_description: ''
-    seo_title: ''
-    og_title: ''
-    og_description: ''
+    description_fr: La page d'index de tous les auteurs
+    description_en: The index page of all authors
+    meta_description_fr: Découvrez tous nos auteurs talentueux
+    meta_description_en: Discover all our talented authors
+    seo_title_fr: Nos Auteurs
+    seo_title_en: Our Authors
+    og_title_fr: Liste des Auteurs
+    og_title_en: List of Authors
+    og_description_fr: Rencontrez tous nos auteurs exceptionnels
+    og_description_en: Meet all our exceptional authors
     fields:
       title: 
         kind: text
-        value: Nos formateurs
+        value_fr: Nos formateurs
+        value_en: Our trainers
+        description_fr: Un titre à afficher sur la page "nos formateurs". Assurez-vous qu'il soit accrocheur et pertinent.
+        description_en: A title to be displayed on the "our trainers" page. Ensure it's catchy and relevant.
+        max_characters: 30
       subtitle: 
         kind: text
-        value: Les meilleurs, toutes catégories confondues.
+        value_fr: Les meilleurs, toutes catégories confondues.
+        value_en: The best, across all categories.
+        description_fr: Un sous-titre à afficher sur la page "nos formateurs". Il devrait compléter le titre et offrir un contexte supplémentaire.
+        description_en: A subtitle to be displayed on the "our trainers" page. It should complement the title and provide additional context.
+        max_characters: 100
   select_account:
-    description: Page de selection d'un type de compte
-    meta_description: Selectionner le type de compte que vous souhaitez créer
-    seo_title: Page Sélectionner un compte
-    og_title: Page Sélectionner un compte
+    description_fr: Page de sélection d'un type de compte
+    description_en: Page for selecting an account type
+    meta_description_fr: Choisissez le type de compte qui vous convient
+    meta_description_en: Choose the account type that fits you best
+    seo_title_fr: Sélection de Compte
+    seo_title_en: Account Selection
+    og_title_fr: Choix de Compte
+    og_title_en: Account Choice
+    og_description_fr: Sélectionnez entre un compte individuel ou d'entreprise
+    og_description_en: Choose between an individual or a business account
     fields:
       individual_account_description:
         kind: text
-        value: Le compte individuel vous permet de consulter le catalogue et d'acheter des formations pour vous former vous-même.
+        value_fr: Le compte individuel vous permet de consulter le catalogue et d'acheter des formations pour vous former vous-même.
+        value_en: The individual account allows you to browse the catalog and purchase courses for your own training.
+        description_fr: Une description du compte individuel, expliquant ses avantages et son utilité.
+        description_en: A description of the individual account, explaining its benefits and purpose.
+        max_characters: 100
       team_account_description:
         kind: text
-        value: <strong>Pourquoi créer un compte entreprise ?</strong> En tant que responsable d'équipe, un compte entreprise permet d'acheter plusieurs formations et d'attribuer chaque formation aux collaborateurs concernés. <strong>Comment inscrire votre équipe ?</strong> Toutes les formations achetées sont listées sur votre compte. Une fois que vous aurez renseigné les informations concernant les membres de votre équipe (nom, prénom, e-mail), ceux-ci recevront alors un e-mail pour pouvoir suivre les formations que vous leur avez attribuées.
+        value_fr: <strong>Pourquoi créer un compte entreprise ?</strong> ...
+        value_en: <strong>Why create a business account?</strong> ...
+        description_fr: Une description détaillée du compte entreprise, y compris ses avantages et comment il fonctionne.
+        description_en: A detailed description of the business account, including its benefits and how it operates.
+        max_characters: 100
   all:
-    description: present on all page
-    meta_description: ''
-    seo_title: ''
-    og_title: ''
-    og_description: ''
+    description_fr: Informations présentes sur toutes les pages
+    description_en: Information present on all pages
+    meta_description_fr: Informations générales présentes sur chaque page
+    meta_description_en: General information present on every page
+    seo_title_fr: Informations Générales
+    seo_title_en: General Information
+    og_title_fr: Informations du Site
+    og_title_en: Site Information
+    og_description_fr: Informations et détails présents sur toutes les pages
+    og_description_en: Information and details present on all pages
     fields:
       footer_catch_phrase:
         kind: text
-        value: Solutions e-learning pour accompagner votre développement professionnel
+        value_fr: Solutions e-learning pour accompagner votre développement professionnel
+        value_en: E-learning solutions to support your professional development
+        description_fr: Une phrase à afficher dans le pied de page de toutes les pages. Elle devrait être mémorable et alignée sur le thème du site web.
+        description_en: A phrase to be displayed on the footer of all pages. It should be memorable and align with the website's theme.
+        max_characters: 100
   catalogue:
-    description: La page d'index de toutes vos formations
-    meta_description: Le catalogue de toutes nos formations
-    seo_title: Page Catalogue
-    og_title: Page Catalogue
-    og_description: Le catalogue de toutes nos formations
+    description_fr: La page d'index de toutes nos formations
+    description_en: The index page of all our courses
+    meta_description_fr: Parcourez notre catalogue complet de formations
+    meta_description_en: Browse our complete course catalog
+    seo_title_fr: Catalogue de Formations
+    seo_title_en: Course Catalog
+    og_title_fr: Nos Formations
+    og_title_en: Our Courses
+    og_description_fr: Découvrez toutes les formations que nous proposons
+    og_description_en: Discover all the courses we offer
     fields:
       title:
         kind: text
-        value: Nos Formations
+        value_fr: Nos Formations
+        value_en: Our Courses
+        description_fr: Un titre à afficher sur la page du catalogue. Il devrait être concis et indicatif du contenu de la page.
+        description_en: A title to be displayed on the catalogue page. It should be concise and indicative of the page's content.
+        max_characters: 50
       subtitle:
         kind: text
-        value: Les meilleures, toutes catégories confondues.
-      description:
-        kind: text
-        value: Les meilleures, toutes catégories confondues.
+        value_fr: Les meilleures, toutes catégories confondues.
+        value_en: The best, across all categories.
+        description_fr: Un sous-titre à afficher sur la page du catalogue. Il devrait compléter le titre et offrir un contexte supplémentaire.
+        description_en: A subtitle to be displayed on the catalogue page. It should complement the title and provide additional context.
+        max_characters: 100
   thank_you:
-    description: La page de remerciement après l'achat d'une formation
-    meta_description: Merci d'avoir acheter une formation chez nous.
-    seo_title: Merci
-    og_title: Merci
-    og_description: Merci d'avoir acheter une formation chez nous.
+    description_fr: La page de remerciement après l'achat d'une formation
+    description_en: The thank you page after purchasing a course
+    meta_description_fr: Merci d'avoir choisi nos formations
+    meta_description_en: Thank you for choosing our courses
+    seo_title_fr: Merci pour votre achat
+    seo_title_en: Thank you for your purchase
+    og_title_fr: Remerciement
+    og_title_en: Thank You
+    og_description_fr: Nous apprécions votre confiance en nos formations
+    og_description_en: We appreciate your trust in our courses
     fields:
       thank_you_title:
         kind: text
-        value: Merci
+        value_fr: Merci
+        value_en: Thank You
+        description_fr: Un titre à afficher sur la page de remerciement après un achat. Il devrait transmettre gratitude et appréciation.
+        description_en: A title to be displayed on the thank you page after a purchase. It should convey gratitude and appreciation.
+        max_characters: 30
       thank_you_subtitle:
         kind: text
-        value: Votre paiement a bien été pris en compte, vous allez pouvoir accéder à votre formation.
-      thank_you_block_title_1:
-        kind: text
-        value: Comment acceder à votre formation ?
-      thank_block_description_1:
-        kind: text
-        value: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras ex felis, sollicitudin hendrerit elit a, scelerisque fringilla odio. Nunc dapibus viverra libero, efficitur malesuada felis gravida et. Nunc ut metus nec leo venenatis fringilla.
-      thank_you_block_title_2:
-        kind: text
-        value: Support et autres informations utiles
-      thank_you_block_description_2:
-        kind: text
-        value: Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+        value_fr: Votre paiement a bien été pris en compte, vous allez pouvoir accéder à votre formation.
+        value_en: Your payment has been successfully processed, you can now access your course.
+        description_fr: Un sous-titre à afficher sur la page de remerciement après un achat. Il devrait fournir des informations supplémentaires ou les prochaines étapes pour l'utilisateur.
+        description_en: A subtitle to be displayed on the thank you page after a purchase. It should provide additional information or next steps for the user.
+        max_characters: 100
   terms:
-    description: Conditions Générales
-    meta_description: Nos conditions générales
-    seo_title: Conditions Générales
-    og_title: Conditions Générales
-    og_description: Nos conditions générales
+    description_fr: Conditions Générales
+    description_en: General Terms
+    meta_description_fr: Nos conditions générales d'utilisation
+    meta_description_en: Our terms of use
+    seo_title_fr: Conditions Générales d'Utilisation
+    seo_title_en: Terms of Use
+    og_title_fr: Conditions Générales
+    og_title_en: General Terms
+    og_description_fr: Les termes et conditions de notre service
+    og_description_en: The terms and conditions of our service
     fields:
       title:
         kind: text
-        value: Conditions Générales
+        value_fr: Conditions Générales
+        value_en: General Terms
+        description_fr: Un titre pour la page des conditions générales. Il devrait être clair et indicatif du contenu de la page.
+        description_en: A title for the general terms page. It should be clear and indicative of the page's content.
       body:
         kind: text
-        value: Lorem Ipsum
+        value_fr: Lorem Ipsum
+        value_en: Lorem Ipsum
+        description_fr: Le contenu principal des conditions générales. Il devrait fournir un aperçu complet des termes et conditions du service.
+        description_en: The main content of the general terms. It should provide a comprehensive overview of the terms and conditions of the service.
   privacy_policy:
-    description: Politique des données
-    meta_description: Politique des données
-    seo_title: Politique des données
-    og_title: Politique des données
-    og_description: Politique des données
+    description_fr: Politique de Confidentialité
+    description_en: Privacy Policy
+    meta_description_fr: Comment nous traitons et protégeons vos données
+    meta_description_en: How we handle and protect your data
+    seo_title_fr: Politique de Confidentialité
+    seo_title_en: Privacy Policy
+    og_title_fr: Confidentialité
+    og_title_en: Privacy
+    og_description_fr: Notre engagement envers la protection de vos données
+    og_description_en: Our commitment to protecting your data
     fields:
       title:
         kind: text
-        value: Privacy Policy for REPLACE WITH YOUR COMPANY NAME
+        value_fr: Politique de Confidentialité
+        value_en: Privacy Policy
+        description_fr: Un titre pour la page de politique de confidentialité. Il devrait être clair et indicatif du contenu de la page.
+        description_en: A title for the privacy policy page. It should be clear and indicative of the page's content.
       body:
         kind: text
-        value: |
-          <p>At REPLACE WITH YOUR COMPANY NAME, accessible from app.REPLACE WITH YOUR COMPANY NAME.io, one of our main priorities is the privacy of our visitors. This Privacy Policy document contains types of information that is collected and recorded by REPLACE WITH YOUR COMPANY NAME and how we use it.</p>
-                  <p>If you have additional questions or require more information about our Privacy Policy, do not hesitate to contact us.</p>
-                  <p>This Privacy Policy applies only to our online activities and is valid for visitors to our website with regards to the information that they shared and/or collect in REPLACE WITH YOUR COMPANY NAME. This policy is not applicable to any information collected offline or via channels other than this website.</p>
-                  <h2>Consent</h2>
-                  <p>By using our website, you hereby consent to our Privacy Policy and agree to its terms.</p>
-                  <h2>Information we collect</h2>
-                  <p>The personal information that you are asked to provide, and the reasons why you are asked to provide it, will be made clear to you at the point we ask you to provide your personal information.</p>
-                  <p>If you contact us directly, we may receive additional information about you such as your name, email address, phone number, the contents of the message and/or attachments you may send us, and any other information you may choose to provide.</p>
-                  <p>When you register for an Account, we may ask for your contact information, including items such as name, company name, address, email address, and telephone number.</p>
-                  <h2>How we use your information</h2>
-                  <p>We use the information we collect in various ways, including to:</p>
-                  <ul>
-                  <li>Provide, operate, and maintain our website</li>
-                  <li>Improve, personalize, and expand our website</li>
-                  <li>Understand and analyze how you use our website</li>
-                  <li>Develop new products, services, features, and functionality</li>
-                  <li>Communicate with you, either directly or through one of our partners, including for customer service, to provide you with updates and other information relating to the website, and for marketing and promotional purposes</li>
-                  <li>Send you emails</li>
-                  <li>Find and prevent fraud</li>
-                  </ul>
-                  <h2>Log Files</h2>
-                  <p>REPLACE WITH YOUR COMPANY NAME follows a standard procedure of using log files. These files log visitors when they visit websites. All hosting companies do this and a part of hosting services' analytics. The information collected by log files include internet protocol (IP) addresses, browser type, Internet Service Provider (ISP), date and time stamp, referring/exit pages, and possibly the number of clicks. These are not linked to any information that is personally identifiable. The purpose of the information is for analyzing trends, administering the site, tracking users' movement on the website, and gathering demographic information.</p>
-                  <h2>Cookies and Web Beacons</h2>
-                  <p>Like any other website, REPLACE WITH YOUR COMPANY NAME uses 'cookies'. These cookies are used to store information including visitors' preferences, and the pages on the website that the visitor accessed or visited. The information is used to optimize the users' experience by customizing our web page content based on visitors' browser type and/or other information.</p>
-                  <p>For more general information on cookies, please read <a href="https://www.generateprivacypolicy.com/#cookies">"Cookies" article</a>.</p>
-                  <h2>Advertising Partners Privacy Policies</h2>
-                  <P>You may consult this list to find the Privacy Policy for each of the advertising partners of REPLACE WITH YOUR COMPANY NAME.</p>
-                  <p>Third-party ad servers or ad networks uses technologies like cookies, JavaScript, or Web Beacons that are used in their respective advertisements and links that appear on REPLACE WITH YOUR COMPANY NAME, which are sent directly to users' browser. They automatically receive your IP address when this occurs. These technologies are used to measure the effectiveness of their advertising campaigns and/or to personalize the advertising content that you see on websites that you visit.</p>
-                  <p>Note that REPLACE WITH YOUR COMPANY NAME has no access to or control over these cookies that are used by third-party advertisers.</p>
-                  <h2>Third Party Privacy Policies</h2>
-                  <p>REPLACE WITH YOUR COMPANY NAME's Privacy Policy does not apply to other advertisers or websites. Thus, we are advising you to consult the respective Privacy Policies of these third-party ad servers for more detailed information. It may include their practices and instructions about how to opt-out of certain options. </p>
-                  <p>You can choose to disable cookies through your individual browser options. To know more detailed information about cookie management with specific web browsers, it can be found at the browsers' respective websites.</p>
-                  <h2>CCPA Privacy Rights (Do Not Sell My Personal Information)</h2>
-                  <p>Under the CCPA, among other rights, California consumers have the right to:</p>
-                  <p>Request that a business that collects a consumer's personal data disclose the categories and specific pieces of personal data that a business has collected about consumers.</p>
-                  <p>Request that a business delete any personal data about the consumer that a business has collected.</p>
-                  <p>Request that a business that sells a consumer's personal data, not sell the consumer's personal data.</p>
-                  <p>If you make a request, we have one month to respond to you. If you would like to exercise any of these rights, please contact us.</p>
-                  <h2>GDPR Data Protection Rights</h2>
-                  <p>We would like to make sure you are fully aware of all of your data protection rights. Every user is entitled to the following:</p>
-                  <p>The right to access – You have the right to request copies of your personal data. We may charge you a small fee for this service.</p>
-                  <p>The right to rectification – You have the right to request that we correct any information you believe is inaccurate. You also have the right to request that we complete the information you believe is incomplete.</p>
-                  <p>The right to erasure – You have the right to request that we erase your personal data, under certain conditions.</p>
-                  <p>The right to restrict processing – You have the right to request that we restrict the processing of your personal data, under certain conditions.</p>
-                  <p>The right to object to processing – You have the right to object to our processing of your personal data, under certain conditions.</p>
-                  <p>The right to data portability – You have the right to request that we transfer the data that we have collected to another organization, or directly to you, under certain conditions.</p>
-                  <p>If you make a request, we have one month to respond to you. If you would like to exercise any of these rights, please contact us.</p>
-                  <h2>Children's Information</h2>
-                  <p>Another part of our priority is adding protection for children while using the internet. We encourage parents and guardians to observe, participate in, and/or monitor and guide their online activity.</p>
-                  <p>REPLACE WITH YOUR COMPANY NAME does not knowingly collect any Personal Identifiable Information from children under the age of 13. If you think that your child provided this kind of information on our website, we strongly encourage you to contact us immediately and we will do our best efforts to promptly remove such information from our records.</p>'
+        value_fr: Lorem Ipsum
+        value_en: Lorem Ipsum
+        description_fr: Le contenu principal de la politique de confidentialité. Il devrait fournir un aperçu complet de la manière dont les données des utilisateurs sont traitées et protégées.
+        description_en: The main content of the privacy policy. It should provide a comprehensive overview of how user data is handled and protected.
   contact:
-    description: Contact page
-    meta_description: Page contact
-    seo_title: Page contact
-    og_title: Page contact
-    og_description: Page contact
+    description_fr: Page de contact
+    description_en: Contact Page
+    meta_description_fr: Contactez-nous pour toute question ou feedback
+    meta_description_en: Contact us for any inquiries or feedback
+    seo_title_fr: Contactez-nous
+    seo_title_en: Contact Us
+    og_title_fr: Page de Contact
+    og_title_en: Contact Page
+    og_description_fr: N'hésitez pas à nous contacter pour toute information
+    og_description_en: Feel free to reach out to us for any information
     fields:
       page_title_1:
         kind: text
-        value: Contactez-nous
+        value_fr: Contactez-nous
+        value_en: Contact Us
+        description_fr: Un titre pour la section principale de la page de contact. Il devrait être invitant et clair.
+        description_en: A title for the main section of the contact page. It should be inviting and clear.
       page_title_2:
         kind: text
-        value: Send message
+        value_fr: Envoyer un message
+        value_en: Send Message
+        description_fr: Un titre pour la section d'envoi de message. Il devrait être orienté vers l'action et clair.
+        description_en: A title for the message sending section of the contact page. It should be action-oriented and clear.
       page_description_1:
         kind: text
-        value: Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+        value_fr: Si vous avez des questions ou des préoccupations, n'hésitez pas à nous contacter. Nous sommes là pour vous aider.
+        value_en: If you have any questions or concerns, please don't hesitate to contact us. We're here to help.
+        description_fr: Une description ou introduction pour la page de contact. Elle devrait établir le contexte et guider l'utilisateur sur la manière de nous contacter.
+        description_en: A description or introduction for the contact page. It should set the context and guide the user on how to reach out.
   maintenance:
-    description: Maintenance page
-    meta_description: Maintence contact
-    seo_title: Maintence contact
-    og_title: Maintence contact
-    og_description: Maintence contact
+    description_fr: Page de maintenance
+    description_en: Maintenance Page
+    meta_description_fr: Notre site est actuellement en maintenance
+    meta_description_en: Our site is currently under maintenance
+    seo_title_fr: En Maintenance
+    seo_title_en: Under Maintenance
+    og_title_fr: Maintenance en Cours
+    og_title_en: Maintenance Ongoing
+    og_description_fr: Nous travaillons à améliorer notre site pour vous
+    og_description_en: We are working to improve our site for you
     fields:
       description:
         kind: text
-        value: We are under maintenance, please come back later
+        value_fr: Nous sommes actuellement en maintenance. Merci de votre patience.
+        value_en: We are currently under maintenance. Thank you for your patience.
+        description_fr: Une description pour informer les utilisateurs que le site est en maintenance. Elle devrait être claire et, si possible, fournir un temps de retour estimé.
+        description_en: A description to inform users that the site is under maintenance. It should be clear and provide an estimated return time if possible.
       title:
         kind: text
-        value: We are under maintenance, please come back later
+        value_fr: Maintenance en Cours
+        value_en: Maintenance Ongoing
+        description_fr: Un titre pour la page de maintenance. Il devrait être clair et informer immédiatement l'utilisateur de l'état du site.
+        description_en: A title for the maintenance page. It should be clear and immediately inform the user of the site's status.
   organization_new:
-      description: Organization page
-      meta_description: Page creation organization
-      seo_title: Page creation organization
-      og_title: Page creation organization
-      og_description: Page creation organization
-      fields:
-        description:
-          kind: text
-          value: Pourquoi créer un compte entreprise ? En tant que responsable d'équipe, un compte entreprise permet d'acheter plusieurs formations et d'attribuer chaque formation aux collaborateurs concernés. Comment inscrire votre équipe ? Toutes les formations achetées sont listées sur votre compte. Une fois que vous aurez renseigné les informations concernant les membres de votre équipe (nom, prénom, e-mail), ceux-ci recevront alors un e-mail pour pouvoir suivre les formations que vous leur avez attribuées.
+    description_fr: Page de l'organisation
+    description_en: Organization Page
+    meta_description_fr: Créez et gérez votre organisation
+    meta_description_en: Create and manage your organization
+    seo_title_fr: Création d'Organisation
+    seo_title_en: Organization Creation
+    og_title_fr: Nouvelle Organisation
+    og_title_en: New Organization
+    og_description_fr: Étape par étape pour créer votre organisation
+    og_description_en: Step by step to create your organization
+    fields:
+      description:
+        kind: text
+        value_fr: Découvrez les avantages de créer une organisation et gérez efficacement vos équipes.
+        value_en: Discover the benefits of creating an organization and manage your teams effectively.
+        description_fr: Une description pour guider les utilisateurs sur la création d'un compte d'entreprise. Elle devrait fournir les avantages et les étapes impliquées.
+        description_en: A description to guide users on creating a business account. It should provide benefits and steps involved.

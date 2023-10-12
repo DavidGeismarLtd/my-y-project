@@ -9,7 +9,7 @@ module Seed
       yunoo_name_fr_future = Concurrent::Future.execute do
         OpenaiContentGenerationService.call(
           prompt: I18n.t('prompts.skills.yunoo_name', context:, locale: :fr),
-          max_character: 39,
+          max_character: 25,
           language: :fr
         )
       end
@@ -18,7 +18,7 @@ module Seed
       yunoo_name_en_future = Concurrent::Future.execute do
         OpenaiContentGenerationService.call(
           prompt: I18n.t('prompts.skills.yunoo_name', context:, locale: :en),
-          max_character: 39,
+          max_character: 20,
           language: :en
         )
       end

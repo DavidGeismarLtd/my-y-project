@@ -1,5 +1,7 @@
 fr:
   prompts:
+    pages:
+      field: "Dans le contexte d'un site e-commerce vendant des formations/cours en ligne, dans l'industrie %{industry}, veuillez générer les éléments suivants : %{field_description}"
     openai:
       language: Répondez-moi en français.
       max_character: Votre réponse ne doit pas dépasser %{max_character} caractères.

@@ -1,5 +1,4 @@
 %w[
-  account
   billing_detail
 ].each do |resource|
   require Rails.root.join('spec', 'factories', "#{resource}.rb")
@@ -8,8 +7,9 @@ end
 # bundle exec rake accounts:create_account\["demo-sub","davidgeismar+demo-sub@yunoo.io","fr","EUR","three_sixty_learning","true"\]
 # Don't forget to add   config.hosts << "demo-suba.lvh.me" to development.rb
 # bundle exec rake accounts:create_demo_account\["demo-moodle","davidgeismar+demo-moodle-2@yunoo.io","fr","EUR","moodle","true"\]
+# bundle exec rake accounts:create_demo_account\["dormakaba123","davidgeismar+demo-dormakaba-2@yunoo.io","fr","EUR","rise_up","true","dormakaba.com","true","nil","nil"\]
 class DemoAccountCreationService < AccountCreationService
-  attr_accessor :with_lms_sync, :with_clearbit_company_domain, :logo_url, :openai, :context, :industry,
+  attr_accessor :with_lms_sync, :company_domain, :logo_url, :openai, :context, :industry,
                 :with_stripe_sync
 
   include Rails.application.routes.url_helpers
@@ -17,14 +17,13 @@ class DemoAccountCreationService < AccountCreationService
     subdomain:,
     account_owner_email:,
     default_language_code:,
-    default_currency_code:,
-    lms_type:,
-    enterprise_features:,
+    default_currency_code:, lms_type:, enterprise_features:, extra_language_codes: [],
+    extra_currency_codes: [],
     logo_url: nil,
     with_stripe_account: true,
     with_stripe_sync: true,
     with_lms_sync: true,
-    with_clearbit_company_domain: nil,
+    company_domain: nil,
     context: nil,
     openai: false,
     industry: nil
@@ -33,13 +32,15 @@ class DemoAccountCreationService < AccountCreationService
       subdomain:,
       account_owner_email:,
       default_language_code:,
+      extra_language_codes:,
       default_currency_code:,
+      extra_currency_codes:,
       lms_type:,
       enterprise_features:,
       with_stripe_account: true,
     ) # this will pass param1 and param2 to the superclass's initializer
     self.with_lms_sync = with_lms_sync # here we set the extra parameter in the ChildClass
-    self.with_clearbit_company_domain = with_clearbit_company_domain
+    self.company_domain = company_domain
     self.with_stripe_sync = with_stripe_sync
     self.logo_url = logo_url
     self.openai = openai
@@ -98,13 +99,40 @@ class DemoAccountCreationService < AccountCreationService
       account: @account,
       is_default: true
     )
+    create_extra_currencies
+    create_extra_languages
     @account.create_app_style
-    customize_styles if with_clearbit_company_domain || logo_url
+    customize_styles if company_domain || logo_url
     @account.create_shop!
-    @account.create_page_and_fields
     @account.update(status: 'deployed')
     # insert into_file
     insert_host(subdomain) if Rails.env.development?
+  end
+
+  def create_extra_languages
+    extra_language_codes.each do |language_code|
+      AccountsLanguage.create(
+        language: Language.find_by(code: language_code),
+        account: @account
+      )
+    end
+  end
+
+  def create_extra_currencies
+    extra_currency_codes.each do |currency_code|
+      AccountsCurrency.create(
+        currency: Currency.find_by(code: currency_code),
+        account: @account
+      )
+    end
+  end
+
+  def create_pages_and_fields
+    Seed::CreatePagesAndFieldsJob.perform_later(
+      account_id: @account.id,
+      with_open_ai: openai,
+      industry: final_industry
+    )
   end
 
   def stripe_account_id
@@ -118,10 +146,15 @@ class DemoAccountCreationService < AccountCreationService
   # end
 
   def seed_account
+    create_pages_and_fields
     create_billing_detail
     create_manager
     sync_with_lms if with_lms_sync
     create_published_products if with_lms_sync
+  end
+
+  def create_lms_objects
+    "Seed::#{lms_type.camelize}::CreateLmsObjectsService".constantize.call(@account)
   end
 
   def create_manager
@@ -147,19 +180,22 @@ class DemoAccountCreationService < AccountCreationService
 
   def style_config
     ::Seed::BrandDesignConfigService.call(
-      domain: with_clearbit_company_domain,
+      domain: company_domain,
       logo_url:
     )
   end
 
-  def context_from_clearbit_domain
-    nil
+  def context_from_clearbit
+    @clearbit_context ||= clearbit_company_informations['description']
+  end
+
+  def clearbit_company_informations
+    @clearbit_company_informations ||= Clearbit::Company.find(domain: company_domain)
   end
 
   def attach_logos
     start_time = Time.now
     app_style = @account.app_style
-    final_logo_url = with_clearbit_company_domain ? Clearbit::Company.find(domain: with_clearbit_company_domain)['logo'] : logo_url
     app_style.app_logo.attach(io: URI.open(final_logo_url), filename: 'logo.png')
     app_style.app_logo_footer.attach(io: URI.open(final_logo_url), filename: 'logo_footer.png')
     app_style.app_favicon.attach(io: URI.open(final_logo_url), filename: 'favicon.png')
@@ -168,11 +204,41 @@ class DemoAccountCreationService < AccountCreationService
     Rails.logger.info "-----------------------Time taken to attach logos : #{elapsed_time.round(4)} seconds--------------------------------------------------"
   end
 
+  def final_context
+    @final_context ||= if context
+                         context
+                       elsif company_domain
+                         context_from_clearbit
+                       end
+  end
+
+  def final_industry
+    @final_industry ||= if industry
+                          industry
+                        elsif company_domain
+                          industry_from_clearbit
+                        end
+  end
+
+  def industry_from_clearbit
+    @industry_from_clearbit ||= if clearbit_company_informations['category']['subIndustry']
+                                  clearbit_company_informations['category']['subIndustry']
+                                elsif clearbit_company_informations['category']['industry']
+                                  clearbit_company_informations['category']['industry']
+                                elsif clearbit_company_informations['category']['industryGroup']
+                                  clearbit_company_informations['category']['industryGroup']
+                                elsif clearbit_company_informations['category']['sector']
+                                  clearbit_company_informations['category']['sector']
+                                end
+  end
+
+  def final_logo_url
+    @final_logo_url ||= company_domain ? clearbit_company_informations['logo'] : logo_url
+  end
+
   def create_billing_detail
-    FactoryBot.create(
-      :billing_detail,
-      account: @account,
-      send_invoice_after_checkout: true
+    @account.create_billing_detail(
+      send_invoice_after_checkout: false
     )
   end
 
@@ -181,17 +247,9 @@ class DemoAccountCreationService < AccountCreationService
       account_id: @account.id,
       openai:,
       context: final_context,
-      industry:,
+      industry: final_industry,
       sync_stripe: with_stripe_sync
     )
-  end
-
-  def final_context
-    @final_context ||= if context
-                         context
-                       elsif with_clearbit_company_domain
-                         context_from_clearbit_domain
-                       end
   end
 
   def sync_with_lms

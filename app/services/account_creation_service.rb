@@ -8,6 +8,8 @@ class AccountCreationService < ApplicationService
     :lms_type,
     :enterprise_features,
     :default_currency_code,
+    :extra_currency_codes,
+    :extra_language_codes,
     :with_stripe_account
   )
 
@@ -17,15 +19,17 @@ class AccountCreationService < ApplicationService
     account_owner_email:,
     default_language_code:,
     default_currency_code:,
-    lms_type:,
-    enterprise_features:,
+    lms_type:, enterprise_features:, extra_language_codes: [],
+    extra_currency_codes: [],
     with_stripe_account: true
   )
     self.with_stripe_account = with_stripe_account
     self.subdomain = subdomain
     self.account_owner_email = account_owner_email
     self.default_language_code = default_language_code
+    self.extra_language_codes = extra_language_codes
     self.default_currency_code = default_currency_code
+    self.extra_currency_codes = extra_currency_codes
     self.lms_type = lms_type
     self.enterprise_features = enterprise_features
   end
@@ -66,7 +70,8 @@ class AccountCreationService < ApplicationService
     @account.update!(account_owner_id: account_owner.id)
     @account.create_global_config!(
       stripe_account:,
-      stripe_account_link: with_stripe_account ? stripe_account_link : nil
+      stripe_account_link: with_stripe_account ? stripe_account_link : nil,
+      stripe_invoicing: with_stripe_account ? true : false
     )
     AccountsCurrency.create(
       currency: Currency.find_by(code: default_currency_code),
@@ -78,6 +83,8 @@ class AccountCreationService < ApplicationService
       account: @account,
       is_default: true
     )
+    create_extra_currencies
+    create_extra_languages
     create_stripe_billing_portal_configuration if with_stripe_account
     @account.create_app_style!
     @account.create_billing_detail!
@@ -85,6 +92,24 @@ class AccountCreationService < ApplicationService
     @account.create_page_and_fields
     @account.account_owner.invite!
     @account.update(status: 'deployed')
+  end
+
+  def create_extra_languages
+    extra_language_codes.each do |language_code|
+      AccountsLanguage.create(
+        language: Language.find_by(code: language_code),
+        account: @account
+      )
+    end
+  end
+
+  def create_extra_currencies
+    extra_currency_codes.each do |currency_code|
+      AccountsCurrency.create(
+        currency: Currency.find_by(code: currency_code),
+        account: @account
+      )
+    end
   end
 
   def create_stripe_billing_portal_configuration

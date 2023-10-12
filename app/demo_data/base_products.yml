@@ -26,61 +26,20 @@
     en: true
     fr: true
   categories:
-    - name_fr: "Design Web"
-      name_en: "Web Design"
-      description_fr: "Créez des expériences web magnifiques"
-      description_en: "Crafting beautiful web experiences"
-      image: https://images.pexels.com/photos/392018/pexels-photo-392018.jpeg?auto=compress&cs=tinysrgb&w=1600
-      identifier: "web_design"
+    - identifier: "web_design"
   skills:
-    - yunoo_name_fr: "CSS3"
-      yunoo_name_en: "CSS3"
-      identifier: "css3"
-    - yunoo_name_fr: "Animations"
-      yunoo_name_en: "Animations"
-      identifier: "animations"
+    - identifier: "web_development"
   author:
-    first_name: "Sophie"
-    last_name: "Leroux"
     email: "sophie.leroux@email.com"
-    linkedin_url: "https://www.linkedin.com/in/sophie-leroux/"
-    twitter_url: "https://twitter.com/sophieleroux"
-    headline_fr: "Designer Web Expert"
-    headline_en: "Expert Web Designer"
-    bio_fr: "Sophie est une designer passionnée avec une expertise en CSS avancé."
-    bio_en: "Sophie is a passionate designer with expertise in advanced CSS."
-    image: https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2
   testimonials:
-    - content_fr: "Formation excellente! J'ai perfectionné mes compétences en CSS."
-      content_en: "Excellent training! I honed my CSS skills."
-      learner_title_fr: "Designer UI"
-      learner_title_en: "UI Designer"
-      image: https://images.pexels.com/photos/6608313/pexels-photo-6608313.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2
-      identifier: "ui_designer"
-    - content_fr: "Sophie est une formatrice incroyable."
-      content_en: "Sophie is an amazing instructor."
-      learner_title_fr: "Développeur FE"
-      learner_title_en: "Front-End Developer"
-      image: https://images.pexels.com/photos/6976943/pexels-photo-6976943.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2
-      identifier: "front_end_developer"
+    - identifier: "ui_designer"
+    - identifier: "front_end_developer"
   frequently_asked_questions:
-    - yunoo_title_fr: "La formation inclut-elle des projets réels?"
-      yunoo_title_en: "Does the training include real-world projects?"
-      content_fr: "Oui, plusieurs projets réels sont inclus."
-      content_en: "Yes, several real-world projects are included."
-      identifier: "real_projects"
-    - yunoo_title_fr: "Y a-t-il des mises à jour régulières?"
-      yunoo_title_en: "Are there regular updates?"
-      content_fr: "Oui, la formation est régulièrement mise à jour."
-      content_en: "Yes, the training is regularly updated."
-      identifier: "updates"
+    - identifier: "real_projects"
+    - identifier: "updates"
   arguments:
-    - identifier: "fluid_design"
-      description_fr: "Design fluide"
-      description_en: "Fluid Design"
-    - identifier: "modern_techniques"
-      description_fr: "Techniques modernes"
-      description_en: "Modern Techniques"
+    - identifier: "comprehensive_content"
+    - identifier: "expert_trainer"
 - acquisition_mode: payment
   default_price_without_tax_cents: 17000
   duration_in_minutes: 180
@@ -109,61 +68,21 @@
     en: true
     fr: true
   categories:
-    - name_fr: "Programmation"
-      name_en: "Programming"
-      description_fr: "Maîtrisez les langages de programmation modernes"
-      description_en: "Master modern programming languages"
-      image: https://images.pexels.com/photos/459403/pexels-photo-459403.jpeg?auto=compress&cs=tinysrgb&w=1600
-      identifier: "programming"
+    - identifier: "programming"
   skills:
-    - yunoo_name_fr: "JavaScript"
-      yunoo_name_en: "JavaScript"
-      identifier: "javascript"
-    - yunoo_name_fr: "Optimisation"
-      yunoo_name_en: "Optimization"
-      identifier: "optimization"
+    - identifier: "web_development"
+    - identifier: "optimization"
   author:
-    first_name: "Marc"
-    last_name: "Lefebvre"
-    email: "marc.lefebvre@email.com"
-    linkedin_url: "https://www.linkedin.com/in/marc-lefebvre/"
-    twitter_url: "https://twitter.com/marclefebvre"
-    headline_fr: "Développeur Senior"
-    headline_en: "Senior Developer"
-    bio_fr: "Marc est un développeur passionné avec une expertise en JavaScript avancé."
-    bio_en: "Marc is a passionate developer with expertise in advanced JavaScript."
-    image: "https://images.pexels.com/photos/6608313/pexels-photo-6608313.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
+    email: "lucas.martin@email.com"
   testimonials:
-    - content_fr: "Formation incroyable! J'ai approfondi mes compétences en JavaScript."
-      content_en: "Amazing training! I deepened my JavaScript skills."
-      learner_title_fr: "Développeur Full-Stack"
-      learner_title_en: "Full-Stack Developer"
-      image: "https://images.pexels.com/photos/6976943/pexels-photo-6976943.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
-      identifier: fullstack_developer
-    - content_fr: "Marc est un formateur exceptionnel. Ses explications sont claires."
-      content_en: "Marc is an exceptional instructor. His explanations are clear."
-      learner_title_fr: "Développeur Front-End"
-      learner_title_en: "Front-End Developer"
-      image: "https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
-      identifier: front_end_developer
+    - identifier: software_engineer
+    - identifier: front_end_developer
   frequently_asked_questions:
-    - yunoo_title_fr: "La formation inclut-elle des projets réels?"
-      yunoo_title_en: "Does the training include real-world projects?"
-      content_fr: "Oui, plusieurs projets réels sont inclus."
-      content_en: "Yes, several real-world projects are included."
-      identifier: "real_projects"
-    - yunoo_title_fr: "Y a-t-il des mises à jour régulières?"
-      yunoo_title_en: "Are there regular updates?"
-      content_fr: "Oui, la formation est régulièrement mise à jour."
-      content_en: "Yes, the training is regularly updated."
-      identifier: "updates"
+    - identifier: "real_projects"
+    - identifier: "updates"
   arguments:
     - identifier: "advanced_concepts"
-      description_fr: "Concepts avancés"
-      description_en: "Advanced Concepts"
     - identifier: "real_world_projects"
-      description_fr: "Projets réels"
-      description_en: "Real-world Projects"
 - acquisition_mode: payment
   default_price_without_tax_cents: 19000
   duration_in_minutes: 200
@@ -192,61 +111,21 @@
     en: true
     fr: true
   categories:
-    - name_fr: "Intelligence Artificielle"
-      name_en: "Artificial Intelligence"
-      description_fr: "Découvrez le monde fascinant de l'IA"
-      description_en: "Explore the fascinating world of AI"
-      image: https://images.pexels.com/photos/5553050/pexels-photo-5553050.jpeg?auto=compress&cs=tinysrgb&w=1600
-      identifier: "artificial_intelligence"
+    - identifier: "artificial_intelligence"
   skills:
-    - yunoo_name_fr: "Machine Learning"
-      yunoo_name_en: "Machine Learning"
-      identifier: "machine_learning"
-    - yunoo_name_fr: "Optimisation"
-      yunoo_name_en: "Optimization"
-      identifier: "optimization"
+    - identifier: "machine_learning"
+    - identifier: "optimization"
   author:
-    first_name: "Lucie"
-    last_name: "Moreau"
     email: "lucie.moreau@email.com"
-    linkedin_url: "https://www.linkedin.com/in/lucie-moreau/"
-    twitter_url: "https://twitter.com/luciemoreau"
-    headline_fr: "Data Scientist Senior"
-    headline_en: "Senior Data Scientist"
-    bio_fr: "Lucie est une experte en Machine Learning avec une expérience dans plusieurs industries."
-    bio_en: "Lucie is an expert in Machine Learning with experience across various industries."
-    image: "https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
   testimonials:
-    - content_fr: "Ce cours m'a ouvert les yeux sur les possibilités du Machine Learning."
-      content_en: "This course opened my eyes to the possibilities of Machine Learning."
-      learner_title_fr: "Ingénieur Logiciel"
-      learner_title_en: "Software Engineer"
-      image: "https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
-      identifier: software_engineer
-    - content_fr: "Lucie est une formatrice exceptionnelle. J'ai beaucoup appris."
-      content_en: "Lucie is an exceptional instructor. I learned so much."
-      learner_title_fr: "Analyste de Données"
-      learner_title_en: "Data Analyst"
-      image: "https://images.pexels.com/photos/6608313/pexels-photo-6608313.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
-      identifier: data_analyst
+    - identifier: software_engineer
+    - identifier: front_end_developer
   frequently_asked_questions:
-    - yunoo_title_fr: "La formation inclut-elle des projets réels?"
-      yunoo_title_en: "Does the training include real-world projects?"
-      content_fr: "Oui, plusieurs projets réels sont inclus."
-      content_en: "Yes, several real-world projects are included."
-      identifier: "real_projects"
-    - yunoo_title_fr: "Y a-t-il des mises à jour régulières?"
-      yunoo_title_en: "Are there regular updates?"
-      content_fr: "Oui, la formation est régulièrement mise à jour."
-      content_en: "Yes, the training is regularly updated."
-      identifier: "updates"
+    - identifier: "real_projects"
+    - identifier: "updates"
   arguments:
-    - identifier: "advanced_algorithms"
-      description_fr: "Algorithmes avancés"
-      description_en: "Advanced Algorithms"
-    - identifier: "data_preparation"
-      description_fr: "Préparation des données"
-      description_en: "Data Preparation"
+    - identifier: "expert_trainer"
+    - identifier: "real_world_projects"
 - acquisition_mode: payment
   default_price_without_tax_cents: 20000
   duration_in_minutes: 210
@@ -275,61 +154,21 @@
     en: true
     fr: true
   categories:
-    - name_fr: "Intelligence Artificielle"
-      name_en: "Artificial Intelligence"
-      description_fr: "Découvrez le monde fascinant de l'IA"
-      description_en: "Explore the fascinating world of AI"
-      image: https://images.pexels.com/photos/5553050/pexels-photo-5553050.jpeg?auto=compress&cs=tinysrgb&w=1600
-      identifier: "artificial_intelligence"
+    - identifier: "artificial_intelligence"
   skills:
-    - yunoo_name_fr: "Deep Learning"
-      yunoo_name_en: "Deep Learning"
-      identifier: "deep_learning"
-    - yunoo_name_fr: "Optimisation"
-      yunoo_name_en: "Optimization"
-      identifier: "optimization"
+    - identifier: "deep_learning"
+    - identifier: "optimization"
   author:
-    first_name: "Sophie"
-    last_name: "Martin"
     email: "sophie.martin@email.com"
-    linkedin_url: "https://www.linkedin.com/in/sophie-martin/"
-    twitter_url: "https://twitter.com/sophiemartin"
-    headline_fr: "Data Scientist Senior"
-    headline_en: "Senior Data Scientist"
-    bio_fr: "Sophie est une experte en Deep Learning avec une expérience dans plusieurs industries."
-    bio_en: "Sophie is an expert in Deep Learning with experience across various industries."
-    image: https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2
   testimonials:
-    - content_fr: "Ce cours m'a ouvert les yeux sur les possibilités du Deep Learning."
-      content_en: "This course opened my eyes to the possibilities of Deep Learning."
-      learner_title_fr: "Ingénieur Logiciel"
-      learner_title_en: "Software Engineer"
-      image: "https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
-      identifier: software_engineer
-    - content_fr: "Sophie est une formatrice exceptionnelle. J'ai beaucoup appris."
-      content_en: "Sophie is an exceptional instructor. I learned so much."
-      learner_title_fr: "Analyste de Données"
-      learner_title_en: "Data Analyst"
-      image: "https://images.pexels.com/photos/6608313/pexels-photo-6608313.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
-      identifier: data_analyst
+    - identifier: software_engineer
+    - identifier: front_end_developer
   frequently_asked_questions:
-    - yunoo_title_fr: "La formation inclut-elle des projets réels?"
-      yunoo_title_en: "Does the training include real-world projects?"
-      content_fr: "Oui, plusieurs projets réels sont inclus."
-      content_en: "Yes, several real-world projects are included."
-      identifier: "real_projects"
-    - yunoo_title_fr: "Y a-t-il des mises à jour régulières?"
-      yunoo_title_en: "Are there regular updates?"
-      content_fr: "Oui, la formation est régulièrement mise à jour."
-      content_en: "Yes, the training is regularly updated."
-      identifier: "updates"
+    - identifier: "real_projects"
+    - identifier: "updates"
   arguments:
-    - identifier: "advanced_algorithms"
-      description_fr: "Algorithmes avancés"
-      description_en: "Advanced Algorithms"
-    - identifier: "data_preparation"
-      description_fr: "Préparation des données"
-      description_en: "Data Preparation"
+    - identifier: "comprehensive_content"
+    - identifier: "advanced_concepts"
 - acquisition_mode: payment
   default_price_without_tax_cents: 23000
   duration_in_minutes: 240
@@ -373,61 +212,21 @@
     en: false
     fr: true
   categories:
-    - name_fr: "Data Science"
-      name_en: "Data Science"
-      description_fr: "Explorez le monde des données et des analyses"
-      description_en: "Explore the world of data and analytics"
-      image: https://images.pexels.com/photos/5553050/pexels-photo-5553050.jpeg?auto=compress&cs=tinysrgb&w=1600
-      identifier: "data_science"
+    - identifier: "data_science"
   skills:
-    - yunoo_name_fr: "Analyse de données"
-      yunoo_name_en: "Data Analysis"
-      identifier: "data_analysis"
-    - yunoo_name_fr: "Machine Learning"
-      yunoo_name_en: "Machine Learning"
-      identifier: "machine_learning"
+    - identifier: "deep_learning"
+    - identifier: "machine_learning"
   author:
-    first_name: "Lucas"
-    last_name: "Durand"
     email: "lucas.martin@email.com"
-    linkedin_url: "https://www.linkedin.com/in/lucas-durand/"
-    twitter_url: "https://twitter.com/lucasdurand"
-    headline_fr: "Data Scientist Senior"
-    headline_en: "Senior Data Scientist"
-    bio_fr: "Lucas est un expert en Data Science avec une expérience dans plusieurs industries."
-    bio_en: "Lucas is an expert in Data Science with experience across various industries."
-    image: "https://images.pexels.com/photos/6976943/pexels-photo-6976943.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
   testimonials:
-    - content_fr: "Cette formation m'a donné une excellente introduction à la Data Science."
-      content_en: "This training gave me an excellent introduction to Data Science."
-      learner_title_fr: "Ingénieur Logiciel"
-      learner_title_en: "Software Engineer"
-      image: "https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
-      identifier: data_scientist
-    - content_fr: "Lucas est un formateur exceptionnel. J'ai beaucoup appris."
-      content_en: "Lucas is an exceptional instructor. I learned so much."
-      learner_title_fr: "Analyste de Données"
-      learner_title_en: "Data Analyst"
-      image: "https://images.pexels.com/photos/6608313/pexels-photo-6608313.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
-      identifier: data_analyst
+    - identifier: software_engineer
+    - identifier: ui_designer
   frequently_asked_questions:
-    - yunoo_title_fr: "La formation inclut-elle des projets réels?"
-      yunoo_title_en: "Does the training include real-world projects?"
-      content_fr: "Oui, plusieurs projets réels sont inclus."
-      content_en: "Yes, several real-world projects are included."
-      identifier: "real_projects"
-    - yunoo_title_fr: "Y a-t-il des mises à jour régulières?"
-      yunoo_title_en: "Are there regular updates?"
-      content_fr: "Oui, la formation est régulièrement mise à jour."
-      content_en: "Yes, the training is regularly updated."
-      identifier: "updates"
+    - identifier: "real_projects"
+    - identifier: "updates"
   arguments:
-    - identifier: "data_tools"
-      description_fr: "Outils de la Data Science"
-      description_en: "Data Science Tools"
-    - identifier: "data_visualization"
-      description_fr: "Visualisation des données"
-      description_en: "Data Visualization"
+    - identifier: "advanced_concepts"
+    - identifier: "expert_trainer"
 - acquisition_mode: payment
   default_price_without_tax_cents: 25000
   duration_in_minutes: 260
@@ -471,61 +270,21 @@
     en: false
     fr: true
   categories:
-    - name_fr: "Intelligence Artificielle Avancée"
-      name_en: "Advanced Artificial Intelligence"
-      description_fr: "Plongez plus profondément dans le monde de l'IA"
-      description_en: "Dive deeper into the world of AI"
-      image: https://images.pexels.com/photos/4218864/pexels-photo-4218864.jpeg?auto=compress&cs=tinysrgb&w=1600
-      identifier: "advanced_artificial_intelligence"
+    - identifier: "artificial_intelligence"
   skills:
-    - yunoo_name_fr: "Algorithmes d'IA"
-      yunoo_name_en: "AI Algorithms"
-      identifier: "ai_algorithms"
-    - yunoo_name_fr: "Éthique en IA"
-      yunoo_name_en: "AI Ethics"
-      identifier: "ai_ethics"
+    - identifier: "deep_learning"
+    - identifier: "machine_learning"
   author:
-    first_name: "Emma"
-    last_name: "Leroy"
     email: "emma.leroy@email.com"
-    linkedin_url: "https://www.linkedin.com/in/emma-leroy/"
-    twitter_url: "https://twitter.com/emmaleroy"
-    headline_fr: "Experte en IA"
-    headline_en: "AI Expert"
-    bio_fr: "Emma est une spécialiste reconnue en IA, ayant travaillé sur des projets innovants dans le secteur."
-    bio_en: "Emma is a recognized expert in AI, having worked on innovative projects in the field."
-    image: "https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
   testimonials:
-    - content_fr: "Une formation qui m'a permis de voir l'IA sous un nouvel angle."
-      content_en: "A training that allowed me to see AI from a new angle."
-      learner_title_fr: "Ingénieur en Machine Learning"
-      learner_title_en: "Machine Learning Engineer"
-      image: "https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
-      identifier: machine_learning_engineer
-    - content_fr: "Emma est une formatrice incroyable. Ses cours sont clairs et pertinents. J'ai pu approfondir mes connaissances en IA grâce à elle."
-      content_en: "Emma is an amazing instructor. Her courses are clear and relevant. I was able to deepen my knowledge in AI thanks to her."
-      learner_title_fr: "Data Scientist"
-      learner_title_en: "Data Scientist"
-      image: "https://images.pexels.com/photos/6976943/pexels-photo-6976943.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
-      identifier: data_scientist
+    - identifier: software_engineer
+    - identifier: front_end_developer
   frequently_asked_questions:
-    - yunoo_title_fr: "Dois-je avoir des connaissances préalables en IA pour suivre cette formation?"
-      yunoo_title_en: "Do I need prior knowledge of AI to take this training?"
-      content_fr: "Il est recommandé d'avoir des connaissances de base en IA, mais la formation est conçue pour être accessible même si vous êtes débutant."
-      content_en: "It is recommended to have basic knowledge of AI, but the training is designed to be accessible even if you are a beginner."
-      identifier: "knowledge_required"
-    - yunoo_title_fr: "Y a-t-il des mises à jour régulières du contenu?"
-      yunoo_title_en: "Are there regular content updates?"
-      content_fr: "Oui, le contenu est régulièrement mis à jour pour refléter les dernières avancées en IA."
-      content_en: "Yes, the content is regularly updated to reflect the latest advances in AI."
-      identifier: "updates"
+    - identifier: "knowledge_required"
+    - identifier: "updates"
   arguments:
-    - identifier: "advanced_techniques"
-      description_fr: "Techniques avancées"
-      description_en: "Advanced Techniques"
-    - identifier: "real_world_applications"
-      description_fr: "Applications réelles"
-      description_en: "Real-world Applications"
+    - identifier: "comprehensive_content"
+    - identifier: "expert_trainer"
 - acquisition_mode: subscription
   price_recurring_interval: month
   default_price_without_tax_cents: 2999  # Prix mensuel pour l'abonnement
@@ -569,61 +328,21 @@
     en: false
     fr: true
   categories:
-    - name_fr: "Marketing Digital"
-      name_en: "Digital Marketing"
-      description_fr: "Tout sur le marketing digital moderne"
-      description_en: "Everything about modern digital marketing"
-      image: https://images.pexels.com/photos/5553050/pexels-photo-5553050.jpeg?auto=compress&cs=tinysrgb&w=1600
-      identifier: "digital_marketing"
+    - identifier: "digital_marketing"
   skills:
-    - yunoo_name_fr: "SEO"
-      yunoo_name_en: "SEO"
-      identifier: "seo"
-    - yunoo_name_fr: "Publicité en ligne"
-      yunoo_name_en: "Online Advertising"
-      identifier: "online_advertising"
+    - identifier: "seo"
+    - identifier: "online_advertising"
   author:
-    first_name: "Sophie"
-    last_name: "Martin"
     email: "sophie.martin@email.com"
-    linkedin_url: "https://www.linkedin.com/in/sophie-martin/"
-    twitter_url: "https://twitter.com/sophiemartin"
-    headline_fr: "Experte en Marketing Digital"
-    headline_en: "Digital Marketing Expert"
-    bio_fr: "Sophie est une spécialiste du marketing digital avec plus de 10 ans d'expérience."
-    bio_en: "Sophie is a digital marketing specialist with over 10 years of experience."
-    image: https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2
   testimonials:
-    - content_fr: "Grâce à cet abonnement, j'ai pu me former continuellement et rester à jour."
-      content_en: "Thanks to this subscription, I was able to train continuously and stay up to date."
-      learner_title_fr: "Responsable Marketing"
-      learner_title_en: "Marketing Manager"
-      image: "https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
-      identifier: marketing_manager
-    - content_fr: "Un catalogue riche et des formateurs de qualité. Je recommande!"
-      content_en: "A rich catalog and quality instructors. I recommend!"
-      learner_title_fr: "Freelance en Marketing"
-      learner_title_en: "Marketing Freelancer"
-      image: "https://images.pexels.com/photos/6976943/pexels-photo-6976943.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
-      identifier: marketing_freelancer
+    - identifier: marketing_freelancer
+    - identifier: ui_designer
   frequently_asked_questions:
-    - yunoo_title_fr: "Puis-je annuler mon abonnement à tout moment?"
-      yunoo_title_en: "Can I cancel my subscription at any time?"
-      content_fr: "Oui, vous pouvez annuler votre abonnement à tout moment sans frais supplémentaires."
-      content_en: "Yes, you can cancel your subscription at any time at no additional cost."
-      identifier: "cancellation"
-    - yunoo_title_fr: "De nouveaux cours sont-ils ajoutés régulièrement?"
-      yunoo_title_en: "Are new courses added regularly?"
-      content_fr: "Oui, nous ajoutons de nouveaux cours et mettons à jour le contenu existant régulièrement."
-      content_en: "Yes, we add new courses and update existing content regularly."
-      identifier: "new_courses"
+    - identifier: "cancellation"
+    - identifier: "discounts"
   arguments:
-    - identifier: "unlimited_access"
-      description_fr: "Accès illimité"
-      description_en: "Unlimited Access"
-    - identifier: "expert_content"
-      description_fr: "Contenu d'expert"
-      description_en: "Expert Content"
+    - identifier: "expert_trainer"
+    - identifier: "comprehensive_content"
 - acquisition_mode: tiered
   duration_in_minutes: 480
   stripe_product_name: Formation en Gestion de Projet pour Entreprises
@@ -656,12 +375,7 @@
     en: false
     fr: true
   categories:
-    - name_fr: "Gestion de Projet"
-      name_en: "Project Management"
-      description_fr: "Améliorez vos compétences en gestion de projet."
-      description_en: "Improve your project management skills."
-      image: https://images.pexels.com/photos/5905709/pexels-photo-5905709.jpeg?auto=compress&cs=tinysrgb&w=1600
-      identifier: "project_management"
+    - identifier: "marketing"
   skills:
     - yunoo_name_fr: "Planification"
       yunoo_name_en: "Planning"
@@ -670,49 +384,17 @@
       yunoo_name_en: "Communication"
       identifier: "communication"
   author:
-    first_name: "Lucas"
-    last_name: "Martin"
     email: "lucas.martin@email.com"
-    linkedin_url: "https://www.linkedin.com/in/lucas-martin/"
-    twitter_url: "https://twitter.com/lucasmartin"
-    headline_fr: "Expert Gestion de Projet"
-    headline_en: "Project Management Expert"
-    bio_fr: "Lucas est un expert en gestion de projet avec plus de 10 ans d'expérience."
-    bio_en: "Lucas is a project management expert with over 10 years of experience."
-    image: "https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
   frequently_asked_questions:
-    - yunoo_title_fr: "Combien de temps dure l'accès à la formation?"
-      yunoo_title_en: "How long does access to the training last?"
-      content_fr: "L'accès à la formation est illimité. Une fois inscrit, vous pouvez la suivre à votre rythme."
-      content_en: "Access to the training is unlimited. Once registered, you can follow it at your own pace."
-      identifier: "access_duration"
-    - yunoo_title_fr: "La formation est-elle adaptée aux grandes entreprises?"
-      yunoo_title_en: "Is the training suitable for large companies?"
-      content_fr: "Oui, cette formation est spécialement conçue pour les entreprises de toutes tailles, y compris les grandes organisations."
-      content_en: "Yes, this training is specially designed for companies of all sizes, including large organizations."
-      identifier: "suitability"
-    - yunoo_title_fr: "Y a-t-il des remises pour les inscriptions en volume?"
-      yunoo_title_en: "Are there discounts for volume registrations?"
-      content_fr: "Oui, nous offrons une tarification dégressive basée sur le nombre d'inscriptions. Plus vous inscrivez de salariés, plus le coût par salarié est réduit."
-      content_en: "Yes, we offer tiered pricing based on the number of registrations. The more employees you register, the lower the cost per employee."
-      identifier: "discounts"
+    - identifier: "cancellation"
+    - identifier: "discounts"
+    - identifier: "discounts"
   arguments:
     - identifier: "comprehensive_content"
-      description_fr: "Contenu complet"
-      description_en: "Comprehensive Content"
     - identifier: "tiered_pricing"
-      description_fr: "Tarification dégressive avantageuse"
-      description_en: "Advantageous Tiered Pricing"
     - identifier: "expert_trainer"
-      description_fr: "Formation dispensée par un expert"
-      description_en: "Expert Trainer"
   testimonials:
-    - content_fr: "Cette formation a transformé notre approche de la gestion de projet. La tarification dégressive est un vrai plus!"
-      content_en: "This training has transformed our approach to project management. The tiered pricing is a real plus!"
-      learner_title_fr: "Directeur Op."
-      learner_title_en: "COO"
-      image: "https://images.pexels.com/photos/6608313/pexels-photo-6608313.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
-      identifier: operations_manager
+    - identifier: marketing_freelancer
   price_tiers:
     - min: 1
       max: 20
@@ -797,61 +479,20 @@
     en: true
     fr: true
   categories:
-    - name_fr: "Design Web Avancé"
-      name_en: "Advanced Web Design"
-      description_fr: "Explorez les techniques modernes de design web"
-      description_en: "Explore modern web design techniques"
-      image: https://images.pexels.com/photos/5905709/pexels-photo-5905709.jpeg?auto=compress&cs=tinysrgb&w=1600
-      identifier: "advanced_web_design"
+    - identifier: "web_design"
   skills:
-    - yunoo_name_fr: "Design Responsif"
-      yunoo_name_en: "Responsive Design"
-      identifier: "responsive_design"
-    - yunoo_name_fr: "UX/UI"
-      yunoo_name_en: "UX/UI"
-      identifier: "ux_ui"
+    - identifier: "responsive_design"
   author:
-    first_name: "Lucas"
-    last_name: "Martin"
     email: "lucas.martin@email.com"
-    linkedin_url: "https://www.linkedin.com/in/lucas-martin/"
-    twitter_url: "https://twitter.com/lucasmartin"
-    headline_fr: "Expert Web"
-    headline_en: "Web Expert"
-    bio_fr: "Lucas est un designer web renommé, ayant travaillé sur des projets innovants dans le secteur."
-    bio_en: "Lucas is a renowned web designer, having worked on innovative projects in the field."
-    image: "https://images.pexels.com/photos/6976943/pexels-photo-6976943.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
   testimonials:
-    - content_fr: "Une formation indispensable pour tout designer web."
-      content_en: "An essential training for any web designer."
-      learner_title_en: "Web Designer Senior"
-      learner_title_fr: "Senior Designer Web"
-      image: "https://images.pexels.com/photos/6608313/pexels-photo-6608313.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
-      identifier: senior_web_designer_7
-    - content_fr: "Lucas est un formateur exceptionnel. Ses cours sont clairs et pertinents."
-      content_en: "Lucas is an exceptional trainer. His courses are clear and relevant."
-      learner_title_en: "Front-end Developer"
-      learner_title_fr: "Développeur Front-end"
-      image: "https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
-      identifier: front_end_developer
+    - identifier: ui_designer
+    - identifier: front_end_developer
   frequently_asked_questions:
-    - yunoo_title_fr: "Dois-je avoir des connaissances préalables en design?"
-      yunoo_title_en: "Do I need prior design knowledge?"
-      content_fr: "Il est recommandé d'avoir des bases en design web, mais ce n'est pas strictement nécessaire."
-      content_en: "It is recommended to have a foundation in web design, but it's not strictly necessary."
-      identifier: "design_knowledge"
-    - yunoo_title_fr: "La formation couvre-t-elle l'aspect mobile du design?"
-      yunoo_title_en: "Does the training cover the mobile aspect of design?"
-      content_fr: "Oui, nous aborderons le design responsif adapté aux mobiles."
-      content_en: "Yes, we will cover responsive design suitable for mobiles."
-      identifier: "mobile_design"
+    - identifier: "cancellation"
+    - identifier: "discounts"
   arguments:
-    - description_fr: "Formation complète"
-      description_en: "Comprehensive training"
-      identifier: "comprehensive_training"
-    - description_fr: "Apprenez des techniques avancées"
-      description_en: "Learn advanced technique"
-      identifier: "advanced_techniques"
+    - identifier: "comprehensive_content"
+    - identifier: "expert_trainer"
 - acquisition_mode: subscription
   duration_in_minutes: 300
   price_recurring_interval: month
@@ -919,55 +560,20 @@
     en: true
     fr: true
   categories:
-    - name_fr: "Marketing Digital"
-      name_en: "Digital Marketing"
-      description_fr: "Tout sur le marketing digital."
-      description_en: "All about digital marketing."
-      image: https://images.pexels.com/photos/5905709/pexels-photo-5905709.jpeg?auto=compress&cs=tinysrgb&w=1600
-      identifier: "digital_marketing"
+    - identifier: "digital_marketing"
   skills:
-    - yunoo_name_fr: "SEO"
-      yunoo_name_en: "SEO"
-      identifier: "seo"
-    - yunoo_name_fr: "Publicité en ligne"
-      yunoo_name_en: "Online Advertising"
-      identifier: "online_advertising"
+    - identifier: "seo"
+    - identifier: "online_advertising"
   author:
-    first_name: "Lucas"
-    last_name: "Martin"
     email: "lucas.martin@email.com"
-    linkedin_url: "https://www.linkedin.com/in/lucas-martin/"
-    twitter_url: "https://twitter.com/lucasmartin"
-    headline_fr: "Expert Marketing"
-    headline_en: "Marketing Expert"
-    bio_fr: "Lucas est un spécialiste du marketing digital avec plus de 10 ans d'expérience."
-    bio_en: "Lucas is a digital marketing specialist with over 10 years of experience."
-    image: "https://images.pexels.com/photos/6976943/pexels-photo-6976943.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
   testimonials:
-    - content_fr: "Grâce à cet abonnement, toute notre équipe est à jour en marketing."
-      content_en: "Thanks to this subscription, our entire team is up to date in marketing."
-      learner_title_fr: "Expert Marketing"
-      learner_title_en: "Marketing Expert"
-      image: "https://images.pexels.com/photos/6608313/pexels-photo-6608313.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
-      identifier: marketing_manager_4
+    - identifier: marketing_freelancer
   arguments:
-    - description_fr: "Tous les cours"
-      description_en: "All courses"
-      identifier: "unlimited_access"
-    - description_fr: "Contenus frais"
-      description_en: "Fresh content"
-      identifier: "updates"
+    - identifier: "real_world_projects"
+    - identifier: "comprehensive_content"
   frequently_asked_questions:
-    - yunoo_title_fr: "Puis-je annuler à tout moment?"
-      yunoo_title_en: "Can I cancel at any time?"
-      content_fr: "Oui, vous pouvez annuler votre abonnement à tout moment."
-      content_en: "Yes, you can cancel your subscription at any time."
-      identifier: "cancellation"
-    - yunoo_title_fr: "Y a-t-il une période d'essai?"
-      yunoo_title_en: "Is there a trial period?"
-      content_fr: "Oui, nous offrons une période d'essai de 7 jours."
-      content_en: "Yes, we offer a 7-day trial period."
-      identifier: "trial_period"
+    - identifier: "cancellation"
+    - identifier: "discounts"
 - acquisition_mode: tiered
   duration_in_minutes: 300
   stripe_product_name: Formation en Gestion de Projet pour Entreprises
@@ -1005,55 +611,20 @@
     en: false
     fr: true
   categories:
-    - name_fr: "Gestion de Projet"
-      name_en: "Project Management"
-      description_fr: "Maîtrisez les outils et techniques de gestion de projet."
-      description_en: "Master project management tools and techniques."
-      image: https://images.pexels.com/photos/5905709/pexels-photo-5905709.jpeg?auto=compress&cs=tinysrgb&w=1600
-      identifier: "project_management"
+    - identifier: "marketing"
   skills:
-    - yunoo_name_fr: "Planification"
-      yunoo_name_en: "Planning"
-      identifier: "planning"
-    - yunoo_name_fr: "Organisation"
-      yunoo_name_en: "Organization"
-      identifier: "organization"
+    - identifier: "online_advertising"
+    - identifier: "seo"
   author:
-    first_name: "Lucas"
-    last_name: "Durand"
     email: "lucas.martin@email.com"
-    linkedin_url: "https://www.linkedin.com/in/lucas-durand/"
-    twitter_url: "https://twitter.com/lucasdurand"
-    headline_fr: "Expert en Gestion"
-    headline_en: "Management Expert"
-    bio_fr: "Lucas est un expert en gestion de projet avec plus de 15 ans d'expérience."
-    bio_en: "Lucas is a project management expert with over 15 years of experience."
-    image: "https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
   testimonials:
-    - content_fr: "Cette offre nous a permis de former efficacement nos équipes."
-      content_en: "This offer allowed us to effectively train our teams."
-      learner_title_fr: "Directeur de Projet"
-      learner_title_en: "Project Director"
-      image: "https://images.pexels.com/photos/6608313/pexels-photo-6608313.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
-      identifier: project_director
+    - identifier: ui_designer
   arguments:
-    - description_fr: "Économisez plus"
-      description_en: "Save more"
-      identifier: "tiered_pricing"
-    - description_fr: "Tout inclus"
-      description_en: "All inclusive"
-      identifier: "comprehensive_training"
+    - identifier: "tiered_pricing"
+    - identifier: "advanced_concepts"
   frequently_asked_questions:
-    - yunoo_title_fr: "Comment fonctionne la tarification dégressive?"
-      yunoo_title_en: "How does tiered pricing work?"
-      content_fr: "Plus vous avez d'employés à former, moins vous payez par employé."
-      content_en: "The more employees you train, the less you pay per employee."
-      identifier: "tiered_pricing"
-    - yunoo_title_fr: "Y a-t-il une période d'essai?"
-      yunoo_title_en: "Is there a trial period?"
-      content_fr: "Non, cette offre ne comprend pas de période d'essai."
-      content_en: "No, this offer does not include a trial period."
-      identifier: "trial_period"
+    - identifier: "cancellation"
+    - identifier: "discounts"
   price_tiers:
     - min: 1
       max: 10

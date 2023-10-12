@@ -5,7 +5,7 @@ module Seed
     def initialize(prompt:, language:, max_character: 1000)
       self.prompt = prompt
       self.max_character = max_character
-      self.language
+      self.language = language
     end
 
     # problem 1 : sometimes even though we specify the language in which to generate the text
@@ -15,7 +15,7 @@ module Seed
       chat = client.chat(
         parameters: {
           model: 'gpt-4', # Required.
-          messages: [{ role: 'user', content: prompt }], # Required.
+          messages: [{ role: 'user', content: prompt_with_constraints }], # Required.
           temperature: 0.9
         }
       )
@@ -23,10 +23,12 @@ module Seed
       # split the first max_character characters
       # and return the first part
       if result
-        result[0..max_character].gsub(/\A"|"\Z/, '')
+        result[0..max_character].gsub(/\A['"]|['"]\Z/, '')
       else
-        FFaker::Lorem.characters(max_character)
+        FFaker::Lorem.paragraph[0, max_character]
       end
+    rescue Faraday::TimeoutError, JSON::ParserError => e
+      FFaker::Lorem.paragraph[0, max_character]
     end
 
     private

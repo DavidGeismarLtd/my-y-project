@@ -1,5 +1,7 @@
 en:
   prompts:
+    pages:
+      field: 'In the context of an e-commerce website selling trainings/courses online, in the %{industry} industry, please generate the following : %{field_description}'
     openai:
       language: Answer me in English.
       max_character: Your answer must not be more than %{max_character} characters.
