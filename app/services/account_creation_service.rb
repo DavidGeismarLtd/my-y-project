@@ -126,32 +126,6 @@ class AccountCreationService < ApplicationService
     )
   end
 
-  def create_maglev_site
-    Maglev::Pro::GenerateSite.call(
-      siteable: @account,
-      theme_id: @theme,
-      preset_id: 'default',
-      name: "#{@account.name}'s site",
-      domain: @account.full_domain,
-      locales: @account.languages.map do |language|
-        Maglev::Site::Locale.new(label: language.name.capitalize, prefix: language.code)
-      end.sort_by { |language| language.prefix == default_language ? 0 : 1 },
-      interpolator_context: {
-        account: @account.slice(:name, :human_name, :email)
-      }
-    )
-  end
-
-  def create_stripe_billing_portal_configuration
-    individual_customer_portal_config = Stripe::BillingPortal::Configuration.create(
-      INDIVIDUAL_STRIPE_CUSTOMER_PORTAL_CONFIGURATION,
-      stripe_headers(account: @account)
-    )
-    @account.update(
-      individual_stripe_customer_portal_configuration_id: individual_customer_portal_config.id
-    )
-  end
-
   def add_enterprise_features
     enterprise_feature = AppOption.find_by_name('enterprise')
     @account.app_options_subscriptions.create(app_option: enterprise_feature)
@@ -180,6 +154,22 @@ class AccountCreationService < ApplicationService
         from_redirection: 'stripe'
       ),
       type: 'account_onboarding'
+    )
+  end
+
+  def create_maglev_site
+    Maglev::Pro::GenerateSite.call(
+      siteable: @account,
+      theme_id: @theme,
+      preset_id: 'default',
+      name: "#{@account.name}'s site",
+      domain: @account.full_domain,
+      locales: @account.languages.map do |language|
+        Maglev::Site::Locale.new(label: language.name.capitalize, prefix: language.code)
+      end.sort_by { |language| language.prefix == default_language_code ? 0 : 1 },
+      interpolator_context: {
+        account: @account.slice(:name, :human_name, :email)
+      }
     )
   end
 end

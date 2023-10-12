@@ -8,13 +8,13 @@ RSpec.describe AccountCreationService do
     subject do
       AccountCreationService.call(
         subdomain: 'test',
-        theme:,
         account_owner_email: 'test@gmail.com',
-        default_language: language,
-        default_currency: 'EUR',
+        default_language_code: language,
+        default_currency_code: 'EUR',
         lms_type: 'three_sixty_learning',
         enterprise_features:,
-        with_stripe_account: false
+        with_stripe_account: false,
+        theme:
       )
     end
 
@@ -25,7 +25,6 @@ RSpec.describe AccountCreationService do
       allow(Stripe::Account).to receive(:create).and_return({ id: 'test' })
       subject
     end
-
     context 'basic account' do
       let(:enterprise_features) { false }
       it 'should create a basic account with the right data' do
@@ -43,6 +42,7 @@ RSpec.describe AccountCreationService do
       end
 
       it 'should create a global config' do
+        expect(GlobalConfig.first.stripe_account).to eq({ 'id' => 'test' })
         expect(GlobalConfig.first.stripe_account_link).to eq(nil)
       end
 
