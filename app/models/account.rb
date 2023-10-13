@@ -282,7 +282,7 @@ class Account < ApplicationRecord
   end
 
   def demo?
-    %w[Demo riseup-demo edunao].include?(name)
+    %w[Demo riseup-demo edunao].include?(name) || demo_status
   end
 
   def active_plan
