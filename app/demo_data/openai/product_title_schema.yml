@@ -1,0 +1,27 @@
+- name: "create_products"
+  description: "create products for trainings"
+  parameters:
+    type: "object"
+    properties:
+      product_titles:
+        type: "array"
+        description: "array of products"
+        items:
+          type: "object"
+          properties:
+            yunoo_title_fr:
+              type: "string"
+              description: "Le titre pour une formation/cours. Par exemple, un titre général pourrait être : 'Le Guide Complet des Bases du Trading en Bourse'."
+              type: "string"
+              description: "Description concise pour une formation/cours. Un exemple de description générale est : 'Maîtrisez les fondamentaux du trading en bourse. De l'analyse technique aux stratégies de day trading, ce cours a tout pour plaire.'"
+            yunoo_title_en:
+              type: "string"
+              description: "Title for a training/course. For instance, a general title might be: 'The Comprehensive Guide to Stock Trading Basics'."
+              type: "string"
+              description: "A product description for stripe"
+          required:
+            - "yunoo_title_fr"
+            - "yunoo_title_en"
+
+
+

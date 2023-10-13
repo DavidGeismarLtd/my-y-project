@@ -122,6 +122,22 @@ pages:
         description_fr: Un sous-titre à afficher sur la page de remerciement après un achat. Il devrait fournir des informations supplémentaires ou les prochaines étapes pour l'utilisateur.
         description_en: A subtitle to be displayed on the thank you page after a purchase. It should provide additional information or next steps for the user.
         max_characters: 100
+      thank_you_block_title_1:
+        kind: text
+        value_fr: Comment acceder à votre formation ?
+        value_en: How to access your course ?
+      thank_block_description_1:
+        kind: text
+        value_fr: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras ex felis, sollicitudin hendrerit elit a, scelerisque fringilla odio. Nunc dapibus viverra libero, efficitur malesuada felis gravida et. Nunc ut metus nec leo venenatis fringilla.
+        value_en: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras ex felis, sollicitudin hendrerit elit a, scelerisque fringilla odio. Nunc dapibus viverra libero, efficitur malesuada felis gravida et. Nunc ut metus nec leo venenatis fringilla.
+      thank_you_block_title_2:
+        kind: text
+        value_fr: Support et autres informations utiles
+        value_en: Support and other useful information
+      thank_you_block_description_2:
+        kind: text
+        value_fr: Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+        value_en: Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
   terms:
     description_fr: Conditions Générales
     description_en: General Terms

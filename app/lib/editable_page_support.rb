@@ -1,5 +1,5 @@
 module EditablePageSupport
-  def create_page_and_fields
+  def create_pages_and_fields
     editable_config_path = Rails.root.join('config', 'editable', 'config.yml')
     editables = YAML.safe_load(File.open(editable_config_path.to_s))
 
@@ -16,7 +16,8 @@ module EditablePageSupport
         editable_fields.create(
           label: field_name,
           kind: field_config['kind'],
-          value: field_config['value'],
+          value_fr: field_config['value_fr'],
+          value_en: field_config['value_en'],
           page:
         )
       end

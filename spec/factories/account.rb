@@ -173,7 +173,7 @@ FactoryBot.define do
 
     trait :with_page_and_fields do
       after(:create) do |account|
-        account.create_page_and_fields
+        account.create_pages_and_fields
       end
     end
 

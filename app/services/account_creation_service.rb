@@ -89,7 +89,7 @@ class AccountCreationService < ApplicationService
     @account.create_app_style!
     @account.create_billing_detail!
     @account.create_shop!
-    @account.create_page_and_fields
+    @account.create_pages_and_fields
     @account.account_owner.invite!
     @account.update(status: 'deployed')
   end

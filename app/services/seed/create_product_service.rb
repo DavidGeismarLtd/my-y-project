@@ -1,14 +1,15 @@
 module Seed
   class CreateProductService < ApplicationService
-    attr_accessor :product_data, :account_id, :openai, :sync_stripe, :context, :industry
+    attr_accessor :product_data, :account_id, :openai, :sync_stripe, :context, :industry, :product_title
 
-    def initialize(product_data:, account_id:, openai:, industry:, sync_stripe: false, context: nil)
+    def initialize(product_data:, account_id:, openai:, industry:, sync_stripe: false, context: nil, product_title: nil)
       self.product_data = product_data
       self.account_id = account_id
       self.openai = openai
       self.sync_stripe = sync_stripe
       self.context = context
       self.industry = industry
+      self.product_title = product_title
     end
 
     def call
@@ -114,11 +115,19 @@ module Seed
       end.uniq.compact
     end
 
+    def final_context(locale)
+      if product_title
+        product_title["yunoo_title_#{locale}".to_sym]
+      else
+        context
+      end
+    end
+
     def fetch_product_data_from_openai
       # Define the futures
       description_fr_future = Concurrent::Future.execute do
         OpenaiContentGenerationService.call(
-          prompt: I18n.t('prompts.products.description', context:, locale: :fr),
+          prompt: I18n.t('prompts.products.description', context: final_context(:fr), locale: :fr),
           language: :fr,
           max_character: 800
         )
@@ -126,31 +135,34 @@ module Seed
 
       description_en_future = Concurrent::Future.execute do
         OpenaiContentGenerationService.call(
-          prompt: I18n.t('prompts.products.description', context:, locale: :en),
+          prompt: I18n.t('prompts.products.description', context: final_context(:en), locale: :en),
           language: :en,
           max_character: 800
         )
       end
 
-      yunoo_title_fr_future = Concurrent::Future.execute do
-        OpenaiContentGenerationService.call(
-          prompt: I18n.t('prompts.products.yunoo_title', context:, locale: :fr),
-          max_character: 249,
-          language: :fr
-        )
-      end
+      if product_title.nil?
 
-      yunoo_title_en_future = Concurrent::Future.execute do
-        OpenaiContentGenerationService.call(
-          prompt: I18n.t('prompts.products.yunoo_title', context:, locale: :en),
-          max_character: 249,
-          language: :en
-        )
+        yunoo_title_fr_future = Concurrent::Future.execute do
+          OpenaiContentGenerationService.call(
+            prompt: I18n.t('prompts.products.yunoo_title', context: final_context(:fr), locale: :fr),
+            max_character: 249,
+            language: :fr
+          )
+        end
+
+        yunoo_title_en_future = Concurrent::Future.execute do
+          OpenaiContentGenerationService.call(
+            prompt: I18n.t('prompts.products.yunoo_title', context: final_context(:en), locale: :en),
+            max_character: 249,
+            language: :en
+          )
+        end
       end
 
       short_description_fr_future = Concurrent::Future.execute do
         OpenaiContentGenerationService.call(
-          prompt: I18n.t('prompts.products.short_description', context:, locale: :fr),
+          prompt: I18n.t('prompts.products.short_description', context: final_context(:fr), locale: :fr),
           max_character: 249,
           language: :fr
         )
@@ -158,7 +170,7 @@ module Seed
 
       short_description_en_future = Concurrent::Future.execute do
         OpenaiContentGenerationService.call(
-          prompt: I18n.t('prompts.products.short_description', context:, locale: :en),
+          prompt: I18n.t('prompts.products.short_description', context: final_context(:en), locale: :en),
           max_character: 249,
           language: :en
         )
@@ -166,7 +178,7 @@ module Seed
 
       goals_en_future = Concurrent::Future.execute do
         OpenaiContentGenerationService.call(
-          prompt: I18n.t('prompts.products.goals', context:, locale: :en),
+          prompt: I18n.t('prompts.products.goals', context: final_context(:en), locale: :en),
           language: :en,
           max_character: 800
         )
@@ -174,7 +186,7 @@ module Seed
 
       goals_fr_future = Concurrent::Future.execute do
         OpenaiContentGenerationService.call(
-          prompt: I18n.t('prompts.products.goals', context:, locale: :fr),
+          prompt: I18n.t('prompts.products.goals', context: final_context(:fr), locale: :fr),
           language: :fr,
           max_character: 800
         )
@@ -182,7 +194,7 @@ module Seed
 
       prerequisites_fr_future = Concurrent::Future.execute do
         OpenaiContentGenerationService.call(
-          prompt: I18n.t('prompts.products.prerequisites', context:, locale: :fr),
+          prompt: I18n.t('prompts.products.prerequisites', context: final_context(:fr), locale: :fr),
           language: :fr,
           max_character: 800
         )
@@ -190,7 +202,7 @@ module Seed
 
       prerequisites_en_future = Concurrent::Future.execute do
         OpenaiContentGenerationService.call(
-          prompt: I18n.t('prompts.products.prerequisites', context:, locale: :en),
+          prompt: I18n.t('prompts.products.prerequisites', context: final_context(:en), locale: :en),
           language: :en,
           max_character: 800
         )
@@ -213,12 +225,11 @@ module Seed
         )
       end
 
-      # Wait for all futures to complete and retrieve their values
       results = {
         description_fr: description_fr_future.value!,
         description_en: description_en_future.value!,
-        yunoo_title_fr: yunoo_title_fr_future.value!,
-        yunoo_title_en: yunoo_title_en_future.value!,
+        yunoo_title_fr: product_title ? product_title[:yunoo_title_fr] : yunoo_title_fr_future.value!,
+        yunoo_title_en: product_title ? product_title[:yunoo_title_en] : yunoo_title_en_future.value!,
         short_description_fr: short_description_fr_future.value!,
         short_description_en: short_description_en_future.value!,
         goals_en: goals_en_future.value!,
@@ -226,7 +237,9 @@ module Seed
         prerequisites_fr: prerequisites_fr_future.value!,
         prerequisites_en: prerequisites_en_future.value!,
         headline_fr: headline_fr_future.value!,
-        headline_en: headline_en_future.value!
+        headline_en: headline_en_future.value!,
+        main_video_fr: main_youtube_video_embed_url_fr,
+        main_video_en: main_youtube_video_embed_url_en
       }
 
       if sync_stripe
@@ -237,6 +250,36 @@ module Seed
       end
 
       results
+    end
+
+    def main_youtube_video_embed_url_en
+      @main_youtube_video_embed_url_en ||= generate_youtube_embed_url(youtube_query_en)
+    end
+
+    def main_youtube_video_embed_url_fr
+      @main_youtube_video_embed_url_fr ||= generate_youtube_embed_url(youtube_query_fr)
+    end
+
+    def generate_youtube_embed_url(query)
+      videos = Yt::Collections::Videos.new
+      search_results = videos.where(q: query, type: 'video').first(50)
+
+      return unless search_results.any?
+
+      video_id = search_results.sample.id
+      "https://www.youtube.com/embed/#{video_id}"
+    end
+
+    def youtube_query_fr
+      query_base('Cours complet', :yunoo_title_fr)
+    end
+
+    def youtube_query_en
+      query_base('full course on', :yunoo_title_en)
+    end
+
+    def query_base(prefix, _title_key)
+      "#{prefix} #{industry}"
     end
 
     def attach_image(product, image_cover_url)

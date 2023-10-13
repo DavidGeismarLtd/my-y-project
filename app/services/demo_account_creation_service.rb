@@ -52,6 +52,8 @@ class DemoAccountCreationService < AccountCreationService
     start_time = Time.now
     ActiveRecord::Base.transaction do
       super
+    end
+    ActiveRecord::Base.transaction do
       seed_account
     end
     end_time = Time.now
@@ -243,13 +245,22 @@ class DemoAccountCreationService < AccountCreationService
   end
 
   def create_published_products
-    Seed::CreateProductDependenciesService.call(
-      account_id: @account.id,
-      openai:,
-      context: final_context,
-      industry: final_industry,
-      sync_stripe: with_stripe_sync
-    )
+    if openai
+      Seed::OpenAi::CreateProductDependenciesService.call(
+        account: @account,
+        industry: final_industry,
+        context: final_context,
+        sync_stripe: with_stripe_sync
+      )
+    else
+      Seed::CreateProductDependenciesService.call(
+        account_id: @account.id,
+        openai:,
+        context: final_context,
+        industry: final_industry,
+        sync_stripe: with_stripe_sync
+      )
+    end
   end
 
   def sync_with_lms

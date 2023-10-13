@@ -5,6 +5,7 @@
 #  id            :bigint           not null, primary key
 #  display_image :boolean          default(TRUE)
 #  identifier    :string
+#  image_url     :string
 #  lifecycle     :string           default(NULL)
 #  lms_data      :jsonb            not null
 #  lms_name      :string

@@ -4,6 +4,15 @@ module Seed
       FrequentlyAskedQuestion
     end
 
+    def validate_data(data)
+      data.merge({
+                   yunoo_title_fr: data[:yunoo_title_fr][0..149],
+                   yunoo_title_en: data[:yunoo_title_en][0..149],
+                   content_fr: data[:content_fr][0..299],
+                   content_en: data[:content_en][0..299]
+                 })
+    end
+
     def fetch_data_from_openai
       # Define the futures
       yunoo_title_fr_future = Concurrent::Future.execute do

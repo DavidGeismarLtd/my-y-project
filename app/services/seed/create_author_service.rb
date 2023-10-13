@@ -12,6 +12,15 @@ module Seed
       :avatar
     end
 
+    def validate_data(data)
+      data.merge({
+                   bio_fr: data[:bio_fr][0..299],
+                   bio_en: data[:bio_en][0..299],
+                   headline_fr: data[:headline_fr][0..29],
+                   headline_en: data[:headline_en][0..29]
+                 })
+    end
+
     def fetch_data_from_openai
       # Define the futures
       bio_fr_future = Concurrent::Future.execute do

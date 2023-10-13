@@ -27,5 +27,12 @@ module Seed
         description_fr: description_fr_future.value!
       }
     end
+
+    def validate_data(data)
+      data.merge({
+                   description_en: data[:description_en][0..39],
+                   description_fr: data[:description_fr][0..39]
+                 })
+    end
   end
 end

@@ -4,6 +4,15 @@ module Seed
       Category
     end
 
+    def validate_data(data)
+      data.merge({
+                   name_fr: data[:name_fr][0..39],
+                   name_en: data[:name_en][0..39],
+                   description_fr: data[:description_fr][0..99],
+                   description_en: data[:description_en][0..99]
+                 })
+    end
+
     def fetch_data_from_openai
       # Define the futures
       name_fr_future = Concurrent::Future.execute do
@@ -41,12 +50,14 @@ module Seed
       # Wait for all futures to complete and retrieve their values
       {
         name_fr: name_fr_future.value!,
-        name_en: name_en_future.value!
+        name_en: name_en_future.value!,
+        description_fr: description_fr_future.value!,
+        description_en: description_en_future.value!
       }
     end
 
     def attach_image(instance, image_cover_url)
-      if industry && openai
+      if industry && shutterstock
         image_cover_url = Seed::ShutterstockImageService.call(
           topic: industry
         )

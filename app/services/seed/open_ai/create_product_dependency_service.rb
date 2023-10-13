@@ -1,0 +1,94 @@
+module Seed
+  module OpenAi
+    class CreateProductDependencyService < ApplicationService
+      attr_accessor :account, :industry, :context, :dependency, :sync_stripe
+
+      MAX_RETRIES = 3 # Maximum number of recursive calls allowed
+
+      def initialize(account:, industry:, context:, dependency:, sync_stripe:)
+        self.account = account
+        self.industry = industry
+        self.context = context
+        self.dependency = dependency
+        self.sync_stripe = sync_stripe
+      end
+
+      def call
+        fetch_data_from_openai(dependency.to_s, 0)
+      end
+
+      private
+
+      def fetch_data_from_openai(dependency, retry_count = 0)
+        response = fetch_data_for_dependency(dependency)
+        base_data = base_dependency_data(dependency)
+        data_from_open_ai = if response['error'] || response.nil?
+                              base_data
+                            elsif response['choices'].first['finish_reason'] == 'function_call'
+                              JSON.parse(response['choices'].first['message']['function_call']['arguments'])[dependency.pluralize]
+                            elsif retry_count < MAX_RETRIES
+                              # Check the retry count before making a recursive call
+                              fetch_data_from_openai(dependency, retry_count + 1)
+                            else
+                              Rails.logger.info('-----------------------------------------------------------------------')
+                              Rails.logger.info("Maximum retries reached for #{dependency}")
+                              Rails.logger.info('-----------------------------------------------------------------------')
+                              base_data # Return base_data if maximum retries reached
+                            end
+        data_from_open_ai.each_with_index do |data, index|
+          if data.nil?
+            Rails.logger.info('-----------------------------------------------------------------------')
+            Rails.logger.info("Data is nil for #{dependency}")
+          end
+          data.symbolize_keys!
+          base_instance_data = base_data[index].symbolize_keys!
+          full_data = base_instance_data.merge!(data)
+          "Seed::Create#{dependency.classify}Service".constantize.call(
+            data: full_data,
+            openai: false,
+            shutterstock: true,
+            context:,
+            industry:,
+            account_id: account.id
+          )
+        end
+      end
+
+      def fetch_data_for_dependency(dependency)
+        openai_client.chat(
+          parameters: {
+            model: 'gpt-4', # Update the model name to the latest available
+            messages: [
+              {
+                role: 'system',
+                content: 'You are a helpful assistant.'
+              },
+              {
+                role: 'user',
+                content: I18n.t("prompts.function_calling.message_content.#{dependency.pluralize}", industry:,
+                                                                                                    context:, locale: :en)
+              }
+            ],
+            functions: dependency_schema(dependency)
+          }
+        )
+      end
+
+      def base_dependency_data(dependency)
+        file = Rails.root.join('app', 'demo_data', "#{dependency.pluralize}.yml")
+        YAML.load_file(file)
+      end
+
+      def openai_client
+        @openai_client ||= OpenAI::Client.new(
+          access_token: ENV.fetch('OPENAI_API_KEY', nil)
+        )
+      end
+
+      def dependency_schema(dependency)
+        depedency_schema = Rails.root.join('app', 'demo_data', 'openai', "#{dependency}_schema.yml")
+        function_schema = YAML.load_file(depedency_schema)
+      end
+    end
+  end
+end

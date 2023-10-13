@@ -1,10 +1,11 @@
 module Seed
   class CreateDependencyService < ApplicationService
-    attr_accessor :data, :openai, :context, :industry, :account_id, :sync_stripe
+    attr_accessor :data, :openai, :context, :industry, :account_id, :sync_stripe, :shutterstock
 
-    def initialize(account_id:, data:, openai:, industry:, context: nil, sync_stripe: false)
+    def initialize(account_id:, data:, openai:, industry:, context: nil, sync_stripe: false, shutterstock: false)
       self.data = data
       self.openai = openai
+      self.shutterstock = shutterstock
       self.context = context
       self.industry = industry
       self.account_id = account_id
@@ -17,7 +18,11 @@ module Seed
       return entity if entity.present?
 
       image_url = data.delete(:image) if data[:image].present?
-      data.merge!(fetch_data_from_openai) if openai && context.present?
+      if openai && context.present?
+        data.merge!(fetch_data_from_openai)
+      else
+        self.data = validate_data(data)
+      end
       data.merge!(account_id:)
       entity = model_klass.new(data)
       entity.save!
@@ -25,6 +30,10 @@ module Seed
       return unless image_url.present?
 
       attach_image(entity, image_url)
+    end
+
+    def validate_data(data)
+      raise NotImplementedError, 'Subclasses must define `validate_data`.'
     end
 
     def fetch_data_from_openai

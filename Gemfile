@@ -66,6 +66,8 @@ gem 'miro'
 gem 'concurrent-ruby'
 gem "ruby-openai"
 gem "shutterstock-ruby"
+gem 'yt', '~> 0.32.0'
+
 
 
 group :review do

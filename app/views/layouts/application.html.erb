@@ -65,7 +65,7 @@
     <% end %>
     <%= render 'layouts/style_config' %>
     <div class='flex flex-col'>
-      <%# render 'shared/demo_banner' if current_tenant.demo_status %>
+      <%= render 'shared/demo_banner' if current_tenant.demo_status %>
       <%= render 'shared/header' %>
       <%= render 'components/mobile_menu' %>
       <% if !current_user && %w(products).include?(controller_name) && enterprise_features_available && current_tenant.enable_sign_ups %>

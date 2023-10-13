@@ -227,7 +227,7 @@
   arguments:
     - identifier: "advanced_concepts"
     - identifier: "expert_trainer"
-- acquisition_mode: payment
+- acquisition_mode: free
   default_price_without_tax_cents: 25000
   duration_in_minutes: 260
   stripe_product_name: Techniques Avancées en Intelligence Artificielle
@@ -407,7 +407,7 @@
       price_without_tax_cents: 13000
     - min: 101
       price_without_tax_cents: 12000
-- acquisition_mode: payment
+- acquisition_mode: free
   default_price_without_tax_cents: 30000
   duration_in_minutes: 180
   stripe_product_name: Advanced Web Design Techniques

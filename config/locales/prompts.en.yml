@@ -1,5 +1,16 @@
 en:
   prompts:
+    function_calling:
+      message_content:
+        product_titles: "Generate 8 product titles in the context of a training website selling courses in the %{industry} industry in the context %{context}."
+        authors: "Generate 5 authors (headline and bio) in the context of a training website selling courses in the %{industry} industry in the context %{context}."
+        categories: "Generate 5 categories (name and description) in the context of a training website selling courses in the %{industry} industry in the context %{context}."
+        skills: "Generate 5 skills (name) in the context of a training website selling courses in the %{industry} industry in the context %{context}."
+        authors: "Generate 5 authors (headline and bio) in the context of a training website selling courses in the %{industry} industry in the context %{context}."
+        testimonials: "Generate 5 testimonials (content and learner_title) in the context of a training website selling courses in the %{industry} industry in the context %{context}."
+        arguments: "Generate 5 arguments (description) in the context of a training website selling courses in the %{industry} industry in the context %{context}."
+        frequently_asked_questions: "Generate 5 frequently asked questions (content) in the context of a training website selling courses in the %{industry} industry in the context %{context}."
+        products: "Generate 5 products (yunoo_title, description, goals, prerequisites, headline, short_description) in the context of a training website selling courses in the %{industry} industry in the context %{context}."
     pages:
       field: 'In the context of an e-commerce website selling trainings/courses online, in the %{industry} industry, please generate the following : %{field_description}'
     openai:

@@ -4,6 +4,15 @@ module Seed
       Testimonial
     end
 
+    def validate_data(data)
+      data.merge({
+                   learner_title_fr: data[:learner_title_fr][0..49],
+                   learner_title_en: data[:learner_title_en][0..49],
+                   content_fr: data[:content_fr][0..219],
+                   content_en: data[:content_en][0..219]
+                 })
+    end
+
     def fetch_data_from_openai
       # Define the futures
       learner_title_fr_future = Concurrent::Future.execute do

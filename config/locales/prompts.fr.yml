@@ -1,5 +1,42 @@
 fr:
   prompts:
+    function_calling:
+      message_content:
+        product_titles: "Générez 8 titres de produits dans le contexte d'un site de formation vendant des cours dans l'industrie %{industry} dans le contexte %{context}."
+        authors: "Générez 5 auteurs (titre et biographie) dans le contexte d'un site de formation vendant des cours dans l'industrie %{industry} dans le contexte %{context}."
+        categories:  "Générez 5 catégories (nom et description) dans le contexte d'un site de formation vendant des cours dans l'industrie %{industry} dans le contexte %{context}."
+        skills: "Générez 5 compétences (nom) dans le contexte d'un site de formation vendant des cours dans l'industrie %{industry} dans le contexte %{context}."
+        authors: "Générez 5 auteurs (titre et biographie) dans le contexte d'un site de formation vendant des cours dans l'industrie %{industry} dans le contexte %{context}."
+        testimonials: "Générez 5 témoignages (contenu et titre de l'apprenant) dans le contexte d'un site de formation vendant des cours dans l'industrie %{industry} dans le contexte %{context}."
+        arguments: "Générez 5 arguments (description) dans le contexte d'un site de formation vendant des cours dans l'industrie %{industry} dans le contexte %{context}."
+        frequently_asked_questions: "Générez 5 questions fréquemment posées (contenu) dans le contexte d'un site de formation vendant des cours dans l'industrie %{industry} dans le contexte %{context}."
+        products: "Générez 5 produits (titre, description, objectifs, prérequis, accroche) dans le contexte d'un site de formation vendant des cours dans l'industrie %{industry} dans le contexte %{context}."
+      descriptions:
+        product:
+          yunoo_title:  "Le titre pour une formation/cours. Par exemple, un titre général pourrait être : 'Le Guide Complet des Bases du Trading en Bourse'."
+          short_description: "Description concise pour une formation/cours. Un exemple de description générale est : 'Maîtrisez les fondamentaux du trading en bourse. De l'analyse technique aux stratégies de day trading, ce cours a tout pour plaire.'"
+          description: >
+              Description détaillée pour une formation/cours. La description peut utiliser des éléments HTML tels que les balises ul/li et bold.
+              Un exemple de description générale :
+              'Classé comme le meilleur cours de Trading en Bourse, ce guide complet est parfait pour les débutants ainsi que pour ceux ayant quelques connaissances préalables.
+              Plongez dans les subtilités du marché boursier, en commençant par les bases et en progressant vers des sujets avancés.
+              À la fin du cours, vous aurez une compréhension approfondie du trading en bourse, y compris le rôle des courtiers, des bourses et de la mécanique d'achat et de vente d'actions.
+              Explorez l'Analyse Technique, en étudiant les graphiques, les tendances et divers indicateurs techniques.
+              L'accent est également mis sur des domaines cruciaux tels que la Gestion des Risques et la Psychologie du Trading, vous assurant d'être bien équipé pour naviguer dans les défis du marché.
+              Rejoignez notre communauté d'apprenants satisfaits et lancez-vous dans votre voyage de trading.'
+          prerequisites: >
+            Prérequis nécessaires pour une formation/cours. Ceci peut être formaté en utilisant des éléments HTML tels que les balises ul/li et bold.
+            Par exemple : 'Aucune connaissance préalable n'est requise, juste un enthousiasme à comprendre les subtilités de la technologie blockchain.'
+          headline: >
+            Un titre accrocheur pour une formation/cours.
+            Un exemple de titre général est :
+            'Découvrez les Secrets de la Blockchain : Tutoriels Vidéo Complets avec un Glossaire PDF Approfondi.'
+          goals: > 
+            Définissez les objectifs principaux d'une formation/cours sur %{context}. Ceci peut être formaté en utilisant des éléments HTML tels que les balises ul/li et bold.
+            Un exemple général d'objectifs comprend :
+            'Acquérir une compréhension profonde des principes fondamentaux de la blockchain.
+            Décrypter le fonctionnement de Bitcoin.
+            Familiarisez-vous avec les terminologies et concepts clés essentiels dans les discussions commerciales liées à la blockchain.'
     pages:
       field: "Dans le contexte d'un site e-commerce vendant des formations/cours en ligne, dans l'industrie %{industry}, veuillez générer les éléments suivants : %{field_description}"
     openai:
