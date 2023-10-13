@@ -69,4 +69,7 @@ Rails.application.configure do
 
   # Annotate rendered view with file names.
   # config.action_view.annotate_rendered_view_with_filenames = true
+
+  # https://github.com/thoughtbot/administrate/issues/2091#issuecomment-1705118174
+  config.assets.css_compressor = nil
 end

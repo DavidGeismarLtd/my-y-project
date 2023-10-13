@@ -12,6 +12,7 @@
 
 ActiveRecord::Schema[7.0].define(version: 2023_10_09_111627) do
   # These are extensions that must be enabled in order to support this database
+  enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
 
   create_table "access_histories", force: :cascade do |t|
@@ -118,7 +119,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_10_09_111627) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "price_cents", default: 0, null: false
-    t.string "price_currency", default: "USD", null: false
+    t.string "price_currency", default: "EUR", null: false
   end
 
   create_table "app_options_subscriptions", force: :cascade do |t|
@@ -183,7 +184,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_10_09_111627) do
     t.string "last_name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.string "email", default: "pedagogie@yunoo.com"
+    t.string "email", default: "pedagogie@ecommerce-premium.com"
     t.bigint "account_id", null: false
     t.string "twitter_url"
     t.string "linkedin_url"
@@ -346,7 +347,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_10_09_111627) do
     t.text "three_sixty_learning_company_id_ciphertext"
     t.text "three_sixty_learning_sso_secret_ciphertext"
     t.string "three_sixty_learning_base_url"
-    t.string "backoffice_language", default: "fr"
     t.boolean "maintenance_mode", default: false
     t.string "backoffice_language", default: "fr"
     t.boolean "send_customer_confirmation_email", default: true
@@ -440,7 +440,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_10_09_111627) do
     t.string "from_company_number"
     t.integer "total_discount_cents"
     t.integer "total_with_tax_and_discount_cents", default: 0, null: false
-    t.string "total_with_tax_and_discount_currency", default: "USD", null: false
+    t.string "total_with_tax_and_discount_currency", default: "EUR", null: false
     t.index ["account_id"], name: "index_invoices_on_account_id"
     t.index ["payment_transaction_id"], name: "index_invoices_on_payment_transaction_id", unique: true
     t.index ["user_id"], name: "index_invoices_on_user_id"
@@ -754,9 +754,9 @@ ActiveRecord::Schema[7.0].define(version: 2023_10_09_111627) do
     t.string "stripe_product_name"
     t.string "stripe_product_description"
     t.integer "ranking_percentage"
-    t.string "display_price_kind", default: "price_without_tax"
     t.integer "default_price_without_tax_cents", default: 0
     t.string "stripe_payment_mode", default: "test"
+    t.string "display_price_kind", default: "price_without_tax"
     t.string "stripe_test_product_id"
     t.string "stripe_test_price_id"
     t.string "cpf_training_url"
@@ -769,6 +769,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_10_09_111627) do
     t.jsonb "price_cents_currencies"
     t.jsonb "publication_status"
     t.boolean "is_published", default: false
+    t.jsonb "price_cents_curencies"
     t.jsonb "price_tiers"
     t.boolean "redirect_to_contact_form_for_registration", default: false
     t.string "image_url"
@@ -1281,7 +1282,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_10_09_111627) do
     t.bigint "organization_id"
     t.bigint "payment_transaction_id"
     t.integer "total_cents", default: 0, null: false
-    t.string "total_currency", default: "USD", null: false
+    t.string "total_currency", default: "EUR", null: false
     t.index ["account_id"], name: "index_training_budget_transactions_on_account_id"
     t.index ["organization_id"], name: "index_training_budget_transactions_on_organization_id"
     t.index ["payment_transaction_id"], name: "index_training_budget_transactions_on_payment_transaction_id"

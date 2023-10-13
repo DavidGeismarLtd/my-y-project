@@ -1,11 +1,19 @@
-/* WARNING: NOT USED ANYMORE */
-
 const defaultTheme = require('tailwindcss/defaultTheme')
 
 module.exports = {
+  content: [
+    './public/*.html',
+    './app/components/**/*.{erb,rb}',
+    './app/helpers/**/*.rb',
+    './app/javascript/**/*.js',
+    './app/views/**/*.{erb,haml,html,slim}',
+    './node_modules/tailwindcss-stimulus-components/dist/*.js'
+  ],
   plugins: [
     require('@tailwindcss/forms'),
     require('@tailwindcss/aspect-ratio'),
+    require('@tailwindcss/typography'),
+    require('@tailwindcss/container-queries'),
     function({ addUtilities }) {
       const newUtilities = {
         '.no-spinner::-webkit-inner-spin-button': {
@@ -93,5 +101,5 @@ module.exports = {
         "sans-serif"
       ],
     }
-  }
+  },
 }

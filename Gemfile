@@ -3,11 +3,10 @@ source 'https://rubygems.org'
 ruby '~> 3.2.0'
 
 gem 'rails', '~> 7.0.4'
-gem 'sprockets-rails', "~> 3.4.2"
 gem 'pg', '~> 1.4.5', '< 2.0'
 gem 'puma', '~> 6'
-gem 'sass-rails', '~> 6.0.0'
 gem 'webpacker', '~> 5.4.3'
+gem 'tailwindcss-rails', '~> 2.0'
 gem 'jbuilder', '~> 2.11.5'
 gem 'rails-i18n', '~> 7.0.6'
 gem 'redis', "~> 5.0.5"

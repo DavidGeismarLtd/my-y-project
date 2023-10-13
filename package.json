@@ -29,7 +29,6 @@
     "stimulus-reveal-controller": "^4.0.0",
     "stimulus-validation": "^1.0.1-beta.3",
     "swiper": "^6.1.1",
-    "tailwindcss": "npm:@tailwindcss/postcss7-compat@^2.2.17",
     "tailwindcss-stimulus-components": "^3.0.4",
     "trix": "^1.2.0",
     "validate": "^5.2.0",

@@ -13,9 +13,9 @@
   --tag-text-color: #140027
 }
 
-/* * {
+* {
   color: var(--base-text-color);
-}*/
+}
 
 .text-color-gradient-bg {
   color: var(--text-color-on-gradient);
@@ -56,6 +56,7 @@
 .hover\:text-color-primary:hover > i{
   color: var(--btn-primary-text-color);
 }
+
 
 
 .hover\:bg-primary-as-text:hover {
@@ -107,13 +108,7 @@
   background: var(--callback-modal-background);
 }
 
-.border-callback-modal-background-color {
-  border-color: var(--callback-modal-background);
-}
 
-.callback-modal-text-color {
-  color: var(--callback-modal-text-color);
-}
 
 .accent-tag {
   color: var(--tag-text-color);

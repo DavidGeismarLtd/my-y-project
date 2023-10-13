@@ -1,33 +1,9 @@
-.heading1 {
-  @apply text-3xl lg:text-6xl font-bold my-12 leading-none;
-}
-
-.heading2 {
-  @apply text-3xl lg:text-2xl font-bold mb-6 leading-tight leading-none;
-}
-
-.heading3 {
-  @apply text-2xl lg:text-3xl font-bold leading-none;
-}
-
-.heading4 {
-  @apply text-2xl font-bold text-white leading-none
-}
-
-.subtitle-body-large {
-  @apply font-light text-xl md:text-2xl;
-}
-
 .small {
   @apply font-medium text-sm
 }
 
 .link {
   @apply underline text-base font-bold;
-}
-
-.max-w-prose {
-  max-width: 65ch;
 }
 
 .text-color-gradient-bg .prose a {
@@ -42,10 +18,6 @@
   color: #551A8B;
 }
 
-.brand-name {
-  font-family: 'Alegreya Sans', sans-serif;
-  color: #4F46E4;
-}
 
 .richtext ul {
   list-style: disc;
