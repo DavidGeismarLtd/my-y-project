@@ -268,6 +268,9 @@ module Seed
 
       video_id = search_results.sample.id
       "https://www.youtube.com/embed/#{video_id}"
+    rescue Yt::Errors::Forbidden => e
+      Sentry.capture_exception(e)
+      nil
     end
 
     def youtube_query_fr
