@@ -2,7 +2,7 @@ fr:
   prompts:
     function_calling:
       message_content:
-        product_titles: "Générez 8 titres de produits dans le contexte d'un site de formation vendant des cours dans l'industrie %{industry} dans le contexte %{context}."
+        product_titles: "Générez 1O titres de produits dans le contexte d'un site de formation vendant des cours dans l'industrie %{industry} dans le contexte %{context}."
         authors: "Générez 5 auteurs (titre et biographie) dans le contexte d'un site de formation vendant des cours dans l'industrie %{industry} dans le contexte %{context}."
         categories:  "Générez 5 catégories (nom et description) dans le contexte d'un site de formation vendant des cours dans l'industrie %{industry} dans le contexte %{context}."
         skills: "Générez 5 compétences (nom) dans le contexte d'un site de formation vendant des cours dans l'industrie %{industry} dans le contexte %{context}."
