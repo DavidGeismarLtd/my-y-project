@@ -1,5 +1,4 @@
 require 'capybara/rails'
-require 'webdriver_manager'
 
 Capybara.default_max_wait_time = 5
 

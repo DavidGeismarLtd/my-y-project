@@ -89,10 +89,10 @@ end
 
 group :development, :test do
   gem 'database_cleaner-active_record', "~> 2.0.1"
+  gem 'selenium-webdriver', '~> 4.14'
   gem 'dotenv-rails', "~> 2.8.1"
   gem 'pry-byebug', "~> 3.10.1"
   gem 'rspec-rails', "~> 6.0.1"
-  gem 'selenium-webdriver'
   gem 'annotate', "~> 3.2.0"
   gem 'letter_opener', "~> 1.8.1"
   gem 'active_record_query_trace', "~> 1.8"
@@ -116,9 +116,8 @@ group :development do
 end
 
 group :test do
-  gem 'webdriver_manager'
   gem 'simplecov', "~> 0.21.2"
-  gem 'capybara', "~> 3.38.0"
+  gem 'capybara', '~> 3.39', '>= 3.39.2'
   gem 'shoulda-matchers', '~> 4.5.1'
   gem 'timecop', '~> 0.9.6'
   gem 'rails-controller-testing', "~> 1.0.5"

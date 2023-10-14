@@ -14,10 +14,9 @@ require("trix")
 require("@rails/actiontext")
 require("jquery")
 
-
 require("../administrate/index")
 
 import 'controllers/admin'
 
-import 'styles/administrate'
+import '../styles/administrate.css'
 
