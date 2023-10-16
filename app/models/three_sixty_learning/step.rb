@@ -32,6 +32,8 @@ module ThreeSixtyLearning
     # lms_data accessors
     store_accessor :lms_data, :title, :type
 
+    self.skip_uniqueness_validation = true
+
     def self.upsert_from_360(lms_step, path, account_id, index)
       return unless lms_step['_id']
 

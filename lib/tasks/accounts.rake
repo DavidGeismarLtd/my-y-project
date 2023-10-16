@@ -74,10 +74,11 @@ namespace :accounts do
   # bundle exec rake accounts:create_demo_account\["paribasuniq1e23939","davidgeismar+demo-moodle-2@yunoo.io","fr","EUR","rise_up","true","true","group.bnpparibas","true","formations dans le domaine bancaire","finance"\]
   # bundle exec rake accounts:create_demo_account\["reknow-academy","davidgeismar+demo-dormakaba-2@yunoo.io","fr","en","EUR","USD","rise_up","true","true","nil","https://api.typeform.com/responses/files/5ad233f12b3af9f8a28d52b7a5299cadece6d1029900671ee614fc5c876ffd85/ReKnow_university.png","true","Automobile moderne, connecté, recyclable, électrique","automobile"\]
   # bundle exec rake accounts:create_demo_account\["paribas3d73889","davidgeismar+demo-moodle-2@yunoo.io","fr","en","EUR","USD","rise_up","true","true","group.bnpparibas","nil","true","formations dans le domaine bancaire","finance"\]
-  # bundle exec rake accounts:create_demo_account\["michelin","davidgeismar+demo-moodle-2@yunoo.io","fr","en","EUR","USD","rise_up","true","true","michelin.com","nil","true","nil","nil"\]
+  # bundle exec rake accounts:create_demo_account\["michelin","davidgeismar+demo-moodle-2@yunoo.io","fr","en","EUR","USD","three_sixty_learning","true","true","michelin.com","nil","true","nil","nil"\]
   # bundle exec rake accounts:create_demo_account\["dormakaba3d73889","davidgeismar+demo-moodle-2@yunoo.io","fr","en","EUR","USD","rise_up","true","true","dormakaba.com","nil","true","nil","nil"\]
   # bundle exec rake accounts:create_demo_account\["sinequa","davidgeismar+sinequak@yunoo.io","fr","en","EUR","USD","rise_up","true","true","sinequa.com","nil","true","nil","nil"\]
   # bundle exec rake accounts:create_demo_account\["wimi","davidgeismar+sinequak@yunoo.io","fr","en","EUR","USD","rise_up","true","true","wimi-teamwork.com/","nil","true","nil","nil"\]
+  # bundle exec rake accounts:create_demo_account\["sidecare","davidgeismar+sidecare@yunoo.io","fr","en","EUR","USD","rise_up","true","true","sidecare.com","nil","true","nil","nil"\]
   task :create_demo_account, %i[subdomain account_owner_email default_language_code extra_language_codes default_currency_code extra_currency_codes lms_type enterprise_features with_stripe_sync company_domain logo_url openai context industry] => [:environment] do |_task, args|
     DemoAccountCreationService.call(
       subdomain: args[:subdomain],
