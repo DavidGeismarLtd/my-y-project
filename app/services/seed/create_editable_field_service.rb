@@ -23,7 +23,7 @@ module Seed
     private
 
     def value_fr(field_config)
-      if with_open_ai && field_config['max_characters']
+      if with_open_ai && field_config['max_characters'] && field_config['openai']
         OpenaiContentGenerationService.call(
           prompt: contextual_prompt(field_config['description_fr'], :fr),
           max_character: field_config['max_characters'],
