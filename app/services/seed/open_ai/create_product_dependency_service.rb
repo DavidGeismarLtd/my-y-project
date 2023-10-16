@@ -41,17 +41,30 @@ module Seed
             Rails.logger.info("Data is nil for #{dependency}")
           end
           data.symbolize_keys!
-          base_instance_data = base_data[index].symbolize_keys!
-          full_data = base_instance_data.merge!(data)
-          "Seed::Create#{dependency.classify}Service".constantize.call(
-            data: full_data,
-            openai: false,
-            shutterstock: true,
-            context:,
-            industry:,
-            account_id: account.id
-          )
+          if base_instance_data[index]
+            base_instance_data = base_data[index].symbolize_keys!
+            full_data = base_instance_data.merge!(data)
+            "Seed::Create#{dependency.classify}Service".constantize.call(
+              data: full_data,
+              openai: false,
+              shutterstock: true,
+              context:,
+              industry:,
+              account_id: account.id
+            )
+          else
+            Rails.logger.info('-----------------------------------------------------------------------')
+            Rails.logger.info("Base data is nil for #{dependency} at index : #{index}")
+            Sentry.capture_message("Base data is nil for #{dependency} at index : #{index}")
+          end
         end
+      rescue JSON::ParserError => e
+        Rails.logger.info('-----------------------------------------------------------------------')
+        Rails.logger.info("JSON::ParserError for #{dependency}")
+        # log response
+        Rails.logger.info(response)
+        # send error with response to sentry
+        Sentry.capture_exception(exception, extra: { response: })
       end
 
       def fetch_data_for_dependency(dependency)
