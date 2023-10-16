@@ -22,3 +22,9 @@
   learner_title_en: "UI Designer"
   image: https://images.pexels.com/photos/6608313/pexels-photo-6608313.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2
   identifier: "ui_designer"
+- content_fr: "Formation Très sympa! J'ai perfectionné mes compétences en CSS."
+  content_en: "Excellent training! I honed my CSS skills."
+  learner_title_fr: "Designer UI"
+  learner_title_en: "UI Designer"
+  image: https://images.pexels.com/photos/6608313/pexels-photo-6608313.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2
+  identifier: "ui_designer_2"
