@@ -41,7 +41,7 @@ module Seed
             Rails.logger.info("Data is nil for #{dependency}")
           end
           data.symbolize_keys!
-          if base_instance_data[index]
+          if base_data[index]
             base_instance_data = base_data[index].symbolize_keys!
             full_data = base_instance_data.merge!(data)
             "Seed::Create#{dependency.classify}Service".constantize.call(
