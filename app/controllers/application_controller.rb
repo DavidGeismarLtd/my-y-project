@@ -16,7 +16,7 @@ class ApplicationController < ActionController::Base
   before_action :redirect_to_maintenance_path_if_maintenance_mode?, except: [:maintenance]
   before_action :set_currency
   before_action :set_datalayer_actions
-  before_action :set_global_editables
+  before_action :set_global_editables, unless: :maglev_site_enabled?
   before_action :store_user_location!, if: :storable_location?
   before_action :authenticate_user!, except: %i[switch_locale switch_currency], unless: :within_maglev_engine?
   helper_method :skills, :languages, :categories

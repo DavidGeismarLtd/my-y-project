@@ -158,18 +158,6 @@ class AccountCreationService < ApplicationService
   end
 
   def create_maglev_site
-    Maglev::Pro::GenerateSite.call(
-      siteable: @account,
-      theme_id: @theme,
-      preset_id: 'default',
-      name: "#{@account.name}'s site",
-      domain: @account.full_domain,
-      locales: @account.languages.map do |language|
-        Maglev::Site::Locale.new(label: language.name.capitalize, prefix: language.code)
-      end.sort_by { |language| language.prefix == default_language_code ? 0 : 1 },
-      interpolator_context: {
-        account: @account.slice(:name, :human_name, :email)
-      }
-    )
+    @account.create_maglev_site(theme: @theme)
   end
 end
