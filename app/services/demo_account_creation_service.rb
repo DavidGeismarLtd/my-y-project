@@ -182,8 +182,7 @@ class DemoAccountCreationService < AccountCreationService
 
   def style_config
     ::Seed::BrandDesignConfigService.call(
-      domain: company_domain,
-      logo_url:
+      logo_url: clearbit_company_informations['logo']
     )
   end
 
@@ -192,6 +191,7 @@ class DemoAccountCreationService < AccountCreationService
   end
 
   def clearbit_company_informations
+    Clearbit.key = ENV.fetch('CLEARBIT_KEY')
     @clearbit_company_informations ||= Clearbit::Company.find(domain: company_domain)
   end
 

@@ -2,19 +2,14 @@ require 'miro'
 
 module Seed
   class BrandDesignConfigService < ApplicationService
-    attr_accessor :domain, :logo_url
+    attr_accessor :logo_url
 
-    def initialize(domain: nil, logo_url: nil)
-      raise ArgumentError, 'You must provide either a domain or a logo_url' if logo_url.nil? && domain.nil?
-
-      Clearbit.key = ENV.fetch('CLEARBIT_KEY')
-      self.domain = domain
+    def initialize(logo_url:)
       self.logo_url = logo_url
     end
 
     def call
-      logo = logo_url || get_logo_url_from_clearbit(domain)
-      background_gradient_start, btn_primary_background_color, btn_secondary_background_color = extract_colors_from_logo(logo)
+      background_gradient_start, btn_primary_background_color, btn_secondary_background_color = extract_colors_from_logo(logo_url)
 
       {
         background_gradient_start:,
@@ -51,17 +46,10 @@ module Seed
       end
     end
 
-    def get_logo_url_from_clearbit(domain)
-      response = Clearbit::Company.find(domain:)
-
-      response['logo']
-    end
-
-    def extract_colors_from_logo(logo)
-      image_url = logo
+    def extract_colors_from_logo(logo_url)
       begin
-        image_path = "tmp/#{File.basename(image_url)}"
-        File.binwrite(image_path, URI.open(image_url).read)
+        image_path = "tmp/#{File.basename(logo_url)}"
+        File.binwrite(image_path, URI.open(logo_url).read)
       rescue OpenURI::HTTPError
         image_path = 'app/assets/images/yunoo_logo.png'
       end

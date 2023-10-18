@@ -39,6 +39,11 @@ module Seed
           if data.nil?
             Rails.logger.info('-----------------------------------------------------------------------')
             Rails.logger.info("Data is nil for #{dependency}")
+            # send sentry base_data and response if response
+            Sentry.capture_message("Data is nil for #{dependency}") do |scope|
+              scope.set_extras(open_ai_response: response, base_data:)
+              # You can also set user, tags, level, and other attributes
+            end
           end
           data.symbolize_keys!
           if base_data[index]
