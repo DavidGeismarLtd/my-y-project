@@ -3,8 +3,10 @@
 ].each do |resource|
   require Rails.root.join('spec', 'factories', "#{resource}.rb")
 end
+
 # bundle exec rake accounts:create_account\["demo-sub","davidgeismar+demo-moodle@yunoo.io","fr","EUR","moodle","true"\]
 # bundle exec rake accounts:create_account\["demo-sub","davidgeismar+demo-sub@yunoo.io","fr","EUR","three_sixty_learning","true"\]
+# bundle exec rake accounts:create_demo_account\["demo-sub","davidgeismar+demo-sub@yunoo.io","fr","EUR","three_sixty_learning","true"\]
 # Don't forget to add   config.hosts << "demo-suba.lvh.me" to development.rb
 # bundle exec rake accounts:create_demo_account\["demo-moodle","davidgeismar+demo-moodle-2@yunoo.io","fr","EUR","moodle","true"\]
 # bundle exec rake accounts:create_demo_account\["dormakaba123","davidgeismar+demo-dormakaba-2@yunoo.io","fr","EUR","rise_up","true","dormakaba.com","true","nil","nil"\]
@@ -37,7 +39,8 @@ class DemoAccountCreationService < AccountCreationService
       extra_currency_codes:,
       lms_type:,
       enterprise_features:,
-      with_stripe_account: true,
+      with_stripe_account:,
+      theme: with_maglev ? 'classic' : nil
     ) # this will pass param1 and param2 to the superclass's initializer
     self.with_lms_sync = with_lms_sync # here we set the extra parameter in the ChildClass
     self.company_domain = company_domain
@@ -161,7 +164,7 @@ class DemoAccountCreationService < AccountCreationService
 
   def create_manager
     m = Manager.new(
-      email: "davigeismar+#{subdomain}@yunoo.io",
+      email: "davidgeismar+#{subdomain}@yunoo.io",
       password: 'password',
       password_confirmation: 'password',
       account: @account

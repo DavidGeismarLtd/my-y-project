@@ -3,11 +3,10 @@ source 'https://rubygems.org'
 ruby '~> 3.2.0'
 
 gem 'rails', '~> 7.0.4'
-gem 'sprockets-rails', "~> 3.4.2"
 gem 'pg', '~> 1.4.5', '< 2.0'
-gem 'puma', '~> 5.6.5'
-gem 'sass-rails', '~> 6.0.0'
+gem 'puma', '~> 6'
 gem 'webpacker', '~> 5.4.3'
+gem 'tailwindcss-rails', '~> 2.0'
 gem 'jbuilder', '~> 2.11.5'
 gem 'rails-i18n', '~> 7.0.6'
 gem 'redis', "~> 5.0.5"
@@ -23,8 +22,8 @@ gem 'httparty', "~> 0.20.0"
 gem 'sidekiq', "~> 7.0.2"
 gem 'administrate_exportable', "~> 0.6.1"
 gem 'eu_central_bank'
-gem 'rise_up', git: 'https://github.com/DavidGeismarLtd/riseup.git', branch: 'master'
-gem 'learning_360', git: 'https://github.com/DavidGeismarLtd/learning_360.git', branch: 'master'
+gem 'rise_up', git: 'https://github.com/DavidGeismarLtd/riseup.git', branch: 'master', ref: '0abefdd'
+gem 'learning_360', git: 'https://github.com/DavidGeismarLtd/learning_360.git', branch: 'master', ref: '54729ab'
 gem 'jwt', "~> 2.5.0"
 gem 'sentry-rails', "~> 5.7.0"
 gem 'fastimage', "~> 2.2.6"
@@ -55,7 +54,7 @@ gem 'friendly_id', '~> 5.4.2'
 gem 'friendly_id-mobility', "~> 1.0.3"
 gem 'sidekiq-failures', "~> 1.0.4"
 gem 'view_component', "~> 2.78.0"
-gem 'factory_bot', "~> 6.2.1"
+gem 'factory_bot_rails', "~> 6.2.0"
 gem 'nokogiri', "~> 1.14.0" # >= 1.14.0 for Ruby 3.2+
 gem 'pg_search'
 gem 'kaminari'
@@ -70,6 +69,19 @@ gem 'yt', '~> 0.32.0'
 
 
 
+# gem 'maglevcms', path: '../../Maglev/maglev-core', require: false
+# gem 'maglevcms', '~> 1.3.0', require: false
+gem 'maglevcms', branch: 'master', git: 'https://github.com/maglevhq/maglev-core.git', require: false
+# gem 'maglevcms-pro', path: '../../Maglev/maglev-pro', require: 'maglev/pro'
+gem 'maglevcms-pro', branch: 'master',
+                     git: "https://#{ENV['GITHUB_TOKEN']}:x-oauth-basic@github.com/maglevhq/maglev-pro.git",
+                     require: 'maglev/pro'
+ # gem 'maglevcms-cli', path: '../../Maglev/maglev-cli', group: :development
+gem 'maglevcms-cli', branch: 'master',
+                     git: "https://#{ENV['GITHUB_TOKEN']}:x-oauth-basic@github.com/maglevhq/maglev-cli.git",
+                     require: 'maglev/pro',
+                     group: :development
+
 group :review do
   gem 'platform-api'
   gem 'dnsimple', '~> 6.0'
@@ -77,10 +89,10 @@ end
 
 group :development, :test do
   gem 'database_cleaner-active_record', "~> 2.0.1"
+  gem 'selenium-webdriver', '~> 4.14'
   gem 'dotenv-rails', "~> 2.8.1"
   gem 'pry-byebug', "~> 3.10.1"
   gem 'rspec-rails', "~> 6.0.1"
-  gem 'selenium-webdriver'
   gem 'annotate', "~> 3.2.0"
   gem 'letter_opener', "~> 1.8.1"
   gem 'active_record_query_trace', "~> 1.8"
@@ -100,16 +112,14 @@ group :development do
   gem 'better_errors', '~> 2.9.1'
   gem 'binding_of_caller', "~> 1.0.0"
   gem 'rubocop', "~> 1.39.0"
+  # Use MaglevCLI to install Maglev PRO
 end
 
 group :test do
-  gem 'webdriver_manager'
   gem 'simplecov', "~> 0.21.2"
-  gem 'capybara', "~> 3.38.0"
+  gem 'capybara', '~> 3.39', '>= 3.39.2'
   gem 'shoulda-matchers', '~> 4.5.1'
   gem 'timecop', '~> 0.9.6'
   gem 'rails-controller-testing', "~> 1.0.5"
   gem 'awesome_print'
 end
-
-gem 'tzinfo-data', platforms: %i[mingw mswin x64_mingw jruby]

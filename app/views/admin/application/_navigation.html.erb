@@ -34,6 +34,11 @@ as defined by the routes in the `admin/` namespace
       )
     %>
   <% end %>
+
+  <% if @current_account.maglev_site %>
+     <%= link_to 'Page builder', maglev.editor_url(site_handle: @current_account.maglev_site.handle, locale: @current_account.default_language_code, path: 'index'), class: 'navigation__link' %>
+   <% end %>
+  
   <% Administrate::Namespace.new(namespace).resources_with_index_route.each do |resource| %>
     <%= link_to(
       display_resource_name(resource),

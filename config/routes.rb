@@ -69,8 +69,9 @@ Rails.application.routes.draw do
 
   STATIC_PAGES_PATHS = %w[select-account thank-you contact terms maintenance privacy-policy]
 
-  scope "(:locale)", locale: /#{Language::SUPPORTED.join('|')}/ do
-    resources :forced_revocation_links, only: %i[edit update]
+  scope "(:locale)", locale: /#{Language::SUPPORTED.join('|')}/, defaults: { maglev_layout: true } do
+  resources :forced_revocation_links, only: %i[edit update]
+
     # static pages
     STATIC_PAGES_PATHS.each do |static_page_path|
         get "/#{static_page_path}", to: "static_pages##{static_page_path.gsub('-', '_')}", as: static_page_path.gsub('-', '_')
@@ -102,10 +103,20 @@ Rails.application.routes.draw do
     end
     get 'products/search', to: "products#search", as: :search_products
     resources :invoices, only: [:index, :show]
-    root to: 'products#index'
+    root to: 'products#index', constraints: Constraint::LegacySiteConstraint.new
     get '/profile', to: 'users#show', as: :profile
     resources :groups, only: %i[index show]
     resources :products, only: %i[index show]
     get 'partials/sessions-modal', to: 'partials#sessions_modal', as: :sessions_modal
   end
+
+  # [MAGLEV] For more information, go to https://doc.maglev.dev
+  # [MAGLEV] Editor UI + preview endpoint
+  mount Maglev::Pro::Engine => '/maglev', as: :maglev
+
+  # # [Maglev] Sitemap.xml
+  # get '/sitemap.xml', to: 'maglev/sitemap#index', constraints: Maglev::PreviewConstraint.new(preview_host: true)
+
+  # [MAGLEV] CMS
+  get '(*path)', to: 'maglev/page_preview#index', defaults: { path: 'index', maglev_layout: true }, constraints: Maglev::PreviewConstraint.new
 end

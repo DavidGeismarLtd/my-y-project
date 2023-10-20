@@ -1,0 +1,27 @@
+<div class="hidden relative z-10" aria-labelledby="modal-title" role="dialog" aria-modal="true" data-controller="inline-modal" data-inline-modal-name-value="<%= name %>" data-action="click->inline-modal#closeBackground keyup@window->inline-modal#closeWithKeyboard">
+  <div 
+    data-inline-modal-target="backdrop"
+    data-transition-enter="ease-out duration-300"
+    data-transition-enter-start="opacity-0"
+    data-transition-enter-end="opacity-100"
+    data-transition-leave="ease-in duration-200"
+    data-transition-leave-start="opacity-100"
+    data-transition-leave-end="opacity-0"
+    class="hidden fixed inset-0 bg-gray-500 bg-opacity-50 transition-opacity opacity-100"></div>
+
+  <div class="fixed inset-0 z-10 overflow-y-auto">
+    <div class="flex min-h-full justify-center p-0 text-center items-start sm:p-0">
+      <div 
+        data-inline-modal-target="panel"
+        data-transition-enter="ease-out duration-300"
+        data-transition-enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+        data-transition-enter-end="opacity-100 translate-y-0 sm:scale-100"
+        data-transition-leave="ease-in duration-200"
+        data-transition-leave-start="opacity-100 translate-y-0 sm:scale-100"
+        data-transition-leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+        class="hidden relative transform overflow-hidden rounded-lg bg-white p-0 text-left shadow-xl transition-all w-full my-8 mx-8 md:mx-0 sm:w-full sm:max-w-lg">
+        <%= content %>
+      </div>
+    </div>
+  </div>
+</div>

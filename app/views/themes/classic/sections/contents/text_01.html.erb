@@ -1,0 +1,12 @@
+<%= maglev_section.wrapper_tag.div class: 'px-4 py-4' do %>
+  <div class="container mx-auto">
+    <section class="my-16">
+      <h1 class="text-3xl lg:text-6xl font-bold my-12 leading-none">
+        <%= maglev_section.setting_tag :title %>
+      </h1>
+    </section>
+    <section class="my-20">
+      <%= maglev_section.setting_tag :body, html_tag: 'div', class: 'body' %>
+    </section>
+  </div>
+<% end %>

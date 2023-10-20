@@ -9,15 +9,16 @@ class ApplicationController < ActionController::Base
   include LocaleHandler
   include DomainIdentification
   include RedirectHelper
+  include MaglevSiteSupport
 
   around_action :global_request_logging
   before_action :reset_direct_checkout_session
   before_action :redirect_to_maintenance_path_if_maintenance_mode?, except: [:maintenance]
   before_action :set_currency
   before_action :set_datalayer_actions
-  before_action :set_global_editables
+  before_action :set_global_editables, unless: :maglev_site_enabled?
   before_action :store_user_location!, if: :storable_location?
-  before_action :authenticate_user!, except: %i[switch_locale switch_currency]
+  before_action :authenticate_user!, except: %i[switch_locale switch_currency], unless: :within_maglev_engine?
   helper_method :skills, :languages, :categories
   helper_method :enterprise_features_available
 
@@ -74,7 +75,7 @@ class ApplicationController < ActionController::Base
   end
 
   def select_account_page?
-    is_a?(StaticPagesController) && action_name == 'select_account'
+    request.path.include?('select-account')
   end
 
   def organizations_controller?
@@ -169,4 +170,6 @@ class ApplicationController < ActionController::Base
   def set_datalayer_actions
     session[:datalayer_actions] ||= []
   end
+
+  attr_reader :current_account
 end

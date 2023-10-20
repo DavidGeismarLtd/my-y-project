@@ -16,6 +16,7 @@
 #  learning_item_type                        :string
 #  only_show_in_available_languages          :boolean          default(FALSE)
 #  order                                     :integer
+#  price_cents_curencies                     :jsonb
 #  price_cents_currencies                    :jsonb
 #  price_recurring_interval                  :string
 #  price_tiers                               :jsonb
@@ -394,6 +395,22 @@ class Product < ApplicationRecord
 
   def price_in_currency(currency_code)
     FetchDisplayPriceService.call(self, currency_code)
+  end
+
+  def maglev_label
+    yunoo_title
+  end
+
+  def maglev_image
+    image_cover_url_with_fallbacks
+  end
+
+  def self.maglev_fetch_products(site:, keyword:, max_items:)
+    Mobility.with_locale(ActsAsTenant.current_tenant.default_language_code) do
+      ActsAsTenant.current_tenant.products.i18n do
+        yunoo_title.matches("%#{keyword}%")
+      end.limit(max_items)
+    end
   end
 
   private

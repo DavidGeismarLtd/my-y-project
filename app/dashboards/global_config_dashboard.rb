@@ -64,7 +64,8 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     enable_search: Field::Boolean,
     enable_sign_ups: Field::Boolean.with_options(
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.has_enterprise_features }
-    )
+    ),
+    favicon: Field::ActiveStorage
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -111,6 +112,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     show_filters_on_homepage
     enable_search
     enable_sign_ups
+    favicon
   ].freeze
 
   # FORM_ATTRIBUTES
@@ -141,6 +143,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     show_filters_on_homepage
     enable_search
     enable_sign_ups
+    favicon
   ].freeze
 
   # COLLECTION_FILTERS

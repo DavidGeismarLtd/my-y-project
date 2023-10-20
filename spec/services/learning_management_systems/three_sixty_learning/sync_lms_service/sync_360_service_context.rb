@@ -1,5 +1,6 @@
 RSpec.shared_context 'sync_360_shared', shared_context: :metadata do
   before { ActsAsTenant.current_tenant = account }
+  after { ActsAsTenant.current_tenant = nil }
 
   let(:account) do
     create(

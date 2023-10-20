@@ -200,6 +200,12 @@ Rails.application.configure do
   config.hosts << "demo-moodlfrri.lvh.me"
   config.hosts << "demo-moodle-9.lvh.me"
   config.hosts << "demo-moodli.lvh.me"
+  config.hosts << "multilingual.lvh.me"
+  config.hosts << "with_search.lvh.me"
+  config.hosts << "with_filters_on_homepage.lvh.me"
+  config.hosts << "fresh.lvh.me"
+  config.hosts << "fresh2.lvh.me"
+  config.hosts << "classic.lvh.me"
 
   # In the development environment your application's code is reloaded on
   # every request. This slows down response time but is perfect for development
@@ -299,4 +305,7 @@ Rails.application.configure do
   config.generators.test_framework = :rspec
   config.view_component.generate_distinct_locale_files = true
   config.view_component.generate.sidecar = true
+
+  # https://github.com/thoughtbot/administrate/issues/2091#issuecomment-1705118174
+  config.assets.css_compressor = nil
 end

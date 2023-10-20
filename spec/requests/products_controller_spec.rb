@@ -27,7 +27,7 @@ RSpec.describe ProductsController, type: :request do
     context 'renders the page' do
       it 'renders the product yunoo title' do
         get(fr_product_url)
-        expect(response.body).to include('Formation 1 - fr')
+        expect(response.body).to match(/Formation \d+ - fr/)
       end
 
       it 'renders the product description' do
@@ -88,13 +88,13 @@ RSpec.describe ProductsController, type: :request do
       I18n.locale = :en
       get "http://subdomain.lvh.me:3000/en/products/#{product.slug}"
 
-      expect(response.body).to include('Formation 1 - en')
+      expect(response.body).to match(/Formation \d+ - en/)
     end
     it 'french slug points to french product' do
       I18n.locale = :fr
       get "http://subdomain.lvh.me:3000/fr/products/#{product.slug}"
 
-      expect(response.body).to include('Formation 1 - fr')
+      expect(response.body).to match(/Formation \d+ - fr/)
     end
   end
 end

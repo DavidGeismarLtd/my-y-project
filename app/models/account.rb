@@ -41,6 +41,7 @@ class Account < ApplicationRecord
   include Hostable
   include Lms::Resources
   include EditablePageSupport
+  include MaglevSupport
   validates :domain, presence: true, format: /\A[a-zA-Z0-9]+[a-zA-Z0-9-._]*[a-zA-Z0-9]+\z/
   validates :subdomain, presence: true, format: /\A[a-zA-Z0-9]+[a-zA-Z0-9-._]*[a-zA-Z0-9]+\z/,
                         uniqueness: { scope: :domain }

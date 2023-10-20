@@ -925,7 +925,8 @@ fr:
     admin_space: Espace Admin
     trainings: formations
     financing: financement
-    profile: mon profil
+    profile: Mon profil
+    search: Rechercher
     logout: Se déconnecter
     login: Se connecter
     sign_up: Inscrivez vous
@@ -1396,7 +1397,7 @@ fr:
         submit: Envoyer
     products:
       search_bar:
-        placeholder: Rechercher une formation
+        placeholder: Rechercher une formation...
       search:
         without_query:
           result: "%{results_count} résultat"

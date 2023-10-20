@@ -11,3 +11,6 @@ window.Stimulus.register('checkbox-select-all', CheckboxSelectAll)
 window.Stimulus.register('read-more', ReadMore)
 const context = require.context('.', true, /_controller\.js$/)
 Stimulus.load(definitionsFromContext(context))
+
+const maglevContext = require.context('./maglev/', true, /_controller\.js$/)
+Stimulus.load(definitionsFromContext(maglevContext))

@@ -1,38 +1,41 @@
-<% cache current_tenant do %>
-  <style media="screen">
-    <% if current_tenant.app_style.font_css_rule.present? %>
-      * {
-        font-family: <%= raw current_tenant.app_style.font_css_rule %>
+<% if maglev_layout? %>
+  <%= render "themes/#{maglev_site.theme.id}/style_config" %>
+<% else %>
+  <% cache current_tenant do %>
+    <style media="screen">
+      <% if current_tenant.app_style.font_css_rule.present? %>
+        * {
+          font-family: <%= raw current_tenant.app_style.font_css_rule %>
+        }
+      <% end %>
+
+      :root {
+        --btn-primary-background-color: <%= raw current_tenant.app_style.btn_primary_background_color %>;
+        --btn-primary-text-color: <%= raw current_tenant.app_style.btn_primary_text_color %>;
+        --btn-secondary-background-color: <%= raw current_tenant.app_style.btn_secondary_background_color %>;
+        --btn-secondary-text-color: <%= raw current_tenant.app_style.btn_secondary_text_color %>;
+        --btn-tertiary-background-color: <%= raw current_tenant.app_style.btn_tertiary_background_color %>;
+        --btn-tertiary-text-color: <%= raw current_tenant.app_style.btn_tertiary_text_color %>;
+        --callback-modal-background: <%= raw current_tenant.app_style.background_gradient_start %>;
+        --base-text-color: <%= raw current_tenant.app_style.base_text_color %>;
+        --text-color-on-gradient: <%= raw current_tenant.app_style.text_color_on_gradient %>;
+        --swiper-pagination-color: <%= raw current_tenant.app_style.callback_modal_background %>;
+        --tag-background-color: <%= raw current_tenant.app_style.tag_background_color %>;
+        --tag-text-color: <%= raw current_tenant.app_style.tag_text_color %>;
+        --swiper-navigation-color: <%= raw current_tenant.app_style.btn_primary_background_color %>;
       }
-    <% end %>
-
-    :root {
-      --btn-primary-background-color: <%= raw current_tenant.app_style.btn_primary_background_color %>;
-      --btn-primary-text-color: <%= raw current_tenant.app_style.btn_primary_text_color %>;
-      --btn-secondary-background-color: <%= raw current_tenant.app_style.btn_secondary_background_color %>;
-      --btn-secondary-text-color: <%= raw current_tenant.app_style.btn_secondary_text_color %>;
-      --btn-tertiary-background-color: <%= raw current_tenant.app_style.btn_tertiary_background_color %>;
-      --btn-tertiary-text-color: <%= raw current_tenant.app_style.btn_tertiary_text_color %>;
-      --callback-modal-background: <%= raw current_tenant.app_style.background_gradient_start %>;
-      --base-text-color: <%= raw current_tenant.app_style.base_text_color %>;
-      --text-color-on-gradient: <%= raw current_tenant.app_style.text_color_on_gradient %>;
-      --swiper-pagination-color: <%= raw current_tenant.app_style.callback_modal_background %>;
-      --tag-background-color: <%= raw current_tenant.app_style.tag_background_color %>;
-      --tag-text-color: <%= raw current_tenant.app_style.tag_text_color %>;
-      --swiper-navigation-color: <%= raw current_tenant.app_style.btn_primary_background_color %>;
-    }
-    .from-gradient-start {
-      --tw-gradient-from: <%= raw current_tenant.app_style.background_gradient_start %>;
-    }
-    .to-gradient-end {
-      --tw-gradient-to: <%= raw current_tenant.app_style.background_gradient_end %>;
-    }
-    .light-bg-primary {
-      background: <%= hex_color_to_rgba(current_tenant.app_style&.btn_primary_background_color, 0.05) %>
-    }
-
-    .medium-bg-primary {
-      background: <%= hex_color_to_rgba(current_tenant.app_style&.btn_primary_background_color, 0.35) %>
-    }
-  </style>
+      .from-gradient-start {
+        --tw-gradient-from: <%= raw current_tenant.app_style.background_gradient_start %>;
+      }
+      .to-gradient-end {
+        --tw-gradient-to: <%= raw current_tenant.app_style.background_gradient_end %>;
+      }
+      .light-bg-primary {
+        background: <%= hex_color_to_rgba(current_tenant.app_style&.btn_primary_background_color, 0.05) %>
+      }
+      .medium-bg-primary {
+        background: <%= hex_color_to_rgba(current_tenant.app_style&.btn_primary_background_color, 0.35) %>
+      }
+    </style>
+  <% end %>
 <% end %>

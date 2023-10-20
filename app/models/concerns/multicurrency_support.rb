@@ -11,7 +11,11 @@ module MulticurrencySupport
   end
 
   def price_cents_currencies
-    super.presence || default_price_cents_currencies
+    if defined?(super)
+      super.presence || default_price_cents_currencies
+    else
+      default_price_cents_currencies
+    end
   end
 
   def alternate_currencies

@@ -43,6 +43,10 @@ class Author < ApplicationRecord
   #   less_than: 1.megabytes,
   #   message: I18n.t('activerecord.errors.models.file_size_to_big')
   # }
+  # scopes #
+  scope :published_products_in, lambda { |locale|
+                                  joins(:products).where('products.publication_status ->> ? = ?', locale, 'true')
+                                }
   # slug
   friendly_id :full_name, use: :scoped, scope: :account_id
 

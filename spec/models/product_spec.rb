@@ -16,6 +16,7 @@
 #  learning_item_type                        :string
 #  only_show_in_available_languages          :boolean          default(FALSE)
 #  order                                     :integer
+#  price_cents_curencies                     :jsonb
 #  price_cents_currencies                    :jsonb
 #  price_recurring_interval                  :string
 #  price_tiers                               :jsonb
@@ -143,13 +144,13 @@ RSpec.describe Product, type: :model do
     describe 'slug generation on creation' do
       it 'if current locale is in french it generates the french slug' do
         I18n.with_locale(:fr) do
-          expect(product.slug).to eq('formation-1-fr')
+          expect(product.slug).to match(/^formation-\d+-fr$/)
         end
       end
 
       it 'if current locale is in english it generates the english slug' do
         I18n.with_locale(:en) do
-          expect(product.slug).to eq('formation-1-en')
+          expect(product.slug).to match(/^formation-\d+-en$/)
         end
       end
     end

@@ -12,7 +12,7 @@ require "action_mailer/railtie"
 require "action_text/engine"
 require "action_view/railtie"
 require "action_cable/engine"
-require "rails/test_unit/railtie"
+# require "rails/test_unit/railtie"
 
 # Require the gems listed in Gemfile, including any gems
 # you've limited to :test, :development, or :production.
@@ -41,6 +41,16 @@ module Yunoo
       g.helper     false
       g.assets     false
       g.rspec      false
+    end
+
+    # https://guides.rubyonrails.org/engines.html#improving-engine-functionality
+    overrides = "#{Rails.root}/app/overrides"
+    Rails.autoloaders.main.ignore(overrides)
+
+    config.to_prepare do
+      Dir.glob("#{overrides}/**/*_override.rb").sort.each do |override|
+        load override
+      end
     end
   end
 end

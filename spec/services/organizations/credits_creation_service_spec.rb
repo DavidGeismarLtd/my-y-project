@@ -48,8 +48,8 @@ RSpec.describe Organizations::CreditsCreationService do
       expect(credit.account_id).to eq(account.id)
       expect(credit.user_id).to eq(organization_owner.id)
       expect(credit.product_id).to eq(product1.id)
-      expect(credit.payment_transaction_id).to eq(organization.id)
-      expect(credit.organization_id).to eq(payment_transaction.id)
+      expect(credit.payment_transaction_id).to eq(payment_transaction.id)
+      expect(credit.organization_id).to eq(organization.id)
     end
   end
 

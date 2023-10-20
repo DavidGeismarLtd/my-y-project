@@ -2,21 +2,25 @@ require 'rails_helper'
 
 RSpec.describe AccountCreationService do
   describe '.call' do
+    let(:language) { 'en' }
+    let(:theme) { nil }
+
     subject do
       AccountCreationService.call(
         subdomain: 'test',
         account_owner_email: 'test@gmail.com',
-        default_language_code: 'en',
+        default_language_code: language,
         default_currency_code: 'EUR',
         lms_type: 'three_sixty_learning',
         enterprise_features:,
-        with_stripe_account: false
+        with_stripe_account: false,
+        theme:
       )
     end
 
     before do
       create(:currency, code: 'EUR')
-      create(:language, code: 'en')
+      create(:language, code: language)
       create(:app_option, name: 'enterprise')
       allow(Stripe::Account).to receive(:create).and_return({ id: 'test' })
       subject
@@ -75,6 +79,30 @@ RSpec.describe AccountCreationService do
 
       it 'should invite the account owner' do
         expect(AccountOwner.first.invitation_token).to_not eq(nil)
+      end
+
+      context 'Given we want a Maglev site along with a Yunoo account' do
+        let(:theme) { 'simple' }
+
+        it 'should create a Maglev site' do
+          expect(Account.first.maglev_site.name).to eq "test's site"
+          expect(Maglev::Page.pluck(:title_translations)).to eq([
+                                                                  { 'en' => 'Home page' },
+                                                                  { 'en' => 'Products' }
+                                                                ])
+        end
+
+        context 'Given the locale is FR' do
+          let(:language) { 'fr' }
+
+          it 'should create a Maglev site' do
+            expect(Account.first.maglev_site.name).to eq "test's site"
+            expect(Maglev::Page.pluck(:title_translations)).to eq([
+                                                                    { 'fr' => 'Home page' },
+                                                                    { 'fr' => 'Products' }
+                                                                  ])
+          end
+        end
       end
     end
 

@@ -13,7 +13,6 @@ require("@rails/activestorage").start()
 //
 // const images = require.context('../images', true)
 // const imagePath = (name) => images(name, true)
-import css from '../styles/yunoo.css';
 import 'controllers';
 import defaultTheme from 'medium-editor/dist/css/themes/default.min.css';
 import 'medium-editor/dist/css/medium-editor.min.css';
@@ -25,8 +24,8 @@ import LazyLoad from "vanilla-lazyload";
 document.addEventListener("DOMContentLoaded", function (event) {
 
   history.scrollRestoration = 'manual'
-  // // lazyloading images
-  var lazyLoadInstance = new LazyLoad({});
+  // lazyloading images
+  window.lazyLoadInstance = new LazyLoad({});
   // editable images
   new ContentEditable('image').init();
   // editable content
