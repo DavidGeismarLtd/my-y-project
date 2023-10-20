@@ -101,6 +101,9 @@ Rails.application.configure do
   config.middleware.use CustomDomainCookie, '.yunoo-staging.com'
 
   config.session_store :cookie_store, key: 'yunoo_staging', :domain => '.yunoo-staging.com'
+
+  # https://github.com/thoughtbot/administrate/issues/2091#issuecomment-1705118174
+  config.assets.css_compressor = nil
   # Inserts middleware to perform automatic connection switching.
   # The `database_selector` hash is used to pass options to the DatabaseSelector
   # middleware. The `delay` is used to determine how long to wait after a write
