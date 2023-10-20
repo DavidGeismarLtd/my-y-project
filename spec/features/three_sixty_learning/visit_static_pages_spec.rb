@@ -8,16 +8,17 @@ RSpec.describe 'Visit product page', type: :feature do
 
   let(:lms_type) { 'three_sixty_learning' }
   {
-    select_account: 'Veuillez choisir le type de compte que vous souhaitez créer',
-    thank_you: 'Merci',
-    contact: 'Contactez-nous',
-    terms: 'Conditions Générales',
-    maintenance: 'We are under maintenance, please come back later',
+    select_account: 'Please select the type of account you wish to create',
+    thank_you: 'Thank you',
+    contact: 'Contact Us',
+    terms: 'General Terms',
+    maintenance: 'Maintenance Ongoing',
     privacy_policy: 'Privacy Policy'
   }.each do |static_page_action, expected_text|
     it "#{static_page_action} renders the right page with right content" do
       create_page(static_page_action.to_s, account)
-      visit url_for(controller: 'static_pages', action: static_page_action, subdomain: 'subdomain', domain: 'lvh.me')
+      visit url_for(locale: 'en', controller: 'static_pages', action: static_page_action, subdomain: 'subdomain',
+                    domain: 'lvh.me')
       expect(page).to have_content(expected_text)
     end
   end
