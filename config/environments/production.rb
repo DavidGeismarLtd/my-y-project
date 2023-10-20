@@ -106,6 +106,10 @@ Rails.application.configure do
   config.action_mailer.default_url_options = { host: 'http://app.yunoo.io/' }
 
   config.session_store :cookie_store, domain: '.yunoo.io'
+
+  # https://github.com/thoughtbot/administrate/issues/2091#issuecomment-1705118174
+  config.assets.css_compressor = nil
+
   # Inserts middleware to perform automatic connection switching.
   # The `database_selector` hash is used to pass options to the DatabaseSelector
   # middleware. The `delay` is used to determine how long to wait after a write
@@ -126,4 +130,5 @@ Rails.application.configure do
   # config.active_record.database_selector = { delay: 2.seconds }
   # config.active_record.database_resolver = ActiveRecord::Middleware::DatabaseSelector::Resolver
   # config.active_record.database_resolver_context = ActiveRecord::Middleware::DatabaseSelector::Resolver::Session
+
 end
