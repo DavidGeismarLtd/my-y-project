@@ -182,7 +182,7 @@ class DemoAccountCreationService < AccountCreationService
 
   def style_config
     ::Seed::BrandDesignConfigService.call(
-      logo_url: clearbit_company_informations['logo']
+      logo_url: final_logo_url
     )
   end
 
