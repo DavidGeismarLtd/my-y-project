@@ -10,4 +10,4 @@ Rails.application.config.assets.paths << Rails.root.join('node_modules')
 
 
 
-Rails.application.config.assets.precompile += %w(tailwind)
+Rails.application.config.assets.precompile += %w( tailwind.css )
