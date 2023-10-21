@@ -102,6 +102,8 @@ module MaglevLegacySiteImporter
     private
 
     def create_asset(image)
+      puts 'Uploading image...'
+      puts image.filename.to_s
       return '' unless image.attached?
 
       asset = @site.assets.create!(
