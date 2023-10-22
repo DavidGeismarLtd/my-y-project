@@ -1,5 +1,6 @@
 namespace :maglev do
   desc 'Create a Maglev site for an existing account'
+  # bundle exec rake maglev:create_yunoo_site\["Demo"\]
   task :create_yunoo_site, %i[account_name] => [:environment] do |_task, args|
     account = Account.find_by_name(args[:account_name])
     if account.maglev_site.present?
