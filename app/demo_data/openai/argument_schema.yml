@@ -15,6 +15,3 @@ parameters:
           description_en:
             type: "string"
             description: "description of the argument in english of a maximum of 40 characters"
-        required:
-          - "description_fr"
-          - "description_en"

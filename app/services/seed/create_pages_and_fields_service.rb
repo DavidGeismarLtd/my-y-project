@@ -1,11 +1,12 @@
 module Seed
   class CreatePagesAndFieldsService < ApplicationService
-    attr_accessor :account, :with_open_ai, :industry
+    attr_accessor :account, :with_open_ai, :industry, :language_codes
 
-    def initialize(account:, with_open_ai: false, industry: nil)
+    def initialize(account:, language_codes:, with_open_ai: false, industry: nil)
       self.account = account
       self.with_open_ai = with_open_ai
       self.industry = industry
+      self.language_codes = language_codes.map(&:to_sym)
     end
 
     def call
@@ -33,7 +34,8 @@ module Seed
             with_open_ai:,
             field_name:,
             field_config:,
-            industry:
+            industry:,
+            language_codes:
           )
         end
       end

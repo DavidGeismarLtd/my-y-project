@@ -52,6 +52,10 @@ class DemoAccountCreationService < AccountCreationService
     self.industry = industry
   end
 
+  def all_language_codes
+    @all_language_codes ||= [default_language_code, extra_language_codes].flatten.map(&:to_sym)
+  end
+
   def call
     start_time = Time.now
     ActiveRecord::Base.transaction do
@@ -137,7 +141,8 @@ class DemoAccountCreationService < AccountCreationService
     Seed::CreatePagesAndFieldsJob.perform_later(
       account_id: @account.id,
       with_open_ai: openai,
-      industry: final_industry
+      industry: final_industry,
+      language_codes: all_language_codes
     )
   end
 
@@ -254,7 +259,8 @@ class DemoAccountCreationService < AccountCreationService
         account: @account,
         industry: final_industry,
         context: final_context,
-        sync_stripe: with_stripe_sync
+        sync_stripe: with_stripe_sync,
+        language_codes: all_language_codes
       )
     else
       Seed::CreateProductDependenciesService.call(
@@ -262,7 +268,8 @@ class DemoAccountCreationService < AccountCreationService
         openai:,
         context: final_context,
         industry: final_industry,
-        sync_stripe: with_stripe_sync
+        sync_stripe: with_stripe_sync,
+        language_codes: all_language_codes
       )
     end
   end

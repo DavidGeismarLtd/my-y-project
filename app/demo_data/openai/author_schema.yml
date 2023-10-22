@@ -21,6 +21,3 @@
             headline_en:
               type: "string"
               description: "headline of the author in a maximum of 30 characters"
-          required:
-            - "description_fr"
-            - "description_en"

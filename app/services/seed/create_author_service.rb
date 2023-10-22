@@ -23,43 +23,51 @@ module Seed
 
     def fetch_data_from_openai
       # Define the futures
-      bio_fr_future = Concurrent::Future.execute do
-        OpenaiContentGenerationService.call(
-          prompt: I18n.t('prompts.authors.bio', context:, locale: :fr),
-          language: :fr,
-          max_character: 300
-        )
-      end
+      bio_fr_future = if language_codes.include?(:fr)
+                        Concurrent::Future.execute do
+                          OpenaiContentGenerationService.call(
+                            prompt: I18n.t('prompts.authors.bio', context:, locale: :fr),
+                            language: :fr,
+                            max_character: 300
+                          )
+                        end
+                      end
 
-      bio_en_future = Concurrent::Future.execute do
-        OpenaiContentGenerationService.call(
-          prompt: I18n.t('prompts.authors.bio', context:, locale: :en),
-          language: :en,
-          max_character: 300
-        )
-      end
+      bio_en_future = if language_codes.include?(:en)
+                        Concurrent::Future.execute do
+                          OpenaiContentGenerationService.call(
+                            prompt: I18n.t('prompts.authors.bio', context:, locale: :en),
+                            language: :en,
+                            max_character: 300
+                          )
+                        end
+                      end
 
-      headline_fr_future = Concurrent::Future.execute do
-        OpenaiContentGenerationService.call(
-          prompt: I18n.t('prompts.authors.headline', context:, locale: :fr),
-          max_character: 29,
-          language: :fr
-        )
-      end
+      headline_fr_future = if language_codes.include?(:fr)
+                             Concurrent::Future.execute do
+                               OpenaiContentGenerationService.call(
+                                 prompt: I18n.t('prompts.authors.headline', context:, locale: :fr),
+                                 max_character: 29,
+                                 language: :fr
+                               )
+                             end
+                           end
 
-      headline_en_future = Concurrent::Future.execute do
-        OpenaiContentGenerationService.call(
-          prompt: I18n.t('prompts.authors.headline', context:, locale: :en),
-          max_character: 29,
-          language: :en
-        )
-      end
+      headline_en_future = if language_codes.include?(:en)
+                             Concurrent::Future.execute do
+                               OpenaiContentGenerationService.call(
+                                 prompt: I18n.t('prompts.authors.headline', context:, locale: :en),
+                                 max_character: 29,
+                                 language: :en
+                               )
+                             end
+                           end
       # Wait for all futures to complete and retrieve their values
       {
-        bio_fr: bio_fr_future.value!,
-        headline_fr: headline_fr_future.value!,
-        bio_en: bio_en_future.value!,
-        headline_en: headline_en_future.value!
+        bio_fr: bio_fr_future&.value!,
+        headline_fr: headline_fr_future&.value!,
+        bio_en: bio_en_future&.value!,
+        headline_en: headline_en_future&.value!
       }
     end
   end

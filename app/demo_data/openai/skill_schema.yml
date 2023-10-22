@@ -15,6 +15,3 @@
             yunoo_name_en:
               type: "string"
               description: "name of the category in english in a maximum of 50 characters"
-          required:
-            - "yunoo_name_fr"
-            - "yunoo_name_en"

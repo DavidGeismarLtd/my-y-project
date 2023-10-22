@@ -1,16 +1,17 @@
 module Seed
   module OpenAi
     class CreateProductDependenciesService < ApplicationService
-      attr_accessor :account, :industry, :context, :sync_stripe
+      attr_accessor :account, :industry, :context, :sync_stripe, :language_codes
 
       DEPENDENCIES = %i[author skill argument category frequently_asked_question testimonial].freeze
       MAX_RETRIES = 3 # Maximum number of recursive calls allowed
 
-      def initialize(account:, industry:, context:, sync_stripe:)
+      def initialize(account:, industry:, context:, sync_stripe:, language_codes:)
         self.account = account
         self.industry = industry
         self.context = context
         self.sync_stripe = sync_stripe
+        self.language_codes = language_codes
       end
 
       def call
@@ -21,7 +22,8 @@ module Seed
             industry:,
             context:,
             sync_stripe: false,
-            dependency:
+            dependency:,
+            language_codes:
           )
         end
       end

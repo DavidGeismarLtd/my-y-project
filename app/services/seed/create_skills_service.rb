@@ -1,12 +1,13 @@
 module Seed
   class CreateSkillsService < ApplicationService
-    attr_accessor :account_id, :openai, :context, :industry
+    attr_accessor :account_id, :openai, :context, :industry, :language_codes
 
-    def initialize(account_id:, openai:, context:, industry:)
+    def initialize(account_id:, openai:, context:, industry:, language_codes:)
       self.account_id = account_id
       self.openai = openai
       self.context = context
       self.industry = industry
+      self.language_codes = language_codes
     end
 
     def call
@@ -16,7 +17,8 @@ module Seed
           account_id:,
           openai:,
           context:,
-          industry:
+          industry:,
+          language_codes:
         )
       end
     end
@@ -31,8 +33,8 @@ module Seed
       data.each do |item|
         next unless item['skills']
 
-        item['skills'].each do |testimonial|
-          skills << testimonial
+        item['skills'].each do |skill|
+          skills << skill
         end
       end
 

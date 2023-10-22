@@ -92,6 +92,7 @@ pages:
         value_en: Our Courses
         description_fr: Un titre à afficher sur la page du catalogue. Il devrait être concis et indicatif du contenu de la page.
         description_en: A title to be displayed on the catalogue page. It should be concise and indicative of the page's content.
+        openai: true
         max_characters: 50
       subtitle:
         kind: text
@@ -99,6 +100,7 @@ pages:
         value_en: The best, across all categories.
         description_fr: Un sous-titre à afficher sur la page du catalogue. Il devrait compléter le titre et offrir un contexte supplémentaire.
         description_en: A subtitle to be displayed on the catalogue page. It should complement the title and provide additional context.
+        openai: true
         max_characters: 100
   thank_you:
     description_fr: La page de remerciement après l'achat d'une formation

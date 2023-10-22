@@ -2,20 +2,20 @@ en:
   prompts:
     function_calling:
       message_content:
-        product_titles: "Generate 10 product titles in the context of a training website selling courses in the %{industry} industry in the context %{context}."
-        authors: "Generate 5 authors (headline and bio) in the context of a training website selling courses in the %{industry} industry in the context %{context}."
-        categories: "Generate 5 categories (name and description) in the context of a training website selling courses in the %{industry} industry in the context %{context}."
-        skills: "Generate 5 skills (name) in the context of a training website selling courses in the %{industry} industry in the context %{context}."
-        authors: "Generate 5 authors (headline and bio) in the context of a training website selling courses in the %{industry} industry in the context %{context}."
-        testimonials: "Generate 5 testimonials (content and learner_title) in the context of a training website selling courses in the %{industry} industry in the context %{context}."
-        arguments: "Generate 5 arguments (description) in the context of a training website selling courses in the %{industry} industry in the context %{context}."
-        frequently_asked_questions: "Generate 5 frequently asked questions (content) in the context of a training website selling courses in the %{industry} industry in the context %{context}."
-        products: "Generate 5 products (yunoo_title, description, goals, prerequisites, headline, short_description) in the context of a training website selling courses in the %{industry} industry in the context %{context}."
+        product_titles: "In the following languages : %{language_codes}. Generate 10 product titles in the context of a training website selling courses in the %{industry} industry in the context %{context}."
+        authors: "In the following languages : %{language_codes}. Generate 5 authors (headline and bio) in the context of a training website selling courses in the %{industry} industry in the context %{context}."
+        categories: "In the following languages : %{language_codes}. Generate 5 categories (name and description) in the context of a training website selling courses in the %{industry} industry in the context %{context}."
+        skills: "In the following languages : %{language_codes}. Generate 5 skills (name) in the context of a training website selling courses in the %{industry} industry in the context %{context}."
+        authors: "In the following languages : %{language_codes}. Generate 5 authors (headline and bio) in the context of a training website selling courses in the %{industry} industry in the context %{context}."
+        testimonials: "In the following languages : %{language_codes}. Generate 5 testimonials (content and learner_title) in the context of a training website selling courses in the %{industry} industry in the context %{context}."
+        arguments: "In the following languages : %{language_codes}. Generate 5 arguments (description) in the context of a training website selling courses in the %{industry} industry in the context %{context}."
+        frequently_asked_questions: "In the following languages : %{language_codes}. Generate 5 frequently asked questions (content) in the context of a training website selling courses in the %{industry} industry in the context %{context}."
+        products: "In the following languages : %{language_codes}. Generate 5 products (yunoo_title, description, goals, prerequisites, headline, short_description) in the context of a training website selling courses in the %{industry} industry in the context %{context}."
     pages:
       field: 'In the context of an e-commerce website selling trainings/courses online, in the %{industry} industry, please generate the following : %{field_description}'
     openai:
       language: Answer me in English.
-      max_character: Your answer must not be more than %{max_character} characters.
+      max_character: Your answer must NOT be more than %{max_character} characters long as it will be truncated.
     products:
       yunoo_title:  "Provide a title for a training/course related to %{context}. For instance, a general title might be: 'The Comprehensive Guide to Stock Trading Basics'."
       short_description: "Craft a concise description for a training/course about %{context}. An example of a general short description is: 'Master the essentials of stock trading. From technical analysis to day trading strategies, this course has it all.'"

@@ -1,16 +1,17 @@
 module Seed
   module OpenAi
     class CreateProductDependencyService < ApplicationService
-      attr_accessor :account, :industry, :context, :dependency, :sync_stripe
+      attr_accessor :account, :industry, :context, :dependency, :sync_stripe, :language_codes
 
       MAX_RETRIES = 3 # Maximum number of recursive calls allowed
 
-      def initialize(account:, industry:, context:, dependency:, sync_stripe:)
+      def initialize(account:, industry:, context:, dependency:, sync_stripe:, language_codes:)
         self.account = account
         self.industry = industry
         self.context = context
         self.dependency = dependency
         self.sync_stripe = sync_stripe
+        self.language_codes = language_codes
       end
 
       def call
@@ -55,7 +56,8 @@ module Seed
               shutterstock: true,
               context:,
               industry:,
-              account_id: account.id
+              account_id: account.id,
+              language_codes:
             )
           else
             Rails.logger.info('-----------------------------------------------------------------------')
@@ -83,7 +85,7 @@ module Seed
               },
               {
                 role: 'user',
-                content: I18n.t("prompts.function_calling.message_content.#{dependency.pluralize}", industry:,
+                content: I18n.t("prompts.function_calling.message_content.#{dependency.pluralize}", industry:, language_codes: language_codes.join(', '),
                                                                                                     context:, locale: :en)
               }
             ],

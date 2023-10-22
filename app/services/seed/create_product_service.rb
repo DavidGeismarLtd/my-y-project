@@ -1,8 +1,10 @@
 module Seed
   class CreateProductService < ApplicationService
-    attr_accessor :product_data, :account_id, :openai, :sync_stripe, :context, :industry, :product_title
+    attr_accessor :product_data, :account_id, :openai, :sync_stripe, :context, :industry, :product_title,
+                  :language_codes
 
-    def initialize(product_data:, account_id:, openai:, industry:, sync_stripe: false, context: nil, product_title: nil)
+    def initialize(product_data:, account_id:, openai:, industry:, language_codes:, sync_stripe: false, context: nil,
+                   product_title: nil)
       self.product_data = product_data
       self.account_id = account_id
       self.openai = openai
@@ -10,6 +12,7 @@ module Seed
       self.context = context
       self.industry = industry
       self.product_title = product_title
+      self.language_codes = language_codes.map(&:to_sym)
     end
 
     def call
@@ -33,6 +36,7 @@ module Seed
         author_id:,
         learning_item:
       )
+      product_data.merge!(publication_status:)
       product = Product.new(product_data)
       product.skip_sync_stripe = !sync_stripe
       if sync_stripe
@@ -73,6 +77,12 @@ module Seed
       end
       product
       attach_image(product, image_url)
+    end
+
+    def publication_status
+      language_codes.each_with_object({}) do |language_code, hash|
+        hash[language_code] = true
+      end
     end
 
     def author_id(author)
@@ -143,101 +153,127 @@ module Seed
 
       if product_title.nil?
 
-        yunoo_title_fr_future = Concurrent::Future.execute do
-          OpenaiContentGenerationService.call(
-            prompt: I18n.t('prompts.products.yunoo_title', context: final_context(:fr), locale: :fr),
-            max_character: 249,
-            language: :fr
-          )
-        end
+        yunoo_title_fr_future = if language_codes.include?(:fr)
+                                  Concurrent::Future.execute do
+                                    OpenaiContentGenerationService.call(
+                                      prompt: I18n.t('prompts.products.yunoo_title', context: final_context(:fr),
+                                                                                     locale: :fr),
+                                      max_character: 249,
+                                      language: :fr
+                                    )
+                                  end
+                                end
 
-        yunoo_title_en_future = Concurrent::Future.execute do
-          OpenaiContentGenerationService.call(
-            prompt: I18n.t('prompts.products.yunoo_title', context: final_context(:en), locale: :en),
-            max_character: 249,
-            language: :en
-          )
-        end
+        yunoo_title_en_future = if language_codes.include?(:en)
+                                  Concurrent::Future.execute do
+                                    OpenaiContentGenerationService.call(
+                                      prompt: I18n.t('prompts.products.yunoo_title', context: final_context(:en),
+                                                                                     locale: :en),
+                                      max_character: 249,
+                                      language: :en
+                                    )
+                                  end
+                                end
       end
 
-      short_description_fr_future = Concurrent::Future.execute do
-        OpenaiContentGenerationService.call(
-          prompt: I18n.t('prompts.products.short_description', context: final_context(:fr), locale: :fr),
-          max_character: 249,
-          language: :fr
-        )
-      end
+      short_description_fr_future = if language_codes.include?(:fr)
+                                      Concurrent::Future.execute do
+                                        OpenaiContentGenerationService.call(
+                                          prompt: I18n.t('prompts.products.short_description',
+                                                         context: final_context(:fr), locale: :fr),
+                                          max_character: 249,
+                                          language: :fr
+                                        )
+                                      end
+                                    end
 
-      short_description_en_future = Concurrent::Future.execute do
-        OpenaiContentGenerationService.call(
-          prompt: I18n.t('prompts.products.short_description', context: final_context(:en), locale: :en),
-          max_character: 249,
-          language: :en
-        )
-      end
+      short_description_en_future = if language_codes.include?(:en)
+                                      Concurrent::Future.execute do
+                                        OpenaiContentGenerationService.call(
+                                          prompt: I18n.t('prompts.products.short_description',
+                                                         context: final_context(:en), locale: :en),
+                                          max_character: 249,
+                                          language: :en
+                                        )
+                                      end
+                                    end
 
-      goals_en_future = Concurrent::Future.execute do
-        OpenaiContentGenerationService.call(
-          prompt: I18n.t('prompts.products.goals', context: final_context(:en), locale: :en),
-          language: :en,
-          max_character: 800
-        )
-      end
+      goals_en_future = if language_codes.include?(:en)
+                          Concurrent::Future.execute do
+                            OpenaiContentGenerationService.call(
+                              prompt: I18n.t('prompts.products.goals', context: final_context(:en), locale: :en),
+                              language: :en,
+                              max_character: 800
+                            )
+                          end
+                        end
 
-      goals_fr_future = Concurrent::Future.execute do
-        OpenaiContentGenerationService.call(
-          prompt: I18n.t('prompts.products.goals', context: final_context(:fr), locale: :fr),
-          language: :fr,
-          max_character: 800
-        )
-      end
+      goals_fr_future = if language_codes.include?(:fr)
+                          Concurrent::Future.execute do
+                            OpenaiContentGenerationService.call(
+                              prompt: I18n.t('prompts.products.goals', context: final_context(:fr), locale: :fr),
+                              language: :fr,
+                              max_character: 800
+                            )
+                          end
+                        end
 
-      prerequisites_fr_future = Concurrent::Future.execute do
-        OpenaiContentGenerationService.call(
-          prompt: I18n.t('prompts.products.prerequisites', context: final_context(:fr), locale: :fr),
-          language: :fr,
-          max_character: 800
-        )
-      end
+      prerequisites_fr_future = if language_codes.include?(:fr)
+                                  Concurrent::Future.execute do
+                                    OpenaiContentGenerationService.call(
+                                      prompt: I18n.t('prompts.products.prerequisites', context: final_context(:fr),
+                                                                                       locale: :fr),
+                                      language: :fr,
+                                      max_character: 800
+                                    )
+                                  end
+                                end
 
-      prerequisites_en_future = Concurrent::Future.execute do
-        OpenaiContentGenerationService.call(
-          prompt: I18n.t('prompts.products.prerequisites', context: final_context(:en), locale: :en),
-          language: :en,
-          max_character: 800
-        )
-      end
+      prerequisites_en_future = if language_codes.include?(:en)
+                                  Concurrent::Future.execute do
+                                    OpenaiContentGenerationService.call(
+                                      prompt: I18n.t('prompts.products.prerequisites', context: final_context(:en),
+                                                                                       locale: :en),
+                                      language: :en,
+                                      max_character: 800
+                                    )
+                                  end
+                                end
 
-      headline_fr_future = Concurrent::Future.execute do
-        OpenaiContentGenerationService.call(
-          prompt: I18n.t('prompts.products.headline', context:, locale: :fr),
-          language: :fr,
-          max_character: 249
-        )
-      end
+      headline_fr_future = if language_codes.include?(:fr)
+                             Concurrent::Future.execute do
+                               OpenaiContentGenerationService.call(
+                                 prompt: I18n.t('prompts.products.headline', context:, locale: :fr),
+                                 language: :fr,
+                                 max_character: 249
+                               )
+                             end
+                           end
 
-      headline_en_future = Concurrent::Future.execute do
-        OpenaiContentGenerationService.call(
-          prompt: I18n.t('prompts.products.headline',
-                         context:, locale: :en),
-          language: :en,
-          max_character: 249
-        )
-      end
+      headline_en_future = if language_codes.include?(:en)
+                             Concurrent::Future.execute do
+                               OpenaiContentGenerationService.call(
+                                 prompt: I18n.t('prompts.products.headline',
+                                                context:, locale: :en),
+                                 language: :en,
+                                 max_character: 249
+                               )
+                             end
+                           end
 
       results = {
-        description_fr: description_fr_future.value!,
-        description_en: description_en_future.value!,
-        yunoo_title_fr: product_title ? product_title[:yunoo_title_fr] : yunoo_title_fr_future.value!,
-        yunoo_title_en: product_title ? product_title[:yunoo_title_en] : yunoo_title_en_future.value!,
-        short_description_fr: short_description_fr_future.value!,
-        short_description_en: short_description_en_future.value!,
-        goals_en: goals_en_future.value!,
-        goals_fr: goals_fr_future.value!,
-        prerequisites_fr: prerequisites_fr_future.value!,
-        prerequisites_en: prerequisites_en_future.value!,
-        headline_fr: headline_fr_future.value!,
-        headline_en: headline_en_future.value!,
+        description_fr: description_fr_future&.value!,
+        description_en: description_en_future&.value!,
+        yunoo_title_fr: product_title ? product_title[:yunoo_title_fr] : yunoo_title_fr_future&.value!,
+        yunoo_title_en: product_title ? product_title[:yunoo_title_en] : yunoo_title_en_future&.value!,
+        short_description_fr: short_description_fr_future&.value!,
+        short_description_en: short_description_en_future&.value!,
+        goals_en: goals_en_future&.value!,
+        goals_fr: goals_fr_future&.value!,
+        prerequisites_fr: prerequisites_fr_future&.value!,
+        prerequisites_en: prerequisites_en_future&.value!,
+        headline_fr: headline_fr_future&.value!,
+        headline_en: headline_en_future&.value!,
         main_video_fr: main_youtube_video_embed_url_fr,
         main_video_en: main_youtube_video_embed_url_en
       }
@@ -253,11 +289,15 @@ module Seed
     end
 
     def main_youtube_video_embed_url_en
-      @main_youtube_video_embed_url_en ||= generate_youtube_embed_url(youtube_query_en)
+      @main_youtube_video_embed_url_en ||= if language_codes.include?(:en)
+                                             generate_youtube_embed_url(youtube_query_en)
+                                           end
     end
 
     def main_youtube_video_embed_url_fr
-      @main_youtube_video_embed_url_fr ||= generate_youtube_embed_url(youtube_query_fr)
+      @main_youtube_video_embed_url_fr ||= if language_codes.include?(:fr)
+                                             generate_youtube_embed_url(youtube_query_fr)
+                                           end
     end
 
     def generate_youtube_embed_url(query)
@@ -274,15 +314,11 @@ module Seed
     end
 
     def youtube_query_fr
-      query_base('Cours complet', :yunoo_title_fr)
+      "Cours complet sur#{product_title[:yunoo_title_fr]}"
     end
 
     def youtube_query_en
-      query_base('full course on', :yunoo_title_en)
-    end
-
-    def query_base(prefix, _title_key)
-      "#{prefix} #{industry}"
+      "Full course on #{product_title[:yunoo_title_en]}"
     end
 
     def attach_image(product, image_cover_url)

@@ -76,16 +76,6 @@
               type: "string"
               description: "A product description for stripe"
           required:
-            - "yunoo_title_fr"
-            - "description_fr"
-            - "yunoo_title_en"
-            - "description_en"
-            - "goals_fr"
-            - "prerequisites_fr"
-            - "short_description_fr"
-            - "goals_en"
-            - "prerequisites_en"
-            - "short_description_en"
             - "stripe_product_description"
             - "stripe_product_name"
 

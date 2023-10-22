@@ -7,15 +7,16 @@
 module Seed
   module OpenAi
     class CreateProductsService < ApplicationService
-      attr_accessor :account, :industry, :context, :sync_stripe
+      attr_accessor :account, :industry, :context, :sync_stripe, :language_codes
 
       MAX_RETRIES = 3 # Maximum number of recursive calls allowed
 
-      def initialize(account:, industry:, context:, sync_stripe:)
+      def initialize(account:, industry:, context:, sync_stripe:, language_codes:)
         self.account = account
         self.industry = industry
         self.context = context
         self.sync_stripe = sync_stripe
+        self.language_codes = language_codes
       end
 
       def call
@@ -28,7 +29,8 @@ module Seed
             context:,
             industry:,
             sync_stripe: false,
-            product_title:
+            product_title:,
+            language_codes:
           )
         end
       end
@@ -55,8 +57,8 @@ module Seed
       def base_products_title_data
         products_data.map do |product|
           {
-            yunoo_title_en: product[:yunoo_title_en],
-            yunoo_title_fr: product[:yunoo_title_fr]
+            yunoo_title_en: language_codes.include?(:en) ? product[:yunoo_title_en] : nil,
+            yunoo_title_fr: language_codes.include?(:fr) ? product[:yunoo_title_fr] : nil
           }
         end
       end
@@ -72,8 +74,13 @@ module Seed
               },
               {
                 role: 'user',
-                content: I18n.t('prompts.function_calling.message_content.product_titles', industry:,
-                                                                                           context:, locale: :en)
+                content: I18n.t(
+                  'prompts.function_calling.message_content.product_titles',
+                  industry:,
+                  context:,
+                  language_codes: language_codes.join(', '),
+                  locale: :en
+                )
               }
             ],
             functions: product_titles_function_schema

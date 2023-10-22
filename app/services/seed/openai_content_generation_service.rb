@@ -1,11 +1,12 @@
 module Seed
   class OpenaiContentGenerationService < ApplicationService
-    attr_accessor :prompt, :max_character, :language
+    attr_accessor :prompt, :max_character, :language, :truncate
 
-    def initialize(prompt:, language:, max_character: 1000)
+    def initialize(prompt:, language:, max_character: 1000, truncate: true)
       self.prompt = prompt
       self.max_character = max_character
       self.language = language
+      self.truncate = truncate
     end
 
     # problem 1 : sometimes even though we specify the language in which to generate the text
@@ -23,7 +24,11 @@ module Seed
       # split the first max_character characters
       # and return the first part
       if result
-        result[0..max_character].gsub(/\A['"]|['"]\Z/, '')
+        if truncate
+          result[0..max_character].gsub(/\A['"]|['"]\Z/, '')
+        else
+          result.gsub(/\A['"]|['"]\Z/, '')
+        end
       else
         FFaker::Lorem.paragraph[0, max_character]
       end

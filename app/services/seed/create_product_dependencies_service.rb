@@ -1,10 +1,10 @@
 module Seed
   class CreateProductDependenciesService < ApplicationService
-    attr_accessor :product_data, :openai, :sync_stripe, :context, :industry, :account_id
+    attr_accessor :product_data, :openai, :sync_stripe, :context, :industry, :account_id, :language_codes
 
     DEPENDENCIES = %i[skills categories frequently_asked_questions testimonials arguments authors].freeze
 
-    def initialize(account_id:, openai: false, sync_stripe: false, context: nil, industry: nil)
+    def initialize(account_id:, language_codes:, openai: false, sync_stripe: false, context: nil, industry: nil)
       self.account_id = account_id
       self.openai = openai
       self.sync_stripe = sync_stripe
@@ -23,7 +23,8 @@ module Seed
             openai:,
             context:,
             industry:,
-            sync_stripe:
+            sync_stripe:,
+            language_codes:
           )
         end
       end

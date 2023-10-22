@@ -85,13 +85,23 @@ namespace :accounts do
   # bundle exec rake accounts:create_demo_account\["wimi","davidgeismar+sinequak@yunoo.io","fr","en","EUR","USD","rise_up","true","true","wimi-teamwork.com/","nil","true","nil","nil"\]
   # bundle exec rake accounts:create_demo_account\["sidecare","davidgeismar+sidecare@yunoo.io","fr","en","EUR","USD","rise_up","true","true","sidecare.com","nil","true","nil","nil"\]
   task :create_demo_account, %i[subdomain account_owner_email default_language_code extra_language_codes default_currency_code extra_currency_codes lms_type enterprise_features with_stripe_sync company_domain logo_url openai context industry] => [:environment] do |_task, args|
+    extra_language_codes = if args[:extra_language_codes].blank?
+                              []
+                            else
+                              args[:extra_language_codes].split(' ')
+                            end
+    extra_currency_codes = if args[:extra_currency_codes].blank?
+                              []
+                            else
+                              args[:extra_currency_codes].split(' ')
+                            end
     DemoAccountCreationService.call(
       subdomain: args[:subdomain],
       account_owner_email: args[:account_owner_email],
       default_language_code: args[:default_language_code],
-      extra_language_codes: args[:extra_language_codes].split(' '),
+      extra_language_codes: extra_language_codes,
       default_currency_code: args[:default_currency_code],
-      extra_currency_codes: args[:extra_currency_codes].split(' '),
+      extra_currency_codes: extra_currency_codes,
       lms_type: args[:lms_type],
       enterprise_features: args[:enterprise_features] == 'true',
       logo_url: args[:logo_url] == "nil" ? nil : args[:logo_url],
