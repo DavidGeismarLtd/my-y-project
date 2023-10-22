@@ -12,7 +12,7 @@ end
 # bundle exec rake accounts:create_demo_account\["dormakaba123","davidgeismar+demo-dormakaba-2@yunoo.io","fr","EUR","rise_up","true","dormakaba.com","true","nil","nil"\]
 class DemoAccountCreationService < AccountCreationService
   attr_accessor :with_lms_sync, :company_domain, :logo_url, :openai, :context, :industry,
-                :with_stripe_sync
+                :with_stripe_sync, :with_maglev
 
   include Rails.application.routes.url_helpers
   def initialize(
@@ -28,7 +28,8 @@ class DemoAccountCreationService < AccountCreationService
     company_domain: nil,
     context: nil,
     openai: false,
-    industry: nil
+    industry: nil,
+    with_maglev: false
   )
     super(
       subdomain:,
