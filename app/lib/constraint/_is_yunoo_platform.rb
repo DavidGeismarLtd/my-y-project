@@ -26,6 +26,8 @@ module Constraint
         [ENV.fetch('PLATFORM_DOMAIN', nil), 'yunoo-staging.com']
       elsif Rails.env.preview?
         [ENV.fetch('PLATFORM_DOMAIN', nil), 'yunoo-review-apps.shop']
+      else
+        [ENV.fetch('PLATFORM_DOMAIN', nil), 'yunoo.io']
       end
     end
   end
