@@ -18,7 +18,8 @@ module PagesSupport
                                account_id: account.id,
                                label: field_name,
                                kind: field_config['kind'],
-                               value: field_config['value'],
+                               value_fr: field_config['value_fr'],
+                               value_en: field_config['value_en'],
                                page_id: page.id
                              })
       end

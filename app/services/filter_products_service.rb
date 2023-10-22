@@ -28,7 +28,6 @@ class FilterProductsService < ApplicationService
   def self.build_cache_keys(current_account_id, params)
     cache_key = ''
     cache_key_entries = []
-
     PRODUCT_FILTERS.keys.each do |param_key|
       if params.has_key? param_key
         if params[param_key].is_a? String

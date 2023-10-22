@@ -57,7 +57,7 @@ RSpec.describe ProductsController, type: :request do
       let(:sessions_selection_mode) { 'automatic_next_earliest_future_start_date' }
       it 'launches the Sessions::UpdateSessionsAvailabilityJob' do
         expect(Sessions::UpdateSessionsAvailabilityJob).to receive(:perform_later).with(
-          learning_item.id,
+          product.id,
           account.id
         )
         get(fr_product_url)
