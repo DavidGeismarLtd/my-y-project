@@ -1,7 +1,6 @@
 module LearningManagementSystems
   module RiseUp
     class FindUserService < ApplicationService
-      include RiseUpApiRescue
       attr_accessor :user, :account
 
       def initialize(user:)
@@ -16,9 +15,7 @@ module LearningManagementSystems
       # if user is found we update the lms id
       def call
         # raise ::RiseUp::ExpiredTokenError
-        handle_rise_up_expired_token(account) do
-          find_rise_up_user
-        end
+        find_rise_up_user
         user.update(lms_id: @rise_up_user['id']) if @rise_up_user && user.lms_id.nil?
         @rise_up_user
       rescue ::RiseUp::ExpiredTokenError => e

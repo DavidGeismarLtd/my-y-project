@@ -2,6 +2,7 @@ fr:
   prompts:
     function_calling:
       message_content:
+        rise_up_modules: "Dans la langue suivante : %{language_code}. Générez 3 modules (titre et description) pour une formation/cours appelé %{product_title}"
         product_titles: "Dans les langues suivantes : %{language_codes}. Générez 1O titres de produits dans le contexte d'un site de formation vendant des cours dans l'industrie %{industry} dans le contexte %{context}."
         authors: "Dans les langues suivantes : %{language_codes}. Générez 5 auteurs (titre et biographie) dans le contexte d'un site de formation vendant des cours dans l'industrie %{industry} dans le contexte %{context}."
         categories:  "Dans les langues suivantes : %{language_codes}. Générez 5 catégories (nom et description) dans le contexte d'un site de formation vendant des cours dans l'industrie %{industry} dans le contexte %{context}."
@@ -41,7 +42,7 @@ fr:
       field: "Dans le contexte d'un site e-commerce vendant des formations/cours en ligne, dans l'industrie %{industry}, veuillez générer les éléments suivants : %{field_description}"
     openai:
       language: Répondez-moi en français.
-      max_character: Le texte généré ne doit pas en aucun cas dépasser %{max_character} caractères car il sera tronqué.
+      max_character: Le texte généré ne doit pas en aucun cas dépasser %{max_character} caractères.
     products:
       yunoo_title:  "Fournissez un titre pour une formation/cours lié à %{context}. Par exemple, un titre général pourrait être : 'Le Guide Complet des Bases du Trading en Bourse'."
       short_description: "Rédigez une description concise pour une formation/cours sur %{context}. Un exemple de description générale est : 'Maîtrisez les fondamentaux du trading en bourse. De l'analyse technique aux stratégies de day trading, ce cours a tout pour plaire.'"

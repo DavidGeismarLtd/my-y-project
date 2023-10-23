@@ -2,7 +2,6 @@
 module LearningManagementSystems
   module RiseUp
     class UpdateSeatsAvailabilityService < ApplicationService
-      include RiseUpApiRescue
       attr_accessor :session, :account
 
       def initialize(session)
@@ -12,10 +11,8 @@ module LearningManagementSystems
       end
 
       def call
-        handle_rise_up_expired_token(account) do
-          update_from_lms_session
-          update_from_lms_learners
-        end
+        update_from_lms_session
+        update_from_lms_learners
       rescue ::RiseUp::ApiResponseError => e
         raise e unless e.message.include?('not_found')
 

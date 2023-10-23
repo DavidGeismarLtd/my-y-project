@@ -1,7 +1,6 @@
 module LearningManagementSystems
   module RiseUp
     class FetchRegistrationStatsService < ApplicationService
-      include RiseUpApiRescue
       attr_accessor :registration, :account
 
       # returns user
@@ -32,19 +31,17 @@ module LearningManagementSystems
       private
 
       def fetch_training_subscription
-        @training_subscription ||= handle_rise_up_expired_token(account) do
-          case registration.learning_item_type
-          when 'RiseUp::Training'
-            account.lms_client.retrieve_training_subscription(
-              registration.lms_id
-            )
-          when 'RiseUp::SessionGroup'
-            account.lms_client.retrieve_training_subscriptions({
-                                                                 iduser: registration.user.lms_id,
-                                                                 idtraining: registration.rise_up_session_group.training.lms_id
-                                                               })&.first
-          end
-        end
+        @training_subscription ||= case registration.learning_item_type
+                                   when 'RiseUp::Training'
+                                     account.lms_client.retrieve_training_subscription(
+                                       registration.lms_id
+                                     )
+                                   when 'RiseUp::SessionGroup'
+                                     account.lms_client.retrieve_training_subscriptions({
+                                                                                          iduser: registration.user.lms_id,
+                                                                                          idtraining: registration.rise_up_session_group.training.lms_id
+                                                                                        })&.first
+                                   end
       end
     end
   end

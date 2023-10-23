@@ -12,7 +12,6 @@
 
 ActiveRecord::Schema[7.0].define(version: 2023_10_09_111627) do
   # These are extensions that must be enabled in order to support this database
-  enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
 
   create_table "access_histories", force: :cascade do |t|
@@ -37,7 +36,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_10_09_111627) do
     t.string "subdomain"
     t.integer "account_owner_id"
     t.string "email"
-    t.string "domain", default: "yunoo.io"
+    t.string "domain", default: "lvh.me"
     t.string "status", default: "created"
     t.string "stripe_payment_mode", default: "test"
     t.string "stripe_account_mode", default: "live"
@@ -119,7 +118,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_10_09_111627) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "price_cents", default: 0, null: false
-    t.string "price_currency", default: "EUR", null: false
+    t.string "price_currency", default: "USD", null: false
   end
 
   create_table "app_options_subscriptions", force: :cascade do |t|
@@ -184,12 +183,11 @@ ActiveRecord::Schema[7.0].define(version: 2023_10_09_111627) do
     t.string "last_name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.string "email", default: "pedagogie@ecommerce-premium.com"
+    t.string "email", default: "pedagogie@yunoo.com"
     t.bigint "account_id", null: false
     t.string "twitter_url"
     t.string "linkedin_url"
     t.string "slug"
-    t.string "image_url"
     t.index ["account_id"], name: "index_authors_on_account_id"
     t.index ["slug", "account_id"], name: "index_authors_on_slug_and_account_id", unique: true
   end
@@ -213,48 +211,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_10_09_111627) do
     t.index ["account_id"], name: "index_billing_details_on_account_id"
   end
 
-  create_table "canvas_instructure_courses", force: :cascade do |t|
-    t.string "lms_id"
-    t.jsonb "lms_data"
-    t.bigint "account_id", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["account_id"], name: "index_canvas_instructure_courses_on_account_id"
-    t.index ["lms_id", "account_id"], name: "index_canvas_instructure_courses_on_lms_id_and_account_id", unique: true
-  end
-
-  create_table "canvas_instructure_enrollments", force: :cascade do |t|
-    t.string "lms_id"
-    t.jsonb "lms_data"
-    t.bigint "account_id", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["account_id"], name: "index_canvas_instructure_enrollments_on_account_id"
-    t.index ["lms_id", "account_id"], name: "index_canvas_instructure_enrollments_on_lms_id_and_account_id", unique: true
-  end
-
-  create_table "canvas_instructure_groups", force: :cascade do |t|
-    t.string "lms_id"
-    t.jsonb "lms_data"
-    t.bigint "account_id", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["account_id"], name: "index_canvas_instructure_groups_on_account_id"
-    t.index ["lms_id", "account_id"], name: "index_canvas_instructure_groups_on_lms_id_and_account_id", unique: true
-  end
-
-  create_table "canvas_instructure_modules", force: :cascade do |t|
-    t.string "lms_id"
-    t.jsonb "lms_data"
-    t.bigint "account_id", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.bigint "course_id", null: false
-    t.index ["account_id"], name: "index_canvas_instructure_modules_on_account_id"
-    t.index ["course_id"], name: "index_canvas_instructure_modules_on_course_id"
-    t.index ["lms_id", "account_id"], name: "index_canvas_instructure_modules_on_lms_id_and_account_id", unique: true
-  end
-
   create_table "categories", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.datetime "created_at", null: false
@@ -266,7 +222,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_10_09_111627) do
     t.boolean "display_image", default: true
     t.string "lms_name"
     t.string "lifecycle", default: "active"
-    t.string "image_url"
     t.string "identifier"
     t.index ["account_id", "lms_id"], name: "index_categories_on_account_id_and_lms_id", unique: true, where: "(lms_id IS NOT NULL)"
     t.index ["account_id"], name: "index_categories_on_account_id"
@@ -347,8 +302,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_10_09_111627) do
     t.text "three_sixty_learning_company_id_ciphertext"
     t.text "three_sixty_learning_sso_secret_ciphertext"
     t.string "three_sixty_learning_base_url"
-    t.boolean "maintenance_mode", default: false
     t.string "backoffice_language", default: "fr"
+    t.boolean "maintenance_mode", default: false
     t.boolean "send_customer_confirmation_email", default: true
     t.string "google_tag_manager_container_id"
     t.boolean "active_languages_filter", default: true
@@ -370,15 +325,9 @@ ActiveRecord::Schema[7.0].define(version: 2023_10_09_111627) do
     t.string "rise_up_partner_id"
     t.text "rise_up_sso_secret_ciphertext"
     t.boolean "activate_authors_module", default: false
-    t.boolean "enable_sign_ups", default: true
     t.integer "subscription_grace_period_in_days", default: 0
     t.integer "revocation_notice_period_in_days", default: 5
-    t.text "canvas_instructure_public_api_key_ciphertext"
-    t.text "canvas_instructure_private_api_key_ciphertext"
-    t.string "canvas_instructure_base_url"
-    t.text "canvas_instructure_sso_secret_ciphertext"
-    t.text "canvas_oauth_token_ciphertext"
-    t.text "canvas_instructure_refresh_token"
+    t.boolean "enable_sign_ups", default: true
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
@@ -440,7 +389,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_10_09_111627) do
     t.string "from_company_number"
     t.integer "total_discount_cents"
     t.integer "total_with_tax_and_discount_cents", default: 0, null: false
-    t.string "total_with_tax_and_discount_currency", default: "EUR", null: false
+    t.string "total_with_tax_and_discount_currency", default: "USD", null: false
     t.index ["account_id"], name: "index_invoices_on_account_id"
     t.index ["payment_transaction_id"], name: "index_invoices_on_payment_transaction_id", unique: true
     t.index ["user_id"], name: "index_invoices_on_user_id"
@@ -754,9 +703,9 @@ ActiveRecord::Schema[7.0].define(version: 2023_10_09_111627) do
     t.string "stripe_product_name"
     t.string "stripe_product_description"
     t.integer "ranking_percentage"
+    t.string "display_price_kind", default: "price_without_tax"
     t.integer "default_price_without_tax_cents", default: 0
     t.string "stripe_payment_mode", default: "test"
-    t.string "display_price_kind", default: "price_without_tax"
     t.string "stripe_test_product_id"
     t.string "stripe_test_price_id"
     t.string "cpf_training_url"
@@ -765,14 +714,12 @@ ActiveRecord::Schema[7.0].define(version: 2023_10_09_111627) do
     t.integer "duration_in_minutes", default: 0
     t.bigint "author_id"
     t.boolean "display_image", default: true
-    t.string "slug"
     t.jsonb "price_cents_currencies"
+    t.string "slug"
     t.jsonb "publication_status"
     t.boolean "is_published", default: false
-    t.jsonb "price_cents_curencies"
     t.jsonb "price_tiers"
     t.boolean "redirect_to_contact_form_for_registration", default: false
-    t.string "image_url"
     t.index ["account_id"], name: "index_products_on_account_id"
     t.index ["author_id"], name: "index_products_on_author_id"
     t.index ["slug", "account_id"], name: "index_products_on_slug_and_account_id", unique: true
@@ -833,7 +780,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_10_09_111627) do
     t.datetime "last_granted_at", precision: nil
     t.datetime "last_revoked_at", precision: nil
     t.string "access_status"
-    t.bigint "stripe_revokation_event_id"
+    t.bigint "stripe_revocation_event_id"
     t.bigint "organization_credit_id"
     t.bigint "training_budget_transaction_id"
     t.bigint "organization_id"
@@ -848,7 +795,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_10_09_111627) do
     t.index ["organization_id"], name: "index_registrations_on_organization_id"
     t.index ["payment_transaction_id"], name: "index_registrations_on_payment_transaction_id"
     t.index ["product_id"], name: "index_registrations_on_product_id"
-    t.index ["stripe_revokation_event_id"], name: "index_registrations_on_stripe_revokation_event_id"
+    t.index ["stripe_revocation_event_id"], name: "index_registrations_on_stripe_revocation_event_id"
     t.index ["subscription_id"], name: "index_registrations_on_subscription_id"
     t.index ["training_budget_transaction_id"], name: "index_registrations_on_training_budget_transaction_id"
     t.index ["user_id", "learning_item_type", "learning_item_id"], name: "index_registrations_on_user_and_learning_item"
@@ -1082,7 +1029,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_10_09_111627) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "identifier", null: false
-    t.string "image_url"
     t.index ["account_id"], name: "index_testimonials_on_account_id"
   end
 
@@ -1282,7 +1228,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_10_09_111627) do
     t.bigint "organization_id"
     t.bigint "payment_transaction_id"
     t.integer "total_cents", default: 0, null: false
-    t.string "total_currency", default: "EUR", null: false
+    t.string "total_currency", default: "USD", null: false
     t.index ["account_id"], name: "index_training_budget_transactions_on_account_id"
     t.index ["organization_id"], name: "index_training_budget_transactions_on_organization_id"
     t.index ["payment_transaction_id"], name: "index_training_budget_transactions_on_payment_transaction_id"
@@ -1347,11 +1293,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_10_09_111627) do
   add_foreign_key "arguments", "accounts"
   add_foreign_key "authors", "accounts"
   add_foreign_key "billing_details", "accounts"
-  add_foreign_key "canvas_instructure_courses", "accounts"
-  add_foreign_key "canvas_instructure_enrollments", "accounts"
-  add_foreign_key "canvas_instructure_groups", "accounts"
-  add_foreign_key "canvas_instructure_modules", "accounts"
-  add_foreign_key "canvas_instructure_modules", "canvas_instructure_courses", column: "course_id"
   add_foreign_key "categories", "accounts"
   add_foreign_key "categories_products", "accounts"
   add_foreign_key "categories_products", "categories"
@@ -1404,6 +1345,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_10_09_111627) do
   add_foreign_key "refunds", "products"
   add_foreign_key "refunds", "users"
   add_foreign_key "registrations", "accounts"
+  add_foreign_key "registrations", "stripe_events", column: "stripe_revocation_event_id"
   add_foreign_key "registrations", "subscriptions"
   add_foreign_key "registrations", "users"
   add_foreign_key "rise_up_custom_fields", "accounts"

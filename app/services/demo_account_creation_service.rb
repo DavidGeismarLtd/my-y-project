@@ -10,6 +10,7 @@ end
 # Don't forget to add   config.hosts << "demo-suba.lvh.me" to development.rb
 # bundle exec rake accounts:create_demo_account\["demo-moodle","davidgeismar+demo-moodle-2@yunoo.io","fr","EUR","moodle","true"\]
 # bundle exec rake accounts:create_demo_account\["dormakaba123","davidgeismar+demo-dormakaba-2@yunoo.io","fr","EUR","rise_up","true","dormakaba.com","true","nil","nil"\]
+# rake accounts:create_demo_account\["maikers-instiitute","davidgeismar+maikers@yunoo.io","fr","en","EUR","USD","rise_up","true","true","nil","https://maikersinstitute.com/wp-content/uploads/2023/09/Design-sans-titre-2-e1695256881243-1024x92.png","true","Maikers Institute is a professional training organization specialized in artificial Intelligence. It creates and distributes trainings about ChatGpt LLMs and more generally the transformative power of AI on the workforce and the economy.","Education"\]
 class DemoAccountCreationService < AccountCreationService
   attr_accessor :with_lms_sync, :company_domain, :logo_url, :openai, :context, :industry,
                 :with_stripe_sync, :with_maglev
@@ -25,6 +26,7 @@ class DemoAccountCreationService < AccountCreationService
     with_stripe_account: true,
     with_stripe_sync: true,
     with_lms_sync: true,
+    with_lms_item: false,
     company_domain: nil,
     context: nil,
     openai: false,
@@ -50,6 +52,7 @@ class DemoAccountCreationService < AccountCreationService
     self.openai = openai
     self.context = context
     self.industry = industry
+    self.with_lms_item = with_lms_item
   end
 
   def all_language_codes
@@ -260,7 +263,8 @@ class DemoAccountCreationService < AccountCreationService
         industry: final_industry,
         context: final_context,
         sync_stripe: with_stripe_sync,
-        language_codes: all_language_codes
+        language_codes: all_language_codes,
+        with_lms_item:
       )
     else
       Seed::CreateProductDependenciesService.call(

@@ -1,10 +1,10 @@
 module Seed
   class CreateProductService < ApplicationService
     attr_accessor :product_data, :account_id, :openai, :sync_stripe, :context, :industry, :product_title,
-                  :language_codes
+                  :language_codes, :with_lms_item
 
     def initialize(product_data:, account_id:, openai:, industry:, language_codes:, sync_stripe: false, context: nil,
-                   product_title: nil)
+                   product_title: nil, with_lms_item: false)
       self.product_data = product_data
       self.account_id = account_id
       self.openai = openai
@@ -13,6 +13,7 @@ module Seed
       self.industry = industry
       self.product_title = product_title
       self.language_codes = language_codes.map(&:to_sym)
+      self.with_lms_item = with_lms_item
     end
 
     def call
@@ -45,6 +46,12 @@ module Seed
         product.stripe_test_product_id = nil
         product.stripe_live_product_id = nil
       end
+      # if with_lms_item
+      #   lms_item_data = "Seed::#{account.lms_type.classify}::CreateProductLmsItemService".constantize.call(
+      #     product: product
+      #   )
+      #   product_data.merge!(lms_item_data)
+      # end
       product.save!
 
       argument_ids.each do |argument_id|
@@ -83,6 +90,10 @@ module Seed
       language_codes.each_with_object({}) do |language_code, hash|
         hash[language_code] = true
       end
+    end
+
+    def account
+      @account ||= Account.find(account_id)
     end
 
     def author_id(author)

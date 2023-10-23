@@ -1,7 +1,6 @@
 module LearningManagementSystems
   module RiseUp
     class FindOrCreateUserService < ApplicationService
-      include RiseUpApiRescue
       attr_accessor :user, :account, :groups
 
       def initialize(user:, groups: [])

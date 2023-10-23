@@ -1,7 +1,6 @@
 module LearningManagementSystems
   module RiseUp
     class CreateUserService < ApplicationService
-      include RiseUpApiRescue
       attr_accessor :user, :account
 
       def initialize(user:)
@@ -24,12 +23,10 @@ module LearningManagementSystems
       end
 
       def rise_up_user
-        @rise_up_user ||= handle_rise_up_expired_token(account) do
-          account.lms_client.create_user(
-            user.email,
-            rise_up_user_params
-          )
-        end
+        account.lms_client.create_user(
+          user.email,
+          rise_up_user_params
+        )
       end
 
       def rise_up_user_params

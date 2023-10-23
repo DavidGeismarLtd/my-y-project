@@ -49,7 +49,6 @@
 class Registration < ApplicationRecord
   include Learnable
   include Tenantable
-  include Lms::RiseUp::ApiRescue
   # associations
   belongs_to :user
   belongs_to :product, optional: true
@@ -293,47 +292,40 @@ class Registration < ApplicationRecord
   end
 
   def add_user_to_rise_up_training
-    response = handle_rise_up_expired_token(account) do
-      lms_client.create_training_subscription(
-        user.lms_id,
-        learning_item.lms_id,
-        {
-          sendemail: true
-        }
-      )
-    end
+    response = lms_client.create_training_subscription(
+      user.lms_id,
+      learning_item.lms_id,
+      {
+        sendemail: true
+      }
+    )
+
     update!(lms_data: response, lms_id: response.id)
   end
 
   def add_user_to_rise_up_training_path
-    response = handle_rise_up_expired_token(account) do
-      lms_client.create_training_path_subscription(
-        user.lms_id,
-        learning_item.lms_id
-      )
-    end
+    response = lms_client.create_training_path_subscription(
+      user.lms_id,
+      learning_item.lms_id
+    )
     update(lms_data: response, lms_id: response.id)
   end
 
   def add_user_to_rise_up_session_group
-    response = handle_rise_up_expired_token(account) do
-      lms_client.create_session_group_subscription(
-        user.lms_id,
-        learning_item.lms_id
-      )
-    end
+    response = lms_client.create_session_group_subscription(
+      user.lms_id,
+      learning_item.lms_id
+    )
     update(lms_data: response, lms_id: response.id)
   end
 
   def add_user_to_rise_up_group
-    response = handle_rise_up_expired_token(account) do
-      lms_client.register_users_to_group(
-        learning_item.lms_id,
-        [{
-          id: user.lms_id
-        }]
-      )
-    end
+    response = lms_client.register_users_to_group(
+      learning_item.lms_id,
+      [{
+        id: user.lms_id
+      }]
+    )
   end
 
   def add_user_to_moodle_group
