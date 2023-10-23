@@ -836,6 +836,7 @@ es:
       show:
         discover_trainings: Descubre sus entrenamientos
     registration_details:
+      total_time: Tiempo total
       no_data: Datos no disponibles
       progress: Progreso
       global_time: Tiempo usado

@@ -821,6 +821,7 @@ pl:
       show:
         discover_trainings: Poznaj jego szkolenia
     registration_details:
+      total_time: Całkowity czas
       no_data: Brak dostępnych danych
       progress: postęp
       global_time: Czas spędzony

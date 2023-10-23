@@ -902,6 +902,7 @@ en:
       show:
         discover_trainings: Discover their trainings
     registration_details:
+      total_time: Total time
       no_data: No data available
       progress: Progress
       global_time: Time spent

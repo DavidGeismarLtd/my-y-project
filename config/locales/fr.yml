@@ -1078,6 +1078,7 @@ fr:
         title: Veuillez choisir %{required_revocation_count} inscriptions à révoquer
         submit: Révoquer les inscriptions sélectionnées
     registration_details:
+      total_time: Temps total
       no_data: Pas de données disponibles
       progress: Avancement
       global_time: Temps passé
