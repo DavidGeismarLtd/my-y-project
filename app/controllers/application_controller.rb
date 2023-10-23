@@ -16,7 +16,7 @@ class ApplicationController < ActionController::Base
   before_action :redirect_to_maintenance_path_if_maintenance_mode?, except: [:maintenance]
   before_action :set_currency
   before_action :set_datalayer_actions
-  before_action :set_global_editables, unless: :maglev_site_enabled?
+  before_action :set_global_editables, if: :no_maglev_site_or_organization_controller?
   before_action :store_user_location!, if: :storable_location?
   before_action :authenticate_user!, except: %i[switch_locale switch_currency], unless: :within_maglev_engine?
   helper_method :skills, :languages, :categories
@@ -30,6 +30,15 @@ class ApplicationController < ActionController::Base
     else
       super
     end
+  end
+
+  def no_maglev_site_or_organization_controller?
+    !maglev_site_enabled? || organizations_controller?
+  end
+
+  def maglev_site_enabled_or_not_organization_controller?
+    maglev_site_enabled? ||
+      organizations_controller?
   end
 
   def switch_currency
@@ -98,7 +107,6 @@ class ApplicationController < ActionController::Base
             ]
           ).to_a
     end
-
     @global_editables = EditableFieldsCollection.new(
       value: global_editables
     )

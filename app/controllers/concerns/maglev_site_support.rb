@@ -49,6 +49,8 @@ module MaglevSiteSupport
   end
 
   def hybrid_maglev_page?
+    return false unless params[:path]
+
     maglev_site_enabled? && maglev_page && !maglev_page.visible?
   end
 
