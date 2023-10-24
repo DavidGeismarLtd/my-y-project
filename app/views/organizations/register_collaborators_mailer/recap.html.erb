@@ -10,7 +10,7 @@
         <% @successes.each do |success| %>
           <tr>
             <td><%= success.collaborator&.full_name %> - <%= success.collaborator&.email %></td>
-            <td><%= success.learning_item.yunoo_title %></td>
+            <td><%= success.learning_item.lms_name %></td>
           </tr>
         <% end %>
       </tbody>
