@@ -34,6 +34,10 @@ module Seed
       attach_image(entity, image_url)
     end
 
+    def openai_schema_fields
+      raise NotImplementedError, 'Subclasses must define `openai_schema_fields`.'
+    end
+
     def validate_data(data)
       raise NotImplementedError, 'Subclasses must define `validate_data`.'
     end

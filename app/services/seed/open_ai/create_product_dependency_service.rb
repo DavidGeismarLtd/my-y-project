@@ -4,6 +4,15 @@ module Seed
       attr_accessor :account, :industry, :context, :dependency, :sync_stripe, :language_codes, :with_lms_item
 
       MAX_RETRIES = 3 # Maximum number of recursive calls allowed
+      FIELD_MAPPING = {
+        testimonial: %w[learner_title content],
+        skill: %w[yunoo_name],
+        category: %w[name description],
+        frequently_asked_question: %w[yunoo_title content],
+        argument: %w[description],
+        author: %w[bio headline]
+        # Add more mappings as needed
+      }
 
       def initialize(account:, industry:, context:, dependency:, sync_stripe:, language_codes:, with_lms_item: false)
         self.account = account
@@ -108,8 +117,22 @@ module Seed
 
       def dependency_schema(dependency)
         depedency_schema = Rails.root.join('app', 'demo_data', 'openai', "#{dependency}_schema.yml")
-        function_schema = YAML.load_file(depedency_schema)
+        function_schemas = YAML.load_file(depedency_schema)
+        return function_schemas unless FIELD_MAPPING[dependency.to_sym]
+
+        # Clear the existing required fields
+        function_schemas.each do |function_schema|
+          function_schema['parameters']['properties'][dependency.pluralize]['items']['required'] = []
+          # Dynamically add required fields based on language codes and field mapping
+          language_codes.each do |lang_code|
+            FIELD_MAPPING[dependency.to_sym].each do |field|
+              function_schema['parameters']['properties']['testimonials']['items']['required'] << "#{field}_#{lang_code}"
+            end
+          end
+        end
+        function_schemas
       end
     end
   end
 end
+# bundle exec rake accounts:create_demo_account\["maikersinsddtituter","davidgeismar@yunoo.io","false","fr","","EUR","","rise_up","true","true","nil","https://maikersinstitute.com/wp-content/uploads/2023/09/Design-sans-titre-2-e1695256881243.png","true","Des formations pratiques collaboratives et sur-mesure sur l'IA générative","Education"\]

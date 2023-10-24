@@ -108,7 +108,36 @@ module Seed
 
       def product_titles_function_schema
         depedency_schema = Rails.root.join('app', 'demo_data', 'openai', 'product_title_schema.yml')
-        YAML.load_file(depedency_schema)
+        function_schemas = YAML.load_file(depedency_schema)
+        return function_schemas if language_codes.empty?
+
+        # Clear the existing required fields
+        function_schemas.each do |function_schema|
+          function_schema['parameters']['properties']['product_titles']['items']['required'] = []
+          # Dynamically add required fields based on language codes and field mapping
+          language_codes.each do |lang_code|
+            function_schema['parameters']['properties']['product_titles']['items']['required'] << "yunoo_title_#{lang_code}"
+          end
+        end
+        function_schemas
+      end
+
+      def dependency_schema(dependency)
+        depedency_schema = Rails.root.join('app', 'demo_data', 'openai', "#{dependency}_schema.yml")
+        function_schema = YAML.load_file(depedency_schema)
+
+        return function_schema if openai_schema_fields.empty?
+
+        # Clear the existing required fields
+        function_schema['parameters']['properties'][dependency.pluralize]['items']['required'] = []
+        # Dynamically add required fields based on language codes and field mapping
+        language_codes.each do |lang_code|
+          FIELD_MAPPING[dependency].each do |field|
+            function_schema['parameters']['properties']['testimonials']['items']['required'] << "#{field}_#{lang_code}"
+          end
+        end
+
+        function_schema
       end
 
       def openai_client
