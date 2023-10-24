@@ -21,3 +21,8 @@
             description_en:
               type: "string"
               description: "description of the category in english in a maximum of 170 characters"
+          required:
+            - name_fr
+            - description_fr
+            - name_en
+            - description_en

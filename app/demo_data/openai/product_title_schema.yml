@@ -19,6 +19,9 @@
               description: "Title for a training/course. For instance, a general title might be: 'The Comprehensive Guide to Stock Trading Basics'."
               type: "string"
               description: "A product description for stripe"
+          required:
+            - "yunoo_title_fr"
+            - "yunoo_title_en"
 
 
 

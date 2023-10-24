@@ -78,6 +78,16 @@
           required:
             - "stripe_product_description"
             - "stripe_product_name"
+            - "yunoo_title_fr"
+            - "description_fr"
+            - "goals_fr"
+            - "prerequisites_fr"
+            - "short_description_fr"
+            - "yunoo_title_en"
+            - "description_en"
+            - "goals_en"
+            - "prerequisites_en"
+            - "short_description_en"
 
 
 
