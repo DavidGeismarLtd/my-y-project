@@ -42,7 +42,7 @@ fr:
       field: "Dans le contexte d'un site e-commerce vendant des formations/cours en ligne, dans l'industrie %{industry}, veuillez générer les éléments suivants : %{field_description}"
     openai:
       language: Répondez-moi en français.
-      max_character: Le texte généré ne doit pas en aucun cas dépasser %{max_character} caractères.
+      max_character: Si possible, votre réponse ne doit pas dépasser %{max_character} caractères. Cependant, ne tronquez pas votre réponse.
     products:
       yunoo_title:  "Fournissez un titre pour une formation/cours lié à %{context}. Par exemple, un titre général pourrait être : 'Le Guide Complet des Bases du Trading en Bourse'."
       short_description: "Rédigez une description concise pour une formation/cours sur %{context}. Un exemple de description générale est : 'Maîtrisez les fondamentaux du trading en bourse. De l'analyse technique aux stratégies de day trading, ce cours a tout pour plaire.'"
