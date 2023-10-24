@@ -92,17 +92,13 @@ module Seed
       end
 
       def create_course
-        binding.pry
         training = @account.lms_client.courses.create(
           fullname: product.send("yunoo_title_#{language_code}".to_sym),
           shortname: product.send("yunoo_title_#{language_code}".to_sym),
           summary: product.send("short_description_#{language_code}".to_sym)
         )
-        binding.pry
 
         rise_up_modules_data = fetch_modules_data_with_openai
-
-        binding.pry
 
         rise_up_modules.each do |rise_up_module|
           @account.lms_client.create_training_module(

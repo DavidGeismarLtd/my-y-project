@@ -1,12 +1,15 @@
+require Rails.root.join('lib/maglev_legacy_site_importer').to_s
+
 module Seed
   class CreatePagesAndFieldsService < ApplicationService
-    attr_accessor :account, :with_open_ai, :industry, :language_codes
+    attr_accessor :account, :with_open_ai, :industry, :language_codes, :maglev_theme
 
-    def initialize(account:, language_codes:, with_open_ai: false, industry: nil)
+    def initialize(account:, language_codes:, with_open_ai: false, industry: nil, maglev_theme: nil)
       self.account = account
       self.with_open_ai = with_open_ai
       self.industry = industry
       self.language_codes = language_codes.map(&:to_sym)
+      self.maglev_theme = maglev_theme
     end
 
     def call
@@ -37,6 +40,41 @@ module Seed
             industry:,
             language_codes:
           )
+        end
+      end
+      create_maglev_site if maglev_theme
+    end
+
+    private
+
+    def create_maglev_site
+      ActiveRecord::Base.transaction do
+        # 1. Generate the Maglev site
+        # need to define a locale var here
+        local_account = account
+        Maglev::Pro::GenerateSite.call(
+          siteable: account,
+          theme_id: 'classic',
+          preset_id: 'import',
+          name: "#{account.name}'s site",
+          domain: account.full_domain,
+          locales: account.languages.map do |language|
+            Maglev::Site::Locale.new(label: language.name.capitalize, prefix: language.code)
+          end.sort_by { |language| language.prefix == account.default_language_code ? 0 : 1 },
+          interpolator_context: {
+            account: account.slice(:name, :human_name, :email),
+            legacy_pages: MaglevLegacySiteImporter::PagesDrop.new(account),
+            legacy_app_style: MaglevLegacySiteImporter::StyleDrop.new(account),
+            legacy_global_config: MaglevLegacySiteImporter::ConfigDrop.new(account),
+            assets: ->(site) { MaglevLegacySiteImporter::Assets.new(local_account, site).upload! }
+          }
+        )
+
+        # 2. Copy the favicon
+        if account.app_style.app_favicon.attached?
+          config = account.global_config
+          config.favicon.attach account.app_style.app_favicon.blob
+          config.save!
         end
       end
     end

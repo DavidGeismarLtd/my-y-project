@@ -4,7 +4,7 @@
       <%= link_to root_path, class:'block mb-8' do %>
         <div>
           <% if maglev_section.settings.logo.present? %>
-            <%= maglev_section.setting_tag :logo, class: 'h-32' %>
+            <%= maglev_section.setting_tag :logo, class: 'h-32', style: "max-width: 200px;" %>
           <% else %>
             <%= cl_image_tag('logo_yunoo_blanc_iiqq6c', raw_transformation: 'h_122', style: 'height: 122px') %>
           <% end %>

@@ -3,6 +3,7 @@
 ].each do |resource|
   require Rails.root.join('spec', 'factories', "#{resource}.rb")
 end
+require Rails.root.join('lib/maglev_legacy_site_importer').to_s
 
 # bundle exec rake accounts:create_account\["demo-sub","davidgeismar+demo-moodle@yunoo.io","fr","EUR","moodle","true"\]
 # bundle exec rake accounts:create_account\["demo-sub","davidgeismar+demo-sub@yunoo.io","fr","EUR","three_sixty_learning","true"\]
@@ -13,7 +14,7 @@ end
 # rake accounts:create_demo_account\["maikers-instiitute","davidgeismar+maikers@yunoo.io","fr","en","EUR","USD","rise_up","true","true","nil","https://maikersinstitute.com/wp-content/uploads/2023/09/Design-sans-titre-2-e1695256881243-1024x92.png","true","Maikers Institute is a professional training organization specialized in artificial Intelligence. It creates and distributes trainings about ChatGpt LLMs and more generally the transformative power of AI on the workforce and the economy.","Education"\]
 class DemoAccountCreationService < AccountCreationService
   attr_accessor :with_lms_sync, :company_domain, :logo_url, :openai, :context, :industry,
-                :with_stripe_sync, :with_maglev, :with_lms_item
+                :with_stripe_sync, :with_lms_item
 
   include Rails.application.routes.url_helpers
   def initialize(
@@ -62,7 +63,9 @@ class DemoAccountCreationService < AccountCreationService
   def call
     start_time = Time.now
     ActiveRecord::Base.transaction do
-      super
+      create_account
+      create_account_dependencies
+      add_enterprise_features if enterprise_features
     end
     ActiveRecord::Base.transaction do
       seed_account
@@ -145,7 +148,8 @@ class DemoAccountCreationService < AccountCreationService
       account_id: @account.id,
       with_open_ai: openai,
       industry: final_industry,
-      language_codes: all_language_codes
+      language_codes: all_language_codes,
+      maglev_theme: theme
     )
   end
 
@@ -158,7 +162,33 @@ class DemoAccountCreationService < AccountCreationService
   # def non_prod_env?
   #   Rails.env.development? || Rails.env.staging? || Rails.env.preview?
   # end
+  # ActiveRecord::Base.transaction do
+  #   # 1. Generate the Maglev site
+  #   Maglev::Pro::GenerateSite.call(
+  #     siteable: account,
+  #     theme_id: 'classic',
+  #     preset_id: 'import',
+  #     name: "#{account.name}'s site",
+  #     domain: account.full_domain,
+  #     locales: account.languages.map do |language|
+  #       Maglev::Site::Locale.new(label: language.name.capitalize, prefix: language.code)
+  #     end.sort_by { |language| language.prefix == account.default_language_code ? 0 : 1 },
+  #     interpolator_context: {
+  #       account: account.slice(:name, :human_name, :email),
+  #       legacy_pages: MaglevLegacySiteImporter::PagesDrop.new(account),
+  #       legacy_app_style: MaglevLegacySiteImporter::StyleDrop.new(account),
+  #       legacy_global_config: MaglevLegacySiteImporter::ConfigDrop.new(account),
+  #       assets: ->(site) { MaglevLegacySiteImporter::Assets.new(account, site).upload! }
+  #     }
+  #   )
 
+  #   # 2. Copy the favicon
+  #   if account.app_style.app_favicon.attached?
+  #     config = account.global_config
+  #     config.favicon.attach account.app_style.app_favicon.blob
+  #     config.save!
+  #   end
+  # end
   def seed_account
     create_pages_and_fields
     create_billing_detail
@@ -281,6 +311,8 @@ class DemoAccountCreationService < AccountCreationService
   def sync_with_lms
     SyncLmsService.call(@account.id)
   end
+
+  def create_maglev_site; end
 
   def insert_host(subdomain)
     file_path = Rails.root.join('config', 'environments', 'development.rb')
