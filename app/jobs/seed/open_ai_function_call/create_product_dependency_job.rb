@@ -14,12 +14,14 @@ module Seed
           industry = job.arguments.first[:industry]
           sync_stripe = job.arguments.first[:sync_stripe]
           language_codes = job.arguments.first[:language_codes]
+          with_lms_item = job.arguments.first[:with_lms_item]
+
           ::Seed::OpenAiFunctionCall::CreateProductsJob.perform_later(account_id:, sync_stripe:, context:, industry:,
-                                                                      language_codes:)
+                                                                      language_codes:, with_lms_item:)
         end
       end
 
-      def perform(dependency:, account_id:, context:, industry:, sync_stripe:, language_codes:)
+      def perform(dependency:, account_id:, context:, industry:, sync_stripe:, language_codes:, with_lms_item: false)
         account = Account.find(account_id)
         Seed::OpenAi::CreateProductDependencyService.call(
           dependency:,
@@ -27,7 +29,8 @@ module Seed
           context:,
           industry:,
           sync_stripe:,
-          language_codes:
+          language_codes:,
+          with_lms_item:
         )
       end
     end
