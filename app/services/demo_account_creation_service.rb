@@ -13,7 +13,7 @@ end
 # rake accounts:create_demo_account\["maikers-instiitute","davidgeismar+maikers@yunoo.io","fr","en","EUR","USD","rise_up","true","true","nil","https://maikersinstitute.com/wp-content/uploads/2023/09/Design-sans-titre-2-e1695256881243-1024x92.png","true","Maikers Institute is a professional training organization specialized in artificial Intelligence. It creates and distributes trainings about ChatGpt LLMs and more generally the transformative power of AI on the workforce and the economy.","Education"\]
 class DemoAccountCreationService < AccountCreationService
   attr_accessor :with_lms_sync, :company_domain, :logo_url, :openai, :context, :industry,
-                :with_stripe_sync, :with_maglev
+                :with_stripe_sync, :with_maglev, :with_lms_item
 
   include Rails.application.routes.url_helpers
   def initialize(

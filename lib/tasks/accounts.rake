@@ -84,6 +84,7 @@ namespace :accounts do
   # bundle exec rake accounts:create_demo_account\["sinequa","davidgeismar+sinequak@yunoo.io","true","fr","en","EUR","USD","rise_up","true","true","sinequa.com","nil","true","nil","nil"\]
   # bundle exec rake accounts:create_demo_account\["wimi","davidgeismar+sinequak@yunoo.io","true","fr","en","EUR","USD","rise_up","true","true","wimi-teamwork.com/","nil","true","nil","nil"\]
   # bundle exec rake accounts:create_demo_account\["sidecare","davidgeismar+sidecare@yunoo.io","true","fr","en","EUR","USD","rise_up","true","true","sidecare.com","nil","true","nil","nil"\]
+  # bundle exec rake accounts:create_demo_account\["maikersinstitute","davidgeismar+maikersinstitute@yunoo.io","true","fr","en","EUR","USD","rise_up","true","true","nil","nil","true","Des formations pratiques, collaboratives et sur-mesure sur l'IA (générative).","Education"\]
   task :create_demo_account, %i[subdomain account_owner_email with_maglev default_language_code extra_language_codes default_currency_code extra_currency_codes lms_type enterprise_features with_stripe_sync company_domain logo_url openai context industry] => [:environment] do |_task, args|
     extra_language_codes = if args[:extra_language_codes].blank?
                               []
