@@ -33,10 +33,11 @@ module Seed
       def fetch_data_from_openai(dependency, retry_count = 0)
         response = fetch_data_for_dependency(dependency)
         base_data = base_dependency_data(dependency)
+        results = response.dig('choices', 0, 'message', 'function_call', 'arguments')
         data_from_open_ai = if response['error'] || response.nil?
                               base_data
-                            elsif response['choices'].first['finish_reason'] == 'function_call'
-                              JSON.parse(response['choices'].first['message']['function_call']['arguments'])[dependency.pluralize]
+                            elsif results
+                              JSON.parse(results)[dependency.pluralize]
                             elsif retry_count < MAX_RETRIES
                               # Check the retry count before making a recursive call
                               fetch_data_from_openai(dependency, retry_count + 1)
@@ -88,6 +89,7 @@ module Seed
         openai_client.chat(
           parameters: {
             model: 'gpt-4', # Update the model name to the latest available
+            function_call: { name: "create_#{dependency.pluralize}" },
             messages: [
               {
                 role: 'system',
@@ -126,7 +128,7 @@ module Seed
           # Dynamically add required fields based on language codes and field mapping
           language_codes.each do |lang_code|
             FIELD_MAPPING[dependency.to_sym].each do |field|
-              function_schema['parameters']['properties']['testimonials']['items']['required'] << "#{field}_#{lang_code}"
+              function_schema['parameters']['properties'][dependency.pluralize]['items']['required'] << "#{field}_#{lang_code}"
             end
           end
         end

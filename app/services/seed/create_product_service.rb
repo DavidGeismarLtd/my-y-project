@@ -162,30 +162,27 @@ module Seed
         )
       end
 
-      if product_title.nil?
-
-        yunoo_title_fr_future = if language_codes.include?(:fr)
-                                  Concurrent::Future.execute do
-                                    OpenaiContentGenerationService.call(
-                                      prompt: I18n.t('prompts.products.yunoo_title', context: final_context(:fr),
-                                                                                     locale: :fr),
-                                      max_character: 249,
-                                      language: :fr
-                                    )
-                                  end
+      yunoo_title_fr_future = if language_codes.include?(:fr) && product_title[:yunoo_title_fr].blank?
+                                Concurrent::Future.execute do
+                                  OpenaiContentGenerationService.call(
+                                    prompt: I18n.t('prompts.products.yunoo_title', context: final_context(:fr),
+                                                                                   locale: :fr),
+                                    max_character: 249,
+                                    language: :fr
+                                  )
                                 end
+                              end
 
-        yunoo_title_en_future = if language_codes.include?(:en)
-                                  Concurrent::Future.execute do
-                                    OpenaiContentGenerationService.call(
-                                      prompt: I18n.t('prompts.products.yunoo_title', context: final_context(:en),
-                                                                                     locale: :en),
-                                      max_character: 249,
-                                      language: :en
-                                    )
-                                  end
+      yunoo_title_en_future = if language_codes.include?(:en) && product_title[:yunoo_title_en].blank?
+                                Concurrent::Future.execute do
+                                  OpenaiContentGenerationService.call(
+                                    prompt: I18n.t('prompts.products.yunoo_title', context: final_context(:en),
+                                                                                   locale: :en),
+                                    max_character: 249,
+                                    language: :en
+                                  )
                                 end
-      end
+                              end
 
       short_description_fr_future = if language_codes.include?(:fr)
                                       Concurrent::Future.execute do
@@ -271,7 +268,6 @@ module Seed
                                )
                              end
                            end
-
       results = {
         description_fr: description_fr_future&.value!,
         description_en: description_en_future&.value!,

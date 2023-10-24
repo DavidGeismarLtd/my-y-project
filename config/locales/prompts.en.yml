@@ -3,7 +3,7 @@ en:
     function_calling:
       message_content:
         rise_up_modules: "In the following language : %{language_code}. Generate 3 modules (title and description) for a course called %{product_title}"
-        product_titles: "In the following languages : %{language_codes}. Generate 10 product titles in the context of a training website selling courses in the %{industry} industry in the context %{context}."
+        product_titles: "In the following languages : %{language_codes}. Generate 10 product titles in the context of a training website selling courses in the %{industry} industry in the context %{context}. Always finish execution with a function_call."
         authors: "In the following languages : %{language_codes}. Generate 5 authors (headline and bio) in the context of a training website selling courses in the %{industry} industry in the context %{context}."
         categories: "In the following languages : %{language_codes}. Generate 5 categories (name and description) in the context of a training website selling courses in the %{industry} industry in the context %{context}."
         skills: "In the following languages : %{language_codes}. Generate 5 skills (name) in the context of a training website selling courses in the %{industry} industry in the context %{context}."

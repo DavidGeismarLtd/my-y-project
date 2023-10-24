@@ -44,10 +44,11 @@ module Seed
 
         response = fetch_titles_for_products
         base_product_titles = base_products_title_data
+        results = response.dig('choices', 0, 'message', 'function_call', 'arguments')
         @product_titles = if response['error'] || response.nil?
                             base_product_titles
-                          elsif response['choices'].first['finish_reason'] == 'function_call'
-                            JSON.parse(response['choices'].first['message']['function_call']['arguments'])['product_titles']
+                          elsif results
+                            JSON.parse(results)['product_titles']
                           elsif retry_count < MAX_RETRIES
                             # Check the retry count before making a recursive call
                             product_titles(retry_count + 1)
@@ -68,7 +69,8 @@ module Seed
       def fetch_titles_for_products(_retry_count = 0)
         openai_client.chat(
           parameters: {
-            model: 'gpt-4', # Update the model name to the latest available
+            model: 'gpt-4',
+            function_call: { name: 'create_products' },
             messages: [
               {
                 role: 'system',
@@ -76,17 +78,21 @@ module Seed
               },
               {
                 role: 'user',
-                content: I18n.t(
-                  'prompts.function_calling.message_content.product_titles',
-                  industry:,
-                  context:,
-                  language_codes: language_codes.join(', '),
-                  locale: :en
-                )
+                content: open_ai_prompt
               }
             ],
             functions: product_titles_function_schema
           }
+        )
+      end
+
+      def open_ai_prompt
+        I18n.t(
+          'prompts.function_calling.message_content.product_titles',
+          industry:,
+          context:,
+          language_codes: language_codes.join(', '),
+          locale: :en
         )
       end
 
