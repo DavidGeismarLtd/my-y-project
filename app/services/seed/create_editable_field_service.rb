@@ -28,7 +28,8 @@ module Seed
         OpenaiContentGenerationService.call(
           prompt: contextual_prompt(field_config['description_fr'], :fr),
           max_character: field_config['max_characters'],
-          language: :fr
+          language: :fr,
+          truncate: false
         )
       else
         field_config['value_fr']
@@ -40,7 +41,8 @@ module Seed
         OpenaiContentGenerationService.call(
           prompt: contextual_prompt(field_config['description_en'], :en),
           max_character: field_config['max_characters'],
-          language: :en
+          language: :en,
+          truncate: false
         )
       else
         field_config['value_en']
