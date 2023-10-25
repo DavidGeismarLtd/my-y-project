@@ -1,5 +1,7 @@
 en:
   flash:
+    registrations:
+      swap: "You have successfully swapped your registration"
     forced_revocation_links:
       update:
         revocation_complete: Thank you, your revocations have been successfully processed, you don't have to do anything else.
@@ -1406,6 +1408,7 @@ en:
         cta: Regenerate invoice
         success: Invoice is regenerating, come back in a few seconds to download it again
     actions:
+      new_organization_credit: Create credits
       administer: Administer
     select_version_language: Select version language
     translatable_field: Translatable field

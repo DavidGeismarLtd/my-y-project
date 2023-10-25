@@ -1,5 +1,7 @@
 fr:
   flash:
+    registrations:
+      swap: "Votre crédit a bien été échangé"
     forced_revocation_links:
       update:
         revocation_complete: Merci, vos révocations ont bien été prises en compte, vous n'avez plus rien à faire.
@@ -1603,6 +1605,7 @@ fr:
         cta: Regénérer la facture
         success: La facture est en cours de regénération, veuillez revenir dans quelque secondes pour la télécharger
     actions:
+      new_organization_credit: Créer des crédits
       administer: Administrer
     select_version_language: Sélectionner la langue de traduction
     translatable_field: Champ traductible
