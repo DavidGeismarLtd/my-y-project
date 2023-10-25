@@ -22,7 +22,7 @@ module Organizations
     def call
       return {} if product.acquisition_mode_free?
 
-      if organization.training_budget_total_cents >= product.default_price_without_tax_cents
+      if can_spend_budget_on_product?
         return {
           training_budget_transaction:
         }
@@ -46,6 +46,13 @@ module Organizations
     end
 
     private
+
+    def can_spend_budget_on_product?
+      organization.management_mode_budget? &&
+        (organization.training_budget_total_cents > 0) &&
+        (product.default_price_without_tax_cents > 0) &&
+        (organization.training_budget_total_cents >= product.default_price_without_tax_cents)
+    end
 
     def valid_organization_credit
       @valid_organization_credit ||= find_credit_for_product || find_universal_credit

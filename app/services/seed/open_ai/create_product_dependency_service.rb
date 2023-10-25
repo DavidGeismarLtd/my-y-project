@@ -2,7 +2,7 @@
 #   account: Account.last,
 #   industry: "automobile",
 #   context: "Automobile moderne, connecté, recyclable, électrique",
-#   dependency: "skill",
+#   dependency: :skill,
 #   sync_stripe: false,
 #   language_codes: ["fr"],
 #   with_lms_item: false
