@@ -3,6 +3,8 @@ module LearningManagementSystems
     class CreateUserService < ApplicationService
       attr_accessor :user, :account
 
+      MAX_RETRIES = 3
+
       def initialize(user:)
         self.account = user.account
         self.user = user
@@ -23,10 +25,21 @@ module LearningManagementSystems
       end
 
       def rise_up_user
-        account.lms_client.create_user(
-          user.email,
-          rise_up_user_params
-        )
+        retry_count = 0
+        begin
+          account.lms_client.create_user(
+            user.email,
+            rise_up_user_params
+          )
+        rescue RiseUp::ApiResponseError => e
+          raise e unless e.message.include?('invalid_request - Username already exists')
+
+          retry_count += 1
+          raise e if retry_count >= MAX_RETRIES
+
+          rise_up_user_params[:username] = "#{rise_up_user_params[:username]}_#{retry_count}"
+          retry
+        end
       end
 
       def rise_up_user_params
@@ -41,17 +54,13 @@ module LearningManagementSystems
       def rise_up_user_base_params
         {
           email: user.email,
+          username: user.email,
           firstname: user.first_name,
           lastname: user.last_name,
-          username: riseup_username,
           sendemail: true,
           role: 'user',
           sso: true
         }
-      end
-
-      def riseup_username
-        user.email
       end
     end
   end

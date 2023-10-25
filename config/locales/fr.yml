@@ -262,6 +262,7 @@ fr:
       product_id: Produit
       product: Produit
       registration: Inscription
+      swappable: Echangeable
     organization:
       three_sixty_learning_groups: Groupes associés
       rise_up_groups: Groupes associés

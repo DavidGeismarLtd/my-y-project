@@ -7,7 +7,6 @@
 #  id           :bigint           not null, primary key
 #  email        :string           default("pedagogie@ecommerce-premium.com")
 #  first_name   :string
-#  image_url    :string
 #  last_name    :string
 #  linkedin_url :string
 #  slug         :string
