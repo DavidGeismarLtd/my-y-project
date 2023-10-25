@@ -22,7 +22,7 @@ module Seed
             account_id: account.id,
             industry:,
             context:,
-            sync_stripe: false,
+            sync_stripe:,
             dependency:,
             language_codes:,
             with_lms_item:
