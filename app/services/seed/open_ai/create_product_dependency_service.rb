@@ -70,7 +70,7 @@ module Seed
           if base_data[index]
             base_instance_data = base_data[index].symbolize_keys!
             full_data = base_instance_data.merge!(data)
-            "Seed::Create#{dependency.classify}Service".constantize.call(
+            "Seed::Create#{dependency.to_s.classify}Service".constantize.call(
               data: full_data,
               openai: false,
               shutterstock: true,

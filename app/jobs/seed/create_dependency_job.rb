@@ -19,7 +19,7 @@ module Seed
     end
 
     def perform(dependency, data:, account_id:, openai:, context:, industry:, sync_stripe:, language_codes:)
-      "Seed::Create#{dependency.classify}Service".constantize.call(
+      "Seed::Create#{dependency.to_s.classify}Service".constantize.call(
         data:,
         account_id:,
         openai:,
