@@ -42,3 +42,4 @@ production:
   <<: *default
   database: ecommmerce_saas_multitenant_production
   username: ecommmerce_saas_multitenant
+  pool: <%= ENV.fetch("DB_POOL", 15) %>
