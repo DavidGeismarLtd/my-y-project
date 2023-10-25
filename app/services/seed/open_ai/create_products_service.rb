@@ -135,7 +135,7 @@ module Seed
         return function_schema if openai_schema_fields.empty?
 
         # Clear the existing required fields
-        function_schema['parameters']['properties'][dependency.pluralize]['items']['required'] = []
+        function_schema['parameters']['properties'][dependency.to_s.pluralize]['items']['required'] = []
         # Dynamically add required fields based on language codes and field mapping
         language_codes.each do |lang_code|
           FIELD_MAPPING[dependency].each do |field|

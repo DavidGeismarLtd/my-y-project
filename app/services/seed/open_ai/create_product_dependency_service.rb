@@ -46,7 +46,7 @@ module Seed
         data_from_open_ai = if response['error'] || response.nil?
                               base_data
                             elsif results
-                              JSON.parse(results)[dependency.pluralize]
+                              JSON.parse(results)[dependency.to_s.pluralize]
                             elsif retry_count < MAX_RETRIES
                               # Check the retry count before making a recursive call
                               fetch_data_from_openai(dependency, retry_count + 1)
