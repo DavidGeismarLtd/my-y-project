@@ -46,6 +46,7 @@ module Seed
         product.stripe_test_product_id = nil
         product.stripe_live_product_id = nil
       end
+
       # if with_lms_item
       #   lms_item_data = "Seed::#{account.lms_type.classify}::CreateProductLmsItemService".constantize.call(
       #     product: product
@@ -286,12 +287,20 @@ module Seed
       }
 
       if sync_stripe
+        if language_codes.include?(:en)
+          stripe_product_description = results[:short_description_en]
+          stripe_product_name = results[:yunoo_title_en]
+        elsif language_codes.include?(:fr)
+          stripe_product_description = results[:short_description_fr]
+          stripe_product_name = results[:yunoo_title_fr]
+        else
+          raise 'Unsupported language'
+        end
         results.merge!(
-          stripe_product_description: results[:short_description_en],
-          stripe_product_name: results[:yunoo_title_en]
+          stripe_product_description:,
+          stripe_product_name:
         )
       end
-
       results
     end
 
