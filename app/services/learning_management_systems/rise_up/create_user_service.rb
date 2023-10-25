@@ -31,7 +31,7 @@ module LearningManagementSystems
             user.email,
             rise_up_user_params
           )
-        rescue RiseUp::ApiResponseError => e
+        rescue ::RiseUp::ApiResponseError => e
           raise e unless e.message.include?('invalid_request - Username already exists')
 
           retry_count += 1
