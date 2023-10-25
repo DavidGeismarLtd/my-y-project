@@ -157,6 +157,8 @@ namespace :after_production_db_pull do
   desc 'Reset stripe products for development'
   task update_demo_products: :environment do
     demos = Account.where("lower(subdomain) LIKE ?", "%demo%")
+    real_demos = Account.where(demo_status: true)
+    all_demos = demos + real_demos
     demos.each do |demo|
       demo.products.each do |product|
         product.stripe_test_product_id = nil

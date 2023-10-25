@@ -389,6 +389,10 @@ https://www.loom.com/share/a60f663621b847faa792fe31875b9ad2
 
 Scheduling automatic daily backups of postgresql-corrugated-51739 at 02:00 Europe/Paris... done
 
+## Maglev
+- bundle exec rails maglev:vite:install_dependencies
+- bundle exec rails maglev:vite:build_all
+
 ## Upgrade
 
 heroku maintenance:on -a yunoo-b2b-prod
@@ -597,5 +601,7 @@ No impact
 
 ## Collaborators
 No impact
+
+
 
 
