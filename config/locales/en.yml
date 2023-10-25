@@ -214,6 +214,7 @@ en:
       allow_buy_budget: Enable budget mode
       enable_collaborator_upload: Enable collaborators upload
     organization_credit:
+      swappable: Échangeable
       organization: Organization
       Product: Product
       registration: Registration
