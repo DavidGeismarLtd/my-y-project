@@ -98,7 +98,7 @@ module Seed
         openai_client.chat(
           parameters: {
             model: 'gpt-4', # Update the model name to the latest available
-            function_call: { name: "create_#{dependency.pluralize}" },
+            function_call: { name: "create_#{dependency.to_s.pluralize}" },
             messages: [
               {
                 role: 'system',
@@ -115,12 +115,12 @@ module Seed
       end
 
       def openai_prompt
-        I18n.t("prompts.function_calling.message_content.#{dependency.pluralize}", industry:, language_codes: language_codes.join(', '),
-                                                                                   context:, locale: :en)
+        I18n.t("prompts.function_calling.message_content.#{dependency.to_s.pluralize}", industry:, language_codes: language_codes.join(', '),
+                                                                                        context:, locale: :en)
       end
 
       def base_dependency_data
-        file = Rails.root.join('app', 'demo_data', "#{dependency.pluralize}.yml")
+        file = Rails.root.join('app', 'demo_data', "#{dependency.to_s.pluralize}.yml")
         YAML.load_file(file)
       end
 
@@ -137,11 +137,11 @@ module Seed
 
         # Clear the existing required fields
         function_schemas.each do |function_schema|
-          function_schema['parameters']['properties'][dependency.pluralize]['items']['required'] = []
+          function_schema['parameters']['properties'][dependency.to_s.pluralize]['items']['required'] = []
           # Dynamically add required fields based on language codes and field mapping
           language_codes.each do |lang_code|
             FIELD_MAPPING[dependency.to_sym].each do |field|
-              function_schema['parameters']['properties'][dependency.pluralize]['items']['required'] << "#{field}_#{lang_code}"
+              function_schema['parameters']['properties'][dependency.to_s.pluralize]['items']['required'] << "#{field}_#{lang_code}"
             end
           end
         end
