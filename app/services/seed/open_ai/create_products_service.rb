@@ -29,7 +29,7 @@ module Seed
             openai: true,
             context:,
             industry:,
-            sync_stripe: false,
+            sync_stripe:,
             product_title:,
             language_codes:,
             with_lms_item:
