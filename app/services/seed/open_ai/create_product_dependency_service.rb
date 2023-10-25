@@ -1,3 +1,12 @@
+# Seed::OpenAi::CreateProductDependencyService.call(
+#   account: Account.last,
+#   industry: "automobile",
+#   context: "Automobile moderne, connecté, recyclable, électrique",
+#   dependency: "skill",
+#   sync_stripe: false,
+#   language_codes: ["fr"],
+#   with_lms_item: false
+# )
 module Seed
   module OpenAi
     class CreateProductDependencyService < ApplicationService
@@ -25,14 +34,14 @@ module Seed
       end
 
       def call
-        fetch_data_from_openai(dependency.to_s, 0)
+        fetch_data_from_openai(0)
       end
 
       private
 
-      def fetch_data_from_openai(dependency, retry_count = 0)
-        response = fetch_data_for_dependency(dependency)
-        base_data = base_dependency_data(dependency)
+      def fetch_data_from_openai(retry_count = 0)
+        response = fetch_data_for_dependency
+        base_data = base_dependency_data
         results = response.dig('choices', 0, 'message', 'function_call', 'arguments')
         data_from_open_ai = if response['error'] || response.nil?
                               base_data
@@ -85,7 +94,7 @@ module Seed
         Sentry.capture_exception(exception, extra: { response: })
       end
 
-      def fetch_data_for_dependency(dependency)
+      def fetch_data_for_dependency
         openai_client.chat(
           parameters: {
             model: 'gpt-4', # Update the model name to the latest available
@@ -97,16 +106,20 @@ module Seed
               },
               {
                 role: 'user',
-                content: I18n.t("prompts.function_calling.message_content.#{dependency.pluralize}", industry:, language_codes: language_codes.join(', '),
-                                                                                                    context:, locale: :en)
+                content: openai_prompt
               }
             ],
-            functions: dependency_schema(dependency)
+            functions: dependency_schema
           }
         )
       end
 
-      def base_dependency_data(dependency)
+      def openai_prompt
+        I18n.t("prompts.function_calling.message_content.#{dependency.pluralize}", industry:, language_codes: language_codes.join(', '),
+                                                                                   context:, locale: :en)
+      end
+
+      def base_dependency_data
         file = Rails.root.join('app', 'demo_data', "#{dependency.pluralize}.yml")
         YAML.load_file(file)
       end
@@ -117,7 +130,7 @@ module Seed
         )
       end
 
-      def dependency_schema(dependency)
+      def dependency_schema
         depedency_schema = Rails.root.join('app', 'demo_data', 'openai', "#{dependency}_schema.yml")
         function_schemas = YAML.load_file(depedency_schema)
         return function_schemas unless FIELD_MAPPING[dependency.to_sym]

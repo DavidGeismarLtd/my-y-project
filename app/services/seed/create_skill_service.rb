@@ -6,8 +6,8 @@ module Seed
 
     def validate_data(data)
       data.merge({
-                   yunoo_name_fr: data[:yunoo_name_fr][0..24],
-                   yunoo_name_en: data[:yunoo_name_en][0..19]
+                   yunoo_name_fr: data[:yunoo_name_fr],
+                   yunoo_name_en: data[:yunoo_name_en]
                  })
     end
 
