@@ -43,10 +43,15 @@ module LearningManagementSystems
           email: user.email,
           firstname: user.first_name,
           lastname: user.last_name,
+          username: riseup_username,
           sendemail: true,
           role: 'user',
           sso: true
         }
+      end
+
+      def riseup_username
+        user.email
       end
     end
   end
