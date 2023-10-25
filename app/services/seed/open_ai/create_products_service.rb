@@ -23,7 +23,7 @@ module Seed
       def call
         product_titles.each_with_index do |product_title, index|
           product_title.symbolize_keys!
-          Seed::CreateProductService.call(
+          Seed::CreateProductJob.perform_later(
             product_data: products_data[index],
             account_id: account.id,
             openai: true,
