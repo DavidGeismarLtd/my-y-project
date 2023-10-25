@@ -42,7 +42,7 @@ class CollaboratorsController < ApplicationController
   end
 
   def async_import_collaborators_job
-    Organizations::CsvCollaboratorsImportJob.perform_now(
+    Organizations::CsvCollaboratorsImportJob.perform_later(
       import_collaborators_job.id,
       organization.id
     )
