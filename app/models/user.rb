@@ -115,7 +115,7 @@ class User < ApplicationRecord
   end
 
   def moodle_username
-    "#{full_name.downcase.gsub(' ', '')}#{id}"
+    "#{id}#{full_name.downcase.gsub(' ', '')}"[0..14]
   end
 
   def super_admin?
