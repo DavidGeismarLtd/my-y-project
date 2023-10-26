@@ -8,7 +8,7 @@
   </div>
   <div data-reveal-target="item" class="bg-white hidden absolute flex flex-col bg-gray-100 w-full py-1" style='z-index: 100;'>
     <% current_tenant.currencies.reject { |currency| currency.code == current_currency.code }.each do |currency| %>
-      <%= link_to(main_app.switch_currency_path(currency: currency.code, current_path: request.path), class: 'hover:bg-primary w-full currency') do %>
+      <%= link_to(main_app.switch_currency_path(currency: currency.code, current_path: request.path), class: 'hover:bg-primary hover:text-white w-full currency') do %>
         <span class="flag-icon flag-icon-<%= currency.country_code.downcase %> ml-1"></span>
         <span class="ml-1"><%= currency.code %></span>
       <% end %>

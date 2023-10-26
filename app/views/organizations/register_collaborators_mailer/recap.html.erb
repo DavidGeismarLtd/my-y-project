@@ -31,7 +31,7 @@
         <% @errors.each do |error| %>
           <tr>
             <td><%= error.collaborator&.full_name %> - <%= error.collaborator&.email %></td>
-            <td><%= error. %></td>
+            <td><%= error.learning_item.lms_name %></td>
             <td><%= error.message %></td>
           </tr>
         <% end %>
