@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_10_09_111627) do
+ActiveRecord::Schema[7.0].define(version: 2023_10_26_081526) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -611,6 +611,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_10_09_111627) do
     t.boolean "enable_collaborator_upload", default: false
     t.string "management_mode", default: "buy"
     t.string "tax_number"
+    t.string "lifecycle", default: "live"
     t.index ["account_id"], name: "index_organizations_on_account_id"
     t.index ["organization_owner_id"], name: "index_organizations_on_organization_owner_id"
   end

@@ -122,7 +122,7 @@ RSpec.describe DirectCheckoutsController, type: :request do
 
       it 'shows an error message' do
         follow_redirect!
-        full_session_error_message = I18n.t('checkout.errors.full_session', session_details: learning_item.yunoo_title)
+        full_session_error_message = I18n.t('checkout.errors.full_session', session_details: learning_item.lms_name)
         expect(response.body).to include(full_session_error_message)
       end
     end

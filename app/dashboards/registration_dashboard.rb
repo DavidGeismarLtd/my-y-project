@@ -74,6 +74,6 @@ class RegistrationDashboard < Administrate::BaseDashboard
   # across all pages of the admin dashboard.
   #
   def display_resource(registration)
-    "#{I18n.t('activerecord.models.registration.one')} #{registration.user.full_name} at #{registration.learning_item.yunoo_title}"
+    "#{I18n.t('activerecord.models.registration.one')} #{registration.user.full_name} at #{registration.learning_item.lms_name}"
   end
 end

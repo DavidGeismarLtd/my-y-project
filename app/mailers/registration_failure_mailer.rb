@@ -11,7 +11,7 @@ class RegistrationFailureMailer < ApplicationMailer
       subject: I18n.t(
         'mailers.registration_failure.subject',
         customer_email: @registration.user.email,
-        learning_item_title: @registration.learning_item.yunoo_title,
+        learning_item_title: @registration.learning_item.lms_name,
         locale: @locale
       )
     )

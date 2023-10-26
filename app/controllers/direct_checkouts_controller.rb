@@ -73,7 +73,7 @@ class DirectCheckoutsController < ApplicationController
   end
 
   def handle_full_session_error_redirect
-    flash[:error] = I18n.t('checkout.errors.full_session', session_details: current_learning_item.yunoo_title)
+    flash[:error] = I18n.t('checkout.errors.full_session', session_details: current_learning_item.lms_name)
     redirect_to on_error_path
   end
 

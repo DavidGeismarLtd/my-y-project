@@ -30,6 +30,8 @@ class OrganizationPolicy < ApplicationPolicy
   end
 
   def edit?
+    return false unless record.lifecycle == 'live'
+
     return false unless enterprise_features_activated_for_tenant
 
     current_account_owner_or_manager_has_access_to?(:create)
@@ -42,6 +44,8 @@ class OrganizationPolicy < ApplicationPolicy
   end
 
   def update?
+    return false unless record.lifecycle == 'live'
+
     return false unless enterprise_features_activated_for_tenant
 
     user_admin_with_access_or_owns_organization?(:update)
@@ -54,54 +58,72 @@ class OrganizationPolicy < ApplicationPolicy
   end
 
   def registrations_for_learning_item?
+    return false unless record.lifecycle == 'live'
+
     return false unless enterprise_features_activated_for_tenant
 
     user_admin_with_access_or_owns_organization?(:administer)
   end
 
   def sessionable_sessions_details?
+    return false unless record.lifecycle == 'live'
+
     return false unless enterprise_features_activated_for_tenant
 
     user_admin_with_access_or_owns_organization?(:administer)
   end
 
   def validate_assignations?
+    return false unless record.lifecycle == 'live'
+
     return false unless enterprise_features_activated_for_tenant
 
     user_admin_with_access_or_owns_organization?(:administer)
   end
 
   def registrations_for_user?
+    return false unless record.lifecycle == 'live'
+
     return false unless enterprise_features_activated_for_tenant
 
     user_admin_with_access_or_owns_organization?(:administer)
   end
 
   def select_learning_items?
+    return false unless record.lifecycle == 'live'
+
     return false unless enterprise_features_activated_for_tenant
 
     user_admin_with_access_or_owns_organization?(:administer)
   end
 
   def show?
+    return false unless record.lifecycle == 'live'
+
     return false unless enterprise_features_activated_for_tenant
 
     user_admin_with_access_or_owns_organization?(:show)
   end
 
   def upload_list?
+    return false unless record.lifecycle == 'live'
+
     return false unless enterprise_features_activated_for_tenant
 
     user_admin_with_access_or_owns_organization?(:administer)
   end
 
   def add_budget?
+    return false unless record.lifecycle == 'live'
+
     return false unless enterprise_features_activated_for_tenant
 
     user_admin_with_access_or_owns_organization?(:administer)
   end
 
   def register_to_learning_item?
+    return false unless record.lifecycle == 'live'
+
     return false unless enterprise_features_activated_for_tenant
 
     user_admin_with_access_or_owns_organization?(:administer)

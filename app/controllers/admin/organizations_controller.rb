@@ -53,6 +53,19 @@ module Admin
       )
     end
 
+    def scoped_resource
+      resource_class.where(lifecycle: 'live')
+    end
+
+    def destroy
+      if requested_resource.update(lifecycle: 'archived')
+        flash[:notice] = translate_with_resource('destroy.success')
+      else
+        flash[:error] = requested_resource.errors.full_messages.join('<br/>')
+      end
+      redirect_to after_resource_destroyed_path(requested_resource)
+    end
+
     # Override this method to specify custom lookup behavior.
     # This will be used to set the resource for the `show`, `edit`, and `update`
     # actions.

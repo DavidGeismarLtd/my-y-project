@@ -7,6 +7,7 @@
 #  create_collaborator_on_lms_from_import :boolean          default(FALSE)
 #  enable_collaborator_upload             :boolean          default(FALSE)
 #  learners_count                         :string
+#  lifecycle                              :string           default("live")
 #  management_mode                        :string           default("buy")
 #  message                                :text
 #  name                                   :string
@@ -23,6 +24,8 @@
 #  index_organizations_on_organization_owner_id  (organization_owner_id)
 #
 class Organization < ApplicationRecord
+  include Tenantable
+  include LifecycleSupport
   include AssociatedGroupsSupport
   validates :name, presence: true
   validates_uniqueness_of :name, case_sensitive: false
@@ -43,8 +46,6 @@ class Organization < ApplicationRecord
                            }, class_name: 'Collaborator', through: :organizations_users, source: :user
   has_many :training_budget_transactions
   accepts_nested_attributes_for :organization_owner
-  belongs_to :account
-  acts_as_tenant(:account)
   enum management_mode: { budget: 'budget', buy: 'buy' }, _prefix: :management_mode
   enum learners_count: { one: 'one', two_to_ten: 'two_to_ten', eleven_to_one_hundred: 'eleven_to_one_hundred',
                          more_than_one_hundred: 'more_than_one_hundred' }

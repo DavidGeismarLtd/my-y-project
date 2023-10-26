@@ -7,6 +7,7 @@
 #  create_collaborator_on_lms_from_import :boolean          default(FALSE)
 #  enable_collaborator_upload             :boolean          default(FALSE)
 #  learners_count                         :string
+#  lifecycle                              :string           default("live")
 #  management_mode                        :string           default("buy")
 #  message                                :text
 #  name                                   :string

@@ -214,10 +214,12 @@ en:
       allow_buy_budget: Enable budget mode
       enable_collaborator_upload: Enable collaborators upload
     organization_credit:
-      swappable: Échangeable
+      swappable: Swappable
       organization: Organization
       Product: Product
       registration: Registration
+      quantity: Quantity
+      kind: Kind
     grouped_organization_credit:
       universal: Universal
       product: Product
