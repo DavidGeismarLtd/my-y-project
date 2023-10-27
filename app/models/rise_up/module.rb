@@ -34,6 +34,7 @@ module RiseUp
     include Lms::RiseUp::Module
     include Lms::ModuleSupport
     belongs_to :training, foreign_key: 'rise_up_training_id', class_name: 'RiseUp::Training'
+    default_scope { order(position: :asc) }
     # include SessionableSupport
   end
 end
