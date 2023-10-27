@@ -16,6 +16,12 @@ module Lms
       translates :description, type: :text
       # validations
       validates_with EmbeddedVideoValidator
+
+      after_commit :reset_cache
+    end
+
+    def reset_cache
+      Rails.cache.delete_matched("*#{self.class.name.underscore.pluralize}/#{id}*")
     end
   end
 end
