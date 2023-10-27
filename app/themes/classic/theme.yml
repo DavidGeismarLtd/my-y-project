@@ -10,6 +10,7 @@ section_categories:
 - name: authors
 - name: contents
 - name: footers
+- name: pricings
 
 description: "A theme based on the former Yunoo UI/UX"
 

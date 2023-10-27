@@ -22,6 +22,7 @@ namespace :maglev do
           Maglev::Site::Locale.new(label: language.name.capitalize, prefix: language.code)
         end.sort_by { |language| language.prefix == account.default_language_code ? 0 : 1 },
         interpolator_context: {
+          # usable in liquid code
           account: account.slice(:name, :human_name, :email),
           legacy_pages: MaglevLegacySiteImporter::PagesDrop.new(account),
           legacy_app_style: MaglevLegacySiteImporter::StyleDrop.new(account),
