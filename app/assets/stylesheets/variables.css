@@ -41,6 +41,11 @@
   background: var(--btn-primary-background-color);
 }
 
+.hover\:ring-bg-primary:hover {
+  border-width: 2px;
+  border-color: var(--btn-primary-background-color);
+}
+
 .hover\:text-color-primary:hover {
   color: var(--btn-primary-text-color);
 }

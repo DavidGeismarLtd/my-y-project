@@ -35,6 +35,11 @@ settings:
   nb_rows: 3
   default: "Subtitle goes here"
 
+- label: "Section Header"
+  id: section_header
+  type: text
+  default: "Section header"
+
 # Definition of the blocks.
 # You can define as many types of blocks as you want.
 # Definition of the blocks.

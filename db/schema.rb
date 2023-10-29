@@ -212,6 +212,33 @@ ActiveRecord::Schema[7.0].define(version: 2023_10_26_081526) do
     t.index ["account_id"], name: "index_billing_details_on_account_id"
   end
 
+  create_table "canvas_instructure_courses", force: :cascade do |t|
+    t.string "lms_id"
+    t.string "lms_name"
+    t.jsonb "lms_data"
+    t.string "lifecycle", default: "live"
+    t.bigint "account_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_canvas_instructure_courses_on_account_id"
+    t.index ["lms_id", "account_id"], name: "index_canvas_instructure_courses_on_lms_id_and_account_id", unique: true
+  end
+
+  create_table "canvas_instructure_modules", force: :cascade do |t|
+    t.string "lms_id"
+    t.string "lms_name"
+    t.jsonb "lms_data"
+    t.bigint "account_id", null: false
+    t.integer "duration_in_minutes", default: 0
+    t.integer "position"
+    t.bigint "course_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_canvas_instructure_modules_on_account_id"
+    t.index ["course_id"], name: "index_canvas_instructure_modules_on_course_id"
+    t.index ["lms_id", "account_id"], name: "index_canvas_instructure_modules_on_lms_id_and_account_id", unique: true
+  end
+
   create_table "categories", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.datetime "created_at", null: false
@@ -329,6 +356,13 @@ ActiveRecord::Schema[7.0].define(version: 2023_10_26_081526) do
     t.boolean "enable_sign_ups", default: true
     t.integer "subscription_grace_period_in_days", default: 0
     t.integer "revocation_notice_period_in_days", default: 5
+    t.text "canvas_instructure_public_api_key_ciphertext"
+    t.text "canvas_instructure_private_api_key_ciphertext"
+    t.string "canvas_instructure_base_url"
+    t.text "canvas_instructure_sso_secret_ciphertext"
+    t.text "canvas_instructure_refresh_token_ciphertext"
+    t.string "default_canvas_instructure_account_id"
+    t.text "canvas_oauth_token_ciphertext"
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
@@ -1295,6 +1329,9 @@ ActiveRecord::Schema[7.0].define(version: 2023_10_26_081526) do
   add_foreign_key "arguments", "accounts"
   add_foreign_key "authors", "accounts"
   add_foreign_key "billing_details", "accounts"
+  add_foreign_key "canvas_instructure_courses", "accounts"
+  add_foreign_key "canvas_instructure_modules", "accounts"
+  add_foreign_key "canvas_instructure_modules", "canvas_instructure_courses", column: "course_id"
   add_foreign_key "categories", "accounts"
   add_foreign_key "categories_products", "accounts"
   add_foreign_key "categories_products", "categories"

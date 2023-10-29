@@ -11,6 +11,12 @@ section_categories:
 - name: contents
 - name: footers
 - name: pricings
+- name: newsletters
+- name: heroes
+- name: headers
+- name: stats
+- name: testimonials
+- name: logo_clouds
 
 description: "A theme based on the former Yunoo UI/UX"
 

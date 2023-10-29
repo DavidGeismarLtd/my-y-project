@@ -90,7 +90,7 @@ namespace :accounts do
   # heroku run bundle exec rake accounts:create_demo_account\["gyneoncology","davidgeismar@yunoo.io","false","en","","USD","","three_sixty_learning","true","true","gyneoncology.ca","nil","true","nil","nil"\] --app yunoo-b2c-prod
   # heroku run bundle exec rake accounts:create_demo_account\["wimi-teamwork","davidgeismar@yunoo.io","false","en","","USD","","three_sixty_learning","true","true","wimi-teamwork.com","nil","true","nil","nil"\] --app yunoo-b2c-prod
   # heroku run bundle exec rake accounts:create_demo_account\["topsolid","davidgeismar@yunoo.io","false","fr","en","EUR","USD","moodle","true","true","topsolid.com","nil","true","nil","nil"\] --app yunoo-b2c-prod
-  # heroku run bundle exec rake accounts:create_demo_account\["topsoe","davidgeismar@yunoo.io","false","en","fr","EUR","USD","three_sixty_learning","true","true","topsoe.com","nil","true","nil","nil"\] --app yunoo-b2c-prod
+  # heroku run bundle exec rake accounts:create_demo_account\["cerbavet","davidgeismar@yunoo.io","false","fr","","EUR","","three_sixty_learning","true","true","cerbavet.com","nil","true","nil","nil"\] --app yunoo-b2c-prod
 
   task :create_demo_account, %i[subdomain account_owner_email with_maglev default_language_code extra_language_codes default_currency_code extra_currency_codes lms_type enterprise_features with_stripe_sync company_domain logo_url openai context industry] => [:environment] do |_task, args|
     extra_language_codes = if args[:extra_language_codes].blank?
