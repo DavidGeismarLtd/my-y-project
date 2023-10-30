@@ -21,22 +21,44 @@ singleton: true
 # A setting type can be one of the following values: text, image, link, collection_item, checkbox, color and icon.
 # Please visit: https://docs.maglev.dev/concepts/setting for more explanation.
 settings:
-- label: "Catch phrase"
-  id: catch_phrase
+- label: "caption"
+  id: caption
   type: text
-  html: true
-  line_break: true
-  nb_rows: 3
-  default: "Solutions e-learning pour accompagner votre développement professionnel"
-
-- label: "Logo"
-  id: logo
-  type: image
-  default: null
+  default: "© 2020 Your Company, Inc. All rights reserved."
+# dark_mode
+- label: "Dark mode"
+  id: dark_mode
+  type: checkbox
+  advanced: true
+  default: false
 
 # Definition of the blocks.
 # You can define as many types of blocks as you want.
-blocks: []
+blocks:
+- name: "Simple links"
+  type: link
+  settings:
+  limit: 1
+  settings:
+  - label: "Link"
+    id: link
+    type: link
+    with_text: true
+    default: "#"
+- name: "Social media links"
+  type: link
+  settings:
+  limit: 1
+  settings:
+  - label: "logo"
+    id: logo
+    type: image
+    default: "https://tailwindui.com/img/logos/tuple-logo-indigo-500.svg"
+  - label: "Link"
+    id: link
+    type: link
+    default: "#"
+    
 
 # By default, in the editor UI, blocks will be listed below the "Content" title.
 # The title can be changed with the following property:

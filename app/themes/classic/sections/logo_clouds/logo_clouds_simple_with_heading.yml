@@ -28,20 +28,23 @@ settings:
 - label: "Dark mode"
   id: dark_mode
   type: checkbox
-  default: false
+  advanced: true
+  default: false 
 
 blocks:
-- name: "Logo cloud"
-  type: logo_cloud
+- name: "Logo"
+  type: logo
   settings:
   - label: "Logo"
     id: logo
     type: image
-    default: "https://maglev.s3.amazonaws.com/uploads/section/logo_clouds/logo_clouds_simple_with_heading/logo_clouds_simple_with_heading_logo_1_1.png"
+    default: https://tailwindui.com/img/logos/158x48/transistor-logo-gray-900.svg
   - label: "Link"
     id: link
     type: link
     default: "#"
+
+blocks_label: "Logo"
 
 
 # Definition of the blocks.

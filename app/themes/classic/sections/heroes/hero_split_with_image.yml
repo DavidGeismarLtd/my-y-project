@@ -1,8 +1,8 @@
 # Name of the section displayed in the editor UI
-name: "Split with pattern"
+name: "Hero / Split with image"
 
 # Category of the section in the editor UI (headers, features, testimonials, ...etc)
-category: contacts
+category: heroes
 
 # A section might have the same content all over the site, like a menu or a footer for instance.
 # To enable this behavior, uncomment the following statement
@@ -21,6 +21,29 @@ category: contacts
 # A setting type can be one of the following values: text, image, link, collection_item, checkbox, color and icon.
 # Please visit: https://docs.maglev.dev/concepts/setting for more explanation.
 settings:
+- label: "Sign in"
+  id: sign_in
+  type: checkbox
+  advanced: true
+  default: false
+
+- label: "Show primary cta"
+  id: show_primary_cta
+  type: checkbox
+  advanced: true
+  default: true
+
+- label: "Show secondary cta"
+  id: show_secondary_cta
+  type: checkbox
+  advanced: true
+  default: true
+
+- label: "logo"
+  id: logo
+  type: image
+  default: https://tailwindui.com/img/logos/mark.svg?color=indigo&shade=600
+
 - label: "image"
   id: image
   type: image
@@ -38,8 +61,8 @@ settings:
   nb_rows: 3
   default: "Anim aute id magna aliqua ad ad non deserunt sunt. Qui irure qui lorem cupidatat commodo. Elit sunt amet fugiat veniam occaecat fugiat aliqua."
 
-- label: "cta_1"
-  id: cta_1
+- label: "primary_cta"
+  id: primary_cta
   type: link
   type: link
   with_text: true
@@ -47,7 +70,7 @@ settings:
     text: "Get Started"
     href: "#"
 
-- label: "cta_2"
+- label: "secondary_cta"
   id: cta_2
   type: link
   with_text: true
@@ -59,7 +82,18 @@ settings:
 # You can define as many types of blocks as you want.
 # Definition of the blocks.
 # You can define as many types of blocks as you want.
-
+blocks:
+- name: "Header link"
+  type: header_link
+  settings:
+  - label: "Link"
+    id: link
+    type: link
+    with_text: true
+    default:
+      text: "Link"
+      href: "#"
+blocks_label: Feature
 
 # In order to get a section with "meaning" content for the editors, 
 # you can set the default content of a new instance of this section.

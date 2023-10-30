@@ -32,6 +32,18 @@ settings:
   advanced: true
   default: false
 
+- label: "Sign in"
+  id: sign_in
+  type: checkbox
+  advanced: true
+  default: false
+  
+- label: "Sign up"
+  id: sign_up
+  type: checkbox
+  advanced: true
+  default: false
+
 # Definition of the blocks.
 # You can define as many types of blocks as you want.
 blocks: 

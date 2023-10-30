@@ -170,6 +170,7 @@ class ProductDashboard < Administrate::BaseDashboard
     ),
     meta_description: Field::Mobility::Text,
     headline: Field::Mobility::String,
+    payment_link: Field::String,
     description: TrixTranslatableField.with_options(searchable: false),
     prerequisites: TrixTranslatableField.with_options(searchable: false),
     short_description: Field::Mobility::String,
@@ -269,6 +270,7 @@ class ProductDashboard < Administrate::BaseDashboard
     publication_status
     ranking_percentage
     duration_in_minutes
+    payment_link
   ].freeze
 
   # FORM_ATTRIBUTES
