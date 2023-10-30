@@ -24,6 +24,7 @@
 #  rise_up_public_api_key_ciphertext          :text
 #  rise_up_sso_secret_ciphertext              :text
 #  send_customer_confirmation_email           :boolean          default(TRUE)
+#  show_enterprise_banner                     :boolean          default(FALSE)
 #  show_filters_on_homepage                   :boolean          default(FALSE)
 #  stripe_account                             :jsonb            not null
 #  stripe_account_link                        :jsonb

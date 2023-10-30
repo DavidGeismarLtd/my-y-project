@@ -41,6 +41,9 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     rise_up_partner_id: Field::String.with_options(
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_rise_up? }
     ),
+    show_enterprise_banner: Field::Boolean.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.has_enterprise_features }
+    ),
     default_currency_code: Field::String,
     default_language_code: Field::String,
     present_alternate_currencies_codes: Field::String,
