@@ -69,7 +69,7 @@ class Registration < ApplicationRecord
   validates :lms_id, uniqueness: { scope: :account_id }, allow_blank: true
   # validate :only_one_granted_user_learning_item
   # scopes
-  scope :with_subcriptions, -> { where.not(stripe_subscription_id: nil) }
+  scope :with_subcriptions, -> { where.not(subscription_id: nil) }
 
   # def only_one_granted_user_learning_item
   #   candidate_id = self.class.find_by(user_id:, learning_item_id:, learning_item_type:, access_status: 'granted')&.id

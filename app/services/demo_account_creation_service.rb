@@ -96,6 +96,7 @@ class DemoAccountCreationService < AccountCreationService
       rise_up_base_url: ENV.fetch('DEMO_RISE_UP_LMS_BASE_URL', nil),
       rise_up_private_api_key: ENV.fetch('DEMO_RISE_UP_PRIVATE_API_KEY', nil),
       rise_up_public_api_key: ENV.fetch('DEMO_RISE_UP_PUBLIC_API_KEY', nil),
+      stripe_invoicing: true,
       stripe_account: { id: stripe_account_id },
       show_filters_on_homepage: true,
       activate_authors_module: true,
