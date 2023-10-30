@@ -1338,6 +1338,7 @@ fr:
           sign_up_not_enabled: Les inscriptions ne sont pas autorisées pour le moment
         new:
           title_checkout_started_html:
+            tiered_with_subscription: 'Pour finaliser votre achat, veuillez <strong>Créer un compte</strong>'
             subscription: 'Pour finaliser votre achat, veuillez <strong>Créer un compte</strong>'
             default: 'Pour finaliser votre achat, veuillez <strong>Créer un compte</strong>'
             payment: 'Pour finaliser votre achat, veuillez <strong>Créer un compte</strong>'

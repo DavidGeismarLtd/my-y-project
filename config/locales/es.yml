@@ -1085,6 +1085,7 @@ es:
             individual_learner: Compte individuel (pour vous formez vous-même)
             team: Compte collectif (pour former votre équipe)
           title_checkout_started_html:
+            tiered_with_subscription: Para completar su compra, <strong>Cree una cuenta</strong>
             subscription: Para completar su compra, <strong>Cree una cuenta</strong>
             default: Para completar su compra, <strong>Cree una cuenta</strong>
             payment: Para completar su compra, <strong>Cree una cuenta</strong>

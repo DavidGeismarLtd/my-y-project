@@ -1158,6 +1158,7 @@ en:
             individual_learner: Individual account (for you train yourself)
             team: Collective account (to train your team)
           title_checkout_started_html:
+            tiered_with_subscription: To complete your subscription, please <strong>Create an account</strong>
             subscription: To complete your subscription, please <strong>Create an account</strong>
             default: To complete your purchase, please <strong>Create an account</strong>
             free: To complete your registration, please <strong>Create an account</strong>
