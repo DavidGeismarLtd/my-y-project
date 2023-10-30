@@ -41,6 +41,11 @@
   background: var(--btn-primary-background-color);
 }
 
+.hover\:ring-bg-primary:hover {
+  border-width: 2px;
+  border-color: var(--btn-primary-background-color);
+}
+
 .hover\:text-color-primary:hover {
   color: var(--btn-primary-text-color);
 }
@@ -69,6 +74,24 @@
 
 .bg-primary-as-text {
   color: var(--btn-primary-background-color);
+}
+
+.ring-bg-primary {
+  --tw-ring-opacity: 1;
+  --tw-ring-color: var(--btn-primary-background-color);
+}
+
+.outline-bg-primary {
+  outline-color: var(--btn-primary-background-color);
+}
+
+.focus-visible\:outline-bg-primary:focus-visible {
+  outline-color: #4f46e5;
+}
+
+.focus\:ring-bg-primary:hover {
+  --tw-ring-opacity: 1;
+  --tw-ring-color: var(--btn-primary-background-color);
 }
 
 .text-color-primary {

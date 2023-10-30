@@ -40,7 +40,7 @@ Maglev.configure do |config|
   # config.is_authenticated = :editor_allowed? # name of any protected method from your Rails application controller
   # config.is_authenticated = ->(site) { current_user&.role == 'editor' }
 
-  config.is_authenticated = ->(site) { current_account.present? }
+  config.is_authenticated = ->(site) { current_user&.admin? && current_user.account_id == current_account.id }
 
   # Admin UI authentication (https://docs.maglev.dev/guides/setup-authentication)
   config.admin_username = Rails.env.production? ? ENV.fetch('MAGLEV_ADMIN_USERNAME') : nil

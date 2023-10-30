@@ -19,9 +19,9 @@
         <% end %>
       </div>
     <% end %>
-    <%= link_to I18n.t('menu.contact_us'), main_app.contact_path, class: 'hidden lg:text-sm xl:text-base lg:block ml-4 rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary' %>
-    <%= link_to  I18n.t('menu.categories'), main_app.categories_path, class: 'hidden lg:text-sm xl:text-base lg:block ml-4 rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary' if categories.present? %>
-    <%= link_to  I18n.t('menu.authors'), main_app.authors_path, class: 'hidden lg:text-sm xl:text-base lg:block ml-4 rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary' if maglev_section.settings.display_authors.true? %>
+    <% maglev_section.blocks.each do |maglev_block| %>
+      <%= maglev_block.setting_tag :link, class: 'hidden lg:text-sm xl:text-base lg:block ml-4 rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary' %>
+    <% end %>
   </div>
   <% if maglev_section.settings.display_search.true? %>
     <div class='xl:hidden' data-controller='reveal'  data-reveal-hidden-class='hidden'>
@@ -105,7 +105,7 @@
             class: ' lg:text-sm xl:text-base rounded-lg inline-flex items-center py-2 px-5 hover:text-color-primary hover:bg-primary ml-4'
           ) %>
       <% end %>
-      <% if current_tenant.should_display_cart? %>
+      <% if current_tenant.should_display_cart? && maglev_section.settings.with_cart.true? %>
         <%= link_to main_app.cart_path, class: 'ml-4' do %>
           <div class='cart relative'>
             <%= count_cart_items_tag %>

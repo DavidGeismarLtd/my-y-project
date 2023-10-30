@@ -189,6 +189,13 @@ class Product < ApplicationRecord
     end
   end
 
+  def payment_link
+    # access routes from models
+    Rails.application.routes.url_helpers.direct_checkouts_path(
+      checkout: { product_id: id, learning_item_global_id: }
+    )
+  end
+
   def subscription_pricing?
     acquisition_mode_subscription? || acquisition_mode_tiered_with_subscription?
   end
