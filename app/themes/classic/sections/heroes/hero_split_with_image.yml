@@ -71,7 +71,7 @@ settings:
     href: "#"
 
 - label: "secondary_cta"
-  id: cta_2
+  id: secondary_cta
   type: link
   with_text: true
   default:
