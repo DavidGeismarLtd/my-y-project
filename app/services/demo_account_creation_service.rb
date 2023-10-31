@@ -107,7 +107,7 @@ class DemoAccountCreationService < AccountCreationService
       enable_search: true
     )
     AccountsCurrency.create(
-      currency: Currency.find_by(code: 'EUR'),
+      currency: Currency.find_by(code: default_currency_code),
       account: @account,
       default: true
     )
