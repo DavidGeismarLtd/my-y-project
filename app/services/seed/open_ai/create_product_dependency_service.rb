@@ -41,60 +41,118 @@ module Seed
 
       def fetch_data_from_openai(retry_count = 0)
         response = fetch_data_for_dependency
-        base_data = base_dependency_data
-        results = response.dig('choices', 0, 'message', 'function_call', 'arguments')
-        data_from_open_ai = if response['error'] || response.nil?
-                              base_data
-                            elsif results
-                              JSON.parse(results)[dependency.to_s.pluralize]
-                            elsif retry_count < MAX_RETRIES
-                              # Check the retry count before making a recursive call
-                              fetch_data_from_openai(dependency, retry_count + 1)
-                            else
-                              Rails.logger.info('-----------------------------------------------------------------------')
-                              Rails.logger.info("Maximum retries reached for #{dependency}")
-                              Rails.logger.info('-----------------------------------------------------------------------')
-                              base_data # Return base_data if maximum retries reached
-                            end
-        data_from_open_ai.each_with_index do |data, index|
-          if data.nil?
-            Rails.logger.info('-----------------------------------------------------------------------')
-            Rails.logger.info("Data is nil for #{dependency}")
-            # send sentry base_data and response if response
-            Sentry.capture_message("Data is nil for #{dependency}") do |scope|
-              scope.set_extras(open_ai_response: response, base_data:)
-              # You can also set user, tags, level, and other attributes
-            end
-          end
-          data.symbolize_keys!
-          if base_data[index]
-            base_instance_data = base_data[index].symbolize_keys!
-            full_data = base_instance_data.merge!(data)
-            "Seed::Create#{dependency.to_s.classify}Service".constantize.call(
-              data: full_data,
-              openai: false,
-              shutterstock: true,
-              context:,
-              industry:,
-              account_id: account.id,
-              language_codes:
-            )
-          else
-            Rails.logger.info('-----------------------------------------------------------------------')
-            Rails.logger.info("Base data is nil for #{dependency} at index : #{index}")
-            Sentry.capture_message("Base data is nil for #{dependency} at index : #{index}")
-          end
-        end
+        process_openai_data(response, retry_count)
       rescue JSON::ParserError => e
+        handle_json_parser_error(e, response)
+      end
+
+      def process_openai_data(response, retry_count)
+        results = extract_results(response, retry_count)
+        results.each_with_index do |data, index|
+          process_individual_result(data, index, response)
+        end
+      end
+
+      def extract_results(response, retry_count)
+        if response['error'] || response.nil?
+          base_dependency_data
+        elsif (results = response.dig('choices', 0, 'message', 'function_call', 'arguments'))
+          JSON.parse(results)[dependency.to_s.pluralize]
+        elsif retry_count < MAX_RETRIES
+          log_retry_message(retry_count)
+          fetch_data_from_openai(retry_count + 1)
+        else
+          log_max_retries_message
+          base_dependency_data
+        end
+      end
+
+      def process_individual_result(data, index, response)
+        if data.nil?
+          handle_nil_data(response)
+        else
+          process_and_execute_service(data, index, response)
+        end
+      end
+
+      def process_and_execute_service(data, index, _response)
+        data.symbolize_keys!
+        base_data = base_dependency_data[index]&.symbolize_keys
+
+        if base_data
+          execute_service(data.merge!(base_data))
+        else
+          handle_nil_base_data(index)
+        end
+      end
+
+      def execute_service(data)
+        "Seed::Create#{dependency.to_s.classify}Service".constantize.call(
+          data:,
+          openai: false,
+          shutterstock: true,
+          context:,
+          industry:,
+          account_id: account.id,
+          language_codes:
+        )
+      end
+
+      def handle_nil_data(response)
+        log_message("Data is nil for #{dependency}")
+        Sentry.capture_message("Data is nil for #{dependency}") do |scope|
+          scope.set_extras(open_ai_response: response, base_data:)
+        end
+      end
+
+      def handle_nil_base_data(index)
+        log_message("Base data is nil for #{dependency} at index : #{index}")
+        Sentry.capture_message("Base data is nil for #{dependency} at index : #{index}")
+      end
+
+      def log_retry_message(retry_count)
+        log_message("Retrying #{retry_count}/#{MAX_RETRIES} for #{dependency}")
+      end
+
+      def log_max_retries_message
+        log_message("Maximum retries reached for #{dependency}")
+      end
+
+      def log_message(message)
+        Rails.logger.info('-----------------------------------------------------------------------')
+        Rails.logger.info(message)
+      end
+
+      def handle_json_parser_error(e, response)
         Rails.logger.info('-----------------------------------------------------------------------')
         Rails.logger.info("JSON::ParserError for #{dependency}")
         # log response
         Rails.logger.info(response)
         # send error with response to sentry
-        Sentry.capture_exception(exception, extra: { response: })
+        Sentry.capture_exception(e, extra: { response: })
       end
 
       def fetch_data_for_dependency
+        execute_with_retries { request_openai_data }
+      end
+
+      def execute_with_retries
+        retries = 0
+        begin
+          yield
+        rescue Faraday::TimeoutError => e
+          retries += 1
+          retry if retries <= MAX_RETRIES
+          handle_timeout_error(e)
+        end
+      end
+
+      def handle_timeout_error(error)
+        Rails.logger.error("Timeout Error: Maximum retries reached. Error: #{error.message}")
+        raise error
+      end
+
+      def request_openai_data
         openai_client.chat(
           parameters: {
             model: 'gpt-4', # Update the model name to the latest available
