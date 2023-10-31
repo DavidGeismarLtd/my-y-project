@@ -1,0 +1,27 @@
+# == Schema Information
+#
+# Table name: quotes
+#
+#  id              :bigint           not null, primary key
+#  company_name    :string
+#  email           :string
+#  first_name      :string
+#  last_name       :string
+#  phone_number    :string
+#  created_at      :datetime         not null
+#  updated_at      :datetime         not null
+#  account_id      :bigint           not null
+#  stripe_quote_id :string
+#
+# Indexes
+#
+#  index_quotes_on_account_id  (account_id)
+#
+# Foreign Keys
+#
+#  fk_rails_...  (account_id => accounts.id)
+#
+FactoryBot.define do
+  factory :quote do
+  end
+end

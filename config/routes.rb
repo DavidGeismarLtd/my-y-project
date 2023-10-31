@@ -70,7 +70,9 @@ Rails.application.routes.draw do
   STATIC_PAGES_PATHS = %w[select-account thank-you contact terms maintenance privacy-policy]
 
   scope "(:locale)", locale: /#{Language::SUPPORTED.join('|')}/, defaults: { maglev_layout: true } do
-  resources :forced_revocation_links, only: %i[edit update]
+    resources :quotes, only: [:create, :new]
+
+    resources :forced_revocation_links, only: %i[edit update]
 
     # static pages
     STATIC_PAGES_PATHS.each do |static_page_path|
