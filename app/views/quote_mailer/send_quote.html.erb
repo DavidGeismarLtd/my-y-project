@@ -1,0 +1,12 @@
+<%# generate a button_to accept_quote %>
+<%= button_to(
+    "Accept Quote", 
+    accept_quote_url(
+      @quote,
+      host: @account.domain,
+      subdomain: @account.subdomain,
+      port: Rails.env.development? ? 3000 : nil
+    ), 
+    method: :post, 
+    class: "cursor-pointer rounded-md bg-primary px-3 py-2 text-sm font-semibold text-white shadow-sm focus:outline focus:ring-2 focus:ring-inset focus:ring-bg-primary"
+  )%>

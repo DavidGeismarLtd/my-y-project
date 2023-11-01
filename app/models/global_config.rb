@@ -62,6 +62,8 @@ class GlobalConfig < ApplicationRecord
   has_encrypted :rise_up_public_api_key
   has_encrypted :rise_up_private_api_key
   has_encrypted :rise_up_sso_secret
+  has_encrypted :test_stripe_account_api_key
+  has_encrypted :live_stripe_account_api_key
   # assets
   has_one_attached :favicon, dependent: :detach
   # validations

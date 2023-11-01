@@ -8,6 +8,8 @@
 #  first_name      :string
 #  last_name       :string
 #  phone_number    :string
+#  status          :string
+#  stripe_data     :jsonb
 #  created_at      :datetime         not null
 #  updated_at      :datetime         not null
 #  account_id      :bigint           not null
@@ -31,6 +33,10 @@ class Quote < ApplicationRecord
   validates :phone_number, presence: true
   validates :company_name, presence: true
 
+  enum status: { draft: 'draft', open: 'open', sent: 'sent', accepted: 'accepted', declined: 'declined' }
+
+  # attach pdf
+  has_one_attached :pdf
   def full_name
     "#{first_name} #{last_name}"
   end

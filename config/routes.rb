@@ -69,6 +69,9 @@ Rails.application.routes.draw do
 
   STATIC_PAGES_PATHS = %w[select-account thank-you contact terms maintenance privacy-policy]
 
+  # generate accept_quote route with quote_id as a post
+  post '/accept-quote/:id', to: 'quotes#accept_quote', as: :accept_quote
+
   scope "(:locale)", locale: /#{Language::SUPPORTED.join('|')}/, defaults: { maglev_layout: true } do
     resources :quotes, only: [:create, :new]
 

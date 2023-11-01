@@ -44,6 +44,8 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     show_enterprise_banner: Field::Boolean.with_options(
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.has_enterprise_features }
     ),
+    test_stripe_account_api_key: Field::Password,
+    live_stripe_account_api_key: Field::Password,
     default_currency_code: Field::String,
     default_language_code: Field::String,
     present_alternate_currencies_codes: Field::String,
@@ -122,6 +124,8 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
+    test_stripe_account_api_key
+    live_stripe_account_api_key
     moodle_api_key
     moodle_lms_base_url
     three_sixty_learning_api_key

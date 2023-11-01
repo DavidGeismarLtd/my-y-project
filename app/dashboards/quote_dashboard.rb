@@ -18,7 +18,8 @@ class QuoteDashboard < Administrate::BaseDashboard
     phone_number: Field::String,
     stripe_quote_id: Field::String,
     created_at: Field::DateTime,
-    updated_at: Field::DateTime
+    updated_at: Field::DateTime,
+    pdf: Field::ActiveStorage
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -47,6 +48,7 @@ class QuoteDashboard < Administrate::BaseDashboard
     stripe_quote_id
     created_at
     updated_at
+    pdf
   ].freeze
 
   # FORM_ATTRIBUTES

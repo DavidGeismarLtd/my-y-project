@@ -1,0 +1,15 @@
+class QuoteMailer < ApplicationMailer
+  def send_quote
+    @quote = params[:quote]
+    @account = @quote.account
+    attachments[@quote.pdf.blob.filename.to_s] =
+      { mime_type: @quote.pdf.blob.content_type, content: @quote.pdf.blob.download }
+    mail(
+      from: @account.account_mailer_from,
+      to: @quote.email,
+      subject: I18n.t(
+        'mailers.quote_mailer.send_quote.subject'
+      )
+    )
+  end
+end

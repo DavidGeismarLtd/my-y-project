@@ -3,18 +3,60 @@ module Stripe
     include StripeSupport
     def initialize(quote:)
       @quote = quote
+      @account = @quote.account
       super()
     end
 
     def call
-      @quote.update!(stripe_quote_id: stripe_quote.id)
+      stripe_quote = create_stripe_quote
+      @quote.update!(stripe_quote_id: stripe_quote.id, stripe_data: stripe_quote.to_json, status: stripe_quote.status)
+      stripe_quote = finalize_stripe_quote(stripe_quote)
+      @quote.update!(stripe_quote_id: stripe_quote.id, stripe_data: stripe_quote.to_json, status: stripe_quote.status)
+      attach_pdf_to_quote
+      send_quote_to_customer
+    end
+
+    def stripe_account_api_key
+      @stripe_api_key ||= if @quote.account.demo?
+                            @account.global_config.test_stripe_account_api_key
+                          else
+                            @account.global_config.live_stripe_account_api_key
+                          end
+    end
+
+    def attach_pdf_to_quote
+      tempfile = Tempfile.new(['stripe_quote', '.pdf'])
+      tempfile.binmode
+      stripe_quote = Stripe::Quote.retrieve(
+        @quote.stripe_quote_id,
+        { api_key: stripe_account_api_key }
+      )
+      stripe_quote.pdf do |chunk|
+        tempfile.write(chunk)
+      end
+      tempfile.rewind
+      @quote.pdf.attach(io: tempfile, filename: 'quote.pdf', content_type: 'application/pdf')
+      tempfile.close
+      tempfile.unlink
     end
 
     private
 
-    def stripe_quote
+    def send_quote_to_customer
+      QuoteMailer.with(quote: @quote).send_quote.deliver_now
+    end
+
+    def create_stripe_quote
       Stripe::Quote.create(
         stripe_quote_params,
+        stripe_headers(account: @quote.account, requested_mode: stripe_mode)
+      )
+    end
+
+    def finalize_stripe_quote(stripe_quote)
+      Stripe::Quote.finalize_quote(
+        stripe_quote.id,
+        {},
         stripe_headers(account: @quote.account, requested_mode: stripe_mode)
       )
     end
@@ -29,6 +71,7 @@ module Stripe
     def line_items
       @quote.line_items.map do |line_item|
         product = ::Product.find(line_item.product_id)
+        binding.pry
         build_line_item(product, line_item.quantity)
       end
     end
