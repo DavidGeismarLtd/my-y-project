@@ -9,9 +9,9 @@ module Stripe
 
     def call
       stripe_quote = create_stripe_quote
-      @quote.update!(stripe_quote_id: stripe_quote.id, stripe_data: stripe_quote.to_json, status: stripe_quote.status)
+      @quote.update!(stripe_quote_id: stripe_quote.id, stripe_data: stripe_quote, status: stripe_quote.status)
       stripe_quote = finalize_stripe_quote(stripe_quote)
-      @quote.update!(stripe_quote_id: stripe_quote.id, stripe_data: stripe_quote.to_json, status: stripe_quote.status)
+      @quote.update!(stripe_quote_id: stripe_quote.id, stripe_data: stripe_quote, status: stripe_quote.status)
       attach_pdf_to_quote
       send_quote_to_customer
     end
@@ -71,7 +71,6 @@ module Stripe
     def line_items
       @quote.line_items.map do |line_item|
         product = ::Product.find(line_item.product_id)
-        binding.pry
         build_line_item(product, line_item.quantity)
       end
     end
@@ -116,10 +115,8 @@ module Stripe
     end
 
     def find_or_create_stripe_customer
-      Stripe::FindOrCreateCustomerFromEmailService.call(
-        user_email: @quote.email,
-        user_full_name: @quote.full_name,
-        account: @quote.account,
+      Stripe::FindOrCreateCustomerFromQuoteService.call(
+        quote: @quote,
         stripe_mode:
       )
     end

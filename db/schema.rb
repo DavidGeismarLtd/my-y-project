@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_11_01_083301) do
+ActiveRecord::Schema[7.0].define(version: 2023_11_01_155424) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -385,7 +385,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_01_083301) do
     t.integer "total_with_tax_cents"
     t.string "currency"
     t.bigint "user_id", null: false
-    t.bigint "payment_transaction_id", null: false
+    t.bigint "payment_transaction_id"
     t.bigint "account_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -394,8 +394,12 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_01_083301) do
     t.integer "total_discount_cents"
     t.integer "total_with_tax_and_discount_cents", default: 0, null: false
     t.string "total_with_tax_and_discount_currency", default: "EUR", null: false
+    t.jsonb "stripe_data", default: {}
+    t.bigint "quote_id"
+    t.string "stripe_invoice_id"
     t.index ["account_id"], name: "index_invoices_on_account_id"
     t.index ["payment_transaction_id"], name: "index_invoices_on_payment_transaction_id", unique: true
+    t.index ["quote_id"], name: "index_invoices_on_quote_id"
     t.index ["user_id"], name: "index_invoices_on_user_id"
   end
 
@@ -772,7 +776,16 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_01_083301) do
     t.datetime "updated_at", null: false
     t.jsonb "stripe_data", default: {}
     t.string "status"
+    t.bigint "user_id"
+    t.string "city"
+    t.string "country"
+    t.string "line_1"
+    t.string "line_2"
+    t.string "phone"
+    t.string "postal_code"
+    t.string "tax_number"
     t.index ["account_id"], name: "index_quotes_on_account_id"
+    t.index ["user_id"], name: "index_quotes_on_user_id"
   end
 
   create_table "recommendable_products_recommended_products", force: :cascade do |t|
@@ -1346,6 +1359,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_01_083301) do
   add_foreign_key "invoice_items", "products"
   add_foreign_key "invoices", "accounts"
   add_foreign_key "invoices", "payment_transactions"
+  add_foreign_key "invoices", "quotes"
   add_foreign_key "invoices", "users"
   add_foreign_key "languages_products", "languages"
   add_foreign_key "languages_products", "products"
@@ -1376,6 +1390,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_01_083301) do
   add_foreign_key "products_testimonials", "products"
   add_foreign_key "products_testimonials", "testimonials"
   add_foreign_key "quotes", "accounts"
+  add_foreign_key "quotes", "users"
   add_foreign_key "refunds", "accounts"
   add_foreign_key "refunds", "payment_transactions"
   add_foreign_key "refunds", "products"

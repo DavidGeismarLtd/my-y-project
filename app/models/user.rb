@@ -69,6 +69,7 @@ class User < ApplicationRecord
   has_many :registrations, dependent: :destroy
   has_many :import_jobs, dependent: :destroy
   has_many :tickets, dependent: :destroy
+  has_many :quotes, dependent: :destroy
 
   # scopes
   scope :with_registration_to_learning_item, lambda { |learning_item|

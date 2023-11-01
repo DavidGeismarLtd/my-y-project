@@ -14,6 +14,7 @@
 #  email_recipient                            :string
 #  enable_search                              :boolean          default(FALSE)
 #  enable_sign_ups                            :boolean          default(TRUE)
+#  live_stripe_account_api_key_ciphertext     :text
 #  maintenance_mode                           :boolean          default(FALSE)
 #  moodle_api_key_ciphertext                  :text
 #  moodle_lms_base_url                        :string
@@ -32,6 +33,7 @@
 #  subscription_grace_period_in_days          :integer          default(0)
 #  support_email                              :string
 #  support_phone_number                       :string
+#  test_stripe_account_api_key_ciphertext     :text
 #  three_sixty_learning_api_key_ciphertext    :text
 #  three_sixty_learning_base_url              :string
 #  three_sixty_learning_company_id_ciphertext :text

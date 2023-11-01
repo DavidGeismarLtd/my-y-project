@@ -1,18 +1,14 @@
 module Stripe
   # retrieving or creating stripe customers whichever mode TEST or live
-  class FindOrCreateCustomerFromEmailService < ApplicationService
+  class FindOrCreateCustomerFromQuoteService < ApplicationService
     include StripeSupport
     attr_accessor(
-      :user_email,
-      :user_full_name,
-      :account,
+      :quote,
       :stripe_mode
     )
 
-    def initialize(user_email:, user_full_name:, account:, stripe_mode:)
-      self.user_email = user_email
-      self.user_full_name = user_full_name
-      self.account = account
+    def initialize(quote:, stripe_mode:)
+      self.quote = quote
       self.stripe_mode = stripe_mode
       super()
     end
@@ -42,15 +38,31 @@ module Stripe
     end
 
     def retrieve_stripe_customer
-      Stripe::Customer.list({ limit: 1, email: user_email },
-                            stripe_headers(account:, requested_mode: stripe_mode))&.data&.first
+      Stripe::Customer.list({ limit: 1, email: @quote.email },
+                            stripe_headers(account: @quote.account, requested_mode: stripe_mode))&.data&.first
     end
 
     def stripe_customer_params
       {
-        email: user_email,
-        name: user_full_name
+        email: quote.email,
+        name: quote.customer_full_name,
+        phone: quote.phone,
+        address: {
+          city: quote.city,
+          country: quote.country,
+          line1: quote.line_1,
+          line2: quote.line_2,
+          postal_code: quote.postal_code
+        }
       }
+    end
+
+    def customer_name
+      if quote.company_name.present?
+        quote.company_name
+      else
+        quote.customer_full_name
+      end
     end
   end
 end

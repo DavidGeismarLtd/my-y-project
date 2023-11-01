@@ -1,33 +1,93 @@
 class QuotesController < ApplicationController
   skip_before_action :verify_authenticity_token, only: :accept_quote
   include StripeSupport
-  skip_before_action :authenticate_user!
+  skip_before_action :authenticate_user!, only: :accept_quote
   def new
     @quote = Quote.new
   end
 
-  def accept_quote
-    @quote = Quote.find(params[:id])
-    binding.pry
-    stripe_quote = Stripe::Quote.accept(
-      @quote.stripe_quote_id,
-      {},
-      stripe_headers(account: @quote.account, requested_mode: 'test')
-    )
-    @quote.update(stripe_data: stripe_quote.to_json, status: :accepted)
-    flash[:success] = 'Quote accepted successfully'
-    redirect_to root_path
-  end
-
   def create
     @quote = Quote.new(quote_params)
-    if @quote.save
+    @quote.user = current_user
+    if @quote.save!
       Stripe::CreateQuoteService.call(quote: @quote)
       flash[:success] = 'Quote created successfully'
       redirect_to root_path
     else
       render :new
     end
+  end
+
+  def accept_quote
+    @quote = Quote.find(params[:id])
+    @account = @quote.account
+    stripe_quote = Stripe::Quote.accept(
+      @quote.stripe_quote_id,
+      {},
+      stripe_headers(account: @quote.account, requested_mode: 'test')
+    )
+    @quote.update(stripe_data: stripe_quote, status: :accepted)
+    binding.pry
+    stripe_invoice = Stripe::Invoice.update(
+      stripe_quote.invoice,
+      { auto_advance: true, collection_method: 'send_invoice', metadata: build_metadata(@quote), days_until_due: 30 },
+      stripe_headers(account: @quote.account, requested_mode: 'test')
+    )
+    binding.pry
+    Invoice.create!(
+      user_id: @quote.user_id,
+      stripe_data: stripe_invoice,
+      stripe_invoice_id: stripe_invoice.id,
+      quote_id: @quote.id,
+      status: stripe_invoice.status,
+      account_id: @quote.account_id,
+      currency: stripe_invoice.currency,
+      to_email: stripe_invoice.customer_email,
+      total_with_tax_cents: stripe_invoice.total,
+      total_without_tax_cents: stripe_invoice.total_excluding_tax,
+      total_tax_cents: stripe_invoice.tax || 0,
+      total_discount_cents: stripe_invoice.discount || 0,
+      total_with_tax_and_discount_cents: stripe_invoice.total,
+      from_company_name: @account.billing_detail.company_name,
+      from_company_number: @account.billing_detail.company_number,
+      from_line_1: @account.billing_detail.line_1_address,
+      from_line_2: @account.billing_detail.line_2_address,
+      from_city: @account.billing_detail.city,
+      from_postal_code: @account.billing_detail.postal_code,
+      from_country: @account.billing_detail.country,
+      from_email: @account.billing_detail.email,
+      from_tax_number: @account.billing_detail.tax_number,
+      to_city: @quote.city,
+      to_country: @quote.country,
+      to_email: @quote.email,
+      to_full_name: @quote.customer_full_name,
+      to_line_1: @quote.line_1,
+      to_line_2: @quote.line_2,
+      to_phone: @quote.phone_number,
+      to_postal_code: @quote.postal_code,
+      to_tax_number: @quote.tax_number
+    )
+    binding.pry
+    stripe_invoice = Stripe::Invoice.finalize_invoice(
+      stripe_invoice.id,
+      {},
+      stripe_headers(account: @quote.account, requested_mode: 'test')
+    )
+
+    invoice.update(stripe_data: stripe_invoice, status: stripe_invoice.status)
+    binding.pry
+    flash[:success] = 'Quote accepted successfully'
+    redirect_to root_path
+  end
+
+  def total_excluding_tax_from_stripe(stripe_invoice)
+    stripe_invoice.lines.data.map(&:amount_excluding_tax).reduce(:+)
+  end
+
+  def build_metadata(_quote)
+    {}
+    # for each line_items add product_id
+    # to perform all the automatic actions
   end
 
   def quote_params
@@ -39,6 +99,12 @@ class QuotesController < ApplicationController
         :first_name,
         :last_name,
         :company_name,
+        :tax_number,
+        :line_1,
+        :line_2,
+        :city,
+        :postal_code,
+        :country,
         line_items_attributes: %i[id _destroy product_id quantity]
       )
   end
