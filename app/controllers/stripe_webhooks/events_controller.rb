@@ -75,6 +75,7 @@ module StripeWebhooks
           # we already open access with session_completed
           handle_subscription_created
         when INVOICE_PAID_EVENT_TYPE
+          binding.pry
           handle_paid_invoice
         when SUBSCRIPTION_UPDATED_EVENT_TYPE
           handle_subscription_updated
@@ -126,6 +127,9 @@ module StripeWebhooks
     # end
 
     def handle_paid_invoice
+      binding.pry
+      # update invoice status
+      handle_pay_by_quote if payload_object[:billing_reason] == 'quote_accept'
       return unless payload_object[:subscription]
 
       subscription = Subscription.find_by(stripe_id: payload_object[:subscription])
@@ -138,6 +142,38 @@ module StripeWebhooks
 
       account.shop.update(payload_object[:amount_paid],
                           payload_object[:application_fee_amount])
+    end
+
+    def handle_pay_by_quote
+      invoice = Invoice.find_by(stripe_id: payload_object[:id])
+      raise "invoice not found for stripe_id #{payload_object[:id]}" unless invoice
+
+      stripe_event.update(invoice_id: invoice.id)
+      invoice.update(status: payload_object[:status])
+      user = User.find_by(stripe_customer_id: payload_object[:customer])
+      if user.organization_owner?
+        create_organization_credits!(invoice, user)
+      else
+        register_customer_to_learning_items(invoice, user)
+      end
+    end
+
+    def register_customer_to_learning_items(invoice, user)
+      IndividualLearners::CreateAndRegisterLearnerToLearningItemsService.call(
+        learner: user,
+        products_learning_items: payload_object[:metadata][:products],
+        locale: payload_object[:metadata][:user_locale],
+        invoice:
+      )
+    end
+
+    def create_organization_credits!(invoice, user)
+      Organizations::CreditsCreationService.call(
+        organization_owner: user,
+        products_learning_items: payload_object[:metadata][:products],
+        locale: payload_object[:metadata][:user_locale],
+        invoice:
+      )
     end
 
     # https://stripe.com/docs/billing/subscriptions/webhooks#state-changes

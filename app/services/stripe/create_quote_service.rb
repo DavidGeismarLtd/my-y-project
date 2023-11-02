@@ -49,7 +49,8 @@ module Stripe
     def create_stripe_quote
       Stripe::Quote.create(
         stripe_quote_params,
-        stripe_headers(account: @quote.account, requested_mode: stripe_mode)
+        { api_key: stripe_account_api_key }
+        # stripe_headers(account: @quote.account, requested_mode: stripe_mode)
       )
     end
 
@@ -57,7 +58,8 @@ module Stripe
       Stripe::Quote.finalize_quote(
         stripe_quote.id,
         {},
-        stripe_headers(account: @quote.account, requested_mode: stripe_mode)
+        { api_key: stripe_account_api_key }
+        # stripe_headers(account: @quote.account, requested_mode: stripe_mode)
       )
     end
 

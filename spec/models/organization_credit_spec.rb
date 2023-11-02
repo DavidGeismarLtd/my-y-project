@@ -15,6 +15,7 @@
 #  updated_at                           :datetime         not null
 #  account_id                           :bigint
 #  cancelation_event_id                 :bigint
+#  invoice_id                           :bigint
 #  organization_id                      :bigint
 #  payment_transaction_id               :bigint
 #  product_id                           :bigint
@@ -25,6 +26,7 @@
 #
 #  index_organization_credits_on_account_id              (account_id)
 #  index_organization_credits_on_cancelation_event_id    (cancelation_event_id)
+#  index_organization_credits_on_invoice_id              (invoice_id)
 #  index_organization_credits_on_organization_id         (organization_id)
 #  index_organization_credits_on_payment_transaction_id  (payment_transaction_id)
 #  index_organization_credits_on_product_id              (product_id)
@@ -34,6 +36,7 @@
 # Foreign Keys
 #
 #  fk_rails_...  (cancelation_event_id => stripe_events.id)
+#  fk_rails_...  (invoice_id => invoices.id)
 #  fk_rails_...  (payment_transaction_id => payment_transactions.id)
 #  fk_rails_...  (subscription_id => subscriptions.id)
 #

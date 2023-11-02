@@ -58,6 +58,9 @@ class Invoice < ApplicationRecord
   # associations
   has_one_attached :pdf_record, dependent: :detach
   has_many :invoice_items, dependent: :destroy
+  has_many :organization_credits, dependent: :nullify
+  has_many :registrations, dependent: :nullify
+  has_many :stripe_events, dependent: :destroy
   belongs_to :quote, optional: true
   belongs_to :user
   belongs_to :payment_transaction, optional: true

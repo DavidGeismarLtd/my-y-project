@@ -24,17 +24,18 @@ class QuotesController < ApplicationController
     stripe_quote = Stripe::Quote.accept(
       @quote.stripe_quote_id,
       {},
-      stripe_headers(account: @quote.account, requested_mode: 'test')
+      { api_key: stripe_account_api_key }
+      # stripe_headers(account: @quote.account, requested_mode: 'test')
     )
     @quote.update(stripe_data: stripe_quote, status: :accepted)
     binding.pry
     stripe_invoice = Stripe::Invoice.update(
       stripe_quote.invoice,
       { auto_advance: true, collection_method: 'send_invoice', metadata: build_metadata(@quote), days_until_due: 30 },
-      stripe_headers(account: @quote.account, requested_mode: 'test')
+      { api_key: stripe_account_api_key }
+      # stripe_headers(account: @quote.account, requested_mode: 'test')
     )
-    binding.pry
-    Invoice.create!(
+    @invoice = Invoice.new(
       user_id: @quote.user_id,
       stripe_data: stripe_invoice,
       stripe_invoice_id: stripe_invoice.id,
@@ -67,15 +68,14 @@ class QuotesController < ApplicationController
       to_postal_code: @quote.postal_code,
       to_tax_number: @quote.tax_number
     )
-    binding.pry
+    @invoice.save!
     stripe_invoice = Stripe::Invoice.finalize_invoice(
       stripe_invoice.id,
       {},
       stripe_headers(account: @quote.account, requested_mode: 'test')
     )
 
-    invoice.update(stripe_data: stripe_invoice, status: stripe_invoice.status)
-    binding.pry
+    @invoice.update(stripe_data: stripe_invoice, status: stripe_invoice.status)
     flash[:success] = 'Quote accepted successfully'
     redirect_to root_path
   end
@@ -88,6 +88,14 @@ class QuotesController < ApplicationController
     {}
     # for each line_items add product_id
     # to perform all the automatic actions
+  end
+
+  def stripe_account_api_key
+    @stripe_api_key ||= if @quote.account.demo?
+                          @quote.account.global_config.test_stripe_account_api_key
+                        else
+                          @quote.account.global_config.live_stripe_account_api_key
+                        end
   end
 
   def quote_params

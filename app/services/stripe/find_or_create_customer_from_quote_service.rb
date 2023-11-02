@@ -4,11 +4,13 @@ module Stripe
     include StripeSupport
     attr_accessor(
       :quote,
-      :stripe_mode
+      :stripe_mode,
+      :account
     )
 
     def initialize(quote:, stripe_mode:)
       self.quote = quote
+      self.account = quote.account
       self.stripe_mode = stripe_mode
       super()
     end

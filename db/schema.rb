@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_11_01_155424) do
+ActiveRecord::Schema[7.0].define(version: 2023_11_02_092255) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -607,8 +607,10 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_01_155424) do
     t.string "kind"
     t.boolean "swappable", default: false
     t.datetime "expired_at"
+    t.bigint "invoice_id"
     t.index ["account_id"], name: "index_organization_credits_on_account_id"
     t.index ["cancelation_event_id"], name: "index_organization_credits_on_cancelation_event_id"
+    t.index ["invoice_id"], name: "index_organization_credits_on_invoice_id"
     t.index ["organization_id"], name: "index_organization_credits_on_organization_id"
     t.index ["payment_transaction_id"], name: "index_organization_credits_on_payment_transaction_id"
     t.index ["product_id"], name: "index_organization_credits_on_product_id"
@@ -833,8 +835,10 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_01_155424) do
     t.string "lms_id"
     t.string "stripe_subscription_status"
     t.bigint "subscription_id"
+    t.bigint "invoice_id"
     t.index ["account_id", "lms_id"], name: "index_registrations_on_account_id_and_lms_id", unique: true, where: "(lms_id IS NOT NULL)"
     t.index ["account_id"], name: "index_registrations_on_account_id"
+    t.index ["invoice_id"], name: "index_registrations_on_invoice_id"
     t.index ["learning_item_type", "learning_item_id"], name: "index_registrations_on_learning_item"
     t.index ["organization_credit_id"], name: "index_registrations_on_organization_credit_id"
     t.index ["organization_id"], name: "index_registrations_on_organization_id"
@@ -1036,8 +1040,10 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_01_155424) do
     t.jsonb "data", default: "{}", null: false
     t.bigint "registration_id"
     t.bigint "subscription_id"
+    t.bigint "invoice_id"
     t.index ["account_id"], name: "index_stripe_events_on_account_id"
     t.index ["data"], name: "index_stripe_events_on_data", using: :gin
+    t.index ["invoice_id"], name: "index_stripe_events_on_invoice_id"
     t.index ["registration_id"], name: "index_stripe_events_on_registration_id"
     t.index ["stripe_event_id"], name: "index_stripe_events_on_stripe_event_id", unique: true
     t.index ["subscription_id"], name: "index_stripe_events_on_subscription_id"
@@ -1374,6 +1380,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_01_155424) do
   add_foreign_key "moodle_modules", "moodle_sections", column: "section_id"
   add_foreign_key "moodle_sections", "accounts"
   add_foreign_key "moodle_sections", "moodle_courses", column: "course_id"
+  add_foreign_key "organization_credits", "invoices"
   add_foreign_key "organization_credits", "payment_transactions"
   add_foreign_key "organization_credits", "stripe_events", column: "cancelation_event_id"
   add_foreign_key "organization_credits", "subscriptions"
@@ -1396,6 +1403,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_01_155424) do
   add_foreign_key "refunds", "products"
   add_foreign_key "refunds", "users"
   add_foreign_key "registrations", "accounts"
+  add_foreign_key "registrations", "invoices"
   add_foreign_key "registrations", "subscriptions"
   add_foreign_key "registrations", "users"
   add_foreign_key "rise_up_custom_fields", "accounts"
@@ -1416,6 +1424,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_01_155424) do
   add_foreign_key "shops", "accounts"
   add_foreign_key "skills", "accounts"
   add_foreign_key "stripe_events", "accounts"
+  add_foreign_key "stripe_events", "invoices"
   add_foreign_key "stripe_events", "registrations"
   add_foreign_key "stripe_events", "subscriptions"
   add_foreign_key "subscriptions", "accounts"
