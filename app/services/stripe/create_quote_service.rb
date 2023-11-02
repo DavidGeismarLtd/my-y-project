@@ -66,8 +66,29 @@ module Stripe
     def stripe_quote_params
       {
         customer: find_or_create_stripe_customer,
-        line_items:
+        line_items:,
+        metadata: build_metadata
       }
+    end
+
+    def build_metadata
+      {
+        quote_id: @quote.id,
+        account_id: @quote.account.id,
+        user_locale: I18n.locale,
+        user_id: @quote.user.id,
+        products: build_products_learning_items_metadata
+      }
+    end
+
+    def build_products_learning_items_metadata
+      @quote.line_items.map do |line_item|
+        product = ::Product.find(line_item.product_id)
+        {
+          product_id: line_item.product_id,
+          learning_item_global_id: product.learning_item_global_id
+        }
+      end.to_json
     end
 
     def line_items

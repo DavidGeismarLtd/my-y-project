@@ -23,7 +23,8 @@ namespace :admin do
     resources :courses_programs, except: :index
     resources :steps, except: [:index, :create, :new, :destroy]
   end
-  resources :quotes
+  resources :invoices, only: [:show, :index]
+  resources :quotes, only: [:show, :index]
   resources :skills
   resources :subscriptions, except: [:new, :create, :edit, :update]
   resources :languages, except: :index

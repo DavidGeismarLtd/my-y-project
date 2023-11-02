@@ -69,6 +69,8 @@ class Invoice < ApplicationRecord
   monetize :total_without_tax_cents, :total_with_tax_cents, :total_tax_cents, :total_discount_cents,
            :total_with_tax_and_discount_cents
 
+  store_accessor :stripe_data, :hosted_invoice_url
+
   def to_address
     "#{to_line_1} #{to_line_2} #{to_postal_code} #{to_city}"
   end

@@ -145,12 +145,12 @@ module StripeWebhooks
     end
 
     def handle_pay_by_quote
-      invoice = Invoice.find_by(stripe_id: payload_object[:id])
+      invoice = Invoice.find_by(stripe_invoice_id: payload_object[:id])
       raise "invoice not found for stripe_id #{payload_object[:id]}" unless invoice
 
       stripe_event.update(invoice_id: invoice.id)
       invoice.update(status: payload_object[:status])
-      user = User.find_by(stripe_customer_id: payload_object[:customer])
+      user = User.find(payload_object[:metadata][:user_id])
       if user.organization_owner?
         create_organization_credits!(invoice, user)
       else
@@ -170,7 +170,7 @@ module StripeWebhooks
     def create_organization_credits!(invoice, user)
       Organizations::CreditsCreationService.call(
         organization_owner: user,
-        products_learning_items: payload_object[:metadata][:products],
+        products_learning_items: JSON.parse(payload_object[:metadata][:products]),
         locale: payload_object[:metadata][:user_locale],
         invoice:
       )
@@ -284,7 +284,7 @@ module StripeWebhooks
       when SUBSCRIPTION_UPDATED_EVENT_TYPE, SUBSCRIPTION_CREATED_EVENT_TYPE, SESSION_COMPLETED_EVENT_TYPE, SUBSCRIPTION_DELETED_EVENT_TYPE
         payload_object[:metadata][:account_id]
       when INVOICE_PAID_EVENT_TYPE
-        payload_object[:lines][:data].first[:metadata][:account_id]
+        payload_object[:metadata][:account_id] || payload_object[:lines][:data].first[:metadata][:account_id]
       end
     end
 

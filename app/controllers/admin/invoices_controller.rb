@@ -6,6 +6,10 @@ module Admin
     # Overwrite any of the RESTful controller actions to implement custom behavior
     # For example, you may want to send an email after a foo is updated.
 
+    def scoped_resource
+      # order by created_at desc
+      resource_class.order(created_at: :desc)
+    end
     # def create
     #   resource = resource_class.new(resource_params)
     #   authorize_resource(resource)

@@ -12,7 +12,11 @@ class InvoiceDashboard < Administrate::BaseDashboard
   ATTRIBUTE_TYPES = {
     number: Field::String,
     pdf_record: Field::ActiveStorage,
-    user: Field::BelongsTo
+    user: Field::BelongsTo,
+    organization_credits: Field::HasMany,
+    registrations: Field::HasMany,
+    quote: Field::BelongsTo,
+    hosted_invoice_url: Field::String
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -22,7 +26,7 @@ class InvoiceDashboard < Administrate::BaseDashboard
   # Feel free to add, remove, or rearrange items.
   COLLECTION_ATTRIBUTES = %i[
     number
-    pdf_record
+    hosted_invoice_url
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
@@ -30,6 +34,11 @@ class InvoiceDashboard < Administrate::BaseDashboard
   SHOW_PAGE_ATTRIBUTES = %i[
     number
     pdf_record
+    user
+    organization_credits
+    registrations
+    quote
+    hosted_invoice_url
   ].freeze
 
   # COLLECTION_FILTERS

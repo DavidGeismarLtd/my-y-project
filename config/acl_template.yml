@@ -146,3 +146,10 @@ quote:
   update: true
   index: true
   show: true
+invoice:
+  new: true
+  create: true
+  edit: true
+  update: true
+  index: true
+  show: true

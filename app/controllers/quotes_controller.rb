@@ -28,10 +28,10 @@ class QuotesController < ApplicationController
       # stripe_headers(account: @quote.account, requested_mode: 'test')
     )
     @quote.update(stripe_data: stripe_quote, status: :accepted)
-    binding.pry
     stripe_invoice = Stripe::Invoice.update(
       stripe_quote.invoice,
-      { auto_advance: true, collection_method: 'send_invoice', metadata: build_metadata(@quote), days_until_due: 30 },
+      { auto_advance: true, collection_method: 'send_invoice', metadata: JSON.parse(stripe_quote.metadata.to_s),
+        days_until_due: 30 },
       { api_key: stripe_account_api_key }
       # stripe_headers(account: @quote.account, requested_mode: 'test')
     )
@@ -69,6 +69,8 @@ class QuotesController < ApplicationController
       to_tax_number: @quote.tax_number
     )
     @invoice.save!
+    # attach invoice
+    binding.pry
     stripe_invoice = Stripe::Invoice.finalize_invoice(
       stripe_invoice.id,
       {},
@@ -76,19 +78,32 @@ class QuotesController < ApplicationController
     )
 
     @invoice.update(stripe_data: stripe_invoice, status: stripe_invoice.status)
+    binding.pry
+    attach_pdf_from_stripe(stripe_invoice)
     flash[:success] = 'Quote accepted successfully'
     redirect_to root_path
+  end
+
+  def attach_pdf_from_stripe(stripe_invoice)
+    # Assuming `stripe_invoice.invoice_pdf` returns the URL of the PDF
+    pdf_url = stripe_invoice.invoice_pdf
+
+    # Create the blob and attach it to the invoice
+    downloaded_pdf = URI.open(pdf_url)
+    @invoice.pdf_record.attach(io: downloaded_pdf, filename: "stripe_invoice_#{stripe_invoice.id}.pdf",
+                               content_type: 'application/pdf')
+
+    # Close the file
+    downloaded_pdf.close
+  rescue OpenURI::HTTPError => e
+    Rails.logger.error "There was an error downloading the PDF: #{e.message}"
   end
 
   def total_excluding_tax_from_stripe(stripe_invoice)
     stripe_invoice.lines.data.map(&:amount_excluding_tax).reduce(:+)
   end
 
-  def build_metadata(_quote)
-    {}
-    # for each line_items add product_id
-    # to perform all the automatic actions
-  end
+  def build_metadata(_quote); end
 
   def stripe_account_api_key
     @stripe_api_key ||= if @quote.account.demo?
