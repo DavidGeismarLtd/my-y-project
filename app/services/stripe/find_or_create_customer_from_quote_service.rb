@@ -4,12 +4,14 @@ module Stripe
     include StripeSupport
     attr_accessor(
       :quote,
+      :user,
       :stripe_mode,
       :account
     )
 
     def initialize(quote:, stripe_mode:)
       self.quote = quote
+      self.user = quote.user
       self.account = quote.account
       self.stripe_mode = stripe_mode
       super()
@@ -26,28 +28,31 @@ module Stripe
     end
 
     def find_or_create_stripe_customer
-      stipe_cus = retrieve_stripe_customer
-      return stipe_cus if stipe_cus
-
-      create_stripe_customer
+      if user.send("stripe_#{stripe_mode}_id").nil?
+        create_stripe_customer
+      else
+        retrieve_stripe_customer
+      end
     end
 
     def create_stripe_customer
-      Stripe::Customer.create(
+      stripe_customer = Stripe::Customer.create(
         stripe_customer_params,
         stripe_headers(account:, requested_mode: stripe_mode)
       )
+      user.update_attribute("stripe_#{stripe_mode}_id", stripe_customer.id)
+      stripe_customer
     end
 
     def retrieve_stripe_customer
-      Stripe::Customer.list({ limit: 1, email: @quote.email },
-                            stripe_headers(account: @quote.account, requested_mode: stripe_mode))&.data&.first
+      Stripe::Customer.list({ limit: 1, email: user.email },
+                            stripe_headers(account: quote.account, requested_mode: stripe_mode))&.data&.first
     end
 
     def stripe_customer_params
       {
-        email: quote.email,
-        name: quote.customer_full_name,
+        email: user.email,
+        name: customer_name,
         phone: quote.phone,
         address: {
           city: quote.city,
@@ -60,7 +65,7 @@ module Stripe
     end
 
     def customer_name
-      if quote.company_name.present?
+      if user.organization_owner?
         quote.company_name
       else
         quote.customer_full_name

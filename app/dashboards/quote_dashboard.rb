@@ -19,6 +19,7 @@ class QuoteDashboard < Administrate::BaseDashboard
     stripe_quote_id: Field::String,
     created_at: Field::DateTime,
     updated_at: Field::DateTime,
+    invoice: Field::HasOne,
     pdf: Field::ActiveStorage
   }.freeze
 
@@ -46,6 +47,7 @@ class QuoteDashboard < Administrate::BaseDashboard
     line_items
     phone_number
     stripe_quote_id
+    invoice
     created_at
     updated_at
     pdf

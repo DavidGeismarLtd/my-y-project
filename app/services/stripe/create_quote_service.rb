@@ -9,9 +9,23 @@ module Stripe
 
     def call
       stripe_quote = create_stripe_quote
-      @quote.update!(stripe_quote_id: stripe_quote.id, stripe_data: stripe_quote, status: stripe_quote.status)
+      @quote.update!(
+        stripe_quote_id: stripe_quote.id,
+        stripe_data: stripe_quote,
+        status: stripe_quote.status,
+        number: stripe_quote.number,
+        expires_at: stripe_quote.expires_at,
+        total_cents: stripe_quote.amount_total,
+        total_discount_cents: stripe_quote['computed']['total_details']['amount_discount'],
+        total_tax_cents: stripe_quote['computed']['total_details']['amount_tax'],
+        subtotal_cents: stripe_quote['computed']['total_details']['amount_subtotal']
+      )
       stripe_quote = finalize_stripe_quote(stripe_quote)
-      @quote.update!(stripe_quote_id: stripe_quote.id, stripe_data: stripe_quote, status: stripe_quote.status)
+      @quote.update!(
+        stripe_quote_id: stripe_quote.id,
+        stripe_data: stripe_quote,
+        status: stripe_quote.status
+      )
       attach_pdf_to_quote
       send_quote_to_customer
     end

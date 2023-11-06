@@ -22,6 +22,7 @@
 #  remember_created_at    :datetime
 #  reset_password_sent_at :datetime
 #  reset_password_token   :string
+#  stripe_data            :jsonb
 #  tax_number             :string
 #  title                  :string
 #  type                   :string           default("Customer")

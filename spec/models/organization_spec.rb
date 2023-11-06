@@ -12,11 +12,13 @@
 #  message                                :text
 #  name                                   :string
 #  phone                                  :string
+#  stripe_data                            :jsonb
 #  tax_number                             :string
 #  created_at                             :datetime         not null
 #  updated_at                             :datetime         not null
 #  account_id                             :bigint
 #  organization_owner_id                  :bigint
+#  stripe_customer_id                     :string
 #
 # Indexes
 #

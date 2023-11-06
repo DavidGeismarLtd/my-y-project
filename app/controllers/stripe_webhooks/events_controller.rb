@@ -75,7 +75,6 @@ module StripeWebhooks
           # we already open access with session_completed
           handle_subscription_created
         when INVOICE_PAID_EVENT_TYPE
-          binding.pry
           handle_paid_invoice
         when SUBSCRIPTION_UPDATED_EVENT_TYPE
           handle_subscription_updated
@@ -127,7 +126,6 @@ module StripeWebhooks
     # end
 
     def handle_paid_invoice
-      binding.pry
       # update invoice status
       handle_pay_by_quote if payload_object[:billing_reason] == 'quote_accept'
       return unless payload_object[:subscription]
@@ -161,7 +159,7 @@ module StripeWebhooks
     def register_customer_to_learning_items(invoice, user)
       IndividualLearners::CreateAndRegisterLearnerToLearningItemsService.call(
         learner: user,
-        products_learning_items: payload_object[:metadata][:products],
+        products_learning_items: JSON.parse(payload_object[:metadata][:products]),
         locale: payload_object[:metadata][:user_locale],
         invoice:
       )

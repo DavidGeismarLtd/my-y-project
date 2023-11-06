@@ -54,7 +54,7 @@ module Admin
     end
 
     def scoped_resource
-      resource_class.where(lifecycle: 'live')
+      resource_class.where(lifecycle: 'live').order(created_at: :desc)
     end
 
     def destroy

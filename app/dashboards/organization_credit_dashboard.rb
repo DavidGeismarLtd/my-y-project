@@ -17,7 +17,8 @@ class OrganizationCreditDashboard < Administrate::BaseDashboard
     absolute_expiration_date: Field::DateTime,
     swappable: Field::Boolean,
     kind: Field::Select.with_options(collection: OrganizationCredit.kinds.keys),
-    status: Field::String
+    status: Field::String,
+    invoice: Field::BelongsTo
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -41,6 +42,7 @@ class OrganizationCreditDashboard < Administrate::BaseDashboard
     kind
     status
     swappable
+    invoice
   ].freeze
 
   # FORM_ATTRIBUTES

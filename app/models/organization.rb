@@ -12,11 +12,13 @@
 #  message                                :text
 #  name                                   :string
 #  phone                                  :string
+#  stripe_data                            :jsonb
 #  tax_number                             :string
 #  created_at                             :datetime         not null
 #  updated_at                             :datetime         not null
 #  account_id                             :bigint
 #  organization_owner_id                  :bigint
+#  stripe_customer_id                     :string
 #
 # Indexes
 #
@@ -35,6 +37,8 @@ class Organization < ApplicationRecord
   has_many :organization_credits
   has_many :organizations_users
   has_many :payment_transactions
+  has_many :invoices, dependent: :destroy
+  has_many :quotes, dependent: :destroy
   has_many :registrations
   has_many :import_jobs
   has_many :users, through: :organizations_users

@@ -98,6 +98,8 @@ class OrganizationPolicy < ApplicationPolicy
   end
 
   def show?
+    return true if record == Organization
+
     return false unless record.lifecycle == 'live'
 
     return false unless enterprise_features_activated_for_tenant

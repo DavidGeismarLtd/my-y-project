@@ -1,14 +1,25 @@
 class QuotesController < ApplicationController
   skip_before_action :verify_authenticity_token, only: :accept_quote
   include StripeSupport
-  skip_before_action :authenticate_user!, only: :accept_quote
+  skip_before_action :authenticate_user!, only: %i[new create]
   def new
+    unless current_user
+      store_user_location!
+      redirect_to identify_user_path
+    end
     @quote = Quote.new
+  end
+
+  def identify_user_path
+    return select_account_path({ checkout_type: 'quote' }) if current_tenant.has_enterprise_features
+
+    new_user_registration_path({ checkout_type: 'quote' })
   end
 
   def create
     @quote = Quote.new(quote_params)
     @quote.user = current_user
+    @quote.organization = current_user.organization if current_user.organization_owner?
     if @quote.save!
       Stripe::CreateQuoteService.call(quote: @quote)
       flash[:success] = 'Quote created successfully'
@@ -16,6 +27,18 @@ class QuotesController < ApplicationController
     else
       render :new
     end
+  end
+
+  def cancel_quote
+    @quote = Quote.find(params[:id])
+    stripe_quote = Stripe::Quote.cancel(
+      @quote.stripe_quote_id,
+      {},
+      { api_key: stripe_account_api_key }
+    )
+    @quote.update(stripe_data: stripe_quote, status: stripe_quote.status)
+    flash[:success] = 'Quote canceled successfully'
+    redirect_to root_path
   end
 
   def accept_quote
@@ -68,9 +91,9 @@ class QuotesController < ApplicationController
       to_postal_code: @quote.postal_code,
       to_tax_number: @quote.tax_number
     )
+    @invoice.organization = @quote.organization if @quote.organization
     @invoice.save!
     # attach invoice
-    binding.pry
     stripe_invoice = Stripe::Invoice.finalize_invoice(
       stripe_invoice.id,
       {},
@@ -78,7 +101,6 @@ class QuotesController < ApplicationController
     )
 
     @invoice.update(stripe_data: stripe_invoice, status: stripe_invoice.status)
-    binding.pry
     attach_pdf_from_stripe(stripe_invoice)
     flash[:success] = 'Quote accepted successfully'
     redirect_to root_path

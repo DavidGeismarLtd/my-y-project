@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_11_02_102347) do
+ActiveRecord::Schema[7.0].define(version: 2023_11_04_160347) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -397,7 +397,9 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_02_102347) do
     t.jsonb "stripe_data", default: {}
     t.bigint "quote_id"
     t.string "stripe_invoice_id"
+    t.bigint "organization_id"
     t.index ["account_id"], name: "index_invoices_on_account_id"
+    t.index ["organization_id"], name: "index_invoices_on_organization_id"
     t.index ["payment_transaction_id"], name: "index_invoices_on_payment_transaction_id", unique: true
     t.index ["quote_id"], name: "index_invoices_on_quote_id"
     t.index ["user_id"], name: "index_invoices_on_user_id"
@@ -633,6 +635,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_02_102347) do
     t.string "management_mode", default: "buy"
     t.string "tax_number"
     t.string "lifecycle", default: "live"
+    t.jsonb "stripe_data", default: {}
+    t.string "stripe_customer_id"
     t.index ["account_id"], name: "index_organizations_on_account_id"
     t.index ["organization_owner_id"], name: "index_organizations_on_organization_owner_id"
   end
@@ -743,6 +747,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_02_102347) do
     t.boolean "is_published", default: false
     t.jsonb "price_tiers"
     t.boolean "redirect_to_contact_form_for_registration", default: false
+    t.boolean "quote_request", default: false
     t.index ["account_id"], name: "index_products_on_account_id"
     t.index ["author_id"], name: "index_products_on_author_id"
     t.index ["slug", "account_id"], name: "index_products_on_slug_and_account_id", unique: true
@@ -786,7 +791,16 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_02_102347) do
     t.string "phone"
     t.string "postal_code"
     t.string "tax_number"
+    t.bigint "organization_id"
+    t.string "number"
+    t.datetime "expires_at"
+    t.integer "total_cents"
+    t.integer "total_tax_cents"
+    t.integer "total_discount_cents"
+    t.integer "subtotal_cents"
+    t.string "currency"
     t.index ["account_id"], name: "index_quotes_on_account_id"
+    t.index ["organization_id"], name: "index_quotes_on_organization_id"
     t.index ["user_id"], name: "index_quotes_on_user_id"
   end
 
@@ -1317,6 +1331,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_02_102347) do
     t.string "stripe_test_id"
     t.string "tax_number"
     t.jsonb "access_control_list", default: {"page"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "quote"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true}, "skill"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "author"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "ticket"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "invoice"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true}, "manager"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "product"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "request"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "argument"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "category"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "customer"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "app_style"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "testimonial"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "collaborator"=>{"show"=>true, "index"=>true, "create"=>true}, "organization"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true, "administer"=>true}, "registration"=>{"show"=>true, "index"=>true, "export"=>true}, "subscription"=>{"show"=>true, "index"=>true}, "global_config"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "billing_detail"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "organization_credit"=>{"new"=>true, "show"=>true, "index"=>true, "create"=>true}, "payment_transaction"=>{"edit"=>true, "show"=>true, "index"=>true, "export"=>true}, "frequently_asked_question"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "training_budget_transaction"=>{"new"=>true, "show"=>true, "index"=>true, "create"=>true}}
+    t.jsonb "stripe_data", default: {}
     t.index ["account_id"], name: "index_users_on_account_id"
     t.index ["email", "account_id"], name: "index_users_on_email_and_account_id", unique: true
     t.index ["invitation_token"], name: "index_users_on_invitation_token", unique: true
@@ -1364,6 +1379,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_02_102347) do
   add_foreign_key "invoice_items", "invoices"
   add_foreign_key "invoice_items", "products"
   add_foreign_key "invoices", "accounts"
+  add_foreign_key "invoices", "organizations"
   add_foreign_key "invoices", "payment_transactions"
   add_foreign_key "invoices", "quotes"
   add_foreign_key "invoices", "users"
@@ -1397,6 +1413,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_02_102347) do
   add_foreign_key "products_testimonials", "products"
   add_foreign_key "products_testimonials", "testimonials"
   add_foreign_key "quotes", "accounts"
+  add_foreign_key "quotes", "organizations"
   add_foreign_key "quotes", "users"
   add_foreign_key "refunds", "accounts"
   add_foreign_key "refunds", "payment_transactions"

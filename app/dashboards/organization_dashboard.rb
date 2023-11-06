@@ -16,6 +16,8 @@ class OrganizationDashboard < Administrate::BaseDashboard
       searchable: true,
       searchable_fields: ['email']
     ),
+    quotes: Field::HasMany,
+    invoices: Field::HasMany,
     training_budget_total: Field::Number,
     collaborators_count: Field::Number,
     tax_number: Field::String,
@@ -88,6 +90,8 @@ class OrganizationDashboard < Administrate::BaseDashboard
     rise_up_group_items
     payment_transactions
     registrations
+    quotes
+    invoices
   ].freeze
 
   # FORM_ATTRIBUTES

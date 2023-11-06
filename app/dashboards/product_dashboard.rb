@@ -12,6 +12,7 @@ class ProductDashboard < Administrate::BaseDashboard
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
     id: Field::String,
+    quote_request: Field::Boolean,
     redirect_to_contact_form_for_registration: Field::Boolean,
     categories_products: Field::HasMany.with_options(export: false),
     categories: Field::HasMany.with_options(export: false),
@@ -220,6 +221,7 @@ class ProductDashboard < Administrate::BaseDashboard
     slug
     categories_products
     display_image
+    quote_request
     image_cover
     image_cover_3x1
     image_cover_2x1
@@ -289,6 +291,7 @@ class ProductDashboard < Administrate::BaseDashboard
     funding
     cpf_training_url
     redirect_to_contact_form_for_registration
+    quote_request
     acquisition_mode
     stripe_payment_mode
     default_price_without_tax_cents
