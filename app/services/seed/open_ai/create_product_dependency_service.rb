@@ -43,7 +43,7 @@ module Seed
         response = fetch_data_for_dependency
         process_openai_data(response, retry_count)
       rescue JSON::ParserError => e
-        handle_json_parser_error(e, response)
+        handle_json_parser_error(e, response, retry_count)
       end
 
       def process_openai_data(response, retry_count)
@@ -123,13 +123,19 @@ module Seed
         Rails.logger.info(message)
       end
 
-      def handle_json_parser_error(e, response)
-        Rails.logger.info('-----------------------------------------------------------------------')
-        Rails.logger.info("JSON::ParserError for #{dependency}")
-        # log response
-        Rails.logger.info(response)
-        # send error with response to sentry
-        Sentry.capture_exception(e, extra: { response: })
+      def handle_json_parser_error(e, response, retry_count)
+        if retry_count < MAX_RETRIES
+          log_retry_message(retry_count)
+          sleep(1) # Optional: sleep to back off before retrying
+          fetch_data_from_openai(retry_count + 1)
+        else
+          log_max_retries_message
+          # log response
+          Rails.logger.info(response)
+          # send error with response to sentry
+          Sentry.capture_exception(e, extra: { response: })
+          raise e
+        end
       end
 
       def fetch_data_for_dependency
