@@ -244,8 +244,8 @@ it:
       email: E-mail
       send_invoice_after_checkout: Invia fattura automaticamente
       company_name: Azienda/Agenzia
-      line_1_address: Riga indirizzo 1
-      line_2_address: Riga indirizzo 2
+      line_1: Riga indirizzo 1
+      line_2: Riga indirizzo 2
       city: Città
       country: Nazione
       postal_code: Cap
@@ -590,8 +590,8 @@ it:
         email: E-mail
         send_invoice_after_checkout: Invia fattura automaticamente
         company_name: Azienda/Agenzia
-        line_1_address: Riga indirizzo 1
-        line_2_address: Riga indirizzo 2
+        line_1: Riga indirizzo 1
+        line_2: Riga indirizzo 2
         city: Città
         country: Nazione
         postal_code: Cap

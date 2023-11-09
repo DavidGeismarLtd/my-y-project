@@ -1,27 +1,31 @@
 module Stripe
   class CreateQuoteService < ApplicationService
     include StripeSupport
+    attr_accessor(
+      :quote,
+      :account
+    )
     def initialize(quote:)
-      @quote = quote
-      @account = @quote.account
+      self.quote = quote
+      self.account = quote.account
       super()
     end
 
     def call
       stripe_quote = create_stripe_quote
-      @quote.update!(
+      quote.update!(
         stripe_quote_id: stripe_quote.id,
         stripe_data: stripe_quote,
         status: stripe_quote.status,
         number: stripe_quote.number,
         expires_at: stripe_quote.expires_at,
         total_cents: stripe_quote.amount_total,
-        total_discount_cents: stripe_quote['computed']['total_details']['amount_discount'],
-        total_tax_cents: stripe_quote['computed']['total_details']['amount_tax'],
-        subtotal_cents: stripe_quote['computed']['total_details']['amount_subtotal']
+        total_discount_cents: stripe_quote.total_details.amount_discount,
+        total_tax_cents: stripe_quote.total_details.amount_tax,
+        subtotal_cents: stripe_quote.amount_subtotal
       )
       stripe_quote = finalize_stripe_quote(stripe_quote)
-      @quote.update!(
+      quote.update!(
         stripe_quote_id: stripe_quote.id,
         stripe_data: stripe_quote,
         status: stripe_quote.status
@@ -30,6 +34,7 @@ module Stripe
       send_quote_to_customer
     end
 
+    # we must have the connected account api_keys here
     def stripe_account_api_key
       @stripe_api_key ||= if @quote.account.demo?
                             @account.global_config.test_stripe_account_api_key
@@ -96,7 +101,7 @@ module Stripe
     end
 
     def build_products_learning_items_metadata
-      @quote.line_items.map do |line_item|
+      quote.line_items.map do |line_item|
         product = ::Product.find(line_item.product_id)
         {
           product_id: line_item.product_id,
@@ -106,7 +111,7 @@ module Stripe
     end
 
     def line_items
-      @quote.line_items.map do |line_item|
+      quote.line_items.map do |line_item|
         product = ::Product.find(line_item.product_id)
         build_line_item(product, line_item.quantity)
       end
@@ -152,8 +157,9 @@ module Stripe
     end
 
     def find_or_create_stripe_customer
-      Stripe::FindOrCreateCustomerFromQuoteService.call(
-        quote: @quote,
+      Stripe::FindOrCreateCustomerService.call(
+        billing_detail: quote.billable.billing_detail,
+        billable: quote.billable,
         stripe_mode:
       )
     end
@@ -166,7 +172,7 @@ module Stripe
 
     def products
       ::Product.find(
-        @quote.line_items.pluck(:product_id)
+        quote.line_items.pluck(:product_id)
       )
     end
   end

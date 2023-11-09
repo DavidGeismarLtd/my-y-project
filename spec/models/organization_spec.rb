@@ -5,6 +5,7 @@
 #  id                                     :bigint           not null, primary key
 #  allow_buy_budget                       :boolean          default(FALSE)
 #  create_collaborator_on_lms_from_import :boolean          default(FALSE)
+#  email                                  :string
 #  enable_collaborator_upload             :boolean          default(FALSE)
 #  learners_count                         :string
 #  lifecycle                              :string           default("live")
@@ -18,7 +19,8 @@
 #  updated_at                             :datetime         not null
 #  account_id                             :bigint
 #  organization_owner_id                  :bigint
-#  stripe_customer_id                     :string
+#  stripe_live_customer_id                :string
+#  stripe_test_customer_id                :string
 #
 # Indexes
 #

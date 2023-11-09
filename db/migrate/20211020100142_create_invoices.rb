@@ -32,8 +32,8 @@ class CreateInvoices < ActiveRecord::Migration[6.0]
     create_table :billing_details do |t|
       t.boolean :send_invoice_after_checkout, default: false
       t.string :company_name
-      t.string :line_1_address
-      t.string :line_2_address
+      t.string :line_1
+      t.string :line_2
       t.string :city
       t.string :country
       t.string :email

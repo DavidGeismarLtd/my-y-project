@@ -214,9 +214,17 @@ module Stripe
 
     def find_or_create_stripe_customer
       Stripe::FindOrCreateCustomerService.call(
-        user:,
+        billable:,
         stripe_mode: stripe_payment_mode
       )
+    end
+
+    def billable
+      if user.organization
+        user.organization
+      else
+        user
+      end
     end
 
     def cart_items

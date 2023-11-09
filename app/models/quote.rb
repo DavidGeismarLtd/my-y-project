@@ -3,6 +3,7 @@
 # Table name: quotes
 #
 #  id                   :bigint           not null, primary key
+#  billable_type        :string
 #  city                 :string
 #  company_name         :string
 #  country              :string
@@ -27,20 +28,19 @@
 #  created_at           :datetime         not null
 #  updated_at           :datetime         not null
 #  account_id           :bigint           not null
-#  organization_id      :bigint
+#  billable_id          :bigint
 #  stripe_quote_id      :string
 #  user_id              :bigint
 #
 # Indexes
 #
-#  index_quotes_on_account_id       (account_id)
-#  index_quotes_on_organization_id  (organization_id)
-#  index_quotes_on_user_id          (user_id)
+#  index_quotes_on_account_id  (account_id)
+#  index_quotes_on_billable    (billable_type,billable_id)
+#  index_quotes_on_user_id     (user_id)
 #
 # Foreign Keys
 #
 #  fk_rails_...  (account_id => accounts.id)
-#  fk_rails_...  (organization_id => organizations.id)
 #  fk_rails_...  (user_id => users.id)
 #
 class Quote < ApplicationRecord
@@ -52,9 +52,11 @@ class Quote < ApplicationRecord
   # validates :email, presence: true, format: { with: URI::MailTo::EMAIL_REGEXP }
   validates :phone_number, presence: true
   # validates :company_name, presence: true
+  # belongs_to :user
+  # belongs_to :organization, optional: true
+  belongs_to :billable, polymorphic: true
   belongs_to :user
-  belongs_to :organization, optional: true
-  has_one :invoice
+  has_one :invoice, dependent: :destroy
   enum status: { draft: 'draft', open: 'open', accepted: 'accepted', canceled: 'canceled' }, _prefix: true
 
   # attach pdf

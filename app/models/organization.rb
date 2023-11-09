@@ -5,6 +5,7 @@
 #  id                                     :bigint           not null, primary key
 #  allow_buy_budget                       :boolean          default(FALSE)
 #  create_collaborator_on_lms_from_import :boolean          default(FALSE)
+#  email                                  :string
 #  enable_collaborator_upload             :boolean          default(FALSE)
 #  learners_count                         :string
 #  lifecycle                              :string           default("live")
@@ -18,7 +19,8 @@
 #  updated_at                             :datetime         not null
 #  account_id                             :bigint
 #  organization_owner_id                  :bigint
-#  stripe_customer_id                     :string
+#  stripe_live_customer_id                :string
+#  stripe_test_customer_id                :string
 #
 # Indexes
 #
@@ -31,8 +33,10 @@ class Organization < ApplicationRecord
   include AssociatedGroupsSupport
   validates :name, presence: true
   validates_uniqueness_of :name, case_sensitive: false
+  validates :email, presence: true, format: { with: URI::MailTo::EMAIL_REGEXP }
   validate :enable_buy_budget_if_budget_mode
   has_one :organization_owner, class_name: 'OrganizationOwner', dependent: :destroy
+  has_one :billing_detail, dependent: :destroy
   has_many :organization_managers
   has_many :organization_credits
   has_many :organizations_users
@@ -63,6 +67,10 @@ class Organization < ApplicationRecord
                      learning_item_type: learning_item.class.to_s
                    }
                  )
+  end
+
+  def full_name
+    name
   end
 
   def collaborators_count

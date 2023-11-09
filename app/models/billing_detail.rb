@@ -12,31 +12,47 @@
 #  current_increment           :integer          default(0)
 #  email                       :string
 #  invoice_prefix              :string
-#  line_1_address              :string
-#  line_2_address              :string
+#  line_1                      :string
+#  line_2                      :string
 #  postal_code                 :string
 #  send_invoice_after_checkout :boolean          default(FALSE)
 #  tax_number                  :string
 #  created_at                  :datetime         not null
 #  updated_at                  :datetime         not null
 #  account_id                  :bigint           not null
+#  organization_id             :bigint
+#  user_id                     :bigint
 #
 # Indexes
 #
-#  index_billing_details_on_account_id  (account_id)
+#  index_billing_details_on_account_id       (account_id)
+#  index_billing_details_on_organization_id  (organization_id)
+#  index_billing_details_on_user_id          (user_id)
 #
 # Foreign Keys
 #
 #  fk_rails_...  (account_id => accounts.id)
+#  fk_rails_...  (organization_id => organizations.id)
+#  fk_rails_...  (user_id => users.id)
 #
 class BillingDetail < ApplicationRecord
   include Tenantable
+  belongs_to :organization, optional: true
+  belongs_to :user, optional: true
   # validations
-  validates :company_name, :line_1_address, :city, :country, :email, :postal_code, :company_number, :tax_number,
+  validates :company_name, :line_1, :city, :country, :email, :postal_code, :company_number, :tax_number,
             presence: true, on: :update
   validates :current_increment, numericality: { greater_than_or_equal_to: 0 }, on: :update
 
   def next_invoice_number
     "#{invoice_prefix}#{current_increment + 1}"
+  end
+
+  def entity_name
+    if company_name.present?
+      company_name
+    else
+      "#{user.first_name} #{user.last_name}"
+    end
   end
 end

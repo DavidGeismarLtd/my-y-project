@@ -12,7 +12,7 @@ class BillingDetailDashboard < Administrate::BaseDashboard
   ATTRIBUTE_TYPES = {
     company_name: Field::String,
     send_invoice_after_checkout: Field::Boolean,
-    line_1_address: Field::String,
+    line_1: Field::String,
     line_2_address: Field::String,
     city: Field::String,
     country: Field::String,
@@ -34,7 +34,7 @@ class BillingDetailDashboard < Administrate::BaseDashboard
     company_name
     tax_number
     company_number
-    line_1_address
+    line_1
     city
     country
     postal_code
@@ -48,7 +48,7 @@ class BillingDetailDashboard < Administrate::BaseDashboard
     company_name
     tax_number
     company_number
-    line_1_address
+    line_1
     line_2_address
     city
     country
@@ -65,7 +65,7 @@ class BillingDetailDashboard < Administrate::BaseDashboard
   FORM_ATTRIBUTES = %i[
     company_name
     company_number
-    line_1_address
+    line_1
     line_2_address
     city
     country

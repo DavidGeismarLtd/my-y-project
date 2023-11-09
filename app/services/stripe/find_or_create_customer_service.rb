@@ -3,28 +3,30 @@ module Stripe
   class FindOrCreateCustomerService < ApplicationService
     include StripeSupport
     attr_accessor(
-      :user,
+      :billable,
       :account,
-      :stripe_mode
+      :stripe_mode,
+      :billing_detail
     )
 
-    def initialize(user:, stripe_mode:)
-      self.user = user
-      self.account = user.account
+    def initialize(billable:, stripe_mode:, billing_detail: nil)
+      self.billable = billable
+      self.billing_detail = billing_detail
+      self.account = billable.account
       self.stripe_mode = stripe_mode
       super()
     end
 
     def call
-      update_user_with_stripe_customer!
+      update_billable_with_stripe_customer!
       stripe_customer.id
     end
 
     protected
 
-    def update_user_with_stripe_customer!
-      user.update!(
-        "stripe_#{stripe_mode}_id": stripe_customer.id
+    def update_billable_with_stripe_customer!
+      billable.update!(
+        "stripe_#{stripe_mode}_customer_id": stripe_customer.id
       )
     end
 
@@ -33,11 +35,23 @@ module Stripe
     end
 
     def find_or_create_stripe_customer
-      if user.send("stripe_#{stripe_mode}_id").present?
-        retrieve_stripe_customer
+      if billable.send("stripe_#{stripe_mode}_customer_id").present?
+        if billing_detail.present?
+          update_stripe_customer_with_billing_details
+        else
+          retrieve_stripe_customer
+        end
       else
         create_stripe_customer
       end
+    end
+
+    def update_stripe_customer_with_billing_details
+      Stripe::Customer.update(
+        billable.send("stripe_#{stripe_mode}_customer_id"),
+        stripe_customer_params,
+        stripe_headers(account: account, requested_mode: stripe_mode)
+      )
     end
 
     def create_stripe_customer
@@ -49,15 +63,15 @@ module Stripe
 
     def retrieve_stripe_customer
       Stripe::Customer.retrieve(
-        user.send("stripe_#{stripe_mode}_id"),
+        billable.send("stripe_#{stripe_mode}_customer_id"),
         stripe_headers(account:, requested_mode: stripe_mode)
       )
     end
 
     def stripe_customer_params
       {
-        email: user.email,
-        name: user.full_name
+        email: billable.email,
+        name: billable.full_name
       }
     end
   end

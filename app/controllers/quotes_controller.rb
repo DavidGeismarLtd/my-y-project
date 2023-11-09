@@ -19,14 +19,19 @@ class QuotesController < ApplicationController
   def create
     @quote = Quote.new(quote_params)
     @quote.user = current_user
-    @quote.organization = current_user.organization if current_user.organization_owner?
-    if @quote.save!
+    @quote.billable = billable
+    billable.billing_detail.update(billing_detail_params)
+    if @quote.save
       Stripe::CreateQuoteService.call(quote: @quote)
       flash[:success] = 'Quote created successfully'
       redirect_to root_path
     else
       render :new
     end
+  end
+  
+  def billable
+    current_user.organization ? current_user.organization : current_user
   end
 
   def cancel_quote
@@ -74,8 +79,8 @@ class QuotesController < ApplicationController
       total_with_tax_and_discount_cents: stripe_invoice.total,
       from_company_name: @account.billing_detail.company_name,
       from_company_number: @account.billing_detail.company_number,
-      from_line_1: @account.billing_detail.line_1_address,
-      from_line_2: @account.billing_detail.line_2_address,
+      from_line_1: @account.billing_detail.line_1,
+      from_line_2: @account.billing_detail.line_2,
       from_city: @account.billing_detail.city,
       from_postal_code: @account.billing_detail.postal_code,
       from_country: @account.billing_detail.country,
@@ -133,6 +138,19 @@ class QuotesController < ApplicationController
                         else
                           @quote.account.global_config.live_stripe_account_api_key
                         end
+  end
+
+  def billing_detail_params
+    params.require(:quote).permit(
+      :company_name,
+      :tax_number,
+      :email,
+      :line_1,
+      :line_2,
+      :city,
+      :postal_code,
+      :country
+    )
   end
 
   def quote_params

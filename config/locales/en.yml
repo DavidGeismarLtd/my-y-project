@@ -290,8 +290,8 @@ en:
       email: Email
       send_invoice_after_checkout: Send Invoice automatically
       company_name: Company Name
-      line_1_address: Addresse line 1
-      line_2_address: Addresse line 2
+      line_1: Addresse line 1
+      line_2: Addresse line 2
       city: City
       country: Country
       postal_code: Zip Code

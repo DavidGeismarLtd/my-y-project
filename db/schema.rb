@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_11_04_160347) do
+ActiveRecord::Schema[7.0].define(version: 2023_11_08_114254) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -196,8 +196,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_04_160347) do
   create_table "billing_details", force: :cascade do |t|
     t.boolean "send_invoice_after_checkout", default: false
     t.string "company_name"
-    t.string "line_1_address"
-    t.string "line_2_address"
+    t.string "line_1"
+    t.string "line_2"
     t.string "city"
     t.string "country"
     t.string "email"
@@ -209,7 +209,11 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_04_160347) do
     t.string "tax_number"
     t.string "invoice_prefix"
     t.integer "current_increment", default: 0
+    t.bigint "user_id"
+    t.bigint "organization_id"
     t.index ["account_id"], name: "index_billing_details_on_account_id"
+    t.index ["organization_id"], name: "index_billing_details_on_organization_id"
+    t.index ["user_id"], name: "index_billing_details_on_user_id"
   end
 
   create_table "categories", force: :cascade do |t|
@@ -636,7 +640,9 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_04_160347) do
     t.string "tax_number"
     t.string "lifecycle", default: "live"
     t.jsonb "stripe_data", default: {}
-    t.string "stripe_customer_id"
+    t.string "stripe_live_customer_id"
+    t.string "stripe_test_customer_id"
+    t.string "email"
     t.index ["account_id"], name: "index_organizations_on_account_id"
     t.index ["organization_owner_id"], name: "index_organizations_on_organization_owner_id"
   end
@@ -791,7 +797,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_04_160347) do
     t.string "phone"
     t.string "postal_code"
     t.string "tax_number"
-    t.bigint "organization_id"
+    t.string "billable_type"
+    t.bigint "billable_id"
     t.string "number"
     t.datetime "expires_at"
     t.integer "total_cents"
@@ -800,7 +807,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_04_160347) do
     t.integer "subtotal_cents"
     t.string "currency"
     t.index ["account_id"], name: "index_quotes_on_account_id"
-    t.index ["organization_id"], name: "index_quotes_on_organization_id"
+    t.index ["billable_type", "billable_id"], name: "index_quotes_on_billable"
     t.index ["user_id"], name: "index_quotes_on_user_id"
   end
 
@@ -1309,7 +1316,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_04_160347) do
     t.datetime "updated_at", null: false
     t.string "first_name"
     t.string "last_name"
-    t.string "stripe_live_id"
+    t.string "stripe_live_customer_id"
     t.string "lms_id"
     t.string "invitation_token"
     t.datetime "invitation_created_at", precision: nil
@@ -1328,7 +1335,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_04_160347) do
     t.bigint "organization_id"
     t.jsonb "lms_data", default: "{}", null: false
     t.string "title"
-    t.string "stripe_test_id"
+    t.string "stripe_test_customer_id"
     t.string "tax_number"
     t.jsonb "access_control_list", default: {"page"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "quote"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true}, "skill"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "author"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "ticket"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "invoice"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true}, "manager"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "product"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "request"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "argument"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "category"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "customer"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "app_style"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "testimonial"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "collaborator"=>{"show"=>true, "index"=>true, "create"=>true}, "organization"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true, "administer"=>true}, "registration"=>{"show"=>true, "index"=>true, "export"=>true}, "subscription"=>{"show"=>true, "index"=>true}, "global_config"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "billing_detail"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "organization_credit"=>{"new"=>true, "show"=>true, "index"=>true, "create"=>true}, "payment_transaction"=>{"edit"=>true, "show"=>true, "index"=>true, "export"=>true}, "frequently_asked_question"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "training_budget_transaction"=>{"new"=>true, "show"=>true, "index"=>true, "create"=>true}}
     t.jsonb "stripe_data", default: {}
@@ -1359,6 +1366,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_04_160347) do
   add_foreign_key "arguments", "accounts"
   add_foreign_key "authors", "accounts"
   add_foreign_key "billing_details", "accounts"
+  add_foreign_key "billing_details", "organizations"
+  add_foreign_key "billing_details", "users"
   add_foreign_key "categories", "accounts"
   add_foreign_key "categories_products", "accounts"
   add_foreign_key "categories_products", "categories"
@@ -1413,7 +1422,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_04_160347) do
   add_foreign_key "products_testimonials", "products"
   add_foreign_key "products_testimonials", "testimonials"
   add_foreign_key "quotes", "accounts"
-  add_foreign_key "quotes", "organizations"
   add_foreign_key "quotes", "users"
   add_foreign_key "refunds", "accounts"
   add_foreign_key "refunds", "payment_transactions"

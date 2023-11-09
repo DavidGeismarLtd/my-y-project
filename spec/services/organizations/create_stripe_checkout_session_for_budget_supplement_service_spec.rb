@@ -69,7 +69,7 @@ RSpec.describe Organizations::CreateStripeCheckoutSessionForBudgetSupplementServ
   end
   subject do
     Organizations::CreateStripeCheckoutSessionForBudgetSupplementService.call(
-      user: organization_owner,
+      billable: organization_owner,
       account:,
       organization_id:,
       requested_budget:

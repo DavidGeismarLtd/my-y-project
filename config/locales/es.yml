@@ -244,8 +244,8 @@ es:
       email: Correo electrónico
       send_invoice_after_checkout: Enviar factura automáticamente
       company_name: nombre de empresa
-      line_1_address: Línea de dirección 1
-      line_2_address: Dirección línea 2
+      line_1: Línea de dirección 1
+      line_2: Dirección línea 2
       city: Ciudad
       country: País
       postal_code: Código postal
@@ -590,8 +590,8 @@ es:
         email: Correo electrónico
         send_invoice_after_checkout: Enviar factura automáticamente
         company_name: nombre de empresa
-        line_1_address: Línea de dirección 1
-        line_2_address: Dirección línea 2
+        line_1: Línea de dirección 1
+        line_2: Dirección línea 2
         city: Ciudad
         country: País
         postal_code: Código postal

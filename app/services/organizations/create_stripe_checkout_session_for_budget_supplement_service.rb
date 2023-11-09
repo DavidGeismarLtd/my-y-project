@@ -3,14 +3,14 @@ module Organizations
     include StripeSupport
     include Rails.application.routes.url_helpers
     attr_accessor(
-      :user,
+      :billable,
       :account,
       :requested_budget,
       :organization_id
     )
 
-    def initialize(user:, account:, requested_budget:, organization_id:)
-      self.user = user
+    def initialize(billable:, account:, requested_budget:, organization_id:)
+      self.billable = billable
       self.account = account
       self.organization_id = organization_id
       self.requested_budget = requested_budget
@@ -19,7 +19,7 @@ module Organizations
 
     def stripe_customer
       Stripe::FindOrCreateCustomerService.call(
-        user:,
+        billable:,
         stripe_mode: account.stripe_payment_mode
       )
     end
@@ -62,7 +62,7 @@ module Organizations
 
     def metadata
       {
-        user_id: user.id,
+        billable_id: billable.id,
         account_id: account.id,
         kind: 'budget_addition',
         organization_id:,

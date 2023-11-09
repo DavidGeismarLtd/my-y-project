@@ -246,8 +246,8 @@ de:
       email: Email
       send_invoice_after_checkout: Rechnung automatisch senden
       company_name: Name der Firma
-      line_1_address: Adresszeile 1
-      line_2_address: Adresszeile 2
+      line_1: Adresszeile 1
+      line_2: Adresszeile 2
       city: Stadt
       country: Land
       postal_code: Postleitzahl
@@ -583,8 +583,8 @@ de:
         email: Email
         send_invoice_after_checkout: Rechnung automatisch senden
         company_name: Name der Firma
-        line_1_address: Adresszeile 1
-        line_2_address: Adresszeile 2
+        line_1: Adresszeile 1
+        line_2: Adresszeile 2
         city: Stadt
         country: Land
         postal_code: Postleitzahl

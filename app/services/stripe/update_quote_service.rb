@@ -1,27 +1,35 @@
 module Stripe
   class UpdateQuoteService < ApplicationService
     include StripeSupport
+    attr_accessor(
+      :quote,
+      :billable,
+      :billing_detail,
+      :account
+    )
     def initialize(quote:)
-      @quote = quote
-      @account = @quote.account
+      self.quote = quote
+      self.billable = quote.billable
+      self.billing_detail = billable.billing_detail
+      self.account = quote.account
       super()
     end
 
     def call
       stripe_quote = update_stripe_quote
-      @quote.update!(
+      quote.update!(
         stripe_quote_id: stripe_quote.id,
         stripe_data: stripe_quote,
         status: stripe_quote.status,
         number: stripe_quote.number,
         expires_at: stripe_quote.expires_at,
         total_cents: stripe_quote.amount_total,
-        total_discount_cents: stripe_quote['computed']['total_details']['amount_discount'],
-        total_tax_cents: stripe_quote['computed']['total_details']['amount_tax'],
-        subtotal_cents: stripe_quote['computed']['total_details']['amount_subtotal']
+        total_discount_cents: stripe_quote.total_details.amount_discount,
+        total_tax_cents: stripe_quote.total_details.amount_tax,
+        subtotal_cents: stripe_quote.amount_subtotal
       )
       stripe_quote = finalize_stripe_quote(stripe_quote)
-      @quote.update!(
+      quote.update!(
         stripe_quote_id: stripe_quote.id,
         stripe_data: stripe_quote,
         status: stripe_quote.status
@@ -31,7 +39,7 @@ module Stripe
     end
 
     def stripe_account_api_key
-      @stripe_api_key ||= if @quote.account.demo?
+      @stripe_api_key ||= if quote.account.demo?
                             @account.global_config.test_stripe_account_api_key
                           else
                             @account.global_config.live_stripe_account_api_key
@@ -42,14 +50,14 @@ module Stripe
       tempfile = Tempfile.new(['stripe_quote', '.pdf'])
       tempfile.binmode
       stripe_quote = Stripe::Quote.retrieve(
-        @quote.stripe_quote_id,
+        quote.stripe_quote_id,
         { api_key: stripe_account_api_key }
       )
       stripe_quote.pdf do |chunk|
         tempfile.write(chunk)
       end
       tempfile.rewind
-      @quote.pdf.attach(io: tempfile, filename: 'quote.pdf', content_type: 'application/pdf')
+      quote.pdf.attach(io: tempfile, filename: 'quote.pdf', content_type: 'application/pdf')
       tempfile.close
       tempfile.unlink
     end
@@ -57,14 +65,14 @@ module Stripe
     private
 
     def send_quote_to_customer
-      QuoteMailer.with(quote: @quote).send_quote.deliver_now
+      QuoteMailer.with(quote: quote).send_quote.deliver_now
     end
 
     def create_stripe_quote
       Stripe::Quote.create(
         stripe_quote_params,
         { api_key: stripe_account_api_key }
-        # stripe_headers(account: @quote.account, requested_mode: stripe_mode)
+        # stripe_headers(account: quote.account, requested_mode: stripe_mode)
       )
     end
 
@@ -73,7 +81,7 @@ module Stripe
         stripe_quote.id,
         {},
         { api_key: stripe_account_api_key }
-        # stripe_headers(account: @quote.account, requested_mode: stripe_mode)
+        # stripe_headers(account: quote.account, requested_mode: stripe_mode)
       )
     end
 
@@ -87,16 +95,16 @@ module Stripe
 
     def build_metadata
       {
-        quote_id: @quote.id,
-        account_id: @quote.account.id,
+        quote_id: quote.id,
+        account_id: quote.account.id,
         user_locale: I18n.locale,
-        user_id: @quote.user.id,
+        user_id: quote.user.id,
         products: build_products_learning_items_metadata
       }
     end
 
     def build_products_learning_items_metadata
-      @quote.line_items.map do |line_item|
+      quote.line_items.map do |line_item|
         product = ::Product.find(line_item.product_id)
         {
           product_id: line_item.product_id,
@@ -106,7 +114,7 @@ module Stripe
     end
 
     def line_items
-      @quote.line_items.map do |line_item|
+      quote.line_items.map do |line_item|
         product = ::Product.find(line_item.product_id)
         build_line_item(product, line_item.quantity)
       end
@@ -152,8 +160,9 @@ module Stripe
     end
 
     def find_or_create_stripe_customer
-      Stripe::FindOrCreateCustomerFromQuoteService.call(
-        quote: @quote,
+      Stripe::FindOrCreateCustomerService.call(
+        billing_detail: quote.billable.billing_detail,
+        billable: quote.billable,
         stripe_mode:
       )
     end
@@ -166,7 +175,7 @@ module Stripe
 
     def products
       ::Product.find(
-        @quote.line_items.pluck(:product_id)
+        quote.line_items.pluck(:product_id)
       )
     end
   end

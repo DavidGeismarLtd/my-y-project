@@ -7,9 +7,9 @@ RSpec.describe Stripe::FindOrCreateCustomerService do
     end
     let(:stripe_test_id) { nil }
     let(:stripe_live_id) { nil }
-    let(:user) do
+    let(:billable) do
       create(
-        :user,
+        :billable,
         account:,
         email: 'remigaillard@gmail.com',
         last_name: 'Gaillard',
@@ -20,7 +20,7 @@ RSpec.describe Stripe::FindOrCreateCustomerService do
     end
     let(:subject) do
       Stripe::FindOrCreateCustomerService.call(
-        user:,
+        billable:,
         stripe_mode:
       )
     end
@@ -44,8 +44,8 @@ RSpec.describe Stripe::FindOrCreateCustomerService do
                                                             })
           subject
         end
-        it 'updates the user stripe_test_id' do
-          expect { subject }.to change(user, :stripe_test_id).from(nil).to('some-customer-stripe-id')
+        it 'updates the billable stripe_test_id' do
+          expect { subject }.to change(billable, :stripe_test_id).from(nil).to('some-customer-stripe-id')
         end
       end
 
@@ -62,13 +62,13 @@ RSpec.describe Stripe::FindOrCreateCustomerService do
                                                             })
           subject
         end
-        it 'updates the user stripe_live_id' do
-          expect { subject }.to change(user, :stripe_live_id).from(nil).to('some-customer-stripe-id')
+        it 'updates the billable stripe_live_id' do
+          expect { subject }.to change(billable, :stripe_live_id).from(nil).to('some-customer-stripe-id')
         end
       end
     end
 
-    context 'when user does have a stripe_id' do
+    context 'when billable does have a stripe_id' do
       context 'in test mode' do
         let(:stripe_test_id) { 'some-test-stripe-id' }
         let(:stripe_mode) { 'test' }

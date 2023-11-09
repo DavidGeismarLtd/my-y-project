@@ -89,7 +89,7 @@ class OrganizationsController < ApplicationController
     Organizations::CreateStripeCheckoutSessionForBudgetSupplementService.call(
       organization_id: organization.id,
       account: current_tenant,
-      user: current_user,
+      billable: organization,
       requested_budget: params[:requested_budget].to_i
     )
   end

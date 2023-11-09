@@ -370,8 +370,8 @@ fr:
       email: Email
       send_invoice_after_checkout: Envoie automatique
       company_name: Raison Sociale
-      line_1_address: Addresse ligne 1
-      line_2_address: Addresse ligne 2
+      line_1: Addresse ligne 1
+      line_2: Addresse ligne 2
       tax_number: Numéro de TVA
       company_number: SIREN
       city: Ville

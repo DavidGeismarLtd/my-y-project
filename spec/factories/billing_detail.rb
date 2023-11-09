@@ -4,8 +4,8 @@ unless FactoryBot.factories.registered?(:billing_detail)
       association :account
       send_invoice_after_checkout { false }
       company_name { FFaker::Company.bs }
-      line_1_address { FFaker::Address.street_address }
-      line_2_address { FFaker::Address.street_name }
+      line_1 { FFaker::Address.street_address }
+      line_2 { FFaker::Address.street_name }
       city { FFaker::Address.city }
       country { FFaker::Address.country }
       email { FFaker::Internet.email }

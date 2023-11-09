@@ -240,8 +240,8 @@ pl:
       email: E-mail
       send_invoice_after_checkout: Wyślij fakturę automatycznie
       company_name: Nazwa firmy
-      line_1_address: Wiersz adresowy 1
-      line_2_address: Wiersz adresu 2
+      line_1: Wiersz adresowy 1
+      line_2: Wiersz adresu 2
       city: Miasto
       country: Kraj
       postal_code: Kod pocztowy
@@ -576,8 +576,8 @@ pl:
         email: E-mail
         send_invoice_after_checkout: Wyślij fakturę automatycznie
         company_name: Nazwa firmy
-        line_1_address: Wiersz adresowy 1
-        line_2_address: Wiersz adresu 2
+        line_1: Wiersz adresowy 1
+        line_2: Wiersz adresu 2
         city: Miasto
         country: Kraj
         postal_code: Kod pocztowy
