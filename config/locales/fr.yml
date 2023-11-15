@@ -67,6 +67,12 @@ fr:
       not_created: Des erreurs sont survenus durant l'import et certains collaborateurs n'ont pas pu être enregistré
       not_registered_header:
         collaborator: Erreurs
+  quote_mailer:
+    send_quote:
+      title: "Votre Devis"
+      greeting: "Bonjour %{customer_name},"
+      message: "Merci d'avoir demandé un devis. Veuillez le consulter et l'accepter si vous êtes prêt à procéder."
+      button_text: "Accepter le Devis"
   register_collaborators_mailer:
     subject: Bilan de votre assignation
     recap:

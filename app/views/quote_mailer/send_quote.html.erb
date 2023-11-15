@@ -1,12 +1,47 @@
-<%# generate a button_to accept_quote %>
-<%= button_to(
-    "Accept Quote", 
-    accept_quote_url(
-      @quote,
-      host: @account.domain,
-      subdomain: @account.subdomain,
-      port: Rails.env.development? ? 3000 : nil
-    ), 
-    method: :patch, 
-    class: "cursor-pointer rounded-md bg-primary px-3 py-2 text-sm font-semibold text-white shadow-sm focus:outline focus:ring-2 focus:ring-inset focus:ring-bg-primary"
-  )%>
+<!DOCTYPE html>
+<html>
+<head>
+  <title><%= t('quote_mailer.send_quote.title') %></title>
+  <style>
+    .button {
+      display: inline-block;
+      padding: 10px 15px;
+      font-size: 14px;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      outline: none;
+      color: #fff;
+      background-color: #007bff;
+      border: none;
+      border-radius: 5px;
+      box-shadow: 0 9px #999;
+    }
+
+    .button:hover { background-color: #0069d9 }
+
+    .button:active {
+      background-color: #0062cc;
+      box-shadow: 0 5px #666;
+      transform: translateY(4px);
+    }
+  </style>
+</head>
+<body>
+  <p><%= t('quote_mailer.send_quote.greeting', customer_name: @quote.customer_full_name) %></p>
+  <p><%= t('quote_mailer.send_quote.message') %></p>
+
+  <%= button_to(
+        t('quote_mailer.send_quote.button_text'), 
+        accept_quote_url(
+          @quote,
+          host: @account.domain,
+          subdomain: @account.subdomain,
+          port: Rails.env.development? ? 3000 : nil
+        ), 
+        method: :patch, 
+        class: "button"
+      )
+  %>
+</body>
+</html>

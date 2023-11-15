@@ -59,6 +59,12 @@ de:
       notice_message: Ihre Aufgaben wurden gesendet, überprüfen Sie Ihre E-Mails für die Zusammenfassung.
     register_collaborator_to_learning_items:
       notice_message: Ihre Aufgaben wurden gesendet, überprüfen Sie Ihre E-Mails für die Zusammenfassung.
+  quote_mailer:
+    send_quote:
+      title: "Ihr Angebot"
+      greeting: "Hallo %{customer_name},"
+      message: "Vielen Dank für Ihre Angebotsanfrage. Bitte überprüfen Sie es und akzeptieren Sie es, wenn Sie bereit sind, fortzufahren."
+      button_text: "Angebot Akzeptieren"
   import_collaborators_mailer:
     errors:
       subject: Des collaborateurs n'ont pas pu être créée

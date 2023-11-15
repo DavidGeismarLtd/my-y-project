@@ -59,6 +59,12 @@ pl:
       notice_message: Twoje zadania zostały wysłane, sprawdź podsumowanie w e-mailach.
     register_collaborator_to_learning_items:
       notice_message: Twoje zadania zostały wysłane, sprawdź podsumowanie w e-mailach.
+  quote_mailer:
+    send_quote:
+      title: "Twoja Oferta"
+      greeting: "Witaj %{customer_name},"
+      message: "Dziękujemy za złożenie zapytania ofertowego. Proszę przejrzeć ofertę i zaakceptować ją, jeśli jesteś gotowy do dalszych działań."
+      button_text: "Zaakceptuj Ofertę"
   import_collaborators_mailer:
     errors:
       subject: Des collaborateurs n'ont pas pu être créée

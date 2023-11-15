@@ -66,6 +66,12 @@ es:
       not_created: Des erreurs sont survenus durant l'import et certains collaborateurs n'ont pas pu être enregistré
       not_registered_header:
         collaborator: Erreurs
+  quote_mailer:
+    send_quote:
+      title: "Su Presupuesto"
+      greeting: "Hola %{customer_name},"
+      message: "Gracias por solicitar un presupuesto. Por favor, revíselo y acéptelo si está listo para proceder."
+      button_text: "Aceptar Presupuesto"
   register_collaborators_mailer:
     subject: Revisión de su tarea
     recap:

@@ -59,6 +59,12 @@ it:
       notice_message: I tuoi compiti sono stati inviati, controlla le tue e-mail per il riepilogo.
     register_collaborator_to_learning_items:
       notice_message: I tuoi compiti sono stati inviati, controlla le tue e-mail per il riepilogo.
+  quote_mailer:
+    send_quote:
+      title: "Il Tuo Preventivo"
+      greeting: "Ciao %{customer_name},"
+      message: "Grazie per aver richiesto un preventivo. Si prega di esaminarlo e accettarlo se si è pronti a procedere."
+      button_text: "Accetta Preventivo"
   import_collaborators_mailer:
     errors:
       subject: Des collaborateurs n'ont pas pu être créée
