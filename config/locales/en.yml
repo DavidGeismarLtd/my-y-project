@@ -899,6 +899,31 @@ en:
   callback_form_submission:
     success: Your message was successfully sent, we will come back to you shortly
   views:
+    quotes:
+      new:
+        personal_information:
+          title: "Personal Information"
+          description: "Please fill out your personal information"
+        company_information:
+          title: "Company Information"
+          description: "Please fill out your company information"
+        address:
+          title: "Address"
+          description: "Please fill out your address details"
+        choose_items:
+          title: "Choose items"
+          description: "Please choose items for your quote"
+        finalize_quote:
+          title: "Finalize your quote"
+          description: "Please fill out your company information"
+        actions:
+          cancel: "Cancel"
+          create_quote: "Create Quote"
+          add_line_item: "Add Line Item"
+      line_items:
+        partials:
+          line_item_fields:
+            remove: "Remove Line Item"
     forced_revocation_links:
       edit:
         title: Please choose %{required_revocation_count} registrations to revoke

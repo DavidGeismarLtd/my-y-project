@@ -9,6 +9,7 @@ class QuoteDashboard < Administrate::BaseDashboard
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
     id: Field::Number,
+    status: Field::String,
     account: Field::BelongsTo,
     company_name: Field::String,
     email: Field::String,
@@ -38,7 +39,7 @@ class QuoteDashboard < Administrate::BaseDashboard
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
-    id
+    status
     account
     company_name
     email

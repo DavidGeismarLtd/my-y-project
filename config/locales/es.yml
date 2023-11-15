@@ -832,6 +832,31 @@ es:
   callback_form_submission:
     success: Su mensaje fue enviado con éxito, le responderemos a la brevedad.
   views:
+    quotes:
+      new:
+        personal_information:
+          title: "Información Personal"
+          description: "Por favor, rellene su información personal"
+        company_information:
+          title: "Información de la Empresa"
+          description: "Por favor, rellene la información de su empresa"
+        address:
+          title: "Dirección"
+          description: "Por favor, rellene los detalles de su dirección"
+        choose_items:
+          title: "Elegir Artículos"
+          description: "Por favor, elija artículos para su presupuesto"
+        finalize_quote:
+          title: "Finalizar su Presupuesto"
+          description: "Por favor, rellene la información de su empresa"
+        actions:
+          cancel: "Cancelar"
+          create_quote: "Crear Presupuesto"
+          add_line_item: "Añadir Artículo"
+      line_items:
+        partials:
+          line_item_fields:
+            remove: "Eliminar Artículo"
     authors:
       show:
         discover_trainings: Descubre sus entrenamientos

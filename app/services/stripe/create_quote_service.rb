@@ -5,6 +5,7 @@ module Stripe
       :quote,
       :account
     )
+
     def initialize(quote:)
       self.quote = quote
       self.account = quote.account
@@ -105,7 +106,8 @@ module Stripe
         product = ::Product.find(line_item.product_id)
         {
           product_id: line_item.product_id,
-          learning_item_global_id: product.learning_item_global_id
+          learning_item_global_id: product.learning_item_global_id,
+          quantity: line_item.quantity
         }
       end.to_json
     end

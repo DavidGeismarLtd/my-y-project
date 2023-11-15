@@ -14,6 +14,8 @@
 #  invoice_prefix              :string
 #  line_1                      :string
 #  line_2                      :string
+#  name                        :string
+#  phone                       :string
 #  postal_code                 :string
 #  send_invoice_after_checkout :boolean          default(FALSE)
 #  tax_number                  :string
@@ -40,7 +42,7 @@ class BillingDetail < ApplicationRecord
   belongs_to :organization, optional: true
   belongs_to :user, optional: true
   # validations
-  validates :company_name, :line_1, :city, :country, :email, :postal_code, :company_number, :tax_number,
+  validates :company_name, :line_1, :city, :country, :email, :postal_code,
             presence: true, on: :update
   validates :current_increment, numericality: { greater_than_or_equal_to: 0 }, on: :update
 

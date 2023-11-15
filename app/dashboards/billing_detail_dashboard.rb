@@ -13,7 +13,7 @@ class BillingDetailDashboard < Administrate::BaseDashboard
     company_name: Field::String,
     send_invoice_after_checkout: Field::Boolean,
     line_1: Field::String,
-    line_2_address: Field::String,
+    line_2: Field::String,
     city: Field::String,
     country: Field::String,
     email: Field::String,
@@ -49,7 +49,7 @@ class BillingDetailDashboard < Administrate::BaseDashboard
     tax_number
     company_number
     line_1
-    line_2_address
+    line_2
     city
     country
     postal_code
@@ -66,7 +66,7 @@ class BillingDetailDashboard < Administrate::BaseDashboard
     company_name
     company_number
     line_1
-    line_2_address
+    line_2
     city
     country
     postal_code

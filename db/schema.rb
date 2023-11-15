@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_11_08_114254) do
+ActiveRecord::Schema[7.0].define(version: 2023_11_15_093045) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -211,6 +211,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_08_114254) do
     t.integer "current_increment", default: 0
     t.bigint "user_id"
     t.bigint "organization_id"
+    t.string "phone"
+    t.string "name"
     t.index ["account_id"], name: "index_billing_details_on_account_id"
     t.index ["organization_id"], name: "index_billing_details_on_organization_id"
     t.index ["user_id"], name: "index_billing_details_on_user_id"
@@ -245,6 +247,18 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_08_114254) do
     t.index ["product_id"], name: "index_categories_products_on_product_id"
   end
 
+  create_table "collaborator_fieldable_custom_fieldables", force: :cascade do |t|
+    t.string "fieldable_type", null: false
+    t.bigint "fieldable_id", null: false
+    t.string "custom_fieldable_type", null: false
+    t.bigint "custom_fieldable_id", null: false
+    t.boolean "required", default: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["custom_fieldable_type", "custom_fieldable_id"], name: "index_cfcf_on_custom_fieldable"
+    t.index ["fieldable_type", "fieldable_id"], name: "index_cfcf_on_fieldable"
+  end
+
   create_table "currencies", force: :cascade do |t|
     t.string "code", null: false
     t.string "name", null: false
@@ -263,6 +277,19 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_08_114254) do
     t.bigint "account_id", null: false
     t.index ["account_id"], name: "index_editable_fields_on_account_id"
     t.index ["page_id"], name: "index_editable_fields_on_page_id"
+  end
+
+  create_table "fieldable_custom_fieldables", force: :cascade do |t|
+    t.string "fieldable_type", null: false
+    t.bigint "fieldable_id", null: false
+    t.string "custom_fieldable_type", null: false
+    t.bigint "custom_fieldable_id", null: false
+    t.string "value"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.boolean "required", default: false
+    t.index ["custom_fieldable_type", "custom_fieldable_id"], name: "index_fieldable_custom_fieldables_on_custom_fieldable"
+    t.index ["fieldable_type", "fieldable_id"], name: "index_fieldable_custom_fieldables_on_fieldable"
   end
 
   create_table "forced_revocation_links", force: :cascade do |t|
@@ -388,7 +415,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_08_114254) do
     t.integer "total_without_tax_cents"
     t.integer "total_with_tax_cents"
     t.string "currency"
-    t.bigint "user_id", null: false
     t.bigint "payment_transaction_id"
     t.bigint "account_id", null: false
     t.datetime "created_at", null: false
@@ -401,9 +427,11 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_08_114254) do
     t.jsonb "stripe_data", default: {}
     t.bigint "quote_id"
     t.string "stripe_invoice_id"
-    t.bigint "organization_id"
+    t.bigint "user_id"
+    t.string "billable_type"
+    t.bigint "billable_id"
     t.index ["account_id"], name: "index_invoices_on_account_id"
-    t.index ["organization_id"], name: "index_invoices_on_organization_id"
+    t.index ["billable_type", "billable_id"], name: "index_invoices_on_billable"
     t.index ["payment_transaction_id"], name: "index_invoices_on_payment_transaction_id", unique: true
     t.index ["quote_id"], name: "index_invoices_on_quote_id"
     t.index ["user_id"], name: "index_invoices_on_user_id"
@@ -639,6 +667,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_08_114254) do
     t.string "management_mode", default: "buy"
     t.string "tax_number"
     t.string "lifecycle", default: "live"
+    t.jsonb "custom_fields", default: []
+    t.jsonb "collaborators_custom_fields", default: []
     t.jsonb "stripe_data", default: {}
     t.string "stripe_live_customer_id"
     t.string "stripe_test_customer_id"
@@ -1338,6 +1368,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_08_114254) do
     t.string "stripe_test_customer_id"
     t.string "tax_number"
     t.jsonb "access_control_list", default: {"page"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "quote"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true}, "skill"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "author"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "ticket"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "invoice"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true}, "manager"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "product"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "request"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "argument"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "category"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "customer"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "app_style"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "testimonial"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "collaborator"=>{"show"=>true, "index"=>true, "create"=>true}, "organization"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true, "administer"=>true}, "registration"=>{"show"=>true, "index"=>true, "export"=>true}, "subscription"=>{"show"=>true, "index"=>true}, "global_config"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "billing_detail"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "organization_credit"=>{"new"=>true, "show"=>true, "index"=>true, "create"=>true}, "payment_transaction"=>{"edit"=>true, "show"=>true, "index"=>true, "export"=>true}, "frequently_asked_question"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "training_budget_transaction"=>{"new"=>true, "show"=>true, "index"=>true, "create"=>true}}
+    t.jsonb "custom_fields", default: []
     t.jsonb "stripe_data", default: {}
     t.index ["account_id"], name: "index_users_on_account_id"
     t.index ["email", "account_id"], name: "index_users_on_email_and_account_id", unique: true
@@ -1388,7 +1419,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_08_114254) do
   add_foreign_key "invoice_items", "invoices"
   add_foreign_key "invoice_items", "products"
   add_foreign_key "invoices", "accounts"
-  add_foreign_key "invoices", "organizations"
   add_foreign_key "invoices", "payment_transactions"
   add_foreign_key "invoices", "quotes"
   add_foreign_key "invoices", "users"

@@ -46,6 +46,7 @@
 class Quote < ApplicationRecord
   include Tenantable
   has_many :line_items, dependent: :destroy
+
   accepts_nested_attributes_for :line_items, reject_if: :all_blank, allow_destroy: true
   # validates :first_name, presence: true
   # validates :last_name, presence: true
@@ -63,5 +64,10 @@ class Quote < ApplicationRecord
   has_one_attached :pdf
   def customer_full_name
     "#{first_name} #{last_name}"
+  end
+
+  def update_billing_detail(attributes)
+    billable.create_billing_detail(attributes) unless billable.billing_detail
+    billable.billing_detail.update(attributes)
   end
 end

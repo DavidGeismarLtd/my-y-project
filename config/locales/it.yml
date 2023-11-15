@@ -834,6 +834,31 @@ it:
   callback_form_submission:
     success: Il tuo messaggio è stato inviato con successo, ti ricontatteremo a breve
   views:
+    quotes:
+      new:
+        personal_information:
+          title: "Informazioni Personali"
+          description: "Si prega di compilare le proprie informazioni personali"
+        company_information:
+          title: "Informazioni Aziendali"
+          description: "Si prega di compilare le informazioni aziendali"
+        address:
+          title: "Indirizzo"
+          description: "Si prega di compilare i dettagli del proprio indirizzo"
+        choose_items:
+          title: "Scegli Articoli"
+          description: "Si prega di scegliere gli articoli per il proprio preventivo"
+        finalize_quote:
+          title: "Finalizza il Preventivo"
+          description: "Si prega di compilare le informazioni aziendali"
+        actions:
+          cancel: "Annulla"
+          create_quote: "Crea Preventivo"
+          add_line_item: "Aggiungi Articolo"
+      line_items:
+        partials:
+          line_item_fields:
+            remove: "Rimuovi Articolo"
     authors:
       show:
         discover_trainings: Scopri i suoi allenamenti

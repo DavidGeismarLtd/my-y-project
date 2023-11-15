@@ -8,6 +8,7 @@ class QuotesController < ApplicationController
       redirect_to identify_user_path
     end
     @quote = Quote.new
+    authorize @quote
   end
 
   def identify_user_path
@@ -19,19 +20,25 @@ class QuotesController < ApplicationController
   def create
     @quote = Quote.new(quote_params)
     @quote.user = current_user
-    @quote.billable = billable
-    billable.billing_detail.update(billing_detail_params)
-    if @quote.save
+    @quote.billable = determine_billable
+
+    billing_detail = @quote.billable.billing_detail || @quote.billable.build_billing_detail
+    billing_detail.assign_attributes(billing_detail_params)
+
+    if @quote.valid? && billing_detail.valid?
+      @quote.save
+      billing_detail.save
       Stripe::CreateQuoteService.call(quote: @quote)
       flash[:success] = 'Quote created successfully'
       redirect_to root_path
     else
+      flash.now[:error] = @quote.errors.full_messages + billing_detail.errors.full_messages
       render :new
     end
   end
-  
-  def billable
-    current_user.organization ? current_user.organization : current_user
+
+  def determine_billable
+    current_user.organization || current_user
   end
 
   def cancel_quote
@@ -96,7 +103,7 @@ class QuotesController < ApplicationController
       to_postal_code: @quote.postal_code,
       to_tax_number: @quote.tax_number
     )
-    @invoice.organization = @quote.organization if @quote.organization
+    @invoice.billable = @quote.billable
     @invoice.save!
     # attach invoice
     stripe_invoice = Stripe::Invoice.finalize_invoice(
@@ -108,7 +115,9 @@ class QuotesController < ApplicationController
     @invoice.update(stripe_data: stripe_invoice, status: stripe_invoice.status)
     attach_pdf_from_stripe(stripe_invoice)
     flash[:success] = 'Quote accepted successfully'
-    redirect_to root_path
+    # redirect back
+    redirect_back(fallback_location: root_path)
+    # redirect_to root_path
   end
 
   def attach_pdf_from_stripe(stripe_invoice)

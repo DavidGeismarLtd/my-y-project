@@ -19,13 +19,15 @@ module StripeWebhooks
     SUBSCRIPTION_UPDATED_EVENT_TYPE = 'customer.subscription.updated'
     SUBSCRIPTION_RESUMED_EVENT_TYPE = 'customer.subscription.resumed'
     SUBSCRIPTION_PAUSED_EVENT_TYPE = 'customer.subscription.paused'
+    CUSTOMER_UPDATED_EVENT_TYPE = 'customer.updated'
     INVOICE_PAID_EVENT_TYPE = 'invoice.paid'
     SUPPORTED_EVENTS = [
       SESSION_COMPLETED_EVENT_TYPE,
       SUBSCRIPTION_DELETED_EVENT_TYPE,
       INVOICE_PAID_EVENT_TYPE,
       SUBSCRIPTION_CREATED_EVENT_TYPE,
-      SUBSCRIPTION_UPDATED_EVENT_TYPE
+      SUBSCRIPTION_UPDATED_EVENT_TYPE,
+      CUSTOMER_UPDATED_EVENT_TYPE
       # SUBSCRIPTION_RESUMED_EVENT_TYPE
       # SUBSCRIPTION_PAUSED_EVENT_TYPE
     ].freeze
@@ -78,6 +80,8 @@ module StripeWebhooks
           handle_paid_invoice
         when SUBSCRIPTION_UPDATED_EVENT_TYPE
           handle_subscription_updated
+        when CUSTOMER_UPDATED_EVENT_TYPE
+          handle_customer_updated
           # not handling these events for now
           # when SUBSCRIPTION_PAUSED_EVENT_TYPE
           #   handle_subscription_paused
@@ -87,6 +91,31 @@ module StripeWebhooks
 
         stripe_event.update(processed_at: Time.current)
       end
+    end
+
+    def handle_customer_updated
+      return unless billable
+
+      billable.billing_detail.update(
+        name: payload_object['name'],
+        email: payload_object['email'],
+        phone: payload_object['phone'],
+        line_1: payload_object['address']['line1'],
+        line_2: payload_object['address']['line2'],
+        city: payload_object['address']['city'],
+        postal_code: payload_object['address']['postal_code'],
+        country: payload_object['address']['country']
+      )
+    end
+
+    def billable
+      return @billable if @billable
+
+      mode = payload_object['livemode'] ? 'live' : 'test'
+
+      @billable = Organization.send("find_by_stripe_#{mode}_customer_id",
+                                    payload_object['id']) || User.send("find_by_stripe_#{mode}_customer_id",
+                                                                       payload_object['id'])
     end
 
     def handle_subscription_created
@@ -127,6 +156,7 @@ module StripeWebhooks
 
     def handle_paid_invoice
       # update invoice status
+      binding.pry
       handle_pay_by_quote if payload_object[:billing_reason] == 'quote_accept'
       return unless payload_object[:subscription]
 
@@ -149,7 +179,8 @@ module StripeWebhooks
       stripe_event.update(invoice_id: invoice.id)
       invoice.update(status: payload_object[:status])
       user = User.find(payload_object[:metadata][:user_id])
-      if user.organization_owner?
+      binding.pry
+      if invoice.billable_type == 'Organization'
         create_organization_credits!(invoice, user)
       else
         register_customer_to_learning_items(invoice, user)
@@ -244,6 +275,8 @@ module StripeWebhooks
     end
 
     def account
+      return unless account_id
+
       @account ||= Account.find(account_id)
     end
 
@@ -283,6 +316,8 @@ module StripeWebhooks
         payload_object[:metadata][:account_id]
       when INVOICE_PAID_EVENT_TYPE
         payload_object[:metadata][:account_id] || payload_object[:lines][:data].first[:metadata][:account_id]
+      when CUSTOMER_UPDATED_EVENT_TYPE
+        billable.account.id
       end
     end
 

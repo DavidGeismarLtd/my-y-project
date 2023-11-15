@@ -1076,6 +1076,31 @@ fr:
   callback_form_submission:
     success: 'Votre message a bien été envoyé à notre équipe, nous reviendrons vers vous rapidement'
   views:
+    quotes:
+      new:
+        personal_information:
+          title: "Informations personnelles"
+          description: "Veuillez remplir vos informations personnelles"
+        company_information:
+          title: "Informations sur l'entreprise"
+          description: "Veuillez remplir les informations de votre entreprise"
+        address:
+          title: "Adresse"
+          description: "Veuillez remplir les détails de votre adresse"
+        choose_items:
+          title: "Choisissez les articles"
+          description: "Veuillez choisir les articles pour votre devis"
+        finalize_quote:
+          title: "Finalisez votre devis"
+          description: "Veuillez remplir les informations de votre entreprise"
+        actions:
+          cancel: "Annuler"
+          create_quote: "Créer un devis"
+          add_line_item: "Ajouter un article"
+      line_items:
+        partials:
+          line_item_fields:
+            remove: "Supprimer l'article"
     forced_revocation_links:
       edit:
         title: Veuillez choisir %{required_revocation_count} inscriptions à révoquer

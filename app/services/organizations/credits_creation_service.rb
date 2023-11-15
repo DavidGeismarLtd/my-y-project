@@ -1,3 +1,5 @@
+require 'active_support/core_ext/hash/indifferent_access'
+
 module Organizations
   class CreditsCreationService < ApplicationService
     attr_accessor(
@@ -28,9 +30,10 @@ module Organizations
     end
 
     def call
-      binding.pry
       products_learning_items.each do |product_learning_item|
+        product_learning_item = product_learning_item.with_indifferent_access
         quantity = product_learning_item[:quantity].blank? ? 1 : product_learning_item[:quantity]
+        binding.pry
         Organizations::BulkCreditCreationService.call(
           organization_owner:,
           product_id: product_learning_item[:product_id],

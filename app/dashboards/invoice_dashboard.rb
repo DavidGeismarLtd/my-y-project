@@ -13,6 +13,7 @@ class InvoiceDashboard < Administrate::BaseDashboard
     number: Field::String,
     pdf_record: Field::ActiveStorage,
     user: Field::BelongsTo,
+    billable: Field::Polymorphic,
     organization_credits: Field::HasMany,
     registrations: Field::HasMany,
     quote: Field::BelongsTo,
@@ -35,6 +36,7 @@ class InvoiceDashboard < Administrate::BaseDashboard
     number
     pdf_record
     user
+    billable
     organization_credits
     registrations
     quote

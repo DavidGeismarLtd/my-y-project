@@ -17,6 +17,7 @@ class OrganizationDashboard < Administrate::BaseDashboard
       searchable_fields: ['email']
     ),
     quotes: Field::HasMany,
+    billing_detail: Field::HasOne,
     invoices: Field::HasMany,
     training_budget_total: Field::Number,
     collaborators_count: Field::Number,
@@ -74,6 +75,7 @@ class OrganizationDashboard < Administrate::BaseDashboard
     name
     tax_number
     phone
+    billing_detail
     management_mode
     allow_buy_budget
     enable_collaborator_upload

@@ -4,7 +4,9 @@
 #
 #  id                                     :bigint           not null, primary key
 #  allow_buy_budget                       :boolean          default(FALSE)
+#  collaborators_custom_fields            :jsonb
 #  create_collaborator_on_lms_from_import :boolean          default(FALSE)
+#  custom_fields                          :jsonb
 #  email                                  :string
 #  enable_collaborator_upload             :boolean          default(FALSE)
 #  learners_count                         :string

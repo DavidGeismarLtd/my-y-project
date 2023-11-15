@@ -4,7 +4,9 @@
 #
 #  id                                     :bigint           not null, primary key
 #  allow_buy_budget                       :boolean          default(FALSE)
+#  collaborators_custom_fields            :jsonb
 #  create_collaborator_on_lms_from_import :boolean          default(FALSE)
+#  custom_fields                          :jsonb
 #  email                                  :string
 #  enable_collaborator_upload             :boolean          default(FALSE)
 #  learners_count                         :string
@@ -42,7 +44,7 @@ class Organization < ApplicationRecord
   has_many :organizations_users
   has_many :payment_transactions
   has_many :invoices, dependent: :destroy
-  has_many :quotes, dependent: :destroy
+  has_many :quotes, dependent: :destroy, as: :billable
   has_many :registrations
   has_many :import_jobs
   has_many :users, through: :organizations_users
