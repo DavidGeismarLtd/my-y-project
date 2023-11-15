@@ -1223,6 +1223,7 @@ es:
             subtitle: Aún no tenemos ningún curso disponible
             message: Vuelve pronto para descubrir nuestros cursos ...
       show:
+        request_quote: Solicitar un presupuesto
         register: Registro
         duration:
           content: de contenido

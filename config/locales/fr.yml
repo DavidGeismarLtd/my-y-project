@@ -1475,6 +1475,7 @@ fr:
             subtitle: Il n'y a pas encore de formations disponibles
             message: Revenez nous voir plus tard pour découvrir les formations proposées.
       show:
+        request_quote: Demander un devis
         register: S'inscrire
         duration:
           content: de contenu

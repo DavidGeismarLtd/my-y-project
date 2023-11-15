@@ -1267,6 +1267,7 @@ en:
           subscription: Subscriptions
           free: Free Courses
       show:
+        request_quote: Request a quote
         register: Register
         duration:
           content: of content
