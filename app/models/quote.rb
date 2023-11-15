@@ -51,7 +51,7 @@ class Quote < ApplicationRecord
   # validates :first_name, presence: true
   # validates :last_name, presence: true
   # validates :email, presence: true, format: { with: URI::MailTo::EMAIL_REGEXP }
-  validates :phone_number, presence: true
+  validates :phone, presence: true
   # validates :company_name, presence: true
   # belongs_to :user
   # belongs_to :organization, optional: true

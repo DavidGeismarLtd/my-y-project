@@ -89,7 +89,8 @@ class QuotesController < ApplicationController
       :line_2,
       :city,
       :postal_code,
-      :country
+      :country,
+      :phone
     )
   end
 
@@ -97,7 +98,7 @@ class QuotesController < ApplicationController
     params
       .require(:quote)
       .permit(
-        :phone_number,
+        :phone,
         :email,
         :first_name,
         :last_name,

@@ -156,7 +156,6 @@ module StripeWebhooks
 
     def handle_paid_invoice
       # update invoice status
-      binding.pry
       handle_pay_by_quote if payload_object[:billing_reason] == 'quote_accept'
       return unless payload_object[:subscription]
 
@@ -179,7 +178,6 @@ module StripeWebhooks
       stripe_event.update(invoice_id: invoice.id)
       invoice.update(status: payload_object[:status])
       user = User.find(payload_object[:metadata][:user_id])
-      binding.pry
       if invoice.billable_type == 'Organization'
         create_organization_credits!(invoice, user)
       else
