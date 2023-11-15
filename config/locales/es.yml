@@ -1336,6 +1336,18 @@ es:
           message: Mensaje
           submit: Confirmar
       show:
+        quotes: "Cotizaciones"
+        pdf_link: "Enlace PDF"
+        status: "Estado"
+        creation_date: "Fecha de Creación"
+        actions: "Acciones"
+        view_pdf: "Ver PDF"
+        no_pdf_attached: "No hay PDF adjunto"
+        accept: "Aceptar"
+        cancel: "Cancelar"
+        pay_invoice: "Pagar factura"
+        see_invoice: "Ver factura"
+        are_you_sure: "¿Estás seguro?"
         handle_subscriptions: '-> Administre sus suscripciones y facturas relacionadas'
         subscriptions: tus suscripciones
         edit: editar

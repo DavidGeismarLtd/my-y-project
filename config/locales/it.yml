@@ -1336,6 +1336,18 @@ it:
           message: Message
           submit: Save
       show:
+        quotes: "Preventivi"
+        pdf_link: "Link PDF"
+        status: "Stato"
+        creation_date: "Data di Creazione"
+        actions: "Azioni"
+        view_pdf: "Visualizza PDF"
+        no_pdf_attached: "Nessun PDF allegato"
+        accept: "Accetta"
+        cancel: "Annulla"
+        pay_invoice: "Paga fattura"
+        see_invoice: "Vedi fattura"
+        are_you_sure: "Sei sicuro?"
         handle_subscriptions: '-> Gestisci i tuoi abbonamenti e relative fatture'
         subscriptions: I tuoi abbonamenti
         edit: modificare

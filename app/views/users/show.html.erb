@@ -68,7 +68,8 @@
             </dd>
           </div>
         <% end %>
-        <%= render "quotes" %>
+        <%= render "quotes"  if current_user.quotes.present? %>
+        
       </dl>
     </div>
   </div>

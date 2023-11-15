@@ -1591,6 +1591,18 @@ fr:
           message: Message
           submit: Sauvegarder
       show:
+        quotes: "Devis"
+        pdf_link: "Lien PDF"
+        status: "Statut"
+        creation_date: "Date de Création"
+        actions: "Actions"
+        view_pdf: "Voir le PDF"
+        no_pdf_attached: "Aucun PDF attaché"
+        accept: "Accepter"
+        cancel: "Annuler"
+        pay_invoice: "Payer la facture"
+        see_invoice: "Voir la facture"
+        are_you_sure: "Êtes-vous sûr?"
         handle_subscriptions: '-> Gérer vos abonnements et les factures liées'
         subscriptions: Vos abonnements
         edit: Modifier

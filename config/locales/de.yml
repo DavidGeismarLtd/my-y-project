@@ -1310,6 +1310,18 @@ de:
           message: Nachricht
           submit: Bestätigen Sie
       show:
+        quotes: "Angebote"
+        pdf_link: "PDF-Link"
+        status: "Status"
+        creation_date: "Erstellungsdatum"
+        actions: "Aktionen"
+        view_pdf: "PDF anzeigen"
+        no_pdf_attached: "Kein PDF angehängt"
+        accept: "Akzeptieren"
+        cancel: "Abbrechen"
+        pay_invoice: "Rechnung bezahlen"
+        see_invoice: "Rechnung ansehen"
+        are_you_sure: "Sind Sie sicher?"
         handle_subscriptions: '-> Verwalten Sie Ihre Abonnements und zugehörigen Rechnungen'
         subscriptions: Ihre Abonnements
         edit: bearbeiten

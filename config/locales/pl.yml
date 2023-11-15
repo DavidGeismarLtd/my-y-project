@@ -1292,6 +1292,18 @@ pl:
           message: Wiadomość
           submit: Potwierdzać
       show:
+        quotes: "Wyceny"
+        pdf_link: "Link do PDF"
+        status: "Status"
+        creation_date: "Data utworzenia"
+        actions: "Działania"
+        view_pdf: "Zobacz PDF"
+        no_pdf_attached: "Brak załączonego PDF"
+        accept: "Zaakceptuj"
+        cancel: "Anuluj"
+        pay_invoice: "Zapłać fakturę"
+        see_invoice: "Zobacz fakturę"
+        are_you_sure: "Czy jesteś pewny?"
         handle_subscriptions: '-> Zarządzaj swoimi subskrypcjami i powiązanymi fakturami'
         subscriptions: Twoje subskrypcje
         edit: edytować

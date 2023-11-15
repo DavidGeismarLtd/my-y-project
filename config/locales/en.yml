@@ -1400,6 +1400,18 @@ en:
           message: Message
           submit: Save
       show:
+        quotes: "Quotes"
+        pdf_link: "PDF Link"
+        status: "Status"
+        creation_date: "Creation Date"
+        actions: "Actions"
+        view_pdf: "View PDF"
+        no_pdf_attached: "No PDF attached"
+        accept: "Accept"
+        cancel: "Cancel"
+        pay_invoice: "Pay invoice"
+        see_invoice: "See invoice"
+        are_you_sure: "Are you sure?"
         handle_subscriptions: '-> Manage your subscriptions and related invoices'
         subscriptions: Your subscriptions
         edit: Edit
