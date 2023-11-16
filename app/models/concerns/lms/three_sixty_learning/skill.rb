@@ -24,7 +24,7 @@ module Lms
           }
           existing_skill = find_by(lms_id: lms_skill._id, account_id: account.id)
           if existing_skill
-            existing_skill.update!(base_attributes)
+            existing_skill.update(base_attributes)
           else
             create(base_attributes.merge(translatable_attributes(lms_skill, account)))
           end
