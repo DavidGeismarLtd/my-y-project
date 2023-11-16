@@ -6,6 +6,7 @@ RSpec.describe Organizations::FetchConsiderationForOperationService do
   let(:organization) do
     create(
       :organization,
+      :with_organization_owner,
       account:,
       management_mode: organization_management_mode
     )

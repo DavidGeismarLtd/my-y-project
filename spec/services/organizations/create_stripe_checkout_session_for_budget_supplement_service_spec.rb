@@ -48,7 +48,7 @@ RSpec.describe Organizations::CreateStripeCheckoutSessionForBudgetSupplementServ
       line_items:,
       mode: 'payment',
       success_url: thank_you_url(host: account.app_host),
-      cancel_url: organization_url(organization_id,
+      cancel_url: organization_url(I18n.locale, organization_id,
                                    host: account.app_host),
       locale: 'fr',
       submit_type: 'pay',
@@ -69,9 +69,9 @@ RSpec.describe Organizations::CreateStripeCheckoutSessionForBudgetSupplementServ
   end
   subject do
     Organizations::CreateStripeCheckoutSessionForBudgetSupplementService.call(
-      billable: organization_owner,
+      user: organization_owner,
       account:,
-      organization_id:,
+      organization:,
       requested_budget:
     )
   end

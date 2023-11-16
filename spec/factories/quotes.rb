@@ -45,5 +45,9 @@
 #
 FactoryBot.define do
   factory :quote do
+    association :account
+    association :user
+    phone { FFaker::PhoneNumber.phone_number }
+    billable { user }
   end
 end

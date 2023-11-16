@@ -17,6 +17,7 @@ RSpec.describe IndividualLearners::RegisterLearnerToLearningItemsService do
 
       it 'calls item registration service with the right group item_global_id' do
         expect(LearningManagementSystems::RegisterLearnerToLearningItemService).to receive(:call).with({
+                                                                                                         invoice: nil,
                                                                                                          learner:,
                                                                                                          learning_item: open_session_for_program,
                                                                                                          product:,

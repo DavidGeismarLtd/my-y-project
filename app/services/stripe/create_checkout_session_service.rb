@@ -220,7 +220,7 @@ module Stripe
     end
 
     def billable
-      if user.organization
+      if user.respond_to?(:organization) && user.organization
         user.organization
       else
         user

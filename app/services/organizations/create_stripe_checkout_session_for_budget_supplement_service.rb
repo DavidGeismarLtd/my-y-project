@@ -3,23 +3,23 @@ module Organizations
     include StripeSupport
     include Rails.application.routes.url_helpers
     attr_accessor(
-      :billable,
+      :user,
       :account,
       :requested_budget,
-      :organization_id
+      :organization
     )
 
-    def initialize(billable:, account:, requested_budget:, organization_id:)
-      self.billable = billable
+    def initialize(user:, account:, requested_budget:, organization:)
+      self.user = user
       self.account = account
-      self.organization_id = organization_id
+      self.organization = organization
       self.requested_budget = requested_budget
       super()
     end
 
     def stripe_customer
       Stripe::FindOrCreateCustomerService.call(
-        billable:,
+        billable: organization,
         stripe_mode: account.stripe_payment_mode
       )
     end
@@ -48,7 +48,7 @@ module Organizations
         line_items:,
         mode: 'payment',
         success_url: thank_you_url(host: account.app_host),
-        cancel_url: organization_url(organization_id,
+        cancel_url: organization_url(I18n.locale, organization_id,
                                      host: account.app_host),
         locale: account.default_locale,
         submit_type: 'pay',
@@ -62,10 +62,10 @@ module Organizations
 
     def metadata
       {
-        billable_id: billable.id,
+        user: user.id,
         account_id: account.id,
         kind: 'budget_addition',
-        organization_id:,
+        organization_id: organization.id,
         requested_budget: requested_budget.to_i * 100
       }
     end

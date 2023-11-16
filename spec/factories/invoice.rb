@@ -26,5 +26,6 @@ FactoryBot.define do
     to_phone { '012389383838' }
     to_postal_code { 'W69LH' }
     to_tax_number { '67489932' }
+    billable { user }
   end
 end

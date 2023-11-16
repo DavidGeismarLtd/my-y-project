@@ -73,7 +73,7 @@ Rails.application.routes.draw do
   patch '/cancel-quote/:id', to: 'quotes#cancel_quote', as: :cancel_quote
 
   scope "(:locale)", locale: /#{Language::SUPPORTED.join('|')}/, defaults: { maglev_layout: true } do
-    resources :quotes, only: [:create, :new]
+    resources :quotes, only: [:create]
     resources :forced_revocation_links, only: %i[edit update]
     resource :user, only: [:destroy, :edit, :update]
 

@@ -52,7 +52,8 @@ module IndividualLearners
     def perform_custom_account_actions
       return unless CustomActions::OnLmsUserCreation.const_defined?(account.name.underscore.classify)
 
-      CustomActions::OnLmsUserCreation.const_get(account.name.classify).call(user: learner, payment_transaction:)
+      CustomActions::OnLmsUserCreation.const_get(account.name.classify).call(user: learner, payment_transaction:,
+                                                                             invoice:)
     rescue StandardError => e
       Sentry.capture_exception(e)
     end

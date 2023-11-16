@@ -8,6 +8,7 @@ RSpec.describe IndividualLearners::RegisterLearnerToLearningItemsService do
       let(:groups) { [] }
       it 'should call specific class for account actions' do
         expect(CustomActions::OnLmsUserCreation::Prestashop).to receive(:call).with({
+                                                                                      invoice: nil,
                                                                                       payment_transaction: nil,
                                                                                       user: customer
                                                                                     })
