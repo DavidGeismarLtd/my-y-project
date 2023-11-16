@@ -188,7 +188,6 @@ RSpec.describe Organizations::CreateCollaboratorService do
         end
         it 'creates the collaborator on moodle' do
           expect(LearningManagementSystems::Moodle::FindOrCreateUserService).to receive(:call).with(
-            invoice: nil,
             user: an_instance_of(Collaborator)
           )
           subject

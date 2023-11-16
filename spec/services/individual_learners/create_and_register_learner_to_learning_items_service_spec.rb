@@ -67,6 +67,7 @@ RSpec.describe IndividualLearners::CreateAndRegisterLearnerToLearningItemsServic
 
   def mock_registration_service
     allow(IndividualLearners::RegisterLearnerToLearningItemsService).to receive(:call).with({
+                                                                                              invoice: nil,
                                                                                               learner:,
                                                                                               products_learning_items:,
                                                                                               payment_transaction:,

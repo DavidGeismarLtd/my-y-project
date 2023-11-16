@@ -48,7 +48,7 @@ module Organizations
         line_items:,
         mode: 'payment',
         success_url: thank_you_url(host: account.app_host),
-        cancel_url: organization_url(I18n.locale, organization_id,
+        cancel_url: organization_url(I18n.locale, organization.id,
                                      host: account.app_host),
         locale: account.default_locale,
         submit_type: 'pay',
@@ -62,7 +62,7 @@ module Organizations
 
     def metadata
       {
-        user: user.id,
+        user_id: user.id,
         account_id: account.id,
         kind: 'budget_addition',
         organization_id: organization.id,

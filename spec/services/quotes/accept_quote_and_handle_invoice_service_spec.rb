@@ -2,7 +2,7 @@ require 'rails_helper'
 
 RSpec.describe Quotes::AcceptQuoteAndHandleInvoiceService, type: :service do
   describe '#call' do
-    let(:account) { create(:account, :with_global_config, :with_default_currency_eur, :with_default_language_fr) }
+    let(:account) { create(:account, :with_global_config, :with_billing_detail) }
     let(:user) { create(:user, :customer, account:) }
     let(:quote) { create(:quote, account:, user:) } # Adjust this to match your factory setup
     let(:stripe_account_api_key) { 'your_stripe_api_key' }
