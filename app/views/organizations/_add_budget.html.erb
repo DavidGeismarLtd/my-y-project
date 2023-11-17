@@ -16,7 +16,7 @@
   <dd class="ml-16 pb-6 flex items-baseline sm:pb-7">
     <p class="text-2xl font-semibold text-gray-900">
       <span id="training-budget-total">
-        <%= Money.from_cents(organization.training_budget_total, current_currency.code).format %>
+        <%= Money.from_cents(organization.training_budget_total_cents, current_currency.code).format %>
       </span>
     <div class="absolute bottom-0 inset-x-0 bg-gray-50 px-4 py-4 sm:px-6">
        <%= render 'organizations/modals/add_budget', organization: organization %>
