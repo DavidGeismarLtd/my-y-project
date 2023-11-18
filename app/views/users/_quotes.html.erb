@@ -1,0 +1,57 @@
+<div class="bg-white px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+  <dt class="text-sm font-medium text-gray-500">
+    <%= I18n.t('views.users.show.quotes') %>
+  </dt>
+  <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
+    <div class="overflow-x-auto">
+      <table class="min-w-full bg-white">
+        <thead>
+          <tr>
+            <th class="py-2 px-4 bg-gray-100 font-bold uppercase text-sm text-gray-700 border-b border-gray-200">
+              <%= I18n.t('views.users.show.pdf_link') %>
+            </th>
+            <th class="py-2 px-4 bg-gray-100 font-bold uppercase text-sm text-gray-700 border-b border-gray-200">
+              <%= I18n.t('views.users.show.status') %>
+            </th>
+            <th class="py-2 px-4 bg-gray-100 font-bold uppercase text-sm text-gray-700 border-b border-gray-200">
+              <%= I18n.t('views.users.show.creation_date') %>
+            </th>
+            <th class="py-2 px-4 bg-gray-100 font-bold uppercase text-sm text-gray-700 border-b border-gray-200">
+              <%= I18n.t('views.users.show.actions') %>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <% current_user.quotes.each do |quote| %>
+            <tr class="hover:bg-gray-50">
+              <td class="py-2 px-4 border-b border-gray-200">
+                <% if quote.pdf.attached? %>
+                  <%= link_to I18n.t('views.users.show.view_pdf'), rails_blob_path(quote.pdf, disposition: "attachment"), target: '_blank', class: "text-blue-600 hover:text-blue-800" %>
+                <% else %>
+                  <span class="text-gray-500"><%= I18n.t('views.users.show.no_pdf_attached') %></span>
+                <% end %>
+              </td>
+              <td class="py-2 px-4 border-b border-gray-200">
+                <%= quote.status&.capitalize %>
+              </td>
+              <td class="py-2 px-4 border-b border-gray-200">
+                <%= quote.created_at.strftime("%d/%m/%Y") %>
+              </td>
+              <td class="py-2 px-4 border-b border-gray-200 flex justify-around">
+                <% if quote.status_open? %>
+                  <%= button_to I18n.t('views.users.show.accept'), accept_quote_path(quote), method: :patch, class: "text-white bg-green-500 hover:bg-green-700 py-1 px-3 rounded focus:outline-none focus:shadow-outline", data: { confirm: I18n.t('views.users.show.are_you_sure') } %>
+                  <%= button_to I18n.t('views.users.show.cancel'), cancel_quote_path(quote), method: :patch, class: "text-white bg-red-500 hover:bg-red-700 py-1 px-3 rounded focus:outline-none focus:shadow-outline", data: { confirm: I18n.t('views.users.show.are_you_sure') } %>
+                <% elsif quote.status_accepted? && quote&.invoice&.status_open? %>
+                  <%= link_to I18n.t('views.users.show.pay_invoice'), quote.invoice.hosted_invoice_url %>
+                <% elsif quote.status_accepted? && quote&.invoice&.status_paid? %>
+                    <%= link_to I18n.t('views.users.show.see_invoice'), quote.invoice.hosted_invoice_url %>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </dd>
+</div>
+

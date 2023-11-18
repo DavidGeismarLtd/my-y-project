@@ -139,3 +139,17 @@ collaborator:
   create: true
   show: true
   index: true
+quote:
+  new: true
+  create: true
+  edit: true
+  update: true
+  index: true
+  show: true
+invoice:
+  new: true
+  create: true
+  edit: true
+  update: true
+  index: true
+  show: true

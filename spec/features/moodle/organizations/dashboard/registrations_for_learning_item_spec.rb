@@ -15,7 +15,7 @@ RSpec.describe(
     before do
       create(:registration, product:, learning_item: product.learning_item, account:, organization:,
                             user:)
-      visit organization_path(organization)
+      visit organization_path(I18n.locale, organization)
     end
     it 'shows the registrations for a learning_item' do
       click_on 'Vos formations (1)'

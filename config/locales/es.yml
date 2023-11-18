@@ -66,6 +66,12 @@ es:
       not_created: Des erreurs sont survenus durant l'import et certains collaborateurs n'ont pas pu être enregistré
       not_registered_header:
         collaborator: Erreurs
+  quote_mailer:
+    send_quote:
+      title: "Su Presupuesto"
+      greeting: "Hola %{customer_name},"
+      message: "Gracias por solicitar un presupuesto. Por favor, revíselo y acéptelo si está listo para proceder."
+      button_text: "Aceptar Presupuesto"
   register_collaborators_mailer:
     subject: Revisión de su tarea
     recap:
@@ -244,8 +250,8 @@ es:
       email: Correo electrónico
       send_invoice_after_checkout: Enviar factura automáticamente
       company_name: nombre de empresa
-      line_1_address: Línea de dirección 1
-      line_2_address: Dirección línea 2
+      line_1: Línea de dirección 1
+      line_2: Dirección línea 2
       city: Ciudad
       country: País
       postal_code: Código postal
@@ -590,8 +596,8 @@ es:
         email: Correo electrónico
         send_invoice_after_checkout: Enviar factura automáticamente
         company_name: nombre de empresa
-        line_1_address: Línea de dirección 1
-        line_2_address: Dirección línea 2
+        line_1: Línea de dirección 1
+        line_2: Dirección línea 2
         city: Ciudad
         country: País
         postal_code: Código postal
@@ -832,6 +838,31 @@ es:
   callback_form_submission:
     success: Su mensaje fue enviado con éxito, le responderemos a la brevedad.
   views:
+    quotes:
+      new:
+        personal_information:
+          title: "Información Personal"
+          description: "Por favor, rellene su información personal"
+        company_information:
+          title: "Información de la Empresa"
+          description: "Por favor, rellene la información de su empresa"
+        address:
+          title: "Dirección"
+          description: "Por favor, rellene los detalles de su dirección"
+        choose_items:
+          title: "Elegir Artículos"
+          description: "Por favor, elija artículos para su presupuesto"
+        finalize_quote:
+          title: "Finalizar su Presupuesto"
+          description: "Por favor, rellene la información de su empresa"
+        actions:
+          cancel: "Cancelar"
+          create_quote: "Crear Presupuesto"
+          add_line_item: "Añadir Artículo"
+      line_items:
+        partials:
+          line_item_fields:
+            remove: "Eliminar Artículo"
     authors:
       show:
         discover_trainings: Descubre sus entrenamientos
@@ -1192,6 +1223,7 @@ es:
             subtitle: Aún no tenemos ningún curso disponible
             message: Vuelve pronto para descubrir nuestros cursos ...
       show:
+        request_quote: Solicitar un presupuesto
         register: Registro
         duration:
           content: de contenido
@@ -1311,6 +1343,18 @@ es:
           message: Mensaje
           submit: Confirmar
       show:
+        quotes: "Cotizaciones"
+        pdf_link: "Enlace PDF"
+        status: "Estado"
+        creation_date: "Fecha de Creación"
+        actions: "Acciones"
+        view_pdf: "Ver PDF"
+        no_pdf_attached: "No hay PDF adjunto"
+        accept: "Aceptar"
+        cancel: "Cancelar"
+        pay_invoice: "Pagar factura"
+        see_invoice: "Ver factura"
+        are_you_sure: "¿Estás seguro?"
         handle_subscriptions: '-> Administre sus suscripciones y facturas relacionadas'
         subscriptions: tus suscripciones
         edit: editar

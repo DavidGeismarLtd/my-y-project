@@ -5,16 +5,19 @@ module Organizations
       :product_id,
       :quantity,
       :payment_transaction,
-      :subscription
+      :subscription,
+      :invoice
     )
 
     # products_learning_items [{product_id:, learning_item_global_id, quantity:}]
-    def initialize(organization_owner:, product_id:, quantity: 1, payment_transaction: nil, subscription: nil)
+    def initialize(organization_owner:, product_id:, quantity: 1, payment_transaction: nil, subscription: nil,
+                   invoice: nil)
       self.organization_owner = organization_owner
       self.product_id = product_id
       self.quantity = quantity
       self.payment_transaction = payment_transaction
       self.subscription = subscription
+      self.invoice = invoice
       super()
     end
 
@@ -45,7 +48,8 @@ module Organizations
         created_at: Time.now,
         updated_at: Time.now,
         subscription_id: subscription&.id,
-        kind: 'product'
+        kind: 'product',
+        invoice_id: invoice&.id
       }
     end
   end

@@ -59,6 +59,12 @@ pl:
       notice_message: Twoje zadania zostały wysłane, sprawdź podsumowanie w e-mailach.
     register_collaborator_to_learning_items:
       notice_message: Twoje zadania zostały wysłane, sprawdź podsumowanie w e-mailach.
+  quote_mailer:
+    send_quote:
+      title: "Twoja Oferta"
+      greeting: "Witaj %{customer_name},"
+      message: "Dziękujemy za złożenie zapytania ofertowego. Proszę przejrzeć ofertę i zaakceptować ją, jeśli jesteś gotowy do dalszych działań."
+      button_text: "Zaakceptuj Ofertę"
   import_collaborators_mailer:
     errors:
       subject: Des collaborateurs n'ont pas pu être créée
@@ -240,8 +246,8 @@ pl:
       email: E-mail
       send_invoice_after_checkout: Wyślij fakturę automatycznie
       company_name: Nazwa firmy
-      line_1_address: Wiersz adresowy 1
-      line_2_address: Wiersz adresu 2
+      line_1: Wiersz adresowy 1
+      line_2: Wiersz adresu 2
       city: Miasto
       country: Kraj
       postal_code: Kod pocztowy
@@ -576,8 +582,8 @@ pl:
         email: E-mail
         send_invoice_after_checkout: Wyślij fakturę automatycznie
         company_name: Nazwa firmy
-        line_1_address: Wiersz adresowy 1
-        line_2_address: Wiersz adresu 2
+        line_1: Wiersz adresowy 1
+        line_2: Wiersz adresu 2
         city: Miasto
         country: Kraj
         postal_code: Kod pocztowy
@@ -1179,6 +1185,7 @@ pl:
             subtitle: Nie mamy jeszcze żadnych dostępnych kursów
             message: Wróć wkrótce, aby odkryć nasze kursy...
       show:
+        request_quote: Zapytaj o wycenę
         register: Rejestr
         duration:
           content: treści
@@ -1292,6 +1299,18 @@ pl:
           message: Wiadomość
           submit: Potwierdzać
       show:
+        quotes: "Wyceny"
+        pdf_link: "Link do PDF"
+        status: "Status"
+        creation_date: "Data utworzenia"
+        actions: "Działania"
+        view_pdf: "Zobacz PDF"
+        no_pdf_attached: "Brak załączonego PDF"
+        accept: "Zaakceptuj"
+        cancel: "Anuluj"
+        pay_invoice: "Zapłać fakturę"
+        see_invoice: "Zobacz fakturę"
+        are_you_sure: "Czy jesteś pewny?"
         handle_subscriptions: '-> Zarządzaj swoimi subskrypcjami i powiązanymi fakturami'
         subscriptions: Twoje subskrypcje
         edit: edytować

@@ -30,8 +30,18 @@ class CustomerPortalSessionsController < ApplicationController
   end
 
   def stripe_customer_id
-    return current_user.stripe_live_id if current_user.stripe_live_id
+    if current_user.organization && current_user.organization.stripe_live_customer_id
+      return current_user.organization.stripe_live_customer_id
+    end
 
-    current_user.stripe_test_id
+    current_user.stripe_live_customer_id
+    return current_user.stripe_live_customer_id
+
+    if current_user.organization && current_user.organization.stripe_test_customer_id
+      return current_user.organization.stripe_test_customer_id
+    end
+
+    current_user.stripe_test_customer_id
+    current_user.stripe_test_customer_id
   end
 end

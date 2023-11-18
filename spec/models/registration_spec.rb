@@ -13,6 +13,7 @@
 #  created_at                     :datetime
 #  updated_at                     :datetime
 #  account_id                     :bigint           not null
+#  invoice_id                     :bigint
 #  learning_item_id               :bigint
 #  lms_id                         :string
 #  organization_credit_id         :bigint
@@ -29,6 +30,7 @@
 #
 #  index_registrations_on_account_id                      (account_id)
 #  index_registrations_on_account_id_and_lms_id           (account_id,lms_id) UNIQUE WHERE (lms_id IS NOT NULL)
+#  index_registrations_on_invoice_id                      (invoice_id)
 #  index_registrations_on_learning_item                   (learning_item_type,learning_item_id)
 #  index_registrations_on_organization_credit_id          (organization_credit_id)
 #  index_registrations_on_organization_id                 (organization_id)
@@ -43,6 +45,7 @@
 # Foreign Keys
 #
 #  fk_rails_...  (account_id => accounts.id)
+#  fk_rails_...  (invoice_id => invoices.id)
 #  fk_rails_...  (subscription_id => subscriptions.id)
 #  fk_rails_...  (user_id => users.id)
 #

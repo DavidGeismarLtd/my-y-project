@@ -181,7 +181,10 @@ RSpec.describe Organizations::CreateCollaboratorService do
         let(:lms_type) { 'moodle' }
         before do
           allow(LearningManagementSystems::Moodle::FindOrCreateUserService).to receive(:call)
-            .with(user: an_instance_of(Collaborator))
+            .with(
+              invoice: nil,
+              user: an_instance_of(Collaborator)
+            )
         end
         it 'creates the collaborator on moodle' do
           expect(LearningManagementSystems::Moodle::FindOrCreateUserService).to receive(:call).with(

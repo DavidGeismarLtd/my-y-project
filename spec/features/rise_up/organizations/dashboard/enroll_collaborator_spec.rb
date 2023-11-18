@@ -11,7 +11,7 @@ RSpec.describe(
   let!(:organization_user) { create(:organizations_user, user:, organization:) }
   before do
     # adding a collaborator to the organization
-    visit organization_path(organization)
+    visit organization_path(I18n.locale, organization)
   end
   context 'with training with future sessions groups' do
     let!(:product) { create(:product, :published, :with_training_with_future_start_date_session_groups, account:) }

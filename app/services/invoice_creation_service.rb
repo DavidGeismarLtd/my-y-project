@@ -51,8 +51,8 @@ class InvoiceCreationService < ApplicationService
       payment_transaction_id: payment_transaction.id,
       from_company_name: account.billing_detail.company_name,
       from_company_number: account.billing_detail.company_number,
-      from_line_1: account.billing_detail.line_1_address,
-      from_line_2: account.billing_detail.line_2_address,
+      from_line_1: account.billing_detail.line_1,
+      from_line_2: account.billing_detail.line_2,
       from_city: account.billing_detail.city,
       from_postal_code: account.billing_detail.postal_code,
       from_country: account.billing_detail.country,
@@ -70,7 +70,8 @@ class InvoiceCreationService < ApplicationService
       total_with_tax_cents: payment_transaction.total_with_tax_cents,
       total_tax_cents: payment_transaction.total_tax_cents,
       total_discount_cents: payment_transaction.total_discount_cents,
-      currency: stripe_checkout_session['currency']
+      currency: stripe_checkout_session['currency'],
+      billable: user
     }
   end
 

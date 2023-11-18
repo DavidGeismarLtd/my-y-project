@@ -7,7 +7,7 @@ module LearningManagementSystems
   class RegisterLearnerToLearningItemService < ApplicationService
     class FullyBookedLearningItemError < StandardError; end
     attr_accessor :learner, :payment_transaction, :product, :learning_item, :organization_credit, :account,
-                  :subscription, :rationale
+                  :subscription, :rationale, :invoice
 
     def initialize(
       learner:,
@@ -16,7 +16,8 @@ module LearningManagementSystems
       payment_transaction: nil,
       organization_credit: nil,
       subscription: nil,
-      rationale: 'item_purchased'
+      rationale: 'item_purchased',
+      invoice: nil
     )
       self.learner = learner
       self.account = learner.account
@@ -26,6 +27,7 @@ module LearningManagementSystems
       self.learning_item = learning_item
       self.subscription = subscription
       self.rationale = rationale
+      self.invoice = invoice
       super()
     end
 
@@ -99,12 +101,19 @@ module LearningManagementSystems
       @registration_params = base_registration_params
       merge_payment_transaction_params! if payment_transaction
       merge_subscription_params! if subscription
+      merge_invoice_params! if invoice
       @registration_params
     end
 
     def merge_payment_transaction_params!
       @registration_params.merge!(
         payment_transaction_id: payment_transaction.id
+      )
+    end
+
+    def merge_invoice_params!
+      @registration_params.merge!(
+        invoice_id: invoice.id
       )
     end
 

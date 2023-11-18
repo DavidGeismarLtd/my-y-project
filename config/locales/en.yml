@@ -79,6 +79,12 @@ en:
         collaborator: Collaborators
         learning_item: Trainings
         error: Error Message
+  quote_mailer:
+    send_quote:
+      title: "Your Quote"
+      greeting: "Hello %{customer_name},"
+      message: "Thank you for requesting a quote. Please review it and accept it if you're ready to proceed."
+      button_text: "Accept Quote"
   recap:
     not_created: Les collaborateurs suivants n'ont pas pu être inscrits aux formations
     not_registered_header:
@@ -290,8 +296,8 @@ en:
       email: Email
       send_invoice_after_checkout: Send Invoice automatically
       company_name: Company Name
-      line_1_address: Addresse line 1
-      line_2_address: Addresse line 2
+      line_1: Addresse line 1
+      line_2: Addresse line 2
       city: City
       country: Country
       postal_code: Zip Code
@@ -899,6 +905,31 @@ en:
   callback_form_submission:
     success: Your message was successfully sent, we will come back to you shortly
   views:
+    quotes:
+      new:
+        personal_information:
+          title: "Personal Information"
+          description: "Please fill out your personal information"
+        company_information:
+          title: "Company Information"
+          description: "Please fill out your company information"
+        address:
+          title: "Address"
+          description: "Please fill out your address details"
+        choose_items:
+          title: "Choose items"
+          description: "Please choose items for your quote"
+        finalize_quote:
+          title: "Finalize your quote"
+          description: "Please fill out your company information"
+        actions:
+          cancel: "Cancel"
+          create_quote: "Create Quote"
+          add_line_item: "Add Line Item"
+      line_items:
+        partials:
+          line_item_fields:
+            remove: "Remove Line Item"
     forced_revocation_links:
       edit:
         title: Please choose %{required_revocation_count} registrations to revoke
@@ -1236,6 +1267,7 @@ en:
           subscription: Subscriptions
           free: Free Courses
       show:
+        request_quote: Request a quote
         register: Register
         duration:
           content: of content
@@ -1375,6 +1407,18 @@ en:
           message: Message
           submit: Save
       show:
+        quotes: "Quotes"
+        pdf_link: "PDF Link"
+        status: "Status"
+        creation_date: "Creation Date"
+        actions: "Actions"
+        view_pdf: "View PDF"
+        no_pdf_attached: "No PDF attached"
+        accept: "Accept"
+        cancel: "Cancel"
+        pay_invoice: "Pay invoice"
+        see_invoice: "See invoice"
+        are_you_sure: "Are you sure?"
         handle_subscriptions: '-> Manage your subscriptions and related invoices'
         subscriptions: Your subscriptions
         edit: Edit

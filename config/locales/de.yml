@@ -59,6 +59,12 @@ de:
       notice_message: Ihre Aufgaben wurden gesendet, überprüfen Sie Ihre E-Mails für die Zusammenfassung.
     register_collaborator_to_learning_items:
       notice_message: Ihre Aufgaben wurden gesendet, überprüfen Sie Ihre E-Mails für die Zusammenfassung.
+  quote_mailer:
+    send_quote:
+      title: "Ihr Angebot"
+      greeting: "Hallo %{customer_name},"
+      message: "Vielen Dank für Ihre Angebotsanfrage. Bitte überprüfen Sie es und akzeptieren Sie es, wenn Sie bereit sind, fortzufahren."
+      button_text: "Angebot Akzeptieren"
   import_collaborators_mailer:
     errors:
       subject: Des collaborateurs n'ont pas pu être créée
@@ -246,8 +252,8 @@ de:
       email: Email
       send_invoice_after_checkout: Rechnung automatisch senden
       company_name: Name der Firma
-      line_1_address: Adresszeile 1
-      line_2_address: Adresszeile 2
+      line_1: Adresszeile 1
+      line_2: Adresszeile 2
       city: Stadt
       country: Land
       postal_code: Postleitzahl
@@ -583,8 +589,8 @@ de:
         email: Email
         send_invoice_after_checkout: Rechnung automatisch senden
         company_name: Name der Firma
-        line_1_address: Adresszeile 1
-        line_2_address: Adresszeile 2
+        line_1: Adresszeile 1
+        line_2: Adresszeile 2
         city: Stadt
         country: Land
         postal_code: Postleitzahl
@@ -1194,6 +1200,7 @@ de:
             subtitle: Wir haben noch keine Kurse im Angebot
             message: Kommen Sie bald wieder, um unsere Kurse zu entdecken...
       show:
+        request_quote: Angebot anfordern
         register: Registrieren
         duration:
           content: Inhalt
@@ -1310,6 +1317,18 @@ de:
           message: Nachricht
           submit: Bestätigen Sie
       show:
+        quotes: "Angebote"
+        pdf_link: "PDF-Link"
+        status: "Status"
+        creation_date: "Erstellungsdatum"
+        actions: "Aktionen"
+        view_pdf: "PDF anzeigen"
+        no_pdf_attached: "Kein PDF angehängt"
+        accept: "Akzeptieren"
+        cancel: "Abbrechen"
+        pay_invoice: "Rechnung bezahlen"
+        see_invoice: "Rechnung ansehen"
+        are_you_sure: "Sind Sie sicher?"
         handle_subscriptions: '-> Verwalten Sie Ihre Abonnements und zugehörigen Rechnungen'
         subscriptions: Ihre Abonnements
         edit: bearbeiten

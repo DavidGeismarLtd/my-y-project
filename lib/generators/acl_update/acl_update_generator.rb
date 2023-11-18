@@ -2,7 +2,7 @@ require 'rails/generators'
 require 'yaml'
 #  how to use
 # rails g acl_update organization_credit/new/create/index/show
-module Generators
+# module Generators
   module AclUpdate
     class AclUpdateGenerator < Rails::Generators::NamedBase
       desc "This generator modifies the ACL template to add a new model/action access"
@@ -48,4 +48,4 @@ module Generators
       end
     end
   end
-end
+# end

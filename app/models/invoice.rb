@@ -3,6 +3,7 @@
 # Table name: invoices
 #
 #  id                                   :bigint           not null, primary key
+#  billable_type                        :string
 #  currency                             :string
 #  from_city                            :string
 #  from_company_name                    :string
@@ -15,6 +16,7 @@
 #  from_tax_number                      :string
 #  number                               :string
 #  status                               :string
+#  stripe_data                          :jsonb
 #  to_city                              :string
 #  to_country                           :string
 #  to_email                             :string
@@ -33,19 +35,25 @@
 #  created_at                           :datetime         not null
 #  updated_at                           :datetime         not null
 #  account_id                           :bigint           not null
-#  payment_transaction_id               :bigint           not null
-#  user_id                              :bigint           not null
+#  billable_id                          :bigint
+#  payment_transaction_id               :bigint
+#  quote_id                             :bigint
+#  stripe_invoice_id                    :string
+#  user_id                              :bigint
 #
 # Indexes
 #
 #  index_invoices_on_account_id              (account_id)
+#  index_invoices_on_billable                (billable_type,billable_id)
 #  index_invoices_on_payment_transaction_id  (payment_transaction_id) UNIQUE
+#  index_invoices_on_quote_id                (quote_id)
 #  index_invoices_on_user_id                 (user_id)
 #
 # Foreign Keys
 #
 #  fk_rails_...  (account_id => accounts.id)
 #  fk_rails_...  (payment_transaction_id => payment_transactions.id)
+#  fk_rails_...  (quote_id => quotes.id)
 #  fk_rails_...  (user_id => users.id)
 #
 class Invoice < ApplicationRecord
@@ -53,11 +61,19 @@ class Invoice < ApplicationRecord
   # associations
   has_one_attached :pdf_record, dependent: :detach
   has_many :invoice_items, dependent: :destroy
+  has_many :organization_credits, dependent: :nullify
+  has_many :registrations, dependent: :nullify
+  has_many :stripe_events, dependent: :destroy
+  belongs_to :quote, optional: true
+  belongs_to :billable, polymorphic: true
   belongs_to :user
-  belongs_to :payment_transaction
+  belongs_to :payment_transaction, optional: true
+  enum status: { draft: 'draft', open: 'open', sent: 'sent', paid: 'paid', cancelled: 'cancelled' }, _prefix: true
   # money rails
   monetize :total_without_tax_cents, :total_with_tax_cents, :total_tax_cents, :total_discount_cents,
            :total_with_tax_and_discount_cents
+
+  store_accessor :stripe_data, :hosted_invoice_url
 
   def to_address
     "#{to_line_1} #{to_line_2} #{to_postal_code} #{to_city}"

@@ -14,6 +14,7 @@ class OrganizationForm
   ]
 
   ORGANIZATION_ATTRS = %i[
+    email
     name
     phone
     learners_count
@@ -35,6 +36,7 @@ class OrganizationForm
     # RESET_ERROR
     ActiveRecord::Base.transaction do
       create_organization
+      create_organization_billing_detail
       create_organization_owner
     end
     errors.empty?
@@ -59,12 +61,20 @@ class OrganizationForm
     organization.save!
   end
 
+  def create_organization_billing_detail
+    BillingDetail.create!(
+      organization: organization,
+      email: organization_owner.email
+    )
+  end
+
   def organization
     @organization ||= Organization.new(organization_params)
   end
 
   def organization_params
     {
+      email:,
       name:,
       phone:,
       learners_count:

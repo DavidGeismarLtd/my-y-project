@@ -87,9 +87,9 @@ class OrganizationsController < ApplicationController
 
   def stripe_session
     Organizations::CreateStripeCheckoutSessionForBudgetSupplementService.call(
-      organization_id: organization.id,
-      account: current_tenant,
+      organization:,
       user: current_user,
+      account: current_tenant,
       requested_budget: params[:requested_budget].to_i
     )
   end

@@ -6,20 +6,20 @@ module Organizations
       :user,
       :account,
       :requested_budget,
-      :organization_id
+      :organization
     )
 
-    def initialize(user:, account:, requested_budget:, organization_id:)
+    def initialize(user:, account:, requested_budget:, organization:)
       self.user = user
       self.account = account
-      self.organization_id = organization_id
+      self.organization = organization
       self.requested_budget = requested_budget
       super()
     end
 
     def stripe_customer
       Stripe::FindOrCreateCustomerService.call(
-        user:,
+        billable: organization,
         stripe_mode: account.stripe_payment_mode
       )
     end
@@ -48,7 +48,7 @@ module Organizations
         line_items:,
         mode: 'payment',
         success_url: thank_you_url(host: account.app_host),
-        cancel_url: organization_url(organization_id,
+        cancel_url: organization_url(I18n.locale, organization.id,
                                      host: account.app_host),
         locale: account.default_locale,
         submit_type: 'pay',
@@ -65,7 +65,7 @@ module Organizations
         user_id: user.id,
         account_id: account.id,
         kind: 'budget_addition',
-        organization_id:,
+        organization_id: organization.id,
         requested_budget: requested_budget.to_i * 100
       }
     end

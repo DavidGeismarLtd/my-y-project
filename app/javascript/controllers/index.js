@@ -4,7 +4,9 @@ import Reveal from 'stimulus-reveal-controller'
 import CheckboxSelectAll from 'stimulus-checkbox-select-all'
 import { Tabs } from "tailwindcss-stimulus-components"
 import ReadMore from 'stimulus-read-more'
+import NestedForm from 'stimulus-rails-nested-form/dist/stimulus-rails-nested-form.umd.js'
 window.Stimulus = Application.start()
+window.Stimulus.register('nested-form', NestedForm)
 window.Stimulus.register('tabs', Tabs)
 window.Stimulus.register('reveal', Reveal)
 window.Stimulus.register('checkbox-select-all', CheckboxSelectAll)

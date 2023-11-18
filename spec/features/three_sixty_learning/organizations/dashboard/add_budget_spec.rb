@@ -12,7 +12,7 @@ RSpec.describe(
   before do
     # adding a collaborator to the organization
     organization.update(management_mode: 'budget', allow_buy_budget: true)
-    visit organization_path(organization)
+    visit organization_path(I18n.locale, organization)
   end
 
   context 'with a budget mode organization, allow_buy_budget' do

@@ -1,0 +1,115 @@
+class QuotesController < ApplicationController
+  skip_before_action :verify_authenticity_token, only: :accept_quote
+  include StripeSupport
+  skip_before_action :authenticate_user!, only: %i[new create]
+  def new
+    unless current_user
+      store_user_location!
+      redirect_to identify_user_path
+    end
+    @quote = Quote.new
+    authorize @quote
+  end
+
+  def identify_user_path
+    return select_account_path({ checkout_type: 'quote' }) if current_tenant.has_enterprise_features
+
+    new_user_registration_path({ checkout_type: 'quote' })
+  end
+
+  def create
+    @quote = Quote.new(quote_params)
+    @quote.user = current_user
+    @quote.billable = determine_billable
+
+    billing_detail = @quote.billable.billing_detail || @quote.billable.build_billing_detail
+    billing_detail.assign_attributes(billing_detail_params)
+
+    if @quote.valid? && billing_detail.valid?
+      @quote.save
+      billing_detail.save
+      Stripe::CreateQuoteService.call(quote: @quote)
+      flash[:success] = 'Quote created successfully'
+      redirect_to profile_path
+    else
+      flash.now[:error] = @quote.errors.full_messages + billing_detail.errors.full_messages
+      render :new
+    end
+  end
+
+  def determine_billable
+    current_user.organization || current_user
+  end
+
+  def cancel_quote
+    @quote = Quote.find(params[:id])
+    stripe_quote = Stripe::Quote.cancel(
+      @quote.stripe_quote_id,
+      {},
+      { api_key: stripe_account_api_key }
+    )
+    @quote.update(stripe_data: stripe_quote, status: stripe_quote.status)
+    flash[:success] = 'Quote canceled successfully'
+    redirect_to root_path
+  end
+
+  def accept_quote
+    @quote = Quote.find(params[:id])
+    service = Quotes::AcceptQuoteAndHandleInvoiceService.new(
+      quote: @quote,
+      stripe_account_api_key:
+    )
+    service.call
+    flash[:success] = 'Quote accepted successfully'
+  rescue Stripe::StripeError => e
+    Sentry.capture_exception(e)
+    # Log the error for debugging purposes
+    Rails.logger.error "Stripe error: #{e.message}"
+
+    # Display a user-friendly error message
+    flash[:error] = 'There was a problem processing your request. Please try again later.'
+  ensure
+    redirect_back(fallback_location: root_path)
+  end
+
+  def stripe_account_api_key
+    @stripe_api_key ||= if @quote.account.demo?
+                          @quote.account.global_config.test_stripe_account_api_key
+                        else
+                          @quote.account.global_config.live_stripe_account_api_key
+                        end
+  end
+
+  def billing_detail_params
+    params.require(:quote).permit(
+      :company_name,
+      :tax_number,
+      :email,
+      :line_1,
+      :line_2,
+      :city,
+      :postal_code,
+      :country,
+      :phone
+    )
+  end
+
+  def quote_params
+    params
+      .require(:quote)
+      .permit(
+        :phone,
+        :email,
+        :first_name,
+        :last_name,
+        :company_name,
+        :tax_number,
+        :line_1,
+        :line_2,
+        :city,
+        :postal_code,
+        :country,
+        line_items_attributes: %i[id _destroy product_id quantity]
+      )
+  end
+end

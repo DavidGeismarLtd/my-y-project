@@ -56,7 +56,6 @@ Rails.application.routes.draw do
   get '/switch-currency/:currency', to: 'application#switch_currency', as: :switch_currency
   get '/sso', to: 'single_sign_on#create', as: :sso
   get '/stripe_account_links/generate', to: 'stripe_account_links#generate_link', as: :generate_stripe_account_link
-  resource :user, only: [:destroy, :edit, :update]
   resources :tickets, only: :create
   post '/cpf-request', to: 'tickets#create_cpf_request', as: :create_cpf_request
   post '/sessionable-sessions-details', to: 'organizations#sessionable_sessions_details', as: :sessionable_sessions_details
@@ -69,8 +68,14 @@ Rails.application.routes.draw do
 
   STATIC_PAGES_PATHS = %w[select-account thank-you contact terms maintenance privacy-policy]
 
+  # generate accept_quote route with quote_id as a post
+  patch '/accept-quote/:id', to: 'quotes#accept_quote', as: :accept_quote
+  patch '/cancel-quote/:id', to: 'quotes#cancel_quote', as: :cancel_quote
+
   scope "(:locale)", locale: /#{Language::SUPPORTED.join('|')}/, defaults: { maglev_layout: true } do
-  resources :forced_revocation_links, only: %i[edit update]
+    resources :quotes, only: [:create]
+    resources :forced_revocation_links, only: %i[edit update]
+    resource :user, only: [:destroy, :edit, :update]
 
     # static pages
     STATIC_PAGES_PATHS.each do |static_page_path|

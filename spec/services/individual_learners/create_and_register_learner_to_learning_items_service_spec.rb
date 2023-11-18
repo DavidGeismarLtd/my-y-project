@@ -50,6 +50,7 @@ RSpec.describe IndividualLearners::CreateAndRegisterLearnerToLearningItemsServic
 
   subject do
     IndividualLearners::CreateAndRegisterLearnerToLearningItemsService.call(
+      invoice: nil,
       learner:,
       products_learning_items:,
       payment_transaction:,
@@ -66,6 +67,7 @@ RSpec.describe IndividualLearners::CreateAndRegisterLearnerToLearningItemsServic
 
   def mock_registration_service
     allow(IndividualLearners::RegisterLearnerToLearningItemsService).to receive(:call).with({
+                                                                                              invoice: nil,
                                                                                               learner:,
                                                                                               products_learning_items:,
                                                                                               payment_transaction:,
@@ -136,6 +138,7 @@ RSpec.describe IndividualLearners::CreateAndRegisterLearnerToLearningItemsServic
     context 'on service success' do
       it 'should call specific class for account actions' do
         expect(CustomActions::OnLmsUserCreation::Prestashop).to receive(:call).with({
+                                                                                      invoice: nil,
                                                                                       payment_transaction:,
                                                                                       user: learner
                                                                                     })
@@ -155,6 +158,7 @@ RSpec.describe IndividualLearners::CreateAndRegisterLearnerToLearningItemsServic
 
   it 'calls RegisterLearnerToLearningItemService' do
     expect(IndividualLearners::RegisterLearnerToLearningItemsService).to receive(:call).with({
+                                                                                               invoice: nil,
                                                                                                learner:,
                                                                                                products_learning_items:,
                                                                                                payment_transaction:,

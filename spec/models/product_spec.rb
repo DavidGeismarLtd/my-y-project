@@ -19,6 +19,7 @@
 #  price_recurring_interval                  :string
 #  price_tiers                               :jsonb
 #  publication_status                        :jsonb
+#  quote_request                             :boolean          default(FALSE)
 #  ranking_percentage                        :integer
 #  redirect_to_contact_form_for_registration :boolean          default(FALSE)
 #  sessions_selection_mode                   :string

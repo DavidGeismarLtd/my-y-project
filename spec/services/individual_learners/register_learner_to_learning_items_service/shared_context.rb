@@ -19,6 +19,7 @@ RSpec.shared_context 'register_learner_to_learning_items_context', shared_contex
   end
   subject do
     IndividualLearners::RegisterLearnerToLearningItemsService.call(
+      invoice: nil,
       learner:,
       products_learning_items:,
       payment_transaction:

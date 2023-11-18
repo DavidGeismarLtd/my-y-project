@@ -4,7 +4,10 @@
 #
 #  id                                     :bigint           not null, primary key
 #  allow_buy_budget                       :boolean          default(FALSE)
+#  collaborators_custom_fields            :jsonb
 #  create_collaborator_on_lms_from_import :boolean          default(FALSE)
+#  custom_fields                          :jsonb
+#  email                                  :string
 #  enable_collaborator_upload             :boolean          default(FALSE)
 #  learners_count                         :string
 #  lifecycle                              :string           default("live")
@@ -12,11 +15,14 @@
 #  message                                :text
 #  name                                   :string
 #  phone                                  :string
+#  stripe_data                            :jsonb
 #  tax_number                             :string
 #  created_at                             :datetime         not null
 #  updated_at                             :datetime         not null
 #  account_id                             :bigint
 #  organization_owner_id                  :bigint
+#  stripe_live_customer_id                :string
+#  stripe_test_customer_id                :string
 #
 # Indexes
 #
@@ -29,12 +35,15 @@ class Organization < ApplicationRecord
   include AssociatedGroupsSupport
   validates :name, presence: true
   validates_uniqueness_of :name, case_sensitive: false
+  validates :email, presence: true, format: { with: URI::MailTo::EMAIL_REGEXP }
   validate :enable_buy_budget_if_budget_mode
   has_one :organization_owner, class_name: 'OrganizationOwner', dependent: :destroy
-  has_many :organization_managers
+  has_one :billing_detail, dependent: :destroy
   has_many :organization_credits
   has_many :organizations_users
   has_many :payment_transactions
+  has_many :invoices, dependent: :destroy
+  has_many :quotes, dependent: :destroy, as: :billable
   has_many :registrations
   has_many :import_jobs
   has_many :users, through: :organizations_users
@@ -59,6 +68,10 @@ class Organization < ApplicationRecord
                      learning_item_type: learning_item.class.to_s
                    }
                  )
+  end
+
+  def full_name
+    name
   end
 
   def collaborators_count

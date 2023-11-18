@@ -18,6 +18,7 @@ section_categories:
 - name: testimonials
 - name: logo_clouds
 - name: features
+- name: quotes
 
 description: "A theme based on the former Yunoo UI/UX"
 
@@ -257,7 +258,21 @@ presets:
         settings: *shared_footer_settings
         blocks: []
       
-
+    # === New Quote page ===
+    - title: "{{ 'maglev_preset.pages.new_quote.title' | t }}"
+      path: 'quotes/new'
+      sections:
+      - type: 'navbar_01'
+        settings: *shared_navbar_settings
+        blocks: []
+      - type: 'quote_form_01'
+        settings:
+          title: "{{ 'maglev_preset.pages.new_quote.sections.quote_form_01.title' | t }}"
+          body: "{{ 'maglev_preset.pages.new_quote.sections.quote_form_01.body' | t }}"
+        blocks: []
+      - type: 'footer_01'
+        settings: *shared_footer_settings
+        blocks: []
   import:
     style:
       primary_font: 'Raleway' # TODO: how many fonts are we using in production?
