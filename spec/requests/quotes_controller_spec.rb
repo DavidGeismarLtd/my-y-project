@@ -44,11 +44,13 @@ RSpec.describe 'QuotesController', type: :request do
   end
 
   describe 'POST #accept_quote' do
-    let(:quote) { create(:quote) }
+    let(:account) { create(:account, :with_global_config) }
+    let(:user) { create(:user, account:) }
+    let(:quote) { create(:quote, account:, user:) }
 
     context 'when quote is valid' do
       it 'accepts the quote and redirects' do
-        post accept_quote_path(quote)
+        patch accept_quote_path(quote)
         expect(response).to redirect_to(root_path)
         follow_redirect!
         expect(response.body).to include('Quote accepted successfully')
@@ -63,7 +65,7 @@ RSpec.describe 'QuotesController', type: :request do
       end
 
       it 'handles the Stripe error and redirects' do
-        post accept_quote_path(quote)
+        patch accept_quote_path(quote)
         expect(response).to redirect_to(root_path)
         follow_redirect!
         expect(response.body).to include('There was a problem processing your request. Please try again later.')
