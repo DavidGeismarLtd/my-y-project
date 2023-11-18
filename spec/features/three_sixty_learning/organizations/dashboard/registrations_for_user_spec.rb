@@ -19,7 +19,7 @@ RSpec.describe(
   context 'with registrations' do
     before do
       create(:registration, product:, learning_item: session, account:, organization:, user:)
-      visit organization_path(organization)
+      visit organization_path(I18n.locale, organization)
     end
     it 'shows the registrations for a user' do
       click_on 'Vos collaborateurs (1)'

@@ -15,7 +15,7 @@ RSpec.describe(
     context 'with enough credit' do
       before do
         create(:organization_credit, organization:, account:, product:)
-        visit organization_path(organization)
+        visit organization_path(I18n.locale, organization)
       end
       it 'enrolls a collaborator' do
         click_on 'Vos formations (1)'

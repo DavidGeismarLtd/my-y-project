@@ -90,7 +90,6 @@ class OrganizationsController < ApplicationController
       organization:,
       user: current_user,
       account: current_tenant,
-      billable: organization,
       requested_budget: params[:requested_budget].to_i
     )
   end

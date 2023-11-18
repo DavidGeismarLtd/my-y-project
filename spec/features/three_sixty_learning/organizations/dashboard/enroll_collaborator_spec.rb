@@ -15,7 +15,7 @@ RSpec.describe(
   end
   before do
     # adding a collaborator to the organization
-    visit organization_path(organization)
+    visit organization_path(I18n.locale, organization)
   end
   context 'with a buy mode organization' do
     context 'with enough credit' do
