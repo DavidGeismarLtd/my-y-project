@@ -4,6 +4,10 @@ module BillableHelper
 
     return if current_user.admin?
 
-    current_user.organization || current_user
+    if current_user.respond_to?(:organization)
+      current_user.organization
+    else
+      current_user
+    end
   end
 end
