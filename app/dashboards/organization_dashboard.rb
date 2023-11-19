@@ -17,7 +17,9 @@ class OrganizationDashboard < Administrate::BaseDashboard
       searchable_fields: ['email']
     ),
     quotes: Field::HasMany,
+    allow_quote_requests: Field::Boolean,
     billing_detail: Field::HasOne,
+    logo: Field::ActiveStorage,
     invoices: Field::HasMany,
     training_budget_total: Field::Number,
     collaborators_count: Field::Number,
@@ -72,12 +74,14 @@ class OrganizationDashboard < Administrate::BaseDashboard
   # SHOW_PAGE_ATTRIBUTES
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = %i[
+    logo
     name
     tax_number
     phone
     billing_detail
     management_mode
     allow_buy_budget
+    allow_quote_requests
     enable_collaborator_upload
     create_collaborator_on_lms_from_import
     organization_owner
@@ -100,11 +104,13 @@ class OrganizationDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
+    logo
     name
     tax_number
     phone
     management_mode
     allow_buy_budget
+    allow_quote_requests
     enable_collaborator_upload
     create_collaborator_on_lms_from_import
     rise_up_groups

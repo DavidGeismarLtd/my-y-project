@@ -4,6 +4,7 @@
 #
 #  id                                     :bigint           not null, primary key
 #  allow_buy_budget                       :boolean          default(FALSE)
+#  allow_quote_requests                   :boolean          default(FALSE)
 #  collaborators_custom_fields            :jsonb
 #  create_collaborator_on_lms_from_import :boolean          default(FALSE)
 #  custom_fields                          :jsonb
@@ -37,12 +38,13 @@ class Organization < ApplicationRecord
   validates_uniqueness_of :name, case_sensitive: false
   validates :email, presence: true, format: { with: URI::MailTo::EMAIL_REGEXP }
   validate :enable_buy_budget_if_budget_mode
+  has_one_attached :logo, dependent: :detach
   has_one :organization_owner, class_name: 'OrganizationOwner', dependent: :destroy
   has_one :billing_detail, dependent: :destroy
   has_many :organization_credits
   has_many :organizations_users
   has_many :payment_transactions
-  has_many :invoices, dependent: :destroy
+  has_many :invoices, dependent: :destroy, as: :billable
   has_many :quotes, dependent: :destroy, as: :billable
   has_many :registrations
   has_many :import_jobs
