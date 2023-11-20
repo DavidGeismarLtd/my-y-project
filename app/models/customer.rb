@@ -51,7 +51,7 @@
 class Customer < User
   attr_accessor :skip_admin_notification
 
-  after_create :notify_admin
+  after_create :notify_admin, :set_billing_detail
   # associations
   has_many :tickets, dependent: :nullify, foreign_key: 'user_id'
   has_many :payment_transactions, dependent: :nullify, foreign_key: 'user_id'
@@ -84,6 +84,16 @@ class Customer < User
     AccountNotificationsMailer.with(
       customer: self
     ).new_customer.deliver
+  end
+
+  def set_billing_detail
+    return if billing_detail.present?
+
+    create_billing_detail(
+      account:,
+      email:,
+      name: full_name
+    )
   end
 
   def find_or_create_on_lms

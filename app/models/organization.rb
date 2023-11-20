@@ -34,6 +34,8 @@ class Organization < ApplicationRecord
   include Tenantable
   include LifecycleSupport
   include AssociatedGroupsSupport
+
+  after_create :set_billing_detail
   validates :name, presence: true
   validates_uniqueness_of :name, case_sensitive: false
   validates :email, presence: true, format: { with: URI::MailTo::EMAIL_REGEXP }
@@ -78,6 +80,21 @@ class Organization < ApplicationRecord
 
   def collaborators_count
     collaborators.count
+  end
+
+  def set_billing_detail
+    return if billing_detail.present?
+
+    create_billing_detail(
+      account:,
+      name:,
+      company_name: name,
+      email: if email.present?
+               email
+             elsif organization_owner.email.present?
+               organization_owner.email
+             end
+    )
   end
 
   def collaborator_registrations_for(learning_item)

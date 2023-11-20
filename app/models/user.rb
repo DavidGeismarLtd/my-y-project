@@ -52,6 +52,7 @@
 #
 class User < ApplicationRecord
   include Tenantable
+  has_one :billing_detail, dependent: :destroy
   # devise
   devise(
     :invitable, :database_authenticatable, :registerable,
