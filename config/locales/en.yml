@@ -305,7 +305,7 @@ en:
       description: Description
       icon: Icon
     training_budget_transaction:
-      total_cents: Amount (en cents)
+      total_cents: Amount (in units)
       total: Amount (in units)
       organization: Organization
     ticket:

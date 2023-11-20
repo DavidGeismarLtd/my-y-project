@@ -11,7 +11,9 @@ class TrainingBudgetTransactionDashboard < Administrate::BaseDashboard
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
     id: Field::Number,
-    total_cents: Field::Number,
+    total_cents: MoneyField.with_options(
+      code: -> { ActsAsTenant.current_tenant.default_currency_code }
+    ),
     organization: Field::BelongsTo
   }.freeze
 
