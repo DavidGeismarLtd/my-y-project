@@ -6,7 +6,7 @@
       <div id="footer-logo-and-subtitle" class="z-30 mb-12 col-span-1 lg:col-span-3">
         <%= link_to root_path, class:'block mb-8' do %>
           <div>
-            <%= logo_footer(raw_transformation: 'h_122', style: "height: 122px; max-width: 200px;") %>
+            <%= logo_footer(raw_transformation: 'h_122', style: "height: 122px;") %>
           </div>
         <% end %>
         <div class="font-light text-md md:text-lg text-color-gradient-bg" <%= data_editables @global_editables['footer_catch_phrase']  %>><%= sanitize @global_editables['footer_catch_phrase'].value %></div>
