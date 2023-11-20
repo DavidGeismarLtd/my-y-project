@@ -1651,6 +1651,7 @@ fr:
         cta: Regénérer la facture
         success: La facture est en cours de regénération, veuillez revenir dans quelque secondes pour la télécharger
     actions:
+      new_training_budget_transaction: Ajouter du budget de formation
       new_organization_credit: Créer des crédits
       administer: Administrer
     select_version_language: Sélectionner la langue de traduction
