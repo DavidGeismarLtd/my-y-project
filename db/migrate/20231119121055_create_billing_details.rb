@@ -77,6 +77,7 @@ class CreateBillingDetails < ActiveRecord::Migration[7.0]
 
     Organization.find_each do |organization|
       next if organization.billing_detail.present?
+      binding.pry
       organization_owner = organization.organization_owner
       account = organization.account
       # if organization_owner.stripe_live_customer_id.present?
@@ -94,8 +95,10 @@ class CreateBillingDetails < ActiveRecord::Migration[7.0]
       # end
       email = if organization.email.present?
         organization.email
-      elsif organization_owner.email.present?
+      elsif organization_owner&.email&.present?
         organization_owner.email
+      else
+        nil
       end
       organization.create_billing_detail!(
         account: account,
