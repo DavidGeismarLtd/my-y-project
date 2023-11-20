@@ -18,9 +18,11 @@
       <span id="training-budget-total">
         <%= Money.from_cents(organization.training_budget_total_cents, current_currency.code).format %>
       </span>
-    <div class="absolute bottom-0 inset-x-0 bg-gray-50 px-4 py-4 sm:px-6">
-       <%= render 'organizations/modals/add_budget', organization: organization %>
-    </div>
+    <% if organization.allow_buy_budget%>
+      <div class="absolute bottom-0 inset-x-0 bg-gray-50 px-4 py-4 sm:px-6">
+        <%= render 'organizations/modals/add_budget', organization: organization %>
+      </div>
+    <% end %>
   </dd>
 </div>
 
