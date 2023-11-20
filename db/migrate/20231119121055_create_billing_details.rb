@@ -77,7 +77,6 @@ class CreateBillingDetails < ActiveRecord::Migration[7.0]
 
     Organization.find_each do |organization|
       next if organization.billing_detail.present?
-      binding.pry
       organization_owner = organization.organization_owner
       account = organization.account
       # if organization_owner.stripe_live_customer_id.present?
