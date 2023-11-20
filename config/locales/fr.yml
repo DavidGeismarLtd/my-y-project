@@ -593,6 +593,7 @@ fr:
       email: Email
       access_control_list: Permissions
     product:
+      quote_request: Demande de devis
       redirect_to_contact_form_for_registration: Rediriger vers le formulaire de contact pour les inscriptions
       price_cents_currencies: Prix dans les devises alternatives
       seo_title: Titre SEO

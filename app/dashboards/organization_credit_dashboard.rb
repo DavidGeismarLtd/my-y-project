@@ -15,7 +15,6 @@ class OrganizationCreditDashboard < Administrate::BaseDashboard
     registration: Field::HasOne,
     relative_expiration_duration_in_days: Field::Number,
     absolute_expiration_date: Field::DateTime,
-    swappable: Field::Boolean,
     kind: Field::Select.with_options(collection: OrganizationCredit.kinds.keys),
     status: Field::String,
     invoice: Field::BelongsTo
@@ -41,7 +40,6 @@ class OrganizationCreditDashboard < Administrate::BaseDashboard
     registration
     kind
     status
-    swappable
     invoice
   ].freeze
 
@@ -50,7 +48,6 @@ class OrganizationCreditDashboard < Administrate::BaseDashboard
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
     organization
-    swappable
     product
     kind
   ].freeze
