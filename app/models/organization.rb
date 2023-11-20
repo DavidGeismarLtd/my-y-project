@@ -37,7 +37,7 @@ class Organization < ApplicationRecord
 
   after_create :set_billing_detail
   validates :name, presence: true
-  validate :validate_unique_name_for_live_organizations
+  # validate :validate_unique_name_for_live_organizations
   validates :email, presence: true, format: { with: URI::MailTo::EMAIL_REGEXP }
   validate :enable_buy_budget_if_budget_mode
   has_one_attached :logo, dependent: :detach
