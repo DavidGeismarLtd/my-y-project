@@ -80,7 +80,7 @@ module Seed
         base_data = base_dependency_data[index]&.symbolize_keys
 
         if base_data
-          execute_service(data.merge!(base_data))
+          execute_service(base_data.merge!(data))
         else
           handle_nil_base_data(index)
         end
