@@ -153,3 +153,17 @@ invoice:
   update: true
   index: true
   show: true
+registration_request:
+  new: true
+  create: true
+  edit: true
+  update: true
+  index: true
+  show: true
+payment_link:
+  new: true
+  create: true
+  edit: true
+  update: true
+  index: true
+  show: true

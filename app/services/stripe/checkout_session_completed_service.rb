@@ -25,6 +25,11 @@ module Stripe
       update_shop_revenue if should_update_shop_revenue?
       if checkout_kind == 'budget_addition'
         create_training_budget_transaction!
+      elsif checkout_session[:metadata][:payment_link_id]
+        ::HandlePostPaymentLinkService.call(
+          payment_link_id: checkout_session[:metadata][:payment_link_id],
+          payment_transaction: payment_transaction
+        )
       else
         fulfill_order!
       end
@@ -97,7 +102,9 @@ module Stripe
     end
 
     def user
-      @user ||= ::User.find(checkout_session.metadata[:user_id])
+      @user ||= if checkout_session.metadata[:user_id]
+        ::User.find(checkout_session.metadata[:user_id])
+      end
     end
 
     def organization_id

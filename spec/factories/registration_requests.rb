@@ -1,0 +1,30 @@
+# == Schema Information
+#
+# Table name: registration_requests
+#
+#  id              :bigint           not null, primary key
+#  data            :jsonb            not null
+#  status          :string           default("pending"), not null
+#  created_at      :datetime         not null
+#  updated_at      :datetime         not null
+#  account_id      :bigint           not null
+#  organization_id :bigint
+#  user_id         :bigint           not null
+#
+# Indexes
+#
+#  index_registration_requests_on_account_id       (account_id)
+#  index_registration_requests_on_organization_id  (organization_id)
+#  index_registration_requests_on_user_id          (user_id)
+#
+# Foreign Keys
+#
+#  fk_rails_...  (account_id => accounts.id)
+#  fk_rails_...  (organization_id => organizations.id)
+#  fk_rails_...  (user_id => users.id)
+#
+FactoryBot.define do
+  factory :registration_request do
+    
+  end
+end

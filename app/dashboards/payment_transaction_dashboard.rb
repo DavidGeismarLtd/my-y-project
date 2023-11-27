@@ -42,6 +42,7 @@ class PaymentTransactionDashboard < Administrate::BaseDashboard
       prefix: -> { Utilities.shop_currency_symbol },
       decimals: 2
     ),
+    organization_credits: Field::HasMany.with_options(export: false),
     lms_learning_item_names: Field::String.with_options(searchable: false),
     stripe_charge_ids: Field::String.with_options(searchable: false),
     discount_coupons: Field::String.with_options(searchable: false),
@@ -75,6 +76,7 @@ class PaymentTransactionDashboard < Administrate::BaseDashboard
     invoice
     subscription
     registrations
+    organization_credits
     total_with_tax
     total_without_tax
     total_tax
@@ -86,13 +88,6 @@ class PaymentTransactionDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = %i[
-    user
-    registrations
-    total_with_tax_cents
-    total_without_tax_cents
-    total_tax_cents
-    total_discount_cents
-    created_at
   ].freeze
 
   # COLLECTION_FILTERS

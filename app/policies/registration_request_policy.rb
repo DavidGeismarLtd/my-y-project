@@ -1,0 +1,2 @@
+class RegistrationRequestPolicy < AdministrationPolicy
+end

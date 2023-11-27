@@ -16,6 +16,7 @@
 #  message                                :text
 #  name                                   :string
 #  phone                                  :string
+#  reference                              :text
 #  stripe_data                            :jsonb
 #  tax_number                             :string
 #  created_at                             :datetime         not null

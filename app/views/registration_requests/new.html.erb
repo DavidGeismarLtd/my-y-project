@@ -1,0 +1,39 @@
+<style>
+
+.error {
+  border: 1px solid red;
+}
+
+.error-message {
+  color: red;
+  font-size: 0.8em;
+  margin-top: 2px;
+}
+
+.step {
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.step.active {
+  opacity: 1;
+}
+</style>  
+  <div class="container">
+    <div class="bg-white py-24 sm:py-32">
+      <div class="max-w-7xl px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl lg:mx-0">
+          <p class="text-base font-semibold leading-7 text-indigo-600">Get the help you need</p>
+          <h2 class="mt-2 text-4xl font-bold tracking-tight text-gray-900 sm:text-6xl">Formulaire d'inscription</h2>
+          <p class="mt-6 text-lg leading-8 text-gray-600">Anim aute id magna aliqua ad ad non deserunt sunt. Qui irure qui lorem cupidatat commodo. Elit sunt amet fugiat veniam occaecat fugiat aliqua.</p>
+        </div>
+      </div>
+    </div>
+    <div class="space-y-12 multi-step-form" data-controller="multi-step-form">
+      <div class="p-12 shadow-md rounded-2xl bg-white mx-auto border-solid border-2 border-gray-100 mb-8">
+        <%= render 'multi_step_form', config: @form_config, object: RegistrationRequest.new %>
+      </div>
+    </div>
+
+
+  </div>

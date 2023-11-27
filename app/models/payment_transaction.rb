@@ -16,6 +16,7 @@
 #  updated_at                        :datetime         not null
 #  account_id                        :bigint           not null
 #  organization_id                   :bigint
+#  payment_link_id                   :bigint
 #  shop_id                           :bigint           not null
 #  stripe_checkout_session_id        :string
 #  stripe_event_id                   :bigint
@@ -25,6 +26,7 @@
 #
 #  index_payment_transactions_on_account_id                  (account_id)
 #  index_payment_transactions_on_organization_id             (organization_id)
+#  index_payment_transactions_on_payment_link_id             (payment_link_id)
 #  index_payment_transactions_on_shop_id                     (shop_id)
 #  index_payment_transactions_on_stripe_checkout_session_id  (stripe_checkout_session_id)
 #  index_payment_transactions_on_stripe_event_id             (stripe_event_id) UNIQUE
@@ -33,6 +35,7 @@
 # Foreign Keys
 #
 #  fk_rails_...  (account_id => accounts.id)
+#  fk_rails_...  (payment_link_id => payment_links.id)
 #  fk_rails_...  (shop_id => shops.id)
 #
 
@@ -46,9 +49,10 @@ class PaymentTransaction < ApplicationRecord
     :total_discount_cents
   )
   belongs_to :shop
-  belongs_to :user
+  belongs_to :user, optional: true
   belongs_to :stripe_event
   belongs_to :organization, optional: true
+  belongs_to :payment_link, optional: true
   has_one :invoice, dependent: :destroy
   has_many :registrations, dependent: :nullify
   has_one :subscription, dependent: :nullify
