@@ -1,7 +1,7 @@
-<% if config['step_behavior'] == 'progressive_reveal' %>
+<% if config['show_completed_steps'] %>
   <% if index == total_steps - 1 %>
     <div class="flex justify-end mt-4">
-      <%= form.submit 'Submit', class: 'btn btn-primary px-1 py-1' %>
+      <%= form.submit 'Submit', class: 'btn btn-primary px-1 py-1', data: { action: "click->multi-step-form#submitForm" } %>
     </div>
   <% else %>
     <div class="flex justify-end mt-4 hidden" data-multi-step-form-target="progressiveRevealNext">
@@ -14,7 +14,7 @@
       <%= link_to 'Previous', '#', class: 'btn next-step px-1 py-1 mr-2', data: { action: "click->multi-step-form#previous" } %>
     <% end %>
     <% if index == total_steps - 1 %>
-      <%= form.submit 'Submit', class: 'btn btn-primary px-1 py-1' %>
+      <%= form.submit 'Submit', class: 'btn btn-primary px-1 py-1', data: { action: "click->multi-step-form#submitForm" } %>
     <% else %>
       <%= link_to 'Next', '#', class: 'btn btn-primary next-step px-1 py-1', data: { action: "click->multi-step-form#next" } %>
     <% end %>

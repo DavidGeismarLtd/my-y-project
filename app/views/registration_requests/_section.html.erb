@@ -1,21 +1,23 @@
 <% section = section.with_indifferent_access %>
 <!-- Only render this div if there's a title or subtitle -->
-<% if section[:title].present? || section[:subtitle].present? %>
-  <div class="section-header grid grid-cols-1 gap-x-8 gap-y-10 pb-12 md:grid-cols-3">
-    <% if section[:title].present? %>
-      <h3 class="text-base font-semibold leading-7 text-gray-900"><%= section[:title][I18n.locale] %></h3>
-    <% end %>
-    <% if section[:subtitle].present? %>
-      <p class="mt-1 text-sm leading-6 text-gray-600"><%= section[:subtitle][I18n.locale] %></p>
-    <% end %>
-  </div>
-<% end %>
+<div class="grid grid-cols-1 gap-x-8 gap-y-10 pb-12 md:grid-cols-3">
+  <% if section[:title].present? %>
+    <div class="section-header col-span-1">
+      <% if section[:title].present? %>
+        <h3 class="text-base font-semibold leading-7 text-gray-900"><%= section[:title][I18n.locale] %></h3>
+      <% end %>
+      <% if section[:subtitle].present? %>
+        <p class="mt-1 text-sm leading-6 text-gray-600"><%= section[:subtitle][I18n.locale] %></p>
+      <% end %>
+    </div>
+  <% end %>
 
-<!-- Fields rendering -->
-<div class="fields">
-  <div class="grid grid-cols-1 sm:grid-cols-6 gap-x-6 gap-y-8">
-    <% section[:fields].each do |field| %>
-      <%= render "form_field", field_config: field, form: form %>
-    <% end %>
+  <!-- Fields rendering -->
+  <div class="fields col-span-<%= section[:title] ? '2' : '3' %>">
+    <div class="grid grid-cols-1 sm:grid-cols-6 gap-x-6 gap-y-8">
+      <% section[:fields].each do |field| %>
+        <%= render "form_field", field_config: field, form: form %>
+      <% end %>
+    </div>
   </div>
 </div>
