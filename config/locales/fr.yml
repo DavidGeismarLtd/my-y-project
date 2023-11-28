@@ -1510,6 +1510,7 @@ fr:
             subtitle: Il n'y a pas encore de formations disponibles
             message: Revenez nous voir plus tard pour découvrir les formations proposées.
       show:
+        registration_request: Faire une demande d'inscription
         request_quote: Demander un devis
         register: S'inscrire
         duration:
