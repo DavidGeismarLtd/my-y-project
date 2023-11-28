@@ -15,8 +15,12 @@
   <!-- Fields rendering -->
   <div class="fields col-span-<%= section[:title] ? '2' : '3' %>">
     <div class="grid grid-cols-1 sm:grid-cols-6 gap-x-6 gap-y-8">
-      <% section[:fields].each do |field| %>
-        <%= render "form_field", field_config: field, form: form %>
+      <% if section[:fields] %>
+        <% section[:fields].each do |field| %>
+          <%= render "form_field", field_config: field, form: form %>
+        <% end %>
+      <% elsif section[:partial] %>
+        <%= render partial: section[:partial], locals: { form: form, product_id: params[:product_id] } %>
       <% end %>
     </div>
   </div>

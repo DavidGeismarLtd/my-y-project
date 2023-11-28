@@ -20,7 +20,7 @@ module RegistrationRequestsHelper
     validations = {}
     config['steps'].each do |step|
       step['sections'].each do |section|
-        section['fields'].each do |field|
+        section['fields']&.each do |field|
           field_name = "data[#{field['name']}]"
           field_name = "#{object_name}[#{field_name}]" if object_name
 

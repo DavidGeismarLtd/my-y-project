@@ -174,7 +174,6 @@ export default class extends Controller {
 
         // Get the parent container of the input element. This is where
         // we will append the error message. Typically, this is a div or a form group.
-        debugger
         const parentDiv = inputElement.parentElement;
 
         // Create a new div element to display the error message

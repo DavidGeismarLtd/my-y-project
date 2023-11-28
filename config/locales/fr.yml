@@ -1,4 +1,9 @@
 fr:
+  multi_step_form:
+    navigation_buttons: 
+      submit: Valider
+      next: Suivant
+      previous: Précédent
   flash:
     registrations:
       swap: "Votre crédit a bien été échangé"
@@ -240,6 +245,15 @@ fr:
         signed_up: Votre compte a bien été créé
         signed_up_but_unconfirmed: Un email de confirmation vous a été envoyé, merci de confirmer votre compte pour pouvoir vous connectez
   common: &commons
+    registration_request:
+      status: Status
+      data: Données
+      organization: Organisation
+      user: Utilisateur
+      statuses:
+        pending: En attente
+        accepted: Accepté
+        rejected: Refusé
     quote:
       company_name: Nom de la société
       email: Email
@@ -1099,6 +1113,10 @@ fr:
   callback_form_submission:
     success: 'Votre message a bien été envoyé à notre équipe, nous reviendrons vers vous rapidement'
   views:
+    registration_requests:
+      new:
+        title: Formulaire d'inscription
+        description: Veuillez remplir le formulaire pour faire votre demande d'inscription
     quotes:
       new:
         personal_information:

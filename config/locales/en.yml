@@ -1,4 +1,9 @@
 en:
+  multi_step_form:
+    navigation_buttons: 
+      submit: Submit
+      next: Next
+      previous: Previous
   flash:
     registrations:
       swap: "You have successfully swapped your registration"
@@ -185,6 +190,15 @@ en:
         administrator:
           subject: "You were invited to join %{account_name} as an admin"
   common: &commons
+    registration_request:
+      status: Status
+      data: Data
+      organization: Organization
+      user: user
+      statuses:
+        pending: Pending
+        accepted: Accepted
+        rejected: Refused
     organization_form:
       password: Password
       name: Name of the organization
@@ -905,6 +919,10 @@ en:
   callback_form_submission:
     success: Your message was successfully sent, we will come back to you shortly
   views:
+    registration_requests:
+      new:
+        title: Create a registration request
+        description: Please fill out the form below to create a registration request
     quotes:
       new:
         personal_information:

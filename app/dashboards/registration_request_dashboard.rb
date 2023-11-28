@@ -11,7 +11,9 @@ class RegistrationRequestDashboard < Administrate::BaseDashboard
     id: Field::Number,
     account: Field::BelongsTo,
     line_items: Field::HasMany.with_options(class_name: "LineItem"),
-    data: Field::String.with_options(searchable: false),
+    data: Field::JSONB.with_options(
+      transform: [:parse_json]
+    ),
     organization: Field::BelongsTo,
     status: ImprovedSelectField.with_options(
       collection: RegistrationRequest.present_statuses,
