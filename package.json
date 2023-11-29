@@ -32,6 +32,7 @@
     "tailwindcss-stimulus-components": "^3.0.4",
     "trix": "^1.2.0",
     "validate": "^5.2.0",
+    "validate.js": "^0.13.1",
     "vanilla-lazyload": "^17.8.1",
     "webpack": "^4.46.0",
     "webpack-dev-server": "^3"

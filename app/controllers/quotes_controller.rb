@@ -3,6 +3,7 @@ class QuotesController < ApplicationController
   include StripeSupport
   skip_before_action :authenticate_user!, only: %i[new create]
   def new
+    @hide_header = true
     unless current_user
       store_user_location!
       redirect_to identify_user_path
@@ -113,7 +114,8 @@ class QuotesController < ApplicationController
         :city,
         :postal_code,
         :country,
-        line_items_attributes: %i[id _destroy product_id quantity]
+        line_items_attributes: %i[id _destroy product_id quantity],
+        line_items: %i[id _destroy product_id quantity]
       )
   end
 end

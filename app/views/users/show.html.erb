@@ -69,7 +69,7 @@
           </div>
         <% end %>
         <%= render "quotes"  if current_user.quotes.present? %>
-        
+        <%= render "registration_requests"  if current_user.registration_requests.present? %>
       </dl>
     </div>
   </div>

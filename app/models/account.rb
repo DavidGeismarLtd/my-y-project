@@ -13,6 +13,7 @@
 #  last_lms_sync_date                                 :datetime
 #  lms_type                                           :string
 #  name                                               :string
+#  registration_request_data_config                   :jsonb            not null
 #  sitemap_url                                        :string
 #  status                                             :string           default("created")
 #  stripe_account_mode                                :string           default("live")
@@ -59,6 +60,7 @@ class Account < ApplicationRecord
   store_accessor :payment_config, :first_tier_percentage, :second_tier_percentage, :third_tier_percentage, :fixed_fee
   belongs_to :account_owner, foreign_key: :account_owner_id, class_name: 'AccountOwner', inverse_of: 'ownable_account',
                              optional: true
+  has_many :registration_requests, dependent: :destroy
   has_many :accounts_currencies, dependent: :destroy
   has_many :currencies, through: :accounts_currencies
   has_one :global_config, dependent: :destroy
@@ -68,6 +70,7 @@ class Account < ApplicationRecord
   has_many :categories
   has_many :forced_revocation_links, dependent: :destroy
   has_many :products, dependent: :destroy
+  has_many :registration_requests, dependent: :destroy
   has_many :invoices, dependent: :destroy
   has_many :authors, dependent: :destroy
   has_many :skills, dependent: :destroy

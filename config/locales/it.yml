@@ -840,6 +840,10 @@ it:
   callback_form_submission:
     success: Il tuo messaggio è stato inviato con successo, ti ricontatteremo a breve
   views:
+    registration_requests:
+      new:
+        title: Crea un account aziendale
+        description: "Perché crear"
     quotes:
       new:
         personal_information:

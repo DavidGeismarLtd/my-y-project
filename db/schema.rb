@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_11_19_121055) do
+ActiveRecord::Schema[7.0].define(version: 2023_11_25_154534) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -50,6 +50,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_19_121055) do
     t.datetime "last_lms_sync_date"
     t.string "individual_stripe_customer_portal_configuration_id"
     t.boolean "demo_status", default: false
+    t.jsonb "registration_request_data_config", default: [{"name"=>"first_name", "type"=>"text", "label"=>{"en"=>"First Name", "fr"=>"Prénom"}, "required"=>true}, {"name"=>"last_name", "type"=>"text", "label"=>{"en"=>"Last Name", "fr"=>"Nom"}, "required"=>true}, {"name"=>"email", "type"=>"email", "label"=>{"en"=>"Email", "fr"=>"Email"}, "required"=>true}, {"name"=>"company_name", "type"=>"text", "label"=>{"en"=>"Company Name", "fr"=>"Nom de l'entreprise"}, "required"=>false}, {"name"=>"phone", "type"=>"tel", "label"=>{"en"=>"Phone", "fr"=>"Téléphone"}, "required"=>false}, {"name"=>"city", "type"=>"text", "label"=>{"en"=>"City", "fr"=>"Ville"}, "required"=>false}, {"name"=>"country", "type"=>"text", "label"=>{"en"=>"Country", "fr"=>"Pays"}, "required"=>false}, {"name"=>"line_1", "type"=>"text", "label"=>{"en"=>"Address Line 1", "fr"=>"Adresse Ligne 1"}, "required"=>false}, {"name"=>"line_2", "type"=>"text", "label"=>{"en"=>"Address Line 2", "fr"=>"Adresse Ligne 2"}, "required"=>false}, {"name"=>"postal_code", "type"=>"text", "label"=>{"en"=>"Postal Code", "fr"=>"Code Postal"}, "required"=>false}], null: false
     t.index ["account_owner_id"], name: "index_accounts_on_account_owner_id"
     t.index ["subdomain", "domain"], name: "index_accounts_on_subdomain_and_domain", unique: true
   end
@@ -315,6 +316,26 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_19_121055) do
     t.index ["subscription_id"], name: "index_forced_revocation_links_on_subscription_id"
   end
 
+  create_table "form_results", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "form_id", null: false
+    t.jsonb "data"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_form_results_on_account_id"
+    t.index ["form_id"], name: "index_form_results_on_form_id"
+  end
+
+  create_table "forms", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "name"
+    t.jsonb "config"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_forms_on_account_id"
+    t.index ["name"], name: "index_forms_on_name", unique: true
+  end
+
   create_table "frequently_asked_questions", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.datetime "created_at", null: false
@@ -461,6 +482,16 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_19_121055) do
     t.index ["product_id"], name: "index_languages_products_on_product_id"
   end
 
+  create_table "learning_items_payment_links", force: :cascade do |t|
+    t.string "learning_item_type", null: false
+    t.bigint "learning_item_id", null: false
+    t.bigint "payment_link_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["learning_item_type", "learning_item_id"], name: "index_learning_items_payment_links_on_learning_item"
+    t.index ["payment_link_id"], name: "index_learning_items_payment_links_on_payment_link_id"
+  end
+
   create_table "learning_items_skills", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.bigint "skill_id", null: false
@@ -477,13 +508,14 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_19_121055) do
   create_table "line_items", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.bigint "product_id", null: false
-    t.bigint "quote_id", null: false
     t.integer "quantity"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "line_itemable_type"
+    t.bigint "line_itemable_id"
     t.index ["account_id"], name: "index_line_items_on_account_id"
+    t.index ["line_itemable_type", "line_itemable_id"], name: "index_line_items_on_line_itemable"
     t.index ["product_id"], name: "index_line_items_on_product_id"
-    t.index ["quote_id"], name: "index_line_items_on_quote_id"
   end
 
   create_table "maglev_assets", force: :cascade do |t|
@@ -681,6 +713,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_19_121055) do
     t.string "stripe_test_customer_id"
     t.string "email"
     t.boolean "allow_quote_requests", default: false
+    t.text "reference"
     t.index ["account_id"], name: "index_organizations_on_account_id"
     t.index ["organization_owner_id"], name: "index_organizations_on_organization_owner_id"
   end
@@ -717,18 +750,16 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_19_121055) do
     t.string "success_url"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "organization_id"
+    t.bigint "user_id", null: false
+    t.bigint "registration_request_id"
+    t.string "status", default: "pending", null: false
+    t.string "post_payment_action"
+    t.integer "remainder_to_pay_cents"
     t.index ["account_id"], name: "index_payment_links_on_account_id"
-  end
-
-  create_table "payment_links_products", force: :cascade do |t|
-    t.bigint "account_id", null: false
-    t.bigint "payment_link_id", null: false
-    t.bigint "product_id", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["account_id"], name: "index_payment_links_products_on_account_id"
-    t.index ["payment_link_id"], name: "index_payment_links_products_on_payment_link_id"
-    t.index ["product_id"], name: "index_payment_links_products_on_product_id"
+    t.index ["organization_id"], name: "index_payment_links_on_organization_id"
+    t.index ["registration_request_id"], name: "index_payment_links_on_registration_request_id"
+    t.index ["user_id"], name: "index_payment_links_on_user_id"
   end
 
   create_table "payment_transactions", force: :cascade do |t|
@@ -749,8 +780,10 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_19_121055) do
     t.integer "total_with_tax_and_discount_cents", default: 0, null: false
     t.bigint "organization_id"
     t.string "mode"
+    t.bigint "payment_link_id"
     t.index ["account_id"], name: "index_payment_transactions_on_account_id"
     t.index ["organization_id"], name: "index_payment_transactions_on_organization_id"
+    t.index ["payment_link_id"], name: "index_payment_transactions_on_payment_link_id"
     t.index ["shop_id"], name: "index_payment_transactions_on_shop_id"
     t.index ["stripe_checkout_session_id"], name: "index_payment_transactions_on_stripe_checkout_session_id"
     t.index ["stripe_event_id"], name: "index_payment_transactions_on_stripe_event_id", unique: true
@@ -792,6 +825,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_19_121055) do
     t.jsonb "price_tiers"
     t.boolean "redirect_to_contact_form_for_registration", default: false
     t.boolean "quote_request", default: false
+    t.boolean "allow_registration_request", default: false, null: false
     t.index ["account_id"], name: "index_products_on_account_id"
     t.index ["author_id"], name: "index_products_on_author_id"
     t.index ["slug", "account_id"], name: "index_products_on_slug_and_account_id", unique: true
@@ -870,6 +904,19 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_19_121055) do
     t.index ["payment_transaction_id"], name: "index_refunds_on_payment_transaction_id"
     t.index ["product_id"], name: "index_refunds_on_product_id"
     t.index ["user_id"], name: "index_refunds_on_user_id"
+  end
+
+  create_table "registration_requests", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "organization_id"
+    t.bigint "user_id", null: false
+    t.string "status", default: "pending", null: false
+    t.jsonb "data", default: {}, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_registration_requests_on_account_id"
+    t.index ["organization_id"], name: "index_registration_requests_on_organization_id"
+    t.index ["user_id"], name: "index_registration_requests_on_user_id"
   end
 
   create_table "registrations", force: :cascade do |t|
@@ -1375,7 +1422,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_19_121055) do
     t.string "title"
     t.string "stripe_test_customer_id"
     t.string "tax_number"
-    t.jsonb "access_control_list", default: {"page"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "quote"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true}, "skill"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "author"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "ticket"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "invoice"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true}, "manager"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "product"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "request"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "argument"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "category"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "customer"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "app_style"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "testimonial"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "collaborator"=>{"show"=>true, "index"=>true, "create"=>true}, "organization"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true, "administer"=>true}, "registration"=>{"show"=>true, "index"=>true, "export"=>true}, "subscription"=>{"show"=>true, "index"=>true}, "global_config"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "billing_detail"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "organization_credit"=>{"new"=>true, "show"=>true, "index"=>true, "create"=>true}, "payment_transaction"=>{"edit"=>true, "show"=>true, "index"=>true, "export"=>true}, "frequently_asked_question"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "training_budget_transaction"=>{"new"=>true, "show"=>true, "index"=>true, "create"=>true}}
+    t.jsonb "access_control_list", default: {"page"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "quote"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true}, "skill"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "author"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "ticket"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "invoice"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true}, "manager"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "product"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "request"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "argument"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "category"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "customer"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "app_style"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "testimonial"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "collaborator"=>{"show"=>true, "index"=>true, "create"=>true}, "organization"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true, "administer"=>true}, "payment_link"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true}, "registration"=>{"show"=>true, "index"=>true, "export"=>true}, "subscription"=>{"show"=>true, "index"=>true}, "global_config"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "billing_detail"=>{"edit"=>true, "show"=>true, "index"=>true, "update"=>true}, "organization_credit"=>{"new"=>true, "show"=>true, "index"=>true, "create"=>true}, "payment_transaction"=>{"edit"=>true, "show"=>true, "index"=>true, "export"=>true}, "registration_request"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true}, "frequently_asked_question"=>{"new"=>true, "edit"=>true, "show"=>true, "index"=>true, "create"=>true, "update"=>true, "destroy"=>true}, "training_budget_transaction"=>{"new"=>true, "show"=>true, "index"=>true, "create"=>true}}
     t.jsonb "custom_fields", default: []
     t.jsonb "stripe_data", default: {}
     t.index ["account_id"], name: "index_users_on_account_id"
@@ -1418,6 +1465,9 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_19_121055) do
   add_foreign_key "forced_revocation_links", "organizations"
   add_foreign_key "forced_revocation_links", "products"
   add_foreign_key "forced_revocation_links", "subscriptions"
+  add_foreign_key "form_results", "accounts"
+  add_foreign_key "form_results", "forms"
+  add_foreign_key "forms", "accounts"
   add_foreign_key "frequently_asked_questions", "accounts"
   add_foreign_key "frequently_asked_questions_products", "accounts"
   add_foreign_key "frequently_asked_questions_products", "frequently_asked_questions"
@@ -1433,11 +1483,11 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_19_121055) do
   add_foreign_key "invoices", "users"
   add_foreign_key "languages_products", "languages"
   add_foreign_key "languages_products", "products"
+  add_foreign_key "learning_items_payment_links", "payment_links"
   add_foreign_key "learning_items_skills", "accounts"
   add_foreign_key "learning_items_skills", "skills"
   add_foreign_key "line_items", "accounts"
   add_foreign_key "line_items", "products"
-  add_foreign_key "line_items", "quotes"
   add_foreign_key "moodle_courses", "accounts"
   add_foreign_key "moodle_groups", "accounts"
   add_foreign_key "moodle_modules", "accounts"
@@ -1449,10 +1499,11 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_19_121055) do
   add_foreign_key "organization_credits", "stripe_events", column: "cancelation_event_id"
   add_foreign_key "organization_credits", "subscriptions"
   add_foreign_key "payment_links", "accounts"
-  add_foreign_key "payment_links_products", "accounts"
-  add_foreign_key "payment_links_products", "payment_links"
-  add_foreign_key "payment_links_products", "products"
+  add_foreign_key "payment_links", "organizations"
+  add_foreign_key "payment_links", "registration_requests"
+  add_foreign_key "payment_links", "users"
   add_foreign_key "payment_transactions", "accounts"
+  add_foreign_key "payment_transactions", "payment_links"
   add_foreign_key "payment_transactions", "shops"
   add_foreign_key "products", "authors"
   add_foreign_key "products_skills", "products"
@@ -1466,6 +1517,9 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_19_121055) do
   add_foreign_key "refunds", "payment_transactions"
   add_foreign_key "refunds", "products"
   add_foreign_key "refunds", "users"
+  add_foreign_key "registration_requests", "accounts"
+  add_foreign_key "registration_requests", "organizations"
+  add_foreign_key "registration_requests", "users"
   add_foreign_key "registrations", "accounts"
   add_foreign_key "registrations", "invoices"
   add_foreign_key "registrations", "subscriptions"

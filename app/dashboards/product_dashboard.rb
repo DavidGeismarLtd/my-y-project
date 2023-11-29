@@ -112,6 +112,7 @@ class ProductDashboard < Administrate::BaseDashboard
         [:course_program_pdf_admin, resource, { attachment_id: attachment.id }]
       end
     ),
+    allow_registration_request: Field::Boolean,
     stripe_live_product_id: Field::String,
     stripe_test_product_id: Field::String,
     stripe_live_price_id: Field::String,
@@ -312,6 +313,7 @@ class ProductDashboard < Administrate::BaseDashboard
     headline
     main_video
     description
+    allow_registration_request
     stripe_product_name
     stripe_product_description
     short_description

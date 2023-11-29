@@ -4,6 +4,7 @@
 #
 #  id                                        :bigint           not null, primary key
 #  acquisition_mode                          :string           default("payment")
+#  allow_registration_request                :boolean          default(FALSE), not null
 #  cpf_training_url                          :string
 #  default_price_with_tax_cents              :integer          default(0)
 #  default_price_without_tax_cents           :integer          default(0)

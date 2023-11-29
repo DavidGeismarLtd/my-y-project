@@ -11,6 +11,7 @@
 #  last_lms_sync_date                                 :datetime
 #  lms_type                                           :string
 #  name                                               :string
+#  registration_request_data_config                   :jsonb            not null
 #  sitemap_url                                        :string
 #  status                                             :string           default("created")
 #  stripe_account_mode                                :string           default("live")
