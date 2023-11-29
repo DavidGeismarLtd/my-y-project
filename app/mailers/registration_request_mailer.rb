@@ -1,4 +1,4 @@
-class RegistrationFailureMailer < ApplicationMailer
+class RegistrationRequestMailer < ApplicationMailer
   def notify_account_owner
     @registration_request = params[:registration_request]
     @account = @registration_request.account
@@ -24,4 +24,5 @@ class RegistrationFailureMailer < ApplicationMailer
         'mailers.registration_request.acknowledge_request.subject'
       )
     )
+  end
 end
