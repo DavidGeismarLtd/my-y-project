@@ -203,11 +203,7 @@ module Stripe
     end
 
     def billable
-      if payment_link.organization
-        payment_link.organization
-      else
-        payment_link.user
-      end
+      payment_link.organization || payment_link.user
     end
 
     def cart_items
@@ -223,10 +219,10 @@ module Stripe
 
     def stripe_line_items
       @stripe_line_items ||= if payment_link.remainder_to_pay_cents
-                                build_stripe_line_items_with_remainder
-      else
-        payment_link.line_items.map { |item| build_stripe_item(item) }
-      end
+                               build_stripe_line_items_with_remainder
+                             else
+                               payment_link.line_items.map { |item| build_stripe_item(item) }
+                             end
     end
 
     def build_stripe_line_items_with_remainder
@@ -237,7 +233,8 @@ module Stripe
           product_data: {
             name: payment_link.name,
             description: payment_link.description
-          },
+          }
+        }
       }]
     end
 
@@ -269,7 +266,7 @@ module Stripe
     end
 
     def stripe_metadata
-      @stripe_metadata ||= { payment_link_id: payment_link.id, account_id: account.id}
+      @stripe_metadata ||= { payment_link_id: payment_link.id, account_id: account.id }
     end
 
     def products
@@ -288,6 +285,7 @@ module Stripe
 
     def cancel_url_with_default
       return payment_link.cancel_url if payment_link.cancel_url.present?
+
       product_url(
         products.first,
         locale: I18n.locale,
