@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_11_25_154534) do
+ActiveRecord::Schema[7.0].define(version: 2023_11_28_171105) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -318,12 +318,15 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_25_154534) do
 
   create_table "form_results", force: :cascade do |t|
     t.bigint "account_id", null: false
-    t.bigint "form_id", null: false
+    t.bigint "form_id"
     t.jsonb "data"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "session_id"
+    t.string "current_step"
     t.index ["account_id"], name: "index_form_results_on_account_id"
     t.index ["form_id"], name: "index_form_results_on_form_id"
+    t.index ["session_id"], name: "index_form_results_on_session_id"
   end
 
   create_table "forms", force: :cascade do |t|

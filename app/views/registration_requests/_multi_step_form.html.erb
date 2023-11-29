@@ -1,8 +1,13 @@
-<%= form_with model: object, remote: config['remote'] || false, url: config['action'], method: config['method'], html: { class: "multi-step-form", 
+<%# multi_step_form.html.erb %>
+<%= form_with model: object, remote: config['remote'], url: config['action'], method: config['method'], html: { class: "multi-step-form", 
   data: { 
     controller: "multi-step-form", 
     "multi-step-form-show-completed-steps-value": config['show_completed_steps'] || false,
     "multi-step-form-validations-value": extract_validations(config, object.class.to_s.underscore).to_json,
+    "multi-step-form-save-to-form-results-value": config['save_to_form_results'] || false,
+    "multi-step-form-session-id-value": SecureRandom.uuid,
+    "multi-step-form-form-config-value": config.to_json,
+    "multi-step-form-current-locale-value": I18n.locale.to_s
   } } do |form| %>
   <div class="grid <%= config['show_navigation'] == 'vertical' ? 'grid-cols-3' : 'grid-cols-1' %>" >
     <% if config['show_navigation'] == 'horizontal' %>

@@ -64,6 +64,7 @@ Rails.application.routes.draw do
   get '/sitemap.xml', to: 'sitemaps#show'
   get '/robots.txt', to: 'robots#show'
   resources :customer_portal_sessions, only: [:create]
+  resources :form_results, only: [:create]
 
   STATIC_PAGES_PATHS = %w[select-account thank-you contact terms maintenance privacy-policy]
 

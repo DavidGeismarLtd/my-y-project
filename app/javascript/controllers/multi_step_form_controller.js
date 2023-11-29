@@ -13,9 +13,17 @@ export default class extends Controller {
     showCompletedSteps: { 
       type: Boolean, default: false 
     },
+    saveToFormResults: {
+      type: Boolean, default: false
+    },
     validations: {
       type: Object, default: {}
-    } 
+    },
+    formConfig: {
+      type: Object, default: {}
+    },
+    currentLocale: String,
+    sessionId: String,
   }
 
   initialize() {
@@ -68,6 +76,10 @@ export default class extends Controller {
 
     let currentIndex = this.stepTargets.findIndex(el => el.classList.contains("active"));
     if (this.validateStep(this.stepTargets[currentIndex])) {
+      let stepConfig = this.getStepConfig(currentIndex);
+      if (stepConfig.save_on_step_completion) {
+        this.saveStepData(currentIndex);
+      }
       if (currentIndex < this.stepTargets.length - 1) {
         if (this.showCompletedStepsValue) {
           // Mark current step as completed
@@ -80,6 +92,14 @@ export default class extends Controller {
     }
   }
 
+  saveStepData(stepIndex) {
+    const formData = new FormData(this.element);
+    formData.append('current_step', stepIndex);
+    formData.append('session_id', this.sessionIdValue);
+    debugger
+    this.saveToFormResults(formData);
+  }
+
   previous() {
     event.preventDefault();
 
@@ -90,7 +110,6 @@ export default class extends Controller {
   }
 
   validateCurrentStep(stepElement) {
-    debugger
     const formData = new FormData(this.element);
     const formValues = {};
     // Only include fields from the current step in the formValues
@@ -128,18 +147,30 @@ export default class extends Controller {
     return !errors;
   }
 
-    // Method to validate all steps (the entire form)
-    validateAll() {
-      const formData = new FormData(this.element);
-      const formValues = Object.fromEntries(formData.entries());
-  
-      // Performing validation for all form fields
-      const errors = validate(formValues, this.validationsValue, { fullMessages: false });
-      this.displayErrors(this.element, errors);
-  
-      // Return true if no errors, false otherwise
-      return !errors;
+  // Method to localize validation messages
+  // not used yet
+  localizeValidationMessages(errors) {
+    if (errors) {
+      Object.keys(errors).forEach(key => {
+        errors[key] = errors[key].map(errorKey => 
+          this.validationsValue[key][errorKey][this.currentLocaleValue] || errorKey
+        );
+      });
     }
+    return errors;
+  }
+  // Method to validate all steps (the entire form)
+  validateAll() {
+    const formData = new FormData(this.element);
+    const formValues = Object.fromEntries(formData.entries());
+
+    // Performing validation for all form fields
+    const errors = validate(formValues, this.validationsValue, { fullMessages: false });
+    this.displayErrors(this.element, errors);
+
+    // Return true if no errors, false otherwise
+    return !errors;
+  }
 
     // In your multi-step-form Stimulus controller
   submitForm(event) {
@@ -147,14 +178,41 @@ export default class extends Controller {
 
     // Perform validation on all steps
     const isValid = this.validateAll();
-
     if (isValid) {
+      if (this.saveToFormResultsValue) {
+        const formData = new FormData(this.element); 
+        this.saveToFormResults(formData);
+      }
       // If validation passes, submit the form
       this.element.submit();
     } else {
       // If validation fails, do not submit the form
       // You can add additional logic here if needed, such as displaying a message
     }
+  }
+
+  saveToFormResults(formData) {
+    // Implement AJAX request to FormResult controller
+    const csrfToken = document.querySelector("meta[name='csrf-token']").getAttribute("content");
+    console.log([...formData]); // This will log the form data as an array of [key, value] pairs
+    const data = { form_result: { 
+        data: Object.fromEntries(formData) 
+     } };
+
+    fetch('/form_results', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRF-Token': csrfToken  // Add CSRF token to the request headers
+        // Include CSRF token header if necessary
+      },
+      body: JSON.stringify(data),
+      // Additional headers or configurations as necessary
+    }).then(response => {
+      // Handle response
+    }).catch(error => {
+      // Handle error
+    });
   }
 
      // Method to display validation errors
@@ -164,7 +222,6 @@ export default class extends Controller {
     element.querySelectorAll('.error').forEach(el => el.classList.remove('error'));
 
     // Display new errors, if any
-    debugger
     if (errors) {
       // Iterate over each field with validation errors
       Object.keys(errors).forEach(key => {
@@ -196,33 +253,11 @@ export default class extends Controller {
       });
     }
   }
-
-  // validateStep(stepElement) {
-  //   let isValid = true;
-  //   const requiredInputs = stepElement.querySelectorAll('input[required], select[required], textarea[required]');
-    
-  //   requiredInputs.forEach(input => {
-  //     // Find or create the error message element
-  //     let parentDiv = input.parentElement;
-  //     let errorMessage = parentDiv.querySelector('.error-message');
-  //     if (!errorMessage) {
-  //       errorMessage = document.createElement('div');
-  //       errorMessage.classList.add('error-message');
-  //       parentDiv.appendChild(errorMessage);
-  //     }
-  
-  //     if (!input.value.trim()) {
-  //       errorMessage.textContent = 'This field is required'; // Customize this message as needed
-  //       input.classList.add('error');
-  //       isValid = false;
-  //     } else {
-  //       input.classList.remove('error');
-  //       errorMessage.textContent = '';
-  //     }
-  //   });
-  
-  //   return isValid;
-  // }
+  getStepConfig(index) {
+    debugger
+    const stepConfig = this.formConfigValue.steps[index];
+    return stepConfig || {};
+  }
 
   updateNavigation(activeIndex) {
     const navLinks = document.querySelectorAll('nav[aria-label="Progress"] a');

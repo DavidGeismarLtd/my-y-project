@@ -2,17 +2,20 @@
 #
 # Table name: form_results
 #
-#  id         :bigint           not null, primary key
-#  data       :jsonb
-#  created_at :datetime         not null
-#  updated_at :datetime         not null
-#  account_id :bigint           not null
-#  form_id    :bigint           not null
+#  id           :bigint           not null, primary key
+#  current_step :string
+#  data         :jsonb
+#  created_at   :datetime         not null
+#  updated_at   :datetime         not null
+#  account_id   :bigint           not null
+#  form_id      :bigint
+#  session_id   :string
 #
 # Indexes
 #
 #  index_form_results_on_account_id  (account_id)
 #  index_form_results_on_form_id     (form_id)
+#  index_form_results_on_session_id  (session_id)
 #
 # Foreign Keys
 #
@@ -22,6 +25,6 @@
 FactoryBot.define do
   factory :form_result do
     form { nil }
-    data { "" }
+    data { '' }
   end
 end
