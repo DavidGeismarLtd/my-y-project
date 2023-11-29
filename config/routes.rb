@@ -57,7 +57,6 @@ Rails.application.routes.draw do
   get '/sso', to: 'single_sign_on#create', as: :sso
   get '/stripe_account_links/generate', to: 'stripe_account_links#generate_link', as: :generate_stripe_account_link
   resources :tickets, only: :create
-  post '/cpf-request', to: 'tickets#create_cpf_request', as: :create_cpf_request
   post '/sessionable-sessions-details', to: 'organizations#sessionable_sessions_details', as: :sessionable_sessions_details
 
   resources :stripe_sessions, only: [:create]
@@ -73,8 +72,9 @@ Rails.application.routes.draw do
   patch '/cancel-quote/:id', to: 'quotes#cancel_quote', as: :cancel_quote
 
   scope "(:locale)", locale: /#{Language::SUPPORTED.join('|')}/, defaults: { maglev_layout: true } do
-    resources :payment_links, only: [:show]
+   # resources :payment_links, only: [:show]
     resources :registration_requests, only: [:new, :create]
+    post '/cpf-request', to: 'tickets#create_cpf_request', as: :create_cpf_request
     resources :quotes, only: [:create, :new]
     resources :forced_revocation_links, only: %i[edit update]
     resource :user, only: [:destroy, :edit, :update]
