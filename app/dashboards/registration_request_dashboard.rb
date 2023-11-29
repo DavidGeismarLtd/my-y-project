@@ -1,4 +1,4 @@
-require "administrate/base_dashboard"
+require 'administrate/base_dashboard'
 
 class RegistrationRequestDashboard < Administrate::BaseDashboard
   # ATTRIBUTE_TYPES
@@ -10,7 +10,7 @@ class RegistrationRequestDashboard < Administrate::BaseDashboard
   ATTRIBUTE_TYPES = {
     id: Field::Number,
     account: Field::BelongsTo,
-    line_items: Field::HasMany.with_options(class_name: "LineItem"),
+    line_items: Field::HasMany.with_options(class_name: 'LineItem'),
     data: Field::JSONB.with_options(
       transform: [:parse_json]
     ),
@@ -21,7 +21,7 @@ class RegistrationRequestDashboard < Administrate::BaseDashboard
     ),
     user: Field::BelongsTo,
     created_at: Field::DateTime,
-    updated_at: Field::DateTime,
+    updated_at: Field::DateTime
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -71,7 +71,7 @@ class RegistrationRequestDashboard < Administrate::BaseDashboard
   # Overwrite this method to customize how registration requests are displayed
   # across all pages of the admin dashboard.
   #
-  # def display_resource(registration_request)
-  #   "RegistrationRequest ##{registration_request.id}"
-  # end
+  def display_resource(registration_request)
+    "#{I18n.t('activerecord.models.registration_request.one')} ##{registration_request.id}"
+  end
 end

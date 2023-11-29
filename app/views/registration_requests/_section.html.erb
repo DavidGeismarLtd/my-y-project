@@ -6,8 +6,8 @@
       <% if section[:title].present? %>
         <h3 class="text-base font-semibold leading-7 text-gray-900"><%= section[:title][I18n.locale] %></h3>
       <% end %>
-      <% if section[:subtitle].present? %>
-        <p class="mt-1 text-sm leading-6 text-gray-600"><%= section[:subtitle][I18n.locale] %></p>
+      <% if section[:description].present? %>
+        <p class="mt-1 text-sm leading-6 text-gray-600"><%= section[:description][I18n.locale] %></p>
       <% end %>
     </div>
   <% end %>

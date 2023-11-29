@@ -246,6 +246,7 @@ fr:
         signed_up_but_unconfirmed: Un email de confirmation vous a été envoyé, merci de confirmer votre compte pour pouvoir vous connectez
   common: &commons
     registration_request:
+      created_at: Date de création
       status: Status
       data: Données
       organization: Organisation
@@ -1141,6 +1142,7 @@ fr:
       line_items:
         partials:
           line_item_fields:
+            add_item: Ajouter un article
             remove: "Supprimer l'article"
     forced_revocation_links:
       edit:
