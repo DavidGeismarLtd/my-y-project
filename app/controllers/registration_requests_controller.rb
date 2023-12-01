@@ -20,46 +20,51 @@ class RegistrationRequestsController < ApplicationController
   #         'sections' => [
   #           {
   #             'title' => { 'en' => 'Personal Information', 'fr' => 'Informations Personnelles' },
-  #             'description' => { 'en' => 'Enter your personal information.', 'fr' => 'Entrez vos informations personnelles.' },
+  #             'description' => { 'en' => 'Enter your personal information.',
+  #                                'fr' => 'Entrez vos informations personnelles.' },
   #             'fields' => [
-  #               { 'name' => 'first_name', 'type' => 'text', 'label' => { 'en' => 'First Name', 'fr' => 'Prénom' }, 
+  #               { 'name' => 'first_name', 'type' => 'text', 'label' => { 'en' => 'First Name', 'fr' => 'Prénom' },
   #                 'validations' => { presence: { message: "First name can't be blank" } } },
-  #               { 'name' => 'last_name', 'type' => 'text', 'label' => { 'en' => 'Last Name', 'fr' => 'Nom de Famille' }, 
+  #               { 'name' => 'last_name', 'type' => 'text', 'label' => { 'en' => 'Last Name', 'fr' => 'Nom de Famille' },
   #                 'validations' => { presence: { message: "Last name can't be blank" } } },
-  #               { 'name' => 'phone_number', 'type' => 'tel', 'label' => { 'en' => 'Phone Number', 'fr' => 'Numéro de Téléphone' }, 
-  #                 'validations' => { format: { pattern: "\\d+", message: "Enter a valid phone number" } } },
-  #               { 'name' => 'email', 'type' => 'email', 'label' => { 'en' => 'Email', 'fr' => 'E-mail' }, 
-  #                 'validations' => { email: { message: "Enter a valid email" }, presence: { message: "Email can't be blank" } } }
+  #               { 'name' => 'phone_number', 'type' => 'tel', 'label' => { 'en' => 'Phone Number', 'fr' => 'Numéro de Téléphone' },
+  #                 'validations' => { format: { pattern: '\\d+', message: 'Enter a valid phone number' } } },
+  #               { 'name' => 'email', 'type' => 'email', 'label' => { 'en' => 'Email', 'fr' => 'E-mail' },
+  #                 'validations' => { email: { message: 'Enter a valid email' }, presence: { message: "Email can't be blank" } } }
   #             ]
   #           },
   #           {
   #             'title' => { 'en' => 'Company Information', 'fr' => 'Informations sur l\'Entreprise' },
-  #             'description' => { 'en' => 'Enter your company information.', 'fr' => 'Entrez les informations de votre entreprise.' },
+  #             'description' => { 'en' => 'Enter your company information.',
+  #                                'fr' => 'Entrez les informations de votre entreprise.' },
   #             'fields' => [
-  #               { 'name' => 'company_name', 'type' => 'text', 'label' => { 'en' => 'Company Name', 'fr' => 'Nom de l\'Entreprise' }, 
+  #               { 'name' => 'company_name', 'type' => 'text', 'label' => { 'en' => 'Company Name', 'fr' => 'Nom de l\'Entreprise' },
   #                 'validations' => { presence: { message: "Company name can't be blank" } } },
-  #               { 'name' => 'tax_number', 'type' => 'text', 'label' => { 'en' => 'Tax Number', 'fr' => 'Numéro de Taxe' }, 
+  #               { 'name' => 'tax_number', 'type' => 'text', 'label' => { 'en' => 'Tax Number', 'fr' => 'Numéro de Taxe' },
   #                 'validations' => { presence: { message: "Tax number can't be blank" } } }
   #             ]
   #           },
   #           {
   #             'title' => { 'en' => 'Address', 'fr' => 'Adresse' },
-  #             'description' => { 'en' => 'Enter your address details.', 'fr' => 'Entrez les détails de votre adresse.' },
+  #             'description' => { 'en' => 'Enter your address details.',
+  #                                'fr' => 'Entrez les détails de votre adresse.' },
   #             'fields' => [
-  #               { 'name' => 'city', 'type' => 'text', 'label' => { 'en' => 'City', 'fr' => 'Ville' }, 
+  #               { 'name' => 'city', 'type' => 'text', 'label' => { 'en' => 'City', 'fr' => 'Ville' },
   #                 'validations' => { presence: { message: "City can't be blank" } } },
-  #               { 'name' => 'country', 'type' => 'text', 'label' => { 'en' => 'Country', 'fr' => 'Pays' }, 
+  #               { 'name' => 'country', 'type' => 'text', 'label' => { 'en' => 'Country', 'fr' => 'Pays' },
   #                 'validations' => { presence: { message: "Country can't be blank" } } },
-  #               { 'name' => 'line_1', 'type' => 'text', 'label' => { 'en' => 'Address Line 1', 'fr' => 'Adresse Ligne 1' }, 
+  #               { 'name' => 'line_1', 'type' => 'text', 'label' => { 'en' => 'Address Line 1', 'fr' => 'Adresse Ligne 1' },
   #                 'validations' => { presence: { message: "Address Line 1 can't be blank" } } },
-  #               { 'name' => 'line_2', 'type' => 'text', 'label' => { 'en' => 'Address Line 2', 'fr' => 'Adresse Ligne 2' } },
-  #               { 'name' => 'zip_code', 'type' => 'text', 'label' => { 'en' => 'Zip Code', 'fr' => 'Code Postal' }, 
-  #                 'validations' => { format: { pattern: "\\d+", message: "Enter a valid zip code" } } }
+  #               { 'name' => 'line_2', 'type' => 'text',
+  #                 'label' => { 'en' => 'Address Line 2', 'fr' => 'Adresse Ligne 2' } },
+  #               { 'name' => 'zip_code', 'type' => 'text', 'label' => { 'en' => 'Zip Code', 'fr' => 'Code Postal' },
+  #                 'validations' => { format: { pattern: '\\d+', message: 'Enter a valid zip code' } } }
   #             ]
   #           },
   #           {
   #             'title' => { 'en' => 'Choose Items', 'fr' => 'Choisissez des Articles' },
-  #             'description' => { 'en' => 'Select the items you wish to include.', 'fr' => 'Sélectionnez les articles que vous souhaitez inclure.' },
+  #             'description' => { 'en' => 'Select the items you wish to include.',
+  #                                'fr' => 'Sélectionnez les articles que vous souhaitez inclure.' },
   #             'partial' => 'line_items_form'
   #           }
   #         ]
@@ -67,56 +72,131 @@ class RegistrationRequestsController < ApplicationController
   #     ]
   #   }
   # end
+
   # def isolated_steps_config
-  #   # Rails configuration object with validations
-  #   isolated_steps_config = {
-  #     'step_behavior' => 'isolated_steps',
+  #   {
+  #     'save_to_form_results' => true,
+  #     'show_completed_steps' => true,
   #     'show_navigation' => true,
   #     'steps' => [
   #       {
+  #         save_on_step_completion: true,
   #         'name' => { 'en' => 'Personal Information', 'fr' => 'Informations Personnelles' },
-  #         'description' => 'Enter your personal information.',
+  #         'description' => { 'en' => 'Enter your personal information.',
+  #                            'fr' => 'Entrez vos informations personnelles.' },
   #         'sections' => [
   #           {
   #             'fields' => [
-  #               { 'name' => 'first_name', 'type' => 'text', 'label' => { 'en' => 'First Name', 'fr' => 'Prénom' },
-  #                 'validations' => { presence: { message: "First name can't be blank" } } },
-  #               { 'name' => 'last_name', 'type' => 'text', 'label' => { 'en' => 'Last Name', 'fr' => 'Nom de Famille' },
-  #                 'validations' => { presence: { message: "Last name can't be blank" } } }
+  #               {
+  #                 'name' => 'first_name',
+  #                 'type' => 'text',
+  #                 'label' => { 'en' => 'First Name', 'fr' => 'Prénom' },
+  #                 'validations' => {
+  #                   presence: {
+  #                     'en' => "First name can't be blank",
+  #                     'fr' => 'Le prénom ne peut pas être vide'
+  #                   }
+  #                 }
+  #               },
+  #               {
+  #                 'name' => 'last_name',
+  #                 'type' => 'text',
+  #                 'label' => { 'en' => 'Last Name', 'fr' => 'Nom de Famille' },
+  #                 'validations' => {
+  #                   presence: {
+  #                     'en' => "Last name can't be blank",
+  #                     'fr' => 'Le nom de famille ne peut pas être vide'
+  #                   }
+  #                 }
+  #               }
   #             ]
   #           }
   #         ]
   #       },
   #       {
+  #         save_on_step_completion: true,
   #         'name' => { 'en' => 'Contact Details', 'fr' => 'Coordonnées' },
-  #         'description' => 'Provide your contact details.',
+  #         'description' => { 'en' => 'Provide your contact details.', 'fr' => 'Fournissez vos coordonnées.' },
   #         'sections' => [
   #           {
   #             'fields' => [
-  #               { 'name' => 'email', 'type' => 'email', 'label' => { 'en' => 'Email', 'fr' => 'E-mail' },
-  #                 'validations' => { email: { message: 'Enter a valid email' }, presence: { message: "Email can't be blank" } } },
-  #               { 'name' => 'phone', 'type' => 'tel', 'label' => { 'en' => 'Phone Number', 'fr' => 'Numéro de Téléphone' },
-  #                 'validations' => { format: { pattern: '\\d+', message: 'Enter a valid phone number' } } }
+  #               {
+  #                 'name' => 'email',
+  #                 'type' => 'email',
+  #                 'label' => { 'en' => 'Email', 'fr' => 'E-mail' },
+  #                 'validations' => {
+  #                   email: {
+  #                     'en' => 'Enter a valid email',
+  #                     'fr' => 'Entrez un email valide'
+  #                   },
+  #                   presence: {
+  #                     'en' => "Email can't be blank",
+  #                     'fr' => "L'email ne peut pas être vide"
+  #                   }
+  #                 }
+  #               },
+  #               {
+  #                 'name' => 'phone',
+  #                 'type' => 'tel',
+  #                 'label' => { 'en' => 'Phone Number', 'fr' => 'Numéro de Téléphone' },
+  #                 'validations' => {
+  #                   format: {
+  #                     'en' => 'Enter a valid phone number',
+  #                     'fr' => 'Entrez un numéro de téléphone valide',
+  #                     pattern: '\\d+'
+  #                   }
+  #                 }
+  #               }
   #             ]
   #           }
   #         ]
   #       },
   #       {
+  #         save_on_step_completion: true,
   #         'name' => { 'en' => 'Address', 'fr' => 'Adresse' },
-  #         'description' => 'Enter your address details.',
+  #         'description' => { 'en' => 'Enter your address details.', 'fr' => 'Entrez les détails de votre adresse.' },
   #         'sections' => [
   #           {
   #             'fields' => [
-  #               { 'name' => 'street_address', 'type' => 'text', 'label' => { 'en' => 'Street Address', 'fr' => 'Adresse de Rue' },
-  #                 'validations' => { presence: { message: "Street address can't be blank" } } },
-  #               { 'name' => 'city', 'type' => 'text', 'label' => { 'en' => 'City', 'fr' => 'Ville' },
-  #                 'validations' => { presence: { message: "City can't be blank" } } },
-  #               { 'name' => 'zip_code', 'type' => 'text', 'label' => { 'en' => 'Zip Code', 'fr' => 'Code Postal' },
-  #                 'validations' => { format: { pattern: '\\d+', message: 'Enter a valid zip code' } } }
+  #               {
+  #                 'name' => 'street_address',
+  #                 'type' => 'text',
+  #                 'label' => { 'en' => 'Street Address', 'fr' => 'Adresse de Rue' },
+  #                 'validations' => {
+  #                   presence: {
+  #                     'en' => "Street address can't be blank",
+  #                     'fr' => "L'adresse de rue ne peut pas être vide"
+  #                   }
+  #                 }
+  #               },
+  #               {
+  #                 'name' => 'city',
+  #                 'type' => 'text',
+  #                 'label' => { 'en' => 'City', 'fr' => 'Ville' },
+  #                 'validations' => {
+  #                   presence: {
+  #                     'en' => "City can't be blank",
+  #                     'fr' => 'La ville ne peut pas être vide'
+  #                   }
+  #                 }
+  #               },
+  #               {
+  #                 'name' => 'zip_code',
+  #                 'type' => 'text',
+  #                 'label' => { 'en' => 'Zip Code', 'fr' => 'Code Postal' },
+  #                 'validations' => {
+  #                   format: {
+  #                     'en' => 'Enter a valid zip code',
+  #                     'fr' => 'Entrez un code postal valide',
+  #                     pattern: '\\d+'
+  #                   }
+  #                 }
+  #               }
   #             ]
   #           }
   #         ]
   #       }
+  #       # ... add additional steps as needed
   #     ]
   #   }
   # end

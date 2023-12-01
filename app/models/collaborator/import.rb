@@ -23,6 +23,7 @@ class Collaborator
 
     def process!
       @imported_count = 0
+      binding.pry
       CSV.parse(csv_file, headers: true, col_sep: ';',
                           liberal_parsing: true).each.with_index(1) do |collaborator_data, line_number|
         add_collaborator_to_organization!(collaborator_data)

@@ -31,7 +31,7 @@
     </div>
     <div class="space-y-12 multi-step-form" data-controller="multi-step-form">
       <div class="p-12 shadow-md rounded-2xl bg-white mx-auto border-solid border-2 border-gray-100 mb-8">
-        <%= render 'multi_step_form', config: @form_config, object: RegistrationRequest.new %>
+        <%= render_magic_form(@form_config, RegistrationRequest.new ) %>
       </div>
     </div>
 

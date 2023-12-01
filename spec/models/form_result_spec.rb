@@ -2,17 +2,23 @@
 #
 # Table name: form_results
 #
-#  id         :bigint           not null, primary key
-#  data       :jsonb
-#  created_at :datetime         not null
-#  updated_at :datetime         not null
-#  account_id :bigint           not null
-#  form_id    :bigint           not null
+#  id                   :bigint           not null, primary key
+#  current_step         :string
+#  data                 :jsonb
+#  form_resultable_type :string
+#  created_at           :datetime         not null
+#  updated_at           :datetime         not null
+#  account_id           :bigint           not null
+#  form_id              :bigint
+#  form_resultable_id   :bigint
+#  session_id           :string
 #
 # Indexes
 #
-#  index_form_results_on_account_id  (account_id)
-#  index_form_results_on_form_id     (form_id)
+#  index_form_results_on_account_id       (account_id)
+#  index_form_results_on_form_id          (form_id)
+#  index_form_results_on_form_resultable  (form_resultable_type,form_resultable_id)
+#  index_form_results_on_session_id       (session_id)
 #
 # Foreign Keys
 #

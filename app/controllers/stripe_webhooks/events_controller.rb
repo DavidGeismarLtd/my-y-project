@@ -69,7 +69,11 @@ module StripeWebhooks
       ActsAsTenant.without_tenant do
         case current_event.type
         when SESSION_COMPLETED_EVENT_TYPE
-          handle_checkout_session_completed
+          if payload_object[:metadata][:checkout_type] == 'yunoo_subscription'
+            handle_account_deployment
+          else
+            handle_checkout_session_completed
+          end
         when SUBSCRIPTION_DELETED_EVENT_TYPE
           handle_subscription_deleted
         when SUBSCRIPTION_CREATED_EVENT_TYPE
@@ -91,6 +95,11 @@ module StripeWebhooks
 
         stripe_event.update(processed_at: Time.current)
       end
+    end
+
+    def handle_account_deployment
+      account = Account.find(payload_object[:metadata][:account_id])
+      FinalizeAccountDeploymentService.call(account)
     end
 
     def handle_customer_updated

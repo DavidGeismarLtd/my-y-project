@@ -1,0 +1,50 @@
+<%# section.html.erb %>
+<style>
+
+.spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(195, 195, 195, 0.6);
+  border-radius: 50%;
+  border-top-color: #636767;
+  animation: spin 1s ease-in-out infinite;
+  -webkit-animation: spin 1s ease-in-out infinite;
+}
+
+.spinner.hidden {
+  display: none;
+}
+@keyframes spin {
+  to { -webkit-transform: rotate(360deg); }
+}
+@-webkit-keyframes spin {
+  to { -webkit-transform: rotate(360deg); }
+}</style>
+<% section = section.with_indifferent_access %>
+<!-- Only render this div if there's a title or subtitle -->
+<div class="grid grid-cols-1 gap-x-8 gap-y-10 pb-12 md:grid-cols-3">
+  <% if section[:title].present? %>
+    <div class="section-header col-span-1">
+      <% if section[:title].present? %>
+        <h3 class="text-base font-semibold leading-7 text-gray-900"><%= section[:title][I18n.locale] %></h3>
+      <% end %>
+      <% if section[:description].present? %>
+        <p class="mt-1 text-sm leading-6 text-gray-600"><%= section[:description][I18n.locale] %></p>
+      <% end %>
+    </div>
+  <% end %>
+
+  <!-- Fields rendering -->
+  <div class="fields col-span-<%= section[:title] ? '2' : '3' %>">
+    <div class="grid grid-cols-1 sm:grid-cols-6 gap-x-6 gap-y-8">
+      <% if section[:fields] %>
+        <% section[:fields].each do |field| %>
+          <%= render "magic_forms/form_field", field_config: field, form: form %>
+        <% end %>
+      <% elsif section[:partial] %>
+        <%= render partial: section[:partial], locals: { form: form, product_id: params[:product_id] } %>
+      <% end %>
+    </div>
+  </div>
+</div>

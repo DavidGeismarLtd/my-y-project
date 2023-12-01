@@ -32,6 +32,7 @@
 #  index_accounts_on_subdomain_and_domain  (subdomain,domain) UNIQUE
 #
 class Account < ApplicationRecord
+  include FormResultableSupport
   PLANS = %w[
     premium
     essential
@@ -48,7 +49,7 @@ class Account < ApplicationRecord
                         uniqueness: { scope: :domain }
   validates :name, presence: true, uniqueness: true
   validates :email, presence: true, format: Devise.email_regexp
-  enum status: { created: 'created', deployed: 'deployed' }, _prefix: :status
+  enum status: { pending: 'pending', paid: 'paid', created: 'created', deployed: 'deployed' }, _prefix: :status
   enum stripe_payment_mode: { test: 'test', live: 'live' }, _prefix: :stripe_payment_mode
   enum stripe_account_mode: { test: 'test', live: 'live' }, _prefix: :stripe_account_mode
   enum lms_type: {

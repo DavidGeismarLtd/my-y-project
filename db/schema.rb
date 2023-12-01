@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_11_25_154534) do
+ActiveRecord::Schema[7.0].define(version: 2023_11_30_161457) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -50,7 +50,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_25_154534) do
     t.datetime "last_lms_sync_date"
     t.string "individual_stripe_customer_portal_configuration_id"
     t.boolean "demo_status", default: false
-    t.jsonb "registration_request_data_config", default: [{"name"=>"first_name", "type"=>"text", "label"=>{"en"=>"First Name", "fr"=>"Prénom"}, "required"=>true}, {"name"=>"last_name", "type"=>"text", "label"=>{"en"=>"Last Name", "fr"=>"Nom"}, "required"=>true}, {"name"=>"email", "type"=>"email", "label"=>{"en"=>"Email", "fr"=>"Email"}, "required"=>true}, {"name"=>"company_name", "type"=>"text", "label"=>{"en"=>"Company Name", "fr"=>"Nom de l'entreprise"}, "required"=>false}, {"name"=>"phone", "type"=>"tel", "label"=>{"en"=>"Phone", "fr"=>"Téléphone"}, "required"=>false}, {"name"=>"city", "type"=>"text", "label"=>{"en"=>"City", "fr"=>"Ville"}, "required"=>false}, {"name"=>"country", "type"=>"text", "label"=>{"en"=>"Country", "fr"=>"Pays"}, "required"=>false}, {"name"=>"line_1", "type"=>"text", "label"=>{"en"=>"Address Line 1", "fr"=>"Adresse Ligne 1"}, "required"=>false}, {"name"=>"line_2", "type"=>"text", "label"=>{"en"=>"Address Line 2", "fr"=>"Adresse Ligne 2"}, "required"=>false}, {"name"=>"postal_code", "type"=>"text", "label"=>{"en"=>"Postal Code", "fr"=>"Code Postal"}, "required"=>false}], null: false
+    t.jsonb "registration_request_data_config", default: {"steps"=>[{"name"=>{"en"=>"Form Step", "fr"=>"Étape du Formulaire"}, "sections"=>[{"title"=>{"en"=>"Personal Information", "fr"=>"Informations Personnelles"}, "fields"=>[{"name"=>"data[first_name]", "type"=>"text", "label"=>{"en"=>"First Name", "fr"=>"Prénom"}, "validations"=>{"presence"=>{"message"=>"First name can't be blank"}}}, {"name"=>"data[last_name]", "type"=>"text", "label"=>{"en"=>"Last Name", "fr"=>"Nom de Famille"}, "validations"=>{"presence"=>{"message"=>"Last name can't be blank"}}}, {"name"=>"data[phone_number]", "type"=>"tel", "label"=>{"en"=>"Phone Number", "fr"=>"Numéro de Téléphone"}, "validations"=>{"format"=>{"message"=>"Enter a valid phone number", "pattern"=>"\\d+"}}}, {"name"=>"data[email]", "type"=>"email", "label"=>{"en"=>"Email", "fr"=>"E-mail"}, "validations"=>{"email"=>{"message"=>"Enter a valid email"}, "presence"=>{"message"=>"Email can't be blank"}}}], "description"=>{"en"=>"Enter your personal information.", "fr"=>"Entrez vos informations personnelles."}}, {"title"=>{"en"=>"Company Information", "fr"=>"Informations sur l'Entreprise"}, "fields"=>[{"name"=>"data[company_name]", "type"=>"text", "label"=>{"en"=>"Company Name", "fr"=>"Nom de l'Entreprise"}, "validations"=>{"presence"=>{"message"=>"Company name can't be blank"}}}, {"name"=>"data[tax_number]", "type"=>"text", "label"=>{"en"=>"Tax Number", "fr"=>"Numéro de Taxe"}, "validations"=>{"presence"=>{"message"=>"Tax number can't be blank"}}}], "description"=>{"en"=>"Enter your company information.", "fr"=>"Entrez les informations de votre entreprise."}}, {"title"=>{"en"=>"Address", "fr"=>"Adresse"}, "fields"=>[{"name"=>"data[city]", "type"=>"text", "label"=>{"en"=>"City", "fr"=>"Ville"}, "validations"=>{"presence"=>{"message"=>"City can't be blank"}}}, {"name"=>"data[country]", "type"=>"text", "label"=>{"en"=>"Country", "fr"=>"Pays"}, "validations"=>{"presence"=>{"message"=>"Country can't be blank"}}}, {"name"=>"data[line_1]", "type"=>"text", "label"=>{"en"=>"Address Line 1", "fr"=>"Adresse Ligne 1"}, "validations"=>{"presence"=>{"message"=>"Address Line 1 can't be blank"}}}, {"name"=>"data[line_2]", "type"=>"text", "label"=>{"en"=>"Address Line 2", "fr"=>"Adresse Ligne 2"}}, {"name"=>"data[zip_code]", "type"=>"text", "label"=>{"en"=>"Zip Code", "fr"=>"Code Postal"}, "validations"=>{"format"=>{"message"=>"Enter a valid zip code", "pattern"=>"\\d+"}}}], "description"=>{"en"=>"Enter your address details.", "fr"=>"Entrez les détails de votre adresse."}}, {"title"=>{"en"=>"Choose Items", "fr"=>"Choisissez des Articles"}, "partial"=>"line_items_form", "description"=>{"en"=>"Select the items you wish to include.", "fr"=>"Sélectionnez les articles que vous souhaitez inclure."}}], "description"=>{"en"=>"Please fill in the form.", "fr"=>"Veuillez remplir le formulaire."}}], "show_completed_steps"=>true}, null: false
     t.index ["account_owner_id"], name: "index_accounts_on_account_owner_id"
     t.index ["subdomain", "domain"], name: "index_accounts_on_subdomain_and_domain", unique: true
   end
@@ -318,12 +318,18 @@ ActiveRecord::Schema[7.0].define(version: 2023_11_25_154534) do
 
   create_table "form_results", force: :cascade do |t|
     t.bigint "account_id", null: false
-    t.bigint "form_id", null: false
-    t.jsonb "data"
+    t.bigint "form_id"
+    t.jsonb "data", default: {}
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "session_id"
+    t.string "current_step"
+    t.string "form_resultable_type"
+    t.bigint "form_resultable_id"
     t.index ["account_id"], name: "index_form_results_on_account_id"
     t.index ["form_id"], name: "index_form_results_on_form_id"
+    t.index ["form_resultable_type", "form_resultable_id"], name: "index_form_results_on_form_resultable"
+    t.index ["session_id"], name: "index_form_results_on_session_id"
   end
 
   create_table "forms", force: :cascade do |t|
