@@ -57,7 +57,6 @@ export default class extends Controller {
    * @param {number} currentStepIndex - The index of the current step in the multi-step form.
    */
   updateProgressBar(currentStepIndex) {
-    debugger
     // Check if the progress bar indicator feature is enabled
     if (!this.progressBarIndicatorValue) return;
 
@@ -258,7 +257,6 @@ export default class extends Controller {
 
     // Validate the current step and store the result (true if valid, false otherwise)
     const stepIsValid = await this.validateStep(this.stepTargets[currentIndex], currentStepConfig);
-    debugger
     // Proceed only if the current step is valid
     if (stepIsValid) {
       // Check if the current step configuration requires saving data on step completion
@@ -652,7 +650,6 @@ export default class extends Controller {
 
     let currentStepConfig = this.getStepConfig(startIndex);
     if ((this.stepTargets.length == startIndex) && currentStepConfig.is_review_step) {
-      debugger
       return startIndex;
     }
     // Iterate through the steps starting from the given startIndex
