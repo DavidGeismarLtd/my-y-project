@@ -45,9 +45,10 @@ module MagicFormHelper
     # add position to show_navigation
     # show_completed_navigation
     {
-      'show_navigation' => {
-        'position' => 'horizontal', 'show_completed_steps' => false
-      },
+      # 'show_navigation' => {
+      #   'position' => 'horizontal', 'show_completed_steps' => false
+      # },
+      'with_progress_bar' => true,
       'show_completed_steps' => false,
       'save_to_form_results' => true,
       'steps' => [{
@@ -60,11 +61,12 @@ module MagicFormHelper
             'en' => 'Email Address', 'fr' => 'Adresse Email'
           },
           'fields' => [{
+            'span' => '6',
             'name' => 'email',
             'type' => 'email',
-            'label' => {
-              'en' => 'Email', 'fr' => 'E-mail'
-            },
+            # 'label' => {
+            #   'en' => 'Email', 'fr' => 'E-mail'
+            # },
             'validations' => {
               'async' => {
                 endpoint: 'accounts/validate_email',
@@ -105,11 +107,12 @@ module MagicFormHelper
                         'en' => 'Subdomain', 'fr' => 'Sous-domaine'
                       },
                       'fields' => [{
+                        'span' => '6',
                         'name' => 'subdomain',
                         'type' => 'text',
-                        'label' => {
-                          'en' => 'Subdomain', 'fr' => 'Sous-domaine'
-                        },
+                        # 'label' => {
+                        #   'en' => 'Subdomain', 'fr' => 'Sous-domaine'
+                        # },
                         'validations' => {
                           'format' => {
                             'pattern' => '^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?$',
@@ -153,9 +156,10 @@ module MagicFormHelper
                       'fields' => [{
                         'name' => 'default_language_code_x',
                         'type' => 'select',
-                        'label' => {
-                          'en' => 'Language', 'fr' => 'Langue'
-                        },
+                        'span' => '6',
+                        # 'label' => {
+                        #   'en' => 'Language', 'fr' => 'Langue'
+                        # },
                         'options' => {
                           'en' => [%w[English en], %w[French fr], %w[Spanish es]],
                           'fr' => [%w[Anglais en], %w[Français fr], %w[Espagnol es]]
@@ -190,10 +194,11 @@ module MagicFormHelper
                       },
                       'fields' => [{
                         'name' => 'lms_type',
+                        'span' => '6',
                         'type' => 'select',
-                        'label' => {
-                          'en' => 'LMS Type', 'fr' => 'Type de LMS'
-                        },
+                        # 'label' => {
+                        #   'en' => 'LMS Type', 'fr' => 'Type de LMS'
+                        # },
                         'options' => {
                           'en' => [%w[360Learning three_sixty_learning],
                                    ['Rise Up', 'rise_up']],
@@ -230,9 +235,10 @@ module MagicFormHelper
                       'fields' => [{
                         'name' => 'enterprise_features',
                         'type' => 'checkbox',
-                        'label' => {
-                          'en' => 'Activate Enterprise Features', 'fr' => "Activer les Fonctionnalités d'Entreprise"
-                        }
+                        'span' => '6'
+                        # 'label' => {
+                        #   'en' => 'Activate Enterprise Features', 'fr' => "Activer les Fonctionnalités d'Entreprise"
+                        # }
                       }],
                       'description' => {
                         'en' => 'Choose whether to activate enterprise features.',
@@ -256,9 +262,10 @@ module MagicFormHelper
                       'fields' => [{
                         'name' => 'default_currency_code_x',
                         'type' => 'select',
-                        'label' => {
-                          'en' => 'Currency', 'fr' => 'Devise'
-                        },
+                        'span' => '6',
+                        # 'label' => {
+                        #   'en' => 'Currency', 'fr' => 'Devise'
+                        # },
                         'options' => {
                           'en' => [%w[USD usd], %w[EUR eur], %w[GBP gbp]],
                           'fr' => [%w[USD usd], %w[EUR eur], %w[GBP gbp]]
@@ -281,99 +288,100 @@ module MagicFormHelper
                       'en' => 'Choose your default currency.',
                       'fr' => 'Choisissez votre devise par défaut.'
                     }
-                  },
-                  {
-                    name: { en: 'Rise Up API Keys', fr: 'Clés API Rise Up' },
-                    save_on_step_completion: true,
-                    conditions: {
-                      rules: [
-                        {
-                          field: 'lms_type',
-                          value: 'rise_up'
-                        }
-                      ]
-                    },
-                    sections: [
-                      {
-                        title: { en: 'Rise Up API Configuration', fr: 'Configuration API Rise Up' },
-                        fields: [
-                          {
-                            name: 'rise_up_secret_key',
-                            type: 'text',
-                            label: { en: 'Rise Up Secret Key', fr: 'Clé Secrète Rise Up' },
-                            validations: {
-                              presence: {
-                                message: {
-                                  en: "Rise Up Secret Key can't be blank",
-                                  fr: 'La clé secrète Rise Up ne peut pas être vide'
-                                }
-                              }
-                            }
-                          },
-                          {
-                            name: 'rise_up_public_key',
-                            type: 'text',
-                            label: { en: 'Rise Up Public Key', fr: 'Clé Publique Rise Up' },
-                            validations: {
-                              presence: {
-                                message: {
-                                  en: "Rise Up Public Key can't be blank",
-                                  fr: 'La clé publique Rise Up ne peut pas être vide'
-                                }
-                              }
-                            }
-                          }
-                        ],
-                        description: { en: 'Enter your Rise Up API keys.', fr: 'Entrez vos clés API Rise Up.' }
-                      }
-                    ]
-                  },
-                  {
-                    name: { en: '360Learning API Keys', fr: 'Clés API 360Learning' },
-                    save_on_step_completion: true,
-                    conditions: {
-                      rules: [
-                        {
-                          field: 'lms_type',
-                          value: 'three_sixty_learning'
-                        }
-                      ]
-                    },
-                    sections: [
-                      {
-                        title: { en: '360Learning API Configuration', fr: 'Configuration API 360Learning' },
-                        fields: [
-                          {
-                            name: 'three_sixty_learning_secret',
-                            type: 'text',
-                            label: { en: '360Learning Secret Key', fr: 'Clé Secrète 360Learning' },
-                            validations: {
-                              presence: {
-                                message: {
-                                  en: "360Learning Secret Key can't be blank",
-                                  fr: 'La clé secrète 360Learning ne peut pas être vide'
-                                }
-                              }
-                            }
-                          },
-                          {
-                            name: 'three_sixty_learning_public_key',
-                            type: 'text',
-                            label: { en: '360Learning Public Key', fr: 'Clé Publique 360Learning' },
-                            validations: {
-                              presence: {
-                                message: {
-                                  en: "360Learning Public Key can't be blank",
-                                  fr: 'La clé publique 360Learning ne peut pas être vide'
-                                }
-                              }
-                            }
-                          }
-                        ],
-                        description: { en: 'Enter your 360Learning API keys.', fr: 'Entrez vos clés API 360Learning.' }
-                      }
-                    ]
                   }]
+      # {
+      #   name: { en: 'Rise Up API Keys', fr: 'Clés API Rise Up' },
+      #   save_on_step_completion: true,
+      #   conditions: {
+      #     rules: [
+      #       {
+      #         field: 'lms_type',
+      #         value: 'rise_up'
+      #       }
+      #     ]
+      #   },
+      #   sections: [
+      #     {
+      #       title: { en: 'Rise Up API Configuration', fr: 'Configuration API Rise Up' },
+      #       fields: [
+      #         {
+      #           name: 'rise_up_secret_key',
+      #           type: 'password',
+      #           label: { en: 'Rise Up Secret Key', fr: 'Clé Secrète Rise Up' },
+      #           validations: {
+      #             presence: {
+      #               message: {
+      #                 en: "Rise Up Secret Key can't be blank",
+      #                 fr: 'La clé secrète Rise Up ne peut pas être vide'
+      #               }
+      #             }
+      #           }
+      #         },
+      #         {
+      #           name: 'rise_up_public_key',
+      #           type: 'password',
+      #           label: { en: 'Rise Up Public Key', fr: 'Clé Publique Rise Up' },
+      #           validations: {
+      #             presence: {
+      #               message: {
+      #                 en: "Rise Up Public Key can't be blank",
+      #                 fr: 'La clé publique Rise Up ne peut pas être vide'
+      #               }
+      #             }
+      #           }
+      #         }
+      #       ],
+      #       description: { en: 'Enter your Rise Up API keys.', fr: 'Entrez vos clés API Rise Up.' }
+      #     }
+      #   ]
+      # },
+      # {
+      #   name: { en: '360Learning API Keys', fr: 'Clés API 360Learning' },
+      #   save_on_step_completion: true,
+      #   conditions: {
+      #     rules: [
+      #       {
+      #         field: 'lms_type',
+      #         value: 'three_sixty_learning'
+      #       }
+      #     ]
+      #   },
+      #   sections: [
+      #     {
+      #       title: { en: '360Learning API Configuration', fr: 'Configuration API 360Learning' },
+      #       fields: [
+      #         {
+      #           name: 'three_sixty_learning_secret',
+      #           type: 'password',
+      #           label: { en: '360Learning Secret Key', fr: 'Clé Secrète 360Learning' },
+      #           validations: {
+      #             presence: {
+      #               message: {
+      #                 en: "360Learning Secret Key can't be blank",
+      #                 fr: 'La clé secrète 360Learning ne peut pas être vide'
+      #               }
+      #             }
+      #           }
+      #         },
+      #         {
+      #           name: 'three_sixty_learning_public_key',
+      #           type: 'password',
+      #           label: { en: '360Learning Public Key', fr: 'Clé Publique 360Learning' },
+      #           validations: {
+      #             presence: {
+      #               message: {
+      #                 en: "360Learning Public Key can't be blank",
+      #                 fr: 'La clé publique 360Learning ne peut pas être vide'
+      #               }
+      #             }
+      #           }
+      #         }
+      #       ],
+      #       description: { en: 'Enter your 360Learning API keys.', fr: 'Entrez vos clés API 360Learning.' }
+      #     }
+      #   ]
+      # },
+      # { name: 'review', title: 'Review Your Information', is_review_step: true }
     }
   end
 

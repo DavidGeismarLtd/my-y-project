@@ -1,0 +1,22 @@
+<style>
+/* Styles for the progress bar container */
+.progress-bar-container {
+  width: 100%; /* Full width of the container */
+  background-color: #e0e0e0; /* Light grey background */
+  border-radius: 4px; /* Rounded corners */
+  overflow: hidden; /* Ensures the inner bar stays within the container */
+}
+
+/* Styles for the progress indicator */
+.progress-bar {
+  height: 20px; /* Height of the progress bar */
+  background-color: green; /* Green color to indicate progress */
+  width: 0%; /* Initial width set to 0% */
+  border-radius: 4px; /* Rounded corners */
+  transition: width 0.3s ease-in-out; /* Smooth transition for width changes */
+}
+</style>
+<!-- Example Progress Bar Template -->
+<div class="progress-bar-container">
+  <div class="progress-bar" style="width: 0%;"></div> <!-- Initial width set to 0% -->
+</div>

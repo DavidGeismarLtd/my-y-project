@@ -53,6 +53,8 @@ class AccountsController < ApplicationController
     redirect_to stripe_checkout_session.url, allow_other_host: true
   end
 
+  def thank_you; end
+
   def stripe_payment_link
     if @account.enterprise_features
       ENV.fetch('STRIPE_PREMIUM_PAYMENT_LINK')
@@ -62,40 +64,57 @@ class AccountsController < ApplicationController
   end
 
   def stripe_checkout_session
+    Stripe::Checkout::Session.create(
+      stripe_checkout_session_params,
+      stripe_headers
+    )
+  end
+
+  def stripe_headers
     stripe_secret = if Rails.env.production?
                       ENV.fetch('STRIPE_PLATFORM_SECRET_KEY')
                     else
                       ENV.fetch('STRIPE_PLATFORM_TEST_SECRET_KEY')
                     end
-    session = Stripe::Checkout::Session.create(
-      {
-        success_url: 'http://app.lvh.me:3000/register/payment/success?session_id={CHECKOUT_SESSION_ID}',
-        billing_address_collection: 'required',
-        locale: I18n.locale.to_s,
-        mode: 'subscription',
-        payment_method_types: ['card'],
-        allow_promotion_codes: true,
-        line_items: [{
-          price: 'price_1OI9URJY46QUBV72FU8TI1DO',
-          quantity: 1
-        }],
-        subscription_data: {
-          trial_settings: { end_behavior: { missing_payment_method: 'cancel' } },
-          trial_period_days: 30
-        },
-        payment_method_collection: 'if_required',
-        tax_id_collection: {
-          enabled: true
-        },
-        metadata: {
-          account_id: @account.id
-        }
+    {
+      stripe_account: ENV.fetch('STRIPE_PLATFORM_ACCOUNT_ID'),
+      api_key: stripe_secret
+    }
+  end
+
+  def stripe_checkout_session_params
+    {
+      success_url: 'http://app.lvh.me:3000/register/payment/success?session_id={CHECKOUT_SESSION_ID}',
+      billing_address_collection: 'required',
+      locale: I18n.locale.to_s,
+      mode: 'subscription',
+      payment_method_types: ['card'],
+      allow_promotion_codes: true,
+      line_items: [{
+        price: stripe_price,
+        quantity: 1
+      }],
+      subscription_data: {
+        trial_settings: { end_behavior: { missing_payment_method: 'cancel' } },
+        trial_period_days: 30
       },
-      {
-        stripe_account: ENV.fetch('STRIPE_PLATFORM_ACCOUNT_ID'),
-        api_key: stripe_secret
+      payment_method_collection: 'if_required',
+      tax_id_collection: {
+        enabled: true
+      },
+      metadata: {
+        checkout_type: 'yunoo_subscription',
+        account_id: @account.id
       }
-    )
+    }
+  end
+
+  def stripe_price
+    if account_params[:enterprise_features] == 1
+      ENV.fetch('YUNOO_PREMIUM_STRIPE_PRICE')
+    else
+      ENV.fetch('YUNOO_ESSENTIAL_STRIPE_PRICE')
+    end
   end
 
   def account_params

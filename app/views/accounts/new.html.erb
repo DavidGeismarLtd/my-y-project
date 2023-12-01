@@ -1,5 +1,20 @@
-<div class="flex items-center justify-center h-screen bg-gray-100">
-  <div class="p-12 shadow-md rounded-2xl bg-white border-solid border-2 border-gray-200">
-    <%= render_magic_form(@form.config, Account.new) %>
-  </div>
+<div class="bg-gray-100 h-screen">
+  <main class="h-full flex">
+    <!-- Logo at the top left with absolute positioning -->
+    <div class="absolute top-0 left-0 pt-8 pl-2">
+      <%= svg_icon(name: "new_yunoo_logo") %>
+    </div>
+
+    <!-- Centered form in the left two-thirds of the screen -->
+    <div class="w-full xl:w-2/3 flex justify-center items-center p-4">
+      <div id="form-wrapper" class="w-full xl:w-3/4 p-12 shadow-md rounded-2xl bg-white border-solid border-2 border-gray-200 ">
+        <%= render_magic_form(@form.config, Account.new) %>
+      </div>
+    </div>
+
+    <!-- Full height image on the right one-third of the screen -->
+    <div class="hidden xl:block xl:w-1/3">
+      <img src="https://assets-global.website-files.com/655388d3ae9ff26904820370/6559258d038e8e69b72473e8_img-hero.png" class="h-full w-full object-cover" role="presentation" alt="">
+    </div>
+  </main>
 </div>

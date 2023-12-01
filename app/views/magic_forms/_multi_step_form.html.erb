@@ -1,5 +1,16 @@
 <%# multi_step_form.html.erb %>
-<%= form_with model: object, remote: config['remote'], url: config['action'], method: config['method'], html: { class: "multi-step-form", 
+<style>
+   .error {
+      border: 1px solid red;
+    }
+
+    .error-message {
+      color: red;
+      font-size: 0.8em;
+      margin-top: 2px;
+    }
+</style>
+<%= form_with model: object, remote: config['remote'], url: config['action'], method: config['method'], html: { class: "multi-step-form w-full", 
   data: { 
     controller: "multi-step-form", 
     "multi-step-form-show-completed-steps-value": config['show_completed_steps'] || false,
@@ -11,10 +22,16 @@
     "multi-step-form-form-config-value": config.to_json,
     "multi-step-form-current-locale-value": I18n.locale.to_s,
     "multi-step-form-object-type-value": object.class.to_s.underscore,
+    "multi-step-form-progress-bar-indicator-value": config['with_progress_bar'] || false
   } } do |form| %>
   <div class="grid <%= magic_form_wrapper_classes(config) %>" >
+    <% if config['with_progress_bar'] %>
+      <div class="mb-1">
+        <%= render 'magic_forms/progress_bar' %>
+      </div>
+    <% end %>
     <% if config['show_navigation'].try(:[], 'position') == 'horizontal' %>
-      <%= render "magic_forms/progress_indicator", steps: config['steps'] %>
+      <%= render "magic_forms/horizontal_progress_indicator", steps: config['steps'] %>
     <% elsif config['show_navigation'].try(:[], 'position') == 'vertical' %>
       <div class="col-span-1">
         <%= render "magic_forms/vertical_progress_indicator", steps: config['steps'] %>
