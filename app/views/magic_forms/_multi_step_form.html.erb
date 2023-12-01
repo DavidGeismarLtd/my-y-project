@@ -3,6 +3,7 @@
   data: { 
     controller: "multi-step-form", 
     "multi-step-form-show-completed-steps-value": config['show_completed_steps'] || false,
+    "multi-step-form-show-completed-steps-navigation-value": config['show_navigation'].try(:[], 'show_completed_steps') || false,
     "multi-step-form-validations-value": extract_validations(config, object.class.to_s.underscore).to_json,
     "multi-step-form-async-validations-value":  extract_async_validations(config, object.class.to_s.underscore).to_json,
     "multi-step-form-save-to-form-results-value": config['save_to_form_results'] || false,
@@ -11,15 +12,15 @@
     "multi-step-form-current-locale-value": I18n.locale.to_s,
     "multi-step-form-object-type-value": object.class.to_s.underscore,
   } } do |form| %>
-  <div class="grid <%= config['show_navigation'] == 'vertical' ? 'grid-cols-3' : 'grid-cols-1' %>" >
-    <% if config['show_navigation'] == 'horizontal' %>
+  <div class="grid <%= magic_form_wrapper_classes(config) %>" >
+    <% if config['show_navigation'].try(:[], 'position') == 'horizontal' %>
       <%= render "magic_forms/progress_indicator", steps: config['steps'] %>
-    <% elsif config['show_navigation'] == 'vertical' %>
+    <% elsif config['show_navigation'].try(:[], 'position') == 'vertical' %>
       <div class="col-span-1">
-        <%= render "vertical_progress_indicator", steps: config['steps'] %>
+        <%= render "magic_forms/vertical_progress_indicator", steps: config['steps'] %>
       </div>
     <% end %>
-    <div class="<%= config['show_navigation'] == 'vertical' ? 'col-span-2' : 'col-span-1' %>">
+    <div class="<%= magic_form_navigation_classes(config) %>">
       <% config['steps'].each_with_index do |step_config, index| %>
         <% step_config = step_config.with_indifferent_access %>
         <% if step_config['partial'] %>

@@ -21,13 +21,13 @@ class CreateRegistrationRequests < ActiveRecord::Migration[7.0]
               'title' => { 'en' => 'Personal Information', 'fr' => 'Informations Personnelles' },
               'description' => { 'en' => 'Enter your personal information.', 'fr' => 'Entrez vos informations personnelles.' },
               'fields' => [
-                { 'name' => 'first_name', 'type' => 'text', 'label' => { 'en' => 'First Name', 'fr' => 'Prénom' }, 
+                { 'name' => 'data[first_name]', 'type' => 'text', 'label' => { 'en' => 'First Name', 'fr' => 'Prénom' }, 
                   'validations' => { presence: { message: "First name can't be blank" } } },
-                { 'name' => 'last_name', 'type' => 'text', 'label' => { 'en' => 'Last Name', 'fr' => 'Nom de Famille' }, 
+                { 'name' => 'data[last_name]', 'type' => 'text', 'label' => { 'en' => 'Last Name', 'fr' => 'Nom de Famille' }, 
                   'validations' => { presence: { message: "Last name can't be blank" } } },
-                { 'name' => 'phone_number', 'type' => 'tel', 'label' => { 'en' => 'Phone Number', 'fr' => 'Numéro de Téléphone' }, 
+                { 'name' => 'data[phone_number]', 'type' => 'tel', 'label' => { 'en' => 'Phone Number', 'fr' => 'Numéro de Téléphone' }, 
                   'validations' => { format: { pattern: "\\d+", message: "Enter a valid phone number" } } },
-                { 'name' => 'email', 'type' => 'email', 'label' => { 'en' => 'Email', 'fr' => 'E-mail' }, 
+                { 'name' => 'data[email]', 'type' => 'email', 'label' => { 'en' => 'Email', 'fr' => 'E-mail' }, 
                   'validations' => { email: { message: "Enter a valid email" }, presence: { message: "Email can't be blank" } } }
               ]
             },
@@ -35,9 +35,9 @@ class CreateRegistrationRequests < ActiveRecord::Migration[7.0]
               'title' => { 'en' => 'Company Information', 'fr' => 'Informations sur l\'Entreprise' },
               'description' => { 'en' => 'Enter your company information.', 'fr' => 'Entrez les informations de votre entreprise.' },
               'fields' => [
-                { 'name' => 'company_name', 'type' => 'text', 'label' => { 'en' => 'Company Name', 'fr' => 'Nom de l\'Entreprise' }, 
+                { 'name' => 'data[company_name]', 'type' => 'text', 'label' => { 'en' => 'Company Name', 'fr' => 'Nom de l\'Entreprise' }, 
                   'validations' => { presence: { message: "Company name can't be blank" } } },
-                { 'name' => 'tax_number', 'type' => 'text', 'label' => { 'en' => 'Tax Number', 'fr' => 'Numéro de Taxe' }, 
+                { 'name' => 'data[tax_number]', 'type' => 'text', 'label' => { 'en' => 'Tax Number', 'fr' => 'Numéro de Taxe' }, 
                   'validations' => { presence: { message: "Tax number can't be blank" } } }
               ]
             },
@@ -45,14 +45,14 @@ class CreateRegistrationRequests < ActiveRecord::Migration[7.0]
               'title' => { 'en' => 'Address', 'fr' => 'Adresse' },
               'description' => { 'en' => 'Enter your address details.', 'fr' => 'Entrez les détails de votre adresse.' },
               'fields' => [
-                { 'name' => 'city', 'type' => 'text', 'label' => { 'en' => 'City', 'fr' => 'Ville' }, 
+                { 'name' => 'data[city]', 'type' => 'text', 'label' => { 'en' => 'City', 'fr' => 'Ville' }, 
                   'validations' => { presence: { message: "City can't be blank" } } },
-                { 'name' => 'country', 'type' => 'text', 'label' => { 'en' => 'Country', 'fr' => 'Pays' }, 
+                { 'name' => 'data[country]', 'type' => 'text', 'label' => { 'en' => 'Country', 'fr' => 'Pays' }, 
                   'validations' => { presence: { message: "Country can't be blank" } } },
-                { 'name' => 'line_1', 'type' => 'text', 'label' => { 'en' => 'Address Line 1', 'fr' => 'Adresse Ligne 1' }, 
+                { 'name' => 'data[line_1]', 'type' => 'text', 'label' => { 'en' => 'Address Line 1', 'fr' => 'Adresse Ligne 1' }, 
                   'validations' => { presence: { message: "Address Line 1 can't be blank" } } },
-                { 'name' => 'line_2', 'type' => 'text', 'label' => { 'en' => 'Address Line 2', 'fr' => 'Adresse Ligne 2' } },
-                { 'name' => 'zip_code', 'type' => 'text', 'label' => { 'en' => 'Zip Code', 'fr' => 'Code Postal' }, 
+                { 'name' => 'data[line_2]', 'type' => 'text', 'label' => { 'en' => 'Address Line 2', 'fr' => 'Adresse Ligne 2' } },
+                { 'name' => 'data[zip_code]', 'type' => 'text', 'label' => { 'en' => 'Zip Code', 'fr' => 'Code Postal' }, 
                   'validations' => { format: { pattern: "\\d+", message: "Enter a valid zip code" } } }
               ]
             },

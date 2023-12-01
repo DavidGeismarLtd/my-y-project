@@ -32,6 +32,7 @@
 #  index_accounts_on_subdomain_and_domain  (subdomain,domain) UNIQUE
 #
 class Account < ApplicationRecord
+  include FormResultableSupport
   PLANS = %w[
     premium
     essential

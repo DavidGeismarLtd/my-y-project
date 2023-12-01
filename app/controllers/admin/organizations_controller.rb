@@ -33,6 +33,7 @@ module Admin
           notice: translate_with_resource('update.success')
         )
       else
+        binding.pry
         render :edit, locals: {
           page: Administrate::Page::Form.new(dashboard, requested_resource)
         }, status: :unprocessable_entity

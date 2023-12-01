@@ -8,8 +8,11 @@ import validate from "validate.js";
 // - hide or show the previous button (depending on the step behavior)
 // - validate the current step
 export default class extends Controller {
-  static targets = ["step", "progressiveRevealNext"]
+  static targets = ["step", "progressiveRevealNext", "spinner"]
   static values = { 
+    showCompletedStepsNavigation: {
+      type: Boolean, default: false
+    },
     showCompletedSteps: { 
       type: Boolean, default: false 
     },
@@ -86,15 +89,16 @@ export default class extends Controller {
       if (stepConfig.save_on_step_completion) {
         this.saveStepData(currentIndex);
       }
-      if (currentIndex < this.stepTargets.length - 1) {
-        if (this.showCompletedStepsValue) {
-          // Mark current step as completed
-          this.stepTargets[currentIndex].classList.add("completed");
+      let nextIndex = this.findNextValidStepIndex(currentIndex + 1);
+      if (nextIndex !== -1) {
+        if (currentIndex < this.stepTargets.length - 1) {
+          if (this.showCompletedStepsValue) {
+            // Mark current step as completed
+            this.stepTargets[currentIndex].classList.add("completed");
+          }
+          this.showStep(nextIndex);
         }
-        this.showStep(currentIndex + 1);
       }
-    } else {
-      // Handle validation failure
     }
   }
 
@@ -114,67 +118,107 @@ export default class extends Controller {
     }
   }
 
-  validateCurrentStep(stepElement) {
-    const formData = new FormData(this.element);
-    const formValues = {};
-    // Only include fields from the current step in the formValues
-    stepElement.querySelectorAll("input, select, textarea").forEach(field => {
-      if (field.name) {
-        formValues[field.name] = field.value;
-      }
-    });
-
-    const errors = validate(formValues, this.validationsValue);
-    this.displayErrors(stepElement, errors);
-    return !errors;
+  async validateStep(stepElement, stepConfig) {
+    const formValues = this.extractFieldValues(stepElement);
+    const stepValidations = this.extractStepValidations(stepElement);
+  
+    // Perform synchronous validation first
+    const syncErrors = this.performSyncValidation(formValues, stepValidations);
+    this.updateValidationUI(stepElement, syncErrors); // Update UI for sync validation
+    if (syncErrors) {
+      this.displayErrors(stepElement, syncErrors);
+      return false;
+    }
+  
+    // Perform async validation if applicable
+    const asyncErrors = await this.performAsyncValidation(stepElement);
+    this.displayErrors(stepElement, asyncErrors);
+  
+    // Update UI based on validation results
+    this.updateValidationUI(stepElement, asyncErrors);
+  
+    // Return true if no errors, false otherwise
+    return Object.keys(asyncErrors).length === 0;
   }
-
-  // Method to validate the current step
-  async  validateStep(stepElement, stepConfig) {
-    const formData = new FormData(this.element);
+  
+  extractFieldValues(stepElement) {
     const formValues = {};
-    let stepValidations = {};
-    let errors = {}; // Initialize errors as an empty object
-
-    const controller = this;
-
-    // Extracting the values of only the fields in the current step
     stepElement.querySelectorAll("input, select, textarea").forEach(field => {
       formValues[field.name] = field.value;
-      if (controller.validationsValue[field.name]) {
+    });
+    return formValues;
+  }
+  
+  extractStepValidations(stepElement) {
+    const stepValidations = {};
+    stepElement.querySelectorAll("input, select, textarea").forEach(field => {
+      if (this.validationsValue[field.name]) {
         stepValidations[field.name] = this.validationsValue[field.name];
       }
     });
-
-
-    // Additional logic for asynchronous validation
+    return stepValidations;
+  }
+  
+  performSyncValidation(formValues, stepValidations) {
+    return validate(formValues, stepValidations, { fullMessages: false });
+  }
+  
+  async performAsyncValidation(stepElement) {
+    let errors = {};
     const asyncValidationFields = this.getStepAsyncValidationFields(stepElement);
     for (const field of asyncValidationFields) {
-      // value doesnt take into account data + object ex:account[data[email]]
-      // const value = formValues[field.name];
       const isValid = await this.validateFieldAsync(field);
       if (!isValid) {
         errors[field.name] = [this.getAsyncValidationForField(field).message[this.currentLocaleValue]];
       }
     }
-     // Synchronous validation: proceed only if no async errors were found
-    if (Object.keys(errors).length === 0) {
-      const syncErrors = validate(formValues, stepValidations, { fullMessages: false });
-      if (syncErrors) {
-        errors = {...syncErrors}; // Merge sync errors into the errors object
-      }
-    }
-    
-    this.displayErrors(stepElement, errors);
+    return errors;
+  }
+  
+  updateValidationUI(stepElement, errors) {
+    stepElement.querySelectorAll("input, select, textarea").forEach(field => {
+      const checkmark = field.parentElement.parentElement.querySelector('[data-multi-step-form-target="checkmark"]');
+      const cross = field.parentElement.parentElement.querySelector('[data-multi-step-form-target="cross"]');
+      // Check if there are no errors for this field or if errors is undefined
+      const fieldHasNoErrors = !errors || !errors[field.name];
 
-    // Return true if no errors, false otherwise
-    return Object.keys(errors).length === 0;
+      if (fieldHasNoErrors) {
+        if (checkmark) checkmark.classList.remove('hidden');
+        if (cross) cross.classList.add('hidden');
+        field.classList.add('success');
+      } else {
+        if (checkmark) checkmark.classList.add('hidden');
+        if (cross) cross.classList.remove('hidden');
+        field.classList.remove('success');
+      }
+    });
   }
 
   async validateFieldAsync(field) {
     const asyncValidation = this.getAsyncValidationForField(field)
+    const container = field.closest('.grid');
+
+    // Find the spinner and checkmark elements related to this field
+    // They are now direct siblings of the input field
+    const spinner = field.parentElement.nextElementSibling; // Assuming spinner is right after the input
+    const checkmark = spinner.nextElementSibling; // Assuming checkmark is right after the spinner
+
+
+    // Show spinner and hide checkmark
+    spinner.classList.remove('hidden');
+
+    checkmark.classList.add('hidden');
+
+
     const response = await fetch(`${asyncValidation.endpoint}?${field.name}=${encodeURIComponent(field.value)}`);
     const data = await response.json();
+    // Hide spinner
+    spinner.classList.add('hidden');
+
+    if (data.isValid) {
+      checkmark.classList.remove('hidden');
+    }
+
     return data.isValid;
   }
 
@@ -229,11 +273,14 @@ export default class extends Controller {
   validateAll() {
     const formData = new FormData(this.element);
     const formValues = Object.fromEntries(formData.entries());
-
+  
     // Performing validation for all form fields
     const errors = validate(formValues, this.validationsValue, { fullMessages: false });
     this.displayErrors(this.element, errors);
-
+  
+    // Update UI based on validation results
+    this.updateValidationUI(this.element, errors);
+  
     // Return true if no errors, false otherwise
     return !errors;
   }
@@ -248,13 +295,24 @@ export default class extends Controller {
       if (this.saveToFormResultsValue) {
         const formData = new FormData(this.element); 
         this.saveToFormResults(formData);
+        // Append form_result_id to the form
+        this.appendHiddenInput(this.element, 'form_result_id', this.formResultId);
       }
+
       // If validation passes, submit the form
       this.element.submit();
     } else {
       // If validation fails, do not submit the form
       // You can add additional logic here if needed, such as displaying a message
     }
+  }
+
+  appendHiddenInput(form, name, value) {
+    const hiddenInput = document.createElement('input');
+    hiddenInput.setAttribute('type', 'hidden');
+    hiddenInput.setAttribute('name', name);
+    hiddenInput.setAttribute('value', value);
+    form.appendChild(hiddenInput);
   }
 
   saveToFormResults(formData) {
@@ -275,6 +333,12 @@ export default class extends Controller {
       body: JSON.stringify(data),
       // Additional headers or configurations as necessary
     }).then(response => {
+      if (!response.ok) {
+        throw new Error(`HTTP error! Status: ${response.status}`);
+      }
+      return response.json(); // Parse the response body to JSON
+    }).then(data => {
+      this.formResultId = data.form_result_id; // Set the formResultId from the parsed JSON
       // Handle response
     }).catch(error => {
       // Handle error
@@ -292,7 +356,6 @@ export default class extends Controller {
       Object.keys(errors).forEach(key => {
         // Find the input element in the form that has the validation error
         // 'key' corresponds to the 'name' attribute of the input element
-        
         const inputElement = element.querySelector(`[name="${key}"]`);
 
         // Get the parent container of the input element. This is where
@@ -329,14 +392,51 @@ export default class extends Controller {
     return stepConfig || {};
   }
 
+
   updateNavigation(activeIndex) {
     const navLinks = document.querySelectorAll('nav[aria-label="Progress"] a');
     navLinks.forEach((link, index) => {
+      let isCurrentStep = activeIndex === index;
+      let isCompletedStep = index < activeIndex;
       link.classList.remove("active");
-      if (index === activeIndex) {
+      if (isCompletedStep && this.showCompletedStepsNavigationValue) {
+        link.classList.add("completed");
+      }
+      if (isCurrentStep) {
         link.classList.add("active");
       }
     });
+  }
+
+  findNextValidStepIndex(startIndex) {
+    const formData = new FormData(this.element);
+    const formValues = Object.fromEntries(formData.entries());
+  
+    for (let i = startIndex; i < this.stepTargets.length; i++) {
+      let stepConfig = this.getStepConfig(i);
+      if (this.evaluateCondition(stepConfig.conditions, formValues)) {
+        return i;
+      }
+    }
+    return -1; // Return -1 if no valid next step is found
+  }
+
+  evaluateCondition(condition, formData) {
+    if (!condition) return true; // No condition means always true
+  
+    if (condition.field) {
+      // Simple condition
+      return formData[condition.field] === condition.value;
+    } else if (condition.operator && condition.rules) {
+      // Complex condition with nested rules
+      if (condition.operator === 'and') {
+        return condition.rules.every(rule => evaluateCondition(rule, formData));
+      } else if (condition.operator === 'or') {
+        return condition.rules.some(rule => evaluateCondition(rule, formData));
+      }
+    }
+  
+    return false; // Default to false for unrecognized conditions
   }
   
 }

@@ -1,4 +1,27 @@
 <%# section.html.erb %>
+<style>
+
+.spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(195, 195, 195, 0.6);
+  border-radius: 50%;
+  border-top-color: #636767;
+  animation: spin 1s ease-in-out infinite;
+  -webkit-animation: spin 1s ease-in-out infinite;
+}
+
+.hidden {
+  display: none;
+}
+
+@keyframes spin {
+  to { -webkit-transform: rotate(360deg); }
+}
+@-webkit-keyframes spin {
+  to { -webkit-transform: rotate(360deg); }
+}</style>
 <% section = section.with_indifferent_access %>
 <!-- Only render this div if there's a title or subtitle -->
 <div class="grid grid-cols-1 gap-x-8 gap-y-10 pb-12 md:grid-cols-3">

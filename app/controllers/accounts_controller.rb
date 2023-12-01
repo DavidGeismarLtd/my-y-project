@@ -49,6 +49,7 @@ class AccountsController < ApplicationController
       default_language_code: account_params[:default_language_code_x],
       default_currency_code: account_params[:default_currency_code_x]
     )
+    @account.update_form_result(params[:form_result_id]) if params[:form_result_id].present?
     redirect_to stripe_checkout_session.url, allow_other_host: true
   end
 

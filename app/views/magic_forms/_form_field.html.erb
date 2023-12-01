@@ -1,5 +1,15 @@
 <!-- app/views/your_controller/_form_field.html.erb -->
-
+<style>
+  .success {
+    border: 1px solid green;
+  }
+  .checkmark {
+    /* Other styling for the checkmark */
+    color: green; /* Set the color of the checkmark to green */
+    font-size: 1.2em; /* Adjust the size as needed */
+    /* Add any additional styling you need */
+}
+</style>
 <% field_config.with_indifferent_access %>
 <% label_text = field_config['label'][I18n.locale.to_s] %>
 <% field_name = form.object ? field_config['name'].to_sym : "data[#{field_config['name']}]" %>
@@ -9,29 +19,36 @@
 
 <div class="sm:col-span-<%= field_config["span"] || 3 %>">
   <%= form.label(field_name, label_text, class: "block text-sm font-medium leading-6 text-gray-900") %>
-  <% case field_config['type'] %>
-  <% when 'text', 'email', 'tel', 'password', 'url', 'number', 'search' %>
-    <%= form.text_field(field_name, value: default_value, class: css_class, required: required) %>
-  <% when 'textarea' %>
-    <%= form.text_area(field_name, value: default_value, class: css_class, required: required) %>
-  <% when 'select' %>
-    <%= form.select(field_name, options_for_select(field_config['options'][I18n.locale], default_value), {}, class: css_class, required: required) %>
-  <% when 'checkbox' %>
-    <%= form.check_box(field_name, { class: css_class, checked: default_value }) %>
-  <% when 'radio' %>
-    <% field_config['options'].map do |option| %>
-      <%= form.radio_button(field_name, option, class: css_class, checked: (option == default_value)) %>
-      <%= form.label("#{field_name}_#{option}", option, class: "block text-sm font-medium leading-6 text-gray-900") %>
-    <% end.join.html_safe %>
-  <% when 'date', 'datetime', 'datetime-local' %>
-    <%= form.date_field(field_name, value: default_value, class: css_class, required: required) %>
-  <% when 'file' %>
-    <%= form.file_field(field_name, class: css_class, required: required) %>
-  <% when 'range' %>
-    <%= form.range_field(field_name, value: default_value, class: css_class, required: required) %>
-  <% when 'color' %>
-    <%= form.color_field(field_name, value: default_value, class: css_class, required: required) %>
-  <% else %>
-    "Unknown field type"
-  <% end %>
+  <div class="flex items-center w-full">
+    <div class="field w-full">
+      <% case field_config['type'] %>
+      <% when 'text', 'email', 'tel', 'password', 'url', 'number', 'search' %>
+        <%= form.text_field(field_name, value: default_value, class: css_class, required: required) %>
+      <% when 'textarea' %>
+        <%= form.text_area(field_name, value: default_value, class: css_class, required: required) %>
+      <% when 'select' %>
+        <%= form.select(field_name, options_for_select(field_config['options'][I18n.locale], default_value), {}, class: css_class, required: required) %>
+      <% when 'checkbox' %>
+        <%= form.check_box(field_name, { class: css_class, checked: default_value }) %>
+      <% when 'radio' %>
+        <% field_config['options'].map do |option| %>
+          <%= form.radio_button(field_name, option, class: css_class, checked: (option == default_value)) %>
+          <%= form.label("#{field_name}_#{option}", option, class: "block text-sm font-medium leading-6 text-gray-900") %>
+        <% end.join.html_safe %>
+      <% when 'date', 'datetime', 'datetime-local' %>
+        <%= form.date_field(field_name, value: default_value, class: css_class, required: required) %>
+      <% when 'file' %>
+        <%= form.file_field(field_name, class: css_class, required: required) %>
+      <% when 'range' %>
+        <%= form.range_field(field_name, value: default_value, class: css_class, required: required) %>
+      <% when 'color' %>
+        <%= form.color_field(field_name, value: default_value, class: css_class, required: required) %>
+      <% else %>
+        "Unknown field type"
+      <% end %>
+    </div>
+    <div class="ml-1 spinner hidden" data-multi-step-form-target="spinner"></div>
+    <div class="ml-1 checkmark hidden text-green-500" data-multi-step-form-target="checkmark">✔️</div>
+    <div class="ml-1 cross hidden text-red-500" data-multi-step-form-target="cross">❌</div>
+  </div>
 </div>
