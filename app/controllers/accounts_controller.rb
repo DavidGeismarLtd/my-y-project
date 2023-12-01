@@ -5,7 +5,7 @@ class AccountsController < ApplicationController
   def new
     @hide_header = true
 
-    @form = Form.unscoped.find_by_name('registration_form')
+    @registration_form = Form.find_by_name('yunoo_registration')
   end
 
   def validate_email
