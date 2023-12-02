@@ -67,7 +67,13 @@ class AccountsController < ApplicationController
 
   def stripe_checkout_session_params
     {
-      success_url: 'http://app.lvh.me:3000/register/payment/success?session_id={CHECKOUT_SESSION_ID}',
+      success_url: self_register_thank_you_path(
+        locale: I18n.locale,
+        subdomain: 'app',
+        host: ENV.fetch('APP_DOMAIN'),
+        protocol: 'https',
+        port: Rails.env.production? ? nil : 3000
+      ),
       billing_address_collection: 'required',
       customer_email: account_params[:email],
       locale: I18n.locale.to_s,
