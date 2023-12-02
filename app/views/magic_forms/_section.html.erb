@@ -23,7 +23,7 @@
 }</style>
 <% section = section.with_indifferent_access %>
 <!-- Only render this div if there's a title or subtitle -->
-<div class="section grid grid-cols-1 gap-x-8 gap-y-10 pb-12 md:grid-cols-3">
+<div class="section grid grid-cols-1 gap-x-8 gap-y-5 md:gap-y-10 pb-6 md:pb-12 md:grid-cols-3">
   <% if section[:title].present? %>
     <div class="section-header col-span-1">
       <% if section[:title].present? %>
