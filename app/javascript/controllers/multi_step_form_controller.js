@@ -48,6 +48,25 @@ export default class extends Controller {
     if (this.progressBarIndicatorValue) {
       this.updateProgressBar(stepToShow);
     }
+    // Attach keydown event listener to each input field in the current step
+    this.attachKeydownListeners();
+  }
+
+  attachKeydownListeners() {
+    const currentStep = this.stepTargets.find(el => el.classList.contains("active"));
+    if (currentStep) {
+      currentStep.querySelectorAll("input, select, textarea").forEach(field => {
+        field.addEventListener('keydown', this.handleKeydown.bind(this));
+      });
+    }
+  }
+
+  handleKeydown(event) {
+    // Check if the Enter key was pressed
+    if (event.key === 'Enter') {
+      event.preventDefault(); // Prevent the default Enter key action
+      this.next(); // Call the next method to move to the next step
+    }
   }
 
   findFirstErrorStepIndex() {
@@ -141,6 +160,8 @@ export default class extends Controller {
       // Update the navigation to reflect the current step
       this.updateNavigation(index);
     }
+    // Attach keydown event listeners to the new step
+    this.attachKeydownListeners();
   }
 
   /**
