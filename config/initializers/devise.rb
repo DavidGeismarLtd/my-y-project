@@ -24,7 +24,14 @@ Devise.setup do |config|
   # Configure the e-mail address which will be shown in Devise::Mailer,
   # note that it will be overwritten if you use your own mailer class
   # with default "from" parameter.
-  config.mailer_sender = Proc.new { ActsAsTenant&.current_tenant&.domain == "yunoo.io" ? "noreply@mail.yunoo.io" : "noreply@#{ActsAsTenant&.current_tenant&.full_domain}" }
+  config.mailer_sender = Proc.new do 
+    binding.pry
+    if ActsAsTenant&.current_tenant&.full_domain.blank?
+       "noreply@mail.yunoo.io"
+    else  
+      "noreply@#{ActsAsTenant&.current_tenant&.full_domain}"
+    end
+  end
 
   # Configure the class responsible to send e-mails.
   config.mailer = 'Devise::CustomMailer'
