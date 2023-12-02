@@ -25,7 +25,6 @@ Devise.setup do |config|
   # note that it will be overwritten if you use your own mailer class
   # with default "from" parameter.
   config.mailer_sender = Proc.new do 
-    binding.pry
     if ActsAsTenant&.current_tenant&.full_domain.blank?
        "noreply@mail.yunoo.io"
     else  
