@@ -23,7 +23,7 @@
 }</style>
 <% section = section.with_indifferent_access %>
 <!-- Only render this div if there's a title or subtitle -->
-<div class="grid grid-cols-1 gap-x-8 gap-y-10 pb-12 md:grid-cols-3">
+<div class="section grid grid-cols-1 gap-x-8 gap-y-10 pb-12 md:grid-cols-3">
   <% if section[:title].present? %>
     <div class="section-header col-span-1">
       <% if section[:title].present? %>
@@ -40,7 +40,7 @@
     <div class="grid grid-cols-1 sm:grid-cols-6 gap-x-6 gap-y-8">
       <% if section[:fields] %>
         <% section[:fields].each do |field| %>
-          <%= render "magic_forms/form_field", field_config: field, form: form %>
+          <%= render "magic_forms/form_field", field_config: field, form: form, style_config: style_config, object: object  %>
         <% end %>
       <% elsif section[:partial] %>
         <%= render partial: section[:partial], locals: { form: form, product_id: params[:product_id] } %>

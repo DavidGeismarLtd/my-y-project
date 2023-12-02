@@ -7,8 +7,8 @@
 
     <!-- Centered form in the left two-thirds of the screen -->
     <div class="w-full xl:w-2/3 flex justify-center items-center p-4">
-      <div id="form-wrapper" class="w-full xl:w-3/4 p-12 shadow-md rounded-2xl bg-white border-solid border-2 border-gray-200 ">
-        <%= render_magic_form(@registration_form.config, Account.new) %>
+      <div id="form-wrapper" class="w-full xl:w-3/4 p-4 shadow-md rounded-2xl bg-white border-solid border-2 border-gray-200 ">
+        <%= render_magic_form(@registration_form.config, @account) %>
       </div>
     </div>
 

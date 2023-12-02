@@ -1,15 +1,4 @@
 <%# multi_step_form.html.erb %>
-<style>
-   .error {
-      border: 1px solid red;
-    }
-
-    .error-message {
-      color: red;
-      font-size: 0.8em;
-      margin-top: 2px;
-    }
-</style>
 <%= form_with model: object, remote: config['remote'], url: config['action'], method: config['method'], html: { class: "multi-step-form w-full", 
   data: { 
     controller: "multi-step-form", 
@@ -27,7 +16,7 @@
   <div class="grid <%= magic_form_wrapper_classes(config) %>" >
     <% if config['with_progress_bar'] %>
       <div class="mb-1">
-        <%= render 'magic_forms/progress_bar' %>
+        <%= render 'magic_forms/progress_bar', progress_bar_config: config['with_progress_bar'] %>
       </div>
     <% end %>
     <% if config['show_navigation'].try(:[], 'position') == 'horizontal' %>
@@ -52,7 +41,7 @@
             <%= render partial: 'navigation_buttons', locals: { index: index, config: config, total_steps: config['steps'].size, form: form } %>
           </div>
         <% else %>
-          <%= render partial: 'magic_forms/step', locals: { form: form, config: config, step_config: step_config, index: index, total_steps: config['steps'].size } %>
+          <%= render partial: 'magic_forms/step', locals: { form: form, config: config, step_config: step_config, index: index, total_steps: config['steps'].size, object: object} %>
         <% end %>
       <% end %>
     </div>

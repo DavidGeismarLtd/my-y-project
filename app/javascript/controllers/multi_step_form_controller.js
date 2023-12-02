@@ -38,8 +38,21 @@ export default class extends Controller {
   initialize() {
     // Hide all steps initially, except the first one
     this.hideAllSteps();
-    this.showStep(0);
-    this.updateNavigation(0); // Initialize navigation on the first step
+    // Find the first step with an error or default to the first step
+    const firstErrorStepIndex = this.findFirstErrorStepIndex();
+    const stepToShow = firstErrorStepIndex !== -1 ? firstErrorStepIndex : 0;
+    this.showStep(stepToShow);
+
+
+    this.updateNavigation(stepToShow);
+    if (this.progressBarIndicatorValue) {
+      this.updateProgressBar(stepToShow);
+    }
+  }
+
+  findFirstErrorStepIndex() {
+    // Iterate through each step to find the first one with an error
+    return this.stepTargets.findIndex(step => step.classList.contains('error'));
   }
 
   storeFormDataForReview(stepIndex) {
@@ -440,7 +453,7 @@ export default class extends Controller {
     checkmark.classList.add('hidden');
 
 
-    const response = await fetch(`${asyncValidation.endpoint}?${field.name}=${encodeURIComponent(field.value)}`);
+    const response = await fetch(`/${asyncValidation.endpoint}?${field.name}=${encodeURIComponent(field.value)}`);
     const data = await response.json();
     // Hide spinner
     spinner.classList.add('hidden');
@@ -590,7 +603,6 @@ export default class extends Controller {
 
         // Get the parent container of the input element. This is where
         // we will append the error message. Typically, this is a div or a form group.
-        
         const parentDiv = inputElement.parentElement;
 
         // Create a new div element to display the error message

@@ -98,8 +98,14 @@ module StripeWebhooks
     end
 
     def handle_account_deployment
-      account = Account.find(payload_object[:metadata][:account_id])
-      FinalizeAccountDeploymentService.call(account)
+      AccountCreationService.call(
+        subdomain: payload_object[:metadata][:subdomain],
+        account_owner_email: payload_object[:metadata][:email],
+        default_language_code: payload_object[:metadata][:default_language_code],
+        default_currency_code: payload_object[:metadata][:default_currency_code],
+        enterprise_features: payload_object[:metadata][:enterprise_features],
+        lms_type: payload_object[:metadata][:lms_type]
+      )
     end
 
     def handle_customer_updated

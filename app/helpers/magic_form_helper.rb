@@ -9,6 +9,27 @@ module MagicFormHelper
     )
   end
 
+  def field_contains_error(field_config, errors)
+    return false unless errors
+
+    field_name = field_config['name']
+    errors.to_hash.key?(field_name.to_sym)
+  end
+
+  def step_includes_error?(step_config, errors)
+    return false unless errors
+
+    step_config['sections'].any? do |section|
+      return false unless section['fields']
+
+      section['fields'].any? do |field|
+        field_name = field['name']
+
+        return true if errors.to_hash.key?(field_name.to_sym)
+      end
+    end
+  end
+
   def magic_form_wrapper_classes(config)
     return 'grid-cols-1' unless config['show_navigation']
 
@@ -23,28 +44,29 @@ module MagicFormHelper
 
   def navigation_classes(config); end
 
-  #  def magic_config_from_form(form, object_name = nil)
-  #   # Make a deep copy of the form's config to avoid modifying the original config
-  #   adapted_config = form.config.deep_dup
+  def magic_config_from_form(form, object_name = nil)
+    # Make a deep copy of the form's config to avoid modifying the original config
+    adapted_config = form.config.deep_dup
 
-  #   adapted_config['steps'].each do |step|
-  #     step_sections = step['sections'] || (step['fields'] ? [step] : [])
-  #     step_sections.each do |section|
-  #       section['fields']&.each do |field|
-  #         # Adapt the field name based on whether object_name is provided
-  #         field_name = field['name']
-  #         field['name'] = object_name ? "#{object_name}[#{field_name}]" : "data[#{field_name}]"
-  #       end
-  #     end
-  #   end
+    adapted_config['steps'].each do |step|
+      step_sections = step['sections'] || (step['fields'] ? [step] : [])
+      step_sections.each do |section|
+        section['fields']&.each do |field|
+          # Adapt the field name based on whether object_name is provided
+          field_name = field['name']
+          field['name'] = object_name ? "#{object_name}[#{field_name}]" : "data[#{field_name}]"
+        end
+      end
+    end
 
-  #   adapted_config
-  # end
+    adapted_config
+  end
 
   # def form_config
 
   #   {
-  #     'with_progress_bar' => true,
+  #     'with_progress_bar' => { 'fill_color' => "#FF6933" },
+  #     'styles' => { 'success_color' => "#FF6933" },
   #     'show_completed_steps' => false,
   #     'save_to_form_results' => true,
   #     'steps' => [{
@@ -184,10 +206,8 @@ module MagicFormHelper
   #                       'span' => '6',
   #                       'type' => 'select',
   #                       'options' => {
-  #                         'en' => [%w[360Learning three_sixty_learning],
-  #                                  ['Rise Up', 'rise_up']],
-  #                         'fr' => [%w[360Learning three_sixty_learning],
-  #                                  ['Rise Up', 'rise_up']]
+  #                         'en' => [["360Learning", "three_sixty_learning"], ["Rise up", "rise_up"]],
+  #                         'fr' => [["360Learning", "three_sixty_learning"], ["Rise up", "rise_up"]],
   #                       },
   #                       'validations' => {
   #                         'presence' => {

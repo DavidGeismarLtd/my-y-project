@@ -14,8 +14,7 @@ Rails.application.routes.draw do
 
 
   constraints(Constraint::IsYunooPlatform.new) do
-    get "/register", to: "accounts#new", as: :register
-    resources :accounts, only: [:create]
+    resources :accounts, only: [:create, :new]
     get 'register/payment/success', to: "accounts#thank_you", as: :self_register_thank_you
     get 'accounts/validate_email', to: 'accounts#validate_email', as: :validate_email
     get 'accounts/validate_subdomain', to: 'accounts#validate_subdomain', as: :validate_subdomain

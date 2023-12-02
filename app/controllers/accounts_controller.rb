@@ -4,7 +4,7 @@ class AccountsController < ApplicationController
 
   def new
     @hide_header = true
-
+    @account = Account.new
     @registration_form = Form.find_by_name('yunoo_registration')
   end
 
@@ -18,39 +18,22 @@ class AccountsController < ApplicationController
     render json: { isValid: !subdomain_taken }
   end
 
-  #  id                                                 :bigint           not null, primary key
-  #  auto_sync                                          :boolean          default(FALSE)
-  #  demo_status                                        :boolean          default(FALSE)
-  #  domain                                             :string           default("yunoo.io")
-  #  email                                              :string
-  #  human_name                                         :string
-  #  last_lms_sync_date                                 :datetime
-  #  lms_type                                           :string
-  #  name                                               :string
-  #  registration_request_data_config                   :jsonb            not null
-  #  sitemap_url                                        :string
-  #  status                                             :string           default("created")
-  #  stripe_account_mode                                :string           default("live")
-  #  stripe_payment_mode                                :string           default("test")
-  #  subdomain                                          :string
-  #  created_at                                         :datetime         not null
-  #  updated_at                                         :datetime         not null
-  #  account_owner_id                                   :integer
-  #  individual_stripe_customer_portal_configuration_id :string
-  #  yunoo_google_analytics_measurement_id              :string
-  #  yunoo_google_tag_manager_container_id              :string
-  #
   def create
-    @account = ::SelfRegisterAccountCreationService.call(
-      account_owner_email: account_params[:email],
-      enterprise_features: account_params[:enterprise_features],
+    @account = Account.new(
+      email: account_params[:email],
       subdomain: account_params[:subdomain],
+      name: account_params[:subdomain],
+      human_name: account_params[:human_name],
       lms_type: account_params[:lms_type],
-      default_language_code: account_params[:default_language_code_x],
-      default_currency_code: account_params[:default_currency_code_x]
+      domain: ENV.fetch('APP_DOMAIN')
     )
-    @account.update_form_result(params[:form_result_id]) if params[:form_result_id].present?
-    redirect_to stripe_checkout_session.url, allow_other_host: true
+    if @account.valid?
+      redirect_to stripe_checkout_session.url, allow_other_host: true
+    else
+      @hide_header = true
+      @registration_form = Form.find_by_name('yunoo_registration')
+      render :new
+    end
   end
 
   def thank_you; end
@@ -86,6 +69,7 @@ class AccountsController < ApplicationController
     {
       success_url: 'http://app.lvh.me:3000/register/payment/success?session_id={CHECKOUT_SESSION_ID}',
       billing_address_collection: 'required',
+      customer_email: account_params[:email],
       locale: I18n.locale.to_s,
       mode: 'subscription',
       payment_method_types: ['card'],
@@ -102,10 +86,24 @@ class AccountsController < ApplicationController
       tax_id_collection: {
         enabled: true
       },
-      metadata: {
-        checkout_type: 'yunoo_subscription',
-        account_id: @account.id
-      }
+      # consent_collection: {
+      #   # promotions: 'auto',
+      #   terms_of_service: 'required'
+      # },
+      metadata: stripe_metadata
+    }
+  end
+
+  def stripe_metadata
+    {
+      account_id: current_tenant.id,
+      checkout_type: 'yunoo_subscription',
+      email: account_params[:email],
+      enterprise_features: account_params[:enterprise_features],
+      subdomain: account_params[:subdomain],
+      lms_type: account_params[:lms_type],
+      default_language_code: account_params[:default_language_code_x],
+      default_currency_code: account_params[:default_currency_code_x]
     }
   end
 
