@@ -78,7 +78,7 @@ class AccountCreationService < ApplicationService
       stripe_invoicing: with_stripe_account ? true : false
     )
     AccountsCurrency.create(
-      currency: Currency.find_by(code: default_currency_code),
+      currency: Currency.find_by(code: default_currency_code.to_s.upcase),
       default: true,
       account: @account
     )

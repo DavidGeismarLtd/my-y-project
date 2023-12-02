@@ -452,7 +452,6 @@ export default class extends Controller {
 
     checkmark.classList.add('hidden');
 
-
     const response = await fetch(`/${asyncValidation.endpoint}?${field.name}=${encodeURIComponent(field.value)}`);
     const data = await response.json();
     // Hide spinner

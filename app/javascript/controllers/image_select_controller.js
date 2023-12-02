@@ -9,7 +9,6 @@ export default class extends Controller {
   }
 
   search(event) {
-    debugger
     const searchTerm = event.target.value.toLowerCase();
     this.dropdownTarget.querySelectorAll("li").forEach((li) => {
       const text = li.textContent.toLowerCase();

@@ -124,9 +124,9 @@ export default class extends Controller {
     this.letFormSubmission()
   }
 
-  onFormSuccess(){
-    debugger
-  }
+  // onFormSuccess(){
+  //   debugger
+  // }
 
   submitFirstStep(){
     let errors = this.firstStepErrors()

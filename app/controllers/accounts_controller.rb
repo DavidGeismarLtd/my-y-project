@@ -1,6 +1,7 @@
 class AccountsController < ApplicationController
   include StripeSupport
   skip_before_action :authenticate_user!
+  skip_before_action :set_locale, only: %i[validate_email validate_subdomain]
 
   def new
     @hide_header = true
