@@ -67,7 +67,14 @@ class AccountsController < ApplicationController
 
   def stripe_checkout_session_params
     {
-      success_url: self_register_thank_you_path(
+      success_url: self_register_thank_you_url(
+        locale: I18n.locale,
+        subdomain: 'app',
+        host: ENV.fetch('APP_DOMAIN'),
+        protocol: 'https',
+        port: Rails.env.production? ? nil : 3000
+      ),
+      cancel_url: new_account_url(
         locale: I18n.locale,
         subdomain: 'app',
         host: ENV.fetch('APP_DOMAIN'),
