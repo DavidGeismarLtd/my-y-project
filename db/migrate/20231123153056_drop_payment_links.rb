@@ -1,6 +1,6 @@
 class DropPaymentLinks < ActiveRecord::Migration[7.0]
   def change
-    # drop_table :payment_links_products
+    drop_table :payment_links_products
     # PaymentLink.destroy_all
 
     create_table :learning_items_payment_links do |t|

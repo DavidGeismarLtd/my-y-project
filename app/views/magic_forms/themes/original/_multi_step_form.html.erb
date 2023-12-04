@@ -1,23 +1,39 @@
+
+<style>
+  .magic-forms.original {
+    --progress-bar-fill-color: <%= config['with_progress_bar'].try(:[], "fill_color") || "green" %>;
+  }
+</style>
 <%# multi_step_form.html.erb %>
-<%= form_with model: object, remote: config['remote'], url: config['action'], method: config['method'], html: { class: "multi-step-form", 
+<%= stylesheet_link_tag 'themes/original', media: 'all' %>
+<%= form_with model: object, remote: config['remote'], url: config['action'], method: config['method'], html: { class: "multi-step-form magic-forms original", 
   data: { 
     controller: "multi-step-form", 
     "multi-step-form-show-completed-steps-value": config['show_completed_steps'] || false,
+    "multi-step-form-show-completed-steps-navigation-value": config['show_navigation'].try(:[], 'show_completed_steps') || false,
     "multi-step-form-validations-value": extract_validations(config, object.class.to_s.underscore).to_json,
+    "multi-step-form-async-validations-value":  extract_async_validations(config, object.class.to_s.underscore).to_json,
     "multi-step-form-save-to-form-results-value": config['save_to_form_results'] || false,
     "multi-step-form-session-id-value": SecureRandom.uuid,
     "multi-step-form-form-config-value": config.to_json,
-    "multi-step-form-current-locale-value": I18n.locale.to_s
+    "multi-step-form-current-locale-value": I18n.locale.to_s,
+    "multi-step-form-object-type-value": object.class.to_s.underscore,
+    "multi-step-form-progress-bar-indicator-value": config['with_progress_bar'] || false
   } } do |form| %>
-  <div class="grid <%= config['show_navigation'] == 'vertical' ? 'grid-cols-3' : 'grid-cols-1' %>" >
-    <% if config['show_navigation'] == 'horizontal' %>
-      <%= render "progress_indicator", steps: config['steps'] %>
-    <% elsif config['show_navigation'] == 'vertical' %>
-      <div class="col-span-1">
-        <%= render "vertical_progress_indicator", steps: config['steps'] %>
+  <div class="grid <%= magic_form_wrapper_classes(config) %>" >
+    <% if config['with_progress_bar'] %>
+      <div class="mb-1">
+        <%= render 'magic_forms/themes/original/progress_bar' %>
       </div>
     <% end %>
-    <div class="<%= config['show_navigation'] == 'vertical' ? 'col-span-2' : 'col-span-1' %>">
+    <% if config['show_navigation'].try(:[], 'position') == 'horizontal' %>
+      <%= render "magic_forms/horizontal_progress_indicator", steps: config['steps'] %>
+    <% elsif config['show_navigation'].try(:[], 'position') == 'vertical' %>
+      <div class="col-span-1">
+        <%= render "magic_forms/vertical_progress_indicator", steps: config['steps'] %>
+      </div>
+    <% end %>
+    <div class="<%= magic_form_navigation_classes(config) %>">
       <% config['steps'].each_with_index do |step_config, index| %>
         <% step_config = step_config.with_indifferent_access %>
         <% if step_config['partial'] %>
@@ -32,7 +48,7 @@
             <%= render partial: 'navigation_buttons', locals: { index: index, config: config, total_steps: config['steps'].size, form: form } %>
           </div>
         <% else %>
-          <%= render partial: 'step', locals: { form: form, config: config, step_config: step_config, index: index, total_steps: config['steps'].size } %>
+          <%= render partial: 'magic_forms/themes/original/step', locals: { form: form, config: config, step_config: step_config, index: index, total_steps: config['steps'].size, object: object} %>
         <% end %>
       <% end %>
     </div>
